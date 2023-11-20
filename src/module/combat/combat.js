@@ -3,10 +3,6 @@ import * as dialogManager from '../dialog.js';
 import * as debug from '../debug.js';
 
 export class CombatManager {
-    // This function applies damage adjustments to a target based on various factors.
-    // It takes into account resistances, vulnerabilities, immunities, and damage absorption.
-    // It returns an object containing the total damage, damage types, and absorbed damage.
-
     /**
      * This function applies damage adjustments to a target based on various factors.
      * It takes into account resistances, vulnerabilities, immunities, and damage absorption.

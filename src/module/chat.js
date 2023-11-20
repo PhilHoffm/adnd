@@ -549,14 +549,14 @@ export async function chatAction(event) {
 
         case 'undo-healthadjust':
             if (game.user.isGM) {
-                const bDamage = parentDataset.isDamage === 'true';
+                const isDamage = parentDataset.isDamage === 'true';
                 const adjustment = parseInt(parentDataset.hpAdjustment);
                 let hpPath = targetActor.system.attributes.hp;
 
-                console.log('item.js undo-healthadjust', { targetActor, bDamage, adjustment, hpPath });
+                console.log('item.js undo-healthadjust', { targetActor, isDamage, adjustment, hpPath });
 
                 // if it was damage, then we heal, if it was heal, we damage
-                const newValue = bDamage ? hpPath.value + adjustment : hpPath.value - adjustment;
+                const newValue = isDamage ? hpPath.value + adjustment : hpPath.value - adjustment;
                 const nTargetHPResult = Math.clamped(newValue, hpPath.min, hpPath.max);
 
                 console.log('item.js undo-healthadjust', { newValue, nTargetHPResult });
@@ -564,7 +564,7 @@ export async function chatAction(event) {
                 await utilitiesManager.setActorHealth(targetActor, nTargetHPResult);
                 if (targetToken.hasActiveHUD) canvas.tokens.hud.render();
                 ui.notifications.notify(
-                    (bDamage ? 'Restored' : 'Removed') + ` ${adjustment} health on ${targetActor.name}.`,
+                    (isDamage ? 'Restored' : 'Removed') + ` ${adjustment} health on ${targetActor.name}.`,
                     'info'
                 );
                 // delete the chatCard since we used undo button
@@ -583,7 +583,7 @@ export async function chatAction(event) {
 
         case 'healthchange-roll':
             //TODO: this is temp to see results
-            const diceTest123 = await new ARSDice(sourceToken, item, { event: event }).makeDamageRoll();
+            const diceTest123 = await new ARSDice(sourceToken, item, { event: event }).makeDamageRoll(true);
             console.log('chat.js chatAction healthchange-roll', { diceTest123 });
             //end
             dd.options.isWeapon = true;

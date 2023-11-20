@@ -4,6 +4,7 @@ import * as utilitiesManager from '../utilities.js';
 import * as effectManager from '../effect/effects.js';
 import { CombatManager } from '../combat/combat.js';
 import * as dialogManager from '../dialog.js';
+import { ARSDamage } from './damage.js';
 import * as debug from '../debug.js';
 import { ARSRoll, ARSRollAttack, ARSRollBase, ARSRollCombat, ARSRollDamage, ARSRollInitiative } from './rolls.js';
 
@@ -27,7 +28,7 @@ export class ARSDice {
         console.log('dice.js ARSDice constructor', this);
     }
 
-    async makeDamageRoll() {
+    async makeDamageRoll(isDamage) {
         async function _makeDamage(target) {
             const damageDiceRoll = new ARSRollDamage(this.token, this.weapon, target, '', this.token.actor.getRollData(), {
                 event: this.options?.event,
@@ -35,9 +36,17 @@ export class ARSDice {
             await damageDiceRoll.rollDamage();
             console.log('dice.js makeDamageRoll', { damageDiceRoll });
 
-            //TODO: apply damage from weapon
-            //const dmg = damageDiceRoll.total
-            //const dmgType = this.formulas[0].damagetype;
+            const damagetype = damageDiceRoll.formulas[0].damageType;
+            const arsdmg = await new ARSDamage(
+                isDamage,
+                this.token,
+                target,
+                this.weapon ? this.weapon : this.action,
+                damagetype,
+                damageDiceRoll,
+                this.options
+            ).applyDamageAdjustments();
+            console.log('dice.js makeDamageRoll', { arsdmg });
 
             // send damage chat message
             // if we have other damage on weapon process with simple rolls
@@ -51,7 +60,17 @@ export class ARSDice {
                     ).roll();
                     //TODO: apply damage from other
                     //const otherDmg = _rolledOtherDMG.total;
-                    //const otherDmgType = damageDiceRoll.formulas[i].damagetype;
+                    const otherDmgType = damageDiceRoll.formulas[i].damageType;
+                    const dmgOther = await new ARSDamage(
+                        isDamage,
+                        this.token,
+                        target,
+                        this.weapon ? this.weapon : this.action,
+                        otherDmgType,
+                        _rolledOtherDMG,
+                        this.options
+                    ).applyDamageAdjustments();
+                    console.log('dice.js makeDamageRoll', { dmgOther });
                     // send damage chat message
                     console.log('dice.js makeDamageRoll OTHER', { _rolledOtherDMG });
                 }

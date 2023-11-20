@@ -536,7 +536,7 @@ export class ARSRollAttack extends ARSRollCombat {
         }
 
         // Calculate damage modifier formula for variant 2
-        function getFormulaForVariant2(weaponUsed, armorWorn, damageType) {
+        function getFormulaForVariant2(armorWorn, damageType) {
             // Return empty formula if no armor is worn
             if (!armorWorn || !damageType) {
                 return 0;
@@ -572,7 +572,7 @@ export class ARSRollAttack extends ARSRollCombat {
             if (variant <= 1) {
                 return getFormulaForVariant1(weaponUsed, armorWorn, shieldWorn);
             } else if (variant === 2) {
-                return getFormulaForVariant2(weaponUsed, armorWorn, actionDmgType);
+                return getFormulaForVariant2(armorWorn, actionDmgType);
             }
         }
 
