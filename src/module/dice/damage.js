@@ -382,16 +382,16 @@ export class ARSDamage {
         const diceHTMLToolTips = this.roll.getTooltip();
         let hpAdjustment = Math.max(this.totalDamage, 0);
         let hpDifference = 0;
+        let updatedHP;
         let context =
             `<div data-id="${this.target?.id}" class="secure-name">${this.token.name}</div>` +
             `<a data-value="${this.roll.total}" class="secure-value">${this.totalDamage}</a> ${damageTypeLocalized}${
                 this.isDamage ? ' damage' : ' healing'
-            }${flavor ? ` ${flavor}` : ''}`;
+            }${flavor ? ` ${flavor.toUpperCase()}` : ''}`;
 
         if (this.target) {
             const hpAttributes = this.target.actor.system.attributes.hp;
             const originalHP = hpAttributes.value;
-            let updatedHP;
 
             // Apply damage or healing, ensuring HP stays within defined bounds
             updatedHP = this.isDamage
@@ -401,19 +401,19 @@ export class ARSDamage {
             hpDifference = Math.abs(originalHP - updatedHP);
 
             utilitiesManager.runAsGM({
-                sourceFunction: 'sendHealthAdjustChatCard',
+                sourceFunction: 'sendDamageChatCard',
                 operation: 'adjustTargetHealth',
                 user: game.user.id,
                 targetTokenId: this.target.id,
                 targetActorId: this.target.actor.id,
-                targetHPresult: hpDifference,
+                targetHPresult: updatedHP,
             });
 
             context =
                 `<div data-id="${this.target?.id}" class="secure-name">${this.target.name}</div>` +
                 `<a data-value="${this.roll.total}" class="secure-value">${this.totalDamage}</a> ` +
                 `${damageTypeLocalized}${this.isDamage ? ' damage' : ' healing'}` +
-                `${flavor ? `<div>${flavor}</div>` : ''}`;
+                `${flavor ? `<div>${flavor.toUpperCase()}</div>` : ''}`;
         }
 
         let speaker = ChatMessage.getSpeaker({ actor: this.token.actor });
