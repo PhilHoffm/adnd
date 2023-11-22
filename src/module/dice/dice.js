@@ -178,21 +178,27 @@ export class ARSDice {
             this._playAttackSounds(attackRoll);
             this._sendAttackMessage(attackRoll, label, hitSuccess);
 
-            //TODO: add auto damage/checks/saves, needs damage class first
-            // const autoDamage = game.settings.get('ars', 'autoDamage');
-            // const autoCheck = game.settings.get('ars', 'autoCheck');
-            // if (attackRoll.success && this.weapon && autoDamage) {
-            //     // DiceManager.rollDamage(dd, target, true);
-            // } else if (attackRoll.success && autoDamage && (this.action.type === 'damage' || this.action.type === 'heal')) {
-            //     // DiceManager.rollDamage(dd, target, true);
-            // } else if (attackRoll.success && this.action && autoCheck && this.action.saveCheck.type !== 'none') {
-            //     // dd.options.formula = `d20` + (dd.action.saveCheck.formula ? ` + ${dd.action.saveCheck.formula}` : ``);
-            //     // DiceManager.processSave(dd);
-            // } else if (attackRoll.success && this.action && autoCheck && dd.action.abilityCheck.type !== 'none') {
-            //     // dd.options.formula = `d20 + ${dd.action.abilityCheck.formula}`;
-            //     // DiceManager.processAbilityCheck(dd);
-            // }
-            // //TODO add processCheck entry here
+            // TODO: add auto damage/checks/saves, needs damage class first
+            const autoDamage = game.settings.get('ars', 'autoDamage');
+            const autoCheck = game.settings.get('ars', 'autoCheck');
+            if (attackRoll.success && attackRoll.isWeapon && autoDamage) {
+                const autoWeaponDamage = await new ARSDice(this.token, this.weapon, {
+                    event: this.options.event,
+                }).makeDamageRoll(true);
+            } else if (attackRoll.success && autoDamage && (this.action.type === 'damage' || this.action.type === 'heal')) {
+                const autoActionDamage = await new ARSDice(this.token, this.action, {
+                    event: this.options.event,
+                }).makeDamageRoll(this.action.type === 'damage');
+            } else if (attackRoll.success && this.action && autoCheck && this.action.saveCheck.type !== 'none') {
+                // dd.options.formula = `d20` + (dd.action.saveCheck.formula ? ` + ${dd.action.saveCheck.formula}` : ``);
+                // DiceManager.processSave(dd);
+                ui.notifications.warn('Auto check on attack not implemented yet.');
+            } else if (attackRoll.success && this.action && autoCheck && dd.action.abilityCheck.type !== 'none') {
+                // dd.options.formula = `d20 + ${dd.action.abilityCheck.formula}`;
+                // DiceManager.processAbilityCheck(dd);
+                ui.notifications.warn('Auto save on attack not implemented yet.');
+            }
+            //TODO add processCheck entry here
         }
 
         if (!game.user.targets.size) {
