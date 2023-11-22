@@ -109,7 +109,7 @@ export class ARSRollCombat extends ARSRollBase {
         this.situationalMod = 0;
     }
 
-    get isWeaponValid() {
+    get isWeapon() {
         return this.weapon && this.weapon.type === 'weapon';
     }
     get hasTarget() {
@@ -250,7 +250,7 @@ export class ARSRollCombat extends ARSRollBase {
         const proficiencyFormula = [];
         let proficiencyRollData = {};
 
-        if (this.isWeaponValid) {
+        if (this.isWeapon) {
             // Iterate over proficiencies and calculate modifiers
             for (const profItem of this.token.actor.proficiencies) {
                 for (const weapon of Object.values(profItem.system.appliedto)) {
@@ -708,10 +708,10 @@ export class ARSRollAttack extends ARSRollCombat {
         else return undefined;
     }
 
-    async getAttackMods() {
+    async getAttackMods(forceSkip = false) {
         console.log('rolls.js getAttackMods() this', this);
 
-        const situational = this.options.skipSitiational ? undefined : await this._getWeaponAttackSitational();
+        const situational = this.options.skipSitiational || forceSkip ? undefined : await this._getWeaponAttackSitational();
         console.log('rolls.js getAttackMods()', { situational });
 
         const abilityFormula = this._getAbilityScoreFormula();

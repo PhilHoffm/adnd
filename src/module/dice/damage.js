@@ -74,7 +74,7 @@ export class ARSDamage {
             }
 
             // Update the total damage done
-            damageTotalDone += Math.round(rollTotal);
+            damageTotalDone = Math.round(rollTotal);
 
             // Update clearSaveCache flag based on halfDamageFromSave
             if (!clearSaveCache) clearSaveCache = halfDamageFromSave;

@@ -31,6 +31,10 @@ export class ARSDice {
         this.action = attackObject instanceof ARSItem ? undefined : attackObject;
         this.item = attackObject?.parentuuid ? fromUuidSync(attackObject.parentuuid) : this.weapon;
 
+        this.roll = undefined;
+        this.dmgRoll = undefined;
+        this.dmgOther = [];
+
         console.log('dice.js ARSDice constructor', this);
     }
 
@@ -43,21 +47,26 @@ export class ARSDice {
      */
     async makeDamageRoll(isDamage) {
         async function _makeDamage(target) {
-            const damageDiceRoll = new ARSRollDamage(
-                this.token,
-                this.weapon ? this.weapon : this.action,
-                target,
-                '',
-                this.token.actor.getRollData(),
-                {
-                    event: this.options?.event,
-                }
-            );
-            await damageDiceRoll.rollDamage();
+            const damageDiceRoll = this.roll
+                ? this.roll
+                : new ARSRollDamage(
+                      this.token,
+                      this.weapon ? this.weapon : this.action,
+                      target,
+                      '',
+                      this.token.actor.getRollData(),
+                      {
+                          event: this.options?.event,
+                      }
+                  );
+            if (!this.roll) {
+                await damageDiceRoll.rollDamage();
+                this.roll = damageDiceRoll;
+            }
             console.log('dice.js makeDamageRoll', { damageDiceRoll });
 
             const damagetype = damageDiceRoll.formulas[0].damageType;
-            const arsdmg = await new ARSDamage(
+            const arsdmg = new ARSDamage(
                 isDamage,
                 this.token,
                 target,
@@ -65,7 +74,8 @@ export class ARSDice {
                 damagetype,
                 damageDiceRoll,
                 this.options
-            ).applyDamageAdjustments();
+            );
+            await arsdmg.applyDamageAdjustments();
             console.log('dice.js makeDamageRoll', { arsdmg });
             const diff = arsdmg.applyDamageToActor();
             // send damage chat message
@@ -76,15 +86,17 @@ export class ARSDice {
             if (damageDiceRoll.formulas.length > 1) {
                 for (let i = 1; i < damageDiceRoll.formulas.length; i++) {
                     console.log('dice.js makeDamageRoll OTHER', damageDiceRoll.formulas[i].formula);
-                    const _rolledOtherDMG = await new ARSRoll(
-                        damageDiceRoll.formulas[i].formula,
-                        this.token.actor.getRollData(),
-                        this.options
-                    ).roll();
-                    if (game.dice3d) await game.dice3d.showForRoll(_rolledOtherDMG, game.user, true);
+                    const _rolledOtherDMG = this.dmgOther?.[i]
+                        ? this.dmgOther[i]
+                        : new ARSRoll(damageDiceRoll.formulas[i].formula, this.token.actor.getRollData(), this.options);
+                    if (!this.dmgOther?.[i]) {
+                        this.dmgOther[i] = _rolledOtherDMG;
+                        await _rolledOtherDMG.roll();
+                        if (game.dice3d) await game.dice3d.showForRoll(_rolledOtherDMG, game.user, true);
+                    }
 
                     const otherDmgType = damageDiceRoll.formulas[i].damageType;
-                    const dmgOther = await new ARSDamage(
+                    const dmgOther = new ARSDamage(
                         isDamage,
                         this.token,
                         target,
@@ -92,7 +104,8 @@ export class ARSDice {
                         otherDmgType,
                         _rolledOtherDMG,
                         this.options
-                    ).applyDamageAdjustments();
+                    );
+                    await dmgOther.applyDamageAdjustments();
                     console.log('dice.js makeDamageRoll', { dmgOther, _rolledOtherDMG });
                     // send damage chat message
                     const otherDiff = dmgOther.applyDamageToActor();
@@ -144,7 +157,8 @@ export class ARSDice {
             });
 
             // get attack modifiers and situation input dialog values
-            await attackRoll.getAttackMods();
+            await attackRoll.getAttackMods(this.roll ? true : false);
+            if (!this.roll) this.roll = attackRoll;
 
             // check has ammo/charges
             if (!(await useResourceFunction(this.token.actor, weaponOrAction, this.item))) {
@@ -154,7 +168,6 @@ export class ARSDice {
                 ui.notifications.error(`${weaponOrAction.name} has no more ${resourceUsed} left.`);
                 if (!game.user.isGM) return;
             }
-
             // roll dice!
             await rollFunction.call(attackRoll);
 
