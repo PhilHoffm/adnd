@@ -102,6 +102,7 @@ export async function confirm(question = `<p>Are you sure?</p>`, title = 'Confir
  * @param {*} question
  * @param {*} title
  * @param {*} flavor
+ * @param {*} event
  * @param {*} options
  * @returns { mod, rollMode }
  */
@@ -122,8 +123,9 @@ export async function getSituational(
     // we set a flag on this user that stores this situational value and reuse it if it exists
     const situationalDice = (await game.user.getFlag('world', 'situationalDice')) || [];
     // console.log("dialog.js dialogGetSituational", situationalDice)
-    if (situationalDice[title.slugify({ strict: true })]) {
-        const mod = parseInt(situationalDice[title.slugify({ strict: true })].value) || 0;
+    const safeKey = utilitiesManager.safeKey(title);
+    if (situationalDice[safeKey]) {
+        const mod = parseInt(situationalDice[safeKey].value) || 0;
         if (mod) defmod = mod;
     }
     const content = await renderTemplate('systems/ars/templates/dialogs/dialog-situational-modifier.hbs', {
@@ -144,7 +146,7 @@ export async function getSituational(
         if (modifier < min) modifier = min;
         if (modifier > max) modifier = max;
 
-        situationalDice[title.slugify({ strict: true })] = { value: modifier };
+        situationalDice[safeKey] = { value: modifier };
         game.user.setFlag('world', 'situationalDice', situationalDice);
         // game.settings.get("core", "rollMode")
         return { mod: modifier, rollMode: form.rollMode.value };

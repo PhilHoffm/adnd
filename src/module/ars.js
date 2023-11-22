@@ -26,7 +26,15 @@ import {
     ARSChatLog,
 } from './overrides.js';
 
-import { ARSRollBase, ARSRoll, ARSRollAttack, ARSRollCombat, ARSRollDamage, ARSRollInitiative } from './dice/rolls.js';
+import {
+    ARSRollBase,
+    ARSRoll,
+    ARSRollAttack,
+    ARSRollCombat,
+    ARSRollDamage,
+    ARSRollInitiative,
+    ARSRollSave,
+} from './dice/rolls.js';
 
 // Applications
 import { ARSActorSheet } from './actor/actor-sheet.js';
@@ -130,7 +138,8 @@ Hooks.once('init', async function () {
     CONFIG.Dice.rolls[2] = ARSRollCombat;
     CONFIG.Dice.rolls[3] = ARSRollAttack;
     CONFIG.Dice.rolls[4] = ARSRollDamage;
-    CONFIG.Dice.rolls[5] = ARSRollInitiative;
+    CONFIG.Dice.rolls[5] = ARSRollSave;
+    CONFIG.Dice.rolls[6] = ARSRollInitiative;
     CONFIG.Actor.documentClass = ARSActor;
     CONFIG.Item.documentClass = ARSItem;
     CONFIG.Combat.documentClass = ARSCombat;

@@ -5,8 +5,9 @@ import * as effectManager from '../effect/effects.js';
 import { CombatManager } from '../combat/combat.js';
 import * as dialogManager from '../dialog.js';
 import { ARSDamage } from './damage.js';
+import { ARSCheck } from './checks.js';
 import * as debug from '../debug.js';
-import { ARSRoll, ARSRollAttack, ARSRollBase, ARSRollCombat, ARSRollDamage, ARSRollInitiative } from './rolls.js';
+import { ARSRoll, ARSRollAttack, ARSRollBase, ARSRollCombat, ARSRollDamage, ARSRollSave, ARSRollInitiative } from './rolls.js';
 
 /**
  *
@@ -34,8 +35,105 @@ export class ARSDice {
         this.roll = undefined;
         this.dmgRoll = undefined;
         this.dmgOther = [];
-
         console.log('dice.js ARSDice constructor', this);
+    }
+
+    /**
+     * Make a save check
+     *
+     * @param {*} noSituational
+     * @returns
+     */
+    async makeSaveRoll(noSituational = false) {
+        async function _makeSave(target) {
+            const saveRollCheck = new ARSRollSave(this.token, this.action, target, 'd20', target.actor.getRollData(), {
+                event: this.options?.event,
+                skipSitiational: this.options?.event?.ctrlKey,
+            });
+            await saveRollCheck.getMods(noSituational);
+            await saveRollCheck.rollSave();
+
+            // DiceManager.playAudioCheck(saveRollCheck.success, roll.rollMode);
+
+            if (saveRollCheck.success) {
+                switch (this.action.successAction) {
+                    case 'halve':
+                        utilitiesManager.setSaveCache(this.token.actor, target);
+                        break;
+
+                    case 'remove':
+                        game.user.targets.forEach((saved) => {
+                            if (saved.id === token.id) {
+                                saved.setTarget(false, {
+                                    user: game.user,
+                                    releaseOthers: false,
+                                    groupSelection: true,
+                                });
+                            }
+                        });
+                        break;
+                }
+            } else {
+                // if you fail a save you also get interrupted if casting
+                if (target.document.combatant && target.document.combatant.getFlag('world', 'initCasting')) {
+                    utilitiesManager.chatMessage(
+                        ChatMessage.getSpeaker({ actor: target.actor }),
+                        'Casting Interrupted',
+                        `${target.name} has casting interrupted`,
+                        target.img
+                    );
+                }
+            }
+
+            // Create a Chat Message
+            const sourceSpeaker = ChatMessage.getSpeaker({ actor: this.token.actor });
+            let cardData = {
+                isGM: game.user.isGM,
+                speaker: sourceSpeaker,
+                //TODO: need to make this "secure" like the other things so players can't see name if not ID'd
+                flavor: `<div data-id="${target.id}" class="secure-name">${target.name}</div><div>${saveRollCheck.label}</div>`,
+                passedcheck: saveRollCheck.success,
+                targetnumber: saveRollCheck.saveTarget,
+                rolledcheck: saveRollCheck.total,
+                difference: saveRollCheck.saveDiff,
+                fumble: saveRollCheck.fumble,
+                critical: saveRollCheck.critical,
+                tooltip: await saveRollCheck.getTooltip(),
+                roll: saveRollCheck,
+                source: saveRollCheck.token.actor,
+                // data: data,
+            };
+
+            const content = await renderTemplate('systems/ars/templates/chat/parts/chatCard-check.hbs', cardData);
+            let chatData = {
+                content: content,
+                user: game.user.id,
+                speaker: sourceSpeaker,
+                roll: saveRollCheck,
+                rollMode: saveRollCheck.rollMode,
+                type: game.ars.const.CHAT_MESSAGE_TYPES.ROLL,
+                flags: {
+                    world: {
+                        context: {
+                            action: this.action,
+                            actorUuid: saveRollCheck.token.actor.uuid,
+                            itemUuid: this.actionSource?.uuid,
+                        },
+                    },
+                },
+            };
+            ChatMessage.create(chatData);
+            console.log('dice.js makeSaveRoll', { saveRollCheck, chatData });
+        }
+
+        if (!game.user.targets.size) {
+            _makeSave.bind(this)(undefined);
+        } else {
+            for (const target of game.user.targets) {
+                _makeSave.bind(this)(target);
+            }
+        }
+        return this;
     }
 
     /**
@@ -178,9 +276,10 @@ export class ARSDice {
             this._playAttackSounds(attackRoll);
             this._sendAttackMessage(attackRoll, label, hitSuccess);
 
-            // TODO: add auto damage/checks/saves, needs damage class first
+            // TODO: add auto checks/saves
             const autoDamage = game.settings.get('ars', 'autoDamage');
             const autoCheck = game.settings.get('ars', 'autoCheck');
+
             if (attackRoll.success && attackRoll.isWeapon && autoDamage) {
                 const autoWeaponDamage = await new ARSDice(this.token, this.weapon, {
                     event: this.options.event,
@@ -198,7 +297,6 @@ export class ARSDice {
                 // DiceManager.processAbilityCheck(dd);
                 ui.notifications.warn('Auto save on attack not implemented yet.');
             }
-            //TODO add processCheck entry here
         }
 
         if (!game.user.targets.size) {
@@ -712,7 +810,6 @@ export class DiceManager {
      * @param {*} action
      * @param {*} sFormula
      */
-    // async function processSave(sourceActor, sourceItem, action, sFormula) {
     static async processSave(dd) {
         console.log('dice.js processSave', { dd });
         // let aTargets = game.user.targets;         // these are "targeted"
@@ -720,6 +817,11 @@ export class DiceManager {
         const bSaveCheck = saveType !== 'none';
 
         async function _processSave(token) {
+            const diceSaveCheck = new ARSDice(dd.source.getToken(), dd.action, dd.options).makeSaveRoll(true);
+            console.log('dice.js processSave _processSave ARSRollSave', { dd, diceSaveCheck });
+
+            return;
+
             // console.log("dice.js processSave _processSave", { token });
             utilitiesManager.deleteSaveCache(token);
 

@@ -2733,7 +2733,7 @@ export class ARSActor extends Actor {
      * @returns
      */
     getModifiers(actor, thisActor = this, processDirection = undefined, sourceItem = undefined) {
-        // console.log("actor.js getModifiers", { actor, thisActor, processDirection, sourceItem })
+        console.log('actor.js getModifiers', { actor, thisActor, processDirection, sourceItem });
         const modifiers = {
             attacker: {
                 attack: {
@@ -3062,7 +3062,7 @@ export class ARSActor extends Actor {
      * @returns
      */
     getCombatMods(actor, type = 'attack', direction = 'target', itemSource) {
-        // console.log("actor.js getCombatMods", { actor, type, direction, itemSource })
+        console.log('actor.js getCombatMods', { actor, type, direction, itemSource });
         const atkMods = {
             value: 0,
             melee: 0,
@@ -3087,7 +3087,7 @@ export class ARSActor extends Actor {
         if (!actor) return atkMods;
 
         const EffectMods = this.getModifiers(actor, this, direction, itemSource);
-        // console.log("actor.js getAttackMods", { EffectMods })
+        console.log('actor.js getAttackMods', { EffectMods });
 
         //TODO consider not evaluating the formula here and leaving it to the roll? We might need to do it here
         // to get the rollData from target/attacker when applied to other side?
@@ -3151,6 +3151,8 @@ export class ARSActor extends Actor {
      * This finds modifiers from effects and creates a formula that is returned.
      * Special save modifiers, look for system.mods.saves.{type} with value \d+ (fire,cold,acid property optional)
      * or a formula
+     *
+     * //TODO: this should be deleted once the new ARSRollSave is completed
      *
      * @param {String} saveType
      * @param {*} action
@@ -3218,6 +3220,78 @@ export class ARSActor extends Actor {
             effectMods,
         });
         return sEffectMods;
+    }
+
+    /**
+     *
+     * This finds modifiers from effects and creates a formula that is returned.
+     * Special save modifiers, look for system.mods.saves.{type}
+     * with value \d+ (fire,cold,acid property opional) or a formula
+     *
+     * @param {*} saveType
+     * @param {*} action
+     * @param {*} sourceItem
+     * @returns {Array} {name, formula}
+     */
+    getSaveFormulaFromEffects(saveType, action = null, sourceItem = null) {
+        const effectFormulas = this.getSystemSaveModifiers(action);
+        const modes = game.ars.const.ACTIVE_EFFECT_MODES;
+        for (const effect of this.getActiveEffects()) {
+            for (const change of effect.changes) {
+                if (change.mode == modes.CUSTOM) {
+                    if (change.key === `system.mods.saves.all` || change.key === `system.mods.saves.${saveType}`) {
+                        const details = JSON.parse(change.value.toLowerCase());
+                        if (details.properties) {
+                            if (
+                                (action && action.properties.length) ||
+                                (sourceItem &&
+                                    (sourceItem?.type === 'spell' || sourceItem.system.attributes?.properties?.length))
+                            ) {
+                                const actionProperties = action?.properties?.map((text) => text.toLowerCase().trim()) || [];
+                                const effectProperties = details.properties
+                                    ?.split(',')
+                                    .map((text) => text.toLowerCase().trim());
+                                const itemProperties = sourceItem
+                                    ? Object.values(sourceItem.system?.attributes?.properties).map((text) =>
+                                          text.toLowerCase().trim()
+                                      )
+                                    : [];
+
+                                // Function to handle the string splitting, trimming and lower-casing
+                                const processStudy = (str) => str.split(/,|\//).map((text) => text.toLowerCase().trim());
+                                let spellSchoolProperties = [];
+                                if (sourceItem && sourceItem.type === 'spell') {
+                                    const { school, sphere } = sourceItem.system;
+                                    // Check if 'school' and 'sphere' exist and are not empty strings
+                                    const processedSchool = school ? processStudy(school) : [];
+                                    const processedSphere = sphere ? processStudy(sphere) : [];
+                                    // Process school and spheres properties and concatenate them
+                                    spellSchoolProperties = [...processedSchool, ...processedSphere];
+                                }
+
+                                // Assuming actionProperties, itemProperties, and spellSchoolProperties are arrays
+                                const sourceProperties = [...actionProperties, ...itemProperties, ...spellSchoolProperties];
+
+                                // Check if any property in sourceProperties is included in effectProperties
+                                if (sourceProperties.some((prop) => effectProperties.includes(prop))) {
+                                    effectFormulas.push({ name: `${effect.name}-${change.key}`, formula: details.formula });
+                                }
+                            }
+                        } else {
+                            effectFormulas.push({ name: `${effect.name}-${change.key}`, formula: details.formula });
+                        }
+
+                        // } else if (change.key === `system.mods.saves.all`) {
+                        //   effectFormulas.push(change.value);
+                    } // test change.keys
+                } // test modes
+            } // for changes
+        } // for effects
+
+        console.log('actor.js getSaveModifiersFromEffects', {
+            effectFormulas,
+        });
+        return effectFormulas;
     }
 
     /**

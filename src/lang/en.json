@@ -358,6 +358,7 @@
             "getAction": "Initiative Action",
             "attackdetails": "Attack Details",
             "damagedetails": "Damage/Heal Details",
+            "savedetails": "Save Details",
             "modifier":"Modifier",
             "attack":"Attack",
             "damage": "Damage",
