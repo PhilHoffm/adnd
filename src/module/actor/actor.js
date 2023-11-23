@@ -2714,7 +2714,7 @@ export class ARSActor extends Actor {
      * @returns { formula: modItemList, rollData }
      */
     getEquipmentSkillModsFormula(name) {
-        let rollData,
+        let rollData = [],
             total = 0;
         const modItemList = [];
         // get list of equipped items

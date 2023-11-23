@@ -34,6 +34,7 @@ import {
     ARSRollDamage,
     ARSRollInitiative,
     ARSRollSave,
+    ARSRollSkill,
 } from './dice/rolls.js';
 
 // Applications
@@ -139,7 +140,8 @@ Hooks.once('init', async function () {
     CONFIG.Dice.rolls[3] = ARSRollAttack;
     CONFIG.Dice.rolls[4] = ARSRollDamage;
     CONFIG.Dice.rolls[5] = ARSRollSave;
-    CONFIG.Dice.rolls[6] = ARSRollInitiative;
+    CONFIG.Dice.rolls[6] = ARSRollSkill;
+    CONFIG.Dice.rolls[7] = ARSRollInitiative;
     CONFIG.Actor.documentClass = ARSActor;
     CONFIG.Item.documentClass = ARSItem;
     CONFIG.Combat.documentClass = ARSCombat;

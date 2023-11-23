@@ -614,7 +614,11 @@ export async function chatAction(event) {
             break;
 
         case 'skill-roll':
-            DiceManager.rollSkillCheck(dd);
+            const skillCheckRoll = await new ARSDice(sourceToken ? sourceToken : sourceActor.getToken(), item, {
+                event: event,
+            }).makeSkillRoll();
+            console.log('chat.js chatAction skill-roll', { skillCheckRoll });
+            // DiceManager.rollSkillCheck(dd);
             break;
 
         case 'use-roll':

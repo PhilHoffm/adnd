@@ -7,7 +7,16 @@ import * as dialogManager from '../dialog.js';
 import { ARSDamage } from './damage.js';
 import { ARSCheck } from './checks.js';
 import * as debug from '../debug.js';
-import { ARSRoll, ARSRollAttack, ARSRollBase, ARSRollCombat, ARSRollDamage, ARSRollSave, ARSRollInitiative } from './rolls.js';
+import {
+    ARSRoll,
+    ARSRollAttack,
+    ARSRollBase,
+    ARSRollCombat,
+    ARSRollDamage,
+    ARSRollSave,
+    ARSRollInitiative,
+    ARSRollSkill,
+} from './rolls.js';
 
 /**
  *
@@ -27,10 +36,11 @@ export class ARSDice {
         this.options = options;
 
         this.token = token;
-        this.weapon = attackObject instanceof ARSItem ? attackObject : undefined;
+        this.weapon = attackObject instanceof ARSItem && attackObject.type === 'weapon' ? attackObject : undefined;
         // if it's not a item then it has to be Action.
         this.action = attackObject instanceof ARSItem ? undefined : attackObject;
         this.item = attackObject?.parentuuid ? fromUuidSync(attackObject.parentuuid) : this.weapon;
+        this.skill = attackObject instanceof ARSItem && attackObject.type === 'skill' ? attackObject : undefined;
 
         this.roll = undefined;
         this.dmgRoll = undefined;
@@ -38,6 +48,57 @@ export class ARSDice {
         console.log('dice.js ARSDice constructor', this);
     }
 
+    async makeSkillRoll(skipSituational) {
+        const skillCheck = new ARSRollSkill(this.token, this.skill, undefined, '', this.token.actor.getRollData(), {
+            event: this.options?.event,
+            skipSitiational: this.options?.event?.ctrlKey,
+        });
+        await skillCheck.getMods(skipSituational);
+        await skillCheck.rollSkill();
+
+        if (skillCheck.success) {
+        } else {
+        }
+        this._playAudioCheck(skillCheck.success, skillCheck.rollMode);
+        const sourceSpeaker = ChatMessage.getSpeaker({ actor: this.token.actor });
+        let cardData = {
+            isGM: game.user.isGM,
+            speaker: sourceSpeaker,
+            //TODO: need to make this "secure" like the other things so players can't see name if not ID'd
+            flavor: `<div data-id="${this.token.id}" class="secure-name">${this.token.name}</div><div>${skillCheck.label}</div>`,
+            passedcheck: skillCheck.success,
+            targetnumber: skillCheck.checkTarget,
+            rolledcheck: skillCheck.total,
+            difference: skillCheck.skillDiff,
+            fumble: skillCheck.fumble,
+            critical: skillCheck.critical,
+            tooltip: await skillCheck.getTooltip(),
+            roll: skillCheck,
+            source: skillCheck.token.actor,
+            // data: data,
+        };
+
+        const content = await renderTemplate('systems/ars/templates/chat/parts/chatCard-check.hbs', cardData);
+        let chatData = {
+            content: content,
+            user: game.user.id,
+            speaker: sourceSpeaker,
+            roll: skillCheck,
+            rollMode: skillCheck.rollMode,
+            type: game.ars.const.CHAT_MESSAGE_TYPES.ROLL,
+            flags: {
+                world: {
+                    context: {
+                        action: this.action,
+                        actorUuid: skillCheck.token.actor.uuid,
+                        itemUuid: this.actionSource?.uuid,
+                    },
+                },
+            },
+        };
+        ChatMessage.create(chatData);
+        console.log('dice.js makeSaveRoll', { skillCheck, chatData });
+    }
     /**
      * Make a save check
      *
@@ -53,7 +114,7 @@ export class ARSDice {
             await saveRollCheck.getMods(noSituational);
             await saveRollCheck.rollSave();
 
-            // DiceManager.playAudioCheck(saveRollCheck.success, roll.rollMode);
+            this._playAudioCheck(saveRollCheck.success, saveRollCheck.rollMode);
 
             if (saveRollCheck.success) {
                 switch (this.action.successAction) {
@@ -308,6 +369,37 @@ export class ARSDice {
         }
     }
 
+    // play success/failure sound with delay so dice have finished rolling
+    // non-public rolls wont play sounds for players but will for GM
+    _playAudioCheck(success = true, rollMode = 'publicroll') {
+        const audioPlayTriggers = game.settings.get('ars', 'audioPlayTriggers');
+        const audioTriggersVolume = game.settings.get('ars', 'audioTriggersVolume');
+        console.log('dice.js playAudioCheck', {
+            success,
+            rollMode,
+            audioPlayTriggers,
+            audioTriggersVolume,
+        });
+
+        if (audioPlayTriggers) {
+            const audioTriggerCheckFail = game.settings.get('ars', 'audioTriggerCheckFail');
+            const audioTriggerCheckSuccess = game.settings.get('ars', 'audioTriggerCheckSuccess');
+
+            if (['publicroll', 'selfroll', 'gmroll'].includes(rollMode)) {
+                const _waitforit = setTimeout(
+                    async () =>
+                        AudioHelper.play(
+                            {
+                                src: success ? audioTriggerCheckSuccess : audioTriggerCheckFail,
+                                volume: audioTriggersVolume,
+                            },
+                            rollMode === 'publicroll'
+                        ),
+                    game.dice3d ? 2500 : 0
+                );
+            }
+        }
+    }
     /**
      * Check and play sounds for an attack with weapon
      */

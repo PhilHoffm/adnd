@@ -121,10 +121,9 @@ export class ARSRollCombat extends ARSRollBase {
      * Insert all the formula into formula/rollData
      *
      * @param {*} formula
-     * @param {*} rollData
      * @param {*} formulatypes
      */
-    _insertFormulas(formula, formulatypes = []) {
+    _insertFormulas(formula, formulaTypes = []) {
         let rollData = foundry.utils.deepClone(this.rollData);
         formulaTypes.forEach((ft) => {
             if (ft && ft.formula.length) {
@@ -133,7 +132,7 @@ export class ARSRollCombat extends ARSRollBase {
             }
         });
 
-        console.log('rolls.js ARSRollSkill getMods', { formula, rollData });
+        console.log('rolls.js _insertFormulas', { formula, rollData });
         // rework the formula/terms for the modifiers.
         if (formula) {
             this.rawformula = formula;
@@ -1286,7 +1285,7 @@ export class ARSRollSkill extends ARSRollCombat {
      * Resolve skill
      *
      * @param {*} token
-     * @param {*} action
+     * @param {*} skill
      * @param {*} target
      * @param {*} formula
      * @param {*} rollData
@@ -1295,17 +1294,19 @@ export class ARSRollSkill extends ARSRollCombat {
      */
     constructor(token, skill, target, formula, rollData = {}, options = {}) {
         console.log('rolls.js ARSRollCheck constructor', { token, skill, target, formula, rollData, options });
-        formula = skill.system.features.formula;
+        formula = skill ? skill.system.features.formula : '';
         super(token, undefined, target, formula, rollData, options);
-        this.label = `CHECK: ${this.skill?.name}`;
+        this.label = `CHECK: ${skill?.name}`;
         this.skill = skill;
-        this.safekey = utilitiesManager.safeKey(skill.name);
-        this.abilityCheck = skill.system.features.ability !== 'none';
-        this.checkTarget = this.abilityCheck
-            ? token.actor.system.abilities[skill.system.features.ability].value
-            : skill.system.features.target;
-        this.ascending = skill.system.features.type === 'ascending';
-        this.descending = skill.system.features.type !== 'ascending';
+        if (skill) {
+            this.safekey = utilitiesManager.safeKey(skill.name);
+            this.checkTarget = this.abilityCheck
+                ? token.actor.system.abilities[skill.system.features.ability].value
+                : skill.system.features.target;
+            this.abilityCheck = skill.system.features.ability !== 'none';
+            this.ascending = skill.system.features.type === 'ascending';
+            this.descending = skill.system.features.type !== 'ascending';
+        }
 
         console.log('rolls.js ARSRollCheck constructor', this);
     }
@@ -1379,7 +1380,7 @@ export class ARSRollSkill extends ARSRollCombat {
 
     _getSkillFormulaFromEquipment() {
         const eqFormula = this.token.actor.getEquipmentSkillModsFormula(this.skill.name);
-        if (eqFormula.length) return eqFormula;
+        if (eqFormula?.formula?.length) return { ...eqFormula };
         else return undefined;
     }
 
@@ -1405,7 +1406,7 @@ export class ARSRollSkill extends ARSRollCombat {
     async getMods(forceSkip = false) {
         console.log('rolls.js ARSRollSkill getMods() this', this);
 
-        const situational = this.options.skipSitiational || forceSkip ? undefined : await this._getSaveSitational();
+        const situational = this.options.skipSitiational || forceSkip ? undefined : await this._getSitational();
         console.log('rolls.js ARSRollSkill getMods()', { situational });
 
         const skillEffectFormula = await this._getSkillEffectFormula();
@@ -1417,7 +1418,8 @@ export class ARSRollSkill extends ARSRollCombat {
         const skillFormulaFromEquipment = await this._getSkillFormulaFromEquipment();
         console.log('rolls.js ARSRollSkill getMods()', { skillFormulaFromEquipment });
 
-        let formula = `${this.formula} ${this.descending ? ' -(' : ''}`;
+        let rollFormula = this.formula;
+        let formula = '';
         const formulaTypes = [situational, skillEffectFormula, skillModFormula, skillFormulaFromEquipment];
         let rollData = foundry.utils.deepClone(this.rollData);
         formulaTypes.forEach((ft) => {
@@ -1426,8 +1428,9 @@ export class ARSRollSkill extends ARSRollCombat {
                 rollData = mergeObject(rollData, ft.rollData);
             }
         });
-        formula += this.descending ? ')' : '';
-
+        if (formula) {
+            formula = `${rollFormula}${this.descending ? ` -(${formula})` : formula}`;
+        }
         console.log('rolls.js ARSRollSkill getMods', { formula, rollData });
         // rework the formula/terms for the modifiers.
         if (formula) {
@@ -1451,7 +1454,7 @@ export class ARSRollSkill extends ARSRollCombat {
         this.fumble = naturalRoll == 1;
         this.critical = naturalRoll == 20;
         this.success = this.ascending ? roll.total >= this.checkTarget : roll.total <= this.checkTarget;
-        this.saveDiff = Math.abs(roll.total - this.saveTarget);
+        this.skillDiff = Math.abs(roll.total - this.checkTarget);
 
         console.log('rolls.js rollSkill  this', this, { roll });
         console.log('rolls.js rollSkill END');
