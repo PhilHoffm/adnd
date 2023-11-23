@@ -115,6 +115,33 @@ export class ARSRollCombat extends ARSRollBase {
     get hasTarget() {
         return this.target != null;
     }
+
+    /**
+     *
+     * Insert all the formula into formula/rollData
+     *
+     * @param {*} formula
+     * @param {*} rollData
+     * @param {*} formulatypes
+     */
+    _insertFormulas(formula, formulatypes = []) {
+        let rollData = foundry.utils.deepClone(this.rollData);
+        formulaTypes.forEach((ft) => {
+            if (ft && ft.formula.length) {
+                formula += ' + ' + ft.formula.join(' + ');
+                rollData = mergeObject(rollData, ft.rollData);
+            }
+        });
+
+        console.log('rolls.js ARSRollSkill getMods', { formula, rollData });
+        // rework the formula/terms for the modifiers.
+        if (formula) {
+            this.rawformula = formula;
+            this.terms = this.constructor.parse(this.rawformula, rollData);
+            this._formula = this.resetFormula();
+        }
+    }
+
     /**
      *
      * Check if token is prof with this.weapon
@@ -743,6 +770,9 @@ export class ARSRollAttack extends ARSRollCombat {
         if (abilityFormula?.length) formula = abilityFormula.join(' + ') || '';
         // Define an array of formula types
         const formulaTypes = [situational, weaponFormula, profFormula, wvaFormula, rangedFormula, effectFormula];
+
+        //TODO: switch to _insertFormula
+
         // Build formula string and merge rollData
         let rollData = foundry.utils.deepClone(this.rollData);
         formulaTypes.forEach((ft) => {
@@ -1013,6 +1043,9 @@ export class ARSRollDamage extends ARSRollCombat {
 
         // Define an array of formula types
         const formulaTypes = [situational, weaponFormula, profFormula, effectFormula];
+
+        //TODO: switch to _insertFormula
+
         // Build formula string and merge rollData
         let rollData = foundry.utils.deepClone(this.rollData);
         formulaTypes.forEach((ft) => {
@@ -1205,6 +1238,8 @@ export class ARSRollSave extends ARSRollCombat {
 
         // Define an array of formula types
         const formulaTypes = [situational, saveEffectFormula];
+
+        //TODO: switch to _insertFormula
         // Build formula string and merge rollData
         let rollData = foundry.utils.deepClone(this.rollData);
         formulaTypes.forEach((ft) => {
@@ -1259,7 +1294,8 @@ export class ARSRollSkill extends ARSRollCombat {
      *
      */
     constructor(token, skill, target, formula, rollData = {}, options = {}) {
-        console.log('rolls.js ARSRollCheck constructor', { token, action, target, formula, rollData, options });
+        console.log('rolls.js ARSRollCheck constructor', { token, skill, target, formula, rollData, options });
+        formula = skill.system.features.formula;
         super(token, undefined, target, formula, rollData, options);
         this.label = `CHECK: ${this.skill?.name}`;
         this.skill = skill;
@@ -1366,31 +1402,6 @@ export class ARSRollSkill extends ARSRollCombat {
         else return undefined;
     }
 
-    /**
-     * 
-     * Insert all the formula into formula/rollData
-     * 
-     * @param {*} formula 
-     * @param {*} rollData 
-     * @param {*} formulatypes 
-     */
-    #insertFormulas(formula, rollData, formulatypes = []) {
-        let rollData = foundry.utils.deepClone(this.rollData);
-        formulaTypes.forEach((ft) => {
-            if (ft && ft.formula.length) {
-                formula += ' + ' + ft.formula.join(' + ');
-                rollData = mergeObject(rollData, ft.rollData);
-            }
-        });
-
-        console.log('rolls.js ARSRollSkill getMods', { formula, rollData });
-        // rework the formula/terms for the modifiers.
-        if (formula) {
-            this.rawformula = formula;
-            this.terms = this.constructor.parse(this.rawformula, rollData);
-            this._formula = this.resetFormula();
-        }
-    }
     async getMods(forceSkip = false) {
         console.log('rolls.js ARSRollSkill getMods() this', this);
 
@@ -1406,11 +1417,45 @@ export class ARSRollSkill extends ARSRollCombat {
         const skillFormulaFromEquipment = await this._getSkillFormulaFromEquipment();
         console.log('rolls.js ARSRollSkill getMods()', { skillFormulaFromEquipment });
 
-        let formula = this.formula;
+        let formula = `${this.formula} ${this.descending ? ' -(' : ''}`;
         const formulaTypes = [situational, skillEffectFormula, skillModFormula, skillFormulaFromEquipment];
-        this.#insertFormulas(formula,rollData,formulaTypes);
+        let rollData = foundry.utils.deepClone(this.rollData);
+        formulaTypes.forEach((ft) => {
+            if (ft && ft.formula.length) {
+                formula += ' + ' + ft.formula.join(' + ');
+                rollData = mergeObject(rollData, ft.rollData);
+            }
+        });
+        formula += this.descending ? ')' : '';
+
+        console.log('rolls.js ARSRollSkill getMods', { formula, rollData });
+        // rework the formula/terms for the modifiers.
+        if (formula) {
+            this.rawformula = formula;
+            this.terms = this.constructor.parse(this.rawformula, rollData);
+            this._formula = this.resetFormula();
+        }
 
         console.log('rolls.js ARSRollSave getMods  this', this, { formula });
+    }
+
+    async rollSkill() {
+        console.log('rolls.js rollSkill START');
+
+        let rollOptions = { rollMode: this.rollMode, async: true };
+        const roll = await this.roll(rollOptions);
+        // if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
+
+        const naturalRoll = this.dice[0].total;
+
+        this.fumble = naturalRoll == 1;
+        this.critical = naturalRoll == 20;
+        this.success = this.ascending ? roll.total >= this.checkTarget : roll.total <= this.checkTarget;
+        this.saveDiff = Math.abs(roll.total - this.saveTarget);
+
+        console.log('rolls.js rollSkill  this', this, { roll });
+        console.log('rolls.js rollSkill END');
+        return roll;
     }
 }
 export class ARSRollInitiative extends ARSRollBase {}
