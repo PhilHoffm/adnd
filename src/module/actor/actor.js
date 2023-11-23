@@ -2677,6 +2677,9 @@ export class ARSActor extends Actor {
      *
      * @param {String} name
      * @returns { mod, modItemList }
+     *
+     * //TODO: nuke this when the new ARSRolls migration is done
+     *
      */
     getEquipmentSkillMods(name) {
         let total = 0;
@@ -2696,13 +2699,47 @@ export class ARSActor extends Actor {
                 for (const skillmod of Object.values(item.system.attributes.skillmods)) {
                     if (name.toLowerCase() === skillmod.name.toLowerCase()) {
                         total += skillmod.value;
-                        modItemList.push('@' + item.name.slugify());
+                        modItemList.push('@' + utilitiesManager.safeKey(item.name));
                     }
                 }
         });
         return { total, modItemList };
     }
 
+    /**
+     *
+     * Returns all formula and values for skill {Name}
+     *
+     * @param {String} name of skill to find matches for
+     * @returns { formula: modItemList, rollData }
+     */
+    getEquipmentSkillModsFormula(name) {
+        let rollData,
+            total = 0;
+        const modItemList = [];
+        // get list of equipped items
+        const equippedItems = this.items.filter((item) => {
+            return ['equipped'].includes(item.system?.location?.state);
+        });
+        // get items that are not "equipped" like skills/race/etc
+        const specialItems = this.items.filter((item) => {
+            return ['race', 'background', 'ability'].includes(item.type);
+        });
+        const itemList = equippedItems.concat(specialItems);
+
+        itemList.forEach((item) => {
+            if (item.system.attributes?.skillmods)
+                for (const skillmod of Object.values(item.system.attributes.skillmods)) {
+                    if (name.toLowerCase() === skillmod.name.toLowerCase()) {
+                        total += skillmod.value;
+                        const safekey = `eq_${utilitiesManager.safeKey(item.name)}`;
+                        modItemList.push(`@${safekey}`);
+                        rollData[safekey] = parseInt(skillmod.value) || 0;
+                    }
+                }
+        });
+        return { formula: modItemList, rollData };
+    }
     /**
      *
      * Returns enabled/active effects

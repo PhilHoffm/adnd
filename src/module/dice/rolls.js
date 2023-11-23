@@ -1050,13 +1050,23 @@ export class ARSRollDamage extends ARSRollCombat {
 }
 
 export class ARSRollSave extends ARSRollCombat {
+    /**
+     *
+     * Resolve Save checks
+     *
+     * @param {*} token
+     * @param {*} action
+     * @param {*} target
+     * @param {*} formula
+     * @param {*} rollData
+     * @param {*} options
+     */
     constructor(token, action, target, formula, rollData = {}, options = {}) {
         console.log('rolls.js ARSRollSave constructor', { token, action, target, formula, rollData, options });
         super(token, action, target, formula, rollData, options);
         this.label = `(Action) ${this.action?.name}`;
         this.saveType = action?.saveCheck?.type;
         this.label = `Save Versus ` + game.i18n.localize(`ARS.saveTypes.${this.saveType}`);
-        
 
         console.log('rolls.js ARSRollSave constructor', this);
     }
@@ -1235,4 +1245,172 @@ export class ARSRollSave extends ARSRollCombat {
     }
 }
 
+export class ARSRollSkill extends ARSRollCombat {
+    /**
+     *
+     * Resolve skill
+     *
+     * @param {*} token
+     * @param {*} action
+     * @param {*} target
+     * @param {*} formula
+     * @param {*} rollData
+     * @param {*} options
+     *
+     */
+    constructor(token, skill, target, formula, rollData = {}, options = {}) {
+        console.log('rolls.js ARSRollCheck constructor', { token, action, target, formula, rollData, options });
+        super(token, undefined, target, formula, rollData, options);
+        this.label = `CHECK: ${this.skill?.name}`;
+        this.skill = skill;
+        this.safekey = utilitiesManager.safeKey(skill.name);
+        this.abilityCheck = skill.system.features.ability !== 'none';
+        this.checkTarget = this.abilityCheck
+            ? token.actor.system.abilities[skill.system.features.ability].value
+            : skill.system.features.target;
+        this.ascending = skill.system.features.type === 'ascending';
+        this.descending = skill.system.features.type !== 'ascending';
+
+        console.log('rolls.js ARSRollCheck constructor', this);
+    }
+
+    async _getSkillEffectFormula() {
+        let bonusFormula = [];
+        let rollData;
+        let checkFormula, checkNameFormula, checkModValue;
+        const tokenRollData = this.token.actor.getRollData();
+        if (this.token.actor.system?.mods?.check?.formula) {
+            bonusFormula.push('@checkFormula');
+            checkFormula = await utilitiesManager.evaluateFormulaValueAsync(
+                this.token.actor.system?.mods?.check?.formula,
+                tokenRollData
+            );
+        }
+        if (this.token.actor.system?.mods?.check?.value) {
+            bonusFormula.push('@checkModValue');
+            checkModValue = parseInt(this.token.actor.system?.mods?.check?.value) || 0;
+        }
+        if (this.token.actor.system.mods.skill?.[this.safekey]) {
+            bonusFormula.push(`@${this.safekey}`);
+            checkNameFormula = await utilitiesManager.evaluateFormulaValueAsync(
+                this.token.actor.system.mods.skill?.[this.safekey],
+                tokenRollData
+            );
+        }
+        if (bonusFormula.length) {
+            rollData = {
+                checkFormula,
+                checkNameFormula,
+                checkModValue,
+            };
+            return { formula: bonusFormula, rollData };
+        }
+
+        return undefined;
+    }
+
+    /**
+     *
+     * Returns all the modifiers from the skill items itself
+     *
+     * @returns
+     */
+    async _getSkillModFormula() {
+        let bonusFormula = [];
+        let rollData = {};
+
+        ['class', 'background', 'ability', 'armor', 'item', 'race', 'other'].forEach((modType) => {
+            if (this.skill.system.features.modifiers[modType]) {
+                const formulaKey = `skill_${modType}`;
+                const formulaValue = parseInt(this.skill.system.features.modifiers[modType]) || 0;
+
+                bonusFormula.push(formulaKey);
+                rollData[formulaKey] = formulaValue;
+            }
+        });
+
+        const modFormula = this.skill.system.features.modifiers.formula ? this.skill.system.features.modifiers.formula : 0;
+        let modRoll = modFormula ? await utilitiesManager.evaluateFormulaValue(modFormula, this.token.actor.getRollData()) : '';
+        if (modRoll) {
+            bonusFormula.push('@skillModFormula');
+            rollData['skillModFormula'] = modRoll;
+        }
+
+        if (bonusFormula.length) {
+            return { formula: bonusFormula, rollData };
+        }
+    }
+
+    _getSkillFormulaFromEquipment() {
+        const eqFormula = this.token.actor.getEquipmentSkillModsFormula(this.skill.name);
+        if (eqFormula.length) return eqFormula;
+        else return undefined;
+    }
+
+    async _getSitational() {
+        const situational = await dialogManager.getSituational(
+            -1000,
+            1000,
+            0,
+            game.i18n.localize('ARS.modifier'),
+            game.i18n.localize('ARS.skilldetails'),
+            this.label,
+            this.event
+        );
+        if (situational) {
+            this.situationalMod = situational.mod;
+            this.rollMode = situational.rollMode;
+        }
+
+        if (situational && situational.mod) return { formula: ['@situational'], rollData: { situational: situational.mod } };
+        else return undefined;
+    }
+
+    /**
+     * 
+     * Insert all the formula into formula/rollData
+     * 
+     * @param {*} formula 
+     * @param {*} rollData 
+     * @param {*} formulatypes 
+     */
+    #insertFormulas(formula, rollData, formulatypes = []) {
+        let rollData = foundry.utils.deepClone(this.rollData);
+        formulaTypes.forEach((ft) => {
+            if (ft && ft.formula.length) {
+                formula += ' + ' + ft.formula.join(' + ');
+                rollData = mergeObject(rollData, ft.rollData);
+            }
+        });
+
+        console.log('rolls.js ARSRollSkill getMods', { formula, rollData });
+        // rework the formula/terms for the modifiers.
+        if (formula) {
+            this.rawformula = formula;
+            this.terms = this.constructor.parse(this.rawformula, rollData);
+            this._formula = this.resetFormula();
+        }
+    }
+    async getMods(forceSkip = false) {
+        console.log('rolls.js ARSRollSkill getMods() this', this);
+
+        const situational = this.options.skipSitiational || forceSkip ? undefined : await this._getSaveSitational();
+        console.log('rolls.js ARSRollSkill getMods()', { situational });
+
+        const skillEffectFormula = await this._getSkillEffectFormula();
+        console.log('rolls.js ARSRollSkill getMods()', { skillEffectFormula });
+
+        const skillModFormula = await this._getSkillModFormula();
+        console.log('rolls.js ARSRollSkill getMods()', { skillModFormula });
+
+        const skillFormulaFromEquipment = await this._getSkillFormulaFromEquipment();
+        console.log('rolls.js ARSRollSkill getMods()', { skillFormulaFromEquipment });
+
+        let formula = this.formula;
+        const formulaTypes = [situational, skillEffectFormula, skillModFormula, skillFormulaFromEquipment];
+        this.#insertFormulas(formula,rollData,formulaTypes);
+
+        console.log('rolls.js ARSRollSave getMods  this', this, { formula });
+    }
+}
 export class ARSRollInitiative extends ARSRollBase {}
