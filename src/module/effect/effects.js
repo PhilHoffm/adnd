@@ -482,7 +482,7 @@ export async function manageEffectExpirations(worldTime) {
         console.log('dice.js applyOngoing', actor, formula, isDamage, dmgType);
         const _rolledDamage = new ARSRoll(formula, actor.getRollData());
         await _rolledDamage.roll();
-        // if (game.dice3d) await game.dice3d.showForRoll(_rolledOtherDMG, game.user, true);
+        if (game.dice3d) await game.dice3d.showForRoll(_rolledDamage, game.user, true);
 
         const dmg = new ARSDamage(isDamage, actor, actor, undefined, dmgType, _rolledDamage);
         await dmg.applyDamageAdjustments();
