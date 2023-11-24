@@ -42,9 +42,6 @@ export class ARSDamage {
         let damageTotalDone = this.roll.total; // Accumulator for total damage done
         let absorbedTotal = 0; // Accumulator for total damage absorbed
         if (this.target) {
-            // Variables
-            let clearSaveCache = false; // Boolean to control save cache deletion
-
             // Check for the existence of a save cache and if it applies to the current situation
             const saveCache = this.target ? await this.target.document.getFlag('world', 'saveCache') : undefined;
             const halfDamageFromSave = saveCache
@@ -68,16 +65,10 @@ export class ARSDamage {
             }
 
             // Delete save cache and reset clearSaveCache flag if necessary
-            if (clearSaveCache) {
-                utilitiesManager.deleteSaveCache(this.target);
-                clearSaveCache = false;
-            }
+            if (halfDamageFromSave) utilitiesManager.deleteSaveCache(this.target);
 
             // Update the total damage done
             damageTotalDone = Math.round(rollTotal);
-
-            // Update clearSaveCache flag based on halfDamageFromSave
-            if (!clearSaveCache) clearSaveCache = halfDamageFromSave;
         }
 
         this.totalDamage = damageTotalDone;

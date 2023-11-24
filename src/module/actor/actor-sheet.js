@@ -1,5 +1,6 @@
 import { ARS } from '../config.js';
-import { DiceManager } from '../dice/dice.js';
+// import { DiceManager } from '../dice/dice.js';
+import { ARSDice } from '../dice/dice.js';
 // import * as utils from "../utils.js";
 import { onManageActiveEffect, prepareActiveEffectCategories } from '../effect/effects.js';
 import * as actionManager from '../apps/action.js';
@@ -39,7 +40,7 @@ export class ARSActorSheet extends ActorSheet {
             // dragDrop: [{ dropSelector: 'action-block' }],
         });
     }
-     
+
     /**
      * @override
      * getData function is an asynchronous function that prepares and returns data for the actor sheet
@@ -837,8 +838,22 @@ export class ARSActorSheet extends ActorSheet {
             btnItemDelete.click((event) => this._confirmItemDelete(event));
 
             // Rollable abilities.
-            btnAbilityCheck.click(DiceManager.rollAbility.bind(this));
-            btnSaveCheck.click(DiceManager.rollSave.bind(this));
+            btnAbilityCheck.click((event) => {
+                event.preventDefault();
+                const element = event.currentTarget;
+                const abilityType = event.target.getAttribute('data-ability-type')?.toLowerCase() || 'str';
+                const rollAbilityCheckOnAttack = new ARSDice(this.actor, undefined, {
+                    event: event,
+                }).makeAbilityCheckRoll(abilityType, 'd20', false);
+            });
+            btnSaveCheck.click((event) => {
+                event.preventDefault();
+                const element = event.currentTarget;
+                const saveType = event.target.getAttribute('data-save-type') || 'spell';
+                const rollSaveCheck = new ARSDice(this.actor, undefined, {
+                    event: event,
+                }).makeSaveRoll(false, saveType);
+            });
             // html.find('.skill-check').click(this._rollSkillCheck.bind(this));
 
             // Roll handlers, click handlers, etc. would go here.
@@ -1397,7 +1412,6 @@ export class ARSActorSheet extends ActorSheet {
      * @private
      */
     async _onItemCreate(event) {
-        
         event.stopImmediatePropagation();
         // console.log("actor-sheet.js _onItemCreate event", event);
         const header = event.currentTarget;

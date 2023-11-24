@@ -357,6 +357,7 @@
             "actionDefault": "Undecided",
             "getAction": "Initiative Action",
             "attackdetails": "Attack Details",
+            "abilitycheckdetails": "Ability Check Details",
             "damagedetails": "Damage/Heal Details",
             "savedetails": "Save Details",
             "skilldetails": "Skill Details",

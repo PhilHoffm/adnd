@@ -1,5 +1,7 @@
 import { ARS } from '../config.js';
 import { ARSItem } from '../item/item.js';
+import { ARSActor } from '../actor/actor.js';
+import { ARSToken, ARSTokenDocument } from '../token/token.js';
 import * as utilitiesManager from '../utilities.js';
 import * as dialogManager from '../dialog.js';
 
@@ -93,10 +95,24 @@ export class ARSRollCombat extends ARSRollBase {
      * @param {*} rollData
      * @param {*} options
      */
-    constructor(token, attackObject, target, formula, rollData = {}, options = {}) {
+    constructor(actorOrToken, attackObject, target, formula, rollData = {}, options = {}) {
         super(formula, rollData, options);
-        this.actor = token?.actor;
-        this.token = token;
+
+        if (actorOrToken instanceof ARSActor) {
+            this.token = actorOrToken?.getToken() || undefined;
+            this.actor = actorOrToken;
+        } else if (actorOrToken instanceof ARSTokenDocument) {
+            this.token = actorOrToken;
+            this.actor = actorOrToken.actor;
+        } else {
+            // ui.notifications.error(`dice.js ARSRollCombat Unknown actor or token instance for [${actorOrToken?.name}]`);
+            // throw new Error(`rolls.js ARSRollCombat Unknown actor or token instance for [${actorOrToken?.name}]`);
+            this.token = actorOrToken;
+            this.actor = actorOrToken.actor;
+        }
+
+        // this.actor = token?.actor;
+        // this.token = token;
 
         this.weapon = attackObject instanceof ARSItem ? attackObject : undefined;
         // if it's not a item then it has to be Action.
@@ -142,13 +158,44 @@ export class ARSRollCombat extends ARSRollBase {
     }
 
     /**
+     * Get the formula for checks from effects
+     *
+     * {Object} target actor
+     *
+     * @returns { formula: bonusFormula, rollData }
+     *
+     */
+    async _getCheckEffectFormula(actor) {
+        let bonusFormula = [];
+        let rollData, checkFormula, checkModValue;
+        const tokenRollData = actor.getRollData();
+        if (actor.system?.mods?.check?.formula) {
+            bonusFormula.push('@checkFormula');
+            checkFormula = await utilitiesManager.evaluateFormulaValueAsync(actor.system?.mods?.check?.formula, tokenRollData);
+        }
+        if (actor.system?.mods?.check?.value) {
+            bonusFormula.push('@checkModValue');
+            checkModValue = parseInt(actor.system?.mods?.check?.value) || 0;
+        }
+        if (bonusFormula.length) {
+            rollData = {
+                checkFormula,
+                checkModValue,
+            };
+            return { formula: bonusFormula, rollData };
+        }
+
+        return undefined;
+    }
+
+    /**
      *
      * Check if token is prof with this.weapon
      *
      * @returns {Boolean}
      */
-    isProficientWithWeapon(token) {
-        return token.actor.proficiencies.some((profItem) =>
+    isProficientWithWeapon(actor) {
+        return actor.proficiencies.some((profItem) =>
             Object.values(profItem.system.appliedto).some((weapon) => weapon.id === this.weapon.id)
         );
     }
@@ -261,8 +308,8 @@ export class ARSRollCombat extends ARSRollBase {
         const attackMods = {
             effects: {
                 self: this.token?.actor?.getTargetCombatMods(target?.actor, mode, this.weapon),
-                target: target ? target?.actor?.getAttackerCombatMods(this.token.actor, mode, this.weapon) : undefined,
-                attacker: this.token?.actor?.getAttackerCombatMods(this.token.actor, mode, this.action),
+                target: target ? target?.actor?.getAttackerCombatMods(this.actor, mode, this.weapon) : undefined,
+                attacker: this.token?.actor?.getAttackerCombatMods(this.actor, mode, this.action),
             },
             status: {
                 self: statusEffects.self?.[mode],
@@ -280,7 +327,7 @@ export class ARSRollCombat extends ARSRollBase {
 
         if (this.isWeapon) {
             // Iterate over proficiencies and calculate modifiers
-            for (const profItem of this.token.actor.proficiencies) {
+            for (const profItem of this.actor.proficiencies) {
                 for (const weapon of Object.values(profItem.system.appliedto)) {
                     if (weapon.id === this.weapon.id) {
                         const profName = profItem?.name ? utilitiesManager.safeKey(profItem?.name) : undefined;
@@ -288,7 +335,7 @@ export class ARSRollCombat extends ARSRollBase {
                         // so we evaluate formula and add it as a calculated formula under the prof name
                         const weaponHitMod = utilitiesManager.evaluateFormulaValue(
                             profItem.system[mode],
-                            this.token.actor.getRollData()
+                            this.actor.getRollData()
                         );
                         if (profName && weaponHitMod) {
                             proficiencyFormula.push(`@${profName}`);
@@ -299,8 +346,8 @@ export class ARSRollCombat extends ARSRollBase {
             }
 
             // Check proficiency with the weapon
-            if (mode == 'hit' && !this.isProficientWithWeapon(this.token)) {
-                const profPenalty = parseInt(this.token.actor.system?.attributes?.proficiencies?.weapon?.penalty, 10) || 0;
+            if (mode == 'hit' && !this.isProficientWithWeapon(this.actor)) {
+                const profPenalty = parseInt(this.actor.system?.attributes?.proficiencies?.weapon?.penalty, 10) || 0;
                 const weaponNameKey = utilitiesManager.safeKey(this.weapon.name);
                 if (weaponNameKey) {
                     const profName = `${weaponNameKey}_nonproficient`;
@@ -403,11 +450,11 @@ export class ARSRollAttack extends ARSRollCombat {
      * @param {*} rollData
      * @param {*} options
      */
-    constructor(token, attackObject, target, formula, rollData = {}, options = {}) {
-        console.log('rolls.js ARSRollAttack constructor', { token, attackObject, target, formula, rollData, options });
-        super(token, attackObject, target, formula, rollData, options);
+    constructor(actorOrToken, attackObject, target, formula, rollData = {}, options = {}) {
+        console.log('rolls.js ARSRollAttack constructor', { actorOrToken, attackObject, target, formula, rollData, options });
+        super(actorOrToken, attackObject, target, formula, rollData, options);
 
-        this.thaco = token.actor?.system?.attributes?.thaco?.value ?? 20;
+        this.thaco = this.actor?.system?.attributes?.thaco?.value ?? 20;
 
         this.label = this.weapon
             ? `<div style="display: inline;" data-type='item' data-id="${this.weapon.id}" class="secure-name">${this.weapon.name}</div> attack`
@@ -526,13 +573,13 @@ export class ARSRollAttack extends ARSRollCombat {
         let bonusFormula = [];
         switch (this.attackType) {
             case 'melee':
-                if (this.token.actor.system.abilities.str.hit) bonusFormula.push('@abilities.str.hit');
+                if (this.actor.system.abilities.str.hit) bonusFormula.push('@abilities.str.hit');
                 break;
             case 'thrown':
             case 'ranged':
-                if (this.attackType === 'thrown' && this.token.actor.system.abilities.str.hit)
+                if (this.attackType === 'thrown' && this.actor.system.abilities.str.hit)
                     bonusFormula.push('@abilities.str.hit');
-                if (this.token.actor.system.abilities.dex.missile) bonusFormula.push('@abilities.dex.missile');
+                if (this.actor.system.abilities.dex.missile) bonusFormula.push('@abilities.dex.missile');
                 break;
             default:
                 break;
@@ -677,7 +724,7 @@ export class ARSRollAttack extends ARSRollCombat {
                 case 0:
                 case 1:
                     {
-                        wvaMod = this._getWVAMod(this.token.actor, target.actor, this.weapon);
+                        wvaMod = this._getWVAMod(this.actor, target.actor, this.weapon);
                     }
                     break;
 
@@ -690,7 +737,7 @@ export class ARSRollAttack extends ARSRollCombat {
                             wvAdmgType = _actionWvADamageTypeHelper.bind(this);
                             // default is slashing
                         }
-                        wvaMod = this._getWVAMod(this.token.actor, target.actor, this.weapon, wvAdmgType);
+                        wvaMod = this._getWVAMod(this.actor, target.actor, this.weapon, wvAdmgType);
                     }
                     break;
 
@@ -801,7 +848,7 @@ export class ARSRollAttack extends ARSRollCombat {
 
         const roll = await this.roll({ async: true, rollMode: this.rollMode });
 
-        const acHit = this.token.actor.acHit(this.total);
+        const acHit = this.actor.acHit(this.total);
         const naturalRoll = this.dice[0].total;
 
         this.fumble = naturalRoll == 1;
@@ -823,7 +870,7 @@ export class ARSRollAttack extends ARSRollCombat {
 
         const roll = await this.roll({ async: true, rollMode: this.rollMode });
 
-        const acHit = this.token.actor.acHit(this.total);
+        const acHit = this.actor.acHit(this.total);
         const naturalRoll = this.dice[0].total;
 
         this.fumble = naturalRoll == 1;
@@ -846,9 +893,9 @@ export class ARSRollDamage extends ARSRollCombat {
      * @param {*} rollData
      * @param {*} options
      */
-    constructor(token, attackObject, target, formula, rollData = {}, options = {}) {
-        console.log('rolls.js ARSRollDamage constructor', { token, attackObject, target, formula, rollData, options });
-        super(token, attackObject, target, formula, rollData, options);
+    constructor(actorOrToken, attackObject, target, formula, rollData = {}, options = {}) {
+        console.log('rolls.js ARSRollDamage constructor', { actorOrToken, attackObject, target, formula, rollData, options });
+        super(actorOrToken, attackObject, target, formula, rollData, options);
 
         this.formulas = []; // weapons/actions can have additional damage formula attached.
 
@@ -939,7 +986,7 @@ export class ARSRollDamage extends ARSRollCombat {
         switch (this.attackType) {
             case 'melee':
             case 'thrown':
-                if (this.token.actor.system.abilities.str.dmg) bonusFormula.push('@abilities.str.dmg');
+                if (this.actor.system.abilities.str.dmg) bonusFormula.push('@abilities.str.dmg');
                 break;
 
             default:
@@ -1093,11 +1140,13 @@ export class ARSRollSave extends ARSRollCombat {
      * @param {*} rollData
      * @param {*} options
      */
-    constructor(token, action, target, formula, rollData = {}, options = {}) {
-        console.log('rolls.js ARSRollSave constructor', { token, action, target, formula, rollData, options });
-        super(token, action, target, formula, rollData, options);
-        this.label = `(Action) ${this.action?.name}`;
-        this.saveType = action?.saveCheck?.type;
+    constructor(actorOrToken, action, target, formula, rollData = {}, options = {}) {
+        console.log('rolls.js ARSRollSave constructor', { actorOrToken, action, target, formula, rollData, options });
+        super(actorOrToken, action, target, formula, rollData, options);
+        this.label = `(Action) ${
+            typeof action === 'string' ? game.i18n.localize(`ARS.saveTypes.${this.saveType}`) : this.action?.name
+        }`;
+        this.saveType = typeof action === 'string' ? action : action?.saveCheck?.type;
         this.label = `Save Versus ` + game.i18n.localize(`ARS.saveTypes.${this.saveType}`);
 
         console.log('rolls.js ARSRollSave constructor', this);
@@ -1105,7 +1154,12 @@ export class ARSRollSave extends ARSRollCombat {
 
     async _getSaveEffectFormula() {
         let bonusFormula = [],
-            rollData;
+            rollData,
+            saveEffectTarget,
+            saveEffectAttacker,
+            saveStatus,
+            saveEffectTargetAll,
+            saveEffectAttackerAll;
         if (this.saveType !== 'none') {
             // const saveMods = this.getCombatEffectMods(this.target, 'save');
 
@@ -1117,7 +1171,7 @@ export class ARSRollSave extends ARSRollCombat {
                 effects: {
                     // self: dd.source.getTargetCombatMods(token?.actor, 'save', dd.item),
                     target: this.token?.actor?.getTargetCombatMods(this.target?.actor, 'save', this.actionSource),
-                    attacker: this.target?.actor.getAttackerCombatMods(this.token.actor, 'save', this.actionSource),
+                    attacker: this.target?.actor.getAttackerCombatMods(this.actor, 'save', this.actionSource),
                 },
                 status: {
                     // self: statusEffects.self.save,
@@ -1125,62 +1179,62 @@ export class ARSRollSave extends ARSRollCombat {
                 },
             };
 
-            const targetRollData = this.target.actor.getRollData();
+            if (this.target) {
+                const targetRollData = this.target.actor.getRollData();
 
-            let saveEffectTarget, saveEffectAttacker, saveStatus, saveEffectTargetAll, saveEffectAttackerAll;
+                // let modsTargetEffects = saveMods.effects.target?.save?.all || 0;
+                if (saveMods.effects.target?.save?.all) {
+                    bonusFormula.push('@saveEffectTargetAll');
+                    saveEffectTargetAll = await utilitiesManager.evaluateFormulaValueAsync(
+                        saveMods.effects.target?.save?.all,
+                        targetRollData
+                    );
+                }
+                if (saveMods.effects.target?.save?.[`${this.saveType}`]) {
+                    // modsTargetEffects += saveMods.effects.target.save[`${saveType}`];
+                    bonusFormula.push('@saveEffectTarget');
+                    saveEffectTarget = await utilitiesManager.evaluateFormulaValueAsync(
+                        saveMods.effects.target.save[`${this.saveType}`],
+                        targetRollData
+                    );
+                }
 
-            // let modsTargetEffects = saveMods.effects.target?.save?.all || 0;
-            if (saveMods.effects.target?.save?.all) {
-                bonusFormula.push('@saveEffectTargetAll');
-                saveEffectTargetAll = await utilitiesManager.evaluateFormulaValueAsync(
-                    saveMods.effects.target?.save?.all,
-                    targetRollData
-                );
-            }
-            if (saveMods.effects.target?.save?.[`${this.saveType}`]) {
-                // modsTargetEffects += saveMods.effects.target.save[`${saveType}`];
-                bonusFormula.push('@saveEffectTarget');
-                saveEffectTarget = await utilitiesManager.evaluateFormulaValueAsync(
-                    saveMods.effects.target.save[`${this.saveType}`],
-                    targetRollData
-                );
-            }
+                if (saveMods.effects.attacker?.save?.all) {
+                    bonusFormula.push('@saveEffectAttackerAll');
+                    saveEffectAttackerAll = await utilitiesManager.evaluateFormulaValueAsync(
+                        saveMods.effects.attacker?.save?.all,
+                        targetRollData
+                    );
+                }
+                if (saveMods.effects.attacker?.save?.[`${this.saveType}`]) {
+                    // modsAttackerEffects += saveMods.effects.attacker.save[`${saveType}`];
+                    bonusFormula.push('@saveEffectAttacker');
+                    saveEffectAttacker = await utilitiesManager.evaluateFormulaValueAsync(
+                        saveMods.effects.attacker.save[`${this.saveType}`],
+                        targetRollData
+                    );
+                }
 
-            if (saveMods.effects.attacker?.save?.all) {
-                bonusFormula.push('@saveEffectAttackerAll');
-                saveEffectAttackerAll = await utilitiesManager.evaluateFormulaValueAsync(
-                    saveMods.effects.attacker?.save?.all,
-                    targetRollData
-                );
-            }
-            if (saveMods.effects.attacker?.save?.[`${this.saveType}`]) {
-                // modsAttackerEffects += saveMods.effects.attacker.save[`${saveType}`];
-                bonusFormula.push('@saveEffectAttacker');
-                saveEffectAttacker = await utilitiesManager.evaluateFormulaValueAsync(
-                    saveMods.effects.attacker.save[`${this.saveType}`],
-                    targetRollData
-                );
-            }
-
-            if (saveMods.status.target?.[`${this.saveType}`]) {
-                // modsStatusEffects += saveMods.status.target[`${saveType}`];
-                saveStatus = await utilitiesManager.evaluateFormulaValueAsync(
-                    saveMods.status.target[`${this.saveType}`],
-                    targetRollData
-                );
-                bonusFormula.push('@saveStatus');
+                if (saveMods.status.target?.[`${this.saveType}`]) {
+                    // modsStatusEffects += saveMods.status.target[`${saveType}`];
+                    saveStatus = await utilitiesManager.evaluateFormulaValueAsync(
+                        saveMods.status.target[`${this.saveType}`],
+                        targetRollData
+                    );
+                    bonusFormula.push('@saveStatus');
+                }
             }
 
             const bonusSaveEffectFormulas = [];
-            const effectSaveFormulas = this.target.actor.getSaveFormulaFromEffects(
-                this.saveType,
-                this.action,
-                this.actionSource
-            );
+            const savingSource = this.target ? this.target.actor : this.actor;
+            const effectSaveFormulas = savingSource.getSaveFormulaFromEffects(this.saveType, this.action, this.actionSource);
             if (effectSaveFormulas.length) {
                 for (const saveFormula of effectSaveFormulas) {
                     const formulaName = utilitiesManager.safeKey(saveFormula.name);
-                    const formulaValue = await utilitiesManager.evaluateFormulaValue(saveFormula.formula, targetRollData);
+                    const formulaValue = await utilitiesManager.evaluateFormulaValue(
+                        saveFormula.formula,
+                        savingSource.getRollData()
+                    );
                     bonusSaveEffectFormulas[formulaName] = formulaValue;
                     bonusFormula.push(`@${formulaName}`);
                 }
@@ -1265,13 +1319,15 @@ export class ARSRollSave extends ARSRollCombat {
         const roll = await this.roll(rollOptions);
         // if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
 
-        this.saveTarget = this.target.actor.system.saves[this.saveType].value;
+        this.checkTarget = this.target?.actor
+            ? this.target.actor.system.saves[this.saveType].value
+            : this.actor.system.saves[this.saveType].value;
         const naturalRoll = this.dice[0].total;
 
         this.fumble = naturalRoll == 1;
         this.critical = naturalRoll == 20;
-        this.success = roll.total >= this.saveTarget;
-        this.checkDiff = Math.abs(roll.total - this.saveTarget);
+        this.success = roll.total >= this.checkTarget;
+        this.checkDiff = Math.abs(roll.total - this.checkTarget);
 
         console.log('rolls.js rollSave  this', this, { roll });
         console.log('rolls.js rollSave END');
@@ -1292,58 +1348,23 @@ export class ARSRollSkill extends ARSRollCombat {
      * @param {*} options
      *
      */
-    constructor(token, skill, target, formula, rollData = {}, options = {}) {
-        console.log('rolls.js ARSRollCheck constructor', { token, skill, target, formula, rollData, options });
+    constructor(actorOrToken, skill, target, formula, rollData = {}, options = {}) {
+        console.log('rolls.js ARSRollCheck constructor', { actorOrToken, skill, target, formula, rollData, options });
         formula = skill ? skill.system.features.formula : '';
-        super(token, undefined, target, formula, rollData, options);
+        super(actorOrToken, undefined, target, formula, rollData, options);
         this.label = `CHECK: ${skill?.name}`;
         this.skill = skill;
         if (skill) {
             this.abilityCheck = skill.system.features.ability !== 'none';
             this.safekey = utilitiesManager.safeKey(skill.name);
             this.checkTarget = this.abilityCheck
-                ? token.actor.system.abilities[skill.system.features.ability].value
+                ? this.actor.system.abilities[skill.system.features.ability].value
                 : skill.system.features.target;
             this.ascending = skill.system.features.type === 'ascending';
             this.descending = skill.system.features.type !== 'ascending';
         }
 
         console.log('rolls.js ARSRollCheck constructor', this);
-    }
-
-    async _getSkillEffectFormula() {
-        let bonusFormula = [];
-        let rollData;
-        let checkFormula, checkNameFormula, checkModValue;
-        const tokenRollData = this.token.actor.getRollData();
-        if (this.token.actor.system?.mods?.check?.formula) {
-            bonusFormula.push('@checkFormula');
-            checkFormula = await utilitiesManager.evaluateFormulaValueAsync(
-                this.token.actor.system?.mods?.check?.formula,
-                tokenRollData
-            );
-        }
-        if (this.token.actor.system?.mods?.check?.value) {
-            bonusFormula.push('@checkModValue');
-            checkModValue = parseInt(this.token.actor.system?.mods?.check?.value) || 0;
-        }
-        if (this.token.actor.system.mods.skill?.[this.safekey]) {
-            bonusFormula.push(`@${this.safekey}`);
-            checkNameFormula = await utilitiesManager.evaluateFormulaValueAsync(
-                this.token.actor.system.mods.skill?.[this.safekey],
-                tokenRollData
-            );
-        }
-        if (bonusFormula.length) {
-            rollData = {
-                checkFormula,
-                checkNameFormula,
-                checkModValue,
-            };
-            return { formula: bonusFormula, rollData };
-        }
-
-        return undefined;
     }
 
     /**
@@ -1367,7 +1388,7 @@ export class ARSRollSkill extends ARSRollCombat {
         });
 
         const modFormula = this.skill.system.features.modifiers.formula ? this.skill.system.features.modifiers.formula : 0;
-        let modRoll = modFormula ? await utilitiesManager.evaluateFormulaValue(modFormula, this.token.actor.getRollData()) : '';
+        let modRoll = modFormula ? await utilitiesManager.evaluateFormulaValue(modFormula, this.actor.getRollData()) : '';
         if (modRoll) {
             bonusFormula.push('@skillModFormula');
             rollData['skillModFormula'] = modRoll;
@@ -1379,8 +1400,25 @@ export class ARSRollSkill extends ARSRollCombat {
     }
 
     _getSkillFormulaFromEquipment() {
-        const eqFormula = this.token.actor.getEquipmentSkillModsFormula(this.skill.name);
+        const eqFormula = this.actor.getEquipmentSkillModsFormula(this.skill.name);
         if (eqFormula?.formula?.length) return { ...eqFormula };
+        else return undefined;
+    }
+
+    async _getSkillEffectFormula() {
+        let bonusFormula = [];
+        let rollData = {};
+        let checkNameFormulaValue;
+        const tokenRollData = this.actor.getRollData();
+        if (this.actor.system.mods.skill?.[this.safekey]) {
+            bonusFormula.push(`@${this.safekey}`);
+            checkNameFormulaValue = await utilitiesManager.evaluateFormulaValueAsync(
+                this.actor.system.mods.skill?.[this.safekey],
+                tokenRollData
+            );
+            rollData[this.safekey] = checkNameFormulaValue;
+        }
+        if (bonusFormula.length) return { formula: bonusFormula, rollData };
         else return undefined;
     }
 
@@ -1412,6 +1450,9 @@ export class ARSRollSkill extends ARSRollCombat {
         const skillEffectFormula = await this._getSkillEffectFormula();
         console.log('rolls.js ARSRollSkill getMods()', { skillEffectFormula });
 
+        const checkEffectFormula = await this._getCheckEffectFormula(this.actor);
+        console.log('rolls.js ARSRollSkill getMods()', { checkEffectFormula });
+
         const skillModFormula = await this._getSkillModFormula();
         console.log('rolls.js ARSRollSkill getMods()', { skillModFormula });
 
@@ -1420,7 +1461,7 @@ export class ARSRollSkill extends ARSRollCombat {
 
         let rollFormula = this.formula;
         let formula = '';
-        const formulaTypes = [situational, skillEffectFormula, skillModFormula, skillFormulaFromEquipment];
+        const formulaTypes = [situational, checkEffectFormula, skillEffectFormula, skillModFormula, skillFormulaFromEquipment];
         let rollData = foundry.utils.deepClone(this.rollData);
         formulaTypes.forEach((ft) => {
             if (ft && ft.formula.length) {
@@ -1461,4 +1502,107 @@ export class ARSRollSkill extends ARSRollCombat {
         return roll;
     }
 }
+
+export class ARSRollAbilityCheck extends ARSRollCombat {
+    /**
+     * Make an ability check (not using a skill item)
+     *
+     * @param {Object} actorOrToken
+     * @param {String} abilityType (str, dex, con/etc)
+     * @param {*} target
+     * @param {*} formula
+     * @param {*} rollData
+     * @param {*} options
+     */
+    constructor(actorOrToken, abilityType, target, formula, rollData = {}, options = {}) {
+        console.log('rolls.js ARSRollAbilityCheck constructor', {
+            actorOrToken,
+            abilityType,
+            target,
+            formula,
+            rollData,
+            options,
+        });
+        super(actorOrToken, undefined, target, formula, rollData, options);
+        this.abilityType = this.abilityType;
+        this.label = `Ability Check: ${game.i18n.localize(`ARS.abilityTypes.${abilityType}`)}`;
+        this.checkTarget =
+            (this.target?.actor
+                ? this.target.actor.system.abilities[abilityType].value
+                : this.actor?.system?.abilities[abilityType]?.value) || '10';
+
+        console.log('rolls.js ARSRollAbilityCheck constructor', this);
+    }
+
+    async _getSitational() {
+        const situational = await dialogManager.getSituational(
+            -1000,
+            1000,
+            0,
+            game.i18n.localize('ARS.modifier'),
+            game.i18n.localize('ARS.abilitycheckdetails'),
+            this.label,
+            this.event
+        );
+        if (situational) {
+            this.situationalMod = situational.mod;
+            this.rollMode = situational.rollMode;
+        }
+
+        if (situational && situational.mod) return { formula: ['@situational'], rollData: { situational: situational.mod } };
+        else return undefined;
+    }
+
+    async getMods(forceSkip = false) {
+        console.log('rolls.js ARSRollAbilityCheck getMods() this', this);
+
+        const situational = this.options.skipSitiational || forceSkip ? undefined : await this._getSitational();
+        console.log('rolls.js ARSRollAbilityCheck getMods()', { situational });
+
+        const checkEffectFormula = await this._getCheckEffectFormula(this.target ? this.target.actor : this.actor);
+        console.log('rolls.js ARSRollAbilityCheck getMods()', { checkEffectFormula });
+
+        let formula = '';
+        const rollFormula = this.formula;
+        const formulaTypes = [situational, checkEffectFormula];
+        let rollData = foundry.utils.deepClone(this.rollData);
+        formulaTypes.forEach((ft) => {
+            if (ft && ft.formula.length) {
+                formula += ' + ' + ft.formula.join(' + ');
+                rollData = mergeObject(rollData, ft.rollData);
+            }
+        });
+        if (formula) {
+            formula = `${rollFormula} -(${formula})`;
+        }
+        console.log('rolls.js ARSRollAbilityCheck getMods', { formula, rollData });
+        // rework the formula/terms for the modifiers.
+        if (formula) {
+            this.rawformula = formula;
+            this.terms = this.constructor.parse(this.rawformula, rollData);
+            this._formula = this.resetFormula();
+        }
+
+        console.log('rolls.js ARSRollAbilityCheck getMods  this', this, { formula });
+    }
+
+    async rollAbilityCheck() {
+        console.log('rolls.js ARSRollAbilityCheck rollAbilityCheck START');
+
+        let rollOptions = { rollMode: this.rollMode, async: true };
+        const roll = await this.roll(rollOptions);
+        // if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
+
+        const naturalRoll = this.dice[0].total;
+
+        this.fumble = naturalRoll == 1;
+        this.critical = naturalRoll == 20;
+        this.success = roll.total <= this.checkTarget;
+        this.checkDiff = Math.abs(roll.total - this.checkTarget);
+
+        console.log('rolls.js ARSRollAbilityCheck rollAbilityCheck this', this, { roll });
+        return roll;
+    }
+}
+
 export class ARSRollInitiative extends ARSRollBase {}

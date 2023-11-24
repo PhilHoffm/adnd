@@ -3061,10 +3061,11 @@ export class ARSActor extends Actor {
 
         //check for item conditionals
         const itemConditionals = sourceItem ? sourceItem.conditionals : [];
-        for (const cond of itemConditionals) {
-            // console.log("actor.js getModifiers cond", { cond })
-            _processEffectTests(cond, sourceItem);
-        }
+        if (itemConditionals && itemConditionals.length)
+            for (const cond of itemConditionals) {
+                // console.log("actor.js getModifiers cond", { cond })
+                _processEffectTests(cond, sourceItem);
+            }
 
         return modifiers;
     }
@@ -3194,69 +3195,69 @@ export class ARSActor extends Actor {
      * @param {*} action
      * @returns String
      */
-    getSaveModifiersFromEffects(saveType, action = null, sourceItem = null) {
-        // const effectMods = ['@mods.saves.all', `@mods.saves.${saveType}`];
-        const effectMods = this.getSystemSaveModifiers(action);
-        const modes = game.ars.const.ACTIVE_EFFECT_MODES;
-        for (const effect of this.getActiveEffects()) {
-            for (const change of effect.changes) {
-                if (change.mode == modes.CUSTOM) {
-                    if (change.key === `system.mods.saves.all` || change.key === `system.mods.saves.${saveType}`) {
-                        const details = JSON.parse(change.value.toLowerCase());
-                        if (details.properties) {
-                            if (
-                                (action && action.properties.length) ||
-                                (sourceItem &&
-                                    (sourceItem?.type === 'spell' || sourceItem.system.attributes?.properties?.length))
-                            ) {
-                                const actionProperties = action?.properties?.map((text) => text.toLowerCase().trim()) || [];
-                                const effectProperties = details.properties
-                                    ?.split(',')
-                                    .map((text) => text.toLowerCase().trim());
-                                const itemProperties = sourceItem
-                                    ? Object.values(sourceItem.system?.attributes?.properties).map((text) =>
-                                          text.toLowerCase().trim()
-                                      )
-                                    : [];
+    // getSaveModifiersFromEffects(saveType, action = null, sourceItem = null) {
+    //     // const effectMods = ['@mods.saves.all', `@mods.saves.${saveType}`];
+    //     const effectMods = action ? this.getSystemSaveModifiers(action) : [];
+    //     const modes = game.ars.const.ACTIVE_EFFECT_MODES;
+    //     for (const effect of this.getActiveEffects()) {
+    //         for (const change of effect.changes) {
+    //             if (change.mode == modes.CUSTOM) {
+    //                 if (change.key === `system.mods.saves.all` || change.key === `system.mods.saves.${saveType}`) {
+    //                     const details = JSON.parse(change.value.toLowerCase());
+    //                     if (details.properties) {
+    //                         if (
+    //                             (action && action.properties.length) ||
+    //                             (sourceItem &&
+    //                                 (sourceItem?.type === 'spell' || sourceItem.system.attributes?.properties?.length))
+    //                         ) {
+    //                             const actionProperties = action?.properties?.map((text) => text.toLowerCase().trim()) || [];
+    //                             const effectProperties = details.properties
+    //                                 ?.split(',')
+    //                                 .map((text) => text.toLowerCase().trim());
+    //                             const itemProperties = sourceItem
+    //                                 ? Object.values(sourceItem.system?.attributes?.properties).map((text) =>
+    //                                       text.toLowerCase().trim()
+    //                                   )
+    //                                 : [];
 
-                                // Function to handle the string splitting, trimming and lower-casing
-                                const processStudy = (str) => str.split(/,|\//).map((text) => text.toLowerCase().trim());
-                                let spellSchoolProperties = [];
-                                if (sourceItem && sourceItem.type === 'spell') {
-                                    const { school, sphere } = sourceItem.system;
-                                    // Check if 'school' and 'sphere' exist and are not empty strings
-                                    const processedSchool = school ? processStudy(school) : [];
-                                    const processedSphere = sphere ? processStudy(sphere) : [];
-                                    // Process school and spheres properties and concatenate them
-                                    spellSchoolProperties = [...processedSchool, ...processedSphere];
-                                }
+    //                             // Function to handle the string splitting, trimming and lower-casing
+    //                             const processStudy = (str) => str.split(/,|\//).map((text) => text.toLowerCase().trim());
+    //                             let spellSchoolProperties = [];
+    //                             if (sourceItem && sourceItem.type === 'spell') {
+    //                                 const { school, sphere } = sourceItem.system;
+    //                                 // Check if 'school' and 'sphere' exist and are not empty strings
+    //                                 const processedSchool = school ? processStudy(school) : [];
+    //                                 const processedSphere = sphere ? processStudy(sphere) : [];
+    //                                 // Process school and spheres properties and concatenate them
+    //                                 spellSchoolProperties = [...processedSchool, ...processedSphere];
+    //                             }
 
-                                // Assuming actionProperties, itemProperties, and spellSchoolProperties are arrays
-                                const sourceProperties = [...actionProperties, ...itemProperties, ...spellSchoolProperties];
+    //                             // Assuming actionProperties, itemProperties, and spellSchoolProperties are arrays
+    //                             const sourceProperties = [...actionProperties, ...itemProperties, ...spellSchoolProperties];
 
-                                // Check if any property in sourceProperties is included in effectProperties
-                                if (sourceProperties.some((prop) => effectProperties.includes(prop))) {
-                                    effectMods.push(details.formula);
-                                }
-                            }
-                        } else {
-                            effectMods.push(details.formula);
-                        }
+    //                             // Check if any property in sourceProperties is included in effectProperties
+    //                             if (sourceProperties.some((prop) => effectProperties.includes(prop))) {
+    //                                 effectMods.push(details.formula);
+    //                             }
+    //                         }
+    //                     } else {
+    //                         effectMods.push(details.formula);
+    //                     }
 
-                        // } else if (change.key === `system.mods.saves.all`) {
-                        //   effectMods.push(change.value);
-                    } // test change.keys
-                } // test modes
-            } // for changes
-        } // for effects
+    //                     // } else if (change.key === `system.mods.saves.all`) {
+    //                     //   effectMods.push(change.value);
+    //                 } // test change.keys
+    //             } // test modes
+    //         } // for changes
+    //     } // for effects
 
-        const sEffectMods = effectMods.length ? `${effectMods.join('+')}` : '';
-        console.log('actor.js getSaveModifiersFromEffects', {
-            sEffectMods,
-            effectMods,
-        });
-        return sEffectMods;
-    }
+    //     const sEffectMods = effectMods.length ? `${effectMods.join('+')}` : '';
+    //     console.log('actor.js getSaveModifiersFromEffects', {
+    //         sEffectMods,
+    //         effectMods,
+    //     });
+    //     return sEffectMods;
+    // }
 
     /**
      *
@@ -3270,7 +3271,7 @@ export class ARSActor extends Actor {
      * @returns {Array} {name, formula}
      */
     getSaveFormulaFromEffects(saveType, action = null, sourceItem = null) {
-        const effectFormulas = this.getSystemSaveModifiers(action);
+        const effectFormulas = typeof action === 'object' ? this.getSystemSaveModifiers(action) : [];
         const modes = game.ars.const.ACTIVE_EFFECT_MODES;
         for (const effect of this.getActiveEffects()) {
             for (const change of effect.changes) {

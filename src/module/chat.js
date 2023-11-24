@@ -1,7 +1,7 @@
 import * as debug from './debug.js';
 import * as actionManager from './apps/action.js';
 import { ARSDicer } from './dice/dicer.js';
-import { ARSDice, DiceManager } from './dice/dice.js';
+import { ARSDice } from './dice/dice.js';
 import { PlaceCastShape } from './castshape/castshape.js';
 import * as effectManager from './effect/effects.js';
 import * as utilitiesManager from './utilities.js';
@@ -472,50 +472,60 @@ export async function chatAction(event) {
     const slotType = bCastSpell ? closest.dataset.type : undefined;
     const slotLevel = bCastSpell ? closest.dataset.level : undefined;
 
-    let item = itemId ? sourceActor.items.get(itemId) : undefined;
+    let sourceItem = itemId ? sourceActor.items.get(itemId) : undefined;
     if (bCastSpell) {
         // if spell not in inventory check global list
-        if (!item && slotType) {
+        if (!sourceItem && slotType) {
             // item = await sourceActor._getSpellById(game.ars.library.spells[slotType].all, itemId);
-            item = await utilitiesManager.getItem(itemId);
+            sourceItem = await utilitiesManager.getItem(itemId);
         }
     }
 
     // action item or from actor
-    const sourceAction = item ? actionManager.getAction(item, actionId) : actionManager.getAction(sourceActor, actionId);
+    const sourceAction = sourceItem
+        ? actionManager.getAction(sourceItem, actionId)
+        : actionManager.getAction(sourceActor, actionId);
 
-    const dd = ARSDicer.create(
-        {
-            event: event,
-            sourceActor: sourceActor,
-            sourceToken: sourceToken,
-            targetToken: targetToken,
-            sourceItem: item,
-            sourceAction: sourceAction,
-        },
-        {
-            isCastSpell: bCastSpell,
-            dmgAdjustment: dmgAdjustment,
-            forceLarge: forceLarge,
+    const slotInfo = {
+        slotIndex,
+        slotType,
+        slotLevel,
+    };
 
-            slotIndex: slotIndex,
-            slotType: slotType,
-            slotLevel: slotLevel,
-        }
-    );
+    // const dd = ARSDicer.create(
+    //     {
+    //         event: event,
+    //         sourceActor: sourceActor,
+    //         sourceToken: sourceToken,
+    //         targetToken: targetToken,
+    //         sourceItem: item,
+    //         sourceAction: sourceAction,
+    //     },
+    //     {
+    //         isCastSpell: bCastSpell,
+    //         dmgAdjustment: dmgAdjustment,
+    //         forceLarge: forceLarge,
 
-    console.log('item.js ARSDicer', { dd, performAction });
+    //         slotIndex: slotIndex,
+    //         slotType: slotType,
+    //         slotLevel: slotLevel,
+    //     }
+    // );
+
+    console.log('item.js ARSDicer', { sourceActor, sourceToken, sourceAction, sourceItem, performAction });
     switch (performAction) {
         case 'action-attack-roll':
             // dd.options.isWeapon = false;
             // dd.options.isAction = true;
             // DiceManager.rollAttack(dd);
-            const diceAction = await new ARSDice(sourceToken, sourceAction, { event }).makeActionAttack();
+            const diceAction = await new ARSDice(sourceToken ?? sourceActor, sourceAction, { event }).makeActionAttack();
             break;
 
         case 'action-damage-roll':
             //TODO: testing here
-            const diceActionDamage = await new ARSDice(sourceToken, sourceAction, { event: event }).makeDamageRoll(true);
+            const diceActionDamage = await new ARSDice(sourceToken ?? sourceActor, sourceAction, {
+                event: event,
+            }).makeDamageRoll(true);
             console.log('chat.js chatAction healthchange-roll', { diceActionDamage });
 
             // dd.options.isWeapon = false;
@@ -524,7 +534,7 @@ export async function chatAction(event) {
             break;
 
         case 'action-heal-roll':
-            const diceActionHeale = await new ARSDice(sourceToken ? sourceToken : sourceActor.getToken(), sourceAction, {
+            const diceActionHeale = await new ARSDice(sourceToken ?? sourceActor, sourceAction, {
                 event: event,
             }).makeDamageRoll(false);
             console.log('chat.js chatAction healthchange-roll', { diceActionHeale });
@@ -577,18 +587,9 @@ export async function chatAction(event) {
             }
             break;
 
-        //this isnt used
-        // case 'attack-roll':
-        //     // dd.options.isWeapon = true;
-        //     // dd.options.isAction = false;
-        //     // DiceManager.rollAttack(dd);
-        //     const source = dd.source.getToken();
-        //     const diceAction = await new ARSDice(source, item, { event }).makeWeaponAttack();
-        //     break;
-
         case 'healthchange-roll':
             //TODO: this is temp to see results
-            const diceWeaponDamage = await new ARSDice(sourceToken, item, { event: event }).makeDamageRoll(true);
+            const diceWeaponDamage = await new ARSDice(sourceToken ?? sourceActor, sourceItem, { event: event }).makeDamageRoll(true);
             console.log('chat.js chatAction healthchange-roll', { diceWeaponDamage });
             //end
 
@@ -598,23 +599,43 @@ export async function chatAction(event) {
             break;
 
         case 'cast-roll':
-            DiceManager.rollCast(dd);
+            // DiceManager.rollCast(dd);
+            const diceRollCast = await new ARSDice(sourceToken ?? sourceActor, sourceAction, { event: event }).makeCast(
+                slotInfo
+            );
+            console.log('chat.js chatAction cast-roll', { diceRollCast });
             break;
 
         case 'cast-shape-template':
-            PlaceCastShape.placeCastShape(dd);
+            PlaceCastShape.placeCastShape(sourceActor, sourceAction);
             break;
 
         case 'save-roll':
-            DiceManager.rollCastSave(dd);
+            const saveRollDiceCheck = new ARSDice(sourceToken ?? sourceActor, sourceAction, { event: event }).makeSaveRoll(
+                true
+            );
+            console.log('dice.js processSave _processSave ARSRollSave', { saveRollDiceCheck });
+
+            // DiceManager.rollCastSave(dd);
             break;
 
         case 'ability-roll':
-            DiceManager.rollCastAbility(dd);
+            // DiceManager.rollCastAbility(dd);
+            if (sourceAction) {
+                let abilityCheckFormula = sourceAction.abilityCheck.formula
+                    ? (await utilitiesManager.evaluateFormulaValueAsync(
+                          this.action.abilityCheck.formula,
+                          this.actor.getRollData()
+                      )) || 'd20'
+                    : 'd20';
+                const autoAbilityCheckOnAttack = new ARSDice(sourceToken ?? sourceActor, sourceAction, {
+                    event: event,
+                }).makeAbilityCheckRoll(sourceAction.abilityCheck.type, abilityCheckFormula, true);
+            }
             break;
 
         case 'skill-roll':
-            const skillCheckRoll = await new ARSDice(sourceToken ? sourceToken : sourceActor.getToken(), item, {
+            const skillCheckRoll = await new ARSDice(sourceToken ?? sourceActor, sourceItem, {
                 event: event,
             }).makeSkillRoll();
             console.log('chat.js chatAction skill-roll', { skillCheckRoll });
@@ -622,27 +643,27 @@ export async function chatAction(event) {
             break;
 
         case 'use-roll':
-            const itemUsed = await utilitiesManager.useActionCharge(dd.source, dd.action, dd.item);
-            if (dd.item) {
+            const itemUsed = await utilitiesManager.useActionCharge(sourceActor, sourceAction, sourceItem);
+            if (sourceItem) {
                 if (itemUsed) {
                     utilitiesManager.chatMessage(
-                        ChatMessage.getSpeaker({ actor: dd.source }),
-                        `${dd.item.name}`,
-                        `${dd.source.name} used ${dd.item.name}`,
+                        ChatMessage.getSpeaker({ actor: sourceActor }),
+                        `${sourceItem.name}`,
+                        `${sourceActor.name} used ${sourceItem.name}`,
                         dd.item.img
                     );
                 } else {
                     utilitiesManager.chatMessage(
-                        ChatMessage.getSpeaker({ actor: dd.source }),
-                        `${dd.item.name}`,
-                        `${dd.source.name} tried to use <b>${dd.item.name}</b> but no more uses remain.`,
-                        dd.item.img
+                        ChatMessage.getSpeaker({ actor: sourceActor }),
+                        `${sourceItem.name}`,
+                        `${sourceActor.name} tried to use <b>${sourceItem.name}</b> but no more uses remain.`,
+                        sourceItem.img
                     );
                 }
             } else {
                 ui.notifications.error(
                     `No item found for this use. ${
-                        /^Actor\.[^.]*$/.test(dd.action.parentuuid) ? 'Action "use" does not work on actors' : ''
+                        /^Actor\.[^.]*$/.test(sourceAction.parentuuid) ? 'Action "use" does not work on actors' : ''
                     }.`
                 );
             }
