@@ -6,6 +6,7 @@ import { preloadTemplates } from './preloadTemplates.js';
 // Overrides
 import { ARSActor } from './actor/actor.js';
 import { ARSItem } from './item/item.js';
+import { ARSAction } from './action/action.js';
 import { ARSCombatTracker, ARSCombat } from './combat/combatTracker.js';
 import { CombatManager } from './combat/combat.js';
 import { PartySidebar } from './sidebar/party.js';
@@ -51,7 +52,6 @@ import { ImportSheet, ImportManager } from './apps/import-tools.js';
 // Import Helpers
 // import * as chat from "./chat.js";
 import * as debug from './debug.js';
-import { DiceManager } from './dice/dice.js';
 import * as effectManager from './effect/effects.js';
 import * as chatManager from './chat.js';
 import * as utilitiesManager from './utilities.js';
@@ -99,7 +99,6 @@ Hooks.once('init', async function () {
         ARSRollTable,
         config: ARS,
         const: CONST,
-        diceManager: DiceManager,
         macrosManager: macrosManager,
         chatManager: chatManager,
         effectManager: effectManager,
@@ -109,6 +108,7 @@ Hooks.once('init', async function () {
         combatManager: CombatManager,
         migrationManager: migrationManager,
         importManager: ImportManager,
+        arsAction: ARSAction,
         library: {},
         //    chat: chat,
         // rollItemMacro: macrosManager.rollItemMacro,

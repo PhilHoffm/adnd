@@ -1,5 +1,4 @@
 import { ARSActorSheet } from "./actor-sheet.js";
-import { DiceManager } from "../dice/dice.js";
 import { PlaceCastShape } from "../castshape/castshape.js";
 import { onManageActiveEffect, prepareActiveEffectCategories } from "../effect/effects.js";
 import * as actionManager from "../apps/action.js";

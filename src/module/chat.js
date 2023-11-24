@@ -1,6 +1,5 @@
 import * as debug from './debug.js';
 import * as actionManager from './apps/action.js';
-import { ARSDicer } from './dice/dicer.js';
 import { ARSDice } from './dice/dice.js';
 import { PlaceCastShape } from './castshape/castshape.js';
 import * as effectManager from './effect/effects.js';
@@ -512,7 +511,7 @@ export async function chatAction(event) {
     //     }
     // );
 
-    console.log('item.js ARSDicer', { sourceActor, sourceToken, sourceAction, sourceItem, performAction });
+    console.log('item.js chatAction', { sourceActor, sourceToken, sourceAction, sourceItem, performAction });
     switch (performAction) {
         case 'action-attack-roll':
             // dd.options.isWeapon = false;

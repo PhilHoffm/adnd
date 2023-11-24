@@ -3,6 +3,18 @@ import * as dialogManager from '../dialog.js';
 import { CombatManager } from '../combat/combat.js';
 import * as debug from '../debug.js';
 import { ARS } from '../config.js';
+import { ARSDamage } from '../dice/damage.js';
+import {
+    ARSRoll,
+    ARSRollAttack,
+    ARSRollBase,
+    ARSRollCombat,
+    ARSRollDamage,
+    ARSRollSave,
+    ARSRollInitiative,
+    ARSRollSkill,
+    ARSRollAbilityCheck,
+} from '../dice/rolls.js';
 
 /**
  * Manage Active Effect instances through the Actor Sheet via effect control buttons.
@@ -432,39 +444,52 @@ export async function manageEffectExpirations(worldTime) {
      * @param {String} dmgType fire/frost/slashing
      * @param {Boolean} hideDice Dont show dice
      */
-    async function applyOngoing(actor, formula, isDamage, dmgType = '', hideDice = false) {
-        const roll = await new Roll(formula, actor.getRollData()).roll({ async: true });
-        // if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
-        if (game.dice3d && !hideDice) game.dice3d.showForRoll(roll, game.user);
-        // calculate damage and result damage resists
-        const rolled = {
-            rawformulas: [roll.formula],
-            formulas: [roll.formula],
-            results: [roll.result],
-            totals: [roll.total],
-            totalValues: roll.total,
-            rolls: [roll],
-        };
-        let dmgDone = [];
-        dmgDone.push({
-            dmg: roll.total,
-            type: dmgType,
-            roll: roll,
-        });
-        const targetToken = actor.getToken().object ?? null;
+    // async function applyOngoingDELETE(actor, formula, isDamage, dmgType = '', hideDice = false) {
+    //     const roll = await new Roll(formula, actor.getRollData()).roll({ async: true });
+    //     if (game.dice3d && !hideDice) game.dice3d.showForRoll(roll, game.user);
+    //     // calculate damage and result damage resists
+    //     const rolled = {
+    //         rawformulas: [roll.formula],
+    //         formulas: [roll.formula],
+    //         results: [roll.result],
+    //         totals: [roll.total],
+    //         totalValues: roll.total,
+    //         rolls: [roll],
+    //     };
+    //     let dmgDone = [];
+    //     dmgDone.push({
+    //         dmg: roll.total,
+    //         type: dmgType,
+    //         roll: roll,
+    //     });
+    //     const targetToken = actor.getToken().object ?? null;
 
-        const rdmg = await CombatManager.applyDamageAdjustments(
-            targetToken.actor,
-            targetToken,
-            undefined,
-            undefined,
-            true,
-            dmgDone
-        );
-        // console.log("effects.js applyOngoing", { targetToken, rolled, roll, dmgDone, rdmg });
-        return { token: targetToken, total: rdmg.total, dmgTypes: rdmg.types };
-        // const card = await CombatManager.sendHealthAdjustChatCard(targetToken.actor, targetToken, isDamage, rolled, rdmg.total, rdmg.types, '', 'Ongoing Damage');
-        // utilitiesManager.adjustActorHealth(targetToken.actor, -rdmg.total);
+    //     const rdmg = await CombatManager.applyDamageAdjustments(
+    //         targetToken.actor,
+    //         targetToken,
+    //         undefined,
+    //         undefined,
+    //         true,
+    //         dmgDone
+    //     );
+    //     // console.log("effects.js applyOngoing", { targetToken, rolled, roll, dmgDone, rdmg });
+    //     return { token: targetToken, total: rdmg.total, dmgTypes: rdmg.types };
+    //     // const card = await CombatManager.sendHealthAdjustChatCard(targetToken.actor, targetToken, isDamage, rolled, rdmg.total, rdmg.types, '', 'Ongoing Damage');
+    //     // utilitiesManager.adjustActorHealth(targetToken.actor, -rdmg.total);
+    // }
+
+    async function applyOngoing(actor, formula, isDamage, dmgType = '', hideDice = false) {
+        console.log('dice.js applyOngoing', actor, formula, isDamage, dmgType);
+        const _rolledDamage = new ARSRoll(formula, actor.getRollData());
+        await _rolledDamage.roll();
+        // if (game.dice3d) await game.dice3d.showForRoll(_rolledOtherDMG, game.user, true);
+
+        const dmg = new ARSDamage(isDamage, actor, actor, undefined, dmgType, _rolledDamage);
+        await dmg.applyDamageAdjustments();
+        console.log('dice.js makeDamageRoll', { dmg, _rolledDamage });
+        // send damage chat message
+        const otherDiff = dmg.applyDamageToActor();
+        dmg.sendDamageChatCard(otherDiff, 'ONGOING');
     }
 
     /**
@@ -475,10 +500,16 @@ export async function manageEffectExpirations(worldTime) {
      */
     async function _ongoingEffects(actor) {
         // console.log("effects.js _ongoingEffects", { actor });
+
+        function _duplicateFormula(formula, count) {
+            let result = formula;
+            for (let i = 1; i < count; i++) {
+                result += ' + ' + formula;
+            }
+            return result;
+        }
+
         const modes = game.ars.const.ACTIVE_EFFECT_MODES;
-        // const effectsBundle = duplicate(actor.effects);
-        // const activeEffects = effectsBundle.filter(effect => !effect.disabled && !effect.isSuppressed);
-        // let activatedOngoing = false;
         const ongoingEffects = actor.getActiveEffects().filter((effect) => {
             return effect.changes.some((changes) => {
                 return changes.key.toLowerCase() === 'special.ongoing';
@@ -558,37 +589,16 @@ export async function manageEffectExpirations(worldTime) {
                                 // console.log("effects.js _ongoingEffects", { byTurn, turnsPassed, count, remaining });
                             }
                             // apply count many of the ongoing effects
-                            const _MAX_COUNT_TRIGGERS = actor.type === 'character' ? 500 : 1; // incase someone advances things by large amount.
+                            const _MAX_COUNT_TRIGGERS = actor.type === 'character' ? 10 : 1; // incase someone advances things by large amount.
                             const _LOTS_OF_TIME_PASSED = 20; // we dont show dice rolls after this many
                             const resultOngoing = { token: undefined, total: 0, dmgTypes: '' };
-                            for (let i = 0; i < Math.min(count, _MAX_COUNT_TRIGGERS); i++) {
-                                const rO = await applyOngoing(actor, formula, isDamage, dmgType, i >= _LOTS_OF_TIME_PASSED);
-                                resultOngoing.token = rO.token;
-                                resultOngoing.total += rO.total;
-                                resultOngoing.dmgTypes = rO.dmgTypes;
-                            }
-                            if (count > _MAX_COUNT_TRIGGERS) {
+                            if (count > _LOTS_OF_TIME_PASSED) {
                                 ui.notifications.warn(
-                                    `Limited number of ongoing effect applications of ${count} to ${_MAX_COUNT_TRIGGERS}`
+                                    `effects.js _ongoingEffects: Excessive count (${count}), limited number of ongoing effect applications of to ${_MAX_COUNT_TRIGGERS}`
                                 );
+                                count = _MAX_COUNT_TRIGGERS;
                             }
-                            const card = CombatManager.sendHealthAdjustChatCard(
-                                resultOngoing.token.actor,
-                                resultOngoing.token,
-                                isDamage,
-                                {
-                                    totalValues: resultOngoing.total,
-                                    totals: [resultOngoing.total],
-                                    formulas: [`${count}x ${formula}`],
-                                    rawformulas: [`${count}x ${formula}`],
-                                    results: [resultOngoing.total],
-                                },
-                                resultOngoing.total,
-                                resultOngoing.dmgTypes,
-                                `Effect: ${effect.name}`,
-                                'Ongoing Effect',
-                                resultOngoing.token.isNeutral || resultOngoing.token.isHostile ? 'gmroll' : undefined
-                            );
+                            await applyOngoing(actor, _duplicateFormula(formula, count), isDamage, dmgType);
 
                             //modify last based on remaining so we dont lose
                             // store any remaining time that wasn't exact

@@ -1,22 +1,24 @@
 /**
- * 
+ *
+ * Scheduled for nukage no longer used
+ *
  * Dicer object to simplify data in attack/damage functions
- * 
+ *
  */
-import * as utilitiesManager from "../utilities.js";
-import * as debug from "../debug.js";
+import * as utilitiesManager from '../utilities.js';
+import * as debug from '../debug.js';
 export class ARSDicer {
     constructor() {
         // super(...args);
     } // constructor
 
     /**
-     * 
+     *
      * Data used during dice functions, rolling save/attack/damage/etc
-     * 
-     * @param {*} param0 
-     * @param {*} param1 
-     * @returns 
+     *
+     * @param {*} param0
+     * @param {*} param1
+     * @returns
      */
     static create(
         {
@@ -115,7 +117,7 @@ export class ARSDicer {
         return this.options.slotType;
     }
     get slotLevel() {
-        return this.options.slotLevel
+        return this.options.slotLevel;
     }
     get label() {
         return this.options.label;
@@ -144,7 +146,6 @@ export class ARSDicer {
     get flavor() {
         return this.options.flavor;
     }
-
 
     //data
     get event() {
@@ -186,11 +187,10 @@ export class ARSDicer {
         }
     }
     get hasTargets() {
-        return (this.data.targets.size > 0);
+        return this.data.targets.size > 0;
     }
     get isWeapon() {
         return this.data.sourceItem ? this.data.sourceItem.type === 'weapon' : false;
     }
 }
 //----------------------------------------------------------------------------
-

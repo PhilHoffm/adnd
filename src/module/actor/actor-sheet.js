@@ -1,12 +1,9 @@
 import { ARS } from '../config.js';
-// import { DiceManager } from '../dice/dice.js';
 import { ARSDice } from '../dice/dice.js';
-// import * as utils from "../utils.js";
 import { onManageActiveEffect, prepareActiveEffectCategories } from '../effect/effects.js';
 import * as actionManager from '../apps/action.js';
 import * as utilitiesManager from '../utilities.js';
 import * as dialogManager from '../dialog.js';
-import { ARSDicer } from '../dice/dicer.js';
 import * as debug from '../debug.js';
 import { ViewState } from '../viewstate.js';
 

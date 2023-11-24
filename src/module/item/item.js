@@ -1,12 +1,11 @@
 import { ARS } from '../config.js';
 import * as actionManager from '../apps/action.js';
-import { ARSDice, DiceManager } from '../dice/dice.js';
+import { ARSDice } from '../dice/dice.js';
 import * as effectManager from '../effect/effects.js';
 import * as utilitiesManager from '../utilities.js';
 import * as action from '../apps/action.js';
 import { ARSCardPopout } from '../apps/cardPopout.js';
 import * as debug from '../debug.js';
-import { ARSDicer } from '../dice/dicer.js';
 
 /**
  * Extend the basic Item with some very simple modifications.
@@ -355,14 +354,6 @@ export class ARSItem extends Item {
 
         switch (this.type) {
             case 'skill':
-                const dd = ARSDicer.create(
-                    {
-                        sourceActor: actor,
-                        sourceItem: this,
-                    },
-                    {}
-                );
-                // DiceManager.rollSkillCheck(dd);
                 const actorToken = actor.getToken();
                 const skillCheckRoll = await new ARSDice(actorToken, this).makeSkillRoll();
                 break;

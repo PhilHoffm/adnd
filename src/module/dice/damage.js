@@ -1,23 +1,42 @@
 import { ARSItem } from '../item/item.js';
+import { ARSActor } from '../actor/actor.js';
+import { ARSToken, ARSTokenDocument } from '../token/token.js';
 import * as utilitiesManager from '../utilities.js';
+import { CombatManager } from '../combat/combat.js';
 
 export class ARSDamage {
     /**
      *
+     * Damage class
+     *
      * @param {*} isDamage
-     * @param {*} token
+     * @param {*} actorOrToken
      * @param {*} target
      * @param {*} attackObject
      * @param {*} damagetype
      * @param {*} roll
      * @param {*} options
      */
-    constructor(isDamage, token, target, attackObject, damagetype, roll, options) {
+    constructor(isDamage, actorOrToken, target, attackObject, damagetype, roll, options) {
         this.isDamage = isDamage;
         this.options = options;
         this.roll = roll;
+        this.isSelf = actorOrToken == target;
 
-        this.token = token;
+        if (actorOrToken instanceof ARSActor) {
+            this.token = actorOrToken?.getToken() || undefined;
+            this.actor = actorOrToken;
+        } else if (actorOrToken instanceof ARSTokenDocument) {
+            this.token = actorOrToken;
+            this.actor = actorOrToken.actor;
+        } else {
+            // ui.notifications.error(`dice.js ARSDice Unknown actor or token instance for [${actorOrToken?.name}]`);
+            // throw new Error(`dice.js ARSDice Unknown actor or token instance for [${actorOrToken?.name}]`);
+            this.token = actorOrToken;
+            this.actor = actorOrToken.actor;
+        }
+
+        // this.token = token;
         this.target = target;
         this.weapon = attackObject instanceof ARSItem ? attackObject : undefined;
         // if it's not a item then it has to be Action.
@@ -41,7 +60,7 @@ export class ARSDamage {
     async applyDamageAdjustments() {
         let damageTotalDone = this.roll.total; // Accumulator for total damage done
         let absorbedTotal = 0; // Accumulator for total damage absorbed
-        if (this.target) {
+        if (this.target && !this.isSelf) {
             // Check for the existence of a save cache and if it applies to the current situation
             const saveCache = this.target ? await this.target.document.getFlag('world', 'saveCache') : undefined;
             const halfDamageFromSave = saveCache
@@ -372,14 +391,15 @@ export class ARSDamage {
      * @returns {Number} hp difference
      */
     applyDamageToActor() {
-        if (!this.target) return 0;
+        if (!this.target && !this.isSelf) return 0;
+        const target = this.isSelf ? this.actor : this.target?.actor;
 
         //TODO: allow below 0 for PCs?
         let hpAdjustment = Math.max(this.totalDamage, 0);
         let hpDifference = 0,
             updatedHP;
-        if (this.target) {
-            const hpAttributes = this.target.actor.system.attributes.hp;
+        if (target) {
+            const hpAttributes = target.system.attributes.hp;
             const originalHP = hpAttributes.value;
 
             // Apply damage or healing, ensuring HP stays within defined bounds
@@ -394,11 +414,12 @@ export class ARSDamage {
             sourceFunction: 'sendDamageChatCard',
             operation: 'adjustTargetHealth',
             user: game.user.id,
-            targetTokenId: this.target.id,
-            targetActorId: this.target.actor.id,
+            targetTokenId: target?.getToken()?.id,
+            targetActorId: target.id,
             targetHPresult: updatedHP,
         });
 
+        if (this.isDamage) CombatManager.armorDamage(this);
         return hpDifference;
     }
     /**
@@ -420,20 +441,13 @@ export class ARSDamage {
 
         if (this.target) {
             context =
-                `<div data-id="${this.target?.id}" class="secure-name">${this.target.name}</div>` +
+                `<div data-id="${this.target?.id}" class="secure-name">${this.target?.name}</div>` +
                 `<a data-value="${this.roll.total}" class="secure-value">${this.totalDamage}</a> ` +
                 `${damageTypeLocalized}${this.isDamage ? ' damage' : ' healing'}` +
                 `${flavor ? `<div>${flavor.toUpperCase()}</div>` : ''}`;
         }
 
         let speaker = ChatMessage.getSpeaker({ actor: this.token.actor });
-        // const roll = {
-        //     formula: this.roll.formula,
-        //     rawformula: this.roll.rawformula,
-        //     result: this.roll.result,
-        //     diceToolTip: diceHTMLToolTips,
-        //     total: this.roll.total,
-        // };
         let cardData = {
             speaker: speaker,
             flavor: context,
@@ -441,8 +455,8 @@ export class ARSDamage {
             isDamage: this.isDamage,
             adjustment: hpDifference,
             roll: this.roll,
-            sourceActorId: this.token.actor.id,
-            targetActorId: this.target?.actor.id,
+            sourceActorId: this.token?.actor?.id,
+            targetActorId: this.target?.actor?.id,
             targetToken: this.target,
             owner: this.token.actor.id,
             game: game,
@@ -464,7 +478,6 @@ export class ARSDamage {
             // roll: roll,
         };
         ChatMessage.applyRollMode(chatData, this.roll.rollMode);
-        // const chatCard = await ChatMessage.create(chatData);
         ChatMessage.create(chatData);
 
         //Check is the target his was casting and warn if interrupted
