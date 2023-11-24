@@ -1163,79 +1163,79 @@ export class DiceManager {
         }
     }
 
-    /**
-     *
-     * Build up formulas/etc to roll damage
-     *
-     * @param {*} dd
-     * @param {*} targetToken This is only used if we're using auto roll damage from an attack
-     * @param {Boolean} skipSituational
-     * @returns
-     */
-    static async rollDamage(dd, targetToken = null, skipSituational = false) {
-        console.log('dice.js rollDamage', { dd, targetToken, skipSituational });
+    // /**
+    //  *
+    //  * Build up formulas/etc to roll damage
+    //  *
+    //  * @param {*} dd
+    //  * @param {*} targetToken This is only used if we're using auto roll damage from an attack
+    //  * @param {Boolean} skipSituational
+    //  * @returns
+    //  */
+    // static async rollDamage(dd, targetToken = null, skipSituational = false) {
+    //     console.log('dice.js rollDamage', { dd, targetToken, skipSituational });
 
-        // we do this because weapons only hit one.
-        dd.data.targets = targetToken ? new Set().add(targetToken) : dd.data.targets; // these are "targeted"
-        //const aTargets =canvas.tokens.controlled; // these are "selected"
+    //     // we do this because weapons only hit one.
+    //     dd.data.targets = targetToken ? new Set().add(targetToken) : dd.data.targets; // these are "targeted"
+    //     //const aTargets =canvas.tokens.controlled; // these are "selected"
 
-        async function _processRollDamage(target) {
-            // console.log("dice.js rollDamage _processRollDamage", { target });
+    //     async function _processRollDamage(target) {
+    //         // console.log("dice.js rollDamage _processRollDamage", { target });
 
-            const bLargeDMG =
-                dd.options.forceLarge || !game.ars.config.notLargeCreature.includes(target.actor.system.attributes.size);
+    //         const bLargeDMG =
+    //             dd.options.forceLarge || !game.ars.config.notLargeCreature.includes(target.actor.system.attributes.size);
 
-            // console.log("dice.js rollDamage", { bLargeDMG });
+    //         // console.log("dice.js rollDamage", { bLargeDMG });
 
-            const meleeDmg = await CombatManager.getDamageFormulas(target, dd);
-            if (!meleeDmg) return null;
+    //         const meleeDmg = await CombatManager.getDamageFormulas(target, dd);
+    //         if (!meleeDmg) return null;
 
-            dd.options.flavor = meleeDmg.damageFlavor;
-            const damageFormulas = meleeDmg.damageFormulas;
-            const largeDamageFormulas = meleeDmg.largeDamageFormulas;
+    //         dd.options.flavor = meleeDmg.damageFlavor;
+    //         const damageFormulas = meleeDmg.damageFormulas;
+    //         const largeDamageFormulas = meleeDmg.largeDamageFormulas;
 
-            if (dd.item && dd.isDamage) dd.options.flavor += bLargeDMG ? '[LARGE]' : '';
+    //         if (dd.item && dd.isDamage) dd.options.flavor += bLargeDMG ? '[LARGE]' : '';
 
-            if (dd.isDamage && dd.item && bLargeDMG) {
-                dd.data.dmgFormulas = largeDamageFormulas;
-                await DiceManager.adjustHPRoll(dd, target);
-            } else {
-                dd.data.dmgFormulas = damageFormulas;
-                await DiceManager.adjustHPRoll(dd, target);
-            }
-        }
+    //         if (dd.isDamage && dd.item && bLargeDMG) {
+    //             dd.data.dmgFormulas = largeDamageFormulas;
+    //             await DiceManager.adjustHPRoll(dd, target);
+    //         } else {
+    //             dd.data.dmgFormulas = damageFormulas;
+    //             await DiceManager.adjustHPRoll(dd, target);
+    //         }
+    //     }
 
-        if (!skipSituational && !dd.data.event.ctrlKey) {
-            let situationalFlavor = dd.item ? await dd.item.getStatBlock() : dd.action ? `${dd.action.name}` : 'Damaging ...';
-            const situational = await dialogManager.getDamage(
-                dd.isDamage ? 'Damage' : 'Heal',
-                'Cancel',
-                'Apply Health Adjustment',
-                situationalFlavor,
-                dd.event
-            );
-            if (!situational || isNaN(situational.mod)) return;
-            dd.options.dmgAdjustment = situational?.dmgAdjustment || 'normal';
-            dd.options.situational = situational;
-        } else {
-            dd.options.situational = { mod: 0, dmgAdjustment: 'normal' };
-        }
+    //     if (!skipSituational && !dd.data.event.ctrlKey) {
+    //         let situationalFlavor = dd.item ? await dd.item.getStatBlock() : dd.action ? `${dd.action.name}` : 'Damaging ...';
+    //         const situational = await dialogManager.getDamage(
+    //             dd.isDamage ? 'Damage' : 'Heal',
+    //             'Cancel',
+    //             'Apply Health Adjustment',
+    //             situationalFlavor,
+    //             dd.event
+    //         );
+    //         if (!situational || isNaN(situational.mod)) return;
+    //         dd.options.dmgAdjustment = situational?.dmgAdjustment || 'normal';
+    //         dd.options.situational = situational;
+    //     } else {
+    //         dd.options.situational = { mod: 0, dmgAdjustment: 'normal' };
+    //     }
 
-        if (dd.targets.size > 0 && dd.item && dd.options.isWeapon) {
-            dd.targets.forEach((target) => _processRollDamage(target));
-        } else {
-            console.log('dice.js rollDamage NO TARGET', dd.targets);
+    //     if (dd.targets.size > 0 && dd.item && dd.options.isWeapon) {
+    //         dd.targets.forEach((target) => _processRollDamage(target));
+    //     } else {
+    //         console.log('dice.js rollDamage NO TARGET', dd.targets);
 
-            // Cast spell or no targets.
-            const meleeDmg = await CombatManager.getDamageFormulas(null, dd);
-            dd.options.flavor = meleeDmg.damageFlavor;
-            // console.log("dice.js rollDamage", dd.options.forceLarge);
-            dd.data.dmgFormulas = dd.options.forceLarge ? meleeDmg.largeDamageFormulas : meleeDmg.damageFormulas;
+    //         // Cast spell or no targets.
+    //         const meleeDmg = await CombatManager.getDamageFormulas(null, dd);
+    //         dd.options.flavor = meleeDmg.damageFlavor;
+    //         // console.log("dice.js rollDamage", dd.options.forceLarge);
+    //         dd.data.dmgFormulas = dd.options.forceLarge ? meleeDmg.largeDamageFormulas : meleeDmg.damageFormulas;
 
-            // return adjustHPRoll(dd.source, dd.item, dd.action, dd.options.flavor, null, dd.data.damageFormulas, dd.isDamage, dd.dmgAdj);
-            return await DiceManager.adjustHPRoll(dd);
-        }
-    }
+    //         // return adjustHPRoll(dd.source, dd.item, dd.action, dd.options.flavor, null, dd.data.damageFormulas, dd.isDamage, dd.dmgAdj);
+    //         return await DiceManager.adjustHPRoll(dd);
+    //     }
+    // }
 
     // /**
     //  * Attack roll

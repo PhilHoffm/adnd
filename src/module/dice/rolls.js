@@ -1299,11 +1299,11 @@ export class ARSRollSkill extends ARSRollCombat {
         this.label = `CHECK: ${skill?.name}`;
         this.skill = skill;
         if (skill) {
+            this.abilityCheck = skill.system.features.ability !== 'none';
             this.safekey = utilitiesManager.safeKey(skill.name);
             this.checkTarget = this.abilityCheck
                 ? token.actor.system.abilities[skill.system.features.ability].value
                 : skill.system.features.target;
-            this.abilityCheck = skill.system.features.ability !== 'none';
             this.ascending = skill.system.features.type === 'ascending';
             this.descending = skill.system.features.type !== 'ascending';
         }
