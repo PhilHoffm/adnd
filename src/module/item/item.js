@@ -1,6 +1,6 @@
 import { ARS } from '../config.js';
 import * as actionManager from '../apps/action.js';
-import { DiceManager } from '../dice/dice.js';
+import { ARSDice, DiceManager } from '../dice/dice.js';
 import * as effectManager from '../effect/effects.js';
 import * as utilitiesManager from '../utilities.js';
 import * as action from '../apps/action.js';
@@ -362,7 +362,9 @@ export class ARSItem extends Item {
                     },
                     {}
                 );
-                DiceManager.rollSkillCheck(dd);
+                // DiceManager.rollSkillCheck(dd);
+                const actorToken = actor.getToken();
+                const skillCheckRoll = await new ARSDice(actorToken, this).makeSkillRoll();
                 break;
 
             case 'weapon':

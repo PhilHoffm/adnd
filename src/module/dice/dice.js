@@ -5,7 +5,6 @@ import * as effectManager from '../effect/effects.js';
 import { CombatManager } from '../combat/combat.js';
 import * as dialogManager from '../dialog.js';
 import { ARSDamage } from './damage.js';
-import { ARSCheck } from './checks.js';
 import * as debug from '../debug.js';
 import {
     ARSRoll,
@@ -48,6 +47,11 @@ export class ARSDice {
         console.log('dice.js ARSDice constructor', this);
     }
 
+    /**
+     * Make a skill check roll and results
+     *
+     * @param {Boolean} skipSituational
+     */
     async makeSkillRoll(skipSituational) {
         const skillCheck = new ARSRollSkill(this.token, this.skill, undefined, '', this.token.actor.getRollData(), {
             event: this.options?.event,
@@ -56,48 +60,9 @@ export class ARSDice {
         await skillCheck.getMods(skipSituational);
         await skillCheck.rollSkill();
 
-        if (skillCheck.success) {
-        } else {
-        }
         this._playAudioCheck(skillCheck.success, skillCheck.rollMode);
-        const sourceSpeaker = ChatMessage.getSpeaker({ actor: this.token.actor });
-        let cardData = {
-            isGM: game.user.isGM,
-            speaker: sourceSpeaker,
-            //TODO: need to make this "secure" like the other things so players can't see name if not ID'd
-            flavor: `<div data-id="${this.token.id}" class="secure-name">${this.token.name}</div><div>${skillCheck.label}</div>`,
-            passedcheck: skillCheck.success,
-            targetnumber: skillCheck.checkTarget,
-            rolledcheck: skillCheck.total,
-            difference: skillCheck.skillDiff,
-            fumble: skillCheck.fumble,
-            critical: skillCheck.critical,
-            tooltip: await skillCheck.getTooltip(),
-            roll: skillCheck,
-            source: skillCheck.token.actor,
-            // data: data,
-        };
-
-        const content = await renderTemplate('systems/ars/templates/chat/parts/chatCard-check.hbs', cardData);
-        let chatData = {
-            content: content,
-            user: game.user.id,
-            speaker: sourceSpeaker,
-            roll: skillCheck,
-            rollMode: skillCheck.rollMode,
-            type: game.ars.const.CHAT_MESSAGE_TYPES.ROLL,
-            flags: {
-                world: {
-                    context: {
-                        action: this.action,
-                        actorUuid: skillCheck.token.actor.uuid,
-                        itemUuid: this.actionSource?.uuid,
-                    },
-                },
-            },
-        };
-        ChatMessage.create(chatData);
-        console.log('dice.js makeSaveRoll', { skillCheck, chatData });
+        this._sendCheckResultsMessage(skillCheck);
+        console.log('dice.js makeSkillRoll', { skillCheck });
     }
     /**
      * Make a save check
@@ -118,10 +83,12 @@ export class ARSDice {
 
             if (saveRollCheck.success) {
                 switch (this.action.successAction) {
+                    // set save cache up for half damage
                     case 'halve':
                         utilitiesManager.setSaveCache(this.token.actor, target);
                         break;
 
+                    // remove targets that saved
                     case 'remove':
                         game.user.targets.forEach((saved) => {
                             if (saved.id === token.id) {
@@ -146,45 +113,8 @@ export class ARSDice {
                 }
             }
 
-            // Create a Chat Message
-            const sourceSpeaker = ChatMessage.getSpeaker({ actor: this.token.actor });
-            let cardData = {
-                isGM: game.user.isGM,
-                speaker: sourceSpeaker,
-                //TODO: need to make this "secure" like the other things so players can't see name if not ID'd
-                flavor: `<div data-id="${target.id}" class="secure-name">${target.name}</div><div>${saveRollCheck.label}</div>`,
-                passedcheck: saveRollCheck.success,
-                targetnumber: saveRollCheck.saveTarget,
-                rolledcheck: saveRollCheck.total,
-                difference: saveRollCheck.saveDiff,
-                fumble: saveRollCheck.fumble,
-                critical: saveRollCheck.critical,
-                tooltip: await saveRollCheck.getTooltip(),
-                roll: saveRollCheck,
-                source: saveRollCheck.token.actor,
-                // data: data,
-            };
-
-            const content = await renderTemplate('systems/ars/templates/chat/parts/chatCard-check.hbs', cardData);
-            let chatData = {
-                content: content,
-                user: game.user.id,
-                speaker: sourceSpeaker,
-                roll: saveRollCheck,
-                rollMode: saveRollCheck.rollMode,
-                type: game.ars.const.CHAT_MESSAGE_TYPES.ROLL,
-                flags: {
-                    world: {
-                        context: {
-                            action: this.action,
-                            actorUuid: saveRollCheck.token.actor.uuid,
-                            itemUuid: this.actionSource?.uuid,
-                        },
-                    },
-                },
-            };
-            ChatMessage.create(chatData);
-            console.log('dice.js makeSaveRoll', { saveRollCheck, chatData });
+            this._sendCheckResultsMessage(saveRollCheck);
+            console.log('dice.js makeSaveRoll', { saveRollCheck });
         }
 
         if (!game.user.targets.size) {
@@ -197,6 +127,50 @@ export class ARSDice {
         return this;
     }
 
+    /**
+     *
+     * Send chat card with results of check (save/skill)
+     *
+     * @param {*} roll
+     */
+    async _sendCheckResultsMessage(roll) {
+        const sourceSpeaker = ChatMessage.getSpeaker({ actor: this.token.actor });
+        let cardData = {
+            isGM: game.user.isGM,
+            speaker: sourceSpeaker,
+            flavor: `<div data-id="${this.token.id}" class="secure-name">${this.token.name}</div><div>${roll.label}</div>`,
+            passedcheck: roll.success,
+            targetnumber: roll.checkTarget,
+            rolledcheck: roll.total,
+            difference: roll.checkDiff,
+            fumble: roll.fumble,
+            critical: roll.critical,
+            tooltip: await roll.getTooltip(),
+            roll: roll,
+            source: roll.token.actor,
+            // data: data,
+        };
+
+        const content = await renderTemplate('systems/ars/templates/chat/parts/chatCard-check.hbs', cardData);
+        let chatData = {
+            content: content,
+            user: game.user.id,
+            speaker: sourceSpeaker,
+            roll: roll,
+            rollMode: roll.rollMode,
+            type: game.ars.const.CHAT_MESSAGE_TYPES.ROLL,
+            flags: {
+                world: {
+                    context: {
+                        action: this.action,
+                        actorUuid: roll.token.actor.uuid,
+                        itemUuid: this.actionSource?.uuid,
+                    },
+                },
+            },
+        };
+        return ChatMessage.create(chatData);
+    }
     /**
      *
      * Roll and apply damage
@@ -369,8 +343,13 @@ export class ARSDice {
         }
     }
 
-    // play success/failure sound with delay so dice have finished rolling
-    // non-public rolls wont play sounds for players but will for GM
+    /**
+     * play success/failure sound with delay so dice have finished rolling
+     * non-public rolls wont play sounds for players but will for GM
+     *
+     * @param {Boolean} success
+     * @param {String} rollMode
+     */
     _playAudioCheck(success = true, rollMode = 'publicroll') {
         const audioPlayTriggers = game.settings.get('ars', 'audioPlayTriggers');
         const audioTriggersVolume = game.settings.get('ars', 'audioTriggersVolume');
@@ -400,8 +379,11 @@ export class ARSDice {
             }
         }
     }
+
     /**
      * Check and play sounds for an attack with weapon
+     *
+     * @param {Object} roll
      */
     _playAttackSounds(roll) {
         if (this.weapon?.system?.audio?.success && this.weapon?.system?.audio?.failure) {
@@ -704,7 +686,7 @@ export class ARSDice {
             });
         return { label, hitSuccess };
     }
-}
+} // -------------------------------------------------------- END ARSDice
 
 export class DiceManager {
     // export { default as DamageRoll } from "./damage.js";
@@ -752,60 +734,60 @@ export class DiceManager {
         }
     }
 
-    static playAudioMelee(success = true, rollMode = 'publicroll', crit = false) {
-        const audioPlayTriggers = game.settings.get('ars', 'audioPlayTriggers');
-        const audioTriggersVolume = game.settings.get('ars', 'audioTriggersVolume');
-        // console.log("dice.js playAudioMelee", { success, rollMode, crit, audioPlayTriggers, audioTriggersVolume }, ARS.sounds.combat['melee-hit'], ARS.sounds.combat['melee-miss'])
-        if (audioPlayTriggers) {
-            const audioTriggerMeleeHit = game.settings.get('ars', 'audioTriggerMeleeHit');
-            const audioTriggerMeleeCrit = game.settings.get('ars', 'audioTriggerMeleeCrit');
-            const audioTriggerMeleeMiss = game.settings.get('ars', 'audioTriggerMeleeMiss');
+    // static playAudioMelee(success = true, rollMode = 'publicroll', crit = false) {
+    //     const audioPlayTriggers = game.settings.get('ars', 'audioPlayTriggers');
+    //     const audioTriggersVolume = game.settings.get('ars', 'audioTriggersVolume');
+    //     // console.log("dice.js playAudioMelee", { success, rollMode, crit, audioPlayTriggers, audioTriggersVolume }, ARS.sounds.combat['melee-hit'], ARS.sounds.combat['melee-miss'])
+    //     if (audioPlayTriggers) {
+    //         const audioTriggerMeleeHit = game.settings.get('ars', 'audioTriggerMeleeHit');
+    //         const audioTriggerMeleeCrit = game.settings.get('ars', 'audioTriggerMeleeCrit');
+    //         const audioTriggerMeleeMiss = game.settings.get('ars', 'audioTriggerMeleeMiss');
 
-            if (['publicroll', 'selfroll', 'gmroll'].includes(rollMode)) {
-                const _waitforit = setTimeout(
-                    async () =>
-                        AudioHelper.play(
-                            {
-                                src: success ? (crit ? audioTriggerMeleeCrit : audioTriggerMeleeHit) : audioTriggerMeleeMiss,
-                                volume: audioTriggersVolume,
-                            },
-                            rollMode === 'publicroll'
-                        ),
-                    game.dice3d ? 2500 : 0
-                );
-            }
-        }
-    }
-    static playAudioMissile(success = true, rollMode = 'publicroll', crit = false) {
-        const audioPlayTriggers = game.settings.get('ars', 'audioPlayTriggers');
-        const audioTriggersVolume = game.settings.get('ars', 'audioTriggersVolume');
-        console.log('dice.js playAudioMissile', {
-            success,
-            rollMode,
-            crit,
-            audioPlayTriggers,
-            audioTriggersVolume,
-        });
-        if (audioPlayTriggers) {
-            const audioTriggerRangeHit = game.settings.get('ars', 'audioTriggerRangeHit');
-            const audioTriggerRangeMiss = game.settings.get('ars', 'audioTriggerRangeMiss');
-            const audioTriggerRangeCrit = game.settings.get('ars', 'audioTriggerRangeCrit');
+    //         if (['publicroll', 'selfroll', 'gmroll'].includes(rollMode)) {
+    //             const _waitforit = setTimeout(
+    //                 async () =>
+    //                     AudioHelper.play(
+    //                         {
+    //                             src: success ? (crit ? audioTriggerMeleeCrit : audioTriggerMeleeHit) : audioTriggerMeleeMiss,
+    //                             volume: audioTriggersVolume,
+    //                         },
+    //                         rollMode === 'publicroll'
+    //                     ),
+    //                 game.dice3d ? 2500 : 0
+    //             );
+    //         }
+    //     }
+    // }
+    // static playAudioMissile(success = true, rollMode = 'publicroll', crit = false) {
+    //     const audioPlayTriggers = game.settings.get('ars', 'audioPlayTriggers');
+    //     const audioTriggersVolume = game.settings.get('ars', 'audioTriggersVolume');
+    //     console.log('dice.js playAudioMissile', {
+    //         success,
+    //         rollMode,
+    //         crit,
+    //         audioPlayTriggers,
+    //         audioTriggersVolume,
+    //     });
+    //     if (audioPlayTriggers) {
+    //         const audioTriggerRangeHit = game.settings.get('ars', 'audioTriggerRangeHit');
+    //         const audioTriggerRangeMiss = game.settings.get('ars', 'audioTriggerRangeMiss');
+    //         const audioTriggerRangeCrit = game.settings.get('ars', 'audioTriggerRangeCrit');
 
-            if (['publicroll', 'selfroll', 'gmroll'].includes(rollMode)) {
-                const _waitforit = setTimeout(
-                    async () =>
-                        AudioHelper.play(
-                            {
-                                src: success ? (crit ? audioTriggerRangeCrit : audioTriggerRangeHit) : audioTriggerRangeMiss,
-                                volume: audioTriggersVolume,
-                            },
-                            rollMode === 'publicroll'
-                        ),
-                    game.dice3d ? 2500 : 0
-                );
-            }
-        }
-    }
+    //         if (['publicroll', 'selfroll', 'gmroll'].includes(rollMode)) {
+    //             const _waitforit = setTimeout(
+    //                 async () =>
+    //                     AudioHelper.play(
+    //                         {
+    //                             src: success ? (crit ? audioTriggerRangeCrit : audioTriggerRangeHit) : audioTriggerRangeMiss,
+    //                             volume: audioTriggersVolume,
+    //                         },
+    //                         rollMode === 'publicroll'
+    //                     ),
+    //                 game.dice3d ? 2500 : 0
+    //             );
+    //         }
+    //     }
+    // }
     /**
      *
      * Process the ability check
@@ -1874,166 +1856,166 @@ export class DiceManager {
     //     return roll;
     // }
 
-    /**
-     *
-     * Return a modifier formula when using a weapon type versus a armor type
-     *
-     * @param {Object} sourceActor attacker
-     * @param {Object} targetActor target
-     * @param {Object} weaponUsed weapon item used to attack
-     * @returns
-     */
-    static getWVAMod(sourceActor, targetActor, weaponUsed, actionDmgType = undefined) {
-        console.log('getWVAMod', { sourceActor, targetActor, weaponUsed });
+    // /**
+    //  *
+    //  * Return a modifier formula when using a weapon type versus a armor type
+    //  *
+    //  * @param {Object} sourceActor attacker
+    //  * @param {Object} targetActor target
+    //  * @param {Object} weaponUsed weapon item used to attack
+    //  * @returns
+    //  */
+    // static getWVAMod(sourceActor, targetActor, weaponUsed, actionDmgType = undefined) {
+    //     console.log('getWVAMod', { sourceActor, targetActor, weaponUsed });
 
-        // Validate the input to check if all required variables are present
-        function isValidInput(sourceActor, targetActor) {
-            return sourceActor && targetActor;
-        }
+    //     // Validate the input to check if all required variables are present
+    //     function isValidInput(sourceActor, targetActor) {
+    //         return sourceActor && targetActor;
+    //     }
 
-        // Find worn armor for the target actor
-        function findArmor(targetActor) {
-            return targetActor.armors.find((armor) => armor.isWornArmor);
-        }
+    //     // Find worn armor for the target actor
+    //     function findArmor(targetActor) {
+    //         return targetActor.armors.find((armor) => armor.isWornArmor);
+    //     }
 
-        // Find worn shield for the target actor
-        function findShield(targetActor) {
-            return targetActor.armors.find((shield) => shield.isWornShield);
-        }
+    //     // Find worn shield for the target actor
+    //     function findShield(targetActor) {
+    //         return targetActor.armors.find((shield) => shield.isWornShield);
+    //     }
 
-        // Calculate damage modifier formula for variant 1
-        function getFormulaForVariant1(weaponUsed, armorWorn, shieldWorn) {
-            // Get weapon style or default to empty string
-            if (!weaponUsed || weaponUsed.type !== 'weapon') return '';
+    //     // Calculate damage modifier formula for variant 1
+    //     function getFormulaForVariant1(weaponUsed, armorWorn, shieldWorn) {
+    //         // Get weapon style or default to empty string
+    //         if (!weaponUsed || weaponUsed.type !== 'weapon') return '';
 
-            const weaponStyle = weaponUsed.system?.weaponstyle ?? '';
+    //         const weaponStyle = weaponUsed.system?.weaponstyle ?? '';
 
-            // Return empty formula if no armor is worn or weapon style is missing
-            if (!armorWorn || !weaponStyle) {
-                return '';
-            }
+    //         // Return empty formula if no armor is worn or weapon style is missing
+    //         if (!armorWorn || !weaponStyle) {
+    //             return '';
+    //         }
 
-            // Calculate armor class type considering the worn shield
-            let acType = shieldWorn ? armorWorn.system.protection.ac - 1 : armorWorn.system.protection.ac;
-            acType = Math.max(0, Math.min(10, acType));
+    //         // Calculate armor class type considering the worn shield
+    //         let acType = shieldWorn ? armorWorn.system.protection.ac - 1 : armorWorn.system.protection.ac;
+    //         acType = Math.max(0, Math.min(10, acType));
 
-            // Fetch damage modifier based on variant, weapon style, and armor class type
-            const variant = 1;
-            const dmgMod = game.ars.config.weaponVarmor[variant]?.[weaponStyle]?.[acType] ?? 0;
+    //         // Fetch damage modifier based on variant, weapon style, and armor class type
+    //         const variant = 1;
+    //         const dmgMod = game.ars.config.weaponVarmor[variant]?.[weaponStyle]?.[acType] ?? 0;
 
-            // Return damage modifier or empty string if no modifier is found
-            return dmgMod ? `${dmgMod}` : '';
-        }
+    //         // Return damage modifier or empty string if no modifier is found
+    //         return dmgMod ? `${dmgMod}` : '';
+    //     }
 
-        // Calculate damage modifier formula for variant 2
-        function getFormulaForVariant2(weaponUsed, armorWorn, damageType) {
-            // Return empty formula if no armor is worn
-            if (!armorWorn || !damageType) {
-                return '';
-            }
+    //     // Calculate damage modifier formula for variant 2
+    //     function getFormulaForVariant2(weaponUsed, armorWorn, damageType) {
+    //         // Return empty formula if no armor is worn
+    //         if (!armorWorn || !damageType) {
+    //             return '';
+    //         }
 
-            // Get armor style or default to empty string
-            const armorStyle = armorWorn.system?.armorstyle ?? '';
-            if (!armorStyle) {
-                return '';
-            }
+    //         // Get armor style or default to empty string
+    //         const armorStyle = armorWorn.system?.armorstyle ?? '';
+    //         if (!armorStyle) {
+    //             return '';
+    //         }
 
-            // Fetch damage modifier based on variant, armor style, and damage type
-            const variant = 2;
-            const dmgMod = game.ars.config.weaponVarmor[variant]?.[armorStyle]?.[damageType] ?? 0;
+    //         // Fetch damage modifier based on variant, armor style, and damage type
+    //         const variant = 2;
+    //         const dmgMod = game.ars.config.weaponVarmor[variant]?.[armorStyle]?.[damageType] ?? 0;
 
-            // Return damage modifier or empty string if no modifier is found
-            return dmgMod ? `${dmgMod}` : '';
-        }
+    //         // Return damage modifier or empty string if no modifier is found
+    //         return dmgMod ? `${dmgMod}` : '';
+    //     }
 
-        // Check input validity before proceeding
-        if (!isValidInput(sourceActor, targetActor)) {
-            return '';
-        }
+    //     // Check input validity before proceeding
+    //     if (!isValidInput(sourceActor, targetActor)) {
+    //         return '';
+    //     }
 
-        // Fetch the game variant and worn armor and shield
-        const variant = parseInt(game.ars.config.settings.systemVariant);
-        const wVaEnabled = game.settings.get('ars', 'weaponVarmor');
-        const armorWorn = findArmor(targetActor);
-        const shieldWorn = findShield(targetActor);
+    //     // Fetch the game variant and worn armor and shield
+    //     const variant = parseInt(game.ars.config.settings.systemVariant);
+    //     const wVaEnabled = game.settings.get('ars', 'weaponVarmor');
+    //     const armorWorn = findArmor(targetActor);
+    //     const shieldWorn = findShield(targetActor);
 
-        // Calculate attack modifier based on the game variant
-        if (wVaEnabled) {
-            if (variant <= 1) {
-                return getFormulaForVariant1(weaponUsed, armorWorn, shieldWorn);
-            } else if (variant === 2) {
-                return getFormulaForVariant2(weaponUsed, armorWorn, actionDmgType);
-            }
-        }
+    //     // Calculate attack modifier based on the game variant
+    //     if (wVaEnabled) {
+    //         if (variant <= 1) {
+    //             return getFormulaForVariant1(weaponUsed, armorWorn, shieldWorn);
+    //         } else if (variant === 2) {
+    //             return getFormulaForVariant2(weaponUsed, armorWorn, actionDmgType);
+    //         }
+    //     }
 
-        return '';
-    }
+    //     return '';
+    // }
 
     /**
      *
      * Roll formulas and adjust health
      *
      */
-    static async adjustHPRoll(dd, targetToken = null) {
-        const sourceName = dd.action ? dd.action.name : dd.item.name;
-        // console.log("dice.js adjustHPRoll", { sourceActor, sourceItem, sourceAction, damageFlavor, sourceName, targetToken, damageFormulas, bDamage });
+    // static async adjustHPRoll(dd, targetToken = null) {
+    //     const sourceName = dd.action ? dd.action.name : dd.item.name;
+    //     // console.log("dice.js adjustHPRoll", { sourceActor, sourceItem, sourceAction, damageFlavor, sourceName, targetToken, damageFormulas, bDamage });
 
-        // this does all the rolls.
-        await CombatManager.getRolledDamage(dd);
-        // let aTargets = game.user.targets;
-        // if someone is using a weapon, flush and set to only that one target
-        // since they roll damage for each target individually
-        if (targetToken) dd.data.targets = new Set().add(targetToken);
-        const ammo = await dd.item?.getAmmo(true);
-        if (!dd.targets.size > 0) {
-            const rdmg = await CombatManager.applyDamageAdjustments(
-                dd.source,
-                null,
-                dd.item,
-                dd.action,
-                dd.isDamage,
-                dd.data.dmgDone,
-                ammo
-            );
-            await CombatManager.sendHealthAdjustChatCard(
-                dd.source,
-                null,
-                dd.isDamage,
-                dd.data.rolled,
-                rdmg.total,
-                rdmg.types,
-                dd.flavor,
-                sourceName,
-                dd.rollMode
-            );
-        } else {
-            for (let target of dd.targets) {
-                const rdmg = await CombatManager.applyDamageAdjustments(
-                    dd.source,
-                    target,
-                    dd.item,
-                    dd.action,
-                    dd.isDamage,
-                    dd.data.dmgDone,
-                    ammo
-                );
-                await CombatManager.sendHealthAdjustChatCard(
-                    dd.source,
-                    target,
-                    dd.isDamage,
-                    dd.data.rolled,
-                    rdmg.total,
-                    rdmg.types,
-                    dd.flavor,
-                    sourceName,
-                    dd.rollMode
-                );
+    //     // this does all the rolls.
+    //     await CombatManager.getRolledDamage(dd);
+    //     // let aTargets = game.user.targets;
+    //     // if someone is using a weapon, flush and set to only that one target
+    //     // since they roll damage for each target individually
+    //     if (targetToken) dd.data.targets = new Set().add(targetToken);
+    //     const ammo = await dd.item?.getAmmo(true);
+    //     if (!dd.targets.size > 0) {
+    //         const rdmg = await CombatManager.applyDamageAdjustments(
+    //             dd.source,
+    //             null,
+    //             dd.item,
+    //             dd.action,
+    //             dd.isDamage,
+    //             dd.data.dmgDone,
+    //             ammo
+    //         );
+    //         await CombatManager.sendHealthAdjustChatCard(
+    //             dd.source,
+    //             null,
+    //             dd.isDamage,
+    //             dd.data.rolled,
+    //             rdmg.total,
+    //             rdmg.types,
+    //             dd.flavor,
+    //             sourceName,
+    //             dd.rollMode
+    //         );
+    //     } else {
+    //         for (let target of dd.targets) {
+    //             const rdmg = await CombatManager.applyDamageAdjustments(
+    //                 dd.source,
+    //                 target,
+    //                 dd.item,
+    //                 dd.action,
+    //                 dd.isDamage,
+    //                 dd.data.dmgDone,
+    //                 ammo
+    //             );
+    //             await CombatManager.sendHealthAdjustChatCard(
+    //                 dd.source,
+    //                 target,
+    //                 dd.isDamage,
+    //                 dd.data.rolled,
+    //                 rdmg.total,
+    //                 rdmg.types,
+    //                 dd.flavor,
+    //                 sourceName,
+    //                 dd.rollMode
+    //             );
 
-                // system variant 2 uses armor damage system, 1 armor damage per die of damage
-                CombatManager.armorDamage(target, dd);
-            } // end for targetToken
-        }
-    }
+    //             // system variant 2 uses armor damage system, 1 armor damage per die of damage
+    //             CombatManager.armorDamage(target, dd);
+    //         } // end for targetToken
+    //     }
+    // }
 
     /**
      *
@@ -2301,156 +2283,120 @@ export class DiceManager {
      * @param {*} skillItem  The skill item object
      * @returns
      */
-    static async rollSkillCheck(dd) {
-        console.log('dice.js rollSkillCheck ', { dd });
-        const abilityCheck = dd.item.system.features.ability !== 'none';
+    // static async rollSkillCheck(dd) {
+    //     console.log('dice.js rollSkillCheck ', { dd });
+    //     const abilityCheck = dd.item.system.features.ability !== 'none';
 
-        dd.options.rollAscending = dd.item.system.features.type === 'ascending';
-        const targetType = dd.options.rollAscending ? 'above' : 'below';
-        dd.options.formula = dd.item.system.features.formula;
+    //     dd.options.rollAscending = dd.item.system.features.type === 'ascending';
+    //     const targetType = dd.options.rollAscending ? 'above' : 'below';
+    //     dd.options.formula = dd.item.system.features.formula;
 
-        let nTarget, checkName, slugifyCheckName;
+    //     let nTarget, checkName, slugifyCheckName;
 
-        // this is an ability check type.
-        if (abilityCheck) {
-            nTarget = dd.source.system.abilities[dd.item.system.features.ability].value;
-            checkName = game.i18n.localize(`ARS.abilityTypes.${dd.item.system.features.ability}`);
-        } else {
-            // this is a skill check, general type
-            checkName = dd.item.name;
-            // slugifyCheckName = checkName.slugify({ strict: true });
-            slugifyCheckName = utilitiesManager.safeKey(checkName);
-            nTarget = dd.item.system.features.target;
-        }
-        // save this for flavor text output
-        const baseTarget = nTarget;
-        const targetFormula =
-            slugifyCheckName && dd.source.system.mods.skill?.[slugifyCheckName]
-                ? `${nTarget} +@mods.skill.${slugifyCheckName}`
-                : nTarget;
-        nTarget = utilitiesManager.evaluateFormulaValue(targetFormula, dd.source.getRollData());
-        nTarget = parseInt(nTarget);
+    //     // this is an ability check type.
+    //     if (abilityCheck) {
+    //         nTarget = dd.source.system.abilities[dd.item.system.features.ability].value;
+    //         checkName = game.i18n.localize(`ARS.abilityTypes.${dd.item.system.features.ability}`);
+    //     } else {
+    //         // this is a skill check, general type
+    //         checkName = dd.item.name;
+    //         // slugifyCheckName = checkName.slugify({ strict: true });
+    //         slugifyCheckName = utilitiesManager.safeKey(checkName);
+    //         nTarget = dd.item.system.features.target;
+    //     }
+    //     // save this for flavor text output
+    //     const baseTarget = nTarget;
+    //     const targetFormula =
+    //         slugifyCheckName && dd.source.system.mods.skill?.[slugifyCheckName]
+    //             ? `${nTarget} +@mods.skill.${slugifyCheckName}`
+    //             : nTarget;
+    //     nTarget = utilitiesManager.evaluateFormulaValue(targetFormula, dd.source.getRollData());
+    //     nTarget = parseInt(nTarget);
 
-        /// apply modifiers, set label, run roll
-        const mods = [];
-        let mod = 0;
-        // array of all the "direct" modifiers to this skill. These are manually set on the skill for customization
-        ['class', 'background', 'ability', 'armor', 'item', 'race', 'other'].forEach((modType) => {
-            // console.log("dice.js rollSkillCheck", { modType });
-            // console.log("dice.js rollSkillCheck skillItem.system.features.modifiers[modType]", skillItem.system.features.modifiers[modType]);
+    //     /// apply modifiers, set label, run roll
+    //     const mods = [];
+    //     let mod = 0;
+    //     // array of all the "direct" modifiers to this skill. These are manually set on the skill for customization
+    //     ['class', 'background', 'ability', 'armor', 'item', 'race', 'other'].forEach((modType) => {
+    //         // console.log("dice.js rollSkillCheck", { modType });
+    //         // console.log("dice.js rollSkillCheck skillItem.system.features.modifiers[modType]", skillItem.system.features.modifiers[modType]);
 
-            if (dd.item.system.features.modifiers[modType]) {
-                mods.push(`@${modType}`);
-                mod += parseInt(dd.item.system.features.modifiers[modType] || 0);
-            }
-        });
-        // apply mods from items like armor/race/etc for this skill
-        const equipmentModifiers = dd.source.getEquipmentSkillMods(dd.item.name);
-        if (equipmentModifiers.total) {
-            mod += equipmentModifiers.total;
-            mods.push(equipmentModifiers.modItemList.join(' + '));
-        }
+    //         if (dd.item.system.features.modifiers[modType]) {
+    //             mods.push(`@${modType}`);
+    //             mod += parseInt(dd.item.system.features.modifiers[modType] || 0);
+    //         }
+    //     });
+    //     // apply mods from items like armor/race/etc for this skill
+    //     const equipmentModifiers = dd.source.getEquipmentSkillMods(dd.item.name);
+    //     if (equipmentModifiers.total) {
+    //         mod += equipmentModifiers.total;
+    //         mods.push(equipmentModifiers.modItemList.join(' + '));
+    //     }
 
-        // not sure what use the formula will be in future but here it is.
+    //     // not sure what use the formula will be in future but here it is.
 
-        const modFormula = dd.item.system.features.modifiers.formula ? dd.item.system.features.modifiers.formula : 0;
-        let modRoll = modFormula ? utilitiesManager.evaluateFormulaValue(modFormula, dd.source.getRollData()) : '';
-        if (
-            (typeof Number(modFormula) === 'number' && parseInt(modFormula)) ||
-            (typeof Number(modFormula) !== 'number' && modFormula)
-        ) {
-            mods.push('@skillMod');
-        }
-        // if (!abilityCheck) modFormula = (-modFormula);
-        // total up all the mods into target. On decending checks we add the "direct" mods to the "target" (the higher the easier to success)
-        if (dd.options.rollAscending) {
-            nTarget -= mod;
-        } else {
-            nTarget += mod;
-        }
+    //     const modFormula = dd.item.system.features.modifiers.formula ? dd.item.system.features.modifiers.formula : 0;
+    //     let modRoll = modFormula ? utilitiesManager.evaluateFormulaValue(modFormula, dd.source.getRollData()) : '';
+    //     if (
+    //         (typeof Number(modFormula) === 'number' && parseInt(modFormula)) ||
+    //         (typeof Number(modFormula) !== 'number' && modFormula)
+    //     ) {
+    //         mods.push('@skillMod');
+    //     }
+    //     // if (!abilityCheck) modFormula = (-modFormula);
+    //     // total up all the mods into target. On decending checks we add the "direct" mods to the "target" (the higher the easier to success)
+    //     if (dd.options.rollAscending) {
+    //         nTarget -= mod;
+    //     } else {
+    //         nTarget += mod;
+    //     }
 
-        if (abilityCheck) {
-            dd.options.formula += (dd.options.formula && modRoll ? ' + ' : '') + (modRoll ? `${-modRoll}` : '');
-        } else {
-            dd.options.formula += (dd.options.formula && modRoll ? ' + ' : '') + (modRoll ? `${modRoll}` : '');
-        }
+    //     if (abilityCheck) {
+    //         dd.options.formula += (dd.options.formula && modRoll ? ' + ' : '') + (modRoll ? `${-modRoll}` : '');
+    //     } else {
+    //         dd.options.formula += (dd.options.formula && modRoll ? ' + ' : '') + (modRoll ? `${modRoll}` : '');
+    //     }
 
-        const targetFlavor =
-            `${baseTarget}` +
-            (dd.source.system.mods.skill?.[slugifyCheckName] ? ` + @mods.skill.${slugifyCheckName}` : '') +
-            (!abilityCheck ? ` + ` + mods.join(' + ') : '');
+    //     const targetFlavor =
+    //         `${baseTarget}` +
+    //         (dd.source.system.mods.skill?.[slugifyCheckName] ? ` + @mods.skill.${slugifyCheckName}` : '') +
+    //         (!abilityCheck ? ` + ` + mods.join(' + ') : '');
 
-        // console.log("dice.js rollSkillCheck", { modFormula, slugifyCheckName, modRoll, modSlug }, dd.options.formula);
-        dd.options.targetNumber = nTarget;
-        if (dd.item.name === checkName) {
-            dd.options.label = `Checking ${checkName}, target at or ${targetType} ${dd.options.targetNumber}`;
-        } else {
-            dd.options.label = `${dd.item.name}: Checking ${checkName}, target at or ${targetType} ${dd.options.targetNumber}`;
-        }
+    //     // console.log("dice.js rollSkillCheck", { modFormula, slugifyCheckName, modRoll, modSlug }, dd.options.formula);
+    //     dd.options.targetNumber = nTarget;
+    //     if (dd.item.name === checkName) {
+    //         dd.options.label = `Checking ${checkName}, target at or ${targetType} ${dd.options.targetNumber}`;
+    //     } else {
+    //         dd.options.label = `${dd.item.name}: Checking ${checkName}, target at or ${targetType} ${dd.options.targetNumber}`;
+    //     }
 
-        if (dd.source.system?.mods?.check?.formula) {
-            dd.options.formula += `${abilityCheck || !dd.options.rollAscending ? '-' : '+'} @mods.check.formula`;
-        }
-        if (dd.source.system?.mods?.check?.value) {
-            dd.options.formula += `${abilityCheck || !dd.options.rollAscending ? '-' : '+'} @mods.check.value`;
-        }
+    //     if (dd.source.system?.mods?.check?.formula) {
+    //         dd.options.formula += `${abilityCheck || !dd.options.rollAscending ? '-' : '+'} @mods.check.formula`;
+    //     }
+    //     if (dd.source.system?.mods?.check?.value) {
+    //         dd.options.formula += `${abilityCheck || !dd.options.rollAscending ? '-' : '+'} @mods.check.value`;
+    //     }
 
-        const roll = await DiceManager.systemRoll(
-            dd.source,
-            dd.source.getRollData(),
-            dd.label,
-            dd.formula,
-            dd.options.targetNumber,
-            dd.data.event?.ctrlKey,
-            dd.options.rollAscending,
-            targetFlavor,
-            dd.item,
-            dd.action,
-            dd.event
-        );
+    //     const roll = await DiceManager.systemRoll(
+    //         dd.source,
+    //         dd.source.getRollData(),
+    //         dd.label,
+    //         dd.formula,
+    //         dd.options.targetNumber,
+    //         dd.data.event?.ctrlKey,
+    //         dd.options.rollAscending,
+    //         targetFlavor,
+    //         dd.item,
+    //         dd.action,
+    //         dd.event
+    //     );
 
-        // play sound for using skill
-        dd.item.playAudio();
+    //     // play sound for using skill
+    //     dd.item.playAudio();
 
-        DiceManager.playAudioCheck(roll.bSuccess, roll.rollMode);
-        Hooks.call('postRollSkill', dd.source, roll.bSuccess, checkName);
-        return roll;
-    }
+    //     DiceManager.playAudioCheck(roll.bSuccess, roll.rollMode);
+    //     Hooks.call('postRollSkill', dd.source, roll.bSuccess, checkName);
+    //     return roll;
+    // }
 
-    /**
-     *
-     * This takes a dice string like 2-5 and figures out a way
-     * to make it a dice roll (2d3-1, 1d4+1/etc)
-     *
-     * Old NPC entries have this ;(
-     *
-     * @param {String} diceString
-     * @returns
-     */
-    static diceFixer(diceString) {
-        let fixedRoll = '';
-        const rollValues = diceString.match(/^(\d+)[\-](\d+)$/);
-        let nCount = rollValues[1];
-        let nSize = rollValues[2];
-        if (nCount === 1) {
-            fixedRoll = `${nCount}d${nSize}`;
-        } else {
-            const nSizeAdjusted = Math.floor(nSize / nCount);
-            const nRemainder = nSize % nCount; // nSize - (nSizeAdjusted * nCount);
-
-            if (nCount > nSizeAdjusted) {
-                fixedRoll = `${nSizeAdjusted}d${nCount}`;
-            } else {
-                fixedRoll = `${nCount}d${nSizeAdjusted}`;
-            }
-
-            if (nRemainder > 0) {
-                fixedRoll += `+ ${nRemainder}`;
-            } else if (nRemainder < 0) {
-                fixedRoll += `${nRemainder}`;
-            }
-        }
-
-        return fixedRoll;
-    }
 }

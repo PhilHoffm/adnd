@@ -426,7 +426,7 @@ function createActionFromDamage(object, damageList, actionBundle, actionName = '
             } catch (err) {}
 
             if (diceString) {
-                diceString = DiceManager.diceFixer(diceString[0]);
+                diceString = utilitiesManager.diceFixer(diceString[0]);
             } else {
                 diceString = dmg;
             }

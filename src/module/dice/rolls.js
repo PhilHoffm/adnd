@@ -1271,7 +1271,7 @@ export class ARSRollSave extends ARSRollCombat {
         this.fumble = naturalRoll == 1;
         this.critical = naturalRoll == 20;
         this.success = roll.total >= this.saveTarget;
-        this.saveDiff = Math.abs(roll.total - this.saveTarget);
+        this.checkDiff = Math.abs(roll.total - this.saveTarget);
 
         console.log('rolls.js rollSave  this', this, { roll });
         console.log('rolls.js rollSave END');
@@ -1454,7 +1454,7 @@ export class ARSRollSkill extends ARSRollCombat {
         this.fumble = naturalRoll == 1;
         this.critical = naturalRoll == 20;
         this.success = this.ascending ? roll.total >= this.checkTarget : roll.total <= this.checkTarget;
-        this.skillDiff = Math.abs(roll.total - this.checkTarget);
+        this.checkDiff = Math.abs(roll.total - this.checkTarget);
 
         console.log('rolls.js rollSkill  this', this, { roll });
         console.log('rolls.js rollSkill END');

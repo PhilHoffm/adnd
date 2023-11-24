@@ -2234,5 +2234,43 @@ export function safeKey(str) {
     return key;
 }
 
+
+    /**
+     *
+     * This takes a dice string like 2-5 and figures out a way
+     * to make it a dice roll (2d3-1, 1d4+1/etc)
+     *
+     * Old NPC entries have this ;(
+     *
+     * @param {String} diceString
+     * @returns
+     */
+    export function diceFixer(diceString) {
+        let fixedRoll = '';
+        const rollValues = diceString.match(/^(\d+)[\-](\d+)$/);
+        let nCount = rollValues[1];
+        let nSize = rollValues[2];
+        if (nCount === 1) {
+            fixedRoll = `${nCount}d${nSize}`;
+        } else {
+            const nSizeAdjusted = Math.floor(nSize / nCount);
+            const nRemainder = nSize % nCount; // nSize - (nSizeAdjusted * nCount);
+
+            if (nCount > nSizeAdjusted) {
+                fixedRoll = `${nSizeAdjusted}d${nCount}`;
+            } else {
+                fixedRoll = `${nCount}d${nSizeAdjusted}`;
+            }
+
+            if (nRemainder > 0) {
+                fixedRoll += `+ ${nRemainder}`;
+            } else if (nRemainder < 0) {
+                fixedRoll += `${nRemainder}`;
+            }
+        }
+
+        return fixedRoll;
+    }
+
 // export async function dothis() {
 // }
