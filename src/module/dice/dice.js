@@ -23,6 +23,10 @@ import {
 /**
  *
  * Attack with weapon, action, make save, check, cast spell
+ * 
+ * Had to try and make this work as best I could without
+ * token/target for folks that dont play with maps. It will
+ * allow rolls from sheets and general messages in chat.
  *
  */
 export class ARSDice {

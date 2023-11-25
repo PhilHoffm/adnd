@@ -4,6 +4,12 @@ import { ARSToken, ARSTokenDocument } from '../token/token.js';
 import * as utilitiesManager from '../utilities.js';
 import { CombatManager } from '../combat/combat.js';
 
+/**
+ * All the related info related to damage (not rolls)
+ *
+ * adjustments, resists/absorbs/etc and damage message
+ *
+ */
 export class ARSDamage {
     /**
      *
