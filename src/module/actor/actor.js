@@ -2646,7 +2646,7 @@ export class ARSActor extends Actor {
      * @param {*} item
      */
     async _makeAttackWithItem(event, item) {
-        const source = this.getToken();
+        const source = this.getToken() || this;
         const diceAction = await new ARSDice(source, item, { event }).makeWeaponAttack();
     }
 

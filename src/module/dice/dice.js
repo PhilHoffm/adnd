@@ -153,7 +153,7 @@ export class ARSDice {
     async makeAbilityCheckRoll(abilityType, formula, automatedCheck = false) {
         async function _makeAbilityCheck(target) {
             const abilityRollCheck = new ARSRollAbilityCheck(
-                this.token,
+                this.token ? this.token : this.actor,
                 abilityType,
                 target,
                 formula || 'd20',
@@ -192,7 +192,7 @@ export class ARSDice {
      * @param {Boolean} skipSituational
      */
     async makeSkillRoll(skipSituational) {
-        const skillCheck = new ARSRollSkill(this.token, this.skill, undefined, '', this.actor.getRollData(), {
+        const skillCheck = new ARSRollSkill(this.token ? this.token : this.actor, this.skill, undefined, '', this.actor.getRollData(), {
             event: this.options?.event,
             skipSitiational: this.options?.event?.ctrlKey,
         });
@@ -212,7 +212,7 @@ export class ARSDice {
     async makeSaveRoll(automatedSave = false, saveType = undefined) {
         async function _makeSave(target) {
             const saveRollCheck = new ARSRollSave(
-                this.token,
+                this.token ? this.token : this.actor,
                 saveType ? saveType : this.action,
                 target,
                 'd20',
@@ -303,7 +303,7 @@ export class ARSDice {
             critical: roll.critical,
             tooltip: await roll.getTooltip(),
             roll: roll,
-            source: roll.token.actor,
+            source: roll.actor,
             // data: data,
         };
 
@@ -319,7 +319,7 @@ export class ARSDice {
                 world: {
                     context: {
                         action: this.action,
-                        actorUuid: roll.token.actor.uuid,
+                        actorUuid: roll.actor.uuid,
                         itemUuid: this.actionSource?.uuid,
                     },
                 },
@@ -338,7 +338,7 @@ export class ARSDice {
         async function _makeDamage(target) {
             const damageDiceRoll = this.roll
                 ? this.roll
-                : new ARSRollDamage(this.token, this.weapon ? this.weapon : this.action, target, '', this.actor.getRollData(), {
+                : new ARSRollDamage(this.token ? this.token : this.actor, this.weapon ? this.weapon : this.action, target, '', this.actor.getRollData(), {
                       event: this.options?.event,
                   });
             if (!this.roll) {
@@ -350,7 +350,7 @@ export class ARSDice {
             const damagetype = damageDiceRoll.formulas[0].damageType;
             const arsdmg = new ARSDamage(
                 isDamage,
-                this.token,
+                this.token ? this.token : this.actor,
                 target,
                 this.weapon ? this.weapon : this.action,
                 damagetype,
@@ -380,7 +380,7 @@ export class ARSDice {
                     const otherDmgType = damageDiceRoll.formulas[i].damageType;
                     const dmgOther = new ARSDamage(
                         isDamage,
-                        this.token,
+                        this.token ? this.token : this.actor,
                         target,
                         this.weapon ? this.weapon : this.action,
                         otherDmgType,
@@ -433,7 +433,7 @@ export class ARSDice {
             console.log('dice.js makeGenericAttack', this.token, { weaponOrAction, target }, this);
 
             //Create dice roll object
-            const attackRoll = new ARSRollAttack(this.token, weaponOrAction, target, 'd20', this.actor.getRollData(), {
+            const attackRoll = new ARSRollAttack(this.token ? this.token : this.actor, weaponOrAction, target, 'd20', this.actor.getRollData(), {
                 event: this.options?.event,
                 skipSitiational: this.options?.event?.ctrlKey,
             });
@@ -466,11 +466,11 @@ export class ARSDice {
                 const autoCheck = game.settings.get('ars', 'autoCheck');
 
                 if (attackRoll.success && attackRoll.isWeapon && autoDamage) {
-                    const autoWeaponDamage = await new ARSDice(this.token, this.weapon, {
+                    const autoWeaponDamage = await new ARSDice(this.token ? this.token : this.actor, this.weapon, {
                         event: this.options.event,
                     }).makeDamageRoll(true);
                 } else if (attackRoll.success && autoDamage && (this.action.type === 'damage' || this.action.type === 'heal')) {
-                    const autoActionDamage = await new ARSDice(this.token, this.action, {
+                    const autoActionDamage = await new ARSDice(this.token ? this.token : this.actor, this.action, {
                         event: this.options.event,
                     }).makeDamageRoll(this.action.type === 'damage');
                 } else if (attackRoll.success && this.action && autoCheck && this.action.saveCheck.type !== 'none') {
@@ -668,7 +668,7 @@ export class ARSDice {
         roll.diceToolTip = await roll.getTooltip();
 
         // Create a Chat Message
-        const sourceSpeaker = ChatMessage.getSpeaker({ actor: this.token.source });
+        const sourceSpeaker = ChatMessage.getSpeaker({ actor: this.actor });
         let cardData = {
             isGM: game.user.isGM,
             config: game.ars.config,

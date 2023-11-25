@@ -166,8 +166,8 @@ async function runGMCommand(data) {
             break;
 
         case 'adjustTargetHealth':
-            await setActorHealth(targetToken.actor, data.targetHPresult);
-            if (targetToken.hasActiveHUD) canvas.tokens.hud.render();
+            await setActorHealth(targetActor ? targetActor : targetToken.actor, data.targetHPresult);
+            if (targetToken?.hasActiveHUD) canvas.tokens.hud.render();
             break;
 
         case 'unsetFlag':
@@ -259,7 +259,7 @@ export async function setActorHealth(targetActor, value) {
 async function setHealthStatusMarkers(targetActor) {
     // console.log("utilities.js setDefeatedStatus", { targetActor });
     // need token object, not token document
-    const token = targetActor.getToken().object;
+    const token = targetActor.getToken()?.object;
     if (token) {
         // console.log("utilities.js setDefeatedStatus", { token });
         const defeated = targetActor.system.attributes.hp.value <= targetActor.system.attributes.hp.min;
@@ -2234,43 +2234,42 @@ export function safeKey(str) {
     return key;
 }
 
+/**
+ *
+ * This takes a dice string like 2-5 and figures out a way
+ * to make it a dice roll (2d3-1, 1d4+1/etc)
+ *
+ * Old NPC entries have this ;(
+ *
+ * @param {String} diceString
+ * @returns
+ */
+export function diceFixer(diceString) {
+    let fixedRoll = '';
+    const rollValues = diceString.match(/^(\d+)[\-](\d+)$/);
+    let nCount = rollValues[1];
+    let nSize = rollValues[2];
+    if (nCount === 1) {
+        fixedRoll = `${nCount}d${nSize}`;
+    } else {
+        const nSizeAdjusted = Math.floor(nSize / nCount);
+        const nRemainder = nSize % nCount; // nSize - (nSizeAdjusted * nCount);
 
-    /**
-     *
-     * This takes a dice string like 2-5 and figures out a way
-     * to make it a dice roll (2d3-1, 1d4+1/etc)
-     *
-     * Old NPC entries have this ;(
-     *
-     * @param {String} diceString
-     * @returns
-     */
-    export function diceFixer(diceString) {
-        let fixedRoll = '';
-        const rollValues = diceString.match(/^(\d+)[\-](\d+)$/);
-        let nCount = rollValues[1];
-        let nSize = rollValues[2];
-        if (nCount === 1) {
-            fixedRoll = `${nCount}d${nSize}`;
+        if (nCount > nSizeAdjusted) {
+            fixedRoll = `${nSizeAdjusted}d${nCount}`;
         } else {
-            const nSizeAdjusted = Math.floor(nSize / nCount);
-            const nRemainder = nSize % nCount; // nSize - (nSizeAdjusted * nCount);
-
-            if (nCount > nSizeAdjusted) {
-                fixedRoll = `${nSizeAdjusted}d${nCount}`;
-            } else {
-                fixedRoll = `${nCount}d${nSizeAdjusted}`;
-            }
-
-            if (nRemainder > 0) {
-                fixedRoll += `+ ${nRemainder}`;
-            } else if (nRemainder < 0) {
-                fixedRoll += `${nRemainder}`;
-            }
+            fixedRoll = `${nCount}d${nSizeAdjusted}`;
         }
 
-        return fixedRoll;
+        if (nRemainder > 0) {
+            fixedRoll += `+ ${nRemainder}`;
+        } else if (nRemainder < 0) {
+            fixedRoll += `${nRemainder}`;
+        }
     }
+
+    return fixedRoll;
+}
 
 // export async function dothis() {
 // }

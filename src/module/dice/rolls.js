@@ -534,6 +534,7 @@ export class ARSRollAttack extends ARSRollCombat {
      * @returns { {Array} formula, {Object} rollData}
      */
     _getAttackEffectFormula(target) {
+        if (!target) return undefined;
         let bonusFormula = [];
 
         const attackMods = this.getCombatEffectMods(target);
@@ -940,6 +941,7 @@ export class ARSRollDamage extends ARSRollCombat {
      * @returns
      */
     _getDamageEffectFormula(target) {
+        if (!target) return undefined;
         let bonusFormula = [];
 
         const damageMods = this.getCombatEffectMods(target, 'damage');

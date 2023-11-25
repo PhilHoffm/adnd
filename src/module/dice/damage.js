@@ -434,7 +434,7 @@ export class ARSDamage {
 
         const diceHTMLToolTips = await this.roll.getTooltip();
         let context =
-            `<div data-id="${this.target?.id}" class="secure-name">${this.token.name}</div>` +
+            `<div data-id="${this.target?.id}" class="secure-name">${this.actor.name}</div>` +
             `<a data-value="${this.roll.total}" class="secure-value">${this.totalDamage}</a> ${damageTypeLocalized}${
                 this.isDamage ? ' damage' : ' healing'
             }${flavor ? ` ${flavor.toUpperCase()}` : ''}`;
@@ -447,7 +447,7 @@ export class ARSDamage {
                 `${flavor ? `<div>${flavor.toUpperCase()}</div>` : ''}`;
         }
 
-        let speaker = ChatMessage.getSpeaker({ actor: this.token.actor });
+        let speaker = ChatMessage.getSpeaker({ actor: this.actor });
         let cardData = {
             speaker: speaker,
             flavor: context,
@@ -458,7 +458,7 @@ export class ARSDamage {
             sourceActorId: this.token?.actor?.id,
             targetActorId: this.target?.actor?.id,
             targetToken: this.target,
-            owner: this.token.actor.id,
+            owner: this.actor.id,
             game: game,
         };
 
