@@ -2217,12 +2217,13 @@ export function effectiveLevel(hitDice) {
  */
 export function safeKey(str) {
     // Replace spaces with underscores and remove special characters
-    let key = str.slugify({ strict: true });
-    key = key
-        .toLowerCase()
-        .replace(/\s+/g, '_') // Replace spaces with underscores
+    str = str
+    // let key = str.slugify({ strict: true });
+    let key = str
+        .replace(/([_\-\.])([a-z])/g, (match, separator, nextChar) => separator + nextChar.toUpperCase()) // Capitalize character following hyphen/dot/underscore
+        .replace(/\s+/g, '-') // Replace spaces with underscores
         .replace(/[^\w\-]+/g, '') // Remove all non-word chars
-        .replace(/\-\-+/g, '_') // Replace multiple hyphens with single underscore
+        .replace(/\-\-+/g, '-') // Replace multiple hyphens with single underscore
         .replace(/^-+/, '') // Trim hyphens from the start
         .replace(/-+$/, '');
 
@@ -2230,6 +2231,11 @@ export function safeKey(str) {
     if (/^\d/.test(key)) {
         key = '_' + key;
     }
+
+    // Convert to camelCase
+    key = key.replace(/_([a-z])/g, function (g) {
+        return g[1].toUpperCase();
+    });
 
     return key;
 }
