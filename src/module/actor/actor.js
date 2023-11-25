@@ -3322,15 +3322,24 @@ export class ARSActor extends Actor {
      */
     getSystemSaveModifiers(action) {
         const effectMods = [];
+        const item = fromUuidSync(action?.parentuuid);
+        let hasProperties = false;
+        if (item && item.system.attributes?.properties) hasProperties = true;
+        if (action && action.properties.length) hasProperties = true;
         // test for "metal" and "dodge" property actions
-        if (action && action.properties.length) {
-            const actionProperties = action.properties.map((text) => text.toLowerCase().trim()) || [];
+        if (action && hasProperties) {
+            // const actionProperties = action.properties.map((text) => text.toLowerCase().trim()) || [];
+            const actionProperties = Object.values(action.properties) || [];
+            const itemProperties = item ? Object.values(item.system.attributes.properties || []) : [];
+            const propertiesList = itemProperties.concat(actionProperties).map((entry) => entry.trim().toLowerCase());
+
             for (let key in CONFIG.ARS.saveProperties) {
                 const testProperties = CONFIG.ARS.saveProperties[key].property
                     .split(',')
                     .map((text) => text.toLowerCase().trim());
-                if (actionProperties.some((prop) => testProperties.includes(prop))) {
-                    effectMods.push(CONFIG.ARS.saveProperties[key].formula);
+                if (propertiesList.some((prop) => testProperties.includes(prop))) {
+                    // effectMods.push(CONFIG.ARS.saveProperties[key].formula);
+                    effectMods.push({ name: `property-${key}`, formula: CONFIG.ARS.saveProperties[key].formula });
                 }
             }
         }

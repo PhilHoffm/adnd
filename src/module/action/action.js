@@ -100,6 +100,8 @@ export class ARSAction {
             action.img = ARS.icons.general.combat.cast;
         }
 
+        action.parentuuid = source.uuid;
+        
         Object.assign(this, action);
     }
 
