@@ -2040,12 +2040,49 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   border-bottom: 1px solid #bbb;
 }
 
+.item-list .ammo-container {
+  margin-left: 10px;
+  margin-bottom: 5px;
+  padding-right: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  /* Spacing between squares */
+  width: 100%;
+  overflow: hidden;
+  /* Ensure the gradient doesn't spill out */
+}
+.item-list .ammo-square {
+  width: 10px;
+  /* Width of each square */
+  height: 10px;
+  /* Height of each square */
+  background-color: #ddd;
+  /* Color for empty squares */
+  border: 1px solid #aaa;
+  /* Border for squares */
+}
+.item-list .ammo-icon {
+  font-size: 10px;
+  /* Small icon size */
+  color: #444;
+  /* Color for available ammo */
+}
+.item-list .ammo-icon.far {
+  color: #ddd;
+  /* Color for empty ammo slots */
+}
+.item-list .ammo-square.filled {
+  background-color: #444;
+  /* Color for filled squares */
+}
 .item-list .item-provision {
   /* Start gradient when quantity is less than 7 */
   /* Solid red for zero quantity */
 }
 .item-list .item-provision .item-quantity-bar-container {
-  background-color: #eee;
+  font-size: 0.85em;
+  background-color: #b1b1b1;
   /* Fallback color */
   border-radius: 3px;
   width: 100%;
@@ -2059,15 +2096,26 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   max-width: 100%;
   /* Solid green for high quantity */
   background-color: #4caf50;
+  display: flex;
+  /* Make this a flex container too */
+  justify-content: center;
+  /* Center content horizontally */
+  align-items: center;
+  /* Center content vertically */
+  font-weight: bold;
 }
 .item-list .item-provision .item-quantity-bar[data-quantity="6"],
-.item-list .item-provision .item-quantity-bar[data-quantity="5"],
+.item-list .item-provision .item-quantity-bar[data-quantity="5"] {
+  background: linear-gradient(to right, #f44336, #ffeb3b, #4caf50);
+}
 .item-list .item-provision .item-quantity-bar[data-quantity="4"],
 .item-list .item-provision .item-quantity-bar[data-quantity="3"],
-.item-list .item-provision .item-quantity-bar[data-quantity="2"],
+.item-list .item-provision .item-quantity-bar[data-quantity="2"] {
+  background: linear-gradient(to right, #f44336, #ffeb3b);
+}
 .item-list .item-provision .item-quantity-bar[data-quantity="1"],
 .item-list .item-provision .item-quantity-bar[data-quantity="0"] {
-  background: linear-gradient(to right, #f44336, #ffeb3b);
+  background: #f44336;
 }
 .item-list .item-provision .item-quantity-bar[data-quantity="0"] {
   background-color: #f44336;

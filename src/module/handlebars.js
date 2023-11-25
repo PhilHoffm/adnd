@@ -226,8 +226,20 @@ export default function () {
         return a && b;
     });
 
+    //view state helper for collapse states
     Handlebars.registerHelper('getViewState', function (id, tag) {
         // Construct the dynamic path
         return game.user.flags?.ars?.viewState?.[id]?.collapsed?.[tag];
     });
+
+    //{{#times 20}} invokes the times helper to iterate 20 times.
+    Handlebars.registerHelper('times', function (n, block) {
+        var accum = '';
+        for (var i = 0; i < n; ++i) {
+            // You can also pass `i` to the block, allowing you to use the index inside your loop
+            accum += block.fn(i);
+        }
+        return accum;
+    });
+
 }

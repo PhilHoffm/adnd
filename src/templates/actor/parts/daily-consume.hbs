@@ -31,7 +31,6 @@
                             {{!-- <div class="item-image"><img src="{{actor.dailyprovisions.food.img}}"></div> --}}
                             <div class="text-trunc provision-name">
                                 {{actor.dailyprovisions.food.name}}
-                                ({{actor.dailyprovisions.food.system.quantity}})
                             </div>
                             <div class="item-controls">
                                 <a class="item-control item-provisions-edit hidden" data-tooltip="Edit Item"><i
@@ -44,6 +43,7 @@
                             <div class="item-quantity-bar"
                                 style="width: calc(100% * ({{actor.dailyprovisions.food.system.quantity}} / 7));"
                                 data-quantity="{{actor.dailyprovisions.food.system.quantity}}">
+                                {{actor.dailyprovisions.food.system.quantity}}
                             </div>
                         </div>
                     </div>
@@ -66,7 +66,6 @@
                             {{!-- <div class="item-image"><img src="{{actor.dailyprovisions.water.img}}"></div> --}}
                             <div class="text-trunc provision-name">
                                 {{actor.dailyprovisions.water.name}}
-                                ({{actor.dailyprovisions.water.system.quantity}})
                             </div>
                             <div class="item-controls">
                                 <a class="item-control item-provisions-edit hidden" data-tooltip="Edit Item"><i
@@ -79,6 +78,7 @@
                             <div class="item-quantity-bar"
                                 style="width: calc(100% * ({{actor.dailyprovisions.water.system.quantity}} / 7));"
                                 data-quantity="{{actor.dailyprovisions.water.system.quantity}}">
+                                {{actor.dailyprovisions.water.system.quantity}}
                             </div>
                         </div>
                     </div>
