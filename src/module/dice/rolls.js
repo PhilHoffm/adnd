@@ -123,6 +123,8 @@ export class ARSRollCombat extends ARSRollBase {
         this.targets = game.user.targets;
         this.target = target;
         this.situationalMod = 0;
+
+        this.success = false;
     }
 
     get isWeapon() {
@@ -456,18 +458,23 @@ export class ARSRollAttack extends ARSRollCombat {
 
         this.thaco = this.actor?.system?.attributes?.thaco?.value ?? 20;
 
-        this.label = this.weapon
-            ? `<div style="display: inline;" data-type='item' data-id="${this.weapon.id}" class="secure-name">${this.weapon.name}</div> attack`
-            : `(Action) ${this.action?.name}`;
+        this.label = this.weapon ? '' : `(Action) ${this.action?.name}`;
+        // `<div style="display: inline;" data-type='item' data-id="${this.weapon.id}" class="secure-name">${this.weapon.name}</div>`
 
         this.targetAcLocation = 'normal';
         this.targetAc = 10;
+
+        this.criticalTarget = this.constructor._CRIT_TARGET;
+        this.fumbleTarget = this.constructor._FUMBLE_TARGET;
         this.critical = false;
         this.fumble = false;
-        this.success = false;
 
         console.log('rolls.js ARSRollAttack constructor', this);
     }
+
+    /** standard crit/fumble targets on d20 */
+    static _CRIT_TARGET = 20;
+    static _FUMBLE_TARGET = 1;
 
     /**
      * Get the target ac to hit
@@ -844,7 +851,7 @@ export class ARSRollAttack extends ARSRollCombat {
      *
      * @returns {Object} roll
      */
-    async rollAttackAsync() {
+    async rollAttack() {
         // await this.getAttackMods();
 
         const roll = await this.roll({ async: true, rollMode: this.rollMode });
@@ -852,8 +859,8 @@ export class ARSRollAttack extends ARSRollCombat {
         const acHit = this.actor.acHit(this.total);
         const naturalRoll = this.dice[0].total;
 
-        this.fumble = naturalRoll == 1;
-        this.critical = naturalRoll == 20;
+        this.fumble = naturalRoll == this.fumbleTarget;
+        this.critical = naturalRoll == this.criticalTarget;
         this.success = acHit <= this.targetAc;
         this.acHit = acHit;
 
@@ -866,7 +873,7 @@ export class ARSRollAttack extends ARSRollCombat {
      *
      * @returns {Object} roll
      */
-    async rollActionAttackAsync() {
+    async rollActionAttack() {
         // await this.getAttackMods();
 
         const roll = await this.roll({ async: true, rollMode: this.rollMode });
@@ -1145,11 +1152,9 @@ export class ARSRollSave extends ARSRollCombat {
     constructor(actorOrToken, action, target, formula, rollData = {}, options = {}) {
         console.log('rolls.js ARSRollSave constructor', { actorOrToken, action, target, formula, rollData, options });
         super(actorOrToken, action, target, formula, rollData, options);
-        this.label = `(Action) ${
-            typeof action === 'string' ? game.i18n.localize(`ARS.saveTypes.${this.saveType}`) : this.action?.name
-        }`;
         this.saveType = typeof action === 'string' ? action : action?.saveCheck?.type;
-        this.label = `Save Versus ` + game.i18n.localize(`ARS.saveTypes.${this.saveType}`);
+        if (typeof action === 'string') this.label = `(Action) ${game.i18n.localize(`ARS.saveTypes.${this.saveType}`)}`;
+        else this.label = `Save Versus ` + game.i18n.localize(`ARS.saveTypes.${this.saveType}`);
 
         console.log('rolls.js ARSRollSave constructor', this);
     }
@@ -1261,7 +1266,7 @@ export class ARSRollSave extends ARSRollCombat {
             1000,
             0,
             game.i18n.localize('ARS.modifier'),
-            game.i18n.localize('ARS.savedetails'),
+            game.i18n.localize('ARS.dialog.savedetails'),
             this.label,
             this.event
         );
@@ -1326,8 +1331,8 @@ export class ARSRollSave extends ARSRollCombat {
             : this.actor.system.saves[this.saveType].value;
         const naturalRoll = this.dice[0].total;
 
-        this.fumble = naturalRoll == 1;
-        this.critical = naturalRoll == 20;
+        this.fumble = naturalRoll == this.fumbleTarget;
+        this.critical = naturalRoll == this.criticalTarget;
         this.success = roll.total >= this.checkTarget;
         this.checkDiff = Math.abs(roll.total - this.checkTarget);
 
@@ -1430,7 +1435,7 @@ export class ARSRollSkill extends ARSRollCombat {
             1000,
             0,
             game.i18n.localize('ARS.modifier'),
-            game.i18n.localize('ARS.skilldetails'),
+            game.i18n.localize('ARS.dialog.skilldetails'),
             this.label,
             this.event
         );
@@ -1526,7 +1531,7 @@ export class ARSRollAbilityCheck extends ARSRollCombat {
             options,
         });
         super(actorOrToken, undefined, target, formula, rollData, options);
-        this.abilityType = this.abilityType;
+        this.abilityType = abilityType;
         this.label = `Ability Check: ${game.i18n.localize(`ARS.abilityTypes.${abilityType}`)}`;
         this.checkTarget =
             (this.target?.actor
@@ -1542,7 +1547,7 @@ export class ARSRollAbilityCheck extends ARSRollCombat {
             1000,
             0,
             game.i18n.localize('ARS.modifier'),
-            game.i18n.localize('ARS.abilitycheckdetails'),
+            game.i18n.localize('ARS.dialog.abilitycheckdetails'),
             this.label,
             this.event
         );

@@ -23,7 +23,7 @@ import {
 /**
  *
  * Attack with weapon, action, make save, check, cast spell
- * 
+ *
  * Had to try and make this work as best I could without
  * token/target for folks that dont play with maps. It will
  * allow rolls from sheets and general messages in chat.
@@ -196,10 +196,17 @@ export class ARSDice {
      * @param {Boolean} skipSituational
      */
     async makeSkillRoll(skipSituational) {
-        const skillCheck = new ARSRollSkill(this.token ? this.token : this.actor, this.skill, undefined, '', this.actor.getRollData(), {
-            event: this.options?.event,
-            skipSitiational: this.options?.event?.ctrlKey,
-        });
+        const skillCheck = new ARSRollSkill(
+            this.token ? this.token : this.actor,
+            this.skill,
+            undefined,
+            '',
+            this.actor.getRollData(),
+            {
+                event: this.options?.event,
+                skipSitiational: this.options?.event?.ctrlKey,
+            }
+        );
         await skillCheck.getMods(skipSituational);
         await skillCheck.rollSkill();
 
@@ -295,10 +302,23 @@ export class ARSDice {
     async _sendCheckResultsMessage(roll) {
         const sourceSpeaker = ChatMessage.getSpeaker({ actor: this.actor });
         const checkTarget = roll.target ? roll.target : roll.actor;
+
+        let checkAgainstName = roll.action?.name || '';
+        // dont need these, the text is already in the check
+        // if (!checkAgainstName && roll.abilityType) {
+        //     checkAgainstName = game.i18n.localize(`ARS.abilityTypes.${roll.abilityType}`);
+        // } else if (!checkAgainstName && this.saveType) {
+        //     checkAgainstName = game.i18n.localize(`ARS.saveTypes.${this.saveType}`);
+        // } else {
+        //     ui.notifications.warn('dice.js _sendCheckResultsMessage: Unknown check name');
+        // }
+
         let cardData = {
             isGM: game.user.isGM,
             speaker: sourceSpeaker,
-            flavor: `<div data-id="${checkTarget.id}" class="secure-name">${checkTarget.name}</div><div>${roll.label}</div>`,
+            flavor: `<div data-id="${checkTarget.id}" class="secure-name">${checkTarget.name}</div><div>${roll.label}</div>${
+                checkAgainstName ? `<div><b>${checkAgainstName}</b></div>` : ''
+            }`,
             passedcheck: roll.success,
             targetnumber: roll.checkTarget,
             rolledcheck: roll.total,
@@ -342,9 +362,16 @@ export class ARSDice {
         async function _makeDamage(target) {
             const damageDiceRoll = this.roll
                 ? this.roll
-                : new ARSRollDamage(this.token ? this.token : this.actor, this.weapon ? this.weapon : this.action, target, '', this.actor.getRollData(), {
-                      event: this.options?.event,
-                  });
+                : new ARSRollDamage(
+                      this.token ? this.token : this.actor,
+                      this.weapon ? this.weapon : this.action,
+                      target,
+                      '',
+                      this.actor.getRollData(),
+                      {
+                          event: this.options?.event,
+                      }
+                  );
             if (!this.roll) {
                 await damageDiceRoll.rollDamage();
                 this.roll = damageDiceRoll;
@@ -413,7 +440,7 @@ export class ARSDice {
      * wrapper function to fire off generic Action attack with parameters in right place
      */
     async makeActionAttack() {
-        this.makeGenericAttack(this.action, utilitiesManager.useActionCharge, ARSRollAttack.prototype.rollActionAttackAsync);
+        this.makeGenericAttack(this.action, utilitiesManager.useActionCharge, ARSRollAttack.prototype.rollActionAttack);
     }
 
     /**
@@ -422,7 +449,7 @@ export class ARSDice {
      *
      */
     async makeWeaponAttack() {
-        this.makeGenericAttack(this.weapon, utilitiesManager.useWeaponAmmo, ARSRollAttack.prototype.rollAttackAsync);
+        this.makeGenericAttack(this.weapon, utilitiesManager.useWeaponAmmo, ARSRollAttack.prototype.rollAttack);
     }
 
     /**
@@ -430,17 +457,24 @@ export class ARSDice {
      *
      * @param {*} weaponOrAction weapon or action used
      * @param {*} useResourceFunction useActionCharge() or useWeaponAmmo()
-     * @param {*} rollFunction rollAttackAsync() rollActionAttackAsync()
+     * @param {*} rollFunction rollAttack() rollActionAttack()
      */
     async makeGenericAttack(weaponOrAction, useResourceFunction, rollFunction) {
         async function _makeAttack(target) {
             console.log('dice.js makeGenericAttack', this.token, { weaponOrAction, target }, this);
 
             //Create dice roll object
-            const attackRoll = new ARSRollAttack(this.token ? this.token : this.actor, weaponOrAction, target, 'd20', this.actor.getRollData(), {
-                event: this.options?.event,
-                skipSitiational: this.options?.event?.ctrlKey,
-            });
+            const attackRoll = new ARSRollAttack(
+                this.token ? this.token : this.actor,
+                weaponOrAction,
+                target,
+                'd20',
+                this.actor.getRollData(),
+                {
+                    event: this.options?.event,
+                    skipSitiational: this.options?.event?.ctrlKey,
+                }
+            );
 
             // get attack modifiers and situation input dialog values
             await attackRoll.getAttackMods(this.roll ? true : false);
@@ -821,7 +855,7 @@ export class ARSDice {
             }
         }
 
-        label += ` against <div data-id="${target.id}" class="secure-name">${target.name}</div> `;
+        label += `<div data-id="${target.id}" class="secure-name">${target.name}</div> `;
 
         // Displacement/Mirrorimage/Stoneskin tests
         let depletedEffect = [];

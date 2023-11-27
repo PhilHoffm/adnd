@@ -420,8 +420,8 @@ export class ARSDamage {
             sourceFunction: 'sendDamageChatCard',
             operation: 'adjustTargetHealth',
             user: game.user.id,
-            targetTokenId: target?.getToken()?.id,
-            targetActorId: target.id,
+            targetTokenId: this?.target?.id,
+            targetActorId: this?.target?.id,
             targetHPresult: updatedHP,
         });
 
