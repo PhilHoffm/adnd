@@ -635,12 +635,12 @@ export default function () {
         if (game.settings.get('ars', 'floatingHudAllowPlayer')) {
             if (token?.actor?.type !== 'lootable') {
                 if (selected) {
-                    token?.arsCombatHud?.closeHud();
+                    token?.arsCombatHud?.close();
                     const combathud = new ARSCombatHUD(token).createHud();
                     token.arsCombatHud = combathud;
                 } else {
                     if (token.arsCombatHud) {
-                        token.arsCombatHud.closeHud();
+                        token.arsCombatHud.close();
                         delete token.arsCombatHud;
                     } else {
                         console.log(`hooks.js NOTHING TO CLOSE Name=${token.actor.name} ID: ${token.id}`);

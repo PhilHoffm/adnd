@@ -536,7 +536,7 @@ export const registerSystemSettings = function () {
             controlledTokens.forEach((token) => token.object.release());
             if (!floatingHudAllowPlayer) {
                 // Now controlledTokens is an array of Token objects controlled by the user
-                game.user?.character?.getToken()?.object?.arsCombatHud?.closeHud();
+                game.user?.character?.getToken()?.object?.arsCombatHud?.close();
             } else {
                 game.user?.character?.getToken()?.object?.control({ releaseOthers: true });
             }

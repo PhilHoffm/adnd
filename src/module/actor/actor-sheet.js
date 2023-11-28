@@ -1646,7 +1646,7 @@ export class ARSActorSheet extends ActorSheet {
      * @param {Event} event   The originating click event
      * @private
      */
-    async _itemChatRoll(event) {
+    async _itemChatRoll(event, parentAppId = undefined) {
         console.log('actor-sheet.js _itemChatRoll', event);
 
         const itemID = event.currentTarget.closest('.item').dataset.id;

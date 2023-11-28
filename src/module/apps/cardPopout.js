@@ -16,7 +16,7 @@ export class ARSCardPopout extends Application {
         this.item = context.item || null;
         this.context = foundry.utils.deepClone(context);
         this.actor = context.sourceActor || null;
-        this.token = context.sourceToken || null;
+        this.token = context.sourceToken || this.actor.getToken();
 
         // Additional properties
         this.actionGroup = context.actionGroup || null;
@@ -35,6 +35,10 @@ export class ARSCardPopout extends Application {
             description: this.item ? this.item.system.description : context?.actionGroupData?.description || '',
         };
 
+        if (this.token?.object && this.token.object.combatHud) {
+            this.combatHud = this.token.object.combatHud;
+            this.token.object.popoutCards.push(this);
+        }
         this.position.left = context.event.clientX + _mousePosOffset;
         this.position.top = context.event.clientY + _mousePosOffset;
 
@@ -111,5 +115,10 @@ export class ARSCardPopout extends Application {
         super.activateListeners(html);
         html.on('click', '.chatCard-expand-view', chatManager._onToggleCardDescription);
         html.on('click', '.card-buttons button', chatManager.chatAction);
+    }
+
+    close() {
+        if (this?.token?.object?.popoutCards) this.token.object.popoutCards.pop(this);
+        super.close();
     }
 }

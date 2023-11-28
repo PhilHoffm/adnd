@@ -12,6 +12,8 @@ export class ARSCombatHUD extends Application {
         this.token = token;
         this.actor = token.actor;
         token.actor.apps[this.appId] = this;
+        token.combatHud = this;
+        token.popoutCards = [];
     } // end constructor
 
     /** @override */
@@ -207,17 +209,41 @@ export class ARSCombatHUD extends Application {
 
             // console.log('Saving Window Position...', { windowX, windowY }, this.position);
             const saveKey = `${game.user.id}-combat-hud-location`;
+
             localStorage.setItem(saveKey, JSON.stringify([windowY, windowX, windowW]));
         }
     }
 
-    close() {
-        this.#saveWindowPosition();
+    async close() {
+        //BUG: positional saves are inconsistant, I thought it was ordering issue but not sure
+        // if you close the window manually it will save (click close) but if it closes because initiative
+        // changed to another character and the old window closed for new one, it doesnt work.
+
+        // Wrap the saveWindowPosition call in a Promise
+        await new Promise((resolve, reject) => {
+            try {
+                this.#saveWindowPosition();
+                resolve(); // Resolve the promise once saveWindowPosition is done
+            } catch (error) {
+                reject(error); // Reject the promise if there's an error
+            }
+        });
+
+        delete this?.token?.actor?.apps?.[this.appId];
+        delete this?.token?.combatHud;
+
+        // this will close any actions still opened from this hud that was opened when the hud was up.
+        if (this?.token?.popoutCards?.length) {
+            const removePopouts = foundry.utils.deepClone(this.token.popoutCards);
+            for (let i = 0; i < removePopouts.length; i++) {
+                const popout = removePopouts[i];
+                popout.close();
+            }
+        }
+
+        delete this?.token?.popoutCards;
+
         super.close();
     }
 
-    closeHud() {
-        delete this.token.actor.apps[this.appId];
-        this.close();
-    }
 }

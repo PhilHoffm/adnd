@@ -2712,7 +2712,7 @@ export class ARSActor extends Actor {
                 for (const skillmod of Object.values(item.system.attributes.skillmods)) {
                     if (name.toLowerCase() === skillmod.name.toLowerCase()) {
                         total += skillmod.value;
-                        const safekey = `eq_${utilitiesManager.safeKey(item.name)}`;
+                        const safekey = `item_${utilitiesManager.safeKey(item.name)}`;
                         modItemList.push(`@${safekey}`);
                         rollData[safekey] = parseInt(skillmod.value) || 0;
                     }
