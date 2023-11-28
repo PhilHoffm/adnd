@@ -38,7 +38,7 @@ export default function () {
      * We do some work here so we can see if the item is owned
      *
      */
-    Hooks.on('createItem', async (item, options, userId) => {
+    Hooks.on('createItem', (item, options, userId) => {
         if (!game.user.isGM) return;
         // console.log("hooks.js createItem", { item, options, userId });
         // if (item.type === 'spell') initLibrary.refreshWorldSpellsList();
@@ -48,7 +48,7 @@ export default function () {
      * Hook to set defaults for new items
      *
      */
-    Hooks.on('preCreateItem', async (createData, options, userId) => {
+    Hooks.on('preCreateItem', (createData, options, userId) => {
         // console.log("hooks.js preCreateItem", { createData, options, userId });
     });
 
@@ -202,7 +202,7 @@ export default function () {
             }
         }
     });
-    Hooks.on('preCreateToken', async function (token, tokenData, options) {
+    Hooks.on('preCreateToken', function (token, tokenData, options) {
         console.log('Hooks:preCreateToken', { token, tokenData, options });
 
         if (game.user.isGM && game.ars.config.settings.automateLighting) {
@@ -218,7 +218,7 @@ export default function () {
         }
     });
 
-    Hooks.on('deleteToken', async function (token, options, id) {
+    Hooks.on('deleteToken', function (token, options, id) {
         console.log('Hooks:deleteToken', { token, options, id });
         if (!game.user.isGM) return;
         token.checkForAuras();
@@ -329,7 +329,7 @@ export default function () {
         }
     });
 
-    Hooks.on('updateActor', async (actor, hookData, diff, id) => {
+    Hooks.on('updateActor', (actor, hookData, diff, id) => {
         console.log('hooks.js updateActor', { actor, hookData, diff, id });
 
         if (actor.type === 'npc' && hookData?.system?.attributes?.hasOwnProperty('identified')) {
@@ -390,7 +390,7 @@ export default function () {
         };
         // }
 
-        game.socket.on('system.ars', async (context) => {
+        game.socket.on('system.ars', (context) => {
             console.log('hooks.js game.socket.on', { context });
             if (context.type === 'runAsGM') {
                 if (game.user.isGM) utilitiesManager.processGMCommand(context);
@@ -462,7 +462,7 @@ export default function () {
         // console.log("hooks.js Hook: preUpdateCombat", { combat, updateData, options, userId });
         combatTracker._preUpdateCombat(combat, updateData, options, userId);
     });
-    Hooks.on('createCombat', async (combat, updateData, options, userId) => {
+    Hooks.on('createCombat', (combat, updateData, options, userId) => {
         // console.log("hooks.js Hook: createCombat START ", { combat, updateData, options, userId });
     });
     Hooks.on('updateCombat', async (combat, updateData, options, userId) => {
@@ -481,7 +481,7 @@ export default function () {
         } // end for
     });
 
-    Hooks.on('combatTurn', async (combat, updateData, options, userId) => {
+    Hooks.on('combatTurn', (combat, updateData, options, userId) => {
         // console.log('hooks.js Hook: combatTurn START ', {
         //     combat,
         //     updateData,
@@ -490,21 +490,21 @@ export default function () {
         // });
     });
 
-    Hooks.on('preDeleteCombat', async (combat, updateData, options, userId) => {
+    Hooks.on('preDeleteCombat', (combat, updateData, options, userId) => {
         // console.log("hooks.js Hook: preDeleteCombat START ", { combat, updateData, options, userId });
     });
-    Hooks.on('deleteCombat', async (combat, updateData, options, userId) => {
+    Hooks.on('deleteCombat', (combat, updateData, options, userId) => {
         // console.log("hooks.js Hook: deleteCombat START ", { combat, updateData, options, userId });
     });
 
     //triggers when adding combatant to combat tracker. also preCreateCombatant
-    Hooks.on('createCombatant', async (combat, options, id) => {
+    Hooks.on('createCombatant', (combat, options, id) => {
         // console.log("hooks.js Hook: createCombatant", { combat, options, id });
     });
-    Hooks.on('updateCombatant', async (combat, options, id) => {
+    Hooks.on('updateCombatant', (combat, options, id) => {
         // console.log("hooks.js Hook: updateCombatant", { combat, options, id });
     });
-    Hooks.on('deleteCombatant', async (combat, options, id) => {
+    Hooks.on('deleteCombatant', (combat, options, id) => {
         // console.log("hooks.js Hook: deleteCombatant", { combat, options, id });
     });
 
@@ -630,7 +630,7 @@ export default function () {
     // });
 
     /** hook triggers when user clicks on token. */
-    Hooks.on('controlToken', async (token, selected) => {
+    Hooks.on('controlToken', (token, selected) => {
         // console.log('hooks.js controlToken', { token, selected });
         if (game.settings.get('ars', 'floatingHudAllowPlayer')) {
             if (token?.actor?.type !== 'lootable') {
@@ -650,19 +650,19 @@ export default function () {
         }
     });
 
-    Hooks.on('renderSidebar', async (app, html) => {
+    Hooks.on('renderSidebar', (app, html) => {
         // console.log("hooks.js renderSidebar", { app, html })
         // add the partyTab
         addPartyTab(app, html);
     });
 
-    Hooks.on('renderSidebarTab', async (app, html) => {
+    Hooks.on('renderSidebarTab', (app, html) => {
         // console.log("hooks.js renderSidebarTab", { app, html })
         addBrowserButton(app, html);
         ImportManager.addImportActorButton(app, html);
     });
 
-    Hooks.on('renderPlayerList', async (app, html) => {
+    Hooks.on('renderPlayerList', (app, html) => {
         // console.log("hooks.js renderPlayerList", { app, html })
         if (!document.getElementById('trade-request-button')) addTradeButton();
     });
@@ -687,7 +687,7 @@ export default function () {
 
     // hook tags for token vision updates to use for updating CT views.
     // lightingRefreshm, sightRefresh
-    Hooks.on('sightRefresh', async (sightLayer) => {
+    Hooks.on('sightRefresh', (sightLayer) => {
         // console.log("hooks.js sightRefresh", { sightLayer })
 
         // dont need this, siteRefresh only triggers for the user, not everyone
@@ -705,7 +705,7 @@ export default function () {
     });
 
     // updateSetting compendium setting
-    Hooks.on('updateSetting', async (setting, value, diff, id) => {
+    Hooks.on('updateSetting', (setting, value, diff, id) => {
         // console.log("hooks.js updateSetting", { setting, value, diff, id })
         // initLibrary.buildPackItemList();
     });
@@ -715,14 +715,14 @@ export default function () {
     // });
 
     //hooks for when lootable sheets close for lock flags
-    Hooks.on('closeARSLootableSheet', async (lootable, html) => {
+    Hooks.on('closeARSLootableSheet', (lootable, html) => {
         // console.log("hooks.js closeARSLootableSheet", { lootable, html }, lootable.alreadyBeeingLooted)
         // when pc closes the loot window, remove opened flag
         if (!game.user.isGM) {
             _unlockSheet(lootable);
         }
     });
-    Hooks.on('closeARSNPCSheet', async (lootable, html) => {
+    Hooks.on('closeARSNPCSheet', (lootable, html) => {
         // console.log("hooks.js closeARSNPCSheet", { lootable, html }, lootable.alreadyBeeingLooted)
         // when pc closes the loot window, remove opened flag
         if (!game.user.isGM) {

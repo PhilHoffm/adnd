@@ -14,7 +14,8 @@
         {{/if}}
         <div class="check-test">
             {{#if passedcheck}}{{localize "ARS.succeded"}}{{else}}{{localize "ARS.failed"}}{{/if}} {{#if difference}}by
-                {{difference}}{{/if}}, {{localize "ARS.target"}} {{targetnumber}}
+                {{difference}}{{/if}}, <a data-tooltip="{{roll.checkTargetFormula}}">{{localize "ARS.target"}}
+                {{targetnumber}}</a>
         </div>
     </div>
 
