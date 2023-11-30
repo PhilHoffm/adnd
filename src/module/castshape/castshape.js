@@ -604,13 +604,13 @@ export class PlaceCastShape {
      * @param {*} sourceAction 
      */
     static async placeCastShape(sourceActor, sourceAction) {
-        const sourceToken = sourceActor.getToken();
+        const sourceToken = sourceActor.getToken().object;
         const templateData = {
             t: null,
             x: 0,
             y: 0,
             distance: 0,
-            fillColor: sourceAction.castShapeProperties.inRangeColor,
+            fillColor: sourceAction.castShapeProperties?.inRangeColor,
             flags: {
                 spellrange: 0,
                 actorOrigin_x: 0,
@@ -753,7 +753,7 @@ export class PlaceCastShape {
         }
         let templates;
         try {
-            templates = await AbilityTemplate.fromItem(dd, templateData)?.drawPreview();
+            templates = await AbilityTemplate.fromItem(sourceToken, templateData)?.drawPreview();
         } catch (err) {
             console.log(err);
         }

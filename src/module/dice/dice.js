@@ -249,7 +249,7 @@ export class ARSDice {
                         // remove targets that saved
                         case 'remove':
                             game.user.targets.forEach((saved) => {
-                                if (saved.id === token.id) {
+                                if (saved.id === target.id) {
                                     saved.setTarget(false, {
                                         user: game.user,
                                         releaseOthers: false,
