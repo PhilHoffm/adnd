@@ -1205,7 +1205,7 @@ export async function getPackItems(objectType = 'Item', isGM = false) {
             });
 
             const items = await pack.getDocuments();
-            console.log(`Loaded ${pack.title} items:`, { items });
+            console.log(`Loaded ${pack.title} ${objectType}:`, { items });
             packItems = packItems.concat(items);
         }
         count++;

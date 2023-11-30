@@ -17,9 +17,9 @@ import * as initLibrary from './library.js';
 import * as encounterManager from './item/encounter.js';
 import * as debug from './debug.js';
 import { addPartyTab } from './sidebar/party.js';
-import { addBrowserButton } from './apps/item-browser.js';
+import { ARSItemBrowserManager, ARSItemBrowser } from './apps/item-browser.js';
+import { ARSActorBrowserManager, ARSActorBrowser } from './apps/actor-browser.js';
 import { addTradeButton } from './apps/item-trade.js';
-import { ARSItemBrowser } from './apps/item-browser.js';
 import { ARSCombatHUD } from './apps/combat-hud.js';
 import { migrationChecks, changeLogChecks } from './system/migration.js';
 import { ImportManager } from './apps/import-tools.js';
@@ -387,6 +387,7 @@ export default function () {
         // if (!game.ars.ui?.itembrowser) {
         game.ars.ui = {
             itembrowser: new ARSItemBrowser(),
+            actorbrowser: game.user.isGM ? new ARSActorBrowser() : undefined,
         };
         // }
 
@@ -665,7 +666,8 @@ export default function () {
 
     Hooks.on('renderSidebarTab', (app, html) => {
         // console.log("hooks.js renderSidebarTab", { app, html })
-        addBrowserButton(app, html);
+        ARSItemBrowserManager.addItemBrowserButton(app, html);
+        ARSActorBrowserManager.addActorBrowserButton(app, html);
         ImportManager.addImportActorButton(app, html);
     });
 

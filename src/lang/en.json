@@ -443,6 +443,7 @@
             "weapon": "Weapons"
         },
         "item-browser": "Item Browser",
+        "actor-browser": "Actor Browser",
         "itemattributes": "Item Attributes",
         "itembrowser": {
             "attack": {
@@ -477,6 +478,17 @@
             "sphere": "Sphere",
             "type": "Type",
             "weight": "Weight"
+        },
+        "actorbrowser": {
+            "details": {
+                "type": "Type"
+            },
+            "type": "Type",
+            "climate": "Climate",
+            "frequency": "Frequency",
+            "organization": "Organization",
+            "diet": "Diet",
+            "activity": "Activity"
         },
         "itemcharges": "Charges",
         "key": "Key",

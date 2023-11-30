@@ -4,37 +4,40 @@ import * as dialogManager from '../dialog.js';
 import * as debug from '../debug.js';
 import * as initLibrary from '../library.js';
 
-export function addBrowserButton(app, html) {
-    // console.log("item-browser.js addBrowserButton", { app, html })
-    if (app.id == 'compendium' || app.id == 'items') {
-        const browserButton = $(
-            `<button class='item-browser' data-tooltip='Browse Items'> ` +
-                `<i class='fas fa-shopping-basket'></i>` +
-                `Item Browser` +
-                `</button>`
-        );
+export class ARSItemBrowserManager {
+    static addItemBrowserButton(app, html) {
+        // console.log("item-browser.js addBrowserButton", { app, html })
+        if (app.id == 'compendium' || app.id == 'items') {
+            const browserButton = $(
+                `<button class='item-browser' data-tooltip='Browse Items'> ` +
+                    `<i class='fas fa-shopping-basket'></i>` +
+                    `Item Browser` +
+                    `</button>`
+            );
 
-        browserButton.click(function (env) {
-            console.log('item-browser.js browserButton', { env });
-            if (!game.ars.ui.itembrowser) {
-                ui.notifications.warn(`Item browser is loading data...please wait.`);
-                // return;
-                game.ars.ui = {
-                    itembrowser: new ARSItemBrowser(),
-                };
-            }
-            if (game.ars.ui?.itembrowser._getTargetOfItem()) {
-                game.ars.ui.itembrowser.render(true);
-            } else {
-                if (!game.user.isGM) ui.notifications.error(`Must control an actor or select token to aquire items.`);
-                else game.ars.ui.itembrowser.render(true);
-            }
-        });
+            browserButton.click(function (env) {
+                console.log('item-browser.js browserButton', { env });
+                if (!game.ars.ui.itembrowser) {
+                    ui.notifications.warn(`Item browser is loading data...please wait.`);
+                    // return;
+                    game.ars.ui = {
+                        itembrowser: new ARSItemBrowser(),
+                    };
+                }
+                if (game.ars.ui?.itembrowser._getTargetOfItem()) {
+                    game.ars.ui.itembrowser.render(true);
+                } else {
+                    if (!game.user.isGM) ui.notifications.error(`Must control an actor or select token to aquire items.`);
+                    else game.ars.ui.itembrowser.render(true);
+                }
+            });
 
-        // html.find(".directory-header").append(browserButton);
-        html.find('.header-search').before(browserButton);
+            // html.find(".directory-header").append(browserButton);
+            html.find('.header-search').before(browserButton);
+        }
     }
 }
+
 export class ARSItemBrowser extends Application {
     constructor(app) {
         super(app);
