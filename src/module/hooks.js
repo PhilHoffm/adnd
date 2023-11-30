@@ -630,18 +630,25 @@ export default function () {
     // });
 
     /** hook triggers when user clicks on token. */
-    Hooks.on('controlToken', (token, selected) => {
+    Hooks.on('controlToken', async (token, selected) => {
         // console.log('hooks.js controlToken', { token, selected });
         if (game.settings.get('ars', 'floatingHudAllowPlayer')) {
             if (token?.actor?.type !== 'lootable') {
                 if (selected) {
-                    token?.arsCombatHud?.close();
-                    const combathud = new ARSCombatHUD(token).createHud();
-                    token.arsCombatHud = combathud;
+                    // if (!game.user.isGM && token.combatHud) {
+                    //     await new Promise((resolve, reject) => {
+                    //         try {
+                    //             token?.combatHud?.close();
+                    //             resolve(); // Resolve the promise once saveWindowPosition is done
+                    //         } catch (error) {
+                    //             reject(error); // Reject the promise if there's an error
+                    //         }
+                    //     });
+                    // }
+                    new ARSCombatHUD(token).createHud();
                 } else {
-                    if (token.arsCombatHud) {
-                        token.arsCombatHud.close();
-                        delete token.arsCombatHud;
+                    if (game.user.isGM && token.combatHud) {
+                        token.combatHud.close();
                     } else {
                         console.log(`hooks.js NOTHING TO CLOSE Name=${token.actor.name} ID: ${token.id}`);
                     }

@@ -12,6 +12,7 @@ export class ARSCombatHUD extends Application {
         this.token = token;
         this.actor = token.actor;
         token.actor.apps[this.appId] = this;
+        if (token.combatHud) this.#closepopoutCards();
         token.combatHud = this;
         token.popoutCards = [];
     } // end constructor
@@ -43,7 +44,8 @@ export class ARSCombatHUD extends Application {
     } // end defaultOptions  d
 
     get id() {
-        const defaultId = game.user.isGM ? game.user.id : `ars-combat-hud-${this.token.id}`;
+        // const defaultId = game.user.isGM ? game.user.id : `ars-combat-hud-${this.token.id}`;
+        const defaultId = `ars-combat-hud-${this.token.id}`;
         return defaultId;
     }
 
@@ -214,24 +216,7 @@ export class ARSCombatHUD extends Application {
         }
     }
 
-    async close() {
-        //BUG: positional saves are inconsistant, I thought it was ordering issue but not sure
-        // if you close the window manually it will save (click close) but if it closes because initiative
-        // changed to another character and the old window closed for new one, it doesnt work.
-
-        // Wrap the saveWindowPosition call in a Promise
-        await new Promise((resolve, reject) => {
-            try {
-                this.#saveWindowPosition();
-                resolve(); // Resolve the promise once saveWindowPosition is done
-            } catch (error) {
-                reject(error); // Reject the promise if there's an error
-            }
-        });
-
-        delete this?.token?.actor?.apps?.[this.appId];
-        delete this?.token?.combatHud;
-
+    #closepopoutCards() {
         // this will close any actions still opened from this hud that was opened when the hud was up.
         if (this?.token?.popoutCards?.length) {
             const removePopouts = foundry.utils.deepClone(this.token.popoutCards);
@@ -240,10 +225,20 @@ export class ARSCombatHUD extends Application {
                 popout.close();
             }
         }
-
-        delete this?.token?.popoutCards;
-
-        super.close();
     }
 
+    async close() {
+        this.#saveWindowPosition();
+        this.#closepopoutCards();
+
+        delete this?.token?.actor?.apps?.[this.appId];
+        delete this?.token?.combatHud;
+        delete this?.token?.popoutCards;
+
+        await super.close({ force: true });
+        //for some reason super.close() doesn't seem to shut it down
+        // entirely when the automated initiative target goes to next
+        // actor for GM. This fixed that tho im sure there is a reason to not do this.
+        delete this;
+    }
 }
