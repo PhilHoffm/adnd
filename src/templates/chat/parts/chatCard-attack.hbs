@@ -1,9 +1,5 @@
-{{!-- {{ log "chat/chatCard-attack.hbs this" this }} --}}
-
-
+{{ log "chat/chatCard-attack.hbs this" this }}
 <div class="sheet-card attack-card">
-    {{!-- <fieldset class="border-top"> --}}
-    {{!-- <legend>{{localize "ARS.chat.attack" }}</legend> --}}
     <div class="flexrow">
         <div class="a25-image" style="">
             <img src="{{weapon.img}}"
@@ -11,9 +7,6 @@
                 width="50" height="50" />
         </div>
         <div class="action-title general-subheader">
-            {{!-- <div class="weapon-name">
-                    {{#if weapon.isIdentifiedRaw}}{{{weapon.name}}}{{else}}{{concat (localize "ARS.unknown") (concat " " weapon.type)}}{{/if}}
-                </div> --}}
             <div class="secure-name" data-type="weapon" data-id="{{weapon.id}}">
                 {{weapon.name}}
             </div>

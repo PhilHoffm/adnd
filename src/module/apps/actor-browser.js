@@ -10,7 +10,7 @@ export class ARSActorBrowserManager {
         if (game.user.isGM && (app.id == 'compendium' || app.id == 'actors')) {
             const browserButton = $(
                 `<button class='actor-browser' data-tooltip='Browse Actors'> ` +
-                    `<i class='fas fa-shopping-basket'></i>` +
+                    `<i class='fas fa-users'></i>` +
                     `Actor Browser` +
                     `</button>`
             );
@@ -227,18 +227,19 @@ export class ARSActorBrowser extends Application {
         const li = event.currentTarget.closest('li');
         if (!li) return;
         const actorUuid = li.getAttribute('data-uuid');
+        const actorId = li.getAttribute('data-id');
         console.log('actor-browser.js _onDragStart', { actorUuid });
-        const actor = fromUuidSync(actorUuid);
-        if (actor) {
-            // dragData of actor
-            const dragData = {
-                type: actor.documentName,
-                id: actor.id,
-                uuid: actor.uuid,
-            };
-            console.log('actor-browser.js _onDragStart', { actor });
-            event.dataTransfer.setData('text/plain', JSON.stringify(dragData));
-        }
+        // const actor = fromUuidSync(actorUuid);
+        // if (actor) {
+        // dragData of actor
+        const dragData = {
+            type: 'Actor',
+            id: actorId,
+            uuid: actorUuid,
+        };
+        console.log('actor-browser.js _onDragStart', { actorUuid, actorId });
+        event.dataTransfer.setData('text/plain', JSON.stringify(dragData));
+        // }
     }
 
     _onDragDrop(event) {

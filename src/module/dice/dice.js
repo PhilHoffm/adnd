@@ -370,6 +370,7 @@ export class ARSDice {
                       this.actor.getRollData(),
                       {
                           event: this.options?.event,
+                          skipSitiational: this.options?.event?.ctrlKey,
                       }
                   );
             if (!this.roll) {
@@ -723,7 +724,7 @@ export class ARSDice {
             roll: roll,
             source: this.actor,
             target: roll.target,
-            weapon: this.weapon,
+            weapon: this.weapon ? this.weapon : this.action,
             // action: dd.action,
         };
 
