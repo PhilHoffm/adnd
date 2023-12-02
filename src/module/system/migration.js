@@ -288,6 +288,9 @@ function _migrateTokenObjects(tokenObject, updateData, token) {
  */
 function _migrateNPCCurrency(token, updateData) {
     console.log(`migration.js _migrateNPCCurrency ${token.name}`, { token, updateData });
+    // this should be an evergreen update since we moved from int[array] for coins.
+    // get rid of this 24.12.01
+
     if (token.actor.type !== 'character' && (token.uuid.includes('Scene') || token.uuid.includes('Token'))) {
         const actualActor = token.actor;
         if (actualActor.system.currency) {
@@ -335,6 +338,9 @@ function _migrateNPCCurrency(token, updateData) {
 
 function _migrateActorCurrency(actor, updateData) {
     console.log('migration.js _migrateActorCurrency', { actor, updateData });
+
+    // this should be an evergreen update since we moved from int[array] for coins.
+    // get rid of this 24.12.01
     if (actor.type === 'character') {
         const actualActor = game.actors.get(actor._id);
         console.log('_migrateActorCurrency actualActor', actualActor);
@@ -397,10 +403,11 @@ function _migrateAction(object, action, updateData) {
     let actionBundle = foundry.utils.deepClone(getProperty(object, 'system.actions') || []);
     actionBundle = Object.values(actionBundle);
     for (const [index, change] of action.effect.changes.entries()) {
+        //TODO: test if the action needs to be updated!!!
         // console.log("migration.js _migrateAction", { index, change })
-        _migrateEffectChange(object, action.effect, change, updateData);
-        actionBundle[action.index].effect.changes[index].key = change.key;
-        actionBundle[action.index].effect.changes[index].value = change.value;
+        // _migrateEffectChange_230401(object, action.effect, change, updateData);
+        // actionBundle[action.index].effect.changes[index].key = change.key;
+        // actionBundle[action.index].effect.changes[index].value = change.value;
     }
     // set this so it persists through looping over actions
     object.system.actions = actionBundle;
@@ -422,7 +429,7 @@ function _migrateActorEffects(actor, updateData) {
         if (effectsBundle.length) {
             for (const effect of effectsBundle) {
                 for (const change of effect.changes) {
-                    _migrateEffectChange(actor, effect, change, updateData);
+                    // _migrateEffectChange_230401(actor, effect, change, updateData);
                 }
             }
             // actor.update({ 'effects': effectsBundle });
@@ -442,7 +449,7 @@ function _migrateItemEffects(item, updateData) {
     if (effectsBundle.length) {
         for (const effect of effectsBundle) {
             for (const change of effect.changes) {
-                _migrateEffectChange(item, effect, change, updateData);
+                // _migrateEffectChange_230401(item, effect, change, updateData);
             }
         }
         // item.update({ 'effects': effectsBundle });
@@ -459,7 +466,10 @@ function _migrateItemEffects(item, updateData) {
  * @param {*} change
  * @param {*} updateData
  */
-function _migrateEffectChange(object, effect, change, updateData) {
+function _migrateEffectChange_230401(object, effect, change, updateData) {
+    const systemMigrationVersion = game.settings.get('ars', 'systemMigrationVersion');
+    if (systemMigrationVersion && !isNewerVersion('23.04.01', systemMigrationVersion)) return;
+
     let detailsCheck = undefined;
     try {
         detailsCheck = JSON.parse(change.value);

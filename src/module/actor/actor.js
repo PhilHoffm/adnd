@@ -2733,7 +2733,7 @@ export class ARSActor extends Actor {
         let activeEffects = this.effects.filter((effect) => !effect.disabled && !effect.isSuppressed);
 
         // check for effects that are on the item only used in combat
-        if (sourceItem) {
+        if (sourceItem && sourceItem.documentName == 'Item') {
             const inCombatOnly = sourceItem.getItemUseOnlyEffects();
             if (inCombatOnly.length) activeEffects = activeEffects.concat(inCombatOnly);
         }

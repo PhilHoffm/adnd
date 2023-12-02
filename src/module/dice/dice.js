@@ -844,7 +844,7 @@ export class ARSDice {
                 targetToken?.combatant?.setFlag('world', `displaced.${this.actor.uuid}`, true);
                 hitSuccess = false;
                 label += ' DISPLACED ';
-            } else {
+            } if (!targetToken?.combatant) {
                 if (game.user.isGM)
                     ui.notifications.warn(
                         `${targetToken.name} has displacement but not in combat, GM must track occurance manually.`,

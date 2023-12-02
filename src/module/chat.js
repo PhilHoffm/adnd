@@ -485,11 +485,13 @@ export async function chatAction(event) {
         ? actionManager.getAction(sourceItem, actionId)
         : actionManager.getAction(sourceActor, actionId);
 
-    const slotInfo = {
-        slotIndex,
-        slotType,
-        slotLevel,
-    };
+    const slotInfo = slotType
+        ? {
+              slotIndex,
+              slotType,
+              slotLevel,
+          }
+        : undefined;
 
     // const dd = ARSDicer.create(
     //     {
@@ -588,7 +590,9 @@ export async function chatAction(event) {
 
         case 'healthchange-roll':
             //TODO: this is temp to see results
-            const diceWeaponDamage = await new ARSDice(sourceToken ?? sourceActor, sourceItem, { event: event }).makeDamageRoll(true);
+            const diceWeaponDamage = await new ARSDice(sourceToken ?? sourceActor, sourceItem, { event: event }).makeDamageRoll(
+                true
+            );
             console.log('chat.js chatAction healthchange-roll', { diceWeaponDamage });
             //end
 

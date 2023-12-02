@@ -572,6 +572,17 @@ export class ARSRollAttack extends ARSRollCombat {
     }
 
     /**
+     * Get the system.mods.attack attack values
+     * @returns
+     */
+    _getAttackModsFormula() {
+        let bonusFormula = [];
+        if (this.token.actor.system?.mods?.attack?.value) bonusFormula.push('@mods.attack.value');
+        if (this.token.actor.system?.mods?.attack?.[this.attackType]) bonusFormula.push(`@mods.attack.${this.attackType}`);
+        if (bonusFormula.length) return bonusFormula;
+        else return undefined;
+    }
+    /**
      *
      * Get formula for attack modifiers
      *
@@ -800,6 +811,9 @@ export class ARSRollAttack extends ARSRollCombat {
         const abilityFormula = this._getAbilityScoreFormula();
         console.log('rolls.js getAttackMods() this', { abilityFormula });
 
+        const attackModsFormula = this._getAttackModsFormula();
+        console.log('rolls.js getAttackMods() this', { attackModsFormula });
+
         const profFormula = this.getWeaponProficiencyFormula('hit');
         console.log('rolls.js getAttackMods()', { profFormula });
 
@@ -835,6 +849,10 @@ export class ARSRollAttack extends ARSRollCombat {
                 rollData = mergeObject(rollData, ft.rollData);
             }
         });
+
+        if (attackModsFormula) {
+            formula += (formula ? ' + ' : '') + attackModsFormula.join(' + ');
+        }
 
         console.log('rolls.js getAttackMods', { formula, rollData, targetAc });
         // rework the formula/terms for the modifiers.
@@ -984,6 +1002,14 @@ export class ARSRollDamage extends ARSRollCombat {
         else return undefined;
     }
 
+    _getDamageModsFormula() {
+        let bonusFormula = [];
+        if (this.token.actor.system?.mods?.damage?.value) bonusFormula.push('@mods.damage.value');
+        if (this.token.actor.system?.mods?.damage?.[this.attackType]) bonusFormula.push(`@mods.damage.${this.attackType}`);
+        if (bonusFormula.length) return bonusFormula;
+        else return undefined;
+    }
+
     /**
      *
      * Get formula for damage modifiers
@@ -1079,6 +1105,9 @@ export class ARSRollDamage extends ARSRollCombat {
         const abilityFormula = this._getAbilityScoreFormula();
         console.log('rolls.js getDamageMods()', { abilityFormula });
 
+        const damageModsFormula = this._getDamageModsFormula();
+        console.log('rolls.js getDamageMods()', { damageModsFormula });
+
         const profFormula = this.getWeaponProficiencyFormula('damage');
         console.log('rolls.js getDamageMods()', { profFormula });
 
@@ -1109,6 +1138,10 @@ export class ARSRollDamage extends ARSRollCombat {
                 rollData = mergeObject(rollData, ft.rollData);
             }
         });
+
+        if (damageModsFormula) {
+            formula += ' + ' + damageModsFormula.join(' + ');
+        }
 
         console.log('rolls.js getDamageMods', { formula, rollData });
         // rework the formula/terms for the modifiers.
