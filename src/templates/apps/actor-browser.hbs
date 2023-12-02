@@ -61,13 +61,15 @@
         <div class="item">
             <div class="flexrow">
                 <div class="item-image"></div>
-                <div class="filter-name">Name</div>
+                <div style="flex-grow:2;" class="filter-name">Name</div>
                 {{#each (lookup @root.filters @root.filters.type) as |search field|}}
                     <div class="item-filter-header item-filter-header-{{removedots field}}" data-tooltip="{{ field }}">
                         <div>{{localize (concat "ARS.actorbrowser." field) }}</div>
                     </div>
                 {{/each}}
-                <div class="item-list-controls"></div>
+                <div class="item-list-controls"
+                    style="display: flex;flex-basis: 25px;flex-grow:0;align-items: center;justify-content: center;margin-left:auto;">
+                </div>
             </div>
         </div>
 
@@ -79,7 +81,7 @@
                     <img src="{{actor.img}}" data-tooltip="{{actor.name}}" />
                 </div>
 
-                <div class="filter-name item-edit rollable text-trunc"
+                <div style="flex-grow:2;" class="filter-name item-edit rollable text-trunc"
                     data-tooltip="{{actor.name}}<p/>Source, {{#if actor.pack}}Compendium: {{actor.pack}}{{else}}World{{/if}}">
                     {{actor.name}}
                 </div>

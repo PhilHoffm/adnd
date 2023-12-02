@@ -87,8 +87,8 @@ export class ARSActorBrowser extends Application {
             classes: ['ars', 'actor-browser'],
             title: 'Actor Browser',
             template: 'systems/ars/templates/apps/actor-browser.hbs',
-            width: 700,
-            height: 830,
+            // width: 700,
+            // height: 830,
             scrollY: ['.filter-list', '.item-list'],
             dragDrop: [
                 {
