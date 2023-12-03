@@ -204,6 +204,7 @@
             "numberAppearing":"",
             "movement":"",
             "hitdice":"1",
+            "hitediceNotes": "",
             "hpCalculation":"",
             "numberAttacks":"",
             "damage":"1d6",

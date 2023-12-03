@@ -58,22 +58,31 @@ export class ARSActorBrowser extends Application {
             },
             npc: {
                 'details.type': {
-                    value: '', // Filter by spell type
+                    value: '',
+                },
+                'details.alignment': {
+                    value: '',
                 },
                 climate: {
-                    value: '', // Filter by spell type
+                    value: '',
                 },
                 frequency: {
-                    value: '', // Filter by spell type
+                    value: '',
+                },
+                hitdice: {
+                    value: '',
                 },
                 organization: {
-                    value: '', // Filter by spell type
+                    value: '',
                 },
                 diet: {
-                    value: '', // Filter by spell type
+                    value: '',
                 },
                 activity: {
-                    value: '', // Filter by spell type
+                    value: '',
+                },
+                intelligence: {
+                    value:'',
                 },
             },
         };
@@ -140,9 +149,6 @@ export class ARSActorBrowser extends Application {
         }
         // end special filters
 
-        // const sourceList = ['All', 'World'];
-        // const sources = this.actors.filter(i => i.pack).forEach(m => { if (!sourceList.includes(m.pack)) sourceList.push(m.pack) });
-
         const sourceList = [
             { label: 'All', value: 'all' },
             { label: 'World', value: 'world' },
@@ -172,8 +178,6 @@ export class ARSActorBrowser extends Application {
 
         let searchEvents = html.find('.filter-item-type, .filter-name, .filter-source'),
             searchSubmit = html.find('.filter-search'),
-            itemTake = html.find('.item-take'),
-            itemBuy = html.find('.item-buy'),
             itemEdit = html.find('.item-edit'),
             refreshCompendiums = html.find('.refresh-compendiums');
 
@@ -187,13 +191,6 @@ export class ARSActorBrowser extends Application {
             });
         });
 
-        // html.find('.filter-item-type').change((event) => this._searchGeneral(event));
-        // html.find('.filter-name').change((event) => this._searchGeneral(event));
-        // html.find('.filter-source').change((event) => this._searchGeneral(event));
-        // html.find('.filter-search').click((event) => this._performSearch(event));
-        // html.find('.item-take').click((event) => this._itemTake(event));
-        // html.find('.item-buy').click((event) => this._itemBuy(event));
-        // html.find('.item-edit').click(async (ev) => {
         itemEdit.click(async (ev) => {
             const li = $(ev.currentTarget).parents('.item');
             const itemId = li.data('id');
@@ -315,156 +312,5 @@ export class ARSActorBrowser extends Application {
         //
 
         this.render();
-    }
-
-    //** take a item */
-    _itemTake(event) {
-        // console.log("actor-browser.js _itemTake", { event }, this)
-        this._itemAquire(false, event);
-    }
-    //** buy a item */
-    _itemBuy(event) {
-        // console.log("actor-browser.js _itemBuy", { event }, this)
-        this._itemAquire(true, event);
-    }
-    async _itemAquire(buy, event) {
-        event.preventDefault();
-        const itemId = event.currentTarget.closest('.item').dataset.id;
-        const pack = event.currentTarget.closest('.item').dataset.pack;
-        console.log('actor-browser.js _itemAquire', { pack, itemId });
-        let item;
-        if (pack) {
-            console.log('actor-browser.js _itemAquire 1', { pack, itemId });
-            // item = await game.packs.get(pack).get(itemId);
-            // after some period of time the "loaded" packs for remote users don't show any longer, this forces it.
-            item = await game.packs.get(pack).getDocument(itemId);
-        } else {
-            console.log('actor-browser.js _itemAquire 2', { pack, itemId });
-            item = game.actors.get(itemId);
-        }
-
-        console.log('actor-browser.js _itemAquire 3', { item, buy });
-        if (item) {
-            this._aquireItem(item, buy);
-        } else {
-            ui.notifications.error(`Unable to find item ${pack ? pack : ''} ${itemId}`);
-        }
-    }
-
-    //** get actor to place item on */
-    _getTargetOfItem() {
-        const token = canvas.tokens.controlled?.[0];
-        let actor = game.user.character;
-        // console.log("actor-browser.js _getTargetOfItem", { token, actor })
-        if (token && token.isOwner) {
-            actor = token.actor;
-        }
-        return actor;
-    }
-    /**
-     *
-     * Take or purchase a item
-     *
-     * @param {*} item
-     * @param {Boolean} purchase
-     * @returns
-     */
-    async _aquireItem(item, buy) {
-        console.log('actor-browser.js _aquireItem', { item, buy });
-        if (item) {
-            const actor = this._getTargetOfItem();
-            if (actor) {
-                const count = ['item', 'container', 'potion', 'weapon'].includes(item.type)
-                    ? await dialogManager.getQuantity(
-                          0,
-                          10000,
-                          1,
-                          `${buy ? 'Buy' : 'Take'} how many ${item.name}?`,
-                          `Aquire Item`,
-                          `${buy ? 'Buy' : 'Take'}`,
-                          'Cancel'
-                      )
-                    : 1;
-                if (count && count > 0) {
-                    let purchaseDetails = '';
-                    let changeDetails = '';
-                    if (buy) {
-                        // console.log("actor-browser.js _aquireItem", { count })
-                        const price = item.retail * count;
-                        const currency = item.system.cost.currency;
-                        const purchase = utilitiesManager.calculateCopperBase(actor.currency, price, currency);
-                        // const purchase = utilitiesManager.calculateCoins(actor.system.currency, price, currency);
-                        // console.log("actor-browser.js _aquireItem", { purchase })
-                        if (!purchase.canBuy) {
-                            // if (!purchase) {
-                            ui.notifications.error(
-                                `${actor.name} cannot afford ${price} ${currency} for ${count} ${item.name}`
-                            );
-                            return;
-                        } else {
-                            const buyIt = await utilitiesManager.payCopperBase(actor, purchase.costBase, currency);
-
-                            purchaseDetails = Object.entries(buyIt.spent)
-                                .filter(([, value]) => value > 0)
-                                .map(([currency, value]) => `${value} ${currency.toUpperCase()}`)
-                                .join(', ');
-
-                            changeDetails = Object.entries(buyIt.change)
-                                .filter(([, value]) => value > 0)
-                                .map(([currency, value]) => `${value} ${currency.toUpperCase()}`)
-                                .join(', ');
-
-                            // let update = {};
-                            // Object.entries(purchase.available)
-                            //     .map(([currency, value]) => update[`system.currency.${currency}`] = value);
-
-                            // console.log("actor-browser.js _aquireItem", { update, purchaseDetails, changeDetails })
-
-                            ui.notifications.notify(
-                                `${actor.name} purchased ${count} ${item.name} and spent ${purchaseDetails}` +
-                                    (changeDetails ? ` and received ${changeDetails} in change` : '')
-                            );
-                            console.log(
-                                'actor-browser.js _aquireItem',
-                                `${actor.name} purchased ${count} ${item.name} and ${purchaseDetails}` +
-                                    (changeDetails ? ` and received ${changeDetails} in change` : '')
-                            );
-                            // await actor.update(update);
-                        }
-                    }
-                    const itemData = item.toObject();
-                    itemData.system.quantity = count;
-                    const itemAquired = await actor.createEmbeddedDocuments('Item', [itemData]);
-                    console.log('actor-browser.js _aquireItem', { itemAquired });
-                    const msg = utilitiesManager.chatMessage(
-                        ChatMessage.getSpeaker({ actor: actor }),
-                        `Aquired Item`,
-                        `${buy ? 'Bought' : 'Took'} ${count} ${itemData.name}` +
-                            (purchaseDetails ? ` and spent ${purchaseDetails}` : ``) +
-                            (changeDetails ? ` and received ${changeDetails} in change` : '') +
-                            '.',
-                        itemData.img,
-                        {
-                            flags: {
-                                world: {
-                                    item: {
-                                        itemAquired,
-                                    },
-                                    details: {
-                                        purchased: buy,
-                                        spent: purchaseDetails,
-                                        change: changeDetails,
-                                    },
-                                },
-                            },
-                            rollMode: game.user.isGM ? 'selfroll' : '',
-                        }
-                    );
-                    console.log('ITEM-BROWSER', `${actor.name} aquired ${count} ${itemData.name}.`);
-                }
-            } else {
-                ui.notifications.error(`ERROR: Must control an actor (GM: or select token) to aquire items.`);
-            }
-        }
     }
 }

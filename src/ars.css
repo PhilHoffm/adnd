@@ -2702,23 +2702,45 @@ article.journal-entry-page .editor-content h4,
   margin-top: 20px;
   text-align: center;
 }
-.trade-box .trade-window #trader-inventory, .trade-box .trade-window #trader-trade, .trade-box .trade-window #customer-trade.list {
+.trade-box .trade-window #trader-inventory,
+.trade-box .trade-window #trader-trade,
+.trade-box .trade-window #customer-trade.list {
   padding: 1px 0;
   border-bottom: 1px solid #bbb;
 }
-.trade-box .trade-window #trader-inventory div:nth-of-type(odd), .trade-box .trade-window #trader-trade div:nth-of-type(odd), .trade-box .trade-window #customer-trade.list div:nth-of-type(odd) {
+.trade-box .trade-window #trader-inventory div:nth-of-type(odd),
+.trade-box .trade-window #trader-trade div:nth-of-type(odd),
+.trade-box .trade-window #customer-trade.list div:nth-of-type(odd) {
   background-color: rgb(230, 229, 224);
 }
-.trade-box .trade-window #trader-inventory div:nth-of-type(even), .trade-box .trade-window #trader-trade div:nth-of-type(even), .trade-box .trade-window #customer-trade.list div:nth-of-type(even) {
+.trade-box .trade-window #trader-inventory div:nth-of-type(even),
+.trade-box .trade-window #trader-trade div:nth-of-type(even),
+.trade-box .trade-window #customer-trade.list div:nth-of-type(even) {
   background-color: rgb(212, 212, 211);
 }
-.trade-box .trade-window #trader-inventory .trader-trade-item, .trade-box .trade-window #trader-inventory .trader-inventory-item, .trade-box .trade-window #trader-inventory .customer-trade-item, .trade-box .trade-window #trader-trade .trader-trade-item, .trade-box .trade-window #trader-trade .trader-inventory-item, .trade-box .trade-window #trader-trade .customer-trade-item, .trade-box .trade-window #customer-trade.list .trader-trade-item, .trade-box .trade-window #customer-trade.list .trader-inventory-item, .trade-box .trade-window #customer-trade.list .customer-trade-item {
+.trade-box .trade-window #trader-inventory .trader-trade-item,
+.trade-box .trade-window #trader-inventory .trader-inventory-item,
+.trade-box .trade-window #trader-inventory .customer-trade-item,
+.trade-box .trade-window #trader-trade .trader-trade-item,
+.trade-box .trade-window #trader-trade .trader-inventory-item,
+.trade-box .trade-window #trader-trade .customer-trade-item,
+.trade-box .trade-window #customer-trade.list .trader-trade-item,
+.trade-box .trade-window #customer-trade.list .trader-inventory-item,
+.trade-box .trade-window #customer-trade.list .customer-trade-item {
   overflow: hidden;
   text-overflow: ellipsis;
   flex-grow: 3;
   flex-shrink: 0;
 }
-.trade-box .trade-window #trader-inventory .trader-inventory-item-quantity, .trade-box .trade-window #trader-inventory .trader-trade-item-quantity, .trade-box .trade-window #trader-inventory .customer-trade-item-quantity, .trade-box .trade-window #trader-trade .trader-inventory-item-quantity, .trade-box .trade-window #trader-trade .trader-trade-item-quantity, .trade-box .trade-window #trader-trade .customer-trade-item-quantity, .trade-box .trade-window #customer-trade.list .trader-inventory-item-quantity, .trade-box .trade-window #customer-trade.list .trader-trade-item-quantity, .trade-box .trade-window #customer-trade.list .customer-trade-item-quantity {
+.trade-box .trade-window #trader-inventory .trader-inventory-item-quantity,
+.trade-box .trade-window #trader-inventory .trader-trade-item-quantity,
+.trade-box .trade-window #trader-inventory .customer-trade-item-quantity,
+.trade-box .trade-window #trader-trade .trader-inventory-item-quantity,
+.trade-box .trade-window #trader-trade .trader-trade-item-quantity,
+.trade-box .trade-window #trader-trade .customer-trade-item-quantity,
+.trade-box .trade-window #customer-trade.list .trader-inventory-item-quantity,
+.trade-box .trade-window #customer-trade.list .trader-trade-item-quantity,
+.trade-box .trade-window #customer-trade.list .customer-trade-item-quantity {
   overflow: hidden;
   text-overflow: ellipsis;
   min-width: 0;
@@ -2727,4 +2749,9 @@ article.journal-entry-page .editor-content h4,
 
 div.gm-screen-grid-cell-content-wrapper > div > div > aside {
   color: black !important;
+}
+
+.item-browser-sheet .flexrow > div:not(:last-child),
+.actor-browser-sheet .flexrow > div:not(:last-child) {
+  margin-right: 5px;
 }

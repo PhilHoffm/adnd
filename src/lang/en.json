@@ -1,23 +1,5 @@
 {
     "ARS": {
-        "ActiveEffectOverrideWarning": "This value is being modified by an Active Effect and cannot be edited. Disable the effect to edit it.",
-        "ActorName": "Character Name",
-        "d4": "1d4",
-        "d6": "1d6",
-        "d8": "1d8",
-        "d10": "1d10",
-        "d12": "1d12",
-        "d20": "1d20",
-        "d100": "1d100",
-        "Audio": "Audio",
-        "COMBAT": {
-            "casting": "Casting State",
-            "delay": "Delay actor turn to end of round",
-            "targetCombatant": "Target this combatant"
-        },
-        "CharacterName": "Character Name",
-        "NPCName": "NPC Name",
-        "NewItem": "New {itemType}",
         "abilities": "Abilities",
         "ability": "Ability",
         "abilityFields": {
@@ -150,7 +132,24 @@
             },
             "viewsource": "View source of action"
         },
+        "ActiveEffectOverrideWarning": "This value is being modified by an Active Effect and cannot be edited. Disable the effect to edit it.",
         "activity": "Activity",
+        "actor-browser": "Actor Browser",
+        "actorbrowser": {
+            "activity": "Activity",
+            "climate": "Climate",
+            "details": {
+                "alignment": "Alignment",
+                "type": "Type"
+            },
+            "diet": "Diet",
+            "frequency": "Frequency",
+            "hitdice": "Hit Dice",
+            "intelligence": "Intelligence",
+            "organization": "Organization",
+            "type": "Type"
+        },
+        "ActorName": "Character Name",
         "actorsheet": {
             "general": {
                 "nonweapon": "Non-Weapon",
@@ -188,6 +187,9 @@
             "heavy": "Heavy",
             "none": "None"
         },
+        "armorclass": "Armor Class",
+        "armorclassabbr": "AC",
+        "armorstyle": "Armor Style (Weapon v Armor)",
         "armorTypes": {
             "armor": "Armor",
             "cloak": "Cloak",
@@ -196,9 +198,6 @@
             "shield": "Shield",
             "warding": "Warding"
         },
-        "armorclass": "Armor Class",
-        "armorclassabbr": "AC",
-        "armorstyle": "Armor Style (Weapon v Armor)",
         "askattackmod": "Attack Modifier",
         "askdamagemod": "Damage Modifier",
         "attackmatrix": "Attack Matrix",
@@ -210,6 +209,7 @@
             "success": "Audio for Success",
             "volume": "Volume"
         },
+        "Audio": "Audio",
         "aura": {
             "permissions": {
                 "all": "All",
@@ -226,6 +226,7 @@
         "casttime": "Cast Time",
         "casttimeAbbr": "CT",
         "characterdescription": "Character Description",
+        "CharacterName": "Character Name",
         "chat": {
             "ability": "Ability",
             "attack": "Attack",
@@ -274,12 +275,17 @@
         "close": "Close",
         "coins": "Coins",
         "combat": "Combat",
+        "COMBAT": {
+            "casting": "Casting State",
+            "delay": "Delay actor turn to end of round",
+            "targetCombatant": "Target this combatant"
+        },
+        "combatname": "Combat",
         "combatSelections": {
             "acLocation": "Target AC",
             "acLocationDetails": "Targeted AC, other modifiers need to be applied separately if applicable",
             "damageStyle": "Damage style"
         },
-        "combatname": "Combat",
         "components": "Components",
         "componentsAbbr": "CMP",
         "conditionals": "Conditionals",
@@ -316,6 +322,13 @@
             "split": "Split all coins with party"
         },
         "current": "Current",
+        "d4": "1d4",
+        "d6": "1d6",
+        "d8": "1d8",
+        "d10": "1d10",
+        "d12": "1d12",
+        "d20": "1d20",
+        "d100": "1d100",
         "dailyfoodwater": "Daily",
         "damage": "Damage",
         "damageAdjustments": {
@@ -354,17 +367,17 @@
         "description": "Description",
         "details": "Details",
         "dialog": {
-            "actionDefault": "Undecided",
-            "getAction": "Initiative Action",
-            "attackdetails": "Attack Details",
             "abilitycheckdetails": "Ability Check Details",
-            "damagedetails": "Damage/Heal Details",
-            "savedetails": "Save Details",
-            "skilldetails": "Skill Details",
-            "modifier":"Modifier",
-            "attack":"Attack",
+            "actionDefault": "Undecided",
+            "attack": "Attack",
+            "attackdetails": "Attack Details",
+            "cancel": "Cancel",
             "damage": "Damage",
-            "cancel":"Cancel"
+            "damagedetails": "Damage/Heal Details",
+            "getAction": "Initiative Action",
+            "modifier": "Modifier",
+            "savedetails": "Save Details",
+            "skilldetails": "Skill Details"
         },
         "dicevisibility": "Dice Visibility",
         "diet": "Diet",
@@ -397,8 +410,8 @@
         "hitdice": "Hit Dice",
         "hitpoints": "Hit Points",
         "hp": "HP",
-        "hpCalculation": "HP Calculation",
         "hpbase": "Base HP",
+        "hpCalculation": "HP Calculation",
         "hpmax": "Max HP",
         "id": "Advanced Roleplay System",
         "identified": "Identified",
@@ -443,7 +456,6 @@
             "weapon": "Weapons"
         },
         "item-browser": "Item Browser",
-        "actor-browser": "Actor Browser",
         "itemattributes": "Item Attributes",
         "itembrowser": {
             "attack": {
@@ -478,17 +490,6 @@
             "sphere": "Sphere",
             "type": "Type",
             "weight": "Weight"
-        },
-        "actorbrowser": {
-            "details": {
-                "type": "Type"
-            },
-            "type": "Type",
-            "climate": "Climate",
-            "frequency": "Frequency",
-            "organization": "Organization",
-            "diet": "Diet",
-            "activity": "Activity"
         },
         "itemcharges": "Charges",
         "key": "Key",
@@ -526,10 +527,11 @@
         "modifier": "Modifier",
         "morale": "Morale",
         "move": "Move",
+        "moveabbrv": "MV",
         "movebase": "Move Base",
         "movement": "Movement",
-        "moveabbrv": "MV",
         "name": "Name",
+        "NewItem": "New {itemType}",
         "no": "No",
         "no-ammo": "No-Ammo",
         "noinventory": "No inventory found",
@@ -539,6 +541,7 @@
         "notes": "Notes",
         "notlearned": "Not-Learned",
         "npcdescription": "NPC Description",
+        "NPCName": "NPC Name",
         "numberAppearing": "Number Appearing",
         "numberAttacks": "# Attacks",
         "organization": "Organization",
@@ -592,6 +595,7 @@
         "roll": "Roll",
         "sa": "SA",
         "save": "Save",
+        "saves": "Saves",
         "saveTypes": {
             "abbr": {
                 "breath": "Breath",
@@ -616,7 +620,6 @@
             "staff": "Staff",
             "wand": "Wand"
         },
-        "saves": "Saves",
         "sd": "SD",
         "select": "Select",
         "sex": "Sex",
@@ -638,23 +641,23 @@
             "small": "Small",
             "tiny": "Tiny"
         },
+        "skillcost": "Proficiency cost",
+        "skillmodifiers": "Skill Modifers",
+        "skills": "Skills",
         "skillTypes": {
             "ascending": "Ascending",
             "decending": "Descending"
         },
-        "skillcost": "Proficiency cost",
-        "skillmodifiers": "Skill Modifers",
-        "skills": "Skills",
         "slotsperlevel": "Spell-Slots-Per-Level",
         "source": "Source",
         "specialAttacks": "Special Attacks",
         "specialDefenses": "Special Defenses",
         "spell": "Spell",
+        "spells": "Spells",
         "spellTypes": {
             "arcane": "Arcane",
             "divine": "Divine"
         },
-        "spells": "Spells",
         "status": "Status",
         "submit": "Submit",
         "subtype": "Subtype",
@@ -676,6 +679,10 @@
             "proficiencies": "Proficiencies"
         },
         "target": "Target",
+        "targeting": {
+            "self": "Self",
+            "target": "Target"
+        },
         "targetShape": {
             "circle": "Circle",
             "cone": "Cone",
@@ -695,10 +702,6 @@
             "hostile": "Hostile",
             "none": "None",
             "self": "Self"
-        },
-        "targeting": {
-            "self": "Self",
-            "target": "Target"
         },
         "thaco": "THACO",
         "thacolongform": "To-Hit AC0",
@@ -729,14 +732,14 @@
         "volume": "Volume",
         "water": "Water",
         "weapon": "Weapon",
+        "weapons": "Weapons",
+        "weaponstyle": "Weapon Style (Weapon v Armor)",
         "weaponType": "Weapon Type",
         "weaponTypes": {
             "melee": "Melee",
             "ranged": "Ranged",
             "thrown": "Thrown"
         },
-        "weapons": "Weapons",
-        "weaponstyle": "Weapon Style (Weapon v Armor)",
         "weight": "Weight",
         "xp": "XP",
         "yes": "Yes"
@@ -745,12 +748,10 @@
         "ApplyDamage": "Apply Damage to Current Target",
         "ApplyHalfDamage": "Apply 1/2 Damage to Current Target",
         "ApplyQuarterDamage": "Apply 1/4 Damage to Current Target",
-        "WriteToJournal":"Write to Journal"
+        "WriteToJournal": "Write to Journal"
     },
     "OWNERSHIP.HintFolder": "Set permissions for all Documents in this folder and sub-folders",
     "SETTINGS": {
-        "InitiativeAscending": "Ascending",
-        "InitiativeAscendingTT": "Should initiative use ascending (low to high) order?",
         "audioPlayTriggers": "Play Triggers",
         "audioPlayTriggersTT": "Play save/check (success/failures), attack (hit/miss) and death sound triggers",
         "audioTriggerCast": "Cast Spell",
@@ -795,14 +796,20 @@
         "debugModeTT": "Additional console log output, view using F12.",
         "encumbranceIncludeCoin": "Encumbrace: Coin Weight",
         "encumbranceIncludeCoinTT": "Include coins in calculation of actor encumbrance values",
+        "floatingHudAllowPlayer": "HUD: Enable",
+        "floatingHudAllowPlayerTT": "Enable Combat HUD, when selecting owned tokens",
         "floatingHudStaticPosition": "HUD: Static Position",
         "floatingHudStaticPositionTT": "Position is at previous HUD location, otherwise always below selected token",
-        "floatingHudAllowPlayer":"HUD: Enable",
-        "floatingHudAllowPlayerTT":"Enable Combat HUD, when selecting owned tokens",
         "identificationActor": "Identification: Actor",
         "identificationActorTT": "Unidentified actor's name will be masked",
         "identificationItem": "Identification: Item",
         "identificationItemTT": "Unidentified item's name will be masked",
+        "InitiativeAscending": "Ascending",
+        "InitiativeAscendingTT": "Should initiative use ascending (low to high) order?",
+        "initiativeFormula": "Dice formula",
+        "initiativeFormulaTT": "Formula of the dice rolls for initative.",
+        "initiativeUseSpeed": "Use speed factor and cast times",
+        "initiativeUseSpeedTT": "Using spell or weapon will trigger initiative roll including cast time or speed factor.",
         "initManualRolls": "Manual initiative rolls",
         "initManualRollsTT": "All initiative rolls must be manually triggered.",
         "initRoundSound": "On Round",
@@ -813,16 +820,12 @@
         "initTurnSoundTT": "Play sound to player when it is their turn",
         "initVolumeSound": "Volume",
         "initVolumeSoundTT": "Volume used for sounds played during initiative triggers.",
-        "initiativeFormula": "Dice formula",
-        "initiativeFormulaTT": "Formula of the dice rolls for initative.",
-        "initiativeUseSpeed": "Use speed factor and cast times",
-        "initiativeUseSpeedTT": "Using spell or weapon will trigger initiative roll including cast time or speed factor.",
         "itemBrowserMargin": "Item Browser: Margin %",
         "itemBrowserMarginTT": "Cost multiplier (-100 to 100) applied to Item Browser entries (default 0).",
-        "nPCNumberedName": "NPC: Number Tokens",
-        "nPCNumberedNameTT": "NPC tokens will have a unique random number appended to it's name for reference.",
         "npcLootable": "NPC: Loot Dead",
         "npcLootableTT": "Characters loot dead npcs by clicking on the dead npc token.",
+        "nPCNumberedName": "NPC: Number Tokens",
+        "nPCNumberedNameTT": "NPC tokens will have a unique random number appended to it's name for reference.",
         "panOnInitiative": "Initiative: Pan on Turn",
         "panOnInitiativeTT": "When it's your turn, pan to your token in the scene.",
         "rollInitEachRound": "Re-roll",

@@ -7,8 +7,17 @@
                     <label class="resource-label">{{ localize "ARS.armorclass" }}</label>
                 </td>
                 <td class="npc-data-input">
-                    <input type="text" name="system.attributes.ac.value" value="{{system.attributes.ac.value}}"
-                        data-dtype="Number" />
+                    <table style="border: none;padding: 0px;margin: 0px;">
+                        <tr>
+                            <td data-tooltip="Specific numeric AC value used">
+                                <input type="text" name="system.attributes.ac.value"
+                                    value="{{system.attributes.ac.value}}" data-dtype="Number" />
+                            </td>
+                            <td data-tooltip="Notes on AC variances">
+                                <input type="text" name="system.acNote" value="{{system.acNote}}" data-dtype="text" />
+                            </td>
+                        </tr>
+                    </table>
                 </td>
             </tr>
             <tr>
@@ -25,7 +34,16 @@
                     <label for="system.hitdice" class="resource-label">{{ localize "ARS.hitdice" }}</label>
                 </td>
                 <td class="npc-data-input">
-                    <input name="system.hitdice" type="text" value="{{system.hitdice}}" />
+                    <table style="border: none;padding: 0px;margin: 0px;">
+                        <tr>
+                            <td data-tooltip="Specific HD value">
+                                <input name="system.hitdice" type="text" value="{{system.hitdice}}" />
+                            </td>
+                            <td data-tooltip="Notes on HD variances">
+                                <input name="system.hitediceNotes" type="text" value="{{system.hitediceNotes}}" />
+                            </td>
+                        </tr>
+                    </table>
                 </td>
             </tr>
 

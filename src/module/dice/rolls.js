@@ -1044,7 +1044,7 @@ export class ARSRollDamage extends ARSRollCombat {
             const largeFormula = this.weapon.system.damage.large;
             const normalFormula = this.weapon.system.damage.normal;
             formula = normalFormula;
-            if (target && target.actor.isLarge) {
+            if (largeFormula && target && target.actor.isLarge) {
                 formula = largeFormula;
             }
             damageType = this.weapon.system.damage.type;
