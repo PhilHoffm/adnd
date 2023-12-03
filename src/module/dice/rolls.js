@@ -1422,7 +1422,7 @@ export class ARSRollSkill extends ARSRollCombat {
                 const formulaKey = `skill_${modType}`;
                 const formulaValue = parseInt(this.skill.system.features.modifiers[modType]) || 0;
 
-                bonusFormula.push(formulaKey);
+                bonusFormula.push(`@${formulaKey}`);
                 rollData[formulaKey] = formulaValue;
             }
         });

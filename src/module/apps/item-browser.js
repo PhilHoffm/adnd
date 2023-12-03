@@ -145,8 +145,8 @@ export class ARSItemBrowser extends Application {
             classes: ['ars', 'item-browser'],
             title: 'Item Browser',
             template: 'systems/ars/templates/apps/item-browser.hbs',
-            width: 700,
-            height: 830,
+            // width: 700,
+            // height: 830,
             scrollY: ['.filter-list', '.item-list'],
         });
     }
