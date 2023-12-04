@@ -108,12 +108,9 @@ export class ARSCombatHUD extends Application {
                     uuid: item.uuid,
                     macroData: {
                         type: item.type,
-                        // index: index,
-                        // level: level,
                         img: item.img,
                         name: item.name,
                     },
-                    // root: rootAttr,
                 })
             );
         }

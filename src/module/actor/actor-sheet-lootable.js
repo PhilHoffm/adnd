@@ -7,7 +7,7 @@ import * as dialogManager from '../dialog.js';
 import * as debug from '../debug.js';
 
 /**
- * //TODO make lootable actor/item
+ *
  *
  * This class will be used as chests, bags/etc
  *

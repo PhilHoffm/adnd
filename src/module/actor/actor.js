@@ -426,7 +426,6 @@ export class ARSActor extends Actor {
 
         // this._prepareCharacterItems(data);
 
-        //TODO: this._prepare try this?
         this._prepareCharacterItems(this);
 
         this._calculateAvailableCurrency(this);
@@ -677,6 +676,14 @@ export class ARSActor extends Actor {
 
         weaponProfs += weaponStart;
         skillProfs += skillStart;
+
+        // check backgrounds for extra weapon/skill prof points
+        this.backgrounds.forEach((backgroundEntry) => {
+            if (backgroundEntry.system.proficiencies.weapon)
+                weaponProfs += parseInt(backgroundEntry.system.proficiencies.weapon) || 0;
+            if (backgroundEntry.system.proficiencies.skill)
+                skillProfs += parseInt(backgroundEntry.system.proficiencies.skill) || 0;
+        });
 
         // now apply best prof values at specific levels
         const maxLevel = this.getMaxLevel();

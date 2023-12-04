@@ -158,7 +158,9 @@
                 "proficiency": "Proficiency",
                 "profslots": "Proficiency Slots",
                 "weapon": "Weapon",
-                "weaponused": "Used"
+                "weaponused": "Used",
+                "weaponprofs": "Weapon Proficiency Slots",
+                "nonweaponprofs": "Non-Weapon Proficiency Slots"
             }
         },
         "add": "Add",
