@@ -636,16 +636,6 @@ export default function () {
         if (game.settings.get('ars', 'floatingHudAllowPlayer')) {
             if (token?.actor?.type !== 'lootable') {
                 if (selected) {
-                    // if (!game.user.isGM && token.combatHud) {
-                    //     await new Promise((resolve, reject) => {
-                    //         try {
-                    //             token?.combatHud?.close();
-                    //             resolve(); // Resolve the promise once saveWindowPosition is done
-                    //         } catch (error) {
-                    //             reject(error); // Reject the promise if there's an error
-                    //         }
-                    //     });
-                    // }
                     new ARSCombatHUD(token).createHud();
                 } else {
                     if (game.user.isGM && token.combatHud) {

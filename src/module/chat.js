@@ -207,34 +207,34 @@ function updateForItemIdentification(message, html) {
     const useItemIdentification = game.ars.config.settings.identificationItem;
     const secureNames = html.find('.secure-name');
     // console.log("updateForItemIdentification", { secureNames })
-    if (secureNames) {
-        secureNames.each(async (i, secureName) => {
-            // console.log("updateForItemIdentification", { secureName }, secureName.parentNode.dataset);
-            // const itemId = secureName.parentNode.dataset?.id;
-            // const itemType = secureName.parentNode.dataset?.type;
-            const secureType = secureName.dataset?.type;
-            const item = message.flags?.world?.context?.itemUuid
-                ? fromUuidSync(message.flags.world.context.itemUuid)
-                : undefined;
-            // console.log("updateForItemIdentification", secureName.innerHTML);
-            if (item && secureType === 'item' && useItemIdentification) {
-                // if (useItemIdentification && itemType === 'item') {
-                // const sceneId = message.speaker.scene;
-                // const tokenId = message.speaker.token;
-                // const scene = sceneId ? game.scenes.get(sceneId) : null;
-                // const token = scene ? scene.tokens.find((tk) => tk.id === tokenId) : null;
-                // const item = await token?.actor.getEmbeddedDocument("Item", itemId);
-                // console.log("updateForItemIdentification", { sceneId, tokenId, scene, token, item }, secureName.innerHTML);
-                // we do all this to ensure that we show the item name instead if the item is not identified.
-                // otherwise we leave it as is (probably actionGroup)
+    if (secureNames.length) {
+        for (let i = 0; i < secureNames.length; i++) {
+            const secureNameElement = secureNames[i];
+            // const secureType = $(secureNameElement).data('type'); // Using jQuery to access data
+            const itemUuid = message.flags?.world?.context?.itemUuid;
+
+            if (itemUuid && useItemIdentification) {
+                const item = fromUuidSync(itemUuid);
                 if (item) {
-                    secureName.innerHTML = `${item.name}`;
+                    $(secureNameElement).text(item.name); // Updating the text of the element
                 }
-                // if (item) {
-                //     secureName.innerHTML = `${item.name}`;
-                // }
             }
-        });
+        }
+        // secureNames.each(async (i, secureName) => {
+        //     const secureType = secureName.dataset?.type;
+        //     const item = message.flags?.world?.context?.itemUuid
+        //         ? fromUuidSync(message.flags.world.context.itemUuid)
+        //         : undefined;
+        //     // console.log("updateForItemIdentification", secureName.innerHTML);
+        //     if (item && secureType === 'item' && useItemIdentification) {
+        //         if (item) {
+        //             secureName.innerHTML = `${item.name}`;
+        //         }
+        //         // if (item) {
+        //         //     secureName.innerHTML = `${item.name}`;
+        //         // }
+        //     }
+        // });
     }
 }
 
