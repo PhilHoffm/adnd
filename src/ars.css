@@ -2473,6 +2473,19 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
 .app.window-app.ars .message-content .a25-image img {
   vertical-align: middle;
 }
+.chat-message .window-content .actor-save-img,
+.chat-message .message-content .actor-save-img,
+.app.window-app.ars .window-content .actor-save-img,
+.app.window-app.ars .message-content .actor-save-img {
+  flex-basis: 50px;
+  flex-grow: 0;
+}
+.chat-message .window-content .actor-save-img img,
+.chat-message .message-content .actor-save-img img,
+.app.window-app.ars .window-content .actor-save-img img,
+.app.window-app.ars .message-content .actor-save-img img {
+  vertical-align: middle;
+}
 .chat-message .window-content .dice-roll .initiative-flavor,
 .chat-message .message-content .dice-roll .initiative-flavor,
 .app.window-app.ars .window-content .dice-roll .initiative-flavor,

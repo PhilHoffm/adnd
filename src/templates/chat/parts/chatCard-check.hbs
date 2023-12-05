@@ -1,11 +1,22 @@
-{{!-- {{ log "chat/chatCard-check.hbs" roll }}
-{{ log "chat/chatCard-check.hbs" passedcheck }} --}}
+{{ log "chat/chatCard-check.hbs" this }}
 
 <div class="sheet-card">
     <div class="testResult {{#if passedcheck}}succeedCheck{{else}}failedCheck{{/if}}">
-        <div class="check-result"
+        <div class="flexrow"
             style="{{#if passedcheck}}background-color: #2bce46;{{else}}background-color: #d90005;color: white;{{/if}}">
-            {{#if passedcheck}}{{localize "ARS.succeded"}}{{else}}{{localize "ARS.failed"}}{{/if}}
+            {{#if roll.target.document.texture.src}}
+                <div class="actor-save-img">
+                    <img src="{{roll.target.document.texture.src}}" width="50" height="50" />
+                </div>
+            {{else}}
+                <div class="actor-save-img">
+                    <img src="{{source.img}}" width="50" height="50" />
+                </div>
+            {{/if}}
+            <div class="check-result">
+                {{#if passedcheck}}{{localize "ARS.succeded"}}{{else}}{{localize "ARS.failed"}}{{/if}}
+            </div>
+            <div class="actor-save-img"></div>
         </div>
         {{#if flavor}}
             <div style="text-align: center;" class="check-flavor dice-flavor">

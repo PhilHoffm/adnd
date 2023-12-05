@@ -1,15 +1,18 @@
 {{ log "chat/chatCard-attack.hbs this" this }}
 <div class="sheet-card attack-card">
     <div class="flexrow">
+        <div class="a25-image">
+            <img src="{{source.img}}" width="50" height="50" />
+        </div>
+        <div class="action-title general-subheader">
+            <div class="secure-name" data-type="item" data-uuid="{{weapon.uuid}}" data-id="{{weapon.id}}">
+                {{weapon.name}}
+            </div>
+        </div>
         <div class="a25-image" style="">
             <img src="{{weapon.img}}"
                 data-tooltip="{{#if weapon.isIdentifiedRaw}}{{{weapon.name}}}{{else}}{{concat (localize "ARS.unknown") (concat " " weapon.type)}}{{/if}}"
                 width="50" height="50" />
-        </div>
-        <div class="action-title general-subheader">
-            <div class="secure-name" data-type="weapon" data-id="{{weapon.id}}">
-                {{weapon.name}}
-            </div>
         </div>
     </div>
 

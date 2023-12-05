@@ -210,31 +210,16 @@ function updateForItemIdentification(message, html) {
     if (secureNames.length) {
         for (let i = 0; i < secureNames.length; i++) {
             const secureNameElement = secureNames[i];
-            // const secureType = $(secureNameElement).data('type'); // Using jQuery to access data
+            const secureType = $(secureNameElement).data('type');
             const itemUuid = message.flags?.world?.context?.itemUuid;
 
-            if (itemUuid && useItemIdentification) {
+            if (secureType && secureType.toLowerCase() == 'item' && itemUuid && useItemIdentification) {
                 const item = fromUuidSync(itemUuid);
                 if (item) {
                     $(secureNameElement).text(item.name); // Updating the text of the element
                 }
             }
         }
-        // secureNames.each(async (i, secureName) => {
-        //     const secureType = secureName.dataset?.type;
-        //     const item = message.flags?.world?.context?.itemUuid
-        //         ? fromUuidSync(message.flags.world.context.itemUuid)
-        //         : undefined;
-        //     // console.log("updateForItemIdentification", secureName.innerHTML);
-        //     if (item && secureType === 'item' && useItemIdentification) {
-        //         if (item) {
-        //             secureName.innerHTML = `${item.name}`;
-        //         }
-        //         // if (item) {
-        //         //     secureName.innerHTML = `${item.name}`;
-        //         // }
-        //     }
-        // });
     }
 }
 
@@ -275,41 +260,51 @@ export function updateForNPCIdentification(message, html) {
     const sceneId = message.speaker.scene;
     const tokenId = message.speaker.token;
     const scene = sceneId ? game.scenes.get(sceneId) : null;
-    const msgSourceToken = scene ? scene.tokens.find((tk) => tk.id === tokenId) : null;
-
+    // const msgSourceToken = scene ? scene.tokens.find((tk) => tk.id === tokenId) : null;
     const secureNames = html.find('.secure-name');
     // console.log("chat.js _showSecureName", { secureNames })
-    if (secureNames)
-        secureNames.each((i, secureName) => {
-            const msgTokenId = secureName.dataset.id;
-            // itemType only exists for items, so if there is entry skip this one
-            const itemType = secureName.parentNode.dataset?.type;
-            if (itemType !== 'item') {
-                // console.log("chat.js _showSecureName", { msgTokenId })
-                if (
-                    useActorIdentification &&
-                    !msgTokenId &&
-                    !game.user.isGM &&
-                    !msgSourceToken?.actor.isIdentified &&
-                    msgSourceToken?.disposition !== 1
-                ) {
-                    // console.log("chat.js _showSecureName 1", { secureName })
-                    // secureName.innerHTML = msgSourceToken.actor.alias ? msgSourceToken.actor.alias : `${game.i18n.localize("ARS.unknownActor")}`;
-                    secureName.innerHTML = msgSourceToken?.actor?.alias
-                        ? msgSourceToken.actor.alias
-                        : `${game.i18n.localize('ARS.unknownActor')}`;
-                } else if (useActorIdentification && msgTokenId) {
-                    const token = scene ? scene.tokens.find((tk) => tk.id === msgTokenId) : null;
-                    if (token) {
-                        secureName.innerHTML = `${token.name}`; // we do this here so the name is based on this game.user
-                    } else if (!game.user.isGM && !msgSourceToken?.actor.isIdentified && msgSourceToken?.disposition !== 1) {
-                        secureName.innerHTML = `${game.i18n.localize('ARS.unknownActor')}`;
-                    }
-                } else {
-                    // do nothing, leave it as whatever had been set
-                }
+    if (secureNames.length) {
+        for (let i = 0; i < secureNames.length; i++) {
+            const secureNameElement = secureNames[i];
+            const secureTokenId = $(secureNameElement).data('id');
+            const token = scene ? scene.tokens.find((tk) => tk.id === secureTokenId) : null;
+
+            if (token && useActorIdentification) {
+                $(secureNameElement).text(token.name); // Updating the text of the element
             }
-        });
+        }
+    }
+    // if (secureNames)
+    //     secureNames.each((i, secureName) => {
+    //         const msgTokenId = secureName.dataset.id;
+    //         // itemType only exists for items, so if there is entry skip this one
+    //         const itemType = secureName.parentNode.dataset?.type;
+    //         if (itemType !== 'item') {
+    //             // console.log("chat.js _showSecureName", { msgTokenId })
+    //             if (
+    //                 useActorIdentification &&
+    //                 !msgTokenId &&
+    //                 !game.user.isGM &&
+    //                 !msgSourceToken?.actor.isIdentified &&
+    //                 msgSourceToken?.disposition !== 1
+    //             ) {
+    //                 // console.log("chat.js _showSecureName 1", { secureName })
+    //                 // secureName.innerHTML = msgSourceToken.actor.alias ? msgSourceToken.actor.alias : `${game.i18n.localize("ARS.unknownActor")}`;
+    //                 secureName.innerHTML = msgSourceToken?.actor?.alias
+    //                     ? msgSourceToken.actor.alias
+    //                     : `${game.i18n.localize('ARS.unknownActor')}`;
+    //             } else if (useActorIdentification && msgTokenId) {
+    //                 const token = scene ? scene.tokens.find((tk) => tk.id === msgTokenId) : null;
+    //                 if (token) {
+    //                     secureName.innerHTML = `${token.name}`; // we do this here so the name is based on this game.user
+    //                 } else if (!game.user.isGM && !msgSourceToken?.actor.isIdentified && msgSourceToken?.disposition !== 1) {
+    //                     secureName.innerHTML = `${game.i18n.localize('ARS.unknownActor')}`;
+    //                 }
+    //             } else {
+    //                 // do nothing, leave it as whatever had been set
+    //             }
+    //         }
+    //     });
 }
 
 // we dont use this but I was testing it out to see how it worked out

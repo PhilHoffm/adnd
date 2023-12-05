@@ -926,7 +926,7 @@ export class ARSRollDamage extends ARSRollCombat {
         this.formulas = []; // weapons/actions can have additional damage formula attached.
 
         this.label = this.weapon
-            ? `<div style="display: inline;" data-type='item' data-id="${this.weapon.id}" class="secure-name">${this.weapon.name}</div> attack`
+            ? `<div style="display: inline;" data-type='item' data-uuid="${this.weapon.uuid}" data-id="${this.weapon.id}" class="secure-name">${this.weapon.name}</div> attack`
             : `(Action) ${this.action?.name}`;
 
         this.damageStyle = 'normal';

@@ -278,6 +278,13 @@
             }
         }
 
+        .actor-save-img {
+            flex-basis: 50px;
+            flex-grow: 0;
+            img {
+                vertical-align: middle;
+            }
+        }
         .dice-roll {
             .initiative-flavor {
                 font-weight: bold;
