@@ -151,7 +151,7 @@
                "hp":{
                   "base":0,
                   "value":0,
-                  "min":0,
+                  "min":-10,
                   "max":0,
                   "temp":0,
                   "tempmax":0

@@ -172,6 +172,18 @@ export const registerSystemSettings = function () {
         onChange: (useArmorDamage) => (CONFIG.ARS.settings.useArmorDamage = useArmorDamage),
     });
 
+    //const optionNegativeHP = game.settings.get("ars", "optionNegativeHP");
+    game.settings.register('ars', 'optionNegativeHP', {
+        name: 'SETTINGS.optionNegativeHP',
+        hint: 'SETTINGS.optionNegativeHPTT',
+        scope: 'world',
+        config: false,
+        default: false,
+        restricted: true,
+        type: Boolean,
+        onChange: (optionNegativeHP) => (CONFIG.ARS.settings.optionNegativeHP = optionNegativeHP),
+    });
+
     //const useAutoHitFailDice = game.settings.get("ars", "useAutoHitFailDice");
     game.settings.register('ars', 'useAutoHitFailDice', {
         name: 'SETTINGS.useAutoHitFailDice',
@@ -483,6 +495,18 @@ export const registerSystemSettings = function () {
         default: ARS.sounds.combat.death,
         onChange: (audioTriggerDeath) => {
             CONFIG.ARS.sounds.combat.death = audioTriggerDeath;
+        },
+        type: String,
+    });
+    //const audioTriggerUnconscious = game.settings.get("ars", "audioTriggerUnconscious");
+    game.settings.register('ars', 'audioTriggerUnconscious', {
+        name: 'SETTINGS.audioTriggerUnconscious',
+        hint: 'SETTINGS.audioTriggerUnconsciousTT',
+        scope: 'world',
+        config: false,
+        default: ARS.sounds.combat.unconscious,
+        onChange: (audioTriggerUnconscious) => {
+            CONFIG.ARS.sounds.combat.unconscious = audioTriggerUnconscious;
         },
         type: String,
     });

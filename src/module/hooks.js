@@ -257,6 +257,25 @@ export default function () {
             );
         }
     }
+    function playAudioUnconscious(rollMode = 'publicroll') {
+        const audioPlayTriggers = game.settings.get('ars', 'audioPlayTriggers');
+        const audioTriggersVolume = game.settings.get('ars', 'audioTriggersVolume');
+        console.log('hooks.js playAudioUnconscious', {
+            rollMode,
+            audioPlayTriggers,
+            audioTriggersVolume,
+        });
+        if (audioPlayTriggers) {
+            const audioTriggerUnconscious = game.settings.get('ars', 'audioTriggerUnconscious');
+            AudioHelper.play(
+                {
+                    src: audioTriggerUnconscious,
+                    volume: audioTriggersVolume,
+                },
+                false
+            );
+        }
+    }
 
     // Hooks.on("updateTokenDocument", async (token, hookData, options, tokenId) => {
     //     console.log("hooks.js updateTokenDocument----------------------->", { token, hookData, options, tokenId });
@@ -352,12 +371,19 @@ export default function () {
         //hookData?.system?.attributes?.hp
         if (hookData?.system?.attributes?.hasOwnProperty('hp') && actor.system.attributes.hp.max) {
             // const alreadyDown = actor.hasStatusEffect('dead');
-            const defeated = hookData.system.attributes.hp.value <= 0;
-            if (!actor.hasStatusEffect('dead') && defeated) {
+            // const defeated = hookData.system.attributes.hp.value <= 0;
+            const optionNegativeHP = game.settings.get('ars', 'optionNegativeHP');
+            const dead = optionNegativeHP
+                ? hookData.system.attributes.hp.value <= actor.system.attributes.hp.min
+                : hookData.system.attributes.hp.value <= 0;
+            const unconscious = !dead && optionNegativeHP ? hookData.system.attributes.hp.value <= 0 : false;
+            if (!actor.hasStatusEffect('dead') && dead) {
                 playAudioDeath();
                 if (actor.type === 'npc' && game.party?.getMembers().length) {
                     game.party.addDefeatedAward(actor.getToken());
                 }
+            } else if (!actor.hasStatusEffect('unconscious') && unconscious) {
+                playAudioUnconscious();
             }
         }
 

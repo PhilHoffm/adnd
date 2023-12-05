@@ -111,9 +111,17 @@
                 </div>
             </fieldset>
 
-            {{#if isVariant2}}
-                <fieldset>
-                    <legend>Misc</legend>
+            <fieldset>
+                <legend>Optional</legend>
+                <div class="form-group">
+                    <label>{{localize "SETTINGS.optionNegativeHP"}}</label>
+                    <div class="form-fields">
+                        <input type="checkbox" name="optionNegativeHP" data-dtype="Boolean"
+                            {{ checked optionNegativeHP }}>
+                    </div>
+                    <p class="notes">{{localize "SETTINGS.optionNegativeHPTT"}}</p>
+                </div>
+                {{#if isVariant2}}
                     <div class="form-group">
                         <label>{{localize "SETTINGS.useArmorDamage"}}</label>
                         <div class="form-fields">
@@ -122,8 +130,8 @@
                         </div>
                         <p class="notes">{{localize "SETTINGS.useArmorDamageTT"}}</p>
                     </div>
-                </fieldset>
-            {{/if}}
+                {{/if}}
+            </fieldset>
         </fieldset>
         <button type="submit" name="submit"><i class="fas fa-save"></i>{{localize "Submit"}}</button>
     </div>

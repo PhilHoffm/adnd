@@ -12,6 +12,7 @@
             <label class="general-label">{{ localize "ARS.armorclass" }}</label>
             <label class="general-label">{{ localize "ARS.hpbase" }}</label>
             <label class="general-label">{{ localize "ARS.hp" }}</label>
+            <label class="general-label">{{ localize "ARS.hpmin" }}</label>
             <label class="general-label">{{ localize "ARS.hpmax" }}</label>
             <label class="general-label">{{ localize "ARS.thaco" }}</label>
             <label class="general-label">{{ localize "ARS.move" }}</label>
@@ -31,6 +32,11 @@
             <div>
                 <input class="resource" type="number" name="system.attributes.hp.value"
                     value="{{system.attributes.hp.value}}" data-dtype="Number" />
+            </div>
+            <div>
+                <input class="resource" type="number" name="system.attributes.hp.min"
+                    value="{{system.attributes.hp.min}}" data-dtype="Number"
+                    {{#unless isGM}}readonly{{else}}{{#if actor.classes}}readonly{{/if}}{{/unless}} />
             </div>
             <div>
                 <input class="resource" type="number" name="system.attributes.hp.max"

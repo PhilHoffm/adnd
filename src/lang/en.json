@@ -415,6 +415,7 @@
         "hpbase": "Base HP",
         "hpCalculation": "HP Calculation",
         "hpmax": "Max HP",
+        "hpmin": "Minimum HP",
         "id": "Advanced Roleplay System",
         "identified": "Identified",
         "importtools": {
@@ -764,6 +765,8 @@
         "audioTriggerCheckSuccessTT": "Audio played on check/save success",
         "audioTriggerDeath": "Death/Defeated",
         "audioTriggerDeathTT": "Audio played when actor dies",
+        "audioTriggerUnconscious": "Unconscious",
+        "audioTriggerUnconsciousTT": "Audio played when actor is unconscious",
         "audioTriggerMeleeCrit": "Melee Critital",
         "audioTriggerMeleeCritTT": "Audio played on melee attack critical",
         "audioTriggerMeleeHit": "Melee Hit",
@@ -841,6 +844,11 @@
         "systemVariantTT": "System Variants: Standard, 1 or 2 (changes to systems such as, but not limited to, initiative, ability charts)",
         "useArmorDamage": "Armor Damage",
         "useArmorDamageTT": "Armor takes 1 point of damage per dice rolled, broken at 0 (only works when using Variant 2)",
+
+        "optionNegativeHP": "Negative Hitpoint",
+        "optionNegativeHPTT": "Allow PCs to go to -10 hp before marked dead",
+
+
         "useAutoHitFailDice": "Miss/Hit",
         "useAutoHitFailDiceTT": "On a natural dice roll of 1 mis/fail fumble, on 20 hit/crit",
         "weaponVarmor": "Weapon versus Armor",

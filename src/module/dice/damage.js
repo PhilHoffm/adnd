@@ -417,7 +417,7 @@ export class ARSDamage {
         }
 
         utilitiesManager.runAsGM({
-            sourceFunction: 'sendDamageChatCard',
+            sourceFunction: 'damage.js applyDamageToActor',
             operation: 'adjustTargetHealth',
             user: game.user.id,
             targetTokenId: this?.target?.id,

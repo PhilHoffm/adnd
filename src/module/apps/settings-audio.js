@@ -1,14 +1,14 @@
 import { ARS } from '../config.js';
-import * as utilitiesManager from "../utilities.js";
-import * as dialogManager from "../dialog.js";
-import * as debug from "../debug.js"
+import * as utilitiesManager from '../utilities.js';
+import * as dialogManager from '../dialog.js';
+import * as debug from '../debug.js';
 
 export class ARSSettingsAudio extends FormApplication {
     static get defaultOptions() {
         return mergeObject(super.defaultOptions, {
             id: 'ars-settings-audio-form',
             title: 'Configure Game Settings - Audio',
-            template: "systems/ars/templates/apps/settings-audio.hbs",
+            template: 'systems/ars/templates/apps/settings-audio.hbs',
             width: 600,
             height: 800,
             resizable: true,
@@ -22,25 +22,25 @@ export class ARSSettingsAudio extends FormApplication {
         mergeObject(data, {
             isGM: game.user.isGM,
 
-            initVolumeSound: await game.settings.get("ars", "initVolumeSound"),
-            playRoundSound: await game.settings.get("ars", "playRoundSound"),
-            initRoundSound: await game.settings.get("ars", "initRoundSound"),
-            initTurnSound: await game.settings.get("ars", "initTurnSound"),
-            playTurnSound: await game.settings.get("ars", "playTurnSound"),
+            initVolumeSound: await game.settings.get('ars', 'initVolumeSound'),
+            playRoundSound: await game.settings.get('ars', 'playRoundSound'),
+            initRoundSound: await game.settings.get('ars', 'initRoundSound'),
+            initTurnSound: await game.settings.get('ars', 'initTurnSound'),
+            playTurnSound: await game.settings.get('ars', 'playTurnSound'),
 
-            audioPlayTriggers: await game.settings.get("ars", "audioPlayTriggers"),
-            audioTriggersVolume: await game.settings.get("ars", "audioTriggersVolume"),
-            audioTriggerCheckSuccess: await game.settings.get("ars", "audioTriggerCheckSuccess"),
-            audioTriggerCheckFail: await game.settings.get("ars", "audioTriggerCheckFail"),
-            audioTriggerMeleeHit: await game.settings.get("ars", "audioTriggerMeleeHit"),
-            audioTriggerMeleeMiss: await game.settings.get("ars", "audioTriggerMeleeMiss"),
-            audioTriggerMeleeCrit: await game.settings.get("ars", "audioTriggerMeleeCrit"),
-            audioTriggerRangeHit: await game.settings.get("ars", "audioTriggerRangeHit"),
-            audioTriggerRangeMiss: await game.settings.get("ars", "audioTriggerRangeMiss"),
-            audioTriggerRangeCrit: await game.settings.get("ars", "audioTriggerRangeCrit"),
-            audioTriggerCast: await game.settings.get("ars", "audioTriggerCast"),
-            audioTriggerDeath: await game.settings.get("ars", "audioTriggerDeath"),
-
+            audioPlayTriggers: await game.settings.get('ars', 'audioPlayTriggers'),
+            audioTriggersVolume: await game.settings.get('ars', 'audioTriggersVolume'),
+            audioTriggerCheckSuccess: await game.settings.get('ars', 'audioTriggerCheckSuccess'),
+            audioTriggerCheckFail: await game.settings.get('ars', 'audioTriggerCheckFail'),
+            audioTriggerMeleeHit: await game.settings.get('ars', 'audioTriggerMeleeHit'),
+            audioTriggerMeleeMiss: await game.settings.get('ars', 'audioTriggerMeleeMiss'),
+            audioTriggerMeleeCrit: await game.settings.get('ars', 'audioTriggerMeleeCrit'),
+            audioTriggerRangeHit: await game.settings.get('ars', 'audioTriggerRangeHit'),
+            audioTriggerRangeMiss: await game.settings.get('ars', 'audioTriggerRangeMiss'),
+            audioTriggerRangeCrit: await game.settings.get('ars', 'audioTriggerRangeCrit'),
+            audioTriggerCast: await game.settings.get('ars', 'audioTriggerCast'),
+            audioTriggerDeath: await game.settings.get('ars', 'audioTriggerDeath'),
+            audioTriggerUnconscious: await game.settings.get('ars', 'audioTriggerUnconscious'),
         });
 
         return data;
@@ -50,19 +50,18 @@ export class ARSSettingsAudio extends FormApplication {
         super.activateListeners(html);
 
         // initRoundSound
-        html.find(".file-picker").click(function (event) {
-            console.log("", { event })
+        html.find('.file-picker').click(function (event) {
+            console.log('', { event });
             const fp = new FilePicker({
-                type: "audio",
+                type: 'audio',
                 wildcard: true,
                 current: $(event.currentTarget).prev().val(),
-                callback: path => {
+                callback: (path) => {
                     $(event.currentTarget).prev().val(path);
-                }
+                },
             });
             return fp.browse();
         });
-
     }
 
     async _updateObject(event, formData) {
@@ -70,7 +69,7 @@ export class ARSSettingsAudio extends FormApplication {
         // console.log("settings-audio.js", { formData })
         for (let setting in formData) {
             // console.log("settings-audio.js", { setting }, ":", formData[setting])
-            game.settings.set("ars", setting, formData[setting]);
+            game.settings.set('ars', setting, formData[setting]);
         }
     }
 }

@@ -139,6 +139,7 @@ ARS.markupPhrases = [
 ARS.sounds = {
     combat: {
         death: 'systems/ars/sounds/combat/death-wilhelm.wav',
+        unconscious: 'systems/ars/sounds/combat/body_falldown_01.wav',
         'melee-hit': 'systems/ars/sounds/combat/sword-hit.wav',
         'melee-hit-crit': 'systems/ars/sounds/combat/sword-hit-crit.wav',
         'melee-miss': 'systems/ars/sounds/combat/sword-miss.mp3',

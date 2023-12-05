@@ -223,7 +223,7 @@ async function runGMCommand(data) {
  * @param {*} adjustment  12 or -12
  */
 export function adjustActorHealth(actor, adjustment) {
-    // console.log("utilitis.js adjustActorHealth ", { actor, adjustment });
+    console.log('utilitis.js adjustActorHealth ', { actor, adjustment });
 
     const nCurrent = parseInt(actor.system.attributes.hp.value);
     const nMax = parseInt(actor.system.attributes.hp.max);
@@ -231,9 +231,7 @@ export function adjustActorHealth(actor, adjustment) {
 
     // console.log("utilitis.js adjustActorHealth ", { actor, adjustment, nCurrent, nMax, nMin });
 
-    let nNew = nCurrent + parseInt(adjustment);
-    if (nNew > nMax) nNew = nMax;
-    if (nNew < nMin) nNew = nMin;
+    const nNew = Math.clamped(nCurrent + parseInt(adjustment), nMin, nMax);
     setActorHealth(actor, nNew);
 }
 /**
@@ -257,26 +255,47 @@ export async function setActorHealth(targetActor, value) {
  * @param {*} actorData
  */
 async function setHealthStatusMarkers(targetActor) {
-    // console.log("utilities.js setDefeatedStatus", { targetActor });
+    console.log('utilities.js setHealthStatusMarkers', { targetActor });
     // need token object, not token document
     const token = targetActor.getToken()?.object;
     if (token) {
-        // console.log("utilities.js setDefeatedStatus", { token });
-        const defeated = targetActor.system.attributes.hp.value <= targetActor.system.attributes.hp.min;
+        // console.log("utilities.js setHealthStatusMarkers", { token });
+        const optionNegativeHP = game.settings.get('ars', 'optionNegativeHP');
+        const isDead = optionNegativeHP
+            ? targetActor.system.attributes.hp.value <= targetActor.system.attributes.hp.min
+            : targetActor.system.attributes.hp.value <= 0;
+        const isUnconscious = !isDead && optionNegativeHP ? targetActor.system.attributes.hp.value <= 0 : false;
         const hasDeathStatus = token.actor.hasStatusEffect('dead');
-        // find defeated status
-        const status = CONFIG.statusEffects.find((e) => e.id === 'dead');
-        const effect = token.actor && status ? status : CONFIG.controlIcons.defeated;
-        // check to see if they need defeated mark or remove defeated mark
-        // if ((!defeated && alreadyDown) || (defeated && !alreadyDown)) {
-        if (hasDeathStatus && defeated) {
-            // dont need to add it, we have it already
-        } else {
-            await token.toggleEffect(effect, {
-                overlay: defeated,
-                active: defeated,
+        const hasUnconsciousStatus = token.actor.hasStatusEffect('unconscious');
+        // find dead status
+        const statusDead = CONFIG.statusEffects.find((e) => e.id === 'dead');
+        const effectDead = token.actor && statusDead ? statusDead : CONFIG.controlIcons.defeated;
+        const statusUnconscious = CONFIG.statusEffects.find((e) => e.id === 'unconscious');
+        const effectUnconscious = token.actor && statusUnconscious ? statusUnconscious : undefined;
+
+        // check to see if they need dead mark or remove dead mark
+        // if ((!dead && alreadyDown) || (dead && !alreadyDown)) {
+        if ((!hasUnconsciousStatus && isUnconscious) || (hasUnconsciousStatus && !isUnconscious)) {
+            await token.toggleEffect(effectUnconscious, {
+                overlay: isUnconscious,
+                active: isUnconscious,
             });
         }
+
+        if ((!hasDeathStatus && isDead) || (hasDeathStatus && !isDead)) {
+            await token.toggleEffect(effectDead, {
+                overlay: isDead,
+                active: isDead,
+            });
+        }
+        // if (hasDeathStatus && isDead) {
+        //     // dont need to add it, we have it already
+        // } else {
+        //     await token.toggleEffect(effect, {
+        //         overlay: defeated,
+        //         active: defeated,
+        //     });
+        // }
         // }
     }
 }
@@ -2217,7 +2236,7 @@ export function effectiveLevel(hitDice) {
  */
 export function safeKey(str) {
     // Replace spaces with underscores and remove special characters
-    str = str
+    str = str;
     // let key = str.slugify({ strict: true });
     let key = str
         .replace(/([_\-\.])([a-z])/g, (match, separator, nextChar) => separator + nextChar.toUpperCase()) // Capitalize character following hyphen/dot/underscore
