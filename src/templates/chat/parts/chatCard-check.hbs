@@ -4,19 +4,25 @@
     <div class="testResult {{#if passedcheck}}succeedCheck{{else}}failedCheck{{/if}}">
         <div class="flexrow"
             style="{{#if passedcheck}}background-color: #2bce46;{{else}}background-color: #d90005;color: white;{{/if}}">
-            {{#if roll.target.document.texture.src}}
-                <div class="actor-save-img">
+            <div class="actor-save-img">
+                {{#if roll.target.document.texture.src}}
                     <img src="{{roll.target.document.texture.src}}" width="50" height="50" />
-                </div>
-            {{else}}
-                <div class="actor-save-img">
+                {{else}}
                     <img src="{{source.img}}" width="50" height="50" />
-                </div>
-            {{/if}}
+                {{/if}}
+            </div>
             <div class="check-result">
                 {{#if passedcheck}}{{localize "ARS.succeded"}}{{else}}{{localize "ARS.failed"}}{{/if}}
             </div>
-            <div class="actor-save-img"></div>
+            <div class="actor-save-img">
+                {{#if roll.actionSource.img}}
+                    <img src="{{roll.actionSource.img}}" width="50" height="50" />
+                {{else}}
+                    {{#if roll.skill.img}}
+                        <img src="{{roll.skill.img}}" width="50" height="50" />
+                    {{/if}}
+                {{/if}}
+            </div>
         </div>
         {{#if flavor}}
             <div style="text-align: center;" class="check-flavor dice-flavor">

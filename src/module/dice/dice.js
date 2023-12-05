@@ -238,7 +238,7 @@ export class ARSDice {
 
             this._playAudioCheck(saveRollCheck.success, saveRollCheck.rollMode);
 
-            if (target) {
+            if (target && automatedSave) {
                 if (saveRollCheck.success) {
                     switch (this.action.successAction) {
                         // set save cache up for half damage
@@ -844,7 +844,8 @@ export class ARSDice {
                 targetToken?.combatant?.setFlag('world', `displaced.${this.actor.uuid}`, true);
                 hitSuccess = false;
                 label += ' DISPLACED ';
-            } if (!targetToken?.combatant) {
+            }
+            if (!targetToken?.combatant) {
                 if (game.user.isGM)
                     ui.notifications.warn(
                         `${targetToken.name} has displacement but not in combat, GM must track occurance manually.`,
