@@ -4,12 +4,24 @@
 <div class="general-header">{{#if isDamage}}{{localize "ARS.chat.damage" }}{{else}}{{localize "ARS.chat.heal" }}{{/if}}
 </div>
 <div class="chatCard-hpadjustment">
-    <div class="hpadjustment {{#if isDamage}}hpdamage{{else}}hpheal{{/if}}">
+    <div class="flexrow hpadjustment {{#if isDamage}}hpdamage{{else}}hpheal{{/if}}">
+        <div class="actor-damage-img">
+            {{#if roll.target.document.texture.src}}
+                <img src="{{roll.target.document.texture.src}}" width="50" height="50" />
+            {{else}}
+                {{#if source}}
+                    <img src="{{source.img}}" width="50" height="50" />
+                {{/if}}
+            {{/if}}
+        </div>
         {{#if flavor}}
-            <div class="dice-flavor" style="text-align: center;">
+            <div class="dice-flavor">
                 {{{flavor}}}
             </div>
+        {{else}}
+            <div></div>
         {{/if}}
+        <div class="actor-damage-img"></div>
     </div>
 
     {{> "systems/ars/templates/chat/parts/chatCard-dice-roll.hbs" roll=roll}}

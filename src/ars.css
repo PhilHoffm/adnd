@@ -2474,16 +2474,24 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   vertical-align: middle;
 }
 .chat-message .window-content .actor-save-img,
+.chat-message .window-content .actor-damage-img,
 .chat-message .message-content .actor-save-img,
+.chat-message .message-content .actor-damage-img,
 .app.window-app.ars .window-content .actor-save-img,
-.app.window-app.ars .message-content .actor-save-img {
+.app.window-app.ars .window-content .actor-damage-img,
+.app.window-app.ars .message-content .actor-save-img,
+.app.window-app.ars .message-content .actor-damage-img {
   flex-basis: 50px;
   flex-grow: 0;
 }
 .chat-message .window-content .actor-save-img img,
+.chat-message .window-content .actor-damage-img img,
 .chat-message .message-content .actor-save-img img,
+.chat-message .message-content .actor-damage-img img,
 .app.window-app.ars .window-content .actor-save-img img,
-.app.window-app.ars .message-content .actor-save-img img {
+.app.window-app.ars .window-content .actor-damage-img img,
+.app.window-app.ars .message-content .actor-save-img img,
+.app.window-app.ars .message-content .actor-damage-img img {
   vertical-align: middle;
 }
 .chat-message .window-content .dice-roll .initiative-flavor,
