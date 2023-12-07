@@ -548,11 +548,11 @@ export class ARSRollAttack extends ARSRollCombat {
         const attackMods = this.getCombatEffectMods(target);
 
         // insert attack mods for effects
-        const selfEffects = attackMods.effects.self.value + attackMods.effects.self[this.attackType];
-        const targetEffects = target ? attackMods.effects.target.value + attackMods.effects.target[this.attackType] : undefined;
+        // const selfEffects = attackMods.effects.self.value + attackMods.effects.self[this.attackType];
+        // const targetEffects = target ? attackMods.effects.target.value + attackMods.effects.target[this.attackType] : undefined;
 
-        if (selfEffects) bonusFormula.push('@selfEffects');
-        if (targetEffects) bonusFormula.push('@targetEffects');
+        // if (selfEffects) bonusFormula.push('@selfEffects');
+        // if (targetEffects) bonusFormula.push('@targetEffects');
 
         // insert attack mods for status effects
         const selfStatus = attackMods.status.self.value + attackMods.status.self[this.attackType];
@@ -561,8 +561,8 @@ export class ARSRollAttack extends ARSRollCombat {
         if (targetStatus) bonusFormula.push('@targetStatus');
 
         const rollData = {
-            selfEffects: selfEffects,
-            targetEffects: targetEffects,
+            // selfEffects: selfEffects,
+            // targetEffects: targetEffects,
             selfStatus: selfStatus ? selfStatus : '',
             targetStatus: targetStatus ? targetStatus : '',
         };
@@ -865,7 +865,8 @@ export class ARSRollAttack extends ARSRollCombat {
             rangedFormula,
             triggerTargetFormula,
             triggerAttackerFormula,
-        ]; // effectFormula
+            effectFormula,
+        ];
 
         //TODO: switch to _insertFormula
 
@@ -999,28 +1000,28 @@ export class ARSRollDamage extends ARSRollCombat {
 
         const damageMods = this.getCombatEffectMods(target, 'damage');
 
-        const selfEffects = damageMods.effects.self.value + (this.weapon ? damageMods.effects.self?.[this.attackType] : 0);
+        // const selfEffects = damageMods.effects.self.value + (this.weapon ? damageMods.effects.self?.[this.attackType] : 0);
         const selfStatus = damageMods.status.self.value + (this.weapon ? damageMods.status.self?.[this.attackType] : 0);
 
-        const targetEffects = this.weapon
-            ? target
-                ? damageMods.effects.target.value + damageMods.effects.target?.[this.attackType]
-                : 0
-            : 0;
+        // const targetEffects = this.weapon
+        //     ? target
+        //         ? damageMods.effects.target.value + damageMods.effects.target?.[this.attackType]
+        //         : 0
+        //     : 0;
         const targetStatus = this.weapon
             ? target
                 ? damageMods.status.target.value + damageMods.status.target?.[this.attackType]
                 : 0
             : 0;
 
-        if (selfEffects) bonusFormula.push('@selfEffects');
-        if (targetEffects) bonusFormula.push('@targetEffects');
+        // if (selfEffects) bonusFormula.push('@selfEffects');
+        // if (targetEffects) bonusFormula.push('@targetEffects');
         if (selfStatus) bonusFormula.push('@selfStatus');
         if (targetStatus) bonusFormula.push('@targetStatus');
 
         const rollData = {
-            selfEffects: selfEffects,
-            targetEffects: targetEffects,
+            // selfEffects: selfEffects,
+            // targetEffects: targetEffects,
             selfStatus: selfStatus ? selfStatus : '',
             targetStatus: targetStatus ? targetStatus : '',
         };
@@ -1173,7 +1174,14 @@ export class ARSRollDamage extends ARSRollCombat {
         if (abilityFormula?.length) formula += ' + ' + abilityFormula.join(' + ') || '';
 
         // Define an array of formula types
-        const formulaTypes = [situational, weaponFormula, profFormula, triggerTargetFormula, triggerAttackerFormula]; //effectFormula
+        const formulaTypes = [
+            situational,
+            weaponFormula,
+            profFormula,
+            triggerTargetFormula,
+            triggerAttackerFormula,
+            effectFormula,
+        ];
 
         //TODO: switch to _insertFormula
 
