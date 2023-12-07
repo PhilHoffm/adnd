@@ -2296,5 +2296,249 @@ export function diceFixer(diceString) {
     return fixedRoll;
 }
 
+/**
+ *
+ * Look at the trigger effects on source and see if they are triggered because of opponent
+ *
+ * @param {*} source actorObject
+ * @param {*} opponent actorObject
+ * @param {String} directionType 'target' or 'attacker' from target.alignment or attacker.alignment
+ * @param {String} combatType null for all, melee,ranged,thrown or save types such as spell,breath/etc
+ * @param {String} type attack, damage, save, magicpotency
+ * @param {*} sourceItem
+ * @returns
+ */
+export function getTriggerFormula(
+    source,
+    opponent,
+    directionType = 'target',
+    combatType = undefined,
+    type = 'attack',
+    sourceItem
+) {
+    let rollData = [],
+        bonusFormula = [];
+
+    /** update rollData/bonusFormula */
+    async function _updateFormulas(details) {
+        const formulaKey = `tr_${details.type}`;
+        const formulaTag = `@${formulaKey}`;
+        if (!bonusFormula.includes(formulaTag)) bonusFormula.push(formulaKey);
+        rollData[formulaKey] += await evaluateFormulaValueAsync(details.formula, source);
+    }
+    /**
+     * generate and set formula for this trigger
+     * @param {Object} details
+     */
+    async function _setFormula(details) {
+        //attack and damage details.type
+        if ((details.type.startsWith('attack') || details.type.startsWith('damage')) && details.type.startsWith(type)) {
+            switch (combatType) {
+                case 'melee':
+                case 'ranged':
+                case 'thrown':
+                    if (details.type.endsWith(combatType)) {
+                        _updateFormulas(details);
+                    }
+                    break;
+
+                default:
+                    _updateFormulas(details);
+                    break;
+            }
+            //save details.type
+        } else if (details.type.startsWith('save') && details.type.startsWith(type)) {
+            const saveTypes = details?.saveTypes
+                ?.toLowerCase()
+                ?.split(',')
+                ?.map((text) => text.trim()) || ['all'];
+
+            if (saveTypes.length && (saveTypes.includes(combatType) || saveTypes.includes('all'))) {
+                _updateFormulas(details);
+            }
+            //save details.type
+        } else if (details.type.startsWith('magicpotency') && details.type.startsWith(type)) {
+            _updateFormulas(details);
+        } else {
+            ui.notifications.warn(`utilities.js getTriggerFormula() _setFormula ${details.type}`);
+            console.log('utilities.js getTriggerFormula _setFormula', { details });
+        }
+    }
+
+    /**
+     * test triggers
+     * @param {*} triggerType
+     * @param {*} details
+     */
+    function _testTrigger(triggerType, details) {
+        switch (triggerType) {
+            case 'alignment':
+                const alignments = details.trigger
+                    .toLowerCase()
+                    .split(',')
+                    .map((text) => text.trim());
+                if (alignments.includes(opponent.system.details.alignment)) {
+                    _setFormula(details);
+                }
+                break;
+
+            case 'type':
+                let types =
+                    opponent.type === 'character'
+                        ? opponent.details?.race?.name
+                              ?.toLowerCase()
+                              .split(',')
+                              .map((text) => text.trim())
+                        : undefined;
+                if (opponent.type !== 'character') {
+                    if (opponent.system.details.type) {
+                        types = opponent.system.details.type
+                            .toLowerCase()
+                            .split(',')
+                            .map((text) => text.trim());
+                    }
+                }
+                if (types?.length) {
+                    const triggerTypes = details.trigger
+                        ?.toLowerCase()
+                        .split(',')
+                        .map((text) => text.trim());
+                    const foundTypeMatch = triggerTypes?.some((typeTrigger) => {
+                        return types.includes(typeTrigger);
+                    });
+                    if (foundTypeMatch) _setFormula(details);
+                }
+                break;
+
+            case 'size':
+                const sizes = details.trigger
+                    .toLowerCase()
+                    .split(',')
+                    .map((text) => text.trim());
+                if (sizes.includes(opponent.system.attributes.size)) {
+                    _setFormula(details);
+                }
+                break;
+
+            case 'distance':
+                // console.log("opponent.js getTriggerFormula", { thisActor, actor, triggerType, details, details.trigger })
+                // const distances = details.trigger.split(',').map((text) => text.trim());
+                const [minDistanceStr, maxDistanceStr] = details.trigger.split(',').map((text) => text.trim());
+                const minValue = parseInt(minDistanceStr || 0);
+                const maxValue = parseInt(maxDistanceStr || 1);
+                const distance = source.getToken().getDistance(opponent.getToken());
+                if (distance <= maxValue && distance >= minValue) {
+                    _setFormula(details);
+                }
+                break;
+
+            case 'always':
+                _setFormula(details);
+                break;
+
+            case 'hitdice':
+                console.log('utilities.js getTriggerFormula TODO', {
+                    triggerType,
+                    details,
+                });
+                break;
+
+            case 'weapontype':
+                console.log('utilities.js getTriggerFormula TODO', {
+                    triggerType,
+                    details,
+                });
+                break;
+
+            case 'properties_all':
+                {
+                    const actorPropertiesSanitized = Object.values(opponent.system?.properties).map((value) =>
+                        value.toLowerCase().trim()
+                    );
+                    const propsSearch = details.trigger
+                        .toLowerCase()
+                        .split(',')
+                        .map((text) => text.trim());
+                    console.log('utilities.js getTriggerFormula TODO', {
+                        triggerType,
+                        details,
+                        actorPropertiesSanitized,
+                        propsSearch,
+                    });
+                    if (propsSearch.every((prop) => actorPropertiesSanitized.includes(prop))) {
+                        _setFormula(details);
+                    }
+                }
+                break;
+            case 'properties_any':
+                {
+                    const actorPropertiesSanitized = Object.values(opponent.system?.properties).map((value) =>
+                        value.toLowerCase().trim()
+                    );
+                    const propsSearch = details.trigger
+                        .toLowerCase()
+                        .split(',')
+                        .map((text) => text.trim());
+                    console.log('utilities.js getTriggerFormula TODO', {
+                        triggerType,
+                        details,
+                        actorPropertiesSanitized,
+                        propsSearch,
+                    });
+                    if (propsSearch.some((prop) => actorPropertiesSanitized.includes(prop))) {
+                        _setFormula(details);
+                    }
+                }
+                break;
+            // case 'properties_missing': {
+            //   const actorPropertiesSanitized = Object.values(opponent.system?.properties).map(value => value.toLowerCase().trim());
+            //   const propsSearch = details.trigger.toLowerCase().split(',').map(text => text.trim());
+            //   console.log("utilities.js getTriggerFormula TODO", { triggerType, details, actorPropertiesSanitized, propsSearch })
+            //   if (actorPropertiesSanitized.every(prop => !propsSearch.includes(prop))) {
+            //     _setFormula(details);
+            //   }
+            // }
+            //   break;
+
+            default:
+                ui.notifications.warn(`utilities.js _processEffectTests() unknown triggerType (${triggerType})`);
+                console.log('utilities.js _processEffectTests() unknown triggerType', { triggerType });
+                break;
+        } // end switch triggerType
+    }
+
+    /** start of function */
+    if (source && opponent) {
+        const sourceEffects = source.getActiveEffects(sourceItem);
+        const conditionalEffects = sourceItem ? sourceItem.conditionals : [];
+
+        const effectList = sourceEffects.concat(conditionalEffects);
+        for (const effect of effectList) {
+            console.log('utilities.js getTriggerFormula', { effect });
+            for (const change of effect.changes) {
+                console.log('utilities.js getTriggerFormula', { change });
+                const details = JSON.parse(change.value);
+                //target.alignment to [target, alignement]
+                //^direction ^
+                //            \-triggerType
+                const triggers = change.key
+                    .toLowerCase()
+                    .split('.')
+                    .map((text) => text.trim());
+                // [target, alignement]
+                // direction = target
+                // triggerType = alignment
+                const [direction, triggerType] = triggers;
+                if (direction == directionType) _testTrigger(triggerType, details);
+            }
+        }
+
+        if (bonusFormula[directionType].length) {
+            return { formula: bonusFormula, rollData: rollData };
+        }
+    }
+    return undefined;
+}
+
 // export async function dothis() {
 // }
