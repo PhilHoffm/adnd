@@ -2322,7 +2322,7 @@ export function getTriggerFormula(
     /** update rollData/bonusFormula */
     function _updateFormulas(triggerType, details) {
         //TODO: might can remove the details.type on the key here
-        const formulaKey = safeKey(`tr.${triggerType}.${details.type}`);
+        const formulaKey = safeKey(`tr_${directionType}.${triggerType}`);
         const formulaTag = `@${formulaKey}`;
         if (!bonusFormula.includes(formulaTag)) bonusFormula.push(formulaTag);
         if (typeof rollData[formulaKey] !== 'number') {
@@ -2337,18 +2337,27 @@ export function getTriggerFormula(
      */
     async function _setFormula(triggerType, details) {
         //attack and damage details.type
-        if ((details.type.startsWith('attack') || details.type.startsWith('damage')) && details.type.startsWith(type)) {
-            switch (combatType) {
-                case 'melee':
-                case 'ranged':
-                case 'thrown':
-                    if (details.type.endsWith(combatType)) {
-                        _updateFormulas(triggerType, details);
+        if (details.type.startsWith('damage') && details.type.startsWith(type)) {
+            _updateFormulas(triggerType, details);
+        } else if (combatType && details.type.startsWith('attack') && details.type.startsWith(type)) {
+            const checkType = `${type}.${combatType}`;
+            switch (checkType) {
+                //attack.melee, attack.ranged, attack.thrown, damage.melee, damage.ranged, ramage.thrown
+                case `${type}.melee`:
+                case `${type}.ranged`:
+                case `${type}.thrown`:
+                    {
+                        if (details.type == type || details.type.endsWith(combatType)) {
+                            _updateFormulas(triggerType, details);
+                        }
                     }
                     break;
 
                 default:
-                    _updateFormulas(triggerType, details);
+                    // attack or damage, use for all
+                    {
+                        if (details.type == type) _updateFormulas(triggerType, details);
+                    }
                     break;
             }
             //save details.type
@@ -2365,7 +2374,7 @@ export function getTriggerFormula(
         } else if (details.type.startsWith('magicpotency') && details.type.startsWith(type)) {
             _updateFormulas(triggerType, details);
         } else {
-            ui.notifications.warn(`utilities.js getTriggerFormula() _setFormula ${details.type}`);
+            // ui.notifications.warn(`utilities.js getTriggerFormula() _setFormula ${details.type}`);
             console.log('utilities.js getTriggerFormula _setFormula', { details });
         }
     }
@@ -2517,10 +2526,11 @@ export function getTriggerFormula(
         const sourceEffects = source.getActiveEffects(sourceItem);
         const conditionalEffects = sourceItem ? sourceItem.conditionals : [];
 
-        const effectList = sourceEffects.concat(conditionalEffects);
+        const effectList = conditionalEffects?.length ? sourceEffects.concat(conditionalEffects) : sourceEffects;
+        console.log('utilities.js getTriggerFormula', { source, effectList });
         for (const effect of effectList) {
             console.log('utilities.js getTriggerFormula', { effect });
-            for (const change of effect.changes) {
+            for (const change of effect?.changes) {
                 console.log('utilities.js getTriggerFormula', { change });
                 const details = JSON.parse(change.value);
                 //target.alignment to [target, alignement]

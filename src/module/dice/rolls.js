@@ -122,6 +122,7 @@ export class ARSRollCombat extends ARSRollBase {
 
         this.targets = game.user.targets;
         this.target = target;
+        this.targetActor = target?.actor;
         this.situationalMod = 0;
 
         this.success = false;
@@ -827,17 +828,44 @@ export class ARSRollAttack extends ARSRollCombat {
         console.log('rolls.js getAttackMods()', { rangedFormula });
 
         const effectFormula = this._getAttackEffectFormula(this.target);
-        console.log('rolls.js _getAttackEffectFormula()', { effectFormula });
+        console.log('rolls.js getAttackMods()', { effectFormula });
 
         const targetAc = this._getTargetAc(this.target);
         console.log('rolls.js getAttackMods()', { targetAc });
+
+        const triggerTargetFormula = utilitiesManager.getTriggerFormula(
+            this.actor,
+            this.targetActor,
+            'target',
+            this.attackType,
+            'attack',
+            this.actionSource
+        );
+        console.log('rolls.js getAttackMods()', { triggerTargetFormula });
+        const triggerAttackerFormula = utilitiesManager.getTriggerFormula(
+            this.targetActor,
+            this.actor,
+            'attacker',
+            this.attackType,
+            'attack',
+            this.actionSource
+        );
+        console.log('rolls.js getAttackMods()', { triggerAttackerFormula });
 
         // build formula and rollData for calculated adjustments
         // Initialize formula with abilityFormula or empty string
         let formula = '';
         if (abilityFormula?.length) formula = abilityFormula.join(' + ') || '';
         // Define an array of formula types
-        const formulaTypes = [situational, weaponFormula, profFormula, wvaFormula, rangedFormula, effectFormula];
+        const formulaTypes = [
+            situational,
+            weaponFormula,
+            profFormula,
+            wvaFormula,
+            rangedFormula,
+            triggerTargetFormula,
+            triggerAttackerFormula,
+        ]; // effectFormula
 
         //TODO: switch to _insertFormula
 
@@ -1114,6 +1142,25 @@ export class ARSRollDamage extends ARSRollCombat {
         const effectFormula = this._getDamageEffectFormula(this.target);
         console.log('rolls.js getDamageMods()', { effectFormula });
 
+        const triggerTargetFormula = utilitiesManager.getTriggerFormula(
+            this.actor,
+            this.targetActor,
+            'target',
+            '',
+            'damage',
+            this.actionSource
+        );
+        console.log('rolls.js getDamageMods()', { triggerTargetFormula });
+        const triggerAttackerFormula = utilitiesManager.getTriggerFormula(
+            this.targetActor,
+            this.actor,
+            'attacker',
+            '',
+            'damage',
+            this.actionSource
+        );
+        console.log('rolls.js getDamageMods()', { triggerAttackerFormula });
+
         const formulas = this._getAllDamageFormulas(this.target);
 
         // build formula and rollData for calculated adjustments
@@ -1126,7 +1173,7 @@ export class ARSRollDamage extends ARSRollCombat {
         if (abilityFormula?.length) formula += ' + ' + abilityFormula.join(' + ') || '';
 
         // Define an array of formula types
-        const formulaTypes = [situational, weaponFormula, profFormula, effectFormula];
+        const formulaTypes = [situational, weaponFormula, profFormula, triggerTargetFormula, triggerAttackerFormula]; //effectFormula
 
         //TODO: switch to _insertFormula
 
