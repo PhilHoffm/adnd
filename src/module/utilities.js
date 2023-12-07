@@ -2320,17 +2320,22 @@ export function getTriggerFormula(
         bonusFormula = [];
 
     /** update rollData/bonusFormula */
-    async function _updateFormulas(details) {
-        const formulaKey = `tr_${details.type}`;
+    function _updateFormulas(triggerType, details) {
+        //TODO: might can remove the details.type on the key here
+        const formulaKey = safeKey(`tr.${triggerType}.${details.type}`);
         const formulaTag = `@${formulaKey}`;
-        if (!bonusFormula.includes(formulaTag)) bonusFormula.push(formulaKey);
-        rollData[formulaKey] += await evaluateFormulaValueAsync(details.formula, source);
+        if (!bonusFormula.includes(formulaTag)) bonusFormula.push(formulaTag);
+        if (typeof rollData[formulaKey] !== 'number') {
+            rollData[formulaKey] = 0;
+        }
+        rollData[formulaKey] += evaluateFormulaValue(details.formula, source);
     }
     /**
      * generate and set formula for this trigger
+     * @param {String} triggerType alignment, type, distance etc...
      * @param {Object} details
      */
-    async function _setFormula(details) {
+    async function _setFormula(triggerType, details) {
         //attack and damage details.type
         if ((details.type.startsWith('attack') || details.type.startsWith('damage')) && details.type.startsWith(type)) {
             switch (combatType) {
@@ -2338,12 +2343,12 @@ export function getTriggerFormula(
                 case 'ranged':
                 case 'thrown':
                     if (details.type.endsWith(combatType)) {
-                        _updateFormulas(details);
+                        _updateFormulas(triggerType, details);
                     }
                     break;
 
                 default:
-                    _updateFormulas(details);
+                    _updateFormulas(triggerType, details);
                     break;
             }
             //save details.type
@@ -2354,11 +2359,11 @@ export function getTriggerFormula(
                 ?.map((text) => text.trim()) || ['all'];
 
             if (saveTypes.length && (saveTypes.includes(combatType) || saveTypes.includes('all'))) {
-                _updateFormulas(details);
+                _updateFormulas(triggerType, details);
             }
             //save details.type
         } else if (details.type.startsWith('magicpotency') && details.type.startsWith(type)) {
-            _updateFormulas(details);
+            _updateFormulas(triggerType, details);
         } else {
             ui.notifications.warn(`utilities.js getTriggerFormula() _setFormula ${details.type}`);
             console.log('utilities.js getTriggerFormula _setFormula', { details });
@@ -2378,7 +2383,7 @@ export function getTriggerFormula(
                     .split(',')
                     .map((text) => text.trim());
                 if (alignments.includes(opponent.system.details.alignment)) {
-                    _setFormula(details);
+                    _setFormula(triggerType, details);
                 }
                 break;
 
@@ -2406,7 +2411,7 @@ export function getTriggerFormula(
                     const foundTypeMatch = triggerTypes?.some((typeTrigger) => {
                         return types.includes(typeTrigger);
                     });
-                    if (foundTypeMatch) _setFormula(details);
+                    if (foundTypeMatch) _setFormula(triggerType, details);
                 }
                 break;
 
@@ -2416,7 +2421,7 @@ export function getTriggerFormula(
                     .split(',')
                     .map((text) => text.trim());
                 if (sizes.includes(opponent.system.attributes.size)) {
-                    _setFormula(details);
+                    _setFormula(triggerType, details);
                 }
                 break;
 
@@ -2428,12 +2433,12 @@ export function getTriggerFormula(
                 const maxValue = parseInt(maxDistanceStr || 1);
                 const distance = source.getToken().getDistance(opponent.getToken());
                 if (distance <= maxValue && distance >= minValue) {
-                    _setFormula(details);
+                    _setFormula(triggerType, details);
                 }
                 break;
 
             case 'always':
-                _setFormula(details);
+                _setFormula(triggerType, details);
                 break;
 
             case 'hitdice':
@@ -2466,7 +2471,7 @@ export function getTriggerFormula(
                         propsSearch,
                     });
                     if (propsSearch.every((prop) => actorPropertiesSanitized.includes(prop))) {
-                        _setFormula(details);
+                        _setFormula(triggerType, details);
                     }
                 }
                 break;
@@ -2486,7 +2491,7 @@ export function getTriggerFormula(
                         propsSearch,
                     });
                     if (propsSearch.some((prop) => actorPropertiesSanitized.includes(prop))) {
-                        _setFormula(details);
+                        _setFormula(triggerType, details);
                     }
                 }
                 break;
@@ -2495,7 +2500,7 @@ export function getTriggerFormula(
             //   const propsSearch = details.trigger.toLowerCase().split(',').map(text => text.trim());
             //   console.log("utilities.js getTriggerFormula TODO", { triggerType, details, actorPropertiesSanitized, propsSearch })
             //   if (actorPropertiesSanitized.every(prop => !propsSearch.includes(prop))) {
-            //     _setFormula(details);
+            //     _setFormula(triggerType, details);
             //   }
             // }
             //   break;
@@ -2529,12 +2534,15 @@ export function getTriggerFormula(
                 // direction = target
                 // triggerType = alignment
                 const [direction, triggerType] = triggers;
-                if (direction == directionType) _testTrigger(triggerType, details);
-            }
-        }
+                if (direction == directionType) {
+                    console.log('----------->', { directionType, direction, effect, change, details });
+                    _testTrigger(triggerType, details);
+                }
+            } // end changes
+        } // end all effects
 
-        if (bonusFormula[directionType].length) {
-            return { formula: bonusFormula, rollData: rollData };
+        if (bonusFormula.length) {
+            return { formula: bonusFormula, rollData };
         }
     }
     return undefined;
