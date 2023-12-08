@@ -2322,7 +2322,7 @@ export function getTriggerFormula(
     /** update rollData/bonusFormula */
     function _updateFormulas(triggerType, details) {
         //TODO: might can remove the details.type on the key here
-        const formulaKey = safeKey(`tr_${directionType}.${triggerType}`);
+        const formulaKey = safeKey(`trigger.${directionType}.${triggerType}`);
         const formulaTag = `@${formulaKey}`;
         if (!bonusFormula.includes(formulaTag)) bonusFormula.push(formulaTag);
         if (typeof rollData[formulaKey] !== 'number') {
@@ -2532,22 +2532,24 @@ export function getTriggerFormula(
             console.log('utilities.js getTriggerFormula', { effect });
             for (const change of effect?.changes) {
                 console.log('utilities.js getTriggerFormula', { change });
-                const details = JSON.parse(change.value);
-                //target.alignment to [target, alignement]
-                //^direction ^
-                //            \-triggerType
-                const triggers = change.key
-                    .toLowerCase()
-                    .split('.')
-                    .map((text) => text.trim());
-                // [target, alignement]
-                // direction = target
-                // triggerType = alignment
-                const [direction, triggerType] = triggers;
-                if (direction == directionType) {
-                    console.log('----------->', { directionType, direction, effect, change, details });
-                    _testTrigger(triggerType, details);
-                }
+                try {
+                    const details = JSON.parse(change.value);
+                    //target.alignment to [target, alignement]
+                    //^direction ^
+                    //            \-triggerType
+                    const triggers = change.key
+                        .toLowerCase()
+                        .split('.')
+                        .map((text) => text.trim());
+                    // [target, alignement]
+                    // direction = target
+                    // triggerType = alignment
+                    const [direction, triggerType] = triggers;
+                    if (direction == directionType) {
+                        console.log('----------->', { directionType, direction, effect, change, details });
+                        _testTrigger(triggerType, details);
+                    }
+                } catch (err) {}
             } // end changes
         } // end all effects
 

@@ -2755,308 +2755,308 @@ export class ARSActor extends Actor {
      * @param {*} thisActor (this)
      * @param {*} sourceItem
      * @returns
-     */
-    getModifiers(actor, thisActor = this, processDirection = undefined, sourceItem = undefined) {
-        console.log('actor.js getModifiers', { actor, thisActor, processDirection, sourceItem });
-        const modifiers = {
-            attacker: {
-                attack: {
-                    melee: [],
-                    ranged: [],
-                    thrown: [],
-                    value: [],
-                },
-                damage: {
-                    melee: [],
-                    ranged: [],
-                    thrown: [],
-                    value: [],
-                },
-                save: {
-                    all: [],
-                    paralyzation: [],
-                    poison: [],
-                    death: [],
-                    rod: [],
-                    staff: [],
-                    wand: [],
-                    petrification: [],
-                    polymorph: [],
-                    breath: [],
-                    spell: [],
-                },
-            },
-            target: {
-                attack: {
-                    melee: [],
-                    ranged: [],
-                    thrown: [],
-                    value: [],
-                },
-                damage: {
-                    melee: [],
-                    ranged: [],
-                    thrown: [],
-                    value: [],
-                    magicpotency: [],
-                },
-                save: {
-                    all: [],
-                    paralyzation: [],
-                    poison: [],
-                    death: [],
-                    rod: [],
-                    staff: [],
-                    wand: [],
-                    petrification: [],
-                    polymorph: [],
-                    breath: [],
-                    spell: [],
-                },
-            },
-        };
+    //  */
+    // getModifiers(actor, thisActor = this, processDirection = undefined, sourceItem = undefined) {
+    //     console.log('actor.js getModifiers', { actor, thisActor, processDirection, sourceItem });
+    //     const modifiers = {
+    //         attacker: {
+    //             attack: {
+    //                 melee: [],
+    //                 ranged: [],
+    //                 thrown: [],
+    //                 value: [],
+    //             },
+    //             damage: {
+    //                 melee: [],
+    //                 ranged: [],
+    //                 thrown: [],
+    //                 value: [],
+    //             },
+    //             save: {
+    //                 all: [],
+    //                 paralyzation: [],
+    //                 poison: [],
+    //                 death: [],
+    //                 rod: [],
+    //                 staff: [],
+    //                 wand: [],
+    //                 petrification: [],
+    //                 polymorph: [],
+    //                 breath: [],
+    //                 spell: [],
+    //             },
+    //         },
+    //         target: {
+    //             attack: {
+    //                 melee: [],
+    //                 ranged: [],
+    //                 thrown: [],
+    //                 value: [],
+    //             },
+    //             damage: {
+    //                 melee: [],
+    //                 ranged: [],
+    //                 thrown: [],
+    //                 value: [],
+    //                 magicpotency: [],
+    //             },
+    //             save: {
+    //                 all: [],
+    //                 paralyzation: [],
+    //                 poison: [],
+    //                 death: [],
+    //                 rod: [],
+    //                 staff: [],
+    //                 wand: [],
+    //                 petrification: [],
+    //                 polymorph: [],
+    //                 breath: [],
+    //                 spell: [],
+    //             },
+    //         },
+    //     };
 
-        function _applyModifierFormula(direction, details) {
-            // console.log("actor.js _applyModifierFormula", { direction, details })
+    //     function _applyModifierFormula(direction, details) {
+    //         // console.log("actor.js _applyModifierFormula", { direction, details })
 
-            if (details.type.startsWith('attack')) {
-                switch (details.type) {
-                    case 'attack':
-                        modifiers[direction].attack.value.push(details.formula);
-                        break;
-                    case 'attack.melee':
-                        modifiers[direction].attack.melee.push(details.formula);
-                        break;
-                    case 'attack.ranged':
-                        modifiers[direction].attack.ranged.push(details.formula);
-                        break;
-                    case 'attack.thrown':
-                        modifiers[direction].attack.thrown.push(details.formula);
-                        break;
-                    default:
-                        ui.notifications.warn(`actor.js getModifiers() unknown resultAction ${details.type}`);
-                        console.log('actor.js getModifiers', { details });
-                        break;
-                }
-            } else if (details.type.startsWith('damage')) {
-                switch (details.type) {
-                    //TODO: add support for details.dmgType like this??
-                    //modifiers[direction].damage.value.push({formula: details.formula, dmgType: details?.dmgType | undefined});
-                    case 'damage':
-                        modifiers[direction].damage.value.push(details.formula);
-                        break;
-                    case 'damage.melee':
-                        modifiers[direction].damage.melee.push(details.formula);
-                        break;
-                    case 'damage.ranged':
-                        modifiers[direction].damage.ranged.push(details.formula);
-                        break;
-                    case 'damage.thrown':
-                        modifiers[direction].damage.thrown.push(details.formula);
-                        break;
+    //         if (details.type.startsWith('attack')) {
+    //             switch (details.type) {
+    //                 case 'attack':
+    //                     modifiers[direction].attack.value.push(details.formula);
+    //                     break;
+    //                 case 'attack.melee':
+    //                     modifiers[direction].attack.melee.push(details.formula);
+    //                     break;
+    //                 case 'attack.ranged':
+    //                     modifiers[direction].attack.ranged.push(details.formula);
+    //                     break;
+    //                 case 'attack.thrown':
+    //                     modifiers[direction].attack.thrown.push(details.formula);
+    //                     break;
+    //                 default:
+    //                     ui.notifications.warn(`actor.js getModifiers() unknown resultAction ${details.type}`);
+    //                     console.log('actor.js getModifiers', { details });
+    //                     break;
+    //             }
+    //         } else if (details.type.startsWith('damage')) {
+    //             switch (details.type) {
+    //                 //TODO: add support for details.dmgType like this??
+    //                 //modifiers[direction].damage.value.push({formula: details.formula, dmgType: details?.dmgType | undefined});
+    //                 case 'damage':
+    //                     modifiers[direction].damage.value.push(details.formula);
+    //                     break;
+    //                 case 'damage.melee':
+    //                     modifiers[direction].damage.melee.push(details.formula);
+    //                     break;
+    //                 case 'damage.ranged':
+    //                     modifiers[direction].damage.ranged.push(details.formula);
+    //                     break;
+    //                 case 'damage.thrown':
+    //                     modifiers[direction].damage.thrown.push(details.formula);
+    //                     break;
 
-                    default:
-                        ui.notifications.warn(`actor.js getModifiers() unknown resultAction ${details.type}`);
-                        console.log('actor.js getModifiers', { details });
-                        break;
-                }
-            } else if (details.type.startsWith('save')) {
-                // console.log("actor.js _applyModifierFormula save", { direction, details })
-                // split save,poison,spell,rod
-                // const saveTypes = details.type.toLowerCase().split(',').map(text => text.trim());
-                // saveTypes.splice(0, 1);
-                const saveTypes = details?.saveTypes
-                    ?.toLowerCase()
-                    ?.split(',')
-                    ?.map((text) => text.trim()) || ['all'];
+    //                 default:
+    //                     ui.notifications.warn(`actor.js getModifiers() unknown resultAction ${details.type}`);
+    //                     console.log('actor.js getModifiers', { details });
+    //                     break;
+    //             }
+    //         } else if (details.type.startsWith('save')) {
+    //             // console.log("actor.js _applyModifierFormula save", { direction, details })
+    //             // split save,poison,spell,rod
+    //             // const saveTypes = details.type.toLowerCase().split(',').map(text => text.trim());
+    //             // saveTypes.splice(0, 1);
+    //             const saveTypes = details?.saveTypes
+    //                 ?.toLowerCase()
+    //                 ?.split(',')
+    //                 ?.map((text) => text.trim()) || ['all'];
 
-                if (saveTypes.length) {
-                    for (const sType of saveTypes) {
-                        modifiers[direction]['save'][sType].push(details.formula);
-                    }
-                } else {
-                    modifiers[direction]['save']['all'].push(details.formula);
-                }
+    //             if (saveTypes.length) {
+    //                 for (const sType of saveTypes) {
+    //                     modifiers[direction]['save'][sType].push(details.formula);
+    //                 }
+    //             } else {
+    //                 modifiers[direction]['save']['all'].push(details.formula);
+    //             }
 
-                // TODO: add trigger for potency ?
-            } else if (details.type.startsWith('magicpotency')) {
-                modifiers[direction]['damage']['magicpotency'].push(details.formula);
-            } else {
-                ui.notifications.warn(`actor.js getModifiers() unknown resultAction ${details.type}`);
-                console.log('actor.js getModifiers', { details });
-            }
-        }
+    //             // TODO: add trigger for potency ?
+    //         } else if (details.type.startsWith('magicpotency')) {
+    //             modifiers[direction]['damage']['magicpotency'].push(details.formula);
+    //         } else {
+    //             ui.notifications.warn(`actor.js getModifiers() unknown resultAction ${details.type}`);
+    //             console.log('actor.js getModifiers', { details });
+    //         }
+    //     }
 
-        function _processEffectTests(change, weapon) {
-            // '{trigger: "ne,ce,le", type: "attack", formula: "1d6"}'
-            const details = JSON.parse(change.value);
-            const triggerValue = details.trigger;
-            // take "target.alignment" and split into direction and triggerType
-            const triggers = change.key
-                .toLowerCase()
-                .split('.')
-                .map((text) => text.trim());
-            const [direction, triggerType] = triggers;
+    //     function _processEffectTests(change, weapon) {
+    //         // '{trigger: "ne,ce,le", type: "attack", formula: "1d6"}'
+    //         const details = JSON.parse(change.value);
+    //         const triggerValue = details.trigger;
+    //         // take "target.alignment" and split into direction and triggerType
+    //         const triggers = change.key
+    //             .toLowerCase()
+    //             .split('.')
+    //             .map((text) => text.trim());
+    //         const [direction, triggerType] = triggers;
 
-            // console.log("actor.js getModifiers _processEffectTests", { change, weapon, actor, triggers, details, direction, triggerType, triggerValue })
+    //         // console.log("actor.js getModifiers _processEffectTests", { change, weapon, actor, triggers, details, direction, triggerType, triggerValue })
 
-            switch (triggerType) {
-                case 'alignment':
-                    const alignments = triggerValue
-                        .toLowerCase()
-                        .split(',')
-                        .map((text) => text.trim());
-                    if (alignments.includes(actor.system.details.alignment)) {
-                        _applyModifierFormula(direction, details);
-                    }
-                    break;
+    //         switch (triggerType) {
+    //             case 'alignment':
+    //                 const alignments = triggerValue
+    //                     .toLowerCase()
+    //                     .split(',')
+    //                     .map((text) => text.trim());
+    //                 if (alignments.includes(actor.system.details.alignment)) {
+    //                     _applyModifierFormula(direction, details);
+    //                 }
+    //                 break;
 
-                case 'type':
-                    let types =
-                        actor.type === 'character'
-                            ? actor.details?.race?.name
-                                  ?.toLowerCase()
-                                  .split(',')
-                                  .map((text) => text.trim())
-                            : undefined;
-                    if (actor.type !== 'character') {
-                        if (actor.system.details.type) {
-                            types = actor.system.details.type
-                                .toLowerCase()
-                                .split(',')
-                                .map((text) => text.trim());
-                        }
-                    }
-                    if (types?.length) {
-                        const triggerTypes = triggerValue
-                            ?.toLowerCase()
-                            .split(',')
-                            .map((text) => text.trim());
-                        const foundTypeMatch = triggerTypes?.some((typeTrigger) => {
-                            return types.includes(typeTrigger);
-                        });
-                        if (foundTypeMatch) _applyModifierFormula(direction, details);
-                    }
-                    break;
+    //             case 'type':
+    //                 let types =
+    //                     actor.type === 'character'
+    //                         ? actor.details?.race?.name
+    //                               ?.toLowerCase()
+    //                               .split(',')
+    //                               .map((text) => text.trim())
+    //                         : undefined;
+    //                 if (actor.type !== 'character') {
+    //                     if (actor.system.details.type) {
+    //                         types = actor.system.details.type
+    //                             .toLowerCase()
+    //                             .split(',')
+    //                             .map((text) => text.trim());
+    //                     }
+    //                 }
+    //                 if (types?.length) {
+    //                     const triggerTypes = triggerValue
+    //                         ?.toLowerCase()
+    //                         .split(',')
+    //                         .map((text) => text.trim());
+    //                     const foundTypeMatch = triggerTypes?.some((typeTrigger) => {
+    //                         return types.includes(typeTrigger);
+    //                     });
+    //                     if (foundTypeMatch) _applyModifierFormula(direction, details);
+    //                 }
+    //                 break;
 
-                case 'size':
-                    const sizes = triggerValue
-                        .toLowerCase()
-                        .split(',')
-                        .map((text) => text.trim());
-                    if (sizes.includes(actor.system.attributes.size)) {
-                        _applyModifierFormula(direction, details);
-                    }
-                    break;
+    //             case 'size':
+    //                 const sizes = triggerValue
+    //                     .toLowerCase()
+    //                     .split(',')
+    //                     .map((text) => text.trim());
+    //                 if (sizes.includes(actor.system.attributes.size)) {
+    //                     _applyModifierFormula(direction, details);
+    //                 }
+    //                 break;
 
-                case 'distance':
-                    // console.log("actor.js getModifiers", { thisActor, actor, triggerType, details, triggerValue })
-                    const distances = triggerValue.split(',').map((text) => text.trim());
-                    const minValue = parseInt(distances[0] || 0);
-                    const maxValue = parseInt(distances[1] || 1);
-                    const distance = thisActor.getToken().getDistance(actor.getToken());
-                    if (distance <= maxValue && distance >= minValue) {
-                        _applyModifierFormula(direction, details);
-                    }
-                    break;
+    //             case 'distance':
+    //                 // console.log("actor.js getModifiers", { thisActor, actor, triggerType, details, triggerValue })
+    //                 const distances = triggerValue.split(',').map((text) => text.trim());
+    //                 const minValue = parseInt(distances[0] || 0);
+    //                 const maxValue = parseInt(distances[1] || 1);
+    //                 const distance = thisActor.getToken().getDistance(actor.getToken());
+    //                 if (distance <= maxValue && distance >= minValue) {
+    //                     _applyModifierFormula(direction, details);
+    //                 }
+    //                 break;
 
-                case 'always':
-                    _applyModifierFormula(direction, details);
-                    break;
+    //             case 'always':
+    //                 _applyModifierFormula(direction, details);
+    //                 break;
 
-                case 'hitdice':
-                    console.log('actor.js getModifiers TODO', {
-                        triggerType,
-                        details,
-                    });
-                    break;
+    //             case 'hitdice':
+    //                 console.log('actor.js getModifiers TODO', {
+    //                     triggerType,
+    //                     details,
+    //                 });
+    //                 break;
 
-                case 'weapontype':
-                    console.log('actor.js getModifiers TODO', {
-                        triggerType,
-                        details,
-                    });
-                    break;
+    //             case 'weapontype':
+    //                 console.log('actor.js getModifiers TODO', {
+    //                     triggerType,
+    //                     details,
+    //                 });
+    //                 break;
 
-                case 'properties_all':
-                    {
-                        const actorPropertiesSanitized = Object.values(actor.system?.properties).map((value) =>
-                            value.toLowerCase().trim()
-                        );
-                        const propsSearch = triggerValue
-                            .toLowerCase()
-                            .split(',')
-                            .map((text) => text.trim());
-                        console.log('actor.js getModifiers TODO', {
-                            triggerType,
-                            details,
-                            actorPropertiesSanitized,
-                            propsSearch,
-                        });
-                        if (propsSearch.every((prop) => actorPropertiesSanitized.includes(prop))) {
-                            _applyModifierFormula(direction, details);
-                        }
-                    }
-                    break;
-                case 'properties_any':
-                    {
-                        const actorPropertiesSanitized = Object.values(actor.system?.properties).map((value) =>
-                            value.toLowerCase().trim()
-                        );
-                        const propsSearch = triggerValue
-                            .toLowerCase()
-                            .split(',')
-                            .map((text) => text.trim());
-                        console.log('actor.js getModifiers TODO', {
-                            triggerType,
-                            details,
-                            actorPropertiesSanitized,
-                            propsSearch,
-                        });
-                        if (propsSearch.some((prop) => actorPropertiesSanitized.includes(prop))) {
-                            _applyModifierFormula(direction, details);
-                        }
-                    }
-                    break;
-                // case 'properties_missing': {
-                //   const actorPropertiesSanitized = Object.values(actor.system?.properties).map(value => value.toLowerCase().trim());
-                //   const propsSearch = triggerValue.toLowerCase().split(',').map(text => text.trim());
-                //   console.log("actor.js getModifiers TODO", { triggerType, details, actorPropertiesSanitized, propsSearch })
-                //   if (actorPropertiesSanitized.every(prop => !propsSearch.includes(prop))) {
-                //     _applyModifierFormula(direction, details);
-                //   }
-                // }
-                //   break;
+    //             case 'properties_all':
+    //                 {
+    //                     const actorPropertiesSanitized = Object.values(actor.system?.properties).map((value) =>
+    //                         value.toLowerCase().trim()
+    //                     );
+    //                     const propsSearch = triggerValue
+    //                         .toLowerCase()
+    //                         .split(',')
+    //                         .map((text) => text.trim());
+    //                     console.log('actor.js getModifiers TODO', {
+    //                         triggerType,
+    //                         details,
+    //                         actorPropertiesSanitized,
+    //                         propsSearch,
+    //                     });
+    //                     if (propsSearch.every((prop) => actorPropertiesSanitized.includes(prop))) {
+    //                         _applyModifierFormula(direction, details);
+    //                     }
+    //                 }
+    //                 break;
+    //             case 'properties_any':
+    //                 {
+    //                     const actorPropertiesSanitized = Object.values(actor.system?.properties).map((value) =>
+    //                         value.toLowerCase().trim()
+    //                     );
+    //                     const propsSearch = triggerValue
+    //                         .toLowerCase()
+    //                         .split(',')
+    //                         .map((text) => text.trim());
+    //                     console.log('actor.js getModifiers TODO', {
+    //                         triggerType,
+    //                         details,
+    //                         actorPropertiesSanitized,
+    //                         propsSearch,
+    //                     });
+    //                     if (propsSearch.some((prop) => actorPropertiesSanitized.includes(prop))) {
+    //                         _applyModifierFormula(direction, details);
+    //                     }
+    //                 }
+    //                 break;
+    //             // case 'properties_missing': {
+    //             //   const actorPropertiesSanitized = Object.values(actor.system?.properties).map(value => value.toLowerCase().trim());
+    //             //   const propsSearch = triggerValue.toLowerCase().split(',').map(text => text.trim());
+    //             //   console.log("actor.js getModifiers TODO", { triggerType, details, actorPropertiesSanitized, propsSearch })
+    //             //   if (actorPropertiesSanitized.every(prop => !propsSearch.includes(prop))) {
+    //             //     _applyModifierFormula(direction, details);
+    //             //   }
+    //             // }
+    //             //   break;
 
-                default:
-                    ui.notifications.warn(`actor.js _processEffectTests() unknown triggerType (${triggerType})`);
-                    console.log('actor.js _processEffectTests() unknown triggerType', { triggerType });
-                    break;
-            }
-        }
+    //             default:
+    //                 ui.notifications.warn(`actor.js _processEffectTests() unknown triggerType (${triggerType})`);
+    //                 console.log('actor.js _processEffectTests() unknown triggerType', { triggerType });
+    //                 break;
+    //         }
+    //     }
 
-        // we only want inCombatOnly item effects when we're processing for "target" not "attacker"
-        for (const effect of this.getActiveEffects(processDirection === 'target' ? sourceItem : undefined)) {
-            for (const change of effect.changes) {
-                if (
-                    change?.key &&
-                    (change.key.toLowerCase().startsWith('target.') || change.key.toLowerCase().startsWith('attacker.'))
-                ) {
-                    _processEffectTests(change, sourceItem);
-                }
-            }
-        }
+    //     // we only want inCombatOnly item effects when we're processing for "target" not "attacker"
+    //     for (const effect of this.getActiveEffects(processDirection === 'target' ? sourceItem : undefined)) {
+    //         for (const change of effect.changes) {
+    //             if (
+    //                 change?.key &&
+    //                 (change.key.toLowerCase().startsWith('target.') || change.key.toLowerCase().startsWith('attacker.'))
+    //             ) {
+    //                 _processEffectTests(change, sourceItem);
+    //             }
+    //         }
+    //     }
 
-        //check for item conditionals
-        const itemConditionals = sourceItem ? sourceItem.conditionals : [];
-        if (itemConditionals && itemConditionals.length)
-            for (const cond of itemConditionals) {
-                // console.log("actor.js getModifiers cond", { cond })
-                _processEffectTests(cond, sourceItem);
-            }
+    //     //check for item conditionals
+    //     const itemConditionals = sourceItem ? sourceItem.conditionals : [];
+    //     if (itemConditionals && itemConditionals.length)
+    //         for (const cond of itemConditionals) {
+    //             // console.log("actor.js getModifiers cond", { cond })
+    //             _processEffectTests(cond, sourceItem);
+    //         }
 
-        return modifiers;
-    }
+    //     return modifiers;
+    // }
 
     /**
      * Helper to set direction field for getCombatMods()
@@ -3066,9 +3066,9 @@ export class ARSActor extends Actor {
      * @param {*} itemSource
      * @returns
      */
-    getTargetCombatMods(actor, type = 'attack', itemSource) {
-        return this.getCombatMods(actor, type, 'target', itemSource);
-    }
+    // getTargetCombatMods(actor, type = 'attack', itemSource) {
+    //     return this.getCombatMods(actor, type, 'target', itemSource);
+    // }
     /**
      *
      * @param {*} actor Actor targeted for this attack
@@ -3076,9 +3076,9 @@ export class ARSActor extends Actor {
      * @param {*} itemSource
      * @returns
      */
-    getAttackerCombatMods(actor, type = 'attack', itemSource) {
-        return this.getCombatMods(actor, type, 'attacker', itemSource);
-    }
+    // getAttackerCombatMods(actor, type = 'attack', itemSource) {
+    //     return this.getCombatMods(actor, type, 'attacker', itemSource);
+    // }
     /**
      *
      * @param {*} actor Actor targeted for this attack
@@ -3086,91 +3086,91 @@ export class ARSActor extends Actor {
      * @param {*} itemSource
      * @returns
      */
-    getCombatMods(actor, type = 'attack', direction = 'target', itemSource) {
-        console.log('actor.js getCombatMods', { actor, type, direction, itemSource });
-        const atkMods = {
-            value: 0,
-            melee: 0,
-            thrown: 0,
-            ranged: 0,
-            magicpotency: 0,
-            save: {
-                all: 0,
-                paralyzation: 0,
-                poison: 0,
-                death: 0,
-                rod: 0,
-                staff: 0,
-                wand: 0,
-                petrification: 0,
-                polymorph: 0,
-                breath: 0,
-                spell: 0,
-            },
-        };
+    // getCombatMods(actor, type = 'attack', direction = 'target', itemSource) {
+    //     console.log('actor.js getCombatMods', { actor, type, direction, itemSource });
+    //     const atkMods = {
+    //         value: 0,
+    //         melee: 0,
+    //         thrown: 0,
+    //         ranged: 0,
+    //         magicpotency: 0,
+    //         save: {
+    //             all: 0,
+    //             paralyzation: 0,
+    //             poison: 0,
+    //             death: 0,
+    //             rod: 0,
+    //             staff: 0,
+    //             wand: 0,
+    //             petrification: 0,
+    //             polymorph: 0,
+    //             breath: 0,
+    //             spell: 0,
+    //         },
+    //     };
 
-        if (!actor) return atkMods;
+    //     if (!actor) return atkMods;
 
-        const EffectMods = this.getModifiers(actor, this, direction, itemSource);
-        console.log('actor.js getAttackMods', { EffectMods });
+    //     const EffectMods = this.getModifiers(actor, this, direction, itemSource);
+    //     console.log('actor.js getAttackMods', { EffectMods });
 
-        //TODO consider not evaluating the formula here and leaving it to the roll? We might need to do it here
-        // to get the rollData from target/attacker when applied to other side?
-        /**
-         *
-         * @param {*} thisActor
-         * @param {*} modsArray
-         * @param {*} iType
-         * @param {*} nested
-         */
-        function _updateEffModsHelper(thisActor, modsArray, iType, nested = undefined) {
-            // console.log("actor.js _updateEffModsHelper", { thisActor, modsArray, iType, nested })
-            if (modsArray && modsArray.length) {
-                for (const formula of modsArray) {
-                    // console.log("actor.js _updateEffModsHelper", { formula })
-                    const mod = parseInt(utilitiesManager.evaluateFormulaValue(formula, thisActor.getRollData())) || 0;
-                    // console.log("actor.js _updateEffModsHelper", { mod })
-                    if (nested) {
-                        atkMods[nested][iType] += mod;
-                    } else {
-                        atkMods[iType] += mod;
-                    }
-                }
-            }
-        }
+    //     //TODO consider not evaluating the formula here and leaving it to the roll? We might need to do it here
+    //     // to get the rollData from target/attacker when applied to other side?
+    //     /**
+    //      *
+    //      * @param {*} thisActor
+    //      * @param {*} modsArray
+    //      * @param {*} iType
+    //      * @param {*} nested
+    //      */
+    //     function _updateEffModsHelper(thisActor, modsArray, iType, nested = undefined) {
+    //         // console.log("actor.js _updateEffModsHelper", { thisActor, modsArray, iType, nested })
+    //         if (modsArray && modsArray.length) {
+    //             for (const formula of modsArray) {
+    //                 // console.log("actor.js _updateEffModsHelper", { formula })
+    //                 const mod = parseInt(utilitiesManager.evaluateFormulaValue(formula, thisActor.getRollData())) || 0;
+    //                 // console.log("actor.js _updateEffModsHelper", { mod })
+    //                 if (nested) {
+    //                     atkMods[nested][iType] += mod;
+    //                 } else {
+    //                     atkMods[iType] += mod;
+    //                 }
+    //             }
+    //         }
+    //     }
 
-        // console.log("actor.js _updateEffModsHelper", this, { EffectMods, direction, type }, EffectMods[direction][type])
-        // for (const direction of ['target', 'attacker']) {
-        switch (type) {
-            case 'save':
-                console.log('actor.js _updateEffModsHelper', {
-                    type,
-                    EffectMods,
-                });
-                for (const saveType in EffectMods[direction][type]) {
-                    // console.log("actor.js _updateEffModsHelper", { saveType })
-                    if (EffectMods[direction][type][saveType].length)
-                        _updateEffModsHelper(this, EffectMods[direction][type][saveType], saveType, 'save');
-                }
-                break;
+    //     // console.log("actor.js _updateEffModsHelper", this, { EffectMods, direction, type }, EffectMods[direction][type])
+    //     // for (const direction of ['target', 'attacker']) {
+    //     switch (type) {
+    //         case 'save':
+    //             console.log('actor.js _updateEffModsHelper', {
+    //                 type,
+    //                 EffectMods,
+    //             });
+    //             for (const saveType in EffectMods[direction][type]) {
+    //                 // console.log("actor.js _updateEffModsHelper", { saveType })
+    //                 if (EffectMods[direction][type][saveType].length)
+    //                     _updateEffModsHelper(this, EffectMods[direction][type][saveType], saveType, 'save');
+    //             }
+    //             break;
 
-            case 'attack':
-            case 'damage':
-                _updateEffModsHelper(this, EffectMods[direction][type].value, 'value');
-                _updateEffModsHelper(this, EffectMods[direction][type].melee, 'melee');
-                _updateEffModsHelper(this, EffectMods[direction][type].thrown, 'thrown');
-                _updateEffModsHelper(this, EffectMods[direction][type].ranged, 'ranged');
-                _updateEffModsHelper(this, EffectMods[direction][type].magicpotency, 'magicpotency');
-                break;
+    //         case 'attack':
+    //         case 'damage':
+    //             _updateEffModsHelper(this, EffectMods[direction][type].value, 'value');
+    //             _updateEffModsHelper(this, EffectMods[direction][type].melee, 'melee');
+    //             _updateEffModsHelper(this, EffectMods[direction][type].thrown, 'thrown');
+    //             _updateEffModsHelper(this, EffectMods[direction][type].ranged, 'ranged');
+    //             _updateEffModsHelper(this, EffectMods[direction][type].magicpotency, 'magicpotency');
+    //             break;
 
-            default:
-                ui.notifications.error(`Unknown type ${type} in actor.js: getCombatMods`);
-                break;
-        }
+    //         default:
+    //             ui.notifications.error(`Unknown type ${type} in actor.js: getCombatMods`);
+    //             break;
+    //     }
 
-        // console.log("actor.js _updateEffModsHelper END", { atkMods })
-        return atkMods;
-    }
+    //     // console.log("actor.js _updateEffModsHelper END", { atkMods })
+    //     return atkMods;
+    // }
     /**
      *
      * This finds modifiers from effects and creates a formula that is returned.
@@ -3542,57 +3542,46 @@ export class ARSActor extends Actor {
         return status;
     }
 
-    // Function to apply status effects
-    statusModifiers(targetToken = undefined) {
-        const actor = this;
+    /**
+     *
+     * Return the formula/rolldata for statuses that are active on a actor
+     *
+     * @param {String} type attack, attacked, damage, save, ac, initiative, move
+     * @param {*} combatType
+     * @param {*} opponentToken
+     */
+    getStatusFormula(type = 'attack', combatType = '', opponentToken = undefined) {
+        console.log('actor.js getStatusFormula', { type, combatType, opponentToken });
+        let rollData = [],
+            bonusFormula = [],
+            acTag = '';
         const variant = parseInt(game.ars.config.settings.systemVariant);
 
-        // Define the base structure of the status effect object
-        const statusEffect = {
-            attack: {
-                value: 0,
-                melee: 0,
-                ranged: 0,
-                thrown: 0,
-                tags: [],
-            },
-            attacked: {
-                value: 0,
-                melee: 0,
-                ranged: 0,
-                thrown: 0,
-                tags: [],
-            },
-            damage: {
-                value: 0,
-                melee: 0,
-                ranged: 0,
-                thrown: 0,
-                tags: [],
-            },
-            save: {
-                all: 0,
-                paralyzation: 0,
-                poison: 0,
-                death: 0,
-                rod: 0,
-                staff: 0,
-                wand: 0,
-                petrification: 0,
-                polymorph: 0,
-                breath: 0,
-                spell: 0,
-                tags: [],
-            },
-            ac: {
-                mod: 0,
-                tags: [],
-            },
-            acRanged: {
-                mod: 0,
-            },
-            statusList: [],
-        };
+        /** update rollData/bonusFormula */
+        function _updateFormulas(statusName, value) {
+            const formulaKey = utilitiesManager.safeKey(`status.${statusName}.${type}`);
+            const formulaTag = `@${formulaKey}`;
+            if (!bonusFormula.includes(formulaTag)) bonusFormula.push(formulaTag);
+            if (typeof rollData[formulaKey] !== 'number') {
+                rollData[formulaKey] = 0;
+            }
+            rollData[formulaKey] += value;
+        }
+
+        // switch (type) {
+        //     case 'ac':
+        //         break;
+        //     case 'attack':
+        //         break;
+        //     case 'attacked':
+        //         break;
+        //     case 'save':
+        //         break;
+        //     case 'move':
+        //         break;
+        //     case 'initiative':
+        //         break;
+        // }
 
         /**
          * Helper function to determine if the active effects include a particular status.
@@ -3601,7 +3590,7 @@ export class ARSActor extends Actor {
          */
         function isStatusInActiveEffects(status) {
             // Fetch all active effects.
-            const activeEffects = actor.getActiveEffects();
+            const activeEffects = this.getActiveEffects();
 
             // Iterate over each effect.
             for (let effect of activeEffects) {
@@ -3635,95 +3624,157 @@ export class ARSActor extends Actor {
         }
 
         // Helper function to apply a status effect and update the status list
-        function applyStatusEffect(status, effectFn, statusList) {
+        function applyStatusEffect(status, effectFn) {
             // Check if the current instance has the given status or the status is on an effect
-            if (this.hasStatusEffect(status) || isStatusInActiveEffects(status)) {
-                effectFn(targetToken);
-                // Add the status to the status list if it's not already included
-                if (!statusList.includes(status)) {
-                    statusList.push(status);
-                }
+            if (this.hasStatusEffect(status) || isStatusInActiveEffects.bind(this)(status)) {
+                effectFn(status, opponentToken);
             }
         }
-
+        /** static list of status types and function to apply formula */
         const statusEffects = [
             {
                 status: 'invisible',
-                effect: (targetToken) => {
+                effect: (statusName, targetToken) => {
                     if (targetToken && targetToken.detectionModes) {
                         function isSeeInvisibilityEnabled(array) {
                             return array.some((item) => item.id === 'seeInvisibility' && item.enabled);
                         }
 
-                        // if person is invis and target doesnt see invis then actor gets +2 to hit them
-                        if (actor.hasStatusEffect('invisible') && !isSeeInvisibilityEnabled(targetToken.detectionModes)) {
-                            statusEffect.attack.value += 2;
-                        }
-                        //if the target cannot be seen, they are harder to hit (-4)
-                        if (!isSeeInvisibilityEnabled(targetToken.detectionModes)) {
-                            statusEffect.attacked.value += -4;
-                            statusEffect.save.all += 4;
+                        switch (type) {
+                            case 'attack':
+                                // if person is invis and target doesnt see invis then actor gets +2 to hit them
+                                if (
+                                    this.hasStatusEffect('invisible') &&
+                                    !isSeeInvisibilityEnabled(targetToken.detectionModes)
+                                ) {
+                                    _updateFormulas(statusName, 2);
+                                }
+                                break;
+                            case 'attacked':
+                                //if the target cannot be seen, they are harder to hit (-4)
+                                if (!isSeeInvisibilityEnabled(targetToken.detectionModes)) {
+                                    _updateFormulas(statusName, -4);
+                                }
+                                break;
+                            case 'save':
+                                if (!isSeeInvisibilityEnabled(targetToken.detectionModes)) {
+                                    // statusEffect.save.all += 4;
+                                    _updateFormulas(statusName, 4);
+                                }
+                                break;
                         }
                     } else {
-                        statusEffect.attack.value += 2;
-                        statusEffect.attacked.value += -4;
-                        // v0/v1, couldnt find this in v2 but it probably should be there also
-                        statusEffect.save.all += 4;
+                        switch (type) {
+                            case 'attack':
+                                _updateFormulas(statusName, 2);
+                                break;
+                            case 'attacked':
+                                _updateFormulas(statusName, -4);
+                                break;
+                            case 'save':
+                                _updateFormulas(statusName, 4);
+                                break;
+                        }
                     }
                 },
             },
             {
                 status: 'blind',
-                effect: () => {
-                    statusEffect.attack.value += -4;
-                    // statusEffect.attacked.value += -4;
-                    statusEffect.ac.mod += 4;
-                    statusEffect.save.all += -4;
-                    //  initiative += 2;
-                    //  move should be 1/3 also
+                effect: (statusName) => {
+                    switch (type) {
+                        case 'attack':
+                            _updateFormulas(statusName, -4);
+                            break;
+                        case 'attacked':
+                            _updateFormulas(statusName, 4);
+                            break;
+                        case 'save':
+                            _updateFormulas(statusName, -4);
+                            break;
+                        case 'initiative':
+                            _updateFormulas(statusName, 2);
+                            break;
+                        case 'move':
+                            //  move should be 1/3 also
+                            break;
+                    }
                 },
             },
             {
                 status: 'stun',
-                effect: () => {
-                    statusEffect.attacked.value += 4;
-
-                    statusEffect.attack.value += -4;
-                    statusEffect.ac.tags.push('rear');
+                effect: (statusName) => {
+                    acTag = 'rear';
+                    switch (type) {
+                        case 'ac':
+                            break;
+                        case 'attack':
+                            _updateFormulas(statusName, -4);
+                            break;
+                        case 'attacked':
+                            _updateFormulas(statusName, 4);
+                            break;
+                    }
                 },
             },
             {
                 status: 'paralysis',
-                effect: () => {
-                    statusEffect.attacked.value += 4;
-
-                    statusEffect.ac.tags.push('rear');
+                effect: (statusName) => {
+                    acTag = 'rear';
+                    switch (type) {
+                        case 'ac':
+                            break;
+                        case 'attacked':
+                            _updateFormulas(statusName, 4);
+                            break;
+                    }
                 },
             },
             {
                 status: 'prone',
-                effect: () => {
-                    statusEffect.attacked.melee += 4;
-                    statusEffect.attacked.ranged += -2;
-                    statusEffect.attacked.thrown += -2;
-
-                    statusEffect.ac.tags.push('rear');
+                effect: (statusName) => {
+                    acTag = 'rear';
+                    switch (type) {
+                        case 'ac':
+                            break;
+                        case 'attacked':
+                            switch (combatType) {
+                                case 'melee':
+                                    _updateFormulas(statusName, 4);
+                                    break;
+                                case 'ranged':
+                                case 'thrown':
+                                    _updateFormulas(statusName, -2);
+                                    break;
+                            }
+                            break;
+                    }
                 },
             },
             {
                 status: 'restrain',
-                effect: () => {
-                    statusEffect.attacked.value += 2;
-                    statusEffect.ac.tags.push('rear');
+                effect: (statusName) => {
+                    acTag = 'rear';
+                    switch (type) {
+                        case 'ac':
+                            break;
+                        case 'attacked':
+                            _updateFormulas(statusName, 2);
+                            break;
+                    }
                 },
             },
             {
                 status: 'charge',
-                effect: () => {
-                    statusEffect.attack.value += 2;
-                    statusEffect.ac.mod += 2;
-                    //negate dex?!?!?
-                    statusEffect.ac.tags.push('nodex');
+                effect: (statusName) => {
+                    acTag = 'nodex';
+                    switch (type) {
+                        case 'ac':
+                            _updateFormulas(statusName, 2);
+                            break;
+                        case 'attack':
+                            _updateFormulas(statusName, 2);
+                            break;
+                    }
                 },
             },
             // ... other status effects
@@ -3731,208 +3782,406 @@ export class ARSActor extends Actor {
 
         // Iterate through the global status effects and apply them
         statusEffects.forEach(({ status, effect }) => {
-            applyStatusEffect.call(this, status, effect, statusEffect.statusList);
+            applyStatusEffect.call(this, status, effect);
         });
 
-        // Check if the game variant is set to 0 or 1
-        if (variant === 0 || variant === 1) {
-            const variant0or1StatusEffects = [
-                // ... other variant status effects
-                {
-                    status: 'cover-25%',
-                    effect: () => {
-                        statusEffect.acRanged.mod += -2;
-                        statusEffect.save.all += 2;
-                    },
-                },
-                {
-                    status: 'cover-50%',
-                    effect: () => {
-                        statusEffect.acRanged.mod += -4;
-                        statusEffect.save.all += 4;
-                    },
-                },
-                {
-                    status: 'cover-75%',
-                    effect: () => {
-                        statusEffect.acRanged.mod += -7;
-                        statusEffect.save.all += 7;
-                    },
-                },
-                {
-                    status: 'cover-90%',
-                    effect: () => {
-                        statusEffect.acRanged.mod += -10;
-                        statusEffect.save.all += 10;
-                    },
-                },
-                {
-                    status: 'concealed-25%',
-                    effect: () => {
-                        statusEffect.acRanged.mod += -1;
-                    },
-                },
-                {
-                    status: 'concealed-50%',
-                    effect: () => {
-                        statusEffect.acRanged.mod += -2;
-                    },
-                },
-                {
-                    status: 'concealed-75%',
-                    effect: () => {
-                        statusEffect.acRanged.mod += -3;
-                    },
-                },
-                {
-                    status: 'concealed-90%',
-                    effect: () => {
-                        statusEffect.acRanged.mod += -4;
-                    },
-                },
-                {
-                    status: 'encumbrance-light',
-                    effect: () => {
-                        //TODO: variant 0 and 1 settings?
-                        // nothing
-                    },
-                },
-                {
-                    status: 'encumbrance-moderate',
-                    effect: () => {
-                        // statusEffect.attack.value += -1;
-                    },
-                },
-                {
-                    status: 'encumbrance-heavy',
-                    effect: () => {
-                        statusEffect.attacked.value += 2;
-                        statusEffect.ac.tags.push('nodex');
-                    },
-                },
-                {
-                    status: 'encumbrance-severe',
-                    effect: () => {
-                        statusEffect.attacked.value += 2;
-                        statusEffect.ac.tags.push('nodex');
-                    },
-                },
-            ];
-
-            // Iterate through the variant-specific status effects and apply them
-            variant0or1StatusEffects.forEach(({ status, effect }) => {
-                applyStatusEffect.call(this, status, effect, statusEffect.statusList);
-            });
+        if (bonusFormula?.length) {
+            return { formula: bonusFormula, rollData, acTag };
         }
-
-        // Check if the game variant is set to 2
-        if (variant === 2) {
-            const variant2StatusEffects = [
-                {
-                    status: 'cover-25%',
-                    effect: () => {
-                        statusEffect.attacked.ranged += -2;
-                        statusEffect.attacked.thrown += -2;
-                        statusEffect.save.all += 2;
-                    },
-                },
-                {
-                    status: 'cover-50%',
-                    effect: () => {
-                        statusEffect.attacked.ranged += -4;
-                        statusEffect.attacked.thrown += -4;
-                        statusEffect.save.all += 4;
-                    },
-                },
-                {
-                    status: 'cover-75%',
-                    effect: () => {
-                        statusEffect.attacked.ranged += -7;
-                        statusEffect.attacked.thrown += -7;
-                        statusEffect.save.all += 7;
-                    },
-                },
-                {
-                    status: 'cover-90%',
-                    effect: () => {
-                        statusEffect.attacked.ranged += -10;
-                        statusEffect.attacked.thrown += -10;
-                        statusEffect.save.all += 10;
-                    },
-                },
-                {
-                    status: 'concealed-25%',
-                    effect: () => {
-                        statusEffect.attacked.ranged += -1;
-                        statusEffect.attacked.thrown += -1;
-                    },
-                },
-                {
-                    status: 'concealed-50%',
-                    effect: () => {
-                        statusEffect.attacked.ranged += -2;
-                        statusEffect.attacked.thrown += -2;
-                    },
-                },
-                {
-                    status: 'concealed-75%',
-                    effect: () => {
-                        statusEffect.attacked.ranged += -3;
-                        statusEffect.attacked.thrown += -3;
-                    },
-                },
-                {
-                    status: 'concealed-90%',
-                    effect: () => {
-                        statusEffect.attacked.ranged += -4;
-                        statusEffect.attacked.thrown += -4;
-                    },
-                },
-                {
-                    status: 'encumbrance-light',
-                    effect: () => {
-                        // nothing
-                    },
-                },
-                {
-                    status: 'encumbrance-moderate',
-                    effect: () => {
-                        statusEffect.attack.value += -1;
-                    },
-                },
-                {
-                    status: 'encumbrance-heavy',
-                    effect: () => {
-                        statusEffect.ac.mod += 1;
-                        statusEffect.attack.value += -2;
-                    },
-                },
-                {
-                    status: 'encumbrance-severe',
-                    effect: () => {
-                        statusEffect.ac.mod += 3;
-                        statusEffect.attack.value += -4;
-                    },
-                },
-                {
-                    status: 'encumbrance-max',
-                    effect: () => {
-                        statusEffect.ac.mod += 3;
-                        statusEffect.attack.value += -4;
-                    },
-                },
-                // ... other variant status effects
-            ];
-
-            // Iterate through the variant-specific status effects and apply them
-            variant2StatusEffects.forEach(({ status, effect }) => {
-                applyStatusEffect.call(this, status, effect, statusEffect.statusList);
-            });
-        }
-
-        // Return the updated status effect object
-        return statusEffect;
+        return undefined;
     }
+
+    // // Function to apply status effects
+    // statusModifiers(targetToken = undefined) {
+    //     const actor = this;
+    //     const variant = parseInt(game.ars.config.settings.systemVariant);
+
+    //     // Define the base structure of the status effect object
+    //     const statusEffect = {
+    //         attack: {
+    //             value: 0,
+    //             melee: 0,
+    //             ranged: 0,
+    //             thrown: 0,
+    //             tags: [],
+    //         },
+    //         attacked: {
+    //             value: 0,
+    //             melee: 0,
+    //             ranged: 0,
+    //             thrown: 0,
+    //             tags: [],
+    //         },
+    //         damage: {
+    //             value: 0,
+    //             melee: 0,
+    //             ranged: 0,
+    //             thrown: 0,
+    //             tags: [],
+    //         },
+    //         save: {
+    //             all: 0,
+    //             paralyzation: 0,
+    //             poison: 0,
+    //             death: 0,
+    //             rod: 0,
+    //             staff: 0,
+    //             wand: 0,
+    //             petrification: 0,
+    //             polymorph: 0,
+    //             breath: 0,
+    //             spell: 0,
+    //             tags: [],
+    //         },
+    //         ac: {
+    //             mod: 0,
+    //             tags: [],
+    //         },
+    //         acRanged: {
+    //             mod: 0,
+    //         },
+    //         statusList: [],
+    //     };
+
+    //     /**
+    //      * Helper function to determine if the active effects include a particular status.
+    //      * @param {string} status - The status to be checked.
+    //      * @returns {boolean} - Return true if the status is found in the active effects, otherwise false.
+    //      */
+    //     function isStatusInActiveEffects(status) {
+    //         // Fetch all active effects.
+    //         const activeEffects = actor.getActiveEffects();
+
+    //         // Iterate over each effect.
+    //         for (let effect of activeEffects) {
+    //             // Each effect has a list of changes.
+    //             // We're looking for the 'special.status' key and its associated value in these changes.
+    //             const changeFound = effect.changes.find((change) => {
+    //                 // Make sure the change has a key and a value.
+    //                 if (change?.key && change?.value) {
+    //                     // Check if the key includes 'special.status' (case-insensitive).
+    //                     const keyMatches = change.key.toLowerCase().includes('special.status');
+    //                     // Convert the value (which is an array of strings) to lowercase and trim whitespace.
+    //                     const normalizedValues = change.value.toLowerCase().trim();
+    //                     // Check if the transformed values include the status we're looking for.
+    //                     const valueMatches = normalizedValues.includes(status);
+    //                     // If both key and value match our criteria, we've found our change.
+    //                     return keyMatches && valueMatches;
+    //                 }
+
+    //                 // By default, assume this change is not what we're looking for.
+    //                 return false;
+    //             });
+
+    //             // If we found a matching change in this effect, there's no need to continue looking.
+    //             if (changeFound) {
+    //                 return true;
+    //             }
+    //         }
+
+    //         // If we've checked all effects and found no matching change, the status is not in the active effects.
+    //         return false;
+    //     }
+
+    //     // Helper function to apply a status effect and update the status list
+    //     function applyStatusEffect(status, effectFn, statusList) {
+    //         // Check if the current instance has the given status or the status is on an effect
+    //         if (this.hasStatusEffect(status) || isStatusInActiveEffects(status)) {
+    //             effectFn(targetToken);
+    //             // Add the status to the status list if it's not already included
+    //             if (!statusList.includes(status)) {
+    //                 statusList.push(status);
+    //             }
+    //         }
+    //     }
+
+    //     const statusEffects = [
+    //         {
+    //             status: 'invisible',
+    //             effect: (targetToken) => {
+    //                 if (targetToken && targetToken.detectionModes) {
+    //                     function isSeeInvisibilityEnabled(array) {
+    //                         return array.some((item) => item.id === 'seeInvisibility' && item.enabled);
+    //                     }
+
+    //                     // if person is invis and target doesnt see invis then actor gets +2 to hit them
+    //                     if (actor.hasStatusEffect('invisible') && !isSeeInvisibilityEnabled(targetToken.detectionModes)) {
+    //                         statusEffect.attack.value += 2;
+    //                     }
+    //                     //if the target cannot be seen, they are harder to hit (-4)
+    //                     if (!isSeeInvisibilityEnabled(targetToken.detectionModes)) {
+    //                         statusEffect.attacked.value += -4;
+    //                         statusEffect.save.all += 4;
+    //                     }
+    //                 } else {
+    //                     statusEffect.attack.value += 2;
+    //                     statusEffect.attacked.value += -4;
+    //                     // v0/v1, couldnt find this in v2 but it probably should be there also
+    //                     statusEffect.save.all += 4;
+    //                 }
+    //             },
+    //         },
+    //         {
+    //             status: 'blind',
+    //             effect: () => {
+    //                 statusEffect.attack.value += -4;
+    //                 // statusEffect.attacked.value += -4;
+    //                 statusEffect.ac.mod += 4;
+    //                 statusEffect.save.all += -4;
+    //                 //  initiative += 2;
+    //                 //  move should be 1/3 also
+    //             },
+    //         },
+    //         {
+    //             status: 'stun',
+    //             effect: () => {
+    //                 statusEffect.attacked.value += 4;
+
+    //                 statusEffect.attack.value += -4;
+    //                 statusEffect.ac.tags.push('rear');
+    //             },
+    //         },
+    //         {
+    //             status: 'paralysis',
+    //             effect: () => {
+    //                 statusEffect.attacked.value += 4;
+
+    //                 statusEffect.ac.tags.push('rear');
+    //             },
+    //         },
+    //         {
+    //             status: 'prone',
+    //             effect: () => {
+    //                 statusEffect.attacked.melee += 4;
+    //                 statusEffect.attacked.ranged += -2;
+    //                 statusEffect.attacked.thrown += -2;
+
+    //                 statusEffect.ac.tags.push('rear');
+    //             },
+    //         },
+    //         {
+    //             status: 'restrain',
+    //             effect: () => {
+    //                 statusEffect.attacked.value += 2;
+    //                 statusEffect.ac.tags.push('rear');
+    //             },
+    //         },
+    //         {
+    //             status: 'charge',
+    //             effect: () => {
+    //                 statusEffect.attack.value += 2;
+    //                 statusEffect.ac.mod += 2;
+    //                 //negate dex?!?!?
+    //                 statusEffect.ac.tags.push('nodex');
+    //             },
+    //         },
+    //         // ... other status effects
+    //     ];
+
+    //     // Iterate through the global status effects and apply them
+    //     statusEffects.forEach(({ status, effect }) => {
+    //         applyStatusEffect.call(this, status, effect, statusEffect.statusList);
+    //     });
+
+    //     // Check if the game variant is set to 0 or 1
+    //     if (variant === 0 || variant === 1) {
+    //         const variant0or1StatusEffects = [
+    //             // ... other variant status effects
+    //             {
+    //                 status: 'cover-25%',
+    //                 effect: () => {
+    //                     statusEffect.acRanged.mod += -2;
+    //                     statusEffect.save.all += 2;
+    //                 },
+    //             },
+    //             {
+    //                 status: 'cover-50%',
+    //                 effect: () => {
+    //                     statusEffect.acRanged.mod += -4;
+    //                     statusEffect.save.all += 4;
+    //                 },
+    //             },
+    //             {
+    //                 status: 'cover-75%',
+    //                 effect: () => {
+    //                     statusEffect.acRanged.mod += -7;
+    //                     statusEffect.save.all += 7;
+    //                 },
+    //             },
+    //             {
+    //                 status: 'cover-90%',
+    //                 effect: () => {
+    //                     statusEffect.acRanged.mod += -10;
+    //                     statusEffect.save.all += 10;
+    //                 },
+    //             },
+    //             {
+    //                 status: 'concealed-25%',
+    //                 effect: () => {
+    //                     statusEffect.acRanged.mod += -1;
+    //                 },
+    //             },
+    //             {
+    //                 status: 'concealed-50%',
+    //                 effect: () => {
+    //                     statusEffect.acRanged.mod += -2;
+    //                 },
+    //             },
+    //             {
+    //                 status: 'concealed-75%',
+    //                 effect: () => {
+    //                     statusEffect.acRanged.mod += -3;
+    //                 },
+    //             },
+    //             {
+    //                 status: 'concealed-90%',
+    //                 effect: () => {
+    //                     statusEffect.acRanged.mod += -4;
+    //                 },
+    //             },
+    //             {
+    //                 status: 'encumbrance-light',
+    //                 effect: () => {
+    //                     //TODO: variant 0 and 1 settings?
+    //                     // nothing
+    //                 },
+    //             },
+    //             {
+    //                 status: 'encumbrance-moderate',
+    //                 effect: () => {
+    //                     // statusEffect.attack.value += -1;
+    //                 },
+    //             },
+    //             {
+    //                 status: 'encumbrance-heavy',
+    //                 effect: () => {
+    //                     statusEffect.attacked.value += 2;
+    //                     statusEffect.ac.tags.push('nodex');
+    //                 },
+    //             },
+    //             {
+    //                 status: 'encumbrance-severe',
+    //                 effect: () => {
+    //                     statusEffect.attacked.value += 2;
+    //                     statusEffect.ac.tags.push('nodex');
+    //                 },
+    //             },
+    //         ];
+
+    //         // Iterate through the variant-specific status effects and apply them
+    //         variant0or1StatusEffects.forEach(({ status, effect }) => {
+    //             applyStatusEffect.call(this, status, effect, statusEffect.statusList);
+    //         });
+    //     }
+
+    //     // Check if the game variant is set to 2
+    //     if (variant === 2) {
+    //         const variant2StatusEffects = [
+    //             {
+    //                 status: 'cover-25%',
+    //                 effect: () => {
+    //                     statusEffect.attacked.ranged += -2;
+    //                     statusEffect.attacked.thrown += -2;
+    //                     statusEffect.save.all += 2;
+    //                 },
+    //             },
+    //             {
+    //                 status: 'cover-50%',
+    //                 effect: () => {
+    //                     statusEffect.attacked.ranged += -4;
+    //                     statusEffect.attacked.thrown += -4;
+    //                     statusEffect.save.all += 4;
+    //                 },
+    //             },
+    //             {
+    //                 status: 'cover-75%',
+    //                 effect: () => {
+    //                     statusEffect.attacked.ranged += -7;
+    //                     statusEffect.attacked.thrown += -7;
+    //                     statusEffect.save.all += 7;
+    //                 },
+    //             },
+    //             {
+    //                 status: 'cover-90%',
+    //                 effect: () => {
+    //                     statusEffect.attacked.ranged += -10;
+    //                     statusEffect.attacked.thrown += -10;
+    //                     statusEffect.save.all += 10;
+    //                 },
+    //             },
+    //             {
+    //                 status: 'concealed-25%',
+    //                 effect: () => {
+    //                     statusEffect.attacked.ranged += -1;
+    //                     statusEffect.attacked.thrown += -1;
+    //                 },
+    //             },
+    //             {
+    //                 status: 'concealed-50%',
+    //                 effect: () => {
+    //                     statusEffect.attacked.ranged += -2;
+    //                     statusEffect.attacked.thrown += -2;
+    //                 },
+    //             },
+    //             {
+    //                 status: 'concealed-75%',
+    //                 effect: () => {
+    //                     statusEffect.attacked.ranged += -3;
+    //                     statusEffect.attacked.thrown += -3;
+    //                 },
+    //             },
+    //             {
+    //                 status: 'concealed-90%',
+    //                 effect: () => {
+    //                     statusEffect.attacked.ranged += -4;
+    //                     statusEffect.attacked.thrown += -4;
+    //                 },
+    //             },
+    //             {
+    //                 status: 'encumbrance-light',
+    //                 effect: () => {
+    //                     // nothing
+    //                 },
+    //             },
+    //             {
+    //                 status: 'encumbrance-moderate',
+    //                 effect: () => {
+    //                     statusEffect.attack.value += -1;
+    //                 },
+    //             },
+    //             {
+    //                 status: 'encumbrance-heavy',
+    //                 effect: () => {
+    //                     statusEffect.ac.mod += 1;
+    //                     statusEffect.attack.value += -2;
+    //                 },
+    //             },
+    //             {
+    //                 status: 'encumbrance-severe',
+    //                 effect: () => {
+    //                     statusEffect.ac.mod += 3;
+    //                     statusEffect.attack.value += -4;
+    //                 },
+    //             },
+    //             {
+    //                 status: 'encumbrance-max',
+    //                 effect: () => {
+    //                     statusEffect.ac.mod += 3;
+    //                     statusEffect.attack.value += -4;
+    //                 },
+    //             },
+    //             // ... other variant status effects
+    //         ];
+
+    //         // Iterate through the variant-specific status effects and apply them
+    //         variant2StatusEffects.forEach(({ status, effect }) => {
+    //             applyStatusEffect.call(this, status, effect, statusEffect.statusList);
+    //         });
+    //     }
+
+    //     // Return the updated status effect object
+    //     return statusEffect;
+    // }
 
     /**
      *

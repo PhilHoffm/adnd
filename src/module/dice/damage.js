@@ -122,12 +122,37 @@ export class ARSDamage {
      */
     _processWeaponMagicAndMetalResists(rollTotal) {
         if (this.weapon) {
-            const attackMods = {
-                effects: {
-                    self: this.token.actor.getTargetCombatMods(this.token.actor, 'damage', this.weapon),
-                    target: this.target.actor?.getAttackerCombatMods(this.token.actor, 'damage', this.weapon),
-                },
-            };
+            const targetEffectFormula = utilitiesManager.getTriggerFormula(
+                this.token.actor,
+                this?.target?.actor,
+                'target',
+                '',
+                'magicpotency',
+                this.weapon
+            );
+            const attackerEffectFormula = utilitiesManager.getTriggerFormula(
+                this?.target?.actor,
+                this.token.actor,
+                'target',
+                '',
+                'magicpotency',
+                this.weapon
+            );
+            let magicPotencyFormula = targetEffectFormula;
+            if (attackerEffectFormula && attackerEffectFormula.formula) {
+                magicPotencyFormula = targetEffectFormula.concat(attackerEffectFormula);
+            }
+            const pontencyFormula = magicPotencyFormula ? magicPotencyFormula.formula.join(' + ') : '';
+            let potencyFormulaValue = pontencyFormula
+                ? utilitiesManager.evaluateFormulaValue(pontencyFormula, magicPotencyFormula.rollData)
+                : 0;
+            // const attackMods = {
+            //     effects: {
+            //         self: this.token.actor.getTargetCombatMods(this.token.actor, 'damage', this.weapon),
+            //         target: this.target.actor?.getAttackerCombatMods(this.token.actor, 'damage', this.weapon),
+            //     },
+            // };
+
             // Determine if a special metal property is found in the weapon or action.
             let specialMetal = false;
 
@@ -151,7 +176,8 @@ export class ARSDamage {
             let magicPotency = this.token.actor.magicPotencyOffense();
             if (actionPotency > magicPotency) magicPotency = actionPotency;
             if (itemPotency > magicPotency) magicPotency = itemPotency;
-            if (attackMods.effects.self.magicpotency) magicPotency += attackMods.effects.self.magicpotency;
+            // if (attackMods.effects.self.magicpotency) magicPotency += attackMods.effects.self.magicpotency;
+            if (potencyFormulaValue) magicPotency += potencyFormulaValue;
             // Create a list of properties from the item and action.
             const propertiesList = itemProperties.concat(actionProperties).map((entry) => entry.trim().toLowerCase());
 
