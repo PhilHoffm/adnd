@@ -3631,11 +3631,12 @@ export class ARSActor extends Actor {
             }
         }
         /** static list of status types and function to apply formula */
-        const statusEffects = [
+        let statusEffects = [
             {
                 status: 'invisible',
                 effect: (statusName, targetToken) => {
                     if (targetToken && targetToken.detectionModes) {
+                        //TODO: have this also do a detect invis range check ?
                         function isSeeInvisibilityEnabled(array) {
                             return array.some((item) => item.id === 'seeInvisibility' && item.enabled);
                         }
@@ -3780,6 +3781,326 @@ export class ARSActor extends Actor {
             // ... other status effects
         ];
 
+        const variant0_1StatusEffects = [
+            // ... other variant status effects
+            {
+                status: 'cover-25%',
+                effect: (statusName) => {
+                    switch (type) {
+                        case 'ac':
+                            if (combatType == 'ranged' || combatType == 'thrown') {
+                                _updateFormulas(statusName, -2);
+                            }
+                            break;
+                        case 'save':
+                            _updateFormulas(statusName, 2);
+                            break;
+                    }
+                },
+            },
+            {
+                status: 'cover-50%',
+                effect: (statusName) => {
+                    switch (type) {
+                        case 'ac':
+                            if (combatType == 'ranged' || combatType == 'thrown') {
+                                _updateFormulas(statusName, -4);
+                            }
+                            break;
+                        case 'save':
+                            _updateFormulas(statusName, 4);
+                            break;
+                    }
+                },
+            },
+            {
+                status: 'cover-75%',
+                effect: (statusName) => {
+                    switch (type) {
+                        case 'ac':
+                            if (combatType == 'ranged' || combatType == 'thrown') {
+                                _updateFormulas(statusName, -7);
+                            }
+                            break;
+                        case 'save':
+                            _updateFormulas(statusName, 7);
+                            break;
+                    }
+                },
+            },
+            {
+                status: 'cover-90%',
+                effect: (statusName) => {
+                    switch (type) {
+                        case 'ac':
+                            if (combatType == 'ranged' || combatType == 'thrown') {
+                                _updateFormulas(statusName, -10);
+                            }
+                            break;
+                        case 'save':
+                            _updateFormulas(statusName, 10);
+                            break;
+                    }
+                },
+            },
+            {
+                status: 'concealed-25%',
+                effect: (statusName) => {
+                    switch (type) {
+                        case 'ac':
+                            if (combatType == 'ranged' || combatType == 'thrown') {
+                                _updateFormulas(statusName, -1);
+                            }
+                            break;
+                    }
+                },
+            },
+            {
+                status: 'concealed-50%',
+                effect: (statusName) => {
+                    switch (type) {
+                        case 'ac':
+                            if (combatType == 'ranged' || combatType == 'thrown') {
+                                _updateFormulas(statusName, -2);
+                            }
+                            break;
+                    }
+                },
+            },
+            {
+                status: 'concealed-75%',
+                effect: (statusName) => {
+                    switch (type) {
+                        case 'ac':
+                            if (combatType == 'ranged' || combatType == 'thrown') {
+                                _updateFormulas(statusName, -3);
+                            }
+                            break;
+                    }
+                },
+            },
+            {
+                status: 'concealed-90%',
+                effect: (statusName) => {
+                    switch (type) {
+                        case 'ac':
+                            if (combatType == 'ranged' || combatType == 'thrown') {
+                                _updateFormulas(statusName, -4);
+                            }
+                            break;
+                    }
+                },
+            },
+            {
+                status: 'encumbrance-light',
+                effect: () => {
+                    //TODO: variant 0 and 1 settings?
+                    // nothing
+                },
+            },
+            {
+                status: 'encumbrance-moderate',
+                effect: () => {
+                    // statusEffect.attack.value += -1;
+                },
+            },
+            {
+                status: 'encumbrance-heavy',
+                effect: (statusName) => {
+                    acTag = 'nodex';
+                    switch (type) {
+                        case 'attacked':
+                            _updateFormulas(statusName, 2);
+                            break;
+                    }
+                },
+            },
+            {
+                status: 'encumbrance-severe',
+                effect: (statusName) => {
+                    acTag = 'nodex';
+                    switch (type) {
+                        case 'attacked':
+                            _updateFormulas(statusName, 2);
+                            break;
+                    }
+                },
+            },
+        ];
+
+        const variant2StatusEffects = [
+            {
+                status: 'cover-25%',
+                effect: (statusName) => {
+                    switch (type) {
+                        case 'attacked':
+                            if (combatType == 'ranged' || combatType == 'thrown') {
+                                _updateFormulas(statusName, -2);
+                            }
+                            break;
+                        case 'save':
+                            _updateFormulas(statusName, 2);
+                            break;
+                    }
+                },
+            },
+            {
+                status: 'cover-50%',
+                effect: (statusName) => {
+                    switch (type) {
+                        case 'attacked':
+                            if (combatType == 'ranged' || combatType == 'thrown') {
+                                _updateFormulas(statusName, -4);
+                            }
+                            break;
+                        case 'save':
+                            _updateFormulas(statusName, 4);
+                            break;
+                    }
+                },
+            },
+            {
+                status: 'cover-75%',
+                effect: (statusName) => {
+                    switch (type) {
+                        case 'attacked':
+                            if (combatType == 'ranged' || combatType == 'thrown') {
+                                _updateFormulas(statusName, -7);
+                            }
+                            break;
+                        case 'save':
+                            _updateFormulas(statusName, 7);
+                            break;
+                    }
+                },
+            },
+            {
+                status: 'cover-90%',
+                effect: (statusName) => {
+                    switch (type) {
+                        case 'attacked':
+                            if (combatType == 'ranged' || combatType == 'thrown') {
+                                _updateFormulas(statusName, -10);
+                            }
+                            break;
+                        case 'save':
+                            _updateFormulas(statusName, 10);
+                            break;
+                    }
+                },
+            },
+            {
+                status: 'concealed-25%',
+                effect: (statusName) => {
+                    switch (type) {
+                        case 'attacked':
+                            if (combatType == 'ranged' || combatType == 'thrown') {
+                                _updateFormulas(statusName, -1);
+                            }
+                            break;
+                    }
+                },
+            },
+            {
+                status: 'concealed-50%',
+                effect: (statusName) => {
+                    switch (type) {
+                        case 'attacked':
+                            if (combatType == 'ranged' || combatType == 'thrown') {
+                                _updateFormulas(statusName, -2);
+                            }
+                            break;
+                    }
+                },
+            },
+            {
+                status: 'concealed-75%',
+                effect: (statusName) => {
+                    switch (type) {
+                        case 'ac':
+                            break;
+                        case 'attack':
+                            break;
+                        case 'attacked':
+                            if (combatType == 'ranged' || combatType == 'thrown') {
+                                _updateFormulas(statusName, -3);
+                            }
+                            break;
+                    }
+                },
+            },
+            {
+                status: 'concealed-90%',
+                effect: (statusName) => {
+                    switch (type) {
+                        case 'attacked':
+                            if (combatType == 'ranged' || combatType == 'thrown') {
+                                _updateFormulas(statusName, -4);
+                            }
+                            break;
+                    }
+                },
+            },
+            {
+                status: 'encumbrance-light',
+                effect: (statusName) => {
+                    // nothing
+                },
+            },
+            {
+                status: 'encumbrance-moderate',
+                effect: (statusName) => {
+                    switch (type) {
+                        case 'attack':
+                            _updateFormulas(statusName, -1);
+                            break;
+                    }
+                },
+            },
+            {
+                status: 'encumbrance-heavy',
+                effect: (statusName) => {
+                    switch (type) {
+                        case 'ac':
+                            _updateFormulas(statusName, 1);
+                            break;
+                        case 'attack':
+                            _updateFormulas(statusName, -2);
+                            break;
+                    }
+                },
+            },
+            {
+                status: 'encumbrance-severe',
+                effect: (statusName) => {
+                    switch (type) {
+                        case 'ac':
+                            _updateFormulas(statusName, 3);
+                            break;
+                        case 'attack':
+                            _updateFormulas(statusName, -4);
+                            break;
+                    }
+                },
+            },
+            {
+                status: 'encumbrance-max',
+                effect: (statusName) => {
+                    switch (type) {
+                        case 'ac':
+                            _updateFormulas(statusName, 3);
+                            break;
+                        case 'attack':
+                            _updateFormulas(statusName, -4);
+                            break;
+                    }
+                },
+            },
+            // ... other variant status effects
+        ];
+
+        if (variant == 0 || variant == 1) statusEffects = statusEffects.concat(variant0_1StatusEffects);
+        else if (variant == 2) statusEffects = statusEffects.concat(variant2StatusEffects);
         // Iterate through the global status effects and apply them
         statusEffects.forEach(({ status, effect }) => {
             applyStatusEffect.call(this, status, effect);

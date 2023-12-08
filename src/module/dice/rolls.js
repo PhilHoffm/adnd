@@ -400,7 +400,7 @@ export class ARSRollAttack extends ARSRollCombat {
 
                 default: // normal
                     if (['ranged', 'thrown'].includes(this.attackType)) {
-                        this.targetAc = target.actor.system.armorClass['ranged'] + parseInt(statusEffects.target.acRanged.mod);
+                        this.targetAc = target.actor.system.armorClass['ranged'] + parseInt(statusAcMod);
                     }
                     break;
             }
