@@ -6,7 +6,6 @@ import { CombatManager } from './combat.js';
 import { SocketManager } from '../sockets.js';
 
 export class ARSCombatTracker extends CombatTracker {
-    
     /** @inheritdoc */
     static get defaultOptions() {
         return foundry.utils.mergeObject(super.defaultOptions, {
@@ -14,7 +13,6 @@ export class ARSCombatTracker extends CombatTracker {
             template: 'systems/ars/templates/sidebar/combat-tracker.hbs',
             title: 'COMBAT.SidebarTitle',
             scrollY: ['.directory-list'],
-            height: 'auto',
         });
     }
 
