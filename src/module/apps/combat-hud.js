@@ -50,10 +50,8 @@ export class ARSCombatHUD extends Application {
     }
 
     get title() {
-        const move =
-            this.actor.type === 'npc'
-                ? this.actor.system.movement
-                : `${this.actor.system.attributes.movement.value} ${this.actor.system.attributes.movement.unit}`;
+        const move = this.actor.type === 'npc' ? this.actor.system.movement : `${this.actor.system.attributes.movement.value}`;
+        // : `${this.actor.system.attributes.movement.value} ${this.actor.system.attributes.movement.unit}`;
 
         return `${this.actor.name}, AC:${this.actor.system.armorClass.normal} / HP:${this.actor.system.attributes.hp.value} / MV:${move}`;
     }
