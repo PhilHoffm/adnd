@@ -84,7 +84,7 @@ export class ARSDice {
             utilitiesManager.isMemslotUsed(this.actor, slotInfo.slotType, slotInfo.slotLevel, slotInfo.slotIndex)
         ) {
             console.log('dice.js makeCast spell slot used already!');
-            ui.notifications.error(`${this.item.name} has no more uses left.`);
+            ui.notifications.warn(`${this.item.name} has no more uses left.`);
             if (!game.user.isGM) return;
         } else if (
             !isSpellSlot &&
@@ -95,7 +95,7 @@ export class ARSDice {
             if (!(await utilitiesManager.useActionCharge(this.actor, this.item, this.action))) {
                 const resourceUsed = game.i18n.localize(game.ars.config.consumed[this.action.resource.type] ?? 'uses');
                 console.log(`dice.js rollAttack ${this.action.name} has no more ${resourceUsed} left.`);
-                ui.notifications.error(`${this.action.name} has no more ${resourceUsed} left.`);
+                ui.notifications.warn(`${this.action.name} has no more ${resourceUsed} left.`);
                 if (!game.user.isGM) return;
             }
         }
@@ -486,7 +486,7 @@ export class ARSDice {
                 const resourceType = weaponOrAction.system?.attack?.type || weaponOrAction.resource?.type;
                 const resourceUsed = game.i18n.localize(game.ars.config.consumed[resourceType] ?? 'uses');
                 console.log(`dice.js makeGenericAttack ${weaponOrAction.name} has no more ${resourceUsed} left.`);
-                ui.notifications.error(`${weaponOrAction.name} has no more ${resourceUsed} left.`);
+                ui.notifications.warn(`${weaponOrAction.name} has no more ${resourceUsed} left.`);
                 if (!game.user.isGM) return;
             }
             // roll dice!

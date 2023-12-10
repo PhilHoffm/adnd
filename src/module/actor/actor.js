@@ -25,6 +25,13 @@ export class ARSActor extends Actor {
     get isLarge() {
         return !game.ars.config.notLargeCreature.includes(this.system.attributes.size);
     }
+
+    get isNPC() {
+        return this.type === 'npc';
+    }
+    get isPC() {
+        return this.type === 'character';
+    }
     /**
      *
      * Returns name, wrapper for old "getter name" for v10
