@@ -25,7 +25,7 @@ export class ARSRollBase extends Roll {
         this.event = options?.event;
         this.rollData = rollData;
         this.rollOptions = options;
-        this.rollMode = 'publicroll';
+        this.rollMode = game.settings.get('core', 'rollMode');
 
         this.rawformula = formula;
         this.originalFormula = formula;
