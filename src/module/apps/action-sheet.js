@@ -130,11 +130,6 @@ export class ActionSheet extends FormApplication {
             const details = game.ars.config.selectEffectKeys.find((a) => a.name === value);
             const actionId = this.options.actionId;
             if (details) {
-                // console.log("action-sheet.js _updateKeyValue-------------->", { details });
-                // const change = duplicate(this.object.actions[actionId].effect.changes);
-                // change[index].key = details.name;
-                // change[index].mode = details.mode;
-                // change[index].value = details.value;
                 let actionBundle = foundry.utils.deepClone(getProperty(this.object, 'system.actions') || []);
                 actionBundle = Object.values(actionBundle);
                 actionBundle[actionId].effect.changes[index].key = details.name;
@@ -142,13 +137,6 @@ export class ActionSheet extends FormApplication {
                 actionBundle[actionId].effect.changes[index].value = details.value;
                 await this.object.update({ 'system.actions': actionBundle });
                 this.render(true);
-                // // // const keyInput = li.querySelector(`.key input`);
-                // const modeInput = li.querySelector(`.mode select`);
-                // const valueInput = li.querySelector(`.value textarea`);
-
-                // // keyInput.value = details.name;
-                // modeInput.value = details.mode;
-                // valueInput.value = details.value;
             }
         }
     }
