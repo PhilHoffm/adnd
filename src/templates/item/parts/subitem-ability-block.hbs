@@ -1,9 +1,5 @@
 <div class="abilityList-block">
-    {{!-- 
-    {{log "subitem-ability-block.hbs, actor---->" actor}} 
-    {{log "subitem-ability-block.hbs, item---->" item}} 
-    {{log "subitem-ability-block.hbs, data---->" data}} 
-    {{log "subitem-ability-block.hbs, this---->" this}}  --}}
+    {{log "subitem-ability-block.hbs, this---->" this}}
 
     <section>
         <div class="item-list">
@@ -26,7 +22,8 @@
                     </div>
                     {{#each ../system.itemList as |subitem index|}}
                         {{#if (eq subitem.type type) }}
-                            <li class=" item flexrow" data-type="level" data-uuid="{{subitem.uuid}}"
+                            <li style="{{#if (gte @root.item.classLevel subitem.level ) }}{{else}}opacity:0.5{{/if}}"
+                                class=" item flexrow" data-type="level" data-uuid="{{subitem.uuid}}"
                                 data-id="{{subitem.id}}" data-index="{{index}}">
                                 <div class="short-field"><input class="class-subitem-level" type="number"
                                         value="{{subitem.level}}" data-dtype="Number" /></div>
@@ -35,10 +32,12 @@
                                 </div>
                                 <div class="text-trunc">{{subitem.name}}</div>
                                 <div class="item-controls">
-                                    <a class="item-control item-edit" data-tooltip="Edit Item"><i
-                                            class="fas fa-edit"></i></a>
-                                    <a class="item-control item-delete" data-tooltip="Delete Item"><i
-                                            class="fas fa-trash"></i></a>
+                                    {{#if (gte @root.item.classLevel subitem.level ) }}
+                                        <a class="item-control item-edit" data-tooltip="Edit Item"><i
+                                                class="fas fa-edit"></i></a>
+                                        <a class="item-control item-delete" data-tooltip="Delete Item"><i
+                                                class="fas fa-trash"></i></a>
+                                    {{/if}}
                                 </div>
                             </li>
                         {{/if}}

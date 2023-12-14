@@ -167,7 +167,8 @@ export class ARSDice {
                     skipSitiational: this.options?.event?.ctrlKey,
                 }
             );
-            await abilityRollCheck.getMods(automatedCheck);
+            const checkRolled = await abilityRollCheck.getMods(automatedCheck);
+            if (!checkRolled) return;
             await abilityRollCheck.rollAbilityCheck();
 
             this._playAudioCheck(abilityRollCheck.success, abilityRollCheck.rollMode);
@@ -207,7 +208,8 @@ export class ARSDice {
                 skipSitiational: this.options?.event?.ctrlKey,
             }
         );
-        await skillCheck.getMods(skipSituational);
+        const skillRolled = await skillCheck.getMods(skipSituational);
+        if (!skillRolled) return;
         await skillCheck.rollSkill();
 
         this._playAudioCheck(skillCheck.success, skillCheck.rollMode);
@@ -233,7 +235,8 @@ export class ARSDice {
                     skipSitiational: this.options?.event?.ctrlKey,
                 }
             );
-            await saveRollCheck.getMods(automatedSave);
+            const saveRolled = await saveRollCheck.getMods(automatedSave);
+            if (!saveRolled) return;
             await saveRollCheck.rollSave();
 
             this._playAudioCheck(saveRollCheck.success, saveRollCheck.rollMode);
@@ -374,7 +377,8 @@ export class ARSDice {
                       }
                   );
             if (!this.roll) {
-                await damageDiceRoll.rollDamage();
+                const rolledDamage = await damageDiceRoll.rollDamage();
+                if (!rolledDamage) return;
                 this.roll = damageDiceRoll;
             }
             console.log('dice.js makeDamageRoll', { damageDiceRoll });
@@ -478,7 +482,8 @@ export class ARSDice {
             );
 
             // get attack modifiers and situation input dialog values
-            await attackRoll.getAttackMods(this.roll ? true : false);
+            const attackRolled = await attackRoll.getAttackMods(this.roll ? true : false);
+            if (!attackRolled) return;
             if (!this.roll) this.roll = attackRoll;
 
             // check has ammo/charges

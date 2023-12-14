@@ -1903,6 +1903,8 @@ export class ARSActor extends Actor {
                                 // console.log("actor.js createEmbeddedDocuments newSubItem 2", { newSubItem });
                                 if (newSubItem) {
                                     const newItemData = foundry.utils.deepClone(newSubItem.toObject());
+                                    // newItemData.id = subItemId;
+                                    newItemData.sourceuuid = newSubItem.uuid;
                                     // console.log("actor.js createEmbeddedDocuments", { newItemData });
                                     if (newItemData) {
                                         newItemData.system.quantity = subItem.quantity;

@@ -140,7 +140,7 @@ export class ARSItemSheet extends ItemSheet {
      * @param {*} data
      */
     async _prepareSubItems(data) {
-        // console.log("item.js _prepareSubItems", duplicate(data));
+        console.log('item.js _prepareSubItems', foundry.utils.deepClone(data));
 
         if (data.system.itemList) {
             for (const entry of data.system.itemList) {
@@ -153,7 +153,14 @@ export class ARSItemSheet extends ItemSheet {
                     continue;
                 }
 
+                console.log('item.js _prepareSubItems', { entry });
                 let item = data.item.actor ? data.item.actor.items.get(entry.id) : await utilitiesManager.getItem(entry.id);
+
+                // if the item isnt on the player (yet due to class level/etc) we look it up ??
+                // this shows abilities to users in edit class that they dont have yet and they
+                // cannot edit/view.
+                if (!item) item = await utilitiesManager.getItem(entry.id);
+
                 // if the above fails to find a item lets try from uuid if no id listed.
                 if (!item && !data.item.actor && !entry.id) {
                     // console.log("item.js _prepareSubItems fromUuid", { entry });

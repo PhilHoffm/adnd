@@ -2038,6 +2038,7 @@ export class ARSActorSheet extends ActorSheet {
         const addAbilitiesIds = [];
         const removeAbilityIds = [];
         // check itemList on the class object to see if we have a skill/ability to add/remove at this level
+        console.log('actor-sheet.js _reconfigureAcademics source.system.itemList=', source.system.itemList);
         for (const subItem of source.system.itemList) {
             const subItemLevel = parseInt(subItem.level) || 0;
             // console.log("actor-sheet.js _reconfigureAcademics", { subItem })

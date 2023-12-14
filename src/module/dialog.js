@@ -159,16 +159,16 @@ export async function getSituational(
                 content,
                 buttons: {
                     submit: {
-                        label: 'Apply',
+                        label: game.i18n.localize('ARS.apply'),
                         callback: (html) => resolve(_onDialogSubmit(html)),
                     },
                     cancel: {
-                        label: 'None',
-                        callback: (html) => resolve(_onDialogSubmit(html)),
+                        label: game.i18n.localize('ARS.cancel'),
+                        callback: (html) => resolve({ cancel: true }),
                     },
                 },
                 default: 'submit',
-                close: () => resolve({ mod: undefined, rollMode: undefined }),
+                close: () => resolve({ cancel: true }),
             },
             options
         );
@@ -412,11 +412,11 @@ export async function getAttack(
                     },
                     cancel: {
                         label: cancelLabel,
-                        callback: (html) => resolve(undefined),
+                        callback: (html) => resolve({ cancel: true }),
                     },
                 },
                 default: 'submit',
-                close: () => resolve(undefined),
+                close: () => resolve({ cancel: true }),
             },
             options
         );
@@ -489,11 +489,11 @@ export async function getDamage(
                     },
                     cancel: {
                         label: cancelLabel,
-                        callback: (html) => resolve(undefined),
+                        callback: (html) => resolve({ cancel: true }),
                     },
                 },
                 default: 'submit',
-                close: () => resolve(undefined),
+                close: () => resolve({ cancel: true }),
             },
             options
         );

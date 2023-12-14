@@ -145,7 +145,7 @@ export class ARSRollCombat extends ARSRollBase {
     _insertFormulas(formula, formulaTypes = []) {
         let rollData = foundry.utils.deepClone(this.rollData);
         formulaTypes.forEach((ft) => {
-            if (ft && ft.formula.length) {
+            if (ft && ft?.formula?.length) {
                 formula += ' + ' + ft.formula.join(' + ');
                 rollData = mergeObject(rollData, ft.rollData);
             }
@@ -436,7 +436,7 @@ export class ARSRollAttack extends ARSRollCombat {
         }
 
         if (situational && situational.mod) return { formula: ['@situational'], rollData: { situational: situational.mod } };
-        else return undefined;
+        else return situational;
     }
     /**
      * Get the system.mods.attack attack values
@@ -678,6 +678,8 @@ export class ARSRollAttack extends ARSRollCombat {
         console.log('rolls.js getAttackMods() this', this);
 
         const situational = this.options.skipSitiational || forceSkip ? undefined : await this._getWeaponAttackSitational();
+        if (!this.options.skipSitiational && !forceSkip && situational && situational.cancel) return undefined;
+
         console.log('rolls.js getAttackMods()', { situational });
 
         const abilityFormula = this._getAbilityScoreFormula();
@@ -750,7 +752,7 @@ export class ARSRollAttack extends ARSRollCombat {
         // Build formula string and merge rollData
         let rollData = foundry.utils.deepClone(this.rollData);
         formulaTypes.forEach((ft) => {
-            if (ft && ft.formula.length) {
+            if (ft && ft?.formula?.length) {
                 formula += (formula ? ' + ' : '') + ft.formula.join(' + ');
                 rollData = mergeObject(rollData, ft.rollData);
             }
@@ -768,6 +770,8 @@ export class ARSRollAttack extends ARSRollCombat {
             this._formula = this.resetFormula();
         }
         console.log('rolls.js getAttackMods  this', this);
+
+        return this;
     }
 
     /**
@@ -862,7 +866,7 @@ export class ARSRollDamage extends ARSRollCombat {
         }
 
         if (situational && situational.mod) return { formula: ['@situational'], rollData: { situational: situational.mod } };
-        else return undefined;
+        else return situational;
     }
     /**
      *
@@ -1004,6 +1008,7 @@ export class ARSRollDamage extends ARSRollCombat {
 
         const situational = this.options.skipSitiational ? undefined : await this._getWeaponDamageSitational();
         console.log('rolls.js getDamageMods()', { situational });
+        if (!this.options.skipSitiational && situational && situational.cancel) return undefined;
 
         const weaponFormula = await this.getWeaponFormulas('damage');
         console.log('rolls.js getDamageMods()', { weaponFormula });
@@ -1074,7 +1079,7 @@ export class ARSRollDamage extends ARSRollCombat {
         // Build formula string and merge rollData
         let rollData = foundry.utils.deepClone(this.rollData);
         formulaTypes.forEach((ft) => {
-            if (ft && ft.formula.length) {
+            if (ft && ft?.formula?.length) {
                 formula += ' + ' + ft.formula.join(' + ');
                 rollData = mergeObject(rollData, ft.rollData);
             }
@@ -1092,11 +1097,14 @@ export class ARSRollDamage extends ARSRollCombat {
             this._formula = this.resetFormula();
         }
         console.log('rolls.js getDamageMods  this', this, { formula });
+
+        return this;
     }
 
     async rollDamage() {
         console.log('rolls.js rollDamage START');
-        await this.getDamageMods();
+        const damagedRolled = await this.getDamageMods();
+        if (!damagedRolled) return undefined;
 
         let rollOptions = { rollMode: this.rollMode, maximize: this.damageStyle === 'max', async: true };
 
@@ -1173,7 +1181,7 @@ export class ARSRollSave extends ARSRollCombat {
         }
 
         if (situational && situational.mod) return { formula: ['@situational'], rollData: { situational: situational.mod } };
-        else return undefined;
+        else return situational;
     }
 
     /**
@@ -1186,6 +1194,7 @@ export class ARSRollSave extends ARSRollCombat {
 
         const situational = this.options.skipSitiational || forceSkip ? undefined : await this._getSaveSitational();
         console.log('rolls.js ARSRollSave getMods()', { situational });
+        if (!this.options.skipSitiational && !forceSkip && situational && situational.cancel) return undefined;
 
         const saveEffectFormula = await this._getSaveEffectFormula();
         console.log('rolls.js ARSRollSave getMods()', { saveEffectFormula });
@@ -1234,7 +1243,7 @@ export class ARSRollSave extends ARSRollCombat {
         // Build formula string and merge rollData
         let rollData = foundry.utils.deepClone(this.rollData);
         formulaTypes.forEach((ft) => {
-            if (ft && ft.formula.length) {
+            if (ft && ft?.formula?.length) {
                 formula += ' + ' + ft.formula.join(' + ');
                 rollData = mergeObject(rollData, ft.rollData);
             }
@@ -1248,6 +1257,7 @@ export class ARSRollSave extends ARSRollCombat {
             this._formula = this.resetFormula();
         }
         console.log('rolls.js ARSRollSave getMods  this', this, { formula });
+        return this;
     }
 
     async rollSave() {
@@ -1376,7 +1386,7 @@ export class ARSRollSkill extends ARSRollCombat {
         }
 
         if (situational && situational.mod) return { formula: ['@situational'], rollData: { situational: situational.mod } };
-        else return undefined;
+        else return situational;
     }
 
     async getMods(forceSkip = false) {
@@ -1384,6 +1394,7 @@ export class ARSRollSkill extends ARSRollCombat {
 
         const situational = this.options.skipSitiational || forceSkip ? undefined : await this._getSitational();
         console.log('rolls.js ARSRollSkill getMods()', { situational });
+        if (!this.options.skipSitiational && !forceSkip && situational && situational.cancel) return undefined;
 
         const skillEffectFormula = this._getSkillEffectFormula();
         console.log('rolls.js ARSRollSkill getMods()', { skillEffectFormula });
@@ -1402,7 +1413,7 @@ export class ARSRollSkill extends ARSRollCombat {
         const formulaTypes = [situational, checkEffectFormula, skillEffectFormula, skillModFormula, skillFormulaFromEquipment];
         let rollData = foundry.utils.deepClone(this.rollData);
         formulaTypes.forEach((ft) => {
-            if (ft && ft.formula.length) {
+            if (ft && ft?.formula?.length) {
                 formula += ' + ' + ft.formula.join(' + ');
                 rollData = mergeObject(rollData, ft.rollData);
             }
@@ -1419,6 +1430,7 @@ export class ARSRollSkill extends ARSRollCombat {
         }
 
         console.log('rolls.js ARSRollSave getMods  this', this, { formula });
+        return this;
     }
 
     async rollSkill() {
@@ -1491,7 +1503,7 @@ export class ARSRollAbilityCheck extends ARSRollCombat {
         }
 
         if (situational && situational.mod) return { formula: ['@situational'], rollData: { situational: situational.mod } };
-        else return undefined;
+        else return situational;
     }
 
     async getMods(forceSkip = false) {
@@ -1499,6 +1511,7 @@ export class ARSRollAbilityCheck extends ARSRollCombat {
 
         const situational = this.options.skipSitiational || forceSkip ? undefined : await this._getSitational();
         console.log('rolls.js ARSRollAbilityCheck getMods()', { situational });
+        if (!this.options.skipSitiational && !forceSkip && situational && situational.cancel) return undefined;
 
         const checkEffectFormula = this._getCheckEffectFormula(this.target ? this.target.actor : this.actor);
         console.log('rolls.js ARSRollAbilityCheck getMods()', { checkEffectFormula });
@@ -1508,7 +1521,7 @@ export class ARSRollAbilityCheck extends ARSRollCombat {
         const formulaTypes = [situational, checkEffectFormula];
         let rollData = foundry.utils.deepClone(this.rollData);
         formulaTypes.forEach((ft) => {
-            if (ft && ft.formula.length) {
+            if (ft && ft?.formula?.length) {
                 formula += ' + ' + ft.formula.join(' + ');
                 rollData = mergeObject(rollData, ft.rollData);
             }
@@ -1525,6 +1538,7 @@ export class ARSRollAbilityCheck extends ARSRollCombat {
         }
 
         console.log('rolls.js ARSRollAbilityCheck getMods  this', this, { formula });
+        return this;
     }
 
     async rollAbilityCheck() {
