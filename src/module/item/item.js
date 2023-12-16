@@ -283,10 +283,13 @@ export class ARSItem extends Item {
 
     /** getter to return the level of this class item, otherwise 0 */
     get classLevel() {
-        let advancementBundle = Object.values(foundry.utils.deepClone(this.system.advancement));
-        return advancementBundle.length || 0;
+        if (this.type === 'class') {
+            let advancementBundle = Object.values(foundry.utils.deepClone(this.system.advancement));
+            return advancementBundle.length || 0;
+        }
+        return 0;
     }
-    
+
     async _preCreate(data, options, user) {
         // do stuff to data, options, etc
         // console.log("item.js _preCreate", { data, options, user })
