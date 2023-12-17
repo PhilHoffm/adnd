@@ -653,7 +653,7 @@ export class ARSRollAttack extends ARSRollCombat {
         let bonusFormula = [];
         //check range and apply @range
         if (target?.document && ['ranged', 'thrown'].includes(this.attackType)) {
-            const distance = this.token.document.getDistance(target.document);
+            const distance = this.token.getDistance(target.document);
             const combatAutomateRangeMods = game.settings.get('ars', 'combatAutomateRangeMods');
             if (combatAutomateRangeMods && distance && this.weapon) {
                 const range = await this.weapon.getRange();
