@@ -890,7 +890,7 @@ export class ARSRollDamage extends ARSRollCombat {
 
     /**
      *
-     * Get the room damage formula for this weapon
+     * Get the roll damage formula for this weapon
      *
      * @param {*} target
      */
@@ -898,8 +898,13 @@ export class ARSRollDamage extends ARSRollCombat {
         let damageType = '';
         let formula = '1d1';
         if (this.weapon) {
-            const largeFormula = this.weapon.system.damage.large;
-            const normalFormula = this.weapon.system.damage.normal;
+            // if we have ammo, use ammo stats for damage, otherwise use weapon
+            const weapon =
+                this.weapon.ammo && this.weapon.ammo?.system?.damage?.normal
+                    ? this.weapon.ammo.system.damage
+                    : this.weapon.system.damage;
+            const largeFormula = weapon.large;
+            const normalFormula = weapon.normal;
             formula = normalFormula;
             if (largeFormula && target && target.actor.isLarge) {
                 formula = largeFormula;
