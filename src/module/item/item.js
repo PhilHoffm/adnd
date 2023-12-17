@@ -283,7 +283,7 @@ export class ARSItem extends Item {
 
     /** getter to return the level of this class item, otherwise 0 */
     get classLevel() {
-        if (this.type === 'class') {
+        if (this?.type === 'class') {
             let advancementBundle = Object.values(foundry.utils.deepClone(this.system.advancement));
             return advancementBundle.length || 0;
         }

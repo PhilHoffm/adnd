@@ -82,7 +82,7 @@ export class ARSActorBrowser extends Application {
                     value: '',
                 },
                 intelligence: {
-                    value:'',
+                    value: '',
                 },
             },
         };
@@ -183,8 +183,6 @@ export class ARSActorBrowser extends Application {
 
         searchEvents.change((event) => this._searchGeneral(event));
         searchSubmit.click((event) => this._performSearch(event));
-        itemTake.click((event) => this._itemTake(event));
-        itemBuy.click((event) => this._itemBuy(event));
         refreshCompendiums.click(async (event) => {
             initLibrary.buildPackItemList().then(() => {
                 game.ars.ui.actorbrowser.render(true);
