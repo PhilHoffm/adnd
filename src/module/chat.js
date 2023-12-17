@@ -43,55 +43,6 @@ export function renderChatMessages(message, html, data) {
     //     AudioHelper.play({ src: message.data.sound });
 }
 
-// /**
-//  *
-//  * Hide buttons on cards for non-owners
-//  *
-//  * @param {*} message
-//  * @param {*} html
-//  */
-// function updateForOwnerButtons(message, html) {
-//     const chatCard = html.find(".card-buttons");
-
-//     // const chatMsgId = event.target.closest("[data-message-id]")?.dataset.messageId;
-
-//     // if (chatCard.length > 0) {
-//     // console.log("chat.js", "renderChatMessages", "data.message.speaker.actor", data.message.speaker.actor);
-//     let actor = game.actors.get(message.speaker.actor);
-
-//     const isOwner = (actor && actor.isOwner);
-//     // const isAuthor = (actor && (actor.id == data.author.id));
-//     const isGM = (game.user.isGM);// || (data.author.id === game.user.id));
-
-//     // Otherwise conceal action buttons except for saving throw
-//     const buttons = chatCard.find("button[data-action]");
-//     buttons.each((i, btn) => {
-//         const buttonAction = btn.dataset.action || "";
-//         switch (buttonAction) {
-//             case "undo-action-effect":
-//             case "undo-healthadjust":
-//                 if (!isGM) btn.style.display = "none";
-//                 break;
-
-//             default:
-//                 if (!isGM && !isOwner) {
-//                     btn.style.display = "none";
-//                 }
-//                 // console.log("chat.js renderChatMessages", { isGM, isOwner })
-//                 break;
-//         }
-//     });
-
-//     const divs = chatCard.find("div.card-buttons");
-
-//     divs.each((i, dv) => {
-//         if (!isGM && !isOwner) {
-//             dv.style.display = "none";
-//         }
-//     });
-
-// }
-
 /**
  * Update visibility of buttons within a chat card based on user roles.
  * @param {Object} message - The chat message object.
@@ -274,97 +225,7 @@ export function updateForNPCIdentification(message, html) {
             }
         }
     }
-    // if (secureNames)
-    //     secureNames.each((i, secureName) => {
-    //         const msgTokenId = secureName.dataset.id;
-    //         // itemType only exists for items, so if there is entry skip this one
-    //         const itemType = secureName.parentNode.dataset?.type;
-    //         if (itemType !== 'item') {
-    //             // console.log("chat.js _showSecureName", { msgTokenId })
-    //             if (
-    //                 useActorIdentification &&
-    //                 !msgTokenId &&
-    //                 !game.user.isGM &&
-    //                 !msgSourceToken?.actor.isIdentified &&
-    //                 msgSourceToken?.disposition !== 1
-    //             ) {
-    //                 // console.log("chat.js _showSecureName 1", { secureName })
-    //                 // secureName.innerHTML = msgSourceToken.actor.alias ? msgSourceToken.actor.alias : `${game.i18n.localize("ARS.unknownActor")}`;
-    //                 secureName.innerHTML = msgSourceToken?.actor?.alias
-    //                     ? msgSourceToken.actor.alias
-    //                     : `${game.i18n.localize('ARS.unknownActor')}`;
-    //             } else if (useActorIdentification && msgTokenId) {
-    //                 const token = scene ? scene.tokens.find((tk) => tk.id === msgTokenId) : null;
-    //                 if (token) {
-    //                     secureName.innerHTML = `${token.name}`; // we do this here so the name is based on this game.user
-    //                 } else if (!game.user.isGM && !msgSourceToken?.actor.isIdentified && msgSourceToken?.disposition !== 1) {
-    //                     secureName.innerHTML = `${game.i18n.localize('ARS.unknownActor')}`;
-    //                 }
-    //             } else {
-    //                 // do nothing, leave it as whatever had been set
-    //             }
-    //         }
-    //     });
 }
-
-// we dont use this but I was testing it out to see how it worked out
-//
-// /**
-//  * This function is used to hook into the Chat Log context menu to add additional options to each message
-//  * These options make it easy to conveniently apply damage to controlled tokens based on the value of a Roll
-//  *
-//  * @param {HTMLElement} html    The Chat Message being rendered
-//  * @param {object[]} options    The Array of Context Menu options
-//  *
-//  * @returns {object[]}          The extended options Array including new context choices
-//  */
-// export const addChatMessageContextOptions = function (html, options) {
-//     let canApply = li => {
-//         const message = game.messages.get(li.data("messageId"));
-//         // console.log("chat.js addChatMessageContextOptions", { message })
-//         return message?.isRoll && message?.isContentVisible && game.user.targets.size;
-//     };
-//     options.push(
-//         {
-//             name: game.i18n.localize("ARS.chatCard.ChatContextDamage"),
-//             icon: '<i class="fas fa-user-minus"></i>',
-//             condition: canApply,
-//             callback: li => applyChatCardDamage(li, 1)
-//         },
-//         {
-//             name: game.i18n.localize("ARS.chatCard.ChatContextHealing"),
-//             icon: '<i class="fas fa-user-plus"></i>',
-//             condition: canApply,
-//             callback: li => applyChatCardDamage(li, -1)
-//         },
-//         {
-//             name: game.i18n.localize("ARS.chatCard.ChatContextDoubleDamage"),
-//             icon: '<i class="fas fa-user-injured"></i>',
-//             condition: canApply,
-//             callback: li => applyChatCardDamage(li, 2)
-//         },
-//         {
-//             name: game.i18n.localize("ARS.chatCard.ChatContextHalfDamage"),
-//             icon: '<i class="fas fa-user-shield"></i>',
-//             condition: canApply,
-//             callback: li => applyChatCardDamage(li, 0.5)
-//         }
-//     );
-//     return options;
-// };
-
-// function applyChatCardDamage(li, multiplier) {
-//     const message = game.messages.get(li.data("messageId"));
-//     const roll = message.roll;
-//     return Promise.all(canvas.tokens.controlled.map(t => {
-//         const a = t.actor;
-
-//         const rdmg = await combatManager.applyDamageAdjustments(sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone);
-//         await combatManager.sendHealthAdjustChatCard(sourceActor, targetToken, bDamage, rolled, rdmg.total, rdmg.types, damageFlavor, sourceName);
-
-//         return a.applyDamage(roll.total, multiplier);
-//     }));
-// }
 
 export function chatListeners(html) {
     // html.on('click', '.card-buttons button', this.chatAction.bind(this));
@@ -488,59 +349,27 @@ export async function chatAction(event) {
           }
         : undefined;
 
-    // const dd = ARSDicer.create(
-    //     {
-    //         event: event,
-    //         sourceActor: sourceActor,
-    //         sourceToken: sourceToken,
-    //         targetToken: targetToken,
-    //         sourceItem: item,
-    //         sourceAction: sourceAction,
-    //     },
-    //     {
-    //         isCastSpell: bCastSpell,
-    //         dmgAdjustment: dmgAdjustment,
-    //         forceLarge: forceLarge,
-
-    //         slotIndex: slotIndex,
-    //         slotType: slotType,
-    //         slotLevel: slotLevel,
-    //     }
-    // );
-
     console.log('item.js chatAction', { sourceActor, sourceToken, sourceAction, sourceItem, performAction });
+
     switch (performAction) {
         case 'action-attack-roll':
-            // dd.options.isWeapon = false;
-            // dd.options.isAction = true;
-            // DiceManager.rollAttack(dd);
             const diceAction = await new ARSDice(sourceToken?.object ?? sourceActor, sourceAction, { event }).makeActionAttack(
                 slotInfo
             );
             break;
 
         case 'action-damage-roll':
-            //TODO: testing here
             const diceActionDamage = await new ARSDice(sourceToken ?? sourceActor, sourceAction, {
                 event: event,
             }).makeDamageRoll(true);
-            console.log('chat.js chatAction healthchange-roll', { diceActionDamage });
 
-            // dd.options.isWeapon = false;
-            // dd.options.isAction = true;
-            // DiceManager.rollDamage(dd);
             break;
 
         case 'action-heal-roll':
             const diceActionHeale = await new ARSDice(sourceToken ?? sourceActor, sourceAction, {
                 event: event,
             }).makeDamageRoll(false);
-            console.log('chat.js chatAction healthchange-roll', { diceActionHeale });
 
-            // dd.options.isDamage = false;
-            // dd.options.isWeapon = false;
-            // dd.options.isAction = true;
-            // DiceManager.rollDamage(dd);
             break;
 
         case 'action-effect-roll':
@@ -566,13 +395,9 @@ export async function chatAction(event) {
                 const adjustment = parseInt(parentDataset.hpAdjustment);
                 let hpPath = targetActor.system.attributes.hp;
 
-                console.log('item.js undo-healthadjust', { targetActor, isDamage, adjustment, hpPath });
-
                 // if it was damage, then we heal, if it was heal, we damage
                 const newValue = isDamage ? hpPath.value + adjustment : hpPath.value - adjustment;
                 const nTargetHPResult = Math.clamped(newValue, hpPath.min, hpPath.max);
-
-                console.log('item.js undo-healthadjust', { newValue, nTargetHPResult });
 
                 await utilitiesManager.setActorHealth(targetActor, nTargetHPResult);
                 if (targetToken.hasActiveHUD) canvas.tokens.hud.render();
@@ -586,24 +411,15 @@ export async function chatAction(event) {
             break;
 
         case 'healthchange-roll':
-            //TODO: this is temp to see results
             const diceWeaponDamage = await new ARSDice(sourceToken ?? sourceActor, sourceItem, { event: event }).makeDamageRoll(
                 true
             );
-            console.log('chat.js chatAction healthchange-roll', { diceWeaponDamage });
-            //end
-
-            // dd.options.isWeapon = true;
-            // dd.options.isAction = false;
-            // DiceManager.rollDamage(dd);
             break;
 
         case 'cast-roll':
-            // DiceManager.rollCast(dd);
             const diceRollCast = await new ARSDice(sourceToken ?? sourceActor, sourceAction, { event: event }).makeCast(
                 slotInfo
             );
-            console.log('chat.js chatAction cast-roll', { diceRollCast });
             break;
 
         case 'cast-shape-template':
@@ -614,13 +430,10 @@ export async function chatAction(event) {
             const saveRollDiceCheck = new ARSDice(sourceToken ?? sourceActor, sourceAction, { event: event }).makeSaveRoll(
                 true
             );
-            console.log('dice.js processSave _processSave ARSRollSave', { saveRollDiceCheck });
 
-            // DiceManager.rollCastSave(dd);
             break;
 
         case 'ability-roll':
-            // DiceManager.rollCastAbility(dd);
             if (sourceAction) {
                 let abilityCheckFormula = sourceAction.abilityCheck.formula
                     ? (await utilitiesManager.evaluateFormulaValueAsync(
@@ -639,7 +452,6 @@ export async function chatAction(event) {
                 event: event,
             }).makeSkillRoll();
             console.log('chat.js chatAction skill-roll', { skillCheckRoll });
-            // DiceManager.rollSkillCheck(dd);
             break;
 
         case 'use-roll':

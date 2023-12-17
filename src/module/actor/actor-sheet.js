@@ -664,6 +664,9 @@ export class ARSActorSheet extends ActorSheet {
             btnCollapsible = html.find('.ars_clps'),
             btnCreateItem = html.find('.item-create');
 
+        // do this so the search box is default collapsed view
+        searchControls.toggle();
+
         // #endregion
 
         super.activateListeners(html);

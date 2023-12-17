@@ -36,8 +36,6 @@ export class ARSDamage {
             this.token = actorOrToken;
             this.actor = actorOrToken.actor;
         } else {
-            // ui.notifications.error(`dice.js ARSDice Unknown actor or token instance for [${actorOrToken?.name}]`);
-            // throw new Error(`dice.js ARSDice Unknown actor or token instance for [${actorOrToken?.name}]`);
             this.token = actorOrToken;
             this.actor = actorOrToken.actor;
         }
@@ -57,12 +55,6 @@ export class ARSDamage {
      * It takes into account resistances, vulnerabilities, immunities, and damage absorption.
      * It returns an object containing the total damage, damage types, and absorbed damage.
      */
-    // dmgDone.push({
-    //     dmg: rolledTotal,
-    //     type: this.damagetype,
-    //     roll: roll,
-    // });
-
     async applyDamageAdjustments() {
         let damageTotalDone = this.roll.total; // Accumulator for total damage done
         let absorbedTotal = 0; // Accumulator for total damage absorbed
