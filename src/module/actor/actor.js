@@ -2663,7 +2663,7 @@ export class ARSActor extends Actor {
      */
     async _makeAttackWithItem(event, item) {
         const source = this.getToken() || this;
-        const diceAction = await new ARSDice(source, item, { event }).makeWeaponAttack();
+        const diceAction = await new ARSDice(source.object, item, { event }).makeWeaponAttack();
     }
 
     /**

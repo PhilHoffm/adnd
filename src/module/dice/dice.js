@@ -40,15 +40,18 @@ export class ARSDice {
         console.log('dice.js ARSDice constructor', { actorOrToken, attackObject, options });
 
         if (actorOrToken instanceof ARSActor) {
-            this.token = actorOrToken?.getToken() || undefined;
+            this.token = actorOrToken?.getToken()?.object || undefined;
             this.actor = actorOrToken;
         } else if (actorOrToken instanceof ARSTokenDocument) {
+            this.token = actorOrToken.object;
+            this.actor = actorOrToken.actor;
+        } else if (actorOrToken instanceof ARSToken) {
             this.token = actorOrToken;
             this.actor = actorOrToken.actor;
         } else {
             // ui.notifications.error(`dice.js ARSDice Unknown actor or token instance for [${actorOrToken?.name}]`);
             // throw new Error(`dice.js ARSDice Unknown actor or token instance for [${actorOrToken?.name}]`);
-            this.token = actorOrToken;
+            this.token = actorOrToken.object;
             this.actor = actorOrToken.actor;
         }
 
@@ -444,8 +447,13 @@ export class ARSDice {
     /**
      * wrapper function to fire off generic Action attack with parameters in right place
      */
-    async makeActionAttack() {
-        this.makeGenericAttack(this.action, utilitiesManager.useActionCharge, ARSRollAttack.prototype.rollActionAttack);
+    async makeActionAttack(slotInfo) {
+        this.makeGenericAttack(
+            slotInfo,
+            this.action,
+            utilitiesManager.useActionCharge,
+            ARSRollAttack.prototype.rollActionAttack
+        );
     }
 
     /**
@@ -454,19 +462,42 @@ export class ARSDice {
      *
      */
     async makeWeaponAttack() {
-        this.makeGenericAttack(this.weapon, utilitiesManager.useWeaponAmmo, ARSRollAttack.prototype.rollAttack);
+        this.makeGenericAttack(undefined, this.weapon, utilitiesManager.useWeaponAmmo, ARSRollAttack.prototype.rollAttack);
     }
 
     /**
      * Make an attack by either weapon or action
-     *
+     * @param {*} slotInfo spellslot info if any
      * @param {*} weaponOrAction weapon or action used
      * @param {*} useResourceFunction useActionCharge() or useWeaponAmmo()
      * @param {*} rollFunction rollAttack() rollActionAttack()
      */
-    async makeGenericAttack(weaponOrAction, useResourceFunction, rollFunction) {
+    async makeGenericAttack(slotInfo, weaponOrAction, useResourceFunction, rollFunction) {
+        const isSpellSlot = slotInfo != null;
+
         async function _makeAttack(target) {
             console.log('dice.js makeGenericAttack', this.token, { weaponOrAction, target }, this);
+
+            if (
+                isSpellSlot &&
+                utilitiesManager.isMemslotUsed(this.actor, slotInfo.slotType, slotInfo.slotLevel, slotInfo.slotIndex)
+            ) {
+                console.log('dice.js _makeAttack spell slot used already!');
+                ui.notifications.warn(`${this.item.name} has no more uses left.`);
+                if (!game.user.isGM) return;
+            } else if (
+                !isSpellSlot &&
+                this.action &&
+                game.ars.config.chargedActions.includes(this.action.type) &&
+                this.action.resource.type != 'none'
+            ) {
+                if (!(await utilitiesManager.useActionCharge(this.actor, this.item, this.action))) {
+                    const resourceUsed = game.i18n.localize(game.ars.config.consumed[this.action.resource.type] ?? 'uses');
+                    console.log(`dice.js rollAttack ${this.action.name} has no more ${resourceUsed} left.`);
+                    ui.notifications.warn(`${this.action.name} has no more ${resourceUsed} left.`);
+                    if (!game.user.isGM) return;
+                }
+            }
 
             //Create dice roll object
             const attackRoll = new ARSRollAttack(
@@ -493,6 +524,10 @@ export class ARSDice {
                 console.log(`dice.js makeGenericAttack ${weaponOrAction.name} has no more ${resourceUsed} left.`);
                 ui.notifications.warn(`${weaponOrAction.name} has no more ${resourceUsed} left.`);
                 if (!game.user.isGM) return;
+            }
+
+            if (isSpellSlot) {
+                utilitiesManager.memslotSetUse(this.actor, slotInfo.slotType, slotInfo.slotLevel, slotInfo.slotIndex, true);
             }
             // roll dice!
             await rollFunction.call(attackRoll);

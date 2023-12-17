@@ -514,7 +514,9 @@ export async function chatAction(event) {
             // dd.options.isWeapon = false;
             // dd.options.isAction = true;
             // DiceManager.rollAttack(dd);
-            const diceAction = await new ARSDice(sourceToken ?? sourceActor, sourceAction, { event }).makeActionAttack();
+            const diceAction = await new ARSDice(sourceToken?.object ?? sourceActor, sourceAction, { event }).makeActionAttack(
+                slotInfo
+            );
             break;
 
         case 'action-damage-roll':
