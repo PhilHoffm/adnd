@@ -1,34 +1,31 @@
 import { ARS } from '../config.js';
-import * as utilitiesManager from "../utilities.js";
-import * as dialogManager from "../dialog.js";
-import * as debug from "../debug.js"
-
+import * as utilitiesManager from '../utilities.js';
+import * as dialogManager from '../dialog.js';
+import * as debug from '../debug.js';
 
 export class ImportManager {
-
     static showImportFromStatblock() {
-        const form = new ImportSheet("statblock");
+        const form = new ImportSheet('statblock');
         form.render(true);
     }
 
     static showImportFromNPCtext() {
-        const form = new ImportSheet("npctext");
+        const form = new ImportSheet('npctext');
         form.render(true);
     }
 
     static addImportActorButton(app, html) {
         // console.log("import-tools.js addImportFromStatblockButton", { app, html })
-        if (game.user.isGM && app.id == "actors") {
-            const flexBlock = $(
-                `<div class='npc-import-buttons' style='display: flex;flex-direction: row;'>` +
-                `</div>`
-            );
-            html.find(".header-actions").append(flexBlock);
+        if (game.user.isGM && app.id == 'actors') {
+            const flexBlock = $(`<div class='npc-import-buttons' style='display: flex;flex-direction: row;'>` + `</div>`);
+            html.find('.header-actions').append(flexBlock);
 
-            const statblockImportButton = $(`<button class='import-manager' data-tooltip='Import NPC by statblock'> ` +
-                `<i class='fas fa-user-plus'></i>` +
-                `Import Statblock` +
-                `</button>`);
+            const statblockImportButton = $(
+                `<button class='import-manager' data-tooltip='Import NPC by statblock'> ` +
+                    `<i class='fas fa-user-plus'></i>` +
+                    `Import Statblock` +
+                    `</button>`
+            );
 
             statblockImportButton.click(function (env) {
                 // console.log("import-tools.js addImportFromStatblockButton", { env })
@@ -36,12 +33,14 @@ export class ImportManager {
             });
 
             // html.find(".header-actions").append(statblockImportButton);
-            html.find(".npc-import-buttons").prepend(statblockImportButton);
+            html.find('.npc-import-buttons').prepend(statblockImportButton);
 
-            const npctextbutton = $(`<button class='import-manager' data-tooltip='Import NPC by text'> ` +
-                `<i class='fas fa-user-plus'></i>` +
-                `Import NPCText` +
-                `</button>`);
+            const npctextbutton = $(
+                `<button class='import-manager' data-tooltip='Import NPC by text'> ` +
+                    `<i class='fas fa-user-plus'></i>` +
+                    `Import NPCText` +
+                    `</button>`
+            );
 
             npctextbutton.click(function (env) {
                 // console.log("import-tools.js addImportFromNPCTextButton", { env })
@@ -49,11 +48,9 @@ export class ImportManager {
             });
 
             // html.find(".header-actions").append(npctextbutton);
-            html.find(".npc-import-buttons").prepend(npctextbutton);
-
+            html.find('.npc-import-buttons').prepend(npctextbutton);
         }
     }
-
 } // end ImportManager
 
 export class ImportSheet extends FormApplication {
@@ -66,22 +63,22 @@ export class ImportSheet extends FormApplication {
     static get defaultOptions() {
         return mergeObject(super.defaultOptions, {
             actionId: undefined,
-            classes: ["ars"],
+            classes: ['ars'],
             closeOnSubmit: false,
             height: 400,
-            id: "import-sheet",
+            id: 'import-sheet',
             resizable: true,
             submitOnClose: true,
-            template: "systems/ars/templates/apps/import-sheet.hbs",
-            title: "Import Text",
-            width: 500
+            template: 'systems/ars/templates/apps/import-sheet.hbs',
+            title: 'Import Text',
+            width: 500,
         });
     }
 
     async getData() {
         const page = {
             type: this.type,
-            expected: this.type === "statblock" ? "ARS.importtools.expected.statblock" : "ARS.importtools.expected.npctext",
+            expected: this.type === 'statblock' ? 'ARS.importtools.expected.statblock' : 'ARS.importtools.expected.npctext',
             importText: '',
             addMarkup: true,
             ARS,
@@ -89,19 +86,17 @@ export class ImportSheet extends FormApplication {
         return page;
     }
 
-
     /** @override */
     async _updateObject(event, formData) {
         // console.log('import-tools.js _updateObject', { event, formData });
         // this.render();
     }
 
-
     /** @override */
     activateListeners(html) {
         super.activateListeners(html);
 
-        html.find("#importform").submit(this._importTextSubmit.bind(this));
+        html.find('#importform').submit(this._importTextSubmit.bind(this));
     }
 
     _importTextSubmit(event) {
@@ -113,40 +108,36 @@ export class ImportSheet extends FormApplication {
         // const inputAddMarkup = $(event.target).find('#inputAddMarkup');
         // const addMarkup = inputAddMarkup.val();
 
-
         const formData = new FormData(event.target);
-        const addMarkup = formData.get("inputAddMarkup") === "true";
-        const text = formData.get("importext");
+        const addMarkup = formData.get('inputAddMarkup') === 'true';
+        const text = formData.get('importext');
 
-
-        console.log("import-tools.js _importTextSubmit", { text, addMarkup });
+        console.log('import-tools.js _importTextSubmit', { text, addMarkup });
         switch (this.type) {
-            case "statblock":
+            case 'statblock':
                 try {
                     this.importStatBlockText(text, addMarkup);
                 } catch (err) {
-                    ui.notifications.error(`Error: ${err}: Import failed, check format of stat block text.`)
+                    ui.notifications.error(`Error: ${err}: Import failed, check format of stat block text.`);
                 }
                 break;
-            case "npctext":
+            case 'npctext':
                 try {
                     this.importNPCText(text, addMarkup);
                 } catch (err) {
-                    ui.notifications.error(`Error: ${err}: Import failed, check format of NPC text.`)
+                    ui.notifications.error(`Error: ${err}: Import failed, check format of NPC text.`);
                 }
                 break;
-
         }
-        this.close()
+        this.close();
     }
 
     /**
      * Import npctext block to actor
-     * 
-     * @param {*} text 
+     *
+     * @param {*} text
      */
     importNPCText(text, addMarkup = false) {
-
         const fieldMappings = {
             activity_cycle: ['ACTIVITY CYCLE', 'ACTIVE TIME'],
             alignment: ['ALIGNMENT'],
@@ -173,26 +164,27 @@ export class ImportSheet extends FormApplication {
             xp_osriccalc: ['LEVEL/XP', 'LEVEL/X.P.'],
         };
 
-
         const block = this.parseNPCText(text, fieldMappings);
-        console.log("import-tools.js importNPCText", { text, block });
+        console.log('import-tools.js importNPCText', { text, block });
 
         // convert damage entries like 2-8 to 2d4.
-        const diceRollDamage = block.damage ? block.damage.replace(/(\d+)-(\d+)/g, (match, min, max) => {
-            const diceRoll = utilitiesManager.convertToDiceRoll(`${min}-${max}`);
-            return diceRoll;
-        }) : '';
+        const diceRollDamage = block.damage
+            ? block.damage.replace(/(\d+)-(\d+)/g, (match, min, max) => {
+                  const diceRoll = utilitiesManager.convertToDiceRoll(`${min}-${max}`);
+                  return diceRoll;
+              })
+            : '';
         block.damage = diceRollDamage;
 
         // conver 1-4 to 1d4 in this field
-        block.no_appearing = block?.no_appearing?.replace(/(\d+)-(\d+)/g, (match, min, max) => {
-            const diceRoll = utilitiesManager.convertToDiceRoll(`${min}-${max}`);
-            return diceRoll;
-        }) || '';
+        block.no_appearing =
+            block?.no_appearing?.replace(/(\d+)-(\d+)/g, (match, min, max) => {
+                const diceRoll = utilitiesManager.convertToDiceRoll(`${min}-${max}`);
+                return diceRoll;
+            }) || '';
 
         let newDescription = utilitiesManager.textCleanPaste(block.description ?? text);
-        if (addMarkup)
-            newDescription = utilitiesManager.textAddSimpleMarkup(newDescription);
+        if (addMarkup) newDescription = utilitiesManager.textAddSimpleMarkup(newDescription);
 
         // do funky xp calcs for osric
         if (block.xp_osriccalc) {
@@ -202,10 +194,8 @@ export class ImportSheet extends FormApplication {
             const regex = /\d+\/(\d+)\s*\+\s*(\d+)\/hp/;
             const [_, exp, perhpxp] = xpcalc.match(regex);
             // 195+(@system.attributes.hp.max*4)
-            if (exp && perhpxp)
-                block.xp_value = `${exp}+(@system.attributes.hp.max*${perhpxp})`;
-            else if (exp)
-                block.xp_value = `${exp}`;
+            if (exp && perhpxp) block.xp_value = `${exp}+(@system.attributes.hp.max*${perhpxp})`;
+            else if (exp) block.xp_value = `${exp}`;
             else block.xp_value = 0;
         } else {
             // convert text to number
@@ -216,12 +206,12 @@ export class ImportSheet extends FormApplication {
         if (block.size) {
             function getSizeType(text) {
                 const sizeAbbreviations = {
-                    "T": "tiny",
-                    "S": "small",
-                    "M": "medium",
-                    "L": "large",
-                    "H": "huge",
-                    "G": "gargantuan",
+                    T: 'tiny',
+                    S: 'small',
+                    M: 'medium',
+                    L: 'large',
+                    H: 'huge',
+                    G: 'gargantuan',
                 };
 
                 for (const [abbreviation, sizeType] of Object.entries(sizeAbbreviations)) {
@@ -240,7 +230,7 @@ export class ImportSheet extends FormApplication {
         } else {
             // otherwise calculate thaco from HD
             // Retrieve the effective HD (Hit Dice) value for the actor, defaulting to 1 if not defined
-            const hdValue = utilitiesManager.effectiveLevel(block.hit_dice)
+            const hdValue = utilitiesManager.effectiveLevel(block.hit_dice);
             // Update the THAC0 (To Hit Armor Class 0) value based on the hdValue
             block.thaco = Number(ARS.thaco.monster[hdValue]) || 20;
         }
@@ -255,56 +245,55 @@ export class ImportSheet extends FormApplication {
             block.armor_class = 10;
         }
         const newData = {
-            activity: block.activity_cycle ?? "",
-            acNote: block.armor_class ?? "",
-            climate: block.climate_terrain ?? "",
-            diet: block.diet ?? "",
-            frequency: block.frequency ?? "",
-            inlair: block.inlair ?? "",
-            movement: block.movement ?? "",
-            numberAppearing: block.no_appearing ?? "",
-            organization: block.organization ?? "",
-            sizenote: block.size ?? "",
-            damage: block.damage ?? "",
+            activity: block.activity_cycle ?? '',
+            acNote: block.armor_class ?? '',
+            climate: block.climate_terrain ?? '',
+            diet: block.diet ?? '',
+            frequency: block.frequency ?? '',
+            inlair: block.inlair ?? '',
+            movement: block.movement ?? '',
+            numberAppearing: block.no_appearing ?? '',
+            organization: block.organization ?? '',
+            sizenote: block.size ?? '',
+            damage: block.damage ?? '',
             hitdice: block.hit_dice ?? 1,
-            magicresist: block.magic_resist ?? "",
-            morale: block.morale ?? "",
-            intelligence: block.intelligence ?? "",
-            numberAttacks: block.no_attacks ?? "1",
-            specialAttacks: block.special_attacks ?? "",
-            specialDefenses: block.special_defenses ?? "",
-            treasureType: block.treasure ?? "",
+            magicresist: block.magic_resist ?? '',
+            morale: block.morale ?? '',
+            intelligence: block.intelligence ?? '',
+            numberAttacks: block.no_attacks ?? '1',
+            specialAttacks: block.special_attacks ?? '',
+            specialDefenses: block.special_defenses ?? '',
+            treasureType: block.treasure ?? '',
             attributes: {
-                "ac": {
-                    "value": block.armor_class,
+                ac: {
+                    value: block.armor_class,
                 },
-                "thaco": {
-                    "value": block.thaco,
+                thaco: {
+                    value: block.thaco,
                 },
-                "size": block.size_specific ?? "medium",
+                size: block.size_specific ?? 'medium',
             },
             details: {
-                "biography": {
-                    "value": newDescription,
+                biography: {
+                    value: newDescription,
                 },
-                "source": "NPC Text Import",
-                "alignment": this.helperGetAlignmentShortCode(block.alignment) ?? (block.alignment?.toLowerCase() ?? "n"),
+                source: 'NPC Text Import',
+                alignment: this.helperGetAlignmentShortCode(block.alignment) ?? block.alignment?.toLowerCase() ?? 'n',
             },
             xp: {
                 value: block.xp_value || 0,
-            }
+            },
         };
 
-        this.createNPC(block.name, "icons/svg/mystery-man.svg", newData)
+        this.createNPC(block.name, 'icons/svg/mystery-man.svg', newData);
     }
 
     /**
      * Import statblock as actor
-     * 
-     * @param {*} text 
+     *
+     * @param {*} text
      */
     importStatBlockText(text, addMarkup = false) {
-
         const fieldMappings = {
             ac: { matchStrings: ['AC'], type: 'string' },
             acNote: { matchStrings: ['AC'], type: 'string' },
@@ -325,7 +314,7 @@ export class ImportSheet extends FormApplication {
         };
 
         const block = this.parseStatblockText(text, fieldMappings);
-        console.log("import-tools.js importStatBlockText", { text, block })
+        console.log('import-tools.js importStatBlockText', { text, block });
 
         let newDescription = utilitiesManager.textCleanPaste(text);
         if (addMarkup) newDescription = utilitiesManager.textAddSimpleMarkup(newDescription);
@@ -342,59 +331,61 @@ export class ImportSheet extends FormApplication {
         }
         block.xp = parseInt(block.xp?.replace(/,/g, '')?.match(/\d+/)?.[0]) || 1;
 
-        const diceRollDamage = block.damage ? block.damage.replace(/(\d+)-(\d+)/g, (match, min, max) => {
-            const diceRoll = utilitiesManager.convertToDiceRoll(`${min}-${max}`);
-            return diceRoll;
-        }) : '';
+        const diceRollDamage = block.damage
+            ? block.damage.replace(/(\d+)-(\d+)/g, (match, min, max) => {
+                  const diceRoll = utilitiesManager.convertToDiceRoll(`${min}-${max}`);
+                  return diceRoll;
+              })
+            : '';
         block.damage = diceRollDamage;
 
         const npcName = block.name;
-        const npcImage = "icons/svg/mystery-man.svg";
+        const npcImage = 'icons/svg/mystery-man.svg';
         const newData = {
-            acNote: block.acNote ?? "",
-            sizenote: block.size ?? "",
-            damage: block.damage ?? "",
+            acNote: block.acNote ?? '',
+            sizenote: block.size ?? '',
+            damage: block.damage ?? '',
             hitdice: block.hd ?? 1,
-            magicresist: block.magicresist ?? "",
-            morale: block.morale ?? "",
-            intelligence: block.intelligence ?? "",
-            movement: block.move ?? "",
-            numberAttacks: block.numAttacks ?? "1",
-            specialAttacks: block.specialAttacks ?? "",
-            specialDefenses: block.specialDefense ?? "",
-            treasureType: block.treasureType ?? "",
+            magicresist: block.magicresist ?? '',
+            morale: block.morale ?? '',
+            intelligence: block.intelligence ?? '',
+            movement: block.move ?? '',
+            numberAttacks: block.numAttacks ?? '1',
+            specialAttacks: block.specialAttacks ?? '',
+            specialDefenses: block.specialDefense ?? '',
+            treasureType: block.treasureType ?? '',
             attributes: {
-                "ac": {
-                    "value": block.ac || 10,
+                ac: {
+                    value: block.ac || 10,
                 },
-                "thaco": {
-                    "value": block.thaco || 20,
+                thaco: {
+                    value: block.thaco || 20,
                 },
-                "hp": {
-                    "base": 0,
-                    "value": block.hp,
-                    "min": 0,
-                    "max": block.hp,
+                hp: {
+                    base: 0,
+                    value: block.hp,
+                    min: 0,
+                    max: block.hp,
                 },
                 // "movement": {
                 //     "value": block.move ?? 12,
                 //     "unit": "ft"
                 // },
-                "size": "medium",
+                size: 'medium',
             },
             details: {
-                "biography": {
-                    "value": text,
+                biography: {
+                    value: text,
                 },
-                "source": "Statblock Import",
-                "alignment": this.helperGetAlignmentShortCode(block.alignment) ?? (block.alignment?.toLowerCase() ?? "n"),
+                source: 'Statblock Import',
+                alignment: this.helperGetAlignmentShortCode(block.alignment) ?? block.alignment?.toLowerCase() ?? 'n',
             },
             xp: {
                 value: block.xp ?? 1,
-            }
-        }
+            },
+        };
 
-        this.createNPC(npcName, npcImage, newData)
+        this.createNPC(npcName, npcImage, newData);
     }
 
     /**
@@ -418,23 +409,22 @@ export class ImportSheet extends FormApplication {
             const { matchStrings, type } = fieldMappings[key];
 
             // Find the first match string present in the input text
-            const matchString = matchStrings.find(ms => text.includes(ms));
+            const matchString = matchStrings.find((ms) => text.includes(ms));
 
             // If a match string is found
             if (matchString) {
                 // Create a regular expression based on the field type (number or string)
-                const regex = type === 'number'
-                    ? new RegExp(`${matchString}\\s+\\d+`)
-                    : new RegExp(`${matchString}\\s+([a-zA-Z0-9_,\\"\\-\\+\\(\\)\\/'\\s]+)`);
+                const regex =
+                    type === 'number'
+                        ? new RegExp(`${matchString}\\s+\\d+`)
+                        : new RegExp(`${matchString}\\s+([a-zA-Z0-9_,\\"\\-\\+\\(\\)\\/'\\s]+)`);
                 // Find the matching value in the input text using the regular expression
                 const match = text.match(regex);
 
                 // If a matching value is found
                 if (match) {
                     // Extract the value based on the field type (number or string) and store it in the result object
-                    const value = type === 'number'
-                        ? parseFloat(match[0].replace(matchString, '').trim())
-                        : match[1].trim();
+                    const value = type === 'number' ? parseFloat(match[0].replace(matchString, '').trim()) : match[1].trim();
                     result[key] = value;
                 }
             }
@@ -456,7 +446,7 @@ export class ImportSheet extends FormApplication {
             if (keyValuePattern.test(line)) {
                 const [, key, value] = line.match(keyValuePattern);
                 const matchingField = Object.entries(fieldMappings).find(([, matches]) =>
-                    matches.some(match => line.trim().match(new RegExp('^' + match + '\\s*[:]', 'i')))
+                    matches.some((match) => line.trim().match(new RegExp('^' + match + '\\s*[:]', 'i')))
                 );
 
                 if (matchingField) {
@@ -495,21 +485,22 @@ export class ImportSheet extends FormApplication {
     // newData: an object containing additional data for the new NPC
     async createNPC(npcName, npcImage, newData) {
         // Create the new actor with the provided data and options
-        let actor = await Actor.create({
-            name: npcName,
-            type: "npc",
-            img: npcImage,
-            data: {
-                ...newData,
+        let actor = await Actor.create(
+            {
+                name: npcName,
+                type: 'npc',
+                img: npcImage,
+                data: {
+                    ...newData,
+                },
             },
-        }, {
-            temporary: false,
-            renderSheet: true,
-        });
+            {
+                temporary: false,
+                renderSheet: true,
+            }
+        );
 
         // Recalculate the saves for the new actor
         await actor.recalculateSaves();
     }
-
-
 } // end ImportSheet

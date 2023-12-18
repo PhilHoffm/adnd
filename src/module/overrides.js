@@ -538,4 +538,3 @@ export class ARSActiveEffectConfig extends ActiveEffectConfig {
         }
     }
 } // end ARSActiveEffectConfig
-

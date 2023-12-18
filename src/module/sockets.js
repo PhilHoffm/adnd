@@ -31,7 +31,7 @@ export class SocketManager {
             // ----------User to User trades
 
             case 'tradeOfferUpdated':
-                console.log("hooks.js game.socket.on tradeOfferUpdated", game.user.id, context.targetUserId);
+                console.log('hooks.js game.socket.on tradeOfferUpdated', game.user.id, context.targetUserId);
                 if (game.user.id === context.targetUserId && game.ars.ui.itemtrade) {
                     await game.ars.ui.itemtrade.trader.actor.update({ 'system.tradeInfo.accepted': false });
                     game.ars.ui.itemtrade._notifyTradeUpdate({});

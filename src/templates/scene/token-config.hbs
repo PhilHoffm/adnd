@@ -1,6 +1,6 @@
 <form class="flexcol {{cssClasses}}" autocomplete="off">
 
-<!-- TEST TEST TEST 123 -->
+    <!-- TEST TEST TEST 123 -->
 
     <!-- Token Configuration Tabs -->
     <nav class="sheet-tabs tabs" data-group="main" aria-role="{{localize 'SHEETS.FormNavLabel'}}">
@@ -16,7 +16,7 @@
     <div class="tab" data-group="main" data-tab="character">
         <div class="form-group">
             <label>{{localize "TOKEN.CharNameplate"}}</label>
-            <input type="text" name="name" placeholder="{{ localize 'Name' }}" value="{{object.name}}"/>
+            <input type="text" name="name" placeholder="{{ localize 'Name' }}" value="{{object.name}}" />
         </div>
 
         <div class="form-group">
@@ -27,48 +27,48 @@
         </div>
 
         {{#unless isPrototype}}
-        <div class="form-group">
-            <label>{{localize "TOKEN.CharActor"}}</label>
-            <select class="actor-template" name="actorId">
-                {{#select object.actorId}}
-                <option value="">{{ localize "None" }}</option>
-                {{#each actors}}
-                <option value="{{this._id}}">{{this.name}}</option>
-                {{/each}}
-                {{/select}}
-            </select>
-        </div>
+            <div class="form-group">
+                <label>{{localize "TOKEN.CharActor"}}</label>
+                <select class="actor-template" name="actorId">
+                    {{#select object.actorId}}
+                        <option value="">{{ localize "None" }}</option>
+                        {{#each actors}}
+                            <option value="{{this._id}}">{{this.name}}</option>
+                        {{/each}}
+                    {{/select}}
+                </select>
+            </div>
         {{/unless}}
 
         <div class="form-group">
             <label>{{localize "TOKEN.CharLink"}}</label>
-            <input type="checkbox" name="actorLink" {{checked object.actorLink}}/>
+            <input type="checkbox" name="actorLink" {{checked object.actorLink}} />
         </div>
 
         {{#unless isPrototype}}
-        <div class="form-group slim">
-            <label>{{localize "TOKEN.Coordinates"}} <span class="units">({{localize "Pixels"}})</span></label>
-            <div class="form-fields">
-                <label>X</label>
-                {{numberInput object.x name="x" step=1 disabled=(not isGM) placeholder=(localize "Pixels")}}
-                <label>Y</label>
-                {{numberInput object.y name="y" step=1 disabled=(not isGM) placeholder=(localize "Pixels")}}
+            <div class="form-group slim">
+                <label>{{localize "TOKEN.Coordinates"}} <span class="units">({{localize "Pixels"}})</span></label>
+                <div class="form-fields">
+                    <label>X</label>
+                    {{numberInput object.x name="x" step=1 disabled=(not isGM) placeholder=(localize "Pixels")}}
+                    <label>Y</label>
+                    {{numberInput object.y name="y" step=1 disabled=(not isGM) placeholder=(localize "Pixels")}}
+                </div>
             </div>
-        </div>
 
-        <div class="form-group slim">
-            <label>{{localize "Elevation"}} <span class="units">({{gridUnits}})</span></label>
-            <div class="form-fields">
-                {{numberInput object.elevation name="elevation" placeholder=(localize "units")}}
+            <div class="form-group slim">
+                <label>{{localize "Elevation"}} <span class="units">({{gridUnits}})</span></label>
+                <div class="form-fields">
+                    {{numberInput object.elevation name="elevation" placeholder=(localize "units")}}
+                </div>
             </div>
-        </div>
         {{/unless}}
 
         <div class="form-group slim">
             <label>{{localize "Rotation"}} <span class="units">({{localize "Degrees"}})</span></label>
             <div class="form-fields">
                 <label>{{localize "TOKEN.Lock"}}</label>
-                <input type="checkbox" name="lockRotation" {{checked object.lockRotation}}/>
+                <input type="checkbox" name="lockRotation" {{checked object.lockRotation}} />
                 <label>{{localize "Rotation"}}</label>
                 {{numberInput object.rotation name="rotation"}}
             </div>
@@ -90,22 +90,22 @@
             <div class="form-fields">
                 {{filePicker target="texture.src" type="imagevideo"}}
                 <input class="image" type="text" name="texture.src" placeholder="path/image.png"
-                       value="{{object.texture.src}}">
+                    value="{{object.texture.src}}">
             </div>
         </div>
 
         {{#if randomImgEnabled}}
-        <div class="form-group">
-            <label>{{localize "TOKEN.RandomImg"}}</label>
-            <input type="checkbox" name="randomImg" {{checked object.randomImg}}/>
-        </div>
+            <div class="form-group">
+                <label>{{localize "TOKEN.RandomImg"}}</label>
+                <input type="checkbox" name="randomImg" {{checked object.randomImg}} />
+            </div>
         {{else if hasAlternates}}
-        <div class="form-group">
-            <label>{{localize "TOKEN.ImageAlts"}}</label>
-            <select class="alternate-images" name="alternateImages">
-                {{selectOptions alternateImages selected=object.texture.src blank=""}}
-            </select>
-        </div>
+            <div class="form-group">
+                <label>{{localize "TOKEN.ImageAlts"}}</label>
+                <select class="alternate-images" name="alternateImages">
+                    {{selectOptions alternateImages selected=object.texture.src blank=""}}
+                </select>
+            </div>
         {{/if}}
 
         <div class="form-group slim">
@@ -130,9 +130,9 @@
             <label>{{localize "TOKEN.Mirror"}}</label>
             <div class="form-fields">
                 <label>{{localize "TOKEN.MirrorX"}}</label>
-                <input type="checkbox" name="mirrorX" {{checked mirrorX}}/>
+                <input type="checkbox" name="mirrorX" {{checked mirrorX}} />
                 <label>{{localize "TOKEN.MirrorY"}}</label>
-                <input type="checkbox" name="mirrorY" {{checked mirrorY}}/>
+                <input type="checkbox" name="mirrorY" {{checked mirrorY}} />
             </div>
         </div>
 
@@ -166,7 +166,7 @@
     <!-- Token Sheet Footer -->
     <footer class="sheet-footer flexrow">
         {{#if isPrototype}}
-        <button type="button" class="assign-token"><i class="fas fa-user"></i> {{localize "TOKEN.Assign"}}</button>
+            <button type="button" class="assign-token"><i class="fas fa-user"></i> {{localize "TOKEN.Assign"}}</button>
         {{/if}}
         <button type="submit">
             <i class="far fa-save"></i> {{localize "TOKEN.Update"}}

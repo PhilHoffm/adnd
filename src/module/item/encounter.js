@@ -1,20 +1,19 @@
-import * as effectManager from "../effect/effects.js";
-import * as chatManager from "../chat.js";
-import * as utilitiesManager from "../utilities.js";
-import * as debug from "../debug.js";
-import * as macrosManager from "../macros.js";
-import * as actionManager from "../apps/action.js";
-
+import * as effectManager from '../effect/effects.js';
+import * as chatManager from '../chat.js';
+import * as utilitiesManager from '../utilities.js';
+import * as debug from '../debug.js';
+import * as macrosManager from '../macros.js';
+import * as actionManager from '../apps/action.js';
 
 /**
- * 
+ *
  * When encounter dropped on scene add contents
- * 
+ *
  * @param {*} item item object (encounter item)
  * @param {*} dropData drop data that includes x/y
  */
 export async function encounterDrop(item, dropData) {
-    console.log("encounter.js encounterDrop", { item, dropData });
+    console.log('encounter.js encounterDrop', { item, dropData });
     if (item) {
         let newPos = 1;
         let lastX = dropData.x;
@@ -35,8 +34,8 @@ export async function encounterDrop(item, dropData) {
                     actor = await Actor.implementation.create({ ...actorData, id: npcr.id, _id: npcr.id }, { keepId: true });
 
                     // place this actor into a dump folder
-                    const dumpfolder = await utilitiesManager.getFolder("Encounter Drops", "Actor");
-                    actor.update({ 'folder': dumpfolder.id })
+                    const dumpfolder = await utilitiesManager.getFolder('Encounter Drops', 'Actor');
+                    actor.update({ folder: dumpfolder.id });
                 }
 
                 // console.log("encounter.js encounterDrop resolve", { actor, npcr });
@@ -54,20 +53,20 @@ export async function encounterDrop(item, dropData) {
                         // console.log("encounter.js encounterDrop resolve", { td });
 
                         //TODO fix these so they are placed smartly, not like this
-                        const widthPos = (td.width * canvas.grid.w / 2);
-                        const heightPos = (td.height * canvas.grid.h / 2);
+                        const widthPos = (td.width * canvas.grid.w) / 2;
+                        const heightPos = (td.height * canvas.grid.h) / 2;
 
                         //
                         td.updateSource({
-                            x: lastX - (widthPos),
-                            y: lastY - (heightPos)
+                            x: lastX - widthPos,
+                            y: lastY - heightPos,
                         });
 
                         // snap to near grid slot
                         //
                         const hw = canvas.grid.w / 2;
                         const hh = canvas.grid.h / 2;
-                        td.updateSource(canvas.grid.getSnappedPosition(td.x - (td.width * hw), td.y - (td.height * hh)));
+                        td.updateSource(canvas.grid.getSnappedPosition(td.x - td.width * hw, td.y - td.height * hh));
 
                         // Validate the final position
                         if (canvas.dimensions.rect.contains(td.x, td.y)) {
@@ -81,7 +80,7 @@ export async function encounterDrop(item, dropData) {
                             lastX = td.x;
                             lastY = td.y;
                         } else {
-                            console.log("encounter.js encounterDrop invalid placement ", { newX, newY });
+                            console.log('encounter.js encounterDrop invalid placement ', { newX, newY });
                             ui.notifications.error('Could not drop token due to invalid placement.');
                         }
                         newPos++;

@@ -9,11 +9,7 @@ article.journal-entry-page,
     box-sizing: content-box;
     border-width: 3px;
     border-style: inset;
-    border-image: linear-gradient(
-        to right,
-        rgb(173 30 30 / 82%),
-        rgb(173 30 30 / 82%)
-    );
+    border-image: linear-gradient(to right, rgb(173 30 30 / 82%), rgb(173 30 30 / 82%));
     border-image-slice: 1;
     padding: 5px;
     margin-left: 115px;

@@ -197,8 +197,7 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
             text-align: left;
             align-items: center;
         }
-        .item-check-label
-        .item-name {
+        .item-check-label .item-name {
             cursor: pointer;
             &.rollable:hover .item-image {
                 background-image: url('../../icons/svg/d20-grey.svg') !important;

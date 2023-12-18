@@ -1395,7 +1395,10 @@ a.item-control.item-create {
   padding-left: 2px;
 }
 
-td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
+td.npc-data-input,
+td.npc-data-label,
+th.npc-data-input,
+th.npc-data-label {
   padding: 0px;
 }
 

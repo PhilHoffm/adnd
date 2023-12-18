@@ -101,7 +101,7 @@ export class ARSAction {
         }
 
         action.parentuuid = source.uuid;
-        
+
         Object.assign(this, action);
     }
 

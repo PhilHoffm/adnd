@@ -597,11 +597,11 @@ export class PlaceCastShape {
     }
 
     /**
-     * 
+     *
      * Place a cast shame
-     * 
-     * @param {*} sourceActor 
-     * @param {*} sourceAction 
+     *
+     * @param {*} sourceActor
+     * @param {*} sourceAction
      */
     static async placeCastShape(sourceActor, sourceAction) {
         const sourceToken = sourceActor.getToken().object;

@@ -4,7 +4,6 @@ export class ViewState {
      * @param {object} currentViewStateData -
      */
     constructor(viewStateData = {}) {
-
         // collapse data for user tracked with these properties
         const collapseKeys = [
             'abilities',
@@ -88,7 +87,6 @@ export class ViewState {
      * @param {*} value - new value, could be boolean, could be string... depends on type
      */
     static updateViewState(obj, type, control, value) {
-         
         // key
         const dataKey = `viewState.${obj.id}`;
 

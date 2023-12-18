@@ -1,11 +1,11 @@
 <form>
-  {{#if flavor}}<b>{{{flavor}}}</b>{{/if}}
-  <div class="flexrow">
-    <b>{{question}}</b>
-    <div>
-      <input name="modifier" type="number" value="{{#if defmod}}{{defmod}}{{else}}0{{/if}}" min="{{min}}" max="{{max}}"
-        data-dtype="Number" />
+    {{#if flavor}}<b>{{{flavor}}}</b>{{/if}}
+    <div class="flexrow">
+        <b>{{question}}</b>
+        <div>
+            <input name="modifier" type="number" value="{{#if defmod}}{{defmod}}{{else}}0{{/if}}" min="{{min}}"
+                max="{{max}}" data-dtype="Number" />
+        </div>
     </div>
-  </div>
-  {{> "systems/ars/templates/dialogs/parts/dialog-rollMode-selection.hbs" }}
+    {{> "systems/ars/templates/dialogs/parts/dialog-rollMode-selection.hbs" }}
 </form>
