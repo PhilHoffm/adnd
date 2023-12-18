@@ -29,7 +29,7 @@ export class ARSRollBase extends Roll {
 
         this.rawformula = formula;
         this.originalFormula = formula;
-        console.log('rolls.js class ARSRollBase constructor()', this, { formula, rollData, options });
+        // console.log('rolls.js class ARSRollBase constructor()', this, { formula, rollData, options });
     }
 }
 
@@ -53,7 +53,7 @@ export class ARSRoll extends ARSRollBase {
 
     async getTooltip() {
         const parts = this.dice.map((d) => d.getTooltipData());
-        console.log('rolls.js class ARSRoll getTooltip()', { parts }, this);
+        // console.log('rolls.js class ARSRoll getTooltip()', { parts }, this);
         return renderTemplate(this.constructor.TOOLTIP_TEMPLATE, { parts, rawformula: this.rawformula });
     }
 
@@ -77,7 +77,7 @@ export class ARSRoll extends ARSRollBase {
             total: isPrivate ? '?' : Math.round(this.total * 100) / 100,
         };
 
-        console.log('rolls.js class ARSRoll render()', { flavor, template, chatData }, this);
+        // console.log('rolls.js class ARSRoll render()', { flavor, template, chatData }, this);
         return renderTemplate(template, chatData);
     }
 }
@@ -151,7 +151,7 @@ export class ARSRollCombat extends ARSRollBase {
             }
         });
 
-        console.log('rolls.js _insertFormulas', { formula, rollData });
+        // console.log('rolls.js _insertFormulas', { formula, rollData });
         // rework the formula/terms for the modifiers.
         if (formula) {
             this.rawformula = formula;
@@ -343,7 +343,7 @@ export class ARSRollAttack extends ARSRollCombat {
      * @param {*} options
      */
     constructor(actorOrToken, attackObject, target, formula, rollData = {}, options = {}) {
-        console.log('rolls.js ARSRollAttack constructor', { actorOrToken, attackObject, target, formula, rollData, options });
+        // console.log('rolls.js ARSRollAttack constructor', { actorOrToken, attackObject, target, formula, rollData, options });
         super(actorOrToken, attackObject, target, formula, rollData, options);
 
         this.thaco = this.actor?.system?.attributes?.thaco?.value ?? 20;
@@ -360,7 +360,7 @@ export class ARSRollAttack extends ARSRollCombat {
         this.critical = false;
         this.fumble = false;
 
-        console.log('rolls.js ARSRollAttack constructor', this);
+        // console.log('rolls.js ARSRollAttack constructor', this);
     }
 
     /** standard crit/fumble targets on d20 */
@@ -383,7 +383,7 @@ export class ARSRollAttack extends ARSRollCombat {
                 const formula = targetStatusFormula.formula.join(' + ');
                 statusAcMod = utilitiesManager.evaluateFormulaValue(formula, targetStatusFormula.rollData);
             }
-            console.log('rolls.js _getTargetAc()', { targetStatusFormula });
+            // console.log('rolls.js _getTargetAc()', { targetStatusFormula });
 
             // we only use tags if attack is normal, we can't stack positional attacks and status tags (nodex/etc)
             if (this.targetAcLocation === 'normal' && targetStatusFormula && targetStatusFormula.acTag) {
@@ -675,7 +675,7 @@ export class ARSRollAttack extends ARSRollCombat {
     }
 
     async getAttackMods(forceSkip = false) {
-        console.log('rolls.js getAttackMods() this', this);
+        // console.log('rolls.js getAttackMods() this', this);
 
         const situational = this.options.skipSitiational || forceSkip ? undefined : await this._getWeaponAttackSitational();
         if (!this.options.skipSitiational && !forceSkip && situational && situational.cancel) return undefined;
@@ -710,18 +710,18 @@ export class ARSRollAttack extends ARSRollCombat {
             this.actionSource
         );
 
-        console.log('rolls.js getAttackMods()', {
-            situational,
-            abilityFormula,
-            weaponFormula,
-            profFormula,
-            wvaFormula,
-            rangedFormula,
-            triggerTargetFormula,
-            triggerAttackerFormula,
-            selfStatusFormula,
-            targetStatusFormula,
-        });
+        // console.log('rolls.js getAttackMods()', {
+        //     situational,
+        //     abilityFormula,
+        //     weaponFormula,
+        //     profFormula,
+        //     wvaFormula,
+        //     rangedFormula,
+        //     triggerTargetFormula,
+        //     triggerAttackerFormula,
+        //     selfStatusFormula,
+        //     targetStatusFormula,
+        // });
 
         // build formula and rollData for calculated adjustments
         // Initialize formula with abilityFormula or empty string
@@ -761,7 +761,7 @@ export class ARSRollAttack extends ARSRollCombat {
             this.terms = this.constructor.parse(this.rawformula, rollData);
             this._formula = this.resetFormula();
         }
-        console.log('rolls.js getAttackMods  this', this);
+        // console.log('rolls.js getAttackMods  this', this);
 
         return this;
     }
@@ -831,7 +831,7 @@ export class ARSRollDamage extends ARSRollCombat {
             : `(Action) ${this.action?.name}`;
 
         this.damageStyle = 'normal';
-        console.log('rolls.js ARSRollDamage constructor', this);
+        // console.log('rolls.js ARSRollDamage constructor', this);
     }
 
     /**
@@ -909,7 +909,7 @@ export class ARSRollDamage extends ARSRollCombat {
             if (largeFormula && target && target.actor.isLarge) {
                 formula = largeFormula;
             }
-            damageType = this.weapon.system.damage.type;
+            damageType = weapon.type;
         } else if (this.action) {
             formula = this.action.formula;
             damageType = this.action.damagetype;
@@ -1001,15 +1001,15 @@ export class ARSRollDamage extends ARSRollCombat {
         // Initialize formula with abilityFormula or empty string
         if (abilityFormula?.length) formula += ' + ' + abilityFormula.join(' + ') || '';
 
-        console.log('rolls.js getDamageMods', {
-            situational,
-            weaponFormula,
-            profFormula,
-            triggerTargetFormula,
-            triggerAttackerFormula,
-            selfStatusFormula,
-            targetStatusFormula,
-        });
+        // console.log('rolls.js getDamageMods', {
+        //     situational,
+        //     weaponFormula,
+        //     profFormula,
+        //     triggerTargetFormula,
+        //     triggerAttackerFormula,
+        //     selfStatusFormula,
+        //     targetStatusFormula,
+        // });
 
         // Define an array of formula types
         const formulaTypes = [
@@ -1043,7 +1043,7 @@ export class ARSRollDamage extends ARSRollCombat {
             this.terms = this.constructor.parse(this.rawformula, rollData);
             this._formula = this.resetFormula();
         }
-        console.log('rolls.js getDamageMods  this', this, { formula });
+        // console.log('rolls.js getDamageMods  this', this, { formula });
 
         return this;
     }
@@ -1081,7 +1081,7 @@ export class ARSRollSave extends ARSRollCombat {
         if (typeof action === 'string') this.label = `Save Versus ${game.i18n.localize(`ARS.saveTypes.${this.saveType}`)}`;
         else this.label = `Save Versus ` + game.i18n.localize(`ARS.saveTypes.${this.saveType}`);
 
-        console.log('rolls.js ARSRollSave constructor', this);
+        // console.log('rolls.js ARSRollSave constructor', this);
     }
 
     _getSaveEffectFormula() {
@@ -1161,14 +1161,14 @@ export class ARSRollSave extends ARSRollCombat {
             this.actionSource
         );
 
-        console.log('rolls.js ARSRollSave getMods()', {
-            situational,
-            triggerTargetFormula,
-            triggerAttackerFormula,
-            saveEffectFormula,
-            saveSelfStatusFormula,
-            saveTargetStatusFormula,
-        });
+        // console.log('rolls.js ARSRollSave getMods()', {
+        //     situational,
+        //     triggerTargetFormula,
+        //     triggerAttackerFormula,
+        //     saveEffectFormula,
+        //     saveSelfStatusFormula,
+        //     saveTargetStatusFormula,
+        // });
 
         // build formula and rollData for calculated adjustments
         let formula = this.formula;
@@ -1199,7 +1199,7 @@ export class ARSRollSave extends ARSRollCombat {
             this.terms = this.constructor.parse(this.rawformula, rollData);
             this._formula = this.resetFormula();
         }
-        console.log('rolls.js ARSRollSave getMods  this', this, { formula });
+        // console.log('rolls.js ARSRollSave getMods  this', this, { formula });
         return this;
     }
 
@@ -1251,7 +1251,7 @@ export class ARSRollSkill extends ARSRollCombat {
             this.descending = skill.system.features.type !== 'ascending';
         }
 
-        console.log('rolls.js ARSRollCheck constructor', this);
+        // console.log('rolls.js ARSRollCheck constructor', this);
     }
 
     /**
@@ -1347,13 +1347,13 @@ export class ARSRollSkill extends ARSRollCombat {
 
         const skillFormulaFromEquipment = this._getSkillFormulaFromEquipment();
 
-        console.log('rolls.js ARSRollSkill getMods()', {
-            situational,
-            checkEffectFormula,
-            skillEffectFormula,
-            skillModFormula,
-            skillFormulaFromEquipment,
-        });
+        // console.log('rolls.js ARSRollSkill getMods()', {
+        //     situational,
+        //     checkEffectFormula,
+        //     skillEffectFormula,
+        //     skillModFormula,
+        //     skillFormulaFromEquipment,
+        // });
 
         let rollFormula = this.formula;
         let formula = '';
@@ -1375,7 +1375,7 @@ export class ARSRollSkill extends ARSRollCombat {
             this._formula = this.resetFormula();
         }
 
-        console.log('rolls.js ARSRollSave getMods  this', this, { formula });
+        // console.log('rolls.js ARSRollSave getMods  this', this, { formula });
         return this;
     }
 
@@ -1425,7 +1425,7 @@ export class ARSRollAbilityCheck extends ARSRollCombat {
                 ? this.target.actor.system.abilities[abilityType].value
                 : this.actor?.system?.abilities[abilityType]?.value) || '10';
 
-        console.log('rolls.js ARSRollAbilityCheck constructor', this);
+        // console.log('rolls.js ARSRollAbilityCheck constructor', this);
     }
 
     async _getSitational() {
@@ -1459,7 +1459,7 @@ export class ARSRollAbilityCheck extends ARSRollCombat {
 
         const checkEffectFormula = this._getCheckEffectFormula(this.target ? this.target.actor : this.actor);
 
-        console.log('rolls.js ARSRollAbilityCheck getMods()', { situational, checkEffectFormula });
+        // console.log('rolls.js ARSRollAbilityCheck getMods()', { situational, checkEffectFormula });
         let formula = '';
         const rollFormula = this.formula;
         const formulaTypes = [situational, checkEffectFormula];
@@ -1481,7 +1481,7 @@ export class ARSRollAbilityCheck extends ARSRollCombat {
             this._formula = this.resetFormula();
         }
 
-        console.log('rolls.js ARSRollAbilityCheck getMods  this', this, { formula });
+        // console.log('rolls.js ARSRollAbilityCheck getMods  this', this, { formula });
         return this;
     }
 

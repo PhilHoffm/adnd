@@ -261,7 +261,7 @@ export class ARSCombat extends Combat {
         //     config: game.ars.config,
         //     speaker: sourceSpeaker,
         //     flavor: dd.options.label,
-        //     succeded: bSuccess,
+        //     succeeded: bSuccess,
         //     targetnumber: nTargetAC,
         //     hitnumber: nACHit,
         //     rolledcheck: roll.total,

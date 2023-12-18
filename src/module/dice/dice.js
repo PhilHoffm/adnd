@@ -37,7 +37,7 @@ export class ARSDice {
      * @param {*} options
      */
     constructor(actorOrToken, attackObject, options = {}) {
-        console.log('dice.js ARSDice constructor', { actorOrToken, attackObject, options });
+        // console.log('dice.js ARSDice constructor', { actorOrToken, attackObject, options });
 
         if (actorOrToken instanceof ARSActor) {
             this.token = actorOrToken?.getToken()?.object || undefined;
@@ -66,7 +66,7 @@ export class ARSDice {
         this.roll = undefined;
         this.dmgRoll = undefined;
         this.dmgOther = [];
-        console.log('dice.js ARSDice constructor', this);
+        // console.log('dice.js ARSDice constructor', this);
     }
 
     /**
@@ -77,7 +77,7 @@ export class ARSDice {
      * @returns
      */
     async makeCast(slotInfo) {
-        console.log('dice.js makeCast', { slotInfo });
+        // console.log('dice.js makeCast', { slotInfo });
         const isSpellSlot = slotInfo != null;
         const forceSaveCheck = this.action.saveCheck.type !== 'none';
         const forceAbilityCheck = this.action.abilityCheck.type !== 'none';
@@ -177,7 +177,7 @@ export class ARSDice {
             this._playAudioCheck(abilityRollCheck.success, abilityRollCheck.rollMode);
 
             this._sendCheckResultsMessage(abilityRollCheck);
-            console.log('dice.js makeAbilityCheckRoll', { abilityRollCheck });
+            // console.log('dice.js makeAbilityCheckRoll', { abilityRollCheck });
         }
 
         if (!game.user.targets.size) {
@@ -217,7 +217,7 @@ export class ARSDice {
 
         this._playAudioCheck(skillCheck.success, skillCheck.rollMode);
         this._sendCheckResultsMessage(skillCheck);
-        console.log('dice.js makeSkillRoll', { skillCheck });
+        // console.log('dice.js makeSkillRoll', { skillCheck });
     }
     /**
      * Make a save check
@@ -282,7 +282,7 @@ export class ARSDice {
             }
 
             this._sendCheckResultsMessage(saveRollCheck);
-            console.log('dice.js makeSaveRoll', { saveRollCheck });
+            // console.log('dice.js makeSaveRoll', { saveRollCheck });
         }
 
         if (!game.user.targets.size) {
@@ -384,7 +384,7 @@ export class ARSDice {
                 if (!rolledDamage) return;
                 this.roll = damageDiceRoll;
             }
-            console.log('dice.js makeDamageRoll', { damageDiceRoll });
+            // console.log('dice.js makeDamageRoll', { damageDiceRoll });
 
             const damagetype = damageDiceRoll.formulas[0].damageType;
             const arsdmg = new ARSDamage(
@@ -397,7 +397,7 @@ export class ARSDice {
                 this.options
             );
             await arsdmg.applyDamageAdjustments();
-            console.log('dice.js makeDamageRoll', { arsdmg });
+            // console.log('dice.js makeDamageRoll', { arsdmg });
             const diff = arsdmg.applyDamageToActor();
             // send damage chat message
             let weaponDmgFlavor = damageDiceRoll.damageStyle != 'normal' ? damageDiceRoll.damageStyle : '';
@@ -406,7 +406,7 @@ export class ARSDice {
             // if we have other damage on weapon process with simple rolls
             if (damageDiceRoll.formulas.length > 1) {
                 for (let i = 1; i < damageDiceRoll.formulas.length; i++) {
-                    console.log('dice.js makeDamageRoll OTHER', damageDiceRoll.formulas[i].formula);
+                    // console.log('dice.js makeDamageRoll OTHER', damageDiceRoll.formulas[i].formula);
                     const _rolledOtherDMG = this.dmgOther?.[i]
                         ? this.dmgOther[i]
                         : new ARSRoll(damageDiceRoll.formulas[i].formula, this.actor.getRollData(), this.options);
@@ -427,7 +427,7 @@ export class ARSDice {
                         this.options
                     );
                     await dmgOther.applyDamageAdjustments();
-                    console.log('dice.js makeDamageRoll', { dmgOther, _rolledOtherDMG });
+                    // console.log('dice.js makeDamageRoll', { dmgOther, _rolledOtherDMG });
                     // send damage chat message
                     const otherDiff = dmgOther.applyDamageToActor();
                     dmgOther.sendDamageChatCard(otherDiff, 'Other');
@@ -476,7 +476,7 @@ export class ARSDice {
         const isSpellSlot = slotInfo != null;
 
         async function _makeAttack(target) {
-            console.log('dice.js makeGenericAttack', this.token, { weaponOrAction, target }, this);
+            // console.log('dice.js makeGenericAttack', this.token, { weaponOrAction, target }, this);
 
             if (
                 isSpellSlot &&
@@ -589,12 +589,12 @@ export class ARSDice {
     _playAudioCheck(success = true, rollMode = 'publicroll') {
         const audioPlayTriggers = game.settings.get('ars', 'audioPlayTriggers');
         const audioTriggersVolume = game.settings.get('ars', 'audioTriggersVolume');
-        console.log('dice.js playAudioCheck', {
-            success,
-            rollMode,
-            audioPlayTriggers,
-            audioTriggersVolume,
-        });
+        // console.log('dice.js playAudioCheck', {
+        //     success,
+        //     rollMode,
+        //     audioPlayTriggers,
+        //     audioTriggersVolume,
+        // });
 
         if (audioPlayTriggers) {
             const audioTriggerCheckFail = game.settings.get('ars', 'audioTriggerCheckFail');
@@ -693,13 +693,13 @@ export class ARSDice {
     _playAudioMissile(success = true, rollMode = 'publicroll', crit = false) {
         const audioPlayTriggers = game.settings.get('ars', 'audioPlayTriggers');
         const audioTriggersVolume = game.settings.get('ars', 'audioTriggersVolume');
-        console.log('dice.js playAudioMissile', {
-            success,
-            rollMode,
-            crit,
-            audioPlayTriggers,
-            audioTriggersVolume,
-        });
+        // console.log('dice.js playAudioMissile', {
+        //     success,
+        //     rollMode,
+        //     crit,
+        //     audioPlayTriggers,
+        //     audioTriggersVolume,
+        // });
         if (audioPlayTriggers) {
             const audioTriggerRangeHit = game.settings.get('ars', 'audioTriggerRangeHit');
             const audioTriggerRangeMiss = game.settings.get('ars', 'audioTriggerRangeMiss');
@@ -753,7 +753,7 @@ export class ARSDice {
             config: game.ars.config,
             speaker: sourceSpeaker,
             flavor: `${roll.label}${label}`,
-            succeded: roll.success,
+            succeeded: roll.success,
             targetnumber: roll.targetAc,
             hitnumber: roll.acHit,
             rolledcheck: roll.total,

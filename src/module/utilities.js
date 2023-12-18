@@ -2473,12 +2473,6 @@ export function getTriggerFormula(
                         .toLowerCase()
                         .split(',')
                         .map((text) => text.trim());
-                    console.log('utilities.js getTriggerFormula TODO', {
-                        triggerType,
-                        details,
-                        actorPropertiesSanitized,
-                        propsSearch,
-                    });
                     if (propsSearch.every((prop) => actorPropertiesSanitized.includes(prop))) {
                         _setFormula(triggerType, details);
                     }
@@ -2493,12 +2487,6 @@ export function getTriggerFormula(
                         .toLowerCase()
                         .split(',')
                         .map((text) => text.trim());
-                    console.log('utilities.js getTriggerFormula TODO', {
-                        triggerType,
-                        details,
-                        actorPropertiesSanitized,
-                        propsSearch,
-                    });
                     if (propsSearch.some((prop) => actorPropertiesSanitized.includes(prop))) {
                         _setFormula(triggerType, details);
                     }
@@ -2527,11 +2515,8 @@ export function getTriggerFormula(
         const conditionalEffects = sourceItem ? sourceItem.conditionals : [];
 
         const effectList = conditionalEffects?.length ? sourceEffects.concat(conditionalEffects) : sourceEffects;
-        console.log('utilities.js getTriggerFormula', { source, effectList });
         for (const effect of effectList) {
-            console.log('utilities.js getTriggerFormula', { effect });
             for (const change of effect?.changes) {
-                console.log('utilities.js getTriggerFormula', { change });
                 try {
                     const details = JSON.parse(change.value);
                     //target.alignment to [target, alignement]

@@ -12,7 +12,7 @@
                 {{/if}}
             </div>
             <div class="check-result">
-                {{#if passedcheck}}{{localize "ARS.succeded"}}{{else}}{{localize "ARS.failed"}}{{/if}}
+                {{#if passedcheck}}{{localize "ARS.succeeded"}}{{else}}{{localize "ARS.failed"}}{{/if}}
             </div>
             <div class="actor-save-img">
                 {{#if roll.actionSource.img}}
@@ -30,7 +30,7 @@
             </div>
         {{/if}}
         <div class="check-test">
-            {{#if passedcheck}}{{localize "ARS.succeded"}}{{else}}{{localize "ARS.failed"}}{{/if}} {{#if difference}}by
+            {{#if passedcheck}}{{localize "ARS.succeeded"}}{{else}}{{localize "ARS.failed"}}{{/if}} {{#if difference}}by
                 {{difference}}{{/if}}, <a data-tooltip="{{roll.checkTargetFormula}}">{{localize "ARS.target"}}
                 {{targetnumber}}</a>
         </div>

@@ -3000,7 +3000,7 @@ export class ARSActor extends Actor {
      * @param {*} opponentToken
      */
     getStatusFormula(type = 'attack', combatType = '', opponentToken = undefined) {
-        console.log('actor.js getStatusFormula', { type, combatType, opponentToken });
+        // console.log('actor.js getStatusFormula', { type, combatType, opponentToken });
         let rollData = [],
             bonusFormula = [],
             acTag = '';

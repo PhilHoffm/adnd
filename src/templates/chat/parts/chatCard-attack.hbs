@@ -16,11 +16,11 @@
         </div>
     </div>
 
-    <div class="attackResult {{#if succeded}}hitSuccess{{else}}hitFailed{{/if}}">
+    <div class="attackResult {{#if succeeded}}hitSuccess{{else}}hitFailed{{/if}}">
         <div style="text-align: center;">
             <div class="attack-results"
-                style="{{#if succeded}}background-color: #2bce46;{{else}}background-color: #d90005;color: white;{{/if}}">
-                {{#if succeded}}{{localize "ARS.hit"}}{{else}}{{localize "ARS.missed"}}{{/if}}
+                style="{{#if succeeded}}background-color: #2bce46;{{else}}background-color: #d90005;color: white;{{/if}}">
+                {{#if succeeded}}{{localize "ARS.hit"}}{{else}}{{localize "ARS.missed"}}{{/if}}
             </div>
             <div class="attack-result-container">
                 {{#if flavor}}
@@ -30,7 +30,7 @@
                 {{/if}}
                 <div class="attack-text">
                     {{#if config.settings.autohitfail}}
-                        {{#if succeded}}
+                        {{#if succeeded}}
                             {{#if critical}}
                                 <b>{{ localize "ARS.critical" }}</b> {{localize "ARS.armorclassabbr"}} {{hitnumber}}
                             {{else}}
@@ -44,7 +44,7 @@
                             {{/if}}
                         {{/if}}
                     {{else}}
-                        {{#if succeded}}
+                        {{#if succeeded}}
                             {{localize "ARS.hit"}} {{localize "ARS.armorclassabbr"}} {{hitnumber}}
                         {{else}}
                             {{localize "ARS.missed"}}
@@ -53,7 +53,7 @@
                 </div>
                 <div class="gm-only-view attack-hit-details">
                     {{localize "ARS.target"}} {{localize "ARS.armorclassabbr"}} {{targetnumber}},
-                    {{#if succeded}}
+                    {{#if succeeded}}
                         {{localize "ARS.hit"}}
                     {{else}}
                         {{localize "ARS.hit"}} {{localize "ARS.armorclassabbr"}} {{hitnumber}},
