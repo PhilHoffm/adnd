@@ -49,6 +49,8 @@ export class ARSActorBrowser extends Application {
      * - But, free form gives the option to use regex so... not sure, will see
      */
     initFilters() {
+        const variant = game.ars.config.settings.systemVariant;
+
         this.filters = {
             type: 'npc', // Filter by npc type
             source: 'all', // Filter by source, default is 'All'
@@ -72,20 +74,26 @@ export class ARSActorBrowser extends Application {
                 hitdice: {
                     value: '',
                 },
-                organization: {
-                    value: '',
-                },
-                diet: {
-                    value: '',
-                },
-                activity: {
-                    value: '',
-                },
                 intelligence: {
                     value: '',
                 },
             },
         };
+        if (variant == '2') {
+            this.filters = mergeObject(this.filters, {
+                npc: {
+                    organization: {
+                        value: '',
+                    },
+                    diet: {
+                        value: '',
+                    },
+                    activity: {
+                        value: '',
+                    },
+                },
+            });
+        }
     }
 
     static get defaultOptions() {

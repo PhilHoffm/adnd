@@ -243,32 +243,34 @@
                 </td>
             </tr>
 
-            <tr>
-                <td class="npc-data-label">
-                    <label class="resource-label">{{ localize "ARS.organization" }}</label>
-                </td>
-                <td class="npc-data-input">
-                    <input type="text" name="system.organization" value="{{system.organization}}" />
-                </td>
-            </tr>
+            {{#if (eq @root.config.settings.systemVariant '2')}}
+                <tr>
+                    <td class="npc-data-label">
+                        <label class="resource-label">{{ localize "ARS.organization" }}</label>
+                    </td>
+                    <td class="npc-data-input">
+                        <input type="text" name="system.organization" value="{{system.organization}}" />
+                    </td>
+                </tr>
 
-            <tr>
-                <td class="npc-data-label">
-                    <label class="resource-label">{{ localize "ARS.diet" }}</label>
-                </td>
-                <td class="npc-data-input">
-                    <input type="text" name="system.diet" value="{{system.diet}}" />
-                </td>
-            </tr>
+                <tr>
+                    <td class="npc-data-label">
+                        <label class="resource-label">{{ localize "ARS.diet" }}</label>
+                    </td>
+                    <td class="npc-data-input">
+                        <input type="text" name="system.diet" value="{{system.diet}}" />
+                    </td>
+                </tr>
 
-            <tr>
-                <td class="npc-data-label">
-                    <label class="resource-label">{{ localize "ARS.activity" }}</label>
-                </td>
-                <td class="npc-data-input">
-                    <input type="text" name="system.activity" value="{{system.activity}}" />
-                </td>
-            </tr>
+                <tr>
+                    <td class="npc-data-label">
+                        <label class="resource-label">{{ localize "ARS.activity" }}</label>
+                    </td>
+                    <td class="npc-data-input">
+                        <input type="text" name="system.activity" value="{{system.activity}}" />
+                    </td>
+                </tr>
+            {{/if}}
 
             <tr>
                 <td class="npc-data-label">
