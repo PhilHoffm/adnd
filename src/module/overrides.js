@@ -308,6 +308,7 @@ export class ARSItemDirectory extends ItemDirectory {
         const pop = super.createPopout();
         pop.options.resizable = true;
         pop.options.height = 650;
+        // ARSItemBrowserManager.addItemBrowserButton({ id: 'items' }, pop.element);
         return pop;
     }
 }

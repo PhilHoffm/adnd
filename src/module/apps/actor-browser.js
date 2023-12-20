@@ -7,7 +7,11 @@ import * as initLibrary from '../library.js';
 export class ARSActorBrowserManager {
     static addActorBrowserButton(app, html) {
         // console.log("actor-browser.js addBrowserButton", { app, html })
-        if (game.user.isGM && (app.id == 'compendium' || app.id == 'actors')) {
+        if (
+            (game.user.isGM && (app.id == 'compendium' || app.id == 'actors')) ||
+            app.id == 'actors-popout' ||
+            app.id == 'compendium-popout'
+        ) {
             const browserButton = $(
                 `<button class='actor-browser' data-tooltip='Browse Actors'> ` +
                     `<i class='fas fa-users'></i>` +

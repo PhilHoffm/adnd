@@ -227,7 +227,7 @@ export class ARSToken extends Token {
 } // end Token
 
 /**
- * Skeleton test for token auras
+ * Token Auras
  */
 class TokenAura extends PIXI.Graphics {
     constructor(token, distance, color, isSquare = false, opacity = 0.25) {
