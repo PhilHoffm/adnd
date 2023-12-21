@@ -424,9 +424,9 @@ export class ARSItem extends Item {
                 }
             }
 
-            if (['background', 'race'].includes(this.type)) {
-                this.actor.sheet._reconfigureAcademics(this, this.actor.getMaxLevel(), false);
-            }
+            // if (['background', 'race'].includes(this.type)) {
+            //     this.actor.sheet._reconfigureAcademics(this, this.actor.getMaxLevel(), false);
+            // }
             console.log(`${this.actor.name} added ${this.name} to inventory.`);
         }
 

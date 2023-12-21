@@ -197,7 +197,7 @@ ARS.classSubItemTypes = ['ability', 'skill', 'proficiency'];
 
 // These items do not get their subItems copied and are applied
 // via the reconfigureAcademics code because they can be based on level
-ARS.levelBasedSubitemTypes = ['class', 'race'];
+ARS.levelBasedSubitemTypes = ['class', 'race', 'background'];
 
 ARS.skillGroupNames = ['warrior', 'priest', 'rogue', 'mage', 'other', 'none'];
 

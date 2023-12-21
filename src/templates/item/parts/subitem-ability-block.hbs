@@ -22,18 +22,21 @@
                     </div>
                     {{#each ../system.itemList as |subitem index|}}
                         {{#if (eq subitem.type type) }}
-                            <li style="{{#if (gte @root.item.classLevel subitem.level ) }}{{else}}opacity:0.5{{/if}}"
-                                class="item flexrow{{#if (gte @root.item.classLevel subitem.level ) }}{{else}} ability-preview{{/if}}"
-                                data-type="level" data-uuid="{{subitem.uuid}}" data-id="{{subitem.id}}"
-                                data-index="{{index}}">
+                            <li style="{{#if (and (eq @root.item.type 'class') (lt @root.item.classLevel subitem.level )) }}opacity:0.5{{/if}}"
+                                class="item flexrow" data-type="level" data-uuid="{{subitem.uuid}}"
+                                data-id="{{subitem.id}}" data-index="{{index}}">
                                 <div class="short-field"><input class="class-subitem-level" type="number"
                                         value="{{subitem.level}}" data-dtype="Number" /></div>
                                 <div class="item-image"><img src="{{subitem.img}}" data-tooltip="{{subitem.name}}"
                                         width="24" height="24" />
                                 </div>
-                                <div class="text-trunc">{{subitem.name}}</div>
+                                <div
+                                    class="text-trunc{{#if (gte @root.item.classLevel subitem.level ) }}{{else}} ability-preview{{/if}}">
+                                    {{subitem.name}}
+                                </div>
                                 <div class="item-controls">
-                                    {{#if (gte @root.item.classLevel subitem.level ) }}
+                                    {{#if (and (eq @root.item.type 'class') (lt @root.item.classLevel subitem.level )) }}
+                                    {{else}}
                                         <a class="item-control item-edit" data-tooltip="Edit Item"><i
                                                 class="fas fa-edit"></i></a>
                                         <a class="item-control item-delete" data-tooltip="Delete Item"><i

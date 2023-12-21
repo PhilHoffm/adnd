@@ -262,6 +262,7 @@ export class ARSItemSheet extends ItemSheet {
             const element = event.currentTarget;
             const li = element.closest('li');
             const itemUuid = li.dataset.uuid;
+            if (!itemUuid) return false;
             const item = fromUuidSync(itemUuid);
             if (!item) {
                 ui.notifications.error(`Item cannot be found in system.`);

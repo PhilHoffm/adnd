@@ -1838,7 +1838,7 @@ export class ARSActor extends Actor {
      * @param {DocumentModificationContext} contextopt Additional context which customizes the creation workflow
      */
     async createEmbeddedDocuments(embeddedName, data, contextopt) {
-        // console.trace("actor.js createEmbeddedDocuments create", { embeddedName, data, contextopt });
+        console.trace('actor.js createEmbeddedDocuments create', { embeddedName, data, contextopt });
 
         for (const newItem of data) {
             const itemsFound = utilitiesManager.findSimilarItem(this, newItem);
@@ -1879,31 +1879,32 @@ export class ARSActor extends Actor {
                     if (source && source.system?.itemList && source.system.itemList.length) {
                         const createSubItems = [];
                         const addedSubItemIds = [];
-                        for (const subItem of source.system.itemList) {
-                            const subItemId = subItem.uuid.split('.').pop();
-                            console.log('actor.js createEmbeddedDocuments sub-item', { subItem, subItemId });
-                            // we manage 'class' subitems as characters level up
-                            // so if it's a class item we skip it and if the id is same as us we skip it
-                            if (!ARS.levelBasedSubitemTypes.includes(source.type) && subItemId !== source._id) {
-                                // let newSubItem = game.items.get(subItem.id);
-                                let newSubItem = subItem.uuid
-                                    ? await fromUuid(subItem.uuid)
-                                    : await utilitiesManager.getItem(subItem.id);
-                                // if we checked uuid and it doesnt exist, lets try by id because getItem() searches packs for same ID
-                                if (!newSubItem && subItem.uuid) newSubItem = await utilitiesManager.getItem(subItemId);
-                                // console.log("actor.js createEmbeddedDocuments newSubItem 2", { newSubItem });
-                                if (newSubItem) {
-                                    const newItemData = foundry.utils.deepClone(newSubItem.toObject());
-                                    // newItemData.id = subItemId;
-                                    newItemData.sourceuuid = newSubItem.uuid;
-                                    // console.log("actor.js createEmbeddedDocuments", { newItemData });
-                                    if (newItemData) {
-                                        newItemData.system.quantity = subItem.quantity;
-                                        createSubItems.push(newItemData);
+                        if (!ARS.levelBasedSubitemTypes.includes(source.type))
+                            for (const subItem of source.system.itemList) {
+                                const subItemId = subItem.uuid.split('.').pop();
+                                console.log('actor.js createEmbeddedDocuments sub-item', { subItem, subItemId });
+                                // we manage 'class' subitems as characters level up
+                                // so if it's a class item we skip it and if the id is same as us we skip it
+                                if (subItemId !== source._id) {
+                                    // let newSubItem = game.items.get(subItem.id);
+                                    let newSubItem = subItem.uuid
+                                        ? await fromUuid(subItem.uuid)
+                                        : await utilitiesManager.getItem(subItem.id);
+                                    // if we checked uuid and it doesnt exist, lets try by id because getItem() searches packs for same ID
+                                    if (!newSubItem && subItem.uuid) newSubItem = await utilitiesManager.getItem(subItemId);
+                                    // console.log("actor.js createEmbeddedDocuments newSubItem 2", { newSubItem });
+                                    if (newSubItem) {
+                                        const newItemData = foundry.utils.deepClone(newSubItem.toObject());
+                                        // newItemData.id = subItemId;
+                                        newItemData.sourceuuid = newSubItem.uuid;
+                                        // console.log("actor.js createEmbeddedDocuments", { newItemData });
+                                        if (newItemData) {
+                                            newItemData.system.quantity = subItem.quantity;
+                                            createSubItems.push(newItemData);
+                                        }
                                     }
                                 }
                             }
-                        }
 
                         if (createSubItems.length) {
                             const newList = await this.createEmbeddedDocuments('Item', createSubItems, contextopt);
@@ -1931,6 +1932,7 @@ export class ARSActor extends Actor {
                 for (let i = 0; i < items.length; i++) {
                     const item = items[i];
                     switch (item.type) {
+                        case 'race':
                         case 'background':
                             if (this.sheet) {
                                 this.sheet._reconfigureAcademics(item, this.getMaxLevel());
@@ -1966,7 +1968,7 @@ export class ARSActor extends Actor {
                     }
                 }
             } catch (error) {
-                ui.notifications.warn(`Error: ${error}.`);
+                ui.notifications.warn(`actor.js createEmbeddedDocuments: ${error}.`);
                 // console.log("actor.js createEmbeddedDocuments", error);
             }
 
