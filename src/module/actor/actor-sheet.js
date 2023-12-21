@@ -813,7 +813,7 @@ export class ARSActorSheet extends ActorSheet {
                 if (event.ctrlKey) return;
 
                 const element = event.currentTarget;
-                // console.log("actor-sheet.js item-view", { element })
+                console.log('actor-sheet.js item-view', { element });
                 const li = element.closest('li');
                 const item = this.actor.getEmbeddedDocument('Item', li.dataset.id);
                 if (!item) {

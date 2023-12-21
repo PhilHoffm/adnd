@@ -23,8 +23,9 @@
                     {{#each ../system.itemList as |subitem index|}}
                         {{#if (eq subitem.type type) }}
                             <li style="{{#if (gte @root.item.classLevel subitem.level ) }}{{else}}opacity:0.5{{/if}}"
-                                class=" item flexrow" data-type="level" data-uuid="{{subitem.uuid}}"
-                                data-id="{{subitem.id}}" data-index="{{index}}">
+                                class="item flexrow{{#if (gte @root.item.classLevel subitem.level ) }}{{else}} ability-preview{{/if}}"
+                                data-type="level" data-uuid="{{subitem.uuid}}" data-id="{{subitem.id}}"
+                                data-index="{{index}}">
                                 <div class="short-field"><input class="class-subitem-level" type="number"
                                         value="{{subitem.level}}" data-dtype="Number" /></div>
                                 <div class="item-image"><img src="{{subitem.img}}" data-tooltip="{{subitem.name}}"

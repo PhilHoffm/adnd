@@ -256,6 +256,20 @@ export class ARSItemSheet extends ItemSheet {
             });
         }
 
+        // preview an ability item if the character is not high enough yet to have it
+        html.find('.ability-preview').click((event) => {
+            console.log('item-sheet.js ability-preview', { event });
+            const element = event.currentTarget;
+            const li = element.closest('li');
+            const itemUuid = li.dataset.uuid;
+            const item = fromUuidSync(itemUuid);
+            if (!item) {
+                ui.notifications.error(`Item cannot be found in system.`);
+                return;
+            }
+            item.sheet.render(true, { editable: false });
+        });
+
         // Everything below here is only needed if the sheet is editable
         if (!this.options.editable) return;
 
