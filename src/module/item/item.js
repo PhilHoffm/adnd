@@ -157,7 +157,7 @@ export class ARSItem extends Item {
 
     /**getter to determine if item is identified  */
     get isIdentified() {
-        if (game.user.isGM) {
+        if (game.user.isGM || ARS.nonInventoryTypes.includes(this.type)) {
             return true;
         } else {
             const identified = this.system?.attributes ? this.system.attributes.identified : true;
