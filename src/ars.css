@@ -2777,5 +2777,17 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
 
 .item-browser-sheet .flexrow > div:not(:last-child),
 .actor-browser-sheet .flexrow > div:not(:last-child) {
-  margin-right: 5px;
+  padding-right: 4px;
+  padding-left: 2px;
+  padding-top: 3px;
+  padding-bottom: 3px;
+}
+.item-browser-sheet .item-entries > div,
+.actor-browser-sheet .item-entries > div {
+  border-right: 1px solid #000;
+  /* Example: 1px solid black border */
+}
+.item-browser-sheet .item-entries > div:not(.filter-name),
+.actor-browser-sheet .item-entries > div:not(.filter-name) {
+  text-align: center;
 }
