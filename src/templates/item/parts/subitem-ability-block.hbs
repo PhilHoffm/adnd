@@ -22,7 +22,7 @@
                     </div>
                     {{#each ../system.itemList as |subitem index|}}
                         {{#if (eq subitem.type type) }}
-                            <li style="{{#if (and (eq @root.item.type 'class') (lt @root.item.classLevel subitem.level )) }}opacity:0.5{{/if}}"
+                            <li style="{{#if @root.item.isOwned}}{{#if (and (eq @root.item.type 'class') (lt @root.item.classLevel subitem.level )) }}opacity:0.5{{/if}}{{/if}}"
                                 class="item flexrow" data-type="level" data-uuid="{{subitem.uuid}}"
                                 data-id="{{subitem.id}}" data-index="{{index}}">
                                 <div class="short-field"><input class="class-subitem-level" type="number"
@@ -31,7 +31,7 @@
                                         width="24" height="24" />
                                 </div>
                                 <div
-                                    class="text-trunc{{#if (gte @root.item.classLevel subitem.level ) }}{{else}} ability-preview{{/if}}">
+                                    class="text-trunc{{#if @root.item.isOwned}}{{#if (gte @root.item.classLevel subitem.level ) }}{{else}} ability-preview{{/if}}{{/if}}">
                                     {{subitem.name}}
                                 </div>
                                 <div class="item-controls">
