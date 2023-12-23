@@ -455,7 +455,6 @@ export class ARSDamage {
      */
     async sendDamageChatCard(hpDifference, flavor = '') {
         const damageTypeLocalized = this.isDamage ? game.i18n.localize('ARS.damageTypes.' + this.damagetype) : '';
-        console.log('-----------------------');
         const diceHTMLToolTips = await this.roll.getTooltip();
         // if we absorned anyting, create a inser for that html
         const absorbedInformation = this.totalAbsorbed
