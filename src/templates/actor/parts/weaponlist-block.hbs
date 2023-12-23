@@ -65,7 +65,8 @@
                         </div>
                     </li>
                     {{#if item.isRanged}}
-                        <div class="ammo-container">
+                        <div style="text-align:center;font-size:0.75em;" class="ammo-container">
+                            {{localize "ARS.ammo"}}
                             {{#times item.ammoCount}}
                                 <div class="ammo-square {{#if (lt this item.ammoCount)}}filled{{else}}empty{{/if}}">
                                 </div>

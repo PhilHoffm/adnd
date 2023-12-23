@@ -321,6 +321,7 @@ export class ARSTokenDocument extends TokenDocument {
      * @returns name processed with some tests
      */
     getName() {
+        if (!game.ars.config.settings.identificationActor) return this.actor.name;
         // console.log("token.js getName() ARSTokenDocument", this)
         if (['npc', 'lootable'].includes(this?.actor?.type)) {
             if (!game.user.isGM && !this.actor.isIdentified) {
