@@ -2,6 +2,8 @@ import { ARS } from './config.js';
 import * as debug from './debug.js';
 import { ARSSettingsAudio } from './apps/settings-audio.js';
 import { ARSSettingsCombat } from './apps/settings-combat.js';
+import { SocketManager } from './sockets.js';
+import * as utilitiesManager from './utilities.js';
 
 export const registerSystemSettings = function () {
     game.settings.registerMenu('ars', 'arsAudio', {
@@ -276,7 +278,13 @@ export const registerSystemSettings = function () {
         config: true,
         default: false,
         type: Boolean,
-        onChange: (consumeFoodWater) => (CONFIG.ARS.settings.consumeFoodWater = consumeFoodWater),
+        onChange: (consumeFoodWater) => {
+            CONFIG.ARS.settings.consumeFoodWater = consumeFoodWater;
+            // force all clents to refresh actor sheets.
+            SocketManager.notify(game.user.id, game.user.id, 'reRenderActorSheets', {});
+            // refresh this GMs actor sheets
+            utilitiesManager.refreshAllActorSheetsOpened();
+        },
     });
 
     //const automateEncumbrance = game.settings.get("ars", "automateEncumbrance");

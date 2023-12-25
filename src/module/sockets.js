@@ -1,4 +1,5 @@
 import { TradeManager, ARSItemTrade } from './apps/item-trade.js';
+import * as utilitiesManager from './utilities.js';
 
 export class SocketManager {
     /**
@@ -113,6 +114,10 @@ export class SocketManager {
                 break;
             // ----------END User to User trades
 
+            case 'reRenderActorSheets':
+                utilitiesManager.refreshAllActorSheetsOpened();
+                break;
+
             default:
                 console.log('sockets.js socketedCommunication Unknown context.type', { context });
                 break;
@@ -132,7 +137,7 @@ export class SocketManager {
     static notify(senderUserId, targetUserId, type = '', context = {}) {
         console.log('sockets.js socketNotify', { senderUserId, targetUserId, type, context });
 
-        if (!senderUserId || !targetUserId || !type) return;
+        if (!senderUserId || !type) return;
 
         const dataPacket = {
             requestId: randomID(16),

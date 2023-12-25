@@ -3,6 +3,9 @@ import * as effectManager from './effect/effects.js';
 import * as actionManager from './apps/action.js';
 import * as initLibrary from './library.js';
 import * as dialogManager from './dialog.js';
+import { ARSCharacterSheet } from './actor/actor-sheet-character.js';
+import { ARSNPCSheet } from './actor/actor-sheet-npc.js';
+
 import * as debug from './debug.js';
 
 /**
@@ -2545,5 +2548,15 @@ export function getTriggerFormula(
     return undefined;
 }
 
+export function refreshAllActorSheetsOpened() {
+    for (let key in ui.windows) {
+        const app = ui.windows[key];
+        // Check if the window is an instance of ActorSheet
+        if (app instanceof ARSCharacterSheet || app instanceof ARSNPCSheet) {
+            // Re-render the actor sheet
+            app.render(true);
+        }
+    }
+}
 // export async function dothis() {
 // }
