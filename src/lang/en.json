@@ -362,8 +362,8 @@
         },
         "defensestyle": {
             "normal": "Normal",
-            "rear": "Rear (NO-DEX/NO-SHIELD)",
-            "shieldless": "No-Shield"
+            "rear": "Rear (NO DEX/SHIELD)",
+            "shieldless": "Shieldless"
         },
         "deity": "Deity",
         "description": "Description",
@@ -725,6 +725,7 @@
         "total": "Total",
         "treasureType": "Treasure Type",
         "type": "Type",
+        "typedescription": "General type of creature, such as humanoid, undead, fish, animal, etc...",
         "unidentified": "Unidentified",
         "unknown": "Unknown",
         "unknownAction": "Takes Action",

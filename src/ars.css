@@ -143,7 +143,7 @@ ol.subdirectory {
 }
 
 .window-app {
-  font-family: "Sans-serif", "Book Antiqua", "Sitka";
+  font-family: "Arial", "Sans-serif";
 }
 
 .sheet nav.sheet-tabs,
@@ -901,7 +901,7 @@ div.action-resource-trunc > select {
 }
 
 .item-form {
-  font-family: "Sans-serif", "Book Antiqua", "Sitka";
+  font-family: "Arial", "Sans-serif";
 }
 
 .action-sheet > section > form > section > div.short-editor > div > div {

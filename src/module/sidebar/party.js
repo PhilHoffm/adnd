@@ -679,12 +679,10 @@ export class PartySidebar extends SidebarTab {
      */
     async partyLongRest(event) {
         event.preventDefault();
-        if (await dialogManager.confirm('Longrest for all party members?')) {
-            const consumeProvisions = await dialogManager.confirm('Party Should Consume Provisions?', 'Confirm Provisions');
-            // for (const member of this.getMembers()) {
+        const rest = await dialogManager.askLongRest();
+        if (!rest.cancel && rest.longRest) {
             for (const actor of this.getMemberArray()) {
-                // const actor = game.actors.get(member.id);
-                if (actor) await this.longRest(actor, consumeProvisions);
+                if (actor) await this.longRest(actor, rest.consumeProvisions);
             }
             game.time.advance(CONFIG.time.hourTime * 8);
         }

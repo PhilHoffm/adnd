@@ -94,6 +94,62 @@ export async function confirm(question = `<p>Are you sure?</p>`, title = 'Confir
 
 /**
  *
+ * Confirm long rest and if provisions (food/water) should be consumed.
+ *
+ * @param {*} title
+ * @param {*} options
+ * @returns
+ */
+export async function askLongRest(title = 'Long Rest Options', options = {}) {
+    // Create the dialog content with checkboxes
+    const content = `
+    <form>
+        <div>
+            <label>
+            <input type="checkbox" name="longRest" checked>
+            Take a Long Rest
+            </label>
+        </div>
+        <div>
+            <label>
+            <input type="checkbox" name="consumeProvisions" checked>
+            Consume Provisions
+            </label>
+        </div>
+        <hr />
+    </form>
+    `;
+
+    return new Promise((resolve) => {
+        const dialog = new Dialog({
+            title,
+            content,
+            buttons: {
+                confirm: {
+                    icon: '<i class="fas fa-check"></i>',
+                    label: 'Confirm',
+                    callback: (html) => {
+                        const longRest = html.find('[name="longRest"]').is(':checked');
+                        const consumeProvisions = html.find('[name="consumeProvisions"]').is(':checked');
+                        resolve({ longRest, consumeProvisions });
+                    },
+                },
+                cancel: {
+                    icon: '<i class="fas fa-times"></i>',
+                    label: 'Cancel',
+                    callback: () => resolve({ cancel: true }),
+                },
+            },
+            default: 'confirm',
+            close: () => resolve({ cancel: true }),
+            ...options,
+        });
+        dialog.render(true);
+    });
+}
+
+/**
+ *
  * Get a situational modifer value
  *
  * @param {*} min

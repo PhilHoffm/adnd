@@ -174,6 +174,30 @@
 
             <tr>
                 <td class="npc-data-label">
+                    <label class="resource-label">{{ localize "ARS.alignment" }}</label>
+                </td>
+                <td class="npc-data-input">
+                    <select class="selector" name="system.details.alignment">
+                        {{#select system.details.alignment}}
+                            {{#each config.alignmentTypes as |name type|}}
+                                <option value="{{type}}">{{localize name}}</option>
+                            {{/each}}
+                        {{/select}}
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="npc-data-label">
+                    <label class="resource-label" data-tooltip="ARS.typedescription" >{{ localize "ARS.type" }}</label>
+                </td>
+                <td class="npc-data-input">
+                    <input type="text" name="system.details.type" value="{{system.details.type}}" />
+                </td>
+            </tr>
+
+            <tr>
+                <td class="npc-data-label">
                     <label for="system.morale" class="resource-label">{{ localize "ARS.morale" }}</label>
                 </td>
                 <td class="npc-data-input">
@@ -187,21 +211,6 @@
                 </td>
                 <td class="npc-data-input">
                     <input name="system.xp.value" type="text" value="{{system.xp.value}}" data-dtype="String" />
-                </td>
-            </tr>
-
-            <tr>
-                <td class="npc-data-label">
-                    <label class="resource-label">{{ localize "ARS.alignment" }}</label>
-                </td>
-                <td class="npc-data-input">
-                    <select class="selector" name="system.details.alignment">
-                        {{#select system.details.alignment}}
-                            {{#each config.alignmentTypes as |name type|}}
-                                <option value="{{type}}">{{localize name}}</option>
-                            {{/each}}
-                        {{/select}}
-                    </select>
                 </td>
             </tr>
 
@@ -287,15 +296,6 @@
                 </td>
                 <td class="npc-data-input">
                     <input type="text" name="system.treasureType" value="{{system.treasureType}}" />
-                </td>
-            </tr>
-
-            <tr>
-                <td class="npc-data-label">
-                    <label class="resource-label">{{ localize "ARS.type" }}</label>
-                </td>
-                <td class="npc-data-input">
-                    <input type="text" name="system.details.type" value="{{system.details.type}}" />
                 </td>
             </tr>
 
