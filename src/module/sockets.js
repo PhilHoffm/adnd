@@ -137,7 +137,10 @@ export class SocketManager {
     static notify(senderUserId, targetUserId, type = '', context = {}) {
         console.log('sockets.js socketNotify', { senderUserId, targetUserId, type, context });
 
-        if (!senderUserId || !type) return;
+        if (!senderUserId || !type) {
+            ui.notifications.error(`scokets.js notify:Required senderUserId or type missing.`);
+            return;
+        }
 
         const dataPacket = {
             requestId: randomID(16),
