@@ -4,6 +4,7 @@
  *
  */
 import * as debug from '../debug.js';
+import { ARS } from '../config.js';
 
 export function migrationChecks() {
     const needsUpgrade = '2023.08.17';
@@ -845,6 +846,7 @@ class ARSChangeLogView extends Application {
         const data = await super.getData();
 
         data.gameSystem = game.system;
+        data.ARS = ARS;
 
         return data;
     }

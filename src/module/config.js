@@ -70,6 +70,15 @@ ARS.icons = {
  * When we insert help links in a html doc we can reference this so that it's in a central locale to change
  */
 ARS.HELP = {
+    ruleset: {
+        general: {
+            pack: 'ars.ruleset-documentation',
+            hash: '',
+            uuid: 'Compendium.ars.ruleset-documentation.JournalEntry.kzvNpONYJCTf5kXR',
+            id: 'kzvNpONYJCTf5kX',
+            type: 'JournalEntryPage',
+        },
+    },
     actor: {
         importtools: {
             pack: 'ars.ruleset-documentation',

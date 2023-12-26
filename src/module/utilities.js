@@ -2558,5 +2558,23 @@ export function refreshAllActorSheetsOpened() {
         }
     }
 }
+
+/**
+ *
+ * Pass text in, returns an array of all unique words in lower case
+ *
+ * @param {*} text
+ * @returns {Array}
+ */
+export function getUniqueWordsAsArray(text) {
+    // Convert the text to lowercase and then split into words using a regular expression.
+    const words = text.toLowerCase().match(/\b\w+\b/g);
+
+    // Use a Set to remove duplicates and then convert it back to an array
+    const uniqueWords = Array.from(new Set(words));
+
+    return uniqueWords;
+}
+
 // export async function dothis() {
 // }
