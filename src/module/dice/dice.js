@@ -380,7 +380,7 @@ export class ARSDice {
                       }
                   );
             if (!this.roll) {
-                const rolledDamage = await damageDiceRoll.rollDamage();
+                const rolledDamage = await damageDiceRoll.rollDamage(isDamage);
                 if (!rolledDamage) return;
                 this.roll = damageDiceRoll;
             }

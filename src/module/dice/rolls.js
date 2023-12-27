@@ -840,13 +840,13 @@ export class ARSRollDamage extends ARSRollCombat {
      *
      * @returns { {Number} mod, {String} rollMode, {String} acLocation }
      */
-    async _getWeaponDamageSitational() {
+    async _getWeaponDamageSitational(isDamage = true) {
         const flavor = this.weapon ? await this.weapon.getStatBlock() : this.action ? `${this.action.name}` : 'Damaging ...';
 
         const situational = await dialogManager.getDamage(
-            game.i18n.localize('ARS.dialog.damage'),
+            isDamage ? game.i18n.localize('ARS.dialog.damage') : game.i18n.localize('ARS.dialog.heal'),
             game.i18n.localize('ARS.dialog.cancel'),
-            game.i18n.localize('ARS.dialog.damagedetails'),
+            isDamage ? game.i18n.localize('ARS.dialog.damagedetails') : game.i18n.localize('ARS.dialog.healdetails'),
             flavor,
             this.event
         );
@@ -955,8 +955,8 @@ export class ARSRollDamage extends ARSRollCombat {
     /**
      * Get damage formula and all modifiers for weapon damage
      */
-    async getDamageMods() {
-        const situational = this.options.skipSitiational ? undefined : await this._getWeaponDamageSitational();
+    async getDamageMods(isDamage = true) {
+        const situational = this.options.skipSitiational ? undefined : await this._getWeaponDamageSitational(isDamage);
         if (!this.options.skipSitiational && situational && situational.cancel) return undefined;
 
         const weaponFormula = await this.getWeaponFormulas('damage');
@@ -1048,8 +1048,8 @@ export class ARSRollDamage extends ARSRollCombat {
         return this;
     }
 
-    async rollDamage() {
-        const damagedRolled = await this.getDamageMods();
+    async rollDamage(isDamage = true) {
+        const damagedRolled = await this.getDamageMods(isDamage);
         if (!damagedRolled) return undefined;
 
         let rollOptions = { rollMode: this.rollMode, maximize: this.damageStyle === 'max', async: true };
