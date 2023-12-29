@@ -951,4 +951,92 @@ export class ARSTokenLayer extends TokenLayer {
         // return cls.create(td, { parent: canvas.scene });
         return td.constructor.create(td, { parent: canvas.scene });
     }
+
+    // async _onDropActorData(event, data) {
+    //     // console.log("overrides.js _onDropActorData", { event, data });
+
+    //     // Ensure the user has permission to drop the actor and create a Token
+    //     if (!game.user.can('TOKEN_CREATE')) {
+    //         return ui.notifications.warn(`You do not have permission to create new Tokens!`);
+    //     }
+
+    //     //** new code -cel
+    //     let actor = await game.actors.get(data.id);
+    //     //** end new code -cel
+
+    //     // Acquire dropped data and import the actor
+    //     if (!actor) actor = await Actor.implementation.fromDropData(data);
+    //     if (!actor.isOwner) {
+    //         return ui.notifications.warn(`You do not have permission to create a new Token for the ${actor.name} Actor.`);
+    //     }
+    //     if (actor.compendium) {
+    //         const actorData = game.actors.fromCompendium(actor);
+    //         // actor = await Actor.implementation.create(actorData);
+    //         //** new piece -cel
+    //         actor = await Actor.implementation.create({ ...actorData, id: data.id, _id: data.id }, { keepId: true });
+    //         const dumpfolder = await utilitiesManager.getFolder('Map Drops', 'Actor');
+    //         // console.log("overrides.js _onDropActorData", { dumpfolder });
+    //         // actor.update({ 'folder': dumpfolder.id });
+    //         // without the delay see .hud errors
+    //         const _timeout = setTimeout(() => actor.update({ folder: dumpfolder.id }), 300);
+    //         //** end new piece -cel
+    //     }
+
+    //     // Prepare the Token data
+    //     const td = await actor.getTokenDocument({
+    //         x: data.x,
+    //         y: data.y,
+    //         hidden: event.altKey,
+    //     });
+
+    //     // Find an unoccupied position
+    //     const unoccupiedPosition = await this.#findUnoccupiedPosition(
+    //         td.x,
+    //         td.y,
+    //         actor.data.data.token.width,
+    //         actor.data.data.token.height
+    //     );
+    //     if (!unoccupiedPosition) {
+    //         return ui.notifications.warn(`No unoccupied space found for the ${actor.name} Token.`);
+    //     }
+
+    //     td.updateSource({
+    //         x: unoccupiedPosition.x,
+    //         y: unoccupiedPosition.y,
+    //     });
+
+    //     // Validate the final position
+    //     if (!canvas.dimensions.rect.contains(td.x, td.y)) return false;
+
+    //     // Submit the Token creation request and activate the Tokens layer
+    //     this.activate();
+    //     return td.constructor.create(td, { parent: canvas.scene });
+    // }
+
+    // async #findUnoccupiedPosition(startX, startY, tokenWidth, tokenHeight) {
+    //     let radius = 0;
+    //     while (radius < canvas.dimensions.width) {
+    //         for (let x = -radius; x <= radius; x++) {
+    //             for (let y = -radius; y <= radius; y++) {
+    //                 if (Math.abs(x) !== radius && Math.abs(y) !== radius) continue;
+    //                 const checkX = startX + x * canvas.grid.size;
+    //                 const checkY = startY + y * canvas.grid.size;
+    //                 if (this.#isPositionUnoccupied(checkX, checkY, tokenWidth, tokenHeight)) {
+    //                     return { x: checkX, y: checkY };
+    //                 }
+    //             }
+    //         }
+    //         radius++;
+    //     }
+    //     return null;
+    // }
+
+    // #isPositionUnoccupied(x, y, tokenWidth, tokenHeight) {
+    //     const occupied = canvas.tokens.placeables.some((token) => {
+    //         const overlapsX = x < token.x + token.width * canvas.grid.w && x + tokenWidth * canvas.grid.w > token.x;
+    //         const overlapsY = y < token.y + token.height * canvas.grid.h && y + tokenHeight * canvas.grid.h > token.y;
+    //         return overlapsX && overlapsY;
+    //     });
+    //     return !occupied;
+    // }
 }
