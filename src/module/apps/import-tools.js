@@ -70,10 +70,15 @@ export class ImportManager {
                 // Function to parse the table text
                 function parseTableText(text) {
                     let lines = text.trim().split('\n');
+                    console.log('Total lines found: ', lines.length); // Log the number of lines
                     return lines
-                        .map((line) => {
-                            let match = line.match(/^(\d{1,2})(-\d{1,2})?\s+(.+)/);
-                            if (!match) return null; // Skip lines that don't match the pattern
+                        .map((line, index) => {
+                            console.log('Processing line ' + (index + 1) + ': ', line); // Log each line
+                            let match = line.match(/^(\d+)(-\d+)?\s+(.+)/);
+                            if (!match) {
+                                console.log('No match for line: ', line); // Log if no match is found
+                                return null;
+                            }
 
                             let min = parseInt(match[1]);
                             let max = match[2] ? parseInt(match[2].substring(1)) : min; // Use min if max is not provided
@@ -104,6 +109,7 @@ export class ImportManager {
                         ]);
                     }
 
+                    // show the new table
                     newTable.sheet.render(true);
                     // Output a message to the console
                     console.log(`RollTable '${tableName}' created with ${parsedEntries.length} entries.`);
@@ -121,7 +127,8 @@ export class ImportManager {
                         <div class="form-group">
                             <label>
                                 <div class="flexrow">
-                                    <div>Table Text:<div><div>01-08 Result Text</div>
+                                    <div>Table Text:<div>
+                                    <div>01-08 Result Text</div>
                                     <div>09-20 Other Text result</div>
                                 </div>
                             </label>
