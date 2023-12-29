@@ -6,7 +6,7 @@ import * as initLibrary from '../library.js';
 
 export class ARSItemBrowserManager {
     static addItemBrowserButton(app, html) {
-        console.log('item-browser.js addBrowserButton', { app, html });
+        // console.log('item-browser.js addBrowserButton', { app, html });
         if (app.id == 'compendium' || app.id == 'items' || app.id == 'items-popout' || app.id == 'compendium-popout') {
             const browserButton = $(
                 `<button class='item-browser' data-tooltip='Browse Items'> ` +

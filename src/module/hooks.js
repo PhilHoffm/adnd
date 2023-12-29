@@ -685,6 +685,7 @@ export default function () {
         ARSItemBrowserManager.addItemBrowserButton(app, html);
         ARSActorBrowserManager.addActorBrowserButton(app, html);
         ImportManager.addImportActorButton(app, html);
+        ImportManager.addImportTableButton(app, html);
     });
 
     Hooks.on('renderPlayerList', (app, html) => {

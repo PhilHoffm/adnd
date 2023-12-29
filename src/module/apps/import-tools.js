@@ -51,6 +51,107 @@ export class ImportManager {
             html.find('.npc-import-buttons').prepend(npctextbutton);
         }
     }
+
+    static addImportTableButton(app, html) {
+        console.log('import-tools.js addImportTableButton', { app, html });
+        if (game.user.isGM && app.id == 'tables') {
+            const flexBlock = $(`<div class='table-import-buttons' style='display: flex;flex-direction: row;'>` + `</div>`);
+            html.find('.header-actions').append(flexBlock);
+
+            const importButton = $(
+                `<button class='import-manager' data-tooltip='Import Table From Text'> ` +
+                    `<i class='fas fa-user-plus'></i>` +
+                    `Import Table` +
+                    `</button>`
+            );
+
+            importButton.click(function (env) {
+                let _MAX_ROLL = 0;
+                // Function to parse the table text
+                function parseTableText(text) {
+                    let lines = text.trim().split('\n');
+                    return lines
+                        .map((line) => {
+                            let match = line.match(/^(\d{1,2})(-\d{1,2})?\s+(.+)/);
+                            if (!match) return null; // Skip lines that don't match the pattern
+
+                            let min = parseInt(match[1]);
+                            let max = match[2] ? parseInt(match[2].substring(1)) : min; // Use min if max is not provided
+                            let description = match[3];
+                            if (max > _MAX_ROLL) _MAX_ROLL = max;
+                            return { min, max, description };
+                        })
+                        .filter((entry) => entry !== null); // Filter out any null entries
+                }
+
+                // Function to create the RollTable
+                async function createRollTable(tableName, tableText) {
+                    let parsedEntries = parseTableText(tableText);
+
+                    // Create a new RollTable
+                    let newTable = await RollTable.create({
+                        name: tableName,
+                        formula: `1d${_MAX_ROLL}`,
+                    });
+
+                    // Add entries to the RollTable
+                    for (let entry of parsedEntries) {
+                        await newTable.createEmbeddedDocuments('TableResult', [
+                            {
+                                range: [entry.min, entry.max],
+                                text: entry.description,
+                            },
+                        ]);
+                    }
+
+                    newTable.sheet.render(true);
+                    // Output a message to the console
+                    console.log(`RollTable '${tableName}' created with ${parsedEntries.length} entries.`);
+                }
+
+                // Create a dialog for user input
+                let d = new Dialog({
+                    title: 'Create Custom Table',
+                    content: `
+                    <form>
+                        <div class="form-group">
+                            <label>Table Name:</label>
+                            <input type="text" id="table-name" name="table-name" placeholder="Enter table name" style="width: 100%;"/>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <div class="flexrow">
+                                    <div>Table Text:<div><div>01-08 Result Text</div>
+                                    <div>09-20 Other Text result</div>
+                                </div>
+                            </label>
+                            <textarea id="table-text" name="table-text" rows="10" style="width: 100%;"></textarea>
+                        </div>
+                    </form>
+                    `,
+                    buttons: {
+                        ok: {
+                            icon: "<i class='fas fa-check'></i>",
+                            label: 'Submit',
+                            callback: (html) => {
+                                let tableName = html.find('#table-name').val();
+                                let tableText = html.find('#table-text').val();
+                                createRollTable(tableName, tableText);
+                            },
+                        },
+                    },
+                    default: 'ok',
+                    render: (html) => console.log('Registering interactivity in the rendered dialog'),
+                    close: (html) => console.log('Dialog closed'),
+                });
+
+                d.render(true);
+            });
+
+            // html.find(".header-actions").append(statblockImportButton);
+            html.find('.table-import-buttons').prepend(importButton);
+        }
+    }
 } // end ImportManager
 
 export class ImportSheet extends FormApplication {
