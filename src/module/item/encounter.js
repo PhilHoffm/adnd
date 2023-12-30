@@ -44,19 +44,54 @@ export async function encounterDrop(item, dropData) {
             }
 
             // Update dx, dy based on direction
+            // switch (direction) {
+            //     case 0:
+            //         dx++;
+            //         break; // Move right
+            //     case 1:
+            //         dy++;
+            //         break; // Move down
+            //     case 2:
+            //         dx--;
+            //         break; // Move left
+            //     case 3:
+            //         dy--;
+            //         break; // Move up
+            // }
+
             switch (direction) {
-                case 0:
+                case 0: // Move right
                     dx++;
-                    break; // Move right
-                case 1:
+                    break;
+                case 1: // Move down
                     dy++;
-                    break; // Move down
-                case 2:
+                    break;
+                case 2: // Move left
                     dx--;
-                    break; // Move left
-                case 3:
+                    break;
+                case 3: // Move up
                     dy--;
-                    break; // Move up
+                    break;
+
+                case 4: // Move up right
+                    dx++;
+                    dy--;
+                    break;
+
+                case 5: // Move up left
+                    dx--;
+                    dy--;
+                    break;
+
+                case 6: // Move down left
+                    dx--;
+                    dy++;
+                    break;
+
+                case 7: // Move down right
+                    dx++;
+                    dy++;
+                    break;
             }
 
             stepCount++;
@@ -64,6 +99,7 @@ export async function encounterDrop(item, dropData) {
                 stepCount = 0;
                 direction = (direction + 1) % 4; // Change direction
                 if (direction === 0 || direction === 2) steps++; // Increase step size every full cycle
+                // if (direction === 0) steps++; // Increase step size every full cycle
             }
             // console.log(
             //     `encounter.js isPositionUnoccupied() x${checkX} y${checkY} w${canvas.grid.width} h${canvas.grid.height}`
@@ -190,32 +226,33 @@ export async function encounterDrop(item, dropData) {
 
                     // console.log(`encounter.js ...START EncounterDrop() getTokenDocument`, { td });
 
-                    const tokenPosision = getNextSpiralPosition(
-                        dropData.x,
-                        dropData.y,
-                        td.width,
-                        td.height,
-                        i,
-                        canvas.grid.size
-                    );
+                    // const tokenPosision = getNextSpiralPosition(
+                    //     dropData.x,
+                    //     dropData.y,
+                    //     td.width,
+                    //     td.height,
+                    //     i,
+                    //     canvas.grid.size
+                    // );
+                    // await td.updateSource({
+                    //     x: tokenPosision.x,
+                    //     y: tokenPosision.y,
+                    // });
+                    // console.log(`encounter.js EncounterDrop() updateSource`, { td, tokenPosision });
 
                     // Find an unoccupied position
-                    // const unoccupiedPosition = findUnoccupiedPosition(td.x, td.y, td.width, td.height);
-                    // if (!unoccupiedPosition) {
-                    //     ui.notifications.warn(`No unoccupied space found for the ${actor.name} Token.`);
-                    //     continue;
-                    // }
-                    // await td.updateSource({
-                    //     x: unoccupiedPosition.x,
-                    //     y: unoccupiedPosition.y,
-                    // });
-
+                    const unoccupiedPosition = findUnoccupiedPosition(td.x, td.y, td.width, td.height);
+                    if (!unoccupiedPosition) {
+                        // ui.notifications.warn(`No unoccupied space found for the ${actor.name} Token.`);
+                        console.warn(`No unoccupied space found for the ${actor.name} Token.`);
+                        continue;
+                    }
                     await td.updateSource({
-                        x: tokenPosision.x,
-                        y: tokenPosision.y,
+                        x: unoccupiedPosition.x,
+                        y: unoccupiedPosition.y,
                     });
 
-                    console.log(`encounter.js EncounterDrop() updateSource`, { td, tokenPosision });
+                    console.log(`encounter.js EncounterDrop() updateSource`, { td, unoccupiedPosition });
 
                     // Validate the final position
                     if (!canvas.dimensions.rect.contains(td.x, td.y)) continue;
