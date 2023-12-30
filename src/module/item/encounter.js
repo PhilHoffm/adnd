@@ -132,74 +132,74 @@ export async function encounterDrop(item, dropData) {
         });
     }
 
-    function getNextSpiralPosition(startX, startY, tokenWidth, tokenHeight, step, gridSize) {
-        let thisStep = step;
-        const startDirection = step % 8;
-        // let first = true;
-        let distanceMultiplier = 1;
-        let x = startX,
-            y = startY;
+    // function getNextSpiralPosition(startX, startY, tokenWidth, tokenHeight, step, gridSize) {
+    //     let thisStep = step;
+    //     const startDirection = step % 8;
+    //     // let first = true;
+    //     let distanceMultiplier = 1;
+    //     let x = startX,
+    //         y = startY;
 
-        while (x > 0 && y > 0 && x < canvas.grid.width && y < canvas.grid.height) {
-            // Directions: 0 = right, 1 = down, 2 = left, 3 = up
-            let direction = thisStep % 8;
-            let distance = Math.floor((thisStep + 2) / 8);
+    //     while (x > 0 && y > 0 && x < canvas.grid.width && y < canvas.grid.height) {
+    //         // Directions: 0 = right, 1 = down, 2 = left, 3 = up
+    //         let direction = thisStep % 8;
+    //         let distance = Math.floor((thisStep + 2) / 8);
 
-            switch (direction) {
-                case 0: // Move right
-                    x += distance * gridSize;
-                    break;
-                case 1: // Move down
-                    y += distance * gridSize;
-                    break;
-                case 2: // Move left
-                    x -= distance * gridSize;
-                    break;
-                case 3: // Move up
-                    y -= distance * gridSize;
-                    break;
+    //         switch (direction) {
+    //             case 0: // Move right
+    //                 x += distance * gridSize;
+    //                 break;
+    //             case 1: // Move down
+    //                 y += distance * gridSize;
+    //                 break;
+    //             case 2: // Move left
+    //                 x -= distance * gridSize;
+    //                 break;
+    //             case 3: // Move up
+    //                 y -= distance * gridSize;
+    //                 break;
 
-                case 4: // Move up right
-                    x += distance * gridSize;
-                    y -= distance * gridSize;
-                    break;
+    //             case 4: // Move up right
+    //                 x += distance * gridSize;
+    //                 y -= distance * gridSize;
+    //                 break;
 
-                case 5: // Move up left
-                    x -= distance * gridSize;
-                    y -= distance * gridSize;
-                    break;
+    //             case 5: // Move up left
+    //                 x -= distance * gridSize;
+    //                 y -= distance * gridSize;
+    //                 break;
 
-                case 6: // Move down left
-                    x -= distance * gridSize;
-                    y += distance * gridSize;
-                    break;
+    //             case 6: // Move down left
+    //                 x -= distance * gridSize;
+    //                 y += distance * gridSize;
+    //                 break;
 
-                case 7: // Move down right
-                    x += distance * gridSize;
-                    y += distance * gridSize;
-                    break;
-            }
+    //             case 7: // Move down right
+    //                 x += distance * gridSize;
+    //                 y += distance * gridSize;
+    //                 break;
+    //         }
 
-            const gridWidth = tokenWidth * canvas.grid.w;
-            const gridHeight = tokenHeight * canvas.grid.h;
-            const snappedPosition = canvas.grid.getSnappedPosition(x, y);
-            const newLocation = {
-                x: snappedPosition.x + canvas.grid.w / 2 - gridWidth / 2,
-                y: snappedPosition.y + canvas.grid.h / 2 - gridHeight / 2,
-            };
+    //         const gridWidth = tokenWidth * canvas.grid.w;
+    //         const gridHeight = tokenHeight * canvas.grid.h;
+    //         const snappedPosition = canvas.grid.getSnappedPosition(x, y);
+    //         const newLocation = {
+    //             x: snappedPosition.x + canvas.grid.w / 2 - gridWidth / 2,
+    //             y: snappedPosition.y + canvas.grid.h / 2 - gridHeight / 2,
+    //         };
 
-            // if (isPositionUnoccupied(newLocation.x, newLocation.y, tokenWidth, tokenHeight)) {
-            // console.log(`encounter.js isPositionUnoccupied() SET:`, { newLocation });
-            // usedLocations.push(`${newLocation.x}:${newLocation.y}`);
-            return newLocation;
-            // }
-            // if (!first && startDirection == direction) distanceMultiplier = distanceMultiplier * 2;
-            // thisStep++;
-            // first = false;
-        }
-        console.log(`encounter.js getNextSpiralPosition() NO EMPTY SPACE`);
-        return undefined;
-    }
+    //         // if (isPositionUnoccupied(newLocation.x, newLocation.y, tokenWidth, tokenHeight)) {
+    //         // console.log(`encounter.js isPositionUnoccupied() SET:`, { newLocation });
+    //         // usedLocations.push(`${newLocation.x}:${newLocation.y}`);
+    //         return newLocation;
+    //         // }
+    //         // if (!first && startDirection == direction) distanceMultiplier = distanceMultiplier * 2;
+    //         // thisStep++;
+    //         // first = false;
+    //     }
+    //     console.log(`encounter.js getNextSpiralPosition() NO EMPTY SPACE`);
+    //     return undefined;
+    // }
 
     if (item) {
         for await (const npcr of item.system.npcList) {
