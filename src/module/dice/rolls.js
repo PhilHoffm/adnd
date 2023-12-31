@@ -29,6 +29,7 @@ export class ARSRollBase extends Roll {
 
         this.rawformula = formula;
         this.originalFormula = formula;
+        this.variant = parseInt(game.ars.config.settings.systemVariant) ?? 0;
         // console.log('rolls.js class ARSRollBase constructor()', this, { formula, rollData, options });
     }
 }
@@ -45,7 +46,6 @@ export class ARSRoll extends ARSRollBase {
      */
     constructor(formula, rollData = {}, options = {}) {
         super(formula, rollData, options);
-        this.variant = parseInt(game.ars.config.settings.systemVariant) ?? 0;
     }
 
     static CHAT_TEMPLATE = 'systems/ars/templates/dice/dice-roll.hbs';

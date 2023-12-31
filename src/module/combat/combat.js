@@ -10,7 +10,7 @@ export class CombatManager {
      * @returns
      */
     static armorDamage(damage) {
-        if (damage.roll.variant !== '2' || !game.ars.config.settings.useArmorDamage) {
+        if (damage.roll.variant != '2' || !game.ars.config.settings.useArmorDamage) {
             return; // Early return for conditions not met
         }
 

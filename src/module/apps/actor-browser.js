@@ -19,8 +19,16 @@ export class ARSActorBrowserManager {
                     `</button>`
             );
 
-            browserButton.click(function (env) {
+            browserButton.click(async function (env) {
                 console.log('actor-browser.js browserButton', { env });
+                // const packItems = await utilitiesManager.getPackItems('Item', game.user.isGM);
+                if (game.ars.library?.loadingActors) {
+                    ui.notifications.warn(`Actor browser is still loading pack data...`);
+                    return;
+                } else if (!game?.ars?.library?.packs?.actors) {
+                    ui.notifications.warn(`Actor browser is loading pack data...this could take sometime, please wait.`);
+                    await initLibrary.buildPackActorList();
+                }
                 if (!game.ars.ui.actorbrowser) {
                     // if (!game?.ars?.library?.packs?.actors)
                     //     ui.notifications.warn(`Actor browser is loading data...please wait.`);
@@ -196,7 +204,7 @@ export class ARSActorBrowser extends Application {
         searchEvents.change((event) => this._searchGeneral(event));
         searchSubmit.click((event) => this._performSearch(event));
         refreshCompendiums.click(async (event) => {
-            initLibrary.buildPackItemList().then(() => {
+            initLibrary.buildPackActorList().then(() => {
                 game.ars.ui.actorbrowser.render(true);
             });
         });
@@ -262,11 +270,6 @@ export class ARSActorBrowser extends Application {
     /** @override to add item population */
     async _render(force = false, options = {}) {
         let worldItems = [];
-        // const packItems = await utilitiesManager.getPackItems('Item', game.user.isGM);
-        if (!game?.ars?.library?.packs?.actors) {
-            ui.notifications.warn(`Actor browser is loading pack data...please wait.`);
-            return;
-        }
         const packItems = game.ars.library.packs.actors;
         // console.log("actor-browser.js _render", { packItems });
 

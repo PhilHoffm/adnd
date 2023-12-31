@@ -15,18 +15,42 @@ export async function buildPackItemList() {
     });
     const packItems = await utilitiesManager.getPackItems('Item', game.user.isGM);
 
+    // let packActors = [];
+    // if (game.user.isGM) packActors = await utilitiesManager.getPackItems('Actor', game.user.isGM);
+
+    if (!game.ars.library.packs?.items) mergeObject(game.ars.library.packs, { items: packItems });
+    else game.ars.library.packs.items = packItems;
+
+    console.log('Pack list built as game.ars.library.packs.items', {
+        packItems,
+    });
+}
+
+export async function buildPackActorList() {
+    if (game.ars.library.loadingActors) return;
+
+    game.ars.library.loadingActors = true;
+    console.log('Building pack actors list for game.ars.library.packs.actors', {
+        game,
+    });
+
     let packActors = [];
     if (game.user.isGM) packActors = await utilitiesManager.getPackItems('Actor', game.user.isGM);
 
-    game.ars.library['packs'] = { items: packItems, actors: packActors };
-    console.log('Pack list built as game.ars.library.packs.*', {
-        packItems,
+    if (!game.ars.library.packs?.actors) mergeObject(game.ars.library.packs, { actors: packActors });
+    else game.ars.library.packs.actors = packActors;
+    console.log('Pack list built as game.ars.library.packs.actors', {
         packActors,
     });
+    game.ars.library.loadingActors = false;
 }
 
 export default async function () {
     game.ars.library = {
+        packs: {
+            items: undefined,
+            actors: undefined,
+        },
         const: {
             location: {
                 CARRIED: 'carried',
