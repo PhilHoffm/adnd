@@ -411,7 +411,7 @@ export class ImportSheet extends FormApplication {
             specialAttacks: { matchStrings: ['SA'], type: 'string' },
             magicresist: { matchStrings: ['MR'], type: 'string' },
             move: { matchStrings: ['MV', 'MOVE'], type: 'string' },
-            thaco: { matchStrings: ['THACO'], type: 'number' },
+            thaco: { matchStrings: ['THACO', 'THAC0'], type: 'number' },
             numAttacks: { matchStrings: ['#AT'], type: 'number' },
             damage: { matchStrings: ['Dmg'], type: 'string' },
             size: { matchStrings: ['SZ', 'SIZE'], type: 'string' },
