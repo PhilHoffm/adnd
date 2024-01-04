@@ -53,7 +53,7 @@ export class ImportManager {
     }
 
     static addImportTableButton(app, html) {
-        console.log('import-tools.js addImportTableButton', { app, html });
+        // console.log('import-tools.js addImportTableButton', { app, html });
         if (game.user.isGM && app.id == 'tables') {
             const flexBlock = $(`<div class='table-import-buttons' style='display: flex;flex-direction: row;'>` + `</div>`);
             html.find('.header-actions').append(flexBlock);

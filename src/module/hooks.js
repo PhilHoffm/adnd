@@ -80,7 +80,7 @@ export default function () {
      * when a update is triggered for an effect we check vision/light on token settings
      */
     Hooks.on('updateItemLocationState', (actor, item) => {
-        console.log('hooks.js updateItemLocationState', { actor, item });
+        // console.log('hooks.js updateItemLocationState', { actor, item });
         // if (game.user.isGM) {
         //     actor.getToken()?.object.updateAuras();
         // }
@@ -88,7 +88,7 @@ export default function () {
 
     Hooks.on('updateItem', (item, context, diff, id) => {
         if (game.user.isGM) {
-            console.log('hooks.js updateItem', { item, context, diff, id });
+            // console.log('hooks.js updateItem', { item, context, diff, id });
             if (
                 item.actor &&
                 (context?.system?.attributes?.hasOwnProperty('identified') || context?.system?.hasOwnProperty('location'))
