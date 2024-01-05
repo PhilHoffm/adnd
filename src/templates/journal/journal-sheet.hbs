@@ -16,7 +16,7 @@
         {{/select}}
     </select>
 
-    {{editor enrichedBiography target="content" button=true editable=editable}}
+    {{editor enrichedBiography target="content" button=true editable=editable engine="prosemirror"}}
     {{#if editable}}
         <button type="submit" name="submit"><i class="fas fa-feather-alt"></i> {{ localize "JOURNAL.Submit"}}</button>
     {{/if}}

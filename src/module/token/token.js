@@ -110,7 +110,7 @@ export class ARSToken extends Token {
     }
 
     updateActiveEffectAura() {
-        if (this.document.actor) {
+        if (this?.document?.actor) {
             // get all the aura effects that are active
             const auraEffects = this.document.actor?.getActiveEffects().filter((effect) => {
                 return effect.changes.some((changes) => {
@@ -321,7 +321,7 @@ export class ARSTokenDocument extends TokenDocument {
      * @returns name processed with some tests
      */
     getName() {
-        if (!game.ars.config.settings.identificationActor) return this.actor.name;
+        if (!game.ars.config.settings.identificationActor) return this?.actor?.name || this.name;
         // console.log("token.js getName() ARSTokenDocument", this)
         if (['npc', 'lootable'].includes(this?.actor?.type)) {
             if (!game.user.isGM && !this.actor.isIdentified) {
@@ -561,7 +561,7 @@ export class ARSTokenDocument extends TokenDocument {
         if (game.user.isGM && game.ars.config.settings.automateVision) {
             const [sight, detectionModes] = this.getSightSettings();
             // Check if the actor has the 'blind' status effect
-            const blind = this.actor.hasStatusEffect('blind');
+            const blind = this?.actor?.hasStatusEffect('blind');
 
             // If the actor is not blind, update the token's vision settings
             if (!blind) {
@@ -766,28 +766,31 @@ export class ARSTokenDocument extends TokenDocument {
      * Check for any effects applied from a Aura that are no longer active (happens on delete effect/actor/token)
      * @param {*} t
      */
+
     async checkForDanglingAuraEffects() {
-        const auraAppliedEffects = this.actor.effects.filter((e) => {
-            return e.getFlag('world', 'sourceAuraUUID');
-        });
-        // console.log(`token.js checkForDanglingAuraEffects`, this.name, { auraAppliedEffects })
-        if (auraAppliedEffects.length) {
-            // console.log("token.js checkForDanglingAuraEffects", { auraAppliedEffects })
-            for (const ae of auraAppliedEffects) {
-                const effectFromUUID = await fromUuid(ae.flags.world.sourceAuraUUID);
-                if (!effectFromUUID || effectFromUUID.disabled || effectFromUUID.isSuppressed) {
-                    // console.log(`token.js checkForDanglingAuraEffects removing AE`, this.name, { ae }, ae.uuid)
-                    await this.actor
-                        .deleteEmbeddedDocuments('ActiveEffect', [ae.id])
-                        .catch((err) => console.log(`Cleanup of ${ae.id}: ${err}`));
-                } else if (effectFromUUID) {
-                    const object = effectFromUUID.parent;
-                    if (['npc', 'character'].includes(object.type)) {
-                        const token = object.getToken();
-                        if (token != this) await this.auraManagement(token, this.object, effectFromUUID);
+        if (this?.actor) {
+            const auraAppliedEffects = this?.actor?.effects?.filter((e) => {
+                return e.getFlag('world', 'sourceAuraUUID');
+            });
+            // console.log(`token.js checkForDanglingAuraEffects`, this.name, { auraAppliedEffects })
+            if (auraAppliedEffects.length) {
+                // console.log("token.js checkForDanglingAuraEffects", { auraAppliedEffects })
+                for (const ae of auraAppliedEffects) {
+                    const effectFromUUID = await fromUuid(ae.flags.world.sourceAuraUUID);
+                    if (!effectFromUUID || effectFromUUID.disabled || effectFromUUID.isSuppressed) {
+                        // console.log(`token.js checkForDanglingAuraEffects removing AE`, this.name, { ae }, ae.uuid)
+                        await this.actor
+                            .deleteEmbeddedDocuments('ActiveEffect', [ae.id])
+                            .catch((err) => console.log(`Cleanup of ${ae.id}: ${err}`));
+                    } else if (effectFromUUID) {
+                        const object = effectFromUUID.parent;
+                        if (['npc', 'character'].includes(object.type)) {
+                            const token = object.getToken();
+                            if (token != this) await this.auraManagement(token, this.object, effectFromUUID);
+                        }
                     }
+                    // }
                 }
-                // }
             }
         }
     }
@@ -800,7 +803,7 @@ export class ARSTokenDocument extends TokenDocument {
      */
     updateEncumbranceStatus(disable = false) {
         const shouldUpdate = disable || game.ars.config.settings.automateEncumbrance;
-        if (!shouldUpdate) return;
+        if (!shouldUpdate || !this?.actor) return;
 
         // console.trace('updateEncumbranceStatus START');
         // `encumbranceState` holds the current encumbrance state of the actor
@@ -828,7 +831,7 @@ export class ARSTokenDocument extends TokenDocument {
      * @param {object} tokenObj - The object to apply the status on.
      */
     applyStatusEffect(statusId, tokenObj) {
-        if (!this.actor.hasStatusEffect(statusId)) {
+        if (this?.actor && !this.actor.hasStatusEffect(statusId)) {
             const status = CONFIG.statusEffects.find((effect) => effect.id === statusId);
             if (status) {
                 tokenObj.toggleEffect(status, { overlay: false, active: true });
@@ -843,11 +846,13 @@ export class ARSTokenDocument extends TokenDocument {
      * @param {object} tokenObj - The object to remove the statuses from.
      */
     removeOtherEffects(statusId, tokenObj) {
-        ARS.statusEffects.forEach((effect) => {
-            if (effect.id !== statusId && this.actor.hasStatusEffect(effect.id)) {
-                this.removeEffect(effect.id, tokenObj);
-            }
-        });
+        if (this?.actor) {
+            ARS.statusEffects.forEach((effect) => {
+                if (effect.id !== statusId && this.actor.hasStatusEffect(effect.id)) {
+                    this.removeEffect(effect.id, tokenObj);
+                }
+            });
+        }
     }
 
     /**
@@ -872,11 +877,13 @@ export class ARSTokenDocument extends TokenDocument {
      * @param {object} tokenObj - The object to remove the statuses from.
      */
     removeAllEffects(tokenObj) {
-        ARS.statusEffects.forEach((effect) => {
-            if (this.actor.hasStatusEffect(effect.id)) {
-                this.removeEffect(effect.id, tokenObj);
-            }
-        });
+        if (this?.actor) {
+            ARS.statusEffects.forEach((effect) => {
+                if (this.actor.hasStatusEffect(effect.id)) {
+                    this.removeEffect(effect.id, tokenObj);
+                }
+            });
+        }
     }
 } // end TokenDocument
 

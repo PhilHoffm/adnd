@@ -528,7 +528,7 @@
             {{!-- <legend data-tooltip="Shown when cast">{{localize "ARS.details"}}</legend> --}}
             <div class="general-header" data-tooltip="Shown when cast">{{localize "ARS.details"}}</div>
             <div class="short-editor">
-                {{editor enrichedMisc target="misc" button=true editable=editable}}
+                {{editor enrichedMisc target="misc" button=true editable=editable engine="prosemirror"}}
             </div>
             {{!-- </fieldset> --}}
             {{> "systems/ars/templates/apps/parts/action-properties-block.hbs"}}
@@ -549,7 +549,7 @@
         {{!-- <fieldset> --}}
         {{!-- <legend>{{localize "ARS.description"}}</legend> --}}
         <div class="general-header">{{localize "ARS.description"}}</div>
-        {{editor enrichedDesc target="description" button=true editable=editable}}
+        {{editor enrichedDesc target="description" button=true editable=editable engine="prosemirror"}}
         {{!-- </fieldset> --}}
     </section>
 </form>
