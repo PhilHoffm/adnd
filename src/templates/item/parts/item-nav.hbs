@@ -14,7 +14,9 @@
         {{/ifnoteq}}
 
         {{#if (eq item.type 'container')}}
-            <a class="item" data-tab="contents">{{localize "ARS.contents"}}</a>
+            {{#if (eq item.isOwned false)}}
+                <a class="item" data-tab="contents">{{localize "ARS.contents"}}</a>
+            {{/if}}
         {{else}}
             {{#if item.system.itemList.length}}
                 <a class="item" data-tab="contents">{{localize "ARS.contents"}}</a>

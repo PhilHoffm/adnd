@@ -15,14 +15,14 @@
     {{!-- <fieldset> --}}
     {{!-- <legend>{{ localize "ARS.description" }}</legend> --}}
     <div class="general-header">{{ localize "ARS.description" }}</div>
-    {{editor enrichedBiography target="system.description" button=true editable=editable engine="prosemirror"}}
+    {{editor enrichedBiography target="system.description" button=true editable=editable }}
     {{!-- </fieldset> --}}
 {{/if}}
 {{#if isGM}}
     {{!-- <fieldset> --}}
     {{!-- <legend>{{ localize "ARS.dmdescription" }}</legend> --}}
     <div class="general-header">{{ localize "ARS.dmdescription" }}</div>
-    {{editor enrichedDMOnly target="system.dmonlytext" button=true editable=editable engine="prosemirror"}}
+    {{editor enrichedDMOnly target="system.dmonlytext" button=true editable=editable }}
     {{!-- </fieldset> --}}
     <div class="general-footer"></div>
 {{/if}}

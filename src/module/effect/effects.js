@@ -673,58 +673,68 @@ export function getAuraInfo(effect) {
     // console.log("effects.js getAuraInfo", { effect })
     //only a single aura allowed per "effect"
     const change = effect.changes.find((c) => c.key.toLowerCase() === 'special.aura');
-    if (change) {
-        // let [distance, color, faction, opacity, shape] = change.value.toLowerCase().trim().split(" ");
-        // console.log("effects.js getAuraInfo", change.value.toLowerCase())
-        const details = JSON.parse(change.value.toLowerCase());
-        // console.log("effects.js getAuraInfo", { details })
-        details.distance = parseInt(details.distance);
-        if (ARS.htmlBasicColors[details.color]) details.color = ARS.htmlBasicColors[details.color];
-        let isSquare = false;
-        if (details.shape == 'square') isSquare = true;
-        if (details.opacity) details.opacity = parseFloat(details.opacity);
+    if (change && change.value) {
+        try {
+            // let [distance, color, faction, opacity, shape] = change.value.toLowerCase().trim().split(" ");
+            // console.log("effects.js getAuraInfo", change.value.toLowerCase())
+            const details = JSON.parse(change.value.toLowerCase());
+            // console.log("effects.js getAuraInfo", { details })
+            details.distance = parseInt(details.distance);
+            if (ARS.htmlBasicColors[details.color]) details.color = ARS.htmlBasicColors[details.color];
+            let isSquare = false;
+            if (details.shape == 'square') isSquare = true;
+            if (details.opacity) details.opacity = parseFloat(details.opacity);
 
-        // game.ars.const.TOKEN_DISPOSITIONS.FRIENDLY:
-        // game.ars.const.TOKEN_DISPOSITIONS.NEUTRAL:
-        // game.ars.const.TOKEN_DISPOSITIONS.HOSTILE:
+            // game.ars.const.TOKEN_DISPOSITIONS.FRIENDLY:
+            // game.ars.const.TOKEN_DISPOSITIONS.NEUTRAL:
+            // game.ars.const.TOKEN_DISPOSITIONS.HOSTILE:
 
-        // default to hostile disposition
-        let disposition = game.ars.const.TOKEN_DISPOSITIONS.HOSTILE;
+            // default to hostile disposition
+            let disposition = game.ars.const.TOKEN_DISPOSITIONS.HOSTILE;
 
-        //TODO: allow comma separated faction list
-        // const friendlyFaction = ['ally', 'friendly', 'friend', 'neutral', 'all'];
-        // const factionsList = details.faction.toLowerCase().split(',').map(text => text.trim());
-        // if (factionsList.some(faction => friendlyFaction.includes(faction))) {
-        //     disposition = game.ars.const.TOKEN_DISPOSITIONS.FRIENDLY;
-        // }
+            //TODO: allow comma separated faction list
+            // const friendlyFaction = ['ally', 'friendly', 'friend', 'neutral', 'all'];
+            // const factionsList = details.faction.toLowerCase().split(',').map(text => text.trim());
+            // if (factionsList.some(faction => friendlyFaction.includes(faction))) {
+            //     disposition = game.ars.const.TOKEN_DISPOSITIONS.FRIENDLY;
+            // }
 
-        switch (details.faction) {
-            case 'self':
-            case 'ally':
-            case 'friend':
-            case 'friendly':
-            case 'neutral':
-            case 'all':
-                disposition = game.ars.const.TOKEN_DISPOSITIONS.FRIENDLY;
-                break;
+            switch (details.faction) {
+                case 'self':
+                case 'ally':
+                case 'friend':
+                case 'friendly':
+                case 'neutral':
+                case 'all':
+                    disposition = game.ars.const.TOKEN_DISPOSITIONS.FRIENDLY;
+                    break;
 
-            // case 'foe':
-            // case 'enemy':
-            //     break;
+                // case 'foe':
+                // case 'enemy':
+                //     break;
 
-            default:
-                break;
+                default:
+                    break;
+            }
+
+            auraInfo = {
+                distance: details.distance,
+                color: details.color,
+                isSquare: isSquare,
+                opacity: details.opacity,
+                permission: details.permission ?? 'all',
+                disposition: disposition,
+                faction: details.faction,
+            };
+        } catch (err) {
+            ui.notifications.error(
+                `Aura effect has invalue value configured ${change?.value}. See console log for more details. :${err}`
+            );
+            console.error(`Aura effect has invalue value ${err}`, { err, effect, change });
         }
-
-        auraInfo = {
-            distance: details.distance,
-            color: details.color,
-            isSquare: isSquare,
-            opacity: details.opacity,
-            permission: details.permission ?? 'all',
-            disposition: disposition,
-            faction: details.faction,
-        };
+    } else {
+        ui.notifications.error(`Aura effect does not have value configured. See console log for more details.`);
+        console.error(`Aura effect does not have value configured`, { effect });
     }
 
     return auraInfo;
