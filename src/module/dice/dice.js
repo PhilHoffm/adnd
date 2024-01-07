@@ -526,9 +526,17 @@ export class ARSDice {
                 if (!game.user.isGM) return;
             }
 
-            if (isSpellSlot) {
-                utilitiesManager.memslotSetUse(this.actor, slotInfo.slotType, slotInfo.slotLevel, slotInfo.slotIndex, true);
-            }
+            /**
+             * disabled for now, attack (melee/range/throw)
+             * will not trigger a "used" spell.
+             * The action set should have a "cast" or
+             * "use" action to trigger the spell "used"
+             * and then allow them to attack/save as often
+             * as they like for the various manual situations.
+             */
+            // if (isSpellSlot) {
+            //     utilitiesManager.memslotSetUse(this.actor, slotInfo.slotType, slotInfo.slotLevel, slotInfo.slotIndex, true);
+            // }
             // roll dice!
             await rollFunction.call(attackRoll);
 
