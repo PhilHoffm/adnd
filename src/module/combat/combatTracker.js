@@ -428,7 +428,10 @@ export class ARSCombat extends Combat {
         console.log('combatTracker.js nextTurn START', this);
 
         // using this to try and block race condition where system
-        // things initiative has started and adds last person in init to roll
+        // thinks initiative has started and adds last person in init to roll
+        if (this.beginningOfRound) {
+            console.warn(`combatTracker.js nextTurn() beginningOfRound TRUE, toggling`, this);
+        }
         this.beginningOfRound = false;
 
         let turn = this.turn ?? -1;

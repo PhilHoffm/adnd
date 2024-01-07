@@ -1406,6 +1406,12 @@ export async function rollCombatantInitiative(
         // formula += ` +${currentInitiative + 1}`;
         formula += ` + @initOutOfTurn`;
     } else if (!combat.beginningOfRound && combat.current.turn && !currentInitiative) {
+        ui.notifications.warn(`${combatant?.actor?.name} rolled after round started? See console log for more details.`);
+        console.warn(
+            `${combatant?.actor?.name} rolled after round started?`,
+            { combat, currentInitiative },
+            combat.beginningOfRound
+        );
         // formula += ` +${combat._getLastInInitiative() + 1}`;
         formula += ` + @initLate`;
     }

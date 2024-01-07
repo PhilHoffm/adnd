@@ -95,7 +95,7 @@ export class ARSDice {
             game.ars.config.chargedActions.includes(this.action.type) &&
             this.action.resource.type != 'none'
         ) {
-            if (!(await utilitiesManager.useActionCharge(this.actor, this.item, this.action))) {
+            if (!(await utilitiesManager.useActionCharge(this.actor, this.action, this.item))) {
                 const resourceUsed = game.i18n.localize(game.ars.config.consumed[this.action.resource.type] ?? 'uses');
                 console.log(`dice.js rollAttack ${this.action.name} has no more ${resourceUsed} left.`);
                 ui.notifications.warn(`${this.action.name} has no more ${resourceUsed} left.`);
@@ -478,20 +478,30 @@ export class ARSDice {
         async function _makeAttack(target) {
             // console.log('dice.js makeGenericAttack', this.token, { weaponOrAction, target }, this);
 
+            /**
+             * disabled for now, attack (melee/range/throw)
+             * will not trigger a "used" spell.
+             * The action set should have a "cast" or
+             * "use" action to trigger the spell "used"
+             * and then allow them to attack/save as often
+             * as they like for the various manual situations.
+             * 
+             */            
+            // if (
+            //     isSpellSlot &&
+            //     utilitiesManager.isMemslotUsed(this.actor, slotInfo.slotType, slotInfo.slotLevel, slotInfo.slotIndex)
+            // ) {
+            //     console.log('dice.js _makeAttack spell slot used already!');
+            //     ui.notifications.warn(`${this.item.name} has no more uses left.`);
+            //     if (!game.user.isGM) return;
+            // } else
             if (
-                isSpellSlot &&
-                utilitiesManager.isMemslotUsed(this.actor, slotInfo.slotType, slotInfo.slotLevel, slotInfo.slotIndex)
-            ) {
-                console.log('dice.js _makeAttack spell slot used already!');
-                ui.notifications.warn(`${this.item.name} has no more uses left.`);
-                if (!game.user.isGM) return;
-            } else if (
                 !isSpellSlot &&
                 this.action &&
                 game.ars.config.chargedActions.includes(this.action.type) &&
                 this.action.resource.type != 'none'
             ) {
-                if (!(await utilitiesManager.useActionCharge(this.actor, this.item, this.action))) {
+                if (!(await utilitiesManager.useActionCharge(this.actor, this.action, this.item))) {
                     const resourceUsed = game.i18n.localize(game.ars.config.consumed[this.action.resource.type] ?? 'uses');
                     console.log(`dice.js rollAttack ${this.action.name} has no more ${resourceUsed} left.`);
                     ui.notifications.warn(`${this.action.name} has no more ${resourceUsed} left.`);
@@ -533,6 +543,7 @@ export class ARSDice {
              * "use" action to trigger the spell "used"
              * and then allow them to attack/save as often
              * as they like for the various manual situations.
+             * 
              */
             // if (isSpellSlot) {
             //     utilitiesManager.memslotSetUse(this.actor, slotInfo.slotType, slotInfo.slotLevel, slotInfo.slotIndex, true);
