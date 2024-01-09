@@ -597,6 +597,7 @@ ARS.selectEffectKeys = [
     },
     // { name: "special.status", actionOnly: true, mode: 0, value: 'blind' },
     { name: 'special.status', mode: 0, value: 'blind' },
+    { name: 'special.statusimmune', mode: 0, value: 'sleep,charm' },
     { name: 'special.stoneskin', mode: 0, value: 5 },
     { name: 'special.displacement', mode: 0, value: '' },
     {
@@ -2678,5 +2679,15 @@ ARS.statusEffects = [
         id: 'charge',
         label: 'STATUSEFFECT.charge',
         icon: 'icons/creatures/mammals/ox-bull-horned-glowing-orange.webp',
+    },
+    {
+        id: 'charm',
+        label: 'STATUSEFFECT.charm',
+        icon: 'icons/magic/control/hypnosis-mesmerism-swirl.webp',
+    },
+    {
+        id: 'hold',
+        label: 'STATUSEFFECT.hold',
+        icon: 'icons/magic/control/debuff-energy-hold-pink.webp',
     },
 ];

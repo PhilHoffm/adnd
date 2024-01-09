@@ -2522,10 +2522,12 @@ export function getTriggerFormula(
     if (source && opponent) {
         /**
          * Creates an array of effect data objects, each with a single change based on provided key-value pairs.
+         * We build this so that the conditionals that are just key/value can be iterated over properly
+         *
          * @param {Array} changesArray - An array of objects with key and value properties.
          * @returns {Array} An array of effect data objects.
          */
-        function helper_createEffectsFromChanges(changesArray) {
+        function helper_createEffectsFromConditionals(changesArray) {
             return changesArray.map((change) => {
                 return {
                     label: change.name ? change.name : 'Proficiency Conditional Trigger',
@@ -2536,7 +2538,7 @@ export function getTriggerFormula(
         }
 
         const sourceEffects = source.getActiveEffects(sourceItem);
-        const conditionalEffects = sourceItem ? helper_createEffectsFromChanges(sourceItem.conditionals) : [];
+        const conditionalEffects = sourceItem ? helper_createEffectsFromConditionals(sourceItem.conditionals) : [];
 
         const effectList = conditionalEffects?.length ? sourceEffects.concat(conditionalEffects) : sourceEffects;
         for (const effect of effectList) {

@@ -860,6 +860,7 @@
     },
     "STATUSEFFECT": {
         "charge": "Charge",
+        "charm": "Charmed",
         "concealed25": "25% Concealed",
         "concealed50": "50% Concealed",
         "concealed75": "75% Concealed",
@@ -872,7 +873,8 @@
         "encumbrance-light": "Light Encumbrance",
         "encumbrance-max": "Max/Severe Encumbrance",
         "encumbrance-moderate": "Moderate Encumbrance",
-        "encumbrance-severe": "Severe Encumbrance"
+        "encumbrance-severe": "Severe Encumbrance",
+        "hold": "Hold"
     },
     "TOKEN.AuraColor": "Color",
     "TOKEN.AuraColorTT": "Color of aura.",

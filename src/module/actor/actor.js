@@ -2988,9 +2988,10 @@ export class ARSActor extends Actor {
      */
     hasStatusEffect(statusName = '') {
         // const status = statusName ? (this.getActiveEffects().find(e => e.getFlag("core", "statusId") === statusName)) : false;
-        const status = statusName ? this.getActiveEffects().some((eff) => eff.statuses?.has(statusName)) : false;
+        const simpleStatus = this.statuses.has(statusName);
+        const effectStatus = statusName ? this.getActiveEffects().some((eff) => eff.statuses?.has(statusName)) : false;
         // const status = this.getToken().hasStatusEffect(statusName);
-        return status;
+        return simpleStatus || effectStatus;
     }
 
     /**
@@ -3204,6 +3205,19 @@ export class ARSActor extends Actor {
             },
             {
                 status: 'restrain',
+                effect: (statusName) => {
+                    acTag = 'rear';
+                    switch (type) {
+                        case 'ac':
+                            break;
+                        case 'attacked':
+                            _updateFormulas(statusName, 2);
+                            break;
+                    }
+                },
+            },
+            {
+                status: 'hold',
                 effect: (statusName) => {
                     acTag = 'rear';
                     switch (type) {
@@ -3713,4 +3727,30 @@ export class ARSActor extends Actor {
             });
         }
     }
-} // end export
+
+    /**
+     * Checks if the actor is immune to any of the provided statusIds.
+     *
+     * @param {String[]} statusIds - An array of statusIds like ['blind', 'sleep', 'charm'].
+     * @returns {Boolean} - True if immune to any of the statusIds, false otherwise.
+     */
+    isStatusImmune(statusIds) {
+        if (!statusIds || !Array.isArray(statusIds) || statusIds.length === 0) {
+            console.error('Invalid or no statusIds provided for isStatusImmune');
+            return false;
+        }
+
+        // Retrieve effects that have status immunities
+        const statusImmuneEffects = effectManager.getEffectsByChangesKey('special.statusimmune', this.getActiveEffects()) || [];
+
+        // Create a set of all status immunities
+        const statusImmunities = new Set(
+            statusImmuneEffects.flatMap((effect) =>
+                (effect.changes || []).map((change) => change.value?.toLowerCase()?.split(',') || []).flat()
+            )
+        );
+
+        // Check if any of the statusIds are included in the immunities
+        return statusIds.some((statusId) => statusImmunities.has(statusId.toLowerCase()));
+    }
+} // end actor export

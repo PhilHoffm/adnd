@@ -104,16 +104,24 @@ export function prepareActiveEffectCategories(effects) {
 }
 
 /**
- * get the changes.key that matches 'keymatch' string
+ * Get the changes.key that matches 'keymatch' string from a list of effects.
  *
- * getEffectsByChangesKey("ATTACK", effects);
- *
- * @param {String} keymatch
- * @param {List of Effects} effects
+ * @param {String} keymatch - The key to match in the effect changes.
+ * @param {Array} effects - The list of effects to search through.
+ * @returns {Array} An array of effects with matching change keys.
  */
 export function getEffectsByChangesKey(keymatch, effects) {
-    // console.log("effects.js", "getEffectsByChangesKey", { keymatch, effects });
-    return effects.filter((e) => e.changes?.find((ee) => ee.key === keymatch));
+    if (!keymatch || typeof keymatch !== 'string') {
+        console.error('effects.js getEffectsByChangesKey() Invalid keymatch provided.');
+        return [];
+    }
+
+    if (!Array.isArray(effects)) {
+        console.error('effects.js getEffectsByChangesKey() Invalid effects array provided.');
+        return [];
+    }
+
+    return effects.filter((effect) => effect.changes?.some((change) => change.key?.toLowerCase() === keymatch.toLowerCase()));
 }
 
 /**
@@ -214,6 +222,7 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
     // console.log("effects.js applyActionEffect", { sourceActor, targetToken, action });
 
     //look for a status "effect" entry (will only use last one, not multiple)
+    //TODO: in v12 it should be possible to have multiple status on an effect
     let statusIds = undefined;
     action.effect.changes.forEach(async (change, index) => {
         console.log('effects.js applyActionEffect', { change, index });
@@ -225,6 +234,11 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
                     .map((text) => text.trim()) || [];
         }
     });
+    //TODO: check target is immune to statusIds? if so alert and return
+    if (targetToken.actor.isStatusImmune(Array.isArray(statusIds) ? statusIds : [statisIds])) {
+        ui.notifications.warn(`${targetToken.actor.name} is immune to ${statusIds}.`);
+        return;
+    }
 
     // console.log("effects.js", "applyActionEffect", { ef });
     // let durationRollResult;
@@ -235,7 +249,6 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
     // console.log("effects.js applyActionEffect", { durationRollResult });
     let effectDuration = utilitiesManager.convertTimeToSeconds(formula ? durationRollResult : 0, action.effect.duration.type);
 
-    //TODO: support apply time variables in KEY/VALUE parameters in changes using targetToken.actor.data
     // let newChanges = action.effect.changes; // loop through changes, update key/value looking for evaluation of things like "[1d8]" or [@system.abilities.str.value/2] sorta things.
     const effect = await targetToken.actor.createEmbeddedDocuments(
         'ActiveEffect',
