@@ -349,7 +349,7 @@ export default function () {
     });
 
     Hooks.on('updateActor', (actor, hookData, diff, id) => {
-        console.log('hooks.js updateActor', { actor, hookData, diff, id });
+        // console.log('hooks.js updateActor', { actor, hookData, diff, id });
 
         if (actor.type === 'npc' && hookData?.system?.attributes?.hasOwnProperty('identified')) {
             // refresh the combat-tracker with new display modes

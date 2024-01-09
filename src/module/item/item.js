@@ -139,14 +139,12 @@ export class ARSItem extends Item {
     /** Getter of conditionals from item */
     get conditionals() {
         let conditionals = this?.system?.conditionals || [];
-        // console.log("item.js getter conditionals", { conditionals })
-        // TODO: append conditionals from profs applied to this item (weapons)
         const profs = this.appliedProfs;
         if (profs && profs.length) {
             for (const prof of profs) {
                 if (prof.system?.attributes?.conditionals)
                     for (const cond of Object.values(prof.system.attributes.conditionals)) {
-                        conditionals.push(cond);
+                        conditionals.push(mergeObject(cond, { name: prof.name }));
                     }
             }
         }

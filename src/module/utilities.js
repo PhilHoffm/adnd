@@ -2520,8 +2520,23 @@ export function getTriggerFormula(
 
     /** start of function */
     if (source && opponent) {
+        /**
+         * Creates an array of effect data objects, each with a single change based on provided key-value pairs.
+         * @param {Array} changesArray - An array of objects with key and value properties.
+         * @returns {Array} An array of effect data objects.
+         */
+        function helper_createEffectsFromChanges(changesArray) {
+            return changesArray.map((change) => {
+                return {
+                    label: change.name ? change.name : 'Proficiency Conditional Trigger',
+                    icon: 'icons/svg/sword.svg', // Customize the icon as needed
+                    changes: [{ key: change.key, mode: CONST.ACTIVE_EFFECT_MODES.CUSTOM, value: change.value }],
+                };
+            });
+        }
+
         const sourceEffects = source.getActiveEffects(sourceItem);
-        const conditionalEffects = sourceItem ? sourceItem.conditionals : [];
+        const conditionalEffects = sourceItem ? helper_createEffectsFromChanges(sourceItem.conditionals) : [];
 
         const effectList = conditionalEffects?.length ? sourceEffects.concat(conditionalEffects) : sourceEffects;
         for (const effect of effectList) {

@@ -376,7 +376,7 @@ export class ARSActor extends Actor {
 
     /**@override */
     async _preUpdate(changed, options, user) {
-        console.log('actor.js _preUpdate()', { changed, options, user });
+        // console.log('actor.js _preUpdate()', { changed, options, user });
         let updateData = undefined;
         if (this.isOwner) {
             const actorSystem = foundry.utils.deepClone(this.system);
