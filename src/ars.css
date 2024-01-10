@@ -2696,6 +2696,32 @@ article.journal-entry-page .editor-content h4,
   color: rgb(7, 118, 245);
 }
 
+.journal-page-content .container {
+  display: flex;
+}
+.journal-page-content .image-sidebar-left {
+  width: 100px;
+  /* Adjust the width as needed */
+  height: auto;
+  margin-right: 5px;
+  /* Space between text and image */
+}
+.journal-page-content .image-sidebar-right {
+  width: 100px;
+  /* Adjust the width as needed */
+  height: auto;
+  margin-left: 5px;
+  /* Space between text and image */
+}
+.journal-page-content .text-block-right {
+  margin-left: 5px;
+  /* Space between image and text */
+}
+.journal-page-content .text-block-left {
+  margin-right: 5px;
+  /* Space between image and text */
+}
+
 .trade-box .trade-window {
   height: 100%;
 }

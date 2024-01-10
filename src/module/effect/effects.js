@@ -222,20 +222,19 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
     // console.log("effects.js applyActionEffect", { sourceActor, targetToken, action });
 
     //look for a status "effect" entry (will only use last one, not multiple)
-    //TODO: in v12 it should be possible to have multiple status on an effect
-    let statusIds = undefined;
+    let statusIds = [];
     action.effect.changes.forEach(async (change, index) => {
         console.log('effects.js applyActionEffect', { change, index });
         if (change.key.toLowerCase() === 'special.status' && change.value) {
-            statusIds =
+            statusIds = statusIds.concat(
                 change.value
                     .toLowerCase()
                     .split(',')
-                    .map((text) => text.trim()) || [];
+                    .map((text) => text.trim()) || []
+            );
         }
     });
-    //TODO: check target is immune to statusIds? if so alert and return
-    if (targetToken.actor.isStatusImmune(Array.isArray(statusIds) ? statusIds : [statisIds])) {
+    if (targetToken.actor.isStatusImmune(Array.isArray(statusIds) ? statusIds : [statusIds])) {
         ui.notifications.warn(`${targetToken.actor.name} is immune to ${statusIds}.`);
         return;
     }

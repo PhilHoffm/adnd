@@ -1033,6 +1033,7 @@ export class ARSActor extends Actor {
                 data.armorClass.other +
                 data.armorClass.dex
         );
+        data.armorClass.noshield = data.armorClass.shieldless;
 
         // remove dex/shield
         data.armorClass.rear = Math.min(
@@ -1080,6 +1081,11 @@ export class ARSActor extends Actor {
                 // data.armorClass.modEffects +
                 armorFrontMod +
                 data.armorClass.other
+        );
+        //nodex/noshield
+        data.armorClass.nodexshield = Math.min(
+            10,
+            data.armorClass.armor + data.armorClass.ring + data.armorClass.cloak + armorFrontMod + data.armorClass.other
         );
 
         // ranged specific AC
@@ -3156,7 +3162,7 @@ export class ARSActor extends Actor {
             {
                 status: 'stun',
                 effect: (statusName) => {
-                    acTag = 'rear';
+                    acTag = 'nodexshield';
                     switch (type) {
                         case 'ac':
                             break;
@@ -3172,7 +3178,7 @@ export class ARSActor extends Actor {
             {
                 status: 'paralysis',
                 effect: (statusName) => {
-                    acTag = 'rear';
+                    acTag = 'nodexshield';
                     switch (type) {
                         case 'ac':
                             break;
@@ -3185,10 +3191,8 @@ export class ARSActor extends Actor {
             {
                 status: 'prone',
                 effect: (statusName) => {
-                    acTag = 'rear';
+                    acTag = 'nodexshield';
                     switch (type) {
-                        case 'ac':
-                            break;
                         case 'attacked':
                             switch (combatType) {
                                 case 'melee':
@@ -3217,31 +3221,31 @@ export class ARSActor extends Actor {
                 },
             },
             {
-                status: 'hold',
-                effect: (statusName) => {
-                    acTag = 'rear';
-                    switch (type) {
-                        case 'ac':
-                            break;
-                        case 'attacked':
-                            _updateFormulas(statusName, 2);
-                            break;
-                    }
-                },
+                // status: 'hold',
+                // effect: (statusName) => {
+                //     acTag = 'rear';
+                //     switch (type) {
+                //         case 'ac':
+                //             break;
+                //         case 'attacked':
+                //             _updateFormulas(statusName, 2);
+                //             break;
+                //     }
+                // },
             },
             {
-                status: 'charge',
-                effect: (statusName) => {
-                    acTag = 'nodex';
-                    switch (type) {
-                        case 'ac':
-                            _updateFormulas(statusName, 2);
-                            break;
-                        case 'attack':
-                            _updateFormulas(statusName, 2);
-                            break;
-                    }
-                },
+                // status: 'charge',
+                // effect: (statusName) => {
+                //     acTag = 'nodex';
+                //     switch (type) {
+                //         case 'ac':
+                //             _updateFormulas(statusName, 1);
+                //             break;
+                //         case 'attack':
+                //             _updateFormulas(statusName, 2);
+                //             break;
+                //     }
+                // },
             },
             // ... other status effects
         ];
@@ -3482,10 +3486,6 @@ export class ARSActor extends Actor {
                 status: 'concealed-75%',
                 effect: (statusName) => {
                     switch (type) {
-                        case 'ac':
-                            break;
-                        case 'attack':
-                            break;
                         case 'attacked':
                             if (combatType == 'ranged' || combatType == 'thrown') {
                                 _updateFormulas(statusName, -3);
@@ -3506,61 +3506,62 @@ export class ARSActor extends Actor {
                     }
                 },
             },
-            {
-                status: 'encumbrance-light',
-                effect: (statusName) => {
-                    // nothing
-                },
-            },
-            {
-                status: 'encumbrance-moderate',
-                effect: (statusName) => {
-                    switch (type) {
-                        case 'attack':
-                            _updateFormulas(statusName, -1);
-                            break;
-                    }
-                },
-            },
-            {
-                status: 'encumbrance-heavy',
-                effect: (statusName) => {
-                    switch (type) {
-                        case 'ac':
-                            _updateFormulas(statusName, 1);
-                            break;
-                        case 'attack':
-                            _updateFormulas(statusName, -2);
-                            break;
-                    }
-                },
-            },
-            {
-                status: 'encumbrance-severe',
-                effect: (statusName) => {
-                    switch (type) {
-                        case 'ac':
-                            _updateFormulas(statusName, 3);
-                            break;
-                        case 'attack':
-                            _updateFormulas(statusName, -4);
-                            break;
-                    }
-                },
-            },
-            {
-                status: 'encumbrance-max',
-                effect: (statusName) => {
-                    switch (type) {
-                        case 'ac':
-                            _updateFormulas(statusName, 3);
-                            break;
-                        case 'attack':
-                            _updateFormulas(statusName, -4);
-                            break;
-                    }
-                },
-            },
+            // moved to config.js statuseffect definitions
+            // {
+            //     status: 'encumbrance-light',
+            //     effect: (statusName) => {
+            //         // nothing
+            //     },
+            // },
+            // {
+            //     status: 'encumbrance-moderate',
+            //     effect: (statusName) => {
+            //         switch (type) {
+            //             case 'attack':
+            //                 _updateFormulas(statusName, -1);
+            //                 break;
+            //         }
+            //     },
+            // },
+            // {
+            //     status: 'encumbrance-heavy',
+            //     effect: (statusName) => {
+            //         switch (type) {
+            //             case 'ac':
+            //                 _updateFormulas(statusName, 1);
+            //                 break;
+            //             case 'attack':
+            //                 _updateFormulas(statusName, -2);
+            //                 break;
+            //         }
+            //     },
+            // },
+            // {
+            //     status: 'encumbrance-severe',
+            //     effect: (statusName) => {
+            //         switch (type) {
+            //             case 'ac':
+            //                 _updateFormulas(statusName, 3);
+            //                 break;
+            //             case 'attack':
+            //                 _updateFormulas(statusName, -4);
+            //                 break;
+            //         }
+            //     },
+            // },
+            // {
+            //     status: 'encumbrance-max',
+            //     effect: (statusName) => {
+            //         switch (type) {
+            //             case 'ac':
+            //                 _updateFormulas(statusName, 3);
+            //                 break;
+            //             case 'attack':
+            //                 _updateFormulas(statusName, -4);
+            //                 break;
+            //         }
+            //     },
+            // },
             // ... other variant status effects
         ];
 

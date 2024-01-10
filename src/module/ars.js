@@ -210,18 +210,6 @@ Hooks.once('init', async function () {
     // hook debug
     CONFIG.debug.hooks = CONFIG.ARS.settings.debugMode;
 
-    //include ruleset specific statusEffects
-    ARS.statusEffects.forEach((status) => {
-        CONFIG.statusEffects.push(status);
-    });
-
-    // set defeated icon to something special
-    CONFIG.controlIcons.defeated = ARS.icons.general.combat.effects.defeated;
-    const deadIndex = CONFIG.statusEffects.findIndex((entry) => {
-        return entry.id === 'dead';
-    });
-    if (deadIndex > -1) CONFIG.statusEffects[deadIndex].icon = ARS.icons.general.combat.effects.defeated;
-
     // Register sheet application classes
     Actors.unregisterSheet('core', ActorSheet);
     // Actors.registerSheet("ars", ARSActorSheet, { makeDefault: true });
@@ -255,6 +243,23 @@ Hooks.once('init', async function () {
 
     // DocumentSheetConfig.unregisterSheet(JournalEntry, "core", JournalSheet);
     // DocumentSheetConfig.registerSheet(JournalEntry, "ars", ARSJournalSheet, { makeDefault: true });
+
+    //include ruleset specific statusEffects
+    // variant specific status effects
+    ARS.statusEffects[CONFIG.ARS.settings.systemVariant].forEach((status) => {
+        CONFIG.statusEffects.push(status);
+    });
+    // default status effects
+    ARS.defaultStatusEffects.forEach((status) => {
+        CONFIG.statusEffects.push(status);
+    });
+
+    // set defeated icon to something special
+    CONFIG.controlIcons.defeated = ARS.icons.general.combat.effects.defeated;
+    const deadIndex = CONFIG.statusEffects.findIndex((entry) => {
+        return entry.id === 'dead';
+    });
+    if (deadIndex > -1) CONFIG.statusEffects[deadIndex].icon = ARS.icons.general.combat.effects.defeated;
 
     // set some global consts to be used
 

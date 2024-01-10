@@ -46,3 +46,28 @@ article.journal-entry-page,
         }
     }
 }
+
+.journal-page-content {
+    .container {
+        display: flex;
+    }
+
+    .image-sidebar-left {
+        width: 100px; /* Adjust the width as needed */
+        height: auto;
+        margin-right: 5px; /* Space between text and image */
+    }
+
+    .image-sidebar-right {
+        width: 100px; /* Adjust the width as needed */
+        height: auto;
+        margin-left: 5px; /* Space between text and image */
+    }
+
+    .text-block-right {
+        margin-left: 5px; /* Space between image and text */
+    }
+    .text-block-left {
+        margin-right: 5px; /* Space between image and text */
+    }
+}

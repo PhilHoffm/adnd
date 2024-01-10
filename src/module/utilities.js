@@ -2329,9 +2329,9 @@ export function getTriggerFormula(
         bonusFormula = [];
 
     /** update rollData/bonusFormula */
-    function _updateFormulas(triggerType, details) {
+    function _updateFormulas(effect, triggerType, details) {
         //TODO: might can remove the details.type on the key here
-        const formulaKey = safeKey(`trigger.${directionType}.${triggerType}`);
+        const formulaKey = safeKey(`effect.${effect.name}.${directionType}.${triggerType}`);
         const formulaTag = `@${formulaKey}`;
         if (!bonusFormula.includes(formulaTag)) bonusFormula.push(formulaTag);
         if (typeof rollData[formulaKey] !== 'number') {
@@ -2341,13 +2341,14 @@ export function getTriggerFormula(
     }
     /**
      * generate and set formula for this trigger
+     * @param {Object} effect
      * @param {String} triggerType alignment, type, distance etc...
      * @param {Object} details
      */
-    async function _setFormula(triggerType, details) {
+    async function _setFormula(effect, triggerType, details) {
         //attack and damage details.type
         if (details.type.startsWith('damage') && details.type.startsWith(type)) {
-            _updateFormulas(triggerType, details);
+            _updateFormulas(effect, triggerType, details);
         } else if (combatType && details.type.startsWith('attack') && details.type.startsWith(type)) {
             const checkType = `${type}.${combatType}`;
             switch (checkType) {
@@ -2357,7 +2358,7 @@ export function getTriggerFormula(
                 case `${type}.thrown`:
                     {
                         if (details.type == type || details.type.endsWith(combatType)) {
-                            _updateFormulas(triggerType, details);
+                            _updateFormulas(effect, triggerType, details);
                         }
                     }
                     break;
@@ -2365,7 +2366,7 @@ export function getTriggerFormula(
                 default:
                     // attack or damage, use for all
                     {
-                        if (details.type == type) _updateFormulas(triggerType, details);
+                        if (details.type == type) _updateFormulas(effect, triggerType, details);
                     }
                     break;
             }
@@ -2377,11 +2378,11 @@ export function getTriggerFormula(
                 ?.map((text) => text.trim()) || ['all'];
 
             if (saveTypes.length && (saveTypes.includes(combatType) || saveTypes.includes('all'))) {
-                _updateFormulas(triggerType, details);
+                _updateFormulas(effect, triggerType, details);
             }
             //save details.type
         } else if (details.type.startsWith('magicpotency') && details.type.startsWith(type)) {
-            _updateFormulas(triggerType, details);
+            _updateFormulas(effect, triggerType, details);
         } else {
             // ui.notifications.warn(`utilities.js getTriggerFormula() _setFormula ${details.type}`);
             console.log('utilities.js getTriggerFormula _setFormula', { details });
@@ -2390,10 +2391,11 @@ export function getTriggerFormula(
 
     /**
      * test triggers
+     * @param {*} effect
      * @param {*} triggerType
      * @param {*} details
      */
-    function _testTrigger(triggerType, details) {
+    function _testTrigger(effect, triggerType, details) {
         switch (triggerType) {
             case 'alignment':
                 const alignments = details.trigger
@@ -2401,7 +2403,7 @@ export function getTriggerFormula(
                     .split(',')
                     .map((text) => text.trim());
                 if (alignments.includes(opponent.system.details.alignment)) {
-                    _setFormula(triggerType, details);
+                    _setFormula(effect, triggerType, details);
                 }
                 break;
 
@@ -2429,7 +2431,7 @@ export function getTriggerFormula(
                     const foundTypeMatch = triggerTypes?.some((typeTrigger) => {
                         return types.includes(typeTrigger);
                     });
-                    if (foundTypeMatch) _setFormula(triggerType, details);
+                    if (foundTypeMatch) _setFormula(effect, triggerType, details);
                 }
                 break;
 
@@ -2439,7 +2441,7 @@ export function getTriggerFormula(
                     .split(',')
                     .map((text) => text.trim());
                 if (sizes.includes(opponent.system.attributes.size)) {
-                    _setFormula(triggerType, details);
+                    _setFormula(effect, triggerType, details);
                 }
                 break;
 
@@ -2451,12 +2453,12 @@ export function getTriggerFormula(
                 const maxValue = parseInt(maxDistanceStr || 1);
                 const distance = source.getToken().getDistance(opponent.getToken());
                 if (distance <= maxValue && distance >= minValue) {
-                    _setFormula(triggerType, details);
+                    _setFormula(effect, triggerType, details);
                 }
                 break;
 
             case 'always':
-                _setFormula(triggerType, details);
+                _setFormula(effect, triggerType, details);
                 break;
 
             case 'hitdice':
@@ -2483,7 +2485,7 @@ export function getTriggerFormula(
                         .split(',')
                         .map((text) => text.trim());
                     if (propsSearch.every((prop) => actorPropertiesSanitized.includes(prop))) {
-                        _setFormula(triggerType, details);
+                        _setFormula(effect, triggerType, details);
                     }
                 }
                 break;
@@ -2497,7 +2499,7 @@ export function getTriggerFormula(
                         .split(',')
                         .map((text) => text.trim());
                     if (propsSearch.some((prop) => actorPropertiesSanitized.includes(prop))) {
-                        _setFormula(triggerType, details);
+                        _setFormula(effect, triggerType, details);
                     }
                 }
                 break;
@@ -2506,7 +2508,7 @@ export function getTriggerFormula(
             //   const propsSearch = details.trigger.toLowerCase().split(',').map(text => text.trim());
             //   console.log("utilities.js getTriggerFormula TODO", { triggerType, details, actorPropertiesSanitized, propsSearch })
             //   if (actorPropertiesSanitized.every(prop => !propsSearch.includes(prop))) {
-            //     _setFormula(triggerType, details);
+            //     _setFormula(effect, triggerType, details);
             //   }
             // }
             //   break;
@@ -2528,6 +2530,7 @@ export function getTriggerFormula(
          * @returns {Array} An array of effect data objects.
          */
         function helper_createEffectsFromConditionals(changesArray) {
+            if (!changesArray) return [];
             return changesArray.map((change) => {
                 return {
                     label: change.name ? change.name : 'Proficiency Conditional Trigger',
@@ -2558,7 +2561,7 @@ export function getTriggerFormula(
                     const [direction, triggerType] = triggers;
                     if (direction == directionType) {
                         console.log('----------->', { directionType, direction, effect, change, details });
-                        _testTrigger(triggerType, details);
+                        _testTrigger(effect, triggerType, details);
                     }
                 } catch (err) {}
             } // end changes

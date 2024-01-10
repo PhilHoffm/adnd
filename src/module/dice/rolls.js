@@ -385,6 +385,22 @@ export class ARSRollAttack extends ARSRollCombat {
             }
             // console.log('rolls.js _getTargetAc()', { targetStatusFormula });
 
+            //TODO: get system.mods.acstatus
+            const acstatus = target?.actor.system?.mods?.acstatus?.toLowerCase() || '';
+            if (acstatus && this.targetAcLocation === 'normal') {
+                if (acstatus.includes('nodex') && acstatus.includes('noshield')) {
+                    this.targetAcLocation = 'nodexshield';
+                    // console.warn(`nodexshield system.mods.acstatus on ${target.name}`, { target });
+                } else if (acstatus.includes('nodex')) {
+                    this.targetAcLocation = 'nodex';
+                    // console.warn(`NODEX system.mods.acstatus on ${target.name}`, { target });
+                } else if (acstatus.includes('noshield')) {
+                    this.targetAcLocation = 'noshield';
+                    // console.warn(`NOSHIELD system.mods.acstatus on ${target.name}`, { target });
+                } else {
+                    console.warn(`Unknown system.mods.acstatus on ${target.name}`, { target });
+                }
+            }
             // we only use tags if attack is normal, we can't stack positional attacks and status tags (nodex/etc)
             if (this.targetAcLocation === 'normal' && targetStatusFormula && targetStatusFormula.acTag) {
                 this.targetAcLocation = targetStatusFormula.acTag;
