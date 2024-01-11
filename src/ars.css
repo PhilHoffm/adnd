@@ -2695,29 +2695,49 @@ article.journal-entry-page .editor-content h4,
 .editor .editor-content h4 {
   color: rgb(7, 118, 245);
 }
-
-.journal-page-content .container {
+article.journal-entry-page section.journal-page-content .container,
+article.journal-entry-page .editor-content .container,
+.editor section.journal-page-content .container,
+.editor .editor-content .container {
   display: flex;
 }
-.journal-page-content .image-sidebar-left {
+article.journal-entry-page section.journal-page-content .container img,
+article.journal-entry-page .editor-content .container img,
+.editor section.journal-page-content .container img,
+.editor .editor-content .container img {
+  border: none;
+}
+article.journal-entry-page section.journal-page-content .image-sidebar-left,
+article.journal-entry-page .editor-content .image-sidebar-left,
+.editor section.journal-page-content .image-sidebar-left,
+.editor .editor-content .image-sidebar-left {
   width: 100px;
   /* Adjust the width as needed */
   height: auto;
   margin-right: 5px;
   /* Space between text and image */
 }
-.journal-page-content .image-sidebar-right {
+article.journal-entry-page section.journal-page-content .image-sidebar-right,
+article.journal-entry-page .editor-content .image-sidebar-right,
+.editor section.journal-page-content .image-sidebar-right,
+.editor .editor-content .image-sidebar-right {
   width: 100px;
   /* Adjust the width as needed */
   height: auto;
   margin-left: 5px;
   /* Space between text and image */
 }
-.journal-page-content .text-block-right {
+article.journal-entry-page section.journal-page-content .text-block-right,
+article.journal-entry-page .editor-content .text-block-right,
+.editor section.journal-page-content .text-block-right,
+.editor .editor-content .text-block-right {
   margin-left: 5px;
   /* Space between image and text */
 }
-.journal-page-content .text-block-left {
+article.journal-entry-page section.journal-page-content .text-block-left,
+article.journal-entry-page .editor-content .text-block-left,
+.editor section.journal-page-content .text-block-left,
+.editor .editor-content .text-block-left {
   margin-right: 5px;
   /* Space between image and text */
 }

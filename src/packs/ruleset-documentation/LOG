@@ -1,3 +1,15 @@
 2024/01/10-10:01:22.608 5a08 Recovering log #1890
 2024/01/10-10:01:22.702 5a08 Delete type=0 #1890
 2024/01/10-10:01:22.702 5a08 Delete type=3 #1888
+2024/01/10-17:42:58.761 4328 Level-0 table #1895: started
+2024/01/10-17:42:58.821 4328 Level-0 table #1895: 169057 bytes OK
+2024/01/10-17:42:58.853 4328 Delete type=0 #1893
+2024/01/10-17:42:58.903 4328 Manual compaction at level-0 from '!folders!U2Ldt7aJweDVZVtI' @ 72057594037927935 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)
+2024/01/10-17:42:59.095 4328 Manual compaction at level-1 from '!folders!U2Ldt7aJweDVZVtI' @ 72057594037927935 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 3900 : 1
+2024/01/10-17:42:59.095 4328 Compacting 1@1 + 1@2 files
+2024/01/10-17:42:59.143 4328 Generated table #1896@1: 26 keys, 39091 bytes
+2024/01/10-17:42:59.143 4328 Compacted 1@1 + 1@2 files => 39091 bytes
+2024/01/10-17:42:59.186 4328 compacted to: files[ 0 0 1 0 0 0 0 ]
+2024/01/10-17:42:59.186 4328 Delete type=2 #1887
+2024/01/10-17:42:59.186 4328 Delete type=2 #1895
+2024/01/10-17:42:59.253 4328 Manual compaction at level-1 from '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 3900 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)

@@ -3058,7 +3058,7 @@ export class ARSActor extends Actor {
                     // Make sure the change has a key and a value.
                     if (change?.key && change?.value) {
                         // Check if the key includes 'special.status' (case-insensitive).
-                        const keyMatches = change.key.toLowerCase().includes('special.status');
+                        const keyMatches = change.key.toLowerCase() == 'special.status';
                         // Convert the value (which is an array of strings) to lowercase and trim whitespace.
                         const normalizedValues = change.value.toLowerCase().trim();
                         // Check if the transformed values include the status we're looking for.

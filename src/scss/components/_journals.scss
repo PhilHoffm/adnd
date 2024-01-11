@@ -44,30 +44,35 @@ article.journal-entry-page,
             // float: left;
             // margin-right: 15px;
         }
-    }
-}
 
-.journal-page-content {
-    .container {
-        display: flex;
-    }
+        // for image/text side by side
+        // .journal-page-content {
+        .container {
+            img {
+                border: none;
+            }
+            display: flex;
+        }
 
-    .image-sidebar-left {
-        width: 100px; /* Adjust the width as needed */
-        height: auto;
-        margin-right: 5px; /* Space between text and image */
-    }
+        .image-sidebar-left {
+            width: 100px; /* Adjust the width as needed */
+            height: auto;
+            margin-right: 5px; /* Space between text and image */
+        }
 
-    .image-sidebar-right {
-        width: 100px; /* Adjust the width as needed */
-        height: auto;
-        margin-left: 5px; /* Space between text and image */
-    }
+        .image-sidebar-right {
+            width: 100px; /* Adjust the width as needed */
+            height: auto;
+            margin-left: 5px; /* Space between text and image */
+        }
 
-    .text-block-right {
-        margin-left: 5px; /* Space between image and text */
-    }
-    .text-block-left {
-        margin-right: 5px; /* Space between image and text */
+        .text-block-right {
+            margin-left: 5px; /* Space between image and text */
+        }
+        .text-block-left {
+            margin-right: 5px; /* Space between image and text */
+        }
+        // }
+        // end image/text side by side
     }
 }
