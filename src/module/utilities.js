@@ -1211,24 +1211,32 @@ export async function getPackItems(objectType = 'Item', isGM = false) {
     // console.log("utilities.js getPackItems", { allItemPacks }, typeof allItemPacks, allItemPacks.length)
     const maxPacks = allItemPacks.length;
     let packItems = [];
-    let count = 1;
+    let count = 0;
 
     SceneNavigation.displayProgressBar({
         label: `${game.i18n.localize('ARS.loadingItemBrowser')}`,
-        pct: ((count / allItemPacks.length) * 100).toFixed(0),
+        // pct: ((count / allItemPacks.length) * 100).toFixed(0),
+        pct: 1,
     });
 
     for (const pack of allItemPacks) {
         // console.log("utilities.js getPackItems", { pack }, pack.collection, pack.index.size)
         if (pack.visible) {
+            const percent = Math.min((count / maxPacks) * 100, 99);
+
             SceneNavigation.displayProgressBar({
                 label: `${game.i18n.localize('ARS.loadingItemBrowser')}: ${pack.title}`,
-                pct: ((count / allItemPacks.length) * 100).toFixed(0),
+                pct: percent,
             });
 
             const items = await pack.getDocuments();
             console.log(`Loaded ${pack.title} ${objectType}:`, { items });
             packItems = packItems.concat(items);
+
+            // SceneNavigation.displayProgressBar({
+            //     label: `${game.i18n.localize('ARS.loadingItemBrowser')}: ${pack.title}`,
+            //     pct: ((count / allItemPacks.length) * 100).toFixed(0),
+            // });
         }
         count++;
     }

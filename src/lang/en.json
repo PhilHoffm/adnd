@@ -153,14 +153,14 @@
         "actorsheet": {
             "general": {
                 "nonweapon": "Non-Weapon",
+                "nonweaponprofs": "Non-Weapon Proficiency Slots",
                 "nonweaponused": "Used",
                 "penalty": "Penalty",
                 "proficiency": "Proficiency",
                 "profslots": "Proficiency Slots",
                 "weapon": "Weapon",
-                "weaponused": "Used",
                 "weaponprofs": "Weapon Proficiency Slots",
-                "nonweaponprofs": "Non-Weapon Proficiency Slots"
+                "weaponused": "Used"
             }
         },
         "add": "Add",
@@ -375,10 +375,10 @@
             "attackdetails": "Attack Details",
             "cancel": "Cancel",
             "damage": "Damage",
-            "heal": "Heal",
             "damagedetails": "Damage Details",
-            "healdetails": "Heal Details",
             "getAction": "Initiative Action",
+            "heal": "Heal",
+            "healdetails": "Heal Details",
             "modifier": "Modifier",
             "savedetails": "Save Details",
             "skilldetails": "Skill Details"
@@ -502,8 +502,8 @@
         "kit": "Kit",
         "learned": "Learned",
         "level": "Level",
-        "loadingItemBrowser": "Loading Item Browser Data",
-        "loadingItems": "Loading Item Data",
+        "loadingItemBrowser": "Loading Pack Data",
+        "loadingItems": "Loading Data",
         "location": "Location",
         "locationStates": {
             "carried": "Carried",
@@ -769,8 +769,6 @@
         "audioTriggerCheckSuccessTT": "Audio played on check/save success",
         "audioTriggerDeath": "Death/Defeated",
         "audioTriggerDeathTT": "Audio played when actor dies",
-        "audioTriggerUnconscious": "Unconscious",
-        "audioTriggerUnconsciousTT": "Audio played when actor is unconscious",
         "audioTriggerMeleeCrit": "Melee Critital",
         "audioTriggerMeleeCritTT": "Audio played on melee attack critical",
         "audioTriggerMeleeHit": "Melee Hit",
@@ -785,6 +783,8 @@
         "audioTriggerRangeMissTT": "Audio played on ranged attack miss",
         "audioTriggersVolume": "Volume",
         "audioTriggersVolumeTT": "Volume adjustments for save/check (success/failure), attack (hit/miss) and death sound triggers",
+        "audioTriggerUnconscious": "Unconscious",
+        "audioTriggerUnconsciousTT": "Audio played when actor is unconscious",
         "autoCheck": "Check on success",
         "autoCheckTT": "Should saves or ability checks be automatically rolled if a hit is scored?",
         "autoDamage": "Damage on success",
@@ -835,6 +835,8 @@
         "npcLootableTT": "Characters loot dead npcs by clicking on the dead npc token.",
         "nPCNumberedName": "NPC: Number Tokens",
         "nPCNumberedNameTT": "NPC tokens will have a unique random number appended to it's name for reference.",
+        "optionNegativeHP": "Negative Hitpoint",
+        "optionNegativeHPTT": "Allow PCs to go to -10 hp before marked dead",
         "panOnInitiative": "Initiative: Pan on Turn",
         "panOnInitiativeTT": "When it's your turn, pan to your token in the scene.",
         "rollInitEachRound": "Re-roll",
@@ -848,11 +850,6 @@
         "systemVariantTT": "System Variants: Standard, 1 or 2 (changes to systems such as, but not limited to, initiative, ability charts)",
         "useArmorDamage": "Armor Damage",
         "useArmorDamageTT": "Armor takes 1 point of damage per dice rolled, broken at 0 (only works when using Variant 2)",
-
-        "optionNegativeHP": "Negative Hitpoint",
-        "optionNegativeHPTT": "Allow PCs to go to -10 hp before marked dead",
-
-
         "useAutoHitFailDice": "Miss/Hit",
         "useAutoHitFailDiceTT": "On a natural dice roll of 1 mis/fail fumble, on 20 hit/crit",
         "weaponVarmor": "Weapon versus Armor",
@@ -874,7 +871,8 @@
         "encumbrance-max": "Max/Severe Encumbrance",
         "encumbrance-moderate": "Moderate Encumbrance",
         "encumbrance-severe": "Severe Encumbrance",
-        "hold": "Hold"
+        "hold": "Hold",
+        "mind": "Mind"
     },
     "TOKEN.AuraColor": "Color",
     "TOKEN.AuraColorTT": "Color of aura.",
