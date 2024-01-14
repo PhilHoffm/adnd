@@ -801,7 +801,7 @@ export class ARSTokenDocument extends TokenDocument {
      *
      * @param {boolean} disable - A boolean parameter to decide whether to disable the update or not. Default is `false`.
      */
-    updateEncumbranceStatus(disable = false) {
+    async updateEncumbranceStatus(disable = false) {
         const shouldUpdate = disable || game.ars.config.settings.automateEncumbrance;
         if (!shouldUpdate || !this?.actor) return;
 
@@ -816,11 +816,11 @@ export class ARSTokenDocument extends TokenDocument {
 
         if (hasValidTokenAndState) {
             const encumbranceName = `encumbrance-${encumbranceState}`;
-            this.applyStatusEffect(encumbranceName, tokenObj);
-            this.removeOtherEffects(encumbranceName, tokenObj);
+            await this.applyStatusEffect(encumbranceName, tokenObj);
+            await this.removeOtherEffects(encumbranceName, tokenObj);
         } else if (disable || tokenObj) {
             // If actor doesn't have any encumbrance state, remove all encumbrance effects
-            this.removeAllEffects(tokenObj);
+            await this.removeAllEffects(tokenObj);
         }
     }
 
@@ -834,7 +834,7 @@ export class ARSTokenDocument extends TokenDocument {
         if (this?.actor && !this.actor.hasStatusEffect(statusId)) {
             const status = CONFIG.statusEffects.find((effect) => effect.id === statusId);
             if (status) {
-                tokenObj.toggleEffect(status, { overlay: false, active: true });
+                return tokenObj.toggleEffect(status, { overlay: false, active: true });
             }
         }
     }
@@ -850,7 +850,7 @@ export class ARSTokenDocument extends TokenDocument {
             const variant = game.ars.config.settings.systemVariant || 0;
             ARS.statusEffects[variant].forEach((effect) => {
                 if (effect.id !== statusId && this.actor.hasStatusEffect(effect.id)) {
-                    this.removeEffect(effect.id, tokenObj);
+                    return this.removeEffect(effect.id, tokenObj);
                 }
             });
         }
@@ -865,7 +865,7 @@ export class ARSTokenDocument extends TokenDocument {
     removeEffect(statusId, tokenObj) {
         const statusToRemove = CONFIG.statusEffects.find((effect) => effect.id === statusId);
         if (statusToRemove) {
-            tokenObj.toggleEffect(statusToRemove, {
+            return tokenObj.toggleEffect(statusToRemove, {
                 overlay: false,
                 active: false,
             });
@@ -877,14 +877,14 @@ export class ARSTokenDocument extends TokenDocument {
      *
      * @param {object} tokenObj - The object to remove the statuses from.
      */
-    removeAllEffects(tokenObj) {
+    async removeAllEffects(tokenObj) {
         if (this?.actor) {
             const variant = game.ars.config.settings.systemVariant;
-            ARS.statusEffects[variant].forEach((effect) => {
+            for (const effect of ARS.statusEffects[variant]) {
                 if (this.actor.hasStatusEffect(effect.id)) {
-                    this.removeEffect(effect.id, tokenObj);
+                    await this.removeEffect(effect.id, tokenObj);
                 }
-            });
+            }
         }
     }
 } // end TokenDocument
