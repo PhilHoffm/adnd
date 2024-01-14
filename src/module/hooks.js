@@ -660,19 +660,20 @@ export default function () {
     /** hook triggers when user clicks on token. */
     Hooks.on('controlToken', async (token, selected) => {
         // console.log('hooks.js controlToken', { token, selected });
-        if (game.settings.get('ars', 'floatingHudAllowPlayer')) {
-            if (token?.actor?.type !== 'lootable') {
-                if (selected) {
-                    new ARSCombatHUD(token).createHud();
-                } else {
-                    if (game.user.isGM && token.combatHud) {
-                        token.combatHud.close();
-                    } else {
-                        console.log(`hooks.js NOTHING TO CLOSE Name=${token.actor.name} ID: ${token.id}`);
-                    }
-                }
-            }
-        }
+        ARSCombatHUD.activateCombatHud(token, selected);
+        // if (game.settings.get('ars', 'floatingHudAllowPlayer')) {
+        //     if (token?.actor?.type !== 'lootable') {
+        //         if (selected) {
+        //             new ARSCombatHUD(token).createHud();
+        //         } else {
+        //             if (game.user.isGM && token.combatHud) {
+        //                 token.combatHud.close();
+        //             } else {
+        //                 console.log(`hooks.js NOTHING TO CLOSE Name=${token.actor.name} ID: ${token.id}`);
+        //             }
+        //         }
+        //     }
+        // }
     });
 
     Hooks.on('renderSidebar', (app, html) => {

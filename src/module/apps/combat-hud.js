@@ -236,4 +236,27 @@ export class ARSCombatHUD extends Application {
         // actor for GM. This fixed that tho im sure there is a reason to not do this.
         delete this;
     }
+
+    /**
+     *
+     * Open up a combat hud if it's activated for thie player connected
+     *
+     * @param {*} token
+     * @param {*} selected
+     */
+    static activateCombatHud(token, selected) {
+        if (game.settings.get('ars', 'floatingHudAllowPlayer')) {
+            if (token?.actor?.type !== 'lootable') {
+                if (selected) {
+                    new ARSCombatHUD(token).createHud();
+                } else {
+                    if (game.user.isGM && token.combatHud) {
+                        token.combatHud.close();
+                    } else {
+                        console.log(`hooks.js NOTHING TO CLOSE Name=${token.actor.name} ID: ${token.id}`);
+                    }
+                }
+            }
+        }
+    }
 }

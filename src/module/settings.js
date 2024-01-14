@@ -564,14 +564,15 @@ export const registerSystemSettings = function () {
         type: Boolean,
         onChange: (floatingHudAllowPlayer) => {
             const scene = game.scenes.active;
+            // controlled means they have the token clicked on, shift-click will do multiple
             const controlledTokens = scene.tokens.filter((token) => token.object.controlled);
             controlledTokens.forEach((token) => token.object.release());
             if (!floatingHudAllowPlayer) {
                 // Now controlledTokens is an array of Token objects controlled by the user
-                game.user?.character?.getToken()?.object?.arsCombatHud?.close();
-            } else {
-                game.user?.character?.getToken()?.object?.control({ releaseOthers: true });
+                controlledTokens.forEach((token) => token.object?.combatHud?.close());
             }
+            // re-control the tokens we released. this will bring up hud if we're turning it on
+            controlledTokens.forEach((token) => token.object?.control({ releaseOthers: false }));
         },
     });
 
