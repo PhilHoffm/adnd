@@ -2657,6 +2657,11 @@ article.journal-entry-page,
   margin-right: 15px;
   margin: 20px;
 }
+article.journal-entry-page section > table > tbody > tr > td > p,
+.editor section > table > tbody > tr > td > p {
+  padding: 0.1em 0;
+  margin: 0.1em 0;
+}
 article.journal-entry-page section.journal-page-content,
 article.journal-entry-page .editor-content,
 .editor section.journal-page-content,

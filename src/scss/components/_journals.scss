@@ -16,6 +16,12 @@ article.journal-entry-page,
     margin-right: 15px;
     margin: 20px;
 
+    // keep the table entries compact and not bloated
+    section > table > tbody > tr > td > p {
+        padding: 0.1em 0;
+        margin: 0.1em 0;
+    }
+
     section.journal-page-content,
     .editor-content {
         // 	background: url(ui/textured_paper.png) repeat;

@@ -847,7 +847,8 @@ export class ARSTokenDocument extends TokenDocument {
      */
     removeOtherEffects(statusId, tokenObj) {
         if (this?.actor) {
-            ARS.statusEffects.forEach((effect) => {
+            const variant = game.ars.config.settings.systemVariant || 0;
+            ARS.statusEffects[variant].forEach((effect) => {
                 if (effect.id !== statusId && this.actor.hasStatusEffect(effect.id)) {
                     this.removeEffect(effect.id, tokenObj);
                 }
@@ -878,7 +879,8 @@ export class ARSTokenDocument extends TokenDocument {
      */
     removeAllEffects(tokenObj) {
         if (this?.actor) {
-            ARS.statusEffects.forEach((effect) => {
+            const variant = game.ars.config.settings.systemVariant;
+            ARS.statusEffects[variant].forEach((effect) => {
                 if (this.actor.hasStatusEffect(effect.id)) {
                     this.removeEffect(effect.id, tokenObj);
                 }

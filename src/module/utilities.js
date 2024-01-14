@@ -1222,6 +1222,7 @@ export async function getPackItems(objectType = 'Item', isGM = false) {
     for (const pack of allItemPacks) {
         // console.log("utilities.js getPackItems", { pack }, pack.collection, pack.index.size)
         if (pack.visible) {
+            // cap it at 99 so it shows until we're finished (see pct: 100 later)
             const percent = Math.min((count / maxPacks) * 100, 99);
 
             SceneNavigation.displayProgressBar({
@@ -1232,11 +1233,6 @@ export async function getPackItems(objectType = 'Item', isGM = false) {
             const items = await pack.getDocuments();
             console.log(`Loaded ${pack.title} ${objectType}:`, { items });
             packItems = packItems.concat(items);
-
-            // SceneNavigation.displayProgressBar({
-            //     label: `${game.i18n.localize('ARS.loadingItemBrowser')}: ${pack.title}`,
-            //     pct: ((count / allItemPacks.length) * 100).toFixed(0),
-            // });
         }
         count++;
     }
