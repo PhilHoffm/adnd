@@ -2117,8 +2117,11 @@ export function textAddSimpleMarkup(text) {
     // replace Word: with <h3>word</h3>
     newText = newText.replace(/<p\/>([\w\/]+):/gim, (match, word) => `<h2>${word}</h2>`);
     // replace dice roll strings with inline roll
-    newText = newText.replace(/(\d+)?d(\d+)([+-]\d+)?/gm, (match) => `[[/roll ${match}]]`);
-
+    // newText = newText.replace(/(\d+)?d(\d+)([+-]\d+)?/gm, (match) => `[[/roll ${match}]]`);
+    newText = newText.replace(
+        /(?<!\[\[?\/roll [^\]]*?)(\d+)?d(\d+)([+-]\d+)?(?![^\[]*?\]?])/gm,
+        (match) => `[[/roll ${match}]]`
+    );
     newText = textAddBoldTags(newText, ARS.markupPhrases);
 
     return newText;
