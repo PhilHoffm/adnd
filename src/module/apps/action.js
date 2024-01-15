@@ -101,9 +101,9 @@ export function buildActionGroups(object, data) {
     if (object.system.actions?.length) {
         object.system.actions.forEach((action) => {
             let hasUses = -1;
-            if (object.documentName === 'Item' && actor) {
+            if (actor) {
                 if (action.resource.type !== 'none') {
-                    hasUses = utilitiesManager.getActionCharges(actor, object, action);
+                    hasUses = utilitiesManager.getActionCharges(actor, object.documentName === 'Item' ? object : actor, action);
                 }
             }
             if (!groupList[action.name]) {
