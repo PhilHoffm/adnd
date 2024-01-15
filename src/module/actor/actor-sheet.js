@@ -265,18 +265,18 @@ export class ARSActorSheet extends ActorSheet {
             const item = await handleLootItem.call(this, event, data);
             if (item) await super._onDropItem(event, data);
             return;
-        } else if (data.type === ITEM_TYPE.GENERIC && data.loot) {
+        } else if (data.type === ITEM_TYPE.GENERIC && data.loot && sourceActor != this.actor) {
             this.actor.isLooting = true;
             const item = await handleLootItem.call(this, event, data);
             if (item) await super._onDropItem(event, data);
             this.actor.isLooting = false;
             return;
-        } else if (data.type === ITEM_TYPE.GENERIC) {
+        } else if (data.type === ITEM_TYPE.GENERIC && sourceActor != this.actor) {
             // const item = await getItemFromUuid(data.uuid);
             if (droppedItem.type === ITEM_TYPE.BUNDLE) {
                 await this.handleDroppedBundle(droppedItem);
                 return null;
-            } else if (droppedItem && droppedItem.type === ITEM_TYPE.CURRENCY) {
+            } else if (droppedItem && droppedItem.type === ITEM_TYPE.CURRENCY && sourceActor != this.actor) {
                 // Handle currency combining...
                 // allow combining same currency by dropping it on other
                 // Get the drop target
