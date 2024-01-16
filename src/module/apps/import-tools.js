@@ -525,7 +525,7 @@ export class ImportSheet extends FormApplication {
                 const regex =
                     type === 'number'
                         ? new RegExp(`${matchString}\\s+\\d+`)
-                        : new RegExp(`${matchString}\\s+([a-zA-Z0-9_,\\"\\-\\+\\(\\)\\/'\\s]+)`);
+                        : new RegExp(`${matchString}\\s+([a-zA-Z0-9_,\\"\\-\\+\\(\\)\\/'\\s\%]+)`);
                 // Find the matching value in the input text using the regular expression
                 const match = text.match(regex);
 

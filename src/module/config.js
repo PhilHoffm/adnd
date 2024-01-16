@@ -695,6 +695,8 @@ ARS.selectEffectKeys = [
     { name: 'system.mods.resist', mode: CONST.ACTIVE_EFFECT_MODES.CUSTOM, value: 'fire' },
     { name: 'system.mods.immune', mode: CONST.ACTIVE_EFFECT_MODES.CUSTOM, value: 'cold' },
     { name: 'system.mods.vuln', mode: CONST.ACTIVE_EFFECT_MODES.CUSTOM, value: 'lightning' },
+
+    { name: 'system.mods.magic.resist', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '10' },
     { name: 'system.mods.resists.magicpotency', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '1' },
     { name: 'system.mods.resists.perdice.lightning', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '1' },
     { name: 'system.mods.resists.perdice.fire', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '1' },
