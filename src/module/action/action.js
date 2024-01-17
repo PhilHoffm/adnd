@@ -119,6 +119,39 @@ export class ARSAction {
 
         return this;
     }
+
+    static convertFromActionBundle(bundle) {
+        // Check if the bundle is an array and has elements
+        if (!Array.isArray(bundle) || bundle.length === 0) {
+            throw new Error('Invalid or empty bundle provided');
+        }
+
+        const actions = {};
+
+        // First loop: Create ARSAction instances and group them by name
+        for (const action of bundle) {
+            // Validate each action item structure
+            if (!action || !action.source || action.atIndex < 0 || !action.name) {
+                throw new Error('Invalid action structure in bundle');
+            }
+
+            const newAction = new ARSAction(action.source, action.atIndex);
+            if (!actions[action.name]) {
+                actions[action.name] = [];
+            }
+            actions[action.name].push(newAction);
+        }
+
+        const actionGroups = [];
+
+        // Second loop: Create ARSActionGroup instances from the grouped actions
+        for (const groupName in actions) {
+            const newGroup = new ARSActionGroup(groupName, actions[groupName]);
+            actionGroups.push(newGroup);
+        }
+
+        return actionGroups;
+    }
 } // end class ARSAction
 
 /**
@@ -175,7 +208,7 @@ export class ARSActionGroup {
      *
      * @returns
      */
-    reSort() {
+    sort() {
         // Step 1: Convert Map to Array
         let mapArray = Array.from(this.actions);
 
