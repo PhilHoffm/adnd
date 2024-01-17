@@ -1,6 +1,8 @@
 import { ARS } from '../config.js';
 
 /**
+ * //TODO:
+ * 
  * Actions that are attached to items or actors, basically in anything
  * 
  * This class will take the old action object and put it into 
@@ -57,20 +59,6 @@ export class ARSAction {
      * @param {String} inGroup use name of existing group
      */
     constructor(source, atIndex = 0, inGroup = '') {
-        // this.img = actionObject.img;
-        // this.ability = actionObject.ability;
-        // this.type = actionObject.type;
-        // this.successAction = actionObject.successAction;
-        // this.formula = actionObject.formula;
-        // this.otherdmg = actionObject.otherdmg;
-        // this.speed = actionObject.speed;
-        // this.damagetype = actionObject.damagetype;
-        // this.magicpotency = actionObject.magicpotency;
-
-        // this.properties = duplicate(actionObject.properties);
-        // this.effectList = duplicate(actionObject.effectList);
-        // this.effect = duplicate(actionObject.effect);
-        // this.resource = duplicate(actionObject.resource);
         let action = duplicate(game.system.template.Item['action']);
         if (action.templates instanceof Array) {
             action.templates.forEach((t) => {
@@ -86,6 +74,7 @@ export class ARSAction {
         delete action.templates;
 
         action.index = atIndex;
+        action.sort = atIndex;
         if (inGroup) {
             action.name = inGroup;
         } else if (source && source.name) {
@@ -100,11 +89,18 @@ export class ARSAction {
             action.img = ARS.icons.general.combat.cast;
         }
 
+        if (!action.id) action.id = randomID(16);
         action.parentuuid = source.uuid;
 
         Object.assign(this, action);
     }
 
+    /**
+     *
+     * Create ARSAction from raw actionObject (not ARSAction yet)
+     *
+     * @param {Object} actionObject
+     */
     createFromAction(actionObject) {
         // Copy all enumerable properties from actionObject to this
         if (typeof actionObject !== 'object' || actionObject === null) {
@@ -115,9 +111,80 @@ export class ARSAction {
         Object.assign(this, actionObject);
 
         // Deep clone specific properties
+        this.sort = actionObject.atIndex;
         this.properties = foundry.utils.deepClone(actionObject.properties);
         this.effectList = foundry.utils.deepClone(actionObject.effectList);
         this.effect = foundry.utils.deepClone(actionObject.effect);
         this.resource = foundry.utils.deepClone(actionObject.resource);
+
+        return this;
     }
-}
+} // end class ARSAction
+
+/**
+ * Class that is a group of Actions.
+ */
+export class ARSActionGroup {
+    /**
+     *
+     * @param {String} name
+     * @param {Array} actions
+     */
+    constructor(name, actions) {
+        this.name = name;
+        this.actions = new Map();
+        if (actions) {
+            actions.sort((a, b) => {
+                return a.atIndex - b.atIndex;
+            });
+            for (const action of actions) {
+                action.group = this;
+                this.actions.set(action.id, action);
+            }
+        }
+    }
+
+    /**
+     * Add action to group
+     *
+     * @param {*} action
+     * @returns
+     */
+    add(action) {
+        action.group = this;
+        this.actions.set(action.id, action);
+
+        return this;
+    }
+
+    /**
+     * Remove action from group
+     *
+     * @param {*} action
+     * @returns
+     */
+    remove(action) {
+        action.group = null;
+        this.actions.delete(action.id);
+
+        return this;
+    }
+
+    /**
+     * Sort actions in group by order values
+     *
+     * @returns
+     */
+    reSort() {
+        // Step 1: Convert Map to Array
+        let mapArray = Array.from(this.actions);
+
+        // Step 2: Sort the Array based on the 'sort' property of the objects
+        mapArray.sort((a, b) => a[1].sort - b[1].sort);
+
+        // Step 3: Create a New Map from the Sorted Array
+        this.actions = new Map(mapArray);
+
+        return this;
+    }
+} // end class ARSActionGroup
