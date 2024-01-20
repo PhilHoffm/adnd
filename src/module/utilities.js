@@ -1223,7 +1223,7 @@ export async function getPackItems(objectType = 'Item', isGM = false) {
         // console.log("utilities.js getPackItems", { pack }, pack.collection, pack.index.size)
         if (pack.visible) {
             // cap it at 99 so it shows until we're finished (see pct: 100 later)
-            const percent = Math.min((count / maxPacks) * 100, 99);
+            const percent = Math.min((count / maxPacks) * 100, 99).toFixed(0);
 
             SceneNavigation.displayProgressBar({
                 label: `${game.i18n.localize('ARS.loadingItemBrowser')}: ${pack.title}`,

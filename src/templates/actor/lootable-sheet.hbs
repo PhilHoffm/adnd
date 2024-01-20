@@ -1,6 +1,7 @@
 <form class="npc-sheet" autocomplete="off">
     <div class="side-bar flexrow">
-        <img class="actor-lootable-portrait" src="{{actor.img}}" data-edit="img" height="64" width="64" />
+        <img id="drag-link" class="actor-lootable-portrait" src="{{actor.img}}" data-edit="img" height="64"
+            width="64" />
         {{#if game.user.isGM}}
             <div><input class="actorname" name="name" type="text" value="{{actor.name}}" placeholder="Name" /></div>
         {{else}}

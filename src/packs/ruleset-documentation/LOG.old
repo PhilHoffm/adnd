@@ -1,8 +1,15 @@
-2024/01/14-22:34:13.556 9690 Recovering log #1927
-2024/01/14-22:34:13.658 9690 Delete type=0 #1927
-2024/01/14-22:34:13.658 9690 Delete type=3 #1925
-2024/01/14-22:59:28.059 7388 Level-0 table #1932: started
-2024/01/14-22:59:28.059 7388 Level-0 table #1932: 0 bytes OK
-2024/01/14-22:59:28.142 7388 Delete type=0 #1930
-2024/01/14-22:59:28.309 7388 Manual compaction at level-0 from '!folders!U2Ldt7aJweDVZVtI' @ 72057594037927935 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)
-2024/01/14-22:59:28.309 7388 Manual compaction at level-1 from '!folders!U2Ldt7aJweDVZVtI' @ 72057594037927935 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)
+2024/01/20-14:38:54.432 6290 Recovering log #1987
+2024/01/20-14:38:54.518 6290 Delete type=0 #1987
+2024/01/20-14:38:54.518 6290 Delete type=3 #1985
+2024/01/20-15:39:27.496 13094 Level-0 table #1992: started
+2024/01/20-15:39:27.538 13094 Level-0 table #1992: 11211 bytes OK
+2024/01/20-15:39:27.571 13094 Delete type=0 #1990
+2024/01/20-15:39:27.604 13094 Manual compaction at level-0 from '!folders!U2Ldt7aJweDVZVtI' @ 72057594037927935 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)
+2024/01/20-15:39:27.645 13094 Manual compaction at level-1 from '!folders!U2Ldt7aJweDVZVtI' @ 72057594037927935 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at '!journal.pages!kzvNpONYJCTf5kXR.JGiVJssfKtPjEAqf' @ 3994 : 1
+2024/01/20-15:39:27.646 13094 Compacting 1@1 + 1@2 files
+2024/01/20-15:39:27.714 13094 Generated table #1993@1: 26 keys, 39092 bytes
+2024/01/20-15:39:27.714 13094 Compacted 1@1 + 1@2 files => 39092 bytes
+2024/01/20-15:39:27.754 13094 compacted to: files[ 0 0 1 0 0 0 0 ]
+2024/01/20-15:39:27.754 13094 Delete type=2 #1896
+2024/01/20-15:39:27.754 13094 Delete type=2 #1992
+2024/01/20-15:39:27.787 13094 Manual compaction at level-1 from '!journal.pages!kzvNpONYJCTf5kXR.JGiVJssfKtPjEAqf' @ 3994 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)
