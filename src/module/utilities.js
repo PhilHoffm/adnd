@@ -1429,7 +1429,7 @@ export async function rollCombatantInitiative(
         speedfactor: initOptions.initSpeedMod,
         casttime: initOptions.initSpeedMod,
         situational: init.mod,
-        initOutOfTurn: currentInitiative + 1,
+        initOutOfTurn: combat.beginningOfRound ? 0 : currentInitiative + 1,
         initLate: combat._getLastInInitiative() + 1,
     });
     await combat.rollInitiativeIndividual(combatant, {
