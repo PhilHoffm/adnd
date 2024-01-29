@@ -1288,6 +1288,11 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false) {
     const initiativeUseSpeed = game.settings.get('ars', 'initiativeUseSpeed');
     if (initiativeUseSpeed && item && actor.getCombatant() && (!actor.initiative || (actor.initiative && manualRoll))) {
         const combatant = actor.getCombatant();
+        const combat = combatant?.combat;
+        // don't let them roll initiative with speed if round already started.
+        if (!combat.beginningOfRound) {
+            return false;
+        }
         let initSpeed = 0;
         switch (item.type) {
             case 'weapon':

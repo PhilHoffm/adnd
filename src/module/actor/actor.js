@@ -127,6 +127,12 @@ export class ARSActor extends Actor {
         return move;
     }
 
+    get combatant() {
+        return this.getCombatant();
+    }
+    get combat() {
+        return this.getCombatant()?.combat;
+    }
     /**
      *
      * returns valid index for

@@ -46,10 +46,12 @@
                                     {{#if memslot.id}}
                                         <div class="item-name rollable flexrow spellCard-roll" data-id="{{memslot.id}}">
                                             {{#if (and @root.actor.needsInitiative @root.game.ars.config.settings.initiativeUseSpeed)}}
-                                                <div class="initiative-roll-speed" data-tooltip="Roll initiative"
-                                                    role="button" aria-label="Roll initiative">
-                                                    <i class="fas fa-dice"></i>
-                                                </div>
+                                                {{#if @root.actor.combat.beginningOfRound}}
+                                                    <div class="initiative-roll-speed" data-tooltip="Roll initiative"
+                                                        role="button" aria-label="Roll initiative">
+                                                        <i class="fas fa-dice"></i>
+                                                    </div>
+                                                {{/if}}
                                             {{/if}}
 
                                             <div class="item-image" aria-label="{{memslot.name}}"
