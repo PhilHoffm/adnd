@@ -421,6 +421,7 @@
         "hpmin": "Minimum HP",
         "id": "Advanced Roleplay System",
         "identified": "Identified",
+        "disablelooting": "Disable Looting",
         "importtools": {
             "addmarkup": "Add Markup to Imported Description",
             "expected": {

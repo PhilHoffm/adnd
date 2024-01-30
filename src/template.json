@@ -274,7 +274,8 @@
             "templates": [
                 "base",
                 "creature"
-            ]
+            ],
+            "disablelooting": false
         },
         "lootable": {
             "templates": [

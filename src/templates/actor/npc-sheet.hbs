@@ -23,20 +23,39 @@
         <div><input class="actorname" name="name" type="text" value="{{actor.name}}" placeholder="Name" /></div>
     </div>
     </header>
-    <div class="flexrow">
+
+    <div class="flexrow" style="align-items: center;">
         {{#if system.attributes.identified}}
         {{else}}
-            <div class="flexrow" data-tooltip="Alias used when Actor not identified">
-                <label
-                    style="flex-grow:0; margin-top:auto;margin-bottom:auto;margin-right:5px;">{{localize "ARS.alias"}}</label>{{#if game.user.isGM}}<input
-                        style="flex-grow:2;" name="system.alias" type="text" value="{{system.alias}}"
-                        placeholder="Alias Name" />{{/if}}
+            <div class="flexrow" style="flex-grow: 2;">
+                <!-- Smaller flex-grow for label -->
+                <label data-tooltip="Alias used when Actor not identified"
+                    style="flex-grow: 0; margin-top: auto; margin-bottom: auto; margin-right: 5px;">{{localize "ARS.alias"}}</label>
+                {{#if game.user.isGM}}
+                    <!-- Larger flex-grow for input -->
+                    <input name="system.alias" type="text" value="{{system.alias}}" placeholder="Alias Name" />
+                {{/if}}
             </div>
         {{/if}}
-        <div>{{#if game.user.isGM}} <input class="npc-identification" type="checkbox"
-                    name="system.attributes.identified"
-                    {{ checked system.attributes.identified }} />{{localize "ARS.identified"}}{{/if}}</div>
+        <div class="flexcol">
+            <div style="font-size:0.75em; justify-content: start;align-items: center;">
+                {{#if game.user.isGM}}
+                    <input style="width:12px;height:10px" data-tooltip="Is this NPC identified, use it's real name?"
+                        class="npc-identification" type="checkbox" name="system.attributes.identified"
+                        {{ checked system.attributes.identified }} />
+                    <label
+                        style="flex-grow: 0; margin-top: auto; margin-bottom: auto; margin-right: 5px;">{{localize "ARS.identified"}}</label>
+                {{/if}}
+            </div>
+            <div style="font-size:0.75em; justify-content: start;align-items: center;">
+                <input style="width:12px;height:10px" data-tooltip="Disable looting on this specific NPC"
+                    type="checkbox" name="system.disablelooting" {{ checked system.disablelooting }} />
+                <label
+                    style="flex-grow: 0; margin-top: auto; margin-bottom: auto; margin-right: 5px;">{{localize "ARS.disablelooting"}}</label>
+            </div>
+        </div>
     </div>
+
 
     <nav class="sheet-tabs" data-group="primary">
         <div class="tab-items flexrow">

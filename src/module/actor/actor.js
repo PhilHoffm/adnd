@@ -2050,7 +2050,7 @@ export class ARSActor extends Actor {
 
         switch (this.type) {
             case 'npc':
-                const npcLootable = game.ars.config.settings.npcLootable;
+                const npcLootable = game.ars.config.settings.npcLootable && !this.system.disablelooting;
                 if (this.isToken && this.isDead && npcLootable) return true;
                 break;
 
