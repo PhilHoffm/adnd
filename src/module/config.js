@@ -94,6 +94,13 @@ ARS.HELP = {
             id: 'EUVFTxQ30N0yfGrW',
             type: 'JournalEntryPage',
         },
+        npc: {
+            pack: 'ars.ruleset-documentation',
+            hash: '',
+            uuid: 'Compendium.ars.ruleset-documentation.JournalEntry.kzvNpONYJCTf5kXR.JournalEntryPage.LqDmdyNqIbpO5v8T',
+            id: 'LqDmdyNqIbpO5v8T',
+            type: 'JournalEntryPage',
+        },
     },
 };
 

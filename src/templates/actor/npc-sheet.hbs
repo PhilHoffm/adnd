@@ -8,160 +8,167 @@
             <img id="drag-link" class="npc-profile-img" src="{{actor.img}}" data-edit="img"
                 data-tooltip="{{actor.name}}" height="64" width="64" />
             {{#if game.user.isGM}}
-                <i data-tooltip="Clone NPC to Character" style="flex-basis: 15px;flex-grow: 0;margin-bottom:40px;"
-                    class="clone-covert-actor fa-solid fa-dna"></i>
-            {{/if}}
+                <div class="help-info-clone"
+                    style="display: flex;flex-direction: column;align-items: center;justify-content: space-between; max-width: 30px;height: 60px; max-width: 30px;">
+                    <a class="content-link" style="margin-top: 0; flex-basis: 15px;flex-grow:0;" draggable="true"
+                        data-uuid={{config.HELP.actor.npc.uuid}} data-id={{config.HELP.actor.npc.id}}
+                        data-type={{config.HELP.actor.npc.type}} data-pack={{config.HELP.actor.npc.pack}}
+                        data-tooltip="Documentation: NPC Sheet"><i class="fas fa-file-lines"></i>?</a>
 
-            <div class="npc-header-fields">
-                <div><input class="actorname" name="name" type="text" value="{{actor.name}}" placeholder="Name" /></div>
-            </div>
-        </header>
-        <div class="flexrow">
-            {{#if system.attributes.identified}}
-            {{else}}
-                <div class="flexrow" data-tooltip="Alias used when Actor not identified">
-                    <label
-                        style="flex-grow:0; margin-top:auto;margin-bottom:auto;margin-right:5px;">{{localize "ARS.alias"}}</label>{{#if game.user.isGM}}<input
-                            style="flex-grow:2;" name="system.alias" type="text" value="{{system.alias}}"
-                            placeholder="Alias Name" />{{/if}}
-                </div>
+                    <i data-tooltip="Clone NPC to Character" style="margin-top: 0;flex-basis: 15px;flex-grow: 0;"
+                        class="clone-covert-actor fa-solid fa-dna"></i>
             {{/if}}
-            <div>{{#if game.user.isGM}} <input class="npc-identification" type="checkbox"
-                        name="system.attributes.identified"
-                        {{ checked system.attributes.identified }} />{{localize "ARS.identified"}}{{/if}}</div>
+    </div>
+    <div class="npc-header-fields">
+        <div><input class="actorname" name="name" type="text" value="{{actor.name}}" placeholder="Name" /></div>
+    </div>
+    </header>
+    <div class="flexrow">
+        {{#if system.attributes.identified}}
+        {{else}}
+            <div class="flexrow" data-tooltip="Alias used when Actor not identified">
+                <label
+                    style="flex-grow:0; margin-top:auto;margin-bottom:auto;margin-right:5px;">{{localize "ARS.alias"}}</label>{{#if game.user.isGM}}<input
+                        style="flex-grow:2;" name="system.alias" type="text" value="{{system.alias}}"
+                        placeholder="Alias Name" />{{/if}}
+            </div>
+        {{/if}}
+        <div>{{#if game.user.isGM}} <input class="npc-identification" type="checkbox"
+                    name="system.attributes.identified"
+                    {{ checked system.attributes.identified }} />{{localize "ARS.identified"}}{{/if}}</div>
+    </div>
+
+    <nav class="sheet-tabs" data-group="primary">
+        <div class="tab-items flexrow">
+
+            <a class="item tab-item" data-tab="main">
+                <div class="icon-text-container">
+                    <i class="fas fa-dice-d20"></i>
+                    <span>{{localize "ARS.tabs.main"}}</span>
+                </div>
+            </a>
+
+            <a class="item tab-item" data-tab="attributes">
+                <div class="icon-text-container">
+                    <i class="fas fa-diagnoses"></i>
+                    <span>{{localize "ARS.tabs.attributes"}}</span>
+                </div>
+            </a>
+
+            <a class="item tab-item" data-tab="combat">
+                <div class="icon-text-container">
+                    <i class="fas fa-swords"></i>
+                    <span>{{localize "ARS.tabs.combat"}}</span>
+                </div>
+            </a>
+
+            <a class="item tab-item" data-tab="items">
+                <div class="icon-text-container">
+                    <i class="fas fa-backpack"></i>
+                    <span>{{localize "ARS.tabs.items"}}</span>
+                </div>
+            </a>
+
+            <a class="item tab-item" data-tab="proficiencies">
+                <div class="icon-text-container">
+                    <i class="fas fa-fist-raised"></i>
+                    <span>{{localize "ARS.tabs.proficiencies"}}</span>
+                </div>
+            </a>
+
+            <a class="item tab-item" data-tab="details">
+                <div class="icon-text-container">
+                    <i class="fas fa-search"></i>
+                    <span>{{localize "ARS.tabs.details"}}</span>
+                </div>
+            </a>
+
+            <a class="item tab-item" data-tab="description">
+                <div class="icon-text-container">
+                    <i class="fas fa-file-alt"></i>
+                    <span>{{localize "ARS.tabs.description"}}</span>
+                </div>
+            </a>
+
+        </div>
+    </nav>
+
+    {{!-- Sheet Body --}}
+    <section class="sheet-body">
+        {{!-- Main --}}
+        <div class="tab main" data-group="primary" data-tab="main">
+            <table>
+                <tr>
+                    <td>
+                        <div>
+                            {{> "systems/ars/templates/actor/parts/npc-stat-block.hbs"}}
+                        </div>
+                    </td>
+                </tr>
+            </table>
+
         </div>
 
-        <nav class="sheet-tabs" data-group="primary">
-            <div class="tab-items flexrow">
+        {{!-- Attributes --}}
+        <div class="tab attributes" data-group="primary" data-tab="attributes">
+            <div class="ability-save-grid">
+                {{!-- ability scores --}}
+                {{> "systems/ars/templates/actor/parts/abilityScore-block.hbs"}}
 
-                <a class="item tab-item" data-tab="main">
-                    <div class="icon-text-container">
-                        <i class="fas fa-dice-d20"></i>
-                        <span>{{localize "ARS.tabs.main"}}</span>
-                    </div>
-                </a>
-
-                <a class="item tab-item" data-tab="attributes">
-                    <div class="icon-text-container">
-                        <i class="fas fa-diagnoses"></i>
-                        <span>{{localize "ARS.tabs.attributes"}}</span>
-                    </div>
-                </a>
-
-                <a class="item tab-item" data-tab="combat">
-                    <div class="icon-text-container">
-                        <i class="fas fa-swords"></i>
-                        <span>{{localize "ARS.tabs.combat"}}</span>
-                    </div>
-                </a>
-
-                <a class="item tab-item" data-tab="items">
-                    <div class="icon-text-container">
-                        <i class="fas fa-backpack"></i>
-                        <span>{{localize "ARS.tabs.items"}}</span>
-                    </div>
-                </a>
-
-                <a class="item tab-item" data-tab="proficiencies">
-                    <div class="icon-text-container">
-                        <i class="fas fa-fist-raised"></i>
-                        <span>{{localize "ARS.tabs.proficiencies"}}</span>
-                    </div>
-                </a>
-
-                <a class="item tab-item" data-tab="details">
-                    <div class="icon-text-container">
-                        <i class="fas fa-search"></i>
-                        <span>{{localize "ARS.tabs.details"}}</span>
-                    </div>
-                </a>
-
-                <a class="item tab-item" data-tab="description">
-                    <div class="icon-text-container">
-                        <i class="fas fa-file-alt"></i>
-                        <span>{{localize "ARS.tabs.description"}}</span>
-                    </div>
-                </a>
+                {{!-- saves --}}
+                {{> "systems/ars/templates/actor/parts/save-block.hbs"}}
 
             </div>
-        </nav>
+        </div>
 
-        {{!-- Sheet Body --}}
-        <section class="sheet-body">
-            {{!-- Main --}}
-            <div class="tab main" data-group="primary" data-tab="main">
-                <table>
-                    <tr>
-                        <td>
-                            <div>
-                                {{> "systems/ars/templates/actor/parts/npc-stat-block.hbs"}}
-                            </div>
-                        </td>
-                    </tr>
-                </table>
+        {{!-- Combat --}}
+        <div class="tab combat" data-group="primary" data-tab="combat">
+            {{> "systems/ars/templates/actor/tabs/tab-combat.hbs" tab="combat"}}
+        </div>
 
+
+        {{!-- Gear/Owned Items Tab --}}
+        <div class="tab items" data-group="primary" data-tab="items">
+            <div class="gear-block">
+                {{> "systems/ars/templates/actor/parts/currency-block.hbs" tab="items"}}
+                {{> "systems/ars/templates/actor/parts/inventoryList-Sorted-block.hbs" tab="items"}}
+            </div>
+        </div>
+
+        {{!-- Proficiencies Tab --}}
+        <div class="tab proficiencies" data-group="primary" data-tab="proficiencies">
+            <div class="proficiencies-block">
+                {{> "systems/ars/templates/actor/parts/itemsByTypeList-block.hbs" tab="proficiencies" itemsByTypeList=config.academicTypes}}
+            </div>
+            {{!-- skills --}}
+            {{!-- {{#if actor.skills}} --}}
+            <div class="skill-block">
+                {{> "systems/ars/templates/actor/parts/skills-block.hbs" tab="proficiencies"}}
+            </div>
+            {{!-- {{/if}} --}}
+        </div>
+
+        {{!-- Details tab --}}
+        <div class="tab details" data-group="primary" data-tab="details">
+            <fieldset>
+                <legend>{{ localize "ARS.effects" }}</legend>
+                {{> "systems/ars/templates/effects/parts/active-effects.hbs"}}
+            </fieldset>
+
+            <div class="race-background-block">
+                {{> "systems/ars/templates/actor/parts/itemsByTypeList-block.hbs" tab="details" itemsByTypeList=config.detailsItemTypes}}
             </div>
 
-            {{!-- Attributes --}}
-            <div class="tab attributes" data-group="primary" data-tab="attributes">
-                <div class="ability-save-grid">
-                    {{!-- ability scores --}}
-                    {{> "systems/ars/templates/actor/parts/abilityScore-block.hbs"}}
+            {{> "systems/ars/templates/actor/parts/classlist-block.hbs"}}
+            {{> "systems/ars/templates/actor/parts/character-general-block.hbs"}}
+        </div>
 
-                    {{!-- saves --}}
-                    {{> "systems/ars/templates/actor/parts/save-block.hbs"}}
-
-                </div>
-            </div>
-
-            {{!-- Combat --}}
-            <div class="tab combat" data-group="primary" data-tab="combat">
-                {{> "systems/ars/templates/actor/tabs/tab-combat.hbs" tab="combat"}}
-            </div>
-
-
-            {{!-- Gear/Owned Items Tab --}}
-            <div class="tab items" data-group="primary" data-tab="items">
-                <div class="gear-block">
-                    {{> "systems/ars/templates/actor/parts/currency-block.hbs" tab="items"}}
-                    {{> "systems/ars/templates/actor/parts/inventoryList-Sorted-block.hbs" tab="items"}}
-                </div>
-            </div>
-
-            {{!-- Proficiencies Tab --}}
-            <div class="tab proficiencies" data-group="primary" data-tab="proficiencies">
-                <div class="proficiencies-block">
-                    {{> "systems/ars/templates/actor/parts/itemsByTypeList-block.hbs" tab="proficiencies" itemsByTypeList=config.academicTypes}}
-                </div>
-                {{!-- skills --}}
-                {{!-- {{#if actor.skills}} --}}
-                <div class="skill-block">
-                    {{> "systems/ars/templates/actor/parts/skills-block.hbs" tab="proficiencies"}}
-                </div>
-                {{!-- {{/if}} --}}
-            </div>
-
-            {{!-- Details tab --}}
-            <div class="tab details" data-group="primary" data-tab="details">
-                <fieldset>
-                    <legend>{{ localize "ARS.effects" }}</legend>
-                    {{> "systems/ars/templates/effects/parts/active-effects.hbs"}}
-                </fieldset>
-
-                <div class="race-background-block">
-                    {{> "systems/ars/templates/actor/parts/itemsByTypeList-block.hbs" tab="details" itemsByTypeList=config.detailsItemTypes}}
-                </div>
-
-                {{> "systems/ars/templates/actor/parts/classlist-block.hbs"}}
-                {{> "systems/ars/templates/actor/parts/character-general-block.hbs"}}
-            </div>
-
-            {{!-- description tab --}}
-            <div class="tab description" data-group="primary" data-tab="description">
-                <label>{{ localize "ARS.npcdescription" }}</label>
-                {{> "systems/ars/templates/actor/parts/description.hbs"}}
-            </div>
-        </section>
+        {{!-- description tab --}}
+        <div class="tab description" data-group="primary" data-tab="description">
+            <label>{{ localize "ARS.npcdescription" }}</label>
+            {{> "systems/ars/templates/actor/parts/description.hbs"}}
+        </div>
+    </section>
 
     </div>
 </form>
