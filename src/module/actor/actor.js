@@ -473,7 +473,8 @@ export class ARSActor extends Actor {
 
         // this._prepareSpellsByLevel(data);
         this._prepareMemorizationSlotData(data);
-        this._prepareMemorization(data);
+
+        // this._prepareMemorization(data); // moved to actor-sheet.js for await
     }
 
     /**
@@ -588,9 +589,8 @@ export class ARSActor extends Actor {
      *
      * @param {*} data
      */
-    _prepareMemorization(data) {
+    async _prepareMemorization(data) {
         // console.trace("actor.js _prepareMemorization", { data }, this);
-        const promiseArray = [];
 
         for (const spellType of ['arcane', 'divine']) {
             if (data?.memorizations?.[spellType]) {
@@ -599,21 +599,19 @@ export class ARSActor extends Actor {
                         const spellId = data.memorizations[spellType].memslots[level][slot].id;
                         if (spellId) {
                             let spellItem = this.getEmbeddedDocument('Item', spellId);
-                            if (spellItem) {
-                                data.memorizations[spellType].memslots[level][slot].spellItem = spellItem;
+                            if (!spellItem) {
+                                spellItem = await utilitiesManager.getItem(spellId);
+                                if (spellItem) {
+                                    data.memorizations[spellType].memslots[level][slot].spellItem = spellItem;
+                                }
                             } else {
-                                const getItemPromise = utilitiesManager.getItem(spellId).then((item) => {
-                                    spellItem = item;
-                                    if (spellItem) data.memorizations[spellType].memslots[level][slot].spellItem = spellItem;
-                                });
-                                promiseArray.push(getItemPromise);
+                                data.memorizations[spellType].memslots[level][slot].spellItem = spellItem;
                             }
                         }
                     }
                 }
             }
         }
-        return Promise.all(promiseArray);
     }
 
     /**

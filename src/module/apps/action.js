@@ -477,7 +477,7 @@ export async function populateFormulaEvals(object, actions) {
                     await roll.evaluate({ async: true });
                     action.formulaEvaluated = roll.formula;
                 } catch (err) {
-                    console.log(`action.js populateFormulaEvals error ${err}`, {
+                    console.error(`action.js populateFormulaEvals error ${err}`, {
                         object,
                         actions,
                         rollData,

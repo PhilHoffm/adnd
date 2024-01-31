@@ -84,6 +84,8 @@ export class ARSActorSheet extends ActorSheet {
             this._prepareWeaponProficiencyIndicator(dataBundle);
             this._hitTable(dataBundle);
         }
+        // prepare memorization data (range/aoe/vsm/etc)
+        await this.actor._prepareMemorization(this.actor.system);
 
         // Initialize source names for actor effects
         // const sourceNamePromises = this.actor.effects.map(ae => ae._getSourceName());
