@@ -1,4 +1,4 @@
-{{log "combat-tracker.hbs this" this}}
+{{!-- {{log "combat-tracker.hbs this" this}} --}}
 <section class="{{cssClass}} directory flexcol" id="{{cssId}}" data-tab="{{tabName}}">
     <header class="combat-tracker-header">
         {{#if user.isGM}}
@@ -84,25 +84,25 @@
                         {{!-- {{log "combat-tracker.hbs show only visible, is OWNER"}}  --}}
                         {{> "systems/ars/templates/sidebar/combat-tracker-actor-entry.hbs"}}
                     {{else}}
-                        {{log "combat-tracker.hbs show only visible, NOT THE OWNER this.combatant.token" this.combatant.token}}
+                        {{!-- {{log "combat-tracker.hbs show only visible, NOT THE OWNER this.combatant.token" this.combatant.token}} --}}
                         {{#if this.hidden}}
-                            {{log "combat-tracker.hbs show only visible, HIDDEN this.combatant.token" this.combatant.token}}
+                            {{!-- {{log "combat-tracker.hbs show only visible, HIDDEN this.combatant.token" this.combatant.token}} --}}
                         {{else}}
                             {{!-- 
                             TODO: bug, test that token.object exists because during load sometimes its not there yet?
                             even when testing it's intermittant. need a way to consistantly make sure it exists. Shows up
                             in Loading XX Assets in logs.
                              --}}
-                            {{log "combat-tracker.hbs show only visible, NOT HIDDEN this.combatant.token.object" this.combatant.token.object}}
+                            {{!-- {{log "combat-tracker.hbs show only visible, NOT HIDDEN this.combatant.token.object" this.combatant.token.object}} --}}
                             {{#if this.combatant.token.object.isVisible}}
-                                {{log "combat-tracker.hbs show only visible, ISVISIBLE"}}
+                                {{!-- {{log "combat-tracker.hbs show only visible, ISVISIBLE"}} --}}
                                 {{!-- {{log "combat-tracker.hbs show only visible, this.token.object.isVisible" this.combatant.token.object.isVisible}}  --}}
                                 {{> "systems/ars/templates/sidebar/combat-tracker-actor-entry.hbs"}}
                             {{/if}}
                         {{/if}}
                     {{/if}}
                 {{else}}
-                    {{log "combat-tracker.hbs show only visible, NOT ctShowOnlyVisible"}}
+                    {{!-- {{log "combat-tracker.hbs show only visible, NOT ctShowOnlyVisible"}} --}}
                     {{> "systems/ars/templates/sidebar/combat-tracker-actor-entry.hbs"}}
                 {{/if}}
             {{/if}}

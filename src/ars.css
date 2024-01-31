@@ -765,6 +765,10 @@ div.action-resource-trunc > select {
   padding: 2px 0px 2px 8px;
   background-color: var(--ars_navy);
 }
+.ars-combat-hud .specials-group .mini-hud-initiative {
+  padding: 2px 0px 2px 8px;
+  background-color: var(--ars_purple_dark);
+}
 .ars-combat-hud .mini-hud-effect {
   padding: 1px;
   background-color: var(--ars_purple_dark);
