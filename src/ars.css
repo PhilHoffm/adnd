@@ -769,6 +769,15 @@ div.action-resource-trunc > select {
   padding: 2px 0px 2px 8px;
   background-color: var(--ars_purple_dark);
 }
+.ars-combat-hud .specials-group .mini-hud-initiative a {
+  padding-right: 5px;
+}
+.ars-combat-hud .specials-group .mini-hud-initiative .initiative-control:hover i {
+  transform: scale(1.5);
+  /* Scale the icon to 130% of its size */
+  transition: transform 0.3s ease;
+  /* Smooth transition for the transform */
+}
 .ars-combat-hud .mini-hud-effect {
   padding: 1px;
   background-color: var(--ars_purple_dark);

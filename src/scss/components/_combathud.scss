@@ -51,6 +51,14 @@
             background-color: var(--ars_navy);
         }
         .mini-hud-initiative {
+            a {
+                padding-right: 5px;
+            }
+            .initiative-control:hover i {
+                transform: scale(1.5); /* Scale the icon to 130% of its size */
+                transition: transform 0.3s ease; /* Smooth transition for the transform */
+            }
+
             padding: 2px 0px 2px 8px;
             background-color: var(--ars_purple_dark);
         }
