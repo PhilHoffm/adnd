@@ -1289,8 +1289,9 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false) {
     if (initiativeUseSpeed && item && actor.getCombatant() && (!actor.initiative || (actor.initiative && manualRoll))) {
         const combatant = actor.getCombatant();
         const combat = combatant?.combat;
+        // console.log(`rollInitiativeWithSpeed=>`, { combat, combatant });
         // don't let them roll initiative with speed if round already started.
-        if (!combat.beginningOfRound) {
+        if (!combat.getFlag('ars', 'beginningOfRound')) {
             return false;
         }
         let initSpeed = 0;
@@ -1324,8 +1325,9 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false) {
             }`,
             img: item.img,
         });
+        // refresh views to make sure the initiative roll buttons are gone.
         if (actor.sheet) actor.sheet.render();
-
+        if (actor?.getToken()?.object?.combatHud) actor.getToken().object.combatHud.render();
         return true;
     }
     return false;
@@ -1411,15 +1413,15 @@ export async function rollCombatantInitiative(
     if (combatant.actor.initiativeModifier) formula += ' + @initStatusMod';
     // if (init.mod) formula += ` + ${init.mod}`;
     if (init.mod) formula += ` + @situational`;
-    if (!combat.beginningOfRound && combat.current.turn && currentInitiative) {
+    if (!combat.getFlag('ars', 'beginningOfRound') && combat.current.turn && currentInitiative) {
         // formula += ` +${currentInitiative + 1}`;
         formula += ` + @initOutOfTurn`;
-    } else if (!combat.beginningOfRound && combat.current.turn && !currentInitiative) {
+    } else if (!combat.getFlag('ars', 'beginningOfRound') && combat.current.turn && !currentInitiative) {
         ui.notifications.warn(`${combatant?.actor?.name} rolled after round started? See console log for more details.`);
         console.warn(
             `${combatant?.actor?.name} rolled after round started?`,
             { combat, currentInitiative },
-            combat.beginningOfRound
+            combat.getFlag('ars', 'beginningOfRound')
         );
         // formula += ` +${combat._getLastInInitiative() + 1}`;
         formula += ` + @initLate`;
@@ -1434,7 +1436,7 @@ export async function rollCombatantInitiative(
         speedfactor: initOptions.initSpeedMod,
         casttime: initOptions.initSpeedMod,
         situational: init.mod,
-        initOutOfTurn: combat.beginningOfRound ? 0 : currentInitiative + 1,
+        initOutOfTurn: combat.getFlag('ars', 'beginningOfRound') ? 0 : currentInitiative + 1,
         initLate: combat._getLastInInitiative() + 1,
     });
     await combat.rollInitiativeIndividual(combatant, {

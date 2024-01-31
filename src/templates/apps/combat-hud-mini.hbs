@@ -37,6 +37,19 @@
                 {{/if}}
             {{else}}
                 <div class="mini-hud-sd">
+                    {{#if actor.needsInitiative}}
+                        <a class="initiative-control roll" data-tooltip="COMBAT.InitiativeRoll"
+                            data-control="rollInitiative">
+                            <i class="fas fa-dice-d20" style="color: rgb(2, 155, 65);"></i>
+                        </a>
+                    {{/if}}
+                    {{#if actor.initiativeActive}}
+                        <a class="initiative-control" data-tooltip="Delay actor turn to end of round"
+                            data-control="delayTurn">
+                            <i class="fas fa-hourglass-end" style="color: rgb(233, 165, 38);"></i></a>
+                        <a class="initiative-control" data-tooltip="COMBAT.TurnNext" data-control="nextTurn"><i
+                                class="fas fa-play" style="color: rgb(250, 0, 0);"></i></a>
+                    {{/if}}
                     {{ localize "ARS.classname" }} {{actor.system.classname}}
                 </div>
             {{/if}}

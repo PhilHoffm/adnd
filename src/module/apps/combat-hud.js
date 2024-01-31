@@ -1,5 +1,6 @@
 import * as debug from '../debug.js';
 import { prepareActiveEffectCategories } from '../effect/effects.js';
+import * as utilitiesManager from '../utilities.js';
 
 /**
  * Class for Combat Hud
@@ -11,6 +12,8 @@ export class ARSCombatHUD extends Application {
         super(options);
         this.token = token;
         this.actor = token.actor;
+        this.combatant = this?.actor?.combatant;
+        this.combat = this?.actor?.combat;
         token.actor.apps[this.appId] = this;
         if (token.combatHud) this.#closepopoutCards();
         token.combatHud = this;
@@ -77,6 +80,9 @@ export class ARSCombatHUD extends Application {
 
         const btnMiniHud = html.find('.chatCard-roll, .spellCard-roll');
         const btnMiniHudAction = html.find('.actionCard-roll');
+
+        const hudInitiativeControl = html.find('.initiative-control');
+
         // Actions...
         btnMiniHudAction.click((e) => {
             this.actor.sheet._actionChatRoll.bind(this.actor.sheet)(e);
@@ -85,6 +91,49 @@ export class ARSCombatHUD extends Application {
         // weapon/skills/spells...
         btnMiniHud.click((e) => {
             this.actor.sheet._itemChatRoll.bind(this.actor.sheet)(e);
+        });
+
+        /**
+         * We assume these buttons are only visible when they should be.
+         */
+        hudInitiativeControl.click(async (event) => {
+            const control = event.currentTarget;
+            const type = control.getAttribute('data-control');
+            const c = this?.actor?.combatant;
+            const combat = this?.actor?.combat;
+            // const turn = combat.turn;
+            // const active = combat.turns[turn] == c;
+            // console.log(
+            //     `${this.token.name} has pressed hud initiative ${type}`,
+            //     { control, type, c, combat },
+            //     this.actor,
+            //     this.token
+            // );
+
+            switch (type) {
+                case 'nextTurn':
+                    return await combat.nextTurn(c);
+                // Roll combatant initiative
+                case 'rollInitiative':
+                    {
+                        await utilitiesManager.rollCombatantInitiative(c, combat, event.ctrlKey);
+                        // refresh display to drop roll initiative indicator
+                        this.render(true);
+                    }
+                    break;
+
+                // delay turn to end of turn order +1
+                case 'delayTurn':
+                    const lastInit = combat._getLastInInitiative();
+                    console.log('_onCombatantControl', { c, combat, lastInit }, c.id, combat.combatant.id);
+                    if (c.id == combat.combatant.id) {
+                        // if the combatant and this person are the same, flip to next turn
+                        // and reset initiative to last +1
+                        await combat.nextTurn(c);
+                        return c.update({ initiative: lastInit + 1 });
+                    }
+                    break;
+            }
         });
     } // end activateListeners
 

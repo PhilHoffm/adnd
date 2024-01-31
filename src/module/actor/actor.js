@@ -133,6 +133,15 @@ export class ARSActor extends Actor {
     get combat() {
         return this.getCombatant()?.combat;
     }
+
+    /**
+     * Is this actor currently the actor with initiative?
+     */
+    get initiativeActive() {
+        const turn = this?.combat?.turn;
+        const active = this?.combat?.turns[turn] == this?.combatant;
+        return active;
+    }
     /**
      *
      * returns valid index for
@@ -2045,6 +2054,9 @@ export class ARSActor extends Actor {
         return this.system.attributes.hp.max !== 0 && this.system.attributes.hp.value === 0;
     }
 
+    /**
+     * is npc lootable (dead and looting not disabled)
+     */
     get isLootable() {
         // console.log("actor.js permission", this.isDead, game.ars.config.settings.npcLootable, this.system.lootable)
 
