@@ -139,7 +139,7 @@ export class ARSActor extends Actor {
      */
     get initiativeActive() {
         const turn = this?.combat?.turn;
-        const active = this?.combat?.turns[turn] == this?.combatant;
+        const active = this?.combat && this?.combat?.turns[turn] == this?.combatant;
         return active;
     }
     /**

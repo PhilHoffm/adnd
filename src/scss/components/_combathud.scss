@@ -71,6 +71,11 @@
         display: flex;
         justify-content: flex-start;
 
+        img:hover {
+            transform: scale(1.5); /* Scale the icon to 130% of its size */
+            transition: transform 0.3s ease; /* Smooth transition for the transform */
+        }
+
         .effect-image {
             flex: 0 0 $effect-image-size;
             height: $effect-image-size;

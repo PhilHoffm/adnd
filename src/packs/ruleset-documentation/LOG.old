@@ -1,3 +1,8 @@
-2024/01/31-01:17:19.368 fec0 Recovering log #2047
-2024/01/31-01:17:19.440 fec0 Delete type=0 #2047
-2024/01/31-01:17:19.440 fec0 Delete type=3 #2046
+2024/01/31-12:01:04.388 ffb0 Recovering log #2049
+2024/01/31-12:01:04.459 ffb0 Delete type=0 #2049
+2024/01/31-12:01:04.459 ffb0 Delete type=3 #2048
+2024/01/31-19:23:50.368 10824 Level-0 table #2053: started
+2024/01/31-19:23:50.369 10824 Level-0 table #2053: 0 bytes OK
+2024/01/31-19:23:50.433 10824 Delete type=0 #2051
+2024/01/31-19:23:50.585 10824 Manual compaction at level-0 from '!folders!U2Ldt7aJweDVZVtI' @ 72057594037927935 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)
+2024/01/31-19:23:50.585 10824 Manual compaction at level-1 from '!folders!U2Ldt7aJweDVZVtI' @ 72057594037927935 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)

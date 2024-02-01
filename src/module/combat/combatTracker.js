@@ -432,7 +432,7 @@ export class ARSCombat extends Combat {
         if (this.getFlag('ars', 'beginningOfRound')) {
             console.warn(`combatTracker.js nextTurn() beginningOfRound TRUE, toggling`, this);
         }
-        this.setFlag('ars', 'beginningOfRound', false);
+        await this.setFlag('ars', 'beginningOfRound', false);
 
         let turn = this.turn ?? -1;
         let skip = this.settings.skipDefeated;
@@ -550,7 +550,7 @@ export class ARSCombat extends Combat {
             const initManualRolls = game.settings.get('ars', 'initManualRolls');
             // using this to try and block race condition where system
             // things initiative has started and adds last person in init to roll
-            this.setFlag('ars', 'beginningOfRound', true);
+            await this.setFlag('ars', 'beginningOfRound', true);
             await this.resetAll();
             // TODO: we do this to block sounds due to how foundry handles initiative
             // need to figure out how to detect when start of round rolls and mute during that
