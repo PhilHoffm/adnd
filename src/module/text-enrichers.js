@@ -31,7 +31,7 @@ export class Enrichers {
     static async handleSceneLoadClick(event) {
         // Directly check if the clicked element has the class 'loadscene-link'
         if (!event.target.classList.contains('loadscene-link')) return;
-        const sceneId = event.target.dataset.sceneId;
+        const sceneId = event.target.getAttribute('data-scene-id');
         if (!sceneId) return;
         event.preventDefault();
         event.stopPropagation();
@@ -52,10 +52,10 @@ export class Enrichers {
                     case 'loadscene':
                         {
                             block.innerHTML += `
-                        <a class="loadscene-link" data-action="loadScene" data-scene-id="${config}">
-                          <i class="fas fa-map"></i> ${label ?? game.i18n.localize('ARS.loadScene')}
-                        </a>
-                      `;
+                                <a class="loadscene-link" data-action="loadScene" data-scene-id="${config}">
+                                <i class="fas fa-map"></i> ${label ?? game.i18n.localize('ARS.enrichers.loadScene')}
+                                </a>
+                            `;
                         }
                         break;
 
