@@ -695,8 +695,33 @@ export default function () {
         if (!document.getElementById('trade-request-button')) addTradeButton();
     });
 
+    /**
+     * capture command line options
+     * /award
+     * /loadscene uuid
+     */
+    Hooks.on('chatMessage', (app, message, data) => {
+        // ......applications.Award.chatMessage(message)
+        console.log('hooks.js chatMessage', { app, message, data });
+        // parse loadscene UUID and activate
+        const loadSceneRegex = /\/loadscene\s([a-zA-Z0-9]{16})/;
+        if (loadSceneRegex.test(message)) {
+            if (game.user.isGM) {
+                const match = message.match(loadSceneRegex);
+                const uuid = match[1];
+                const scene = game.scenes.get(uuid);
+                if (scene) {
+                    scene.update({ active: true });
+                }
+                return false;
+            }
+        }
+        return true;
+    });
+
     //TODO add custom command lines
     // Hooks.on('chatMessage', async (log, data, chatData) => {
+    //     console.log('hooks.js chatMessage2', { log, data, chatData });
     //     if (data[0] !== '/') return;
 
     //     // check for valid command line
@@ -710,7 +735,6 @@ export default function () {
     //     // catch (error) {
     //     //     console.error({ command, args }, error);
     //     // }
-
     // });
 
     // hook tags for token vision updates to use for updating CT views.
@@ -787,3 +811,4 @@ export default function () {
         // console.log("hooks.js postSkillRoll", { target, success, type });
     });
 } // end hooks initializations
+

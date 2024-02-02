@@ -2,6 +2,7 @@
 import { ARS } from './config.js';
 import { registerSystemSettings } from './settings.js';
 import { preloadTemplates } from './preloadTemplates.js';
+import { Enrichers } from './text-enrichers.js';
 
 // Overrides
 import { ARSActor } from './actor/actor.js';
@@ -272,6 +273,8 @@ Hooks.once('init', async function () {
     initHandlebars.default();
 
     await preloadTemplates();
+
+    Enrichers.registerCustomEnrichers();
 });
 
 initHooks.default();

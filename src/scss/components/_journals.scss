@@ -85,7 +85,8 @@ article.journal-entry-page,
 
         //change background to none and underline/highlight link
         .content-link,
-        .inline-roll {
+        .inline-roll,
+        .loadscene-link {
             // background-color: var(--ars_navy);
             background-color: transparent;
             border: none;
@@ -96,7 +97,8 @@ article.journal-entry-page,
 
         // change content and inline roll to color
         a.content-link i,
-        a.inline-roll i {
+        a.inline-roll i,
+        a.loadscene-link i {
             color: var(--ars_cyan);
         }
 

@@ -214,8 +214,7 @@ export class ARSChatMessage extends ChatMessage {
         context.content = await TextEditor.enrichHTML(this.content, { async: true, rollData: this.getRollData() });
         const isWhisper = this.whisper.length;
 
-        const tokens = game.user?.character?.getActiveTokens(false, true);
-
+        //get token
         const scene = context.speaker?.scene ? game.scenes.get(context.speaker.scene) : null;
         const token = scene ? scene.tokens.get(context.speaker.token) ?? undefined : undefined;
 
@@ -260,7 +259,7 @@ export class ARSChatMessage extends ChatMessage {
         if (this._rollExpanded) html.find('.dice-tooltip').addClass('expanded');
         Hooks.call('renderChatMessage', this, html, messageData);
 
-        console.log('overrides.js ARSChatMessage ', { context, html, messageData });
+        // console.log('overrides.js ARSChatMessage ', { context, html, messageData });
         return html;
     }
 } // end ARSChatMessage
@@ -361,11 +360,11 @@ export class ARSChatLog extends ChatLog {
         return contextOptions;
     }
 
-    async getData() {
-        const context = await super.getData();
-        console.log('overrides.js ARSChatLog ', { context });
-        return context;
-    }
+    // async getData() {
+    //     const context = await super.getData();
+    //     console.log('overrides.js ARSChatLog ', { context });
+    //     return context;
+    // }
 }
 export class ARSItemDirectory extends ItemDirectory {
     // /** @inheritdoc */

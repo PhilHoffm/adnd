@@ -2769,12 +2769,16 @@ article.journal-entry-page .editor-content .text-block-left,
 }
 article.journal-entry-page section.journal-page-content .content-link,
 article.journal-entry-page section.journal-page-content .inline-roll,
+article.journal-entry-page section.journal-page-content .loadscene-link,
 article.journal-entry-page .editor-content .content-link,
 article.journal-entry-page .editor-content .inline-roll,
+article.journal-entry-page .editor-content .loadscene-link,
 .editor section.journal-page-content .content-link,
 .editor section.journal-page-content .inline-roll,
+.editor section.journal-page-content .loadscene-link,
 .editor .editor-content .content-link,
-.editor .editor-content .inline-roll {
+.editor .editor-content .inline-roll,
+.editor .editor-content .loadscene-link {
   background-color: transparent;
   border: none;
   text-decoration: underline;
@@ -2783,12 +2787,16 @@ article.journal-entry-page .editor-content .inline-roll,
 }
 article.journal-entry-page section.journal-page-content a.content-link i,
 article.journal-entry-page section.journal-page-content a.inline-roll i,
+article.journal-entry-page section.journal-page-content a.loadscene-link i,
 article.journal-entry-page .editor-content a.content-link i,
 article.journal-entry-page .editor-content a.inline-roll i,
+article.journal-entry-page .editor-content a.loadscene-link i,
 .editor section.journal-page-content a.content-link i,
 .editor section.journal-page-content a.inline-roll i,
+.editor section.journal-page-content a.loadscene-link i,
 .editor .editor-content a.content-link i,
-.editor .editor-content a.inline-roll i {
+.editor .editor-content a.inline-roll i,
+.editor .editor-content a.loadscene-link i {
   color: var(--ars_cyan);
 }
 
