@@ -8,25 +8,34 @@
  *
  */
 export class Enrichers {
+    /**
+     *
+     * Load the scene
+     *
+     * @param {String} sceneId
+     */
+    static async loadScene(sceneId) {
+        const scene = game.scenes.get(sceneId);
+        if (scene) {
+            if (scene !== canvas.scene) {
+                ui.notifications.notify(`${scene.name} ${game.i18n.localize('ARS.enrichers.loadScene')}`);
+                await scene.view();
+            } else {
+                ui.notifications.notify(`${scene.name} ${game.i18n.localize('ARS.enrichers.loadSceneAlready')}`);
+            }
+        } else {
+            ui.notifications.error(`${game.i18n.localize('ARS.enrichers.loadSceneMissing')} ${sceneId}`);
+        }
+    }
+
     static async handleSceneLoadClick(event) {
         // Directly check if the clicked element has the class 'loadscene-link'
         if (!event.target.classList.contains('loadscene-link')) return;
-
         const sceneId = event.target.dataset.sceneId;
         if (!sceneId) return;
         event.preventDefault();
         event.stopPropagation();
-
-        console.log(`Attempting to load scene with ID: ${sceneId}`);
-        const scene = game.scenes.get(sceneId);
-        if (scene) {
-            ui.notifications.notify(`Loading ${scene.name} in view mode.`);
-            // console.log(`Scene found: ${scene.name}. Loading...`);
-            await scene.view();
-        } else {
-            console.log('text-enrichers.js : Scene not found.');
-            ui.notifications.error(`Scene ID ${sceneId} not found.`);
-        }
+        this.loadScene(sceneId);
     }
 
     static loadEnrichers() {
@@ -64,6 +73,6 @@ export class Enrichers {
     static registerCustomEnrichers() {
         this.loadEnrichers();
         // Attach the event listener to the document body for delegation
-        document.body.addEventListener('click', this.handleSceneLoadClick);
+        document.body.addEventListener('click', this.handleSceneLoadClick.bind(this));
     }
 }

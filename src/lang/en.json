@@ -422,6 +422,11 @@
         "id": "Advanced Roleplay System",
         "identified": "Identified",
         "disablelooting": "Disable Looting",
+        "enrichers": {
+            "loadScene": "loading in VIEW mode.",
+            "loadSceneAlready": "is currently loaded.",
+            "loadSceneMissing": "Scene ID not found."
+        },
         "importtools": {
             "addmarkup": "Add Markup to Imported Description",
             "expected": {
@@ -511,6 +516,7 @@
             "equipped": "Equipped",
             "nocarried": "Not Carried"
         },
+        "loadScene": "View Scene",
         "longrest": "Long Rest",
         "magic": "Magic",
         "magicresist": "Magic Resist",

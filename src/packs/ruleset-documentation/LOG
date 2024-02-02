@@ -1,3 +1,23 @@
-2024/02/01-19:30:40.657 8774 Recovering log #2068
-2024/02/01-19:30:40.750 8774 Delete type=0 #2068
-2024/02/01-19:30:40.751 8774 Delete type=3 #2066
+2024/02/02-00:16:24.802 828 Recovering log #2075
+2024/02/02-00:16:24.802 828 Level-0 table #2077: started
+2024/02/02-00:16:24.908 828 Level-0 table #2077: 129843 bytes OK
+2024/02/02-00:16:25.011 828 Delete type=0 #2075
+2024/02/02-00:16:25.011 828 Delete type=3 #2074
+2024/02/02-00:18:57.688 9eec Level-0 table #2080: started
+2024/02/02-00:18:57.688 9eec Level-0 table #2080: 0 bytes OK
+2024/02/02-00:18:57.729 9eec Delete type=0 #2078
+2024/02/02-00:18:57.796 9eec Manual compaction at level-0 from '!folders!U2Ldt7aJweDVZVtI' @ 72057594037927935 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 4008 : 1
+2024/02/02-00:18:57.796 9eec Compacting 1@0 + 0@1 files
+2024/02/02-00:18:57.854 9eec Generated table #2081@0: 27 keys, 39747 bytes
+2024/02/02-00:18:57.854 9eec Compacted 1@0 + 0@1 files => 39747 bytes
+2024/02/02-00:18:57.887 9eec compacted to: files[ 0 1 1 0 0 0 0 ]
+2024/02/02-00:18:57.888 9eec Delete type=2 #2077
+2024/02/02-00:18:57.980 9eec Manual compaction at level-0 from '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 4008 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)
+2024/02/02-00:18:57.980 9eec Manual compaction at level-1 from '!folders!U2Ldt7aJweDVZVtI' @ 72057594037927935 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 4086 : 1
+2024/02/02-00:18:57.980 9eec Compacting 1@1 + 1@2 files
+2024/02/02-00:18:58.032 9eec Generated table #2082@1: 27 keys, 39747 bytes
+2024/02/02-00:18:58.032 9eec Compacted 1@1 + 1@2 files => 39747 bytes
+2024/02/02-00:18:58.054 9eec compacted to: files[ 0 0 1 0 0 0 0 ]
+2024/02/02-00:18:58.054 9eec Delete type=2 #1993
+2024/02/02-00:18:58.054 9eec Delete type=2 #2081
+2024/02/02-00:18:58.146 9eec Manual compaction at level-1 from '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 4086 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)

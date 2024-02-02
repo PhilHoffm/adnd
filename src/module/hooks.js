@@ -24,6 +24,8 @@ import { ARSCombatHUD } from './apps/combat-hud.js';
 import { migrationChecks, changeLogChecks } from './system/migration.js';
 import { ImportManager } from './apps/import-tools.js';
 import { SocketManager } from './sockets.js';
+import { Enrichers } from './text-enrichers.js';
+
 export default function () {
     /**
      * Hook to set default values for new actors
@@ -703,19 +705,18 @@ export default function () {
     Hooks.on('chatMessage', (app, message, data) => {
         // ......applications.Award.chatMessage(message)
         console.log('hooks.js chatMessage', { app, message, data });
+
         // parse loadscene UUID and activate
         const loadSceneRegex = /\/loadscene\s([a-zA-Z0-9]{16})/;
         if (loadSceneRegex.test(message)) {
             if (game.user.isGM) {
                 const match = message.match(loadSceneRegex);
-                const uuid = match[1];
-                const scene = game.scenes.get(uuid);
-                if (scene) {
-                    scene.update({ active: true });
-                }
+                const sceneId = match[1];
+                Enrichers.loadScene(sceneId);
                 return false;
             }
         }
+
         return true;
     });
 
@@ -811,4 +812,3 @@ export default function () {
         // console.log("hooks.js postSkillRoll", { target, success, type });
     });
 } // end hooks initializations
-
