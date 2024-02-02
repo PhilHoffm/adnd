@@ -15,12 +15,14 @@
 /* Global styles */
 :root {
   --ars_navy: #2a2e75;
+  --ars_cyan: #22c0fc;
   --ars_purple_dark: #25163f;
   --ars_purple_light: #2e2631;
   --ars_purple_light2: #7c6378;
   --ars_red: #e22522;
   --ars_yellow: #e8dbae;
   --ars_highlight: #e3dadc;
+  --ars_goldenrod: #daa520;
 }
 
 .ars_frame {
@@ -2691,7 +2693,7 @@ article.journal-entry-page section.journal-page-content img,
 article.journal-entry-page .editor-content img,
 .editor section.journal-page-content img,
 .editor .editor-content img {
-  border: 5px groove;
+  border: 1px groove;
 }
 article.journal-entry-page section.journal-page-content h1,
 article.journal-entry-page .editor-content h1,
@@ -2764,6 +2766,30 @@ article.journal-entry-page .editor-content .text-block-left,
 .editor .editor-content .text-block-left {
   margin-right: 5px;
   /* Space between image and text */
+}
+article.journal-entry-page section.journal-page-content .content-link,
+article.journal-entry-page section.journal-page-content .inline-roll,
+article.journal-entry-page .editor-content .content-link,
+article.journal-entry-page .editor-content .inline-roll,
+.editor section.journal-page-content .content-link,
+.editor section.journal-page-content .inline-roll,
+.editor .editor-content .content-link,
+.editor .editor-content .inline-roll {
+  background-color: transparent;
+  border: none;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: var(--ars_navy);
+}
+article.journal-entry-page section.journal-page-content a.content-link i,
+article.journal-entry-page section.journal-page-content a.inline-roll i,
+article.journal-entry-page .editor-content a.content-link i,
+article.journal-entry-page .editor-content a.inline-roll i,
+.editor section.journal-page-content a.content-link i,
+.editor section.journal-page-content a.inline-roll i,
+.editor .editor-content a.content-link i,
+.editor .editor-content a.inline-roll i {
+  color: var(--ars_cyan);
 }
 
 .trade-box .trade-window {

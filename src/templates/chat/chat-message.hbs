@@ -3,7 +3,14 @@
     {{#if borderColor}}style="border-color:{{borderColor}}" {{/if}}>
     <header class="message-header flexrow">
         <h4 class="message-sender">
-            <div data-id="{{message.speaker.token}}" class="secure-name">{{alias}}</div>
+            <div class="flexrow">
+                <div class="a25-image">
+                    <img src="{{token.texture.src}}" width="25" height="25">
+                </div>
+                <div style="margin: auto;flex-grow: 1;text-align: center;" data-id="{{message.speaker.token}}"
+                    class="secure-name">{{alias}}</div>
+            </div>
+
         </h4>
         <span class="message-metadata">
             <time class="message-timestamp">{{timeSince message.timestamp}}</time>

@@ -200,6 +200,71 @@ export class ARSRollTableDirectory extends RollTableDirectory {
     }
 }
 
+/**
+ * Override ChatMessage so we can insert token object
+ * to use in chat message view (see it's img)
+ */
+export class ARSChatMessage extends ChatMessage {
+    async getHTML() {
+        // const context = await super.getHTML();
+        // console.log('overrides.js ARSChatMessage ', { context });
+        // return context;
+        // Determine some metadata
+        const context = this.toObject(false);
+        context.content = await TextEditor.enrichHTML(this.content, { async: true, rollData: this.getRollData() });
+        const isWhisper = this.whisper.length;
+
+        const tokens = game.user?.character?.getActiveTokens(false, true);
+
+        const scene = context.speaker?.scene ? game.scenes.get(context.speaker.scene) : null;
+        const token = scene ? scene.tokens.get(context.speaker.token) ?? undefined : undefined;
+
+        // Construct message data
+        const messageData = {
+            message: context,
+            user: game.user,
+            author: this.user,
+            alias: this.alias,
+            token: token,
+            cssClass: [
+                this.type === CONST.CHAT_MESSAGE_TYPES.IC ? 'ic' : null,
+                this.type === CONST.CHAT_MESSAGE_TYPES.EMOTE ? 'emote' : null,
+                isWhisper ? 'whisper' : null,
+                this.blind ? 'blind' : null,
+            ].filterJoin(' '),
+            isWhisper: this.whisper.length,
+            canDelete: game.user.isGM, // Only GM users are allowed to have the trash-bin icon in the chat log itself
+            whisperTo: this.whisper
+                .map((u) => {
+                    let user = game.users.get(u);
+                    return user ? user.name : null;
+                })
+                .filterJoin(', '),
+        };
+
+        // Render message data specifically for ROLL type messages
+        if (this.isRoll) {
+            await this._renderRollContent(messageData);
+        }
+
+        // Define a border color
+        if (this.type === CONST.CHAT_MESSAGE_TYPES.OOC) {
+            messageData.borderColor = this.user?.color;
+        }
+
+        // Render the chat message
+        let html = await renderTemplate(CONFIG.ChatMessage.template, messageData);
+        html = $(html);
+
+        // Flag expanded state of dice rolls
+        if (this._rollExpanded) html.find('.dice-tooltip').addClass('expanded');
+        Hooks.call('renderChatMessage', this, html, messageData);
+
+        console.log('overrides.js ARSChatMessage ', { context, html, messageData });
+        return html;
+    }
+} // end ARSChatMessage
+
 export class ARSChatLog extends ChatLog {
     /** @override */
     createPopout() {
@@ -294,6 +359,12 @@ export class ARSChatLog extends ChatLog {
         contextOptions.push(optionWriteToJournal);
 
         return contextOptions;
+    }
+
+    async getData() {
+        const context = await super.getData();
+        console.log('overrides.js ARSChatLog ', { context });
+        return context;
     }
 }
 export class ARSItemDirectory extends ItemDirectory {

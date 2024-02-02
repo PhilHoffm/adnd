@@ -28,7 +28,7 @@ article.journal-entry-page,
         margin: 20px;
 
         img {
-            border: 5px groove;
+            border: 1px groove;
         }
         h1 {
             border-bottom: 3px double black;
@@ -51,6 +51,10 @@ article.journal-entry-page,
             // margin-right: 15px;
         }
 
+        // img {
+        //     border-bottom: none;
+        //     border-top: none;
+        // }
         // for image/text side by side
         // .journal-page-content {
         .container {
@@ -78,6 +82,24 @@ article.journal-entry-page,
         .text-block-left {
             margin-right: 5px; /* Space between image and text */
         }
+
+        //change background to none and underline/highlight link
+        .content-link,
+        .inline-roll {
+            // background-color: var(--ars_navy);
+            background-color: transparent;
+            border: none;
+            text-decoration: underline;
+            text-decoration-style: dotted;
+            text-decoration-color: var(--ars_navy);
+        }
+
+        // change content and inline roll to color
+        a.content-link i,
+        a.inline-roll i {
+            color: var(--ars_cyan);
+        }
+
         // }
         // end image/text side by side
     }

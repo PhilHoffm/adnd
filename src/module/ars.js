@@ -25,6 +25,7 @@ import {
     ARSActiveEffectConfig,
     ARSRollTableConfig,
     ARSChatLog,
+    ARSChatMessage,
 } from './overrides.js';
 
 import {
@@ -47,6 +48,8 @@ import { ARSCharacterSheet } from './actor/actor-sheet-character.js';
 import { ARSJournalSheet } from './journal/journal-sheet.js';
 import { ARSItemSheet } from './item/item-sheet.js';
 import { ARSItemBrowser } from './apps/item-browser.js';
+import { ARSActorBrowser } from './apps/actor-browser.js';
+import { ARSCombatHUD } from './apps/combat-hud.js';
 import { ActionSheet } from './apps/action-sheet.js';
 import { ImportSheet, ImportManager } from './apps/import-tools.js';
 // Import Helpers
@@ -74,6 +77,7 @@ Hooks.once('init', async function () {
         applications: {
             ActionSheet,
             ARSCharacterSheet,
+            ARSCombatHUD,
             ARSNPCSheet,
             ARSLootableSheet,
             ARSCombatant,
@@ -89,6 +93,7 @@ Hooks.once('init', async function () {
             ARSPlaylistDirectory,
             ARSCompendiumDirectory,
             ARSItemBrowser,
+            ARSActorBrowser,
             ImportSheet,
         },
         ARSActor,
@@ -135,6 +140,7 @@ Hooks.once('init', async function () {
     CONFIG.time.monthTime = CONFIG.time.dayTime * 30;
 
     // Define custom Entity classes
+    // CONFIG.ChatMessage.documentClass = ARSChatMessage;
     CONFIG.Dice.rolls[0] = ARSRollBase;
     CONFIG.Dice.rolls[1] = ARSRoll;
     CONFIG.Dice.rolls[2] = ARSRollCombat;
@@ -156,13 +162,13 @@ Hooks.once('init', async function () {
 
     // CONFIG.Token.documentClass = ARSFormApplication;
 
-    /**
-     * Configuration for the ChatMessage document
-     *
-     * needed to tweak the chat-message template
-     */
+    // /**
+    //  * Configuration for the ChatMessage document
+    //  *
+    //  * needed to tweak the chat-message template
+    //  */
     CONFIG.ChatMessage = {
-        documentClass: ChatMessage,
+        documentClass: ARSChatMessage,
         collection: Messages,
         template: 'systems/ars/templates/chat/chat-message.hbs',
         sidebarIcon: 'fas fa-comments',
