@@ -493,6 +493,7 @@ export async function manageEffectExpirations(worldTime) {
     async function applyOngoing(actor, formula, isDamage, dmgType = '', hideDice = false) {
         console.log('dice.js applyOngoing', actor, formula, isDamage, dmgType);
         const _rolledDamage = new ARSRoll(formula, actor.getRollData());
+        // _rolledDamage.rollMode = 'gmroll';
         await _rolledDamage.roll();
         if (game.dice3d) await game.dice3d.showForRoll(_rolledDamage, game.user, true);
 
@@ -501,7 +502,7 @@ export async function manageEffectExpirations(worldTime) {
         console.log('dice.js makeDamageRoll', { dmg, _rolledDamage });
         // send damage chat message
         const otherDiff = dmg.applyDamageToActor();
-        dmg.sendDamageChatCard(otherDiff, 'ONGOING');
+        dmg.sendDamageChatCard(otherDiff, 'ONGOING', [actor]);
     }
 
     /**

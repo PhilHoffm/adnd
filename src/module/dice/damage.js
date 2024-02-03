@@ -452,8 +452,9 @@ export class ARSDamage {
      *
      * @param {Number} hpDifference
      * @param {String} flavor
+     * @param {Array} array of actors to send the message to privately
      */
-    async sendDamageChatCard(hpDifference, flavor = '') {
+    async sendDamageChatCard(hpDifference, flavor = '', whisperActors = undefined) {
         const damageTypeLocalized = this.isDamage ? game.i18n.localize('ARS.damageTypes.' + this.damagetype) : '';
         const diceHTMLToolTips = await this.roll.getTooltip();
         // if we absorned anyting, create a inser for that html
@@ -492,10 +493,29 @@ export class ARSDamage {
 
         const content = await renderTemplate('systems/ars/templates/chat/parts/chatCard-healthAdjust.hbs', cardData);
 
+        let whisperTargets = undefined;
+        if (whisperActors) {
+            const gms = game.users.filter((user) => user.isGM && user.active);
+
+            // Collect the IDs of players with OWNER permission on the given actors, excluding duplicates.
+            let ownerIds = new Set();
+            whisperActors.forEach((actor) => {
+                Object.entries(actor.ownership).forEach(([userId, permLevel]) => {
+                    if (permLevel === 3) {
+                        // Permission level 3 indicates ownership
+                        ownerIds.add(userId);
+                    }
+                });
+            });
+
+            // Combine GM IDs and OWNER IDs, ensuring no duplicates.
+            whisperTargets = [...gms.map((user) => user.id), ...ownerIds];
+        }
         let chatData = {
             content: content,
             user: game.user.id,
             speaker: speaker,
+            whisper: whisperTargets,
             rollMode: this.roll.rollMode,
             flags: {
                 world: {
@@ -505,7 +525,10 @@ export class ARSDamage {
             },
             // roll: roll,
         };
-        ChatMessage.applyRollMode(chatData, this.roll.rollMode);
+        if (whisperTargets) {
+            delete chatData.rollMode;
+            ChatMessage.applyRollMode(chatData, 'whisper');
+        } else ChatMessage.applyRollMode(chatData, this.roll.rollMode);
         ChatMessage.create(chatData);
 
         //Check is the target his was casting and warn if interrupted
