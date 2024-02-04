@@ -1293,12 +1293,13 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false) {
     const initiativeUseSpeed = game.settings.get('ars', 'initiativeUseSpeed');
     if (initiativeUseSpeed && item && actor.getCombatant() && (!actor.initiative || (actor.initiative && manualRoll))) {
         const combatant = actor.getCombatant();
-        const combat = combatant?.combat;
-        // console.log(`rollInitiativeWithSpeed=>`, { combat, combatant });
-        // don't let them roll initiative with speed if round already started.
-        if (!combat.getFlag('ars', 'beginningOfRound')) {
-            return false;
-        }
+        // const combat = combatant?.combat;
+        // // console.log(`rollInitiativeWithSpeed=>`, { combat, combatant });
+        // // don't let them roll initiative with speed if round already started.
+        // if (!combat.getFlag('ars', 'beginningOfRound')) {
+        //     ui.notifications.warn('Round has already started, you can only use general initiative roll.');
+        //     return false;
+        // }
         let initSpeed = 0;
         switch (item.type) {
             case 'weapon':
@@ -1340,10 +1341,11 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false) {
 
 /**
  * Roll initiative. Check turn, check values, check for situation dialog() then roll
+ *
  * @param {*} combatant
  * @param {*} combat
- * @param {*} ctrlKey Boolean
- * @param {*} initSpeedMod Integer
+ * @param {*} ctrlKey
+ * @param {*} initOptions
  * @returns
  */
 export async function rollCombatantInitiative(
@@ -1354,7 +1356,7 @@ export async function rollCombatantInitiative(
         initSpeedMod: 0,
         useSpeed: false,
         useWeapon: false,
-        seSpell: false,
+        useSpell: false,
         casting: false,
         question: 'Modifier',
         title: 'Initiative',
@@ -1408,8 +1410,9 @@ export async function rollCombatantInitiative(
         // formula += ` + ${initOptions.initSpeedMod}`;
         formula += ` + ${initOptions.useWeapon ? '@speedfactor' : '@casttime'}`;
         if (initOptions.useWeapon) {
-            // combatant.setFlag("world", "lastInitiativeFormula", formula);
+            //store some values and reuse during automated rolls as "default" weapon
             combatant.token.setFlag('world', 'lastInitiativeFormula', formula);
+            combatant.token.setFlag('world', 'lastInitiativeMod', initOptions.initSpeedMod);
             combatant.token.setFlag('world', 'init.action', initOptions.action);
         }
     }

@@ -629,11 +629,15 @@ export class ARSCombat extends Combat {
                 for (const c of this.combatants) {
                     if (c.isOwner && c.isNPC && c.initiative === null) {
                         const lastInitiativeFormula = c.token.getFlag('world', 'lastInitiativeFormula');
+                        const lastInitiativeMod = c.token.getFlag('world', 'lastInitiativeMod');
                         const lastAction = c.token.getFlag('world', 'init.action');
                         let formula = lastInitiativeFormula ? lastInitiativeFormula : c._getInitiativeFormula();
                         if (!lastInitiativeFormula && Number(systemVariant) === 2) formula += ' + @initSizeMod';
+                        // speedfactor: initOptions.initSpeedMod,
+                        // casttime: initOptions.initSpeedMod,
                         await utilitiesManager.rollCombatantInitiative(c, this, true, {
                             formula: formula,
+                            initSpeedMod: lastInitiativeMod,
                             rollMode: 'blindroll',
                             action: lastAction ? lastAction : 'Automated-Initiative',
                         });
