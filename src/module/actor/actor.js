@@ -142,27 +142,6 @@ export class ARSActor extends Actor {
         const active = this?.combat && this?.combat?.turns[turn] == this?.combatant;
         return active;
     }
-    /**
-     *
-     * returns valid index for
-     * ARS.strengthTable[systemVariant][XXXXX]
-     * that adjust for percentile str
-     *
-     * @returns index
-     */
-    computedStrengthValue() {
-        const str = this.system.abilities.str;
-        // If the value isn't 18 or there's no percent, simply return the value
-        if (str.value !== 18 || str.percent <= 0) return str.value;
-
-        // Map ability percent to equivalent strength value
-        if (str.percent >= 100) return 100;
-        if (str.percent >= 91) return 99;
-        if (str.percent >= 76) return 90;
-        if (str.percent >= 51) return 75;
-        // Default strength value for ability.percent < 51
-        return 50;
-    }
 
     // Property to get the encumbrance value
     get encumbrance() {
@@ -284,6 +263,27 @@ export class ARSActor extends Actor {
         return mod;
     }
 
+    /**
+     *
+     * returns valid index for
+     * ARS.strengthTable[systemVariant][XXXXX]
+     * that adjust for percentile str
+     *
+     * @returns index
+     */
+    computedStrengthValue() {
+        const str = this.system.abilities.str;
+        // If the value isn't 18 or there's no percent, simply return the value
+        if (str.value !== 18 || str.percent <= 0) return str.value;
+
+        // Map ability percent to equivalent strength value
+        if (str.percent >= 100) return 100;
+        if (str.percent >= 91) return 99;
+        if (str.percent >= 76) return 90;
+        if (str.percent >= 51) return 75;
+        // Default strength value for ability.percent < 51
+        return 50;
+    }
     // Helper function to find the highest key in an object
     findMatrixHighestLevel(obj) {
         // Get the highest key by converting keys to numbers and finding the maximum value
@@ -583,36 +583,42 @@ export class ARSActor extends Actor {
         this.hasSpellSlots = hasSpellSlots;
     }
 
-    /**
-     *
-     * data for memslots we only need if we have a sheet populated
-     *
-     * @param {*} data
-     */
-    async _prepareMemorization(data) {
-        // console.trace("actor.js _prepareMemorization", { data }, this);
+    // /**
+    //  *
+    //  * Using this during getData in actor-sheet causes latency
+    //  * using this during prepareData() makes compendium entries (divine and/or npc arcane/divine spells)
+    //  * start dropping off.
+    //  *
+    //  * So when spell is memorized the spellItem is added, downside is it wont update until the spell slot is re-memorized.
+    //  *
+    //  * data for memslots we only need if we have a sheet populated
+    //  *
+    //  * @param {*} data
+    //  */
+    // async _prepareMemorization(data) {
+    //     // console.trace("actor.js _prepareMemorization", { data }, this);
 
-        for (const spellType of ['arcane', 'divine']) {
-            if (data?.memorizations?.[spellType]) {
-                for (let level = 0; level < data.memorizations[spellType].memslots.length; level++) {
-                    for (let slot = 0; slot < Object.values(data.memorizations[spellType].memslots[level]).length; slot++) {
-                        const spellId = data.memorizations[spellType].memslots[level][slot].id;
-                        if (spellId) {
-                            let spellItem = this.getEmbeddedDocument('Item', spellId);
-                            if (!spellItem) {
-                                spellItem = await utilitiesManager.getItem(spellId);
-                                if (spellItem) {
-                                    data.memorizations[spellType].memslots[level][slot].spellItem = spellItem;
-                                }
-                            } else {
-                                data.memorizations[spellType].memslots[level][slot].spellItem = spellItem;
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
+    //     for (const spellType of ['arcane', 'divine']) {
+    //         if (data?.memorizations?.[spellType]) {
+    //             for (let level = 0; level < data.memorizations[spellType].memslots.length; level++) {
+    //                 for (let slot = 0; slot < Object.values(data.memorizations[spellType].memslots[level]).length; slot++) {
+    //                     const spellId = data.memorizations[spellType].memslots[level][slot].id;
+    //                     if (spellId) {
+    //                         let spellItem = this.getEmbeddedDocument('Item', spellId);
+    //                         if (!spellItem) {
+    //                             spellItem = await utilitiesManager.getItem(spellId);
+    //                             if (spellItem) {
+    //                                 data.memorizations[spellType].memslots[level][slot].spellItem = spellItem;
+    //                             }
+    //                         } else {
+    //                             data.memorizations[spellType].memslots[level][slot].spellItem = spellItem;
+    //                         }
+    //                     }
+    //                 }
+    //             }
+    //         }
+    //     }
+    // }
 
     /**
      *
@@ -2126,6 +2132,13 @@ export class ARSActor extends Actor {
             for (let level = 0; level < memBundle[spellType].length; level++) {
                 for (let slot = 0; slot < Object.values(memBundle[spellType][level]).length; slot++) {
                     memBundle[spellType][level][slot].cast = false;
+
+                    // refresh spell info
+                    const spellId = memBundle[spellType][level][slot].id;
+                    let spellItem = this.getEmbeddedDocument('Item', spellId);
+                    // spell isnt local so we check the global list
+                    if (!spellItem) spellItem = await utilitiesManager.getItem(spellId);
+                    if (spellItem) memBundle[spellType][level][slot].spellItem = spellItem.toObject();
                 }
             }
         }

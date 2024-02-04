@@ -85,7 +85,7 @@ export class ARSActorSheet extends ActorSheet {
             this._hitTable(dataBundle);
         }
         // prepare memorization data (range/aoe/vsm/etc)
-        await this.actor._prepareMemorization(this.actor.system);
+        // await this.actor._prepareMemorization(this.actor.system);
 
         // Initialize source names for actor effects
         // const sourceNamePromises = this.actor.effects.map(ae => ae._getSourceName());
@@ -1301,12 +1301,12 @@ export class ARSActorSheet extends ActorSheet {
         const dataset = li.dataset;
         const actor = this.actor;
         const spellId = element.value;
-        console.log('actor-sheet.js _onSelectedSpell', {
-            event,
-            element,
-            dataset,
-            spellId,
-        });
+        // console.log('actor-sheet.js _onSelectedSpell', {
+        //     event,
+        //     element,
+        //     dataset,
+        //     spellId,
+        // });
 
         const type = dataset.type;
         const level = dataset.level;
@@ -1340,6 +1340,7 @@ export class ARSActorSheet extends ActorSheet {
             id: item.id,
             uuid: item.uuid,
             owned: item.isOwned,
+            spellItem: item.toObject(),
         };
 
         await this.actor.update({ 'system.spellInfo.memorization': memSlots });
