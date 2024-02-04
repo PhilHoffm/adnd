@@ -157,7 +157,15 @@ export class ARSDice {
             this._playAudioCast(true, 'publicroll', false);
         }
     }
-    async makeAbilityCheckRoll(abilityType, formula, automatedCheck = false) {
+    /**
+     *
+     * @param {*} abilityType
+     * @param {*} formula
+     * @param {*} automatedCheck
+     * @param {*} selfCheck
+     * @returns
+     */
+    async makeAbilityCheckRoll(abilityType, formula, automatedCheck = false, selfCheck = false) {
         async function _makeAbilityCheck(target) {
             const abilityRollCheck = new ARSRollAbilityCheck(
                 this.token ? this.token : this.actor,
@@ -187,8 +195,12 @@ export class ARSDice {
             }
             _makeAbilityCheck.bind(this)(undefined);
         } else {
-            for (const target of game.user.targets) {
-                _makeAbilityCheck.bind(this)(target);
+            if (selfCheck) {
+                _makeAbilityCheck.bind(this)(undefined);
+            } else {
+                for (const target of game.user.targets) {
+                    _makeAbilityCheck.bind(this)(target);
+                }
             }
         }
         return this;
@@ -223,9 +235,11 @@ export class ARSDice {
      * Make a save check
      *
      * @param {Boolean} automatedSave, this is a save forced by spell casting/etc
+     * @param {String} saveType
+     * @param {Boolean} selfSave save is for self?
      * @returns
      */
-    async makeSaveRoll(automatedSave = false, saveType = undefined) {
+    async makeSaveRoll(automatedSave = false, saveType = undefined, selfSave = false) {
         async function _makeSave(target) {
             const saveRollCheck = new ARSRollSave(
                 this.token ? this.token : this.actor,
@@ -292,8 +306,12 @@ export class ARSDice {
             }
             _makeSave.bind(this)(undefined);
         } else {
-            for (const target of game.user.targets) {
-                _makeSave.bind(this)(target);
+            if (selfSave) {
+                _makeSave.bind(this)(undefined);
+            } else {
+                for (const target of game.user.targets) {
+                    _makeSave.bind(this)(target);
+                }
             }
         }
         return this;
@@ -485,8 +503,8 @@ export class ARSDice {
              * "use" action to trigger the spell "used"
              * and then allow them to attack/save as often
              * as they like for the various manual situations.
-             * 
-             */            
+             *
+             */
             // if (
             //     isSpellSlot &&
             //     utilitiesManager.isMemslotUsed(this.actor, slotInfo.slotType, slotInfo.slotLevel, slotInfo.slotIndex)
@@ -543,7 +561,7 @@ export class ARSDice {
              * "use" action to trigger the spell "used"
              * and then allow them to attack/save as often
              * as they like for the various manual situations.
-             * 
+             *
              */
             // if (isSpellSlot) {
             //     utilitiesManager.memslotSetUse(this.actor, slotInfo.slotType, slotInfo.slotLevel, slotInfo.slotIndex, true);

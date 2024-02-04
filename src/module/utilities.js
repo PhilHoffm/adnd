@@ -119,6 +119,7 @@ async function runGMCommand(data) {
     const targetActor = data.targetActorId ? game.actors.get(data.targetActorId) : undefined;
     const targetToken = data.targetTokenId ? canvas.tokens.get(data.targetTokenId) : undefined;
     const targetItemId = data.targetItemId ? data.targetItemId : undefined;
+    const combatTracker = data.combatTrackerId ? game.combats.get(data.combatTrackerId) : undefined;
 
     // console.log("utilitis.js runGMCommand", { sourceActor, sourceToken, targetActor, targetToken, targetItemId })
     switch (data.operation) {
@@ -179,6 +180,10 @@ async function runGMCommand(data) {
 
         case 'setFlag':
             await targetToken.document.setFlag('world', data.flag.tag, data.flag.data);
+            break;
+
+        case 'setCombatTrackerFlag':
+            if (combatTracker) await combatTracker.setFlag('ars', data.flag.tag, data.flag.data);
             break;
 
         case 'itemUpdate':

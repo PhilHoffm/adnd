@@ -462,7 +462,7 @@ export async function chatAction(event) {
                         ChatMessage.getSpeaker({ actor: sourceActor }),
                         `${sourceItem.name}`,
                         `${sourceActor.name} used ${sourceItem.name}`,
-                        dd.item.img
+                        sourceItem.img
                     );
                 } else {
                     utilitiesManager.chatMessage(

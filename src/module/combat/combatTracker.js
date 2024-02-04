@@ -432,7 +432,16 @@ export class ARSCombat extends Combat {
         if (this.getFlag('ars', 'beginningOfRound')) {
             console.warn(`combatTracker.js nextTurn() beginningOfRound TRUE, toggling`, this);
         }
-        await this.setFlag('ars', 'beginningOfRound', false);
+        // await this.setFlag('ars', 'beginningOfRound', false);
+        await utilitiesManager.runAsGM({
+            operation: 'setCombatTrackerFlag',
+            user: game.user.id,
+            combatTrackerId: this.id,
+            flag: {
+                tag: 'beginningOfRound',
+                data: false,
+            },
+        });
 
         let turn = this.turn ?? -1;
         let skip = this.settings.skipDefeated;

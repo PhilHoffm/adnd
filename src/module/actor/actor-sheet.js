@@ -846,7 +846,7 @@ export class ARSActorSheet extends ActorSheet {
                 const abilityType = event.target.getAttribute('data-ability-type')?.toLowerCase() || 'str';
                 const rollAbilityCheckOnAttack = new ARSDice(this.actor, undefined, {
                     event: event,
-                }).makeAbilityCheckRoll(abilityType, 'd20', false);
+                }).makeAbilityCheckRoll(abilityType, 'd20', false, true);
             });
             btnSaveCheck.click((event) => {
                 event.preventDefault();
@@ -854,7 +854,7 @@ export class ARSActorSheet extends ActorSheet {
                 const saveType = event.target.getAttribute('data-save-type') || 'spell';
                 const rollSaveCheck = new ARSDice(this.actor, undefined, {
                     event: event,
-                }).makeSaveRoll(false, saveType);
+                }).makeSaveRoll(false, saveType, true);
             });
             // html.find('.skill-check').click(this._rollSkillCheck.bind(this));
 
