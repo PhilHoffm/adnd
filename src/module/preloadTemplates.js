@@ -27,6 +27,7 @@ export const preloadTemplates = async function () {
 
         // general Actor
         'systems/ars/templates/actor/tabs/tab-combat.hbs',
+        'systems/ars/templates/actor/tabs/tab-spells.hbs',
 
         'systems/ars/templates/actor/parts/actions-block-list.hbs',
         'systems/ars/templates/actor/parts/actions-block-inventory.hbs',

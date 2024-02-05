@@ -694,7 +694,8 @@
             "items": "Gear",
             "main": "Main",
             "notes": "Notes",
-            "proficiencies": "Proficiencies"
+            "proficiencies": "Proficiencies",
+            "spells": "Spells"
         },
         "target": "Target",
         "targeting": {

@@ -71,6 +71,12 @@
                 <i class="fas fa-swords"></i>
             </a>
 
+            {{#if actor.hasSpellSlots}}
+                <a class="item tab-item" data-tab="spells" data-tooltip="{{ localize "ARS.tabs.spells" }}">
+                    <i class="fas fa-book-reader"></i>
+                </a>
+            {{/if}}
+
             <a class="item tab-item" data-tab="effects" data-tooltip="{{ localize "ARS.tabs.effects" }}">
                 <i class="fas fa-biohazard"></i>
             </a>
@@ -127,6 +133,10 @@
         {{!-- Combat --}}
         <div class="tab combat" data-group="primary" data-tab="combat">
             {{> "systems/ars/templates/actor/tabs/tab-combat.hbs" tab="combat"}}
+        </div>
+
+        <div class="tab spells" data-group="primary" data-tab="spells">
+            {{> "systems/ars/templates/actor/tabs/tab-spells.hbs" tab="spells"}}
         </div>
 
         <div class="tab effects" data-group="primary" data-tab="effects">
