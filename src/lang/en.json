@@ -686,6 +686,7 @@
             "combat": "Combat",
             "description": "Description",
             "details": "Details",
+            "effects": "Effects",
             "items": "Gear",
             "main": "Main",
             "notes": "Notes",

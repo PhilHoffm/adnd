@@ -25,47 +25,52 @@
         <nav class="sheet-tabs" data-group="primary">
             <div class="tabs flexrow">
 
-                <a class="item tab-item" data-tab="main">
-                    <div class="icon-text-container">
-                        <i class="fas fa-dice-d20"></i>
-                        <span>{{localize "ARS.tabs.main"}}</span>
-                    </div>
+                <a class="item tab-item" data-tab="main" data-tooltip="{{ localize "ARS.tabs.main" }}">
+                    {{!-- <div class="icon-text-container"> --}}
+                    <i class="fas fa-dice-d20"></i>
+                    {{!-- <span>{{localize "ARS.tabs.main"}}</span> --}}
+                    {{!-- </div> --}}
                 </a>
 
 
-                <a class="item tab-item" data-tab="combat">
-                    <div class="icon-text-container">
-                        <i class="fas fa-swords"></i>
-                        <span>{{localize "ARS.tabs.combat"}}</span>
-                    </div>
+                <a class="item tab-item" data-tab="combat" data-tooltip="{{ localize "ARS.tabs.combat" }}">
+                    {{!-- <div class="icon-text-container"> --}}
+                    <i class="fas fa-swords"></i>
+                    {{!-- <span>{{localize "ARS.tabs.combat"}}</span> --}}
+                    {{!-- </div> --}}
                 </a>
 
-                <a class="item tab-item" data-tab="items">
-                    <div class="icon-text-container">
-                        <i class="fas fa-backpack"></i>
-                        <span>{{localize "ARS.tabs.items"}}</span>
-                    </div>
+                <a class="item tab-item" data-tab="effects" data-tooltip="{{ localize "ARS.tabs.effects" }}">
+                    <i class="fas fa-biohazard"></i>
                 </a>
 
-                <a class="item tab-item" data-tab="proficiencies">
-                    <div class="icon-text-container">
-                        <i class="fas fa-fist-raised"></i>
-                        <span>{{localize "ARS.tabs.proficiencies"}}</span>
-                    </div>
+                <a class="item tab-item" data-tab="items" data-tooltip="{{ localize "ARS.tabs.items" }}">
+                    {{!-- <div class="icon-text-container"> --}}
+                    <i class="fas fa-treasure-chest"></i>
+                    {{!-- <span>{{localize "ARS.tabs.items"}}</span> --}}
+                    {{!-- </div> --}}
                 </a>
 
-                <a class="item tab-item" data-tab="details">
-                    <div class="icon-text-container">
-                        <i class="fas fa-search"></i>
-                        <span>{{localize "ARS.tabs.details"}}</span>
-                    </div>
+                <a class="item tab-item" data-tab="proficiencies"
+                    data-tooltip="{{ localize "ARS.tabs.proficiencies" }}">
+                    {{!-- <div class="icon-text-container"> --}}
+                    <i class="fas fa-fist-raised"></i>
+                    {{!-- <span>{{localize "ARS.tabs.proficiencies"}}</span> --}}
+                    {{!-- </div> --}}
                 </a>
 
-                <a class="item tab-item" data-tab="description">
-                    <div class="icon-text-container">
-                        <i class="fas fa-file-alt"></i>
-                        <span>{{localize "ARS.tabs.description"}}</span>
-                    </div>
+                <a class="item tab-item" data-tab="details" data-tooltip="{{ localize "ARS.tabs.details" }}">
+                    {{!-- <div class="icon-text-container"> --}}
+                    <i class="fas fa-cog"></i>
+                    {{!-- <span>{{localize "ARS.tabs.details"}}</span> --}}
+                    {{!-- </div> --}}
+                </a>
+
+                <a class="item tab-item" data-tab="description" data-tooltip="{{ localize "ARS.tabs.description" }}">
+                    {{!-- <div class="icon-text-container"> --}}
+                    <i class="fas fa-file-alt"></i>
+                    {{!-- <span>{{localize "ARS.tabs.description"}}</span> --}}
+                    {{!-- </div> --}}
                 </a>
 
                 {{!-- <a class="item" data-tab="main"><i class="fas fa-dice-d20"></i> {{localize "ARS.tabs.main"}}</a> --}}
@@ -90,6 +95,13 @@
                 {{> "systems/ars/templates/actor/tabs/tab-combat.hbs" tab="combat"}}
             </div>
             {{!-- end combat tab --}}
+            <div class="tab effects" data-group="primary" data-tab="effects">
+                <div class="general-header ars_clps{{#if (getViewState @root.actor.id "effects")}} ars_clps_on{{/if}}"
+                    data-vs-control="effects">{{ localize "ARS.effects" }}</div>
+                <div class="ars_clps_container" style="margin-bottom: 5px;">
+                    {{> "systems/ars/templates/effects/parts/active-effects.hbs"}}
+                </div>
+            </div>
 
             {{!-- Gear/Owned Items Tab --}}
             <div class="tab items" data-group="primary" data-tab="items">
@@ -118,11 +130,11 @@
             <div class="tab details" data-group="primary" data-tab="details">
                 {{!-- <fieldset>
                     <legend>{{ localize "ARS.effects" }}</legend> --}}
-                <div class="general-header ars_clps{{#if (getViewState @root.actor.id "effects")}} ars_clps_on{{/if}}"
+                {{!-- <div class="general-header ars_clps{{#if (getViewState @root.actor.id "effects")}} ars_clps_on{{/if}}"
                     data-vs-control="effects">{{ localize "ARS.effects" }}</div>
                 <div class="ars_clps_container" style="margin-bottom: 5px;">
                     {{> "systems/ars/templates/effects/parts/active-effects.hbs"}}
-                </div>
+                </div> --}}
                 {{!-- <div class="general-footer"></div> --}}
                 {{!-- </fieldset> --}}
 
