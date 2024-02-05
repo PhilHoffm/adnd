@@ -13,7 +13,7 @@ import * as utilitiesManager from '../utilities.js';
  */
 import { ActionSheet } from '../apps/action-sheet.js';
 
-//TODO: make this a class!!!!
+//TODO: make this a action class
 
 /**
  *

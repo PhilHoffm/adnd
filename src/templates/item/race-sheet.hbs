@@ -15,11 +15,19 @@
 
     <nav class="sheet-tabs" data-group="primary">
         <div class="tab-items flexrow">
-            <a class="item" data-tab="main">Main</a>
-            <a class="item" data-tab="abilities">Abilities</a>
-            <a class="item" data-tab="effects">Effects</a>
+            <a class="item" data-tab="main" data-tooltip="{{ localize "ARS.tabs.main" }}">
+                <i class="fas fa-dice-d20"></i>
+            </a>
+            <a class="item" data-tab="abilities" data-tooltip="{{ localize "ARS.tabs.abilities" }}">
+                <i class="fas fa-diagnoses"></i>
+            </a>
+            <a class="item" data-tab="effects" data-tooltip="{{ localize "ARS.tabs.effects" }}">
+                <i class="fas fa-biohazard"></i>
+            </a>
             {{#if item.system.itemList.length}}
-                <a class="item" data-tab="contents">{{localize "ARS.contents"}}</a>
+                <a class="item" data-tab="contents" data-tooltip="{{ localize "ARS.contents" }}">
+                    <i class="fas fa-treasure-chest"></i>
+                </a>
             {{/if}}
         </div>
     </nav>

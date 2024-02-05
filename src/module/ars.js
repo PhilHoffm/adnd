@@ -142,15 +142,17 @@ Hooks.once('init', async function () {
 
     // Define custom Entity classes
     // CONFIG.ChatMessage.documentClass = ARSChatMessage;
-    CONFIG.Dice.rolls[0] = ARSRollBase;
-    CONFIG.Dice.rolls[1] = ARSRoll;
-    CONFIG.Dice.rolls[2] = ARSRollCombat;
-    CONFIG.Dice.rolls[3] = ARSRollAttack;
-    CONFIG.Dice.rolls[4] = ARSRollDamage;
-    CONFIG.Dice.rolls[5] = ARSRollSave;
-    CONFIG.Dice.rolls[6] = ARSRollSkill;
-    CONFIG.Dice.rolls[7] = ARSRollAbilityCheck;
-    CONFIG.Dice.rolls[8] = ARSRollInitiative;
+    CONFIG.Dice.rolls = [
+        ARSRollBase,
+        ARSRoll,
+        ARSRollCombat,
+        ARSRollAttack,
+        ARSRollDamage,
+        ARSRollSave,
+        ARSRollSkill,
+        ARSRollAbilityCheck,
+        ARSRollInitiative,
+    ];
     CONFIG.Actor.documentClass = ARSActor;
     CONFIG.Item.documentClass = ARSItem;
     CONFIG.Combat.documentClass = ARSCombat;

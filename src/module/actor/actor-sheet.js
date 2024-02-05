@@ -315,7 +315,6 @@ export class ARSActorSheet extends ActorSheet {
      * @param {*} itemData
      * @returns
      */
-    //TODO revisit this and split out container management?
     async _onSortItem(event, itemData) {
         // console.trace('actor-sheet.js _onSortItem ', { event, itemData });
 

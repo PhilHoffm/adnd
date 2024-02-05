@@ -1140,12 +1140,6 @@ export class ARSActor extends Actor {
             )
         );
 
-        //TODO
-        /**
-         * I'm not sure if I should use these. Normal ac isnt melee things get complicated.
-         * What do you display as normal? normal front? Shieldless?
-         */
-
         // melee specific AC
         data.armorClass.melee = parseInt(
             armorMeleeBase +

@@ -57,32 +57,44 @@ article.journal-entry-page,
         // }
         // for image/text side by side
         // .journal-page-content {
-        .container {
+        .container-sidebar-image {
             img {
                 border: none;
             }
             display: flex;
+
+            .image-sidebar-left {
+                width: 100px; /* Adjust the width as needed */
+                height: auto;
+                margin-right: 5px; /* Space between text and image */
+            }
+
+            .image-sidebar-right {
+                width: 100px; /* Adjust the width as needed */
+                height: auto;
+                margin-left: 5px; /* Space between text and image */
+            }
+
+            .text-block-right,
+            .text-block-left {
+                margin-left: 5px; /* Space between image and text */
+            }
         }
 
-        .image-sidebar-left {
-            width: 100px; /* Adjust the width as needed */
-            height: auto;
-            margin-right: 5px; /* Space between text and image */
-        }
+        .container-center-image {
+            display: flex; /* Enables flexbox layout */
+            align-items: center; /* Vertically centers the flex items */
+            justify-content: space-between; /* Positions items at the start, center, and end */
+            .text {
+                padding: 10px; /* Adds some space around the text */
+            }
 
-        .image-sidebar-right {
-            width: 100px; /* Adjust the width as needed */
-            height: auto;
-            margin-left: 5px; /* Space between text and image */
+            .image img {
+                border: none;
+                width: 100px; /* Adjust the width as needed */
+                height: auto; /* Keeps the image aspect ratio */
+            }
         }
-
-        .text-block-right {
-            margin-left: 5px; /* Space between image and text */
-        }
-        .text-block-left {
-            margin-right: 5px; /* Space between image and text */
-        }
-
         //change background to none and underline/highlight link
         .content-link,
         .inline-roll,

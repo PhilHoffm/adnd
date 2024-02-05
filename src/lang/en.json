@@ -682,8 +682,12 @@
             "remove": "Remove Target"
         },
         "tabs": {
+            "abilities": "Abilities",
+            "actions": "Actions",
+            "advancement": "Advancement",
             "attributes": "Attributes",
             "combat": "Combat",
+            "conditionals": "Conditionals",
             "description": "Description",
             "details": "Details",
             "effects": "Effects",

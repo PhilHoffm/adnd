@@ -4,28 +4,40 @@
 
 <nav class="sheet-tabs" data-group="primary">
     <div class="tabs flexrow">
-        <a class="item" data-tab="description">Description</a>
+        <a class="item" data-tab="description" data-tooltip="{{ localize "ARS.tabs.description" }}">
+            <i class="fas fa-file-alt"></i>
+        </a>
         {{#includes item.type 'item||weapon||armor||skill||ability||potion||spell'}}
-            <a class="item" data-tab="actions">Actions</a>
+            <a class="item" data-tab="actions" data-tooltip="{{ localize "ARS.tabs.actions" }}">
+                <i class="fas fa-hand"></i>
+            </a>
         {{/includes}}
 
         {{#ifnoteq item.type 'currency'}}
-            <a class="item" data-tab="attributes">Attributes</a>
+            <a class=" item" data-tab="attributes" data-tooltip="{{ localize "ARS.tabs.attributes" }}">
+                <i class="fas fa-diagnoses"></i>
+            </a>
         {{/ifnoteq}}
 
         {{#if (eq item.type 'container')}}
             {{#if (eq item.isOwned false)}}
-                <a class="item" data-tab="contents">{{localize "ARS.contents"}}</a>
+                <a class="item" data-tab="contents" data-tooltip="{{ localize "ARS.contents" }}">
+                    <i class="fas fa-treasure-chest"></i>
+                </a>
             {{/if}}
         {{else}}
             {{#if item.system.itemList.length}}
-                <a class="item" data-tab="contents">{{localize "ARS.contents"}}</a>
+                <a class="item" data-tab="contents" data-tooltip="{{ localize "ARS.tabs.attributes" }}">
+                    <i class="fas fa-treasure-chest"></i>
+                </a>
             {{/if}}
         {{/if}}
 
         {{#includes item.type 'spell||currency'}}
             {{else}}
-                <a class="item" data-tab="effects">Effects</a>
+                <a class="item" data-tab="effects" data-tooltip="{{ localize "ARS.tabs.effects" }}">
+                    <i class="fas fa-biohazard"></i>
+                </a>
         {{/includes}}
     </div>
 </nav>

@@ -10,8 +10,12 @@
 
     <nav class="sheet-tabs" data-group="primary">
         <div class="tab-items flexrow">
-            <a class="item" data-tab="main">{{ localize "ARS.main" }}</a>
-            <a class="item" data-tab="description">{{ localize "ARS.description" }}</a>
+            <a class="item" data-tab="main" data-tooltip="{{ localize "ARS.tabs.main" }}">
+                <i class="fas fa-dice-d20"></i>
+            </a>
+            <a class="item" data-tab="description" data-tooltip="{{ localize "ARS.tabs.description" }}">
+                <i class="fas fa-file-alt"></i>
+            </a>
             {{!-- {{#if item.system.itemList.length}}
                 <a class="item" data-tab="contents">{{localize "ARS.contents"}}</a>
             {{/if}} --}}
