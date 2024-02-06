@@ -53,7 +53,7 @@ export class Enrichers {
                         {
                             block.innerHTML += `
                                 <a class="loadscene-link" data-action="loadScene" data-scene-id="${config}">
-                                <i class="fas fa-map"></i> ${label ?? game.i18n.localize('ARS.enrichers.loadScene')}
+                                <i class="fas fa-image"></i> ${label ?? game.i18n.localize('ARS.enrichers.loadScene')}
                                 </a>
                             `;
                         }
