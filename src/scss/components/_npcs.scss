@@ -50,6 +50,33 @@
         margin-left: 1px;
         padding-left: 2px;
     }
+
+    // CSS for the Create spell list
+    .createspelllist-control {
+        .flexrow {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .label-control {
+            flex: 0 0 50px; /* Fixed width for label */
+            padding-right: 5px;
+            text-align: right;
+            white-space: nowrap; /* Prevents the label from wrapping */
+        }
+
+        .input-control {
+            flex: 1; /* Takes up the remaining space */
+            margin-left: 5px;
+        }
+
+        .createspelllist-button {
+            cursor: pointer;
+            margin-top: 10px;
+            width: 100%; /* Optional: Makes the button extend full width */
+        }
+    }
 }
 
 td.npc-data-input,

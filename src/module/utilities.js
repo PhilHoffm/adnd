@@ -883,9 +883,9 @@ export async function getItem(itemId) {
  * @param {*} name
  * @returns
  */
-export async function getItemByName(name) {
-    let item = await getWorldItemByName(name);
-    // if (!item) item = await getPackItemByName(name);
+export function getItemByName(name) {
+    let item = getWorldItemByName(name);
+    if (!item) item = getPackItemByName(name);
     return item;
 }
 
@@ -925,27 +925,16 @@ export function getWorldItem(itemId) {
     return item;
 }
 
-// /**
-//  *
-//  * Get a item by name from pack files
-//  *
-//  * @param {*} name
-//  * @returns
-//  */
-// export async function getPackItemByName(name) {
-//     const _getPackItemEntry = async (name) => {
-//         let matchedItem;
-//         for (const foundItem of game.ars.library.allItems) {
-//             if (foundItem.name === name) {
-//                 matchedItem = await foundItem.pack.getDocument(foundItem.id);
-//                 break;
-//             }
-//         }
-//         return matchedItem;
-//     }
-//     const item = await _getPackItemEntry(name);
-//     return item;
-// }
+/**
+ *
+ * Get a item by name from pack files
+ *
+ * @param {*} name
+ * @returns
+ */
+export function getPackItemByName(name) {
+    return game.ars.library.packs.items.find((entry) => entry.name.toLowerCase() === name.toLowerCase());
+}
 
 /**
  *
@@ -954,12 +943,8 @@ export function getWorldItem(itemId) {
  * @param {*} name
  * @returns
  */
-export async function getWorldItemByName(name) {
-    const items = await game.items.filter((a) => {
-        return a.name === name;
-    });
-    const item = items[0] ? item[0] : undefined;
-    return item;
+export function getWorldItemByName(name) {
+    return game.items.getName(name);
 }
 
 /**

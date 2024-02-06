@@ -627,6 +627,7 @@ export class ARSActorSheet extends ActorSheet {
 
         let actor = this.actor,
             dragLinks = html.find('#drag-link'),
+            btnCreateSpellLists = html.find('.createspelllist-button'),
             invItems = html.find('li.item'),
             invLootCoins = html.find('li.coin-loot'),
             btnLongrest = html.find('.actor-longrest'),
@@ -907,6 +908,7 @@ export class ARSActorSheet extends ActorSheet {
             });
             btnGeneralPropertiesControls.click(this._manageProperties.bind(this));
 
+            btnCreateSpellLists.click(this._createNPCSpellList.bind(this));
             // #region search and filte
 
             // toggle panel
@@ -1093,6 +1095,128 @@ export class ARSActorSheet extends ActorSheet {
     }
     /* -------------------------------------------- */
 
+    /**
+     * take the arcane/divine spell list, look for them and
+     * then set them as memorized and make sure the actor has spell slots for them.
+     *
+     * Populate spell slots/memorization with spells from list of spells
+     * @param {*} event
+     */
+    _createNPCSpellList(event) {
+        {
+            /**
+             *  Helper function to return list of spell items found for spellType
+             *
+             * @param {*} spellNameList comma,separated,list,of,spells
+             * @param {*} spellType  arcane or divine
+             * @returns
+             */
+            console.log('_createNPCSpellList======>', { event });
+            function helperFindSpells(spellNameList, spellType = 'arcane') {
+                const spellList = spellNameList.split(/,|;/).map((text) => text.toLowerCase().trim());
+                const foundSpells = [];
+                const missingSpells = [];
+                if (spellList) {
+                    for (const spellName of spellList) {
+                        //manually search so we can test spell items and spellType
+                        let found = game.items.find(
+                            (entry) =>
+                                entry.type === 'spell' &&
+                                entry.name.toLowerCase() === spellName.toLowerCase() &&
+                                entry.system.type.toLowerCase() === spellType
+                        );
+                        if (!found) {
+                            found = game.ars.library.packs.items.find(
+                                (entry) =>
+                                    entry.type === 'spell' &&
+                                    entry.name.toLowerCase() === spellName.toLowerCase() &&
+                                    entry.system.type.toLowerCase() === spellType
+                            );
+                        }
+                        if (found) foundSpells.push(found);
+                        else missingSpells.push(spellName);
+                    }
+                }
+                return [foundSpells, missingSpells];
+            }
+            event.preventDefault();
+            // get the list of spells
+            // const inputFields = event.currentTarget.closest('.createspelllist-control');
+            // const spellNames = {
+            //     arcane: inputFields.querySelector('input[name="arcaneSpellList"]')?.value,
+            //     divine: inputFields.querySelector('input[name="divineSpellList"]')?.value,
+            // };
+            const inputFields = event.currentTarget.parentElement.closest('.createspelllist-control');
+            const spellNames = {
+                arcane: inputFields.querySelector('.arcaneSpellList')?.value,
+                divine: inputFields.querySelector('.divineSpellList')?.value,
+            };
+
+            // get spellInfo on this actor to modify.
+            const spellInfo = duplicate(this.actor.system.spellInfo);
+            // Iterating over the spellNames object to call helperFindSpells for each spell type
+            Object.entries(spellNames).forEach(([spellType, spellNameList]) => {
+                if (!spellNameList) return;
+
+                const [foundList, missingList] = helperFindSpells(spellNameList, spellType);
+                if (missingList.length) {
+                    ui.notifications.error(`Could not find ${spellType} spells ${missingList.join(',')}`);
+                }
+                if (foundList.length) {
+                    foundList.forEach((spell) => {
+                        const spellLevel = parseInt(spell.system.level);
+                        // Ensure the memorization structure for this type and level exists
+                        if (!spellInfo.memorization[spellType][spellLevel]) {
+                            spellInfo.memorization[spellType][spellLevel] = {};
+                        }
+
+                        // Attempt to find an empty memorization slot
+                        let emptySlotFound = false;
+                        for (const [index, slot] of Object.entries(spellInfo.memorization[spellType][spellLevel])) {
+                            if (slot.name === null || slot.id === null) {
+                                // Fill the empty slot with the current spell
+                                spellInfo.memorization[spellType][spellLevel][index] = {
+                                    name: spell.name,
+                                    img: spell.img,
+                                    id: spell.id,
+                                    uuid: spell.uuid,
+                                    cast: false,
+                                    level: spell.system.level,
+                                    owned: spell.isOwned,
+                                    spellItem: spell.toObject(),
+                                };
+                                emptySlotFound = true;
+                                break; // Exit the loop once an empty slot is filled
+                            }
+                        }
+
+                        // If no empty slot is found, add a new one
+                        if (!emptySlotFound) {
+                            const newSlotIndex = Object.keys(spellInfo.memorization[spellType][spellLevel]).length;
+                            spellInfo.memorization[spellType][spellLevel][`${newSlotIndex}`] = {
+                                name: spell.name,
+                                img: spell.img,
+                                id: spell.id,
+                                uuid: spell.uuid,
+                                cast: false,
+                                level: spell.system.level,
+                                owned: spell.isOwned,
+                                spellItem: spell.toObject(),
+                            };
+                            // Ensure the slots for this spell level exist and increment the slot count
+                            if (!spellInfo.slots[spellType].value[spellLevel]) {
+                                spellInfo.slots[spellType].value[spellLevel] = 1;
+                            } else {
+                                spellInfo.slots[spellType].value[spellLevel]++;
+                            }
+                        }
+                    });
+                }
+            });
+            // apply changes to user
+            this.actor.update({ 'system.spellInfo': spellInfo });
+        }
+    }
     /**
      *
      * Add/remove properties fields
@@ -1361,16 +1485,6 @@ export class ARSActorSheet extends ActorSheet {
         const type = li.dataset.type;
         const index = li.dataset.index;
         const level = li.dataset.level || 0;
-
-        // console.log("actor-sheet.js memorizationControl", {
-        //     element,
-        //     dataset,
-        //     li,
-        //     level,
-        //     index,
-        //     type,
-        //     actionToPerform,
-        // });
 
         if (actionToPerform) {
             let memSlots = foundry.utils.deepClone(this.actor.system.spellInfo.memorization);

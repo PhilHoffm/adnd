@@ -644,6 +644,11 @@
                 "npc": "NPC"
             }
         },
+        "createSpellList": {
+            "createspelllist": "Create Spell List",
+            "arcane": "Arcane",
+            "divine": "Divine"
+        },
         "shielddefense": "SHLD",
         "size": "Size",
         "sizeTypes": {
@@ -686,6 +691,7 @@
             "actions": "Actions",
             "advancement": "Advancement",
             "attributes": "Attributes",
+            "buildtools": "Build Tools",
             "combat": "Combat",
             "conditionals": "Conditionals",
             "description": "Description",
