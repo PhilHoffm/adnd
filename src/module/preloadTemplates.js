@@ -25,6 +25,7 @@ export const preloadTemplates = async function () {
         // NPC
         'systems/ars/templates/actor/parts/npc-stat-block.hbs',
         'systems/ars/templates/actor/parts/npc-buildspelllist.hbs',
+        'systems/ars/templates/actor/parts/npc-buildactions.hbs',
 
         // general Actor
         'systems/ars/templates/actor/tabs/tab-combat.hbs',

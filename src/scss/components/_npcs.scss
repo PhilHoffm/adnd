@@ -52,7 +52,8 @@
     }
 
     // CSS for the Create spell list
-    .createspelllist-control {
+    .createspelllist-control,
+    .createactionlist-control {
         .flexrow {
             display: flex;
             align-items: center;
@@ -65,13 +66,20 @@
             text-align: right;
             white-space: nowrap; /* Prevents the label from wrapping */
         }
-
+        // for custom spell type
+        .label-control-custom {
+            flex: 0 0 80px; /* Fixed width for label */
+            padding-right: 5px;
+            text-align: left;
+            white-space: nowrap; /* Prevents the label from wrapping */
+        }
         .input-control {
             flex: 1; /* Takes up the remaining space */
             margin-left: 5px;
         }
 
-        .createspelllist-button {
+        .createspelllist-button,
+        .createactions-button {
             cursor: pointer;
             margin-top: 10px;
             width: 100%; /* Optional: Makes the button extend full width */

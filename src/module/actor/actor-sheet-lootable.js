@@ -28,7 +28,7 @@ export class ARSLootableSheet extends ARSNPCSheet {
 
     /** @override */
     get template() {
-        if (!this.actor.isOwner || !game.user.isGM) {
+        if (!this.actor.isOwner && !game.user.isGM) {
             if (this.canLoot) {
                 return 'systems/ars/templates/actor/lootable-sheet.hbs';
             } else {
@@ -74,8 +74,10 @@ export class ARSLootableSheet extends ARSNPCSheet {
                 operation: 'actorUpdate',
                 user: game.user.id,
                 targetTokenId: this.object?.token?.id,
+                targetActorId: this.object?.token?.id ? undefined : this.actor.id,
                 update: { 'system.opened': game.user.id },
             });
+
             if (this.object.system.opened === game.user.id)
                 utilitiesManager.chatMessage(
                     ChatMessage.getSpeaker(),

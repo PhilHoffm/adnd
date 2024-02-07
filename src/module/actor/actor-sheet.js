@@ -223,9 +223,7 @@ export class ARSActorSheet extends ActorSheet {
             utilitiesManager.chatMessage(
                 ChatMessage.getSpeaker({ actor: this.actor }),
                 `Acquired Item`,
-                `${this.actor.name} ${game.user.isGM ? 'received' : 'looted'} ${lootCount} ${itemName} from ${
-                    sourceActor?.name ?? UNKNOWN_SOURCE
-                }.`,
+                `${this.actor.name} received ${lootCount} ${itemName} from ${sourceActor?.name ?? UNKNOWN_SOURCE}.`,
                 data.data.img,
                 {
                     flags: {
@@ -255,7 +253,8 @@ export class ARSActorSheet extends ActorSheet {
                 sourceFunction: 'actor-sheet.js handleSourceActor',
                 operation,
                 user: game.user.id,
-                targetTokenId: sourceActor.getToken().id,
+                targetTokenId: sourceActor.getToken()?.id,
+                targetActorId: sourceActor.id,
                 targetItemId: data.itemId,
                 update,
             });
@@ -263,7 +262,12 @@ export class ARSActorSheet extends ActorSheet {
 
         const sourceActor = await getSourceActor(data.actorUuid);
         const droppedItem = await getItemFromUuid(data.uuid);
-        if (data.type === ITEM_TYPE.GENERIC && game.user.isGM && sourceActor != this.actor && droppedItem.type !== 'bundle') {
+        if (
+            data.type === ITEM_TYPE.GENERIC &&
+            this.actor.isOwner &&
+            sourceActor != this.actor &&
+            droppedItem.type !== 'bundle'
+        ) {
             const item = await handleLootItem.call(this, event, data);
             if (item) await super._onDropItem(event, data);
             return;
@@ -628,6 +632,7 @@ export class ARSActorSheet extends ActorSheet {
         let actor = this.actor,
             dragLinks = html.find('#drag-link'),
             btnCreateSpellLists = html.find('.createspelllist-button'),
+            btnCreateActionLists = html.find('.createactions-button'),
             invItems = html.find('li.item'),
             invLootCoins = html.find('li.coin-loot'),
             btnLongrest = html.find('.actor-longrest'),
@@ -909,6 +914,7 @@ export class ARSActorSheet extends ActorSheet {
             btnGeneralPropertiesControls.click(this._manageProperties.bind(this));
 
             btnCreateSpellLists.click(this._createNPCSpellList.bind(this));
+            btnCreateActionLists.click(this._createNPCActionList.bind(this));
             // #region search and filte
 
             // toggle panel
@@ -1215,6 +1221,70 @@ export class ARSActorSheet extends ActorSheet {
             });
             // apply changes to user
             this.actor.update({ 'system.spellInfo': spellInfo });
+        }
+    }
+
+    /**
+     *
+     * Replicate "List,of,spells" as actions to actior,
+     *
+     * @param {*} event
+     */
+    async _createNPCActionList(event) {
+        {
+            /**
+             *  Helper function to return list of spell items found for spellType
+             *
+             * @param {*} spellNameList comma,separated,list,of,spells
+             * @param {*} spellType  arcane or divine
+             * @returns
+             */
+            console.log('_createNPCActionList======>', { event });
+            function helperFindSpells(spellNameList, spellType = 'arcane') {
+                const spellList = spellNameList.split(/,|;/).map((text) => text.toLowerCase().trim());
+                const foundSpells = [];
+                const missingSpells = [];
+                if (spellList) {
+                    for (const spellName of spellList) {
+                        //manually search so we can test spell items and spellType
+                        let found = game.items.find(
+                            (entry) =>
+                                entry.type === 'spell' &&
+                                entry.name.toLowerCase() === spellName &&
+                                entry.system.type.toLowerCase() === spellType
+                        );
+                        if (!found) {
+                            found = game.ars.library.packs.items.find(
+                                (entry) =>
+                                    entry.type === 'spell' &&
+                                    entry.name.toLowerCase() === spellName &&
+                                    entry.system.type.toLowerCase() === spellType
+                            );
+                        }
+                        if (found) foundSpells.push(found);
+                        else missingSpells.push(spellName);
+                    }
+                }
+                return [foundSpells, missingSpells];
+            }
+            event.preventDefault();
+            const inputFields = event.currentTarget.parentElement.closest('.createactionlist-control');
+            const spellType = inputFields.querySelector('.customSpellType')?.value;
+            const spellNameList = inputFields.querySelector('.customSpellList')?.value;
+            // Iterating over the spellNames object to call helperFindSpells for each spell type
+            if (spellNameList) {
+                const [foundList, missingList] = helperFindSpells(spellNameList, spellType.toLowerCase());
+                if (missingList.length) {
+                    ui.notifications.error(`Could not find ${spellType} spell ${missingList.join(',')}`);
+                }
+
+                if (foundList.length) {
+                    for (const spell of foundList) {
+                        console.log(`Adding ${spell.name} as action to ${this.actor.name}`, { spell });
+                        await actionManager.copyActionsToObject(this.actor, spell);
+                    }
+                }
+            }
         }
     }
     /**

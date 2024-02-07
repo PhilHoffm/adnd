@@ -412,7 +412,7 @@
         "height": "Height",
         "hit": "Hit",
         "hitdice": "Hit Dice",
-        "hitpoints": "Hit Points",
+        "hitpoints": "Current Hit Points",
         "hp": "HP",
         "hpbase": "Base HP",
         "hpCalculation": "HP Calculation",
@@ -644,10 +644,24 @@
                 "npc": "NPC"
             }
         },
+        "npcBuildTools": "These tools can be used to bulk add memorizations, actions/powers to a NPC. These will be most useful for individuals creating content and looking to streamline the process.",
         "createSpellList": {
-            "createspelllist": "Create Spell List",
+            "createspelllist": "Add Memorized Spells",
+            "spellistdescription": "Include memorized spells from list to actor",
             "arcane": "Arcane",
-            "divine": "Divine"
+            "divine": "Divine",
+            "typedescription": "Comma delimited spell list to add to memorized list on this actor"
+        },
+        "createActionList": {
+            "create": "Add Spells as Actions",
+            "createdescription": "Replicate spells as actions on actor (best for resuse/charged powers)",
+            "replicatelist": "Replicate",
+            "replicatedescription": "Comma delimited list of spells to replicate as actions",
+            "customdescription": "Custom spell type to match (i.e. paladin, shaman, monster, attack)",
+            "custom": "Custom",
+            "type": "Type",
+            "typedescription": "Single entry of a spell type to use. Examples: arcane, divine, paladin, breath, attack",
+            "actionlist": "Comma delimited list of spells"
         },
         "shielddefense": "SHLD",
         "size": "Size",
@@ -816,8 +830,6 @@
         "automateVisionTT": "If this option is disabled the vision ActiveEffects will be ignored.",
         "combatAutomateRangeMods": "Range",
         "combatAutomateRangeModsTT": "Apply modifiers to S/M/L range weapon attacks using distance between source and target token.",
-        "consumeFoodWater": "Auto: Consume food/water",
-        "consumeFoodWaterTT": "On long rest consume food and water (prompt for selection if needed).",
         "ctShowOnlyVisible": "Show only Visible",
         "ctShowOnlyVisibleTT": "Player can only see tokens in Combat Tracker that can be seen with their character in scene.",
         "debugMode": "Log: Debug Mode",

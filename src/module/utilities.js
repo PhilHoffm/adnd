@@ -1254,6 +1254,7 @@ export async function cleanStaleSheetLocks(sheet) {
                 operation: 'actorUpdate',
                 user: game.user.id,
                 targetTokenId: sheet.object.token.id,
+                targetActorId: sheet.object?.token?.id ? undefined : sheet.actor.id,
                 update: { 'system.opened': null },
             });
         }

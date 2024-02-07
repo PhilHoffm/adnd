@@ -2238,7 +2238,8 @@ export class ARSActor extends Actor {
         if (updateBundle) _sendConsolidatedMessagesByActor();
 
         // Only execute if game settings allow for food and water consumption and the entity type is 'character'
-        if (game.ars.config.settings.consumeFoodWater && this.type === 'character') {
+        // if (game.ars.config.settings.consumeFoodWater && this.type === 'character') {
+        if (this.type === 'character') {
             if (consumeDaily) {
                 // Prepare an array for chat messages
                 const chatText = [];

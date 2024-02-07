@@ -270,22 +270,22 @@ export const registerSystemSettings = function () {
         },
     });
 
-    //const consumeFoodWater = game.settings.get("ars", "consumeFoodWater");
-    game.settings.register('ars', 'consumeFoodWater', {
-        name: 'SETTINGS.consumeFoodWater',
-        hint: 'SETTINGS.consumeFoodWaterTT',
-        scope: 'world',
-        config: true,
-        default: false,
-        type: Boolean,
-        onChange: (consumeFoodWater) => {
-            CONFIG.ARS.settings.consumeFoodWater = consumeFoodWater;
-            // force all clents to refresh actor sheets.
-            SocketManager.notify(game.user.id, game.user.id, 'reRenderActorSheets', {});
-            // refresh this GMs actor sheets
-            utilitiesManager.refreshAllActorSheetsOpened();
-        },
-    });
+    // //const consumeFoodWater = game.settings.get("ars", "consumeFoodWater");
+    // game.settings.register('ars', 'consumeFoodWater', {
+    //     name: 'SETTINGS.consumeFoodWater',
+    //     hint: 'SETTINGS.consumeFoodWaterTT',
+    //     scope: 'world',
+    //     config: true,
+    //     default: false,
+    //     type: Boolean,
+    //     onChange: (consumeFoodWater) => {
+    //         CONFIG.ARS.settings.consumeFoodWater = consumeFoodWater;
+    //         // force all clents to refresh actor sheets.
+    //         SocketManager.notify(game.user.id, game.user.id, 'reRenderActorSheets', {});
+    //         // refresh this GMs actor sheets
+    //         utilitiesManager.refreshAllActorSheetsOpened();
+    //     },
+    // });
 
     //const automateEncumbrance = game.settings.get("ars", "automateEncumbrance");
     game.settings.register('ars', 'automateEncumbrance', {

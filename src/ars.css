@@ -1477,12 +1477,14 @@ a.item-control.item-create {
   margin-left: 1px;
   padding-left: 2px;
 }
-.npc .createspelllist-control .flexrow {
+.npc .createspelllist-control .flexrow,
+.npc .createactionlist-control .flexrow {
   display: flex;
   align-items: center;
   margin-bottom: 5px;
 }
-.npc .createspelllist-control .label-control {
+.npc .createspelllist-control .label-control,
+.npc .createactionlist-control .label-control {
   flex: 0 0 50px;
   /* Fixed width for label */
   padding-right: 5px;
@@ -1490,12 +1492,25 @@ a.item-control.item-create {
   white-space: nowrap;
   /* Prevents the label from wrapping */
 }
-.npc .createspelllist-control .input-control {
+.npc .createspelllist-control .label-control-custom,
+.npc .createactionlist-control .label-control-custom {
+  flex: 0 0 80px;
+  /* Fixed width for label */
+  padding-right: 5px;
+  text-align: left;
+  white-space: nowrap;
+  /* Prevents the label from wrapping */
+}
+.npc .createspelllist-control .input-control,
+.npc .createactionlist-control .input-control {
   flex: 1;
   /* Takes up the remaining space */
   margin-left: 5px;
 }
-.npc .createspelllist-control .createspelllist-button {
+.npc .createspelllist-control .createspelllist-button,
+.npc .createspelllist-control .createactions-button,
+.npc .createactionlist-control .createspelllist-button,
+.npc .createactionlist-control .createactions-button {
   cursor: pointer;
   margin-top: 10px;
   width: 100%;

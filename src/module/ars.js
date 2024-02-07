@@ -210,7 +210,6 @@ Hooks.once('init', async function () {
         systemVariant: game.settings.get('ars', 'systemVariant'),
         useArmorDamage: game.settings.get('ars', 'useArmorDamage'),
         initiativeUseSpeed: game.settings.get('ars', 'initiativeUseSpeed'),
-        consumeFoodWater: game.settings.get('ars', 'consumeFoodWater'),
         automateEncumbrance: game.settings.get('ars', 'automateEncumbrance'),
     };
     // set this setting dependant on variant type
