@@ -148,6 +148,12 @@ export class ARSItemBrowser extends Application {
             // width: 700,
             // height: 830,
             scrollY: ['.filter-list', '.item-list'],
+            dragDrop: [
+                {
+                    dragSelector: '.item-entries .filter-name',
+                    dropSelector: null,
+                },
+            ],
         });
     }
 
@@ -490,5 +496,34 @@ export class ARSItemBrowser extends Application {
                 ui.notifications.error(`ERROR: Must control an actor (GM: or select token) to aquire items.`);
             }
         }
+    }
+    /**
+     * Create drag data to drop
+     *
+     * @param {*} event
+     * @returns
+     */
+    _onDragStart(event) {
+        const li = event.currentTarget.closest('li');
+        if (!li) return;
+        const itemUuid = li.getAttribute('data-uuid');
+        const itemId = li.getAttribute('data-id');
+        const dragData = {
+            type: 'Item',
+            id: itemId,
+            uuid: itemUuid,
+        };
+        // console.log('item-browser.js _onDragStart', { itemUuid, itemId });
+        event.dataTransfer.setData('text/plain', JSON.stringify(dragData));
+    }
+
+    _onDragDrop(event) {
+        // console.log('item-browser.js _onDragDrop', { event });
+    }
+    _canDragStart(event) {
+        return game.user.isGM;
+    }
+    _canDragDrop(event) {
+        return false;
     }
 }

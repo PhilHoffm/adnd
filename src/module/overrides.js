@@ -86,6 +86,34 @@ export class ARSActiveEffect extends ActiveEffect {
         }
         changes[change.key] = update;
     }
+
+    /**
+     * @override to allow formula evaluations in values
+     *
+     * Cast a raw EffectChangeData change string to the desired data type.
+     * @param {string} raw      The raw string value
+     * @param {string} type     The target data type that the raw value should be cast to match
+     * @returns {*}             The parsed delta cast to the target data type
+     * @private
+     */
+    _castDelta(raw, type) {
+        let delta;
+        switch (type) {
+            case 'boolean':
+                delta = Boolean(this._parseOrString(raw));
+                break;
+            case 'number':
+                delta = Number.fromString(utilitiesManager.evaluateFormulaValue(raw, this?.parent?.getRollData()));
+                if (Number.isNaN(delta)) delta = 0;
+                break;
+            case 'string':
+                delta = String(utilitiesManager.evaluateFormulaValue(raw, this?.parent?.getRollData()));
+                break;
+            default:
+                delta = this._parseOrString(raw);
+        }
+        return delta;
+    }
 }
 
 /**

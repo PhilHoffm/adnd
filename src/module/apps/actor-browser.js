@@ -243,16 +243,13 @@ export class ARSActorBrowser extends Application {
         if (!li) return;
         const actorUuid = li.getAttribute('data-uuid');
         const actorId = li.getAttribute('data-id');
-        console.log('actor-browser.js _onDragStart', { actorUuid });
-        // const actor = fromUuidSync(actorUuid);
-        // if (actor) {
         // dragData of actor
         const dragData = {
             type: 'Actor',
             id: actorId,
             uuid: actorUuid,
         };
-        console.log('actor-browser.js _onDragStart', { actorUuid, actorId });
+        // console.log('actor-browser.js _onDragStart', { actorUuid, actorId });
         event.dataTransfer.setData('text/plain', JSON.stringify(dragData));
         // }
     }

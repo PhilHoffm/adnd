@@ -83,7 +83,8 @@
 
         {{#each items as |item idx|}}
             {{!-- {{log "item-browser.hbs" (getproperty item.system 'attributes.magic')}} --}}
-            <li class="item item-entries flexrow" data-id="{{item.id}}" data-pack="{{item.pack}}">
+            <li class="item item-entries flexrow" data-id="{{item.id}}" data-uuid="{{item.uuid}}"
+                data-pack="{{item.pack}}">
 
                 <div class="item-image"><img src="{{item.img}}" data-tooltip="{{item.name}}" /></div>
 
