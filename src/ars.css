@@ -1398,12 +1398,29 @@ input.resource-percent {
   border-bottom: none;
 }
 
+.medium-field {
+  flex-basis: 55px;
+  flex-grow: 0;
+  text-align: center;
+  font-size: 0.99em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.medium-field.quantity {
+  display: flex;
+}
+.medium-field.quantity input {
+  margin: 3px 0;
+  border-bottom: none;
+}
+
 a.item-control.item-create {
   margin-left: 5px;
 }
 
 .item-controls {
-  flex: 0 0 53px;
+  flex: 0 0 30px;
   text-align: right;
 }
 
