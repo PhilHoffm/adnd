@@ -5,8 +5,9 @@
             data-type="skill"><i class="fas fa-plus"></i></a></legend> --}}
 <div class="general-header ars_clps{{#if (getViewState @root.actor.id (concat 'skills-' tab))}} ars_clps_on{{/if}}"
     data-vs-control="skills-{{tab}}">
-    {{ localize "ARS.skills" }} <a class="item-control item-create" data-tooltip="Create item" data-type="skill"><i
-            class="fas fa-plus"></i></a>
+    {{ localize "ARS.skills" }}
+    <a class="item-control item-create" data-tooltip="Create item" data-type="skill">
+        <i class="fas fa-plus"></i></a>
 </div>
 <div class="category ars_clps_container">
     <div class="item-list">

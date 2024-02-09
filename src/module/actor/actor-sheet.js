@@ -1295,6 +1295,7 @@ export class ARSActorSheet extends ActorSheet {
      */
     async _manageProperties(event) {
         event.preventDefault();
+        event.stopImmediatePropagation();
         const element = event.currentTarget;
         const dataset = element.dataset;
         const li = element.closest('li');

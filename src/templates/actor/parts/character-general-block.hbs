@@ -84,9 +84,6 @@
             </div>
         </div>
 
-        {{!-- </fieldset> --}}
-        {{!-- <fieldset class="border-top">
-        <legend>{{ localize "ARS.actorsheet.general.proficiency" }}</legend> --}}
         <div class="general-header ars_clps{{#if (getViewState @root.actor.id "proficiencyDetails")}} ars_clps_on{{/if}}"
             data-vs-control="proficiencyDetails">{{ localize "ARS.actorsheet.general.proficiency" }}</div>
         <div class="ars_clps_container">
@@ -115,14 +112,7 @@
                 </div>
             </div>
         </div>
-
-        {{!-- </fieldset> --}}
-
-
     {{else}}
-        {{!-- NPC stuff --}}
-        {{!-- <fieldset class="border-top">
-        <legend>{{ localize "ARS.sheet.actor.npc" }}</legend> --}}
         <div class="general-header ars_clps">{{ localize "ARS.sheet.actor.npc" }}</div>
         <div class="ars_clps_container">
             <div class="general-subheader general-config flexrow">
@@ -227,9 +217,11 @@
 
     {{!-- properties --}}
     <div class="general-header ars_clps{{#if (getViewState @root.actor.id (concat 'properties-' tab) )}} ars_clps_on{{/if}}"
-        data-vs-control="properties-" {{tab}}>{{ localize "ARS.properties" }} <a
-            class="general-properties-controls create-entry" data-tooltip="{{localize "ARS.add" }}"
-            data-action="create"><i class="fas fa-plus"></i></a></div>
+        data-vs-control="properties-" {{tab}}>{{ localize "ARS.properties" }}
+        <a class="general-properties-controls create-entry" data-tooltip="{{localize "ARS.add" }}" data-action="create">
+            <i class="fas fa-plus"></i>
+        </a>
+    </div>
     <div class="general-properties-row ars_clps_container">
         {{#if system.properties }}
             {{#each system.properties as |property index|}}
@@ -250,6 +242,3 @@
         {{/if}}
     </div>
 </div>
-
-{{!-- </fieldset> --}}
-{{!-- </fieldset> --}}

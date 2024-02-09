@@ -241,7 +241,7 @@ export class ARSItemSheet extends ItemSheet {
             );
         };
         html.find('#drag-link').each((i, draglink) => {
-            draglink.setAttribute('draggable', true);
+            draglink.setAttribute('draggable', game.user.isGM);
             draglink.addEventListener('dragstart', _dragLinkHandler, false);
         });
         // }
