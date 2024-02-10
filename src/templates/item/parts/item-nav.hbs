@@ -15,7 +15,7 @@
 
         {{#ifnoteq item.type 'currency'}}
             <a class=" item" data-tab="attributes" data-tooltip="{{ localize "ARS.tabs.attributes" }}">
-                <i class="fas fa-diagnoses"></i>
+                <i class="fas fa-cogs"></i>
             </a>
         {{/ifnoteq}}
 
@@ -36,7 +36,7 @@
         {{#includes item.type 'spell||currency'}}
             {{else}}
                 <a class="item" data-tab="effects" data-tooltip="{{ localize "ARS.tabs.effects" }}">
-                    <i class="fas fa-biohazard"></i>
+                    <i class="fas fa-bolt"></i>
                 </a>
         {{/includes}}
     </div>

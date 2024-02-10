@@ -2708,19 +2708,27 @@ export class ARSActor extends Actor {
         });
         return { formula: modItemList, rollData };
     }
+
     /**
      *
-     * Returns enabled/active effects
+     * Returns enabled/active effects on this actor
      *
-     * @param {*} sourceItem Item this is from? (or not)
+     * @param {ARSItem} sourceItem Item this is from? (or not)
      * @returns {Array}
      */
     getActiveEffects(sourceItem = undefined) {
-        // let activeEffects = [];
-        // console.log("actor.js getActiveEffects", { sourceItem })
+        // console.log(`actor.js getActiveEffects`, this.allApplicableEffects());
         let activeEffects = this.effects.filter((effect) => !effect.disabled && !effect.isSuppressed);
+        // let activeEffects = this.allApplicableEffects().filter((effect) => !effect.disabled && !effect.isSuppressed);
 
-        // check for effects that are on the item only used in combat
+        if (!CONFIG.ActiveEffect.legacyTransferral) {
+            this.items.forEach((item) => {
+                const itemTransferedEffects = item.effects.filter((eff) => eff.transfer && !eff.disabled && !eff.isSuppressed);
+                if (itemTransferedEffects.length) activeEffects = activeEffects.concat(itemTransferedEffects);
+            });
+        }
+
+        // check for effects that are on the item only (doesnt transfer to owner) used in combat
         if (sourceItem && sourceItem.documentName == 'Item') {
             const inCombatOnly = sourceItem.getItemUseOnlyEffects();
             if (inCombatOnly.length) activeEffects = activeEffects.concat(inCombatOnly);

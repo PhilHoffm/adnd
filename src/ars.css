@@ -20,6 +20,7 @@
   --ars_purple_light: #2e2631;
   --ars_purple_light2: #7c6378;
   --ars_red: #e22522;
+  --ars_red_dark: #6e1513;
   --ars_yellow: #e8dbae;
   --ars_highlight: #e3dadc;
   --ars_goldenrod: #daa520;
@@ -160,9 +161,9 @@ ol.subdirectory {
 .character nav.sheet-tabs .tabs,
 .npc nav.sheet-tabs .tab-items,
 .npc nav.sheet-tabs .tabs {
-  --tab-full-width: 44px;
-  --tab-hover-width: 40px;
-  --tab-inactive-width: 34px;
+  --tab-full-width: 56px;
+  --tab-hover-width: 50px;
+  --tab-inactive-width: 45px;
   --sheet-tab-color-background: #000000;
   --sheet-tab-color: #75869f;
   --sheet-tab-color-active: #ffffff;
@@ -205,7 +206,7 @@ ol.subdirectory {
 .character nav.sheet-tabs .item,
 .npc nav.sheet-tabs .item {
   width: var(--tab-full-width);
-  height: 40px;
+  height: 60px;
   position: relative;
   display: flex;
   justify-content: end;
@@ -216,7 +217,7 @@ ol.subdirectory {
   --icon-fill: var(--sheet-tab-color);
   border: 1px solid transparent;
   border-radius: 0 8px 8px 0;
-  font-size: var(--font-size-14);
+  font-size: var(--font-size-24);
   margin-left: calc((var(--tab-full-width) - var(--tab-inactive-width)) * -1);
   transition: all 250ms ease;
 }
@@ -867,7 +868,7 @@ div.action-resource-trunc > select {
 }
 .ars-combat-hud .action-buttons-menu legend {
   color: white;
-  background-color: var(--ars_red);
+  background-color: var(--ars_red_dark);
   font-size: var(--font-size-12);
   margin-bottom: 5px;
 }
@@ -1422,6 +1423,10 @@ a.item-control.item-create {
 .item-controls {
   flex: 0 0 30px;
   text-align: right;
+}
+
+.item-controls.effect-controls {
+  flex: 0 0 50px;
 }
 
 .item-spell {

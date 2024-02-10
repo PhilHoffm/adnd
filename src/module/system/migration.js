@@ -44,6 +44,9 @@ export async function migrateWorld() {
                 console.log(`Migrating Actor document ${a.name}`);
                 await a.update(updateData, { enforceTypes: false });
             }
+            //TODO: do this at v12 along with the CONFIG.ActiveEffect.legacyTransferral changes
+            // const deleteIds = _duplicatedEffects(a);
+            // if ( deleteIds.size ) await a.deleteEmbeddedDocuments("ActiveEffect", Array.from(deleteIds));
         } catch (err) {
             err.message = `Failed system migration for Actor ${a.name}: ${err.message}`;
             console.error(err);
@@ -134,12 +137,17 @@ export const migrateCompendium = async function (pack) {
     for (let doc of documents) {
         let updateData = {};
         try {
+            const source = doc.toObject();
             switch (documentName) {
                 case 'Actor':
-                    updateData = migrateActorData(doc.toObject(), migrationData);
+                    updateData = migrateActorData(source, migrationData);
+                    //TODO: enable after v12 or for legacyTransfer change
+                    // if ( (documentName === "Actor") && source.effects && source.items) {
+                    // const deleteIds = _duplicatedEffects(source);
+                    // if ( deleteIds.size ) await doc.deleteEmbeddedDocuments("ActiveEffect", Array.from(deleteIds));
                     break;
                 case 'Item':
-                    updateData = migrateItemData(doc.toObject(), migrationData);
+                    updateData = migrateItemData(source, migrationData);
                     break;
                 case 'Scene':
                     updateData = migrateSceneData(doc.data, migrationData);
@@ -424,18 +432,18 @@ function _migrateAction(object, action, updateData) {
  * @param {*} actor
  * @param {*} updateData
  */
-function _migrateActorEffects(actor, updateData) {
+async function _migrateActorEffects(actor, updateData) {
     if (actor.effects) {
-        let effectsBundle = duplicate(actor.effects);
-        if (effectsBundle.length) {
-            for (const effect of effectsBundle) {
-                for (const change of effect.changes) {
-                    // _migrateEffectChange_230401(actor, effect, change, updateData);
-                }
-            }
-            // actor.update({ 'effects': effectsBundle });
-            updateData['effects'] = effectsBundle;
-        }
+        // let effectsBundle = duplicate(actor.effects);
+        // if (effectsBundle.length) {
+        // for (const effect of effectsBundle) {
+        // for (const change of effect.changes) {
+        // _migrateEffectChange_230401(actor, effect, change, updateData);
+        // }
+        // }
+        // actor.update({ 'effects': effectsBundle });
+        // updateData['effects'] = effectsBundle;
+        // }
     }
 }
 /**
@@ -456,6 +464,27 @@ function _migrateItemEffects(item, updateData) {
         // item.update({ 'effects': effectsBundle });
         updateData['effects'] = effectsBundle;
     }
+}
+
+/**
+ * Identify effects that might have been duplicated when legacyTransferral was disabled.
+ * @param {object} parent   Data of the actor being migrated.
+ * @returns {Set<string>}   IDs of effects to delete from the actor.
+ * @private
+ */
+function _duplicatedEffects(parent) {
+    const deleteIds = new Set();
+    for (const item of parent.items) {
+        for (const effect of item.effects ?? []) {
+            if (!effect.transfer) continue;
+            const match = parent.effects.find((t) => {
+                const diff = foundry.utils.diffObject(t, effect);
+                return t.origin.endsWith(`Item.${item._id}`) && !('changes' in diff) && !deleteIds.has(t._id);
+            });
+            if (match) deleteIds.add(match._id);
+        }
+    }
+    return deleteIds;
 }
 
 /**

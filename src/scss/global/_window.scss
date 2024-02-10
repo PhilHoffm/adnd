@@ -75,9 +75,9 @@
 
         .tab-items,
         .tabs {
-            --tab-full-width: 44px;
-            --tab-hover-width: 40px;
-            --tab-inactive-width: 34px;
+            --tab-full-width: 56px;
+            --tab-hover-width: 50px;
+            --tab-inactive-width: 45px;
             // --sheet-tab-color-background: var(--ars_purple_dark);
             --sheet-tab-color-background: #000000;
             // --sheet-tab-color-background-active: var(--ars_navy);
@@ -85,7 +85,7 @@
             --sheet-tab-color-active: #ffffff;
 
             position: absolute;
-            // left: calc(100% + 5px);
+            // left: calc(100% + 15px);
             left: 100%;
             top: calc(var(--ars-sheet-header-height) + 1rem);
             display: flex;
@@ -112,7 +112,7 @@
 
         .item {
             width: var(--tab-full-width);
-            height: 40px;
+            height: 60px;
             position: relative;
             display: flex;
             justify-content: end;
@@ -123,9 +123,16 @@
             --icon-fill: var(--sheet-tab-color);
             border: 1px solid transparent;
             border-radius: 0 8px 8px 0;
-            font-size: var(--font-size-14);
+            font-size: var(--font-size-24);
             margin-left: calc((var(--tab-full-width) - var(--tab-inactive-width)) * -1);
             transition: all 250ms ease;
+            // i {
+            //     margin-left: 5px;
+            // }
+            // <ars-tab-icon src="systems/ars/icons/svg/backpack.svg"></ars-tab-icon>
+            // ars-tab-icon {
+            //     --icon-size: 1rem;
+            // }
 
             .active,
             :hover {

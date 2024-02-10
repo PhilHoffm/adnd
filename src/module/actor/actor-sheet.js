@@ -65,7 +65,7 @@ export class ARSActorSheet extends ActorSheet {
             enrichedBiography: await TextEditor.enrichHTML(this.object.system.details.biography.value, { async: true }),
             actor: this.object,
             token: this.token,
-            effects: this.actor.effects,
+            effects: prepareActiveEffectCategories(this.actor.allApplicableEffects()),
             items: this.actor.items,
             system: this.actor.system,
 
@@ -77,7 +77,7 @@ export class ARSActorSheet extends ActorSheet {
 
         if (this.actor.isOwner) {
             // Prepare active effects
-            dataBundle.effects = prepareActiveEffectCategories(this.actor.effects);
+            // dataBundle.effects = prepareActiveEffectCategories(this.actor.effects);
 
             // Prepare ability and save labels, weapon proficiency indicators, and matrix
             this._prepareAbilityAndSaveLabels(dataBundle);

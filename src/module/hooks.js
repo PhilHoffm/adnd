@@ -6,6 +6,7 @@
 
 import { ARSItem } from './item/item.js';
 import { ARS } from './config.js';
+import { ARSActor } from './actor/actor.js';
 import * as chatManager from './chat.js';
 import * as utilitiesManager from './utilities.js';
 import * as macrosManager from './macros.js';
@@ -122,16 +123,18 @@ export default function () {
         const auraFound = effect.changes.find((c) => c.key.toLowerCase() === 'special.aura');
         if (auraFound) {
             if (game.user.isGM) {
-                if (effect.parent && effect.parent.documentName === 'Actor') {
+                // if (effect.parent && effect.parent.documentName === 'Actor') {
+                if (effect.target && effect.target instanceof ARSActor) {
                     try {
-                        await effect?.parent?.getToken()?.checkForAuras();
+                        await effect?.target?.getToken()?.checkForAuras();
                     } catch (err) {
                         console.warn(`${err}`);
                     }
-                } else if (effect.parent) {
-                    if (effect.parent.documentName === 'Item' && effect?.parent?.parent?.documentName === 'Actor') {
+                } else if (effect.target) {
+                    // if (effect.parent.documentName === 'Item' && effect?.parent?.parent?.documentName === 'Actor') {
+                    if (effect.target instanceof ARSItem && effect?.target?.parent instanceof ARSActor) {
                         // console.log(`${effect.name} changed when owned.`);
-                        effect.parent.refreshEffects();
+                        effect.target.refreshEffects();
                     }
                 }
             }
@@ -143,10 +146,11 @@ export default function () {
         }
         if (!game.user.isGM) return;
         console.log('hooks.js updateActiveEffect', { effect, options, id });
-        if (['character', 'npc'].includes(effect.parent.type)) {
-            if (effect?.parent?.documentName === 'Actor') {
-                effect.parent.getToken()?.updateLight();
-                effect.parent.getToken()?.updateSight();
+        // if (['character', 'npc'].includes(effect.parent.type)) {
+        if (['character', 'npc'].includes(effect?.target?.type)) {
+            if (effect?.target instanceof ARSActor) {
+                effect.target.getToken()?.updateLight();
+                effect.target.getToken()?.updateSight();
             }
         }
     });
@@ -154,9 +158,9 @@ export default function () {
     Hooks.on('createActiveEffect', async (effect, options, id) => {
         if (!game.user.isGM) return;
         console.log('hooks.js createActiveEffect', { effect, options, id });
-        if (['character', 'npc'].includes(effect?.parent?.type)) {
-            effect.parent.getToken()?.updateLight();
-            effect.parent.getToken()?.updateSight();
+        if (['character', 'npc'].includes(effect?.target?.type)) {
+            effect.target.getToken()?.updateLight();
+            effect.target.getToken()?.updateSight();
         }
         //if creating a hp.base effect
         const _isRelevantChange = ({ key }) => {
@@ -164,12 +168,12 @@ export default function () {
             return loweredKey === 'system.attributes.hp.base' || loweredKey === 'system.abilities.con.value';
         };
         if (effect.changes.find(_isRelevantChange)) {
-            const updatedClassHPData = await effect.parent._getClassHPData();
-            effect.parent.update(updatedClassHPData);
+            const updatedClassHPData = await effect.target._getClassHPData();
+            effect.target.update(updatedClassHPData);
         }
         if (game.user.isGM && effect.changes.find((change) => change.key.toLowerCase() == 'special.aura')) {
             // console.log("hooks.js createActiveEffect special.aura=", { effect }, effect.changes.find(change => change.key.toLowerCase() == 'special.aura'));
-            await effect.parent?.getToken()?.checkForAuras();
+            await effect.target?.getToken()?.checkForAuras();
             for (const t of canvas.tokens.placeables) {
                 if (t.hasAura) {
                     t.updateAuras();
@@ -180,9 +184,9 @@ export default function () {
     Hooks.on('deleteActiveEffect', async (effect, options, id) => {
         if (!game.user.isGM) return;
         console.log('hooks.js deleteActiveEffect', { effect, options, id });
-        if (['character', 'npc'].includes(effect.parent.type)) {
-            effect.parent.getToken()?.updateLight();
-            effect.parent.getToken()?.updateSight();
+        if (['character', 'npc'].includes(effect?.target?.type)) {
+            effect.target.getToken()?.updateLight();
+            effect.target.getToken()?.updateSight();
         }
         // if deleting a hp.base effect
         const _isRelevantChange = ({ key }) => {
@@ -190,13 +194,13 @@ export default function () {
             return loweredKey === 'system.attributes.hp.base' || loweredKey === 'system.abilities.con.value';
         };
         if (effect.changes.find(_isRelevantChange)) {
-            const updatedClassHPData = await effect.parent._getClassHPData();
-            effect.parent.update(updatedClassHPData);
+            const updatedClassHPData = await effect.target._getClassHPData();
+            effect.target.update(updatedClassHPData);
         }
 
         // if deleting a aura effect
         if (game.user.isGM && effect.changes.find((change) => change.key.toLowerCase() == 'special.aura')) {
-            await effect.parent.getToken().checkForAuras();
+            await effect.target.getToken().checkForAuras();
             for (const t of canvas.tokens.placeables) {
                 if (t.hasAura) {
                     t.updateAuras();

@@ -25,9 +25,12 @@ export async function onManageActiveEffect(event, owner) {
     event.stopImmediatePropagation();
     const a = event.currentTarget;
     const li = a.closest('li');
-    const effect = li.dataset.effectId ? owner.effects.get(li.dataset.effectId) : null;
+    const Uuid = li.dataset.effectUuid;
+    const Id = li.dataset.effectId;
+    let effect = Uuid ? fromUuidSync(Uuid) : owner.effects.get(Id) || null;
+    // const effect = li.dataset.effectId ? owner.effects.get(li.dataset.effectId) : null;
 
-    console.log('effects.js onManageActiveEffect', { event, owner, a, li, effect });
+    console.log('effects.js onManageActiveEffect', { event, owner, a, li, Uuid, Id, effect });
 
     switch (a.dataset.action) {
         case 'create':
@@ -277,7 +280,7 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
                 changes: await _evalKeys(foundry.utils.deepClone(action.effect.changes)),
             },
         ],
-        { parent: targetToken.actor }
+        { parent: targetToken.actor, target: targetToken.actor }
     );
     // console.log("effects.js effect", { effect });
     const appliedEffect = Object?.values(effect)?.[0];

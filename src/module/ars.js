@@ -123,6 +123,19 @@ Hooks.once('init', async function () {
     // ars config
     CONFIG.ARS = ARS;
 
+    //
+    /**
+     * Turn off legacy ActiveEffects (.parent now .target on effects)
+     *
+     * Before this can be set to false, need to migrate actors and remove duplicate effect entries
+     * and add a UI to see "items granting effects" on actor sheet.
+     * //TODO: do this before switching to V12
+     *
+     * I can still use effect.target
+     */
+    CONFIG.ActiveEffect.legacyTransferral = true;
+    //
+
     // default initiative
     CONFIG.Combat.initiative = {
         formula: '1d10',

@@ -17,13 +17,13 @@ import * as dialogManager from './dialog.js';
  */
 export class ARSActiveEffect extends ActiveEffect {
     get originItem() {
-        if (!this.parent instanceof ARSActor) {
+        if (!this.target instanceof ARSActor) {
             return null;
         }
         if (this?.origin) {
             const itemId = this.origin.match(/Item\.([a-zA-Z0-9]+$)/i)?.[1];
             if (itemId) {
-                const item = this.parent.items?.get(itemId) || null;
+                const item = this?.target?.items?.get(itemId) || null;
                 return item;
             }
         }
@@ -35,10 +35,9 @@ export class ARSActiveEffect extends ActiveEffect {
      * getter override to determine if the item is equipped/identified, if not, supress.
      */
     get isSuppressed() {
-        const originItem = this.originItem;
-        const parent = this.parent;
-        // check to see if parent npc and if so we dont suppress for un-identified items
-        if (parent && ['npc'].includes(parent?.type)) {
+        const originItem = this?.originItem;
+        // check to see if target npc and if so we dont suppress for un-identified items
+        if (this.target && ['npc'].includes(this.target?.type)) {
             return super.isSuppressed;
             // if the effect comes from a item then we check item identification and supress if not id'd
         } else if (originItem) {
@@ -46,7 +45,7 @@ export class ARSActiveEffect extends ActiveEffect {
             if (['ability', 'background', 'class', 'race', 'proficiency', 'skill'].includes(originItem.type)) {
                 return super.isSuppressed;
             } else {
-                const activeEffect = this.originItem.isEquipped && this.originItem.isIdentifiedRaw;
+                const activeEffect = originItem.isEquipped && originItem.isIdentifiedRaw;
                 return !activeEffect;
             }
         }
@@ -103,11 +102,11 @@ export class ARSActiveEffect extends ActiveEffect {
                 delta = Boolean(this._parseOrString(raw));
                 break;
             case 'number':
-                delta = Number.fromString(utilitiesManager.evaluateFormulaValue(raw, this?.parent?.getRollData()));
+                delta = Number.fromString(utilitiesManager.evaluateFormulaValue(raw, this?.target?.getRollData()));
                 if (Number.isNaN(delta)) delta = 0;
                 break;
             case 'string':
-                delta = String(utilitiesManager.evaluateFormulaValue(raw, this?.parent?.getRollData()));
+                delta = String(utilitiesManager.evaluateFormulaValue(raw, this?.target?.getRollData()));
                 break;
             default:
                 delta = this._parseOrString(raw);

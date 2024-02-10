@@ -1,6 +1,5 @@
 // import { ARSActorSheet } from "./actor-sheet.js";
 import { ARSNPCSheet } from './actor-sheet-npc.js';
-import { onManageActiveEffect, prepareActiveEffectCategories } from '../effect/effects.js';
 import * as actionManager from '../apps/action.js';
 import * as utilitiesManager from '../utilities.js';
 import * as dialogManager from '../dialog.js';
