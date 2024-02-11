@@ -191,7 +191,7 @@ export class ARSItemBrowser extends Application {
                 // console.log("item-browser.js getData", { filter, value })
                 if (value) {
                     data.items = data.items.filter((i) => {
-                        const dataValue = getProperty(i.system, filter);
+                        const dataValue = foundry.utils.getProperty(i.system, filter);
                         return dataValue && String(dataValue)?.match(new RegExp(`${value}`, 'ig'));
                     });
                 }

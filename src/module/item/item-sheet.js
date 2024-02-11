@@ -799,7 +799,7 @@ export class ARSItemSheet extends ItemSheet {
         switch (actionToPerform) {
             case 'add':
                 if (item.system.features.group) {
-                    let featureBundle = getProperty(item, 'system.features');
+                    let featureBundle = foundry.utils.getProperty(item, 'system.features');
                     featureBundle.groups.push(featureBundle.group);
                     featureBundle.group = '';
                     await item.update({ 'system.features': featureBundle });
@@ -807,7 +807,7 @@ export class ARSItemSheet extends ItemSheet {
                 break;
 
             case 'remove':
-                let deleteBundle = getProperty(item, 'system.features');
+                let deleteBundle = foundry.utils.getProperty(item, 'system.features');
                 deleteBundle.groups.splice(index, 1);
                 await item.update({ 'system.features': deleteBundle });
                 this.render();
@@ -831,7 +831,7 @@ export class ARSItemSheet extends ItemSheet {
 
         switch (actionToPerform) {
             case 'create':
-                let appliedBundle = foundry.utils.deepClone(getProperty(item, 'system.appliedto') || []);
+                let appliedBundle = foundry.utils.deepClone(foundry.utils.getProperty(item, 'system.appliedto') || []);
                 appliedBundle = Object.values(appliedBundle);
                 appliedBundle.push({ id: '' });
                 await item.update({ 'system.appliedto': appliedBundle });
@@ -839,7 +839,7 @@ export class ARSItemSheet extends ItemSheet {
 
             case 'remove':
                 if (index) {
-                    let deleteBundle = foundry.utils.deepClone(getProperty(item, 'system.appliedto') || []);
+                    let deleteBundle = foundry.utils.deepClone(foundry.utils.getProperty(item, 'system.appliedto') || []);
                     deleteBundle = Object.values(deleteBundle);
                     deleteBundle.splice(index, 1);
                     await item.update({ 'system.appliedto': deleteBundle });
@@ -872,7 +872,7 @@ export class ARSItemSheet extends ItemSheet {
         switch (actionToPerform) {
             case 'create':
                 await this._onSubmit(event);
-                let rankBundle = foundry.utils.deepClone(getProperty(item, 'system.ranks') || []);
+                let rankBundle = foundry.utils.deepClone(foundry.utils.getProperty(item, 'system.ranks') || []);
                 rankBundle = Object.values(rankBundle);
 
                 let newRank = undefined;
@@ -911,7 +911,7 @@ export class ARSItemSheet extends ItemSheet {
                 break;
 
             case 'remove':
-                let deleteBundle = foundry.utils.deepClone(getProperty(item, 'system.ranks') || []);
+                let deleteBundle = foundry.utils.deepClone(foundry.utils.getProperty(item, 'system.ranks') || []);
                 deleteBundle = Object.values(deleteBundle);
                 deleteBundle.splice(index, 1);
                 await item.update({ 'system.ranks': deleteBundle });

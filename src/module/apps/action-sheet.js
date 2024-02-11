@@ -130,7 +130,7 @@ export class ActionSheet extends FormApplication {
             const details = game.ars.config.selectEffectKeys.find((a) => a.name === value);
             const actionId = this.options.actionId;
             if (details) {
-                let actionBundle = foundry.utils.deepClone(getProperty(this.object, 'system.actions') || []);
+                let actionBundle = foundry.utils.deepClone(foundry.utils.getProperty(this.object, 'system.actions') || []);
                 actionBundle = Object.values(actionBundle);
                 actionBundle[actionId].effect.changes[index].key = details.name;
                 actionBundle[actionId].effect.changes[index].mode = details.mode;
@@ -155,7 +155,7 @@ export class ActionSheet extends FormApplication {
         const actionId = this.options.actionId;
         const index = Number(dataset.index);
 
-        let actionBundle = foundry.utils.deepClone(getProperty(item, 'system.actions') || []);
+        let actionBundle = foundry.utils.deepClone(foundry.utils.getProperty(item, 'system.actions') || []);
         actionBundle = Object.values(actionBundle);
 
         if (element.classList.contains('add-damage')) {
@@ -214,8 +214,8 @@ export class ActionSheet extends FormApplication {
 
                 // console.log("action-sheet.js", "onManage_ActionEffects", "newActionEffect", newActionEffect);
 
-                // let actionBundle = duplicate(getProperty(item, "system.actionEffects") || []);
-                let actionBundle = foundry.utils.deepClone(getProperty(item, 'system.actions') || []);
+                // let actionBundle = duplicate(foundry.utils.getProperty(item, "system.actionEffects") || []);
+                let actionBundle = foundry.utils.deepClone(foundry.utils.getProperty(item, 'system.actions') || []);
                 actionBundle = Object.values(actionBundle);
                 actionBundle[actionId].effectList.push(newActionEffect);
 
@@ -228,7 +228,7 @@ export class ActionSheet extends FormApplication {
                 break;
 
             case 'delete':
-                let deleteBundle = foundry.utils.deepClone(getProperty(item, 'system.actions') || []);
+                let deleteBundle = foundry.utils.deepClone(foundry.utils.getProperty(item, 'system.actions') || []);
                 deleteBundle[actionId].effectList.splice(effectId, 1);
                 await item.update({ 'system.actions': deleteBundle });
                 this.render();

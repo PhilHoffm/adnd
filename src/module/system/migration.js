@@ -409,7 +409,7 @@ function _migrateItemActions(item, updateData) {
  */
 function _migrateAction(object, action, updateData) {
     // console.log(`migration.js _migrateAction ${object.name}`, { object, action, updateData })
-    let actionBundle = foundry.utils.deepClone(getProperty(object, 'system.actions') || []);
+    let actionBundle = foundry.utils.deepClone(foundry.utils.getProperty(object, 'system.actions') || []);
     actionBundle = Object.values(actionBundle);
     for (const [index, change] of action.effect.changes.entries()) {
         //TODO: test if the action needs to be updated!!!

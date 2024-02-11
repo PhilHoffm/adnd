@@ -720,7 +720,7 @@ export async function combatTurn(combat, updateData) {
     } else if (turnUpdate && !game.ars.config.muteInitiativeSound) {
         // console.log("combatTracker.js combatTurn TURNUPDATE =======>", combat.turn);
         const token = combat.combatant.token;
-        // console.log("combatTracker.js combatTurn", { token, turnUpdate }, getProperty(updateData, 'turn'));
+        // console.log("combatTracker.js combatTurn", { token, turnUpdate }, foundry.utils.getProperty(updateData, 'turn'));
         const playTurnSound = game.settings.get('ars', 'playTurnSound');
         if (token.isOwner && playTurnSound && combat.turn !== 0) {
             // console.log("combatTracker.js combatTurn playTurnSound", playTurnSound);
@@ -739,7 +739,7 @@ export async function combatTurn(combat, updateData) {
             token?.object?.control({ releaseOthers: true });
         }
 
-        // const turnCount = getProperty(updateData, "turn");
+        // const turnCount = foundry.utils.getProperty(updateData, "turn");
         // next Combatants Turn
         if (game.user.isGM) {
             const combatant = combat.combatant;

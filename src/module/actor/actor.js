@@ -1969,7 +1969,7 @@ export class ARSActor extends Actor {
                                     );
                                     if (include) {
                                         let appliedBundle = foundry.utils.deepClone(
-                                            Object.values(getProperty(foundProf, 'system.appliedto')) || []
+                                            Object.values(foundry.utils.getProperty(foundProf, 'system.appliedto')) || []
                                         );
                                         // appliedBundle = Object.values(appliedBundle);
                                         appliedBundle.push({ id: item.id });

@@ -168,7 +168,7 @@ export function buildActionGroups(object, data) {
  */
 export function getActions(object) {
     // console.log("action.js getActions", { object });
-    let actionBundle = foundry.utils.deepClone(getProperty(object, 'system.actions') || []);
+    let actionBundle = foundry.utils.deepClone(foundry.utils.getProperty(object, 'system.actions') || []);
     return Object.values(actionBundle);
 }
 
@@ -346,7 +346,7 @@ export async function createActionForNPCToken(token, damageList, actionName = 'A
     // console.log("createActionForNPCToken", { token, damageList, actionName });
     if (damageList && damageList.length) {
         // console.log("createActionForNPCToken:START");
-        let actionBundle = Object.values(foundry.utils.deepClone(getProperty(token.actor, 'system.actions') || []));
+        let actionBundle = Object.values(foundry.utils.deepClone(foundry.utils.getProperty(token.actor, 'system.actions') || []));
 
         createActionFromDamage(token.actor, damageList, actionBundle, actionName);
 
@@ -365,7 +365,7 @@ export async function createActionForNPCToken(token, damageList, actionName = 'A
 export async function createActionForActor(actor, damageList, actionName = 'Attack') {
     // console.log("createActionForActor", { actor, damageList, actionName });
     if (damageList && damageList.length) {
-        let actionBundle = Object.values(foundry.utils.deepClone(getProperty(actor, 'system.actions') || []));
+        let actionBundle = Object.values(foundry.utils.deepClone(foundry.utils.getProperty(actor, 'system.actions') || []));
 
         createActionFromDamage(actor, damageList, actionBundle, actionName);
 
