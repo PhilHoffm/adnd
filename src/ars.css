@@ -2133,11 +2133,48 @@ th.npc-data-label {
 .lootable .tab.details .class-list li:nth-of-type(even) {
   background-color: rgb(212, 212, 211);
 }
-.character .tab.details .class-list .class-controls,
-.npc .tab.details .class-list .class-controls,
-.lootable .tab.details .class-list .class-controls {
-  flex: 0 0 50px;
-  font-size: 0.99em;
+.character .tab.details .class-list .class-active,
+.character .tab.details .class-list .class-level,
+.npc .tab.details .class-list .class-active,
+.npc .tab.details .class-list .class-level,
+.lootable .tab.details .class-list .class-active,
+.lootable .tab.details .class-list .class-level {
+  flex: 0 0 40px;
+  flex-grow: 0;
+}
+.character .tab.details .class-list .class-control,
+.npc .tab.details .class-list .class-control,
+.lootable .tab.details .class-list .class-control {
+  padding: 2px 4px;
+  margin-right: 2px;
+  font-weight: bold;
+  color: #ffffff;
+  background-image: linear-gradient(to right, #1f8a04 0%, #7d9e75 100%);
+  border: none;
+  border-radius: 30px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+.character .tab.details .class-list .class-control:hover,
+.npc .tab.details .class-list .class-control:hover,
+.lootable .tab.details .class-list .class-control:hover {
+  cursor: pointer;
+  background-image: linear-gradient(to left, #1f8a04 0%, #7d9e75 100%);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transform: scale(1.1);
+  /* Slightly increases the size */
+}
+.character .tab.details .class-list .class-control a,
+.npc .tab.details .class-list .class-control a,
+.lootable .tab.details .class-list .class-control a {
+  transition: transform 0.3s ease;
+  /* Smooth transition for the icon */
+}
+.character .tab.details .class-list .class-control:hover a,
+.npc .tab.details .class-list .class-control:hover a,
+.lootable .tab.details .class-list .class-control:hover a {
+  transform: scale(1.2);
+  /* Slightly more increase for the icon to ensure visibility */
 }
 .character .tab.description .desc-label,
 .character .tab.description .desc-value,

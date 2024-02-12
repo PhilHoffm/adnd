@@ -10,9 +10,10 @@
             <div class="class-active">Active</div>
             <div class="class-name">Name</div>
             <div class="class-level">Level</div>
-            <div class="class-xp" data-tooltip="{{localize "ARS.exp"}}">Earned / Next</div>
+            <div class="class-level-exp" data-tooltip="{{localize "ARS.exp"}}">Earned / Next</div>
             {{!-- <div class="class-xp">Next</div> --}}
-            <div class="class-controls"></div>
+            <div class="class-control-stub"></div>
+            <div class="class-control-stub"></div>
             <div class="item-controls"></div>
         </div>
         {{#each actor.classes as |item id|}}
@@ -27,21 +28,21 @@
                     {{#if item.system.active}}Yes{{else}}No{{/if}}
                 </div>
                 <div class="class-name">{{item.name}}</div>
-                <div class="class-advancement-level">{{item.classDetails.level}}</div>
+                <div class="class-level">{{item.classDetails.level}}</div>
                 <div class="class-level-exp">{{item.system.xp}} / {{item.classDetails.neededxp}}</div>
-                {{!-- <div class="class-level-exp">{{item.classDetails.neededxp}}</div> --}}
-                <div class="class-controls flex-text-center flexrow">
-                    {{#if item.system.active}}
-                        <div style="border: 1px outset;" data-tooltip="{{ localize "ARS.class.addlevel" }}"
-                            class="class-control class-addlevel" data-action="addlevel">
-                            <a><i class="fas fa-plus"></i></a>
-                        </div>
-                        <div style="border: 1px outset;" data-tooltip="{{ localize "ARS.class.removelevel" }}"
-                            class="class-control class-removelevel" data-action="removelevel">
-                            <a><i class="fas fa-minus"></i></a>
-                        </div>
-                    {{/if}}
-                </div>
+                {{#if item.system.active}}
+                    <div data-tooltip="{{ localize "ARS.class.addlevel" }}"
+                        class="class-control class-addlevel  flexrow" data-action="addlevel">
+                        {{localize "ARS.class.addlevel"}}
+                        <a><i class="fas fa-user-plus"></i></a>
+                    </div>
+                    <div data-tooltip="{{ localize "ARS.class.removelevel" }}"
+                        class="class-control class-removelevel flexrow" data-action="removelevel">
+                        {{localize "ARS.class.removelevel"}}
+                        <a><i class="fas fa-user-minus"></i></a>
+                    </div>
+                {{/if}}
+                {{!-- </div> --}}
                 <div class="item-controls">
                     <a class="item-control item-edit" data-tooltip="{{ localize "ARS.class.edit" }}"><i
                             class="fas fa-edit"></i></a>

@@ -256,11 +256,12 @@
         "choose": "Choose",
         "class": {
             "add": "Add",
-            "addlevel": "Add level",
+            "addlevel": "Level Up",
             "addrank": "Add rank to class for advancement",
             "classTitle": "Class",
             "delete": "Delete class",
             "edit": "Edit class",
+            "level": "Level",
             "removelevel": "Remove level",
             "removerank": "Remove rank",
             "subitemtypes": {
