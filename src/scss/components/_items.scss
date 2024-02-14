@@ -240,6 +240,11 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
             }
         }
     }
+    li.item:hover,
+    .item-entry:hover {
+        transition: all 0.3s ease;
+        transform: scale(1.03); /* Slightly increases the size */
+    }
 }
 
 .item {
@@ -328,12 +333,45 @@ a.item-control.item-create {
     margin-left: 5px;
 }
 
+.item-context-controls {
+    flex: 0 0 50px;
+    font-size: 1.5em;
+    // flex-grow: 0;
+    text-align: center;
+    // padding-left: 10px;
+    // padding-right: 15px;
+    cursor: pointer;
+    // transition: all 0.3s ease;
+}
+// .item-context-controls:hover {
+//     transform: scale(1.4); /* Slightly increases the size */
+// }
+// modify menu from context control
+.modify-context-menu {
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    border: 1px solid #ddd;
+    border-radius: 10px; /* Rounded borders */
+    background-color: white;
+    position: absolute;
+    z-index: 1000;
+    .action {
+        border-radius: 10px; /* Rounded borders */
+        padding: 5px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    .action:hover {
+        transform: scale(1.1); /* Slightly increases the size */
+        background-color: #f0f0f0;
+    }
+}
+
 .item-controls {
-    flex: 0 0 30px;
+    flex: 0 0 50px;
     text-align: right;
 }
 .item-controls.effect-controls {
-    flex: 0 0 50px;
+    flex: 0 0 60px;
 }
 
 .item-spell {

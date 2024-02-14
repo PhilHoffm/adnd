@@ -407,7 +407,10 @@
             }
 
             .class-control {
-                padding: 2px 4px;
+                padding-top: 4px;
+                padding-bottom: 4px;
+                padding-left: 8px;
+                padding-right: 8px;
                 margin-right: 2px;
                 font-weight: bold;
                 color: #ffffff;
@@ -417,12 +420,27 @@
                 outline: none;
                 transition: all 0.3s ease;
             }
-
+            // give remove level red
+            .class-control.class-removelevel {
+                background-image: linear-gradient(to right, #8a0404 0%, #9e7575 100%);
+            }
+            //not enough xp but we're still showing level up but grey
+            .class-control.not-enough-xp {
+                background-image: linear-gradient(to right, #575757 0%, #bebebe 100%);
+            }
             .class-control:hover {
                 cursor: pointer;
                 background-image: linear-gradient(to left, #1f8a04 0%, #7d9e75 100%);
                 box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
                 transform: scale(1.1); /* Slightly increases the size */
+            }
+            // give remove level red
+            .class-removelevel:hover {
+                background-image: linear-gradient(to left, #8a0404 0%, #9e7575 100%);
+            }
+            //not enough xp but we're still showing level up but grey
+            .class-control.not-enough-xp:hover {
+                background-image: linear-gradient(to left, #575757 0%, #bebebe 100%);
             }
 
             .class-control a {

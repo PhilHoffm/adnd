@@ -701,6 +701,10 @@ export default function () {
         if (!document.getElementById('trade-request-button')) addTradeButton();
     });
 
+    // Hooks.on('renderActorSheet', (app, html, data) => {
+    //     console.log('hooks.js renderActorSheet', { app, html, data });
+    // });
+
     /**
      * capture command line options
      * /award

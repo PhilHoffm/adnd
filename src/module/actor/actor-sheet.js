@@ -702,6 +702,13 @@ export class ARSActorSheet extends ActorSheet {
         // Everything below here is only needed if the sheet is editable
         if (!this.options.editable && !this.actor.isLootable) return;
 
+        //modify owned items context menu
+        html.find('.item-context-controls').click((event) => {
+            const li = $(event.currentTarget).closest('.item');
+            const item = this.actor.items.get(li.data('itemId'));
+            this._openItemModifyContextMenu(event, item);
+        });
+
         // Item Dragging
         let _dragHandler = (ev) => this._onDragItemStart(ev);
         invItems.each(function () {
@@ -1043,12 +1050,112 @@ export class ARSActorSheet extends ActorSheet {
              */
             new ContextMenu(html, '.weapon-combat', this.combatItemContext);
             new ContextMenu(html, '.memorization-slot', this.combatItemContext);
-            //
-
             new ContextMenu(html, '.inventory-currency-item', this.inventoryCurrencyContext);
         } // end was owner
 
         this._disableOverriddenFields(html);
+    }
+
+    /**
+     *
+     * Context menu to modify items owned by actor
+     *
+     * @param {*} event
+     * @param {*} item
+     */
+    _openItemModifyContextMenu(event, item) {
+        if (!item) return;
+        // Generate the HTML for the context menu using divs
+        let menuHtml = `
+            <div class="modify-context-menu">
+                <div class="action" data-action="edit"><i class="fas fa-edit"></i> Edit</div>
+                <div class="action" data-action="delete"><i class="fas fa-trash"></i> Delete</div>
+                <div class="action" data-action="duplicate"><i class="fas fa-copy"></i> Duplicate</div>
+                ${
+                    item.system.quantity > 1
+                        ? '<div class="action" data-action="split"><i class="fa-solid fa-arrows-left-right"></i> Split</div>'
+                        : ''
+                }
+                <div class="action" data-action="cancel"><i class='fa-solid fa-circle-xmark'></i></i> Cancel</div>                
+            </div>
+        `;
+
+        let menu = $(menuHtml).appendTo(document.body);
+
+        // Position the menu at the event's pageX and pageY slightly adjusted to make sure
+        // mouse is inside the context menu
+        menu.css({
+            top: `${event.clientY - 15}px`,
+            left: `${event.clientX - 15}px`,
+        });
+
+        // Handle clicks on the menu options
+        menu.on('click', 'div[data-action]', async (e) => {
+            const action = $(e.target).closest('div[data-action]').data('action');
+            switch (action) {
+                case 'edit':
+                    item.sheet.render(true);
+                    break;
+                case 'delete':
+                    if (
+                        await dialogManager.confirm(
+                            `<b>Delete ${item?.name} ${
+                                item?.system?.itemList?.length ? ' (and its contents)' : ''
+                            }</b><p/>Are you sure?`,
+                            'Confirm Delete'
+                        )
+                    ) {
+                        item.delete();
+                    }
+
+                    break;
+                case 'duplicate':
+                    item.clone({}, { save: true }).then((duplicated) =>
+                        console.log(`${this.actor.name} duplicated item ${duplicated.name}`)
+                    );
+                    break;
+                case 'split':
+                    {
+                        // dialog to get amount to split
+                        const count = await dialogManager.getQuantity(
+                            0,
+                            item.system.quantity,
+                            1,
+                            `Split ${item.name} by how much?`,
+                            'Split Item',
+                            'Split',
+                            'Cancel'
+                        );
+                        if (count > 0) {
+                            if (count >= item.system.quantity) {
+                                ui.notifications.error(`There are only ${item.system.quantity}`);
+                            } else {
+                                const itemData = item.toObject();
+                                const leftOver = item.system.quantity - count;
+                                itemData.system.quantity = count;
+                                if (leftOver > 0) {
+                                    item.update({
+                                        'system.quantity': item.system.quantity - count,
+                                    });
+                                } else {
+                                    this.actor.deleteEmbeddedDocuments('Item', [item.id]);
+                                }
+                                this.actor.createEmbeddedDocuments('Item', [itemData]);
+                            }
+                        }
+                    }
+                    break;
+                case 'cancel':
+                    menu.remove();
+                    break;
+            }
+            menu.remove(); // Remove the menu after an action is selected
+        });
+
+        // Use 'mouseleave' event to remove the menu when the mouse leaves the menu area
+        menu.on('mouseleave', () => {
+            menu.remove();
+        });
     }
 
     /**

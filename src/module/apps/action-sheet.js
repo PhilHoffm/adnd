@@ -253,7 +253,7 @@ export class ActionSheet extends FormApplication {
                 current: this.img,
                 callback: (path) => {
                     event.currentTarget.src = path;
-                    this._onSubmit(event);
+                    return this._onSubmit(event);
                 },
                 top: this.position.top + 40,
                 left: this.position.left + 10,

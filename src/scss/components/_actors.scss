@@ -47,9 +47,12 @@
 }
 
 .memorization-controls {
-    flex: 0 0 60px;
+    flex: 0 0 80px;
     text-align: right;
     margin-right: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .effect-controls {

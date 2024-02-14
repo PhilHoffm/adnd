@@ -46,9 +46,10 @@
         <div data-tooltip="{{item.system.carriedweight}}" class="medium-field">
             {{#if item.system.carriedweight}}{{item.system.carriedweight}}{{/if}}
         </div>
-        <div class="item-controls">
-            <a class="item-control item-edit hidden" data-tooltip="Edit Item"><i class="fas fa-edit"></i></a>
-            <a class="item-control item-delete hidden" data-tooltip="Delete Item"><i class="fas fa-trash"></i></a>
+        <div class="item-context-controls" >
+            <i class='fa-solid fa-ellipsis-vertical'></i>
+            {{!-- <a class="item-control item-edit hidden" data-tooltip="Edit Item"><i class="fas fa-edit"></i></a>
+            <a class="item-control item-delete hidden" data-tooltip="Delete Item"><i class="fas fa-trash"></i></a> --}}
         </div>
     </li>
     {{#if item.contains}}

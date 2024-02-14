@@ -42,7 +42,9 @@
             </div>
             <div class="medium-field"><i class="fas fa-hashtag"></i></div>
             <div class="medium-field"><i class="fas fa-weight-hanging"></i></div>
-            <div class="item-controls"></div>
+            <div class="item-context-controls" data-tooltip="{{localize "ARS.modify"}}">
+                <i class='fa fa-gears'></i>
+            </div>
         </div>
 
         {{#each actor.inventoryItems as |item id|}}
@@ -64,5 +66,3 @@
         </div>
     </div>
 </div>
-{{!--
-</fieldset> --}}

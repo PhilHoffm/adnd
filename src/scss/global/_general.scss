@@ -11,6 +11,16 @@
     --ars_goldenrod: #daa520;
 }
 
+.fa-plus,
+.fa-minus {
+    transition: transform 0.3s ease;
+}
+
+.fa-plus:hover,
+.fa-minus:hover {
+    transform: scale(1.5); /* Slightly increases the size */
+}
+
 .ars_frame {
     background-color: brown;
     border: 2px solid var(--ars_purple_light);

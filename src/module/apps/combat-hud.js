@@ -18,6 +18,7 @@ export class ARSCombatHUD extends Application {
         if (token.combatHud) this.#closepopoutCards();
         token.combatHud = this;
         token.popoutCards = [];
+        this.options.id = `ars-combat-hud-${this.token.id}`;
     } // end constructor
 
     /** @override */
@@ -33,6 +34,7 @@ export class ARSCombatHUD extends Application {
             height: 'auto',
             width: 600,
             resizable: true,
+            // id: `ars-combat-hud-${this.token.id}`,
             // scollY: ['ars-combat-hud'],
             dragDrop: [
                 {
@@ -46,11 +48,11 @@ export class ARSCombatHUD extends Application {
         });
     } // end defaultOptions  d
 
-    get id() {
-        // const defaultId = game.user.isGM ? game.user.id : `ars-combat-hud-${this.token.id}`;
-        const defaultId = `ars-combat-hud-${this.token.id}`;
-        return defaultId;
-    }
+    // get id() {
+    //     // const defaultId = game.user.isGM ? game.user.id : `ars-combat-hud-${this.token.id}`;
+    //     const defaultId = `ars-combat-hud-${this.token.id}`;
+    //     return defaultId;
+    // }
 
     get title() {
         const move = this.actor.type === 'npc' ? this.actor.system.movement : `${this.actor.system.attributes.movement.value}`;

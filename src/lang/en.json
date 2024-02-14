@@ -1,5 +1,16 @@
 {
     "ARS": {
+        "ActiveEffectOverrideWarning": "This value is being modified by an Active Effect and cannot be edited. Disable the effect to edit it.",
+        "ActorName": "Character Name",
+        "Audio": "Audio",
+        "COMBAT": {
+            "casting": "Casting State",
+            "delay": "Delay actor turn to end of round",
+            "targetCombatant": "Target this combatant"
+        },
+        "CharacterName": "Character Name",
+        "NPCName": "NPC Name",
+        "NewItem": "New {itemType}",
         "abilities": "Abilities",
         "ability": "Ability",
         "abilityFields": {
@@ -132,7 +143,6 @@
             },
             "viewsource": "View source of action"
         },
-        "ActiveEffectOverrideWarning": "This value is being modified by an Active Effect and cannot be edited. Disable the effect to edit it.",
         "activity": "Activity",
         "actor-browser": "Actor Browser",
         "actorbrowser": {
@@ -149,7 +159,6 @@
             "organization": "Organization",
             "type": "Type"
         },
-        "ActorName": "Character Name",
         "actorsheet": {
             "general": {
                 "nonweapon": "Non-Weapon",
@@ -189,9 +198,6 @@
             "heavy": "Heavy",
             "none": "None"
         },
-        "armorclass": "Armor Class",
-        "armorclassabbr": "AC",
-        "armorstyle": "Armor Style (Weapon v Armor)",
         "armorTypes": {
             "armor": "Armor",
             "cloak": "Cloak",
@@ -200,6 +206,9 @@
             "shield": "Shield",
             "warding": "Warding"
         },
+        "armorclass": "Armor Class",
+        "armorclassabbr": "AC",
+        "armorstyle": "Armor Style (Weapon v Armor)",
         "askattackmod": "Attack Modifier",
         "askdamagemod": "Damage Modifier",
         "attackmatrix": "Attack Matrix",
@@ -211,7 +220,6 @@
             "success": "Audio for Success",
             "volume": "Volume"
         },
-        "Audio": "Audio",
         "aura": {
             "permissions": {
                 "all": "All",
@@ -228,7 +236,6 @@
         "casttime": "Cast Time",
         "casttimeAbbr": "CT",
         "characterdescription": "Character Description",
-        "CharacterName": "Character Name",
         "chat": {
             "ability": "Ability",
             "attack": "Attack",
@@ -278,17 +285,12 @@
         "close": "Close",
         "coins": "Coins",
         "combat": "Combat",
-        "COMBAT": {
-            "casting": "Casting State",
-            "delay": "Delay actor turn to end of round",
-            "targetCombatant": "Target this combatant"
-        },
-        "combatname": "Combat",
         "combatSelections": {
             "acLocation": "Target AC",
             "acLocationDetails": "Targeted AC, other modifiers need to be applied separately if applicable",
             "damageStyle": "Damage style"
         },
+        "combatname": "Combat",
         "components": "Components",
         "componentsAbbr": "CMP",
         "conditionals": "Conditionals",
@@ -299,6 +301,24 @@
         },
         "contents": "Contents",
         "cost": "Cost",
+        "createActionList": {
+            "actionlist": "Comma delimited list of spells",
+            "create": "Add Spells as Actions",
+            "createdescription": "Replicate spells as actions on actor (best for resuse/charged powers)",
+            "custom": "Custom",
+            "customdescription": "Custom spell type to match (i.e. paladin, shaman, monster, attack)",
+            "replicatedescription": "Comma delimited list of spells to replicate as actions",
+            "replicatelist": "Replicate",
+            "type": "Type",
+            "typedescription": "Single entry of a spell type to use. Examples: arcane, divine, paladin, breath, attack"
+        },
+        "createSpellList": {
+            "arcane": "Arcane",
+            "createspelllist": "Add Memorized Spells",
+            "divine": "Divine",
+            "spellistdescription": "Include memorized spells from list to actor",
+            "typedescription": "Comma delimited spell list to add to memorized list on this actor"
+        },
         "critical": "Critical",
         "criticaled": "Criticaled",
         "currency": {
@@ -325,13 +345,13 @@
             "split": "Split all coins with party"
         },
         "current": "Current",
+        "d10": "1d10",
+        "d100": "1d100",
+        "d12": "1d12",
+        "d20": "1d20",
         "d4": "1d4",
         "d6": "1d6",
         "d8": "1d8",
-        "d10": "1d10",
-        "d12": "1d12",
-        "d20": "1d20",
-        "d100": "1d100",
         "dailyfoodwater": "Daily",
         "damage": "Damage",
         "damageAdjustments": {
@@ -386,9 +406,15 @@
         },
         "dicevisibility": "Dice Visibility",
         "diet": "Diet",
+        "disablelooting": "Disable Looting",
         "dmdescription": "DM Description",
         "effects": "Effects",
         "empty": "Empty",
+        "enrichers": {
+            "loadScene": "loading in VIEW mode.",
+            "loadSceneAlready": "is currently loaded.",
+            "loadSceneMissing": "Scene ID not found."
+        },
         "equipment": "Equipment",
         "exp": "Experience",
         "failed": "Failed",
@@ -415,19 +441,13 @@
         "hitdice": "Hit Dice",
         "hitpoints": "Current Hit Points",
         "hp": "HP",
-        "hpbase": "Base HP",
         "hpCalculation": "HP Calculation",
+        "hpbase": "Base HP",
         "hpcurrent": "Current HP",
         "hpmax": "Maximum HP",
         "hpmin": "Minimum HP",
         "id": "Advanced Roleplay System",
         "identified": "Identified",
-        "disablelooting": "Disable Looting",
-        "enrichers": {
-            "loadScene": "loading in VIEW mode.",
-            "loadSceneAlready": "is currently loaded.",
-            "loadSceneMissing": "Scene ID not found."
-        },
         "importtools": {
             "addmarkup": "Add Markup to Imported Description",
             "expected": {
@@ -509,6 +529,7 @@
         "kit": "Kit",
         "learned": "Learned",
         "level": "Level",
+        "loadScene": "View Scene",
         "loadingItemBrowser": "Loading Pack Data",
         "loadingItems": "Loading Data",
         "location": "Location",
@@ -517,7 +538,6 @@
             "equipped": "Equipped",
             "nocarried": "Not Carried"
         },
-        "loadScene": "View Scene",
         "longrest": "Long Rest",
         "magic": "Magic",
         "magicresist": "Magic Resist",
@@ -539,13 +559,13 @@
         "mod": "Mod",
         "mode": "Mode",
         "modifier": "Modifier",
+        "modify": "Modify",
         "morale": "Morale",
         "move": "Move",
         "moveabbrv": "MV",
         "movebase": "Move Base",
         "movement": "Movement",
         "name": "Name",
-        "NewItem": "New {itemType}",
         "no": "No",
         "no-ammo": "No-Ammo",
         "noinventory": "No inventory found",
@@ -554,8 +574,8 @@
         "normal": "Normal",
         "notes": "Notes",
         "notlearned": "Not-Learned",
+        "npcBuildTools": "These tools can be used to bulk add memorizations, actions/powers to a NPC. These will be most useful for individuals creating content and looking to streamline the process.",
         "npcdescription": "NPC Description",
-        "NPCName": "NPC Name",
         "numberAppearing": "Number Appearing",
         "numberAttacks": "# Attacks",
         "organization": "Organization",
@@ -609,7 +629,6 @@
         "roll": "Roll",
         "sa": "SA",
         "save": "Save",
-        "saves": "Saves",
         "saveTypes": {
             "abbr": {
                 "breath": "Breath",
@@ -634,6 +653,7 @@
             "staff": "Staff",
             "wand": "Wand"
         },
+        "saves": "Saves",
         "sd": "SD",
         "select": "Select",
         "sex": "Sex",
@@ -645,25 +665,6 @@
                 "npc": "NPC"
             }
         },
-        "npcBuildTools": "These tools can be used to bulk add memorizations, actions/powers to a NPC. These will be most useful for individuals creating content and looking to streamline the process.",
-        "createSpellList": {
-            "createspelllist": "Add Memorized Spells",
-            "spellistdescription": "Include memorized spells from list to actor",
-            "arcane": "Arcane",
-            "divine": "Divine",
-            "typedescription": "Comma delimited spell list to add to memorized list on this actor"
-        },
-        "createActionList": {
-            "create": "Add Spells as Actions",
-            "createdescription": "Replicate spells as actions on actor (best for resuse/charged powers)",
-            "replicatelist": "Replicate",
-            "replicatedescription": "Comma delimited list of spells to replicate as actions",
-            "customdescription": "Custom spell type to match (i.e. paladin, shaman, monster, attack)",
-            "custom": "Custom",
-            "type": "Type",
-            "typedescription": "Single entry of a spell type to use. Examples: arcane, divine, paladin, breath, attack",
-            "actionlist": "Comma delimited list of spells"
-        },
         "shielddefense": "SHLD",
         "size": "Size",
         "sizeTypes": {
@@ -674,23 +675,23 @@
             "small": "Small",
             "tiny": "Tiny"
         },
-        "skillcost": "Proficiency cost",
-        "skillmodifiers": "Skill Modifers",
-        "skills": "Skills",
         "skillTypes": {
             "ascending": "Ascending",
             "decending": "Descending"
         },
+        "skillcost": "Proficiency cost",
+        "skillmodifiers": "Skill Modifers",
+        "skills": "Skills",
         "slotsperlevel": "Spell-Slots-Per-Level",
         "source": "Source",
         "specialAttacks": "Special Attacks",
         "specialDefenses": "Special Defenses",
         "spell": "Spell",
-        "spells": "Spells",
         "spellTypes": {
             "arcane": "Arcane",
             "divine": "Divine"
         },
+        "spells": "Spells",
         "status": "Status",
         "submit": "Submit",
         "subtype": "Subtype",
@@ -719,10 +720,6 @@
             "spells": "Spells"
         },
         "target": "Target",
-        "targeting": {
-            "self": "Self",
-            "target": "Target"
-        },
         "targetShape": {
             "circle": "Circle",
             "cone": "Cone",
@@ -742,6 +739,10 @@
             "hostile": "Hostile",
             "none": "None",
             "self": "Self"
+        },
+        "targeting": {
+            "self": "Self",
+            "target": "Target"
         },
         "thaco": "THACO",
         "thacolongform": "To-Hit AC0",
@@ -773,14 +774,14 @@
         "volume": "Volume",
         "water": "Water",
         "weapon": "Weapon",
-        "weapons": "Weapons",
-        "weaponstyle": "Weapon Style (Weapon v Armor)",
         "weaponType": "Weapon Type",
         "weaponTypes": {
             "melee": "Melee",
             "ranged": "Ranged",
             "thrown": "Thrown"
         },
+        "weapons": "Weapons",
+        "weaponstyle": "Weapon Style (Weapon v Armor)",
         "weight": "Weight",
         "xp": "XP",
         "yes": "Yes"
@@ -793,6 +794,8 @@
     },
     "OWNERSHIP.HintFolder": "Set permissions for all Documents in this folder and sub-folders",
     "SETTINGS": {
+        "InitiativeAscending": "Ascending",
+        "InitiativeAscendingTT": "Should initiative use ascending (low to high) order?",
         "audioPlayTriggers": "Play Triggers",
         "audioPlayTriggersTT": "Play save/check (success/failures), attack (hit/miss) and death sound triggers",
         "audioTriggerCast": "Cast Spell",
@@ -815,10 +818,10 @@
         "audioTriggerRangeHitTT": "Audio played on ranged attack hit",
         "audioTriggerRangeMiss": "Ranged Miss",
         "audioTriggerRangeMissTT": "Audio played on ranged attack miss",
-        "audioTriggersVolume": "Volume",
-        "audioTriggersVolumeTT": "Volume adjustments for save/check (success/failure), attack (hit/miss) and death sound triggers",
         "audioTriggerUnconscious": "Unconscious",
         "audioTriggerUnconsciousTT": "Audio played when actor is unconscious",
+        "audioTriggersVolume": "Volume",
+        "audioTriggersVolumeTT": "Volume adjustments for save/check (success/failure), attack (hit/miss) and death sound triggers",
         "autoCheck": "Check on success",
         "autoCheckTT": "Should saves or ability checks be automatically rolled if a hit is scored?",
         "autoDamage": "Damage on success",
@@ -845,12 +848,6 @@
         "identificationActorTT": "Unidentified actor's name will be masked",
         "identificationItem": "Identification: Item",
         "identificationItemTT": "Unidentified item's name will be masked",
-        "InitiativeAscending": "Ascending",
-        "InitiativeAscendingTT": "Should initiative use ascending (low to high) order?",
-        "initiativeFormula": "Dice formula",
-        "initiativeFormulaTT": "Formula of the dice rolls for initative.",
-        "initiativeUseSpeed": "Use speed factor and cast times",
-        "initiativeUseSpeedTT": "Using spell or weapon will trigger initiative roll including cast time or speed factor.",
         "initManualRolls": "Manual initiative rolls",
         "initManualRollsTT": "All initiative rolls must be manually triggered.",
         "initRoundSound": "On Round",
@@ -861,12 +858,16 @@
         "initTurnSoundTT": "Play sound to player when it is their turn",
         "initVolumeSound": "Volume",
         "initVolumeSoundTT": "Volume used for sounds played during initiative triggers.",
+        "initiativeFormula": "Dice formula",
+        "initiativeFormulaTT": "Formula of the dice rolls for initative.",
+        "initiativeUseSpeed": "Use speed factor and cast times",
+        "initiativeUseSpeedTT": "Using spell or weapon will trigger initiative roll including cast time or speed factor.",
         "itemBrowserMargin": "Item Browser: Margin %",
         "itemBrowserMarginTT": "Cost multiplier (-100 to 100) applied to Item Browser entries (default 0).",
-        "npcLootable": "NPC: Loot Dead",
-        "npcLootableTT": "Characters loot dead npcs by clicking on the dead npc token.",
         "nPCNumberedName": "NPC: Number Tokens",
         "nPCNumberedNameTT": "NPC tokens will have a unique random number appended to it's name for reference.",
+        "npcLootable": "NPC: Loot Dead",
+        "npcLootableTT": "Characters loot dead npcs by clicking on the dead npc token.",
         "optionNegativeHP": "Negative Hitpoint",
         "optionNegativeHPTT": "Allow PCs to go to -10 hp before marked dead",
         "panOnInitiative": "Initiative: Pan on Turn",

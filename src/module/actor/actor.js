@@ -411,9 +411,9 @@ export class ARSActor extends Actor {
     // }
 
     /**@override so that we can make sure that items updated such as class/abilities hp calcs will be managed */
-    _onUpdateDescendantDocuments(embeddedName, documents, result, options, userId) {
-        console.log('actor.js _onUpdateDescendantDocuments', { embeddedName, documents, result, options, userId });
-        super._onUpdateDescendantDocuments(embeddedName, documents, result, options, userId);
+    _onUpdateDescendantDocuments(parent, collection, documents, changes, options, userId) {
+        console.log('actor.js _onUpdateDescendantDocuments', { parent, collection, documents, changes, options, userId });
+        super._onUpdateDescendantDocuments(parent, collection, documents, changes, options, userId);
 
         if (!this.isOwner) return;
         const promise = new Promise((resolve) => {
