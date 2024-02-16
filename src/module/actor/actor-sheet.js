@@ -35,6 +35,12 @@ export class ARSActorSheet extends ActorSheet {
             ],
             // dragDrop: [{ dragSelector: ".item-list .item", dropSelector: "form" }],
             // dragDrop: [{ dropSelector: 'action-block' }],
+            dragDrop: [
+                {
+                    dragSelector: '.action-groupname',
+                    dropSelector: null,
+                },
+            ],
         });
     }
 
@@ -96,6 +102,33 @@ export class ARSActorSheet extends ActorSheet {
         await this._prepareActionItems();
 
         return dataBundle;
+    }
+
+    _onDragStart(event) {
+        console.log('actor-sheet.js _onDragStart', { event });
+        event.stopPropagation();
+        const element = event.target;
+        const sourceUuid = element.closest('li').getAttribute('data-source-uuid');
+        const actionGroup = element.closest('li').getAttribute('data-action-group');
+        console.log('actor-sheet.js _onDragStart', { element, actionGroup, sourceUuid });
+        const dragData = {
+            type: 'Action',
+            uuid: sourceUuid,
+            actionGroup,
+        };
+        console.log('actor-sheet.js _onDragStart', { dragData });
+        event.dataTransfer.setData('text/plain', JSON.stringify(dragData));
+    }
+    _onDragDrop(event) {
+        console.log('actor-sheet.js _onDragDrop', { event });
+    }
+    _canDragStart(event) {
+        console.log('actor-sheet.js _canDragStart', { event });
+        return this.actor.isOwner;
+    }
+    _canDragDrop(event) {
+        console.log('actor-sheet.js _canDragDrop', { event });
+        return false;
     }
 
     /** @override so we can drop coins */
@@ -1466,11 +1499,26 @@ export class ARSActorSheet extends ActorSheet {
 
         const data = JSON.parse(event.originalEvent.dataTransfer.getData('text/plain'));
 
-        if (data && data.type === 'Item') {
-            const item = await fromUuid(data.uuid);
-            if (item && item.type === 'spell') {
-                event.stopPropagation();
-                actionManager.copyActionsToObject(this.object, item);
+        if (data) {
+            event.stopPropagation();
+            switch (data.type) {
+                case 'Item':
+                    {
+                        const item = await fromUuid(data.uuid);
+                        if (item && item.type === 'spell') {
+                            actionManager.copyActionsToObject(this.object, item);
+                        }
+                    }
+                    break;
+                case 'Action':
+                    {
+                        const actionGroup = data.actionGroup;
+                        const item = await fromUuid(data.uuid);
+                        if (item) {
+                            actionManager.copyActionsToObject(this.object, item, actionGroup);
+                        }
+                    }
+                    break;
             }
         }
     }

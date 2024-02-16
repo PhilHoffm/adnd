@@ -346,7 +346,9 @@ export async function createActionForNPCToken(token, damageList, actionName = 'A
     // console.log("createActionForNPCToken", { token, damageList, actionName });
     if (damageList && damageList.length) {
         // console.log("createActionForNPCToken:START");
-        let actionBundle = Object.values(foundry.utils.deepClone(foundry.utils.getProperty(token.actor, 'system.actions') || []));
+        let actionBundle = Object.values(
+            foundry.utils.deepClone(foundry.utils.getProperty(token.actor, 'system.actions') || [])
+        );
 
         createActionFromDamage(token.actor, damageList, actionBundle, actionName);
 
@@ -494,7 +496,7 @@ export async function populateFormulaEvals(object, actions) {
  * @param {Object} object - The target object to copy actions to.
  * @param {Object} sourceObject - The source object to copy actions from.
  */
-export async function copyActionsToObject(object, sourceObject) {
+export async function copyActionsToObject(object, sourceObject, actionGroup = undefined) {
     // console.log("action.js copyActionsToObject", { object, sourceObject });
 
     // Check if the source object has actions
@@ -503,53 +505,55 @@ export async function copyActionsToObject(object, sourceObject) {
 
         // Iterate through each action in the source object
         sourceObject.system.actions.forEach((action, index) => {
-            const copiedAction = foundry.utils.deepClone(action);
+            if (!actionGroup || (actionGroup && action.name === actionGroup)) {
+                const copiedAction = foundry.utils.deepClone(action);
 
-            // If this is the first action or a charged action, add extra information from the source object
-            if (index == 0 || ARS.chargedActions.includes(action.type)) {
-                // Add extra spell notes for objects of type 'spell'
-                let preDescriptionText = '';
-                if (sourceObject.type === 'spell') {
-                    function createLine(property, label) {
-                        return property ? `${label}: ${property}<p />` : '';
-                    }
+                // If this is the first action or a charged action, add extra information from the source object
+                if (index == 0 || ARS.chargedActions.includes(action.type)) {
+                    // Add extra spell notes for objects of type 'spell'
+                    let preDescriptionText = '';
+                    if (sourceObject.type === 'spell') {
+                        function createLine(property, label) {
+                            return property ? `${label}: ${property}<p />` : '';
+                        }
 
-                    const lines = [
-                        createLine(sourceObject.system.type, 'Type'),
-                        createLine(sourceObject.system.school, 'School'),
-                        createLine(sourceObject.system.sphere, 'Sphere'),
-                        createLine(sourceObject.system.level, 'Level'),
-                        createLine(sourceObject.system.castingTime, 'Cast Time'),
-                        createLine(sourceObject.system.range, 'Range'),
-                        createLine(sourceObject.system.durationText, 'Duration'),
-                        createLine(sourceObject.system.save, 'Save'),
-                        createLine(sourceObject.system.areaOfEffect, 'AOE'),
-                    ];
+                        const lines = [
+                            createLine(sourceObject.system.type, 'Type'),
+                            createLine(sourceObject.system.school, 'School'),
+                            createLine(sourceObject.system.sphere, 'Sphere'),
+                            createLine(sourceObject.system.level, 'Level'),
+                            createLine(sourceObject.system.castingTime, 'Cast Time'),
+                            createLine(sourceObject.system.range, 'Range'),
+                            createLine(sourceObject.system.durationText, 'Duration'),
+                            createLine(sourceObject.system.save, 'Save'),
+                            createLine(sourceObject.system.areaOfEffect, 'AOE'),
+                        ];
 
-                    // Add components information if any of the components exist
-                    if (
-                        sourceObject.system.components.verbal ||
-                        sourceObject.system.components.somatic ||
-                        sourceObject.system.components.material
-                    ) {
-                        lines.push(
-                            `Components: ${sourceObject.system.components.verbal ? 'V' : ''}${
-                                sourceObject.system.components.somatic ? 'S' : ''
-                            }${sourceObject.system.components.material ? 'M' : ''}<p />`
-                        );
-                    }
+                        // Add components information if any of the components exist
+                        if (
+                            sourceObject.system.components.verbal ||
+                            sourceObject.system.components.somatic ||
+                            sourceObject.system.components.material
+                        ) {
+                            lines.push(
+                                `Components: ${sourceObject.system.components.verbal ? 'V' : ''}${
+                                    sourceObject.system.components.somatic ? 'S' : ''
+                                }${sourceObject.system.components.material ? 'M' : ''}<p />`
+                            );
+                        }
 
-                    preDescriptionText = lines.join('');
-                } // end spell type
+                        preDescriptionText = lines.join('');
+                    } // end spell type
 
-                // Combine preDescriptionText, source object description, and action description
-                copiedAction.description =
-                    (preDescriptionText ? preDescriptionText : '') +
-                    sourceObject.system.description +
-                    (action.description ? action.description : '');
-                copiedAction.img = sourceObject.img || '';
+                    // Combine preDescriptionText, source object description, and action description
+                    copiedAction.description =
+                        (preDescriptionText ? preDescriptionText : '') +
+                        sourceObject.system.description +
+                        (action.description ? action.description : '');
+                    copiedAction.img = sourceObject.img || '';
+                }
+                actionBundle.push(copiedAction);
             }
-            actionBundle.push(copiedAction);
         });
 
         // Re-index actions and set the actions for the target object
