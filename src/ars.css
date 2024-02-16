@@ -148,8 +148,7 @@ input[type=range] {
 }
 
 input[disabled] {
-  border: 1px solid var(--color-border-light-tertiary) !important;
-  background: #ccc;
+  background: var(--ars_highlight);
 }
 
 ol.subdirectory {
@@ -2536,6 +2535,7 @@ th.npc-data-label {
 .undoButton,
 .spellCard-name,
 .weaponCard-name {
+  background-color: var(--ars_highlight);
   justify-content: center;
   text-align: center;
   align-items: center;
@@ -2554,6 +2554,10 @@ th.npc-data-label {
 .rolledTotal {
   font-weight: bold;
   font-size: larger;
+}
+
+.rolledText.rolledTotal.dice-total {
+  background-color: white;
 }
 
 .card-buttons {

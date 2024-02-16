@@ -160,8 +160,8 @@ input[type='range'] {
     background: transparent;
 }
 input[disabled] {
-    border: 1px solid var(--color-border-light-tertiary) !important;
-    background: #ccc;
+    // border: 1px solid var(--color-border-light-tertiary) !important;
+    background: var(--ars_highlight);
 }
 
 ol.subdirectory {

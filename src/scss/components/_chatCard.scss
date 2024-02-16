@@ -100,6 +100,7 @@
 .undoButton,
 .spellCard-name,
 .weaponCard-name {
+    background-color: var(--ars_highlight);
     justify-content: center;
     text-align: center;
     align-items: center;
@@ -118,6 +119,9 @@
 .rolledTotal {
     font-weight: bold;
     font-size: larger;
+}
+.rolledText.rolledTotal.dice-total {
+    background-color: white;
 }
 
 .card-buttons {
