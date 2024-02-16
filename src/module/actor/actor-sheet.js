@@ -320,8 +320,6 @@ export class ARSActorSheet extends ActorSheet {
      * @returns
      */
     async _onSortItem(event, itemData) {
-        // console.trace('actor-sheet.js _onSortItem ', { event, itemData });
-
         // Get the drag source and its siblings
         const source = this.actor.items.get(itemData._id);
         const siblings = this.actor.items.filter((i) => {
@@ -332,11 +330,11 @@ export class ARSActorSheet extends ActorSheet {
         const targetId = dropTarget ? dropTarget.dataset.itemId : null;
         const target = siblings.find((s) => s._id === targetId);
 
-        console.log('actor-sheet.js _onSortItem ', {
-            dropTarget,
-            targetId,
-            target,
-        });
+        // console.log('actor-sheet.js _onSortItem ', {
+        //     dropTarget,
+        //     targetId,
+        //     target,
+        // });
 
         // Ensure we are only sorting like-types
         // if (target && (source.type !== target.type)) return;
@@ -347,6 +345,7 @@ export class ARSActorSheet extends ActorSheet {
         } else if (target.type === 'container') {
             if (source.containedIn != null && source.containedIn.id == target.id) {
                 console.log('tried to drag item to container it was already in');
+                ui.notifications.notify('Item already in that container');
                 return;
             }
 
@@ -370,14 +369,13 @@ export class ARSActorSheet extends ActorSheet {
             // Don't allow someone to drop a container inside a container it contains
             if (containsItem(source, target)) {
                 console.log('prevented container from being placed in a container it contains');
+                ui.notifications.error('Cannot drop a container inside a container it contains');
                 return;
             }
 
             this._removeItemFromContainer(source);
 
             const bundle = foundry.utils.deepClone(target.system.itemList) || [];
-            console.log('bundle', bundle);
-
             bundle.push(utilitiesManager.makeItemListRecord(source));
 
             // source.containedIn = target;
@@ -391,6 +389,22 @@ export class ARSActorSheet extends ActorSheet {
         } else if (source.inContainer && target.inContainer != source.inContainer) {
             // dropped on item that isnt in same container as source, remove us from this container
             this._removeItemFromContainer(source);
+        } else if (
+            // if these are the same item type (or currency) ask to combine
+            (source.type === target.type &&
+                source.type === 'currency' &&
+                target.type === 'currency' &&
+                source.system.cost.currency == target.system.cost.currency) ||
+            source.name.toLowerCase() == target.name.toLowerCase()
+        ) {
+            if (await dialogManager.confirm(`Combine ${source.name} with ${target.name}?`, 'Combine')) {
+                const additional = parseInt(source.system.quantity) ?? 0;
+                const current = parseInt(target.system.quantity) ?? 0;
+                await target.update({ 'system.quantity': current + additional });
+                // source got combined, nuke it.
+                this.actor.deleteEmbeddedDocuments('Item', [source.id]);
+                return;
+            }
         }
 
         if (target) {
@@ -1110,9 +1124,18 @@ export class ARSActorSheet extends ActorSheet {
 
                     break;
                 case 'duplicate':
-                    item.clone({}, { save: true }).then((duplicated) =>
-                        console.log(`${this.actor.name} duplicated item ${duplicated.name}`)
-                    );
+                    if (
+                        await dialogManager.confirm(
+                            `<b>Duplicate ${item?.name} ${
+                                item?.system?.itemList?.length ? ' (and its contents)' : ''
+                            }</b><p/>Are you sure?`,
+                            'Confirm Duplication'
+                        )
+                    ) {
+                        item.clone({}, { save: true }).then((duplicated) =>
+                            console.log(`${this.actor.name} duplicated item ${duplicated.name}`)
+                        );
+                    }
                     break;
                 case 'split':
                     {

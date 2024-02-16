@@ -1366,7 +1366,7 @@ input.resource-percent {
 .item-list li.item:hover,
 .item-list .item-entry:hover {
   transition: all 0.3s ease;
-  transform: scale(1.03);
+  transform: scale(1.02);
   /* Slightly increases the size */
 }
 
