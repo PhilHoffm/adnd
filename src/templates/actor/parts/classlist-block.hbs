@@ -6,14 +6,14 @@
         data-vs-control="class">{{ localize "ARS.class.classTitle" }}</div>
     <div class="class-list ars_clps_container">
         <div style="text-align: center;" class="general-subheader flexrow">
-            <div style="flex: 0 0 24px;" class="short-field"></div>
+            <div class="short-field"></div>
             <div class="class-active">Active</div>
             <div class="class-name">Name</div>
             <div class="class-level">Level</div>
             <div class="class-level-exp" data-tooltip="{{localize "ARS.exp"}}">Earned / Next</div>
             {{!-- <div class="class-xp">Next</div> --}}
-            <div class="class-control-stub"></div>
-            <div class="class-control-stub"></div>
+            <div class="class-control"></div>
+            <div class="class-control"></div>
             <div class="item-controls"></div>
         </div>
         {{#each actor.classes as |item id|}}

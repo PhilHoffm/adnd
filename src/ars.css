@@ -2203,7 +2203,6 @@ th.npc-data-label {
   margin-right: 2px;
   font-weight: bold;
   color: #ffffff;
-  background-image: linear-gradient(to right, #1f8a04 0%, #7d9e75 100%);
   border: none;
   border-radius: 30px;
   outline: none;
@@ -2214,41 +2213,37 @@ th.npc-data-label {
 .lootable .tab.details .class-list .class-control.class-removelevel {
   background-image: linear-gradient(to right, #8a0404 0%, #9e7575 100%);
 }
+.character .tab.details .class-list .class-control.class-addlevel,
+.npc .tab.details .class-list .class-control.class-addlevel,
+.lootable .tab.details .class-list .class-control.class-addlevel {
+  background-image: linear-gradient(to right, #1f8a04 0%, #7d9e75 100%);
+}
 .character .tab.details .class-list .class-control.not-enough-xp,
 .npc .tab.details .class-list .class-control.not-enough-xp,
 .lootable .tab.details .class-list .class-control.not-enough-xp {
   background-image: linear-gradient(to right, #575757 0%, #bebebe 100%);
 }
-.character .tab.details .class-list .class-control:hover,
-.npc .tab.details .class-list .class-control:hover,
-.lootable .tab.details .class-list .class-control:hover {
+.character .tab.details .class-list .class-addlevel:hover,
+.npc .tab.details .class-list .class-addlevel:hover,
+.lootable .tab.details .class-list .class-addlevel:hover {
   cursor: pointer;
-  background-image: linear-gradient(to left, #1f8a04 0%, #7d9e75 100%);
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
   transform: scale(1.1);
   /* Slightly increases the size */
+  background-image: linear-gradient(to left, #1f8a04 0%, #7d9e75 100%);
 }
 .character .tab.details .class-list .class-removelevel:hover,
 .npc .tab.details .class-list .class-removelevel:hover,
 .lootable .tab.details .class-list .class-removelevel:hover {
-  background-image: linear-gradient(to left, #8a0404 0%, #9e7575 100%);
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transform: scale(1.1);
+  /* Slightly increases the size */
 }
 .character .tab.details .class-list .class-control.not-enough-xp:hover,
 .npc .tab.details .class-list .class-control.not-enough-xp:hover,
 .lootable .tab.details .class-list .class-control.not-enough-xp:hover {
   background-image: linear-gradient(to left, #575757 0%, #bebebe 100%);
-}
-.character .tab.details .class-list .class-control a,
-.npc .tab.details .class-list .class-control a,
-.lootable .tab.details .class-list .class-control a {
-  transition: transform 0.3s ease;
-  /* Smooth transition for the icon */
-}
-.character .tab.details .class-list .class-control:hover a,
-.npc .tab.details .class-list .class-control:hover a,
-.lootable .tab.details .class-list .class-control:hover a {
-  transform: scale(1.2);
-  /* Slightly more increase for the icon to ensure visibility */
 }
 .character .tab.description .desc-label,
 .character .tab.description .desc-value,

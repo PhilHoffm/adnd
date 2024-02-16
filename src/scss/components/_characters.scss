@@ -414,7 +414,6 @@
                 margin-right: 2px;
                 font-weight: bold;
                 color: #ffffff;
-                background-image: linear-gradient(to right, #1f8a04 0%, #7d9e75 100%);
                 border: none;
                 border-radius: 30px;
                 outline: none;
@@ -424,32 +423,34 @@
             .class-control.class-removelevel {
                 background-image: linear-gradient(to right, #8a0404 0%, #9e7575 100%);
             }
+            .class-control.class-addlevel {
+                background-image: linear-gradient(to right, #1f8a04 0%, #7d9e75 100%);
+            }
             //not enough xp but we're still showing level up but grey
             .class-control.not-enough-xp {
                 background-image: linear-gradient(to right, #575757 0%, #bebebe 100%);
             }
-            .class-control:hover {
+
+            .class-addlevel:hover {
                 cursor: pointer;
-                background-image: linear-gradient(to left, #1f8a04 0%, #7d9e75 100%);
                 box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
                 transform: scale(1.1); /* Slightly increases the size */
+                background-image: linear-gradient(to left, #1f8a04 0%, #7d9e75 100%);
             }
             // give remove level red
             .class-removelevel:hover {
-                background-image: linear-gradient(to left, #8a0404 0%, #9e7575 100%);
+                cursor: pointer;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+                transform: scale(1.1); /* Slightly increases the size */
             }
             //not enough xp but we're still showing level up but grey
             .class-control.not-enough-xp:hover {
                 background-image: linear-gradient(to left, #575757 0%, #bebebe 100%);
             }
 
-            .class-control a {
-                transition: transform 0.3s ease; /* Smooth transition for the icon */
-            }
-
-            .class-control:hover a {
-                transform: scale(1.2); /* Slightly more increase for the icon to ensure visibility */
-            }
+            // .class-control:hover a {
+            //     transform: scale(1.2); /* Slightly more increase for the icon to ensure visibility */
+            // }
         }
     }
 
