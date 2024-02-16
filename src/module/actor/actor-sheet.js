@@ -391,7 +391,8 @@ export class ARSActorSheet extends ActorSheet {
             this._removeItemFromContainer(source);
         } else if (
             // if these are the same item type (or currency) ask to combine
-            (source.type === target.type &&
+            (source.type !== 'container' &&
+                source.type === target.type &&
                 source.type === 'currency' &&
                 target.type === 'currency' &&
                 source.system.cost.currency == target.system.cost.currency) ||
