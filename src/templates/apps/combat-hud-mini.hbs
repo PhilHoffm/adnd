@@ -7,9 +7,9 @@
             <div class="mini-hud-effect">
                 {{#each effects as |effect|}}
                     {{#if effect.isVisible}}
-                        <div class="effect" data-effect-id="{{effect.id}}" data-tooltip="{{effect.name}}">
-                            <div class="">
-                                <img class="effect-image" src="{{effect.icon}}" />
+                        <div class="effect" data-effect-id="{{effect.id}}">
+                            <div class="effect-content">
+                                <img class="effect-image" src="{{effect.icon}}" />  {{effect.name}}
                             </div>
                         </div>
                     {{/if}}
