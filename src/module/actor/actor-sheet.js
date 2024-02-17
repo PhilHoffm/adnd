@@ -604,48 +604,6 @@ export class ARSActorSheet extends ActorSheet {
         },
     ];
 
-    inventoryCurrencyContext = [
-        {
-            name: 'Split Currency',
-            icon: '<i class="actor-sheet fas fa-coins"></i>',
-            callback: async (element) => {
-                const itemId = element[0].dataset.id;
-                const itemUuid = element[0].dataset.uuid;
-                console.log('inventoryCurrencyContext', {
-                    element,
-                    itemId,
-                    itemUuid,
-                });
-                let item = await fromUuid(itemUuid);
-                if (item) {
-                    const count = await dialogManager.getQuantity(
-                        0,
-                        item.system.quantity,
-                        1,
-                        `Split ${item.name} by how much?`,
-                        'Split Coins',
-                        'Split',
-                        'Cancel'
-                    );
-                    console.log('inventoryCurrencyContext', { item, count });
-                    if (count > 0) {
-                        const coinData = item.toObject();
-                        const leftOver = item.system.quantity - count;
-                        coinData.system.quantity = count;
-                        if (leftOver > 0) {
-                            item.update({
-                                'system.quantity': item.system.quantity - count,
-                            });
-                        } else {
-                            this.actor.deleteEmbeddedDocuments('Item', [item.id]);
-                        }
-                        this.actor.createEmbeddedDocuments('Item', [coinData]);
-                    }
-                }
-            },
-        },
-    ];
-
     _onItemSummary(event) {
         // TODO this is not implemented yet.
         // event.preventDefault();
@@ -1098,7 +1056,6 @@ export class ARSActorSheet extends ActorSheet {
              */
             new ContextMenu(html, '.weapon-combat', this.combatItemContext);
             new ContextMenu(html, '.memorization-slot', this.combatItemContext);
-            new ContextMenu(html, '.inventory-currency-item', this.inventoryCurrencyContext);
         } // end was owner
 
         this._disableOverriddenFields(html);
@@ -1536,8 +1493,8 @@ export class ARSActorSheet extends ActorSheet {
         const itemId = li.dataset.id;
         const itemUuid = li.dataset.uuid;
         const type = li.dataset.type;
-        const currencyType = li.dataset.currency;
-        const currencyCount = li.dataset.count;
+        // const currencyType = li.dataset.currency;
+        // const currencyCount = li.dataset.count;
         const owned = li.dataset?.owned === 'true' || false;
         const loot = li.dataset?.loot === 'true' || false;
 
@@ -1603,21 +1560,22 @@ export class ARSActorSheet extends ActorSheet {
                         })
                     );
                 }
-            } else if (currencyType && currencyCount) {
-                event.dataTransfer.setData(
-                    'text/plain',
-                    JSON.stringify({
-                        type: 'Coin',
-                        loot: loot,
-                        actorId: this.actor.id,
-                        actorUuid: this.actor.uuid,
-                        tokenId: this.actor?.token?.id,
-                        sceneId: this.actor?.token?.parent?.documentName === 'Scene' ? this.actor.token.parent.id : '',
-                        currencyCount: currencyCount,
-                        currencyType: currencyType,
-                    })
-                );
             }
+            // else if (currencyType && currencyCount) {
+            //     event.dataTransfer.setData(
+            //         'text/plain',
+            //         JSON.stringify({
+            //             type: 'Coin',
+            //             loot: loot,
+            //             actorId: this.actor.id,
+            //             actorUuid: this.actor.uuid,
+            //             tokenId: this.actor?.token?.id,
+            //             sceneId: this.actor?.token?.parent?.documentName === 'Scene' ? this.actor.token.parent.id : '',
+            //             currencyCount: currencyCount,
+            //             currencyType: currencyType,
+            //         })
+            //     );
+            // }
         }
     }
 

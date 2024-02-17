@@ -3,6 +3,9 @@
         "ActiveEffectOverrideWarning": "This value is being modified by an Active Effect and cannot be edited. Disable the effect to edit it.",
         "ActorName": "Character Name",
         "Audio": "Audio",
+        "delay": "Delay",
+        "nextturn": "Next Turn",
+        "rollinit": "Roll Initiative",
         "COMBAT": {
             "casting": "Casting State",
             "delay": "Delay actor turn to end of round",
