@@ -2,6 +2,21 @@
     background: transparent;
     box-shadow: none;
 
+    @keyframes pulseAnimation {
+        0% {
+            transform: scale(1);
+            opacity: 1;
+        }
+        50% {
+            transform: scale(1.1);
+            opacity: 0.7;
+        }
+        100% {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+
     .window-resizable-handle {
         display: none;
     }
@@ -53,6 +68,18 @@
         .mini-hud-initiative {
             a {
                 padding-right: 5px;
+            }
+            .initiative-control.roll {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                animation: pulseAnimation 2s infinite;
+            }
+            .initiative-control.end-turn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                animation: pulseAnimation 2s infinite;
             }
             .initiative-control:hover i {
                 transform: scale(1.5); /* Scale the icon to 130% of its size */

@@ -804,6 +804,20 @@ div.action-resource-trunc > select {
   box-shadow: none;
   /* Specific styling for elements under 'mini-hud-sa' and 'mini-hud-sd' classes */
 }
+@keyframes pulseAnimation {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
 .ars-combat-hud .window-resizable-handle {
   display: none;
 }
@@ -848,6 +862,18 @@ div.action-resource-trunc > select {
 }
 .ars-combat-hud .specials-group .mini-hud-initiative a {
   padding-right: 5px;
+}
+.ars-combat-hud .specials-group .mini-hud-initiative .initiative-control.roll {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: pulseAnimation 2s infinite;
+}
+.ars-combat-hud .specials-group .mini-hud-initiative .initiative-control.end-turn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: pulseAnimation 2s infinite;
 }
 .ars-combat-hud .specials-group .mini-hud-initiative .initiative-control:hover i {
   transform: scale(1.5);

@@ -6,6 +6,7 @@
         "delay": "Delay",
         "nextturn": "Next Turn",
         "rollinit": "Roll Initiative",
+        "endturn": "End Turn",
         "COMBAT": {
             "casting": "Casting State",
             "delay": "Delay actor turn to end of round",
