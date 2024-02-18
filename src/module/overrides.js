@@ -239,6 +239,7 @@ export class ARSChatMessage extends ChatMessage {
         // Determine some metadata
         const context = this.toObject(false);
         context.content = await TextEditor.enrichHTML(this.content, { async: true, rollData: this.getRollData() });
+        // console.trace('overrides.js ARSChatMessage ', { context }, this);
         const isWhisper = this.whisper.length;
 
         //get token

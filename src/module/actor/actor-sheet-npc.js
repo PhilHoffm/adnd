@@ -104,7 +104,7 @@ export class ARSNPCSheet extends ARSActorSheet {
                 update: { 'system.opened': game.user.id },
             });
             utilitiesManager.chatMessage(
-                ChatMessage.getSpeaker(),
+                ChatMessage.getSpeaker({ actor: game.user?.character }),
                 `Looting ${this.object.type === 'lootable' ? 'Item' : 'Body'}`,
                 `${game.user.character?.name ?? game.user.name} is looting ${this.object?.token?.name}`,
                 this.object?.token?.img

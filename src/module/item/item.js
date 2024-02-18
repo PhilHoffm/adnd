@@ -311,7 +311,7 @@ export class ARSItem extends Item {
         const sourceKeyTag = this.uuid;
         let chatData = {
             user: game.user.id,
-            speaker: ChatMessage.getSpeaker(),
+            speaker: ChatMessage.getSpeaker({ actor: data.sourceActor }),
             flags: { 'ars.chatCard.sourceId': sourceKeyTag },
         };
 

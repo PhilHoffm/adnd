@@ -301,7 +301,7 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
 
     let chatData = {
         user: chatUser,
-        speaker: ChatMessage.getSpeaker(),
+        speaker: ChatMessage.getSpeaker({ actor: sourceActor }),
     };
 
     chatData.content = await renderTemplate('systems/ars/templates/chat/parts/chatCard-action-effectApplied.hbs', cardData);

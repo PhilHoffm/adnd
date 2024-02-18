@@ -1553,7 +1553,7 @@ export class ARSActor extends Actor {
     async _chatRoll(data = {}, actionSource = this) {
         const actionKeyTag = `${this.id}_${data.actionGroup}`;
         let chatData = {
-            speaker: ChatMessage.getSpeaker(),
+            speaker: ChatMessage.getSpeaker({ actor: this }),
             user: game.user.id,
             flags: { 'ars.chatCard.sourceId': actionKeyTag },
         };
@@ -2314,14 +2314,14 @@ export class ARSActor extends Actor {
                 }
                 // Output the consumption log to chat
                 utilitiesManager.chatMessage(
-                    ChatMessage.getSpeaker(),
+                    ChatMessage.getSpeaker({ actor: this }),
                     'Daily Food/Water',
                     chatText.join('<p/>'),
                     'icons/consumables/food/bowl-ribs-meat-rice-mash-brown-white.webp'
                 );
             } else {
                 utilitiesManager.chatMessage(
-                    ChatMessage.getSpeaker(),
+                    ChatMessage.getSpeaker({ actor: this }),
                     'Long Rest',
                     `${this.name} has taken a long rest.<p/>`,
                     'icons/environment/settlement/tent.webp'
@@ -3769,7 +3769,7 @@ export class ARSActor extends Actor {
      */
     isStatusImmune(statusIds) {
         if (!statusIds || !Array.isArray(statusIds) || statusIds.length === 0) {
-            console.error('Invalid or no statusIds provided for isStatusImmune');
+            // console.error('Invalid or no statusIds provided for isStatusImmune');
             return false;
         }
 

@@ -79,7 +79,7 @@ export class ARSLootableSheet extends ARSNPCSheet {
 
             if (this.object.system.opened === game.user.id)
                 utilitiesManager.chatMessage(
-                    ChatMessage.getSpeaker(),
+                    ChatMessage.getSpeaker({ actor: game.user?.character }),
                     'Looting Item',
                     `${game.user.character?.name ?? game.user.name} is looting ${this.object?.token?.name}`,
                     this.object?.token?.img
