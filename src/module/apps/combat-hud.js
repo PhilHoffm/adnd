@@ -48,11 +48,10 @@ export class ARSCombatHUD extends Application {
         });
     } // end defaultOptions  d
 
-    // get id() {
-    //     // const defaultId = game.user.isGM ? game.user.id : `ars-combat-hud-${this.token.id}`;
-    //     const defaultId = `ars-combat-hud-${this.token.id}`;
-    //     return defaultId;
-    // }
+    get id() {
+        // const defaultId = game.user.isGM ? game.user.id : `ars-combat-hud-${this.token.id}`;
+        return `ars-combat-hud-${this.token.id}`;
+    }
 
     get title() {
         const move = this.actor.type === 'npc' ? this.actor.system.movement : `${this.actor.system.attributes.movement.value}`;
@@ -296,16 +295,17 @@ export class ARSCombatHUD extends Application {
      * @param {*} selected
      */
     static activateCombatHud(token, selected) {
+        console.log('activateCombatHud', { token, selected });
         if (game.settings.get('ars', 'floatingHudAllowPlayer')) {
             if (token?.actor?.type !== 'lootable') {
-                if (selected) {
+                if (selected && !token.combatHud) {
                     new ARSCombatHUD(token).createHud();
-                } else {
-                    if (game.user.isGM && token.combatHud) {
-                        token.combatHud.close();
-                    } else {
-                        console.log(`hooks.js NOTHING TO CLOSE Name=${token.actor.name} ID: ${token.id}`);
-                    }
+                } else if (!selected) {
+                    // if (game.user.isGM && token.combatHud) {
+                    if (token.combatHud) token.combatHud.close();
+                    // } else {
+                    // console.log(`hooks.js NOTHING TO CLOSE Name=${token.actor.name} ID: ${token.id}`);
+                    // }
                 }
             }
         }
