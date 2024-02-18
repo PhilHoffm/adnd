@@ -128,7 +128,7 @@ export class ARSActorSheet extends ActorSheet {
     }
     _canDragDrop(event) {
         console.log('actor-sheet.js _canDragDrop', { event });
-        return false;
+        return true;
     }
 
     /** @override so we can drop coins */

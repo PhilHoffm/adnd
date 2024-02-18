@@ -130,12 +130,12 @@ async function runGMCommand(data) {
         //     break;
 
         case 'deleteEmbeddedDocuments':
-            if (targetActor && targetItemId) {
+            if (targetToken && targetItemId) {
+                targetToken.actor.deleteEmbeddedDocuments('Item', [targetItemId], { hideChanges: true });
+            } else if (targetActor && targetItemId) {
                 targetActor.deleteEmbeddedDocuments('Item', [targetItemId], {
                     hideChanges: true,
                 });
-            } else if (targetToken && targetItemId) {
-                targetToken.actor.deleteEmbeddedDocuments('Item', [targetItemId], { hideChanges: true });
             }
             break;
 
