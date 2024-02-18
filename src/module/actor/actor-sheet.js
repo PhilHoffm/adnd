@@ -133,7 +133,7 @@ export class ARSActorSheet extends ActorSheet {
 
     /** @override so we can drop coins */
     async _onDrop(event) {
-        // console.log("actor-sheet.js _onDrop", { event })
+        console.log('actor-sheet.js _onDrop', { event });
 
         const data = TextEditor.getDragEventData(event);
         const actor = this.actor;

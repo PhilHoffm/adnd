@@ -17,6 +17,29 @@
         }
     }
 
+    @keyframes combinedPulseFlashEffect {
+        0%,
+        100% {
+            transform: scale(1); /* Original size */
+            opacity: 1; /* Fully visible */
+            color: var(--ars_highlight); /* Starting and ending highlight color */
+        }
+        25% {
+            transform: scale(1.1); /* Pulse effect */
+            opacity: 0.75; /* Slight flash effect */
+            color: var(--ars_red); /* Changing to red */
+        }
+        50% {
+            opacity: 0.65; /* Flash effect */
+            color: var(--ars_yellow); /* Mid-cycle */
+        }
+        75% {
+            transform: scale(1.1); /* Pulse effect again */
+            opacity: 0.75; /* Returning from flash */
+            color: var(--ars_red); /* Starting to transition back to white */
+        }
+    }
+
     .window-resizable-handle {
         display: none;
     }
@@ -76,10 +99,10 @@
                 animation: pulseAnimation 2s infinite;
             }
             .initiative-control.end-turn {
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                animation: pulseAnimation 2s infinite;
+                // display: inline-flex;
+                // align-items: center;
+                // justify-content: center;
+                animation: combinedPulseFlashEffect 4s infinite;
             }
             .initiative-control:hover i {
                 transform: scale(1.5); /* Scale the icon to 130% of its size */
