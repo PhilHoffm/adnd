@@ -469,7 +469,7 @@ export function getActionCharges(actor, itemSource, action) {
                     const itemCount = item.system.quantity;
                     const itemCountUses = Math.floor(itemCount / cost);
                     return itemCountUses;
-                } else if (type === 'powered') {
+                } else if (type === 'powered' && item.system.charges) {
                     const poweredUsed = item.system.charges.value;
                     const maxCount = item.system.charges.max;
                     const poweredRemaining = maxCount - poweredUsed;
