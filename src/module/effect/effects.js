@@ -158,15 +158,11 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
         return str.replace(regex, () => data.shift());
     }
     const _evaluateFormulaValue = (match, formulaActor, regexCleanup, p1, offset, string) => {
-        // console.log("effects.js applyActionEffect ", { match, formulaActor, regexCleanup, p1, offset, string });
         /// evaluate [[1d6]] or [[@valid.formula +3]] in key/value before applying
         let formula = p1.replace(regexCleanup, '');
-        // console.log("effects.js applyActionEffect ", { formula });
-        // const rollData = { system: targetToken.actor.getRollData() };
         //be able to formulate source or target actor using {{}} for source and [[]] for target
         const rollData = formulaActor ? formulaActor.getRollData() : null;
         const formulaResult = utilitiesManager.evaluateFormulaValue(formula, rollData);
-        // console.log("effects.js applyActionEffect ", { formulaResult });
         return formulaResult;
     };
     const _evalKeys = async (changes) => {

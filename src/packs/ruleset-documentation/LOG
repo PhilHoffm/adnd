@@ -1,3 +1,8 @@
 2024/02/18-21:58:47.264 fb38 Recovering log #2255
 2024/02/18-21:58:47.505 fb38 Delete type=0 #2255
 2024/02/18-21:58:47.505 fb38 Delete type=3 #2253
+2024/02/19-00:17:31.201 3298 Level-0 table #2260: started
+2024/02/19-00:17:31.201 3298 Level-0 table #2260: 0 bytes OK
+2024/02/19-00:17:31.234 3298 Delete type=0 #2258
+2024/02/19-00:17:31.267 3298 Manual compaction at level-0 from '!folders!U2Ldt7aJweDVZVtI' @ 72057594037927935 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)
+2024/02/19-00:17:31.267 3298 Manual compaction at level-1 from '!folders!U2Ldt7aJweDVZVtI' @ 72057594037927935 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)
