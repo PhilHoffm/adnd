@@ -602,11 +602,24 @@ export async function toggleActionView(event) {
  * @param {*} event
  */
 export function onDragStart(event) {
+    if (!event || !event.target || !event.dataTransfer) {
+        console.error('onDragStart: Invalid event or missing event properties.');
+        return;
+    }
     console.log('item-sheet.js _onDragStart', { event });
     event.stopPropagation();
     const element = event.target;
-    const sourceUuid = element.closest('li').getAttribute('data-source-uuid');
-    const actionGroup = element.closest('li').getAttribute('data-action-group');
+    const listItem = element.closest('li');
+    if (!listItem) {
+        console.error('onDragStart: Failed to find the closest list item.');
+        return;
+    }
+    const sourceUuid = listItem.getAttribute('data-source-uuid');
+    const actionGroup = listItem.getAttribute('data-action-group');
+    if (!sourceUuid || !actionGroup) {
+        console.error('onDragStart: Missing necessary data attributes.');
+        return;
+    }
     console.log('actor-sheet.js _onDragStart', { element, actionGroup, sourceUuid });
     const dragData = {
         type: 'Action',
@@ -618,38 +631,76 @@ export function onDragStart(event) {
 }
 
 /**
+ * Handles drop events for adding spells or actions to an actor.
+ * Validates inputs and parses drag data safely, supporting extensibility and error management.
  *
- * Common function fires when someone drops a spell/action onto the combat tab.
- * We copy the actions from the spell to the actor directly
- *
- * @param {*} event
+ * @param {DragEvent} event The drop event.
+ * @param {Object} object The target object to copy actions to.
  */
 export async function onDropAction(event, object) {
-    event.preventDefault();
-    console.log('action.js _onDropAction', { event });
+    // Abstracted action types for better maintainability and readability.
+    const ActionType = {
+        ITEM: 'Item',
+        ACTION: 'Action',
+    };
 
-    const data = JSON.parse(event.originalEvent.dataTransfer.getData('text/plain'));
-
-    if (data) {
-        event.stopPropagation();
-        switch (data.type) {
-            case 'Item':
-                {
-                    const item = await fromUuid(data.uuid);
-                    if (item && item.type === 'spell') {
-                        copyActionsToObject(object, item);
-                    }
-                }
-                break;
-            case 'Action':
-                {
-                    const actionGroup = data.actionGroup;
-                    const item = await fromUuid(data.uuid);
-                    if (item) {
-                        copyActionsToObject(object, item, actionGroup);
-                    }
-                }
-                break;
+    // Handles dropping of 'Item' type data.
+    async function handleItemDrop(data, object) {
+        const item = await fromUuid(data.uuid);
+        if (item && item.type === 'spell') {
+            copyActionsToObject(object, item);
+        } else {
+            console.warn('handleItemDrop: Dropped item is not a spell or failed to fetch.');
         }
+    }
+
+    // Handles dropping of 'Action' type data.
+    async function handleActionDrop(data, object) {
+        const actionGroup = data.actionGroup;
+        const item = await fromUuid(data.uuid);
+        if (item) {
+            copyActionsToObject(object, item, actionGroup);
+        } else {
+            console.warn('handleActionDrop: Failed to fetch item for action.');
+        }
+    }
+
+    if (!event || !object) {
+        console.error('onDropAction: Invalid event or target object.');
+        return;
+    }
+
+    event.preventDefault();
+    let data;
+
+    try {
+        const dataTransfer = event.originalEvent.dataTransfer;
+        const jsonData = dataTransfer.getData('text/plain');
+        data = JSON.parse(jsonData);
+    } catch (error) {
+        console.error('onDropAction: Error parsing drag data.', error);
+        return;
+    }
+
+    if (!data || !data.type || !data.uuid) {
+        console.error('onDropAction: Drag data is missing required fields.');
+        return;
+    }
+
+    event.stopPropagation();
+
+    try {
+        switch (data.type) {
+            case ActionType.ITEM:
+                await handleItemDrop(data, object);
+                break;
+            case ActionType.ACTION:
+                await handleActionDrop(data, object);
+                break;
+            default:
+                console.warn(`onDropAction: Unsupported data type '${data.type}'.`);
+        }
+    } catch (error) {
+        console.error(`onDropAction: Error handling drop action for type '${data.type}'.`, error);
     }
 }
