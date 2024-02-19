@@ -594,3 +594,62 @@ export async function toggleActionView(event) {
 
     // console.log("action.js toggleActionView", { element, dataset, li, sourceUuid, sourceObject, source, collapsedState, newState })
 }
+
+/**
+ *
+ * Common function used when starting to drag an action.
+ *
+ * @param {*} event
+ */
+export function onDragStart(event) {
+    console.log('item-sheet.js _onDragStart', { event });
+    event.stopPropagation();
+    const element = event.target;
+    const sourceUuid = element.closest('li').getAttribute('data-source-uuid');
+    const actionGroup = element.closest('li').getAttribute('data-action-group');
+    console.log('actor-sheet.js _onDragStart', { element, actionGroup, sourceUuid });
+    const dragData = {
+        type: 'Action',
+        uuid: sourceUuid,
+        actionGroup,
+    };
+    console.log('item-sheet.js _onDragStart', { dragData });
+    event.dataTransfer.setData('text/plain', JSON.stringify(dragData));
+}
+
+/**
+ *
+ * Common function fires when someone drops a spell/action onto the combat tab.
+ * We copy the actions from the spell to the actor directly
+ *
+ * @param {*} event
+ */
+export async function onDropAction(event, object) {
+    event.preventDefault();
+    console.log('action.js _onDropAction', { event });
+
+    const data = JSON.parse(event.originalEvent.dataTransfer.getData('text/plain'));
+
+    if (data) {
+        event.stopPropagation();
+        switch (data.type) {
+            case 'Item':
+                {
+                    const item = await fromUuid(data.uuid);
+                    if (item && item.type === 'spell') {
+                        copyActionsToObject(object, item);
+                    }
+                }
+                break;
+            case 'Action':
+                {
+                    const actionGroup = data.actionGroup;
+                    const item = await fromUuid(data.uuid);
+                    if (item) {
+                        copyActionsToObject(object, item, actionGroup);
+                    }
+                }
+                break;
+        }
+    }
+}

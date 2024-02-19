@@ -442,33 +442,7 @@ export class ARSItemSheet extends ItemSheet {
      * @param {*} event
      */
     async _onDropAction(event) {
-        event.preventDefault();
-        // console.log("actor-sheet.js _onDropAction", { event })
-
-        const data = JSON.parse(event.originalEvent.dataTransfer.getData('text/plain'));
-
-        if (data) {
-            event.stopPropagation();
-            switch (data.type) {
-                case 'Item':
-                    {
-                        const item = await fromUuid(data.uuid);
-                        if (item && item.type === 'spell') {
-                            actionManager.copyActionsToObject(this.object, item);
-                        }
-                    }
-                    break;
-                case 'Action':
-                    {
-                        const actionGroup = data.actionGroup;
-                        const item = await fromUuid(data.uuid);
-                        if (item) {
-                            actionManager.copyActionsToObject(this.object, item, actionGroup);
-                        }
-                    }
-                    break;
-            }
-        }
+        actionManager.onDropAction(event, this.item);
     }
 
     /**
@@ -596,19 +570,7 @@ export class ARSItemSheet extends ItemSheet {
     }
 
     _onDragStart(event) {
-        console.log('item-sheet.js _onDragStart', { event });
-        event.stopPropagation();
-        const element = event.target;
-        const sourceUuid = element.closest('li').getAttribute('data-source-uuid');
-        const actionGroup = element.closest('li').getAttribute('data-action-group');
-        console.log('actor-sheet.js _onDragStart', { element, actionGroup, sourceUuid });
-        const dragData = {
-            type: 'Action',
-            uuid: sourceUuid,
-            actionGroup,
-        };
-        console.log('item-sheet.js _onDragStart', { dragData });
-        event.dataTransfer.setData('text/plain', JSON.stringify(dragData));
+        actionManager.onDragStart(event);
     }
     _onDragDrop(event) {
         console.log('item-sheet.js _onDragDrop', { event });
