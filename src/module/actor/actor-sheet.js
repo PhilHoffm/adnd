@@ -117,7 +117,7 @@ export class ARSActorSheet extends ActorSheet {
     }
     _canDragDrop(event) {
         console.log('actor-sheet.js _canDragDrop', { event });
-        return true;
+        return this.actor.isOwner;
     }
 
     /** @override so we can drop coins */

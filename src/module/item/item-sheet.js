@@ -581,7 +581,7 @@ export class ARSItemSheet extends ItemSheet {
     }
     _canDragDrop(event) {
         console.log('item-sheet.js _canDragDrop', { event });
-        return true;
+        return this.item.isOwner;
     }
 
     /**
