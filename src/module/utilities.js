@@ -188,11 +188,11 @@ async function runGMCommand(data) {
 
         case 'itemUpdate':
             let itemToUpdate;
-            if (targetActor && targetItemId && data.update) {
-                itemToUpdate = await targetActor.getEmbeddedDocument('Item', targetItemId);
-                if (itemToUpdate) itemToUpdate.update(data.update);
-            } else if (targetToken && targetItemId && data.update) {
+            if (targetToken && targetItemId && data.update) {
                 itemToUpdate = await targetToken.actor.getEmbeddedDocument('Item', targetItemId);
+                if (itemToUpdate) itemToUpdate.update(data.update);
+            } else if (targetActor && targetItemId && data.update) {
+                itemToUpdate = await targetActor.getEmbeddedDocument('Item', targetItemId);
                 if (itemToUpdate) itemToUpdate.update(data.update);
             }
             break;
