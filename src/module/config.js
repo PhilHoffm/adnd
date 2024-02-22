@@ -534,7 +534,7 @@ ARS.locationStates.images = {
 ARS.locationStates.fasicons = {
     carried: 'box',
     nocarried: 'exclamation-circle',
-    equipped: 'tshirt',
+    equipped: 'shield-halved',
 };
 
 ARS.gearSearchFilters = {
