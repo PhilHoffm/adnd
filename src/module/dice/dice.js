@@ -97,7 +97,7 @@ export class ARSDice {
         ) {
             if (!(await utilitiesManager.useActionCharge(this.actor, this.action, this.item))) {
                 const resourceUsed = game.i18n.localize(game.ars.config.consumed[this.action.resource.type] ?? 'uses');
-                console.log(`dice.js rollAttack ${this.action.name} has no more ${resourceUsed} left.`);
+                console.log(`dice.js makeCast ${this.action.name} has no more ${resourceUsed} left.`);
                 ui.notifications.warn(`${this.action.name} has no more ${resourceUsed} left.`);
                 if (!game.user.isGM) return;
             }

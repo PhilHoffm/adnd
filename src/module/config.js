@@ -174,7 +174,7 @@ ARS.sounds = {
     },
 };
 
-ARS.chargedActions = ['cast', 'castmelee', 'castranged', 'ranged', 'melee', 'thrown'];
+ARS.chargedActions = ['cast', 'castmelee', 'castranged', 'ranged', 'melee', 'thrown', 'use'];
 ARS.ammoAttacks = ['ranged', 'thrown'];
 
 ARS.weaponAttackTypes = ['melee', 'ranged', 'thrown'];
