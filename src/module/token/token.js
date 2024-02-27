@@ -656,21 +656,23 @@ export class ARSTokenDocument extends TokenDocument {
             for (const tokenObj of canvas.tokens?.placeables) {
                 const token = tokenObj.document;
                 const allEffects = token.actor?.getActiveEffects();
-                const auraEffects = allEffects.filter((effect) => {
-                    return effect.changes.some((changes) => {
-                        return changes.key.toLowerCase() === 'special.aura';
+                if (allEffects) {
+                    const auraEffects = allEffects?.filter((effect) => {
+                        return effect.changes.some((changes) => {
+                            return changes.key.toLowerCase() === 'special.aura';
+                        });
                     });
-                });
 
-                // console.log("token.js checkForAuras", { token, actor, allEffects, auraEffects });
-                for (const t of canvas.tokens?.placeables) {
-                    for (const effect of auraEffects) {
-                        // this doesnt really help, positions need to also be dealt with in checkForDanglingAuraEffects()
-                        await this.auraManagement(token, t, effect);
-                    }
-                } // canvas
-                // now check to clean any effects left over from deletion/modifications to aura effect
-                await tokenObj.document.checkForDanglingAuraEffects();
+                    // console.log("token.js checkForAuras", { token, actor, allEffects, auraEffects });
+                    for (const t of canvas.tokens?.placeables) {
+                        for (const effect of auraEffects) {
+                            // this doesnt really help, positions need to also be dealt with in checkForDanglingAuraEffects()
+                            await this.auraManagement(token, t, effect);
+                        }
+                    } // canvas
+                    // now check to clean any effects left over from deletion/modifications to aura effect
+                    await tokenObj.document.checkForDanglingAuraEffects();
+                }
             }
         }
     }

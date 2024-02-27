@@ -1893,7 +1893,6 @@ export class ARSActor extends Actor {
                 // console.log("actor.js createEmbeddedDocuments checking for sub-items");
                 for (const source of data) {
                     // console.log("actor.js createEmbeddedDocuments source", { source });
-
                     // check for sub-items and add them
                     if (source && source.system?.itemList && source.system.itemList.length) {
                         const createSubItems = [];
