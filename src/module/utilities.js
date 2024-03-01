@@ -1358,7 +1358,8 @@ export async function rollCombatantInitiative(
         ctrlKey,
         initOptions,
     });
-    const initSideVSide = game.settings.get('ars', 'initSideVSide');
+    // const initSideVSide = game.settings.get('ars', 'initSideVSide');
+    const beginningOfRound = combat.getFlag('ars', 'beginningOfRound');
 
     // if (!game.user.isGM && (combatant.initiative !== null || combat.current.turn !== 0)) {
     if (!game.user.isGM && combatant.initiative !== null) {
@@ -1407,16 +1408,12 @@ export async function rollCombatantInitiative(
     if (combatant.actor.initiativeModifier) formula += ' + @initStatusMod';
     // if (init.mod) formula += ` + ${init.mod}`;
     if (init.mod) formula += ` + @situational`;
-    if (!combat.getFlag('ars', 'beginningOfRound') && combat.current.turn && currentInitiative) {
+    if (!beginningOfRound && combat.current.turn && currentInitiative) {
         // formula += ` +${currentInitiative + 1}`;
         formula += ` + @initOutOfTurn`;
-    } else if (!combat.getFlag('ars', 'beginningOfRound') && combat.current.turn && !currentInitiative) {
+    } else if (!beginningOfRound && combat.current.turn && !currentInitiative) {
         ui.notifications.warn(`${combatant?.actor?.name} rolled after round started.`);
-        console.warn(
-            `${combatant?.actor?.name} rolled after round started?`,
-            { combat, currentInitiative },
-            combat.getFlag('ars', 'beginningOfRound')
-        );
+        console.warn(`${combatant?.actor?.name} rolled after round started?`, { combat, currentInitiative }, beginningOfRound);
         // formula += ` +${combat._getLastInInitiative() + 1}`;
         formula += ` + @initLate`;
     }
@@ -1430,21 +1427,20 @@ export async function rollCombatantInitiative(
         speedfactor: initOptions.initSpeedMod,
         casttime: initOptions.initSpeedMod,
         situational: init.mod,
-        initOutOfTurn: combat.getFlag('ars', 'beginningOfRound') ? 0 : currentInitiative + 1,
+        initOutOfTurn: beginningOfRound ? 0 : currentInitiative + 1,
         initLate: combat._getLastInInitiative() + 1,
     });
     await combat.rollInitiativeIndividual(combatant, {
         formula: formula,
-        updateTurn: !startingTurnIndex,
+        updateTurn: !startingTurnIndex || beginningOfRound,
         rollData: rollData,
         messageOptions: { img: initOptions.img, rawformula: formula, flavor: initOptions.flavor, rollMode: init.rollMode },
     });
     if (initOptions.action) {
         combatant.setFlag('world', 'init.action', initOptions.action);
     }
-    //dont update turn if combat is already progressed past first person
-    // console.log("utilities.js rollCombatantInitiative", { formula, combat, combatant }, "TURN:", startingTurnIndex, "ROLLEDTURN:", combatant.index, "INIT:", combatant.initiative);
-    if (startingTurnIndex) {
+    // dont update turn if combat is already progressed past first person
+    if (startingTurnIndex && !beginningOfRound) {
         if (combatant.index < startingTurnIndex) {
             console.log('utilities.js rollCombatantInitiative', 'SET TO :', combatant.index);
             await combat.update({ turn: combatant.index });

@@ -2798,20 +2798,28 @@ ARS.defaultStatusEffects = [
         id: 'charge',
         label: 'STATUSEFFECT.charge',
         icon: 'icons/creatures/mammals/ox-bull-horned-glowing-orange.webp',
-        changes: [
-            {
-                key: 'system.mods.acstatus',
-                mode: CONST.ACTIVE_EFFECT_MODES.ADD,
-                value: 'nodex ',
-            },
-            {
-                key: 'system.mods.ac.value',
-                mode: CONST.ACTIVE_EFFECT_MODES.ADD,
-                value: -1,
-            },
-        ],
-        // this doesnt work
-        // duration: { duration: 60, type: 'seconds' },
+        /**
+         * we manage this ourselves in actor.js getStatusFormula()
+         * so that the value consistantly works using just the status id
+         *
+         */
+        // changes: [
+        //     {
+        //         key: 'system.mods.acstatus',
+        //         mode: CONST.ACTIVE_EFFECT_MODES.ADD,
+        //         value: 'nodex ',
+        //     },
+        //     {
+        //         key: 'system.mods.ac.value',
+        //         mode: CONST.ACTIVE_EFFECT_MODES.ADD,
+        //         value: -1,
+        //     },
+        //     {
+        //         key: 'system.mods.attack.melee',
+        //         mode: CONST.ACTIVE_EFFECT_MODES.ADD,
+        //         value: 2,
+        //     },
+        // ],
     },
     {
         id: 'charm',
@@ -2822,18 +2830,23 @@ ARS.defaultStatusEffects = [
         id: 'hold',
         label: 'STATUSEFFECT.hold',
         icon: 'icons/magic/control/debuff-energy-hold-pink.webp',
-        changes: [
-            {
-                key: 'system.mods.acstatus',
-                mode: CONST.ACTIVE_EFFECT_MODES.ADD,
-                value: 'nodex noshield,',
-            },
-            {
-                key: 'attacker.always',
-                mode: CONST.ACTIVE_EFFECT_MODES.CUSTOM,
-                value: '{"properties": "", "type": "attack", "formula": "2"}',
-            },
-        ],
+        /**
+         * we manage this ourselves in actor.js getStatusFormula()
+         * so that the value consistantly works using just the status id
+         *
+         */
+        // changes: [
+        //     {
+        //         key: 'system.mods.acstatus',
+        //         mode: CONST.ACTIVE_EFFECT_MODES.ADD,
+        //         value: 'nodex noshield,',
+        //     },
+        //     {
+        //         key: 'attacker.always',
+        //         mode: CONST.ACTIVE_EFFECT_MODES.CUSTOM,
+        //         value: '{"properties": "", "type": "attack", "formula": "2"}',
+        //     },
+        // ],
     },
     {
         id: 'mind',

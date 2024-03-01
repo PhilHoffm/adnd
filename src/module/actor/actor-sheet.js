@@ -412,21 +412,26 @@ export class ARSActorSheet extends ActorSheet {
             // dropped on item that isnt in same container as source, remove us from this container
             this._removeItemFromContainer(source);
         } else if (
-            // if these are the same item type (or currency) ask to combine
-            (source.type !== 'container' &&
-                source.type === target.type &&
-                source.type === 'currency' &&
-                target.type === 'currency' &&
-                source.system.cost.currency == target.system.cost.currency) ||
-            source.name.toLowerCase() == target.name.toLowerCase()
+            source.system?.attributes?.identified &&
+            target.system?.attributes?.identified &&
+            source.type !== 'container'
         ) {
-            if (await dialogManager.confirm(`Combine ${source.name} with ${target.name}?`, 'Combine')) {
-                const additional = parseInt(source.system.quantity) ?? 0;
-                const current = parseInt(target.system.quantity) ?? 0;
-                await target.update({ 'system.quantity': current + additional });
-                // source got combined, nuke it.
-                this.actor.deleteEmbeddedDocuments('Item', [source.id]);
-                return;
+            // is it matching currency or same name?
+            if (
+                (source.type === target.type &&
+                    source.type === 'currency' &&
+                    target.type === 'currency' &&
+                    source.system.cost.currency == target.system.cost.currency) ||
+                source.name.toLowerCase() == target.name.toLowerCase()
+            ) {
+                if (await dialogManager.confirm(`Combine ${source.name} with ${target.name}?`, 'Combine')) {
+                    const additional = parseInt(source.system.quantity) ?? 0;
+                    const current = parseInt(target.system.quantity) ?? 0;
+                    await target.update({ 'system.quantity': current + additional });
+                    // source got combined, nuke it.
+                    this.actor.deleteEmbeddedDocuments('Item', [source.id]);
+                    return;
+                }
             }
         }
 

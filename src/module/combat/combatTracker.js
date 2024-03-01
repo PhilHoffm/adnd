@@ -241,7 +241,7 @@ export class ARSCombat extends Combat {
         { formula = null, updateTurn = true, rollData = undefined, messageOptions = {} } = {}
     ) {
         console.log('combatTracker.js rollInitiativeIndividual() ', { combatant, formula, updateTurn, messageOptions });
-        const rawformula = formula;
+        // const rawformula = formula;
         // Structure input data
         const currentId = this.combatant?.id;
         const chatRollMode = game.settings.get('core', 'rollMode');
@@ -730,7 +730,7 @@ export async function combatTurn(combat, updateData) {
 
         const panOnInitiative = game.settings.get('ars', 'panOnInitiative');
         if (panOnInitiative && token.isOwner) {
-            canvas.animatePan({ x: token.x, y: token.y, scale: 2, duration: 1000 });
+            canvas.animatePan({ x: token.x, y: token.y, scale: 0.5, duration: 1000 });
             // canvas.animatePan({ x: token.data.x, y: token.data.y, scale: Math.max(1, canvas.stage.scale.x), duration: 1000 });
 
             // this will select the token so vision/etc is updated

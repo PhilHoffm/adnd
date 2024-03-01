@@ -298,8 +298,12 @@ export class ARSCombatHUD extends Application {
         console.log('activateCombatHud', { token, selected });
         if (game.settings.get('ars', 'floatingHudAllowPlayer')) {
             if (token?.actor?.type !== 'lootable') {
-                if (selected && !token.combatHud) {
-                    new ARSCombatHUD(token).createHud();
+                if (selected) {
+                    if (!token.combatHud) {
+                        new ARSCombatHUD(token).createHud();
+                    } else {
+                        token.combatHud.render(true);
+                    }
                 } else if (!selected) {
                     // if (game.user.isGM && token.combatHud) {
                     if (token.combatHud) token.combatHud.close();

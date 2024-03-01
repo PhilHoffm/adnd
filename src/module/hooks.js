@@ -321,9 +321,9 @@ export default function () {
     //     console.log("hooks.js drawToken", { token, options });
     // });
 
-    // /** target changed */
+    // /** click on target changed */
     // Hooks.on('targetToken', (user, targetToken, targeted) => {
-    //     console.log("hooks.js targetToken", { user, targetToken, targeted });
+    //     console.log('hooks.js targetToken=============>', { user, targetToken, targeted });
     // });
 
     /**

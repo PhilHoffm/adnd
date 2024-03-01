@@ -46,7 +46,7 @@ import { ARSActorSheet } from './actor/actor-sheet.js';
 import { ARSLootableSheet } from './actor/actor-sheet-lootable.js';
 import { ARSNPCSheet } from './actor/actor-sheet-npc.js';
 import { ARSCharacterSheet } from './actor/actor-sheet-character.js';
-import { ARSJournalSheet } from './journal/journal-sheet.js';
+// import { ARSJournalSheet } from './journal/journal-sheet.js';
 import { ARSItemSheet } from './item/item-sheet.js';
 import { ARSItemBrowser } from './apps/item-browser.js';
 import { ARSActorBrowser } from './apps/actor-browser.js';

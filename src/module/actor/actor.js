@@ -2756,7 +2756,7 @@ export class ARSActor extends Actor {
                         const details = JSON.parse(change.value.toLowerCase());
                         if (details.properties) {
                             if (
-                                (action && action.properties.length) ||
+                                (action && typeof action === 'object' && action.properties.length) ||
                                 (sourceItem &&
                                     (sourceItem?.type === 'spell' || sourceItem.system.attributes?.properties?.length))
                             ) {
@@ -3252,31 +3252,31 @@ export class ARSActor extends Actor {
                 },
             },
             {
-                // status: 'hold',
-                // effect: (statusName) => {
-                //     acTag = 'rear';
-                //     switch (type) {
-                //         case 'ac':
-                //             break;
-                //         case 'attacked':
-                //             _updateFormulas(statusName, 2);
-                //             break;
-                //     }
-                // },
+                status: 'hold',
+                effect: (statusName) => {
+                    acTag = 'rear';
+                    switch (type) {
+                        case 'ac':
+                            break;
+                        case 'attacked':
+                            _updateFormulas(statusName, 2);
+                            break;
+                    }
+                },
             },
             {
-                // status: 'charge',
-                // effect: (statusName) => {
-                //     acTag = 'nodex';
-                //     switch (type) {
-                //         case 'ac':
-                //             _updateFormulas(statusName, 1);
-                //             break;
-                //         case 'attack':
-                //             _updateFormulas(statusName, 2);
-                //             break;
-                //     }
-                // },
+                status: 'charge',
+                effect: (statusName) => {
+                    acTag = 'nodex';
+                    switch (type) {
+                        case 'ac':
+                            _updateFormulas(statusName, 1);
+                            break;
+                        case 'attack':
+                            _updateFormulas(statusName, 2);
+                            break;
+                    }
+                },
             },
             // ... other status effects
         ];

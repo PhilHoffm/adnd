@@ -25,15 +25,6 @@
         {{#includes item.type 'class||ability||skill||proficiency||bundle||encounter||currency'}}
             {{else}}
                 <div class="item-magic-checks">
-                    {{#if item.isOwned}}
-                        {{#if (eq item.type 'spell')}}
-                            {{#if item.isScroll}}
-                            {{else}}
-                                <div><input type="checkbox" name="system.learned" {{ checked system.learned }} /></div>
-                                <div class="item-check-label">{{localize "ARS.learned"}}</div>
-                            {{/if}}
-                        {{/if}}
-                    {{/if}}
                     {{#if isGM}}
                         {{#if system.attributes.identified}}
                         {{else}}
@@ -50,6 +41,15 @@
                         <div><input type="checkbox" name="system.attributes.magic"
                                 {{ checked system.attributes.magic }} /></div>
                         <div class="item-check-label">{{localize "ARS.magic"}}</div>
+                    {{/if}}
+                    {{#if item.isOwned}}
+                        {{#if (eq item.type 'spell')}}
+                            {{#if item.isScroll}}
+                            {{else}}
+                                <div><input type="checkbox" name="system.learned" {{ checked system.learned }} /></div>
+                                <div class="item-check-label">{{localize "ARS.learned"}}</div>
+                            {{/if}}
+                        {{/if}}
                     {{/if}}
                 </div>
         {{/includes}}
