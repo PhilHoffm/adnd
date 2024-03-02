@@ -118,8 +118,7 @@ export class ARSActiveEffect extends ActiveEffect {
                 const isFormula = utilitiesManager.isValidFormula(raw);
                 if (!isJSON && isFormula) {
                     delta = utilitiesManager.evaluateFormulaValue(raw, this?.target?.getRollData());
-                }
-                delta = this._parseOrString(raw);
+                } else delta = this._parseOrString(raw);
         }
         return delta;
     }
