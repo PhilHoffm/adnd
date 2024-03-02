@@ -693,7 +693,11 @@ ARS.selectEffectKeys = [
         mode: CONST.ACTIVE_EFFECT_MODES.OVERRIDE,
         value: 'floor(@rank.levels.max/4)',
     },
-
+    {
+        name: 'system.mods.formula.initiative',
+        mode: CONST.ACTIVE_EFFECT_MODES.OVERRIDE,
+        value: '(@abilities.dex.reaction)',
+    },
     { name: 'system.mods.initiative', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '1' },
 
     { name: 'system.mods.levels.arcane', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '1' },

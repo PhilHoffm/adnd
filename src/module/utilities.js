@@ -1316,6 +1316,7 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false) {
                 item.system.attributes.identified ? item.name : item.alias ? item.alias : 'weapon'
             }`,
             img: item.img,
+            item: item,
         });
         // refresh views to make sure the initiative roll buttons are gone.
         if (actor.sheet) actor.sheet.render();
@@ -1350,6 +1351,7 @@ export async function rollCombatantInitiative(
         formula: undefined,
         action: game.i18n.localize('ARS.dialog.actionDefault'),
         img: 'icons/svg/d10-grey.svg',
+        item: undefined,
     }
 ) {
     console.log('utilities.js rollCombatantInitiative', {
@@ -1393,6 +1395,11 @@ export async function rollCombatantInitiative(
     if (init.action) {
         initOptions.action = init.action;
     }
+    if (initOptions?.item) {
+        const itemInitFormula = initOptions.item.getEffectFormula('system.mods.formula.initiative');
+        if (itemInitFormula) formula += ` + ${itemInitFormula}`;
+    }
+
     if (initOptions.useSpeed) {
         // formula += ` + ${initOptions.initSpeedMod}`;
         formula += ` + ${initOptions.useWeapon ? '@speedfactor' : '@casttime'}`;
@@ -2604,6 +2611,86 @@ export function getUniqueWordsAsArray(text) {
     const uniqueWords = Array.from(new Set(words));
 
     return uniqueWords;
+}
+
+/**
+ * Tests if a given formula is valid based on simplified criteria:
+ * - Contains mathematical operations and/or recognized JavaScript Math function names.
+ * - If non-Math words are present, "@" must also be present anywhere in the formula.
+ *
+ * @param {string} formula The formula to test.
+ * @returns {boolean} True if the formula meets the criteria, false otherwise.
+ */
+export function isValidFormula(formula) {
+    // List of JavaScript Math function names
+    const mathFunctions = [
+        'abs',
+        'acos',
+        'acosh',
+        'asin',
+        'asinh',
+        'atan',
+        'atan2',
+        'atanh',
+        'cbrt',
+        'ceil',
+        'cos',
+        'cosh',
+        'exp',
+        'floor',
+        'log',
+        'max',
+        'min',
+        'pow',
+        'random',
+        'round',
+        'sin',
+        'sinh',
+        'sqrt',
+        'tan',
+        'tanh',
+        'trunc',
+    ];
+
+    // Regex to match mathematical operations
+    const mathOpsRegex = /[\d\s]+[\+\-\*\/]+[\d\s]+/;
+    // Check for presence of any Math function name
+    const containsMathFunction = mathFunctions.some((fn) => formula.includes(fn));
+    // Check for "@" symbol
+    const containsAtSymbol = formula.includes('@');
+
+    // Determine if there are any words that are not recognized Math functions
+    let containsNonMathWords = false;
+    formula.replace(/\b([a-zA-Z_][a-zA-Z0-9_]*)\b/g, (match, p1) => {
+        if (!mathFunctions.includes(p1) && !p1.startsWith('@')) {
+            containsNonMathWords = true;
+        }
+    });
+
+    const mathops = mathOpsRegex.test(formula);
+
+    let valid = mathops || containsMathFunction;
+    if (!valid) valid = !containsNonMathWords || (containsNonMathWords && containsAtSymbol);
+
+    // A formula is valid if:
+    // It contains mathematical operations or recognized Math functions, and
+    // If it contains non-Math words, "@" must also be present
+    return valid;
+}
+
+/**
+ * Test if a value is a json parsable string
+ *
+ * @param {*} value
+ * @returns
+ */
+export function isJSONString(value) {
+    try {
+        JSON.parse(value);
+        return true;
+    } catch (e) {
+        return false;
+    }
 }
 
 // export async function dothis() {

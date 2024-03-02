@@ -539,6 +539,31 @@ export class ARSItem extends Item {
     }
 
     /**
+     * Retrieves the value of a specified formula key from item effects that are only used in combat.
+     * @param {string} formulaKey - The key of the formula to retrieve. Defaults to 'system.mods.formula.initiative'.
+     * @returns {string|null} The value of the first formula if found, otherwise null.
+     */
+    getEffectFormula(formulaKey = 'system.mods.formula.initiative') {
+        const inCombatOnly = this.getItemUseOnlyEffects();
+        // Ensure the effects are properly structured
+        if (!Array.isArray(inCombatOnly)) return null;
+
+        for (const effect of inCombatOnly) {
+            // Safety check for effect.changes structure
+            if (!effect.changes || !Array.isArray(effect.changes)) continue;
+
+            for (const change of effect.changes) {
+                if (change.key === formulaKey) {
+                    return change.value;
+                }
+            }
+        }
+
+        // Return null to explicitly indicate no formula was found
+        return null;
+    }
+
+    /**
      * Method to play audio.
      * Utilizes the AudioHelper.play() function.
      */
