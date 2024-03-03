@@ -1395,10 +1395,6 @@ export async function rollCombatantInitiative(
     if (init.action) {
         initOptions.action = init.action;
     }
-    if (initOptions?.item) {
-        const itemInitFormula = initOptions.item.getEffectFormula('system.mods.formula.initiative');
-        if (itemInitFormula) formula += ` + ${itemInitFormula}`;
-    }
 
     if (initOptions.useSpeed) {
         // formula += ` + ${initOptions.initSpeedMod}`;
@@ -1409,6 +1405,11 @@ export async function rollCombatantInitiative(
             combatant.token.setFlag('world', 'lastInitiativeMod', initOptions.initSpeedMod);
             combatant.token.setFlag('world', 'init.action', initOptions.action);
         }
+    }
+
+    if (initOptions?.item) {
+        const itemInitFormula = initOptions.item.system?.attack?.speedmod;
+        if (itemInitFormula) formula += ` + ${itemInitFormula}`;
     }
 
     if (combatant.actor?.system?.mods?.initiative) formula += ' + @mods.initiative';

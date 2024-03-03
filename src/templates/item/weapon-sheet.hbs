@@ -20,10 +20,11 @@
                 <div style="text-align: left;" class="item-header">Attack</div>
                 <div class="item-subheader weapon-attack">
                     <div class="flexrow">
-                        <label>Type</label>
-                        <label>Speed</label>
-                        <label>Atk/Rnd</label>
-                        <label>Mod</label>
+                        <label>{{localize "ARS.attacks.type"}}</label>
+                        <label>{{localize "ARS.attacks.speed"}}</label>
+                        <label data-tooltip="Can be formula">{{localize "ARS.attacks.speedmod"}}</label>
+                        <label>{{localize "ARS.attacks.atkrnd"}}</label>
+                        <label>{{localize "ARS.attacks.atkmod"}}</label>
                     </div>
                 </div>
             </div>
@@ -38,6 +39,7 @@
                     {{/select}}
                 </select>
                 <input name="system.attack.speed" type="number" value="{{system.attack.speed}}" data-dtype="Number" />
+                <input name="system.attack.speedmod" type="text" value="{{system.attack.speedmod}}" />
                 <input name="system.attack.perRound" type="text" value="{{system.attack.perRound}}" />
                 <input name="system.attack.modifier" type="number" value="{{system.attack.modifier}}"
                     data-dtype="Number" />

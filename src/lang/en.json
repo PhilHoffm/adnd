@@ -4,6 +4,7 @@
         "ActorName": "Character Name",
         "Audio": "Audio",
         "delay": "Delay",
+        "speed": "Speed",
         "nextturn": "Next Turn",
         "rollinit": "Roll Initiative",
         "endturn": "End Turn",
@@ -196,6 +197,13 @@
         "apply": "Apply",
         "areaofeffect": "Area of Effect",
         "areyousure": "Are you sure you want to delete this?",
+        "attacks": {
+            "type": "Type",
+            "speed": "Speed",
+            "speedmod": "Speed/Mod",
+            "atkrnd": "Atks/Rnd",
+            "atkmod": "Atk/Mod"
+        },
         "armorBulk": {
             "bulky": "Bulky",
             "fairly": "Fairly",
