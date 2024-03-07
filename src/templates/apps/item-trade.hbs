@@ -11,28 +11,12 @@
 
         <!-- Panel 1: Character 1's inventory items -->
         <div class="trade-panel">
-
-            {{!-- {{#if trader.currency}}
-        <h3>Currency</h3>
-        <div id="trader-currency" class="flexrow">
-          {{#each trader.currency as |value coin|}}
-            <div class="flex currency">
-              <div class="flexrow">
-                <div data-type="{{coin}}" class="trade-icon trader-offer-coin"
-                  data-tooltip="{{localize (concat "ARS.currency." coin) }}"><img
-                    src="{{lookup ../config.icons.general.currency coin}}" /></div>
-              </div>
-              <div>{{value}}</div>
-            </div>
-          {{/each}}
-        </div>
-      {{/if}} --}}
-
             <h3>{{trader.actor.name}} Inventory</h3>
             <div id="trader-inventory" class="list">
                 <!-- Add list items here -->
                 {{#each trader.inventory as |item index| }}
-                    <div class="flexrow">
+                    <div class="trade-item flexrow">
+                        <div class="item-image"><img src="{{item.img}}" data-tooltip="{{item.name}}" /></div>
                         <a class="trader-inventory-item" data-uuid="{{item.uuid}}">{{item.name}}</a>
                         <a class="trader-inventory-item-quantity" data-tooltip="Quantity">{{item.system.quantity}}</a>
                     </div>
@@ -50,30 +34,13 @@
                         <!-- Add list items here -->
                         {{#each trader.offer as |item index| }}
                             <div class="trade-item flexrow">
+                                <div class="item-image"><img src="{{item.img}}" data-tooltip="{{item.name}}" /></div>
                                 <a class="trader-trade-item" data-uuid="{{item.uuid}}">{{item.name}}</a>
                                 <a class="trader-trade-item-quantity"
                                     data-tooltip="Quantity offered in trade">{{item.quantity}}</a>
                             </div>
                         {{/each}}
                     </div>
-
-                    {{!-- {{#if trader.currencyOffer}}
-            <h3>Currency</h3>
-            <div id="trader-currencyOffer" class="flexrow">
-
-              {{#each trader.currencyOffer as |value coin|}}
-                <div class="flex currency">
-                  <div class="flexrow">
-                    <div data-type="{{coin}}" class="trade-icon trader-offer-coin"
-                      data-tooltip="{{localize (concat "ARS.currency." coin) }}"><img
-                        src="{{lookup ../config.icons.general.currency coin}}" /></div>
-                  </div>
-                  <div>{{value}}</div>
-                </div>
-              {{/each}}
-            </div>
-          {{/if}} --}}
-
                 </div>
 
                 <div style="flex-basis:50px;flex-grow: 0;">
@@ -97,6 +64,7 @@
                         <!-- Add list items here -->
                         {{#each customer.offer as |item index| }}
                             <div class="trade-item flexrow">
+                                <div class="item-image"><img src="{{item.img}}" data-tooltip="{{item.name}}" /></div>
                                 <a class="customer-trade-item" data-uuid="{{item.uuid}}">{{item.name}}</a>
                                 <a class="customer-trade-item-quantity"
                                     data-tooltip="Quantity up as offer">{{item.quantity}}</a>
@@ -104,23 +72,6 @@
                         {{/each}}
 
                     </div>
-
-                    {{!-- {{#if customer.currencyOffer}}
-            <h3>Currency</h3>
-            <div id="customer-currencyOffer" class="flexrow">
-              {{#each customer.currencyOffer as |value coin|}}
-                <div class="flex currency">
-                  <div class="flexrow">
-                    <div data-type="{{coin}}" class="trade-icon"
-                      data-tooltip="{{localize (concat "ARS.currency." coin) }}"><img
-                        src="{{lookup ../config.icons.general.currency coin}}" /></div>
-                  </div>
-                  <div>{{value}}</div>
-                </div>
-              {{/each}}
-            </div>
-          {{/if}}
- --}}
                 </div>
 
                 <div style="flex-basis:50px;flex-grow: 0;margin-top: 5px;">
@@ -132,11 +83,5 @@
             </div>
 
         </div>
-
-
     </div>
-
-
     </fieldset>
-
-    {{!-- </div> --}}

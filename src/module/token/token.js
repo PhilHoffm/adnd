@@ -336,9 +336,13 @@ export class ARSTokenDocument extends TokenDocument {
         this.name = this.getName();
     }
 
-    /**@override */
+    /**@override
+     *
+     * Do this so trim out useless values in the token bar1 and bar2 selection options
+     *
+     */
     static getTrackedAttributes(data, _path = []) {
-        // console.log("getTrackedAttributes START", { data, _path });
+        // console.log('getTrackedAttributes START', { data, _path });
 
         if (!data) {
             data = {};
@@ -382,6 +386,8 @@ export class ARSTokenDocument extends TokenDocument {
             'itemActionCount',
             'mods',
             'actionCount',
+            'tradeInfo',
+            'power',
         ];
 
         let reducedData = duplicate(data);

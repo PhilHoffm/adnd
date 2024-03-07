@@ -654,3 +654,16 @@ a.item-control.item-create {
     margin-right: 2px;
     margin-left: 2px;
 }
+
+.trade-item {
+    .item-image {
+        flex-basis: 25px;
+        flex-grow: 0;
+        font-size: 0.99em;
+        padding-right: 3px;
+        img {
+            vertical-align: middle;
+            border: none;
+        }
+    }
+}
