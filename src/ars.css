@@ -1065,8 +1065,13 @@ div.action-resource-trunc > select {
   min-height: 150px;
 }
 
+form .form-group.stacked > div {
+  flex-shrink: 1;
+}
+
 .editor {
   height: 100%;
+  margin: 5px;
 }
 .editor .editor-content {
   min-height: 300px;

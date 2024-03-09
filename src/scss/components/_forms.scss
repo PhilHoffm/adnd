@@ -87,9 +87,17 @@
     min-height: 150px;
 }
 
+form {
+    // keep the description editor from overflowing in ActiveEffect
+    .form-group.stacked > div {
+        flex-shrink: 1;
+    }
+}
+
 .editor {
     height: 100%;
 
+    margin: 5px;
     .editor-content {
         min-height: 300px;
     }
