@@ -891,9 +891,8 @@ export class ARSRollDamage extends ARSRollCombat {
      */
     _getAbilityScoreFormula() {
         let bonusFormula = [];
-        switch (this.attackType) {
-            case 'melee':
-            case 'thrown':
+        switch (this.action.ability) {
+            case 'str':
                 if (this.actor.system.abilities.str.dmg) bonusFormula.push('@abilities.str.dmg');
                 break;
 
