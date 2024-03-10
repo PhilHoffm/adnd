@@ -2586,6 +2586,10 @@ export function getTriggerFormula(
     return undefined;
 }
 
+/**
+ * Refresh actor sheets that are opened
+ *
+ */
 export function refreshAllActorSheetsOpened() {
     for (let key in ui.windows) {
         const app = ui.windows[key];
