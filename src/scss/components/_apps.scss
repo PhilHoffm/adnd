@@ -79,8 +79,9 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
         padding-top: 3px;
         padding-bottom: 3px;
     }
-    .item-entries > div {
-        border-right: 1px solid #000; /* Example: 1px solid black border */
+    // show borders if not using 'all' search filters.type
+    .with-borders.item-entries > div {
+        border-right: 1px solid #000;
     }
     .item-entries > div:not(.filter-name) {
         text-align: center;

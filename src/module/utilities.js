@@ -617,7 +617,7 @@ export async function useActionCharge(actor, action, itemSource) {
  * @returns
  */
 export async function evaluateFormulaValueAsync(formula, data = {}, options = {}) {
-    console.log('utilities.js evaluateFormulaValue', { formula, data });
+    // console.log('utilities.js evaluateFormulaValueAsync', { formula, data });
     if (formula) {
         let fRoll;
         try {
@@ -625,8 +625,8 @@ export async function evaluateFormulaValueAsync(formula, data = {}, options = {}
             fRoll = await new Roll(String(formula), data).roll({ async: true });
             // console.log("utilities.js evaluateFormulaValue 2", { formula, data, fRoll });
         } catch (err) {
-            ui.notifications.error(`utilities.js evaluateFormulaValue() formula process error: ${err}`);
-            console.log('utilities.js evaluateFormulaValue formula process error', { err, formula, data });
+            // ui.notifications.error(`utilities.js evaluateFormulaValueAsync() formula process error: ${err}`);
+            console.warn('utilities.js evaluateFormulaValueAsync formula process error', { err, formula, data });
             return 0;
         }
 
@@ -657,8 +657,8 @@ export function evaluateFormulaValue(formula, data = {}, options = {}) {
             fRoll = new Roll(String(formula), data).roll({ async: false });
             // console.log("utilities.js evaluateFormulaValue 2", { formula, data, fRoll });
         } catch (err) {
-            ui.notifications.error(`utilities.js evaluateFormulaValue() formula process error: ${err}`);
-            console.log('utilities.js evaluateFormulaValue formula process error', { err });
+            // ui.notifications.error(`utilities.js evaluateFormulaValue() formula process error: ${err}`);
+            console.warn('utilities.js evaluateFormulaValue formula process error', { err, data, options });
             return 0;
         }
         if (options && options.showRoll) {

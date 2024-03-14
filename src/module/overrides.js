@@ -96,6 +96,7 @@ export class ARSActiveEffect extends ActiveEffect {
      * @private
      */
     _castDelta(raw, type) {
+        // console.trace('overrides.js ARSActiveEffect', { raw, type });
         let delta;
         switch (type) {
             case 'boolean':

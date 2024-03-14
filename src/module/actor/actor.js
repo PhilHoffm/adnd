@@ -1991,7 +1991,8 @@ export class ARSActor extends Actor {
                                 const actionBundle = foundry.utils.deepClone(item.system.actions);
                                 for (const [index, action] of actionBundle.entries()) {
                                     // resource item type item?
-                                    if (action?.resource?.type === 'item' && !action?.resource?.itemId) {
+                                    // if (action?.resource?.type === 'item' && !action?.resource?.itemId) {
+                                    if (action?.resource?.type === 'item') {
                                         updateItemTarget = true;
                                         action.resource.itemId = item.id;
                                     }

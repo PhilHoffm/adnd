@@ -82,9 +82,9 @@
         </div>
 
         {{#each items as |item idx|}}
-            {{!-- {{log "item-browser.hbs" (getproperty item.system 'attributes.magic')}} --}}
-            <li class="item item-entries flexrow" data-id="{{item.id}}" data-uuid="{{item.uuid}}"
-                data-pack="{{item.pack}}">
+            {{log "item-browser.hbs @root.filters.type:" @root.filters.type}}
+            <li class="item {{#if (ne @root.filters.type 'all') }}with-borders{{/if}} item-entries flexrow"
+                data-id="{{item.id}}" data-uuid="{{item.uuid}}" data-pack="{{item.pack}}">
 
                 <div class="item-image"><img src="{{item.img}}" data-tooltip="{{item.name}}" /></div>
 
