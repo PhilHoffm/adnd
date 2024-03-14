@@ -109,20 +109,20 @@ export class ARSActorSheet extends ActorSheet {
     }
 
     _onDragDrop(event) {
-        console.log('actor-sheet.js _onDragDrop', { event });
+        // console.log('actor-sheet.js _onDragDrop', { event });
     }
     _canDragStart(event) {
-        console.log('actor-sheet.js _canDragStart', { event });
+        // console.log('actor-sheet.js _canDragStart', { event });
         return this.actor.isOwner;
     }
     _canDragDrop(event) {
-        console.log('actor-sheet.js _canDragDrop', { event });
+        // console.log('actor-sheet.js _canDragDrop', { event });
         return this.actor.isOwner;
     }
 
     /** @override so we can drop coins */
     async _onDrop(event) {
-        console.log('actor-sheet.js _onDrop', { event });
+        // console.log('actor-sheet.js _onDrop', { event });
 
         const data = TextEditor.getDragEventData(event);
         const actor = this.actor;

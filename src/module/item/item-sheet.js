@@ -107,8 +107,6 @@ export class ARSItemSheet extends ItemSheet {
 
         sheetData.config = CONFIG.ARS;
 
-        baseData.item.isScroll = this.item.type === 'spell' && this.item.system?.attributes?.type.toLowerCase() === 'scroll';
-
         // sheetData.item.wvaDetails = (this.item.type === 'armor' && this.item.system.armorstyle? '' : '')
         if (variant === 2 && this.item.type === 'armor' && this.item.system.armorstyle) {
             const atkMods = game.ars.config.weaponVarmor[variant]?.[this.item.system.armorstyle] ?? '';

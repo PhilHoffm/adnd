@@ -465,6 +465,9 @@ export async function chatAction(event) {
                         sourceItem.img
                     );
                 } else {
+                    ui.notifications.error(
+                        `${sourceActor.name} tried to use <b>${sourceItem.name}</b> but no more uses remain.`
+                    );
                     utilitiesManager.chatMessage(
                         ChatMessage.getSpeaker({ actor: sourceActor }),
                         `${sourceItem.name}`,

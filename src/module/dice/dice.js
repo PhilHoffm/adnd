@@ -96,7 +96,13 @@ export class ARSDice {
             this.action.resource.type != 'none'
         ) {
             if (!(await utilitiesManager.useActionCharge(this.actor, this.action, this.item))) {
-                const resourceUsed = game.i18n.localize(game.ars.config.consumed[this.action.resource.type] ?? 'uses');
+                let resourceUsed = 'uses';
+                switch (this.item.type) {
+                    case 'weapon':
+                        resourceUsed = 'ammunition';
+                        break;
+                }
+                // const resourceUsed = game.i18n.localize(game.ars.config.consumed[this.action.resource.type] ?? 'uses');
                 console.log(`dice.js makeCast ${this.action.name} has no more ${resourceUsed} left.`);
                 ui.notifications.warn(`${this.action.name} has no more ${resourceUsed} left.`);
                 if (!game.user.isGM) return;
@@ -520,7 +526,13 @@ export class ARSDice {
                 this.action.resource.type != 'none'
             ) {
                 if (!(await utilitiesManager.useActionCharge(this.actor, this.action, this.item))) {
-                    const resourceUsed = game.i18n.localize(game.ars.config.consumed[this.action.resource.type] ?? 'uses');
+                    // const resourceUsed = game.i18n.localize(game.ars.config.consumed[this.action.resource.type] ?? 'uses');
+                    let resourceUsed = 'uses';
+                    switch (this.item.type) {
+                        case 'weapon':
+                            resourceUsed = 'ammunition';
+                            break;
+                    }
                     console.log(`dice.js rollAttack ${this.action.name} has no more ${resourceUsed} left.`);
                     ui.notifications.warn(`${this.action.name} has no more ${resourceUsed} left.`);
                     if (!game.user.isGM) return;
@@ -547,8 +559,14 @@ export class ARSDice {
 
             // check has ammo/charges
             if (!(await useResourceFunction(this.actor, weaponOrAction, this.item))) {
-                const resourceType = weaponOrAction.system?.attack?.type || weaponOrAction.resource?.type;
-                const resourceUsed = game.i18n.localize(game.ars.config.consumed[resourceType] ?? 'uses');
+                // const resourceType = weaponOrAction.system?.attack?.type || weaponOrAction.resource?.type;
+                // const resourceUsed = game.i18n.localize(game.ars.config.consumed[resourceType] ?? 'uses');
+                let resourceUsed = 'uses';
+                switch (this.item.type) {
+                    case 'weapon':
+                        resourceUsed = 'ammunition';
+                        break;
+                }
                 console.log(`dice.js makeGenericAttack ${weaponOrAction.name} has no more ${resourceUsed} left.`);
                 ui.notifications.warn(`${weaponOrAction.name} has no more ${resourceUsed} left.`);
                 if (!game.user.isGM) return;

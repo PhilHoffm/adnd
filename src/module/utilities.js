@@ -542,7 +542,13 @@ export async function useActionCharge(actor, action, itemSource) {
         case 'item':
         case 'powered':
             if (!itemId && type !== 'powered') {
-                itemId = await dialogManager.getInventoryItem(actor, `Resource for ${action.name}`, `Select Resource`);
+                if ((['potion'].includes(itemSource.type) || itemSource.isScroll) && itemSource.system.quantity) {
+                    itemId = itemSource.id;
+                }
+                // if still no itemId prompt
+                if (!itemId) {
+                    itemId = await dialogManager.getInventoryItem(actor, `Resource for ${action.name}`, `Select Resource`);
+                }
                 if (!itemId) return false;
                 actionBundle[action.index].resource.itemId = itemId;
                 if (itemSource) {

@@ -1981,6 +1981,25 @@ export class ARSActor extends Actor {
                             }
                             break;
 
+                        // this should set the item use of quantity to the item itself
+                        // if its resource itemId currently not set.
+                        case 'spell':
+                            if (item.system?.attributes?.type.toLowerCase() !== 'scroll') break;
+                        case 'potion':
+                            if (item.system.actions.length) {
+                                let updateItemTarget = false;
+                                const actionBundle = foundry.utils.deepClone(item.system.actions);
+                                for (const [index, action] of actionBundle.entries()) {
+                                    // resource item type item?
+                                    if (action?.resource?.type === 'item' && !action?.resource?.itemId) {
+                                        updateItemTarget = true;
+                                        action.resource.itemId = item.id;
+                                    }
+                                }
+
+                                if (updateItemTarget) item.update({ 'system.actions': actionBundle });
+                            }
+                            break;
                         default:
                             break;
                     }

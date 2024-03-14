@@ -192,6 +192,9 @@ export class ARSItem extends Item {
 
         return this.isShield && ['equipped'].includes(this.system?.location?.state);
     }
+    get isScroll() {
+        return this.type === 'spell' && this.system?.attributes?.type?.toLowerCase() === 'scroll';
+    }
     // /** @override */
     // get name() {
     //   if (!game.ars.config.settings.identificationItem)
