@@ -2784,11 +2784,18 @@ export class ARSActor extends Actor {
                                 const effectProperties = details.properties
                                     ?.split(',')
                                     .map((text) => text.toLowerCase().trim());
-                                const itemProperties = sourceItem
-                                    ? Object.values(sourceItem.system?.attributes?.properties).map((text) =>
-                                          text.toLowerCase().trim()
-                                      )
-                                    : [];
+                                let itemProperties = [];
+                                // is the sourceItem an actor?
+                                if (sourceItem && sourceItem instanceof ARSActor) {
+                                    itemProperties = Object.values(sourceItem.system?.properties).map((text) =>
+                                        text.toLowerCase().trim()
+                                    );
+                                    // assume item then
+                                } else if (sourceItem) {
+                                    Object.values(sourceItem.system?.attributes?.properties).map(
+                                        (text) => (itemProperties = text.toLowerCase().trim())
+                                    );
+                                }
 
                                 // Function to handle the string splitting, trimming and lower-casing
                                 const processStudy = (str) => str.split(/,|\//).map((text) => text.toLowerCase().trim());
