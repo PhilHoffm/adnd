@@ -20,7 +20,7 @@ export class ARSActorSheet extends ActorSheet {
     /** @override */
     static get defaultOptions() {
         return mergeObject(super.defaultOptions, {
-            classes: ['ars', 'sheet', 'actor'],
+            classes: ['ars', 'sheet', 'actor', 'actor-sheet'],
             template: 'systems/ars/templates/actor/character-sheet.hbs',
             actor: this.actor, // for actor access in character-sheet.hbs
             width: 550,

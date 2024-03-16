@@ -8,7 +8,7 @@ export class ARSNPCSheet extends ARSActorSheet {
     /** @override */
     static get defaultOptions() {
         return mergeObject(super.defaultOptions, {
-            classes: ['ars', 'sheet', 'actor', 'npc'],
+            classes: ['ars', 'sheet', 'actor', 'npc', 'npc-sheet'],
             template: 'systems/ars/templates/actor/npc-sheet.hbs',
             actor: this.actor, // for actor access in character-sheet.hbs
             width: 510,

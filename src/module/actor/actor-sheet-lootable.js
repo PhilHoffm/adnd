@@ -15,7 +15,7 @@ export class ARSLootableSheet extends ARSNPCSheet {
     /** @override */
     static get defaultOptions() {
         return mergeObject(super.defaultOptions, {
-            classes: ['ars', 'sheet', 'actor', 'lootable'],
+            classes: ['ars', 'sheet', 'actor', 'lootable', 'lootable-sheet'],
             template: 'systems/ars/templates/actor/lootable-sheet.hbs',
             actor: this.actor, // for actor access in character-sheet.hbs
             // width: 550,

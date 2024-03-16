@@ -6,7 +6,7 @@ export class ARSCharacterSheet extends ARSActorSheet {
     /** @override */
     static get defaultOptions() {
         return mergeObject(super.defaultOptions, {
-            classes: ['ars', 'sheet', 'actor', 'character'],
+            classes: ['ars', 'sheet', 'actor', 'character', 'character-sheet'],
             template: 'systems/ars/templates/actor/character-sheet.hbs',
             // template: "systems/ars/templates/actor/character-sheet.hbs",
             actor: this.actor, // for actor access in character-sheet.hbs

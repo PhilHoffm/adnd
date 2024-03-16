@@ -33,7 +33,7 @@ export class ARSItemSheet extends ItemSheet {
     static get defaultOptions() {
         // console.log("item-sheet.js defaultOptions this", this);
         return mergeObject(super.defaultOptions, {
-            classes: ['ars', 'sheet', 'item'],
+            classes: ['ars', 'sheet', 'item', 'item-sheet'],
             closeOnSubmit: false,
             submitOnClose: true,
             submitOnChange: true,

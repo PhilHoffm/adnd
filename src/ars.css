@@ -642,15 +642,43 @@ ol.subdirectory {
   flex-shrink: 1;
 }
 
-.action-sheet .general-properties-column {
-  float: left;
-  width: 33.33%;
-  padding: 5px;
+.item-sheet .general-properties-column,
+.action-sheet .general-properties-column,
+.npc-sheet .general-properties-column,
+.character-sheet .general-properties-column {
+  display: flex;
+  flex-direction: row;
+  /* Align items horizontally */
+  flex-wrap: wrap;
+  /* Allow items to wrap to the next line */
+  margin: 5px;
+  text-align: center;
 }
-.action-sheet .general-properties-row:after {
-  content: "";
-  display: table;
-  clear: both;
+.item-sheet .general-properties-column .flexrow,
+.action-sheet .general-properties-column .flexrow,
+.npc-sheet .general-properties-column .flexrow,
+.character-sheet .general-properties-column .flexrow {
+  flex: 1 1 100px;
+  /* Adjust this value based on desired number of columns / item width */
+  margin: 5px;
+  /* Adjust spacing between items */
+  box-sizing: border-box;
+  align-items: center;
+  background: white;
+  /* Additional styling as needed */
+  border: 1px solid black;
+}
+.item-sheet .general-properties-column .flexrow input,
+.action-sheet .general-properties-column .flexrow input,
+.npc-sheet .general-properties-column .flexrow input,
+.character-sheet .general-properties-column .flexrow input {
+  border: none;
+}
+.item-sheet .general-properties-column .flexrow .general-properties-controls,
+.action-sheet .general-properties-column .flexrow .general-properties-controls,
+.npc-sheet .general-properties-column .flexrow .general-properties-controls,
+.character-sheet .general-properties-column .flexrow .general-properties-controls {
+  font-size: 1.5em;
 }
 
 .hud-mini-popup {
@@ -1223,11 +1251,6 @@ input.resource-percent {
   padding-bottom: 1px;
   margin-left: 2px;
   margin-right: 2px;
-}
-.sheet.item .general-properties-column {
-  float: left;
-  width: 33.33%;
-  padding: 5px;
 }
 .sheet.item .item-skill-modifier-column.li {
   border: 1px groove black;
