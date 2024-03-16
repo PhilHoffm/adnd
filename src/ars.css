@@ -1255,11 +1255,6 @@ input.resource-percent {
 .sheet.item .item-skill-modifier-column.li {
   border: 1px groove black;
 }
-.sheet.item .general-properties-row:after {
-  content: "";
-  display: table;
-  clear: both;
-}
 .sheet.item .item-check-label {
   margin-top: auto;
   margin-bottom: auto;
