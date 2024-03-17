@@ -2355,7 +2355,7 @@ export function getTriggerFormula(
         if (typeof rollData[formulaKey] !== 'number') {
             rollData[formulaKey] = 0;
         }
-        rollData[formulaKey] += evaluateFormulaValue(details.formula, source);
+        rollData[formulaKey] += evaluateFormulaValue(details.formula, source.getRollData());
     }
     /**
      * generate and set formula for this trigger
