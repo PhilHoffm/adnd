@@ -1270,6 +1270,19 @@ input.resource-percent {
   margin: 3px 0;
   border-bottom: none;
 }
+.sheet.item .weapon-ammo-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* Ensuring the label spans the full width of its container */
+  width: 100%;
+}
+.sheet.item .weapon-ammo-label input.weapon-ammo-infinite {
+  width: 12px;
+  height: 10px;
+  margin-left: auto;
+  /* This pushes the checkbox to the far right */
+}
 
 .icon-row .icon {
   border: 0px;
@@ -2393,11 +2406,18 @@ th.npc-data-label {
   padding-right: 10px;
   display: flex;
   flex-wrap: wrap;
+  overflow: hidden;
   gap: 1px;
   /* Spacing between squares */
   width: 100%;
-  overflow: hidden;
-  /* Ensure the gradient doesn't spill out */
+}
+.item-list .ammo-label {
+  margin-right: 2px;
+  max-width: 30px;
+  min-width: 30px;
+}
+.item-list .ammo-infinite {
+  font-size: 1.3em;
 }
 .item-list .ammo-square {
   width: 10px;

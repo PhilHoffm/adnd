@@ -54,6 +54,20 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
             border-bottom: none;
         }
     }
+
+    .weapon-ammo-label {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        /* Ensuring the label spans the full width of its container */
+        width: 100%;
+
+        input.weapon-ammo-infinite {
+            width: 12px;
+            height: 10px;
+            margin-left: auto; /* This pushes the checkbox to the far right */
+        }
+    }
 }
 
 .icon-row {

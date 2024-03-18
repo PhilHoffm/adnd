@@ -371,6 +371,11 @@ export function isMemslotUsed(actor, slotType, slotLevel, slotIndex) {
 export async function useWeaponAmmo(actor, weapon) {
     if (!game.ars.config.ammoAttacks.includes(weapon.system.attack.type)) return true;
     try {
+        // if weapon has ammo set to infinite yeap out
+        if (weapon.system?.attributes?.infiniteammo) {
+            return true;
+        }
+
         // Use optional chaining to ensure there's no error if weapon is undefined.
         const ammoItem = weapon?.ammo;
 

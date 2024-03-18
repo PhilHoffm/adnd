@@ -318,7 +318,8 @@
                     "properties": [],
                     "skillmods": [],
                     "conditionals": [],
-                    "identified": true
+                    "identified": true,
+                    "infiniteammo": false
                 },
                 "charges": {
                     "value": 0,

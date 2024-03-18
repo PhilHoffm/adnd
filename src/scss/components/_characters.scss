@@ -506,12 +506,21 @@
         padding-right: 10px;
         display: flex;
         flex-wrap: wrap;
+        overflow: hidden;
         gap: 1px; /* Spacing between squares */
         width: 100%;
-        overflow: hidden; /* Ensure the gradient doesn't spill out */
     }
 
+    .ammo-label {
+        margin-right: 2px;
+        max-width: 30px;
+        min-width: 30px;
+    }
+    .ammo-infinite {
+        font-size: 1.3em;
+    }
     .ammo-square {
+        // margin-left: 5px;
         width: 10px; /* Width of each square */
         height: 10px; /* Height of each square */
         background-color: #ddd; /* Color for empty squares */

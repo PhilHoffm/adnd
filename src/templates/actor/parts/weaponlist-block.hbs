@@ -21,9 +21,9 @@
 
         {{#each actor.weapons as |item id|}}
             {{#if item.notAmmo}}
-                {{log "weaponlist-block.hbs item" item}}
+                {{!-- {{log "weaponlist-block.hbs item" item}} --}}
                 <div class="combat-weapon-entry flexcol">
-                    <li class="item flexrow weapon-combat reveal-hidden {{#if item.isRanged}}{{#if item.ammoCount}}hasAmmoLeft{{else}}noAmmoLeft{{/if}}{{/if}}"
+                    <li class="item flexrow weapon-combat reveal-hidden {{#if item.isRanged}}{{#if (or item.ammoCount item.system.attributes.infiniteammo)}}hasAmmoLeft{{else}}noAmmoLeft{{/if}}{{/if}}"
                         data-control-type="weapon" data-id="{{item.id}}" data-type="{{item.type}}">
                         <div class="item-name rollable flexrow chatCard-roll" data-id="{{item.id}}">
                             {{#if (and @root.actor.needsInitiative @root.game.ars.config.settings.initiativeUseSpeed)}}
@@ -37,7 +37,8 @@
                             <div class="item-image" tabindex="0" role="button" aria-label="{{item.name}}"
                                 style="background-image: url('{{item.img}}')"></div>
                             <div class="text-trunc">{{item.name}}{{#if item.isRanged}}
-                                    {{#if item.ammoCount}}(x{{item.ammoCount}}){{else}}[{{localize "ARS.no-ammo"}}]{{/if}}{{/if}}
+                                    {{#if (or item.ammoCount item.system.attributes.infiniteammo)}}{{#if item.ammoCount}}(x{{item.ammoCount}}){{/if}}
+                                    {{else}}[{{localize "ARS.no-ammo"}}]{{/if}}{{/if}}
                             </div>
                         </div>
                         <div class="item-proficient short-field  text-trunc">
@@ -67,13 +68,17 @@
                         </div>
                     </li>
                     {{#if item.isRanged}}
-                        <div style="text-align:center;font-size:0.75em;" class="ammo-container">
-                            {{localize "ARS.ammo"}}
-                            {{#times item.ammoCount}}
-                                <div class="ammo-square {{#if (lt this item.ammoCount)}}filled{{else}}empty{{/if}}">
-                                </div>
-                                {{!-- <i class="ammo-icon {{#if (lt this ammo.system.quantity)}}far fa-bow-arrow{{else}}fas fa-bow-arrow{{/if}}"></i> --}}
-                            {{/times}}
+                        <div style="text-align:center;font-size:0.75em;" class="ammo-container"
+                            data-tooltip="#{{item.ammoCount}}">
+                            <label class="ammo-label">{{localize "ARS.ammo"}}</label>
+                            {{#if item.system.attributes.infiniteammo}}
+                                <div class="ammo-infinite"><i class="fa fa-infinity" /></i></div>
+                            {{else}}
+                                {{#times item.ammoCount}}
+                                    <div class="ammo-square {{#if (lt this item.ammoCount)}}filled{{else}}empty{{/if}}">
+                                    </div>
+                                {{/times}}
+                            {{/if}}
                         </div>
                     {{/if}}
                 </div>

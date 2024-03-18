@@ -58,7 +58,11 @@
                             <label>Long</label>
                         </div>
                         {{#if item.actor.inventory}}
-                            <label>Ammo</label>
+                            <label class="weapon-ammo-label">{{localize "ARS.ammo"}}
+                                <input data-tooltip="Infinite Ammunition" class="weapon-ammo-infinite" type="checkbox"
+                                    name="system.attributes.infiniteammo"
+                                    {{ checked system.attributes.infiniteammo }} />
+                            </label>
                         {{else}}
                             {{#if item.actor}}
                                 <label>{{localize "ARS.noinventory"}}</label>
@@ -176,28 +180,6 @@
                     <input name="system.attack.magicPotency" type="number" value="{{system.attack.magicPotency}}"
                         data-dtype="Number" />
                 </div>
-
-                {{!-- <div class="item item-titles" style="text-align: center;">
-                    <div style="text-align: center;">
-                        <div class="item-header">Other</div>
-                    </div>
-                    <div class="weapon-other item-header-weapon">
-                        <label>Properties</label>
-                        <a class="general-properties-controls create-entry" data-tooltip="{{localize "ARS.add" }}" data-action="create"><i class="fas fa-plus"></i></a>
-                    </div>
-                </div>
-                <div class="row">
-                    {{#each system.attributes.properties as |property index|}}
-                        <div class="general-properties">
-                            <li class="flexrow" data-index={{index}}>
-                                <input type="text" name="system.attributes.properties.{{index}}" value="{{property}}" />
-                                <div class="short-field">
-                                    <a class="general-properties-controls remove-property" data-tooltip="{{localize "ARS.remove" }}" data-action="remove"><i class="fas fa-trash-alt"></i></a>
-                                </div>
-                            </li>
-                        </div>
-                    {{/each}}
-                </div> --}}
             {{/if}}
 
             {{> "systems/ars/templates/item/parts/item-description-block.hbs"}}

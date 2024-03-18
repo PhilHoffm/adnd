@@ -524,14 +524,11 @@
         </div>
 
         {{#includes action.type 'cast||castmelee||castranged'}}
-            {{!-- <fieldset> --}}
-            {{!-- <legend data-tooltip="Shown when cast">{{localize "ARS.details"}}</legend> --}}
+            {{> "systems/ars/templates/apps/parts/action-properties-block.hbs"}}
             <div class="general-header" data-tooltip="Shown when cast">{{localize "ARS.details"}}</div>
             <div class="short-editor">
                 {{editor enrichedMisc target="misc" button=true editable=editable }}
             </div>
-            {{!-- </fieldset> --}}
-            {{> "systems/ars/templates/apps/parts/action-properties-block.hbs"}}
         {{/includes}}
         {{#if (eq action.type 'damage')}}
             {{#if (eq this.item.type 'weapon')}}
@@ -546,10 +543,7 @@
         {{/if}}
 
 
-        {{!-- <fieldset> --}}
-        {{!-- <legend>{{localize "ARS.description"}}</legend> --}}
         <div class="general-header">{{localize "ARS.description"}}</div>
         {{editor enrichedDesc target="description" button=true editable=editable }}
-        {{!-- </fieldset> --}}
     </section>
 </form>
