@@ -155,6 +155,11 @@ ol.subdirectory {
   margin-left: 10px;
 }
 
+#pause img {
+  content: url("assets/system/pause.png");
+  opacity: 1;
+}
+
 .window-app {
   font-family: "Arial", "Sans-serif";
 }

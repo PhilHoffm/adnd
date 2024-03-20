@@ -29,6 +29,6 @@ I'm open to others that have development experience submitting improvements and 
 
 See Documentation within the ruleset under the compendium tab.
 
-You can find footage of the ruleset in use here:
+You can find footage of the ruleset in early development to where we are today. See most recent for what we're doing now.
 
-https://www.youtube.com/watch?v=-DM8v_dl1fI&list=PLWGEr1ExG6TSp3TsGzJvXcq-K3ZNLzgyR
+https://www.youtube.com/watch?v=aokhPBjADaY&list=PLWGEr1ExG6TSGcVNQmEzq7_d0gUC7tUd1&index=22
