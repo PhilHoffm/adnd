@@ -2,7 +2,7 @@
   "id": "ars",
   "title": "Advanced Roleplaying System (ARS)",
   "description": "System for playing OSRIC or other classic advanced roleplay games in FoundryVTT",
-  "version": "2024.03.06",
+  "version": "2024.03.07",
   "esmodules": ["module/ars.js"],
   "styles": ["ars.css"],
   "socket": true,
@@ -15,7 +15,7 @@
   "url": "https://gitlab.com/foundryprojects/systems/advanced-roleplay-system",
   "bugs": "https://gitlab.com/foundryprojects/systems/advanced-roleplay-system/-/issues",
   "manifest": "https://gitlab.com/foundryprojects/systems/advanced-roleplay-system/-/raw/main/src/system.json",
-  "download": "https://gitlab.com/foundryprojects/systems/advanced-roleplay-system/-/raw/main/package/v2024.03.06/ars-v2024.03.06.zip",
+  "download": "https://gitlab.com/foundryprojects/systems/advanced-roleplay-system/-/raw/main/package/v2024.03.07/ars-v2024.03.07.zip",
   "license": "LICENSE.md",
   "compatibility": {
     "minimum": "11",
