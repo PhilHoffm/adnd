@@ -49,7 +49,7 @@ export async function onManageActiveEffect(event, owner) {
             break;
         case 'delete':
             if (await dialogManager.confirm(`Delete <b>${effect.name}</b> effect?`, 'Delete Effect')) {
-                return effect.delete();
+                return this.actor.deleteEmbeddedDocuments('ActiveEffect', [effect.id]);
             }
             break;
         case 'toggle':

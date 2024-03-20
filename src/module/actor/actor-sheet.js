@@ -1104,7 +1104,8 @@ export class ARSActorSheet extends ActorSheet {
                             'Confirm Delete'
                         )
                     ) {
-                        item.delete();
+                        // item.delete();
+                        this.actor.deleteEmbeddedDocuments('Item', [item.id]);
                     }
 
                     break;
