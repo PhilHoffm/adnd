@@ -497,47 +497,30 @@ export class ARSDice {
      * @param {*} rollFunction rollAttack() rollActionAttack()
      */
     async makeGenericAttack(slotInfo, weaponOrAction, useResourceFunction, rollFunction) {
-        const isSpellSlot = slotInfo != null;
+        // const isSpellSlot = slotInfo != null;
 
         async function _makeAttack(target) {
             // console.log('dice.js makeGenericAttack', this.token, { weaponOrAction, target }, this);
 
-            /**
-             * disabled for now, attack (melee/range/throw)
-             * will not trigger a "used" spell.
-             * The action set should have a "cast" or
-             * "use" action to trigger the spell "used"
-             * and then allow them to attack/save as often
-             * as they like for the various manual situations.
-             *
-             */
             // if (
-            //     isSpellSlot &&
-            //     utilitiesManager.isMemslotUsed(this.actor, slotInfo.slotType, slotInfo.slotLevel, slotInfo.slotIndex)
+            //     !isSpellSlot &&
+            //     this.action &&
+            //     game.ars.config.chargedActions.includes(this.action.type) &&
+            //     this.action.resource.type != 'none'
             // ) {
-            //     console.log('dice.js _makeAttack spell slot used already!');
-            //     ui.notifications.warn(`${this.item.name} has no more uses left.`);
-            //     if (!game.user.isGM) return;
-            // } else
-            if (
-                !isSpellSlot &&
-                this.action &&
-                game.ars.config.chargedActions.includes(this.action.type) &&
-                this.action.resource.type != 'none'
-            ) {
-                if (!(await utilitiesManager.useActionCharge(this.actor, this.action, this.item))) {
-                    // const resourceUsed = game.i18n.localize(game.ars.config.consumed[this.action.resource.type] ?? 'uses');
-                    let resourceUsed = 'uses';
-                    switch (this.item.type) {
-                        case 'weapon':
-                            resourceUsed = 'ammunition';
-                            break;
-                    }
-                    console.log(`dice.js rollAttack ${this.action.name} has no more ${resourceUsed} left.`);
-                    ui.notifications.warn(`${this.action.name} has no more ${resourceUsed} left.`);
-                    if (!game.user.isGM) return;
-                }
-            }
+            //     if (!(await utilitiesManager.useActionCharge(this.actor, this.action, this.item))) {
+            //         // const resourceUsed = game.i18n.localize(game.ars.config.consumed[this.action.resource.type] ?? 'uses');
+            //         let resourceUsed = 'uses';
+            //         switch (this.item.type) {
+            //             case 'weapon':
+            //                 resourceUsed = 'ammunition';
+            //                 break;
+            //         }
+            //         console.log(`dice.js rollAttack ${this.action.name} has no more ${resourceUsed} left.`);
+            //         ui.notifications.warn(`${this.action.name} has no more ${resourceUsed} left.`);
+            //         if (!game.user.isGM) return;
+            //     }
+            // }
 
             //Create dice roll object
             const attackRoll = new ARSRollAttack(

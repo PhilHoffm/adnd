@@ -419,7 +419,8 @@ export class ARSRollAttack extends ARSRollCombat {
 
                 default: // normal
                     if (['ranged', 'thrown'].includes(this.attackType)) {
-                        this.targetAc = target.actor.system.armorClass['ranged'] + parseInt(statusAcMod);
+                        this.targetAc = target.actor.system.armorClass['ranged'];
+                        //  + parseInt(statusAcMod);
                     }
                     break;
             }
@@ -461,10 +462,10 @@ export class ARSRollAttack extends ARSRollCombat {
     _getAttackModsFormula() {
         let bonusFormula = [],
             rollData = [];
-        if (this.token.actor.system?.mods?.attack?.value) {
+        if (this.actor.system?.mods?.attack?.value) {
             bonusFormula.push('@mods.attack.value');
         }
-        if (this.token.actor.system?.mods?.attack?.[this.attackType]) {
+        if (this.actor.system?.mods?.attack?.[this.attackType]) {
             bonusFormula.push(`@mods.attack.${this.attackType}`);
         }
         if (bonusFormula.length) return bonusFormula;
@@ -702,7 +703,7 @@ export class ARSRollAttack extends ARSRollCombat {
         const weaponFormula = await this.getWeaponFormulas('attack');
         const wvaFormula = this._getWeaponVersusArmorFormula(this.target);
         const rangedFormula = await this._getRangedAttackFormula(this.target);
-        const selfStatusFormula = this.token.actor.getStatusFormula('attack', this.attackType, this.target?.actor);
+        const selfStatusFormula = this.actor.getStatusFormula('attack', this.attackType, this.target?.actor);
         const targetStatusFormula = this?.target?.actor
             ? this.target.actor.getStatusFormula('attacked', this.attackType, this.token?.actor)
             : undefined;
@@ -877,8 +878,8 @@ export class ARSRollDamage extends ARSRollCombat {
     }
     _getDamageModsFormula() {
         let bonusFormula = [];
-        if (this.token.actor.system?.mods?.damage?.value) bonusFormula.push('@mods.damage.value');
-        if (this.token.actor.system?.mods?.damage?.[this.attackType]) bonusFormula.push(`@mods.damage.${this.attackType}`);
+        if (this.actor.system?.mods?.damage?.value) bonusFormula.push('@mods.damage.value');
+        if (this.actor.system?.mods?.damage?.[this.attackType]) bonusFormula.push(`@mods.damage.${this.attackType}`);
         if (bonusFormula.length) return bonusFormula;
         else return undefined;
     }
@@ -984,7 +985,7 @@ export class ARSRollDamage extends ARSRollCombat {
 
         const profFormula = this.getWeaponProficiencyFormula('damage');
 
-        const selfStatusFormula = this.token.actor.getStatusFormula('damage', '', this.target?.actor);
+        const selfStatusFormula = this.actor.getStatusFormula('damage', '', this.target?.actor);
 
         const targetStatusFormula = this?.target?.actor
             ? this.target.actor.getStatusFormula('damage', '', this.token?.actor)
@@ -1158,7 +1159,11 @@ export class ARSRollSave extends ARSRollCombat {
 
         const saveEffectFormula = await this._getSaveEffectFormula();
 
-        const saveSelfStatusFormula = this.token.actor.getStatusFormula('save', this.saveType, this.target?.actor);
+        const saveSelfStatusFormula = this?.token
+            ? this.token.actor.getStatusFormula('save', this.saveType, this.target?.actor)
+            : this?.actor
+            ? this.actor.getStatusFormula('save', this.saveType, this.target?.actor)
+            : '';
 
         const saveTargetStatusFormula = this?.target?.actor
             ? this.target.actor.getStatusFormula('save', this.saveType, this.token?.actor)

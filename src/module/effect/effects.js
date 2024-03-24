@@ -27,10 +27,12 @@ export async function onManageActiveEffect(event, owner) {
     const li = a.closest('li');
     const Uuid = li.dataset.effectUuid;
     const Id = li.dataset.effectId;
-    let effect = Uuid ? fromUuidSync(Uuid) : owner.effects.get(Id) || null;
+    let effect = owner.effects.get(Id) ?? null;
+    if (!effect && Uuid) effect = fromUuidSync(Uuid) || null;
+
     // const effect = li.dataset.effectId ? owner.effects.get(li.dataset.effectId) : null;
 
-    console.log('effects.js onManageActiveEffect', { event, owner, a, li, Uuid, Id, effect });
+    // console.log('effects.js onManageActiveEffect', { event, owner, a, li, Uuid, Id, effect });
 
     switch (a.dataset.action) {
         case 'create':

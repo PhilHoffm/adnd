@@ -501,7 +501,7 @@ export function getActionCharges(actor, itemSource, action) {
  * @returns
  */
 export async function useActionCharge(actor, action, itemSource) {
-    console.log('utilities.js useActionCharge', { actor, action, itemSource });
+    // console.trace('utilities.js useActionCharge', { actor, action, itemSource });
 
     if (!game.ars.config.chargedActions.includes(action.type) || action.resource.type == 'none') return true;
 
