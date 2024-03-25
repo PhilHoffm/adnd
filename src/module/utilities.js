@@ -2709,5 +2709,28 @@ export function isJSONString(value) {
     }
 }
 
+/**
+ *
+ * Make sure name used for formula is unique
+ *
+ * @param {Array} effectFormulas ({ name: `${effect.name}-${change.key}`, formula: details.formula })
+ * @param {String} baseName
+ * @returns String
+ *
+ */
+export function getUniqueFormulaName(effectFormulas, baseName) {
+    let uniqueName = baseName;
+    let counter = 1;
+
+    // Check if the uniqueName already exists in effectFormulas
+    while (effectFormulas.some((formula) => formula.name === uniqueName)) {
+        // If it does, append/increment a counter to make the name unique
+        uniqueName = `${baseName}-${counter}`;
+        counter++;
+    }
+
+    return uniqueName;
+}
+
 // export async function dothis() {
 // }

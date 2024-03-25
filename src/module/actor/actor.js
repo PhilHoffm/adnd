@@ -2720,8 +2720,13 @@ export class ARSActor extends Actor {
                     if (name.toLowerCase() === skillmod.name.toLowerCase()) {
                         total += skillmod.value;
                         const safekey = `item_${utilitiesManager.safeKey(item.name)}`;
-                        modItemList.push(`@${safekey}`);
-                        rollData[safekey] = parseInt(skillmod.value) || 0;
+                        const formulaTag = `@${safekey}`;
+                        // modItemList.push(`@${safekey}`);
+                        if (!modItemList.includes(formulaTag)) modItemList.push(formulaTag);
+                        if (typeof rollData[safekey] !== 'number') {
+                            rollData[safekey] = 0;
+                        }
+                        rollData[safekey] += parseInt(skillmod.value) || 0;
                     }
                 }
         });
@@ -2814,15 +2819,23 @@ export class ARSActor extends Actor {
 
                                 // Check if any property in sourceProperties is included in effectProperties
                                 if (sourceProperties.some((prop) => effectProperties.includes(prop))) {
-                                    effectFormulas.push({ name: `${effect.name}-${change.key}`, formula: details.formula });
+                                    // effectFormulas.push({ name: `${effect.name}-${change.key}`, formula: details.formula });
+                                    effectFormulas.push({
+                                        name: utilitiesManager.getUniqueFormulaName(
+                                            effectFormulas,
+                                            `${effect.name}-${change.key}`
+                                        ),
+                                        formula: details.formula,
+                                    });
                                 }
                             }
                         } else {
-                            effectFormulas.push({ name: `${effect.name}-${change.key}`, formula: details.formula });
+                            // effectFormulas.push({ name: `${effect.name}-${change.key}`, formula: details.formula });
+                            effectFormulas.push({
+                                name: utilitiesManager.getUniqueFormulaName(effectFormulas, `${effect.name}-${change.key}`),
+                                formula: details.formula,
+                            });
                         }
-
-                        // } else if (change.key === `system.mods.saves.all`) {
-                        //   effectFormulas.push(change.value);
                     } // test change.keys
                 } // test modes
             } // for changes

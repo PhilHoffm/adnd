@@ -86,14 +86,16 @@
                     </div>
                     <p class="notes">{{localize "SETTINGS.autoDamageTT"}}</p>
                 </div>
-                <div class="form-group">
-                    <label>{{localize "SETTINGS.useAutoHitFailDice"}}</label>
-                    <div class="form-fields">
-                        <input type="checkbox" name="useAutoHitFailDice" data-dtype="Boolean"
-                            {{ checked useAutoHitFailDice }}>
+                {{#if isVariant2}}
+                    <div class="form-group">
+                        <label>{{localize "SETTINGS.useAutoHitFailDice"}}</label>
+                        <div class="form-fields">
+                            <input type="checkbox" name="useAutoHitFailDice" data-dtype="Boolean"
+                                {{ checked useAutoHitFailDice }}>
+                        </div>
+                        <p class="notes">{{localize "SETTINGS.useAutoHitFailDiceTT"}}</p>
                     </div>
-                    <p class="notes">{{localize "SETTINGS.useAutoHitFailDiceTT"}}</p>
-                </div>
+                {{/if}}
                 <div class="form-group">
                     <label>{{localize "SETTINGS.combatAutomateRangeMods"}}</label>
                     <div class="form-fields">

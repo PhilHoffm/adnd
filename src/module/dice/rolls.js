@@ -230,8 +230,13 @@ export class ARSRollCombat extends ARSRollBase {
                             this.actor.getRollData()
                         );
                         if (profName && weaponHitMod) {
-                            proficiencyFormula.push(`@${profName}`);
-                            proficiencyRollData[profName] = weaponHitMod;
+                            const formulaTag = `@${profName}`;
+                            if (!proficiencyFormula.includes(formulaTag)) proficiencyFormula.push(formulaTag);
+                            // proficiencyFormula.push(`@${profName}`);
+                            if (typeof proficiencyRollData[profName] !== 'number') {
+                                proficiencyRollData[profName] = 0;
+                            }
+                            proficiencyRollData[profName] += weaponHitMod;
                         }
                     }
                 }
@@ -243,8 +248,13 @@ export class ARSRollCombat extends ARSRollBase {
                 const weaponNameKey = utilitiesManager.safeKey(this.weapon.name);
                 if (weaponNameKey) {
                     const profName = `${weaponNameKey}_nonproficient`;
-                    proficiencyFormula.push(`@${profName}`);
-                    proficiencyRollData[profName] = profPenalty;
+                    const formulaTag = `@${profName}`;
+                    if (!proficiencyFormula.includes(formulaTag)) proficiencyFormula.push(formulaTag);
+                    // proficiencyFormula.push(`@${profName}`);
+                    if (typeof proficiencyRollData[profName] !== 'number') {
+                        proficiencyRollData[profName] = 0;
+                    }
+                    proficiencyRollData[profName] += profPenalty;
                 } else {
                     ui.notifications.error(
                         `ARSRollCombat:getWeaponProficiencyFormula: Weapon has no safe key name. [${this.weapon.name}]`
@@ -796,9 +806,17 @@ export class ARSRollAttack extends ARSRollCombat {
         const acHit = this.actor.acHit(this.total);
         const naturalRoll = this.dice[0].total;
 
-        this.fumble = naturalRoll == this.fumbleTarget;
-        this.critical = naturalRoll == this.criticalTarget;
+        // this.fumble = naturalRoll == this.fumbleTarget;
+        // this.critical = naturalRoll == this.criticalTarget;
+        // this.success = acHit <= this.targetAc;
+        this.fumble = naturalRoll == this?.fumbleTarget || 1;
+        this.critical = naturalRoll == this?.criticalTarget || 20;
+
         this.success = acHit <= this.targetAc;
+        if (this.variant == 2 && game.ars.config.settings.autohitfail) {
+            if (naturalRoll == 1) this.success = false;
+            if (naturalRoll == 20) this.success = true;
+        }
         this.acHit = acHit;
 
         // if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
@@ -818,9 +836,14 @@ export class ARSRollAttack extends ARSRollCombat {
         const acHit = this.actor.acHit(this.total);
         const naturalRoll = this.dice[0].total;
 
-        this.fumble = naturalRoll == 1;
-        this.critical = naturalRoll == 20;
+        this.fumble = naturalRoll == this?.fumbleTarget || 1;
+        this.critical = naturalRoll == this?.criticalTarget || 20;
+
         this.success = acHit <= this.targetAc;
+        if (this.variant == 2 && game.ars.config.settings.autohitfail) {
+            if (naturalRoll == 1) this.success = false;
+            if (naturalRoll == 20) this.success = true;
+        }
         this.acHit = acHit;
 
         // if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
