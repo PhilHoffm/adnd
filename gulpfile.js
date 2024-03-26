@@ -183,6 +183,8 @@ async function copyFiles() {
                 await fs.copy(path.join('src', file), path.join('dist', file));
             }
         }
+        await fs.remove(path.join('dist', 'ars.lock'));
+
         // get docs there
         if (fs.existsSync(path.join(rulesDocPath, rulesDocFile))) {
             // await fs.copy(path.join(rulesDocPath, rulesDocFile), path.join("src/packs", rulesDocFile));
