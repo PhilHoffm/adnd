@@ -2761,13 +2761,22 @@ export async function updateActorSpellsFromSources(actor) {
      */
     async function updateSpell(spell, foundSpell) {
         const diff = foundry.utils.diffObject(spell.toObject(), foundSpell.toObject());
-        // Check if system.quantity is in the diff and remove it if present
-        if (diff.system && diff.system.hasOwnProperty('quantity')) {
-            delete diff.system.quantity;
+
+        // Define an array of properties to exclude from the update
+        const excludeProperties = ['quantity', 'learned', 'xp', 'attributes'];
+
+        // Remove the excluded properties from diff.system if present
+        if (diff.system) {
+            excludeProperties.forEach((prop) => {
+                if (diff.system.hasOwnProperty(prop)) delete diff.system[prop];
+            });
         }
-        if (!foundry.utils.isEmpty(diff) && diff.system) {
+
+        // Check if there's anything left to update after excluding properties
+        if (!foundry.utils.isEmpty(diff) && !foundry.utils.isEmpty(diff.system)) {
+            ui.notifications.warn(`Updating ${spell.name}.`, { permanent: true });
+            console.log(`Updating ${spell.name}`, { spell, foundSpell }, diff);
             await spell.update({ system: diff.system });
-            console.log('No diff or no system diff found');
         }
     }
 
@@ -2833,6 +2842,7 @@ export async function updateActorSpellsFromSources(actor) {
             updateSpell(spell, matches[0].item);
         }
     }
+    ui.notifications.notify(`Update complete.`, { permanent: true });
 }
 
 // export async function dothis() {
