@@ -152,95 +152,22 @@ export class ARSCombatTracker extends CombatTracker {
  * Extend Combat to tweak initiative order/etc
  */
 export class ARSCombat extends Combat {
-    // /**
-    //  * Roll initiative for one or multiple Combatants within the Combat document
-    //  * @param {string|string[]} ids     A Combatant id or Array of ids for which to roll
-    //  * @param {object} [options={}]     Additional options which modify how initiative rolls are created or presented.
-    //  * @param {string|null} [options.formula]         A non-default initiative formula to roll. Otherwise, the system
-    //  *                                                default is used.
-    //  * @param {boolean} [options.updateTurn=true]     Update the Combat turn after adding new initiative scores to
-    //  *                                                keep the turn on the same Combatant.
-    //  * @param {object} [options.messageOptions={}]    Additional options with which to customize created Chat Messages
-    //  * @returns {Promise<Combat>}       A promise which resolves to the updated Combat document once updates are complete.
-    //  */
-    // async rollInitiative(ids, { formula = null, updateTurn = true, messageOptions = {} } = {}) {
-    //     console.log('combatTracker.js rollInitiative()', { ids, formula, updateTurn, messageOptions });
-
-    //     // Structure input data
-    //     ids = typeof ids === 'string' ? [ids] : ids;
-    //     const currentId = this.combatant?.id;
-    //     const chatRollMode = game.settings.get('core', 'rollMode');
-
-    //     // Iterate over Combatants, performing an initiative roll for each
-    //     const updates = [];
-    //     const messages = [];
-    //     for (let [i, id] of ids.entries()) {
-    //         // Get Combatant data (non-strictly)
-    //         const combatant = this.combatants.get(id);
-    //         if (!combatant?.isOwner) continue;
-
-    //         // Produce an initiative roll for the Combatant
-    //         const roll = combatant.getInitiativeRoll(formula);
-    //         await roll.evaluate({ async: true });
-    //         updates.push({ _id: id, initiative: roll.total });
-
-    //         console.log('combatTracker.js rollInitiative()', { roll, formula });
-
-    //         roll.rawformula = formula;
-    //         const content = await renderTemplate('systems/ars/templates/chat/parts/chatCard-dice-roll.hbs', { roll: roll });
-
-    //         // Construct chat message data
-    //         let messageData = foundry.utils.mergeObject(
-    //             {
-    //                 speaker: ChatMessage.getSpeaker({
-    //                     actor: combatant.actor,
-    //                     token: combatant.token,
-    //                     alias: combatant.name,
-    //                 }),
-    //                 flavor: game.i18n.format('COMBAT.RollsInitiative', { name: combatant.name }),
-    //                 flags: { 'core.initiativeRoll': true },
-    //                 formula: formula,
-    //                 content,
-    //             },
-    //             messageOptions
-    //         );
-
-    //         console.log('combatTracker.js rollInitiative()', { messageData });
-    //         const chatData = await roll.toMessage(messageData, { create: false });
-    //         console.log('combatTracker.js rollInitiative()', { chatData });
-
-    //         // If the combatant is hidden, use a private roll unless an alternative rollMode was explicitly requested
-    //         chatData.rollMode =
-    //             'rollMode' in messageOptions
-    //                 ? messageOptions.rollMode
-    //                 : combatant.hidden
-    //                 ? CONST.DICE_ROLL_MODES.PRIVATE
-    //                 : chatRollMode;
-    //         // Play 1 sound for the whole rolled set
-    //         if (i > 0) chatData.sound = null;
-    //         messages.push(chatData);
-    //     }
-    //     if (!updates.length) return this;
-
-    //     // Update multiple combatants
-    //     await this.updateEmbeddedDocuments('Combatant', updates);
-
-    //     // Ensure the turn order remains with the same combatant
-    //     if (updateTurn && currentId) {
-    //         await this.update({ turn: this.turns.findIndex((t) => t.id === currentId) });
-    //     }
-
-    //     // Create multiple chat messages
-    //     console.log('combatTracker.js rollInitiative()', { messages }, this);
-    //     await ChatMessage.implementation.create(messages);
-    //     return this;
-    // }
+    /**@override so we can reset the current initiative indicator to 0 on rollAll*/
+    async rollAll(options) {
+        const ids = this.combatants.reduce((ids, c) => {
+            if (c.isOwner && c.initiative === null) ids.push(c.id);
+            return ids;
+        }, []);
+        const result = await this.rollInitiative(ids, options);
+        await this.update({ turn: 0 });
+        return result;
+    }
 
     async rollInitiativeIndividual(
         combatant,
         { formula = null, updateTurn = true, rollData = undefined, messageOptions = {} } = {}
     ) {
-        console.log('combatTracker.js rollInitiativeIndividual() ', { combatant, formula, updateTurn, messageOptions });
+        // console.log('combatTracker.js rollInitiativeIndividual() ', { combatant, formula, updateTurn, messageOptions });
         // const rawformula = formula;
         // Structure input data
         const currentId = this.combatant?.id;
@@ -254,59 +181,10 @@ export class ARSCombat extends Combat {
         await roll.evaluate({ async: true });
         const updates = [{ _id: combatant.id, initiative: roll.total }];
 
-        //00000000000000000000
-        // const sourceSpeaker = ChatMessage.getSpeaker({ actor: dd.source });
-        // let cardData = {
-        //     isGM: game.user.isGM,
-        //     config: game.ars.config,
-        //     speaker: sourceSpeaker,
-        //     flavor: dd.options.label,
-        //     succeeded: bSuccess,
-        //     targetnumber: nTargetAC,
-        //     hitnumber: nACHit,
-        //     rolledcheck: roll.total,
-        //     difference: Math.abs(nTargetAC - nACHit),
-        //     fumble: fumbled,
-        //     critical: criticaled,
-        //     tooltip: await roll.getTooltip(),
-        //     roll: roll,
-        //     source: dd.source,
-        //     target: targetToken,
-        //     targetname: sNameTarget,
-        //     weapon: dd.item ? dd.item : dd.action,
-        //     weaponname: itemName,
-        //     action: dd.action,
-        // };
-
-        // const content = await renderTemplate('systems/ars/templates/chat/parts/chatCard-attack.hbs', cardData);
-        // let chatData = {
-        //     content: content,
-        //     user: game.user.id,
-        //     speaker: sourceSpeaker,
-        //     roll: roll,
-        //     rollMode: dd.situational.rollMode,
-        //     type: game.ars.const.CHAT_MESSAGE_TYPES.ROLL,
-        //     flags: {
-        //         world: {
-        //             context: {
-        //                 actorUuid: dd.source.uuid,
-        //                 targetTokenUuid: targetToken?.document ? targetToken.document.uuid : undefined,
-        //                 itemUuid: dd.item?.uuid,
-        //                 criticaled,
-        //                 fumbled,
-        //                 action: dd.data.sourceAction,
-        //                 // targetLoc: (targetToken ? targetToken.id : undefined)
-        //             },
-        //         },
-        //     },
-        // };
-        // ChatMessage.create(chatData);
-        //0000000000000000000000
-
         // Construct chat message data
         const toolHTML = await roll.getTooltip();
         const tooltip = await TextEditor.enrichHTML(toolHTML);
-        console.log('combatTracker.js rollInitiativeIndividual() ', { toolHTML, tooltip }, roll.getTooltip());
+        // console.log('combatTracker.js rollInitiativeIndividual() ', { toolHTML, tooltip }, roll.getTooltip());
         const content = await renderTemplate('systems/ars/templates/dice/dice-roll.hbs', {
             ARS,
             isGM: game.user.isGM,
@@ -334,23 +212,6 @@ export class ARSCombat extends Combat {
             rollMode: chatRollMode,
             type: game.ars.const.CHAT_MESSAGE_TYPES.ROLL,
         };
-        // let messageData = foundry.utils.mergeObject(
-        //     {
-        //         speaker: ChatMessage.getSpeaker({
-        //             actor: combatant.actor,
-        //             token: combatant.token,
-        //             alias: combatant.name,
-        //         }),
-        //         roll: roll,
-        //         flavor: game.i18n.format('COMBAT.RollsInitiative', { name: combatant.name }),
-        //         flags: {
-        //             'core.initiativeRoll': true,
-        //             'ars.dice.rawformula': formula,
-        //         },
-        //     },
-        //     messageOptions
-        // );
-        // const chatData = await roll.toMessage(messageData, { create: false });
 
         // If the combatant is hidden, use a private roll unless an alternative rollMode was explicitly requested
         chatData.rollMode =
