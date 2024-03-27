@@ -1,8 +1,3 @@
-2024/03/25-16:21:18.349 2030 Recovering log #2439
-2024/03/25-16:21:18.440 2030 Delete type=0 #2439
-2024/03/25-16:21:18.440 2030 Delete type=3 #2436
-2024/03/25-17:10:20.164 940c Level-0 table #2446: started
-2024/03/25-17:10:20.164 940c Level-0 table #2446: 0 bytes OK
-2024/03/25-17:10:20.263 940c Delete type=0 #2444
-2024/03/25-17:10:20.263 940c Manual compaction at level-0 from '!folders!U2Ldt7aJweDVZVtI' @ 72057594037927935 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)
-2024/03/25-17:10:20.263 940c Manual compaction at level-1 from '!folders!U2Ldt7aJweDVZVtI' @ 72057594037927935 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)
+2024/03/26-14:14:51.565 8cbc Recovering log #2445
+2024/03/26-14:14:51.656 8cbc Delete type=0 #2445
+2024/03/26-14:14:51.657 8cbc Delete type=3 #2443

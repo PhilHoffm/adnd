@@ -2732,5 +2732,108 @@ export function getUniqueFormulaName(effectFormulas, baseName) {
     return uniqueName;
 }
 
+/**
+ * Retrieves the human-readable label of a compendium pack given an item's pack identifier.
+ * @param {string} packIdentifier - The compendium pack identifier from item.pack.
+ * @returns {string|null} The human-readable label of the compendium, or null if not found.
+ */
+export function getCompendiumLabelFromPackIdentifier(packIdentifier) {
+    // Find the compendium pack in the game.packs collection
+    const pack = game.packs.find((p) => p.collection === packIdentifier);
+
+    // If the pack is found, return its label; otherwise, return null
+    return pack ? pack.metadata.label : null;
+}
+
+/**
+ * Search through an actor's owned items for spells, look for matching spells in the game items and compendiums,
+ * and update the actor's spell with differences from the found spell.
+ * @param {Actor} actor - The actor to search through.
+ */
+export async function updateActorSpellsFromSources(actor) {
+    // Ensure the actor has items
+    if (!actor.items) return;
+
+    /**
+     * Update the spell on the actor with differences from the found spell.
+     * @param {Item} spell - The actor's spell to update.
+     * @param {Item} foundSpell - The found matching spell.
+     */
+    async function updateSpell(spell, foundSpell) {
+        const diff = foundry.utils.diffObject(spell.toObject(), foundSpell.toObject());
+        // Check if system.quantity is in the diff and remove it if present
+        if (diff.system && diff.system.hasOwnProperty('quantity')) {
+            delete diff.system.quantity;
+        }
+        if (!foundry.utils.isEmpty(diff) && diff.system) {
+            await spell.update({ system: diff.system });
+            console.log('No diff or no system diff found');
+        }
+    }
+
+    // Search in compendiums
+    const allItemPacks = game.packs.filter((i) => i.metadata.type === 'Item');
+    let packItems = [];
+    for (let pack of allItemPacks) {
+        const packContent = await pack.getDocuments();
+        packItems = packItems.concat(packContent);
+    }
+
+    // Search for matches in game.items and loaded compendiums
+    for (let spell of actor.spells) {
+        let matches = [];
+        game.items.forEach((item) => {
+            if (
+                item.type === 'spell' &&
+                item.name === spell.name &&
+                item.system.type === spell.system.type &&
+                item.system.level === spell.system.level
+            ) {
+                matches.push({ item, source: 'World' });
+            }
+        });
+
+        packItems.forEach((item) => {
+            if (
+                item.type === 'spell' &&
+                item.name === spell.name &&
+                item.system.type === spell.system.type &&
+                item.system.level === spell.system.level
+            ) {
+                // matches.push({ item, source: pack.metadata.label });
+                matches.push({ item, source: getCompendiumLabelFromPackIdentifier(item.pack) });
+            }
+        });
+
+        // If there are multiple matches, prompt the user to select one
+        if (matches.length > 1) {
+            let dialogContent = `<form><div class="form-group"><label>Multiple matches found for ${spell.name}, select one:</label><select id="match-select">`;
+            matches.forEach((match, index) => {
+                dialogContent += `<option value="${index}">${match.item.name} (${match.source})</option>`;
+            });
+            dialogContent += `</select></div></form>`;
+
+            new Dialog({
+                title: `Select Match for ${spell.name}`,
+                content: dialogContent,
+                buttons: {
+                    select: {
+                        icon: '<i class="fas fa-check"></i>',
+                        label: 'Select',
+                        callback: (html) => {
+                            const selectedIndex = parseInt(html.find('#match-select').val());
+                            const selectedMatch = matches[selectedIndex];
+                            updateSpell(spell, selectedMatch.item);
+                        },
+                    },
+                },
+            }).render(true);
+        } else if (matches.length === 1) {
+            // If there is exactly one match, update the spell directly
+            updateSpell(spell, matches[0].item);
+        }
+    }
+}
+
 // export async function dothis() {
 // }
