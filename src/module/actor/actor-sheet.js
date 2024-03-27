@@ -669,6 +669,7 @@ export class ARSActorSheet extends ActorSheet {
             txtSearch = html.find('.txt_inventory_search'),
             btnToggleSearchControls = html.find('.btn_toggle_search'),
             btnCollapsible = html.find('.ars_clps'),
+            btnSyncOwnedSpells = html.find('.sync-owned-spells'),
             btnCreateItem = html.find('.item-create');
 
         // do this so the search box is default collapsed view
@@ -758,6 +759,8 @@ export class ARSActorSheet extends ActorSheet {
 
             // Add Inventory Item
             btnCreateItem.click(this._onItemCreate.bind(this));
+
+            btnSyncOwnedSpells.click(this._onSyncSpells.bind(this));
 
             // click add for missing weapon prof in action tab
             btnProfMissing.click(this._onMissingProficiency.bind(this));
@@ -1729,6 +1732,20 @@ export class ARSActorSheet extends ActorSheet {
         // return false;
     }
 
+    /**
+     * Sync owned spells click event
+     * @param {*} event
+     */
+    async _onSyncSpells(event) {
+        event.stopImmediatePropagation();
+        const areYouSure = await dialogManager.confirm(
+            'Are you sure you want to synchronize spells with source versions?',
+            'Synchronize Spells'
+        );
+        if (areYouSure) {
+            utilitiesManager.updateActorSpellsFromSources(this.actor);
+        }
+    }
     /**
      *
      * one click add prof for weapon in actions tab w/o proficiency

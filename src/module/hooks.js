@@ -496,9 +496,9 @@ export default function () {
         // console.log("hooks.js Hook: preUpdateCombat", { combat, updateData, options, userId });
         combatTracker._preUpdateCombat(combat, updateData, options, userId);
     });
-    Hooks.on('createCombat', (combat, updateData, options, userId) => {
-        // console.log("hooks.js Hook: createCombat START ", { combat, updateData, options, userId });
-    });
+    // Hooks.on('createCombat', (combat, updateData, options, userId) => {
+    //     // console.log("hooks.js Hook: createCombat START ", { combat, updateData, options, userId });
+    // });
     Hooks.on('updateCombat', async (combat, updateData, options, userId) => {
         // console.log('hooks.js Hook: updateCombat START ', {
         //     combat,
@@ -515,32 +515,32 @@ export default function () {
         } // end for
     });
 
-    Hooks.on('combatTurn', (combat, updateData, options, userId) => {
-        // console.log('hooks.js Hook: combatTurn START ', {
-        //     combat,
-        //     updateData,
-        //     options,
-        //     userId,
-        // });
-    });
+    // Hooks.on('combatTurn', (combat, updateData, options, userId) => {
+    //     // console.log('hooks.js Hook: combatTurn START ', {
+    //     //     combat,
+    //     //     updateData,
+    //     //     options,
+    //     //     userId,
+    //     // });
+    // });
 
-    Hooks.on('preDeleteCombat', (combat, updateData, options, userId) => {
-        // console.log("hooks.js Hook: preDeleteCombat START ", { combat, updateData, options, userId });
-    });
-    Hooks.on('deleteCombat', (combat, updateData, options, userId) => {
-        // console.log("hooks.js Hook: deleteCombat START ", { combat, updateData, options, userId });
-    });
+    // Hooks.on('preDeleteCombat', (combat, updateData, options, userId) => {
+    //     // console.log("hooks.js Hook: preDeleteCombat START ", { combat, updateData, options, userId });
+    // });
+    // Hooks.on('deleteCombat', (combat, updateData, options, userId) => {
+    //     // console.log("hooks.js Hook: deleteCombat START ", { combat, updateData, options, userId });
+    // });
 
-    //triggers when adding combatant to combat tracker. also preCreateCombatant
-    Hooks.on('createCombatant', (combat, options, id) => {
-        // console.log("hooks.js Hook: createCombatant", { combat, options, id });
-    });
-    Hooks.on('updateCombatant', (combat, options, id) => {
-        // console.log("hooks.js Hook: updateCombatant", { combat, options, id });
-    });
-    Hooks.on('deleteCombatant', (combat, options, id) => {
-        // console.log("hooks.js Hook: deleteCombatant", { combat, options, id });
-    });
+    // //triggers when adding combatant to combat tracker. also preCreateCombatant
+    // Hooks.on('createCombatant', (combat, options, id) => {
+    //     // console.log("hooks.js Hook: createCombatant", { combat, options, id });
+    // });
+    // Hooks.on('updateCombatant', (combat, options, id) => {
+    //     // console.log("hooks.js Hook: updateCombatant", { combat, options, id });
+    // });
+    // Hooks.on('deleteCombatant', (combat, options, id) => {
+    //     // console.log("hooks.js Hook: deleteCombatant", { combat, options, id });
+    // });
 
     Hooks.on('updateWorldTime', async (worldTime, advanceTime) => {
         console.log('hooks.js Hook: updateWorldTime', {

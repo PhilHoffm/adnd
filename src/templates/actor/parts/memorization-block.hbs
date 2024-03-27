@@ -4,6 +4,8 @@
         <div class="general-header ars_clps{{#if (getViewState @root.actor.id (concat 'spells-' (toLowerCase spellType))) }} ars_clps_on{{/if}}"
             data-vs-control="spells-{{spellType}}">
             {{ localize "ARS.spells" }} - {{localize (concat "ARS.spellTypes." spellType)}}
+            <a class="sync-owned-spells" data-tooltip="Synchronize owned spells with source versions">
+                <i class="fas fa-recycle"></i></a>
         </div>
         <div class="item-list combat-memorization-block ars_clps_container" style="margin-bottom: 3px;">
             <div class="memorization-slot general-subheader flexrow">

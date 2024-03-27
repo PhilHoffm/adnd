@@ -2746,13 +2746,28 @@ export function getCompendiumLabelFromPackIdentifier(packIdentifier) {
 }
 
 /**
- * Search through an actor's owned items for spells, look for matching spells in the game items and compendiums,
- * and update the actor's spell with differences from the found spell.
+ * Sync owned spells with source spells.
+ *
+ * Search through an actor's owned items for spells, look for matching spells
+ * in the game items and compendiums, and update the actor's spell with
+ * differences from the found spell.
+ *
  * @param {Actor} actor - The actor to search through.
  */
 export async function updateActorSpellsFromSources(actor) {
     // Ensure the actor has items
     if (!actor.items) return;
+
+    /** helper function to match spell */
+    function validSpellMatch(item, spell) {
+        return (
+            item.type === 'spell' &&
+            item.system?.attributes?.type.toLowerCase() !== 'scroll' &&
+            item.name === spell.name &&
+            item.system.type === spell.system.type &&
+            item.system.level === spell.system.level
+        );
+    }
 
     /**
      * Update the spell on the actor with differences from the found spell.
@@ -2792,23 +2807,13 @@ export async function updateActorSpellsFromSources(actor) {
     for (let spell of actor.spells) {
         let matches = [];
         game.items.forEach((item) => {
-            if (
-                item.type === 'spell' &&
-                item.name === spell.name &&
-                item.system.type === spell.system.type &&
-                item.system.level === spell.system.level
-            ) {
+            if (validSpellMatch(item, spell)) {
                 matches.push({ item, source: 'World' });
             }
         });
 
         packItems.forEach((item) => {
-            if (
-                item.type === 'spell' &&
-                item.name === spell.name &&
-                item.system.type === spell.system.type &&
-                item.system.level === spell.system.level
-            ) {
+            if (validSpellMatch(item, spell)) {
                 // matches.push({ item, source: pack.metadata.label });
                 matches.push({ item, source: getCompendiumLabelFromPackIdentifier(item.pack) });
             }

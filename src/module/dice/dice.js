@@ -132,7 +132,7 @@ export class ARSDice {
         // no save or ability, at least throw up a "this was cast"
         if ((!forceSaveCheck && !forceAbilityCheck) || this?.action?.misc) {
             const speaker = ChatMessage.getSpeaker({ actor: this.actor });
-            const isFriendly = this.actor.getToken().disposition === game.ars.const.TOKEN_DISPOSITIONS.FRIENDLY;
+            const isFriendly = this.actor.getToken()?.disposition === game.ars.const.TOKEN_DISPOSITIONS.FRIENDLY;
             ChatMessage.create({
                 speaker: speaker,
                 content:
