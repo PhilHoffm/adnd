@@ -809,8 +809,8 @@ export class ARSRollAttack extends ARSRollCombat {
         // this.fumble = naturalRoll == this.fumbleTarget;
         // this.critical = naturalRoll == this.criticalTarget;
         // this.success = acHit <= this.targetAc;
-        this.fumble = naturalRoll == this?.fumbleTarget || 1;
-        this.critical = naturalRoll == this?.criticalTarget || 20;
+        this.fumble = naturalRoll == (this.fumbleTarget || 1);
+        this.critical = naturalRoll == (this.criticalTarget || 20);
 
         this.success = acHit <= this.targetAc;
         if (this.variant == 2 && game.ars.config.settings.autohitfail) {
@@ -836,8 +836,8 @@ export class ARSRollAttack extends ARSRollCombat {
         const acHit = this.actor.acHit(this.total);
         const naturalRoll = this.dice[0].total;
 
-        this.fumble = naturalRoll == this?.fumbleTarget || 1;
-        this.critical = naturalRoll == this?.criticalTarget || 20;
+        this.fumble = naturalRoll == (this.fumbleTarget || 1);
+        this.critical = naturalRoll == (this.criticalTarget || 20);
 
         this.success = acHit <= this.targetAc;
         if (this.variant == 2 && game.ars.config.settings.autohitfail) {

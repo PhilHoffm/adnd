@@ -238,7 +238,7 @@ export class ARSActorSheet extends ActorSheet {
             await handleSourceActor.call(this, sourceActor, data, item, lootCount);
 
             const itemName =
-                game.user.isGM || item.system.attributes.identified
+                game.user.isGM || item.system?.attributes?.identified
                     ? item.name
                     : `${game.i18n.localize('ARS.unknown')} ${ITEM_TYPE.GENERIC}`;
 
