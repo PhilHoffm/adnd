@@ -2408,7 +2408,7 @@ export function getTriggerFormula(
             _updateFormulas(effect, triggerType, details);
         } else {
             // ui.notifications.warn(`utilities.js getTriggerFormula() _setFormula ${details.type}`);
-            console.log('utilities.js getTriggerFormula _setFormula', { details });
+            console.log('utilities.js getTriggerFormula _setFormula unknown details.type', { details });
         }
     }
 
@@ -2583,7 +2583,7 @@ export function getTriggerFormula(
                     // triggerType = alignment
                     const [direction, triggerType] = triggers;
                     if (direction == directionType) {
-                        console.log('----------->', { directionType, direction, effect, change, details });
+                        // console.log('----------->', { directionType, direction, effect, change, details });
                         _testTrigger(effect, triggerType, details);
                     }
                 } catch (err) {}
