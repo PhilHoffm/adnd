@@ -1984,6 +1984,7 @@ export class ARSActor extends Actor {
                         // this should set the item use of quantity to the item itself
                         // if its resource itemId currently not set.
                         case 'spell':
+                            await item.update({ 'system.learned': false });
                             if (item.system?.attributes?.type.toLowerCase() !== 'scroll') break;
                         case 'potion':
                             if (item.system.actions.length) {

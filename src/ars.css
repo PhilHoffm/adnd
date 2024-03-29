@@ -2641,11 +2641,10 @@ th.npc-data-label {
   background-color: rgb(194, 167, 167);
 }
 
-.hpdamage {
+.chatCard-hpadjustment .hpdamage {
   background-color: palevioletred;
 }
-
-.hpheal {
+.chatCard-hpadjustment .hpheal {
   background-color: aquamarine;
 }
 

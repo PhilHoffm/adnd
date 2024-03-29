@@ -1,8 +1,11 @@
 import { ARSActor } from './actor/actor.js';
 import { ARS } from './config.js';
 import * as debug from './debug.js';
+import * as chatManager from './chat.js';
 import * as utilitiesManager from './utilities.js';
 import * as dialogManager from './dialog.js';
+// import { ARSRollAttack, ARSRollDamage } from './dice/rolls.js';
+
 /**
  *
  * Various overrides
@@ -297,8 +300,16 @@ export class ARSChatMessage extends ChatMessage {
         if (this._rollExpanded) html.find('.dice-tooltip').addClass('expanded');
         Hooks.call('renderChatMessage', this, html, messageData);
 
+        this.activateListeners(html);
+
         // console.log('overrides.js ARSChatMessage ', { context, html, messageData });
         return html;
+    }
+
+    activateListeners(html) {
+        /** we use chatManager because as put a popout card at mouse as well */
+        html.on('click', '.chatCard-expand-view', chatManager._onToggleCardDescription);
+        html.on('click', '.card-buttons button', chatManager.chatAction);
     }
 } // end ARSChatMessage
 

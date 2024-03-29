@@ -329,12 +329,13 @@ export default function () {
     /**
      * hooks to add listeners for chat
      */
-    Hooks.on('renderChatLog', (app, html, data) => {
-        chatManager.chatListeners(html);
-    });
-    Hooks.on('renderChatPopout', (app, html, data) => {
-        chatManager.chatListeners(html);
-    });
+    // Hooks.on('renderChatLog', (app, html, data) => {
+    //     chatManager.chatListeners(html);
+    // });
+
+    // Hooks.on('renderChatPopout', (app, html, data) => {
+    //     chatManager.chatListeners(html);
+    // });
 
     // intercept messages and show/hide buttons based on owner/isGM
     Hooks.on('renderChatMessage', (app, html, data) => {

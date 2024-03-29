@@ -227,12 +227,12 @@ export function updateForNPCIdentification(message, html) {
     }
 }
 
-export function chatListeners(html) {
-    // html.on('click', '.card-buttons button', this.chatAction.bind(this));
-    html.on('click', '.chatCard-expand-view', _onToggleCardDescription);
-    // html.find('.spellCard-description').click(event => _onToggleSpellDescription(event, html));
-    html.on('click', '.card-buttons button', chatAction);
-}
+// export function chatListeners(html) {
+//     // html.on('click', '.card-buttons button', this.chatAction.bind(this));
+//     html.on('click', '.chatCard-expand-view', _onToggleCardDescription);
+//     // html.find('.spellCard-description').click(event => _onToggleSpellDescription(event, html));
+//     html.on('click', '.card-buttons button', chatAction);
+// }
 
 // toggle between long/short spell description
 export function _onToggleCardDescription(event) {

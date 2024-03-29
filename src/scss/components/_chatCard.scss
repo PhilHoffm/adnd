@@ -85,12 +85,14 @@
     background-color: rgb(194, 167, 167);
 }
 
-.hpdamage {
-    background-color: palevioletred;
-}
+.chatCard-hpadjustment {
+    .hpdamage {
+        background-color: palevioletred;
+    }
 
-.hpheal {
-    background-color: aquamarine;
+    .hpheal {
+        background-color: aquamarine;
+    }
 }
 
 .attackResult,
