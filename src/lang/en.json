@@ -714,6 +714,7 @@
             "none": "Nothing",
             "remove": "Remove Target"
         },
+        "targetStyle": "Target Style",
         "tabs": {
             "abilities": "Abilities",
             "actions": "Actions",
@@ -753,8 +754,9 @@
             "self": "Self"
         },
         "targeting": {
-            "self": "Self",
-            "target": "Target"
+            "self": "Self Only",
+            "any": "Any Targets",
+            "single": "Single Only"
         },
         "thaco": "THACO",
         "thacolongform": "To-Hit AC0",

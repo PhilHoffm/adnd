@@ -17,6 +17,7 @@ import { ARS } from '../config.js';
          "type":"cast",
          "targeting":"",
          "successAction":"",
+         "targetType": "",
          "formula":"",
          "otherdmg":[
             

@@ -538,7 +538,11 @@ export async function manageEffectExpirations(worldTime) {
                 if (change.mode == modes.CUSTOM) {
                     // const flagPath = `lastTime.${change.key.slugify({ strict: true })}`;
                     const flagPath = `lastOngoingTime`;
-                    const lastTime = (await effect.getFlag('world', flagPath)) ?? 0;
+                    let lastTime = (await effect.getFlag('world', flagPath)) ?? 0;
+
+                    //sanity check, if somehow lastTime is in the future, reset to worldTime (now)
+                    if (lastTime > worldTime) lastTime = worldTime;
+
                     // const lastTime = change.lastTime ?? 0;
                     const timePassed = lastTime ? worldTime - lastTime : worldTime - startTime;
 
@@ -558,30 +562,13 @@ export async function manageEffectExpirations(worldTime) {
                     // {type:"heal", rate:"1", cycle: "round", formula: "1d4"}
                     const details = JSON.parse(change.value.toLowerCase());
                     const isDamage = details.type === 'damage';
-                    const isHeal = details.type === 'heal';
+                    // const isHeal = details.type === 'heal';
                     const byRound = details.cycle === 'round';
                     const byTurn = details.cycle === 'turn';
                     const rate = parseInt(details.rate) || 1;
 
                     const formula = details.formula;
                     const dmgType = details.dmgtype;
-
-                    // const keys = change.key.toLowerCase().split(/[\s]+/);
-                    // const isDamage = keys.some(item => new RegExp('damage', 'i').test(item))
-                    // const isHeal = keys.some(item => new RegExp('heal', 'i').test(item))
-                    // const byRound = keys.some(item => new RegExp('round', 'i').test(item))
-                    // const byTurn = keys.some(item => new RegExp('turn', 'i').test(item))
-
-                    // get the the rate
-                    // let match = undefined;
-                    // const rate = (match = change.key.match(/\s+(\d+)\s+(round|turn)/i)) ? parseInt(match[1], 10) : undefined;
-
-                    // get "formula dmgType"
-                    // const values = change.value.toLowerCase().split(/[\s]+/);
-                    // const formula = values[0];
-                    // const dmgType = values[1] ?? '';
-
-                    // console.log("effects.js _ongoingEffects", { change, details, rate, byRound, byTurn, isHeal, isDamage, formula, dmgType, timePassed, lastTime, flagPath });
 
                     if (rate > 0) {
                         const roundsPassed = Math.floor(timePassed / CONFIG.time.roundTime);
@@ -605,7 +592,7 @@ export async function manageEffectExpirations(worldTime) {
                             // apply count many of the ongoing effects
                             const _MAX_COUNT_TRIGGERS = actor.type === 'character' ? 10 : 1; // incase someone advances things by large amount.
                             const _LOTS_OF_TIME_PASSED = 20; // we dont show dice rolls after this many
-                            const resultOngoing = { token: undefined, total: 0, dmgTypes: '' };
+                            // const resultOngoing = { token: undefined, total: 0, dmgTypes: '' };
                             if (count > _LOTS_OF_TIME_PASSED) {
                                 ui.notifications.warn(
                                     `effects.js _ongoingEffects: Excessive count (${count}), limited number of ongoing effect applications of to ${_MAX_COUNT_TRIGGERS}`

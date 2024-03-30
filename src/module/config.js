@@ -318,8 +318,9 @@ ARS.saves = {
 };
 
 ARS.targeting = {
-    target: 'ARS.targeting.target',
-    self: 'ARS.targeting.self',
+    any: 'ARS.targeting.target',
+    self: 'ARS.targeting.single',
+    single: 'ARS.targeting.self',
 };
 ARS.successAction = {
     none: 'ARS.successAction.none',

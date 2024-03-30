@@ -26,6 +26,7 @@
                 {{/includes}}
                 {{#includes action.type 'cast||castmelee||castranged'}}
                     <div class="action-success">Success Action</div>
+                    {{!-- <div class="action-targetType">{{localize "ARS.targetStyle"}}</div> --}}
                 {{/includes}}
                 {{#includes action.type 'cast||melee||thrown||ranged||castmelee||castranged'}}
                     <div class="action-speed">Speed</div>
@@ -75,6 +76,11 @@
                             {{selectOptions config.successAction selected=action.successAction localize=true}}
                         </select>
                     </div>
+                    {{!-- <div class="action-targeting-type">
+                        <select name="targeting">
+                            {{selectOptions config.targeting selected=action.targeting localize=true}}
+                        </select>
+                    </div> --}}
                 {{/includes}}
                 {{#includes action.type 'cast||melee||ranged||thrown||castmelee||castranged'}}
                     <div class="action-speed">
