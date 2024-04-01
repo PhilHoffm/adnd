@@ -22,6 +22,34 @@ export class ARSItem extends Item {
         // "power": "systems/ars/templates/chat/parts/chatCard-power.hbs"
     };
 
+    /**@override */
+    async _onUpdate(data, options, id) {
+        console.log('item.js _onUpdate', { data, options, id });
+        await super._onUpdate(data, options, id);
+
+        if (game.user.isGM) {
+            // console.log('hooks.js updateItem', { item, context, diff, id });
+            if (
+                this.actor &&
+                (data?.system?.attributes?.hasOwnProperty('identified') || data?.system?.hasOwnProperty('location'))
+            ) {
+                // console.warn("changes include identified state");
+                const token = this.actor.getToken();
+                if (token) {
+                    await token.object.updateAuras();
+                    await token.checkForAuras();
+                }
+            }
+            if (this.actor) {
+                // GM manages the encumbrance statuses
+                if (!this.skipEncumbranceCheck && ['character', 'npc'].includes(this.actor.type)) {
+                    const token = this.actor.getToken();
+                    // deal with automated encumbrance status effects
+                    if (token) await token.updateEncumbranceStatus();
+                }
+            }
+        }
+    }
     /**
      * Augment the basic Item data model with additional dynamic data.
      */
@@ -623,4 +651,11 @@ export class ARSItem extends Item {
         }
         actor.createEmbeddedDocuments('ActiveEffect', effectCreateData);
     }
-} //
+
+    /**
+     * return the material type of this item
+     */
+    getItemMaterialType() {
+        return 'metal';
+    }
+} // end ARSitem

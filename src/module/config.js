@@ -1819,6 +1819,113 @@ ARS.npcSaveTable = {
         21: [3, 5, 4, 4, 6],
     },
 };
+
+/**
+ * Index of items in itemSaves table 0-10
+ */
+ARS.itemSaveTypes = {
+    0: [
+        'Acid',
+        'Blow, Crushing',
+        'Blow, Normal',
+        'Disintegration',
+        'Fall',
+        'Fireball (or breath)',
+        'Fire, magical',
+        'Fire, normal (oil)',
+        'Frost, Magical',
+        'Lightning Bolt',
+        'Electrical Discharge/Current',
+    ],
+    1: [
+        'Acid',
+        'Blow, Crushing',
+        'Blow, Normal',
+        'Disintegration',
+        'Fall',
+        'Fireball (or breath)',
+        'Fire, magical',
+        'Fire, normal (oil)',
+        'Frost, Magical',
+        'Lightning Bolt',
+        'Electrical Discharge/Current',
+    ],
+    2: ['Acid', 'Crushing, Blow', 'Disintegration', 'Fall', 'Magical Fire', 'Normal Fire', 'Cold', 'Lightning', 'Electricity'],
+};
+
+/**
+ * Saves for specific item material, referenced by itemSaveTypes index
+ */
+ARS.itemSaves = {
+    0: {
+        bone_ivory: [11, 16, 10, 20, 6, 17, 9, 3, 2, 8, 1],
+        pottery: [4, 18, 12, 19, 11, 5, 3, 2, 4, 2, 1],
+        cloth: [12, 6, 3, 20, 2, 20, 16, 13, 1, 18, 1],
+
+        crystal_vial: [6, 19, 14, 20, 13, 10, 6, 3, 7, 15, 5],
+        glass: [5, 20, 15, 20, 14, 11, 7, 4, 6, 17, 1],
+        mirror: [12, 20, 15, 20, 13, 14, 9, 5, 6, 18, 1],
+
+        leather_book: [10, 4, 2, 20, 1, 13, 6, 4, 3, 13, 1],
+        liquid: [15, 0, 0, 20, 0, 15, 14, 13, 12, 18, 15],
+        metal: [7, 6, 2, 17, 2, 6, 2, 1, 1, 11, 1],
+        metal_soft: [13, 14, 9, 19, 4, 18, 13, 5, 1, 16, 1],
+        paper: [16, 11, 6, 20, 0, 25, 21, 18, 2, 20, 1],
+        rock_crystal_gem: [3, 17, 7, 18, 4, 7, 3, 2, 1, 14, 2],
+        wood_thin: [9, 13, 6, 20, 2, 15, 11, 9, 1, 10, 1],
+        wood_thick: [8, 10, 3, 19, 1, 11, 7, 5, 1, 12, 1],
+
+        potions: [],
+        oils: [],
+    },
+    1: {
+        bone_ivory: [11, 16, 10, 20, 6, 17, 9, 3, 2, 8, 1],
+        pottery: [4, 18, 12, 19, 11, 5, 3, 2, 4, 2, 1],
+        cloth: [12, 6, 3, 20, 2, 20, 16, 13, 1, 18, 1],
+
+        crystal_vial: [6, 19, 14, 20, 13, 10, 6, 3, 7, 15, 5],
+        glass: [5, 20, 15, 20, 14, 11, 7, 4, 6, 17, 1],
+        mirror: [12, 20, 15, 20, 13, 14, 9, 5, 6, 18, 1],
+
+        leather_book: [10, 4, 2, 20, 1, 13, 6, 4, 3, 13, 1],
+        liquid: [15, 0, 0, 20, 0, 15, 14, 13, 12, 18, 15],
+        metal: [7, 6, 2, 17, 2, 6, 2, 1, 1, 11, 1],
+        metal_soft: [13, 14, 9, 19, 4, 18, 13, 5, 1, 16, 1],
+        paper: [16, 11, 6, 20, 0, 25, 21, 18, 2, 20, 1],
+        rock_crystal_gem: [3, 17, 7, 18, 4, 7, 3, 2, 1, 14, 2],
+        wood_thin: [9, 13, 6, 20, 2, 15, 11, 9, 1, 10, 1],
+        wood_thick: [8, 10, 3, 19, 1, 11, 7, 5, 1, 12, 1],
+
+        // potions: [],
+        // oils: [],
+    },
+    2: {
+        //no metal_soft, mirror, crystal_vial
+        bone_ivory: [11, 16, 10, 20, 6, 17, 9, 3, 2, 8, 1],
+        cloth: [12, 6, 3, 20, 2, 20, 16, 13, 1, 18, 1],
+
+        glass: [5, 20, 15, 20, 14, 11, 7, 4, 6, 17, 1],
+        // mirror: [5, 20, 15, 20, 14, 11, 7, 4, 6, 17, 1],
+        // crystal_vial: [5, 20, 15, 20, 14, 11, 7, 4, 6, 17, 1],
+
+        leather_book: [10, 4, 2, 20, 1, 13, 6, 4, 3, 13, 1],
+
+        potions: [],
+        oils: [],
+        // liquid: [15, 0, 0, 20, 0, 15, 14, 13, 12, 18, 15],
+
+        metal: [7, 6, 2, 17, 2, 6, 2, 1, 1, 11, 1],
+        // metal_soft: [7, 6, 2, 17, 2, 6, 2, 1, 1, 11, 1],
+
+        paper: [16, 11, 6, 20, 0, 25, 21, 18, 2, 20, 1],
+        pottery: [4, 18, 12, 19, 11, 5, 3, 2, 4, 2, 1],
+        rock_crystal_gem: [3, 17, 7, 18, 4, 7, 3, 2, 1, 14, 2],
+        rope: [],
+        wood_thin: [9, 13, 6, 20, 2, 15, 11, 9, 1, 10, 1],
+        wood_thick: [8, 10, 3, 19, 1, 11, 7, 5, 1, 12, 1],
+    },
+};
+
 // v2 thaco table
 ARS.thaco = {
     monster: {

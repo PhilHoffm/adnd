@@ -2850,5 +2850,44 @@ export async function updateActorSpellsFromSources(actor) {
     ui.notifications.notify(`Update complete.`, { permanent: true });
 }
 
+export function playAudioDeath(rollMode = 'publicroll') {
+    const audioPlayTriggers = game.settings.get('ars', 'audioPlayTriggers');
+    const audioTriggersVolume = game.settings.get('ars', 'audioTriggersVolume');
+    console.log('hooks.js playAudioDeath', {
+        rollMode,
+        audioPlayTriggers,
+        audioTriggersVolume,
+    });
+    if (audioPlayTriggers) {
+        const audioTriggerDeath = game.settings.get('ars', 'audioTriggerDeath');
+        AudioHelper.play(
+            {
+                src: audioTriggerDeath,
+                volume: audioTriggersVolume,
+            },
+            false
+        );
+    }
+}
+export function playAudioUnconscious(rollMode = 'publicroll') {
+    const audioPlayTriggers = game.settings.get('ars', 'audioPlayTriggers');
+    const audioTriggersVolume = game.settings.get('ars', 'audioTriggersVolume');
+    console.log('hooks.js playAudioUnconscious', {
+        rollMode,
+        audioPlayTriggers,
+        audioTriggersVolume,
+    });
+    if (audioPlayTriggers) {
+        const audioTriggerUnconscious = game.settings.get('ars', 'audioTriggerUnconscious');
+        AudioHelper.play(
+            {
+                src: audioTriggerUnconscious,
+                volume: audioTriggersVolume,
+            },
+            false
+        );
+    }
+}
+
 // export async function dothis() {
 // }

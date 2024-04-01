@@ -369,12 +369,53 @@ export class ARSActor extends Actor {
     }
 
     // /**@override */
-    // async _onUpdate(data, options, userId) {
-    //   console.log("actor.js _onUpdate", { data, options, userId })
-    //   await super._onUpdate(data, options, userId);
-    //   // await this.actor.update(newData????)
-    // }
+    async _onUpdate(data, options, userId) {
+        console.log('actor.js _onUpdate', { data, options, userId });
+        await super._onUpdate(data, options, userId);
 
+        if (this.type === 'npc' && data?.system?.attributes?.hasOwnProperty('identified')) {
+            // refresh the combat-tracker with new display modes
+            ui.combat.render();
+            // flip through messages and update the relevant ones
+            game.messages.forEach((msg) => {
+                const tokenId = msg.speaker.token;
+                if (this.token?.id === tokenId) {
+                    //triggers renderChatMessage which updates for display modes
+                    ui.chat.updateMessage(msg);
+                }
+            });
+
+            if (!game.user.isGM && this.token?.object) {
+                this.token.object.draw();
+            }
+        }
+
+        //hookData?.system?.attributes?.hp
+        if (data?.system?.attributes?.hasOwnProperty('hp') && this.system.attributes.hp.max) {
+            const optionNegativeHP = game.settings.get('ars', 'optionNegativeHP');
+            const dead = optionNegativeHP
+                ? data.system.attributes.hp.value <= this.system.attributes.hp.min
+                : data.system.attributes.hp.value <= 0;
+            const unconscious = !dead && optionNegativeHP ? data.system.attributes.hp.value <= 0 : false;
+            if (!this.hasStatusEffect('dead') && dead) {
+                utilitiesManager.playAudioDeath();
+                if (this.type === 'npc' && game.party?.getMembers().length) {
+                    game.party.addDefeatedAward(this.getToken());
+                }
+            } else if (!this.hasStatusEffect('unconscious') && unconscious) {
+                utilitiesManager.playAudioUnconscious();
+            }
+        }
+
+        // GM manages the encumbrance statuses
+        if (game.user.isGM && ['character', 'npc'].includes(this.type)) {
+            const token = this.getToken();
+            // deal with automated encumbrance status effects
+            if (token) await token.updateEncumbranceStatus();
+        }
+    }
+
+    /** do somethings after creating actor */
     async _postCreate(data, options, userId) {
         // console.log("actor.js _postCreate", { data, options, userId })
         if (!CONFIG.ARS.icons?.general?.actors) return;
@@ -3825,5 +3866,25 @@ export class ARSActor extends Actor {
 
         // Check if any of the statusIds are included in the immunities
         return statusIds.some((statusId) => statusImmunities.has(statusId.toLowerCase()));
+    }
+
+    /**
+     *
+     * Bulk item save for all items in inventory for actor
+     *
+     * @param {*} againstType
+     */
+    makeAllItemsSavingsThrow(againstType = 'Crush') {
+        for (const item of this.inventoryItems) {
+            const saveTarget = ARS.itemSaves[item.getItemMaterialType()][againstType];
+            const saveResult = utilitiesManager.evaluateFormulaValueAsync('1d20', this.getRollData());
+            const success = saveResult >= saveTarget;
+            if (success) {
+            } else {
+            }
+        } // end for
+
+        //TODO: create chatMessage and list result of each item in a single chat message.
+        // show icon of item: Name RED on failed, GREEN on success with text "SAVED!" or "FAILED!"
     }
 } // end actor export

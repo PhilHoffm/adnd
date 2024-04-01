@@ -51,16 +51,17 @@ export default function () {
      * Hook to set defaults for new items
      *
      */
-    Hooks.on('preCreateItem', (createData, options, userId) => {
-        // console.log("hooks.js preCreateItem", { createData, options, userId });
-    });
+    // Hooks.on('preCreateItem', (createData, options, userId) => {
+    //     // console.log("hooks.js preCreateItem", { createData, options, userId });
+    // });
 
     /**
      * This is for ActiveEffects
      */
-    Hooks.on('preCreateActiveEffect', (effect, effectData, options, userId) => {
-        // console.log("hooks.js preCreateActiveEffect", { effect, effectData, options, userId });
-    });
+    // Hooks.on('preCreateActiveEffect', (effect, effectData, options, userId) => {
+    //     // console.log("hooks.js preCreateActiveEffect", { effect, effectData, options, userId });
+    // });
+
     Hooks.on('applyActiveEffect', (actor, effectData, change, value, changes) => {
         if (!game.user.isGM) return;
         // console.log("hooks.js applyActiveEffect", { actor, effectData, change, value, changes });
@@ -82,132 +83,132 @@ export default function () {
     /**
      * when a update is triggered for an effect we check vision/light on token settings
      */
-    Hooks.on('updateItemLocationState', (actor, item) => {
-        // console.log('hooks.js updateItemLocationState', { actor, item });
-        // if (game.user.isGM) {
-        //     actor.getToken()?.object.updateAuras();
-        // }
-    });
+    // Hooks.on('updateItemLocationState', (actor, item) => {
+    //     // console.log('hooks.js updateItemLocationState', { actor, item });
+    //     // if (game.user.isGM) {
+    //     //     actor.getToken()?.object.updateAuras();
+    //     // }
+    // });
 
-    Hooks.on('updateItem', (item, context, diff, id) => {
-        if (game.user.isGM) {
-            // console.log('hooks.js updateItem', { item, context, diff, id });
-            if (
-                item.actor &&
-                (context?.system?.attributes?.hasOwnProperty('identified') || context?.system?.hasOwnProperty('location'))
-            ) {
-                // console.warn("changes include identified state");
-                const token = item.actor.getToken();
-                if (token) {
-                    token.object.updateAuras();
-                    token.checkForAuras();
-                }
-            }
-            if (item.actor) {
-                // GM manages the encumbrance statuses
-                if (!item.skipEncumbranceCheck && ['character', 'npc'].includes(item.actor.type)) {
-                    const token = item.actor.getToken();
-                    // deal with automated encumbrance status effects
-                    if (token) token.updateEncumbranceStatus();
-                }
-            }
-        }
-    });
+    // Hooks.on('updateItem', (item, context, diff, id) => {
+    //     if (game.user.isGM) {
+    //         // console.log('hooks.js updateItem', { item, context, diff, id });
+    //         if (
+    //             item.actor &&
+    //             (context?.system?.attributes?.hasOwnProperty('identified') || context?.system?.hasOwnProperty('location'))
+    //         ) {
+    //             // console.warn("changes include identified state");
+    //             const token = item.actor.getToken();
+    //             if (token) {
+    //                 token.object.updateAuras();
+    //                 token.checkForAuras();
+    //             }
+    //         }
+    //         if (item.actor) {
+    //             // GM manages the encumbrance statuses
+    //             if (!item.skipEncumbranceCheck && ['character', 'npc'].includes(item.actor.type)) {
+    //                 const token = item.actor.getToken();
+    //                 // deal with automated encumbrance status effects
+    //                 if (token) token.updateEncumbranceStatus();
+    //             }
+    //         }
+    //     }
+    // });
 
-    Hooks.on('updateActiveEffect', async (effect, options, id) => {
-        // console.log('hooks.js updateActiveEffect----------------------->', {
-        //     effect,
-        //     options,
-        //     id,
-        // });
-        const auraFound = effect.changes.find((c) => c.key.toLowerCase() === 'special.aura');
-        if (auraFound) {
-            if (game.user.isGM) {
-                // if (effect.parent && effect.parent.documentName === 'Actor') {
-                if (effect.target && effect.target instanceof ARSActor) {
-                    try {
-                        await effect?.target?.getToken()?.checkForAuras();
-                    } catch (err) {
-                        console.warn(`${err}`);
-                    }
-                } else if (effect.target) {
-                    // if (effect.parent.documentName === 'Item' && effect?.parent?.parent?.documentName === 'Actor') {
-                    if (effect.target instanceof ARSItem && effect?.target?.parent instanceof ARSActor) {
-                        // console.log(`${effect.name} changed when owned.`);
-                        effect.target.refreshEffects();
-                    }
-                }
-            }
-            for (const t of canvas.tokens.placeables) {
-                if (t.hasAura) {
-                    t.updateAuras();
-                }
-            }
-        }
-        if (!game.user.isGM) return;
-        console.log('hooks.js updateActiveEffect', { effect, options, id });
-        // if (['character', 'npc'].includes(effect.parent.type)) {
-        if (['character', 'npc'].includes(effect?.target?.type)) {
-            if (effect?.target instanceof ARSActor) {
-                effect.target.getToken()?.updateLight();
-                effect.target.getToken()?.updateSight();
-            }
-        }
-    });
+    // Hooks.on('updateActiveEffect', async (effect, options, id) => {
+    //     // console.log('hooks.js updateActiveEffect----------------------->', {
+    //     //     effect,
+    //     //     options,
+    //     //     id,
+    //     // });
+    //     const auraFound = effect.changes.find((c) => c.key.toLowerCase() === 'special.aura');
+    //     if (auraFound) {
+    //         if (game.user.isGM) {
+    //             // if (effect.parent && effect.parent.documentName === 'Actor') {
+    //             if (effect.target && effect.target instanceof ARSActor) {
+    //                 try {
+    //                     await effect?.target?.getToken()?.checkForAuras();
+    //                 } catch (err) {
+    //                     console.warn(`${err}`);
+    //                 }
+    //             } else if (effect.target) {
+    //                 // if (effect.parent.documentName === 'Item' && effect?.parent?.parent?.documentName === 'Actor') {
+    //                 if (effect.target instanceof ARSItem && effect?.target?.parent instanceof ARSActor) {
+    //                     // console.log(`${effect.name} changed when owned.`);
+    //                     effect.target.refreshEffects();
+    //                 }
+    //             }
+    //         }
+    //         for (const t of canvas.tokens.placeables) {
+    //             if (t.hasAura) {
+    //                 t.updateAuras();
+    //             }
+    //         }
+    //     }
+    //     if (!game.user.isGM) return;
+    //     console.log('hooks.js updateActiveEffect', { effect, options, id });
+    //     // if (['character', 'npc'].includes(effect.parent.type)) {
+    //     if (['character', 'npc'].includes(effect?.target?.type)) {
+    //         if (effect?.target instanceof ARSActor) {
+    //             effect.target.getToken()?.updateLight();
+    //             effect.target.getToken()?.updateSight();
+    //         }
+    //     }
+    // });
 
-    Hooks.on('createActiveEffect', async (effect, options, id) => {
-        if (!game.user.isGM) return;
-        console.log('hooks.js createActiveEffect', { effect, options, id });
-        if (['character', 'npc'].includes(effect?.target?.type)) {
-            effect.target.getToken()?.updateLight();
-            effect.target.getToken()?.updateSight();
-        }
-        //if creating a hp.base effect
-        const _isRelevantChange = ({ key }) => {
-            const loweredKey = key.toLowerCase();
-            return loweredKey === 'system.attributes.hp.base' || loweredKey === 'system.abilities.con.value';
-        };
-        if (effect.changes.find(_isRelevantChange)) {
-            const updatedClassHPData = await effect.target._getClassHPData();
-            effect.target.update(updatedClassHPData);
-        }
-        if (game.user.isGM && effect.changes.find((change) => change.key.toLowerCase() == 'special.aura')) {
-            // console.log("hooks.js createActiveEffect special.aura=", { effect }, effect.changes.find(change => change.key.toLowerCase() == 'special.aura'));
-            await effect.target?.getToken()?.checkForAuras();
-            for (const t of canvas.tokens.placeables) {
-                if (t.hasAura) {
-                    t.updateAuras();
-                }
-            }
-        }
-    });
-    Hooks.on('deleteActiveEffect', async (effect, options, id) => {
-        if (!game.user.isGM) return;
-        console.log('hooks.js deleteActiveEffect', { effect, options, id });
-        if (['character', 'npc'].includes(effect?.target?.type)) {
-            effect.target.getToken()?.updateLight();
-            effect.target.getToken()?.updateSight();
-        }
-        // if deleting a hp.base effect
-        const _isRelevantChange = ({ key }) => {
-            const loweredKey = key.toLowerCase();
-            return loweredKey === 'system.attributes.hp.base' || loweredKey === 'system.abilities.con.value';
-        };
-        if (effect.changes.find(_isRelevantChange)) {
-            const updatedClassHPData = await effect.target._getClassHPData();
-            effect.target.update(updatedClassHPData);
-        }
+    // Hooks.on('createActiveEffect', async (effect, options, id) => {
+    //     if (!game.user.isGM) return;
+    //     console.log('hooks.js createActiveEffect', { effect, options, id });
+    //     if (['character', 'npc'].includes(effect?.target?.type)) {
+    //         effect.target.getToken()?.updateLight();
+    //         effect.target.getToken()?.updateSight();
+    //     }
+    //     //if creating a hp.base effect
+    //     const _isRelevantChange = ({ key }) => {
+    //         const loweredKey = key.toLowerCase();
+    //         return loweredKey === 'system.attributes.hp.base' || loweredKey === 'system.abilities.con.value';
+    //     };
+    //     if (effect.changes.find(_isRelevantChange)) {
+    //         const updatedClassHPData = await effect.target._getClassHPData();
+    //         effect.target.update(updatedClassHPData);
+    //     }
+    //     if (game.user.isGM && effect.changes.find((change) => change.key.toLowerCase() == 'special.aura')) {
+    //         // console.log("hooks.js createActiveEffect special.aura=", { effect }, effect.changes.find(change => change.key.toLowerCase() == 'special.aura'));
+    //         await effect.target?.getToken()?.checkForAuras();
+    //         for (const t of canvas.tokens.placeables) {
+    //             if (t.hasAura) {
+    //                 t.updateAuras();
+    //             }
+    //         }
+    //     }
+    // });
+    // Hooks.on('deleteActiveEffect', async (effect, options, id) => {
+    //     if (!game.user.isGM) return;
+    //     console.log('hooks.js deleteActiveEffect', { effect, options, id });
+    //     if (['character', 'npc'].includes(effect?.target?.type)) {
+    //         effect.target.getToken()?.updateLight();
+    //         effect.target.getToken()?.updateSight();
+    //     }
+    //     // if deleting a hp.base effect
+    //     const _isRelevantChange = ({ key }) => {
+    //         const loweredKey = key.toLowerCase();
+    //         return loweredKey === 'system.attributes.hp.base' || loweredKey === 'system.abilities.con.value';
+    //     };
+    //     if (effect.changes.find(_isRelevantChange)) {
+    //         const updatedClassHPData = await effect.target._getClassHPData();
+    //         effect.target.update(updatedClassHPData);
+    //     }
 
-        // if deleting a aura effect
-        if (game.user.isGM && effect.changes.find((change) => change.key.toLowerCase() == 'special.aura')) {
-            await effect.target.getToken().checkForAuras();
-            for (const t of canvas.tokens.placeables) {
-                if (t.hasAura) {
-                    t.updateAuras();
-                }
-            }
-        }
-    });
+    //     // if deleting a aura effect
+    //     if (game.user.isGM && effect.changes.find((change) => change.key.toLowerCase() == 'special.aura')) {
+    //         await effect.target.getToken().checkForAuras();
+    //         for (const t of canvas.tokens.placeables) {
+    //             if (t.hasAura) {
+    //                 t.updateAuras();
+    //             }
+    //         }
+    //     }
+    // });
     Hooks.on('preCreateToken', function (token, tokenData, options) {
         console.log('Hooks:preCreateToken', { token, tokenData, options });
 
@@ -243,45 +244,6 @@ export default function () {
         await token?.updateSight();
         await token?.updateLight();
     });
-
-    function playAudioDeath(rollMode = 'publicroll') {
-        const audioPlayTriggers = game.settings.get('ars', 'audioPlayTriggers');
-        const audioTriggersVolume = game.settings.get('ars', 'audioTriggersVolume');
-        console.log('hooks.js playAudioDeath', {
-            rollMode,
-            audioPlayTriggers,
-            audioTriggersVolume,
-        });
-        if (audioPlayTriggers) {
-            const audioTriggerDeath = game.settings.get('ars', 'audioTriggerDeath');
-            AudioHelper.play(
-                {
-                    src: audioTriggerDeath,
-                    volume: audioTriggersVolume,
-                },
-                false
-            );
-        }
-    }
-    function playAudioUnconscious(rollMode = 'publicroll') {
-        const audioPlayTriggers = game.settings.get('ars', 'audioPlayTriggers');
-        const audioTriggersVolume = game.settings.get('ars', 'audioTriggersVolume');
-        console.log('hooks.js playAudioUnconscious', {
-            rollMode,
-            audioPlayTriggers,
-            audioTriggersVolume,
-        });
-        if (audioPlayTriggers) {
-            const audioTriggerUnconscious = game.settings.get('ars', 'audioTriggerUnconscious');
-            AudioHelper.play(
-                {
-                    src: audioTriggerUnconscious,
-                    volume: audioTriggersVolume,
-                },
-                false
-            );
-        }
-    }
 
     // Hooks.on("updateTokenDocument", async (token, hookData, options, tokenId) => {
     //     console.log("hooks.js updateTokenDocument----------------------->", { token, hookData, options, tokenId });
@@ -355,52 +317,51 @@ export default function () {
         }
     });
 
-    Hooks.on('updateActor', (actor, hookData, diff, id) => {
-        // console.log('hooks.js updateActor', { actor, hookData, diff, id });
+    // Hooks.on('updateActor', (actor, hookData, diff, id) => {
+    // console.log('hooks.js updateActor', { actor, hookData, diff, id });
 
-        if (actor.type === 'npc' && hookData?.system?.attributes?.hasOwnProperty('identified')) {
-            // refresh the combat-tracker with new display modes
-            ui.combat.render();
-            // flip through messages and update the relevant ones
-            game.messages.forEach((msg) => {
-                const tokenId = msg.speaker.token;
-                if (actor.token?.id === tokenId) {
-                    //triggers renderChatMessage which updates for display modes
-                    ui.chat.updateMessage(msg);
-                }
-            });
+    // if (actor.type === 'npc' && hookData?.system?.attributes?.hasOwnProperty('identified')) {
+    //     // refresh the combat-tracker with new display modes
+    //     ui.combat.render();
+    //     // flip through messages and update the relevant ones
+    //     game.messages.forEach((msg) => {
+    //         const tokenId = msg.speaker.token;
+    //         if (actor.token?.id === tokenId) {
+    //             //triggers renderChatMessage which updates for display modes
+    //             ui.chat.updateMessage(msg);
+    //         }
+    //     });
 
-            if (!game.user.isGM && actor.token?.object) {
-                actor.token.object.draw();
-            }
-        }
+    //     if (!game.user.isGM && actor.token?.object) {
+    //         actor.token.object.draw();
+    //     }
+    // }
 
-        //hookData?.system?.attributes?.hp
-        if (hookData?.system?.attributes?.hasOwnProperty('hp') && actor.system.attributes.hp.max) {
-            // const alreadyDown = actor.hasStatusEffect('dead');
-            // const defeated = hookData.system.attributes.hp.value <= 0;
-            const optionNegativeHP = game.settings.get('ars', 'optionNegativeHP');
-            const dead = optionNegativeHP
-                ? hookData.system.attributes.hp.value <= actor.system.attributes.hp.min
-                : hookData.system.attributes.hp.value <= 0;
-            const unconscious = !dead && optionNegativeHP ? hookData.system.attributes.hp.value <= 0 : false;
-            if (!actor.hasStatusEffect('dead') && dead) {
-                playAudioDeath();
-                if (actor.type === 'npc' && game.party?.getMembers().length) {
-                    game.party.addDefeatedAward(actor.getToken());
-                }
-            } else if (!actor.hasStatusEffect('unconscious') && unconscious) {
-                playAudioUnconscious();
-            }
-        }
+    // //hookData?.system?.attributes?.hp
+    // if (hookData?.system?.attributes?.hasOwnProperty('hp') && actor.system.attributes.hp.max) {
+    //     const optionNegativeHP = game.settings.get('ars', 'optionNegativeHP');
+    //     const dead = optionNegativeHP
+    //         ? hookData.system.attributes.hp.value <= actor.system.attributes.hp.min
+    //         : hookData.system.attributes.hp.value <= 0;
+    //     const unconscious = !dead && optionNegativeHP ? hookData.system.attributes.hp.value <= 0 : false;
+    //     if (!actor.hasStatusEffect('dead') && dead) {
+    //         playAudioDeath();
+    //         if (actor.type === 'npc' && game.party?.getMembers().length) {
+    //             game.party.addDefeatedAward(actor.getToken());
+    //         }
+    //     } else if (!actor.hasStatusEffect('unconscious') && unconscious) {
+    //         playAudioUnconscious();
+    //     }
+    // }
 
-        // GM manages the encumbrance statuses
-        if (game.user.isGM && ['character', 'npc'].includes(actor.type)) {
-            const token = actor.getToken();
-            // deal with automated encumbrance status effects
-            if (token) token.updateEncumbranceStatus();
-        }
-    });
+    // moved to actor _onUpdate()
+    // // GM manages the encumbrance statuses
+    // if (game.user.isGM && ['character', 'npc'].includes(actor.type)) {
+    //     const token = actor.getToken();
+    //     // deal with automated encumbrance status effects
+    //     if (token) token.updateEncumbranceStatus();
+    // }
+    // });
 
     /**
      * Do anything after initialization but before "ready"

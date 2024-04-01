@@ -19,6 +19,89 @@ import * as dialogManager from './dialog.js';
  *
  */
 export class ARSActiveEffect extends ActiveEffect {
+    /** helper for light and sight updates */
+    async _tokenVisionHelper() {
+        if (['character', 'npc'].includes(this?.target?.type)) {
+            await this.target.getToken()?.updateLight();
+            await this.target.getToken()?.updateSight();
+        }
+    }
+    /** aura helper for effects with auras */
+    async _auraHelper() {
+        // if deleting a aura effect
+        if (game.user.isGM && this.changes.find((change) => change.key.toLowerCase() == 'special.aura')) {
+            await this.target.getToken().checkForAuras();
+            for (const t of canvas.tokens.placeables) {
+                if (t.hasAura) {
+                    await t.updateAuras();
+                }
+            }
+        }
+    }
+    /** helper for hp changes due to effects */
+    async _hpHelper() {
+        // if deleting a hp.base effect
+        const _isRelevantChange = ({ key }) => {
+            const loweredKey = key.toLowerCase();
+            return loweredKey === 'system.attributes.hp.base' || loweredKey === 'system.abilities.con.value';
+        };
+        if (this.changes.find(_isRelevantChange)) {
+            const updatedClassHPData = await this.target._getClassHPData();
+            await this.target.update(updatedClassHPData);
+        }
+    }
+    /** @override */
+    async _onDelete(options, id) {
+        console.log('overrides.js ARSActiveEffect _onDelete', { options, id });
+        await super._onDelete(options, id);
+        if (game.user.isGM) {
+            await this._tokenVisionHelper();
+            await this._hpHelper();
+            await this._auraHelper();
+        }
+    }
+    /** @override */
+    async _onCreate(data, options, id) {
+        console.log('overrides.js ARSActiveEffect _onCreate', { data, options, id });
+        await super._onCreate(data, options, id);
+
+        if (game.user.isGM) {
+            await this._tokenVisionHelper();
+            await this._hpHelper();
+            await this._auraHelper();
+        }
+    }
+    /**@override */
+    async _onUpdate(data, options, id) {
+        console.log('overrides.js ARSActiveEffect _onUpdate', { data, options, id });
+        await super._onUpdate(data, options, id);
+
+        const auraFound = this.changes.find((c) => c.key.toLowerCase() === 'special.aura');
+        if (auraFound) {
+            if (game.user.isGM) {
+                if (this.target && this.target instanceof ARSActor) {
+                    try {
+                        await this?.target?.getToken()?.checkForAuras();
+                    } catch (err) {
+                        console.warn(`${err}`);
+                    }
+                } else if (this.target) {
+                    if (this.target instanceof ARSItem && this?.target?.parent instanceof ARSActor) {
+                        await this.target.refreshEffects();
+                    }
+                }
+            }
+            await this._auraHelper();
+        }
+
+        if (game.user.isGM) {
+            await this._tokenVisionHelper();
+        }
+    }
+
+    /**
+     * return the origin item of this item
+     */
     get originItem() {
         if (!this.target instanceof ARSActor) {
             return null;
