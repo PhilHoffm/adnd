@@ -477,6 +477,10 @@ export class ARSDamage {
         }
 
         let speaker = ChatMessage.getSpeaker({ actor: this.actor });
+
+        //this is so we get all a per dice roll result break down in chat card
+        this.roll.diceToolTip = await this.roll.getTooltip();
+
         let cardData = {
             speaker: speaker,
             flavor: context,
