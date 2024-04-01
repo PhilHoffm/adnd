@@ -368,6 +368,15 @@ export class ARSActor extends Actor {
         await this._postCreate(data, options, userId);
     }
 
+    /** @override onDelete to fiddle with game.party */
+    async _onDelete(options, id) {
+        if (game.user.isGM) {
+            if (game.party) {
+                game.party.render();
+            }
+        }
+    }
+
     // /**@override */
     async _onUpdate(data, options, userId) {
         console.log('actor.js _onUpdate', { data, options, userId });

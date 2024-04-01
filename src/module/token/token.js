@@ -331,6 +331,71 @@ export class ARSTokenDocument extends TokenDocument {
         return this.name;
     }
 
+    /** @override */
+    async _preCreate(data, options, id) {
+        console.log('token.js ARSTokenDocument _preCreate', { data, options, id });
+        await super._preCreate(data, options, id);
+        if (game.user.isGM && game.ars.config.settings.automateLighting) {
+            // set initial light/sight settings checking effects also
+            // we have to do this here on creation, otherwise
+            // updateSight()/updateLight() will cause errors.
+            const light = this?.getLightSettings();
+            const sight = this?.getSightSettings();
+            await this.updateSource({
+                sight: sight,
+                light: light,
+            });
+        }
+    }
+
+    /** @override */
+    async _onUpdate(data, options, id) {
+        console.log('token.js ARSTokenDocument _onUpdate', { data, options, id });
+        await super._onUpdate(data, options, id);
+        if (data.hasOwnProperty('x') || data.hasOwnProperty('y') || data.hasOwnProperty('hidden')) {
+            if (!game.user.isGM) {
+                // refresh ct for vision changes since x/y changed?
+                // this is for when other tokens move
+                // console.log("hooks.js updateToken data", { data });
+                if (game.ars.config.settings.ctShowOnlyVisible) {
+                    ui.combat.render();
+                }
+            }
+            if (game.user.isGM) {
+                // without the timer the token is mid-move sometimes and aura will just get reapplied
+                // if they are stepping out of it. So we wait 1 second.
+                const _timeout1 = setTimeout(async () => await this.checkForAuras(), 1000);
+                // await this.checkForAuras();
+            }
+        }
+    }
+    /** @override */
+    async _onCreate(data, options, id) {
+        console.log('token.js ARSTokenDocument _onCreate', { data, options, id });
+        await super._onCreate(data, options, id);
+        if (game.user.isGM) {
+            if (this.actor.type === 'npc' && !this.actorLink) {
+                await utilitiesManager.postNPCTokenCreate(this);
+            }
+            await this.checkForAuras();
+            await this?.updateSight();
+            await this?.updateLight();
+        }
+    }
+    /** @override */
+    async _onDelete(options, id) {
+        console.log('token.js ARSTokenDocument _onDelete', { options, id });
+        await super._onDelete(options, id);
+        if (game.user.isGM) {
+            const _timeout1 = setTimeout(async () => {
+                for (const tokenObj of canvas.tokens?.placeables) {
+                    tokenObj.document.checkForDanglingAuraEffects();
+                }
+            }, 1000);
+
+            // await this.checkForAuras();
+        }
+    }
     prepareDerivedData() {
         super.prepareDerivedData();
         this.name = this.getName();
@@ -683,16 +748,28 @@ export class ARSTokenDocument extends TokenDocument {
         }
     }
 
+    /**
+     *
+     * Manage aura effects, try and not duplicate, cleanup when missing sources/etc.
+     *
+     * @param {*} token
+     * @param {*} t
+     * @param {*} effect
+     * @param {*} positions
+     * @returns
+     */
     async auraManagement(token, t, effect, positions = undefined) {
         if (!token || !t) return;
 
         const sourceAuraUUID = effect.uuid;
+        //Check that effect isnt applied already
+        const hasAuraEffectAlready = t.document.actor.effects.some((e) => {
+            return e.getFlag('world', 'sourceAuraUUID') === sourceAuraUUID;
+        });
         const auraInfo = effectManager.getAuraInfo(effect);
-        // console.log("token.js auraManagement", { effect, auraInfo })
         if (auraInfo) {
             // if token.object.center doesn't exist, the token is probably being/deleted or loaded in another scene
             const tokenDistance = token?.object?.center ? token.getDistance(t.document, positions) : Infinity;
-            // console.log("token.js auraManagement", { tokenDistance })
 
             // check that token disposition matches what aura is suppose to effect and they are in the aura
             let activeTarget = auraInfo.faction === 'all' || t.document.disposition === auraInfo.disposition;
@@ -705,19 +782,14 @@ export class ARSTokenDocument extends TokenDocument {
             // } else {
             //     activeTarget = false;
             // }
-
             if (activeTarget && tokenDistance < auraInfo.distance) {
                 if (game.ars?.config?.settings?.debugMode)
                     console.log(
                         `token.js auraManagement) ${t.document.name} is within ${token.name}'s aura ${tokenDistance}<=${auraInfo.distance} for effect ${effect.name}`,
                         { token, t, effect, auraInfo }
                     );
-                //Check that effect isnt applied already
-                if (
-                    !t.document.actor.effects.some((e) => {
-                        return e.getFlag('world', 'sourceAuraUUID') === sourceAuraUUID;
-                    })
-                ) {
+
+                if (!hasAuraEffectAlready) {
                     // get any effect that starts with ^aura.* so we can apply them for this aura
                     // strip out ^aura. and leave the rest
                     const auraChanges = effect.changes
@@ -785,7 +857,14 @@ export class ARSTokenDocument extends TokenDocument {
                 // console.log("token.js checkForDanglingAuraEffects", { auraAppliedEffects })
                 for (const ae of auraAppliedEffects) {
                     const effectFromUUID = await fromUuid(ae.flags.world.sourceAuraUUID);
-                    if (!effectFromUUID || effectFromUUID.disabled || effectFromUUID.isSuppressed) {
+                    const parentSceneId = effectFromUUID?.parent.getToken()?.object?.scene?.id;
+                    if (
+                        !effectFromUUID ||
+                        !parentSceneId ||
+                        effectFromUUID.disabled ||
+                        effectFromUUID.isSuppressed ||
+                        parentSceneId != this.object.scene.id
+                    ) {
                         // console.log(`token.js checkForDanglingAuraEffects removing AE`, this.name, { ae }, ae.uuid)
                         await this.actor
                             .deleteEmbeddedDocuments('ActiveEffect', [ae.id])

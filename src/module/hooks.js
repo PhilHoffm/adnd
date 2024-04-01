@@ -209,41 +209,41 @@ export default function () {
     //         }
     //     }
     // });
-    Hooks.on('preCreateToken', function (token, tokenData, options) {
-        console.log('Hooks:preCreateToken', { token, tokenData, options });
+    // Hooks.on('preCreateToken', function (token, tokenData, options) {
+    //     console.log('Hooks:preCreateToken', { token, tokenData, options });
 
-        if (game.user.isGM && game.ars.config.settings.automateLighting) {
-            // set initial light/sight settings checking effects also
-            // we have to do this here on creation, otherwise
-            // updateSight()/updateLight() will cause errors.
-            const light = token?.getLightSettings();
-            const sight = token?.getSightSettings();
-            token.updateSource({
-                sight: sight,
-                light: light,
-            });
-        }
-    });
+    //     if (game.user.isGM && game.ars.config.settings.automateLighting) {
+    //         // set initial light/sight settings checking effects also
+    //         // we have to do this here on creation, otherwise
+    //         // updateSight()/updateLight() will cause errors.
+    //         const light = token?.getLightSettings();
+    //         const sight = token?.getSightSettings();
+    //         token.updateSource({
+    //             sight: sight,
+    //             light: light,
+    //         });
+    //     }
+    // });
 
-    Hooks.on('deleteToken', function (token, options, id) {
-        console.log('Hooks:deleteToken', { token, options, id });
-        if (!game.user.isGM) return;
-        token.checkForAuras();
-    });
+    // Hooks.on('deleteToken', function (token, options, id) {
+    //     console.log('Hooks:deleteToken', { token, options, id });
+    //     if (!game.user.isGM) return;
+    //     token.checkForAuras();
+    // });
     /**
      * Hook to run when a token is created
      */
-    Hooks.on('createToken', async function (token, options, id) {
-        console.log('Hooks:createToken', { token, options, id });
-        if (!game.user.isGM) return;
+    // Hooks.on('createToken', async function (token, options, id) {
+    //     console.log('Hooks:createToken', { token, options, id });
+    //     if (!game.user.isGM) return;
 
-        if (token.actor.type === 'npc' && !token.actorLink) {
-            utilitiesManager.postNPCTokenCreate(token);
-        }
-        await token.checkForAuras();
-        await token?.updateSight();
-        await token?.updateLight();
-    });
+    //     if (token.actor.type === 'npc' && !token.actorLink) {
+    //         utilitiesManager.postNPCTokenCreate(token);
+    //     }
+    //     await token.checkForAuras();
+    //     await token?.updateSight();
+    //     await token?.updateLight();
+    // });
 
     // Hooks.on("updateTokenDocument", async (token, hookData, options, tokenId) => {
     //     console.log("hooks.js updateTokenDocument----------------------->", { token, hookData, options, tokenId });
@@ -254,24 +254,24 @@ export default function () {
     //     }
     // });
 
-    Hooks.on('updateToken', async (token, hookData, options, tokenId) => {
-        // console.log("hooks.js updateToken----------------------->", { token, hookData, options, tokenId });
-        if (hookData.hasOwnProperty('x') || hookData.hasOwnProperty('y') || hookData.hasOwnProperty('hidden')) {
-            if (!game.user.isGM) {
-                // refresh ct for vision changes since x/y changed?
-                // this is for when other tokens move
-                // console.log("hooks.js updateToken data", { data });
-                if (game.ars.config.settings.ctShowOnlyVisible) {
-                    ui.combat.render();
-                }
-            }
-            if (game.user.isGM) {
-                // without the timer the token is mid-move sometimes and aura will just get reapplied
-                // if they are stepping out of it. So we wait 1 second.
-                const _timeout1 = setTimeout(async () => await token.checkForAuras(), 1000);
-            }
-        }
-    });
+    // Hooks.on('updateToken', async (token, hookData, options, tokenId) => {
+    //     // console.log("hooks.js updateToken----------------------->", { token, hookData, options, tokenId });
+    //     if (hookData.hasOwnProperty('x') || hookData.hasOwnProperty('y') || hookData.hasOwnProperty('hidden')) {
+    //         if (!game.user.isGM) {
+    //             // refresh ct for vision changes since x/y changed?
+    //             // this is for when other tokens move
+    //             // console.log("hooks.js updateToken data", { data });
+    //             if (game.ars.config.settings.ctShowOnlyVisible) {
+    //                 ui.combat.render();
+    //             }
+    //         }
+    //         if (game.user.isGM) {
+    //             // without the timer the token is mid-move sometimes and aura will just get reapplied
+    //             // if they are stepping out of it. So we wait 1 second.
+    //             const _timeout1 = setTimeout(async () => await token.checkForAuras(), 1000);
+    //         }
+    //     }
+    // });
 
     // /** refreshToken */
     // Hooks.on('refreshToken', (token, options) => {
@@ -305,17 +305,17 @@ export default function () {
         chatManager.renderChatMessages(app, html, data);
     });
 
-    Hooks.on('deleteActor', (actor, data, id) => {
-        // console.log("hooks.js deleteActor", { actor, data, id });
+    // Hooks.on('deleteActor', (actor, data, id) => {
+    //     // console.log("hooks.js deleteActor", { actor, data, id });
 
-        // this makes sure if a player actor is deleted and its in the party
-        // that the display will update
-        if (game.user.isGM) {
-            if (game.party) {
-                game.party.render();
-            }
-        }
-    });
+    //     // this makes sure if a player actor is deleted and its in the party
+    //     // that the display will update
+    //     if (game.user.isGM) {
+    //         if (game.party) {
+    //             game.party.render();
+    //         }
+    //     }
+    // });
 
     // Hooks.on('updateActor', (actor, hookData, diff, id) => {
     // console.log('hooks.js updateActor', { actor, hookData, diff, id });
@@ -419,17 +419,17 @@ export default function () {
      * This hook fires for all connected clients after the update has been processed.
      *
      */
-    Hooks.on('updateCompendium', (object, documents, options, userId) => {
-        // console.log("hooks.js Hook:updateCompendium", { object, documents, options, userId });
-        // we've disabled the compendium cache method
-        // initLibrary.default();
-        //
-        // for (const actor of game.actors) {
-        //     if (actor.hasSpellSlots && actor.sheet && actor.sheet.rendered) {
-        //         actor.sheet.render(true); //refresh sheet since compendiums were updated and a spell might be gone/added
-        //     }
-        // }
-    });
+    // Hooks.on('updateCompendium', (object, documents, options, userId) => {
+    //     // console.log("hooks.js Hook:updateCompendium", { object, documents, options, userId });
+    //     // we've disabled the compendium cache method
+    //     // initLibrary.default();
+    //     //
+    //     // for (const actor of game.actors) {
+    //     //     if (actor.hasSpellSlots && actor.sheet && actor.sheet.rendered) {
+    //     //         actor.sheet.render(true); //refresh sheet since compendiums were updated and a spell might be gone/added
+    //     //     }
+    //     // }
+    // });
 
     /**
      *  Hover over token hook
@@ -454,28 +454,28 @@ export default function () {
      * Hook to manage start of new combat turn
      *
      */
-    Hooks.on('preUpdateCombat', (combat, updateData, options, userId) => {
-        // console.log("hooks.js Hook: preUpdateCombat", { combat, updateData, options, userId });
-        combatTracker._preUpdateCombat(combat, updateData, options, userId);
-    });
+    // Hooks.on('preUpdateCombat', (combat, updateData, options, userId) => {
+    //     // console.log("hooks.js Hook: preUpdateCombat", { combat, updateData, options, userId });
+    //     combatTracker._preUpdateCombat(combat, updateData, options, userId);
+    // });
     // Hooks.on('createCombat', (combat, updateData, options, userId) => {
     //     // console.log("hooks.js Hook: createCombat START ", { combat, updateData, options, userId });
     // });
-    Hooks.on('updateCombat', async (combat, updateData, options, userId) => {
-        // console.log('hooks.js Hook: updateCombat START ', {
-        //     combat,
-        //     updateData,
-        //     options,
-        //     userId,
-        // });
-        await combatTracker.combatTurn(combat, updateData);
+    // Hooks.on('updateCombat', async (combat, updateData, options, userId) => {
+    //     // console.log('hooks.js Hook: updateCombat START ', {
+    //     //     combat,
+    //     //     updateData,
+    //     //     options,
+    //     //     userId,
+    //     // });
+    //     await combatTracker.combatTurn(combat, updateData);
 
-        for (const actor of game.combat.combatants.map((co) => co.actor)) {
-            if (actor.isOwner && actor.sheet && actor.sheet.rendered) {
-                actor.sheet.render();
-            }
-        } // end for
-    });
+    //     for (const actor of game.combat.combatants.map((co) => co.actor)) {
+    //         if (actor.isOwner && actor.sheet && actor.sheet.rendered) {
+    //             actor.sheet.render();
+    //         }
+    //     } // end for
+    // });
 
     // Hooks.on('combatTurn', (combat, updateData, options, userId) => {
     //     // console.log('hooks.js Hook: combatTurn START ', {
