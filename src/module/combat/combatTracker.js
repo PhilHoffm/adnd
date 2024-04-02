@@ -9,17 +9,17 @@ export class ARSCombatTracker extends CombatTracker {
     async _preCreate(data, options, id) {
         console.log('combatTracker.js ARSCombatTracker _preCreate', { data, options, id });
     }
-    async _onUpdate(data, options, id) {
-        console.log('combatTracker.js ARSCombatTracker _onUpdate', { data, options, id });
+    // async _onUpdate(data, options, id) {
+    //     console.log('combatTracker.js ARSCombatTracker _onUpdate', { data, options, id });
 
-        await this.combatTurn(data, options, id);
+    //     // await this.combatTurn(data, options, id);
 
-        for (const actor of game.combat.combatants.map((co) => co.actor)) {
-            if (actor.isOwner && actor.sheet && actor.sheet.rendered) {
-                actor.sheet.render();
-            }
-        } // end for
-    }
+    //     for (const actor of game.combat.combatants.map((co) => co.actor)) {
+    //         if (actor.isOwner && actor.sheet && actor.sheet.rendered) {
+    //             actor.sheet.render();
+    //         }
+    //     } // end for
+    // }
 
     /** @inheritdoc */
     static get defaultOptions() {
@@ -161,86 +161,22 @@ export class ARSCombatTracker extends CombatTracker {
                 break;
         }
     }
-
-    /**
-     *
-     * function run from hook for updateCombat
-     *
-     * @param {*} combat
-     * @param {*} updateData
-     * @param {*} options
-     * @param {*} userId
-     */
-    // export async function _updateCombat(combat, updateData, options, userId) {
-    async combatTurn(data, options, id) {
-        console.log('combatTracker.js combatTurn 1', { data, options, id }, this);
-        const initVolumeSound = game.settings.get('ars', 'initVolumeSound');
-        const roundUpdate = hasProperty(data, 'round');
-        const turnUpdate = hasProperty(data, 'turn');
-        if (roundUpdate && !game.ars.config.muteInitiativeSound) {
-            const initRoundSound = game.settings.get('ars', 'initRoundSound');
-            const playRoundSound = game.settings.get('ars', 'playRoundSound');
-            if (playRoundSound) {
-                // console.log("combatTracker.js combatTurn playRoundSound", playRoundSound);
-                AudioHelper.play({ src: initRoundSound, volume: initVolumeSound });
-            }
-            // start of the new round
-            if (game.user.isGM) {
-                // we always roll initiative if it's the very first round, so send force boolean
-                await this.reRollInitiative(this.round === 1 && this.turn === 0);
-                this.processNewRound();
-            }
-        } else if (turnUpdate && !game.ars.config.muteInitiativeSound) {
-            const token = this.combatant.token;
-            const playTurnSound = game.settings.get('ars', 'playTurnSound');
-            if (token.isOwner && playTurnSound && this.turn !== 0) {
-                // console.log("combatTracker.js combatTurn playTurnSound", playTurnSound);
-                const initTurnSound = game.settings.get('ars', 'initTurnSound');
-                AudioHelper.play({ src: initTurnSound, volume: initVolumeSound });
-            }
-
-            const panOnInitiative = game.settings.get('ars', 'panOnInitiative');
-            if (panOnInitiative && token.isOwner) {
-                canvas.animatePan({ x: token.x, y: token.y, scale: 0.5, duration: 1000 });
-                // canvas.animatePan({ x: token.data.x, y: token.data.y, scale: Math.max(1, canvas.stage.scale.x), duration: 1000 });
-
-                // this will select the token so vision/etc is updated
-                // if you use the pan option it will instant pan, not the slow method as above
-                // token?.object?.control({ releaseOthers: true, pan: panOnInitiative });
-                token?.object?.control({ releaseOthers: true });
-            }
-
-            // const turnCount = foundry.utils.getProperty(updateData, "turn");
-            // next Combatants Turn
-            if (game.user.isGM) {
-                const combatant = this.combatant;
-                let actionText = combatant.getFlag('world', 'init.action');
-                // for npc version of this...(we persist theirs for dm benefit)
-                if (!actionText) actionText = combatant.token.getFlag('world', 'init.action');
-                const turnDescription = actionText ? actionText : 'General action';
-                const chatOptions = {
-                    rollMode: token.actor.type === 'character' ? game.settings.get('core', 'rollMode') : 'gmroll',
-                };
-                utilitiesManager.chatMessage(
-                    ChatMessage.getSpeaker(),
-                    `${token.name}s' turn`,
-                    `${turnDescription}`,
-                    undefined,
-                    chatOptions
-                );
-            }
-        } else {
-            // console.log("combatTracker.js combatTurn");
-        }
-
-        // console.log("combatTracker.js combatTurn");
-    }
 }
 
 /**
  * Extend Combat to tweak initiative order/etc
  */
 export class ARSCombat extends Combat {
+    async _onUpdate(data, options, id) {
+        console.log('combatTracker.js ARSCombat _onUpdate', { data, options, id });
+
+        await this.combatTurn(data, options, id);
+        for (const actor of game.combat.combatants.map((co) => co.actor)) {
+            if (actor.isOwner && actor.sheet && actor.sheet.rendered) {
+                actor.sheet.render();
+            }
+        }
+    }
     /**@override so we can reset the current initiative indicator to 0 on rollAll*/
     async rollAll(options) {
         const ids = this.combatants.reduce((ids, c) => {
@@ -618,6 +554,78 @@ export class ARSCombat extends Combat {
         tokenDocument.token.unsetFlag('world', 'saveCache');
         //flush is Casting flag
         tokenDocument.token?.combatant.unsetFlag('world', 'initCasting');
+    }
+
+    /**
+     *
+     * function run from hook for updateCombat
+     *
+     * @param {*} combat
+     * @param {*} updateData
+     * @param {*} options
+     * @param {*} userId
+     */
+    // export async function _updateCombat(combat, updateData, options, userId) {
+    async combatTurn(data, options, id) {
+        console.log('combatTracker.js combatTurn 1', { data, options, id }, this);
+        const initVolumeSound = game.settings.get('ars', 'initVolumeSound');
+        const roundUpdate = hasProperty(data, 'round');
+        const turnUpdate = hasProperty(data, 'turn');
+        if (roundUpdate && !game.ars.config.muteInitiativeSound) {
+            const initRoundSound = game.settings.get('ars', 'initRoundSound');
+            const playRoundSound = game.settings.get('ars', 'playRoundSound');
+            if (playRoundSound) {
+                AudioHelper.play({ src: initRoundSound, volume: initVolumeSound });
+            }
+            // start of the new round
+            if (game.user.isGM) {
+                // we always roll initiative if it's the very first round, so send force boolean
+                await this.reRollInitiative(this.round === 1 && this.turn === 0);
+                this.processNewRound();
+            }
+        } else if (turnUpdate && !game.ars.config.muteInitiativeSound) {
+            const token = this.combatant.token;
+            const playTurnSound = game.settings.get('ars', 'playTurnSound');
+            if (token.isOwner && playTurnSound && this.turn !== 0) {
+                const initTurnSound = game.settings.get('ars', 'initTurnSound');
+                AudioHelper.play({ src: initTurnSound, volume: initVolumeSound });
+            }
+
+            const panOnInitiative = game.settings.get('ars', 'panOnInitiative');
+            if (panOnInitiative && token.isOwner) {
+                canvas.animatePan({ x: token.x, y: token.y, scale: 0.5, duration: 1000 });
+                // canvas.animatePan({ x: token.data.x, y: token.data.y, scale: Math.max(1, canvas.stage.scale.x), duration: 1000 });
+
+                // this will select the token so vision/etc is updated
+                // if you use the pan option it will instant pan, not the slow method as above
+                // token?.object?.control({ releaseOthers: true, pan: panOnInitiative });
+                token?.object?.control({ releaseOthers: true });
+            }
+
+            // const turnCount = foundry.utils.getProperty(updateData, "turn");
+            // next Combatants Turn
+            if (game.user.isGM) {
+                const combatant = this.combatant;
+                let actionText = combatant.getFlag('world', 'init.action');
+                // for npc version of this...(we persist theirs for dm benefit)
+                if (!actionText) actionText = combatant.token.getFlag('world', 'init.action');
+                const turnDescription = actionText ? actionText : 'General action';
+                const chatOptions = {
+                    rollMode: token.actor.type === 'character' ? game.settings.get('core', 'rollMode') : 'gmroll',
+                };
+                utilitiesManager.chatMessage(
+                    ChatMessage.getSpeaker(),
+                    `${token.name}s' turn`,
+                    `${turnDescription}`,
+                    undefined,
+                    chatOptions
+                );
+            }
+        } else {
+            // console.log("combatTracker.js combatTurn");
+        }
+
+        // console.log("combatTracker.js combatTurn");
     }
 } // end Class ARSCombat
 

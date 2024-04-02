@@ -387,13 +387,12 @@ export class ARSTokenDocument extends TokenDocument {
         console.log('token.js ARSTokenDocument _onDelete', { options, id });
         await super._onDelete(options, id);
         if (game.user.isGM) {
+            //we have to wait for the token to get deleted so we wait 1000
             const _timeout1 = setTimeout(async () => {
                 for (const tokenObj of canvas.tokens?.placeables) {
                     tokenObj.document.checkForDanglingAuraEffects();
                 }
             }, 1000);
-
-            // await this.checkForAuras();
         }
     }
     prepareDerivedData() {
