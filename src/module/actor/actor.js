@@ -753,7 +753,8 @@ export class ARSActor extends Actor {
         });
 
         // now apply best prof values at specific levels
-        const maxLevel = this.getMaxLevel();
+        // v2 gets profs on evenly divided levels, v0/v1 get them that many levels after 1
+        const maxLevel = game.ars.config.settings.systemVariant == 2 ? this.getMaxLevel() + 1 : this.getMaxLevel();
         for (let level = 1; level < maxLevel; level++) {
             if (level % weaponEarn === 0) {
                 weaponProfs++;
