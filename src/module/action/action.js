@@ -91,9 +91,14 @@ export class ARSAction {
         }
 
         if (!action.id) action.id = randomID(16);
-        action.parentuuid = source.uuid;
+        action.parentuuid = source.parentuuid;
 
         Object.assign(this, action);
+    }
+
+    // Convert the class instance to a simple object
+    toObject() {
+        return Object.assign({}, this);
     }
 
     /**
@@ -112,7 +117,7 @@ export class ARSAction {
         Object.assign(this, actionObject);
 
         // Deep clone specific properties
-        this.sort = actionObject.atIndex;
+        this.sort = actionObject.index;
         this.properties = foundry.utils.deepClone(actionObject.properties);
         this.effectList = foundry.utils.deepClone(actionObject.effectList);
         this.effect = foundry.utils.deepClone(actionObject.effect);
@@ -132,11 +137,12 @@ export class ARSAction {
         // First loop: Create ARSAction instances and group them by name
         for (const action of bundle) {
             // Validate each action item structure
-            if (!action || !action.source || action.atIndex < 0 || !action.name) {
+            if (!action || action.index < 0 || !action.name) {
                 throw new Error('Invalid action structure in bundle');
             }
 
-            const newAction = new ARSAction(action.source, action.atIndex);
+            const newAction = new ARSAction(action, action.index);
+            Object.assign(newAction, action);
             if (!actions[action.name]) {
                 actions[action.name] = [];
             }
@@ -147,7 +153,7 @@ export class ARSAction {
 
         // Second loop: Create ARSActionGroup instances from the grouped actions
         for (const groupName in actions) {
-            const newGroup = new ARSActionGroup(groupName, actions[groupName]);
+            const newGroup = new ARSActionGroup(groupName, 0, actions[groupName]);
             actionGroups.push(newGroup);
         }
 
@@ -162,20 +168,34 @@ export class ARSActionGroup {
     /**
      *
      * @param {String} name
+     * @param {Number} speed
      * @param {Array} actions
      */
-    constructor(name, actions) {
+    constructor(name, speed, actions) {
         this.name = name;
-        this.actions = new Map();
+        this.speedfactor = speed;
+        this.actions = {};
+        // this.actionsMap = new Map();
+
         if (actions) {
-            actions.sort((a, b) => {
-                return a.atIndex - b.atIndex;
-            });
+            // Sort actions
+            actions.sort((a, b) => a.index - b.index);
+
+            // Populate the actions
             for (const action of actions) {
-                action.group = this;
-                this.actions.set(action.id, action);
+                this.add(action);
+                // action.group = this;
+                // this.actions[action.id] = action;
             }
+
+            // Convert actions to actionsMap
+            // this.actionsMap = new Map(Object.entries(this.actions));
         }
+    }
+
+    // Convert the class instance to a simple object
+    toObject() {
+        return Object.assign({}, this);
     }
 
     /**
@@ -186,7 +206,8 @@ export class ARSActionGroup {
      */
     add(action) {
         action.group = this;
-        this.actions.set(action.id, action);
+        // this.actions.set(action.id, action);
+        this.actions[action.id] = action;
 
         return this;
     }
@@ -198,8 +219,10 @@ export class ARSActionGroup {
      * @returns
      */
     remove(action) {
-        action.group = null;
-        this.actions.delete(action.id);
+        if (action && this.actions[action.id]) {
+            action.group = null;
+            delete this.actions[action.id];
+        }
 
         return this;
     }
@@ -217,7 +240,8 @@ export class ARSActionGroup {
         mapArray.sort((a, b) => a[1].sort - b[1].sort);
 
         // Step 3: Create a New Map from the Sorted Array
-        this.actions = new Map(mapArray);
+        // this.actions = new Map(mapArray);
+        this.actions = mapArray;
 
         return this;
     }

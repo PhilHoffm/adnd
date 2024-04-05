@@ -12,6 +12,7 @@ import { ARSCombatTracker, ARSCombat } from './combat/combatTracker.js';
 import { CombatManager } from './combat/combat.js';
 import { PartySidebar } from './sidebar/party.js';
 import { ARSToken, ARSTokenDocument, ARSTokenLayer } from './token/token.js';
+
 import {
     ARSRollTable,
     ARSActiveEffect,
@@ -65,6 +66,7 @@ import * as dialogManager from './dialog.js';
 import * as migrationManager from './system/migration.js';
 import * as initHooks from './hooks.js';
 import * as initHandlebars from './handlebars.js';
+import * as actionsManager from './action/action.js';
 
 Hooks.once('init', async function () {
     console.log('ars | Initializing ARS.System');
@@ -109,6 +111,7 @@ Hooks.once('init', async function () {
         chatManager: chatManager,
         effectManager: effectManager,
         actionManager: actionManager,
+        actionsManager: actionsManager,
         utilitiesManager: utilitiesManager,
         dialogManager: dialogManager,
         combatManager: CombatManager,

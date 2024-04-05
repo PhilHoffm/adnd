@@ -226,6 +226,7 @@ ARS.attackLocations = {
     normal: 'ARS.defensestyle.normal',
     rear: 'ARS.defensestyle.rear',
     shieldless: 'ARS.defensestyle.shieldless',
+    nodex: 'ARS.defensestyle.nodex',
 };
 
 ARS.auraPermissisions = {

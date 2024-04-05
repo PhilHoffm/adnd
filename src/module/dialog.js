@@ -413,6 +413,7 @@ export async function getString(text = '', question = 'Enter the string:', title
  * @param {*} cancelLabel
  * @param {*} title
  * @param {*} flavor
+ * @param {*} weapon
  * @param {*} event
  * @param {*} options
  * @returns { mod, rollMode, acLocation }
@@ -422,6 +423,7 @@ export async function getAttack(
     cancelLabel = game.i18n.localize('ARS.cancel'),
     title = 'Make Attack',
     flavor = '',
+    weapon = undefined,
     event = undefined,
     options = {}
 ) {
@@ -440,6 +442,7 @@ export async function getAttack(
         defmod,
         CONFIG,
         defaultRollMode,
+        weapon,
     });
 
     const _onDialogSubmit = (html) => {
@@ -448,10 +451,14 @@ export async function getAttack(
         modifier = parseInt(form.modifier.value);
         if (isNaN(modifier)) modifier = 0;
         const acLocation = form.acLocation.value;
+        const throwRadio = form.querySelector('input[name="attackStyleThrown"]:checked');
+        const throwInstead = throwRadio ? throwRadio.value === 'thrown' : false;
+
+        console.log('getAttack() throwInstead=', { throwInstead });
 
         attackDice[title.slugify({ strict: true })] = { value: modifier };
         game.user.setFlag('world', 'getAttack', attackDice);
-        const result = { mod: modifier, rollMode: form.rollMode.value, acLocation: acLocation };
+        const result = { mod: modifier, rollMode: form.rollMode.value, acLocation: acLocation, throwInstead: throwInstead };
         // console.log("dialog.js getAttack", { result })
         return result;
     };

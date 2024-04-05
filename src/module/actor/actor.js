@@ -3286,8 +3286,6 @@ export class ARSActor extends Actor {
                 effect: (statusName) => {
                     acTag = 'nodexshield';
                     switch (type) {
-                        case 'ac':
-                            break;
                         case 'attack':
                             _updateFormulas(statusName, -4);
                             break;
@@ -3302,8 +3300,6 @@ export class ARSActor extends Actor {
                 effect: (statusName) => {
                     acTag = 'nodexshield';
                     switch (type) {
-                        case 'ac':
-                            break;
                         case 'attacked':
                             _updateFormulas(statusName, 4);
                             break;
@@ -3334,8 +3330,6 @@ export class ARSActor extends Actor {
                 effect: (statusName) => {
                     acTag = 'rear';
                     switch (type) {
-                        case 'ac':
-                            break;
                         case 'attacked':
                             _updateFormulas(statusName, 2);
                             break;
@@ -3347,8 +3341,6 @@ export class ARSActor extends Actor {
                 effect: (statusName) => {
                     acTag = 'rear';
                     switch (type) {
-                        case 'ac':
-                            break;
                         case 'attacked':
                             _updateFormulas(statusName, 2);
                             break;

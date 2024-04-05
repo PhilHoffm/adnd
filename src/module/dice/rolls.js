@@ -393,20 +393,15 @@ export class ARSRollAttack extends ARSRollCombat {
                 const formula = targetStatusFormula.formula.join(' + ');
                 statusAcMod = utilitiesManager.evaluateFormulaValue(formula, targetStatusFormula.rollData);
             }
-            // console.log('rolls.js _getTargetAc()', { targetStatusFormula });
-
             //TODO: get system.mods.acstatus
             const acstatus = target?.actor.system?.mods?.acstatus?.toLowerCase() || '';
             if (acstatus && this.targetAcLocation === 'normal') {
                 if (acstatus.includes('nodex') && acstatus.includes('noshield')) {
                     this.targetAcLocation = 'nodexshield';
-                    // console.warn(`nodexshield system.mods.acstatus on ${target.name}`, { target });
                 } else if (acstatus.includes('nodex')) {
                     this.targetAcLocation = 'nodex';
-                    // console.warn(`NODEX system.mods.acstatus on ${target.name}`, { target });
                 } else if (acstatus.includes('noshield')) {
                     this.targetAcLocation = 'noshield';
-                    // console.warn(`NOSHIELD system.mods.acstatus on ${target.name}`, { target });
                 } else {
                     console.warn(`Unknown system.mods.acstatus on ${target.name}`, { target });
                 }
@@ -454,6 +449,7 @@ export class ARSRollAttack extends ARSRollCombat {
             game.i18n.localize('ARS.dialog.cancel'),
             game.i18n.localize('ARS.dialog.attackdetails'),
             flavor,
+            this.weapon,
             this.event
         );
         if (situational) {

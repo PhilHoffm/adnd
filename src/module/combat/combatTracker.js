@@ -11,14 +11,6 @@ export class ARSCombatTracker extends CombatTracker {
     }
     // async _onUpdate(data, options, id) {
     //     console.log('combatTracker.js ARSCombatTracker _onUpdate', { data, options, id });
-
-    //     // await this.combatTurn(data, options, id);
-
-    //     for (const actor of game.combat.combatants.map((co) => co.actor)) {
-    //         if (actor.isOwner && actor.sheet && actor.sheet.rendered) {
-    //             actor.sheet.render();
-    //         }
-    //     } // end for
     // }
 
     /** @inheritdoc */
@@ -528,16 +520,9 @@ export class ARSCombat extends Combat {
                             action: lastAction ? lastAction : 'Automated-Initiative',
                         });
                     }
-                    // roll all !npcs
-                    // if (c.isOwner && !c.isNPC && (c.initiative === null)) {
-                    //     await utilitiesManager.rollCombatantInitiative(c, this, true, { formula: c._getInitiativeFormula() });
-                    // }
                 }
             }
             game.ars.config.muteInitiativeSound = false;
-
-            // await this.rollNPC({ messageOptions: { bulkRolls: true, rollMode: 'blindroll' } });
-            // await this.update({ turn: 0 });
         }
     }
 
@@ -624,8 +609,6 @@ export class ARSCombat extends Combat {
         } else {
             // console.log("combatTracker.js combatTurn");
         }
-
-        // console.log("combatTracker.js combatTurn");
     }
 } // end Class ARSCombat
 

@@ -3,6 +3,28 @@
 
     {{#if flavor}}<b>{{{flavor}}}</b>{{/if}}
 
+
+    {{!-- //TODO: experimenting with allowing dual attack type weapons melee/thrown --}}
+    <!-- Attack Type Radio Options -->
+    {{!-- {{#if (eq weapon.system.attack.type 'melee') }}
+        {{#if weapon.system.attack.range.short}}
+            <div class="flexrow">
+                <div class="flexrow">
+                    <div class="dialog-icon"><img src="{{weapon.img}}" data-tooltip="{{localize "ARS.attackType"}}" />
+                    </div>
+                    <div>
+                        {{weapon.name}}
+                    </div>
+                </div>
+                <div>
+                    <input type="radio" name="attackStyleThrown" value="thrown">
+                    <label for="thrown">{{localize "ARS.weaponTypes.thrown"}}</label>
+                </div>
+            </div>
+        {{/if}}
+    {{/if}} --}}
+
+
     <div class="flexrow">
         <div class="flexrow">
             <div class="dialog-icon">
