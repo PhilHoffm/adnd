@@ -60,18 +60,18 @@ export class ARSAction {
      * @param {Number} atIndex sort index number
      *
      */
-    constructor(source, data, atIndex) {
+    constructor(source = {}, data = {}, atIndex = 0) {
         this.sort = atIndex;
         if (data.name) {
             this.name = data.name;
-        } else if (source.name) {
+        } else if (source?.name) {
             this.name = source.name;
         } else {
             this.name = 'unknown';
         }
         if (data.img) {
             this.img = data.img;
-        } else if (source.img) {
+        } else if (source?.img) {
             this.img = source.img;
         } else {
             this.img = ARS.icons.general.combat.cast;
@@ -95,12 +95,13 @@ export class ARSAction {
         this.magicpotency = data.magicpotency || 0;
         this.properties = data.properties || [];
 
-        if (!this.id) this.id = randomID(16);
-        this.parentuuid = source.parentuuid ? source.parentuuid : undefined;
+        this.id = data.id || randomID(16);
+        this.parentuuid = source?.parentuuid ? source.parentuuid : undefined;
     }
 
     serialize() {
         return {
+            id: this.id,
             sort: this.sort,
             name: this.name,
             img: this.img,
@@ -157,12 +158,14 @@ export class ARSAction {
      *
      * Convert an old actions bundle to ARSActionGroup
      *
+     * @param {Object} actionSource
      * @param {Object} bundle
      * @returns
      */
-    static convertFromActionBundle(bundle) {
+    static convertFromActionBundle(actionSource, bundle) {
         if (!Array.isArray(bundle) || bundle.length === 0) {
-            throw new Error('Invalid or empty bundle provided');
+            // throw new Error('Invalid or empty bundle provided');
+            return [];
         }
 
         const actions = {};
@@ -173,7 +176,6 @@ export class ARSAction {
                 throw new Error('Invalid action structure in bundle');
             }
 
-            const actionSource = fromUuidSync(action.parentuuid);
             const newAction = new ARSAction(actionSource, action, action.index);
             if (!actions[action.name]) {
                 actions[action.name] = [];
@@ -181,7 +183,7 @@ export class ARSAction {
             actions[action.name].push(newAction);
         }
 
-        const actionGroups = [];
+        const actionGroups = new Map();
 
         // Second loop: Create ARSActionGroup instances from the grouped actions
         for (const groupName in actions) {
@@ -190,7 +192,8 @@ export class ARSAction {
             const speed = actionWithSpeed ? actionWithSpeed.speed : 0;
 
             const newGroup = new ARSActionGroup(groupName, speed, groupActions);
-            actionGroups.push(newGroup);
+            // actionGroups.push(newGroup);
+            actionGroups.set(newGroup.id, newGroup);
         }
 
         return actionGroups;
@@ -210,18 +213,17 @@ export class ARSActionGroup {
     constructor(name, speed, actions = []) {
         this.name = name;
         this.speedfactor = speed;
-        this.actions = {};
-        this.actionsMap = new Map();
+        this.id = randomID(16);
+        this.actions = new Map();
 
         actions.forEach((action) => {
-            if (typeof action !== 'object' || action.index === undefined) {
+            if (typeof action !== 'object' || action.sort === undefined) {
                 throw new Error('Invalid action structure');
             }
         });
 
         actions.sort((a, b) => a.index - b.index);
         actions.forEach((action) => this.add(action));
-        this.actionsMap = new Map(Object.entries(this.actions));
     }
 
     // Convert the class instance to a simple object
@@ -231,10 +233,10 @@ export class ARSActionGroup {
 
     /** when sort changes, use this to re-sort */
     sortActions() {
-        const sortedActions = Array.from(this.actionsMap.values()).sort((a, b) => a.index - b.index);
-        this.actionsMap.clear();
+        const sortedActions = Array.from(this.actions.values()).sort((a, b) => a.index - b.index);
+        this.actions.clear();
         sortedActions.forEach((action) => {
-            this.actionsMap.set(action.id, action);
+            this.actions.set(action.id, action);
         });
     }
 
@@ -246,11 +248,11 @@ export class ARSActionGroup {
      * @param {ARSAction} actionTarget
      */
     moveAction(actionToMove, actionTarget) {
-        if (!this.actionsMap.has(actionToMove.id)) {
+        if (!this.actions.has(actionToMove.id)) {
             throw new Error('actionToMove not found in the group');
         }
 
-        let actionList = Array.from(this.actionsMap.values());
+        let actionList = Array.from(this.actions.values());
 
         // Remove actionToMove from its current position
         actionList = actionList.filter((action) => action.id !== actionToMove.id);
@@ -265,10 +267,10 @@ export class ARSActionGroup {
         actionList.splice(targetIndex, 0, actionToMove);
 
         // Update the index and sort value for each action based on its new position
-        this.actionsMap.clear();
+        this.actions.clear();
         actionList.forEach((action, index) => {
             action.sort = index; // Update the action's sort property to match its index
-            this.actionsMap.set(action.id, action);
+            this.actions.set(action.id, action);
         });
     }
 
@@ -280,8 +282,7 @@ export class ARSActionGroup {
      */
     add(action) {
         action.group = this;
-        this.actions[action.id] = action;
-        this.actionsMap.set(action.id, action);
+        this.actions.set(action.id, action);
     }
 
     /**
@@ -292,10 +293,9 @@ export class ARSActionGroup {
      */
     remove(action) {
         const actionId = action.id;
-        if (action && this.actions[actionId]) {
+        if (action) {
             action.group = null;
-            delete this.actions[actionId];
-            this.actionsMap.delete(actionId); // Remove from the actionsMap
+            this.actions.delete(actionId); // Remove from the actions
         }
 
         return this;
@@ -304,7 +304,7 @@ export class ARSActionGroup {
     /** serialize data for save to database */
     serialize() {
         const actionsSerialized = [];
-        for (const [id, action] of Object.entries(this.actions)) {
+        for (const action of this.actions.values()) {
             actionsSerialized.push(action.serialize());
         }
 

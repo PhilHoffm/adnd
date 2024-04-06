@@ -6,6 +6,7 @@ import { ARSCardPopout } from '../apps/cardPopout.js';
 import * as effectManager from '../effect/effects.js';
 import * as dialogManager from '../dialog.js';
 import * as debug from '../debug.js';
+import { ARSAction, ARSActionGroup } from '../action/action.js';
 import { ARSRoll, ARSRollAttack, ARSRollBase, ARSRollCombat, ARSRollDamage, ARSRollInitiative } from '../dice/rolls.js';
 
 /**
@@ -548,6 +549,8 @@ export class ARSActor extends Actor {
         // add some data that can be referenced in formulas.
         this.system.initStatusMod = this.initiativeModifier;
         this.system.initSizeMod = this.initiativeModifierForSize;
+
+        this.actionGroups = ARSAction.convertFromActionBundle(this, this.system.actions);
     }
 
     /**

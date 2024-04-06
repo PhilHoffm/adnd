@@ -5,6 +5,7 @@ import * as effectManager from '../effect/effects.js';
 import * as utilitiesManager from '../utilities.js';
 import * as action from '../apps/action.js';
 import { ARSCardPopout } from '../apps/cardPopout.js';
+import { ARSAction, ARSActionGroup } from '../action/action.js';
 import * as debug from '../debug.js';
 
 /**
@@ -88,11 +89,10 @@ export class ARSItem extends Item {
                     this.ammoCount = parseInt(this.ammo.system.quantity) || 0;
                 }
             }
-            // // console.log("item.js prepareDerivedData this.actor", this, this.actor);
-            // if (this.actor?.data) action.populateFormulaEvals(this.actor, this.system.actions);
-
             this._prepareContains();
         });
+
+        this.actionGroups = ARSAction.convertFromActionBundle(this, this.system.actions);
     }
 
     /**
