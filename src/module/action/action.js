@@ -229,6 +229,49 @@ export class ARSActionGroup {
         return Object.assign({}, this);
     }
 
+    /** when sort changes, use this to re-sort */
+    sortActions() {
+        const sortedActions = Array.from(this.actionsMap.values()).sort((a, b) => a.index - b.index);
+        this.actionsMap.clear();
+        sortedActions.forEach((action) => {
+            this.actionsMap.set(action.id, action);
+        });
+    }
+
+    /**
+     *
+     * move actiontoMove action to before actionTarget or to end if no actionTarget
+     *
+     * @param {ARSAction} actionToMove
+     * @param {ARSAction} actionTarget
+     */
+    moveAction(actionToMove, actionTarget) {
+        if (!this.actionsMap.has(actionToMove.id)) {
+            throw new Error('actionToMove not found in the group');
+        }
+
+        let actionList = Array.from(this.actionsMap.values());
+
+        // Remove actionToMove from its current position
+        actionList = actionList.filter((action) => action.id !== actionToMove.id);
+
+        // Determine the insertion index for actionToMove
+        let targetIndex = actionTarget ? actionList.findIndex((action) => action.id === actionTarget.id) : actionList.length;
+        if (actionTarget && targetIndex === -1) {
+            throw new Error('actionTarget not found in the group');
+        }
+
+        // Insert actionToMove at the target index or at the end if actionTarget is null
+        actionList.splice(targetIndex, 0, actionToMove);
+
+        // Update the index and sort value for each action based on its new position
+        this.actionsMap.clear();
+        actionList.forEach((action, index) => {
+            action.sort = index; // Update the action's sort property to match its index
+            this.actionsMap.set(action.id, action);
+        });
+    }
+
     /**
      * Add action to group
      *
