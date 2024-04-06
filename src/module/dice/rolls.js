@@ -1124,6 +1124,21 @@ export class ARSRollSave extends ARSRollCombat {
         // console.log('rolls.js ARSRollSave constructor', this);
     }
 
+    _getActionSaveFormula() {
+        let bonusFormula = [],
+            rollData;
+        const formulaName = 'actionSave';
+        const savingSource = this.target ? this.target.actor : this.actor;
+        if (this.action?.saveCheck?.formula) {
+            const actionSave = utilitiesManager.evaluateFormulaValue(this.action.saveCheck.formula, savingSource.getRollData());
+
+            bonusFormula.push(`@${formulaName}`);
+            rollData = { actionSave };
+        }
+
+        if (bonusFormula.length) return { formula: bonusFormula, rollData };
+        else return undefined;
+    }
     _getSaveEffectFormula() {
         let bonusFormula = [],
             rollData;
@@ -1176,6 +1191,8 @@ export class ARSRollSave extends ARSRollCombat {
         const situational = this.options.skipSitiational || forceSkip ? undefined : await this._getSaveSitational();
         if (!this.options.skipSitiational && !forceSkip && situational && situational.cancel) return undefined;
 
+        const saveActionFormula = this._getActionSaveFormula();
+
         const saveEffectFormula = await this._getSaveEffectFormula();
 
         const saveSelfStatusFormula = this?.token
@@ -1220,6 +1237,7 @@ export class ARSRollSave extends ARSRollCombat {
         // Define an array of formula types
         const formulaTypes = [
             situational,
+            saveActionFormula,
             triggerTargetFormula,
             triggerAttackerFormula,
             saveEffectFormula,
