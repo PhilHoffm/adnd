@@ -57,19 +57,24 @@ export class ARSAction {
      *
      * @param {Object} source actor, item
      * @param {Number} atIndex where in the actions list should this be placed?
+     * @param {Number} atIndex sort index number
+     *
      */
     constructor(source, data, atIndex) {
         this.sort = atIndex;
-        if (source?.name) {
+        if (data.name) {
+            this.name = data.name;
+        } else if (source.name) {
             this.name = source.name;
         } else {
-            this.name = data.name ? data.name : 'unknown';
+            this.name = 'unknown';
         }
-        if (source?.img) {
+        if (data.img) {
+            this.img = data.img;
+        } else if (source.img) {
             this.img = source.img;
         } else {
-            // set the default image on action if object unset, to "cast" as it's the default new action type.
-            this.img = data.img ? data.img : ARS.icons.general.combat.cast;
+            this.img = ARS.icons.general.combat.cast;
         }
         this.ability = data.ability || 'none';
         this.type = data.type || 'cast';
@@ -116,43 +121,6 @@ export class ARSAction {
         };
     }
 
-    // constructor(source, atIndex = 0, inGroup = '') {
-    //     let action = duplicate(game.system.template.Item['action']);
-    //     if (action.templates instanceof Array) {
-    //         action.templates.forEach((t) => {
-    //             action = mergeObject(action, game.system.template.Item.templates[t]);
-    //         });
-    //     }
-
-    //     // add save and ability check templates into action as well, will be action[x].save/action[x].abilityCheck
-    //     action = mergeObject(action, game.system.template.Item['saveCheck']);
-    //     action = mergeObject(action, game.system.template.Item['castShapeProperties']);
-    //     action = mergeObject(action, game.system.template.Item['abilityCheck']);
-    //     action.id = randomID(16);
-    //     delete action.templates;
-
-    //     action.index = atIndex;
-    //     action.sort = atIndex;
-    //     if (inGroup) {
-    //         action.name = inGroup;
-    //     } else if (source && source.name) {
-    //         action.name = source.name;
-    //     } else {
-    //         action.name = 'unknown';
-    //     }
-    //     if (source && source.img) {
-    //         action.img = source.img;
-    //     } else {
-    //         // set the default image on action if object unset, to "cast" as it's the default new action type.
-    //         action.img = ARS.icons.general.combat.cast;
-    //     }
-
-    //     if (!action.id) action.id = randomID(16);
-    //     action.parentuuid = source.parentuuid;
-
-    //     Object.assign(this, action);
-    // }
-
     // Convert the class instance to a simple object
     toObject() {
         return Object.assign({}, this);
@@ -162,9 +130,11 @@ export class ARSAction {
      *
      * Create ARSAction from raw actionObject (not ARSAction yet)
      *
+     * Used for conversion of old actions to ARSAction
+     *
      * @param {Object} actionObject
      */
-    createFromAction(actionObject) {
+    static createFromOldAction(actionObject) {
         // Copy all enumerable properties from actionObject to this
         if (typeof actionObject !== 'object' || actionObject === null) {
             throw new Error('Invalid actionObject provided to ARSAction createFromAction');
@@ -237,18 +207,18 @@ export class ARSActionGroup {
      * @param {Number} speed
      * @param {Array} actions
      */
-    constructor(name, speed, actions) {
+    constructor(name, speed, actions = []) {
         this.name = name;
         this.speedfactor = speed;
         this.actions = {};
         this.actionsMap = new Map();
 
-        if (actions) {
-            this.initializeActions(actions);
-        }
-    }
+        actions.forEach((action) => {
+            if (typeof action !== 'object' || action.index === undefined) {
+                throw new Error('Invalid action structure');
+            }
+        });
 
-    initializeActions(actions) {
         actions.sort((a, b) => a.index - b.index);
         actions.forEach((action) => this.add(action));
         this.actionsMap = new Map(Object.entries(this.actions));
@@ -303,7 +273,7 @@ export class ARSActionGroup {
     }
 
     /** deserilize data into class based style for ease of use */
-    static deserialize(data) {
+    static deserialize(data = {}) {
         const actions = [];
 
         if (data.actions) {
@@ -314,27 +284,9 @@ export class ARSActionGroup {
 
         return new ARSActionGroup(data.name, data.speedfactor, actions);
     }
-    /**
-     * Sort actions in group by order values
-     *
-     * @returns
-     */
-    sort() {
-        // Step 1: Convert Map to Array
-        let mapArray = Array.from(this.actions);
-
-        // Step 2: Sort the Array based on the 'sort' property of the objects
-        mapArray.sort((a, b) => a[1].sort - b[1].sort);
-
-        // Step 3: Create a New Map from the Sorted Array
-        // this.actions = new Map(mapArray);
-        this.actions = mapArray;
-
-        return this;
-    }
 
     /** serialize an array of ARSActionGroup class objects */
-    static serializeGroups(allGroups) {
+    static serializeGroups(allGroups = []) {
         const serializedGroups = [];
         for (const group of allGroups) {
             serializedGroups.push(group.serialize());
@@ -344,7 +296,7 @@ export class ARSActionGroup {
     }
 
     /** deserialize an array of serialized ARSActionGroup objects */
-    static deserializeGroups(serializedGroups) {
+    static deserializeGroups(serializedGroups = []) {
         const allGroups = [];
         for (const serializedGroup of serializedGroups) {
             const group = ARSActionGroup.deserialize(serializedGroup);
