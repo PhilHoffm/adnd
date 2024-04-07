@@ -559,8 +559,8 @@
                 "itemDescription"
             ],
             "proficiencies": {
-                "weapon": 0,
-                "skill": 0
+                "weapon": "",
+                "skill": ""
             },
             "abilityList": [
 
@@ -634,6 +634,10 @@
                 "itemDescription",
                 "itemDetails"
             ],
+            "proficiencies": {
+                "weapon": "",
+                "skill": ""
+            },
             "abilityList": [
 
             ]

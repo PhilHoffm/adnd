@@ -751,11 +751,22 @@ export class ARSActor extends Actor {
         // check backgrounds for extra weapon/skill prof points
         this.backgrounds.forEach((backgroundEntry) => {
             if (backgroundEntry.system.proficiencies.weapon)
-                weaponProfs += parseInt(backgroundEntry.system.proficiencies.weapon) || 0;
+                weaponProfs +=
+                    utilitiesManager.evaluateFormulaValue(backgroundEntry.system.proficiencies.weapon, this.getRollData()) || 0;
             if (backgroundEntry.system.proficiencies.skill)
-                skillProfs += parseInt(backgroundEntry.system.proficiencies.skill) || 0;
+                skillProfs +=
+                    utilitiesManager.evaluateFormulaValue(backgroundEntry.system.proficiencies.skill, this.getRollData()) || 0;
         });
 
+        //get race system.proficiencies.weapon|skill formula profs
+        this.races.forEach((racesEntry) => {
+            if (racesEntry.system.proficiencies.weapon)
+                weaponProfs +=
+                    utilitiesManager.evaluateFormulaValue(racesEntry.system.proficiencies.weapon, this.getRollData()) || 0;
+            if (racesEntry.system.proficiencies.skill)
+                skillProfs +=
+                    utilitiesManager.evaluateFormulaValue(racesEntry.system.proficiencies.skill, this.getRollData()) || 0;
+        });
         // now apply best prof values at specific levels
         // v2 gets profs on evenly divided levels, v0/v1 get them that many levels after 1
         const maxLevel = game.ars.config.settings.systemVariant == 2 ? this.getMaxLevel() + 1 : this.getMaxLevel();
