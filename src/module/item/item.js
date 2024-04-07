@@ -92,7 +92,8 @@ export class ARSItem extends Item {
             this._prepareContains();
         });
 
-        this.actionGroups = ARSAction.convertFromActionBundle(this, this.system.actions);
+        //TODO: work on the new actions functionality
+        // this.actionGroups = ARSAction.convertFromActionBundle(this, this.system.actions);
     }
 
     /**
