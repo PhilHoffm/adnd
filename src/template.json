@@ -689,32 +689,53 @@
             "value": ""
         },
         "action": {
-            "img": "",
-            "templates": [
-                "itemDescription"
-            ],
+            "img": "icons/weapons/staves/staff-ornate-red.webp",
             "ability": "none",
+            "castShapeAngle": {
+                "formula": ""
+            },
+            "castShapeLength": {
+                "formula": ""
+            },
+            "castShapeRadius": {
+                "formula": ""
+            },
+            "castShapeWidth": {
+                "formula": ""
+            },
+            "castShapeProperties": {
+                "castShapeRadius": {
+                    "formula": ""
+                },
+                "range": {
+                    "formula": ""
+                },
+                "inRangeColor": "#f2ed69",
+                "outOfRangeColor": "#a80000"
+            },
             "type": "cast",
             "targeting": "",
+            "targetShape": {
+                "type": "circle"
+            },
+            "targetShapeSelection": {
+                "type": "all"
+            },
             "successAction": "",
             "formula": "",
-            "otherdmg": [
-
-            ],
-            "effectList": [
-
-            ],
+            "otherdmg": [],
+            "effectList": [],
             "effect": {
                 "duration": {
                     "formula": "",
                     "type": "round"
                 },
-                "changes": [
-
-                ]
+                "changes": []
             },
+            "itemList": [],
             "speed": 0,
             "damagetype": "slashing",
+            "dmonlytext": "",
             "resource": {
                 "type": "none",
                 "itemId": "",
@@ -727,7 +748,12 @@
                 }
             },
             "magicpotency": 0,
-            "properties": []
+            "misc": "",
+            "properties": [],
+            "saveCheck": {
+                "formula": "",
+                "type": "spell"
+            }
         },
         "npclist": {
             "id": "",

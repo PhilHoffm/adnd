@@ -77,15 +77,32 @@ export class ARSAction {
             this.img = ARS.icons.general.combat.cast;
         }
         this.ability = data.ability || 'none';
+
+        this.castShapeAngle = data.castShapeAngle || { formula: '' };
+        this.castShapeLength = data.castShapeLength || { formula: '' };
+        this.castShapeRadius = data.castShapeRadius || { formula: '' };
+        this.castShapeWidth = data.castShapeWidth || { formula: '' };
+        this.castShapeProperties = data.castShapeProperties || {
+            castShapeRadius: { formula: '' },
+            range: { formula: '' },
+            inRangeColor: '#f2ed69',
+            outOfRangeColor: '#a80000',
+        };
+
         this.type = data.type || 'cast';
         this.targeting = data.targeting || '';
+        this.targetShape = data.targetShape || { type: 'circle' };
+        this.targetShapeSelection = data.targetShapeSelection || { type: 'all' };
+
         this.successAction = data.successAction || '';
         this.formula = data.formula || '';
         this.otherdmg = data.otherdmg || [];
         this.effectList = data.effectList || [];
         this.effect = data.effect || { duration: { formula: '', type: 'round' }, changes: [] };
+        this.itemList = data.itemList || [];
         this.speed = data.speed || 0;
         this.damagetype = data.damagetype || 'slashing';
+        this.dmonlytext = data.dmonlytext || '';
         this.resource = data.resource || {
             type: 'none',
             itemId: '',
@@ -93,7 +110,10 @@ export class ARSAction {
             count: { cost: 1, min: 0, max: 1, value: 0 },
         };
         this.magicpotency = data.magicpotency || 0;
+        this.misc = data.misc || '';
         this.properties = data.properties || [];
+
+        this.saveCheck = data.saveCheck || { formula: '', type: 'spell' };
 
         this.id = data.id || randomID(16);
         this.parentuuid = source?.parentuuid ? source.parentuuid : undefined;
@@ -106,18 +126,29 @@ export class ARSAction {
             name: this.name,
             img: this.img,
             ability: this.ability,
+            castShapeAngle: this.castShapeAngle,
+            castShapeLength: this.castShapeLength,
+            castShapeRadius: this.castShapeRadius,
+            castShapeWidth: this.castShapeWidth,
+            castShapeProperties: this.castShapeProperties,
             type: this.type,
             targeting: this.targeting,
+            targetShape: this.targetShape,
+            targetShapeSelection: this.targetShapeSelection,
             successAction: this.successAction,
             formula: this.formula,
             otherdmg: this.otherdmg,
             effectList: this.effectList,
             effect: this.effect,
+            itemList: this.itemList,
             speed: this.speed,
             damagetype: this.damagetype,
+            dmonlytext: this.dmonlytext,
             resource: this.resource,
             magicpotency: this.magicpotency,
+            misc: this.misc,
             properties: this.properties,
+            saveCheck: this.saveCheck,
             parentuuid: this.parentuuid,
         };
     }

@@ -551,7 +551,7 @@ export class ARSActor extends Actor {
         this.system.initSizeMod = this.initiativeModifierForSize;
 
         //TODO: work on the new actions functionality
-        // this.actionGroups = ARSAction.convertFromActionBundle(this, this.system.actions);
+        this.actionGroups = ARSAction.convertFromActionBundle(this, this.system.actions);
     }
 
     /**
