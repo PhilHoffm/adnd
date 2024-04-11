@@ -835,9 +835,9 @@ export class ARSTokenDocument extends TokenDocument {
                     console.log('token.js auraManagement out of AURA REMOVE', {
                         matchingIds,
                     });
-                        await t.document.actor.deleteEmbeddedDocuments('ActiveEffect', matchingIds)
-                        .catch((err) =>console.error(`Error deleting aura effect ${err}`));                        
-                    }
+                    await t.document.actor
+                        .deleteEmbeddedDocuments('ActiveEffect', matchingIds)
+                        .catch((err) => console.error(`Error deleting aura effect ${err}`));
                 }
             }
         }

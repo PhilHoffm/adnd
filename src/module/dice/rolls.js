@@ -1128,7 +1128,8 @@ export class ARSRollSave extends ARSRollCombat {
         let bonusFormula = [],
             rollData;
         const formulaName = 'actionSave';
-        const savingSource = this.target ? this.target.actor : this.actor;
+        // const savingSource = this.target ? this.target.actor : this.actor;
+        const savingSource = this.actor;
         if (this.action?.saveCheck?.formula) {
             const actionSave = utilitiesManager.evaluateFormulaValue(this.action.saveCheck.formula, savingSource.getRollData());
 
