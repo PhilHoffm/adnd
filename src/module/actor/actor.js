@@ -550,6 +550,10 @@ export class ARSActor extends Actor {
         this.system.initStatusMod = this.initiativeModifier;
         this.system.initSizeMod = this.initiativeModifierForSize;
 
+        const maxHp = this.system.attributes.hp.max;
+        const currentHp = this.system.attributes.hp.value;
+        this.system.attributes.hp.percent = Math.round((currentHp / maxHp) * 100);
+
         //TODO: work on the new actions functionality
         this.actionGroups = ARSAction.convertFromActionBundle(this, this.system.actions);
     }
