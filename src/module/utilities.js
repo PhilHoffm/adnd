@@ -2354,7 +2354,7 @@ export function getTriggerFormula(
     /** update rollData/bonusFormula */
     function _updateFormulas(effect, triggerType, details) {
         //TODO: might can remove the details.type on the key here
-        const formulaKey = safeKey(`effect.${effect.name}.${directionType}.${triggerType}`);
+        const formulaKey = safeKey(`effect.${effect?.name ? effect.name : 'trigger'}.${directionType}.${triggerType}`);
         const formulaTag = `@${formulaKey}`;
         if (!bonusFormula.includes(formulaTag)) bonusFormula.push(formulaTag);
         if (typeof rollData[formulaKey] !== 'number') {
