@@ -151,6 +151,39 @@
                         </div>
                         <p class="notes">{{localize "SETTINGS.audioTriggerRangeCritTT"}}</p>
                     </div>
+
+                    {{!-- displacement --}}
+                    <div class="form-group">
+                        <label>{{localize "SETTINGS.audioTriggerDisplacement"}}</label>
+                        <div class="form-fields">
+                            <input type="text" name="audioTriggerDisplacement" value="{{audioTriggerDisplacement}}"
+                                data-dtype="String" style="flex-basis: unset; flex-grow: 1;"><i
+                                class="file-picker fas fa-file-import fa-fw"></i>
+                        </div>
+                        <p class="notes">{{localize "SETTINGS.audioTriggerDisplacementTT"}}</p>
+                    </div>
+
+                    {{!-- mirror-image --}}
+                    <div class="form-group">
+                        <label>{{localize "SETTINGS.audioTriggerMirrorImage"}}</label>
+                        <div class="form-fields">
+                            <input type="text" name="audioTriggerMirrorImage" value="{{audioTriggerMirrorImage}}"
+                                data-dtype="String" style="flex-basis: unset; flex-grow: 1;"><i
+                                class="file-picker fas fa-file-import fa-fw"></i>
+                        </div>
+                        <p class="notes">{{localize "SETTINGS.audioTriggerMirrorImageTT"}}</p>
+                    </div>
+                    {{!-- stone skin --}}
+                    <div class="form-group">
+                        <label>{{localize "SETTINGS.audioTriggerStoneSkin"}}</label>
+                        <div class="form-fields">
+                            <input type="text" name="audioTriggerStoneSkin" value="{{audioTriggerStoneSkin}}"
+                                data-dtype="String" style="flex-basis: unset; flex-grow: 1;"><i
+                                class="file-picker fas fa-file-import fa-fw"></i>
+                        </div>
+                        <p class="notes">{{localize "SETTINGS.audioTriggerStoneSkinTT"}}</p>
+                    </div>
+
                     <div class="form-group">
                         <label>{{localize "SETTINGS.audioTriggerDeath"}}</label>
                         <div class="form-fields">
@@ -160,6 +193,8 @@
                         </div>
                         <p class="notes">{{localize "SETTINGS.audioTriggerDeathTT"}}</p>
                     </div>
+
+
                     <div class="form-group">
                         <label>{{localize "SETTINGS.audioTriggerUnconscious"}}</label>
                         <div class="form-fields">

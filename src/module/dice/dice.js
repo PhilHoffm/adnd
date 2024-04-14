@@ -571,11 +571,11 @@ export class ARSDice {
             await rollFunction.call(attackRoll);
 
             // deal with stoneskin/mirror image/displacement
-            const { label, hitSuccess } = await this._handleOnHitSpecials(target, attackRoll);
+            const { label, hitSuccess, sound } = await this._handleOnHitSpecials(target, attackRoll);
 
             // play audio/show message
             this._playAttackSounds(attackRoll);
-            this._sendAttackMessage(attackRoll, label, hitSuccess);
+            this._sendAttackMessage(attackRoll, label, hitSuccess, sound);
 
             if (target) {
                 // auto checks/saves/damage
@@ -765,9 +765,10 @@ export class ARSDice {
      * @param {*} roll
      * @param {*} label
      * @param {*} hitSuccess
+     * @param {*} sound
      * @returns
      */
-    async _sendAttackMessage(roll, label, hitSuccess) {
+    async _sendAttackMessage(roll, label, hitSuccess, sound = '') {
         // force miss if displaced/mirror/stoneskin even on 20
         const labelLower = label?.toLowerCase();
         const conditionsMiss = ['displaced', 'struck mirror', 'struck stoneskin'];
@@ -813,6 +814,7 @@ export class ARSDice {
             speaker: sourceSpeaker,
             roll: roll,
             rollMode: roll.rollMode,
+            sound: sound,
             type: game.ars.const.CHAT_MESSAGE_TYPES.ROLL,
             flags: {
                 world: {
@@ -837,13 +839,14 @@ export class ARSDice {
      *
      * @param {*} target
      * @param {*} roll
-     * @returns { label, hitSuccess }
+     * @returns { label, hitSuccess, sound }
      */
     async _handleOnHitSpecials(target, roll) {
         let label = '';
+        let sound = '';
         let hitSuccess = roll.success;
 
-        if (!target) return { label, hitSuccess };
+        if (!target) return { label, hitSuccess, sound };
 
         /**
          *
@@ -875,6 +878,7 @@ export class ARSDice {
                     //STONESKIN HIT
                     hitSuccess = false;
                     label += ' STRUCK STONESKIN ';
+                    sound = game.settings.get('ars', 'audioTriggerStoneSkin');
                     if (change.value - 1 <= 0) depletedEffect.push(effect.id);
                     else effectChangeReductionHelper(effect, chindex);
                 }
@@ -904,6 +908,7 @@ export class ARSDice {
                         // remove a mirror
                         hitSuccess = false;
                         label += ' STRUCK MIRROR ';
+                        sound = game.settings.get('ars', 'audioTriggerMirrorImage');
                         if (change.value - 1 <= 0) depletedEffect.push(effect.id);
                         else effectChangeReductionHelper(effect, chindex);
                     }
@@ -922,6 +927,7 @@ export class ARSDice {
                 targetToken?.combatant?.setFlag('world', `displaced.${this.actor.uuid}`, true);
                 hitSuccess = false;
                 label += ' DISPLACED ';
+                sound = game.settings.get('ars', 'audioTriggerDisplacement');
             }
             if (!targetToken?.combatant) {
                 if (game.user.isGM)
@@ -971,6 +977,6 @@ export class ARSDice {
                 sourceActorId: this.actor.id,
                 effectIds: depletedEffect,
             });
-        return { label, hitSuccess };
+        return { label, hitSuccess, sound };
     }
 } // -------------------------------------------------------- END ARSDice

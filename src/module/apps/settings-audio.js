@@ -38,6 +38,11 @@ export class ARSSettingsAudio extends FormApplication {
             audioTriggerRangeHit: await game.settings.get('ars', 'audioTriggerRangeHit'),
             audioTriggerRangeMiss: await game.settings.get('ars', 'audioTriggerRangeMiss'),
             audioTriggerRangeCrit: await game.settings.get('ars', 'audioTriggerRangeCrit'),
+
+            audioTriggerDisplacement: await game.settings.get('ars', 'audioTriggerDisplacement'),
+            audioTriggerMirrorImage: await game.settings.get('ars', 'audioTriggerMirrorImage'),
+            audioTriggerStoneSkin: await game.settings.get('ars', 'audioTriggerStoneSkin'),
+
             audioTriggerCast: await game.settings.get('ars', 'audioTriggerCast'),
             audioTriggerDeath: await game.settings.get('ars', 'audioTriggerDeath'),
             audioTriggerUnconscious: await game.settings.get('ars', 'audioTriggerUnconscious'),

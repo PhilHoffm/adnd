@@ -484,6 +484,46 @@ export const registerSystemSettings = function () {
         },
         type: String,
     });
+
+    //const audioTriggerDisplacement = game.settings.get("ars", "audioTriggerDisplacement");
+    game.settings.register('ars', 'audioTriggerDisplacement', {
+        name: 'SETTINGS.audioTriggerDisplacement',
+        hint: 'SETTINGS.audioTriggerDisplacementTT',
+        scope: 'world',
+        config: false,
+        default: ARS.sounds.combat['special-displacement'],
+        onChange: (audioTriggerDisplacement) => {
+            CONFIG.ARS.sounds.combat['special-displacement'] = audioTriggerDisplacement;
+        },
+        type: String,
+    });
+
+    //const audioTriggerMirrorImage = game.settings.get("ars", "audioTriggerMirrorImage");
+    game.settings.register('ars', 'audioTriggerMirrorImage', {
+        name: 'SETTINGS.audioTriggerMirrorImage',
+        hint: 'SETTINGS.audioTriggerMirrorImageTT',
+        scope: 'world',
+        config: false,
+        default: ARS.sounds.combat['special-mirror-image'],
+        onChange: (audioTriggerMirrorImage) => {
+            CONFIG.ARS.sounds.combat['special-mirror-image'] = audioTriggerMirrorImage;
+        },
+        type: String,
+    });
+
+    //const audioTriggerStoneSkin = game.settings.get("ars", "audioTriggerStoneSkin");
+    game.settings.register('ars', 'audioTriggerStoneSkin', {
+        name: 'SETTINGS.audioTriggerStoneSkin',
+        hint: 'SETTINGS.audioTriggerStoneSkinTT',
+        scope: 'world',
+        config: false,
+        default: ARS.sounds.combat['special-stone-skin'],
+        onChange: (audioTriggerStoneSkin) => {
+            CONFIG.ARS.sounds.combat['special-stone-skin'] = audioTriggerStoneSkin;
+        },
+        type: String,
+    });
+
     //const audioTriggerCast = game.settings.get("ars", "audioTriggerCast");
     game.settings.register('ars', 'audioTriggerCast', {
         name: 'SETTINGS.audioTriggerCast',

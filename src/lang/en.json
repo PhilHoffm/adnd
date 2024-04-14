@@ -834,6 +834,16 @@
         "audioTriggerRangeHitTT": "Audio played on ranged attack hit",
         "audioTriggerRangeMiss": "Ranged Miss",
         "audioTriggerRangeMissTT": "Audio played on ranged attack miss",
+
+        "audioTriggerDisplacement": "Target Displaced",
+        "audioTriggerDisplacementTT": "Audio played when target displaced and missed",
+
+        "audioTriggerMirrorImage": "Target was Mirror Image",
+        "audioTriggerMirrorImageTT": "Audio played when mirror image targeted",
+
+        "audioTriggerStoneSkin": "Target has Stoneskin",
+        "audioTriggerStoneSkinTT": "Audio played when target struck has stoneskin",
+
         "audioTriggerUnconscious": "Unconscious",
         "audioTriggerUnconsciousTT": "Audio played when actor is unconscious",
         "audioTriggersVolume": "Volume",
