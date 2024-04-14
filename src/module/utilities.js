@@ -253,7 +253,8 @@ export async function setActorHealth(targetActor, value) {
     console.log('utilities.js setActorHealth', { targetActor, value });
     await targetActor.update({ 'system.attributes.hp.value': value });
     // set status markers for health values
-    setHealthStatusMarkers(targetActor);
+    // setHealthStatusMarkers(targetActor);
+    // moved to _update() in actor.js
 }
 
 /**
@@ -262,16 +263,17 @@ export async function setActorHealth(targetActor, value) {
  *
  * @param {*} actorData
  */
-async function setHealthStatusMarkers(targetActor) {
+export async function setHealthStatusMarkers(targetActor) {
     console.log('utilities.js setHealthStatusMarkers', { targetActor });
     // need token object, not token document
     const token = targetActor.getToken()?.object;
     if (token) {
         // console.log("utilities.js setHealthStatusMarkers", { token });
         const optionNegativeHP = game.settings.get('ars', 'optionNegativeHP');
-        const isDead = optionNegativeHP
-            ? targetActor.system.attributes.hp.value <= targetActor.system.attributes.hp.min
-            : targetActor.system.attributes.hp.value <= 0;
+        const isDead =
+            optionNegativeHP && targetActor.type == 'character'
+                ? targetActor.system.attributes.hp.value <= targetActor.system.attributes.hp.min
+                : targetActor.system.attributes.hp.value <= 0;
         const isUnconscious = !isDead && optionNegativeHP ? targetActor.system.attributes.hp.value <= 0 : false;
         const hasDeathStatus = token.actor.hasStatusEffect('dead');
         const hasUnconsciousStatus = token.actor.hasStatusEffect('unconscious');
@@ -2853,7 +2855,7 @@ export async function updateActorSpellsFromSources(actor) {
 export function playAudioDeath(rollMode = 'publicroll') {
     const audioPlayTriggers = game.settings.get('ars', 'audioPlayTriggers');
     const audioTriggersVolume = game.settings.get('ars', 'audioTriggersVolume');
-    console.log('hooks.js playAudioDeath', {
+    console.log('utilities.js playAudioDeath', {
         rollMode,
         audioPlayTriggers,
         audioTriggersVolume,
@@ -2872,7 +2874,7 @@ export function playAudioDeath(rollMode = 'publicroll') {
 export function playAudioUnconscious(rollMode = 'publicroll') {
     const audioPlayTriggers = game.settings.get('ars', 'audioPlayTriggers');
     const audioTriggersVolume = game.settings.get('ars', 'audioTriggersVolume');
-    console.log('hooks.js playAudioUnconscious', {
+    console.log('utilities.js playAudioUnconscious', {
         rollMode,
         audioPlayTriggers,
         audioTriggersVolume,

@@ -403,9 +403,10 @@ export class ARSActor extends Actor {
         //hookData?.system?.attributes?.hp
         if (data?.system?.attributes?.hasOwnProperty('hp') && this.system.attributes.hp.max) {
             const optionNegativeHP = game.settings.get('ars', 'optionNegativeHP');
-            const dead = optionNegativeHP
-                ? data.system.attributes.hp.value <= this.system.attributes.hp.min
-                : data.system.attributes.hp.value <= 0;
+            const dead =
+                optionNegativeHP && this.type == 'character'
+                    ? data.system.attributes.hp.value <= this.system.attributes.hp.min
+                    : data.system.attributes.hp.value <= 0;
             const unconscious = !dead && optionNegativeHP ? data.system.attributes.hp.value <= 0 : false;
             if (!this.hasStatusEffect('dead') && dead) {
                 utilitiesManager.playAudioDeath();
@@ -415,6 +416,7 @@ export class ARSActor extends Actor {
             } else if (!this.hasStatusEffect('unconscious') && unconscious) {
                 utilitiesManager.playAudioUnconscious();
             }
+            utilitiesManager.setHealthStatusMarkers(this);
         }
 
         // GM manages the encumbrance statuses

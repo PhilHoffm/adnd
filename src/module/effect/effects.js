@@ -447,50 +447,6 @@ export async function manageEffectExpirations(worldTime) {
         }
     }
 
-    /**
-     *
-     * Apply Ongoing heal/damage
-     *
-     * @param {Object} actor
-     * @param {String} formula
-     * @param {Boolean} isDamage if not damage, it's healing
-     * @param {String} dmgType fire/frost/slashing
-     * @param {Boolean} hideDice Dont show dice
-     */
-    // async function applyOngoingDELETE(actor, formula, isDamage, dmgType = '', hideDice = false) {
-    //     const roll = await new Roll(formula, actor.getRollData()).roll({ async: true });
-    //     if (game.dice3d && !hideDice) game.dice3d.showForRoll(roll, game.user);
-    //     // calculate damage and result damage resists
-    //     const rolled = {
-    //         rawformulas: [roll.formula],
-    //         formulas: [roll.formula],
-    //         results: [roll.result],
-    //         totals: [roll.total],
-    //         totalValues: roll.total,
-    //         rolls: [roll],
-    //     };
-    //     let dmgDone = [];
-    //     dmgDone.push({
-    //         dmg: roll.total,
-    //         type: dmgType,
-    //         roll: roll,
-    //     });
-    //     const targetToken = actor.getToken().object ?? null;
-
-    //     const rdmg = await CombatManager.applyDamageAdjustments(
-    //         targetToken.actor,
-    //         targetToken,
-    //         undefined,
-    //         undefined,
-    //         true,
-    //         dmgDone
-    //     );
-    //     // console.log("effects.js applyOngoing", { targetToken, rolled, roll, dmgDone, rdmg });
-    //     return { token: targetToken, total: rdmg.total, dmgTypes: rdmg.types };
-    //     // const card = await CombatManager.sendHealthAdjustChatCard(targetToken.actor, targetToken, isDamage, rolled, rdmg.total, rdmg.types, '', 'Ongoing Damage');
-    //     // utilitiesManager.adjustActorHealth(targetToken.actor, -rdmg.total);
-    // }
-
     async function applyOngoing(actor, formula, isDamage, dmgType = '', hideDice = false) {
         console.log('dice.js applyOngoing', actor, formula, isDamage, dmgType);
         const _rolledDamage = new ARSRoll(formula, actor.getRollData());
