@@ -397,7 +397,8 @@
             "normal": "Normal",
             "rear": "Rear",
             "shieldless": "Shieldless",
-            "nodex": "NO-Dexterity"
+            "nodex": "NO-Dexterity",
+            "touch": "Touch"
         },
         "deity": "Deity",
         "description": "Description",

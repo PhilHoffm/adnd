@@ -402,6 +402,8 @@ export class ARSRollAttack extends ARSRollCombat {
                     this.targetAcLocation = 'nodex';
                 } else if (acstatus.includes('noshield')) {
                     this.targetAcLocation = 'noshield';
+                } else if (acstatus.includes('touch')) {
+                    this.targetAcLocation = 'touch';
                 } else {
                     console.warn(`Unknown system.mods.acstatus on ${target.name}`, { target });
                 }
