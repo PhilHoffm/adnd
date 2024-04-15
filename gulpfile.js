@@ -344,9 +344,6 @@ async function packageBuild() {
             console.error(`In packageBuild trying to create package path: ${err}`);
         }
 
-        // delete the ars.lock file if its there
-        await fs.remove(path.join(packagePath, 'ars.lock'));
-
         // Initialize the zip file
         // console.log("manifest.file.id:", manifest.file.id)
         // console.log("manifest:", { manifest }, manifest.file.id)
@@ -368,7 +365,13 @@ async function packageBuild() {
 
         // Add the directory with the final code
         // zip.directory("dist/", manifest.file.id);
-        zip.directory('dist/', '');
+        // zip.directory('dist/', '');
+
+        // Use glob patterns to exclude ars.lock file
+        zip.glob('**/*', {
+            cwd: 'dist/',
+            ignore: ['**/ars.lock'],
+        });
 
         zip.finalize();
     } catch (err) {
