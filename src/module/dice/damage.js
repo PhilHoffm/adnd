@@ -541,12 +541,13 @@ export class ARSDamage {
             const currentInitiative = combat._getCurrentTurnInitiative();
             // only show message if target initiative hasnt passed yet
             if (this.target.combatant.initiative && currentInitiative < this.target.combatant.initiative) {
+                const sound = game.settings.get('ars', 'audioTriggerCastInterrupted');
                 utilitiesManager.chatMessage(
                     ChatMessage.getSpeaker({ actor: this.target.actor }),
                     'Casting Interrupted',
                     `${this.target.name} has casting interrupted`,
                     this.target.img,
-                    { rollMode: this.roll.rollMode }
+                    { rollMode: this.roll.rollMode, sound }
                 );
             }
         }

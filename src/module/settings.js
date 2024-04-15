@@ -485,6 +485,19 @@ export const registerSystemSettings = function () {
         type: String,
     });
 
+    //const audioTriggerCastInterrupted = game.settings.get("ars", "audioTriggerCastInterrupted");
+    game.settings.register('ars', 'audioTriggerCastInterrupted', {
+        name: 'SETTINGS.audioTriggerCastInterrupted',
+        hint: 'SETTINGS.audioTriggerCastInterruptedTT',
+        scope: 'world',
+        config: false,
+        default: ARS.sounds.combat['special-cast-interrupt'],
+        onChange: (audioTriggerCastInterrupted) => {
+            CONFIG.ARS.sounds.combat['special-cast-interrupt'] = audioTriggerCastInterrupted;
+        },
+        type: String,
+    });
+
     //const audioTriggerDisplacement = game.settings.get("ars", "audioTriggerDisplacement");
     game.settings.register('ars', 'audioTriggerDisplacement', {
         name: 'SETTINGS.audioTriggerDisplacement',

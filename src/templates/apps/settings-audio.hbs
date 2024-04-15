@@ -152,6 +152,18 @@
                         <p class="notes">{{localize "SETTINGS.audioTriggerRangeCritTT"}}</p>
                     </div>
 
+                    {{!-- casting interrupted --}}
+                    <div class="form-group">
+                        <label>{{localize "SETTINGS.audioTriggerCastInterrupted"}}</label>
+                        <div class="form-fields">
+                            <input type="text" name="audioTriggerCastInterrupted"
+                                value="{{audioTriggerCastInterrupted}}" data-dtype="String"
+                                style="flex-basis: unset; flex-grow: 1;"><i
+                                class="file-picker fas fa-file-import fa-fw"></i>
+                        </div>
+                        <p class="notes">{{localize "SETTINGS.audioTriggerCastInterruptedTT"}}</p>
+                    </div>
+
                     {{!-- displacement --}}
                     <div class="form-group">
                         <label>{{localize "SETTINGS.audioTriggerDisplacement"}}</label>

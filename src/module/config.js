@@ -164,8 +164,9 @@ ARS.sounds = {
         'missile-hit-crit': 'systems/ars/sounds/combat/sword-hit-crit.wav',
         'missile-miss': 'systems/ars/sounds/combat/arrow-miss.WAV',
         'cast-spell': 'systems/ars/sounds/magic/magic-shot.mp3',
+        'special-cast-interrupt': 'systems/ars/sounds/magic/spell-waves.mp3',
         'special-mirror-image': 'systems/ars/sounds/magic/glitter.mp3',
-        'special-stone-skin': 'systems/ars/sounds/combat/blade_swing_miss_01.mp3',
+        'special-stone-skin': 'systems/ars/sounds/combat/blade-hit-stone01.mp3',
         'special-displacement': 'systems/ars/sounds/magic/decline-woosh.mp3',
     },
     initiative: {

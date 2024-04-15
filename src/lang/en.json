@@ -835,6 +835,9 @@
         "audioTriggerRangeMiss": "Ranged Miss",
         "audioTriggerRangeMissTT": "Audio played on ranged attack miss",
 
+        "audioTriggerCastInterrupted": "Cast Interrupted",
+        "audioTriggerCastInterruptedTT": "Audio played when casting and fail save or take damage",
+
         "audioTriggerDisplacement": "Target Displaced",
         "audioTriggerDisplacementTT": "Audio played when target displaced and missed",
 
