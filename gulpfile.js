@@ -183,7 +183,7 @@ async function copyFiles() {
                 await fs.copy(path.join('src', file), path.join('dist', file));
             }
         }
-        await fs.remove(path.join('dist', 'ars.lock'));
+        // await fs.remove(path.join('dist', 'ars.lock'));
 
         // get docs there
         if (fs.existsSync(path.join(rulesDocPath, rulesDocFile))) {
@@ -344,6 +344,9 @@ async function packageBuild() {
             console.error(`In packageBuild trying to create package path: ${err}`);
         }
 
+        // delete the ars.lock file if its there
+        await fs.remove(path.join(packagePath, 'ars.lock'));
+
         // Initialize the zip file
         // console.log("manifest.file.id:", manifest.file.id)
         // console.log("manifest:", { manifest }, manifest.file.id)
@@ -395,8 +398,9 @@ function updateManifest(cb) {
     const config = getConfig(),
         manifest = getManifest(),
         rawURL = config.rawURL,
-        repoURL = config.repository,
-        manifestRoot = manifest.root;
+        installDownload = config.installDownload,
+        installManifest = config.installManifest;
+    (repoURL = config.repository), (manifestRoot = manifest.root);
 
     if (!config) cb(Error(chalk.red('foundryconfig.json not found')));
     if (!manifest) cb(Error(chalk.red('Manifest JSON not found')));
@@ -449,8 +453,11 @@ function updateManifest(cb) {
         const result = `${rawURL}/main/package/v${manifest.file.version}/${manifest.file.id}-v${manifest.file.version}.zip`;
 
         manifest.file.url = repoURL;
-        manifest.file.manifest = `${rawURL}/main/${manifestRoot}/${manifest.name}`;
-        manifest.file.download = result;
+        // manifest.file.url = installManifest;
+        // manifest.file.manifest = `${rawURL}/main/${manifestRoot}/${manifest.name}`;
+        manifest.file.manifest = installManifest;
+        // manifest.file.download = result;
+        manifest.file.download = installDownload;
 
         const prettyProjectJson = stringify(manifest.file, { maxLength: 35 });
 
