@@ -904,12 +904,12 @@
         "rollInitEachRound": "Re-roll",
         "rollInitEachRoundTT": "Enable to re-roll initiative each round, otherwise only when combat begins.",
         "systemVariant": {
-            "0": "Standard",
+            "0": "OSRIC",
             "1": "Variant 1",
             "2": "Variant 2"
         },
         "systemVariantLabel": "Variant",
-        "systemVariantTT": "System Variants: Standard, 1 or 2 (changes to systems such as, but not limited to, initiative, ability charts)",
+        "systemVariantTT": "System Variants: OSRIC, 1 or 2 (changes to systems such as, but not limited to, initiative, ability charts)",
         "useArmorDamage": "Armor Damage",
         "useArmorDamageTT": "Armor takes 1 point of damage per dice rolled, broken at 0 (only works when using Variant 2)",
         "useAutoHitFailDice": "Miss/Hit",

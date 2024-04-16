@@ -1,5 +1,7 @@
 import { ARS } from '../config.js';
-
+import { ARSItem } from '../item/item.js';
+import { ARSActor } from '../actor/actor.js';
+import * as utilitiesManager from '../utilities.js';
 /**
  * //TODO:
  * 
@@ -61,6 +63,7 @@ export class ARSAction {
      *
      */
     constructor(source = {}, data = {}, atIndex = 0) {
+        this.source = source;
         this.sort = atIndex;
         if (data.name) {
             this.name = data.name;
@@ -78,6 +81,21 @@ export class ARSAction {
         }
         this.ability = data.ability || 'none';
 
+        //TODO: switch to this
+        // "castShape": {
+        //     "angle": { "formula": "" },
+        //     "length": { "formula": "" },
+        //     "radius": { "formula": "" },
+        //     "width": { "formula": "" },
+        //     "shape": { "type": "circle" },
+        //     "selection": { "type": "all" },
+        //     "properties": {
+        //         "radius": { "formula": "" },
+        //         "range": { "formula": "" },
+        //         "inRangeColor": "#f2ed69",
+        //         "outOfRangeColor": "#a80000"
+        //     }
+        // }
         this.castShapeAngle = data.castShapeAngle || { formula: '' };
         this.castShapeLength = data.castShapeLength || { formula: '' };
         this.castShapeRadius = data.castShapeRadius || { formula: '' };
@@ -115,8 +133,12 @@ export class ARSAction {
 
         this.saveCheck = data.saveCheck || { formula: '', type: 'spell' };
 
+        this.parentuuid = data?.parentuuid ? data.parentuuid : undefined;
+
+        if (!this.parentuuid) {
+            this.parentuuid = source?.uuid ? source.uuid : undefined;
+        }
         this.id = data.id || randomID(16);
-        this.parentuuid = source?.parentuuid ? source.parentuuid : undefined;
     }
 
     serialize() {
@@ -150,7 +172,14 @@ export class ARSAction {
             properties: this.properties,
             saveCheck: this.saveCheck,
             parentuuid: this.parentuuid,
+            sourceuuid: this.source.uuid,
         };
+    }
+
+    /** deserilize data into class based style for ease of use */
+    static deserialize(data = {}) {
+        const source = fromUuidSync(data.sourceuuid);
+        return new ARSAction(source, data);
     }
 
     // Convert the class instance to a simple object
@@ -167,7 +196,6 @@ export class ARSAction {
      * @param {Object} actionObject
      */
     static createFromOldAction(actionObject) {
-        // Copy all enumerable properties from actionObject to this
         if (typeof actionObject !== 'object' || actionObject === null) {
             throw new Error('Invalid actionObject provided to ARSAction createFromAction');
         }
@@ -222,7 +250,7 @@ export class ARSAction {
             const actionWithSpeed = groupActions.find((action) => ['cast', 'melee', 'thrown', 'ranged'].includes(action.type));
             const speed = actionWithSpeed ? actionWithSpeed.speed : 0;
 
-            const newGroup = new ARSActionGroup(groupName, speed, groupActions);
+            const newGroup = new ARSActionGroup(actionSource, groupName, speed, groupActions);
             // actionGroups.push(newGroup);
             actionGroups.set(newGroup.id, newGroup);
         }
@@ -237,24 +265,74 @@ export class ARSAction {
 export class ARSActionGroup {
     /**
      *
+     * @param {Object} actor or item object this action group is from
      * @param {String} name
      * @param {Number} speed
      * @param {Array} actions
      */
-    constructor(name, speed, actions = []) {
+    constructor(object = undefined, name = 'unknown-group', speed = 0, actions = []) {
+        this.source = object;
         this.name = name;
         this.speedfactor = speed;
-        this.id = randomID(16);
         this.actions = new Map();
+
+        actions.sort((a, b) => a.index - b.index);
+        actions.forEach((action) => this.add(action));
+
+        let hasMelee = false,
+            hasCast = false,
+            hasDamage = false,
+            hasResource = false,
+            hasUses = false;
 
         actions.forEach((action) => {
             if (typeof action !== 'object' || action.sort === undefined) {
                 throw new Error('Invalid action structure');
             }
+            if (action) {
+                const actor = object instanceof ARSActor ? object : object.actor;
+                const item = object instanceof ARSItem ? object : undefined;
+                switch (action.type) {
+                    case 'cast':
+                        hasCast = true;
+                        break;
+                    case 'melee':
+                        hasMelee = true;
+                        break;
+
+                    case 'damage':
+                    case 'heal':
+                        hasDamage = true;
+                        break;
+
+                    default:
+                        break;
+                }
+                if (action.resource?.type !== 'none') hasResource = true;
+                if (actor) {
+                    // console.log('action=', action.parentuuid, { name, action }, this);
+                    // let object;
+                    // try {
+                    //     object = fromUuidSync(action.parentuuid);
+                    // } catch (err) {
+                    //     console.error(`Error setting finding uuid object ${err}`);
+                    // }
+                    const isItem = object instanceof ARSItem;
+                    // const isActor = object instanceof ARSActor;
+                    if (action.resource.type !== 'none' && actor) {
+                        hasUses = utilitiesManager.getActionCharges(actor, isItem ? item : actor, action);
+                    }
+                }
+            }
         });
 
-        actions.sort((a, b) => a.index - b.index);
-        actions.forEach((action) => this.add(action));
+        this.hasMelee = hasMelee;
+        this.hasCast = hasCast;
+        this.hasDamage = hasDamage;
+        this.hasResource = hasResource;
+        this.hasUses = hasUses;
+
+        this.id = randomID(16);
     }
 
     // Convert the class instance to a simple object
@@ -342,6 +420,7 @@ export class ARSActionGroup {
         return {
             name: this.name,
             speedfactor: this.speedfactor,
+            sourceuuid: this.source.uuid,
             actions: actionsSerialized,
         };
     }
@@ -356,7 +435,8 @@ export class ARSActionGroup {
             }
         }
 
-        return new ARSActionGroup(data.name, data.speedfactor, actions);
+        const source = fromUuidSync(data.sourceuuid);
+        return new ARSActionGroup(source, data.name, data.speedfactor, actions);
     }
 
     /** serialize an array of ARSActionGroup class objects */
