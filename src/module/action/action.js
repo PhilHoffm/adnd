@@ -141,38 +141,53 @@ export class ARSAction {
         this.id = data.id || randomID(16);
     }
 
+    // serialize() {
+    //     return {
+    //         id: this.id,
+    //         sort: this.sort,
+    //         name: this.name,
+    //         img: this.img,
+    //         ability: this.ability,
+    //         castShapeAngle: this.castShapeAngle,
+    //         castShapeLength: this.castShapeLength,
+    //         castShapeRadius: this.castShapeRadius,
+    //         castShapeWidth: this.castShapeWidth,
+    //         castShapeProperties: this.castShapeProperties,
+    //         type: this.type,
+    //         targeting: this.targeting,
+    //         targetShape: this.targetShape,
+    //         targetShapeSelection: this.targetShapeSelection,
+    //         successAction: this.successAction,
+    //         formula: this.formula,
+    //         otherdmg: this.otherdmg,
+    //         effectList: this.effectList,
+    //         effect: this.effect,
+    //         itemList: this.itemList,
+    //         speed: this.speed,
+    //         damagetype: this.damagetype,
+    //         dmonlytext: this.dmonlytext,
+    //         resource: this.resource,
+    //         magicpotency: this.magicpotency,
+    //         misc: this.misc,
+    //         properties: this.properties,
+    //         saveCheck: this.saveCheck,
+    //         parentuuid: this.parentuuid,
+    //         sourceuuid: this.source.uuid,
+    //     };
+    // }
+
     serialize() {
+        // Extract the source UUID if available, otherwise use a placeholder
+        const sourceUuid = this.source && this.source.uuid ? this.source.uuid : 'unknown-source';
+
+        // Create a serialized representation of the ARSAction instance.
+        // Use object destructuring to exclude the `source` property and manually include all other properties.
+        const { source, ...serialized } = this; // Exclude `source` from the serialized data.
+
+        // Return the serialized data with the source UUID explicitly added.
         return {
-            id: this.id,
-            sort: this.sort,
-            name: this.name,
-            img: this.img,
-            ability: this.ability,
-            castShapeAngle: this.castShapeAngle,
-            castShapeLength: this.castShapeLength,
-            castShapeRadius: this.castShapeRadius,
-            castShapeWidth: this.castShapeWidth,
-            castShapeProperties: this.castShapeProperties,
-            type: this.type,
-            targeting: this.targeting,
-            targetShape: this.targetShape,
-            targetShapeSelection: this.targetShapeSelection,
-            successAction: this.successAction,
-            formula: this.formula,
-            otherdmg: this.otherdmg,
-            effectList: this.effectList,
-            effect: this.effect,
-            itemList: this.itemList,
-            speed: this.speed,
-            damagetype: this.damagetype,
-            dmonlytext: this.dmonlytext,
-            resource: this.resource,
-            magicpotency: this.magicpotency,
-            misc: this.misc,
-            properties: this.properties,
-            saveCheck: this.saveCheck,
-            parentuuid: this.parentuuid,
-            sourceuuid: this.source.uuid,
+            ...serialized, // Spread the remaining properties of the action
+            sourceuuid: sourceUuid, // Include the source UUID
         };
     }
 
@@ -250,15 +265,13 @@ export class ARSAction {
         const actionGroups = new Map();
 
         // Second loop: Create ARSActionGroup instances from the grouped actions
-        for (const groupName in actions) {
-            const groupActions = actions[groupName];
+        Object.entries(actions).forEach(([name, groupActions]) => {
             const actionWithSpeed = groupActions.find((action) => ['cast', 'melee', 'thrown', 'ranged'].includes(action.type));
             const speed = actionWithSpeed ? actionWithSpeed.speed : 0;
 
-            const newGroup = new ARSActionGroup(actionSource, groupName, speed, groupActions);
-            // actionGroups.push(newGroup);
+            const newGroup = new ARSActionGroup(actionSource, name, speed, groupActions);
             actionGroups.set(newGroup.id, newGroup);
-        }
+        });
 
         return actionGroups;
     }
@@ -346,15 +359,6 @@ export class ARSActionGroup {
         return Object.assign({}, this);
     }
 
-    /** when sort changes, use this to re-sort */
-    sortActions() {
-        const sortedActions = Array.from(this.actions.values()).sort((a, b) => a.index - b.index);
-        this.actions.clear();
-        sortedActions.forEach((action) => {
-            this.actions.set(action.id, action);
-        });
-    }
-
     /**
      *
      * move actiontoMove action to before actionTarget or to end if no actionTarget
@@ -389,15 +393,37 @@ export class ARSActionGroup {
         });
     }
 
-    /**
-     * Add action to group
-     *
-     * @param {*} action
-     * @returns
-     */
-    add(action) {
-        action.group = this;
+    add(action, sortIndex = undefined) {
+        if (!action || typeof action !== 'object') {
+            throw new Error('Invalid action provided');
+        }
+
+        // Determine the sort index for the new action
+        if (sortIndex !== undefined && typeof sortIndex !== 'number') {
+            throw new Error('Sort index must be a number');
+        }
+
+        if (sortIndex === undefined) {
+            // If no sort index is provided, set it to the highest current index + 1
+            const maxIndex = Array.from(this.actions.values()).reduce((max, curr) => Math.max(max, curr.sort), -1);
+            sortIndex = maxIndex + 1;
+        }
+
+        // Set the sort property on the action
+        action.sort = sortIndex;
+
+        // Insert action into the map
         this.actions.set(action.id, action);
+
+        // Optional: re-sort actions in the map if order is important in subsequent operations
+        this.sortActions();
+    }
+
+    /**sort the actions map */
+    sortActions() {
+        const sortedActions = Array.from(this.actions.values()).sort((a, b) => a.sort - b.sort);
+        this.actions.clear();
+        sortedActions.forEach((action) => this.actions.set(action.id, action));
     }
 
     /**
@@ -418,16 +444,13 @@ export class ARSActionGroup {
 
     /** serialize data for save to database */
     serialize() {
-        const actionsSerialized = [];
-        for (const action of this.actions.values()) {
-            actionsSerialized.push(action.serialize());
-        }
-
+        const actionsSerialized = Array.from(this.actions.values()).map((action) => action.serialize());
         return {
+            id: this.id,
             name: this.name,
             speedfactor: this.speedfactor,
-            sourceuuid: this.source.uuid,
             actions: actionsSerialized,
+            sourceuuid: this.source.uuid,
         };
     }
 
@@ -445,25 +468,24 @@ export class ARSActionGroup {
         return new ARSActionGroup(source, data.name, data.speedfactor, actions);
     }
 
-    /** serialize an array of ARSActionGroup class objects */
-    static serializeGroups(allGroups = []) {
-        const serializedGroups = [];
-        for (const group of allGroups) {
-            serializedGroups.push(group.serialize());
-        }
-
-        return serializedGroups;
-    }
-
     /** deserialize an array of serialized ARSActionGroup objects */
     static deserializeGroups(serializedGroups = []) {
-        const allGroups = [];
-        for (const serializedGroup of serializedGroups) {
-            const group = ARSActionGroup.deserialize(serializedGroup);
-            allGroups.push(group);
+        if (!Array.isArray(serializedGroups)) {
+            throw new Error('Expected an array of serialized groups');
         }
+        return serializedGroups.map((groupData) => {
+            const source = fromUuidSync(groupData.sourceuuid);
+            const actions = (groupData.actions || []).map((actionData) => ARSAction.deserialize(actionData));
+            return new ARSActionGroup(source, groupData.name, groupData.speedfactor, actions);
+        });
+    }
 
-        return allGroups;
+    /** serialize an array of ARSActionGroup class objects */
+    static serializeGroups(allGroups = []) {
+        if (!Array.isArray(allGroups)) {
+            throw new Error('Expected an array of ARSActionGroup instances');
+        }
+        return allGroups.map((group) => group.serialize());
     }
 
     /**
