@@ -227,15 +227,20 @@ export class ARSAction {
             return [];
         }
 
+        if (!game.user.isGM && actionSource instanceof ARSItem && !actionSource.isIdentified) {
+            actionSource.system.actionCount = 0;
+            return [];
+        }
+
         const actions = {};
 
         // First loop: Create ARSAction instances and group them by name
         for (const action of bundle) {
-            if (!action || action.index < 0 || !action.name) {
+            if (!action || !action.name) {
                 throw new Error('Invalid action structure in bundle');
             }
 
-            const newAction = new ARSAction(actionSource, action, action.index);
+            const newAction = new ARSAction(actionSource, action, action?.sort ? action.sort : action?.index);
             if (!actions[action.name]) {
                 actions[action.name] = [];
             }
@@ -271,67 +276,68 @@ export class ARSActionGroup {
      * @param {Array} actions
      */
     constructor(object = undefined, name = 'unknown-group', speed = 0, actions = []) {
+        // Initialize the instance with provided values or defaults.
         this.source = object;
         this.name = name;
         this.speedfactor = speed;
-        this.actions = new Map();
+        this.actions = new Map(); // Initialize an empty Map to store action details.
 
-        actions.sort((a, b) => a.index - b.index);
-        actions.forEach((action) => this.add(action));
+        // Sort actions based on their sort value to ensure processing order.
+        actions.sort((a, b) => a.sort - b.sort);
 
+        // Flags to track specific types of actions present in the input.
         let hasMelee = false,
             hasCast = false,
             hasDamage = false,
             hasResource = false,
             hasUses = false;
 
+        // Determine the type of `object` to set `actor` and `item` appropriately.
+        const actor = object instanceof ARSActor ? object : object.actor;
+        const item = object instanceof ARSItem ? object : undefined;
+
+        // Iterate over each action to configure and evaluate its properties.
         actions.forEach((action) => {
-            if (typeof action !== 'object' || action.sort === undefined) {
-                throw new Error('Invalid action structure');
+            // Ensure each action is a valid object with necessary properties.
+            if (typeof action !== 'object' || !('sort' in action)) {
+                throw new Error('Invalid action structure. Each action must be an object with a `sort` property.');
             }
-            if (action) {
-                const actor = object instanceof ARSActor ? object : object.actor;
-                const item = object instanceof ARSItem ? object : undefined;
-                switch (action.type) {
-                    case 'cast':
-                        hasCast = true;
-                        break;
-                    case 'melee':
-                        hasMelee = true;
-                        break;
 
-                    case 'damage':
-                    case 'heal':
-                        hasDamage = true;
-                        break;
+            // Process each action based on its type to set flags.
+            switch (action.type) {
+                case 'cast':
+                    hasCast = true;
+                    break;
+                case 'melee':
+                    hasMelee = true;
+                    break;
+                case 'damage':
+                case 'heal':
+                    hasDamage = true;
+                    break;
+            }
 
-                    default:
-                        break;
-                }
-                if (action.resource?.type !== 'none') hasResource = true;
-                if (actor) {
-                    // console.log('action=', action.parentuuid, { name, action }, this);
-                    // let object;
-                    // try {
-                    //     object = fromUuidSync(action.parentuuid);
-                    // } catch (err) {
-                    //     console.error(`Error setting finding uuid object ${err}`);
-                    // }
-                    const isItem = object instanceof ARSItem;
-                    // const isActor = object instanceof ARSActor;
-                    if (action.resource.type !== 'none' && actor) {
-                        hasUses = utilitiesManager.getActionCharges(actor, isItem ? item : actor, action);
-                    }
+            // Check if the action involves resources and update flags accordingly.
+            if (action.resource?.type !== 'none') {
+                hasResource = true;
+                // Calculate resource uses if applicable.
+                if (actor && action.resource.type !== 'none') {
+                    hasUses = utilitiesManager.getActionCharges(actor, item, action);
                 }
             }
         });
 
+        // Store flags as instance properties.
         this.hasMelee = hasMelee;
         this.hasCast = hasCast;
         this.hasDamage = hasDamage;
         this.hasResource = hasResource;
         this.hasUses = hasUses;
 
+        // Add each action to the instance's Map for further processing or reference.
+        actions.forEach((action) => this.add(action));
+
+        // Generate a unique ID for the instance for identification purposes.
         this.id = randomID(16);
     }
 
@@ -458,5 +464,24 @@ export class ARSActionGroup {
         }
 
         return allGroups;
+    }
+
+    /**
+     * Save this actionGroup to source
+     */
+    save() {
+        console.log(`Saving actionGroups ${this.name}`, this);
+        this.source.update({ 'system.actionGroups': this.serialize() });
+    }
+
+    /**
+     * Load the actionGroups saved on source
+     *
+     * @param {Object} source
+     * @returns {ARSActionGroup Array} actionGroup array
+     *
+     */
+    static load(source = undefined) {
+        return this.deserialize(source.system.actionGroups);
     }
 } // end class ARSActionGroup
