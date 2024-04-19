@@ -42,6 +42,9 @@ import {
     ARSRollAbilityCheck,
 } from './dice/rolls.js';
 
+import { ARSDamage } from './dice/damage.js';
+import { ARSDice } from './dice/dice.js';
+
 // Applications
 import { ARSActorSheet } from './actor/actor-sheet.js';
 import { ARSLootableSheet } from './actor/actor-sheet-lootable.js';
@@ -104,6 +107,9 @@ Hooks.once('init', async function () {
         ARSActorSheet,
         // ARSJournalSheet,
         ARSTokenDocument,
+        ARSDice,
+        ARSDamage,
+        ARSRoll,
         ARSRollTable,
         config: ARS,
         const: CONST,

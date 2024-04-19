@@ -142,7 +142,7 @@ export const migrateCompendium = async function (pack) {
                 case 'Actor':
                     updateData = migrateActorData(source, migrationData);
                     //TODO: enable after v12 or for legacyTransfer change
-                    // if ( (documentName === "Actor") && source.effects && source.items) {
+                    // if (source.effects && source.items) {
                     // const deleteIds = _duplicatedEffects(source);
                     // if ( deleteIds.size ) await doc.deleteEmbeddedDocuments("ActiveEffect", Array.from(deleteIds));
                     break;
