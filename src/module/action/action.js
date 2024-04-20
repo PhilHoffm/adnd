@@ -15,6 +15,36 @@ import * as utilitiesManager from '../utilities.js';
          "templates":[
             "itemDescription"
          ],
+        "castShapeAngle": {
+            "formula": ""
+        },
+        "castShapeLength": {
+            "formula": ""
+        },
+        "castShapeRadius": {
+            "formula": ""
+        },
+        "castShapeWidth": {
+            "formula": ""
+        },
+        "castShapeProperties": {
+            "castShapeRadius": {
+                "formula": ""
+            },
+            "range": {
+                "formula": ""
+            },
+            "inRangeColor": "#f2ed69",
+            "outOfRangeColor": "#a80000"
+        },
+        "type": "cast",
+        "targeting": "",
+        "targetShape": {
+            "type": "circle"
+        },
+        "targetShapeSelection": {
+            "type": "all"
+        },         
          "ability":"none",
          "type":"cast",
          "targeting":"",
