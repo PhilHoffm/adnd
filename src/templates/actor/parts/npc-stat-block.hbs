@@ -95,6 +95,7 @@
                                     {{/each}}
                                 {{/select}}
                             </select>
+
                         </div>
                     {{/if}}
 
@@ -160,12 +161,10 @@
                             </td>
                             <td class="npc-data-input">
                                 <select class="selector" name="system.attributes.size">
-                                    {{#select system.attributes.size}}
-                                        {{#each config.sizeTypes as |name type|}}
-                                            <option value="{{type}}">{{localize name}}</option>
-                                        {{/each}}
-                                    {{/select}}
+                                    {{selectOptions config.sizeTypes selected=system.attributes.size localize=true}}
                                 </select>
+
+
                             </td>
                         </tr>
                     </table>
@@ -178,18 +177,14 @@
                 </td>
                 <td class="npc-data-input">
                     <select class="selector" name="system.details.alignment">
-                        {{#select system.details.alignment}}
-                            {{#each config.alignmentTypes as |name type|}}
-                                <option value="{{type}}">{{localize name}}</option>
-                            {{/each}}
-                        {{/select}}
+                        {{selectOptions config.alignmentTypes selected=system.details.alignment localize=true}}
                     </select>
                 </td>
             </tr>
 
             <tr>
                 <td class="npc-data-label">
-                    <label class="resource-label" data-tooltip="ARS.typedescription" >{{ localize "ARS.type" }}</label>
+                    <label class="resource-label" data-tooltip="ARS.typedescription">{{ localize "ARS.type" }}</label>
                 </td>
                 <td class="npc-data-input">
                     <input type="text" name="system.details.type" value="{{system.details.type}}" />

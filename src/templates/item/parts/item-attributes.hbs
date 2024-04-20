@@ -24,32 +24,38 @@
         <div class="flexrow">
             <div class="item-type">
                 <select name="system.attributes.type">
-                    {{#select system.attributes.type}}
+                    {{!-- {{#select system.attributes.type}}
                         <option value="">{{localize "ARS.none"}}</option>
                         {{#each config.itemTypes as |name type|}}
                             <option value="{{name}}">{{name}}</option>
                         {{/each}}
-                    {{/select}}
+                    {{/select}} --}}
+
+                    {{selectOptions config.itemTypes selected=system.attributes.type localize=true}}
                 </select>
             </div>
             <div class="item-subtype">
                 <select name="system.attributes.subtype">
-                    {{#select system.attributes.subtype}}
+                    {{!-- {{#select system.attributes.subtype}}
                         <option value="">{{localize "ARS.none"}}</option>
                         {{#each config.itemTypes as |name type|}}
                             <option value="{{name}}">{{name}}</option>
                         {{/each}}
-                    {{/select}}
+                    {{/select}} --}}
+
+                    {{selectOptions config.itemTypes selected=system.attributes.subtype localize=true}}
                 </select>
             </div>
             <div class="item-rarity">
                 <select name="system.attributes.rarity">
-                    {{#select system.attributes.rarity}}
+                    {{!-- {{#select system.attributes.rarity}}
                         <option value="">{{localize "ARS.none"}}</option>
                         {{#each config.itemRarityTypes as |name type|}}
                             <option value="{{name}}">{{name}}</option>
                         {{/each}}
-                    {{/select}}
+                    {{/select}} --}}
+
+                    {{selectOptions config.itemRarityTypes selected=system.attributes.rarity localize=true}}
                 </select>
             </div>
         </div>
@@ -86,12 +92,13 @@
             </div>
             <div class="charge-reuse">
                 <select name="system.charges.reuse">
-                    {{#select system.charges.reuse}}
-                        {{!-- <option value="">{{localize "ARS.none"}}</option> --}}
+                    {{!-- {{#select system.charges.reuse}}
                         {{#each config.reusetime as |name type|}}
                             <option value="{{type}}">{{localize name}}</option>
                         {{/each}}
-                    {{/select}}
+                    {{/select}} --}}
+
+                    {{selectOptions config.reusetime selected=system.charges.reuse localize=true}}
                 </select>
             </div>
         </div>

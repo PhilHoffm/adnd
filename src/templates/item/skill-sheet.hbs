@@ -21,20 +21,24 @@
         <div class="skill-header flexrow">
             <div class="skill-type">
                 <select class="selector" name="system.features.type">
-                    {{#select system.features.type}}
+                    {{!-- {{#select system.features.type}}
                         {{#each config.skillTypes as |name type|}}
                             <option value="{{type}}">{{localize name}}</option>
                         {{/each}}
-                    {{/select}}
+                    {{/select}} --}}
+
+                    {{selectOptions config.skillTypes selected=system.features.type localize=true}}
                 </select>
             </div>
             <div class="skill-ability">
                 <select class="selector" name="system.features.ability">
-                    {{#select system.features.ability}}
+                    {{!-- {{#select system.features.ability}}
                         {{#each config.abilityTypes as |name type|}}
                             <option value="{{type}}">{{localize name}}</option>
                         {{/each}}
-                    {{/select}}
+                    {{/select}} --}}
+
+                    {{selectOptions config.abilityTypes selected=system.features.ability localize=true}}
                 </select>
             </div>
             <div class="skill-formula">

@@ -34,11 +34,13 @@
                 <li class="armors-list-data flexrow">
                     <div class="type-type">
                         <select class="selector" name="system.protection.type">
-                            {{#select system.protection.type}}
+                            {{!-- {{#select system.protection.type}}
                                 {{#each config.armorTypes as |name type|}}
                                     <option value="{{type}}">{{localize name}}</option>
                                 {{/each}}
-                            {{/select}}
+                            {{/select}} --}}
+
+                            {{selectOptions config.armorTypes selected=system.protection.type localize=true}}
                         </select>
 
                     </div>
@@ -53,11 +55,13 @@
                     {{#if (or (eq @root.config.settings.systemVariant '1') (eq @root.config.settings.systemVariant '0'))}}
                         <div class="type-bulk">
                             <select class="selector" name="system.protection.bulk">
-                                {{#select system.protection.bulk}}
+                                {{!-- {{#select system.protection.bulk}}
                                     {{#each config.armorBulk as |name type|}}
                                         <option value="{{type}}">{{localize name}}</option>
                                     {{/each}}
-                                {{/select}}
+                                {{/select}} --}}
+
+                                {{selectOptions config.armorBulk selected=system.protection.bulk localize=true}}
                             </select>
 
                         </div>

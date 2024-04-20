@@ -110,11 +110,13 @@
                 <div class="item-currency short-text">
                     {{#if item.isIdentified}}
                         <select class="selector short-text" name="system.cost.currency">
-                            {{#select system.cost.currency}}
+                            {{!-- {{#select system.cost.currency}}
                                 {{#each config.currencyAbbrv as |name type|}}
                                     <option value="{{type}}">{{localize name}}</option>
                                 {{/each}}
-                            {{/select}}
+                            {{/select}} --}}
+
+                            {{selectOptions config.currencyAbbrv selected=system.cost.currency localize=true}}
                         </select>
                     {{else}}
                         <div></div>

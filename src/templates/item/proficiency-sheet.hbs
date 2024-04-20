@@ -68,12 +68,14 @@
                     {{#each system.appliedto as |value index|}}
                         <li class="flexrow" data-index="{{index}}">
                             <select name="system.appliedto.{{index}}.id">
-                                {{#select value.id}}
+                                {{!-- {{#select value.id}}
                                     <option value="">{{localize "ARS.none"}}</option>
                                     {{#each ../actor.weapons as |item idx|}}
                                         <option value="{{item.id}}">{{item.name}}</option>
                                     {{/each}}
-                                {{/select}}
+                                {{/select}} --}}
+
+                                {{selectOptions ../actor.weapons selected=value.id localize=true}}
                             </select>
                             <div class="class-rank-remove short-field">
                                 <a class="proficiency-controls remove-appliedto"

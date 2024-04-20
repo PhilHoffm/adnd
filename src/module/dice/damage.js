@@ -145,9 +145,6 @@ export class ARSDamage {
             //     },
             // };
 
-            // Determine if a special metal property is found in the weapon or action.
-            let specialMetal = false;
-
             // Calculate target's magic potency resistance.
             let targetMagicPotency = this.target.actor.magicPotencyDefense();
 
@@ -175,26 +172,30 @@ export class ARSDamage {
 
             // Check for metal resistances in the target.
             const metals =
-                this.target.type === 'npc' ? Object.values(this.target.actor.system.resistances?.weapon?.metals) : undefined;
-            if (metals && metals.length && propertiesList && propertiesList.length) {
-                for (const metal of metals) {
-                    if (propertiesList.includes(metal.type.toLowerCase().trim())) {
-                        // Apply metal protection effects.
+                this.target.actor.type === 'npc'
+                    ? Object.values(this.target.actor.system.resistances?.weapon?.metals)
+                    : undefined;
+            // did we find a matching metal/subtance vulnerability
+            let hasMatchingMetal = false;
+            if (metals?.length && propertiesList?.length) {
+                hasMatchingMetal = metals.some((metal) => {
+                    const metalType = metal.type.toLowerCase().trim();
+                    if (propertiesList.includes(metalType)) {
                         switch (metal.protection) {
                             case 'halve':
                                 rollTotal = Math.round(rollTotal * 0.5);
                                 break;
                             case 'full':
+                                // we use full damage, no need to adjust rollTotal
                                 break;
                         }
-                        if (!specialMetal) specialMetal = true;
-                        break;
+                        return true; // stops further iteration once a match is found
                     }
-                }
+                    return false;
+                });
             }
-
             // If no special metal is found and magic potency is less than target magic potency, set roll total to 0.
-            if (!specialMetal && magicPotency < targetMagicPotency) {
+            if (!hasMatchingMetal && magicPotency < targetMagicPotency) {
                 rollTotal = 0;
             }
         }

@@ -40,12 +40,14 @@
             <div class="general-header">{{ localize "ARS.size" }}</div>
             {{!-- size selector --}}
             <select class="resource selector" name="system.attributes.size">
-                {{#select system.attributes.size}}
+                {{!-- {{#select system.attributes.size}}
                     <option value="medium">{{localize "ARS.sizeTypes.medium"}}</option>
                     {{#each config.sizeTypes as |name type|}}
                         <option value="{{type}}">{{localize name}}</option>
                     {{/each}}
-                {{/select}}
+                {{/select}} --}}
+
+                {{selectOptions config.sizeTypes selected=system.attributes.size localize=true}}
             </select>
 
             <div class="general-header flexrow">

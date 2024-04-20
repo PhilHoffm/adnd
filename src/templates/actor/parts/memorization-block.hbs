@@ -100,13 +100,6 @@
                                                     {{localize "ARS.level"}} {{level}}
                                                     {{localize (concat "ARS.spellTypes." spellType)}} Slot
                                                 </option>
-                                                {{!-- <optgroup label="Owned">
-                                                        {{#each (lookup (lookup @root.actor.spellsByLevel spellType) level) as |entry id|}}
-                                                            {{#if entry.isOwned}}
-                                                                <option value="{{id}}">{{entry.spellInfo}}</option>
-                                                            {{/if}}
-                                                        {{/each}}
-                                                    </optgroup> --}}
                                                 {{#if (eq spellType 'arcane')}}
                                                     <optgroup label={{localize "ARS.available"}}>
                                                         {{#each (lookup (lookup @root.actor.spellsByLevel spellType) level) as |entry id|}}
