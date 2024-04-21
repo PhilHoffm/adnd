@@ -1,6 +1,9 @@
 import * as debug from '../debug.js';
 import * as utilitiesManager from '../utilities.js';
 import * as effectManager from '../effect/effects.js';
+import { ARSActor } from '../actor/actor.js';
+import { ARSItem } from '../item/item.js';
+
 import { ARS } from '../config.js';
 
 /**
@@ -858,7 +861,10 @@ export class ARSTokenDocument extends TokenDocument {
                 // console.log("token.js checkForDanglingAuraEffects", { auraAppliedEffects })
                 for (const ae of auraAppliedEffects) {
                     const effectFromUUID = await fromUuid(ae.flags.world.sourceAuraUUID);
-                    const parentSceneId = effectFromUUID?.parent.getToken()?.object?.scene?.id;
+                    const parentSceneId =
+                        effectFromUUID?.parent instanceof ARSActor
+                            ? effectFromUUID?.parent.getToken()?.object?.scene?.id
+                            : undefined;
                     if (
                         !effectFromUUID ||
                         !parentSceneId ||

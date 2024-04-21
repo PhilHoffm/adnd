@@ -7,7 +7,7 @@ import * as debug from '../debug.js';
 import { ARS } from '../config.js';
 
 export function migrationChecks() {
-    const needsUpgrade = '2024.04.22';
+    const needsUpgrade = '2024.04.26';
     const systemMigrationVersion = game.settings.get('ars', 'systemMigrationVersion');
     // console.log("migration.js migrationChecks", { needsUpgrade, systemMigrationVersion }, game.system.version);
 
@@ -141,10 +141,11 @@ export const migrateCompendium = async function (pack) {
             switch (documentName) {
                 case 'Actor':
                     updateData = migrateActorData(source, migrationData);
-                    //TODO: enable after v12 or for legacyTransfer change
-                    // if (source.effects && source.items) {
-                    // const deleteIds = _duplicatedEffects(source);
-                    // if ( deleteIds.size ) await doc.deleteEmbeddedDocuments("ActiveEffect", Array.from(deleteIds));
+                    // TODO: enable after v12 or for legacyTransfer change
+                    if (source.effects && source.items) {
+                        const deleteIds = _duplicatedEffects(source);
+                        if (deleteIds.size) await doc.deleteEmbeddedDocuments('ActiveEffect', Array.from(deleteIds));
+                    }
                     break;
                 case 'Item':
                     updateData = migrateItemData(source, migrationData);
@@ -186,7 +187,7 @@ export const migrateActorData = function (actor, migrationData) {
         // _migrateActorMovement(actor, updateData);
         _migrateActorActions(actor, updateData);
         _migrateActorEffects(actor, updateData);
-        _migrateActorCurrency(actor, updateData);
+        // _migrateActorCurrency(actor, updateData);
     }
 
     // Migrate Owned Items
@@ -281,7 +282,7 @@ export const migrateSceneData = function (scene, migrationData) {
 function _migrateTokenObjects(tokenObject, updateData, token) {
     console.log(`migration.js _migrateTokenObjects ${tokenObject.name}`, { tokenObject, token, updateData });
 
-    _migrateNPCCurrency(token, updateData);
+    // _migrateNPCCurrency(token, updateData);
 
     return updateData;
 }

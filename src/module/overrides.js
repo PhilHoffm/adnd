@@ -1,4 +1,5 @@
 import { ARSActor } from './actor/actor.js';
+import { ARSItem } from './item/item.js';
 import { ARS } from './config.js';
 import * as debug from './debug.js';
 import * as chatManager from './chat.js';
@@ -103,9 +104,14 @@ export class ARSActiveEffect extends ActiveEffect {
      * return the origin item of this item
      */
     get originItem() {
-        if (!this.target instanceof ARSActor) {
-            return null;
+        // if (!this.target instanceof ARSActor) {
+        //     return null;
+        // }
+
+        if (this?.parent && this.parent instanceof ARSItem) {
+            return this.parent;
         }
+
         if (this?.origin) {
             const itemId = this.origin.match(/Item\.([a-zA-Z0-9]+$)/i)?.[1];
             if (itemId) {
