@@ -7,7 +7,7 @@ import * as debug from '../debug.js';
 import { ARS } from '../config.js';
 
 export function migrationChecks() {
-    const needsUpgrade = '2023.08.17';
+    const needsUpgrade = '2024.04.22';
     const systemMigrationVersion = game.settings.get('ars', 'systemMigrationVersion');
     // console.log("migration.js migrationChecks", { needsUpgrade, systemMigrationVersion }, game.system.version);
 
@@ -44,9 +44,9 @@ export async function migrateWorld() {
                 console.log(`Migrating Actor document ${a.name}`);
                 await a.update(updateData, { enforceTypes: false });
             }
-            //TODO: do this at v12 along with the CONFIG.ActiveEffect.legacyTransferral changes
-            // const deleteIds = _duplicatedEffects(a);
-            // if ( deleteIds.size ) await a.deleteEmbeddedDocuments("ActiveEffect", Array.from(deleteIds));
+            //CONFIG.ActiveEffect.legacyTransferral changes
+            const deleteIds = _duplicatedEffects(a);
+            if (deleteIds.size) await a.deleteEmbeddedDocuments('ActiveEffect', Array.from(deleteIds));
         } catch (err) {
             err.message = `Failed system migration for Actor ${a.name}: ${err.message}`;
             console.error(err);

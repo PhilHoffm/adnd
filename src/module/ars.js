@@ -142,7 +142,7 @@ Hooks.once('init', async function () {
      *
      * I can still use effect.target
      */
-    CONFIG.ActiveEffect.legacyTransferral = true;
+    CONFIG.ActiveEffect.legacyTransferral = false;
     //
 
     // default initiative
