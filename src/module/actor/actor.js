@@ -416,7 +416,7 @@ export class ARSActor extends Actor {
             } else if (!this.hasStatusEffect('unconscious') && unconscious) {
                 utilitiesManager.playAudioUnconscious();
             }
-            utilitiesManager.setHealthStatusMarkers(this);
+            if (game.user.isGM) utilitiesManager.setHealthStatusMarkers(this);
         }
 
         // GM manages the encumbrance statuses
