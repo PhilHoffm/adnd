@@ -103,31 +103,34 @@ export class ARSActiveEffect extends ActiveEffect {
     /**
      * return the origin item of this item
      */
-    get originItem() {
-        // if (!this.target instanceof ARSActor) {
-        //     return null;
-        // }
+    // get originItem() {
+    //     // if (!this.target instanceof ARSActor) {
+    //     //     return null;
+    //     // }
 
-        if (this?.parent && this.parent instanceof ARSItem) {
-            return this.parent;
-        }
+    //     if (this?.parent && this.parent instanceof ARSItem) {
+    //         return this.parent;
+    //     }
 
-        if (this?.origin) {
-            const itemId = this.origin.match(/Item\.([a-zA-Z0-9]+$)/i)?.[1];
-            if (itemId) {
-                const item = this?.target?.items?.get(itemId) || null;
-                return item;
-            }
-        }
+    //     //TODO: this is probably not needed after legacy effect migration
+    //     if (this?.origin) {
+    //         const itemId = this.origin.match(/Item\.([a-zA-Z0-9]+$)/i)?.[1];
+    //         if (itemId) {
+    //             const item = this?.target?.items?.get(itemId) || null;
+    //             return item;
+    //         }
+    //     }
+    //     //
 
-        return null;
-    }
+    //     return null;
+    // }
 
     /**
      * getter override to determine if the item is equipped/identified, if not, supress.
      */
     get isSuppressed() {
-        const originItem = this?.originItem;
+        // const originItem = this?.originItem;
+        const originItem = this?.parent instanceof ARSItem ? this.parent : undefined;
         // check to see if target npc and if so we dont suppress for un-identified items
         if (this.target && ['npc'].includes(this.target?.type)) {
             return super.isSuppressed;

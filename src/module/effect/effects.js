@@ -72,25 +72,25 @@ export function prepareActiveEffectCategories(effects) {
     const categories = {
         temporary: {
             type: 'temporary',
-            label: 'Temporary Effects',
+            label: game.i18n.localize('ARS.ActiveEffects.categories.temporary'),
             info: ['Temporary Effects'],
             effects: [],
         },
         passive: {
             type: 'passive',
-            label: 'Passive Effects',
+            label: game.i18n.localize('ARS.ActiveEffects.categories.passive'),
             info: ['Passive Effects'],
             effects: [],
         },
         inactive: {
             type: 'inactive',
-            label: 'Inactive Effects',
+            label: game.i18n.localize('ARS.ActiveEffects.categories.inactive'),
             info: ['Inactive Effects'],
             effects: [],
         },
         suppressed: {
             type: 'suppressed',
-            label: `Suppressed`,
+            label: game.i18n.localize('ARS.ActiveEffects.categories.suppressed'),
             effects: [],
             info: [`Suppressed`],
         },
@@ -99,6 +99,7 @@ export function prepareActiveEffectCategories(effects) {
     // Iterate over active effects, classifying them into categories
     for (let e of effects) {
         // e._getSourceName(); // Trigger a lookup for the source name
+        e.SourceName = e.parent?.name || game.i18n.localize('None');
         if (e.isSuppressed) categories.suppressed.effects.push(e);
         else if (e.disabled) categories.inactive.effects.push(e);
         else if (e.isTemporary) categories.temporary.effects.push(e);
