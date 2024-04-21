@@ -139,16 +139,6 @@
                         <input type="text" name="system.resistances.weapon.metals.{{index}}.type"
                             value="{{metal.type}}" />
                         <div class="npc-resistance-metal">
-                            {{!-- 
-                            <select name="system.resistances.weapon.metals.{{index}}.protection">
-                                {{#select metal.protection}}
-                                    {{#each ../config.metalprotections as |name type|}}
-                                        <option value="{{type}}">{{localize name}}</option>
-                                    {{/each}}
-                                {{/select}}
-                            </select> 
-                            --}}
-
                             <select name="system.resistances.weapon.metals.{{index}}.protection">
                                 {{selectOptions ../config.metalprotections selected=metal.protection
                                 localize=true}}

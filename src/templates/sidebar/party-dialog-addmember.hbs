@@ -7,12 +7,7 @@
         <div>
             {{#if characterList.length }}
                 <select class="member-add-select" name="memberAddSelect">
-                    {{#select memberAddSelect}}
-                        {{#each characterList as |member idx|}}
-                            <option value="{{member.id}}">{{member.name}}</option>
-                        {{/each}}
-                    {{/select}}
-                    </optgroup>
+                    {{selectOptions characterList selected=memberAddSelect nameAttr="id" labelAttr="name" localize=true}}
                 </select>
             {{else}}
                 <label>{{localize "ARS.party.nonewmembers"}}</label>

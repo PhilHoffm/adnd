@@ -4,11 +4,14 @@
         <div>Select Token that you will be trading as:</div>
         <div>
             <select id="gm-selected-token">
-                {{#select gm-selected-token}}
+                {{!-- {{#select gm-selected-token}}
                     {{#each tokens as |token id|}}
                         <option value="{{token.id}}">{{localize token.name}}</option>
                     {{/each}}
-                {{/select}}
+                {{/select}} --}}
+
+                <option value="">{{localize "ARS.none"}}</option>
+                {{selectOptions tokens selected=gm-selected-token nameAttr="id" labelAttr="name" localize=true}}
             </select>
         </div>
     {{/if}}

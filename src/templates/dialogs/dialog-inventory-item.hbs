@@ -7,7 +7,6 @@
         <div>
             {{#if actor.inventory}}
                 <select class="onuse-item-select" name="inventorySelect">
-                    {{!-- <optgroup label="{{localize 'CHAT.RollDefault'}}"> --}}
                     {{#select inventorySelect}}
                         {{#each inventoryList as |item idx|}}
                             {{#if item.system.quantity}}
@@ -15,7 +14,7 @@
                             {{/if}}
                         {{/each}}
                     {{/select}}
-                    {{!-- </optgroup> --}}
+                    {{!-- need to make a actor.inventoryWithCount or something to use with selectOptions --}}
                 </select>
             {{else}}
                 <label>{{localize "ARS.noinventory"}}</label>

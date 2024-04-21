@@ -8,12 +8,15 @@
 
 
     <select name="folder">
-        {{#select system.folder}}
+        {{!-- {{#select system.folder}}
             <option value=""></option>
             {{#each folders}}
                 <option value="{{this.id}}">{{this.name}}</option>
             {{/each}}
-        {{/select}}
+        {{/select}} --}}
+
+        <option value="">None</option>
+        {{selectOptions folders selected=system.folder nameAttr="id" labelAttr="name" localize=true}}
     </select>
 
     {{editor enrichedBiography target="content" button=true editable=editable }}

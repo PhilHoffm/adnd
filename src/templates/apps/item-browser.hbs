@@ -30,12 +30,8 @@
                 </div>
                 <div class="filter-source">
                     <select class="filter-source" name="filter-source">
-                        {{#select 'filter-source'}}
-                            <option value="{{filters.source}}">{{localize filters.sourceName}}</option>
-                            {{#each sourceList}}
-                                <option value="{{this.value}}">{{localize this.label}}</option>
-                            {{/each}}
-                        {{/select}}
+                        <option value="{{filters.source}}">{{localize filters.sourceName}}</option>
+                        {{selectOptions sourceList selected=filter-source nameAttr="value" labelAttr="label" localize=true}}
                     </select>
                 </div>
                 <div class="filter-name"><input name="filter-name" type="text" value="{{filters.general.name}}"

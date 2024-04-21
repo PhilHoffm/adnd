@@ -54,13 +54,13 @@
         </select> --}}
 
         <select name="flags.world.aura.permission">
-            {{#select object.flags.world.aura.permission}}
+            {{!-- {{#select object.flags.world.aura.permission}}
                 {{#each config.auraPermissisions as |name type|}}
-                    {{!-- {{log "token-aura.hbs auraPermissisions name" name}} --}}
-                    {{!-- {{log "token-aura.hbs auraPermissisions type" type}} --}}
                     <option value="{{type}}">{{localize name}}</option>
                 {{/each}}
-            {{/select}}
+            {{/select}} --}}
+
+            {{selectOptions config.auraPermissisions selected=object.flags.world.aura.permission localize=true}}
         </select>
 
 

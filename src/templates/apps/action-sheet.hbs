@@ -172,12 +172,8 @@
                                 <div class="action-resource-trunc">
                                     {{#if @root.actor.inventory}}
                                         <select name="resource.itemId">
-                                            {{#select action.resource.itemId}}
-                                                <option value="">{{localize "ARS.none"}}</option>
-                                                {{#each @root.actor.inventory as |item idx|}}
-                                                    <option value="{{item.id}}">{{item.name}}</option>
-                                                {{/each}}
-                                            {{/select}}
+                                            <option value="">{{localize "ARS.none"}}</option>
+                                            {{selectOptions @root.actor.inventory selected=action.resource.itemId nameAttr="id" labelAttr="name" localize=true}}
                                         </select>
                                     {{else}}
                                         <label>{{localize "ARS.noinventory"}}</label>
