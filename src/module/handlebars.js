@@ -251,12 +251,17 @@ export default function () {
      * level 1,2,3/etc
      */
     Handlebars.registerHelper('selectSpellOptions', function (spells, spellType, level) {
+        //do this so if the system is still loading the character sheet will still open tho empty slots will be blank
+        if (foundry.utils.isEmpty(game.ars.library.packs.items)) return '';
+
         const spellsByLevel = spells[spellType][level];
         let html = '';
 
         // Add empty option
         const spellTypeLocal = game.i18n.localize(`ARS.spellTypes.${spellType}`);
-        html += `<option value="">${game.i18n.localize('ARS.empty')} ${level} ${spellTypeLocal} Slot</option>`;
+        html += `<option value="">${game.i18n.localize('ARS.empty')} ${game.i18n.localize(
+            'ARS.level'
+        )} ${level} ${spellTypeLocal} Slot</option>`;
 
         // Conditional groups (learned/not learned, owned/not owned)
         const groups = {

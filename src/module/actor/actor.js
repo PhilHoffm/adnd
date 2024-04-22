@@ -319,7 +319,9 @@ export class ARSActor extends Actor {
         let mSlice = this.getMatrixSliceByLevel(matrixAs, combatLevel);
 
         // Get the active classes for the character
-        const activeClasses = this.getActiveClasses();
+        // const activeClasses = this.getActiveClasses();
+        // this will get usable for dual class or active for multi-class
+        const activeClasses = this.getUsableClasses();
         // Check if there are any active classes
         if (activeClasses.length) {
             // Iterate over each active class
@@ -1774,6 +1776,46 @@ export class ARSActor extends Actor {
         return activeClasses;
     }
 
+    /**
+     *
+     * @returns inactive classes
+     */
+    getInActiveClasses() {
+        let inactiveClasses = [];
+        this.classes.forEach((classEntry) => {
+            if (!classEntry.system.active) inactiveClasses.push(classEntry);
+        });
+
+        return inactiveClasses;
+    }
+
+    /**
+     *
+     * Usable classes are all active (if more than 1) or
+     * classes the active class has surpassed.
+     *
+     * @returns array of useable classes
+     */
+    getUsableClasses() {
+        const activeCount = this.getActiveClassCount();
+        const activeClasses = this.getActiveClasses();
+        // if multi-class return activeClasses
+        if (activeCount > 1) return activeClasses;
+        if (activeCount <= 0) return [];
+
+        //set activeClass and level values
+        const activeClass = activeClasses[0];
+        const activeLevel = Object.values(activeClass.system.advancement).length;
+
+        //build usableClasses list
+        let usableClasses = [activeClass];
+        this.getInActiveClasses().forEach((classEntry) => {
+            const level = Object.values(classEntry.system.advancement).length;
+            if (activeLevel > level) usableClasses.push(classEntry);
+        });
+
+        return usableClasses;
+    }
     /**
      * This function creates a token prototype for a given actor data object.
      *
