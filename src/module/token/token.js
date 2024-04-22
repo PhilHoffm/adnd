@@ -813,7 +813,7 @@ export class ARSTokenDocument extends TokenDocument {
                                         sourceAuraUUID: sourceAuraUUID,
                                     },
                                 },
-                                label: `AURA:${effect.name}`,
+                                label: `Within AURA:${effect.name}`,
                                 icon: effect.icon,
                                 origin: `${token.actor.uuid}`,
                                 'duration.startTime': game.time.worldTime,
@@ -861,10 +861,9 @@ export class ARSTokenDocument extends TokenDocument {
                 // console.log("token.js checkForDanglingAuraEffects", { auraAppliedEffects })
                 for (const ae of auraAppliedEffects) {
                     const effectFromUUID = await fromUuid(ae.flags.world.sourceAuraUUID);
-                    const parentSceneId =
-                        effectFromUUID?.parent instanceof ARSActor
-                            ? effectFromUUID?.parent.getToken()?.object?.scene?.id
-                            : undefined;
+                    const parentSceneId = effectFromUUID?.parent?.actor
+                        ? effectFromUUID.parent.actor?.getToken()?.object?.scene?.id
+                        : undefined;
                     if (
                         !effectFromUUID ||
                         !parentSceneId ||
