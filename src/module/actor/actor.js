@@ -1353,6 +1353,11 @@ export class ARSActor extends Actor {
             return item.system?.location?.state === 'carried';
         });
 
+        // carried items with quantity
+        data.inventoryCarried = data.carried.filter(function (item) {
+            return !game.ars.config.nonInventoryTypes.includes(item.type) && item.system?.quantity;
+        });
+
         data.nocarried = this.items.filter(function (item) {
             return item.system?.location?.state !== 'equipped' && item.system?.location?.state !== 'carried';
         });

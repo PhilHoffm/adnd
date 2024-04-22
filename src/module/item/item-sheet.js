@@ -1,4 +1,4 @@
-// import { ARS } from '../config.js';
+import { ARS } from '../config.js';
 import { onManageActiveEffect, prepareActiveEffectCategories } from '../effect/effects.js';
 // import * as utils from "../utils.js";
 import * as actionManager from '../apps/action.js';
@@ -103,6 +103,17 @@ export class ARSItemSheet extends ItemSheet {
             enrichedDMOnly: await TextEditor.enrichHTML(this.object.system.dmonlytext, { async: true }), //secrets: this?.actor?.isOwner,rollData: this.object.getRollData(),
             enrichedBiography: await TextEditor.enrichHTML(this.object.system.description, { async: true }), //secrets: this?.actor?.isOwner,rollData: this.object.getRollData(),
             actor: this.item.actor,
+
+            // weaponVarmor0: ARS.weaponVarmor[0],
+            // weaponVarmor1: ARS.weaponVarmor[1],
+            // weaponVarmor2: ARS.weaponVarmor[2],
+
+            attackMatrix0: ARS.matrix[0],
+            attackMatrix1: ARS.matrix[1],
+
+            weaponVarmorIds0: ARS.weaponVarmorIds[0],
+            weaponVarmorIds1: ARS.weaponVarmorIds[1],
+            weaponVarmorIds2: ARS.weaponVarmorIds[2],
         };
 
         sheetData.config = CONFIG.ARS;

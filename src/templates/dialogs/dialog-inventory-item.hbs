@@ -7,14 +7,17 @@
         <div>
             {{#if actor.inventory}}
                 <select class="onuse-item-select" name="inventorySelect">
-                    {{#select inventorySelect}}
+                    {{!-- {{#select inventorySelect}}
                         {{#each inventoryList as |item idx|}}
                             {{#if item.system.quantity}}
                                 <option value="{{item.id}}">{{item.name}}</option>
                             {{/if}}
                         {{/each}}
-                    {{/select}}
+                    {{/select}} --}}
                     {{!-- need to make a actor.inventoryWithCount or something to use with selectOptions --}}
+
+                    <option value="">{{localize "ARS.none"}}</option>
+                    {{selectOptions actor.inventoryCarried selected=inventorySelect localize=true nameAttr="id" labelAttr="name"}}
                 </select>
             {{else}}
                 <label>{{localize "ARS.noinventory"}}</label>
