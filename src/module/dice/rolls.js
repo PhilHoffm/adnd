@@ -936,6 +936,7 @@ export class ARSRollDamage extends ARSRollCombat {
     _getWeaponDamageFormula(target) {
         let damageType = '';
         let formula = '1d1';
+        const damageSize = this.options?.event?.currentTarget?.dataset?.damageSize || 'medium';
         if (this.weapon) {
             // if we have ammo, use ammo stats for damage, otherwise use weapon
             const weapon =
@@ -945,7 +946,7 @@ export class ARSRollDamage extends ARSRollCombat {
             const largeFormula = weapon.large;
             const normalFormula = weapon.normal;
             formula = normalFormula;
-            if (largeFormula && target && target.actor.isLarge) {
+            if ((largeFormula && target && target.actor.isLarge) || (!target && damageSize === 'large')) {
                 formula = largeFormula;
             }
             damageType = weapon.type;
