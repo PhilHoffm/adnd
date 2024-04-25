@@ -252,7 +252,13 @@ export default function () {
      */
     Handlebars.registerHelper('selectSpellOptions', function (spells, spellType, level) {
         //do this so if the system is still loading the character sheet will still open tho empty slots will be blank
-        if (foundry.utils.isEmpty(game.ars.library.packs.items)) return '';
+        if (foundry.utils.isEmpty(game.ars.library.packs.items)) {
+            const emptyDbOption = new Handlebars.SafeString(
+                '<option value="">System Spell Data Not Loaded, Close/Re-open sheet once it is.</option>'
+            );
+            console.error('selectSpellOptions, Spell data not loaded yet? Close and reopen sheet once it is.');
+            return emptyDbOption;
+        }
 
         const spellsByLevel = spells[spellType][level];
         let html = '';

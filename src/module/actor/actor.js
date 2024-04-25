@@ -421,6 +421,13 @@ export class ARSActor extends Actor {
             if (game.user.isGM) utilitiesManager.setHealthStatusMarkers(this);
         }
 
+        await this.updateEncumbrance();
+    }
+
+    /**
+     * process encumbrance changes
+     */
+    async updateEncumbrance() {
         // GM manages the encumbrance statuses
         if (game.user.isGM && ['character', 'npc'].includes(this.type)) {
             const token = this.getToken();
@@ -428,7 +435,6 @@ export class ARSActor extends Actor {
             if (token) await token.updateEncumbranceStatus();
         }
     }
-
     /** do somethings after creating actor */
     async _postCreate(data, options, userId) {
         // console.log("actor.js _postCreate", { data, options, userId })
@@ -479,6 +485,8 @@ export class ARSActor extends Actor {
             await this.getToken()?.updateLight();
             await this.getToken()?.updateSight();
         });
+
+        // await this.updateEncumbrance();
     }
     /**
      * Augment the basic actor data with additional dynamic data.

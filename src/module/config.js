@@ -2882,7 +2882,7 @@ ARS.weaponVarmorIds = {
 };
 
 // status effects, variant specific
-ARS.statusEffects = {
+ARS.statusEncumbranceEffects = {
     0: [
         {
             id: 'encumbrance-light',

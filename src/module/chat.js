@@ -376,7 +376,7 @@ export async function chatAction(event) {
 
         case 'action-effect-roll':
             if (sourceActor) {
-                effectManager.applyEffect(sourceToken ? sourceToken.actor : sourceActor, sourceAction);
+                effectManager.applyActionEffectHelper(sourceToken ? sourceToken.actor : sourceActor, sourceAction);
             } else {
                 ui.notifications.error(`Action effects require sourceActor.`);
             }

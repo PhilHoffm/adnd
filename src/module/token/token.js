@@ -44,7 +44,7 @@ export class ARSToken extends Token {
 
     /**@override */
     _onUpdate(data, options, userId) {
-        // console.log("ARSToken TokenAura _onUpdate", { data, options, userId }, this)
+        console.log('ARSToken _onUpdate', { data, options, userId }, this);
         super._onUpdate(data, options, userId);
 
         this.updateAuras();
@@ -762,6 +762,7 @@ export class ARSTokenDocument extends TokenDocument {
      */
     async auraManagement(token, t, effect, positions = undefined) {
         if (!token || !t) return;
+        if (!t.document) return;
 
         const sourceAuraUUID = effect.uuid;
         //Check that effect isnt applied already
@@ -941,7 +942,7 @@ export class ARSTokenDocument extends TokenDocument {
     removeOtherEffects(statusId, tokenObj) {
         if (this?.actor) {
             const variant = game.ars.config.settings.systemVariant || 0;
-            ARS.statusEffects[variant].forEach((effect) => {
+            ARS.statusEncumbranceEffects[variant].forEach((effect) => {
                 if (effect.id !== statusId && this.actor.hasStatusEffect(effect.id)) {
                     return this.removeEffect(effect.id, tokenObj);
                 }
@@ -973,7 +974,7 @@ export class ARSTokenDocument extends TokenDocument {
     async removeAllEffects(tokenObj) {
         if (this?.actor) {
             const variant = game.ars.config.settings.systemVariant;
-            for (const effect of ARS.statusEffects[variant]) {
+            for (const effect of ARS.statusEncumbranceEffects[variant]) {
                 if (this.actor.hasStatusEffect(effect.id)) {
                     await this.removeEffect(effect.id, tokenObj);
                 }
