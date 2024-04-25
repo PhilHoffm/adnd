@@ -2114,6 +2114,7 @@ export class ARSActor extends Actor {
                             await item.update({ 'system.learned': false });
                             if (item.system?.attributes?.type.toLowerCase() !== 'scroll') break;
                         case 'potion':
+                        case 'item':
                             if (item.system.actions.length) {
                                 let updateItemTarget = false;
                                 const actionBundle = foundry.utils.deepClone(item.system.actions);

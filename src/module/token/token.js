@@ -910,8 +910,8 @@ export class ARSTokenDocument extends TokenDocument {
 
         if (hasValidTokenAndState) {
             const encumbranceName = `encumbrance-${encumbranceState}`;
-            await this.applyStatusEffect(encumbranceName, tokenObj);
-            await this.removeOtherEffects(encumbranceName, tokenObj);
+            await this.applyEncumbranceStatusEffect(encumbranceName, tokenObj);
+            await this.removeOtherEncumbranceEffects(encumbranceName, tokenObj);
         } else if (disable || tokenObj) {
             // If actor doesn't have any encumbrance state, remove all encumbrance effects
             await this.removeAllEffects(tokenObj);
@@ -924,7 +924,7 @@ export class ARSTokenDocument extends TokenDocument {
      * @param {string} statusId - Name of the encumbrance.
      * @param {object} tokenObj - The object to apply the status on.
      */
-    applyStatusEffect(statusId, tokenObj) {
+    applyEncumbranceStatusEffect(statusId, tokenObj) {
         if (this?.actor && !this.actor.hasStatusEffect(statusId)) {
             const status = CONFIG.statusEffects.find((effect) => effect.id === statusId);
             if (status) {
@@ -939,12 +939,12 @@ export class ARSTokenDocument extends TokenDocument {
      * @param {string} statusId - Name of the encumbrance to skip.
      * @param {object} tokenObj - The object to remove the statuses from.
      */
-    removeOtherEffects(statusId, tokenObj) {
+    removeOtherEncumbranceEffects(statusId, tokenObj) {
         if (this?.actor) {
             const variant = game.ars.config.settings.systemVariant || 0;
             ARS.statusEncumbranceEffects[variant].forEach((effect) => {
                 if (effect.id !== statusId && this.actor.hasStatusEffect(effect.id)) {
-                    return this.removeEffect(effect.id, tokenObj);
+                    return this.removeStatusEffect(effect.id, tokenObj);
                 }
             });
         }
@@ -956,7 +956,7 @@ export class ARSTokenDocument extends TokenDocument {
      * @param {string} statusId - Id of the effect to remove.
      * @param {object} tokenObj - The object to remove the status from.
      */
-    removeEffect(statusId, tokenObj) {
+    removeStatusEffect(statusId, tokenObj) {
         const statusToRemove = CONFIG.statusEffects.find((effect) => effect.id === statusId);
         if (statusToRemove) {
             return tokenObj.toggleEffect(statusToRemove, {
@@ -976,7 +976,7 @@ export class ARSTokenDocument extends TokenDocument {
             const variant = game.ars.config.settings.systemVariant;
             for (const effect of ARS.statusEncumbranceEffects[variant]) {
                 if (this.actor.hasStatusEffect(effect.id)) {
-                    await this.removeEffect(effect.id, tokenObj);
+                    await this.removeStatusEffect(effect.id, tokenObj);
                 }
             }
         }
