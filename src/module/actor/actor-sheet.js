@@ -79,6 +79,9 @@ export class ARSActorSheet extends ActorSheet {
             hasActions:
                 this.actor.system?.actions?.length > 0 ||
                 this.actor.actionInventory.some((item) => item.system?.actions?.length > 0),
+
+            attackMatrix0: ARS.matrixIds[0],
+            attackMatrix1: ARS.matrixIds[1],
         };
 
         if (this.actor.isOwner) {

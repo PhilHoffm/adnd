@@ -622,7 +622,7 @@ export class ARSItem extends Item {
                 const delay = game.dice3d ? 2500 : 0;
 
                 // Promise to play audio after a delay
-                const playAudioPromise = setTimeout(async () => {
+                utilitiesManager.delayExecution(() => {
                     // Prepare audio parameters
                     const audioParams = {
                         src: audioFile,

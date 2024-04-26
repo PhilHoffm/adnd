@@ -18,16 +18,15 @@
             <div class="flexrow">
                 <div class="filter-item-type">
                     <select class="filter-item-type" name="item-type">
-                        {{#select 'item-type'}}
+                        {{!-- {{#select 'item-type'}}
                             <option value="{{filters.type}}">{{capfirst (localize filters.type)}}</option>
                             {{#each @root.documentTypes}}
                                 <option value="{{this}}">{{capfirst (localize this)}}</option>
                             {{/each}}
-                        {{/select}}
+                        {{/select}} --}}
 
-                        {{!-- NEed to rework the documentTypes into a object, array doesnt work --}}
-                        {{!-- <option value="{{filters.type}}">{{capfirst (localize filters.type)}}</option>
-                        {{selectOptions @root.documentTypes selected=value localize=true}} --}}
+                        <option value="{{filters.type}}">{{capfirst (localize filters.type)}}</option>
+                        {{selectOptions @root.documentTypes selected=item-type localize=true}}
                     </select>
                 </div>
                 <div class="filter-source">

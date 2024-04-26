@@ -1,5 +1,13 @@
 {
     "ARS": {
+        "ActiveEffects": {
+            "categories": {
+                "temporary": "Temorary Effects",
+                "passive": "Passive Effects",
+                "inactive": "Inactive Effects",
+                "suppressed": "Suppressed"
+            }
+        },
         "ActiveEffectOverrideWarning": "This value is being modified by an Active Effect and cannot be edited. Disable the effect to edit it.",
         "ActorName": "Character Name",
         "Audio": "Audio",
