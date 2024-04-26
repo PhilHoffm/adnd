@@ -3,7 +3,7 @@
     <div class="sheet-card" style="background: rgb(240, 239, 209);">
         <div class="general-header">{{localize "ARS.chatCard.ChatContextDamage" }}</div>
         <div class="weapon-card item">
-            {{#if item.system.description}}
+            {{#if item.hasDescription}}
                 <div class="chatCard-description">
                     <div style="display: none" class="chatCard-description-full">
                         {{#if item.isIdentifiedRaw}}
