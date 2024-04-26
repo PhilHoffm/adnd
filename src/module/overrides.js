@@ -1,4 +1,5 @@
 import { ARSActor } from './actor/actor.js';
+import { ARSItem } from './item/item.js';
 import { ARS } from './config.js';
 import * as debug from './debug.js';
 import * as chatManager from './chat.js';
@@ -30,7 +31,7 @@ export class ARSActiveEffect extends ActiveEffect {
     async _auraHelper() {
         // if deleting a aura effect
         if (game.user.isGM && this.changes.find((change) => change.key.toLowerCase() == 'special.aura')) {
-            await this.target.getToken().checkForAuras();
+            await this.target.getToken()?.checkForAuras();
             for (const t of canvas.tokens.placeables) {
                 if (t.hasAura) {
                     await t.updateAuras();
@@ -102,26 +103,34 @@ export class ARSActiveEffect extends ActiveEffect {
     /**
      * return the origin item of this item
      */
-    get originItem() {
-        if (!this.target instanceof ARSActor) {
-            return null;
-        }
-        if (this?.origin) {
-            const itemId = this.origin.match(/Item\.([a-zA-Z0-9]+$)/i)?.[1];
-            if (itemId) {
-                const item = this?.target?.items?.get(itemId) || null;
-                return item;
-            }
-        }
+    // get originItem() {
+    //     // if (!this.target instanceof ARSActor) {
+    //     //     return null;
+    //     // }
 
-        return null;
-    }
+    //     if (this?.parent && this.parent instanceof ARSItem) {
+    //         return this.parent;
+    //     }
+
+    //     //TODO: this is probably not needed after legacy effect migration
+    //     if (this?.origin) {
+    //         const itemId = this.origin.match(/Item\.([a-zA-Z0-9]+$)/i)?.[1];
+    //         if (itemId) {
+    //             const item = this?.target?.items?.get(itemId) || null;
+    //             return item;
+    //         }
+    //     }
+    //     //
+
+    //     return null;
+    // }
 
     /**
      * getter override to determine if the item is equipped/identified, if not, supress.
      */
     get isSuppressed() {
-        const originItem = this?.originItem;
+        // const originItem = this?.originItem;
+        const originItem = this?.parent instanceof ARSItem ? this.parent : undefined;
         // check to see if target npc and if so we dont suppress for un-identified items
         if (this.target && ['npc'].includes(this.target?.type)) {
             return super.isSuppressed;

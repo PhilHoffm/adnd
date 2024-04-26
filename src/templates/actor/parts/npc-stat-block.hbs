@@ -84,7 +84,7 @@
                     {{else}}
                         <div class="class-attack-matrix-select">
                             <select name="system.matrixTable">
-                                {{#select system.matrixTable}}
+                                {{!-- {{#select system.matrixTable}}
                                     {{#if (eq @root.config.settings.systemVariant '1')}}
                                         <option value="monster">{{ capfirst (localize "monster") }}</option>
                                     {{else}}
@@ -93,7 +93,20 @@
                                     {{#each (lookup @root.config.matrix @root.config.settings.systemVariant) as |value key|}}
                                         <option value="{{key}}">{{capfirst (localize key)}}</option>
                                     {{/each}}
-                                {{/select}}
+                                {{/select}} --}}
+
+                                {{log "@root.attackMatrix0" @root.attackMatrix0}}
+                                {{log "@root.attackMatrix1" @root.attackMatrix1}}
+
+                                {{#if (eq @root.config.settings.systemVariant '1')}}
+                                    <option value="monster">{{ capfirst (localize "monster") }}</option>
+                                    {{selectOptions @root.attackMatrix1 selected=system.matrixTable 
+                                            localize=true}}
+                                {{else}}
+                                    <option value="fighter">{{ capfirst (localize "fighter") }}</option>
+                                    {{selectOptions @root.attackMatrix0 selected=system.matrixTable 
+                                            localize=true}}
+                                {{/if}}
                             </select>
 
                         </div>

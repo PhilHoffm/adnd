@@ -7,7 +7,7 @@ import * as debug from '../debug.js';
 import { ARS } from '../config.js';
 
 export function migrationChecks() {
-    const needsUpgrade = '2023.08.17';
+    const needsUpgrade = '2024.04.26';
     const systemMigrationVersion = game.settings.get('ars', 'systemMigrationVersion');
     // console.log("migration.js migrationChecks", { needsUpgrade, systemMigrationVersion }, game.system.version);
 
@@ -44,9 +44,9 @@ export async function migrateWorld() {
                 console.log(`Migrating Actor document ${a.name}`);
                 await a.update(updateData, { enforceTypes: false });
             }
-            //TODO: do this at v12 along with the CONFIG.ActiveEffect.legacyTransferral changes
-            // const deleteIds = _duplicatedEffects(a);
-            // if ( deleteIds.size ) await a.deleteEmbeddedDocuments("ActiveEffect", Array.from(deleteIds));
+            //CONFIG.ActiveEffect.legacyTransferral changes
+            const deleteIds = _duplicatedEffects(a);
+            if (deleteIds.size) await a.deleteEmbeddedDocuments('ActiveEffect', Array.from(deleteIds));
         } catch (err) {
             err.message = `Failed system migration for Actor ${a.name}: ${err.message}`;
             console.error(err);
@@ -141,10 +141,11 @@ export const migrateCompendium = async function (pack) {
             switch (documentName) {
                 case 'Actor':
                     updateData = migrateActorData(source, migrationData);
-                    //TODO: enable after v12 or for legacyTransfer change
-                    // if (source.effects && source.items) {
-                    // const deleteIds = _duplicatedEffects(source);
-                    // if ( deleteIds.size ) await doc.deleteEmbeddedDocuments("ActiveEffect", Array.from(deleteIds));
+                    // TODO: enable after v12 or for legacyTransfer change
+                    if (source.effects && source.items) {
+                        const deleteIds = _duplicatedEffects(source);
+                        if (deleteIds.size) await doc.deleteEmbeddedDocuments('ActiveEffect', Array.from(deleteIds));
+                    }
                     break;
                 case 'Item':
                     updateData = migrateItemData(source, migrationData);
@@ -186,7 +187,8 @@ export const migrateActorData = function (actor, migrationData) {
         // _migrateActorMovement(actor, updateData);
         _migrateActorActions(actor, updateData);
         _migrateActorEffects(actor, updateData);
-        _migrateActorCurrency(actor, updateData);
+        if (isNewerVersion('2023.08.17', game.settings.get('ars', 'systemMigrationVersion')))
+            _migrateActorCurrency(actor, updateData);
     }
 
     // Migrate Owned Items
@@ -281,7 +283,8 @@ export const migrateSceneData = function (scene, migrationData) {
 function _migrateTokenObjects(tokenObject, updateData, token) {
     console.log(`migration.js _migrateTokenObjects ${tokenObject.name}`, { tokenObject, token, updateData });
 
-    _migrateNPCCurrency(token, updateData);
+    if (isNewerVersion('2023.08.17', game.settings.get('ars', 'systemMigrationVersion')))
+        _migrateNPCCurrency(token, updateData);
 
     return updateData;
 }
@@ -479,7 +482,7 @@ function _duplicatedEffects(parent) {
             if (!effect.transfer) continue;
             const match = parent.effects.find((t) => {
                 const diff = foundry.utils.diffObject(t, effect);
-                return t.origin.endsWith(`Item.${item._id}`) && !('changes' in diff) && !deleteIds.has(t._id);
+                return t.origin?.endsWith(`Item.${item._id}`) && !('changes' in diff) && !deleteIds.has(t._id);
             });
             if (match) deleteIds.add(match._id);
         }

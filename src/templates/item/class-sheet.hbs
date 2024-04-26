@@ -205,12 +205,22 @@
                             <li class="flexrow ">
                                 <div class="class-attack-matrix-select">
                                     <select name="matrixTable">
-                                        {{#select system.matrixTable}}
-                                            <option value="">{{ localize "None" }}</option>
+                                        {{!-- {{#select system.matrixTable}} --}}
+                                        {{!-- <option value="">{{ localize "None" }}</option>
                                             {{#each (lookup @root.config.matrix @root.config.settings.systemVariant) as |value key|}}
                                                 <option value="{{key}}">{{capfirst (localize key)}}</option>
                                             {{/each}}
                                         {{/select}}
+ --}}
+                                        <option value="">{{ localize "None" }}</option>
+                                        {{#if (eq @root.config.settings.systemVariant '0')}}
+                                            {{selectOptions @root.attackMatrix0 selected=system.matrixTable 
+                                            localize=true}}
+                                        {{/if}}
+                                        {{#if (eq @root.config.settings.systemVariant '1')}}
+                                            {{selectOptions @root.attackMatrix1 selected=system.matrixTable 
+                                            localize=true}}
+                                        {{/if}}
                                     </select>
                                 </div>
                             </li>

@@ -161,7 +161,14 @@ export class ARSItemBrowser extends Application {
     async getData() {
         const data = await super.getData();
 
-        data.documentTypes = ['all', ...game.system.documentTypes.Item];
+        // data.documentTypes = ['all', ...game.system.documentTypes.Item];
+        const docTypes = ['all', ...game.system.documentTypes.Item];
+        // Convert the array to an object with keys and values being the same
+        data.documentTypes = docTypes.reduce((acc, type) => {
+            acc[type] = utilitiesManager.capitalize(type);
+            return acc;
+        }, {});
+
         data.this = this;
         data.filters = this.filters;
         data.game = game;

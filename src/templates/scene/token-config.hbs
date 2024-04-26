@@ -29,6 +29,7 @@
         {{#unless isPrototype}}
             <div class="form-group">
                 <label>{{localize "TOKEN.CharActor"}}</label>
+                {{log "token-config.hbs: this=" this}}
                 <select class="actor-template" name="actorId">
                     {{log "token-config.hbs:this=" this}}
                     {{#select object.actorId}}
@@ -38,8 +39,8 @@
                         {{/each}}
                     {{/select}}
 
-                    {{!-- <option value="">{{ localize "None" }}</option>
-                    {{selectOptions actors selected=actorId nameAttr="_id" labelAttr="name" localize=true}} --}}
+                    <option value="">{{ localize "None" }}</option>
+                    {{selectOptions actors selected=object.actorId nameAttr="_id" labelAttr="name"}}
                 </select>
             </div>
         {{/unless}}

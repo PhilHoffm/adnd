@@ -262,7 +262,8 @@ export async function chatAction(event) {
     const dataset = element.dataset;
     // console.log("chat.js chatAction", { element, dataset });
     // const acLocation = element.closest('.card-buttons').querySelector('select[name="ac-location"]')?.value;
-    const dmgAdjustment = element.closest('.card-buttons').querySelector('select[name="damage-adjustment"]')?.value;
+
+    // const dmgAdjustment = element.closest('.card-buttons').querySelector('select[name="damage-adjustment"]')?.value;
 
     // get this chatCard ID incase we want to delete (used for undo buttons)
     const cmId = event.target.closest('[data-message-id]')?.dataset.messageId;
@@ -291,7 +292,8 @@ export async function chatAction(event) {
     // item (weapon or spell) record id
     const itemId = parentDataset.itemId;
     // this is for modders that want to force large damage roll
-    const forceLarge = dataset.forcelarge === 'true';
+    // const forceLarge = dataset.forcelarge === 'true';
+    // const damageSize = event.currentTarget?.dataset?.damageSize || 'medium';
 
     let sourceActor, sourceToken, targetToken, targetActor;
 
@@ -374,7 +376,7 @@ export async function chatAction(event) {
 
         case 'action-effect-roll':
             if (sourceActor) {
-                effectManager.applyEffect(sourceToken ? sourceToken.actor : sourceActor, sourceAction);
+                effectManager.applyActionEffectHelper(sourceToken ? sourceToken.actor : sourceActor, sourceAction);
             } else {
                 ui.notifications.error(`Action effects require sourceActor.`);
             }

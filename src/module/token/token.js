@@ -1,6 +1,9 @@
 import * as debug from '../debug.js';
 import * as utilitiesManager from '../utilities.js';
 import * as effectManager from '../effect/effects.js';
+import { ARSActor } from '../actor/actor.js';
+import { ARSItem } from '../item/item.js';
+
 import { ARS } from '../config.js';
 
 /**
@@ -41,7 +44,7 @@ export class ARSToken extends Token {
 
     /**@override */
     _onUpdate(data, options, userId) {
-        // console.log("ARSToken TokenAura _onUpdate", { data, options, userId }, this)
+        console.log('ARSToken _onUpdate', { data, options, userId }, this);
         super._onUpdate(data, options, userId);
 
         this.updateAuras();
@@ -364,8 +367,8 @@ export class ARSTokenDocument extends TokenDocument {
             if (game.user.isGM) {
                 // without the timer the token is mid-move sometimes and aura will just get reapplied
                 // if they are stepping out of it. So we wait 1 second.
-                const _timeout1 = setTimeout(async () => await this.checkForAuras(), 1000);
-                // await this.checkForAuras();
+                // const _timeout1 = setTimeout(async () => await this.checkForAuras(), 1000);
+                await this.checkForAuras();
             }
         }
     }
@@ -388,11 +391,11 @@ export class ARSTokenDocument extends TokenDocument {
         await super._onDelete(options, id);
         if (game.user.isGM) {
             //we have to wait for the token to get deleted so we wait 1000
-            const _timeout1 = setTimeout(async () => {
-                for (const tokenObj of canvas.tokens?.placeables) {
-                    tokenObj.document.checkForDanglingAuraEffects();
-                }
-            }, 1000);
+            // const _timeout1 = setTimeout(async () => {
+            for (const tokenObj of canvas.tokens?.placeables) {
+                tokenObj.document.checkForDanglingAuraEffects();
+            }
+            // }, 1000);
         }
     }
     prepareDerivedData() {
@@ -759,6 +762,7 @@ export class ARSTokenDocument extends TokenDocument {
      */
     async auraManagement(token, t, effect, positions = undefined) {
         if (!token || !t) return;
+        if (!t.document) return;
 
         const sourceAuraUUID = effect.uuid;
         //Check that effect isnt applied already
@@ -810,7 +814,7 @@ export class ARSTokenDocument extends TokenDocument {
                                         sourceAuraUUID: sourceAuraUUID,
                                     },
                                 },
-                                label: `AURA:${effect.name}`,
+                                label: `Within AURA:${effect.name}`,
                                 icon: effect.icon,
                                 origin: `${token.actor.uuid}`,
                                 'duration.startTime': game.time.worldTime,
@@ -858,7 +862,9 @@ export class ARSTokenDocument extends TokenDocument {
                 // console.log("token.js checkForDanglingAuraEffects", { auraAppliedEffects })
                 for (const ae of auraAppliedEffects) {
                     const effectFromUUID = await fromUuid(ae.flags.world.sourceAuraUUID);
-                    const parentSceneId = effectFromUUID?.parent.getToken()?.object?.scene?.id;
+                    const parentSceneId = effectFromUUID?.parent?.actor
+                        ? effectFromUUID.parent.actor?.getToken()?.object?.scene?.id
+                        : undefined;
                     if (
                         !effectFromUUID ||
                         !parentSceneId ||
@@ -904,8 +910,8 @@ export class ARSTokenDocument extends TokenDocument {
 
         if (hasValidTokenAndState) {
             const encumbranceName = `encumbrance-${encumbranceState}`;
-            await this.applyStatusEffect(encumbranceName, tokenObj);
-            await this.removeOtherEffects(encumbranceName, tokenObj);
+            await this.applyEncumbranceStatusEffect(encumbranceName, tokenObj);
+            await this.removeOtherEncumbranceEffects(encumbranceName, tokenObj);
         } else if (disable || tokenObj) {
             // If actor doesn't have any encumbrance state, remove all encumbrance effects
             await this.removeAllEffects(tokenObj);
@@ -918,7 +924,7 @@ export class ARSTokenDocument extends TokenDocument {
      * @param {string} statusId - Name of the encumbrance.
      * @param {object} tokenObj - The object to apply the status on.
      */
-    applyStatusEffect(statusId, tokenObj) {
+    applyEncumbranceStatusEffect(statusId, tokenObj) {
         if (this?.actor && !this.actor.hasStatusEffect(statusId)) {
             const status = CONFIG.statusEffects.find((effect) => effect.id === statusId);
             if (status) {
@@ -933,12 +939,12 @@ export class ARSTokenDocument extends TokenDocument {
      * @param {string} statusId - Name of the encumbrance to skip.
      * @param {object} tokenObj - The object to remove the statuses from.
      */
-    removeOtherEffects(statusId, tokenObj) {
+    removeOtherEncumbranceEffects(statusId, tokenObj) {
         if (this?.actor) {
             const variant = game.ars.config.settings.systemVariant || 0;
-            ARS.statusEffects[variant].forEach((effect) => {
+            ARS.statusEncumbranceEffects[variant].forEach((effect) => {
                 if (effect.id !== statusId && this.actor.hasStatusEffect(effect.id)) {
-                    return this.removeEffect(effect.id, tokenObj);
+                    return this.removeStatusEffect(effect.id, tokenObj);
                 }
             });
         }
@@ -950,7 +956,7 @@ export class ARSTokenDocument extends TokenDocument {
      * @param {string} statusId - Id of the effect to remove.
      * @param {object} tokenObj - The object to remove the status from.
      */
-    removeEffect(statusId, tokenObj) {
+    removeStatusEffect(statusId, tokenObj) {
         const statusToRemove = CONFIG.statusEffects.find((effect) => effect.id === statusId);
         if (statusToRemove) {
             return tokenObj.toggleEffect(statusToRemove, {
@@ -968,9 +974,9 @@ export class ARSTokenDocument extends TokenDocument {
     async removeAllEffects(tokenObj) {
         if (this?.actor) {
             const variant = game.ars.config.settings.systemVariant;
-            for (const effect of ARS.statusEffects[variant]) {
+            for (const effect of ARS.statusEncumbranceEffects[variant]) {
                 if (this.actor.hasStatusEffect(effect.id)) {
-                    await this.removeEffect(effect.id, tokenObj);
+                    await this.removeStatusEffect(effect.id, tokenObj);
                 }
             }
         }
@@ -1016,7 +1022,8 @@ export class ARSTokenLayer extends TokenLayer {
             // console.log("overrides.js _onDropActorData", { dumpfolder });
             // actor.update({ 'folder': dumpfolder.id });
             // without the delay see .hud errors
-            const _timeout = setTimeout(() => actor.update({ folder: dumpfolder.id }), 300);
+            // const _timeout = setTimeout(() => actor.update({ folder: dumpfolder.id }), 300);
+            utilitiesManager.delayExecution(() => actor.update({ folder: dumpfolder.id }), 300);
             //** end new piece -cel
         }
 
