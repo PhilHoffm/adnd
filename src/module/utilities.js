@@ -2891,5 +2891,16 @@ export function playAudioUnconscious(rollMode = 'publicroll') {
     }
 }
 
+/**
+ * Delays the execution of a function.
+ * @param {Function} callback - A function to execute after the delay.
+ * @param {number} delay - The delay in milliseconds before executing the callback.
+ * @returns {number} The timeout ID that can be used to cancel the timeout with clearTimeout.
+ */
+export function delayExecution(callback, delay) {
+    const timeoutId = setTimeout(callback, delay);
+    return timeoutId;
+}
+
 // export async function dothis() {
 // }

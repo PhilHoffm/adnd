@@ -421,7 +421,8 @@ export class ARSActor extends Actor {
             if (game.user.isGM) utilitiesManager.setHealthStatusMarkers(this);
         }
 
-        await this.updateEncumbrance();
+        // await this.updateEncumbrance();
+        // utilitiesManager.delayExecution(() => this.updateEncumbrance(), 1000);
     }
 
     /**
@@ -487,6 +488,7 @@ export class ARSActor extends Actor {
         });
 
         // await this.updateEncumbrance();
+        utilitiesManager.delayExecution(() => this.updateEncumbrance(), 1000);
     }
     /**
      * Augment the basic actor data with additional dynamic data.
@@ -1967,10 +1969,11 @@ export class ARSActor extends Actor {
         const hpData = this._getClassHPData();
         if (hpData) await this.update(hpData);
 
-        // if a item is deleted, recalculate encumbrance, can't seem to trigger this anywhere else.
-        const token = this.getToken();
-        // deal with automated encumbrance status effects
-        if (token) token.updateEncumbranceStatus();
+        // // if a item is deleted, recalculate encumbrance, can't seem to trigger this anywhere else.
+        // const token = this.getToken();
+        // // deal with automated encumbrance status effects
+        // if (token) token.updateEncumbranceStatus();
+        utilitiesManager.delayExecution(() => this.updateEncumbrance(), 1000);
 
         return result;
     }
@@ -2140,9 +2143,10 @@ export class ARSActor extends Actor {
             }
 
             // item added, recalculate encumbrance, can't seem to trigger this anywhere else.
-            const token = this.getToken();
-            // deal with automated encumbrance status effects
-            if (token) token.updateEncumbranceStatus();
+            // const token = this.getToken();
+            // // deal with automated encumbrance status effects
+            // if (token) token.updateEncumbranceStatus();
+
             return items;
         }
         return undefined;

@@ -367,8 +367,8 @@ export class ARSTokenDocument extends TokenDocument {
             if (game.user.isGM) {
                 // without the timer the token is mid-move sometimes and aura will just get reapplied
                 // if they are stepping out of it. So we wait 1 second.
-                const _timeout1 = setTimeout(async () => await this.checkForAuras(), 1000);
-                // await this.checkForAuras();
+                // const _timeout1 = setTimeout(async () => await this.checkForAuras(), 1000);
+                await this.checkForAuras();
             }
         }
     }
@@ -391,11 +391,11 @@ export class ARSTokenDocument extends TokenDocument {
         await super._onDelete(options, id);
         if (game.user.isGM) {
             //we have to wait for the token to get deleted so we wait 1000
-            const _timeout1 = setTimeout(async () => {
-                for (const tokenObj of canvas.tokens?.placeables) {
-                    tokenObj.document.checkForDanglingAuraEffects();
-                }
-            }, 1000);
+            // const _timeout1 = setTimeout(async () => {
+            for (const tokenObj of canvas.tokens?.placeables) {
+                tokenObj.document.checkForDanglingAuraEffects();
+            }
+            // }, 1000);
         }
     }
     prepareDerivedData() {
@@ -1022,7 +1022,8 @@ export class ARSTokenLayer extends TokenLayer {
             // console.log("overrides.js _onDropActorData", { dumpfolder });
             // actor.update({ 'folder': dumpfolder.id });
             // without the delay see .hud errors
-            const _timeout = setTimeout(() => actor.update({ folder: dumpfolder.id }), 300);
+            // const _timeout = setTimeout(() => actor.update({ folder: dumpfolder.id }), 300);
+            utilitiesManager.delayExecution(() => actor.update({ folder: dumpfolder.id }), 300);
             //** end new piece -cel
         }
 
