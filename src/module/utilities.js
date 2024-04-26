@@ -1376,7 +1376,7 @@ export async function rollCombatantInitiative(
     // const initSideVSide = game.settings.get('ars', 'initSideVSide');
     const beginningOfRound = combat.getFlag('ars', 'beginningOfRound');
 
-    // if (!game.user.isGM && (combatant.initiative !== null || combat.current.turn !== 0)) {
+    // if (!game.user.isGM && (combatant.initiative !== null || combat.turn !== 0)) {
     if (!game.user.isGM && combatant.initiative !== null) {
         ui.notifications.warn(`You cannot roll initiative more than once.`);
         return;
@@ -1396,7 +1396,7 @@ export async function rollCombatantInitiative(
           );
 
     const currentInitiative = combat._getCurrentTurnInitiative();
-    const startingTurnIndex = combat.current.turn;
+    const startingTurnIndex = combat.turn;
 
     if (isNaN(init.mod)) return null;
     if (init.casting) {
@@ -1429,10 +1429,10 @@ export async function rollCombatantInitiative(
     if (combatant.actor.initiativeModifier) formula += ' + @initStatusMod';
     // if (init.mod) formula += ` + ${init.mod}`;
     if (init.mod) formula += ` + @situational`;
-    if (!beginningOfRound && combat.current.turn && currentInitiative) {
+    if (!beginningOfRound && combat.turn && currentInitiative) {
         // formula += ` +${currentInitiative + 1}`;
         formula += ` + @initOutOfTurn`;
-    } else if (!beginningOfRound && combat.current.turn && !currentInitiative) {
+    } else if (!beginningOfRound && combat.turn && !currentInitiative) {
         ui.notifications.warn(`${combatant?.actor?.name} rolled after round started.`);
         console.warn(`${combatant?.actor?.name} rolled after round started?`, { combat, currentInitiative }, beginningOfRound);
         // formula += ` +${combat._getLastInInitiative() + 1}`;
@@ -1470,7 +1470,7 @@ export async function rollCombatantInitiative(
         console.log('utilities.js rollCombatantInitiative', 'SET TO DEFAULT:', 0);
         await combat.update({ turn: 0 });
     }
-    // return combat.current.turn ? combat : await combat.update({ turn: 0 });
+    // return combat.turn ? combat : await combat.update({ turn: 0 });
     if (combatant.actor.sheet) combatant.actor.sheet.render();
     return combat;
 }
