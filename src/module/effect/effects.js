@@ -72,25 +72,25 @@ export function prepareActiveEffectCategories(effects) {
     const categories = {
         temporary: {
             type: 'temporary',
-            label: 'Temporary Effects',
+            label: game.i18n.localize('ARS.ActiveEffects.categories.temporary'),
             info: ['Temporary Effects'],
             effects: [],
         },
         passive: {
             type: 'passive',
-            label: 'Passive Effects',
+            label: game.i18n.localize('ARS.ActiveEffects.categories.passive'),
             info: ['Passive Effects'],
             effects: [],
         },
         inactive: {
             type: 'inactive',
-            label: 'Inactive Effects',
+            label: game.i18n.localize('ARS.ActiveEffects.categories.inactive'),
             info: ['Inactive Effects'],
             effects: [],
         },
         suppressed: {
             type: 'suppressed',
-            label: `Suppressed`,
+            label: game.i18n.localize('ARS.ActiveEffects.categories.suppressed'),
             effects: [],
             info: [`Suppressed`],
         },
@@ -99,6 +99,7 @@ export function prepareActiveEffectCategories(effects) {
     // Iterate over active effects, classifying them into categories
     for (let e of effects) {
         // e._getSourceName(); // Trigger a lookup for the source name
+        e.SourceName = e.parent?.name || game.i18n.localize('None');
         if (e.isSuppressed) categories.suppressed.effects.push(e);
         else if (e.disabled) categories.inactive.effects.push(e);
         else if (e.isTemporary) categories.temporary.effects.push(e);
@@ -314,20 +315,20 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
  * @param {*} sourceActor
  * @param {*} sourceAction
  */
-export async function applyEffect(sourceActor, sourceAction) {
-    // console.log("effects.js applyEffect", { sourceActor, sourceAction });
+export async function applyActionEffectHelper(sourceActor, sourceAction) {
+    // console.log("effects.js applyActionEffectHelper", { sourceActor, sourceAction });
     const targets = game.user.targets || undefined; // these are "targeted"
     //const aTargets =canvas.tokens.controlled;      // these are "selected"
     // game.actors.tokens[]
     if (targets.size) {
         targets.forEach((target) => {
-            // console.log("effects.js applyEffect", { target });
+            // console.log("effects.js applyActionEffectHelper", { target });
             // if (game.user.isGM) {
             //     applyActionEffect(sourceActor, target, sourceAction);
             // } else {
             utilitiesManager.runAsGM({
                 operation: 'applyActionEffect',
-                sourceFunction: 'applyEffect',
+                sourceFunction: 'applyActionEffectHelper',
                 user: game.user.id,
                 targetActorId: target.actor.id,
                 targetTokenId: target.id,

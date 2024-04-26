@@ -639,8 +639,8 @@ export class ARSDice {
             const audioTriggerCheckSuccess = game.settings.get('ars', 'audioTriggerCheckSuccess');
 
             if (['publicroll', 'selfroll', 'gmroll'].includes(rollMode)) {
-                const _waitforit = setTimeout(
-                    async () =>
+                utilitiesManager.delayExecution(
+                    () =>
                         AudioHelper.play(
                             {
                                 src: success ? audioTriggerCheckSuccess : audioTriggerCheckFail,
@@ -707,8 +707,8 @@ export class ARSDice {
             const audioTriggerMeleeMiss = game.settings.get('ars', 'audioTriggerMeleeMiss');
 
             if (['publicroll', 'selfroll', 'gmroll'].includes(rollMode)) {
-                const _waitforit = setTimeout(
-                    async () =>
+                utilitiesManager.delayExecution(
+                    () =>
                         AudioHelper.play(
                             {
                                 src: success ? (crit ? audioTriggerMeleeCrit : audioTriggerMeleeHit) : audioTriggerMeleeMiss,
@@ -744,8 +744,8 @@ export class ARSDice {
             const audioTriggerRangeCrit = game.settings.get('ars', 'audioTriggerRangeCrit');
 
             if (['publicroll', 'selfroll', 'gmroll'].includes(rollMode)) {
-                const _waitforit = setTimeout(
-                    async () =>
+                utilitiesManager.delayExecution(
+                    () =>
                         AudioHelper.play(
                             {
                                 src: success ? (crit ? audioTriggerRangeCrit : audioTriggerRangeHit) : audioTriggerRangeMiss,

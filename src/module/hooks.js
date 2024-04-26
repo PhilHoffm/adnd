@@ -519,7 +519,8 @@ export default function () {
      */
     Hooks.on('arsUpdateToken', (actor, token, data, delay = 300) => {
         console.log('hooks.js Hook: arsUpdateToken', { actor, token, data });
-        const _timeout1 = setTimeout(async () => await token.update(data), delay);
+        utilitiesManager.delayExecution(() => token.update(data), delay);
+        // const _timeout1 = setTimeout(async () => await token.update(data), delay);
     });
     /**
      * hook to apply actor updates via hook
@@ -527,7 +528,8 @@ export default function () {
     Hooks.on('arsUpdateActor', (actor, data) => {
         console.log('hooks.js Hook: arsUpdateActor', { actor, data });
         if (actor.isOwner) {
-            const _timeout1 = setTimeout(async () => await actor.update(data), 300);
+            // const _timeout1 = setTimeout(async () => await actor.update(data), 300);
+            utilitiesManager.delayExecution(() => actor.update(data), 300);
         }
     });
     /**

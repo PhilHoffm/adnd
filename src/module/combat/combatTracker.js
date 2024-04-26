@@ -168,6 +168,12 @@ export class ARSCombat extends Combat {
                 actor.sheet.render();
             }
         }
+
+        // refresh active combat huds for initiative buttons (end turn/etc)
+        for (const combatant of this.combatants) {
+            const token = combatant?.token?.object;
+            if (token.combatHud) token.combatHud.render(true);
+        }
     }
     /**@override so we can reset the current initiative indicator to 0 on rollAll*/
     async rollAll(options) {
@@ -292,7 +298,7 @@ export class ARSCombat extends Combat {
      * @returns Number
      */
     _getCurrentTurnInitiative() {
-        const thisTurn = this.current.turn;
+        const thisTurn = this.turn;
         const result = this.turns[thisTurn]?.initiative || 0;
         return result;
     }

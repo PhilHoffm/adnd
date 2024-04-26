@@ -142,7 +142,7 @@ Hooks.once('init', async function () {
      *
      * I can still use effect.target
      */
-    CONFIG.ActiveEffect.legacyTransferral = true;
+    CONFIG.ActiveEffect.legacyTransferral = false;
     //
 
     // default initiative
@@ -276,7 +276,7 @@ Hooks.once('init', async function () {
 
     //include ruleset specific statusEffects
     // variant specific status effects
-    ARS.statusEffects[CONFIG.ARS.settings.systemVariant].forEach((status) => {
+    ARS.statusEncumbranceEffects[CONFIG.ARS.settings.systemVariant].forEach((status) => {
         CONFIG.statusEffects.push(status);
     });
     // default status effects

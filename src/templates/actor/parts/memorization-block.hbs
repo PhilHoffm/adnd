@@ -95,7 +95,7 @@
                                     <div class="memorization-slot-empty">
                                         {{!-- DROP SPELL OR SELECT --}}
                                         <select class="memspell-select">
-                                            {{#select newSpellID}}
+                                            {{!-- {{#select newSpellID}}
                                                 <option value="">{{localize "ARS.empty"}}
                                                     {{localize "ARS.level"}} {{level}}
                                                     {{localize (concat "ARS.spellTypes." spellType)}} Slot
@@ -141,7 +141,9 @@
                                                         {{/each}}
                                                     </optgroup>
                                                 {{/if}}
-                                            {{/select}}
+                                            {{/select}} --}}
+
+                                            {{selectSpellOptions @root.actor.spellsByLevel spellType level}}
                                         </select>
                                     </div>
                                 {{/if}}

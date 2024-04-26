@@ -319,7 +319,9 @@ export class ARSActor extends Actor {
         let mSlice = this.getMatrixSliceByLevel(matrixAs, combatLevel);
 
         // Get the active classes for the character
-        const activeClasses = this.getActiveClasses();
+        // const activeClasses = this.getActiveClasses();
+        // this will get usable for dual class or active for multi-class
+        const activeClasses = this.getUsableClasses();
         // Check if there are any active classes
         if (activeClasses.length) {
             // Iterate over each active class
@@ -419,6 +421,14 @@ export class ARSActor extends Actor {
             if (game.user.isGM) utilitiesManager.setHealthStatusMarkers(this);
         }
 
+        // await this.updateEncumbrance();
+        // utilitiesManager.delayExecution(() => this.updateEncumbrance(), 1000);
+    }
+
+    /**
+     * process encumbrance changes
+     */
+    async updateEncumbrance() {
         // GM manages the encumbrance statuses
         if (game.user.isGM && ['character', 'npc'].includes(this.type)) {
             const token = this.getToken();
@@ -426,7 +436,6 @@ export class ARSActor extends Actor {
             if (token) await token.updateEncumbranceStatus();
         }
     }
-
     /** do somethings after creating actor */
     async _postCreate(data, options, userId) {
         // console.log("actor.js _postCreate", { data, options, userId })
@@ -477,6 +486,9 @@ export class ARSActor extends Actor {
             await this.getToken()?.updateLight();
             await this.getToken()?.updateSight();
         });
+
+        // await this.updateEncumbrance();
+        utilitiesManager.delayExecution(() => this.updateEncumbrance(), 1000);
     }
     /**
      * Augment the basic actor data with additional dynamic data.
@@ -1353,6 +1365,11 @@ export class ARSActor extends Actor {
             return item.system?.location?.state === 'carried';
         });
 
+        // carried items with quantity
+        data.inventoryCarried = data.carried.filter(function (item) {
+            return !game.ars.config.nonInventoryTypes.includes(item.type) && item.system?.quantity;
+        });
+
         data.nocarried = this.items.filter(function (item) {
             return item.system?.location?.state !== 'equipped' && item.system?.location?.state !== 'carried';
         });
@@ -1770,6 +1787,46 @@ export class ARSActor extends Actor {
     }
 
     /**
+     *
+     * @returns inactive classes
+     */
+    getInActiveClasses() {
+        let inactiveClasses = [];
+        this.classes.forEach((classEntry) => {
+            if (!classEntry.system.active) inactiveClasses.push(classEntry);
+        });
+
+        return inactiveClasses;
+    }
+
+    /**
+     *
+     * Usable classes are all active (if more than 1) or
+     * classes the active class has surpassed.
+     *
+     * @returns array of useable classes
+     */
+    getUsableClasses() {
+        const activeCount = this.getActiveClassCount();
+        const activeClasses = this.getActiveClasses();
+        // if multi-class return activeClasses
+        if (activeCount > 1) return activeClasses;
+        if (activeCount <= 0) return [];
+
+        //set activeClass and level values
+        const activeClass = activeClasses[0];
+        const activeLevel = Object.values(activeClass.system.advancement).length;
+
+        //build usableClasses list
+        let usableClasses = [activeClass];
+        this.getInActiveClasses().forEach((classEntry) => {
+            const level = Object.values(classEntry.system.advancement).length;
+            if (activeLevel > level) usableClasses.push(classEntry);
+        });
+
+        return usableClasses;
+    }
+    /**
      * This function creates a token prototype for a given actor data object.
      *
      * @param {object} data - Actor data object
@@ -1912,10 +1969,11 @@ export class ARSActor extends Actor {
         const hpData = this._getClassHPData();
         if (hpData) await this.update(hpData);
 
-        // if a item is deleted, recalculate encumbrance, can't seem to trigger this anywhere else.
-        const token = this.getToken();
-        // deal with automated encumbrance status effects
-        if (token) token.updateEncumbranceStatus();
+        // // if a item is deleted, recalculate encumbrance, can't seem to trigger this anywhere else.
+        // const token = this.getToken();
+        // // deal with automated encumbrance status effects
+        // if (token) token.updateEncumbranceStatus();
+        utilitiesManager.delayExecution(() => this.updateEncumbrance(), 1000);
 
         return result;
     }
@@ -2059,6 +2117,7 @@ export class ARSActor extends Actor {
                             await item.update({ 'system.learned': false });
                             if (item.system?.attributes?.type.toLowerCase() !== 'scroll') break;
                         case 'potion':
+                        case 'item':
                             if (item.system.actions.length) {
                                 let updateItemTarget = false;
                                 const actionBundle = foundry.utils.deepClone(item.system.actions);
@@ -2084,9 +2143,10 @@ export class ARSActor extends Actor {
             }
 
             // item added, recalculate encumbrance, can't seem to trigger this anywhere else.
-            const token = this.getToken();
-            // deal with automated encumbrance status effects
-            if (token) token.updateEncumbranceStatus();
+            // const token = this.getToken();
+            // // deal with automated encumbrance status effects
+            // if (token) token.updateEncumbranceStatus();
+
             return items;
         }
         return undefined;

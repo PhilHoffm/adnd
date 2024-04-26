@@ -241,4 +241,77 @@ export default function () {
         }
         return accum;
     });
+
+    /**
+     *
+     * Helper to deal with spell memorization lists
+     *
+     * actor.spellsByLevel,
+     * spellType 'arcane', 'divine'
+     * level 1,2,3/etc
+     */
+    Handlebars.registerHelper('selectSpellOptions', function (spells, spellType, level) {
+        //do this so if the system is still loading the character sheet will still open tho empty slots will be blank
+        if (foundry.utils.isEmpty(game.ars.library.packs.items)) {
+            const emptyDbOption = new Handlebars.SafeString(
+                '<option value="">System Spell Data Not Loaded, Close/Re-open sheet once it is.</option>'
+            );
+            console.error('selectSpellOptions, Spell data not loaded yet? Close and reopen sheet once it is.');
+            return emptyDbOption;
+        }
+
+        const spellsByLevel = spells[spellType][level];
+        let html = '';
+
+        // Add empty option
+        const spellTypeLocal = game.i18n.localize(`ARS.spellTypes.${spellType}`);
+        html += `<option value="">${game.i18n.localize('ARS.empty')} ${game.i18n.localize(
+            'ARS.level'
+        )} ${level} ${spellTypeLocal} Slot</option>`;
+
+        // Conditional groups (learned/not learned, owned/not owned)
+        const groups = {
+            learned: [],
+            notlearned: [],
+            owned: [],
+            available: [],
+        };
+
+        // Assuming spellsByLevel is an object where each key is a spell ID and each value is the spell details
+        Object.entries(spellsByLevel).forEach(([id, entry]) => {
+            // divine spells dont need to be "learned"
+            if (spellType === 'arcane') {
+                if (entry.isLearned) {
+                    groups.learned.push({ id, info: entry.spellInfo, owned: entry.isOwned });
+                } else {
+                    groups.notlearned.push({ id, info: entry.spellInfo, owned: entry.isOwned });
+                }
+            }
+            if (entry.isOwned) {
+                groups.owned.push({ id, info: entry.spellInfo });
+            } else {
+                groups.available.push({ id, info: entry.spellInfo });
+            }
+        });
+
+        // Build options from grouped data
+        Object.entries(groups).forEach(([key, entries]) => {
+            if (entries.length > 0) {
+                const keyLocal = game.i18n.localize(`ARS.${key}`);
+                html += `<optgroup label="${keyLocal}">`;
+                entries.forEach((entry) => {
+                    html += `<option value="${entry.id}">${entry.info}`;
+                    if (entry.owned) {
+                        html += ` (${game.i18n.localize('ARS.owned')})`;
+                    }
+                    html += '</option>';
+                });
+                html += '</optgroup>';
+            }
+        });
+
+        // console.log('HTML=', { html });
+        // Use Handlebars.SafeString to prevent HTML escaping
+        return new Handlebars.SafeString(html);
+    });
 }
