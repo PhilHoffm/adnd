@@ -72,6 +72,16 @@ export class ARSItem extends Item {
             // console.log("item.js prepareDerivedData itemData", itemData);
             action.prepareDerivedData(this);
 
+            // todo: utility -- unless foundry has something like this?
+            // detect actual description by scrubbing html/whitespace
+            const node = document.createElement('div');
+            node.innerHTML = this.system.description;                   
+            const desc = (node.textContent || '').replace(/\s/g, '');            
+            this.hasDescription = false;
+            if (desc != '') {
+                this.hasDescription = true;
+            }
+
             if (
                 this.isOwned &&
                 this.system.quantity > 0 &&

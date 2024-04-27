@@ -121,6 +121,10 @@
         display: flex;
         justify-content: flex-start;
 
+        .effect {
+            margin-left: 8px;
+        }
+
         .effect-content {
             color: white;
             display: flex;
@@ -138,6 +142,7 @@
             background-size: $effect-image-size;
             border: none;
             flex-shrink: 1;
+            margin-right: 6px;
         }
     }
 

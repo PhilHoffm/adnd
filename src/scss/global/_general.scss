@@ -173,3 +173,8 @@ ol.subdirectory {
     content: url('assets/system/pause.png');
     opacity: 1;
 }
+
+// remove ugly banner from compendiums
+.directory-item.compendium > img {
+    display: none;
+}
