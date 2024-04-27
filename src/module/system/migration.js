@@ -45,8 +45,9 @@ export async function migrateWorld() {
                 await a.update(updateData, { enforceTypes: false });
             }
             //CONFIG.ActiveEffect.legacyTransferral changes
-            const deleteIds = _duplicatedEffects(a);
-            if (deleteIds.size) await a.deleteEmbeddedDocuments('ActiveEffect', Array.from(deleteIds));
+            _migrateLegacyEffects(a);
+            // const deleteIds = _duplicatedEffects(a);
+            // if (deleteIds.size) await a.deleteEmbeddedDocuments('ActiveEffect', Array.from(deleteIds));
         } catch (err) {
             err.message = `Failed system migration for Actor ${a.name}: ${err.message}`;
             console.error(err);
@@ -141,11 +142,12 @@ export const migrateCompendium = async function (pack) {
             switch (documentName) {
                 case 'Actor':
                     updateData = migrateActorData(source, migrationData);
-                    // TODO: enable after v12 or for legacyTransfer change
-                    if (source.effects && source.items) {
-                        const deleteIds = _duplicatedEffects(source);
-                        if (deleteIds.size) await doc.deleteEmbeddedDocuments('ActiveEffect', Array.from(deleteIds));
-                    }
+                    // cleanup for legacyTransfer change
+                    _migrateLegacyEffects(doc);
+                    // if (source.effects && source.items) {
+                    //     const deleteIds = _duplicatedEffects(source);
+                    //     if (deleteIds.size) await doc.deleteEmbeddedDocuments('ActiveEffect', Array.from(deleteIds));
+                    // }
                     break;
                 case 'Item':
                     updateData = migrateItemData(source, migrationData);
@@ -187,7 +189,10 @@ export const migrateActorData = function (actor, migrationData) {
         // _migrateActorMovement(actor, updateData);
         _migrateActorActions(actor, updateData);
         _migrateActorEffects(actor, updateData);
-        if (isNewerVersion('2023.08.17', game.settings.get('ars', 'systemMigrationVersion')))
+        if (
+            game.settings.get('ars', 'systemMigrationVersion') &&
+            isNewerVersion('2023.08.17', game.settings.get('ars', 'systemMigrationVersion'))
+        )
             _migrateActorCurrency(actor, updateData);
     }
 
@@ -281,10 +286,13 @@ export const migrateSceneData = function (scene, migrationData) {
  * @returns
  */
 function _migrateTokenObjects(tokenObject, updateData, token) {
-    console.log(`migration.js _migrateTokenObjects ${tokenObject.name}`, { tokenObject, token, updateData });
-
-    if (isNewerVersion('2023.08.17', game.settings.get('ars', 'systemMigrationVersion')))
+    console.log(`migration.js checking _migrateTokenObjects ${tokenObject.name}`, { tokenObject, token, updateData });
+    if (
+        game.settings.get('ars', 'systemMigrationVersion') &&
+        isNewerVersion('2023.08.17', game.settings.get('ars', 'systemMigrationVersion'))
+    ) {
         _migrateNPCCurrency(token, updateData);
+    }
 
     return updateData;
 }
@@ -461,7 +469,7 @@ function _migrateItemEffects(item, updateData) {
     if (effectsBundle.length) {
         for (const effect of effectsBundle) {
             for (const change of effect.changes) {
-                // _migrateEffectChange_230401(item, effect, change, updateData);
+                _migrateEffectChange_230401(item, effect, change, updateData);
             }
         }
         // item.update({ 'effects': effectsBundle });
@@ -469,6 +477,22 @@ function _migrateItemEffects(item, updateData) {
     }
 }
 
+/**
+ * Migrate legacy duplicate effects
+ *
+ * @param {*} source
+ */
+async function _migrateLegacyEffects(source) {
+    if (
+        game.settings.get('ars', 'systemMigrationVersion') &&
+        isNewerVersion('2024.04.26', game.settings.get('ars', 'systemMigrationVersion'))
+    ) {
+        if (source.effects && source.items) {
+            const deleteIds = _duplicatedEffects(source);
+            if (deleteIds.size) await source.deleteEmbeddedDocuments('ActiveEffect', Array.from(deleteIds));
+        }
+    }
+}
 /**
  * Identify effects that might have been duplicated when legacyTransferral was disabled.
  * @param {object} parent   Data of the actor being migrated.

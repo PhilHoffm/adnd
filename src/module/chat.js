@@ -291,6 +291,7 @@ export async function chatAction(event) {
     const effectId = parentDataset.effectId;
     // item (weapon or spell) record id
     const itemId = parentDataset.itemId;
+    const itemUuid = parentDataset.itemUuid;
     // this is for modders that want to force large damage roll
     // const forceLarge = dataset.forcelarge === 'true';
     // const damageSize = event.currentTarget?.dataset?.damageSize || 'medium';
@@ -330,6 +331,7 @@ export async function chatAction(event) {
     const slotLevel = bCastSpell ? closest.dataset.level : undefined;
 
     let sourceItem = itemId ? sourceActor.items.get(itemId) : undefined;
+    if (!sourceItem) sourceItem = itemUuid ? fromUuidSync(itemUuid) : undefined;
     if (bCastSpell) {
         // if spell not in inventory check global list
         if (!sourceItem && slotType) {
@@ -382,9 +384,20 @@ export async function chatAction(event) {
             }
             break;
 
+        case 'action-item-effect-roll':
+            if (sourceItem && sourceItem.actor && sourceItem.isOwner) {
+                effectManager.applyActionEffectHelper(sourceItem, sourceAction);
+            } else {
+                ui.notifications.error(`Action effects require source item.`);
+            }
+            break;
+
         case 'undo-action-effect':
             if (targetActor) {
                 effectManager.undoEffect(targetActor, effectId);
+                game.messages.get(cmId).delete();
+            } else if (sourceItem && sourceItem.actor && sourceItem.isOwner) {
+                effectManager.undoEffect(sourceItem, effectId);
                 game.messages.get(cmId).delete();
             } else {
                 ui.notifications.error(`Action requires a target.`);

@@ -10,6 +10,7 @@ ARS.settings = {};
 //         "damage": "systems/ars/icons/general/DamageColor.png",
 //         "heal": "systems/ars/icons/general/HealColor.png",
 //         "effect": "systems/ars/icons/general/EffectColor.png",
+//         "item-activate": "systems/ars/icons/general/EffectColor.png",
 //         "castmelee": "systems/ars/icons/general/MeleeColor.png",
 //         "castrange": "systems/ars/icons/general/RangedColor.png",
 //         "range": "systems/ars/icons/general/RangedColor.png",
@@ -222,11 +223,6 @@ ARS.levelBasedSubitemTypes = ['class', 'race', 'background'];
 
 ARS.skillGroupNames = ['warrior', 'priest', 'rogue', 'mage', 'other', 'none'];
 
-// ARS.attackLocations = [
-//     "normal",
-//     "rear",
-//     "shieldless"
-// ]
 ARS.attackLocations = {
     normal: 'ARS.defensestyle.normal',
     rear: 'ARS.defensestyle.rear',
@@ -326,8 +322,8 @@ ARS.saves = {
 
 ARS.targeting = {
     any: 'ARS.targeting.target',
-    self: 'ARS.targeting.single',
-    single: 'ARS.targeting.self',
+    single: 'ARS.targeting.single',
+    self: 'ARS.targeting.self',
 };
 ARS.successAction = {
     none: 'ARS.successAction.none',
@@ -506,6 +502,7 @@ ARS.actions.types = {
     damage: 'ARS.actions.type.damage',
     heal: 'ARS.actions.type.heal',
     effect: 'ARS.actions.type.effect',
+    'item-effect': 'ARS.actions.type.item-effect',
     use: 'ARS.actions.type.use',
     // "castmelee": "ARS.actions.type.castmelee",
     // "castranged": "ARS.actions.type.castranged",

@@ -34,7 +34,7 @@
                 {{#if (eq action.type 'damage')}}
                     <div class="action-damagetype">Damage Type</div>
                 {{/if}}
-                {{#includes action.type 'castshape||effect||damage||heal'}}
+                {{#includes action.type 'castshape||effect||item-effect||damage||heal'}}
                     <div class="action-effect-misc">Details</div>
                 {{/includes}}
             </li>
@@ -95,7 +95,7 @@
                     </div>
                 {{/if}}
 
-                {{#includes action.type 'castshape||effect||damage||heal'}}
+                {{#includes action.type 'castshape||effect||item-effect||damage||heal'}}
                     <div class="action-misc">
                         <input name="misc" type="text" value="{{action.misc}}" data-dtype="String"
                             placeholder="Short Description" />
@@ -452,7 +452,7 @@
 
 
         {{!-- {{Effect specific section}} --}}
-        {{#if (eq action.type 'effect')}}
+        {{#includes action.type 'effect||item-effect'}}
             <div class="action-titles">
                 <div class="action-header flexrow">
                     <div class="action-effect-title-duration">Duration</div>
@@ -514,7 +514,7 @@
                     {{/each}}
                 </div>
             </div>
-        {{/if}}
+        {{/includes}}
         </div>
 
         {{#includes action.type 'cast||castmelee||castranged'}}

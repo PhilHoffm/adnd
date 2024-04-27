@@ -4,6 +4,8 @@ import { CombatManager } from '../combat/combat.js';
 import * as debug from '../debug.js';
 import { ARS } from '../config.js';
 import { ARSDamage } from '../dice/damage.js';
+import { ARSItem } from '../item/item.js';
+import { ARSActor } from '../actor/actor.js';
 import {
     ARSRoll,
     ARSRollAttack,
@@ -15,6 +17,7 @@ import {
     ARSRollSkill,
     ARSRollAbilityCheck,
 } from '../dice/rolls.js';
+import { ARSTokenDocument } from '../token/token.js';
 
 /**
  * Manage Active Effect instances through the Actor Sheet via effect control buttons.
@@ -140,8 +143,10 @@ export function getEffectsByChangesKey(keymatch, effects) {
  * @param {*} chatUser The user that executed the application (used for when GM has to apply the effect)
  *
  */
-export async function applyActionEffect(sourceActor, targetToken, action, chatUser = game.user.id) {
-    console.log('effects.js applyActionEffect ', { sourceActor, targetToken, action, chatUser });
+export async function applyActionEffect(sourceObject, targetToken, action, chatUser = game.user.id) {
+    console.log('effects.js applyActionEffect ', { sourceObject, targetToken, action, chatUser });
+    const sourceActor = sourceObject instanceof ARSActor ? sourceObject : undefined;
+    const sourceItem = sourceObject instanceof ARSItem ? sourceObject : undefined;
     /**
      *
      * we use this since you can't async in a string.replace() and we need it to get formula results
@@ -236,7 +241,7 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
             );
         }
     });
-    if (targetToken.actor.isStatusImmune(Array.isArray(statusIds) ? statusIds : [statusIds])) {
+    if (targetToken?.actor?.isStatusImmune(Array.isArray(statusIds) ? statusIds : [statusIds])) {
         ui.notifications.warn(`${targetToken.actor.name} is immune to ${statusIds}.`);
         return;
     }
@@ -246,19 +251,22 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
     const formula = action.effect.duration.formula || '';
     // console.log("effects.js applyActionEffect", { formula });
     // if (formula) durationRollResult = await new Roll(String(formula), sourceActor.data).roll({ async: true });
-    const durationRollResult = formula ? utilitiesManager.evaluateFormulaValue(formula, sourceActor.getRollData()) : 0;
+    const rollData = sourceActor ? sourceActor.getRollData() : sourceItem.getRollData();
+    const durationRollResult = formula ? utilitiesManager.evaluateFormulaValue(formula, rollData) : 0;
     // console.log("effects.js applyActionEffect", { durationRollResult });
     let effectDuration = utilitiesManager.convertTimeToSeconds(formula ? durationRollResult : 0, action.effect.duration.type);
 
     // let newChanges = action.effect.changes; // loop through changes, update key/value looking for evaluation of things like "[1d8]" or [@system.abilities.str.value/2] sorta things.
-    const effect = await targetToken.actor.createEmbeddedDocuments(
+    const targetOfEffect = targetToken?.actor || sourceItem;
+    const effect = await targetOfEffect.createEmbeddedDocuments(
         'ActiveEffect',
         [
             {
                 // flags: statusId ? { core: { statusId } } : {},
                 flags: {
                     world: {
-                        sourceActor: sourceActor.uuid,
+                        sourceActor: sourceActor?.uuid || sourceItem.uuid,
+                        sourceItem: sourceItem?.uuid,
                         //TODO: work on mode to hide certain effects from players but still be active (not supressed/etc)
                         // all=default, gmonly
                         permissions: 'all',
@@ -268,18 +276,18 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
                 label: action.name,
                 icon: action.img,
                 // id: randomID(16),
-                origin: `${targetToken.actor.uuid}`,
+                origin: `${targetToken?.actor?.uuid || sourceItem.uuid}`,
                 'duration.seconds': effectDuration,
                 // "duration.rounds": effectDuration,
                 // "duration.turns": effectDuration,
                 'duration.startTime': game.time.worldTime,
                 'duration.startRound': game.combat?.round,
                 'duration.startTurn': game.combat?.turn,
-                transfer: false,
+                transfer: sourceItem ? true : false,
                 changes: await _evalKeys(foundry.utils.deepClone(action.effect.changes)),
             },
         ],
-        { parent: targetToken.actor, target: targetToken.actor }
+        { parent: targetToken?.actor || sourceItem, target: targetToken?.actor || sourceItem }
     );
     // console.log("effects.js effect", { effect });
     const appliedEffect = Object?.values(effect)?.[0];
@@ -290,17 +298,19 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
 
     let cardData = {
         action: action,
-        targetActor: targetToken.actor,
+        targetActor: targetToken?.actor || sourceItem.actor,
+
         targetToken: targetToken,
-        sourceActor: sourceActor,
-        owner: sourceActor.id,
+        sourceActor: sourceActor || sourceItem.actor,
+        sourceItem: sourceItem,
+        owner: sourceActor?.id || sourceItem.actor.id,
         effect: appliedEffect,
         game: game,
     };
 
     let chatData = {
         user: chatUser,
-        speaker: ChatMessage.getSpeaker({ actor: sourceActor }),
+        speaker: ChatMessage.getSpeaker({ actor: sourceActor || sourceItem.actor }),
     };
 
     chatData.content = await renderTemplate('systems/ars/templates/chat/parts/chatCard-action-effectApplied.hbs', cardData);
@@ -312,15 +322,17 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
 /**
  * Apply effect to sourceActor's targets using sourceAction properties
  *
- * @param {*} sourceActor
+ * @param {*} sourceObject ARSActor or ARSItem
  * @param {*} sourceAction
  */
-export async function applyActionEffectHelper(sourceActor, sourceAction) {
+export async function applyActionEffectHelper(sourceObject, sourceAction) {
+    const sourceActor = sourceObject instanceof ARSActor ? sourceObject : undefined;
+    const sourceItem = sourceObject instanceof ARSItem ? sourceObject : undefined;
     // console.log("effects.js applyActionEffectHelper", { sourceActor, sourceAction });
     const targets = game.user.targets || undefined; // these are "targeted"
     //const aTargets =canvas.tokens.controlled;      // these are "selected"
     // game.actors.tokens[]
-    if (targets.size) {
+    if (sourceActor && targets.size) {
         targets.forEach((target) => {
             // console.log("effects.js applyActionEffectHelper", { target });
             // if (game.user.isGM) {
@@ -338,6 +350,16 @@ export async function applyActionEffectHelper(sourceActor, sourceAction) {
             });
             // }
         });
+    } else if (sourceItem) {
+        utilitiesManager.runAsGM({
+            operation: 'applyActionEffect-Item',
+            sourceFunction: 'applyActionEffectHelper',
+            user: game.user.id,
+            sourceActorId: sourceActor?.id || sourceItem.actor.id,
+            sourceTokenId: sourceActor?.token ? sourceActor.token.id : null,
+            sourceAction: sourceAction,
+            sourceItem: sourceItem.uuid,
+        });
     } else {
         ui.notifications.error(`Need target to apply effect.`);
     }
@@ -349,21 +371,25 @@ export async function applyActionEffectHelper(sourceActor, sourceAction) {
  * @param {*} actor
  * @param {*} effectId
  */
-// export async function undoEffect(token, effectId) {
-export async function undoEffect(targetToken, effectId) {
+// export async function undoEffect(actor, effectId) {
+export async function undoEffect(sourceObject, effectId) {
+    const targetActor = sourceObject instanceof ARSActor ? sourceObject : undefined;
+    const sourceItem = sourceObject instanceof ARSItem ? sourceObject : undefined;
     // console.log("effects.js undoEffect", { targetToken, effectId });
+
+    const effectTarget = targetActor ? targetActor : sourceItem;
 
     if (!game.user.isGM) return;
 
     let deleted = false;
     try {
-        deleted = await targetToken.deleteEmbeddedDocuments('ActiveEffect', [effectId]);
+        deleted = await effectTarget.deleteEmbeddedDocuments('ActiveEffect', [effectId]);
     } catch {}
     // console.log("effects.js undoEffect", { deleted });
     if (!deleted) {
-        ui.notifications.error(`Unable to find effect ${effectId} on ${targetToken.name}.`);
+        ui.notifications.error(`Unable to find effect ${effectId} on ${effectTarget.name}.`);
     } else {
-        ui.notifications.info(`Removed effect ${deleted[0].name} on ${targetToken.name}.`);
+        ui.notifications.info(`Removed effect ${deleted[0].name} on ${effectTarget.name}.`);
     }
 }
 
@@ -426,12 +452,8 @@ export async function manageEffectExpirations(worldTime) {
 
             if (disableEffects.length) {
                 for (const effectId of disableEffects) {
-                    const effect = await actor.getEmbeddedDocument('ActiveEffect', effectId);
-                    console.log(
-                        'effects.js manageEffectExpirations _expireEffects disableEffects',
-                        { effect },
-                        effect._source.duration.seconds
-                    );
+                    const effect = actor.getEffectOn(effectId);
+                    console.log('effects.js manageEffectExpirations _expireEffects disableEffects', { effect });
                     effect.update({
                         'duration.startTime': 0,
                         disabled: true,

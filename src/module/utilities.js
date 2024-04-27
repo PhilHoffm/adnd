@@ -119,6 +119,7 @@ async function runGMCommand(data) {
     const targetActor = data.targetActorId ? game.actors.get(data.targetActorId) : undefined;
     const targetToken = data.targetTokenId ? canvas.tokens.get(data.targetTokenId) : undefined;
     const targetItemId = data.targetItemId ? data.targetItemId : undefined;
+    const targetItemUuid = data.sourceItem ? data.sourceItem : undefined;
     const combatTracker = data.combatTrackerId ? game.combats.get(data.combatTrackerId) : undefined;
 
     // console.log("utilitis.js runGMCommand", { sourceActor, sourceToken, targetActor, targetToken, targetItemId })
@@ -167,6 +168,15 @@ async function runGMCommand(data) {
                 data.sourceAction,
                 data.user
             );
+            break;
+
+        case 'applyActionEffect-Item':
+            if (targetItemUuid) {
+                const item = fromUuidSync(targetItemUuid);
+                if (item) {
+                    await effectManager.applyActionEffect(item, undefined, data.sourceAction, data.user);
+                }
+            }
             break;
 
         case 'adjustTargetHealth':

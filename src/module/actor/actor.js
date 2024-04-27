@@ -3970,4 +3970,26 @@ export class ARSActor extends Actor {
         //TODO: create chatMessage and list result of each item in a single chat message.
         // show icon of item: Name RED on failed, GREEN on success with text "SAVED!" or "FAILED!"
     }
+
+    /**
+     * * Finds an ActiveEffect by ID either on the actor directly or on any items owned by the actor.
+     *
+     * @param {*} effectId
+     */
+    getEffectOn(effectId) {
+        // Check if the actor has the effect
+        let effect = this.effects.find((e) => e.id === effectId);
+
+        if (!effect) {
+            // If not found on the actor, check each item
+            for (let item of this.items) {
+                effect = item.effects.find((e) => e.id === effectId);
+                if (effect) {
+                    console.log('Effect found on an item of the actor.');
+                    return effect;
+                }
+            }
+        }
+        return effect;
+    }
 } // end actor export

@@ -5,7 +5,7 @@
     {{log "chatCard-action-effectApplied.hbs targetToken" targetToken}} --}}
 
     <div class="card-buttons action-effect-card item" data-source-actor-id="{{sourceActor.id}}"
-        data-target-token-id="{{targetToken.id}}" data-effect-id="{{effect.id}}">
+        data-target-token-id="{{targetToken.id}}" data-effect-id="{{effect.id}}" data-item-uuid="{{sourceItem.uuid}}">
         <div class="action-image">
             <img src="{{action.img}}" data-tooltip="{{action.name}}" width="48" height="48" />
         </div>

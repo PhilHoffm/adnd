@@ -582,6 +582,7 @@ export class ARSCombat extends Combat {
                 AudioHelper.play({ src: initTurnSound, volume: initVolumeSound });
             }
 
+            
             const panOnInitiative = game.settings.get('ars', 'panOnInitiative');
             if (panOnInitiative && token.isOwner) {
                 canvas.animatePan({ x: token.x, y: token.y, scale: 0.5, duration: 1000 });
