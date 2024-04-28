@@ -27,6 +27,7 @@ export class ARSItem extends Item {
     async _onUpdate(data, options, id) {
         console.log('item.js _onUpdate', { data, options, id });
         await super._onUpdate(data, options, id);
+        if (game.user.id !== id) return;
 
         if (game.user.isGM) {
             // console.log('hooks.js updateItem', { item, context, diff, id });
@@ -75,8 +76,8 @@ export class ARSItem extends Item {
             // todo: utility -- unless foundry has something like this?
             // detect actual description by scrubbing html/whitespace
             const node = document.createElement('div');
-            node.innerHTML = this.system.description;                   
-            const desc = (node.textContent || '').replace(/\s/g, '');            
+            node.innerHTML = this.system.description;
+            const desc = (node.textContent || '').replace(/\s/g, '');
             this.hasDescription = false;
             if (desc != '') {
                 this.hasDescription = true;

@@ -381,9 +381,10 @@ export class ARSActor extends Actor {
     }
 
     // /**@override */
-    async _onUpdate(data, options, userId) {
-        console.log('actor.js _onUpdate', { data, options, userId });
-        await super._onUpdate(data, options, userId);
+    async _onUpdate(data, options, id) {
+        console.log('actor.js _onUpdate', { data, options, id });
+        await super._onUpdate(data, options, id);
+        if (game.user.id !== id) return;
 
         if (this.type === 'npc' && data?.system?.attributes?.hasOwnProperty('identified')) {
             // refresh the combat-tracker with new display modes

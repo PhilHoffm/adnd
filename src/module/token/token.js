@@ -43,10 +43,10 @@ export class ARSToken extends Token {
     }
 
     /**@override */
-    _onUpdate(data, options, userId) {
-        console.log('ARSToken _onUpdate', { data, options, userId }, this);
-        super._onUpdate(data, options, userId);
-
+    _onUpdate(data, options, id) {
+        console.log('ARSToken _onUpdate', { data, options, id }, this);
+        super._onUpdate(data, options, id);
+        if (game.user.id !== id) return;
         this.updateAuras();
     }
 
@@ -355,6 +355,8 @@ export class ARSTokenDocument extends TokenDocument {
     async _onUpdate(data, options, id) {
         console.log('token.js ARSTokenDocument _onUpdate', { data, options, id });
         await super._onUpdate(data, options, id);
+        if (game.user.id !== id) return;
+
         if (data.hasOwnProperty('x') || data.hasOwnProperty('y') || data.hasOwnProperty('hidden')) {
             if (!game.user.isGM) {
                 // refresh ct for vision changes since x/y changed?
