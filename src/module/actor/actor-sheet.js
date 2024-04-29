@@ -696,6 +696,8 @@ export class ARSActorSheet extends ActorSheet {
                     uuid: this.actor.uuid,
                 })
             );
+            // const preview = DragDrop.createDragImage(this.actor.img, 10, 10);
+            // event.dataTransfer.setDragImage(preview, 10, 10);
         };
 
         // draglinks
@@ -1511,6 +1513,8 @@ export class ARSActorSheet extends ActorSheet {
                     root: rootAttr,
                 })
             );
+            // const preview = DragDrop.createDragImage(itemSource.img, 10, 10);
+            // event.dataTransfer.setDragImage(preview, 10, 10);
         } else {
             console.log('actor-sheet.js _onDragItemStart', { itemId });
             if (itemId) {
@@ -1535,6 +1539,8 @@ export class ARSActorSheet extends ActorSheet {
                             root: rootAttr,
                         })
                     );
+                    // const preview = DragDrop.createDragImage(itemSource.img, 10, 10);
+                    // event.dataTransfer.setDragImage(preview, 10, 10);
                 }
             }
             // else if (currencyType && currencyCount) {

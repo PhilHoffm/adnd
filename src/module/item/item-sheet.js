@@ -254,6 +254,8 @@ export class ARSItemSheet extends ItemSheet {
                     uuid: this.item.uuid,
                 })
             );
+            // const preview = DragDrop.createDragImage(this.img, 10, 10);
+            // event.dataTransfer.setDragImage(preview, 10, 10);
         };
         html.find('#drag-link').each((i, draglink) => {
             draglink.setAttribute('draggable', game.user.isGM);

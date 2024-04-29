@@ -628,6 +628,9 @@ export function onDragStart(event) {
     };
     console.log('item-sheet.js _onDragStart', { dragData });
     event.dataTransfer.setData('text/plain', JSON.stringify(dragData));
+    // const img = ARS.icons.general.actions.default;
+    // const preview = DragDrop.createDragImage(img, 20, 20);
+    // event.dataTransfer.setDragImage(preview, 10, 10);
 }
 
 /**

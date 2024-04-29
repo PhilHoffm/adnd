@@ -258,6 +258,8 @@ export class ARSActorBrowser extends Application {
         };
         // console.log('actor-browser.js _onDragStart', { actorUuid, actorId });
         event.dataTransfer.setData('text/plain', JSON.stringify(dragData));
+        // const preview = DragDrop.createDragImage(ARS.icons.general.actors.default, 10, 10);
+        // event.dataTransfer.setDragImage(preview, 10, 10);
         // }
     }
 

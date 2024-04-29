@@ -23,6 +23,10 @@ ARS.icons = {
     general: {
         actors: {
             lootable: 'icons/containers/chest/chest-reinforced-steel-brown.webp',
+            default: 'icons/svg/d20-highlight.svg',
+        },
+        actions: {
+            default: 'icons/vtt-512.png',
         },
         combat: {
             cast: 'icons/weapons/staves/staff-ornate-red.webp',
