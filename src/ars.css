@@ -26,6 +26,104 @@
   --ars_goldenrod: #daa520;
 }
 
+.sheet-card.attack-card .hitSuccess .attack-results {
+  background-color: #7e9f86 !important;
+  color: white !important;
+}
+
+.sheet-card.attack-card .hitFailed .attack-results {
+  background-color: #864c4c !important;
+  color: white !important;
+}
+
+.attackResult {
+  background-image: url(/ui/simple_frame3.png) !important;
+  background-color: white !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat;
+}
+
+.sheet-card.attack-card .attack-result-container {
+  text-align: left !important;
+}
+
+.sheet-card.attack-card > .flexrow {
+  display: none !important;
+}
+
+.sheet-card.attack-card .action-title.general-subheader {
+  text-align: left !important;
+}
+
+.attack-text {
+  line-height: 1.7;
+  font-size: 1em;
+  font-weight: 500;
+}
+
+.dice-roll .dice-formula {
+  border: none;
+  box-shadow: none;
+}
+
+.dice-roll .dice-formula input {
+  background: url(../ui/parchment.jpg) repeat !important;
+  border: 1px solid white;
+  box-shadow: none;
+  margin: 0 !important;
+}
+
+.dice-result > div {
+  background: url(../ui/parchment.jpg) repeat !important;
+  border: none !important;
+}
+
+.succeedCheck .flexrow,
+.failedCheck .flexrow {
+  color: white;
+  border-radius: 6px;
+}
+
+.failedCheck .flexrow {
+  background-color: #864c4c !important;
+}
+
+.succeedCheck .flexrow {
+  background-color: #7e9f86 !important;
+}
+
+.failedCheck .flexrow {
+  background-color: #864c4c !important;
+}
+
+.sidebar-tab .party-tracker {
+  padding: 10px;
+}
+
+.party-members nav > * {
+  margin-left: 12px;
+}
+
+.party-members nav > div {
+  margin-bottom: 21px;
+}
+
+.sidebar-tab .party-tracker .party-members .entry .member {
+  font-size: 1em;
+}
+
+.party-awards,
+.party-logs {
+  padding: 8px;
+}
+
+.chat-message {
+  background-image: url(ui/simple_frame2.png) !important;
+  background-color: white !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat;
+}
+
 .fa-plus,
 .fa-minus {
   transition: transform 0.3s ease;
@@ -33,8 +131,7 @@
 
 .fa-plus:hover,
 .fa-minus:hover {
-  transform: scale(1.5);
-  /* Slightly increases the size */
+  transform: scale(1.5); /* Slightly increases the size */
 }
 
 .ars_frame {
@@ -201,10 +298,8 @@ ol.subdirectory {
 .npc nav.sheet-tabs .tab-items .active,
 .npc nav.sheet-tabs .tabs .active {
   margin: 0;
-  z-index: 1;
-  /* Ensure the scaled element is above the others in the stack */
-  transition: all 250ms ease, transform 250ms ease;
-  /* Include transform in the transition */
+  z-index: 1; /* Ensure the scaled element is above the others in the stack */
+  transition: all 250ms ease, transform 250ms ease; /* Include transform in the transition */
   color: var(--sheet-tab-color-active);
   --icon-fill: var(--sheet-tab-color-active);
 }
@@ -214,12 +309,9 @@ ol.subdirectory {
 .character nav.sheet-tabs .tabs :hover,
 .npc nav.sheet-tabs .tab-items :hover,
 .npc nav.sheet-tabs .tabs :hover {
-  margin-left: calc((var(--tab-full-width) - var(--tab-hover-width)) * -1);
-  /* Adjust this value so hover sticks out less than active */
-  z-index: 1;
-  /* Ensure the scaled element is above the others in the stack */
-  transition: all 250ms ease, transform 250ms ease;
-  /* Include transform in the transition */
+  margin-left: calc((var(--tab-full-width) - var(--tab-hover-width)) * -1); /* Adjust this value so hover sticks out less than active */
+  z-index: 1; /* Ensure the scaled element is above the others in the stack */
+  transition: all 250ms ease, transform 250ms ease; /* Include transform in the transition */
 }
 .sheet.item nav.sheet-tabs .item,
 .character nav.sheet-tabs .item,
@@ -656,10 +748,8 @@ ol.subdirectory {
 .npc-sheet .general-properties-column,
 .character-sheet .general-properties-column {
   display: flex;
-  flex-direction: row;
-  /* Align items horizontally */
-  flex-wrap: wrap;
-  /* Allow items to wrap to the next line */
+  flex-direction: row; /* Align items horizontally */
+  flex-wrap: wrap; /* Allow items to wrap to the next line */
   margin: 5px;
   text-align: center;
 }
@@ -667,10 +757,8 @@ ol.subdirectory {
 .action-sheet .general-properties-column .flexrow,
 .npc-sheet .general-properties-column .flexrow,
 .character-sheet .general-properties-column .flexrow {
-  flex: 1 1 100px;
-  /* Adjust this value based on desired number of columns / item width */
-  margin: 5px;
-  /* Adjust spacing between items */
+  flex: 1 1 100px; /* Adjust this value based on desired number of columns / item width */
+  margin: 5px; /* Adjust spacing between items */
   box-sizing: border-box;
   align-items: center;
   background: white;
@@ -857,34 +945,23 @@ div.action-resource-trunc > select {
 }
 @keyframes combinedPulseFlashEffect {
   0%, 100% {
-    transform: scale(1);
-    /* Original size */
-    opacity: 1;
-    /* Fully visible */
-    color: var(--ars_highlight);
-    /* Starting and ending highlight color */
+    transform: scale(1); /* Original size */
+    opacity: 1; /* Fully visible */
+    color: var(--ars_highlight); /* Starting and ending highlight color */
   }
   25% {
-    transform: scale(1.1);
-    /* Pulse effect */
-    opacity: 0.75;
-    /* Slight flash effect */
-    color: var(--ars_red);
-    /* Changing to red */
+    transform: scale(1.1); /* Pulse effect */
+    opacity: 0.75; /* Slight flash effect */
+    color: var(--ars_red); /* Changing to red */
   }
   50% {
-    opacity: 0.65;
-    /* Flash effect */
-    color: var(--ars_yellow);
-    /* Mid-cycle */
+    opacity: 0.65; /* Flash effect */
+    color: var(--ars_yellow); /* Mid-cycle */
   }
   75% {
-    transform: scale(1.1);
-    /* Pulse effect again */
-    opacity: 0.75;
-    /* Returning from flash */
-    color: var(--ars_red);
-    /* Starting to transition back to white */
+    transform: scale(1.1); /* Pulse effect again */
+    opacity: 0.75; /* Returning from flash */
+    color: var(--ars_red); /* Starting to transition back to white */
   }
 }
 .ars-combat-hud .window-resizable-handle {
@@ -914,8 +991,7 @@ div.action-resource-trunc > select {
 }
 .ars-combat-hud .specials-group {
   color: white;
-  overflow-wrap: break-word;
-  /* Allows the text to wrap onto the next line */
+  overflow-wrap: break-word; /* Allows the text to wrap onto the next line */
 }
 .ars-combat-hud .specials-group .mini-hud-sa {
   padding: 2px 0px 2px 8px;
@@ -942,10 +1018,8 @@ div.action-resource-trunc > select {
   animation: combinedPulseFlashEffect 4s infinite;
 }
 .ars-combat-hud .specials-group .mini-hud-initiative .initiative-control:hover i {
-  transform: scale(1.5);
-  /* Scale the icon to 130% of its size */
-  transition: transform 0.3s ease;
-  /* Smooth transition for the transform */
+  transform: scale(1.5); /* Scale the icon to 130% of its size */
+  transition: transform 0.3s ease; /* Smooth transition for the transform */
 }
 .ars-combat-hud .mini-hud-effect {
   padding: 1px;
@@ -963,10 +1037,8 @@ div.action-resource-trunc > select {
   justify-content: center;
 }
 .ars-combat-hud .mini-hud-effect .effect-content:hover img {
-  transform: scale(1.3);
-  /* Scale the icon to 130% of its size */
-  transition: transform 0.3s ease;
-  /* Smooth transition for the transform */
+  transform: scale(1.3); /* Scale the icon to 130% of its size */
+  transition: transform 0.3s ease; /* Smooth transition for the transform */
 }
 .ars-combat-hud .mini-hud-effect .effect-image {
   flex: 0 0 24px;
@@ -1293,8 +1365,7 @@ input.resource-percent {
 .sheet.item .weapon-ammo-label input.weapon-ammo-infinite {
   width: 12px;
   height: 10px;
-  margin-left: auto;
-  /* This pushes the checkbox to the far right */
+  margin-left: auto; /* This pushes the checkbox to the far right */
 }
 
 .icon-row .icon {
@@ -1475,8 +1546,7 @@ input.resource-percent {
 .item-list li.item:hover,
 .item-list .item-entry:hover {
   transition: all 0.3s ease;
-  transform: scale(1.02);
-  /* Slightly increases the size */
+  transform: scale(1.02); /* Slightly increases the size */
 }
 
 .item .item-header-input .short-number,
@@ -1561,22 +1631,19 @@ a.item-control.item-create {
 .modify-context-menu {
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
   border: 1px solid #ddd;
-  border-radius: 10px;
-  /* Rounded borders */
+  border-radius: 10px; /* Rounded borders */
   background-color: white;
   position: absolute;
   z-index: 1000;
 }
 .modify-context-menu .action {
-  border-radius: 10px;
-  /* Rounded borders */
+  border-radius: 10px; /* Rounded borders */
   padding: 5px;
   cursor: pointer;
   transition: all 0.3s ease;
 }
 .modify-context-menu .action:hover {
-  transform: scale(1.1);
-  /* Slightly increases the size */
+  transform: scale(1.1); /* Slightly increases the size */
   background-color: #f0f0f0;
 }
 
@@ -1678,26 +1745,21 @@ a.item-control.item-create {
 }
 .npc .createspelllist-control .label-control,
 .npc .createactionlist-control .label-control {
-  flex: 0 0 50px;
-  /* Fixed width for label */
+  flex: 0 0 50px; /* Fixed width for label */
   padding-right: 5px;
   text-align: right;
-  white-space: nowrap;
-  /* Prevents the label from wrapping */
+  white-space: nowrap; /* Prevents the label from wrapping */
 }
 .npc .createspelllist-control .label-control-custom,
 .npc .createactionlist-control .label-control-custom {
-  flex: 0 0 80px;
-  /* Fixed width for label */
+  flex: 0 0 80px; /* Fixed width for label */
   padding-right: 5px;
   text-align: left;
-  white-space: nowrap;
-  /* Prevents the label from wrapping */
+  white-space: nowrap; /* Prevents the label from wrapping */
 }
 .npc .createspelllist-control .input-control,
 .npc .createactionlist-control .input-control {
-  flex: 1;
-  /* Takes up the remaining space */
+  flex: 1; /* Takes up the remaining space */
   margin-left: 5px;
 }
 .npc .createspelllist-control .createspelllist-button,
@@ -1706,8 +1768,7 @@ a.item-control.item-create {
 .npc .createactionlist-control .createactions-button {
   cursor: pointer;
   margin-top: 10px;
-  width: 100%;
-  /* Optional: Makes the button extend full width */
+  width: 100%; /* Optional: Makes the button extend full width */
 }
 
 td.npc-data-input,
@@ -2348,8 +2409,7 @@ th.npc-data-label {
 .lootable .tab.details .class-list .class-addlevel:hover {
   cursor: pointer;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-  transform: scale(1.1);
-  /* Slightly increases the size */
+  transform: scale(1.1); /* Slightly increases the size */
   background-image: linear-gradient(to left, #1f8a04 0%, #7d9e75 100%);
 }
 .character .tab.details .class-list .class-removelevel:hover,
@@ -2357,8 +2417,7 @@ th.npc-data-label {
 .lootable .tab.details .class-list .class-removelevel:hover {
   cursor: pointer;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-  transform: scale(1.1);
-  /* Slightly increases the size */
+  transform: scale(1.1); /* Slightly increases the size */
 }
 .character .tab.details .class-list .class-control.not-enough-xp:hover,
 .npc .tab.details .class-list .class-control.not-enough-xp:hover,
@@ -2420,8 +2479,7 @@ th.npc-data-label {
   display: flex;
   flex-wrap: wrap;
   overflow: hidden;
-  gap: 1px;
-  /* Spacing between squares */
+  gap: 1px; /* Spacing between squares */
   width: 100%;
 }
 .item-list .ammo-label {
@@ -2433,28 +2491,20 @@ th.npc-data-label {
   font-size: 1.3em;
 }
 .item-list .ammo-square {
-  width: 10px;
-  /* Width of each square */
-  height: 10px;
-  /* Height of each square */
-  background-color: #ddd;
-  /* Color for empty squares */
-  border: 1px solid #aaa;
-  /* Border for squares */
+  width: 10px; /* Width of each square */
+  height: 10px; /* Height of each square */
+  background-color: #ddd; /* Color for empty squares */
+  border: 1px solid #aaa; /* Border for squares */
 }
 .item-list .ammo-icon {
-  font-size: 10px;
-  /* Small icon size */
-  color: #444;
-  /* Color for available ammo */
+  font-size: 10px; /* Small icon size */
+  color: #444; /* Color for available ammo */
 }
 .item-list .ammo-icon.far {
-  color: #ddd;
-  /* Color for empty ammo slots */
+  color: #ddd; /* Color for empty ammo slots */
 }
 .item-list .ammo-square.filled {
-  background-color: #444;
-  /* Color for filled squares */
+  background-color: #444; /* Color for filled squares */
 }
 .item-list .item-provision {
   /* Start gradient when quantity is less than 7 */
@@ -2462,12 +2512,10 @@ th.npc-data-label {
 }
 .item-list .item-provision .item-quantity-bar-container {
   font-size: 0.85em;
-  background-color: #b1b1b1;
-  /* Fallback color */
+  background-color: #b1b1b1; /* Fallback color */
   border-radius: 3px;
   width: 100%;
-  overflow: hidden;
-  /* Ensure the gradient doesn't spill out */
+  overflow: hidden; /* Ensure the gradient doesn't spill out */
 }
 .item-list .item-provision .item-quantity-bar {
   height: 10px;
@@ -2476,12 +2524,9 @@ th.npc-data-label {
   max-width: 100%;
   /* Solid green for high quantity */
   background-color: #4caf50;
-  display: flex;
-  /* Make this a flex container too */
-  justify-content: center;
-  /* Center content horizontally */
-  align-items: center;
-  /* Center content vertically */
+  display: flex; /* Make this a flex container too */
+  justify-content: center; /* Center content horizontally */
+  align-items: center; /* Center content vertically */
   font-weight: bold;
 }
 .item-list .item-provision .item-quantity-bar[data-quantity="6"],
@@ -2650,10 +2695,11 @@ th.npc-data-label {
 }
 
 .chatCard-hpadjustment .hpdamage {
-  background-color: palevioletred;
+  background-color: #603040;
+  color: white;
 }
 .chatCard-hpadjustment .hpheal {
-  background-color: aquamarine;
+  background-color: rgb(109, 105, 136);
 }
 
 .attackResult,
@@ -2722,6 +2768,15 @@ th.npc-data-label {
   padding: 1px;
 }
 
+.action-card .a25-image,
+.attack-card .a25-image,
+.weapon-card .a25-image,
+.actionChat-list .a25-image,
+.skill-card .a25-image,
+.dice-roll .a25-image,
+.tradeChat-list .a25-image {
+  display: none;
+}
 .action-card .general-subheader,
 .attack-card .general-subheader,
 .weapon-card .general-subheader,
@@ -2733,7 +2788,6 @@ th.npc-data-label {
   color: white !important;
   display: flex;
   align-items: center;
-  justify-content: center;
   font-family: var(--font-primary);
   font-weight: 900 !important;
   border-radius: 0 5px 5px 0;
@@ -2756,6 +2810,7 @@ th.npc-data-label {
 .skill-card .action-icon,
 .dice-roll .action-icon,
 .tradeChat-list .action-icon {
+  display: none;
   flex-basis: 25px;
   flex-grow: 0;
   font-size: 0.99em;
@@ -2800,6 +2855,8 @@ th.npc-data-label {
   font-weight: bold;
   font-size: 1.3em;
   text-align: center;
+  padding: 14px;
+  border-radius: 6px;
 }
 .chat-message .window-content .chatCard-description,
 .chat-message .message-content .chatCard-description,
@@ -2840,9 +2897,9 @@ th.npc-data-label {
 .app.window-app.ars .message-content .attack-results {
   padding: 10px;
   width: auto;
-  text-align: center;
+  text-align: left;
   border-radius: 5px;
-  font-size: 1.5em;
+  font-size: 1.2em;
 }
 .chat-message .window-content .a25-image,
 .chat-message .message-content .a25-image,
@@ -2897,7 +2954,6 @@ th.npc-data-label {
   grid-template-columns: auto auto;
   margin-top: 2px;
   border-radius: 5px;
-  background-color: rgba(255, 255, 255, 0.8);
   padding: 1px;
   width: 100%;
 }
@@ -2977,9 +3033,9 @@ th.npc-data-label {
 .sidebar-tab .party-tracker .party-commands .boxed {
   text-align: center;
   font-size: 0.75rem;
-  border: 0.5px solid var(--color-bg-btn-minor-active);
   border-radius: 6px;
   margin-right: 2px;
+  padding: 5px;
 }
 .sidebar-tab .party-tracker .party-commands .boxed:hover, .sidebar-tab .party-tracker .party-commands .boxed:focus {
   background-color: grey;
@@ -3098,21 +3154,17 @@ article.journal-entry-page section.journal-page-content .container-sidebar-image
 article.journal-entry-page .editor-content .container-sidebar-image .image-sidebar-left,
 .editor section.journal-page-content .container-sidebar-image .image-sidebar-left,
 .editor .editor-content .container-sidebar-image .image-sidebar-left {
-  width: 100px;
-  /* Adjust the width as needed */
+  width: 100px; /* Adjust the width as needed */
   height: auto;
-  margin-right: 5px;
-  /* Space between text and image */
+  margin-right: 5px; /* Space between text and image */
 }
 article.journal-entry-page section.journal-page-content .container-sidebar-image .image-sidebar-right,
 article.journal-entry-page .editor-content .container-sidebar-image .image-sidebar-right,
 .editor section.journal-page-content .container-sidebar-image .image-sidebar-right,
 .editor .editor-content .container-sidebar-image .image-sidebar-right {
-  width: 100px;
-  /* Adjust the width as needed */
+  width: 100px; /* Adjust the width as needed */
   height: auto;
-  margin-left: 5px;
-  /* Space between text and image */
+  margin-left: 5px; /* Space between text and image */
 }
 article.journal-entry-page section.journal-page-content .container-sidebar-image .text-block-right,
 article.journal-entry-page section.journal-page-content .container-sidebar-image .text-block-left,
@@ -3122,36 +3174,29 @@ article.journal-entry-page .editor-content .container-sidebar-image .text-block-
 .editor section.journal-page-content .container-sidebar-image .text-block-left,
 .editor .editor-content .container-sidebar-image .text-block-right,
 .editor .editor-content .container-sidebar-image .text-block-left {
-  margin-left: 5px;
-  /* Space between image and text */
+  margin-left: 5px; /* Space between image and text */
 }
 article.journal-entry-page section.journal-page-content .container-center-image,
 article.journal-entry-page .editor-content .container-center-image,
 .editor section.journal-page-content .container-center-image,
 .editor .editor-content .container-center-image {
-  display: flex;
-  /* Enables flexbox layout */
-  align-items: center;
-  /* Vertically centers the flex items */
-  justify-content: space-between;
-  /* Positions items at the start, center, and end */
+  display: flex; /* Enables flexbox layout */
+  align-items: center; /* Vertically centers the flex items */
+  justify-content: space-between; /* Positions items at the start, center, and end */
 }
 article.journal-entry-page section.journal-page-content .container-center-image .text,
 article.journal-entry-page .editor-content .container-center-image .text,
 .editor section.journal-page-content .container-center-image .text,
 .editor .editor-content .container-center-image .text {
-  padding: 10px;
-  /* Adds some space around the text */
+  padding: 10px; /* Adds some space around the text */
 }
 article.journal-entry-page section.journal-page-content .container-center-image .image img,
 article.journal-entry-page .editor-content .container-center-image .image img,
 .editor section.journal-page-content .container-center-image .image img,
 .editor .editor-content .container-center-image .image img {
   border: none;
-  width: 100px;
-  /* Adjust the width as needed */
-  height: auto;
-  /* Keeps the image aspect ratio */
+  width: 100px; /* Adjust the width as needed */
+  height: auto; /* Keeps the image aspect ratio */
 }
 article.journal-entry-page section.journal-page-content .content-link,
 article.journal-entry-page section.journal-page-content .inline-roll,

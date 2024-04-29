@@ -22,15 +22,15 @@
         <div style="text-align: center;">
             <div class="attack-results"
                 style="{{#if succeeded}}background-color: #2bce46;{{else}}background-color: #d90005;color: white;{{/if}}">
-                {{#if succeeded}}{{localize "ARS.hit"}}{{else}}{{localize "ARS.missed"}}{{/if}}
+                 {{#if succeeded}}{{localize "ARS.hit"}}{{else}}{{localize "ARS.missed"}}{{/if}}
             </div>
             <div class="attack-result-container">
-                {{#if flavor}}
-                    <div style="text-align: center;" class="dice-flavor attack-flavor">
-                        {{{flavor}}}
-                    </div>
-                {{/if}}
+              
                 <div class="attack-text">
+                    {{#if weapon.name }}
+                        <div><b>{{weapon.name}}</b>{{#if flavor}} vs {{{flavor}}}{{/if}}</div>                      
+                    {{/if}}
+                    
                     {{#if config.settings.autohitfail}}
                         {{#if succeeded}}
                             {{#if critical}}
@@ -45,12 +45,14 @@
                                 {{localize "ARS.missed"}}
                             {{/if}}
                         {{/if}}
+                        
                     {{else}}
                         {{#if succeeded}}
                             {{localize "ARS.hit"}} {{localize "ARS.armorclassabbr"}} {{hitnumber}}
                         {{else}}
                             {{localize "ARS.missed"}}
                         {{/if}}
+                         
                     {{/if}}
                 </div>
                 <div class="gm-only-view attack-hit-details">

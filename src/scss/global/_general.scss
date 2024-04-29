@@ -11,6 +11,104 @@
     --ars_goldenrod: #daa520;
 }
 
+// attack chat card revamp - shelve when done
+.sheet-card.attack-card .hitSuccess .attack-results {
+    background-color: #7e9f86 !important;
+    color: white !important;
+}
+
+.sheet-card.attack-card .hitFailed .attack-results {
+    background-color: #864c4c !important;
+    color: white !important;
+}
+
+.attackResult {
+    
+    background-image: url(/ui/simple_frame3.png)!important;
+    background-color: white!important;
+    background-size: 100% 100%!important;
+    background-repeat: no-repeat;
+}
+
+.sheet-card.attack-card .attack-result-container {
+    text-align: left !important;
+}
+
+.sheet-card.attack-card > .flexrow {
+    display: none !important;
+}
+
+.sheet-card.attack-card .action-title.general-subheader {
+    text-align: left !important;
+}
+
+.attack-text {
+    line-height: 1.7;
+    font-size: 1em;
+    font-weight: 500;
+}
+
+.dice-roll .dice-formula {
+    border: none;
+    box-shadow: none;
+}
+
+.dice-roll .dice-formula input {
+    background: url(../ui/parchment.jpg) repeat !important;
+    border: 1px solid white;
+    box-shadow: none;
+    margin: 0 !important;
+}
+
+.dice-result > div {
+    background: url(../ui/parchment.jpg) repeat !important;
+    border: none !important;
+}
+
+// skill check revamp
+.succeedCheck .flexrow,
+.failedCheck .flexrow {
+    color: white;
+    border-radius: 6px;
+}
+.failedCheck .flexrow {
+    background-color: #864c4c !important;
+}
+.succeedCheck .flexrow {
+    background-color: #7e9f86 !important;
+}
+.failedCheck .flexrow {
+    background-color: #864c4c !important;
+}
+
+// party sheet revamp
+.sidebar-tab .party-tracker {
+    padding: 10px;
+}
+.party-members nav > * {
+    margin-left: 12px;
+}
+.party-members nav > div {
+    margin-bottom: 21px;
+}
+.sidebar-tab .party-tracker .party-members .entry .member {
+    font-size: 1em;
+}
+.party-awards,
+.party-logs {
+    padding: 8px;
+}
+.chat-message {    
+    background-image: url(ui/simple_frame2.png)!important;
+    background-color: white!important;
+    background-size: 100% 100%!important;
+    background-repeat: no-repeat;
+}
+.parchment {
+    // background: url(../ui/chatframe_fancy1.png) repeat !important;
+    // background: url(../ui/parchment.jpg) repeat;
+}
+
 .fa-plus,
 .fa-minus {
     transition: transform 0.3s ease;

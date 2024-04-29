@@ -3,11 +3,12 @@
 <form class="{{cssClass}}" autocomplete="off">
     <div class="character">
         <header class="sheet-header character">
+            <img class="profile-img" style="" src="{{actor.img}}" data-edit="img" data-tooltip="{{actor.name}}" />
             {{!-- <h1 class="character-name"> --}}
-            <input style="height:100%;flex-grow: 3;font-size:3em;margin:1px;" name="name" type="text"
+            <input style="height:100%; flex-grow: 3; font-size:1.5em; margin:1px;" name="name" type="text"
                 value="{{actor.name}}" placeholder="Name" />
             {{!-- </h1> --}}
-            <img class="profile-img" style="" src="{{actor.img}}" data-edit="img" data-tooltip="{{actor.name}}" />
+            
             <div class="flexrow" style="height: 60px; max-width: 30px;">
                 <a class="content-link" style="margin-bottom: auto; flex-basis: 15px;flex-grow:0;" draggable="true"
                     data-uuid={{config.HELP.actor.character.uuid}} data-id={{config.HELP.actor.character.id}}
