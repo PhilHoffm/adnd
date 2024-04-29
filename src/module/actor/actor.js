@@ -383,9 +383,13 @@ export class ARSActor extends Actor {
     // /**@override */
     async _onUpdate(data, options, id) {
         console.log('actor.js _onUpdate', { data, options, id });
+
         await super._onUpdate(data, options, id);
-        if (game.user.id !== id) return;
+        // if (game.user.id !== id) return;
+        if (!this.isOwner) return;
         await this.updateEncumbrance();
+        const hpData = this._getClassHPData();
+        if (hpData) await this.update(hpData);
 
         if (this.type === 'npc' && data?.system?.attributes?.hasOwnProperty('identified')) {
             // refresh the combat-tracker with new display modes
@@ -478,47 +482,53 @@ export class ARSActor extends Actor {
 
     /**@override */
     async _preUpdate(changed, options, user) {
-        // console.log('actor.js _preUpdate()', { changed, options, user });
+        console.log('actor.js _preUpdate()', { changed, options, user });
         let updateData = undefined;
         if (this.isOwner) {
             const actorSystem = foundry.utils.deepClone(this.system);
             const mergedData = foundry.utils.mergeObject({ system: actorSystem }, changed);
             updateData = this._getClassHPData(mergedData);
-
             if (updateData) this.updateSource(updateData);
         }
 
         return super._preUpdate(changed, options, user);
     }
 
-    /**@override */
-    // _preUpdateEmbeddedDocuments(embeddedName, result, options, userId) {
-    //   console.log("actor.js _preUpdateEmbeddedDocuments", { embeddedName, result, options, userId })
-    //   super._preUpdateEmbeddedDocuments(embeddedName, result, options, userId);
-    // }
-
     /**@override so that we can make sure that items updated such as class/abilities hp calcs will be managed */
     async _onUpdateDescendantDocuments(parent, collection, documents, changes, options, userId) {
         console.log('actor.js _onUpdateDescendantDocuments', { parent, collection, documents, changes, options, userId });
 
-        if (userId === game.userId && collection === 'items') await this.updateEncumbrance(options);
+        // if (userId === game.userId && collection === 'items') {
+        if (this.isOwner && collection === 'items') {
+            await this.updateEncumbrance(options);
+        }
 
         super._onUpdateDescendantDocuments(parent, collection, documents, changes, options, userId);
 
         if (!this.isOwner) return;
-        const promise = new Promise((resolve) => {
-            resolve(this._getClassHPData());
-        });
-        promise.then(async (classHPData) => {
-            if (classHPData) await this.update(classHPData);
-            await this.getToken()?.updateLight();
-            await this.getToken()?.updateSight();
-        });
+        // const promise = new Promise((resolve) => {
+        //     resolve(this._getClassHPData());
+        // });
+        // promise.then(async (classHPData) => {
+        //     if (classHPData) await this.update(classHPData);
+        //     await this.getToken()?.updateLight();
+        //     await this.getToken()?.updateSight();
+        // });
+
+        const hpData = this._getClassHPData();
+        if (hpData) await this.update(hpData);
+        await this.getToken()?.updateLight();
+        await this.getToken()?.updateSight();
     }
 
     /** @inheritDoc */
     async _onCreateDescendantDocuments(parent, collection, documents, data, options, userId) {
-        if (userId === game.userId && collection === 'items') await this.updateEncumbrance(options);
+        // if (userId === game.userId && collection === 'items') {
+        if (this.isOwner && collection === 'items') {
+            await this.updateEncumbrance(options);
+            const hpData = this._getClassHPData();
+            if (hpData) await this.update(hpData);
+        }
 
         super._onCreateDescendantDocuments(parent, collection, documents, data, options, userId);
     }
@@ -527,9 +537,12 @@ export class ARSActor extends Actor {
 
     /** @inheritDoc */
     async _onDeleteDescendantDocuments(parent, collection, documents, ids, options, userId) {
-        if (userId === game.userId) {
-            if (collection === 'items') await this.updateEncumbrance(options);
-            await this._clearFavorites(documents);
+        // if (userId === game.userId) {
+        if (this.isOwner && collection === 'items') {
+            await this.updateEncumbrance(options);
+
+            const hpData = this._getClassHPData();
+            if (hpData) await this.update(hpData);
         }
         super._onDeleteDescendantDocuments(parent, collection, documents, ids, options, userId);
     }
@@ -2010,8 +2023,8 @@ export class ARSActor extends Actor {
         // return super.deleteEmbeddedDocuments(embeddedName, ids, contextopt);
         const result = await super.deleteEmbeddedDocuments(embeddedName, ids, contextopt);
         // we do this so when a class is deleted or items that adjust hp in some way we update them
-        const hpData = this._getClassHPData();
-        if (hpData) await this.update(hpData);
+        // const hpData = this._getClassHPData();
+        // if (hpData) await this.update(hpData);
 
         return result;
     }
