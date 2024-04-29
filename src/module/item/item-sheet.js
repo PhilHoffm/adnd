@@ -320,12 +320,13 @@ export class ARSItemSheet extends ItemSheet {
             const li = $(ev.currentTarget).parents('.item');
             // const itemId = li.data("id");
             const itemUuid = li.data('uuid');
-
-            const thisContainer = this.item;
-            // console.log("item-takeout this=>", { thisContainer });
-            const newBundle = removeSubItem(thisContainer.system.itemList, 'uuid', itemUuid);
-
-            await thisContainer.update({ 'system.itemList': newBundle });
+            const item = fromUuidSync(itemUuid);
+            await item.removeFromContainer();
+            // const thisContainer = this.item;
+            // // console.log("item-takeout this=>", { thisContainer });
+            // const newBundle = removeSubItem(thisContainer.system.itemList, 'uuid', itemUuid);
+            // item.containedIn = undefined;
+            // await thisContainer.update({ 'system.itemList': newBundle });
         });
 
         html.find('.npc-delete').click((event) => {

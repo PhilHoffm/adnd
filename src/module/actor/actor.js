@@ -423,7 +423,7 @@ export class ARSActor extends Actor {
         }
 
         // await this.updateEncumbrance();
-        // utilitiesManager.delayExecution(() => this.updateEncumbrance(), 1000);
+        utilitiesManager.delayExecution(() => this.updateEncumbrance(), 1000);
     }
 
     /**
@@ -489,7 +489,7 @@ export class ARSActor extends Actor {
         });
 
         // await this.updateEncumbrance();
-        utilitiesManager.delayExecution(() => this.updateEncumbrance(), 1000);
+        // utilitiesManager.delayExecution(() => this.updateEncumbrance(), 1000);
     }
     /**
      * Augment the basic actor data with additional dynamic data.
@@ -2019,7 +2019,7 @@ export class ARSActor extends Actor {
         }
         // if we didnt splice (dups) everything out then we continue
         if (data.length) {
-            // console.trace();
+            console.trace();
             if (embeddedName === 'Item') {
                 // console.log("actor.js createEmbeddedDocuments checking for sub-items");
                 for (const source of data) {
@@ -2035,10 +2035,12 @@ export class ARSActor extends Actor {
                                 // we manage 'class' subitems as characters level up
                                 // so if it's a class item we skip it and if the id is same as us we skip it
                                 if (subItemId !== source._id) {
+                                    let newSubItem = undefined;
                                     // let newSubItem = game.items.get(subItem.id);
-                                    let newSubItem = subItem.uuid
-                                        ? await fromUuid(subItem.uuid)
-                                        : await utilitiesManager.getItem(subItem.id);
+                                    // let newSubItem = subItem.uuid
+                                    //     ? await fromUuid(subItem.uuid)
+                                    //     : await utilitiesManager.getItem(subItem.id);
+                                    newSubItem = await fromUuid(subItem.uuid);
                                     // if we checked uuid and it doesnt exist, lets try by id because getItem() searches packs for same ID
                                     if (!newSubItem && subItem.uuid) newSubItem = await utilitiesManager.getItem(subItemId);
                                     // console.log("actor.js createEmbeddedDocuments newSubItem 2", { newSubItem });
@@ -2051,6 +2053,14 @@ export class ARSActor extends Actor {
                                             newItemData.system.quantity = subItem.quantity;
                                             createSubItems.push(newItemData);
                                         }
+                                    } else {
+                                        console.warn(
+                                            `Unable to find subitem ${subItem.name} (id ${subItemId} uuid ${subItem.uuid}) in ${source.name}`,
+                                            {
+                                                subItem,
+                                                newSubItem,
+                                            }
+                                        );
                                     }
                                 }
                             }
