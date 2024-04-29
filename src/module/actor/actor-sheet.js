@@ -305,7 +305,6 @@ export class ARSActorSheet extends ActorSheet {
                 delete loot.data.uuid;
                 await super._onDropItem(event, loot.data);
                 await handleSourceActor.call(this, sourceActor, loot.item, loot.count);
-                // utilitiesManager.delayExecution(() => this.actor.updateEncumbrance(), 1000);
             }
             return;
         } else if (data.type === ITEM_TYPE.GENERIC && data.loot && sourceActor != this.actor) {
@@ -315,7 +314,6 @@ export class ARSActorSheet extends ActorSheet {
                 delete loot.data.uuid;
                 await super._onDropItem(event, loot.data);
                 await handleSourceActor.call(this, sourceActor, loot.item, loot.count);
-                // utilitiesManager.delayExecution(() => this.actor.updateEncumbrance(), 1000);
             }
             this.actor.isLooting = false;
             return;

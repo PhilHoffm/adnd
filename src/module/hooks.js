@@ -104,14 +104,6 @@ export default function () {
     //                 token.checkForAuras();
     //             }
     //         }
-    //         if (item.actor) {
-    //             // GM manages the encumbrance statuses
-    //             if (!item.skipEncumbranceCheck && ['character', 'npc'].includes(item.actor.type)) {
-    //                 const token = item.actor.getToken();
-    //                 // deal with automated encumbrance status effects
-    //                 if (token) token.updateEncumbranceStatus();
-    //             }
-    //         }
     //     }
     // });
 
@@ -354,13 +346,6 @@ export default function () {
     //     }
     // }
 
-    // moved to actor _onUpdate()
-    // // GM manages the encumbrance statuses
-    // if (game.user.isGM && ['character', 'npc'].includes(actor.type)) {
-    //     const token = actor.getToken();
-    //     // deal with automated encumbrance status effects
-    //     if (token) token.updateEncumbranceStatus();
-    // }
     // });
 
     /**

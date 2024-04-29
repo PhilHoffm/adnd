@@ -422,9 +422,6 @@ export class ARSActor extends Actor {
             }
             if (game.user.isGM) utilitiesManager.setHealthStatusMarkers(this);
         }
-
-        // // await this.updateEncumbrance();
-        // utilitiesManager.delayExecution(() => this.updateEncumbrance(), 1000);
     }
 
     /**
@@ -2016,12 +2013,6 @@ export class ARSActor extends Actor {
         const hpData = this._getClassHPData();
         if (hpData) await this.update(hpData);
 
-        // // if a item is deleted, recalculate encumbrance, can't seem to trigger this anywhere else.
-        // const token = this.getToken();
-        // // deal with automated encumbrance status effects
-        // if (token) token.updateEncumbranceStatus();
-        // utilitiesManager.delayExecution(() => this.updateEncumbrance(), 1000);
-
         return result;
     }
 
@@ -2081,12 +2072,12 @@ export class ARSActor extends Actor {
                                 // we manage 'class' subitems as characters level up
                                 // so if it's a class item we skip it and if the id is same as us we skip it
                                 if (subItemId !== source._id) {
-                                    let newSubItem = undefined;
+                                    // let ne0wSubItem = undefined;
                                     // let newSubItem = game.items.get(subItem.id);
-                                    // let newSubItem = subItem.uuid
-                                    //     ? await fromUuid(subItem.uuid)
-                                    //     : await utilitiesManager.getItem(subItem.id);
-                                    newSubItem = await fromUuid(subItem.uuid);
+                                    let newSubItem = subItem.uuid
+                                        ? await fromUuid(subItem.uuid)
+                                        : await utilitiesManager.getItem(subItem.id);
+                                    // newSubItem = await fromUuid(subItem.uuid);
                                     // if we checked uuid and it doesnt exist, lets try by id because getItem() searches packs for same ID
                                     if (!newSubItem && subItem.uuid) newSubItem = await utilitiesManager.getItem(subItemId);
                                     // console.log("actor.js createEmbeddedDocuments newSubItem 2", { newSubItem });
@@ -2198,11 +2189,6 @@ export class ARSActor extends Actor {
                 ui.notifications.warn(`actor.js createEmbeddedDocuments: ${error}.`);
                 // console.log("actor.js createEmbeddedDocuments", error);
             }
-
-            // item added, recalculate encumbrance, can't seem to trigger this anywhere else.
-            // const token = this.getToken();
-            // // deal with automated encumbrance status effects
-            // if (token) token.updateEncumbranceStatus();
 
             return items;
         }
