@@ -433,26 +433,34 @@ export class ARSActor extends Actor {
      */
     async updateEncumbrance() {
         const statuses = [];
+        // current encumbrance status
         const encumbranceState = this.encumbrance;
         // we use a static ID for the effect since you
         // only have a single status effect state
         const staticid = 'ygJJfLRw90gy03dF';
+        // the id of the status effect in config
         const encId = `encumbrance-${encumbranceState}`;
+        // is the actor encumbered?
         const hasState = encumbranceState && encumbranceState !== 'unencumbered';
         if (hasState) statuses.push(encId);
 
+        // get current status effect if any
         const effect = this.effects.get(staticid);
+        // if no encumbrance nuke the effect
         if (!statuses.length) return effect?.delete();
 
+        // build status effect
         const encData = CONFIG.statusEffects.find((effect) => effect.id === encId);
         encData.label = game.i18n.localize(encData.label);
         const effectData = { ...encData, statuses };
 
+        // if we already have an effect, update
         if (effect) {
             // const hasEffect = effect.statuses.get(endId);
             return effect.update(effectData);
         }
 
+        // create status effect
         return ActiveEffect.implementation.create({ _id: staticid, ...effectData }, { parent: this, keepId: true });
     }
 
