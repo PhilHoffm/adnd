@@ -897,28 +897,28 @@ export class ARSTokenDocument extends TokenDocument {
      *
      * @param {boolean} disable - A boolean parameter to decide whether to disable the update or not. Default is `false`.
      */
-    async updateEncumbranceStatus(disable = false) {
-        const shouldUpdate = disable || game.ars.config.settings.automateEncumbrance;
-        if (!shouldUpdate || !this?.actor) return;
+    // async updateEncumbranceStatus(disable = false) {
+    //     const shouldUpdate = disable || game.ars.config.settings.automateEncumbrance;
+    //     if (!shouldUpdate || !this?.actor) return;
 
-        // console.trace('updateEncumbranceStatus START');
-        // `encumbranceState` holds the current encumbrance state of the actor
-        const encumbranceState = this.actor.encumbrance;
+    //     // console.trace('updateEncumbranceStatus START');
+    //     // `encumbranceState` holds the current encumbrance state of the actor
+    //     const encumbranceState = this.actor.encumbrance;
 
-        // `tokenObj` is the object that we are operating on
-        const tokenObj = this.object;
+    //     // `tokenObj` is the object that we are operating on
+    //     const tokenObj = this.object;
 
-        const hasValidTokenAndState = !disable && tokenObj && encumbranceState && encumbranceState !== 'unencumbered';
+    //     const hasValidTokenAndState = !disable && tokenObj && encumbranceState && encumbranceState !== 'unencumbered';
 
-        if (hasValidTokenAndState) {
-            const encumbranceName = `encumbrance-${encumbranceState}`;
-            await this.applyEncumbranceStatusEffect(encumbranceName, tokenObj);
-            await this.removeOtherEncumbranceEffects(encumbranceName, tokenObj);
-        } else if (disable || tokenObj) {
-            // If actor doesn't have any encumbrance state, remove all encumbrance effects
-            await this.removeAllEffects(tokenObj);
-        }
-    }
+    //     if (hasValidTokenAndState) {
+    //         const encumbranceName = `encumbrance-${encumbranceState}`;
+    //         await this.applyEncumbranceStatusEffect(encumbranceName, tokenObj);
+    //         await this.removeOtherEncumbranceEffects(encumbranceName, tokenObj);
+    //     } else if (disable || tokenObj) {
+    //         // If actor doesn't have any encumbrance state, remove all encumbrance effects
+    //         await this.removeAllEffects(tokenObj);
+    //     }
+    // }
 
     /**
      * Helper function to apply status effect if it's not already active on the actor.

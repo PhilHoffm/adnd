@@ -42,14 +42,14 @@ export class ARSItem extends Item {
                     await token.checkForAuras();
                 }
             }
-            if (this.actor) {
-                // GM manages the encumbrance statuses
-                if (!this.skipEncumbranceCheck && ['character', 'npc'].includes(this.actor.type)) {
-                    const token = this.actor.getToken();
-                    // deal with automated encumbrance status effects
-                    if (token) await token.updateEncumbranceStatus();
-                }
-            }
+            // if (this.actor) {
+            //     // GM manages the encumbrance statuses
+            //     if (!this.skipEncumbranceCheck && ['character', 'npc'].includes(this.actor.type)) {
+            //         const token = this.actor.getToken();
+            //         // deal with automated encumbrance status effects
+            //         if (token) await token.updateEncumbranceStatus();
+            //     }
+            // }
         }
     }
     /**

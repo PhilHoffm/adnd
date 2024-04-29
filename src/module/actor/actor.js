@@ -385,6 +385,7 @@ export class ARSActor extends Actor {
         console.log('actor.js _onUpdate', { data, options, id });
         await super._onUpdate(data, options, id);
         if (game.user.id !== id) return;
+        await this.updateEncumbrance();
 
         if (this.type === 'npc' && data?.system?.attributes?.hasOwnProperty('identified')) {
             // refresh the combat-tracker with new display modes
@@ -422,21 +423,39 @@ export class ARSActor extends Actor {
             if (game.user.isGM) utilitiesManager.setHealthStatusMarkers(this);
         }
 
-        // await this.updateEncumbrance();
-        utilitiesManager.delayExecution(() => this.updateEncumbrance(), 1000);
+        // // await this.updateEncumbrance();
+        // utilitiesManager.delayExecution(() => this.updateEncumbrance(), 1000);
     }
 
     /**
      * process encumbrance changes
+     *
      */
     async updateEncumbrance() {
-        // GM manages the encumbrance statuses
-        if (game.user.isGM && ['character', 'npc'].includes(this.type)) {
-            const token = this.getToken();
-            // deal with automated encumbrance status effects
-            if (token) await token.updateEncumbranceStatus();
+        const statuses = [];
+        const encumbranceState = this.encumbrance;
+        // we use a static ID for the effect since you
+        // only have a single status effect state
+        const staticid = 'ygJJfLRw90gy03dF';
+        const encId = `encumbrance-${encumbranceState}`;
+        const hasState = encumbranceState && encumbranceState !== 'unencumbered';
+        if (hasState) statuses.push(encId);
+
+        const effect = this.effects.get(staticid);
+        if (!statuses.length) return effect?.delete();
+
+        const encData = CONFIG.statusEffects.find((effect) => effect.id === encId);
+        encData.label = game.i18n.localize(encData.label);
+        const effectData = { ...encData, statuses };
+
+        if (effect) {
+            // const hasEffect = effect.statuses.get(endId);
+            return effect.update(effectData);
         }
+
+        return ActiveEffect.implementation.create({ _id: staticid, ...effectData }, { parent: this, keepId: true });
     }
+
     /** do somethings after creating actor */
     async _postCreate(data, options, userId) {
         // console.log("actor.js _postCreate", { data, options, userId })
@@ -474,8 +493,11 @@ export class ARSActor extends Actor {
     // }
 
     /**@override so that we can make sure that items updated such as class/abilities hp calcs will be managed */
-    _onUpdateDescendantDocuments(parent, collection, documents, changes, options, userId) {
+    async _onUpdateDescendantDocuments(parent, collection, documents, changes, options, userId) {
         console.log('actor.js _onUpdateDescendantDocuments', { parent, collection, documents, changes, options, userId });
+
+        if (userId === game.userId && collection === 'items') await this.updateEncumbrance(options);
+
         super._onUpdateDescendantDocuments(parent, collection, documents, changes, options, userId);
 
         if (!this.isOwner) return;
@@ -487,10 +509,26 @@ export class ARSActor extends Actor {
             await this.getToken()?.updateLight();
             await this.getToken()?.updateSight();
         });
-
-        // await this.updateEncumbrance();
-        // utilitiesManager.delayExecution(() => this.updateEncumbrance(), 1000);
     }
+
+    /** @inheritDoc */
+    async _onCreateDescendantDocuments(parent, collection, documents, data, options, userId) {
+        if (userId === game.userId && collection === 'items') await this.updateEncumbrance(options);
+
+        super._onCreateDescendantDocuments(parent, collection, documents, data, options, userId);
+    }
+
+    /* -------------------------------------------- */
+
+    /** @inheritDoc */
+    async _onDeleteDescendantDocuments(parent, collection, documents, ids, options, userId) {
+        if (userId === game.userId) {
+            if (collection === 'items') await this.updateEncumbrance(options);
+            await this._clearFavorites(documents);
+        }
+        super._onDeleteDescendantDocuments(parent, collection, documents, ids, options, userId);
+    }
+
     /**
      * Augment the basic actor data with additional dynamic data.
      */
@@ -1974,7 +2012,7 @@ export class ARSActor extends Actor {
         // const token = this.getToken();
         // // deal with automated encumbrance status effects
         // if (token) token.updateEncumbranceStatus();
-        utilitiesManager.delayExecution(() => this.updateEncumbrance(), 1000);
+        // utilitiesManager.delayExecution(() => this.updateEncumbrance(), 1000);
 
         return result;
     }
