@@ -1109,6 +1109,7 @@ export function chatMessagePrivate(
     if (!targetUsers) {
         throw new Error('utilities.js, chatMessagePrivate() missing targetUsers');
     }
+    console.log('utilities.js chatMessagePrivate', { targetUsers, speaker, title, message, img, chatCustomData });
 
     const imageHTML = img ? `<div class="a25-image"><img src="${img}" height="64"/></div>` : '';
     const chatData = {
