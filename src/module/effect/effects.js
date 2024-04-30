@@ -20,6 +20,264 @@ import {
 import { ARSTokenDocument } from '../token/token.js';
 
 /**
+ *
+ * Extend this to do some things with getters in ActiveEffect
+ *
+ *
+ */
+export class ARSActiveEffect extends ActiveEffect {
+    // async _preCreate(data, options, user) {
+    //     super._preCreate(data, options, user);
+    // }
+
+    // async _preUpdate(data, options, userId) {
+    //     return super._preUpdate(data, options, userId);
+    // }
+
+    /** @override */
+    async _onDelete(options, id) {
+        console.log('effects.js ARSActiveEffect _onDelete', { options, id });
+        await super._onDelete(options, id);
+
+        if (game.user.isGM) {
+            await this._tokenVisionHelper();
+            // await this._hpHelper();
+            await this._auraHelper();
+        }
+    }
+    /** @override */
+    async _onCreate(data, options, id) {
+        console.log('effects.js ARSActiveEffect _onCreate', { data, options, id });
+        await super._onCreate(data, options, id);
+
+        if (game.user.isGM) {
+            await this._tokenVisionHelper();
+            // await this._hpHelper();
+            await this._auraHelper();
+        }
+    }
+    /**@override */
+    async _onUpdate(data, options, id) {
+        console.log('effects.js ARSActiveEffect _onUpdate', { data, options, id });
+        await super._onUpdate(data, options, id);
+
+        // const auraFound = this.changes.find((c) => c.key.toLowerCase() === 'special.aura');
+        if (this.hasAura) {
+            if (game.user.isGM) {
+                if (this.target && this.target instanceof ARSActor) {
+                    try {
+                        await this?.target?.getToken()?.checkForAuras();
+                    } catch (err) {
+                        console.warn(`${err}`);
+                    }
+                } else if (this.target) {
+                    if (this.target instanceof ARSItem && this?.target?.parent instanceof ARSActor) {
+                        await this.target.refreshEffects();
+                    }
+                }
+            }
+            await this._auraHelper();
+        }
+
+        if (game.user.isGM) {
+            await this._tokenVisionHelper();
+        }
+    }
+
+    /**
+     * getter override to determine if the item is equipped/identified, if not, supress.
+     */
+    get isSuppressed() {
+        // const originItem = this?.originItem;
+        const originItem = this?.parent instanceof ARSItem ? this.parent : undefined;
+        // check to see if target npc and if so we dont suppress for un-identified items
+        if (this.target && ['npc'].includes(this.target?.type)) {
+            return super.isSuppressed;
+            // if the effect comes from a item then we check item identification and supress if not id'd
+        } else if (originItem) {
+            // these types of items dont need to be equipped to work
+            if (['ability', 'background', 'class', 'race', 'proficiency', 'skill'].includes(originItem.type)) {
+                return super.isSuppressed;
+            } else {
+                const activeEffect = originItem.isEquipped && originItem.isIdentifiedRaw;
+                return !activeEffect;
+            }
+        }
+        return super.isSuppressed;
+    }
+
+    /** should effect be visible in UI */
+    get isVisible() {
+        if (game.user.isGM) return true;
+        return !this.isSuppressed;
+    }
+
+    /** getter to return if the effect object has a aura effect change entry*/
+    get hasAura() {
+        return this.changes.find((c) => c.key.toLowerCase() === 'special.aura');
+    }
+    /**
+     * Apply an ActiveEffect that uses an UPGRADE, or DOWNGRADE application mode.
+     * Changes which UPGRADE or DOWNGRADE must be numeric to allow for comparison.
+     * @param {Actor} actor                   The Actor to whom this effect should be applied
+     * @param {EffectChangeData} change       The change data being applied
+     * @param {*} current                     The current value being modified
+     * @param {*} delta                       The parsed value of the change object
+     * @param {object} changes                An object which accumulates changes to be applied
+     * @private
+     */
+    _applyUpgrade(actor, change, current, delta, changes) {
+        // console.log("effects.js _applyUpgrade isSuppressed", { actor, change, current, delta, changes })
+        let update;
+        const ct = foundry.utils.getType(current);
+        switch (ct) {
+            case 'boolean':
+            case 'number':
+                if (change.mode === CONST.ACTIVE_EFFECT_MODES.UPGRADE && delta > current) update = delta;
+                else if (change.mode === CONST.ACTIVE_EFFECT_MODES.DOWNGRADE && delta < current) update = delta;
+                break;
+            // fix to set a value if there is nothing there
+            default:
+                update = delta;
+                break;
+        }
+        changes[change.key] = update;
+    }
+
+    /**
+     * @override to allow formula evaluations in values
+     *
+     * Cast a raw EffectChangeData change string to the desired data type.
+     * @param {string} raw      The raw string value
+     * @param {string} type     The target data type that the raw value should be cast to match
+     * @returns {*}             The parsed delta cast to the target data type
+     * @private
+     */
+    _castDelta(raw, type) {
+        // console.trace('effects.js ARSActiveEffect', { raw, type });
+        let delta;
+        switch (type) {
+            case 'boolean':
+                delta = Boolean(this._parseOrString(raw));
+                break;
+            case 'number':
+                delta = Number.fromString(utilitiesManager.evaluateFormulaValue(raw, this?.target?.getRollData()));
+                if (Number.isNaN(delta)) delta = 0;
+                break;
+            case 'string':
+                delta = String(utilitiesManager.evaluateFormulaValue(raw, this?.target?.getRollData()));
+                break;
+            default:
+                // TODO: test if json string, then test if is formula
+                // BUG: Need to sort out ordering of ability score modifiers
+                // like @abilities.dex.reaction
+                // derived data before effects are dealt with... but then effects
+                // also set ability scores...
+                const isJSON = utilitiesManager.isJSONString(raw);
+                const isFormula = utilitiesManager.isValidFormula(raw);
+                if (!isJSON && isFormula) {
+                    delta = utilitiesManager.evaluateFormulaValue(raw, this?.target?.getRollData());
+                } else delta = this._parseOrString(raw);
+        }
+        return delta;
+    }
+
+    /** helper for light and sight updates */
+    async _tokenVisionHelper() {
+        if (['character', 'npc'].includes(this?.target?.type)) {
+            await this.target.getToken()?.updateLight();
+            await this.target.getToken()?.updateSight();
+        }
+    }
+    /** aura helper for effects with auras */
+    async _auraHelper() {
+        // if deleting a aura effect
+        if (game.user.isGM && this.hasAura) {
+            await this.target.getToken()?.checkForAuras();
+            for (const t of canvas.tokens.placeables) {
+                if (t.hasAura) {
+                    await t.updateAuras();
+                }
+            }
+        }
+    }
+    /** helper for hp changes due to effects Shouldnt be needed anymore */
+    // async _hpHelper() {
+    //     // if deleting a hp.base effect
+    //     const _isRelevantChange = ({ key }) => {
+    //         const loweredKey = key.toLowerCase();
+    //         return loweredKey === 'system.attributes.hp.base' || loweredKey === 'system.abilities.con.value';
+    //     };
+    //     if (this.changes.find(_isRelevantChange)) {
+    //         const updatedClassHPData = await this.target._getClassHPData();
+    //         await this.target.update(updatedClassHPData);
+    //     }
+    // }
+}
+
+/**
+ * A form designed for creating and editing an Active Effect on an Actor or Item entity.
+ * @implements {FormApplication}
+ *
+ * @param {ActiveEffect} object     The target active effect being configured
+ * @param {object} [options]        Additional options which modify this application instance
+ */
+export class ARSActiveEffectConfig extends ActiveEffectConfig {
+    /** @override */
+    static get defaultOptions() {
+        return mergeObject(super.defaultOptions, {
+            classes: ['sheet', 'active-effect-sheet'],
+            title: 'EFFECT.ConfigTitle',
+            template: 'systems/ars/templates/effects/active-effect-config.hbs',
+            width: 560,
+            height: 'auto',
+            // height: "340",
+            resizable: true,
+            tabs: [{ navSelector: '.tabs', contentSelector: 'form', initial: 'details' }],
+        });
+    }
+
+    async getData() {
+        const context = await super.getData();
+        context.selectEffectKeys = game.ars.config.selectEffectKeys;
+
+        return context;
+    }
+
+    /** @override */
+    activateListeners(html) {
+        super.activateListeners(html);
+
+        html.find('.changes-list .effect-change .effect-change-key').change((event) => this._updateKeyValue(event));
+    }
+
+    async _updateKeyValue(event) {
+        // event.stopPropagation();
+        console.log('effects.js _updateKeyValue', { event }, this);
+        // const effect = this.document;
+
+        const element = event.currentTarget;
+        const value = element.value;
+        const li = element.closest('li');
+        // const dataset = li.dataset;
+        // const index = dataset.index;
+
+        // console.log("effects.js _updateKeyValue", { element, effect, value, li, dataset, index });
+        if (value) {
+            const details = game.ars.config.selectEffectKeys.find((a) => a.name === value);
+            if (details) {
+                event.preventDefault();
+                // Find the input elements with class names "mode" and "value"
+                const modeInput = li.querySelector(`.mode select`);
+                const valueInput = li.querySelector(`.value textarea`);
+
+                modeInput.value = details.mode;
+                valueInput.value = details.value;
+            }
+        }
+    }
+} // end ARSActiveEffectConfig
+/**
  * Manage Active Effect instances through the Actor Sheet via effect control buttons.
  * @param {MouseEvent} event      The left-click event on the effect control
  * @param {Actor|Item} owner      The owning entity which manages this effect
@@ -652,7 +910,7 @@ export function getAuraInfo(effect) {
     let auraInfo = undefined;
     // console.log("effects.js getAuraInfo", { effect })
     //only a single aura allowed per "effect"
-    const change = effect.changes.find((c) => c.key.toLowerCase() === 'special.aura');
+    const change = effect.hasAura;// changes.find((c) => c.key.toLowerCase() === 'special.aura');
     if (change && change.value) {
         try {
             // let [distance, color, faction, opacity, shape] = change.value.toLowerCase().trim().split(" ");

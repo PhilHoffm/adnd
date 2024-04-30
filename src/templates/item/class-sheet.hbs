@@ -1,4 +1,5 @@
 {{log "class-sheet.hbs" this}}
+
 <form class="{{cssClass}}" autocomplete="off">
     <div class="item item-sheet">
 
@@ -212,15 +213,8 @@
                                             {{/each}}
                                         {{/select}}
  --}}
-                                        <option value="">{{ localize "None" }}</option>
-                                        {{#if (eq @root.config.settings.systemVariant '0')}}
-                                            {{selectOptions @root.attackMatrix0 selected=system.matrixTable 
+                                        {{selectOptions @root.attackMatrixIds selected=system.matrixTable 
                                             localize=true}}
-                                        {{/if}}
-                                        {{#if (eq @root.config.settings.systemVariant '1')}}
-                                            {{selectOptions @root.attackMatrix1 selected=system.matrixTable 
-                                            localize=true}}
-                                        {{/if}}
                                     </select>
                                 </div>
                             </li>

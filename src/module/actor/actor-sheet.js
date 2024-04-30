@@ -49,6 +49,7 @@ export class ARSActorSheet extends ActorSheet {
      * getData function is an asynchronous function that prepares and returns data for the actor sheet
      */
     async getData() {
+        const variant = game.ars.config.settings.systemVariant;
         // get/set viewstate for lifespan of app
         ViewState.initViewState(this.actor);
 
@@ -80,8 +81,7 @@ export class ARSActorSheet extends ActorSheet {
                 this.actor.system?.actions?.length > 0 ||
                 this.actor.actionInventory.some((item) => item.system?.actions?.length > 0),
 
-            attackMatrix0: ARS.matrixIds[0],
-            attackMatrix1: ARS.matrixIds[1],
+            attackMatrixIds: ARS.matrixIds[variant],
         };
 
         if (this.actor.isOwner) {

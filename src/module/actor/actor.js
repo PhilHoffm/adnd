@@ -498,12 +498,12 @@ export class ARSActor extends Actor {
     async _onUpdateDescendantDocuments(parent, collection, documents, changes, options, userId) {
         console.log('actor.js _onUpdateDescendantDocuments', { parent, collection, documents, changes, options, userId });
 
+        super._onUpdateDescendantDocuments(parent, collection, documents, changes, options, userId);
+
         // if (userId === game.userId && collection === 'items') {
         if (this.isOwner && collection === 'items') {
             await this.updateEncumbrance(options);
         }
-
-        super._onUpdateDescendantDocuments(parent, collection, documents, changes, options, userId);
 
         if (!this.isOwner) return;
         // const promise = new Promise((resolve) => {
@@ -523,28 +523,29 @@ export class ARSActor extends Actor {
 
     /** @inheritDoc */
     async _onCreateDescendantDocuments(parent, collection, documents, data, options, userId) {
+        console.log('actor.js _onCreateDescendantDocuments', { parent, collection, documents, data, options, userId });
+        super._onCreateDescendantDocuments(parent, collection, documents, data, options, userId);
         // if (userId === game.userId && collection === 'items') {
         if (this.isOwner && collection === 'items') {
             await this.updateEncumbrance(options);
             const hpData = this._getClassHPData();
             if (hpData) await this.update(hpData);
         }
-
-        super._onCreateDescendantDocuments(parent, collection, documents, data, options, userId);
     }
 
     /* -------------------------------------------- */
 
     /** @inheritDoc */
     async _onDeleteDescendantDocuments(parent, collection, documents, ids, options, userId) {
+        console.log('actor.js _onDeleteDescendantDocuments', { parent, collection, documents, ids, options, userId });
         // if (userId === game.userId) {
+        super._onDeleteDescendantDocuments(parent, collection, documents, ids, options, userId);
         if (this.isOwner && collection === 'items') {
             await this.updateEncumbrance(options);
 
             const hpData = this._getClassHPData();
             if (hpData) await this.update(hpData);
         }
-        super._onDeleteDescendantDocuments(parent, collection, documents, ids, options, userId);
     }
 
     /**

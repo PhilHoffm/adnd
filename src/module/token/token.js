@@ -20,17 +20,17 @@ export class ARSToken extends Token {
     //     return name;
     // }
 
-    get hasAura() {
-        if (this.document.actor) {
-            const auraEffects = this.document.actor.getActiveEffects().filter((effect) => {
-                return effect.changes.some((changes) => {
-                    return changes.key.toLowerCase() === 'special.aura';
-                });
-            });
-            return auraEffects;
-        }
-        return undefined;
-    }
+    // get hasAura() {
+    //     if (this.document.actor) {
+    //         const auraEffects = this.document.actor.getActiveEffects().filter((effect) => {
+    //             return effect.changes.some((changes) => {
+    //                 return changes.key.toLowerCase() === 'special.aura';
+    //             });
+    //         });
+    //         return auraEffects;
+    //     }
+    //     return undefined;
+    // }
 
     get isFriendly() {
         return this.document.disposition == game.ars.const.TOKEN_DISPOSITIONS.FRIENDLY;
@@ -890,7 +890,6 @@ export class ARSTokenDocument extends TokenDocument {
             }
         }
     }
-
 } // end TokenDocument
 
 export class ARSTokenLayer extends TokenLayer {

@@ -95,16 +95,15 @@
                                     {{/each}}
                                 {{/select}} --}}
 
-                                {{log "@root.attackMatrix0" @root.attackMatrix0}}
-                                {{log "@root.attackMatrix1" @root.attackMatrix1}}
+                                {{log "@root.attackMatrixIds" @root.attackMatrixIds}}
 
                                 {{#if (eq @root.config.settings.systemVariant '1')}}
                                     <option value="monster">{{ capfirst (localize "monster") }}</option>
-                                    {{selectOptions @root.attackMatrix1 selected=system.matrixTable 
+                                    {{selectOptions @root.attackMatrixIds selected=system.matrixTable 
                                             localize=true}}
                                 {{else}}
                                     <option value="fighter">{{ capfirst (localize "fighter") }}</option>
-                                    {{selectOptions @root.attackMatrix0 selected=system.matrixTable 
+                                    {{selectOptions @root.attackMatrixIds selected=system.matrixTable 
                                             localize=true}}
                                 {{/if}}
                             </select>

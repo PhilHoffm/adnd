@@ -108,12 +108,8 @@ export class ARSItemSheet extends ItemSheet {
             // weaponVarmor1: ARS.weaponVarmor[1],
             // weaponVarmor2: ARS.weaponVarmor[2],
 
-            attackMatrix0: ARS.matrix[0],
-            attackMatrix1: ARS.matrix[1],
-
-            weaponVarmorIds0: ARS.weaponVarmorIds[0],
-            weaponVarmorIds1: ARS.weaponVarmorIds[1],
-            weaponVarmorIds2: ARS.weaponVarmorIds[2],
+            attackMatrixIds: ARS.matrixIds[variant],
+            weaponVarmorIds: ARS.weaponVarmorIds[variant],
         };
 
         sheetData.config = CONFIG.ARS;

@@ -15,7 +15,6 @@ import { ARSToken, ARSTokenDocument, ARSTokenLayer } from './token/token.js';
 
 import {
     ARSRollTable,
-    ARSActiveEffect,
     ARSCombatant,
     ARSPermissionControl,
     ARSJournalDirectory,
@@ -24,11 +23,12 @@ import {
     ARSPlaylistDirectory,
     ARSCompendiumDirectory,
     ARSTokenConfig,
-    ARSActiveEffectConfig,
     ARSRollTableConfig,
     ARSChatLog,
     ARSChatMessage,
 } from './overrides.js';
+
+import { ARSActiveEffect, ARSActiveEffectConfig } from './effect/effects.js';
 
 import {
     ARSRollBase,
