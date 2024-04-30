@@ -50,7 +50,7 @@
             {{#if (eq action.type 'use')}}
                 <button class="chatCard-button" class="chatCard-button" data-action="use-roll">
                     <div class="flexrow">
-                        {{!-- <div class="action-icon"><img src="{{action.img}}" data-tooltip="{{action.name}}" /></div> --}}
+                        <div class="action-icon"><img src="{{action.img}}" data-tooltip="{{action.name}}" /></div>
                         <div class="center-text">{{localize "ARS.chat.use"}}</div>
                     </div>
                 </button>
@@ -59,7 +59,7 @@
             {{#if (eq action.type 'castshape')}}
                 <button class="chatCard-button" class="chatCard-button" data-action="cast-shape-template">
                     <div class="flexrow">
-                        {{!-- <div class="action-icon"><img src="{{action.img}}" data-tooltip="{{action.name}}" /></div> --}}
+                        <div class="action-icon"><img src="{{action.img}}" data-tooltip="{{action.name}}" /></div>
                         <div class="center-text text-trunc" data-tooltip="{{localize "ARS.chat.castshapeToolTip"}}">
                             {{localize "ARS.chat.castshape"}}{{#if action.misc}} ( {{action.misc}} ){{/if}}
                         </div>
@@ -71,7 +71,7 @@
             {{#if (eq action.type 'cast')}}
                 <button class="chatCard-button" class="chatCard-button" data-action="cast-roll">
                     <div class="flexrow">
-                        {{!-- <div class="action-icon"><img src="{{action.img}}" data-tooltip="{{action.name}}" /></div> --}}
+                        <div class="action-icon"><img src="{{action.img}}" data-tooltip="{{action.name}}" /></div>
                         <div class="center-text text-trunc">{{localize "ARS.chat.cast"}}
                             {{#if (eq action.saveCheck.type 'none')}}{{else}} ( Versus
                                 {{localize (concat "ARS.saveTypes." action.saveCheck.type)}}
@@ -85,9 +85,9 @@
                 <button class="chatCard-button" data-action="action-attack-roll">
                     <div class="flexrow">
                         {{!-- <img class="actionImage" src="{{action.img}}" data-tooltip="{{action.name}}" width="24"height="24" /> --}}
-                        {{!-- <div class="action-icon">
+                        <div class="action-icon">
                             <img src="{{action.img}}" data-tooltip="{{action.name}}" />
-                        </div> --}}
+                        </div>
                         <div class="center-text text-trunc">{{localize "ARS.chat.attack"}}</div>
                     </div>
                 </button>
@@ -104,9 +104,9 @@
                                     {{else}}/{{ action.damagetype }}
                                     {{/if}}">
                     <div style="min-width:0;flex-shrink:0;" class="flexrow">
-                        {{!-- <div class="short-field action-icon">
+                        <div class="short-field action-icon">
                             <img class="" src="{{action.img}}" data-tooltip="{{action.name}}" />
-                        </div> --}}
+                        </div>
                         <div class="center-text text-trunc">
                             {{localize "ARS.chat.damage"}} (
                             {{#if action.misc}}
@@ -131,9 +131,9 @@
             {{#if (eq action.type 'heal')}}
                 <button class="chatCard-button" data-action="action-heal-roll">
                     <div class="flexrow">
-                        {{!-- <div class="action-icon">
+                        <div class="action-icon">
                             <img class="" src="{{action.img}}" data-tooltip="{{action.name}}" />
-                        </div> --}}
+                        </div>
                         <div class="center-text text-trunc"
                             style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;">
                             {{localize "ARS.chat.heal"}} ({{#if action.formulaEvaluated}}
@@ -150,9 +150,9 @@
                 <button class="chatCard-button text-trunc" data-action="action-effect-roll"
                     data-tooltip="{{action.effect.toolTip}}">
                     <div class="flexrow">
-                        {{!-- <div class="short-field action-icon">
+                        <div class="short-field action-icon">
                             <img class="" src="{{action.img}}" data-tooltip="{{action.name}}" />
-                        </div> --}}
+                        </div>
                         <div class="center-text text-trunc">{{localize "ARS.chat.effect"}}
                             ({{#if action.misc}}{{{action.misc}}}{{else}}{{{action.effect.changes.0.key}}}{{/if}})</div>
                     </div>
@@ -181,9 +181,9 @@
                 {{else}}
                     <button class="chatCard-button" data-action="ability-roll">
                         <div class="flexrow">
-                            {{!-- <div class="action-icon">
+                            <div class="action-icon">
                                 <img src="{{action.img}}" data-tooltip="{{action.name}}" />
-                            </div> --}}
+                            </div>
                             <div class="center-text text-trunc">{{localize "ARS.chat.check"}} versus
                                 {{localize (concat "ARS.abilityTypes." action.abilityCheck.type)}}
                             </div>
@@ -202,7 +202,7 @@
                     data-item-uuid="{{@root.sourceItem.uuid}}" data-action-id="{{action.index}}">
                     <button class="chatCard-button" data-action="save-roll">
                         <div class="flexrow">
-                            {{!-- <div class="action-icon"><img src="{{action.img}}" data-tooltip="{{action.name}}" /></div> --}}
+                            <div class="action-icon"><img src="{{action.img}}" data-tooltip="{{action.name}}" /></div>
                             <div class="center-text text-trunc">{{localize "ARS.chat.save"}} vs
                                 {{localize (concat "ARS.saveTypes." action.saveCheck.type)}}
                                 {{#if action.saveCheck.formula}}{{action.saveCheck.formula}}{{/if}}

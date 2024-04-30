@@ -27,6 +27,15 @@
             <div class="attack-result-container">
               
                 <div class="attack-text">
+
+                    {{#if weapon.name }}
+                        <div class="attack-text-weapon-name"><b>{{weapon.name}}</b>{{#if flavor}} vs {{{flavor}}}{{/if}}</div>                      
+                    {{/if}}
+                    <div class="attack-text-breakdown">
+                        <div class="column1"></div><div class="column2"></div>
+                    </div>
+
+
                     {{#if weapon.name }}
                         <div><b>{{weapon.name}}</b>{{#if flavor}} vs {{{flavor}}}{{/if}}</div>                      
                     {{/if}}

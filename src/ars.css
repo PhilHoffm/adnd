@@ -26,21 +26,59 @@
   --ars_goldenrod: #daa520;
 }
 
+.message-header.flexrow {
+  background: white;
+  padding: 3px;
+}
+
+.message-sender .a25-image {
+  display: none;
+}
+
+.message-sender > .flexrow .secure-name {
+  text-align: left !important;
+}
+
+.apply-dmg {
+  display: none;
+}
+
+.chat-message {
+  background-image: url(ui/simple_frame3.png) !important;
+  background-color: white !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat;
+  padding: 10px;
+}
+
+.chat-message .message-content {
+  background: white;
+}
+
+.attack-result-container {
+  background-color: white !important;
+  border: none;
+}
+
+.attackResult {
+  border: none !important;
+}
+
+.attack-results {
+  color: white;
+}
+
 .sheet-card.attack-card .hitSuccess .attack-results {
   background-color: #7e9f86 !important;
-  color: white !important;
 }
 
 .sheet-card.attack-card .hitFailed .attack-results {
   background-color: #864c4c !important;
-  color: white !important;
 }
 
-.attackResult {
-  background-image: url(/ui/simple_frame3.png) !important;
-  background-color: white !important;
-  background-size: 100% 100% !important;
-  background-repeat: no-repeat;
+.attack-text-weapon-name {
+  text-align: center;
+  font-size: 1.4em;
 }
 
 .sheet-card.attack-card .attack-result-container {
@@ -57,7 +95,7 @@
 
 .attack-text {
   line-height: 1.7;
-  font-size: 1em;
+  font-size: 1.2em;
   font-weight: 500;
 }
 
@@ -96,8 +134,16 @@
   background-color: #864c4c !important;
 }
 
-.sidebar-tab .party-tracker {
+div.party-sidebar,
+div.party-tracker {
   padding: 10px;
+  background: url(/ui/parchment.jpg) repeat !important;
+  color: black;
+}
+
+.party-sidebar div,
+.party-tracker div {
+  color: black !important;
 }
 
 .party-members nav > * {
@@ -105,6 +151,7 @@
 }
 
 .party-members nav > div {
+  margin-top: 6px;
   margin-bottom: 21px;
 }
 
@@ -115,13 +162,6 @@
 .party-awards,
 .party-logs {
   padding: 8px;
-}
-
-.chat-message {
-  background-image: url(ui/simple_frame2.png) !important;
-  background-color: white !important;
-  background-size: 100% 100% !important;
-  background-repeat: no-repeat;
 }
 
 .fa-plus,
@@ -2897,7 +2937,7 @@ th.npc-data-label {
 .app.window-app.ars .message-content .attack-results {
   padding: 10px;
   width: auto;
-  text-align: left;
+  text-align: center;
   border-radius: 5px;
   font-size: 1.2em;
 }

@@ -11,23 +11,56 @@
     --ars_goldenrod: #daa520;
 }
 
-// attack chat card revamp - shelve when done
-.sheet-card.attack-card .hitSuccess .attack-results {
-    background-color: #7e9f86 !important;
-    color: white !important;
+// chat card revamp - shelve when done
+.message-header.flexrow {
+    background: white;
+    padding: 3px;
 }
 
-.sheet-card.attack-card .hitFailed .attack-results {
-    background-color: #864c4c !important;
-    color: white !important;
+.message-sender .a25-image {
+    display: none;
+}
+
+.message-sender > .flexrow .secure-name {
+    text-align: left !important;
+}
+
+.apply-dmg {
+    display: none;
+}
+
+.chat-message {
+    background-image: url(ui/simple_frame3.png) !important;
+    background-color: white !important;
+    background-size: 100% 100% !important;
+    background-repeat: no-repeat;
+    padding: 10px;
+}
+.chat-message .message-content {
+    background: white;
+}
+
+.attack-result-container {
+    background-color: white !important;
+    border: none;
 }
 
 .attackResult {
-    
-    background-image: url(/ui/simple_frame3.png)!important;
-    background-color: white!important;
-    background-size: 100% 100%!important;
-    background-repeat: no-repeat;
+    border: none !important;
+}
+
+.attack-results {
+    color: white;
+}
+.sheet-card.attack-card .hitSuccess .attack-results {
+    background-color: #7e9f86 !important;
+}
+.sheet-card.attack-card .hitFailed .attack-results {
+    background-color: #864c4c !important;
+}
+.attack-text-weapon-name {
+    text-align: center;
+    font-size: 1.4em;
 }
 
 .sheet-card.attack-card .attack-result-container {
@@ -44,7 +77,7 @@
 
 .attack-text {
     line-height: 1.7;
-    font-size: 1em;
+    font-size: 1.2em;
     font-weight: 500;
 }
 
@@ -82,13 +115,22 @@
 }
 
 // party sheet revamp
-.sidebar-tab .party-tracker {
+div.party-sidebar,
+div.party-tracker {
     padding: 10px;
+    background: url(/ui/parchment.jpg) repeat !important;
+    color: black;
 }
+.party-sidebar div,
+.party-tracker div {
+    color: black !important;
+}
+
 .party-members nav > * {
     margin-left: 12px;
 }
 .party-members nav > div {
+    margin-top: 6px;
     margin-bottom: 21px;
 }
 .sidebar-tab .party-tracker .party-members .entry .member {
@@ -98,14 +140,8 @@
 .party-logs {
     padding: 8px;
 }
-.chat-message {    
-    background-image: url(ui/simple_frame2.png)!important;
-    background-color: white!important;
-    background-size: 100% 100%!important;
-    background-repeat: no-repeat;
-}
+
 .parchment {
-    // background: url(../ui/chatframe_fancy1.png) repeat !important;
     // background: url(../ui/parchment.jpg) repeat;
 }
 
