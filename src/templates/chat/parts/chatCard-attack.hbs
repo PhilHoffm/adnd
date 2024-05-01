@@ -31,14 +31,11 @@
                     {{#if weapon.name }}
                         <div class="attack-text-weapon-name"><b>{{weapon.name}}</b>{{#if flavor}} vs {{{flavor}}}{{/if}}</div>                      
                     {{/if}}
-                    <div class="attack-text-breakdown">
-                        <div class="column1"></div><div class="column2"></div>
-                    </div>
-
-
-                    {{#if weapon.name }}
-                        <div><b>{{weapon.name}}</b>{{#if flavor}} vs {{{flavor}}}{{/if}}</div>                      
-                    {{/if}}
+                    {{!-- <div class="attack-text-breakdown">
+                        <div class="column column1">  {{#if weapon.name }} {{weapon.name}} vs </div>
+                        <div class="column column2">{{{flavor}}}</div>
+                     
+                    </div> --}}                     
                     
                     {{#if config.settings.autohitfail}}
                         {{#if succeeded}}
@@ -50,16 +47,14 @@
                         {{else}}
                             {{#if fumble}}
                                 <b>{{localize "ARS.fumbled"}}</b>
-                            {{else}}
-                                {{localize "ARS.missed"}}
+                            
                             {{/if}}
                         {{/if}}
                         
                     {{else}}
                         {{#if succeeded}}
                             {{localize "ARS.hit"}} {{localize "ARS.armorclassabbr"}} {{hitnumber}}
-                        {{else}}
-                            {{localize "ARS.missed"}}
+                        
                         {{/if}}
                          
                     {{/if}}

@@ -11,12 +11,23 @@
     --ars_goldenrod: #daa520;
 }
 
-// chat card revamp - shelve when done
+//
+// start here
+//
+// todo: shelve this css when completely finished - 
+
+// chat card revamp
 .message-header.flexrow {
     background: white;
     padding: 3px;
 }
-
+.attack-text-breakdown {
+    display: flex;
+}
+.attack-text-breakdown .column {
+}
+.apply-dmg,
+.actor-save-img,
 .message-sender .a25-image {
     display: none;
 }
@@ -25,16 +36,12 @@
     text-align: left !important;
 }
 
-.apply-dmg {
-    display: none;
-}
-
 .chat-message {
-    background-image: url(ui/simple_frame3.png) !important;
+    background-image: url(ui/frame_a.png) !important;
     background-color: white !important;
     background-size: 100% 100% !important;
     background-repeat: no-repeat;
-    padding: 10px;
+    padding: 20px;
 }
 .chat-message .message-content {
     background: white;
@@ -58,21 +65,27 @@
 .sheet-card.attack-card .hitFailed .attack-results {
     background-color: #864c4c !important;
 }
-.attack-text-weapon-name {
-    text-align: center;
-    font-size: 1.4em;
+
+.sheet-card.attack-card .hitSuccess .attack-result-container {
+    background-color: #e1e9de !important
 }
 
-.sheet-card.attack-card .attack-result-container {
-    text-align: left !important;
+.sheet-card.attack-card .hitFailed .attack-result-container {
+    background-color: #d3b4b4 !important;
+}
+
+.attack-text-weapon-name {
+    text-align: center;
+    font-size: 1.2em;
+}
+
+.sheet-card.attack-card .attack-result-container,
+.sheet-card.attack-card .action-title.general-subheader {
+    // text-align: left !important;
 }
 
 .sheet-card.attack-card > .flexrow {
     display: none !important;
-}
-
-.sheet-card.attack-card .action-title.general-subheader {
-    text-align: left !important;
 }
 
 .attack-text {
@@ -144,6 +157,10 @@ div.party-tracker {
 .parchment {
     // background: url(../ui/parchment.jpg) repeat;
 }
+
+//
+// stop here
+//
 
 .fa-plus,
 .fa-minus {
