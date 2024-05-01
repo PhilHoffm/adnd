@@ -108,12 +108,8 @@ export class ARSItemSheet extends ItemSheet {
             // weaponVarmor1: ARS.weaponVarmor[1],
             // weaponVarmor2: ARS.weaponVarmor[2],
 
-            attackMatrix0: ARS.matrix[0],
-            attackMatrix1: ARS.matrix[1],
-
-            weaponVarmorIds0: ARS.weaponVarmorIds[0],
-            weaponVarmorIds1: ARS.weaponVarmorIds[1],
-            weaponVarmorIds2: ARS.weaponVarmorIds[2],
+            attackMatrixIds: ARS.matrixIds[variant],
+            weaponVarmorIds: ARS.weaponVarmorIds[variant],
         };
 
         sheetData.config = CONFIG.ARS;
@@ -254,6 +250,8 @@ export class ARSItemSheet extends ItemSheet {
                     uuid: this.item.uuid,
                 })
             );
+            // const preview = DragDrop.createDragImage(this.img, 10, 10);
+            // event.dataTransfer.setDragImage(preview, 10, 10);
         };
         html.find('#drag-link').each((i, draglink) => {
             draglink.setAttribute('draggable', game.user.isGM);
@@ -320,12 +318,13 @@ export class ARSItemSheet extends ItemSheet {
             const li = $(ev.currentTarget).parents('.item');
             // const itemId = li.data("id");
             const itemUuid = li.data('uuid');
-
-            const thisContainer = this.item;
-            // console.log("item-takeout this=>", { thisContainer });
-            const newBundle = removeSubItem(thisContainer.system.itemList, 'uuid', itemUuid);
-
-            await thisContainer.update({ 'system.itemList': newBundle });
+            const item = fromUuidSync(itemUuid);
+            await item.removeFromContainer();
+            // const thisContainer = this.item;
+            // // console.log("item-takeout this=>", { thisContainer });
+            // const newBundle = removeSubItem(thisContainer.system.itemList, 'uuid', itemUuid);
+            // item.containedIn = undefined;
+            // await thisContainer.update({ 'system.itemList': newBundle });
         });
 
         html.find('.npc-delete').click((event) => {

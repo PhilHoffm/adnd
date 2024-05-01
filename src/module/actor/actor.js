@@ -383,8 +383,13 @@ export class ARSActor extends Actor {
     // /**@override */
     async _onUpdate(data, options, id) {
         console.log('actor.js _onUpdate', { data, options, id });
+
         await super._onUpdate(data, options, id);
-        if (game.user.id !== id) return;
+        // if (game.user.id !== id) return;
+        if (!this.isOwner) return;
+        await this.updateEncumbrance();
+        const hpData = this._getClassHPData();
+        if (hpData) await this.update(hpData);
 
         if (this.type === 'npc' && data?.system?.attributes?.hasOwnProperty('identified')) {
             // refresh the combat-tracker with new display modes
@@ -421,22 +426,45 @@ export class ARSActor extends Actor {
             }
             if (game.user.isGM) utilitiesManager.setHealthStatusMarkers(this);
         }
-
-        // await this.updateEncumbrance();
-        // utilitiesManager.delayExecution(() => this.updateEncumbrance(), 1000);
     }
 
     /**
      * process encumbrance changes
+     *
      */
     async updateEncumbrance() {
-        // GM manages the encumbrance statuses
-        if (game.user.isGM && ['character', 'npc'].includes(this.type)) {
-            const token = this.getToken();
-            // deal with automated encumbrance status effects
-            if (token) await token.updateEncumbranceStatus();
+        const statuses = [];
+        // current encumbrance status
+        const encumbranceState = this.encumbrance;
+        // we use a static ID for the effect since you
+        // only have a single status effect state
+        const staticid = 'ygJJfLRw90gy03dF';
+        // the id of the status effect in config
+        const encId = `encumbrance-${encumbranceState}`;
+        // is the actor encumbered?
+        const hasState = encumbranceState && encumbranceState !== 'unencumbered';
+        if (hasState) statuses.push(encId);
+
+        // get current status effect if any
+        const effect = this.effects.get(staticid);
+        // if no encumbrance nuke the effect
+        if (!statuses.length) return effect?.delete();
+
+        // build status effect
+        const encData = CONFIG.statusEffects.find((effect) => effect.id === encId);
+        encData.label = game.i18n.localize(encData.label);
+        const effectData = { ...encData, statuses };
+
+        // if we already have an effect, update
+        if (effect) {
+            // const hasEffect = effect.statuses.get(endId);
+            return effect.update(effectData);
         }
+
+        // create status effect
+        return ActiveEffect.implementation.create({ _id: staticid, ...effectData }, { parent: this, keepId: true });
     }
+
     /** do somethings after creating actor */
     async _postCreate(data, options, userId) {
         // console.log("actor.js _postCreate", { data, options, userId })
@@ -454,43 +482,72 @@ export class ARSActor extends Actor {
 
     /**@override */
     async _preUpdate(changed, options, user) {
-        // console.log('actor.js _preUpdate()', { changed, options, user });
+        console.log('actor.js _preUpdate()', { changed, options, user });
         let updateData = undefined;
         if (this.isOwner) {
             const actorSystem = foundry.utils.deepClone(this.system);
             const mergedData = foundry.utils.mergeObject({ system: actorSystem }, changed);
             updateData = this._getClassHPData(mergedData);
-
             if (updateData) this.updateSource(updateData);
         }
 
         return super._preUpdate(changed, options, user);
     }
 
-    /**@override */
-    // _preUpdateEmbeddedDocuments(embeddedName, result, options, userId) {
-    //   console.log("actor.js _preUpdateEmbeddedDocuments", { embeddedName, result, options, userId })
-    //   super._preUpdateEmbeddedDocuments(embeddedName, result, options, userId);
-    // }
-
     /**@override so that we can make sure that items updated such as class/abilities hp calcs will be managed */
-    _onUpdateDescendantDocuments(parent, collection, documents, changes, options, userId) {
+    async _onUpdateDescendantDocuments(parent, collection, documents, changes, options, userId) {
         console.log('actor.js _onUpdateDescendantDocuments', { parent, collection, documents, changes, options, userId });
+
         super._onUpdateDescendantDocuments(parent, collection, documents, changes, options, userId);
 
-        if (!this.isOwner) return;
-        const promise = new Promise((resolve) => {
-            resolve(this._getClassHPData());
-        });
-        promise.then(async (classHPData) => {
-            if (classHPData) await this.update(classHPData);
-            await this.getToken()?.updateLight();
-            await this.getToken()?.updateSight();
-        });
+        // if (userId === game.userId && collection === 'items') {
+        if (this.isOwner && collection === 'items') {
+            await this.updateEncumbrance(options);
+        }
 
-        // await this.updateEncumbrance();
-        utilitiesManager.delayExecution(() => this.updateEncumbrance(), 1000);
+        if (!this.isOwner) return;
+        // const promise = new Promise((resolve) => {
+        //     resolve(this._getClassHPData());
+        // });
+        // promise.then(async (classHPData) => {
+        //     if (classHPData) await this.update(classHPData);
+        //     await this.getToken()?.updateLight();
+        //     await this.getToken()?.updateSight();
+        // });
+
+        const hpData = this._getClassHPData();
+        if (hpData) await this.update(hpData);
+        await this.getToken()?.updateLight();
+        await this.getToken()?.updateSight();
     }
+
+    /** @inheritDoc */
+    async _onCreateDescendantDocuments(parent, collection, documents, data, options, userId) {
+        console.log('actor.js _onCreateDescendantDocuments', { parent, collection, documents, data, options, userId });
+        super._onCreateDescendantDocuments(parent, collection, documents, data, options, userId);
+        // if (userId === game.userId && collection === 'items') {
+        if (this.isOwner && collection === 'items') {
+            await this.updateEncumbrance(options);
+            const hpData = this._getClassHPData();
+            if (hpData) await this.update(hpData);
+        }
+    }
+
+    /* -------------------------------------------- */
+
+    /** @inheritDoc */
+    async _onDeleteDescendantDocuments(parent, collection, documents, ids, options, userId) {
+        console.log('actor.js _onDeleteDescendantDocuments', { parent, collection, documents, ids, options, userId });
+        // if (userId === game.userId) {
+        super._onDeleteDescendantDocuments(parent, collection, documents, ids, options, userId);
+        if (this.isOwner && collection === 'items') {
+            await this.updateEncumbrance(options);
+
+            const hpData = this._getClassHPData();
+            if (hpData) await this.update(hpData);
+        }
+    }
+
     /**
      * Augment the basic actor data with additional dynamic data.
      */
@@ -1967,14 +2024,8 @@ export class ARSActor extends Actor {
         // return super.deleteEmbeddedDocuments(embeddedName, ids, contextopt);
         const result = await super.deleteEmbeddedDocuments(embeddedName, ids, contextopt);
         // we do this so when a class is deleted or items that adjust hp in some way we update them
-        const hpData = this._getClassHPData();
-        if (hpData) await this.update(hpData);
-
-        // // if a item is deleted, recalculate encumbrance, can't seem to trigger this anywhere else.
-        // const token = this.getToken();
-        // // deal with automated encumbrance status effects
-        // if (token) token.updateEncumbranceStatus();
-        utilitiesManager.delayExecution(() => this.updateEncumbrance(), 1000);
+        // const hpData = this._getClassHPData();
+        // if (hpData) await this.update(hpData);
 
         return result;
     }
@@ -2019,7 +2070,7 @@ export class ARSActor extends Actor {
         }
         // if we didnt splice (dups) everything out then we continue
         if (data.length) {
-            // console.trace();
+            console.trace();
             if (embeddedName === 'Item') {
                 // console.log("actor.js createEmbeddedDocuments checking for sub-items");
                 for (const source of data) {
@@ -2035,10 +2086,12 @@ export class ARSActor extends Actor {
                                 // we manage 'class' subitems as characters level up
                                 // so if it's a class item we skip it and if the id is same as us we skip it
                                 if (subItemId !== source._id) {
+                                    // let ne0wSubItem = undefined;
                                     // let newSubItem = game.items.get(subItem.id);
                                     let newSubItem = subItem.uuid
                                         ? await fromUuid(subItem.uuid)
                                         : await utilitiesManager.getItem(subItem.id);
+                                    // newSubItem = await fromUuid(subItem.uuid);
                                     // if we checked uuid and it doesnt exist, lets try by id because getItem() searches packs for same ID
                                     if (!newSubItem && subItem.uuid) newSubItem = await utilitiesManager.getItem(subItemId);
                                     // console.log("actor.js createEmbeddedDocuments newSubItem 2", { newSubItem });
@@ -2051,6 +2104,14 @@ export class ARSActor extends Actor {
                                             newItemData.system.quantity = subItem.quantity;
                                             createSubItems.push(newItemData);
                                         }
+                                    } else {
+                                        console.warn(
+                                            `Unable to find subitem ${subItem.name} (id ${subItemId} uuid ${subItem.uuid}) in ${source.name}`,
+                                            {
+                                                subItem,
+                                                newSubItem,
+                                            }
+                                        );
                                     }
                                 }
                             }
@@ -2142,11 +2203,6 @@ export class ARSActor extends Actor {
                 ui.notifications.warn(`actor.js createEmbeddedDocuments: ${error}.`);
                 // console.log("actor.js createEmbeddedDocuments", error);
             }
-
-            // item added, recalculate encumbrance, can't seem to trigger this anywhere else.
-            // const token = this.getToken();
-            // // deal with automated encumbrance status effects
-            // if (token) token.updateEncumbranceStatus();
 
             return items;
         }

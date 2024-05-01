@@ -20,11 +20,11 @@
         {{/ifnoteq}}
 
         {{#if (eq item.type 'container')}}
-            {{#if (eq item.isOwned false)}}
-                <a class="item" data-tab="contents" data-tooltip="{{ localize "ARS.contents" }}">
-                    <i class="fas fa-treasure-chest"></i>
-                </a>
-            {{/if}}
+            {{!-- {{#if (eq item.isOwned false)}} --}}
+            <a class="item" data-tab="contents" data-tooltip="{{ localize "ARS.contents" }}">
+                <i class="fas fa-treasure-chest"></i>
+            </a>
+            {{!-- {{/if}} --}}
         {{else}}
             {{#if item.system.itemList.length}}
                 <a class="item" data-tab="contents" data-tooltip="{{ localize "ARS.tabs.attributes" }}">

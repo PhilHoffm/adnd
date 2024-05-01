@@ -299,13 +299,12 @@ export const registerSystemSettings = function () {
             if (game.user.isGM) {
                 // trigger encumbrance check or remove all
                 // encumbrance statuses
-                const disable = !automateEncumbrance;
-                CONFIG.ARS.settings.automateEncumbrance = automateEncumbrance;
-                const allPCs = canvas.tokens.placeables.filter((token) => token?.document?.actor?.type === 'character');
-                // .forEach((token) => token.document.updateEncumbranceStatus(disable));
-                for (const token of allPCs) {
-                    await token.document.updateEncumbranceStatus(disable);
-                }
+                // const disable = !automateEncumbrance;
+                // CONFIG.ARS.settings.automateEncumbrance = automateEncumbrance;
+                // const allPCs = canvas.tokens.placeables.filter((token) => token?.document?.actor?.type === 'character');
+                // for (const token of allPCs) {
+                //     await token.document.updateEncumbranceStatus(disable);
+                // }
             }
         },
     });

@@ -7,9 +7,9 @@ import * as debug from '../debug.js';
 import { ARS } from '../config.js';
 
 export function migrationChecks() {
-    const needsUpgrade = '2024.04.26';
+    const needsUpgrade = '2024.04.30';
     const systemMigrationVersion = game.settings.get('ars', 'systemMigrationVersion');
-    // console.log("migration.js migrationChecks", { needsUpgrade, systemMigrationVersion }, game.system.version);
+    console.log('migration.js migrationChecks===========', { needsUpgrade, systemMigrationVersion }, game.system.version);
 
     const needsMigration = systemMigrationVersion && isNewerVersion(needsUpgrade, systemMigrationVersion);
 
@@ -485,7 +485,7 @@ function _migrateItemEffects(item, updateData) {
 async function _migrateLegacyEffects(source) {
     if (
         game.settings.get('ars', 'systemMigrationVersion') &&
-        isNewerVersion('2024.04.26', game.settings.get('ars', 'systemMigrationVersion'))
+        isNewerVersion('2024.04.30', game.settings.get('ars', 'systemMigrationVersion'))
     ) {
         if (source.effects && source.items) {
             const deleteIds = _duplicatedEffects(source);

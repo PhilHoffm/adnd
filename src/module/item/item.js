@@ -42,14 +42,6 @@ export class ARSItem extends Item {
                     await token.checkForAuras();
                 }
             }
-            if (this.actor) {
-                // GM manages the encumbrance statuses
-                if (!this.skipEncumbranceCheck && ['character', 'npc'].includes(this.actor.type)) {
-                    const token = this.actor.getToken();
-                    // deal with automated encumbrance status effects
-                    if (token) await token.updateEncumbranceStatus();
-                }
-            }
         }
     }
     /**
@@ -100,7 +92,7 @@ export class ARSItem extends Item {
                     this.ammoCount = parseInt(this.ammo.system.quantity) || 0;
                 }
             }
-            this._prepareContains();
+            await this._prepareContains();
         });
 
         //TODO: work on the new actions functionality
@@ -113,6 +105,7 @@ export class ARSItem extends Item {
     async _prepareContains() {
         // console.log("item.js _prepareContains", this);
         let contains = [];
+        let removedItems = [];
         if (this.system?.itemList?.length) {
             for (const carried of this.system.itemList) {
                 try {
@@ -140,6 +133,8 @@ export class ARSItem extends Item {
                     if (subItem) {
                         contains.push(subItem);
                         subItem.containedIn = this;
+                    } else {
+                        removedItems.push(carried.id);
                     }
                 } catch (err) {
                     // error, this happens due to sequencing. game.items and
@@ -147,6 +142,13 @@ export class ARSItem extends Item {
                 }
             }
         }
+
+        //TODO: find a place to do sanity checks on these missing entries
+        // if (removedItems.length) {
+        //     const bundle = duplicate(this.system.itemList);
+        //     const filteredItems = bundle.filter((item) => !removedItems.includes(item.id));
+        //     await this.update({ 'system.itemList': filteredItems });
+        // }
 
         this.contains = contains;
     }
@@ -669,5 +671,21 @@ export class ARSItem extends Item {
      */
     getItemMaterialType() {
         return 'metal';
+    }
+
+    /**
+     * Remove a contained item from container
+     *
+     * @param {*} item
+     */
+    async removeFromContainer() {
+        if (this.inContainer && this.containedIn) {
+            const containedIn = this.containedIn;
+            const newBundle = containedIn.system.itemList.filter((sub) => {
+                return sub.id != this.id;
+            });
+            delete this.containedIn;
+            await containedIn.update({ 'system.itemList': newBundle });
+        }
     }
 } // end ARSitem

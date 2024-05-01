@@ -328,7 +328,6 @@ export class PartySidebar extends SidebarTab {
             uuid: actor.uuid,
         };
         event.dataTransfer.setData('text/plain', JSON.stringify(dragData));
-
         // Create the drag preview for the Token
         if (actor && canvas.ready) {
             const img = li.querySelector('img');

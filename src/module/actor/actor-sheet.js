@@ -49,6 +49,7 @@ export class ARSActorSheet extends ActorSheet {
      * getData function is an asynchronous function that prepares and returns data for the actor sheet
      */
     async getData() {
+        const variant = game.ars.config.settings.systemVariant;
         // get/set viewstate for lifespan of app
         ViewState.initViewState(this.actor);
 
@@ -80,8 +81,7 @@ export class ARSActorSheet extends ActorSheet {
                 this.actor.system?.actions?.length > 0 ||
                 this.actor.actionInventory.some((item) => item.system?.actions?.length > 0),
 
-            attackMatrix0: ARS.matrixIds[0],
-            attackMatrix1: ARS.matrixIds[1],
+            attackMatrixIds: ARS.matrixIds[variant],
         };
 
         if (this.actor.isOwner) {
@@ -215,8 +215,8 @@ export class ARSActorSheet extends ActorSheet {
             }
         }
 
-        async function handleLootItem(event, data) {
-            const item = await getItemFromUuid(data.uuid);
+        async function handleLootItem(event, data, sourceActor, item) {
+            // const item = await getItemFromUuid(data.uuid);
             if (!item) return null;
 
             const count = item.system?.quantity || 1;
@@ -237,9 +237,8 @@ export class ARSActorSheet extends ActorSheet {
             data.data = item.toObject();
             data.data.system.quantity = lootCount;
 
-            const sourceActor = await getSourceActor(data.actorUuid);
-            await handleSourceActor.call(this, sourceActor, data, item, lootCount);
-
+            // const sourceActor = await getSourceActor(data.actorUuid);
+            // await handleSourceActor.call(this, sourceActor, item, lootCount);
             const itemName =
                 game.user.isGM || item.system?.attributes?.identified
                     ? item.name
@@ -264,42 +263,58 @@ export class ARSActorSheet extends ActorSheet {
                     rollMode: game.user.isGM ? 'selfroll' : undefined,
                 }
             );
-            return item;
+
+            return { item, data, count: lootCount };
         }
 
-        async function handleSourceActor(sourceActor, data, item, lootCount) {
+        async function handleSourceActor(sourceActor, item, lootCount) {
             if (!sourceActor || sourceActor === this.actor) return;
 
             const remainingQuantity = parseInt(item.system.quantity) - lootCount;
             const operation = remainingQuantity <= 0 ? 'deleteEmbeddedDocuments' : 'itemUpdate';
             const update = remainingQuantity <= 0 ? {} : { 'system.quantity': remainingQuantity };
 
-            utilitiesManager.runAsGM({
+            await utilitiesManager.runAsGM({
                 sourceFunction: 'actor-sheet.js handleSourceActor',
                 operation,
                 user: game.user.id,
                 targetTokenId: sourceActor.getToken()?.id,
                 targetActorId: sourceActor.id,
-                targetItemId: data.itemId,
+                targetItemId: item.id,
                 update,
             });
         }
 
+        /**
+         * Main section of _onDropItem()
+         *
+         */
+
         const sourceActor = await getSourceActor(data.actorUuid);
         const droppedItem = await getItemFromUuid(data.uuid);
+        // const item = await getItemFromUuid(data.uuid);
         if (
             data.type === ITEM_TYPE.GENERIC &&
             this.actor.isOwner &&
             sourceActor != this.actor &&
             droppedItem.type !== 'bundle'
         ) {
-            const item = await handleLootItem.call(this, event, data);
-            if (item) await super._onDropItem(event, data);
+            if (droppedItem) {
+                // await super._onDropItem(event, data);
+                const loot = await handleLootItem.call(this, event, data, sourceActor, droppedItem);
+                delete loot.data.uuid;
+                await super._onDropItem(event, loot.data);
+                await handleSourceActor.call(this, sourceActor, loot.item, loot.count);
+            }
             return;
         } else if (data.type === ITEM_TYPE.GENERIC && data.loot && sourceActor != this.actor) {
             this.actor.isLooting = true;
-            const item = await handleLootItem.call(this, event, data);
-            if (item) await super._onDropItem(event, data);
+            if (droppedItem) {
+                const loot = await handleLootItem.call(this, event, data, sourceActor, droppedItem);
+                delete loot.data.uuid;
+                await super._onDropItem(event, loot.data);
+                await handleSourceActor.call(this, sourceActor, loot.item, loot.count);
+            }
             this.actor.isLooting = false;
             return;
         } else if (data.type === ITEM_TYPE.GENERIC && sourceActor != this.actor) {
@@ -366,7 +381,7 @@ export class ARSActorSheet extends ActorSheet {
 
         if (!target) {
             // drag/drop outside of container removes item
-            return this._removeItemFromContainer(source);
+            return source.removeFromContainer();
         } else if (target.type === 'container') {
             if (source.containedIn != null && source.containedIn.id == target.id) {
                 console.log('tried to drag item to container it was already in');
@@ -398,7 +413,8 @@ export class ARSActorSheet extends ActorSheet {
                 return;
             }
 
-            this._removeItemFromContainer(source);
+            // this._removeItemFromContainer(source);
+            source.removeFromContainer();
 
             const bundle = foundry.utils.deepClone(target.system.itemList) || [];
             bundle.push(utilitiesManager.makeItemListRecord(source));
@@ -413,7 +429,8 @@ export class ARSActorSheet extends ActorSheet {
             await target.update({ 'system.itemList': bundle });
         } else if (source.inContainer && target.inContainer != source.inContainer) {
             // dropped on item that isnt in same container as source, remove us from this container
-            this._removeItemFromContainer(source);
+            // this._removeItemFromContainer(source);
+            return source.removeFromContainer();
         } else if (
             source.system?.attributes?.identified &&
             target.system?.attributes?.identified &&
@@ -452,22 +469,6 @@ export class ARSActorSheet extends ActorSheet {
             return this.actor.updateEmbeddedDocuments('Item', updateData);
         }
         // end _onSortItem
-    }
-
-    /**
-     * Remove a contained item from container
-     *
-     * @param {*} item
-     */
-    async _removeItemFromContainer(item) {
-        if (item.inContainer && item.containedIn) {
-            const containedIn = item.containedIn;
-            const newBundle = containedIn.system.itemList.filter((sub) => {
-                return sub.id != item.id;
-            });
-            delete item.containedIn;
-            await containedIn.update({ 'system.itemList': newBundle });
-        }
     }
 
     //for  lootable sheet
@@ -695,6 +696,8 @@ export class ARSActorSheet extends ActorSheet {
                     uuid: this.actor.uuid,
                 })
             );
+            // const preview = DragDrop.createDragImage(this.actor.img, 10, 10);
+            // event.dataTransfer.setDragImage(preview, 10, 10);
         };
 
         // draglinks
@@ -1510,6 +1513,8 @@ export class ARSActorSheet extends ActorSheet {
                     root: rootAttr,
                 })
             );
+            // const preview = DragDrop.createDragImage(itemSource.img, 10, 10);
+            // event.dataTransfer.setDragImage(preview, 10, 10);
         } else {
             console.log('actor-sheet.js _onDragItemStart', { itemId });
             if (itemId) {
@@ -1534,6 +1539,8 @@ export class ARSActorSheet extends ActorSheet {
                             root: rootAttr,
                         })
                     );
+                    // const preview = DragDrop.createDragImage(itemSource.img, 10, 10);
+                    // event.dataTransfer.setDragImage(preview, 10, 10);
                 }
             }
             // else if (currencyType && currencyCount) {

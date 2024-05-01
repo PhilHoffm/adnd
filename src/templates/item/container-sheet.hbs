@@ -27,13 +27,13 @@
         {{/if}}
 
         {{!-- contents tab --}}
-        {{#if (eq item.isOwned false)}}
-            <div class="tab contents" data-group="primary" data-tab="contents">
-                <div class="contents-block">
-                    {{> "systems/ars/templates/item/parts/contents-block.hbs"}}
-                </div>
+        {{!-- {{#if (eq item.isOwned false)}} --}}
+        <div class="tab contents" data-group="primary" data-tab="contents">
+            <div class="contents-block">
+                {{> "systems/ars/templates/item/parts/contents-block.hbs"}}
             </div>
-        {{/if}}
+        </div>
+        {{!-- {{/if}} --}}
 
 
     </section>
