@@ -301,9 +301,9 @@ export default function () {
                 html += `<optgroup label="${keyLocal}">`;
                 entries.forEach((entry) => {
                     html += `<option value="${entry.id}">${entry.info}`;
-                    if (entry.owned) {
-                        html += ` (${game.i18n.localize('ARS.owned')})`;
-                    }
+                    // if (entry.owned) {
+                    //     html += ` (${game.i18n.localize('ARS.owned')})`;
+                    // }
                     html += '</option>';
                 });
                 html += '</optgroup>';

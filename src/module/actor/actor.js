@@ -1443,6 +1443,14 @@ export class ARSActor extends Actor {
             );
         });
 
+        /** weapons carried|equipped */
+        data.weaponsAvailable = data.weapons
+            .filter(function (item) {
+                return ['carried', 'equipped'].includes(item.system?.location?.state);
+            })
+            .sort(utilitiesManager.sortByRecordName);
+
+        /** ammo in inventory */
         data.ammo = data.carried.filter(function (item) {
             return (
                 item.system?.attributes?.type.toLowerCase() === 'ammunition' ||
