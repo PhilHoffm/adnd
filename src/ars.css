@@ -26,6 +26,36 @@
   --ars_goldenrod: #daa520;
 }
 
+.grid-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-gap: 16px;
+  overflow: hidden;
+}
+
+.grid-container .grid-item {
+  height: 20px;
+  position: relative;
+}
+
+.grid-container .grid-item::after {
+  content: "";
+  position: absolute;
+  height: calc(100% + 16px);
+  width: 2px;
+  background: grey;
+  right: -9px;
+}
+
+#sidebar.app,
+.app.tab.sidebar-tab.sidebar-popout {
+  background: #1f1c22 !important;
+}
+
+.ars.popoutCard {
+  height: auto;
+}
+
 .message-header.flexrow {
   background: white;
   padding: 3px;
@@ -107,7 +137,7 @@
 }
 
 .dice-roll .dice-formula input {
-  background: url(../ui/parchment.jpg) repeat !important;
+  background: rgba(204, 204, 204, 0.3490196078);
   border: 1px solid white;
   box-shadow: none;
   margin: 0 !important;
@@ -121,7 +151,6 @@
 .succeedCheck .flexrow,
 .failedCheck .flexrow {
   color: white;
-  border-radius: 6px;
 }
 
 .failedCheck .flexrow {
@@ -132,20 +161,9 @@
   background-color: #7e9f86 !important;
 }
 
-.failedCheck .flexrow {
-  background-color: #864c4c !important;
-}
-
 div.party-sidebar,
 div.party-tracker {
   padding: 10px;
-  background: url(/ui/parchment.jpg) repeat !important;
-  color: black;
-}
-
-.party-sidebar div,
-.party-tracker div {
-  color: black !important;
 }
 
 .party-members nav > * {
@@ -164,6 +182,10 @@ div.party-tracker {
 .party-awards,
 .party-logs {
   padding: 8px;
+}
+
+ol#combat-tracker .combatant {
+  margin-bottom: 10px;
 }
 
 .fa-plus,
@@ -923,7 +945,6 @@ div.action-resource-trunc > select {
 }
 .action-titles .action-header,
 .action-list .action-header {
-  font-weight: bold;
   background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, 0.25) 25%, rgba(0, 0, 0, 0.25) 75%, rgba(255, 255, 255, 0) 100%);
 }
 .action-titles .action,
@@ -1017,6 +1038,7 @@ div.action-resource-trunc > select {
 }
 .ars-combat-hud .window-header {
   background: var(--ars_purple_dark);
+  border-bottom: none !important;
 }
 .ars-combat-hud .window-content {
   background: transparent;
@@ -1044,7 +1066,7 @@ div.action-resource-trunc > select {
   background-color: var(--ars_navy);
 }
 .ars-combat-hud .specials-group .mini-hud-initiative {
-  padding: 2px 0px 2px 8px;
+  padding: 15px;
   background-color: var(--ars_purple_dark);
 }
 .ars-combat-hud .specials-group .mini-hud-initiative a {
@@ -1064,10 +1086,11 @@ div.action-resource-trunc > select {
   transition: transform 0.3s ease; /* Smooth transition for the transform */
 }
 .ars-combat-hud .mini-hud-effect {
-  padding: 1px;
-  background-color: var(--ars_purple_dark);
   display: flex;
   justify-content: flex-start;
+  flex-wrap: wrap;
+  padding: 5px;
+  background-color: var(--ars_purple_dark);
 }
 .ars-combat-hud .mini-hud-effect .effect {
   margin-left: 8px;
@@ -2756,7 +2779,6 @@ th.npc-data-label {
   text-align: center;
   align-items: center;
   border: 1px groove;
-  border-radius: 5px;
   margin-top: 1px;
   margin-bottom: 1px;
   margin-right: 2px;
@@ -2816,6 +2838,7 @@ th.npc-data-label {
 .actionChat-list .a25-image,
 .skill-card .a25-image,
 .dice-roll .a25-image,
+.spell-title .a25-image,
 .tradeChat-list .a25-image {
   display: none;
 }
@@ -2825,16 +2848,16 @@ th.npc-data-label {
 .actionChat-list .general-subheader,
 .skill-card .general-subheader,
 .dice-roll .general-subheader,
+.spell-title .general-subheader,
 .tradeChat-list .general-subheader {
   background-color: var(--ars_purple_dark);
   color: white !important;
   display: flex;
   align-items: center;
+  justify-content: center;
   font-family: var(--font-primary);
-  font-weight: 900 !important;
-  border-radius: 0 5px 5px 0;
-  padding-right: 40px;
-  font-size: 1em !important;
+  font-size: 1.2em !important;
+  padding: 10px;
 }
 .action-card .short-field img,
 .attack-card .short-field img,
@@ -2842,6 +2865,7 @@ th.npc-data-label {
 .actionChat-list .short-field img,
 .skill-card .short-field img,
 .dice-roll .short-field img,
+.spell-title .short-field img,
 .tradeChat-list .short-field img {
   border: none;
 }
@@ -2851,6 +2875,7 @@ th.npc-data-label {
 .actionChat-list .action-icon,
 .skill-card .action-icon,
 .dice-roll .action-icon,
+.spell-title .action-icon,
 .tradeChat-list .action-icon {
   display: none;
   flex-basis: 25px;
@@ -2864,6 +2889,7 @@ th.npc-data-label {
 .actionChat-list .action-icon img,
 .skill-card .action-icon img,
 .dice-roll .action-icon img,
+.spell-title .action-icon img,
 .tradeChat-list .action-icon img {
   vertical-align: middle;
   border: none;
@@ -2878,11 +2904,11 @@ th.npc-data-label {
 
 .chat-message button,
 .app.window-app.ars button {
-  border-radius: 5px;
+  border: 1px solid rgb(221, 221, 221);
 }
 .chat-message select,
 .app.window-app.ars select {
-  border-radius: 5px;
+  border: 1px solid rgb(221, 221, 221);
 }
 .chat-message .hpadjustment,
 .chat-message .testResult,
@@ -2894,11 +2920,9 @@ th.npc-data-label {
 .chat-message .message-content .action-title,
 .app.window-app.ars .window-content .action-title,
 .app.window-app.ars .message-content .action-title {
-  font-weight: bold;
   font-size: 1.3em;
   text-align: center;
   padding: 14px;
-  border-radius: 6px;
 }
 .chat-message .window-content .chatCard-description,
 .chat-message .message-content .chatCard-description,
@@ -2908,7 +2932,6 @@ th.npc-data-label {
   margin-bottom: 2px;
   background: rgb(240, 239, 209);
   padding: 8px;
-  border-radius: 5px;
 }
 .chat-message .window-content .chatCard-description-short,
 .chat-message .message-content .chatCard-description-short,
@@ -2940,8 +2963,8 @@ th.npc-data-label {
   padding: 10px;
   width: auto;
   text-align: center;
-  border-radius: 5px;
   font-size: 1.2em;
+  line-height: 1.9;
 }
 .chat-message .window-content .a25-image,
 .chat-message .message-content .a25-image,
@@ -2949,7 +2972,7 @@ th.npc-data-label {
 .app.window-app.ars .message-content .a25-image {
   flex-basis: 50px;
   flex-grow: 0;
-  background-color: var(--color-text-dark-primary);
+  background-color: transparent;
 }
 .chat-message .window-content .a25-image img,
 .chat-message .message-content .a25-image img,
@@ -2982,11 +3005,12 @@ th.npc-data-label {
 .chat-message .message-content .dice-roll .initiative-flavor,
 .app.window-app.ars .window-content .dice-roll .initiative-flavor,
 .app.window-app.ars .message-content .dice-roll .initiative-flavor {
-  font-weight: bold;
-  font-size: 1.3em;
+  padding: 10px;
+  width: auto;
   text-align: center;
+  font-size: 1.2em;
   color: white;
-  padding: 1px;
+  background: #6787b7;
 }
 .chat-message .window-content .spell-card .grid-container,
 .chat-message .message-content .spell-card .grid-container,
@@ -2995,7 +3019,6 @@ th.npc-data-label {
   display: inline-grid;
   grid-template-columns: auto auto;
   margin-top: 2px;
-  border-radius: 5px;
   padding: 1px;
   width: 100%;
 }
@@ -3013,9 +3036,7 @@ th.npc-data-label {
 .chat-message .message-content .spell-card .spell-title,
 .app.window-app.ars .window-content .spell-card .spell-title,
 .app.window-app.ars .message-content .spell-card .spell-title {
-  font-weight: bold;
-  font-size: 1.3em;
-  color: red;
+  font-size: 1.2em;
   text-align: center;
 }
 .chat-message .window-content .spell-card .spell-title .content-link,

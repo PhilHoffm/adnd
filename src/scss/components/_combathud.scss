@@ -53,6 +53,7 @@
 
     .window-header {
         background: var(--ars_purple_dark);
+        border-bottom: none!important;
     }
 
     .window-content {
@@ -109,17 +110,18 @@
                 transition: transform 0.3s ease; /* Smooth transition for the transform */
             }
 
-            padding: 2px 0px 2px 8px;
+            padding: 15px;
             background-color: var(--ars_purple_dark);
         }
     }
 
     $effect-image-size: 24px;
     .mini-hud-effect {
-        padding: 1px;
-        background-color: var(--ars_purple_dark);
         display: flex;
         justify-content: flex-start;
+        flex-wrap: wrap;
+        padding: 5px;
+        background-color: var(--ars_purple_dark);
 
         .effect {
             margin-left: 8px;
