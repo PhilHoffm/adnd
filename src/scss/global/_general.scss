@@ -11,20 +11,20 @@
     --ars_goldenrod: #daa520;
 }
 
-.grid-container {
+.grid-container-exp {
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-gap: 16px;
     overflow: hidden;
 }
 
-.grid-container .grid-item {
+.grid-container-exp .grid-item-exp {
     height: 20px;
-    
+
     position: relative;
 }
 
-.grid-container .grid-item::after {
+.grid-container-exp .grid-item-exp::after {
     content: '';
     position: absolute;
     height: calc(100% + 16px);
