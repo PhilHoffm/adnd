@@ -74,7 +74,9 @@ class AbilityTemplate extends MeasuredTemplate {
     }
 
     calculateGridTestArea() {
-        const points = this.shape.points
+
+        // todo: dropped a template - this.shape was undefined
+        const points = this.shape?.points
             ? this.shape.points
             : this.shape.radius
             ? [-this.shape.radius, -this.shape.radius, this.shape.radius, this.shape.radius]

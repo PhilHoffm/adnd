@@ -2,7 +2,7 @@
 
 <div class="owner-only-view">
     <div class="sheet-card" style="background: rgb(240, 239, 209);">
-        <div class="general-header">{{localize "ARS.chatCard.ChatContextDamage" }}</div>
+        <div class="general-header apply-dmg">{{localize "ARS.chatCard.ChatContextDamage" }}</div>
         <div class="weapon-card item">
             {{#if item.hasDescription}}
                 <div class="chatCard-description">
@@ -19,8 +19,7 @@
 
             <div class="card-buttons" data-actor-id="{{owner}}" data-source-actor-id="{{sourceActor.id}}"
                 data-item-id="{{item.id}}" data-source-token-id="{{sourceToken.id}}">
-                {{> "systems/ars/templates/chat/parts/chatCard-weapon-button.hbs" damageSize="medium"
-                    }}
+                {{> "systems/ars/templates/chat/parts/chatCard-weapon-button.hbs" damageSize="medium" }}
 
                 {{!-- <button class="chatCard-button" data-action="healthchange-roll" data-forceLarge="false">
                         <div class="flexrow">
@@ -39,8 +38,7 @@
                 {{#if target}}
                 {{else}}
                     {{#if item.system.damage.large}}
-                        {{> "systems/ars/templates/chat/parts/chatCard-weapon-button.hbs" damageSize="large"
-                }}
+                        {{> "systems/ars/templates/chat/parts/chatCard-weapon-button.hbs" damageSize="large" }}
                     {{/if}}
                 {{/if}}
             </div>
