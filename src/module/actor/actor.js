@@ -501,7 +501,7 @@ export class ARSActor extends Actor {
         super._onUpdateDescendantDocuments(parent, collection, documents, changes, options, userId);
 
         // if (userId === game.userId && collection === 'items') {
-        if (this.isOwner && collection === 'items') {
+        if (this.isOwner && ['items', 'effects'].includes(collection)) {
             await this.updateEncumbrance(options);
         }
 
@@ -526,7 +526,7 @@ export class ARSActor extends Actor {
         console.log('actor.js _onCreateDescendantDocuments', { parent, collection, documents, data, options, userId });
         super._onCreateDescendantDocuments(parent, collection, documents, data, options, userId);
         // if (userId === game.userId && collection === 'items') {
-        if (this.isOwner && collection === 'items') {
+        if (this.isOwner && ['items', 'effects'].includes(collection)) {
             await this.updateEncumbrance(options);
             const hpData = this._getClassHPData();
             if (hpData) await this.update(hpData);
@@ -540,7 +540,7 @@ export class ARSActor extends Actor {
         console.log('actor.js _onDeleteDescendantDocuments', { parent, collection, documents, ids, options, userId });
         // if (userId === game.userId) {
         super._onDeleteDescendantDocuments(parent, collection, documents, ids, options, userId);
-        if (this.isOwner && collection === 'items') {
+        if (this.isOwner && ['items', 'effects'].includes(collection)) {
             await this.updateEncumbrance(options);
 
             const hpData = this._getClassHPData();
