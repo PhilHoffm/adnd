@@ -20,7 +20,6 @@
 
 .grid-container-exp .grid-item-exp {
     height: 20px;
-
     position: relative;
 }
 
@@ -71,9 +70,22 @@
 //     background: transparent;
 //     text-align: left;
 // }
-
+.journal-sheet {
+    background: #1f1c22 !important;
+}
 .ars.popoutCard {
     height: auto;
+}
+
+.compendium-sidebar .directory-item.compendium .compendium-name {
+    flex: none;
+    width: auto;
+    max-width: 100% !important;
+    text-align: left;
+    font-size: 0.9em;
+}
+.compendium-sidebar .directory-item.compendium {
+    align-items: flex-start;
 }
 
 // chat card revamp
