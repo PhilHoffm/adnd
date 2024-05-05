@@ -638,7 +638,6 @@ export async function evaluateFormulaValueAsync(formula, data = {}, options = {}
     if (formula) {
         let fRoll;
         try {
-            // fRoll = new Roll(String(formula), data).roll({ async: false });
             fRoll = await new Roll(String(formula), data).evaluate();
             // console.log("utilities.js evaluateFormulaValue 2", { formula, data, fRoll });
         } catch (err) {
@@ -717,7 +716,7 @@ export function postNPCTokenCreate(token) {
     }
 
     if (!hpStatic) {
-        const roll = new Roll(formula).roll({ async: false });
+        const roll = new Roll(formula).evaluateSync();
         hp = roll.total;
     }
     // at least 1 hp

@@ -531,7 +531,9 @@ function _migrateEffectChange_230401(object, effect, change, updateData) {
     try {
         detailsCheck = JSON.parse(change.value);
     } catch {}
-    const migratedAlready = detailsCheck && (hasProperty(detailsCheck, 'formula') || hasProperty(detailsCheck, 'properties'));
+    const migratedAlready =
+        detailsCheck &&
+        (foundry.utils.hasProperty(detailsCheck, 'formula') || foundry.utils.hasProperty(detailsCheck, 'properties'));
 
     if (change.key.toLowerCase() === 'light') {
         console.log(`migration.js _migrationEffects LIGHT ${object.name}`, { object, effect, change });

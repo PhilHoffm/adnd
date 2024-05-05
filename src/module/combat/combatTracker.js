@@ -201,7 +201,7 @@ export class ARSCombat extends Combat {
 
         // Produce an initiative roll for the Combatant
         const roll = combatant.getInitiativeRoll(formula, rollData);
-        await roll.evaluate({ async: true });
+        await roll.evaluate();
         const updates = [{ _id: combatant.id, initiative: roll.total }];
 
         // Construct chat message data
@@ -458,7 +458,7 @@ export class ARSCombat extends Combat {
                 const _roll = async (formula) => {
                     let roll;
                     try {
-                        roll = await new Roll(String(formula)).roll({ async: true });
+                        roll = await new Roll(String(formula)).evaluate();
                         if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
                     } catch (err) {
                         console.error(err);
@@ -560,8 +560,8 @@ export class ARSCombat extends Combat {
     async combatTurn(data, options, id) {
         console.log('combatTracker.js combatTurn 1', { data, options, id }, this);
         const initVolumeSound = game.settings.get('ars', 'initVolumeSound');
-        const roundUpdate = hasProperty(data, 'round');
-        const turnUpdate = hasProperty(data, 'turn');
+        const roundUpdate = foundry.utils.hasProperty(data, 'round');
+        const turnUpdate = foundry.utils.hasProperty(data, 'turn');
         if (roundUpdate && !game.ars.config.muteInitiativeSound) {
             const initRoundSound = game.settings.get('ars', 'initRoundSound');
             const playRoundSound = game.settings.get('ars', 'playRoundSound');
@@ -629,7 +629,7 @@ export class ARSCombat extends Combat {
  */
 // export async function _preUpdateCombat(combat, updateData, options, userId) {
 // if (!game.user.isGM) return;
-// const roundUpdate = hasProperty(updateData, 'round');
-// const turnUpdate = hasProperty(updateData, 'turn');
+// const roundUpdate = foundry.utils.hasProperty(updateData, 'round');
+// const turnUpdate = foundry.utils.hasProperty(updateData, 'turn');
 // console.log("combatTracker.js _preUpdateCombat", { combat, updateData, options, userId, roundUpdate, turnUpdate });
 // }

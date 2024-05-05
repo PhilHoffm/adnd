@@ -508,7 +508,6 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
     // let durationRollResult;
     const formula = action.effect.duration.formula || '';
     // console.log("effects.js applyActionEffect", { formula });
-    // if (formula) durationRollResult = await new Roll(String(formula), sourceActor.data).roll({ async: true });
     const rollData = sourceActor ? sourceActor.getRollData() : sourceItem.getRollData();
     const durationRollResult = formula ? utilitiesManager.evaluateFormulaValue(formula, rollData) : 0;
     // console.log("effects.js applyActionEffect", { durationRollResult });

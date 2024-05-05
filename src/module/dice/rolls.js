@@ -67,7 +67,7 @@ export class ARSRoll extends ARSRollBase {
      */
 
     async render({ flavor, template = this.constructor.CHAT_TEMPLATE, isPrivate = false } = {}) {
-        if (!this._evaluated) await this.evaluate({ async: true });
+        if (!this._evaluated) await this.evaluate();
         const chatData = {
             formula: isPrivate ? '???' : this._formula,
             flavor: isPrivate ? null : flavor,
@@ -829,7 +829,7 @@ export class ARSRollAttack extends ARSRollCombat {
     async rollActionAttack() {
         // await this.getAttackMods();
 
-        const roll = await this.roll({ async: true, rollMode: this.rollMode });
+        const roll = await this.evaluate({rollMode: this.rollMode });
 
         const acHit = this.actor.acHit(this.total);
         const naturalRoll = this.dice[0].total;
@@ -1092,7 +1092,7 @@ export class ARSRollDamage extends ARSRollCombat {
         const damagedRolled = await this.getDamageMods(isDamage);
         if (!damagedRolled) return undefined;
 
-        let rollOptions = { rollMode: this.rollMode, maximize: this.damageStyle === 'max', async: true };
+        let rollOptions = { rollMode: this.rollMode, maximize: this.damageStyle === 'max'};
 
         if (this.damageStyle === 'double') this.alter(2, 0);
         const roll = await this.roll(rollOptions);
@@ -1270,7 +1270,7 @@ export class ARSRollSave extends ARSRollCombat {
     }
 
     async rollSave() {
-        let rollOptions = { rollMode: this.rollMode, async: true };
+        let rollOptions = { rollMode: this.rollMode};
         const roll = await this.roll(rollOptions);
         // if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
 
@@ -1446,7 +1446,7 @@ export class ARSRollSkill extends ARSRollCombat {
     }
 
     async rollSkill() {
-        let rollOptions = { rollMode: this.rollMode, async: true };
+        let rollOptions = { rollMode: this.rollMode };
         const roll = await this.roll(rollOptions);
         // if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
 
@@ -1552,7 +1552,7 @@ export class ARSRollAbilityCheck extends ARSRollCombat {
     }
 
     async rollAbilityCheck() {
-        let rollOptions = { rollMode: this.rollMode, async: true };
+        let rollOptions = { rollMode: this.rollMode };
         const roll = await this.roll(rollOptions);
         // if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
 
