@@ -1019,7 +1019,7 @@ export class ARSRollDamage extends ARSRollCombat {
             'target',
             '',
             'damage',
-            this.actionSource
+            this.actionSource ? this.actionSource : this.weapon
         );
         const triggerAttackerFormula = utilitiesManager.getTriggerFormula(
             this.targetActor,
