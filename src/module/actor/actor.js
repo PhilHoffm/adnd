@@ -641,7 +641,7 @@ export class ARSActor extends Actor {
     _prepareMemorizationSlotData(data) {
         const systemVariant = ARS.settings.systemVariant;
 
-        // console.log("actor.js _prepareMemorizationSlotData 1", duplicate(data), this)
+        // console.log("actor.js _prepareMemorizationSlotData 1", foundry.utils.duplicate(data), this)
 
         // data.spellInfo.slots.arcane.1 ADD #
         data.memorizations = {};
@@ -708,7 +708,7 @@ export class ARSActor extends Actor {
             }
         }
 
-        // console.log("actor.js _prepareMemorizationSlotData 2", duplicate(data), this)
+        // console.log("actor.js _prepareMemorizationSlotData 2", foundry.utils.duplicate(data), this)
 
         this.hasSpellSlots = hasSpellSlots;
     }
@@ -879,7 +879,7 @@ export class ARSActor extends Actor {
      * @param {*} data
      */
     _prepareArmorClass(data) {
-        // console.log("actor.js _prepareArmorClass start", this.name, duplicate(data));
+        // console.log("actor.js _prepareArmorClass start", this.name, foundry.utils.duplicate(data));
 
         const useArmorDamage = game.ars.config.settings.systemVariant == '2' && game.ars.config.settings.useArmorDamage;
         const rollData = this.getRollData();
@@ -1898,7 +1898,7 @@ export class ARSActor extends Actor {
      * @param {object} data - Actor data object
      */
     async _createTokenPrototype(data) {
-        console.log('actor.js _createTokenPrototype', { data }, duplicate(data));
+        console.log('actor.js _createTokenPrototype', { data }, foundry.utils.duplicate(data));
         let createData = {};
 
         // Create prototype token for characters
@@ -1906,7 +1906,7 @@ export class ARSActor extends Actor {
             console.log('actor.js _createTokenPrototype createData:PC');
 
             // Set default values for character tokens
-            mergeObject(createData, {
+            foundry.utils.mergeObject(createData, {
                 'prototypeToken.displayName': CONST.TOKEN_DISPLAY_MODES.ALWAYS, // Always display name
                 'prototypeToken.displayBars': CONST.TOKEN_DISPLAY_MODES.ALWAYS, // Always display bars
                 'prototypeToken.disposition': CONST.TOKEN_DISPOSITIONS.FRIENDLY, // Set disposition as friendly
@@ -1952,7 +1952,7 @@ export class ARSActor extends Actor {
             }
 
             // Set default values for NPC tokens
-            mergeObject(
+            foundry.utils.mergeObject(
                 createData,
                 {
                     'prototypeToken.vision': visionRange ? true : false,
@@ -1972,7 +1972,7 @@ export class ARSActor extends Actor {
             // Create prototype token for lootable objects
         } else if (data.type === 'lootable') {
             // Set default values for lootable tokens
-            mergeObject(
+            foundry.utils.mergeObject(
                 createData,
                 {
                     'prototypeToken.vision': false,
@@ -3169,7 +3169,7 @@ export class ARSActor extends Actor {
 
     /** this is used in _preUpdate() to make sure max hps is correctly set */
     _getClassHPData(actor = this) {
-        // console.log("actor.js _getClassHPData", duplicate(actor));
+        // console.log("actor.js _getClassHPData", foundry.utils.duplicate(actor));
         let updates = null;
         const systemVariant = ARS.settings.systemVariant;
         if (this.activeClasses) {

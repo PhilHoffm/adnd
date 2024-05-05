@@ -233,7 +233,7 @@ export class ARSCombat extends Combat {
             }),
             roll: roll,
             rollMode: chatRollMode,
-            type: game.ars.const.CHAT_MESSAGE_TYPES.ROLL,
+            style: game.ars.const.CHAT_MESSAGE_STYLES.ROLL,
         };
 
         // If the combatant is hidden, use a private roll unless an alternative rollMode was explicitly requested
@@ -582,7 +582,6 @@ export class ARSCombat extends Combat {
                 AudioHelper.play({ src: initTurnSound, volume: initVolumeSound });
             }
 
-            
             const panOnInitiative = game.settings.get('ars', 'panOnInitiative');
             if (panOnInitiative && token.isOwner) {
                 canvas.animatePan({ x: token.x, y: token.y, scale: 0.5, duration: 1000 });

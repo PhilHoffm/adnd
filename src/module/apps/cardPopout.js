@@ -47,7 +47,7 @@ export class ARSCardPopout extends Application {
 
     /** @override */
     static get defaultOptions() {
-        return mergeObject(super.defaultOptions, {
+        return foundry.utils.mergeObject(super.defaultOptions, {
             classes: ['ars', 'popoutCard'],
             // height: '450',
             // width: '330',
@@ -84,7 +84,7 @@ export class ARSCardPopout extends Application {
     async getData() {
         let context = await super.getData();
         this.context.isPopout = true;
-        context = mergeObject(context, this.context);
+        context = foundry.utils.mergeObject(context, this.context);
 
         const descriptionSource =
             this.item?.system?.description && context.actionGroupData

@@ -194,7 +194,7 @@ export class ARSItemTrade extends Application {
     }
 
     static get defaultOptions() {
-        return mergeObject(super.defaultOptions, {
+        return foundry.utils.mergeObject(super.defaultOptions, {
             resizable: true,
             minimizable: true,
             id: 'item-trade-sheet',
@@ -474,7 +474,7 @@ export class ARSItemTrade extends Application {
                 itemsGet.push(itemObject);
             }
             // get clean copy before its modified in createEmbeddedDocuments
-            const itemsTraderReceived = duplicate(itemsGet);
+            const itemsTraderReceived = foundry.utils.duplicate(itemsGet);
             await this.trader.actor.createEmbeddedDocuments('Item', itemsGet);
             if (itemsTraderReceived.length) {
                 sendMessage = true;
@@ -515,7 +515,7 @@ export class ARSItemTrade extends Application {
                 content: content,
                 user: game.user.id,
                 speaker: ChatMessage.getSpeaker({ actor: this.trader.actor }),
-                type: game.ars.const.CHAT_MESSAGE_TYPES.OTHER,
+                style: game.ars.const.CHAT_MESSAGE_STYLES.OTHER,
             };
             //use user current setting? game.settings.get("core", "rollMode")
             const rollMode = game.settings.get('core', 'rollMode');

@@ -340,7 +340,7 @@ export class ARSDamage {
         let depletedEffect = []; // Array of depleted effect IDs.
         let updatedEffects = false; // Flag to check if any effects have been updated.
 
-        let effectsBundle = duplicate(this.target.actor.effects);
+        let effectsBundle = foundry.utils.duplicate(this.target.actor.effects);
         effectsBundle.forEach((effect, efindex) => {
             if (!effect.disabled && !effect.isSuppressed) {
                 effect.changes.forEach((change, index) => {

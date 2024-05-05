@@ -92,7 +92,7 @@ export class ARSActorBrowser extends Application {
             },
         };
         if (variant == '2') {
-            this.filters = mergeObject(this.filters, {
+            this.filters = foundry.utils.mergeObject(this.filters, {
                 npc: {
                     organization: {
                         value: '',
@@ -109,7 +109,7 @@ export class ARSActorBrowser extends Application {
     }
 
     static get defaultOptions() {
-        return mergeObject(super.defaultOptions, {
+        return foundry.utils.mergeObject(super.defaultOptions, {
             resizable: true,
             minimizable: true,
             id: 'actor-browser-sheet',
@@ -133,7 +133,7 @@ export class ARSActorBrowser extends Application {
         const data = await super.getData();
 
         // data.documentTypes = ['all', ...game.system.documentTypes.Actor];
-        const docTypes = ['all', ...game.system.documentTypes.Actor];
+        const docTypes = ['all', ...Object.keys(game.system.documentTypes.Actor)];
         // Convert the array to an object with keys and values being the same
         data.documentTypes = docTypes.reduce((acc, type) => {
             acc[type] = utilitiesManager.capitalize(type);
@@ -234,7 +234,7 @@ export class ARSActorBrowser extends Application {
         });
 
         // add listeners for the specific fields
-        for (const tag of game.system.documentTypes.Item) {
+        for (const tag of Object.keys(game.system.documentTypes.Item)) {
             if (this.filters[tag]) {
                 const specialFilters = this.filters[tag];
                 for (const filter of Object.keys(specialFilters)) {

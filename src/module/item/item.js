@@ -145,7 +145,7 @@ export class ARSItem extends Item {
 
         //TODO: find a place to do sanity checks on these missing entries
         // if (removedItems.length) {
-        //     const bundle = duplicate(this.system.itemList);
+        //     const bundle = foundry.utils.duplicate(this.system.itemList);
         //     const filteredItems = bundle.filter((item) => !removedItems.includes(item.id));
         //     await this.update({ 'system.itemList': filteredItems });
         // }

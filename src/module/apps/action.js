@@ -301,17 +301,17 @@ export async function onManage_action(object, actionToPerform = 'create', { inde
  * @returns
  */
 export function createActionEntry(object, index, actionGroup = '') {
-    let action = duplicate(game.system.template.Item['action']);
+    let action = foundry.utils.duplicate(game.system.template.Item['action']);
     if (action.templates instanceof Array) {
         action.templates.forEach((t) => {
-            action = mergeObject(action, game.system.template.Item.templates[t]);
+            action = foundry.utils.mergeObject(action, game.system.template.Item.templates[t]);
         });
     }
 
     // add save and ability check templates into action as well, will be action[x].save/action[x].abilityCheck
-    action = mergeObject(action, game.system.template.Item['saveCheck']);
-    action = mergeObject(action, game.system.template.Item['castShapeProperties']);
-    action = mergeObject(action, game.system.template.Item['abilityCheck']);
+    action = foundry.utils.mergeObject(action, game.system.template.Item['saveCheck']);
+    action = foundry.utils.mergeObject(action, game.system.template.Item['castShapeProperties']);
+    action = foundry.utils.mergeObject(action, game.system.template.Item['abilityCheck']);
     if (!action.id) {
         action.id = randomID(16);
     }
@@ -476,7 +476,7 @@ export async function populateFormulaEvals(object, actions) {
             if (action.formula) {
                 try {
                     let roll = new Roll(action.formula, rollData);
-                    await roll.evaluate({ async: true });
+                    await roll.evaluateSync();
                     action.formulaEvaluated = roll.formula;
                 } catch (err) {
                     console.error(`action.js populateFormulaEvals error ${err}`, {

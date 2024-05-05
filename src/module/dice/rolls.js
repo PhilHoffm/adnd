@@ -147,7 +147,7 @@ export class ARSRollCombat extends ARSRollBase {
         formulaTypes.forEach((ft) => {
             if (ft && ft?.formula?.length) {
                 formula += ' + ' + ft.formula.join(' + ');
-                rollData = mergeObject(rollData, ft.rollData);
+                rollData = foundry.utils.mergeObject(rollData, ft.rollData);
             }
         });
 
@@ -772,7 +772,7 @@ export class ARSRollAttack extends ARSRollCombat {
         formulaTypes.forEach((ft) => {
             if (ft && ft?.formula?.length) {
                 formula += (formula ? ' + ' : '') + ft.formula.join(' + ');
-                rollData = mergeObject(rollData, ft.rollData);
+                rollData = foundry.utils.mergeObject(rollData, ft.rollData);
             }
         });
 
@@ -1069,7 +1069,7 @@ export class ARSRollDamage extends ARSRollCombat {
         formulaTypes.forEach((ft) => {
             if (ft && ft?.formula?.length) {
                 formula += ' + ' + ft.formula.join(' + ');
-                rollData = mergeObject(rollData, ft.rollData);
+                rollData = foundry.utils.mergeObject(rollData, ft.rollData);
             }
         });
 
@@ -1255,7 +1255,7 @@ export class ARSRollSave extends ARSRollCombat {
         formulaTypes.forEach((ft) => {
             if (ft && ft?.formula?.length) {
                 formula += ' + ' + ft.formula.join(' + ');
-                rollData = mergeObject(rollData, ft.rollData);
+                rollData = foundry.utils.mergeObject(rollData, ft.rollData);
             }
         });
 
@@ -1428,7 +1428,7 @@ export class ARSRollSkill extends ARSRollCombat {
         formulaTypes.forEach((ft) => {
             if (ft && ft?.formula?.length) {
                 formula += ' + ' + ft.formula.join(' + ');
-                rollData = mergeObject(rollData, ft.rollData);
+                rollData = foundry.utils.mergeObject(rollData, ft.rollData);
             }
         });
         if (formula) {
@@ -1533,7 +1533,7 @@ export class ARSRollAbilityCheck extends ARSRollCombat {
         formulaTypes.forEach((ft) => {
             if (ft && ft?.formula?.length) {
                 formula += ' + ' + ft.formula.join(' + ');
-                rollData = mergeObject(rollData, ft.rollData);
+                rollData = foundry.utils.mergeObject(rollData, ft.rollData);
             }
         });
         if (formula) {

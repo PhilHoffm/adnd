@@ -7,7 +7,7 @@ import * as debug from '../debug.js';
 export class ARSNPCSheet extends ARSActorSheet {
     /** @override */
     static get defaultOptions() {
-        return mergeObject(super.defaultOptions, {
+        return foundry.utils.mergeObject(super.defaultOptions, {
             classes: ['ars', 'sheet', 'actor', 'npc', 'npc-sheet'],
             template: 'systems/ars/templates/actor/npc-sheet.hbs',
             actor: this.actor, // for actor access in character-sheet.hbs

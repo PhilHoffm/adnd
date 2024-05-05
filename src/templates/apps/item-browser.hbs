@@ -81,7 +81,7 @@
         </div>
 
         {{#each items as |item idx|}}
-            {{log "item-browser.hbs @root.filters.type:" @root.filters.type}}
+            {{!-- {{log "item-browser.hbs @root.filters.type:" @root.filters.type}} --}}
             <li class="item {{#if (ne @root.filters.type 'all') }}with-borders{{/if}} item-entries flexrow"
                 data-id="{{item.id}}" data-uuid="{{item.uuid}}" data-pack="{{item.pack}}">
 

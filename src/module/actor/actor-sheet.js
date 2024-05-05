@@ -19,7 +19,7 @@ export class ARSActorSheet extends ActorSheet {
 
     /** @override */
     static get defaultOptions() {
-        return mergeObject(super.defaultOptions, {
+        return foundry.utils.mergeObject(super.defaultOptions, {
             classes: ['ars', 'sheet', 'actor', 'actor-sheet'],
             template: 'systems/ars/templates/actor/character-sheet.hbs',
             actor: this.actor, // for actor access in character-sheet.hbs
@@ -1284,7 +1284,7 @@ export class ARSActorSheet extends ActorSheet {
             };
 
             // get spellInfo on this actor to modify.
-            const spellInfo = duplicate(this.actor.system.spellInfo);
+            const spellInfo = foundry.utils.duplicate(this.actor.system.spellInfo);
             // Iterating over the spellNames object to call helperFindSpells for each spell type
             Object.entries(spellNames).forEach(([spellType, spellNameList]) => {
                 if (!spellNameList) return;
@@ -1590,7 +1590,7 @@ export class ARSActorSheet extends ActorSheet {
             `,
                         user: game.user.id,
                         speaker: ChatMessage.getSpeaker({ actor: this.actor }),
-                        type: game.ars.const.CHAT_MESSAGE_TYPES.OTHER,
+                        style: game.ars.const.CHAT_MESSAGE_STYLES.OTHER,
                     };
                     ChatMessage.create(chatData);
                 }
@@ -2167,7 +2167,7 @@ export class ARSActorSheet extends ActorSheet {
             // dataBundle, advancementBundle, advancement =
             //   this._reconfigureHealth(sourceClass, dataBundle, advancementBundle, advancement, levelup);
             await this._configureHealth(sourceClass, advancementBundle, advancement, levelup, processingDrop);
-            // console.log("actor-sheet.js", "_updateForLevelChange dataBundle=--", duplicate(dataBundle));
+            // console.log("actor-sheet.js", "_updateForLevelChange dataBundle=--", foundry.utils.duplicate(dataBundle));
 
             // pop last entry in advancement records if removing level
             if (!levelup) {
@@ -2268,7 +2268,7 @@ export class ARSActorSheet extends ActorSheet {
             }
         }
 
-        // console.log("actor-sheet.js", "_configureHealth dataBundle=--", duplicate(dataBundle));
+        // console.log("actor-sheet.js", "_configureHealth dataBundle=--", foundry.utils.duplicate(dataBundle));
     }
 
     /**

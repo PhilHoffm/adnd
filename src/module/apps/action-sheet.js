@@ -11,7 +11,7 @@ export class ActionSheet extends FormApplication {
     }
     /** @override */
     static get defaultOptions() {
-        return mergeObject(super.defaultOptions, {
+        return foundry.utils.mergeObject(super.defaultOptions, {
             actionId: undefined,
             classes: ['ars', 'action-sheet'],
             closeOnSubmit: false,
@@ -104,7 +104,7 @@ export class ActionSheet extends FormApplication {
             setProperty(dataUpdate[actionId], key, value);
         }
 
-        // console.log('action-sheet.js _updateObject UPDATE->', duplicate(dataUpdate));
+        // console.log('action-sheet.js _updateObject UPDATE->', foundry.utils.duplicate(dataUpdate));
         // now set all the changes just made on the item.
         // const applied = await source.update({ "system.actions": dataUpdate });
         await source.update({ 'system.actions': dataUpdate });
@@ -199,11 +199,11 @@ export class ActionSheet extends FormApplication {
 
         switch (actionToPerform) {
             case 'create':
-                let newActionEffect = duplicate(game.system.template.Item['actionEffect']);
+                let newActionEffect = foundry.utils.duplicate(game.system.template.Item['actionEffect']);
 
                 if (newActionEffect.templates instanceof Array) {
                     newActionEffect.templates.forEach((t) => {
-                        newActionEffect = mergeObject(newActionEffect, game.system.template.Item.templates[t]);
+                        newActionEffect = foundry.utils.mergeObject(newActionEffect, game.system.template.Item.templates[t]);
                     });
                 }
 
@@ -214,7 +214,7 @@ export class ActionSheet extends FormApplication {
 
                 // console.log("action-sheet.js", "onManage_ActionEffects", "newActionEffect", newActionEffect);
 
-                // let actionBundle = duplicate(foundry.utils.getProperty(item, "system.actionEffects") || []);
+                // let actionBundle = foundry.utils.duplicate(foundry.utils.getProperty(item, "system.actionEffects") || []);
                 let actionBundle = foundry.utils.deepClone(foundry.utils.getProperty(item, 'system.actions') || []);
                 actionBundle = Object.values(actionBundle);
                 actionBundle[actionId].effectList.push(newActionEffect);

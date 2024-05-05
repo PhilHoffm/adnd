@@ -225,7 +225,7 @@ export class ARSActiveEffect extends ActiveEffect {
 export class ARSActiveEffectConfig extends ActiveEffectConfig {
     /** @override */
     static get defaultOptions() {
-        return mergeObject(super.defaultOptions, {
+        return foundry.utils.mergeObject(super.defaultOptions, {
             classes: ['sheet', 'active-effect-sheet'],
             title: 'EFFECT.ConfigTitle',
             template: 'systems/ars/templates/effects/active-effect-config.hbs',
@@ -910,7 +910,7 @@ export function getAuraInfo(effect) {
     let auraInfo = undefined;
     // console.log("effects.js getAuraInfo", { effect })
     //only a single aura allowed per "effect"
-    const change = effect.hasAura;// changes.find((c) => c.key.toLowerCase() === 'special.aura');
+    const change = effect.hasAura; // changes.find((c) => c.key.toLowerCase() === 'special.aura');
     if (change && change.value) {
         try {
             // let [distance, color, faction, opacity, shape] = change.value.toLowerCase().trim().split(" ");

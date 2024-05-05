@@ -459,7 +459,7 @@ export class ARSTokenDocument extends TokenDocument {
             'power',
         ];
 
-        let reducedData = duplicate(data);
+        let reducedData = foundry.utils.duplicate(data);
         // delete entries we ignore
         ignoreThese.forEach((entry) => {
             delete reducedData[entry];
@@ -800,7 +800,7 @@ export class ARSTokenDocument extends TokenDocument {
                     const auraChanges = effect.changes
                         .filter((c) => c.key.toLowerCase().startsWith('aura.'))
                         .map((oC) => {
-                            const aC = duplicate(oC);
+                            const aC = foundry.utils.duplicate(oC);
                             aC.key = aC.key.toLowerCase()?.replace(/^aura\./, '');
                             return aC;
                         });

@@ -11,7 +11,7 @@ export function migrationChecks() {
     const systemMigrationVersion = game.settings.get('ars', 'systemMigrationVersion');
     console.log('migration.js migrationChecks===========', { needsUpgrade, systemMigrationVersion }, game.system.version);
 
-    const needsMigration = systemMigrationVersion && isNewerVersion(needsUpgrade, systemMigrationVersion);
+    const needsMigration = systemMigrationVersion && foundry.utils.isNewerVersion(needsUpgrade, systemMigrationVersion);
 
     console.log('migration.js migrationChecks', { needsUpgrade, systemMigrationVersion, needsMigration }, game.system.version);
 
@@ -191,7 +191,7 @@ export const migrateActorData = function (actor, migrationData) {
         _migrateActorEffects(actor, updateData);
         if (
             game.settings.get('ars', 'systemMigrationVersion') &&
-            isNewerVersion('2023.08.17', game.settings.get('ars', 'systemMigrationVersion'))
+            foundry.utils.isNewerVersion('2023.08.17', game.settings.get('ars', 'systemMigrationVersion'))
         )
             _migrateActorCurrency(actor, updateData);
     }
@@ -257,7 +257,7 @@ export const migrateSceneData = function (scene, migrationData) {
             t.actorId = null;
             t.delta = {};
         } else if (!t.actorLink) {
-            const actorData = duplicate(t.delta);
+            const actorData = foundry.utils.duplicate(t.delta);
             actorData.type = token.actor?.type;
             const update = migrateActorData(actorData, migrationData);
             ['items', 'effects'].forEach((embeddedName) => {
@@ -289,7 +289,7 @@ function _migrateTokenObjects(tokenObject, updateData, token) {
     console.log(`migration.js checking _migrateTokenObjects ${tokenObject.name}`, { tokenObject, token, updateData });
     if (
         game.settings.get('ars', 'systemMigrationVersion') &&
-        isNewerVersion('2023.08.17', game.settings.get('ars', 'systemMigrationVersion'))
+        foundry.utils.isNewerVersion('2023.08.17', game.settings.get('ars', 'systemMigrationVersion'))
     ) {
         _migrateNPCCurrency(token, updateData);
     }
@@ -445,7 +445,7 @@ function _migrateAction(object, action, updateData) {
  */
 async function _migrateActorEffects(actor, updateData) {
     if (actor.effects) {
-        // let effectsBundle = duplicate(actor.effects);
+        // let effectsBundle = foundry.utils.duplicate(actor.effects);
         // if (effectsBundle.length) {
         // for (const effect of effectsBundle) {
         // for (const change of effect.changes) {
@@ -465,7 +465,7 @@ async function _migrateActorEffects(actor, updateData) {
  * @param {*} updateData
  */
 function _migrateItemEffects(item, updateData) {
-    let effectsBundle = duplicate(item.effects);
+    let effectsBundle = foundry.utils.duplicate(item.effects);
     if (effectsBundle.length) {
         for (const effect of effectsBundle) {
             for (const change of effect.changes) {
@@ -485,7 +485,7 @@ function _migrateItemEffects(item, updateData) {
 async function _migrateLegacyEffects(source) {
     if (
         game.settings.get('ars', 'systemMigrationVersion') &&
-        isNewerVersion('2024.04.31', game.settings.get('ars', 'systemMigrationVersion'))
+        foundry.utils.isNewerVersion('2024.04.31', game.settings.get('ars', 'systemMigrationVersion'))
     ) {
         if (source.effects && source.items) {
             const deleteIds = _duplicatedEffects(source);
@@ -525,7 +525,7 @@ function _duplicatedEffects(parent) {
  */
 function _migrateEffectChange_230401(object, effect, change, updateData) {
     const systemMigrationVersion = game.settings.get('ars', 'systemMigrationVersion');
-    if (systemMigrationVersion && !isNewerVersion('23.04.01', systemMigrationVersion)) return;
+    if (systemMigrationVersion && !foundry.utils.isNewerVersion('23.04.01', systemMigrationVersion)) return;
 
     let detailsCheck = undefined;
     try {
@@ -871,7 +871,7 @@ function _migrateItemClass(item, updateData) {
         if (item.system.features.hpConFormula === '@abilities.con.hp') {
             console.log(`Updating ${item.name} with ${item.system.features.hpConFormula}`);
             // console.log("", { updateData })
-            mergeObject(updateData, {
+            foundry.utils.mergeObject(updateData, {
                 system: {
                     features: {
                         hpConFormula: '',
@@ -885,7 +885,7 @@ function _migrateItemClass(item, updateData) {
 /** ------------------- ChangeLog ----------------------- */
 class ARSChangeLogView extends Application {
     static get defaultOptions() {
-        return mergeObject(super.defaultOptions, {
+        return foundry.utils.mergeObject(super.defaultOptions, {
             resizable: true,
             minimizable: true,
             id: 'changelog-view-sheet',
@@ -921,7 +921,7 @@ export function changeLogLoadView() {
  */
 export function changeLogChecks() {
     const logVersion = game.settings.get('ars', 'systemChangeLogVersion');
-    const needsReview = !logVersion || logVersion != game.system.version; //isNewerVersion('2023.01.01', logVersion);
+    const needsReview = !logVersion || logVersion != game.system.version; //foundry.utils.isNewerVersion('2023.01.01', logVersion);
 
     console.log('migration.js changeLogChecks', { logVersion, needsReview }, game.system.version);
 

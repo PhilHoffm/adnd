@@ -368,7 +368,7 @@ export class ARSDice {
             speaker: sourceSpeaker,
             roll: roll,
             rollMode: roll.rollMode,
-            type: game.ars.const.CHAT_MESSAGE_TYPES.ROLL,
+            style: game.ars.const.CHAT_MESSAGE_STYLES.ROLL,
             flags: {
                 world: {
                     context: {
@@ -815,7 +815,7 @@ export class ARSDice {
             roll: roll,
             rollMode: roll.rollMode,
             sound: sound,
-            type: game.ars.const.CHAT_MESSAGE_TYPES.ROLL,
+            style: game.ars.const.CHAT_MESSAGE_STYLES.ROLL,
             flags: {
                 world: {
                     context: {
@@ -857,7 +857,7 @@ export class ARSDice {
          *
          */
         function effectChangeReductionHelper(effect, chindex) {
-            const changeBundle = duplicate(effect.changes);
+            const changeBundle = foundry.utils.duplicate(effect.changes);
             changeBundle[chindex].value -= 1;
             effect.update({ changes: changeBundle });
         }

@@ -212,7 +212,7 @@ export default function () {
     Handlebars.registerHelper('getproperty', function (data, varpath) {
         if (data && varpath) {
             try {
-                const value = getProperty(data, varpath);
+                const value = foundry.utils.getProperty(data, varpath);
                 return value;
             } catch (err) {
                 return `handlebars.js getproperty error: ${err}`;

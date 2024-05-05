@@ -128,6 +128,6 @@ export async function createARSMacro(dropData, slot) {
     const macro =
         game.macros.find((m) => m.name === macroData.name && m.command === macroData.command && m.author.isSelf) ||
         (await Macro.create(macroData));
-    // console.log("macros.js createARSMacro", duplicate(macro))
+    // console.log("macros.js createARSMacro", foundry.utils.duplicate(macro))
     game.user.assignHotbarMacro(macro, slot);
 }

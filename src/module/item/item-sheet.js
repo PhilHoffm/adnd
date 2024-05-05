@@ -32,7 +32,7 @@ export class ARSItemSheet extends ItemSheet {
     /** @override */
     static get defaultOptions() {
         // console.log("item-sheet.js defaultOptions this", this);
-        return mergeObject(super.defaultOptions, {
+        return foundry.utils.mergeObject(super.defaultOptions, {
             classes: ['ars', 'sheet', 'item', 'item-sheet'],
             closeOnSubmit: false,
             submitOnClose: true,
@@ -464,7 +464,7 @@ export class ARSItemSheet extends ItemSheet {
         // Get the type of item to create.
         const type = header.dataset.type;
         // Grab any data associated with this control.
-        const data = duplicate(header.dataset);
+        const data = foundry.utils.duplicate(header.dataset);
         // Initialize a default name.
         const name = `New ${type.capitalize()}`;
 
@@ -541,10 +541,10 @@ export class ARSItemSheet extends ItemSheet {
         } else if (data.type === 'Actor' && this.object.type === 'encounter') {
             const npcBundle = foundry.utils.deepClone(this.object.system.npcList || []);
 
-            let npc = duplicate(game.system.template.Item['npclist']);
+            let npc = foundry.utils.duplicate(game.system.template.Item['npclist']);
             if (npc.templates instanceof Array) {
                 npc.templates.forEach((t) => {
-                    npc = mergeObject(npc, game.system.template.Item.templates[t]);
+                    npc = foundry.utils.mergeObject(npc, game.system.template.Item.templates[t]);
                 });
             }
             let npcRecord = {};
@@ -913,7 +913,7 @@ export class ARSItemSheet extends ItemSheet {
                     newRank = foundry.utils.deepClone(game.system.template.Item['rank']);
                     if (newRank.templates instanceof Array) {
                         newRank.templates.forEach((t) => {
-                            newRank = mergeObject(newRank, game.system.template.Item.templates[t]);
+                            newRank = foundry.utils.mergeObject(newRank, game.system.template.Item.templates[t]);
                         });
                     }
 

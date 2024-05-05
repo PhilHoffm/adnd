@@ -148,12 +148,12 @@ export class ARSChatMessage extends ChatMessage {
         const messageData = {
             message: context,
             user: game.user,
-            author: this.user,
+            author: this.author,
             alias: this.alias,
             token: token,
             cssClass: [
-                this.type === CONST.CHAT_MESSAGE_TYPES.IC ? 'ic' : null,
-                this.type === CONST.CHAT_MESSAGE_TYPES.EMOTE ? 'emote' : null,
+                this.style === CONST.CHAT_MESSAGE_STYLES.IC ? 'ic' : null,
+                this.style === CONST.CHAT_MESSAGE_STYLES.EMOTE ? 'emote' : null,
                 isWhisper ? 'whisper' : null,
                 this.blind ? 'blind' : null,
             ].filterJoin(' '),
@@ -173,7 +173,7 @@ export class ARSChatMessage extends ChatMessage {
         }
 
         // Define a border color
-        if (this.type === CONST.CHAT_MESSAGE_TYPES.OOC) {
+        if (this.style === CONST.CHAT_MESSAGE_STYLES.OOC) {
             messageData.borderColor = this.user?.color;
         }
 
@@ -480,4 +480,3 @@ export class ARSTokenConfig extends TokenConfig {
         return sheetData;
     }
 } // ARSTokenConfig
-

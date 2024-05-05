@@ -289,7 +289,7 @@ Hooks.once('init', async function () {
     const deadIndex = CONFIG.statusEffects.findIndex((entry) => {
         return entry.id === 'dead';
     });
-    if (deadIndex > -1) CONFIG.statusEffects[deadIndex].icon = ARS.icons.general.combat.effects.defeated;
+    if (deadIndex > -1) CONFIG.statusEffects[deadIndex].img = ARS.icons.general.combat.effects.defeated;
 
     // set some global consts to be used
 

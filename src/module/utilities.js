@@ -639,7 +639,7 @@ export async function evaluateFormulaValueAsync(formula, data = {}, options = {}
         let fRoll;
         try {
             // fRoll = new Roll(String(formula), data).roll({ async: false });
-            fRoll = await new Roll(String(formula), data).roll({ async: true });
+            fRoll = await new Roll(String(formula), data).evaluateSync();
             // console.log("utilities.js evaluateFormulaValue 2", { formula, data, fRoll });
         } catch (err) {
             // ui.notifications.error(`utilities.js evaluateFormulaValueAsync() formula process error: ${err}`);
@@ -671,7 +671,7 @@ export function evaluateFormulaValue(formula, data = {}, options = {}) {
     if (formula) {
         let fRoll;
         try {
-            fRoll = new Roll(String(formula), data).roll({ async: false });
+            fRoll = new Roll(String(formula), data).evaluate();
             // console.log("utilities.js evaluateFormulaValue 2", { formula, data, fRoll });
         } catch (err) {
             // ui.notifications.error(`utilities.js evaluateFormulaValue() formula process error: ${err}`);
@@ -782,7 +782,7 @@ export function postNPCTokenCreate(token) {
      *
      */
     const rollData =
-        mergeObject(token.actor.getRollData(), {
+        foundry.utils.mergeObject(token.actor.getRollData(), {
             // system: {
             attributes: {
                 hp: { max: hp },
@@ -1076,9 +1076,9 @@ export function chatMessage(
         content: `<div><h2>${title}</h2></div>` + `${imageHTML ? imageHTML : ''}` + `<div>${message}</div>`,
         user: game.user.id,
         speaker: speaker,
-        type: game.ars.const.CHAT_MESSAGE_TYPES.OTHER,
+        style: game.ars.const.CHAT_MESSAGE_STYLES.OTHER,
     };
-    mergeObject(chatData, { ...chatCustomData });
+    foundry.utils.mergeObject(chatData, { ...chatCustomData });
 
     console.log('utilities.js chatMessage()', { speaker, title, message, img, chatCustomData, chatData });
 
@@ -1117,7 +1117,7 @@ export function chatMessagePrivate(
         content: `<div><h2>${title}</h2></div>` + `${imageHTML}` + `<div>${message}</div>`,
         user: game.user.id,
         speaker: speaker,
-        type: CONST.CHAT_MESSAGE_TYPES.WHISPER,
+        style: CONST.CHAT_MESSAGE_STYLES.WHISPER,
         whisper: targetUsers.map((u) => u.id),
         ...chatCustomData,
     };
@@ -1148,7 +1148,7 @@ export async function chatMessageForSideVSideInitiative(speaker, title, roll) {
         roll: roll,
         rollMode: game.settings.get('core', 'rollMode'),
         speaker: speaker,
-        type: game.ars.const.CHAT_MESSAGE_TYPES.OTHER,
+        style: game.ars.const.CHAT_MESSAGE_STYLES.OTHER,
     };
     //use user current setting? game.settings.get("core", "rollMode")
     // ChatMessage.applyRollMode(chatData, game.settings.get("core", "rollMode"));
@@ -1455,7 +1455,7 @@ export async function rollCombatantInitiative(
     //     updateTurn: !startingTurnIndex,
     //     messageOptions: { rawformula: formula, flavor: initOptions.flavor, rollMode: init.rollMode },
     // });
-    const rollData = mergeObject(combatant.actor?.getRollData(), {
+    const rollData = foundry.utils.mergeObject(combatant.actor?.getRollData(), {
         speedfactor: initOptions.initSpeedMod,
         casttime: initOptions.initSpeedMod,
         situational: init.mod,

@@ -454,7 +454,7 @@ export class PartySidebar extends SidebarTab {
                `,
             user: game.user.id,
             speaker: ChatMessage.getSpeaker({ actor: actor }),
-            type: game.ars.const.CHAT_MESSAGE_TYPES.OTHER,
+            style: game.ars.const.CHAT_MESSAGE_STYLES.OTHER,
         };
         //use user current setting? game.settings.get("core", "rollMode")
         // ChatMessage.applyRollMode(chatData, 'selfroll')
