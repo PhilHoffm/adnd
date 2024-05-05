@@ -2238,7 +2238,7 @@ export class ARSActorSheet extends ActorSheet {
                 const levelIndex = advancement.level - 1;
 
                 const hpFormula = currentRanks[levelIndex].hdformula;
-                const roll = await new Roll(String(hpFormula), this.actor.getRollData()).roll({ async: true });
+                const roll = await new Roll(String(hpFormula), this.actor.getRollData()).evaluate();
                 let speaker = ChatMessage.getSpeaker({ actor: this.actor });
                 // we calculate hp based on number classes/etc in _prepareClassData using the advancement[] array
                 const addHP = roll.total;
