@@ -639,7 +639,7 @@ export async function evaluateFormulaValueAsync(formula, data = {}, options = {}
         let fRoll;
         try {
             // fRoll = new Roll(String(formula), data).roll({ async: false });
-            fRoll = await new Roll(String(formula), data).evaluateSync();
+            fRoll = await new Roll(String(formula), data).evaluate();
             // console.log("utilities.js evaluateFormulaValue 2", { formula, data, fRoll });
         } catch (err) {
             // ui.notifications.error(`utilities.js evaluateFormulaValueAsync() formula process error: ${err}`);
@@ -2674,7 +2674,7 @@ export function playAudioDeath(rollMode = 'publicroll') {
     });
     if (audioPlayTriggers) {
         const audioTriggerDeath = game.settings.get('ars', 'audioTriggerDeath');
-        AudioHelper.play(
+        foundry.audio.AudioHelper.play(
             {
                 src: audioTriggerDeath,
                 volume: audioTriggersVolume,
@@ -2693,7 +2693,7 @@ export function playAudioUnconscious(rollMode = 'publicroll') {
     });
     if (audioPlayTriggers) {
         const audioTriggerUnconscious = game.settings.get('ars', 'audioTriggerUnconscious');
-        AudioHelper.play(
+        foundry.audio.AudioHelper.play(
             {
                 src: audioTriggerUnconscious,
                 volume: audioTriggersVolume,

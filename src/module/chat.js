@@ -40,7 +40,7 @@ export function renderChatMessages(message, html, data) {
 
     //TODO add data.sound to specials for this to trigger
     // if (message.data.sound)
-    //     AudioHelper.play({ src: message.data.sound });
+    //     foundry.audio.AudioHelper.play({ src: message.data.sound });
 }
 
 /**

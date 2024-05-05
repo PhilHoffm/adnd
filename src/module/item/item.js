@@ -585,7 +585,7 @@ export class ARSItem extends Item {
 
     /**
      * Method to play audio.
-     * Utilizes the AudioHelper.play() function.
+     * Utilizes the foundry.audio.AudioHelper.play() function.
      */
     playAudio() {
         // Use optional chaining to ensure that system, audio, and file properties exist
@@ -602,9 +602,9 @@ export class ARSItem extends Item {
                 volume: parseFloat(this.system.audio?.volume) || 0.5,
             };
 
-            // Play the audio file using AudioHelper.play()
+            // Play the audio file using foundry.audio.AudioHelper.play()
             // The second parameter is a boolean for autoplay. Setting it as false to manually control the audio playback
-            AudioHelper.play(audioConfig, false);
+            foundry.audio.AudioHelper.play(audioConfig, false);
         }
     }
 
@@ -636,8 +636,8 @@ export class ARSItem extends Item {
                     // If roll is public, audio is played to all users
                     const isPublicRoll = rollMode === 'publicroll';
 
-                    // Call AudioHelper to play audio
-                    AudioHelper.play(audioParams, isPublicRoll);
+                    // Call foundry.audio.AudioHelper to play audio
+                    foundry.audio.AudioHelper.play(audioParams, isPublicRoll);
                 }, delay);
             }
         }

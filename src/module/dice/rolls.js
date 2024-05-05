@@ -799,7 +799,7 @@ export class ARSRollAttack extends ARSRollCombat {
     async rollAttack() {
         // await this.getAttackMods();
 
-        const roll = await this.roll({ async: true, rollMode: this.rollMode });
+        const roll = await this.evaluate({rollMode: this.rollMode });
 
         const acHit = this.actor.acHit(this.total);
         const naturalRoll = this.dice[0].total;

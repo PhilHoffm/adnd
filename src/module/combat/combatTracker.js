@@ -233,7 +233,7 @@ export class ARSCombat extends Combat {
             }),
             roll: roll,
             rollMode: chatRollMode,
-            style: game.ars.const.CHAT_MESSAGE_STYLES.ROLL,
+            style: game.ars.const.CHAT_MESSAGE_STYLES.IC,
         };
 
         // If the combatant is hidden, use a private roll unless an alternative rollMode was explicitly requested
@@ -566,7 +566,7 @@ export class ARSCombat extends Combat {
             const initRoundSound = game.settings.get('ars', 'initRoundSound');
             const playRoundSound = game.settings.get('ars', 'playRoundSound');
             if (playRoundSound) {
-                AudioHelper.play({ src: initRoundSound, volume: initVolumeSound });
+                foundry.audio.AudioHelper.play({ src: initRoundSound, volume: initVolumeSound });
             }
             // start of the new round
             if (game.user.isGM) {
@@ -579,7 +579,7 @@ export class ARSCombat extends Combat {
             const playTurnSound = game.settings.get('ars', 'playTurnSound');
             if (token.isOwner && playTurnSound && this.turn !== 0) {
                 const initTurnSound = game.settings.get('ars', 'initTurnSound');
-                AudioHelper.play({ src: initTurnSound, volume: initVolumeSound });
+                foundry.audio.AudioHelper.play({ src: initTurnSound, volume: initVolumeSound });
             }
 
             const panOnInitiative = game.settings.get('ars', 'panOnInitiative');

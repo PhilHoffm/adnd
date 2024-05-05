@@ -368,7 +368,7 @@ export class ARSDice {
             speaker: sourceSpeaker,
             roll: roll,
             rollMode: roll.rollMode,
-            style: game.ars.const.CHAT_MESSAGE_STYLES.ROLL,
+            style: game.ars.const.CHAT_MESSAGE_STYLES.IC,
             flags: {
                 world: {
                     context: {
@@ -641,7 +641,7 @@ export class ARSDice {
             if (['publicroll', 'selfroll', 'gmroll'].includes(rollMode)) {
                 utilitiesManager.delayExecution(
                     () =>
-                        AudioHelper.play(
+                        foundry.audio.AudioHelper.play(
                             {
                                 src: success ? audioTriggerCheckSuccess : audioTriggerCheckFail,
                                 volume: audioTriggersVolume,
@@ -661,7 +661,10 @@ export class ARSDice {
             const audioTriggerCast = game.settings.get('ars', 'audioTriggerCast');
 
             if (['publicroll', 'selfroll', 'gmroll'].includes(rollMode)) {
-                AudioHelper.play({ src: audioTriggerCast, volume: audioTriggersVolume }, rollMode === 'publicroll');
+                foundry.audio.AudioHelper.play(
+                    { src: audioTriggerCast, volume: audioTriggersVolume },
+                    rollMode === 'publicroll'
+                );
             }
         }
     }
@@ -709,7 +712,7 @@ export class ARSDice {
             if (['publicroll', 'selfroll', 'gmroll'].includes(rollMode)) {
                 utilitiesManager.delayExecution(
                     () =>
-                        AudioHelper.play(
+                        foundry.audio.AudioHelper.play(
                             {
                                 src: success ? (crit ? audioTriggerMeleeCrit : audioTriggerMeleeHit) : audioTriggerMeleeMiss,
                                 volume: audioTriggersVolume,
@@ -746,7 +749,7 @@ export class ARSDice {
             if (['publicroll', 'selfroll', 'gmroll'].includes(rollMode)) {
                 utilitiesManager.delayExecution(
                     () =>
-                        AudioHelper.play(
+                        foundry.audio.AudioHelper.play(
                             {
                                 src: success ? (crit ? audioTriggerRangeCrit : audioTriggerRangeHit) : audioTriggerRangeMiss,
                                 volume: audioTriggersVolume,
@@ -815,7 +818,7 @@ export class ARSDice {
             roll: roll,
             rollMode: roll.rollMode,
             sound: sound,
-            style: game.ars.const.CHAT_MESSAGE_STYLES.ROLL,
+            style: game.ars.const.CHAT_MESSAGE_STYLES.IC,
             flags: {
                 world: {
                     context: {
