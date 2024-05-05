@@ -11,6 +11,229 @@
     --ars_goldenrod: #daa520;
 }
 
+.grid-container-exp {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-gap: 16px;
+    overflow: hidden;
+}
+
+.grid-container-exp .grid-item-exp {
+    height: 20px;
+
+    position: relative;
+}
+
+.grid-container-exp .grid-item-exp::after {
+    content: '';
+    position: absolute;
+    height: calc(100% + 16px);
+    width: 2px;
+    background: grey;
+    right: -9px;
+}
+
+//
+// start here
+//
+// todo: shelve this css when completely finished -
+
+#sidebar.app,
+.app.tab.sidebar-tab.sidebar-popout {
+    background: #1f1c22 !important;
+}
+
+// #sidebar.app,
+// .app.tab.sidebar-tab.sidebar-popout {
+//     background: url(/ui/parchment.jpg) repeat !important;
+//     box-shadow: 0 0 20px var(--color-shadow-dark);
+//     color: var(--color-text-dark-1) !important;
+//     z-index: var(--z-index-app);
+// }
+
+// .combat-sidebar li.combatant .token-name .combatant-control {
+//     color: #f9f9f9;
+// }
+// .combat-sidebar li.combatant .token-resource {
+//     color: var(--color-text-dark-1);
+//     border-right: 1px solid var(--color-border-dark-2);
+// }
+// .combat-sidebar #combat-controls a {
+//     flex: 1;
+//     color: var(--color-text-dark-1);
+// }
+// .combat-sidebar li.combatant .roll {
+//     background-color: #666666;
+//     border-radius: 6px;
+// }
+
+// .compendium-sidebar .directory-item.compendium.locked .compendium-name {
+//     background: transparent;
+//     text-align: left;
+// }
+
+.ars.popoutCard {
+    height: auto;
+}
+
+// chat card revamp
+.message-header.flexrow {
+    background: white;
+    padding: 3px;
+}
+.attack-text-breakdown {
+    display: flex;
+}
+.attack-text-breakdown .column {
+}
+.apply-dmg,
+.actor-save-img,
+.message-sender .a25-image {
+    display: none;
+}
+
+.message-sender > .flexrow .secure-name {
+    text-align: left !important;
+}
+
+.chat-message {
+    background-image: url(ui/frame_a.png) !important;
+    background-color: white !important;
+    background-size: 100% 100% !important;
+    background-repeat: no-repeat;
+    padding: 20px;
+
+    // position: relative;
+    // box-sizing: border-box;
+    // width: 100%;
+    // min-height: 6em;
+    // margin-top: 5px;
+    // border: 15px solid black;
+    // border-image-source: url(https://app.roll20.net/images/dndstyling/vital-top.svg);
+    // border-image-slice: 35 15;
+    // border-image-width: auto;
+    // border-image-repeat: round;
+}
+.chat-message .message-content {
+    background: white;
+}
+
+.attack-result-container {
+    background-color: white !important;
+    border: none;
+}
+
+.attackResult {
+    border: none !important;
+}
+
+.attack-results {
+    color: white;
+}
+.sheet-card.attack-card .hitSuccess .attack-results {
+    background-color: #7e9f86 !important;
+}
+.sheet-card.attack-card .hitFailed .attack-results {
+    background-color: #864c4c !important;
+}
+
+.sheet-card.attack-card .hitSuccess .attack-result-container {
+    background-color: #e1e9de !important;
+}
+
+.sheet-card.attack-card .hitFailed .attack-result-container {
+    background-color: #d3b4b4 !important;
+}
+
+.attack-text-weapon-name {
+    text-align: center;
+    font-size: 1.2em;
+}
+
+.sheet-card.attack-card .attack-result-container,
+.sheet-card.attack-card .action-title.general-subheader {
+    // text-align: left !important;
+}
+
+.sheet-card.attack-card > .flexrow {
+    display: none !important;
+}
+
+.attack-text {
+    line-height: 1.7;
+    font-size: 1.2em;
+    font-weight: 500;
+}
+
+.dice-roll .dice-formula {
+    border: none;
+    box-shadow: none;
+}
+
+.dice-roll .dice-formula input {
+    background: #cccccc59;
+    border: 1px solid white;
+    box-shadow: none;
+    margin: 0 !important;
+}
+
+.dice-result > div {
+    background: url(../ui/parchment.jpg) repeat !important;
+    border: none !important;
+}
+
+// skill check revamp
+.succeedCheck .flexrow,
+.failedCheck .flexrow {
+    color: white;
+}
+.failedCheck .flexrow {
+    background-color: #864c4c !important;
+}
+.succeedCheck .flexrow {
+    background-color: #7e9f86 !important;
+}
+
+// party sheet revamp
+div.party-sidebar,
+div.party-tracker {
+    padding: 10px;
+    // background: url(/ui/parchment.jpg) repeat !important;
+    // color: black;
+}
+.party-sidebar div,
+.party-tracker div {
+    // color: black !important;
+}
+
+.party-members nav > * {
+    margin-left: 12px;
+}
+.party-members nav > div {
+    margin-top: 6px;
+    margin-bottom: 21px;
+}
+.sidebar-tab .party-tracker .party-members .entry .member {
+    font-size: 1em;
+}
+.party-awards,
+.party-logs {
+    padding: 8px;
+}
+
+.parchment {
+    // background: url(../ui/parchment.jpg) repeat;
+}
+
+// combat tracker tweaks
+ol#combat-tracker .combatant {
+    margin-bottom: 10px;
+}
+
+//
+// stop here
+//
+
 .fa-plus,
 .fa-minus {
     transition: transform 0.3s ease;

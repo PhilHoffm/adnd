@@ -2,8 +2,7 @@
 
 <div class="sheet-card">
     <div class="testResult {{#if passedcheck}}succeedCheck{{else}}failedCheck{{/if}}">
-        <div class="flexrow"
-            style="{{#if passedcheck}}background-color: #2bce46;{{else}}background-color: #d90005;color: white;{{/if}}">
+        <div class="flexrow">
             <div class="actor-save-img">
                 {{#if roll.target.document.texture.src}}
                     <img src="{{roll.target.document.texture.src}}" width="50" height="50" />
