@@ -799,7 +799,7 @@ export class ARSRollAttack extends ARSRollCombat {
     async rollAttack() {
         // await this.getAttackMods();
 
-        const roll = await this.evaluate({rollMode: this.rollMode });
+        const roll = await this.evaluate({ rollMode: this.rollMode });
 
         const acHit = this.actor.acHit(this.total);
         const naturalRoll = this.dice[0].total;
@@ -829,7 +829,7 @@ export class ARSRollAttack extends ARSRollCombat {
     async rollActionAttack() {
         // await this.getAttackMods();
 
-        const roll = await this.evaluate({rollMode: this.rollMode });
+        const roll = await this.evaluate({ rollMode: this.rollMode });
 
         const acHit = this.actor.acHit(this.total);
         const naturalRoll = this.dice[0].total;
@@ -1019,7 +1019,7 @@ export class ARSRollDamage extends ARSRollCombat {
             'target',
             '',
             'damage',
-            this.actionSource
+            this.actionSource ? this.actionSource : this.weapon
         );
         const triggerAttackerFormula = utilitiesManager.getTriggerFormula(
             this.targetActor,
@@ -1092,7 +1092,7 @@ export class ARSRollDamage extends ARSRollCombat {
         const damagedRolled = await this.getDamageMods(isDamage);
         if (!damagedRolled) return undefined;
 
-        let rollOptions = { rollMode: this.rollMode, maximize: this.damageStyle === 'max'};
+        let rollOptions = { rollMode: this.rollMode, maximize: this.damageStyle === 'max' };
 
         if (this.damageStyle === 'double') this.alter(2, 0);
         const roll = await this.roll(rollOptions);
@@ -1270,7 +1270,7 @@ export class ARSRollSave extends ARSRollCombat {
     }
 
     async rollSave() {
-        let rollOptions = { rollMode: this.rollMode};
+        let rollOptions = { rollMode: this.rollMode };
         const roll = await this.roll(rollOptions);
         // if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
 
