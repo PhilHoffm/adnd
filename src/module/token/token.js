@@ -353,7 +353,7 @@ export class ARSTokenDocument extends TokenDocument {
 
     /** @override */
     async _onUpdate(data, options, id) {
-        console.log('token.js ARSTokenDocument _onUpdate', { data, options, id });
+        // console.log('token.js ARSTokenDocument _onUpdate', { data, options, id });
         await super._onUpdate(data, options, id);
         if (game.user.id !== id) return;
 
