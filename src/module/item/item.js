@@ -23,6 +23,25 @@ export class ARSItem extends Item {
         // "power": "systems/ars/templates/chat/parts/chatCard-power.hbs"
     };
 
+    /** @override */
+    static defineSchema() {
+        // Call the superclass defineSchema method to get the base schema
+        const schema = super.defineSchema();
+
+        // // Access the changes array schema and modify it to include the timeStamp field
+        // schema.changes = new fields.ArrayField(new fields.SchemaField({
+        //     key: new fields.StringField({ required: true, label: "EFFECT.ChangeKey" }),
+        //     value: new fields.StringField({ required: true, label: "EFFECT.ChangeValue" }),
+        //     mode: new fields.NumberField({ integer: true, initial: CONST.ACTIVE_EFFECT_MODES.ADD, label: "EFFECT.ChangeMode" }),
+        //     priority: new fields.NumberField(),
+        //     timeStamp: new fields.NumberField({ integer: true, label: "EFFECT.ChangeTimeStamp", required: false }) // Adding timeStamp field
+        // }));
+
+        console.log('ARSItem defineSchema', { schema });
+        // Return the modified schema
+        return schema;
+    }
+
     /**@override */
     async _onUpdate(data, options, id) {
         console.log('item.js _onUpdate', { data, options, id });
