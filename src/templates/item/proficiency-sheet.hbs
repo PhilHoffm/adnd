@@ -69,7 +69,7 @@
                         <li class="flexrow" data-index="{{index}}">
                             <select name="system.appliedto.{{index}}.id">
                                 <option value="">{{localize "ARS.none"}}</option>
-                                {{selectOptions @root.actor.weapons selected=appliedvalue.id nameAttr="id" labelAttr="name" localize=true}}
+                                {{selectOptions @root.actor.weapons selected=appliedvalue.id valueAttr="id" labelAttr="name" localize=true}}
                             </select>
                             <div class="class-rank-remove short-field">
                                 <a class="proficiency-controls remove-appliedto"

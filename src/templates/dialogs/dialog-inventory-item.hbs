@@ -17,7 +17,7 @@
                     {{!-- need to make a actor.inventoryWithCount or something to use with selectOptions --}}
 
                     <option value="">{{localize "ARS.none"}}</option>
-                    {{selectOptions inventoryList selected=inventorySelect localize=true nameAttr="id" labelAttr="name"}}
+                    {{selectOptions inventoryList selected=inventorySelect localize=true valueAttr="id" labelAttr="name"}}
                 </select>
             {{else}}
                 <label>{{localize "ARS.noinventory"}}</label>

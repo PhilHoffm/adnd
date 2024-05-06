@@ -34,7 +34,7 @@
                 <div class="filter-source">
                     <select class="filter-source" name="filter-source">
                         <option value="{{filters.source}}">{{localize filters.sourceName}}</option>
-                        {{selectOptions sourceList selected=filter-source nameAttr="value" labelAttr="label" localize=true}}
+                        {{selectOptions sourceList selected=filter-source valueAttr="value" labelAttr="label" localize=true}}
                     </select>
                 </div>
                 <div class="filter-name"><input name="filter-name" type="text" value="{{filters.general.name}}"

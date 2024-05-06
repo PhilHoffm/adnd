@@ -900,9 +900,10 @@ export class PartySidebar extends SidebarTab {
 
         const currentMembers = this.getMembers().map((p) => p.id);
         // const currentMembers = game.party.members.map(p => p.id);
-        console.log('party.js _getCharacter', { currentMembers });
+        // console.log('party.js _getCharacter', { currentMembers });
         const characterList = game.actors.filter((act) => act.type === 'character' && !currentMembers.includes(act.id));
-        console.log('party.js _getCharacter', { characterList });
+        // const characterList = game.actors;
+        // console.log('party.js _getCharacter', { characterList });
 
         const content = await renderTemplate('systems/ars/templates/sidebar/party-dialog-addmember.hbs', {
             text,
