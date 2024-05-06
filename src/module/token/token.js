@@ -44,7 +44,7 @@ export class ARSToken extends Token {
 
     /**@override */
     _onUpdate(data, options, id) {
-        console.log('ARSToken _onUpdate', { data, options, id }, this);
+        // console.log('ARSToken _onUpdate', { data, options, id }, this);
         super._onUpdate(data, options, id);
         if (game.user.id !== id) return;
         this.updateAuras();
@@ -936,25 +936,24 @@ export class ARSTokenLayer extends TokenLayer {
             //** end new piece -cel
         }
 
-        // Prepare the Token data
-        const td = await actor.getTokenDocument({
-            x: data.x,
-            y: data.y,
-            hidden: event.altKey,
-        });
+        // Prepare the Token document
+        const td = await actor.getTokenDocument(
+            {
+                hidden: game.user.isGM && event.altKey,
+                sort: Math.max(this.getMaxSort() + 1, 0),
+            },
+            { parent: canvas.scene }
+        );
 
-        // Bypass snapping
-        if (event.shiftKey)
-            td.updateSource({
-                x: td.x - (td.width * canvas.grid.w) / 2,
-                y: td.y - (td.height * canvas.grid.h) / 2,
-            });
-        // Otherwise, snap to the nearest vertex, adjusting for large tokens
-        else {
-            const hw = canvas.grid.w / 2;
-            const hh = canvas.grid.h / 2;
-            td.updateSource(canvas.grid.getSnappedPosition(td.x - td.width * hw, td.y - td.height * hh));
-        }
+        // Set the position of the Token such that its center point is the drop position before snapping
+        const t = this.createObject(td);
+        let position = t.getCenterPoint({ x: 0, y: 0 });
+        position.x = data.x - position.x;
+        position.y = data.y - position.y;
+        if (!event.shiftKey) position = t.getSnappedPosition(position);
+        t.destroy({ children: true });
+        td.updateSource(position);
+
         // Validate the final position
         if (!canvas.dimensions.rect.contains(td.x, td.y)) return false;
 

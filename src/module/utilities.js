@@ -642,7 +642,7 @@ export async function evaluateFormulaValueAsync(formula, data = {}, options = {}
             // console.log("utilities.js evaluateFormulaValue 2", { formula, data, fRoll });
         } catch (err) {
             // ui.notifications.error(`utilities.js evaluateFormulaValueAsync() formula process error: ${err}`);
-            console.warn('utilities.js evaluateFormulaValueAsync formula process error', { err, formula, data });
+            console.warn('utilities.js evaluateFormulaValueAsync formula process error', { err, formula, data, options });
             return 0;
         }
 
@@ -671,14 +671,11 @@ export function evaluateFormulaValue(formula, data = {}, options = {}) {
         let fRoll;
         try {
             fRoll = new Roll(String(formula), data).evaluate();
-            // console.log("utilities.js evaluateFormulaValue 2", { formula, data, fRoll });
         } catch (err) {
-            // ui.notifications.error(`utilities.js evaluateFormulaValue() formula process error: ${err}`);
-            console.warn('utilities.js evaluateFormulaValue formula process error', { err, data, options });
+            console.warn('utilities.js evaluateFormulaValue formula process error', { err, data, formula, options });
             return 0;
         }
         if (options && options.showRoll) {
-            // game.dice3d.showForRoll(roll, user, synchronize, whisper, blind)
             if (game.dice3d) game.dice3d.showForRoll(fRoll, game.user, false);
         }
         return fRoll.total;
@@ -695,7 +692,7 @@ export function evaluateFormulaValue(formula, data = {}, options = {}) {
  *
  * @param {Object} token NPC Token instance
  */
-export function postNPCTokenCreate(token) {
+export async function postNPCTokenCreate(token) {
     // wont run this if the npc token already has a .max value
     // if (!token.actor.system.attributes.hp.max) {
     const hitdice = String(token.actor.system.hitdice);
@@ -716,7 +713,7 @@ export function postNPCTokenCreate(token) {
     }
 
     if (!hpStatic) {
-        const roll = new Roll(formula).evaluateSync();
+        const roll = await new Roll(formula).evaluate();
         hp = roll.total;
     }
     // at least 1 hp
