@@ -429,8 +429,8 @@ export class ARSDamage {
 
             // Apply damage or healing, ensuring HP stays within defined bounds
             updatedHP = this.isDamage
-                ? Math.clamped(originalHP - hpAdjustment, hpAttributes.min, hpAttributes.max)
-                : Math.clamped(originalHP + hpAdjustment, hpAttributes.min, hpAttributes.max);
+                ? Math.clamp(originalHP - hpAdjustment, hpAttributes.min, hpAttributes.max)
+                : Math.clamp(originalHP + hpAdjustment, hpAttributes.min, hpAttributes.max);
 
             hpDifference = Math.abs(originalHP - updatedHP);
         }

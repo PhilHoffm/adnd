@@ -412,7 +412,7 @@ export async function chatAction(event) {
 
                 // if it was damage, then we heal, if it was heal, we damage
                 const newValue = isDamage ? hpPath.value + adjustment : hpPath.value - adjustment;
-                const nTargetHPResult = Math.clamped(newValue, hpPath.min, hpPath.max);
+                const nTargetHPResult = Math.clamp(newValue, hpPath.min, hpPath.max);
 
                 await utilitiesManager.setActorHealth(targetActor, nTargetHPResult);
                 if (targetToken.hasActiveHUD) canvas.tokens.hud.render();

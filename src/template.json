@@ -305,8 +305,7 @@
         "templates": {
             "itemDescription": {
                 "description": "",
-                "dmonlytext": "",
-                "itemList": []
+                "dmonlytext": ""
             },
             "itemDetails": {
                 "alias": "",
@@ -360,7 +359,8 @@
             "templates": [
                 "itemDescription",
                 "itemDetails"
-            ]
+            ],
+            "itemList": []
         },
         "rank": {
             "level": 1,

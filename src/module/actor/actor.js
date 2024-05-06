@@ -300,9 +300,9 @@ export class ARSActor extends Actor {
         // Get the maximum combat level for the current matrix
         const matrixMaxLevel = this.findMatrixHighestLevel(matrix);
         // Clamp the input combatLevel to be within the valid range for the matrix
-        const clampedCombatLevel = Math.max(0, Math.min(combatLevel, matrixMaxLevel));
-        // Return the matrix slice for the clamped combat level
-        return matrix[clampedCombatLevel];
+        const clampCombatLevel = Math.max(0, Math.min(combatLevel, matrixMaxLevel));
+        // Return the matrix slice for the clamp combat level
+        return matrix[clampCombatLevel];
     }
 
     /** getter to return current "best" attack matrix for highest current level */

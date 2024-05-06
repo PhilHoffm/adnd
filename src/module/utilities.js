@@ -249,7 +249,7 @@ export function adjustActorHealth(actor, adjustment) {
 
     // console.log("utilitis.js adjustActorHealth ", { actor, adjustment, nCurrent, nMax, nMin });
 
-    const nNew = Math.clamped(nCurrent + parseInt(adjustment), nMin, nMax);
+    const nNew = Math.clamp(nCurrent + parseInt(adjustment), nMin, nMax);
     setActorHealth(actor, nNew);
 }
 /**
