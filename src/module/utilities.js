@@ -525,7 +525,7 @@ export async function useActionCharge(actor, action, itemSource) {
     const cost = action.resource.count.cost;
     const max = Number.isInteger(action.resource.count.max)
         ? action.resource.count.max
-        : evaluateFormulaValue(action.resource.count.max, actor.getRollData());
+        : await evaluateFormulaValue(action.resource.count.max, actor.getRollData());
     let used = parseInt(action.resource.count.value);
     let itemId = action.resource.itemId;
 
@@ -633,7 +633,7 @@ export async function useActionCharge(actor, action, itemSource) {
  * @param {*} data
  * @returns
  */
-export async function evaluateFormulaValueAsync(formula, data = {}, options = {}) {
+export async function evaluateFormulaValue(formula, data = {}, options = {}) {
     // console.log('utilities.js evaluateFormulaValueAsync', { formula, data });
     if (formula) {
         let fRoll;
@@ -641,7 +641,7 @@ export async function evaluateFormulaValueAsync(formula, data = {}, options = {}
             fRoll = await new Roll(String(formula), data).evaluate();
             // console.log("utilities.js evaluateFormulaValue 2", { formula, data, fRoll });
         } catch (err) {
-            // ui.notifications.error(`utilities.js evaluateFormulaValueAsync() formula process error: ${err}`);
+            // ui.notifications.error(`utilities.js evaluateFormulaValue() formula process error: ${err}`);
             console.warn('utilities.js evaluateFormulaValueAsync formula process error', { err, formula, data, options });
             return 0;
         }
@@ -665,12 +665,12 @@ export async function evaluateFormulaValueAsync(formula, data = {}, options = {}
  * @param {*} RollData
  * @returns
  */
-export function evaluateFormulaValue(formula, data = {}, options = {}) {
+export function evaluateFormulaValueSync(formula, data = {}, options = {}) {
     // console.log("utilities.js evaluateFormulaValue 1", { formula, data });
     if (formula) {
         let fRoll;
         try {
-            fRoll = new Roll(String(formula), data).evaluate();
+            fRoll = new Roll(String(formula), data).evaluateSync();
         } catch (err) {
             console.warn('utilities.js evaluateFormulaValue formula process error', { err, data, formula, options });
             return 0;
@@ -786,7 +786,7 @@ export async function postNPCTokenCreate(token) {
             // }
         }) || 0;
 
-    const xpTotal = evaluateFormulaValue(token.actor.system.xp.value, rollData);
+    const xpTotal = await evaluateFormulaValue(token.actor.system.xp.value, rollData);
 
     console.log('utilities.js postNPCTokenCreate', { rollData, xpTotal }, token.actor.system.xp.value);
 
@@ -809,7 +809,7 @@ export async function postNPCTokenCreate(token) {
     for (const coin in token.actor.system.currency) {
         const formula = token.actor.system.currency[coin];
         if (formula) {
-            const coinValue = parseInt(evaluateFormulaValue(formula, null)) || 0;
+            const coinValue = parseInt(await evaluateFormulaValue(formula, null)) || 0;
             // actorUpdates[`system.currency.${coin}`] = coinValue;
             token.actor.giveSpecificCurrency(coinValue, coin);
         }
@@ -2162,7 +2162,7 @@ export function getTriggerFormula(
         bonusFormula = [];
 
     /** update rollData/bonusFormula */
-    function _updateFormulas(effect, triggerType, details) {
+    async function _updateFormulas(effect, triggerType, details) {
         //TODO: might can remove the details.type on the key here
         const formulaKey = safeKey(`effect.${effect?.name ? effect.name : 'trigger'}.${directionType}.${triggerType}`);
         const formulaTag = `@${formulaKey}`;
@@ -2170,7 +2170,7 @@ export function getTriggerFormula(
         if (typeof rollData[formulaKey] !== 'number') {
             rollData[formulaKey] = 0;
         }
-        rollData[formulaKey] += evaluateFormulaValue(details.formula, source.getRollData());
+        rollData[formulaKey] += await evaluateFormulaValue(details.formula, source.getRollData());
     }
     /**
      * generate and set formula for this trigger

@@ -151,7 +151,7 @@ export class ARSItemSheet extends ItemSheet {
      * @param {*} data
      */
     async _prepareSubItems(data) {
-        console.log('item.js _prepareSubItems', foundry.utils.deepClone(data));
+        // console.log('item.js _prepareSubItems', foundry.utils.deepClone(data));
 
         if (data.system.itemList) {
             for (const entry of data.system.itemList) {

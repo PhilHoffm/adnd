@@ -113,10 +113,8 @@ export class ARSDice {
             const autoSaveOnAttack = new ARSDice(this.actor, this.action, this.options).makeSaveRoll(true);
         } else if (forceAbilityCheck) {
             let abilityCheckFormula = this.action.abilityCheck.formula
-                ? (await utilitiesManager.evaluateFormulaValueAsync(
-                      this.action.abilityCheck.formula,
-                      this.actor.getRollData()
-                  )) || 'd20'
+                ? (await utilitiesManager.evaluateFormulaValue(this.action.abilityCheck.formula, this.actor.getRollData())) ||
+                  'd20'
                 : 'd20';
             const autoAbilityCheckOnAttack = new ARSDice(this.actor, this.action, this.options).makeAbilityCheckRoll(
                 this.action.abilityCheck.type,
@@ -594,7 +592,7 @@ export class ARSDice {
                     const autoSaveOnAttack = new ARSDice(this.actor, this.action, this.options).makeSaveRoll(true);
                 } else if (attackRoll.success && this.action && autoCheck && this.action.abilityCheck.type !== 'none') {
                     let abilityCheckFormula = this.action.abilityCheck.formula
-                        ? (await utilitiesManager.evaluateFormulaValueAsync(
+                        ? (await utilitiesManager.evaluateFormulaValue(
                               this.action.abilityCheck.formula,
                               this.actor.getRollData()
                           )) || 'd20'

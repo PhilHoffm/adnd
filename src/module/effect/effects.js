@@ -161,11 +161,11 @@ export class ARSActiveEffect extends ActiveEffect {
                 delta = Boolean(this._parseOrString(raw));
                 break;
             case 'number':
-                delta = Number.fromString(utilitiesManager.evaluateFormulaValue(raw, this?.target?.getRollData()));
+                delta = Number.fromString(utilitiesManager.evaluateFormulaValueSync(raw, this?.target?.getRollData()));
                 if (Number.isNaN(delta)) delta = 0;
                 break;
             case 'string':
-                delta = String(utilitiesManager.evaluateFormulaValue(raw, this?.target?.getRollData()));
+                delta = String(utilitiesManager.evaluateFormulaValueSync(raw, this?.target?.getRollData()));
                 break;
             default:
                 // TODO: test if json string, then test if is formula
@@ -176,7 +176,7 @@ export class ARSActiveEffect extends ActiveEffect {
                 const isJSON = utilitiesManager.isJSONString(raw);
                 const isFormula = utilitiesManager.isValidFormula(raw);
                 if (!isJSON && isFormula) {
-                    delta = utilitiesManager.evaluateFormulaValue(raw, this?.target?.getRollData());
+                    delta = utilitiesManager.evaluateFormulaValueSync(raw, this?.target?.getRollData());
                 } else delta = this._parseOrString(raw);
         }
         return delta;
@@ -423,12 +423,12 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
         const data = await Promise.all(promises);
         return str.replace(regex, () => data.shift());
     }
-    const _evaluateFormulaValue = (match, formulaActor, regexCleanup, p1, offset, string) => {
+    const _evaluateFormulaValue = async (match, formulaActor, regexCleanup, p1, offset, string) => {
         /// evaluate [[1d6]] or [[@valid.formula +3]] in key/value before applying
         let formula = p1.replace(regexCleanup, '');
         //be able to formulate source or target actor using {{}} for source and [[]] for target
         const rollData = formulaActor ? formulaActor.getRollData() : null;
-        const formulaResult = utilitiesManager.evaluateFormulaValue(formula, rollData);
+        const formulaResult = await utilitiesManager.evaluateFormulaValue(formula, rollData);
         return formulaResult;
     };
     const _evalKeys = async (changes) => {
@@ -509,7 +509,7 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
     const formula = action.effect.duration.formula || '';
     // console.log("effects.js applyActionEffect", { formula });
     const rollData = sourceActor ? sourceActor.getRollData() : sourceItem.getRollData();
-    const durationRollResult = formula ? utilitiesManager.evaluateFormulaValue(formula, rollData) : 0;
+    const durationRollResult = formula ? await utilitiesManager.evaluateFormulaValue(formula, rollData) : 0;
     // console.log("effects.js applyActionEffect", { durationRollResult });
     let effectDuration = utilitiesManager.convertTimeToSeconds(formula ? durationRollResult : 0, action.effect.duration.type);
 

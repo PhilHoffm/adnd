@@ -9,7 +9,7 @@
                     {{#if effect.isVisible}}
                         <div class="effect" data-effect-id="{{effect.id}}">
                             <div class="effect-content">
-                                <img class="effect-image" src="{{effect.img}}" />  {{effect.name}}
+                                <img class="effect-image" src="{{effect.img}}" /> {{effect.name}}
                             </div>
                         </div>
                     {{/if}}
@@ -62,41 +62,53 @@
 
     <div class="action-buttons-menu hud-mini-popup">
         {{!-- actions-block-list-mini --}}
-        {{!-- buttons for actions on the actor --}}
-        {{#if actor.system.actions.length}}
-            <div class="mini-actions-list card-buttons hud-actions">
-                <div class="mini-hud-grouping-border">
-                    <legend>{{localize "ARS.actions.actionsTitle"}}</legend>
-                    <div class="action-block">
-                        <div class="actions actions-mini item-titles">
-                            {{> "systems/ars/templates/apps/parts/actions-block-mini.hbs" actor=actor actions=system.actions actionList=system.actionList showActionHeader=true }}
-                        </div>
-                    </div>
-                </div>
-            </div>
-        {{/if}}
 
-        {{!-- buttons for actions on items --}}
-        {{#if actor.system.itemActionCount}}
-            <div class="mini-actions-list card-buttons hud-actions">
-                <div class="mini-hud-grouping-border">
-                    <legend>{{localize "TYPES.Item.item"}} {{localize "ARS.actions.actionsTitle"}}</legend>
-                    <div class="action-block">
-                        <div class="actions actions-mini item-titles">
-                            {{> "systems/ars/templates/actor/parts/actions-block-inventory-mini.hbs"}}
-                        </div>
-                    </div>
-                </div>
-            </div>
-        {{/if}}
-
-        {{!-- weaponslist --}}
+        {{!-- action/weapon/skill/spells --}}
         <div class="mini-weapon-list hud-actions">
-            {{#if actor.weapons.length}}
-                <div class="mini-hud-grouping-border">
-                    <legend>{{localize "ARS.weapons"}}</legend>
-                    <div class="hud-actions">
-                        <div class="mini-actions-buttons">
+            <div class="mini-hud-grouping-border">
+                <legend>{{localize "ARS.actions.actionsTitle"}}</legend>
+                <div class="hud-actions">
+                    <div class="mini-actions-buttons">
+
+                        {{!-- actions on the actor --}}
+                        {{!-- {{> "systems/ars/templates/apps/parts/actions-block-mini.hbs" actor=actor actions=system.actions actionList=system.actionList showActionHeader=true }} --}}
+
+                        {{#if actions.length}}
+                            {{#each system.actionList as |actionGroup actionGroupName|}}
+                                <li class="actionCard-roll {{#if actionGroup.data.hasResource}}{{#if actionGroup.data.hasUses}}hasCharges {{else}}noCharges {{/if}}{{/if}} mini-action action-header with-background-image flexrow"
+                                    data-action-group="{{actionGroupName}}" data-sourceitem-id="{{../item.id}}"
+                                    data-tooltip="{{actionGroupName}}"
+                                    style="background-image: url('{{actionGroup.img}}')">
+                                    <div class="mini-action-button action-name rollable" data-type="action-name">
+                                        {{actionGroupName}}
+                                    </div>
+                                </li>
+                            {{/each}}
+                        {{/if}}
+
+                        {{!-- buttons for actions on items --}}
+                        {{!-- {{> "systems/ars/templates/actor/parts/actions-block-inventory-mini.hbs"}} --}}
+                        {{#if actor.system.itemActionCount}}
+                            {{#each actor.actionInventory as |item id|}}
+                                {{#if item.system.actionCount}}
+                                    {{#each item.system.actionList as |actionGroup actionGroupName|}}
+                                        <li class="actionCard-roll {{#if actionGroup.data.hasResource}}{{#if actionGroup.data.hasUses}}hasCharges {{else}}noCharges {{/if}}{{/if}}mini-action action-header with-background-image flexrow"
+                                            data-action-group="{{actionGroupName}}" data-sourceitem-id="{{item.id}}"
+                                            data-tooltip="{{item.name}}: {{actionGroupName}}"
+                                            style="background-image: url('{{actionGroup.img}}')">
+                                            <div class="mini-action-button action-name rollable"
+                                                data-type="action-name">
+                                                {{actionGroupName}}
+                                            </div>
+                                        </li>
+                                    {{/each}}
+                                {{/if}}
+                            {{/each}}
+                        {{/if}}
+
+
+                        {{!-- weapons  --}}
+                        {{#if actor.weapons.length}}
                             {{#each actor.weapons as |item id|}}
                                 {{#if item.notAmmo}}
                                     <li class="{{#if item.isRanged}}{{#if item.ammoCount}}hasAmmoLeft {{else}}noAmmoLeft {{/if}}{{/if}} mini-action item flexrow weapon-combat with-background-image"
@@ -109,34 +121,52 @@
                                     </li>
                                 {{/if}}
                             {{/each}}
-                        </div>
-                    </div>
-                </div>
-            {{/if}}
-        </div>
+                        {{/if}}
 
-        {{!-- skillslist --}}
-        <div class="mini-skills-list hud-actions">
-            {{#if actor.skills.length}}
-                <div class="mini-hud-grouping-border">
-                    <legend>{{localize "ARS.skills"}}</legend>
-                    <div class="mini-actions-buttons">
-                        {{#each actor.skills as |item id|}}
-                            <li class="mini-action item with-background-image" data-id="{{item.id}}"
-                                data-type="{{item.type}}" data-tooltip="{{item.name}}"
-                                style="background-image: url('{{item.img}}')">
-                                <div class="mini-action-button action-name rollable chatCard-roll">
-                                    <div class="item-name">{{item.name}}</div>
-                                </div>
-                            </li>
-                        {{/each}}
+                        {{!-- skills --}}
+                        {{#if actor.skills.length}}
+                            {{#each actor.skills as |item id|}}
+                                <li class="mini-action item with-background-image" data-id="{{item.id}}"
+                                    data-type="{{item.type}}" data-tooltip="{{item.name}}"
+                                    style="background-image: url('{{item.img}}')">
+                                    <div class="mini-action-button action-name rollable chatCard-roll">
+                                        <div class="item-name">{{item.name}}</div>
+                                    </div>
+                                </li>
+                            {{/each}}
+                        {{/if}}
+
+                        {{!-- spells --}}
+                        {{#if actor.hasSpellSlots}}
+                            {{#each system.memorizations as |slotData spellType|}}
+                                {{#each slotData.spellslots.value as |slotCount level| }}
+                                    {{#if slotCount}}
+                                        {{#each (lookup slotData.memslots level) as | memslot slotindex|}}
+                                            {{#if memslot.id}}
+                                                <li class="{{#if memslot.cast}}memorization-used {{/if}}mini-action item with-background-image memorization-slot flexrow"
+                                                    data-control-type="memorization" data-uuid="{{memslot.uuid}}"
+                                                    data-id="{{memslot.id}}" data-level="{{level}}"
+                                                    data-index="{{slotindex}}" data-type="{{spellType}}"
+                                                    data-owned="{{memslot.owned}}" data-tooltip="{{memslot.name}}"
+                                                    style="background-image: url('{{memslot.img}}')">
+                                                    <div class="mini-action-button action-name rollable spellCard-roll"
+                                                        data-id="{{memslot.id}}">
+                                                        <div class="item-name">{{memslot.name}}</div>
+                                                    </div>
+                                                </li>
+                                            {{/if}}
+                                        {{/each}}
+                                    {{/if}}
+                                {{/each}}
+                            {{/each}}
+                        {{/if}}
                     </div>
                 </div>
-            {{/if}}
+            </div>
         </div>
 
         {{!-- memorizationlist --}}
-        <div class="mini-spells-list hud-actions">
+        {{!-- <div class="mini-spells-list hud-actions">
             {{#if actor.hasSpellSlots}}
                 <div class="mini-hud-grouping-border">
                     <legend>{{localize "ARS.spells"}}</legend>
@@ -164,11 +194,10 @@
                                 {{/each}}
                             </div>
                         {{/each}}
-                        {{!-- </div> --}}
                     </div>
                 </div>
             {{/if}}
-        </div>
+        </div> --}}
 
     </div>
 </div>

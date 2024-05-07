@@ -295,7 +295,7 @@ export class ARSCombatHUD extends Application {
      * @param {*} selected
      */
     static activateCombatHud(token, selected) {
-        console.log('activateCombatHud', { token, selected });
+        // console.log('activateCombatHud', { token, selected });
         if (game.settings.get('ars', 'floatingHudAllowPlayer')) {
             if (token?.actor?.type !== 'lootable') {
                 if (selected) {
@@ -305,11 +305,10 @@ export class ARSCombatHUD extends Application {
                         token.combatHud.render(true);
                     }
                 } else if (!selected) {
-                    // if (game.user.isGM && token.combatHud) {
-                    if (token.combatHud) token.combatHud.close();
-                    // } else {
-                    // console.log(`hooks.js NOTHING TO CLOSE Name=${token.actor.name} ID: ${token.id}`);
-                    // }
+                    if (token.combatHud) {
+                        const floatingHudAutoClose = game.settings.get('ars', 'floatingHudAutoClose');
+                        if (floatingHudAutoClose) token.combatHud.close();
+                    }
                 }
             }
         }

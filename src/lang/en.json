@@ -879,6 +879,8 @@
         "debugModeTT": "Additional console log output, view using F12.",
         "encumbranceIncludeCoin": "Encumbrace: Coin Weight",
         "encumbranceIncludeCoinTT": "Include coins in calculation of actor encumbrance values",
+        "floatingHudAutoClose": "HUD: Auto-Close",
+        "floatingHudAutoCloseTT": "Automatically close HUD when token unselected.",
         "floatingHudAllowPlayer": "HUD: Enable",
         "floatingHudAllowPlayerTT": "Enable Combat HUD, when selecting owned tokens",
         "floatingHudStaticPosition": "HUD: Static Position",

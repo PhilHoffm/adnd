@@ -218,7 +218,7 @@ export async function encounterDrop(item, dropData) {
                     actor.update({ folder: dumpfolder.id });
                 }
 
-                const countFor = utilitiesManager.evaluateFormulaValue(npcr.count) || 1;
+                const countFor = (await utilitiesManager.evaluateFormulaValue(npcr.count)) || 1;
                 console.log(`encounter.js EncounterDrop() spawning ${countFor} ${actor.name}`);
                 for (let i = 0; i < countFor; i++) {
                     // Prepare the Token data

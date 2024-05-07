@@ -388,8 +388,8 @@ export class ARSActor extends Actor {
         // if (game.user.id !== id) return;
         if (!this.isOwner) return;
         await this.updateEncumbrance();
-        const hpData = this._getClassHPData();
-        if (hpData) await this.update(hpData);
+        // const hpData = this._getClassHPData();
+        // if (hpData) await this.update(hpData);
 
         if (this.type === 'npc' && data?.system?.attributes?.hasOwnProperty('identified')) {
             // refresh the combat-tracker with new display modes
@@ -482,16 +482,17 @@ export class ARSActor extends Actor {
 
     /**@override */
     async _preUpdate(changed, options, user) {
-        console.log('actor.js _preUpdate()', { changed, options, user });
+        console.trace('actor.js _preUpdate()', { changed, options, user });
         let updateData = undefined;
         if (this.isOwner) {
-            const actorSystem = foundry.utils.deepClone(this.system);
-            const mergedData = foundry.utils.mergeObject({ system: actorSystem }, changed);
-            updateData = this._getClassHPData(mergedData);
-            if (updateData) this.updateSource(updateData);
+            // const actorSystem = foundry.utils.deepClone(this.system);
+            // const mergedData = foundry.utils.mergeObject({ system: actorSystem }, changed);
+            updateData = this._getClassHPData();
+            // if (updateData) this.updateSource(updateData);
+            if (updateData) changed = foundry.utils.mergeObject(changed, updateData);
         }
 
-        return super._preUpdate(changed, options, user);
+        super._preUpdate(changed, options, user);
     }
 
     /**@override so that we can make sure that items updated such as class/abilities hp calcs will be managed */
@@ -3200,7 +3201,10 @@ export class ARSActor extends Actor {
                     const usehpConFormula = classEntry.system.features.hpConFormula ? true : false;
                     const hpBonusConResult =
                         parseInt(
-                            utilitiesManager.evaluateFormulaValue(classEntry.system.features.hpConFormula, this.getRollData())
+                            utilitiesManager.evaluateFormulaValueSync(
+                                classEntry.system.features.hpConFormula,
+                                this.getRollData()
+                            )
                         ) || 0;
                     const lastHDLevel = parseInt(classEntry.system.features.lasthitdice) ?? 999;
                     let advancementArray = Object.values(classEntry.system.advancement);
@@ -4025,7 +4029,7 @@ export class ARSActor extends Actor {
     makeAllItemsSavingsThrow(againstType = 'Crush') {
         for (const item of this.inventoryItems) {
             const saveTarget = ARS.itemSaves[item.getItemMaterialType()][againstType];
-            const saveResult = utilitiesManager.evaluateFormulaValueAsync('1d20', this.getRollData());
+            const saveResult = utilitiesManager.evaluateFormulaValue('1d20', this.getRollData());
             const success = saveResult >= saveTarget;
             if (success) {
             } else {

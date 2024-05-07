@@ -74,7 +74,6 @@ class AbilityTemplate extends MeasuredTemplate {
     }
 
     calculateGridTestArea() {
-
         // todo: dropped a template - this.shape was undefined
         const points = this.shape?.points
             ? this.shape.points
@@ -595,7 +594,7 @@ class AbilityTemplate extends MeasuredTemplate {
 
 export class PlaceCastShape {
     static async evaluateFormula(string, Object) {
-        return utilitiesManager.evaluateFormulaValueAsync(string, Object.getRollData());
+        return await utilitiesManager.evaluateFormulaValue(string, Object.getRollData());
     }
 
     /**

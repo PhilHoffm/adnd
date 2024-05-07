@@ -451,7 +451,7 @@ export async function chatAction(event) {
         case 'ability-roll':
             if (sourceAction) {
                 let abilityCheckFormula = sourceAction.abilityCheck.formula
-                    ? (await utilitiesManager.evaluateFormulaValueAsync(
+                    ? (await utilitiesManager.evaluateFormulaValue(
                           this.action.abilityCheck.formula,
                           this.actor.getRollData()
                       )) || 'd20'
