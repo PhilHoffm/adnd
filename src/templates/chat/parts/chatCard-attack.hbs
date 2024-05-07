@@ -28,16 +28,13 @@
             <div class="attack-result-container">
               
                 <div class="attack-text">
+                   
+                    {{#if flavor}} 
+                        <h3>
+                            vs {{{flavor}}}
+                        </h3>
+                    {{/if}}
 
-                    {{!-- {{#if weapon.name }}
-                        <div class="attack-text-weapon-name"><b>{{weapon.name}}</b>{{#if flavor}} vs {{{flavor}}}{{/if}}</div>                      
-                    {{/if}} --}}
-                    {{!-- <div class="attack-text-breakdown">
-                        <div class="column column1">  {{#if weapon.name }} {{weapon.name}} vs </div>
-                        <div class="column column2">{{{flavor}}}</div>
-                     
-                    </div> --}}                     
-                    
                     {{#if config.settings.autohitfail}}
                         {{#if succeeded}}
                             {{#if critical}}
