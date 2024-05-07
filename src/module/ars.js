@@ -132,6 +132,9 @@ Hooks.once('init', async function () {
     // ars config
     CONFIG.ARS = ARS;
 
+    const ars_template = await fetch('/systems/ars/module/system/template.json');
+    game.ars.templates = await ars_template.json();
+
     //
     /**
      * Turn off legacy ActiveEffects (.parent now .target on effects)

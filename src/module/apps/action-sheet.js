@@ -163,7 +163,7 @@ export class ActionSheet extends FormApplication {
             let newDMG = {};
             newDMG.type = 'slashing';
             newDMG.formula = '1d4';
-            newDMG.id = randomID(16);
+            newDMG.id = foundry.utils.randomID(16);
             actionBundle[actionId].otherdmg.push(newDMG);
         }
 
@@ -199,16 +199,16 @@ export class ActionSheet extends FormApplication {
 
         switch (actionToPerform) {
             case 'create':
-                let newActionEffect = foundry.utils.duplicate(game.system.template.Item['actionEffect']);
+                let newActionEffect = foundry.utils.duplicate(game.ars.templates['actionEffect']);
 
                 if (newActionEffect.templates instanceof Array) {
                     newActionEffect.templates.forEach((t) => {
-                        newActionEffect = foundry.utils.mergeObject(newActionEffect, game.system.template.Item.templates[t]);
+                        newActionEffect = foundry.utils.mergeObject(newActionEffect, game.ars.templates.templates[t]);
                     });
                 }
 
                 if (!newActionEffect.id) {
-                    newActionEffect.id = randomID(16);
+                    newActionEffect.id = foundry.utils.randomID(16);
                 }
                 delete newActionEffect.templates;
 

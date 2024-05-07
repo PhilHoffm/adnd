@@ -532,7 +532,7 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
                 statuses: statusIds, // status is a Set now
                 label: action.name,
                 icon: action.img,
-                // id: randomID(16),
+                // id: foundry.utils.randomID(16),
                 origin: `${targetToken?.actor?.uuid || sourceItem.uuid}`,
                 'duration.seconds': effectDuration,
                 // "duration.rounds": effectDuration,

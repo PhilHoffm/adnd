@@ -829,20 +829,24 @@ export class ARSActor extends Actor {
         this.backgrounds.forEach((backgroundEntry) => {
             if (backgroundEntry.system.proficiencies.weapon)
                 weaponProfs +=
-                    utilitiesManager.evaluateFormulaValue(backgroundEntry.system.proficiencies.weapon, this.getRollData()) || 0;
+                    utilitiesManager.evaluateFormulaValueSync(
+                        backgroundEntry.system.proficiencies.weapon,
+                        this.getRollData()
+                    ) || 0;
             if (backgroundEntry.system.proficiencies.skill)
                 skillProfs +=
-                    utilitiesManager.evaluateFormulaValue(backgroundEntry.system.proficiencies.skill, this.getRollData()) || 0;
+                    utilitiesManager.evaluateFormulaValueSync(backgroundEntry.system.proficiencies.skill, this.getRollData()) ||
+                    0;
         });
 
         //get race system.proficiencies.weapon|skill formula profs
         this.races.forEach((racesEntry) => {
             if (racesEntry.system.proficiencies.weapon)
                 weaponProfs +=
-                    utilitiesManager.evaluateFormulaValue(racesEntry.system.proficiencies.weapon, this.getRollData()) || 0;
+                    utilitiesManager.evaluateFormulaValueSync(racesEntry.system.proficiencies.weapon, this.getRollData()) || 0;
             if (racesEntry.system.proficiencies.skill)
                 skillProfs +=
-                    utilitiesManager.evaluateFormulaValue(racesEntry.system.proficiencies.skill, this.getRollData()) || 0;
+                    utilitiesManager.evaluateFormulaValueSync(racesEntry.system.proficiencies.skill, this.getRollData()) || 0;
         });
         // now apply best prof values at specific levels
         // v2 gets profs on evenly divided levels, v0/v1 get them that many levels after 1
@@ -978,7 +982,7 @@ export class ARSActor extends Actor {
             armorMod = -modValue;
         }
         if (data.mods?.formula?.ac?.value) {
-            const modFormulaValue = utilitiesManager.evaluateFormulaValue(data.mods.formula.ac.value, this.getRollData());
+            const modFormulaValue = utilitiesManager.evaluateFormulaValueSync(data.mods.formula.ac.value, this.getRollData());
             armorMod = -modFormulaValue;
         }
         // TODO: add an override like data.mods.ac.baseoverride and ac.valueoverride ?
@@ -1000,7 +1004,7 @@ export class ARSActor extends Actor {
             let acDexMod = 0;
             this.classes.forEach((classEntry) => {
                 const newAcDex =
-                    parseInt(utilitiesManager.evaluateFormulaValue(classEntry.system.features.acDexFormula, rollData)) || 0;
+                    parseInt(utilitiesManager.evaluateFormulaValueSync(classEntry.system.features.acDexFormula, rollData)) || 0;
                 if (acDexMod > newAcDex) acDexMod = newAcDex;
             });
 
@@ -1009,7 +1013,7 @@ export class ARSActor extends Actor {
 
         if (data.mods?.formula?.ac?.dex) {
             const dexACOverride = data.mods.formula.ac.dex
-                ? utilitiesManager.evaluateFormulaValue(data.mods.formula.ac.dex, rollData)
+                ? utilitiesManager.evaluateFormulaValueSync(data.mods.formula.ac.dex, rollData)
                 : 0;
             data.armorClass.dex = dexACOverride;
         }
@@ -1066,7 +1070,7 @@ export class ARSActor extends Actor {
             armorRangedModFront = -modValue;
         }
         if (data.mods?.formula?.ac?.ranged?.front?.value) {
-            const modValue = utilitiesManager.evaluateFormulaValue(data.mods.formula.ac.ranged.front.value, rollData);
+            const modValue = utilitiesManager.evaluateFormulaValueSync(data.mods.formula.ac.ranged.front.value, rollData);
             armorRangedModFront = armorRangedModFront + -modValue;
         }
 
@@ -1081,7 +1085,7 @@ export class ARSActor extends Actor {
             armorRangedModRear = -modValue;
         }
         if (data.mods?.formula?.ac?.ranged?.rear?.value) {
-            const modValue = utilitiesManager.evaluateFormulaValue(data.mods.formula.ac.ranged.rear.value, rollData);
+            const modValue = utilitiesManager.evaluateFormulaValueSync(data.mods.formula.ac.ranged.rear.value, rollData);
             armorRangedModRear = armorRangedModRear + -modValue;
         }
 
@@ -1102,7 +1106,7 @@ export class ARSActor extends Actor {
             armorFrontMod = -modValue;
         }
         if (data.mods?.formula?.ac?.front?.value) {
-            const modValue = utilitiesManager.evaluateFormulaValue(data.mods.formula.ac.front.value, rollData);
+            const modValue = utilitiesManager.evaluateFormulaValueSync(data.mods.formula.ac.front.value, rollData);
             armorFrontMod = armorFrontMod + -modValue;
         }
         let armorRearMod = armorMod;
@@ -1111,7 +1115,7 @@ export class ARSActor extends Actor {
             armorRearMod = -modValue;
         }
         if (data.mods?.formula?.ac?.rear?.value) {
-            const modValue = utilitiesManager.evaluateFormulaValue(data.mods.formula.ac.rear.value, rollData);
+            const modValue = utilitiesManager.evaluateFormulaValueSync(data.mods.formula.ac.rear.value, rollData);
             armorRearMod = armorRearMod + -modValue;
         }
         //----------------
@@ -1138,7 +1142,7 @@ export class ARSActor extends Actor {
             armorMeleeModFront = -modValue;
         }
         if (data.mods?.formula?.ac?.melee?.front?.value) {
-            const modValue = utilitiesManager.evaluateFormulaValue(data.mods.formula.ac.melee.front.value, rollData);
+            const modValue = utilitiesManager.evaluateFormulaValueSync(data.mods.formula.ac.melee.front.value, rollData);
             armorMeleeModFront = armorMeleeModFront + -modValue;
         }
         // mods.formula.ac.melee.front.value
@@ -1154,7 +1158,7 @@ export class ARSActor extends Actor {
             armorMeleeModRear = -modValue;
         }
         if (data.mods?.formula?.ac?.melee?.rear?.value) {
-            const modValue = utilitiesManager.evaluateFormulaValue(data.mods.formula.ac.melee.rear.value, rollData);
+            const modValue = utilitiesManager.evaluateFormulaValueSync(data.mods.formula.ac.melee.rear.value, rollData);
             armorMeleeModRear = armorMeleeModRear + -modValue;
         }
 
@@ -1412,7 +1416,7 @@ export class ARSActor extends Actor {
         data.actionInventory = this.items.filter(function (item) {
             if (!item.isIdentified) return false;
             if (item.type === 'spell' && item.system?.attributes?.type.toLowerCase() === 'scroll') return true;
-            if (item.type !== 'spell') return true;
+            if (item.type !== 'spell' && item.system?.actions?.length) return true;
         });
         data.actionInventory.sort(utilitiesManager.sortByRecordName);
 
@@ -2845,7 +2849,7 @@ export class ARSActor extends Actor {
 
         // get effect potency to hit formula
         const potencyFormulaValue = this.system.mods?.formula?.potency?.attack
-            ? utilitiesManager.evaluateFormulaValue(this.system.mods.formula.potency?.attack, this.getRollData())
+            ? utilitiesManager.evaluateFormulaValueSync(this.system.mods.formula.potency?.attack, this.getRollData())
             : 0;
         if (potencyFormulaValue && !isNaN(potencyFormulaValue)) magicPotencyModifier += potencyFormulaValue;
 
@@ -2874,7 +2878,7 @@ export class ARSActor extends Actor {
 
         // check for formula style (effects)
         const potencyResistFormula =
-            utilitiesManager.evaluateFormulaValue(this.system.mods?.formula?.potency?.resist, this.getRollData()) || 0;
+            utilitiesManager.evaluateFormulaValueSync(this.system.mods?.formula?.potency?.resist, this.getRollData()) || 0;
         if (potencyResistFormula && !isNaN(potencyResistFormula)) potencyResist += potencyResistFormula;
 
         // all added together, return
@@ -4029,7 +4033,7 @@ export class ARSActor extends Actor {
     makeAllItemsSavingsThrow(againstType = 'Crush') {
         for (const item of this.inventoryItems) {
             const saveTarget = ARS.itemSaves[item.getItemMaterialType()][againstType];
-            const saveResult = utilitiesManager.evaluateFormulaValue('1d20', this.getRollData());
+            const saveResult = utilitiesManager.evaluateFormulaValueSync('1d20', this.getRollData());
             const success = saveResult >= saveTarget;
             if (success) {
             } else {

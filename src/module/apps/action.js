@@ -139,7 +139,7 @@ export function buildActionGroups(object, data) {
             // const collapsedState = game.user.getFlag('ars', dataKey) || 'none';
 
             data[entry.name] = {
-                // id: randomID(16),
+                // id: foundry.utils.randomID(16),
                 tag: tag,
                 img: actionList[0]?.img ?? 'icons/svg/d20-grey.svg',
                 source: object,
@@ -301,19 +301,19 @@ export async function onManage_action(object, actionToPerform = 'create', { inde
  * @returns
  */
 export function createActionEntry(object, index, actionGroup = '') {
-    let action = foundry.utils.duplicate(game.system.template.Item['action']);
-    if (action.templates instanceof Array) {
-        action.templates.forEach((t) => {
-            action = foundry.utils.mergeObject(action, game.system.template.Item.templates[t]);
-        });
-    }
+    let action = foundry.utils.duplicate(game.ars.templates['action']);
+    // if (action.templates instanceof Array) {
+    //     action.templates.forEach((t) => {
+    //         action = foundry.utils.mergeObject(action, game.ars.templates.templates[t]);
+    //     });
+    // }
 
     // add save and ability check templates into action as well, will be action[x].save/action[x].abilityCheck
-    action = foundry.utils.mergeObject(action, game.system.template.Item['saveCheck']);
-    action = foundry.utils.mergeObject(action, game.system.template.Item['castShapeProperties']);
-    action = foundry.utils.mergeObject(action, game.system.template.Item['abilityCheck']);
+    action = foundry.utils.mergeObject(action, game.ars.templates['saveCheck']);
+    action = foundry.utils.mergeObject(action, game.ars.templates['castShapeProperties']);
+    action = foundry.utils.mergeObject(action, game.ars.templates['abilityCheck']);
     if (!action.id) {
-        action.id = randomID(16);
+        action.id = foundry.utils.randomID(16);
     }
     delete action.templates;
     let actionName = 'unknown';

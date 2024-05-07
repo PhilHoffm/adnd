@@ -45,7 +45,7 @@ export async function runAsGM(data = {}) {
     } else {
         // send data to socket and look for GM to run the command for user
         const dataPacket = {
-            requestId: randomID(16),
+            requestId: foundry.utils.randomID(16),
             type: 'runAsGM',
             ...data,
         };
@@ -461,7 +461,7 @@ export function getActionCharges(actor, itemSource, action) {
     const cost = action.resource.count.cost;
     const max = Number.isInteger(action.resource.count.max)
         ? action.resource.count.max
-        : evaluateFormulaValue(action.resource.count.max, actor.getRollData());
+        : evaluateFormulaValueSync(action.resource.count.max, actor.getRollData());
     let used = parseInt(action.resource.count.value);
     const remaining = max - used;
     const remainingUses = Math.floor(remaining / cost);
@@ -641,7 +641,6 @@ export async function evaluateFormulaValue(formula, data = {}, options = {}) {
             fRoll = await new Roll(String(formula), data).evaluate();
             // console.log("utilities.js evaluateFormulaValue 2", { formula, data, fRoll });
         } catch (err) {
-            // ui.notifications.error(`utilities.js evaluateFormulaValue() formula process error: ${err}`);
             console.warn('utilities.js evaluateFormulaValueAsync formula process error', { err, formula, data, options });
             return 0;
         }

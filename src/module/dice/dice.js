@@ -592,7 +592,7 @@ export class ARSDice {
                     const autoSaveOnAttack = new ARSDice(this.actor, this.action, this.options).makeSaveRoll(true);
                 } else if (attackRoll.success && this.action && autoCheck && this.action.abilityCheck.type !== 'none') {
                     let abilityCheckFormula = this.action.abilityCheck.formula
-                        ? (await utilitiesManager.evaluateFormulaValue(
+                        ? (await utilitiesManager.evaluateFormulaValueSync(
                               this.action.abilityCheck.formula,
                               this.actor.getRollData()
                           )) || 'd20'

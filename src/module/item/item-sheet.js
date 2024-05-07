@@ -541,10 +541,10 @@ export class ARSItemSheet extends ItemSheet {
         } else if (data.type === 'Actor' && this.object.type === 'encounter') {
             const npcBundle = foundry.utils.deepClone(this.object.system.npcList || []);
 
-            let npc = foundry.utils.duplicate(game.system.template.Item['npclist']);
+            let npc = foundry.utils.duplicate(game.ars.templates['npclist']);
             if (npc.templates instanceof Array) {
                 npc.templates.forEach((t) => {
-                    npc = foundry.utils.mergeObject(npc, game.system.template.Item.templates[t]);
+                    npc = foundry.utils.mergeObject(npc, game.ars.templates.templates[t]);
                 });
             }
             let npcRecord = {};
@@ -910,15 +910,15 @@ export class ARSItemSheet extends ItemSheet {
                             : 0;
                     newRank.title = '';
                 } else {
-                    newRank = foundry.utils.deepClone(game.system.template.Item['rank']);
+                    newRank = foundry.utils.deepClone(game.ars.templates['rank']);
                     if (newRank.templates instanceof Array) {
                         newRank.templates.forEach((t) => {
-                            newRank = foundry.utils.mergeObject(newRank, game.system.template.Item.templates[t]);
+                            newRank = foundry.utils.mergeObject(newRank, game.ars.templates.templates[t]);
                         });
                     }
 
                     if (!newRank.id) {
-                        newRank.id = randomID(16);
+                        newRank.id = foundry.utils.randomID(16);
                     }
                     delete newRank.templates;
                 }

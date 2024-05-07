@@ -27,7 +27,7 @@ export class ARSCombatHUD extends Application {
     /** @override */
     static get defaultOptions() {
         return foundry.utils.mergeObject(super.defaultOptions, {
-            // id: randomID(16),
+            // id: foundry.utils.randomID(16),
             classes: ['ars', 'ars-combat-hud'],
             template: 'systems/ars/templates/apps/combat-hud-mini.hbs',
             title: 'Combat HUD',

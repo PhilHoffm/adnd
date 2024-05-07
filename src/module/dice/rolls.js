@@ -174,7 +174,7 @@ export class ARSRollCombat extends ARSRollBase {
         const tokenRollData = actor.getRollData();
         if (actor.system?.mods?.check?.formula) {
             bonusFormula.push('@checkFormula');
-            checkFormula = utilitiesManager.evaluateFormulaValue(actor.system?.mods?.check?.formula, tokenRollData);
+            checkFormula = utilitiesManager.evaluateFormulaValueSync(actor.system?.mods?.check?.formula, tokenRollData);
         }
         if (actor.system?.mods?.check?.value) {
             bonusFormula.push('@checkModValue');
@@ -225,7 +225,7 @@ export class ARSRollCombat extends ARSRollBase {
                         const profName = profItem?.name ? utilitiesManager.safeKey(profItem?.name) : undefined;
                         // formula within formula cause issues, such as if "profItem.system.hit" was "@ranks.levels.thief"
                         // so we evaluate formula and add it as a calculated formula under the prof name
-                        const weaponHitMod = utilitiesManager.evaluateFormulaValue(
+                        const weaponHitMod = utilitiesManager.evaluateFormulaValueSync(
                             profItem.system[mode],
                             this.actor.getRollData()
                         );
@@ -391,7 +391,7 @@ export class ARSRollAttack extends ARSRollCombat {
             let statusAcMod = 0;
             if (targetStatusFormula?.formula) {
                 const formula = targetStatusFormula.formula.join(' + ');
-                statusAcMod = utilitiesManager.evaluateFormulaValue(formula, targetStatusFormula.rollData);
+                statusAcMod = utilitiesManager.evaluateFormulaValueSync(formula, targetStatusFormula.rollData);
             }
             //TODO: get system.mods.acstatus
             const acstatus = target?.actor.system?.mods?.acstatus?.toLowerCase() || '';
@@ -1134,7 +1134,7 @@ export class ARSRollSave extends ARSRollCombat {
         // const savingSource = this.target ? this.target.actor : this.actor;
         const savingSource = this.actor;
         if (this.action?.saveCheck?.formula) {
-            const actionSave = utilitiesManager.evaluateFormulaValue(this.action.saveCheck.formula, savingSource.getRollData());
+            const actionSave = utilitiesManager.evaluateFormulaValueSync(this.action.saveCheck.formula, savingSource.getRollData());
 
             bonusFormula.push(`@${formulaName}`);
             rollData = { actionSave };
@@ -1153,7 +1153,7 @@ export class ARSRollSave extends ARSRollCombat {
             if (effectSaveFormulas.length) {
                 for (const saveFormula of effectSaveFormulas) {
                     const formulaName = utilitiesManager.safeKey(saveFormula.name);
-                    const formulaValue = utilitiesManager.evaluateFormulaValue(saveFormula.formula, savingSource.getRollData());
+                    const formulaValue = utilitiesManager.evaluateFormulaValueSync(saveFormula.formula, savingSource.getRollData());
                     bonusSaveEffectFormulas[formulaName] = formulaValue;
                     bonusFormula.push(`@${formulaName}`);
                 }
@@ -1341,7 +1341,7 @@ export class ARSRollSkill extends ARSRollCombat {
         });
 
         const modFormula = this.skill.system.features.modifiers.formula ? this.skill.system.features.modifiers.formula : 0;
-        let modRoll = modFormula ? utilitiesManager.evaluateFormulaValue(modFormula, this.actor.getRollData()) : '';
+        let modRoll = modFormula ? utilitiesManager.evaluateFormulaValueSync(modFormula, this.actor.getRollData()) : '';
         if (modRoll) {
             bonusFormula.push('@skillModFormula');
             rollData['skillModFormula'] = modRoll;
@@ -1365,7 +1365,7 @@ export class ARSRollSkill extends ARSRollCombat {
         const tokenRollData = this.actor.getRollData();
         if (this.actor.system.mods.skill?.[this.safekey]) {
             bonusFormula.push(`@${this.safekey}`);
-            checkNameFormulaValue = utilitiesManager.evaluateFormulaValue(
+            checkNameFormulaValue = utilitiesManager.evaluateFormulaValueSync(
                 this.actor.system.mods.skill?.[this.safekey],
                 tokenRollData
             );

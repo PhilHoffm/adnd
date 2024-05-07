@@ -136,7 +136,7 @@ export class ARSDamage {
             }
             const pontencyFormula = magicPotencyFormula ? magicPotencyFormula.formula.join(' + ') : '';
             let potencyFormulaValue = pontencyFormula
-                ? utilitiesManager.evaluateFormulaValue(pontencyFormula, magicPotencyFormula.rollData)
+                ? utilitiesManager.evaluateFormulaValueSync(pontencyFormula, magicPotencyFormula.rollData)
                 : 0;
             // const attackMods = {
             //     effects: {

@@ -168,7 +168,7 @@ export class ARSAction {
         if (!this.parentuuid) {
             this.parentuuid = source?.uuid ? source.uuid : undefined;
         }
-        this.id = data.id || randomID(16);
+        this.id = data.id || foundry.utils.randomID(16);
     }
 
     // serialize() {
@@ -381,7 +381,7 @@ export class ARSActionGroup {
         actions.forEach((action) => this.add(action));
 
         // Generate a unique ID for the instance for identification purposes.
-        this.id = randomID(16);
+        this.id = foundry.utils.randomID(16);
     }
 
     // Convert the class instance to a simple object

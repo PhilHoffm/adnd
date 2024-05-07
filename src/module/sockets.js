@@ -143,7 +143,7 @@ export class SocketManager {
         }
 
         const dataPacket = {
-            requestId: randomID(16),
+            requestId: foundry.utils.randomID(16),
             type: type,
 
             senderUserId: senderUserId,
