@@ -20,21 +20,16 @@
 
     <div class="attackResult {{#if succeeded}}hitSuccess{{else}}hitFailed{{/if}}">
         <div style="text-align: center;">
-            <div class="attack-results"
-                style="{{#if succeeded}}background-color: #2bce46;{{else}}background-color: #d90005;color: white;{{/if}}">
-                
-                   {{#if weapon.name }}{{weapon.name}}{{/if}} {{#if succeeded}}{{localize "ARS.hit"}}{{else}}{{localize "ARS.missed"}}{{/if}}
+
+            {{!-- main banner - weapon hit or miss --}}
+            <div class="attack-results">                            
+                   {{#if weapon.name }}{{weapon.name}}{{/if}} {{#if succeeded}}{{localize "ARS.hit"}}{{else}}{{localize "ARS.missed"}}{{/if}}{{#if flavor}} {{{flavor}}}{{/if}}
             </div>
             <div class="attack-result-container">
               
+                {{!-- attack details --}}
                 <div class="attack-text">
-                   
-                    {{#if flavor}} 
-                        <h3 style="border-bottom: none;">
-                            {{{flavor}}}
-                        </h3>
-                    {{/if}}
-
+                                      
                     {{#if config.settings.autohitfail}}
                         {{#if succeeded}}
                             {{#if critical}}
@@ -44,8 +39,7 @@
                             {{/if}}
                         {{else}}
                             {{#if fumble}}
-                                <b>{{localize "ARS.fumbled"}}</b>
-                            
+                                <b>{{localize "ARS.fumbled"}}</b>                            
                             {{/if}}
                         {{/if}}
                         
@@ -56,6 +50,8 @@
                          
                     {{/if}}
                 </div>
+
+                {{!-- gm only container --}}
                 <div class="gm-only-view attack-hit-details">
 
                       <div class="grid-attack-details" style="margin-top: 5px;">
