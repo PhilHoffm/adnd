@@ -30,8 +30,8 @@
                 <div class="attack-text">
                    
                     {{#if flavor}} 
-                        <h3>
-                            vs {{{flavor}}}
+                        <h3 style="border-bottom: none;">
+                            {{{flavor}}}
                         </h3>
                     {{/if}}
 
@@ -58,25 +58,25 @@
                 </div>
                 <div class="gm-only-view attack-hit-details">
 
-                      <div class="grid-container-exp" style="margin-top: 5px;">
-                        <div class="grid-item-exp">
+                      <div class="grid-attack-details" style="margin-top: 5px;">
+                        <div class="grid-item-attack-details">
                             {{localize "ARS.target"}} {{localize "ARS.armorclassabbr"}} {{targetnumber}}
                         </div>
-                        <div class="grid-item-exp">
+                        <div class="grid-item-attack-details">
                             {{#if succeeded}}
                                 {{localize "ARS.hit"}}
                             {{else}}
                                 {{localize "ARS.hit"}} {{localize "ARS.armorclassabbr"}} {{hitnumber}}                                 
                             {{/if}}
                         </div>
-                       <div class="grid-item-exp">
+                       <div class="grid-item-attack-details">
                             {{#if succeeded}}
                                 {{localize "ARS.hit"}}
                             {{else}}                                
                                 {{localize "ARS.missed"}}
                             {{/if}}
                         </div>
-                        <div class="grid-item-exp">
+                        <div class="grid-item-attack-details">
                             {{#if (or (eq @root.config.settings.systemVariant '0') (eq @root.config.settings.systemVariant '1'))}}
                                 {{!-- matrix cap is AC 11 so it will only ever show missed by 1 if its above AC 10 so lets just say missed --}}
                                 {{#ifnoteq hitnumber 11}} by {{difference}}{{/ifnoteq}}
