@@ -1,20 +1,18 @@
-import { itemDescriptionSchema, itemDetailsSchema, itemSoundSchema, itemListSchema } from './schema.js';
-import { ARSItem } from './item.js';
-import { ARS } from '../config.js';
-import * as utilitiesManager from '../utilities.js';
-export default class ARSItemEncounter extends ARSItem {
+import { itemDataSchema } from './schema.js';
+import { ARSItem } from '../item.js';
+import { ARS } from '../../config.js';
+import * as utilitiesManager from '../../utilities.js';
+export default class ARSItemEncounter extends itemDataSchema {
     /** @inheritDoc */
     static defineSchema() {
         const fields = foundry.data.fields;
         return foundry.utils.mergeObject(super.defineSchema(), {
-            ...itemDescriptionSchema.defineSchema(),
-            ...itemDetailsSchema.defineSchema(),
             proficiencies: new fields.SchemaField({
                 weapon: new fields.StringField({ required: true }),
                 skill: new fields.StringField({ required: true }),
             }),
-            name: new fields.StringField(),
-            type: new fields.StringField(),
+            // name: new fields.StringField(),
+            // type: new fields.StringField(),
 
             npcList: new fields.ArrayField(
                 new fields.SchemaField({

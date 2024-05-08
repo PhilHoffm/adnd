@@ -421,91 +421,17 @@
             "armorstyle": ""
         },
 
-        "weapon": {
-            "templates": [
-                "itemDescription",
-                "itemDetails",
-                "itemSound"
-            ],
-            "attack": {
-                "speed": 1,
-                "type": "melee",
-                "perRound": "1/1",
-                "modifier": 0,
-                "magicBonus": 0,
-                "magicPotency": 0,
-                "range": {
-                    "short": "",
-                    "medium": "",
-                    "long": ""
-                },
-                "weaponstyle": "",
-                "primary": false
-            },
-            "damage": {
-                "type": "slashing",
-                "normal": "1d6",
-                "large": "1d8",
-                "otherdmg": [
-
-                ],
-                "modifier": 0,
-                "magicBonus": 0
-            }
-        },
-        "spell": {
-            "templates": [
-                "itemDescription",
-                "itemDetails",
-                "itemSound"
-            ],
-            "type": "Arcane",
-            "level": 1,
-            "learned": false,
-            "school": "",
-            "sphere": "",
-            "range": "",
-            "components": {
-                "verbal": true,
-                "somatic": true,
-                "material": true
-            },
-            "materials": {
-                "value": null,
-                "consumed": false,
-                "cost": 0,
-                "count": 0
-            },
-            "durationText": "",
-            "castingTime": "",
-            "areaOfEffect": "",
-            "save": ""
-        },
-
-        "skill": {
-            "templates": [
-                "itemDescription",
-                "itemDetails",
-                "itemSound"
-            ],
-            "groups": "",
-            "features": {
-                "type": "decending",
-                "ability": "none",
-                "target": 20,
-                "formula": "1d20",
-                "cost": 1,
-                "modifiers": {
-                    "formula": "",
-                    "class": 0,
-                    "background": 0,
-                    "ability": 0,
-                    "armor": 0,
-                    "item": 0,
-                    "race": 0,
-                    "other": 0
-                }
-            }
-        }
+        "weapon": {},
+        "spell": {},
+        "bundle": {},
+        "ability": {},
+        "race": {},
+        "proficiency": {},
+        "currency": {},
+        "container": {},
+        "background": {},
+        "encounter": {},
+        "potion": {},
+        "skill": {}
     }
 }

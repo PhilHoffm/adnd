@@ -7,23 +7,25 @@ import * as action from '../apps/action.js';
 import { ARSCardPopout } from '../apps/cardPopout.js';
 import { ARSAction, ARSActionGroup } from '../action/action.js';
 import * as debug from '../debug.js';
-import { itemDescriptionSchema, itemDetailsSchema, itemSoundSchema } from './schema.js';
+
 
 /**
  * Extend the basic Item with some very simple modifications.
  * @extends {Item}
  */
 export class ARSItem extends Item {
-    /** @inheritDoc */
-    static defineSchema() {
-        const fields = foundry.data.fields;
-        return foundry.utils.mergeObject(super.defineSchema(), {
-            ...itemDescriptionSchema.defineSchema(),
-            ...itemDetailsSchema.defineSchema(),
-            name: new fields.StringField(),
-            type: new fields.StringField(),
-        });
-    }
+    // /** @inheritDoc */
+    // static defineSchema() {
+    //     const fields = foundry.data.fields;
+    //     return foundry.utils.mergeObject(super.defineSchema(), {
+    //         ...itemDescriptionSchema.defineSchema(),
+    //         ...itemDetailsSchema.defineSchema(),
+    //         itemARSTEST: new fields.StringField({ initial: 'Bob123' }),
+    //         alias: new fields.StringField(),
+    //         name: new fields.StringField(),
+    //         type: new fields.StringField(),
+    //     });
+    // }
 
     chatTemplate = {
         // "armor": "systems/ars/templates/chat/parts/chatCard-armor.hbs",

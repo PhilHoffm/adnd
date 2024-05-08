@@ -707,3 +707,79 @@ export async function onDropAction(event, object) {
         console.error(`onDropAction: Error handling drop action for type '${data.type}'.`, error);
     }
 }
+
+// export class ARSActionData {
+//     static defineSchema() {
+//         const fields = foundry.data.fields;
+//         return {
+//             img: new fields.StringField({ default: 'icons/weapons/staves/staff-ornate-red.webp' }),
+//             ability: new fields.StringField({ default: 'none' }),
+//             castShapeAngle: new fields.ObjectField({
+//                 formula: new fields.StringField({ default: '' }),
+//             }),
+//             castShapeLength: new fields.ObjectField({
+//                 formula: new fields.StringField({ default: '' }),
+//             }),
+//             castShapeRadius: new fields.ObjectField({
+//                 formula: new fields.StringField({ default: '' }),
+//             }),
+//             castShapeWidth: new fields.ObjectField({
+//                 formula: new fields.StringField({ default: '' }),
+//             }),
+//             castShapeProperties: new fields.ObjectField({
+//                 structure: {
+//                     castShapeRadius: new fields.ObjectField({
+//                         formula: new fields.StringField({ default: '' }),
+//                     }),
+//                     range: new fields.ObjectField({
+//                         formula: new fields.StringField({ default: '' }),
+//                     }),
+//                     inRangeColor: new fields.StringField({ default: '#f2ed69' }),
+//                     outOfRangeColor: new fields.StringField({ default: '#a80000' }),
+//                 },
+//             }),
+//             type: new fields.StringField({ default: 'cast' }),
+//             targeting: new fields.StringField({ default: '' }),
+//             targetShape: new fields.ObjectField({
+//                 type: new fields.StringField({ default: 'circle' }),
+//             }),
+//             targetShapeSelection: new fields.ObjectField({
+//                 type: new fields.StringField({ default: 'all' }),
+//             }),
+//             successAction: new fields.StringField({ default: '' }),
+//             formula: new fields.StringField({ default: '' }),
+//             otherdmg: new fields.ArrayField({ elementType: new fields.StringField() }),
+//             effectList: new fields.ArrayField({ elementType: new fields.StringField() }),
+//             effect: new fields.ObjectField({
+//                 duration: new fields.ObjectField({
+//                     formula: new fields.StringField({ default: '' }),
+//                     type: new fields.StringField({ default: 'round' }),
+//                 }),
+//                 changes: new fields.ArrayField({ elementType: new fields.StringField() }),
+//             }),
+//             // itemList: new fields.ArrayField({ elementType: new fields.StringField() }),
+//             speed: new fields.IntegerField({ default: 0 }),
+//             damagetype: new fields.StringField({ default: 'slashing' }),
+//             dmonlytext: new fields.StringField({ default: '' }),
+//             resource: new fields.ObjectField({
+//                 type: new fields.StringField({ default: 'none' }),
+//                 itemId: new fields.StringField({ default: '' }),
+//                 reusetime: new fields.StringField({ default: '' }),
+//                 count: new fields.ObjectField({
+//                     cost: new fields.IntegerField({ default: 1 }),
+//                     min: new fields.IntegerField({ default: 0 }),
+//                     max: new fields.IntegerField({ default: 1 }),
+//                     value: new fields.IntegerField({ default: 0 }),
+//                 }),
+//             }),
+//             parentuuid: new fields.StringField({ default: '' }),
+//             magicpotency: new fields.IntegerField({ default: 0 }),
+//             misc: new fields.StringField({ default: '' }),
+//             properties: new fields.ArrayField( new fields.StringField() ),
+//             saveCheck: new fields.ObjectField({
+//                 formula: new fields.StringField({ default: '' }),
+//                 type: new fields.StringField({ default: 'spell' }),
+//             }),
+//         };
+//     }
+// }

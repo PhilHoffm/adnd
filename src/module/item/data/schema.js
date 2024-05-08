@@ -1,4 +1,4 @@
-import { ARS } from '../config.js';
+import { ARS } from '../../config.js';
 
 export class itemListSchema {
     static defineSchema() {
@@ -64,7 +64,7 @@ export class itemDetailsSchema {
             resource: new fields.SchemaField({
                 itemId: new fields.StringField({ required: true, default: '' }),
             }),
-            actions: new fields.ArrayField(new fields.SchemaField({})), // Assuming action schema to be defined elsewhere
+            actions: new fields.ArrayField(new fields.ObjectField()),
             quantity: new fields.NumberField({ required: true, initial: 0, default: 0 }),
             weight: new fields.NumberField({ required: true, initial: 0, default: 0 }),
             cost: new fields.SchemaField({
@@ -83,12 +83,22 @@ export class itemSoundSchema {
         const fields = foundry.data.fields;
         return {
             audio: new fields.SchemaField({
-                file: new fields.FilePathField({ required: true, default: '' }),
+                file: new fields.StringField({ required: true, default: '' }),
                 volume: new fields.NumberField({ required: true, default: 0.5 }),
                 effect: new fields.StringField({ required: true, default: '' }),
                 success: new fields.StringField({ required: true, default: '' }),
                 failure: new fields.StringField({ required: true, default: '' }),
             }),
+        };
+    }
+}
+
+export class itemDataSchema extends foundry.abstract.TypeDataModel {
+    static defineSchema() {
+        const fields = foundry.data.fields;
+        return {
+            ...itemDescriptionSchema.defineSchema(),
+            ...itemDetailsSchema.defineSchema(),
         };
     }
 }

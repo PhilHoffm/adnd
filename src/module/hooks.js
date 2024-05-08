@@ -15,7 +15,7 @@ import { CombatManager } from './combat/combat.js';
 import * as dialogManager from './dialog.js';
 import * as combatTracker from './combat/combatTracker.js';
 import * as initLibrary from './library.js';
-import * as encounterManager from './item/encounter.js';
+import * as encounterManager from './item/data/encounter.js';
 import * as debug from './debug.js';
 import { addPartyTab } from './sidebar/party.js';
 import { ARSItemBrowserManager, ARSItemBrowser } from './apps/item-browser.js';
