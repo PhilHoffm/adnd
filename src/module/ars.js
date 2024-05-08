@@ -7,6 +7,7 @@ import { Enrichers } from './text-enrichers.js';
 // Overrides
 import { ARSActor } from './actor/actor.js';
 import { ARSItem } from './item/item.js';
+import * as itemModels from './item/_modules.js';
 import { ARSAction } from './action/action.js';
 import { ARSCombatTracker, ARSCombat } from './combat/combatTracker.js';
 import { CombatManager } from './combat/combat.js';
@@ -180,6 +181,12 @@ Hooks.once('init', async function () {
     ];
     CONFIG.Actor.documentClass = ARSActor;
     CONFIG.Item.documentClass = ARSItem;
+    CONFIG.Item.dataModels = {
+        bundle: itemModels.bundle,
+        ability: itemModels.ability,
+        race: itemModels.race,
+        proficiency: itemModels.proficiency,
+    };
     CONFIG.Combat.documentClass = ARSCombat;
     CONFIG.Combatant.documentClass = ARSCombatant;
     CONFIG.RollTable.documentClass = ARSRollTable;

@@ -25,6 +25,7 @@ export class ARSItem extends Item {
 
     /** @override */
     static defineSchema() {
+        const fields = foundry.data.fields;
         // Call the superclass defineSchema method to get the base schema
         const schema = super.defineSchema();
 
@@ -37,7 +38,7 @@ export class ARSItem extends Item {
         //     timeStamp: new fields.NumberField({ integer: true, label: "EFFECT.ChangeTimeStamp", required: false }) // Adding timeStamp field
         // }));
 
-        console.log('ARSItem defineSchema', { schema });
+        console.log('ARSItem defineSchema', { schema }, this);
         // Return the modified schema
         return schema;
     }

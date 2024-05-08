@@ -300,7 +300,7 @@ export async function onManageActiveEffect(event, owner) {
             return await owner.createEmbeddedDocuments('ActiveEffect', [
                 {
                     name: 'New Effect',
-                    icon: 'icons/svg/aura.svg',
+                    img: 'icons/svg/aura.svg',
                     origin: owner.uuid,
                     'duration.rounds': li.dataset.effectType === 'temporary' ? 1 : undefined,
                     disabled: li.dataset.effectType === 'inactive',
@@ -531,7 +531,7 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
                 },
                 statuses: statusIds, // status is a Set now
                 label: action.name,
-                icon: action.img,
+                img: action.img,
                 // id: foundry.utils.randomID(16),
                 origin: `${targetToken?.actor?.uuid || sourceItem.uuid}`,
                 'duration.seconds': effectDuration,

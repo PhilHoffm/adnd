@@ -300,9 +300,7 @@
             "race",
             "spell",
             "skill",
-            "weapon",
-            "rank",
-            "action"
+            "weapon"
         ],
         "templates": {
             "itemDescription": {
@@ -422,19 +420,7 @@
             },
             "armorstyle": ""
         },
-        "bundle": {
-            "templates": [
-                "itemDescription",
-                "itemDetails"
-            ],
-            "currency": {
-                "pp": 0,
-                "gp": 0,
-                "ep": 0,
-                "sp": 0,
-                "cp": 0
-            }
-        },
+
         "encounter": {
             "templates": [
                 "itemDescription",
@@ -562,35 +548,6 @@
             "templates": [
                 "itemDescription",
                 "itemDetails"
-            ]
-        },
-        "ability": {
-            "templates": [
-                "itemDescription"
-            ]
-        },
-        "proficiency": {
-            "templates": [
-                "itemDescription"
-            ],
-            "appliedto": [],
-            "cost": 1,
-            "hit": "",
-            "damage": "",
-            "speed": 0,
-            "attacks": ""
-        },
-        "race": {
-            "templates": [
-                "itemDescription",
-                "itemDetails"
-            ],
-            "proficiencies": {
-                "weapon": "",
-                "skill": ""
-            },
-            "abilityList": [
-
             ]
         }
     }

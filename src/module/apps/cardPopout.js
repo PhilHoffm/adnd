@@ -49,6 +49,7 @@ export class ARSCardPopout extends Application {
     static get defaultOptions() {
         return foundry.utils.mergeObject(super.defaultOptions, {
             classes: ['ars', 'popoutCard'],
+            height: 'auto',
             // height: '450',
             // width: '330',
             resizable: true,

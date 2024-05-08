@@ -164,7 +164,7 @@ export class ARSItemSheet extends ItemSheet {
                     continue;
                 }
 
-                console.log('item.js _prepareSubItems', { entry });
+                // console.log('item.js _prepareSubItems', { entry });
                 let item = data.item.actor ? data.item.actor.items.get(entry.id) : await utilitiesManager.getItem(entry.id);
 
                 // if the item isnt on the player (yet due to class level/etc) we look it up ??
@@ -182,7 +182,7 @@ export class ARSItemSheet extends ItemSheet {
                 // const item = data.item.actor ?
                 //   await utilitiesManager.getItem(entry.id) :
                 //   await fromUuid(entry.uuid);
-                console.log('item.js _prepareSubItems===> 1', { entry, item });
+                // console.log('item.js _prepareSubItems===> 1', { entry, item });
                 if (item) {
                     // if (!entry.uuid) {
                     entry.uuid = item.uuid;

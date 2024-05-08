@@ -101,7 +101,7 @@ export class ActionSheet extends FormApplication {
         let dataUpdate = foundry.utils.deepClone(source.system.actions);
 
         for (const [key, value] of Object.entries(formData)) {
-            setProperty(dataUpdate[actionId], key, value);
+            foundry.utils.setProperty(dataUpdate[actionId], key, value);
         }
 
         // console.log('action-sheet.js _updateObject UPDATE->', foundry.utils.duplicate(dataUpdate));
