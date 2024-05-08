@@ -195,6 +195,8 @@ Hooks.once('init', async function () {
         skill: itemModels.skill,
         spell: itemModels.spell,
         weapon: itemModels.weapon,
+        armor: itemModels.armor,
+        class: itemModels.class,
     };
     CONFIG.Combat.documentClass = ARSCombat;
     CONFIG.Combatant.documentClass = ARSCombatant;

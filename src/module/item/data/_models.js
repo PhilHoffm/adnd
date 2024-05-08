@@ -11,4 +11,7 @@ export { default as encounter } from './encounter.js';
 export { default as skill } from './skill.js';
 export { default as spell } from './spell.js';
 export { default as weapon } from './weapon.js';
+export { default as armor } from './armor.js';
+export { default as class } from './class.js';
+
 
