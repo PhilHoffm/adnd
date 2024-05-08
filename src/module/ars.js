@@ -182,10 +182,16 @@ Hooks.once('init', async function () {
     CONFIG.Actor.documentClass = ARSActor;
     CONFIG.Item.documentClass = ARSItem;
     CONFIG.Item.dataModels = {
+        // item: ARSItem.defineSchema(),
         bundle: itemModels.bundle,
         ability: itemModels.ability,
         race: itemModels.race,
         proficiency: itemModels.proficiency,
+        currency: itemModels.currency,
+        container: itemModels.container,
+        // potion: itemModels.potion,
+        background: itemModels.background,
+        encounter: itemModels.encounter,
     };
     CONFIG.Combat.documentClass = ARSCombat;
     CONFIG.Combatant.documentClass = ARSCombatant;

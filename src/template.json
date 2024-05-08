@@ -421,16 +421,6 @@
             "armorstyle": ""
         },
 
-        "encounter": {
-            "templates": [
-                "itemDescription",
-                "itemDetails"
-            ],
-            "npcList": [
-
-            ],
-            "xp": 0
-        },
         "weapon": {
             "templates": [
                 "itemDescription",
@@ -491,24 +481,7 @@
             "areaOfEffect": "",
             "save": ""
         },
-        "background": {
-            "templates": [
-                "itemDescription"
-            ],
-            "proficiencies": {
-                "weapon": "",
-                "skill": ""
-            },
-            "abilityList": [
 
-            ]
-        },
-        "potion": {
-            "templates": [
-                "itemDescription",
-                "itemDetails"
-            ]
-        },
         "skill": {
             "templates": [
                 "itemDescription",
@@ -533,22 +506,6 @@
                     "other": 0
                 }
             }
-        },
-        "container": {
-            "templates": [
-                "itemDescription",
-                "itemDetails"
-            ],
-            "capacity": {
-                "value": 0,
-                "weightreduction": 0
-            }
-        },
-        "currency": {
-            "templates": [
-                "itemDescription",
-                "itemDetails"
-            ]
         }
     }
 }
