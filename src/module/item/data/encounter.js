@@ -31,23 +31,9 @@ export default class ARSItemEncounter extends itemDataSchema {
 
     /** @inheritdoc */
     static migrateData(source) {
-        super.migrateData(source);
-        return ARSItemEncounter.#migratePropertiesData(source);
+        // console.log('ARSItemEncounter migratePropertiesData', { source });
     }
 
-    static #migratePropertiesData(source) {
-        // console.log('ARSItemEncounter migratePropertiesData', { source });
-        // if ('npcList' in source) {
-        //     source.npcList = source.npcList.map((npc) => {
-        //         console.log('ARSItemEncounter migratePropertiesData npc', { npc });
-        //         return {
-        //             ...npc, // Spread to include all existing properties
-        //             count: !Number.isFinite(npc.count) ? Number(npc.count) : npc.count,
-        //         };
-        //     });
-        // }
-        return source;
-    }
 }
 
 /**

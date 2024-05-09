@@ -1,3 +1,8 @@
+export { default as actorData } from './actor.js';
+export { default as npc } from './npc.js';
+export { default as character } from './character.js';
+export { default as lootable } from './lootable.js';
+
 export { default as itemData } from './item.js';
 export { default as bundle } from './bundle.js';
 export { default as ability } from './ability.js';
@@ -13,5 +18,3 @@ export { default as spell } from './spell.js';
 export { default as weapon } from './weapon.js';
 export { default as armor } from './armor.js';
 export { default as class } from './class.js';
-
-

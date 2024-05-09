@@ -7,7 +7,7 @@ import { Enrichers } from './text-enrichers.js';
 // Overrides
 import { ARSActor } from './actor/actor.js';
 import { ARSItem } from './item/item.js';
-import * as itemModels from './item/data/_models.js';
+import * as dataModels from './item/data/_models.js';
 import { ARSAction } from './action/action.js';
 import { ARSCombatTracker, ARSCombat } from './combat/combatTracker.js';
 import { CombatManager } from './combat/combat.js';
@@ -180,23 +180,28 @@ Hooks.once('init', async function () {
         ARSRollInitiative,
     ];
     CONFIG.Actor.documentClass = ARSActor;
+    CONFIG.Actor.dataModels = {
+        character: dataModels.character,
+        npc: dataModels.npc,
+        lootable: dataModels.lootable,
+    };
     CONFIG.Item.documentClass = ARSItem;
     CONFIG.Item.dataModels = {
-        item: itemModels.itemData,
-        bundle: itemModels.bundle,
-        ability: itemModels.ability,
-        race: itemModels.race,
-        proficiency: itemModels.proficiency,
-        currency: itemModels.currency,
-        container: itemModels.container,
-        potion: itemModels.potion,
-        background: itemModels.background,
-        encounter: itemModels.encounter,
-        skill: itemModels.skill,
-        spell: itemModels.spell,
-        weapon: itemModels.weapon,
-        armor: itemModels.armor,
-        class: itemModels.class,
+        item: dataModels.itemData,
+        bundle: dataModels.bundle,
+        ability: dataModels.ability,
+        race: dataModels.race,
+        proficiency: dataModels.proficiency,
+        currency: dataModels.currency,
+        container: dataModels.container,
+        potion: dataModels.potion,
+        background: dataModels.background,
+        encounter: dataModels.encounter,
+        skill: dataModels.skill,
+        spell: dataModels.spell,
+        weapon: dataModels.weapon,
+        armor: dataModels.armor,
+        class: dataModels.class,
     };
     CONFIG.Combat.documentClass = ARSCombat;
     CONFIG.Combatant.documentClass = ARSCombatant;

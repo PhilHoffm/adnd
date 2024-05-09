@@ -864,7 +864,7 @@ export class ARSActor extends Actor {
         let spentWeapon = 0;
         let spentNonWeapon = 0;
         for (const profItem of this.proficiencies) {
-            spentWeapon += parseInt(profItem.system.cost);
+            spentWeapon += parseInt(profItem.system.proficiencies.cost);
         }
         for (const skillItem of this.skills) {
             spentNonWeapon += parseInt(skillItem.system.features.cost);

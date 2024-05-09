@@ -7,8 +7,6 @@ export default class ARSItemSkill extends itemDataSchema {
         const fields = foundry.data.fields;
         return foundry.utils.mergeObject(super.defineSchema(), {
             ...itemSoundSchema.defineSchema(),
-            // name: new fields.StringField(),
-            // type: new fields.StringField(),
 
             groups: new fields.StringField({ default: '' }),
             features: new fields.SchemaField({

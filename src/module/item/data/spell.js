@@ -1,4 +1,4 @@
-import { itemDataSchema, itemSoundSchema } from './schema.js';
+import { itemDataSchema, itemSoundSchema, itemCostSchema } from './schema.js';
 import { ARSItem } from '../item.js';
 import { ARS } from '../../config.js';
 export default class ARSItemSpell extends itemDataSchema {
@@ -7,8 +7,7 @@ export default class ARSItemSpell extends itemDataSchema {
         const fields = foundry.data.fields;
         return foundry.utils.mergeObject(super.defineSchema(), {
             ...itemSoundSchema.defineSchema(),
-            // name: new fields.StringField(),
-            // type: new fields.StringField(),
+            ...itemCostSchema.defineSchema(),
 
             type: new fields.StringField({ default: 'Arcane' }),
             level: new fields.NumberField({ required: true, default: 1 }),

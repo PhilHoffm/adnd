@@ -1,4 +1,4 @@
-import { itemDataSchema, itemSoundSchema } from './schema.js';
+import { itemDataSchema, itemSoundSchema, itemCostSchema } from './schema.js';
 import { ARSItem } from '../item.js';
 import { ARS } from '../../config.js';
 export default class ARSItemWeapon extends itemDataSchema {
@@ -7,7 +7,7 @@ export default class ARSItemWeapon extends itemDataSchema {
         const fields = foundry.data.fields;
         return foundry.utils.mergeObject(super.defineSchema(), {
             ...itemSoundSchema.defineSchema(),
-
+            ...itemCostSchema.defineSchema(),
             attack: new fields.SchemaField({
                 speed: new fields.NumberField({ default: 1 }),
                 type: new fields.StringField({ default: 'melee' }),
