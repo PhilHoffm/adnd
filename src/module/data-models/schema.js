@@ -1,5 +1,3 @@
-import { ARS } from '../../config.js';
-
 export class itemListSchema {
     static defineSchema() {
         const fields = foundry.data.fields;

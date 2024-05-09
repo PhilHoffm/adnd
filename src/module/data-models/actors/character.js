@@ -1,5 +1,4 @@
-import { actorDataSchema } from './schema.js';
-import { ARS } from '../../config.js';
+import { actorDataSchema } from '../schema.js';
 export default class ARSActorCharacter extends actorDataSchema {
     /** @inheritdoc */
     static migrateData(source) {

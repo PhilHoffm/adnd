@@ -1,13 +1,19 @@
-import { itemDataSchema } from './schema.js';
-import { ARSItem } from '../item.js';
-import { ARS } from '../../config.js';
+import { itemDataSchema } from '../schema.js';
 export default class ARSItemProficiency extends itemDataSchema {
     /** @inheritdoc */
     static migrateData(source) {
-        // console.log('ARSItemProficiency migrateData', { source }, source.proficiencies?.cost);
-        if ('cost' in source && (source.proficiencies?.cost == undefined || source.proficiencies?.cost == null)) {
+        // console.log(
+        //     'ARSItemProficiency migrateData',
+        //     { source },
+        //     source.proficiencies?.cost,
+        //     foundry.utils.deepClone(source)
+        // );
+        // if ('cost' in source && (source.proficiencies?.cost == undefined || source.proficiencies?.cost == null)) {
+        if ('proficiencies' in source && source.cost && source.proficiencies?.cost == null) {
             if (source?.cost) {
-                console.log('ARSItemProficiency migrateData', source.description, source.cost, { source });
+                console.log('ARSItemProficiency migrateData==>', source.description, {
+                    source,
+                });
                 source.proficiencies.cost = Number(source.cost) || 0;
                 delete source.cost;
             }

@@ -7,7 +7,7 @@ import { Enrichers } from './text-enrichers.js';
 // Overrides
 import { ARSActor } from './actor/actor.js';
 import { ARSItem } from './item/item.js';
-import * as dataModels from './item/data/_models.js';
+import * as dataModels from './data-models/_models.js';
 import { ARSAction } from './action/action.js';
 import { ARSCombatTracker, ARSCombat } from './combat/combatTracker.js';
 import { CombatManager } from './combat/combat.js';

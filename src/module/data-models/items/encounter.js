@@ -1,6 +1,4 @@
-import { itemDataSchema } from './schema.js';
-import { ARSItem } from '../item.js';
-import { ARS } from '../../config.js';
+import { itemDataSchema } from '../schema.js';
 import * as utilitiesManager from '../../utilities.js';
 export default class ARSItemEncounter extends itemDataSchema {
     /** @inheritDoc */
@@ -33,7 +31,6 @@ export default class ARSItemEncounter extends itemDataSchema {
     static migrateData(source) {
         // console.log('ARSItemEncounter migratePropertiesData', { source });
     }
-
 }
 
 /**

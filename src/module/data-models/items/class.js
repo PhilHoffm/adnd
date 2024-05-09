@@ -1,6 +1,4 @@
-import { itemDataSchema, itemSoundSchema } from './schema.js';
-import { ARSItem } from '../item.js';
-import { ARS } from '../../config.js';
+import { itemDataSchema, itemSoundSchema } from '../schema.js';
 export default class ARSItemClass extends itemDataSchema {
     /** @inheritDoc */
     static defineSchema() {

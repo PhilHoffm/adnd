@@ -1,5 +1,4 @@
-import { actorDataSchema } from './schema.js';
-import { ARS } from '../../config.js';
+import { actorDataSchema } from '../schema.js';
 export default class ARSActorLootable extends actorDataSchema {
     /** @inheritDoc */
     static defineSchema() {

@@ -1,6 +1,4 @@
-import { itemDataSchema, itemCostSchema } from './schema.js';
-import { ARSItem } from '../item.js';
-import { ARS } from '../../config.js';
+import { itemDataSchema, itemCostSchema } from '../schema.js';
 export default class ARSItemArmor extends itemDataSchema {
     /** @inheritDoc */
     static defineSchema() {
