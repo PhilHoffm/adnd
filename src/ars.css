@@ -26,38 +26,18 @@
   --ars_goldenrod: #daa520;
 }
 
-.grid-container-exp {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-gap: 16px;
-  overflow: hidden;
-}
-
-.grid-container-exp .grid-item-exp {
-  height: 20px;
-  position: relative;
-}
-
-.grid-container-exp .grid-item-exp::after {
-  content: "";
-  position: absolute;
-  height: calc(100% + 16px);
-  width: 2px;
-  background: grey;
-  right: -9px;
-}
-
 #sidebar.app,
-.app.tab.sidebar-tab.sidebar-popout {
-  background: #1f1c22 !important;
-}
-
+.app.tab.sidebar-tab.sidebar-popout,
 .journal-sheet {
   background: #1f1c22 !important;
 }
 
 .ars.popoutCard {
-  height: auto;
+  width: auto !important;
+  min-width: 10%;
+  max-width: 25%;
+  height: auto !important;
+  max-height: 35%;
 }
 
 .compendium-sidebar .directory-item.compendium .compendium-name {
@@ -101,6 +81,27 @@
 
 .chat-message .message-content {
   background: white;
+}
+
+.grid-attack-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-gap: 16px;
+  overflow: hidden;
+}
+
+.grid-attack-details .grid-item-attack-details {
+  height: 20px;
+  position: relative;
+}
+
+.grid-attack-details .grid-item-attack-details::after {
+  content: "";
+  position: absolute;
+  height: calc(100% + 16px);
+  width: 2px;
+  background: grey;
+  right: -9px;
 }
 
 .attack-result-container {
@@ -204,6 +205,19 @@ ol#combat-tracker .combatant {
   margin-bottom: 10px;
 }
 
+.effect-change input,
+.effect-change select {
+  min-width: 100px;
+}
+.effect-change textarea {
+  min-height: 80px;
+  min-width: 100px;
+  width: 200px;
+  height: 100px;
+  max-width: 85%;
+  max-height: 50%;
+}
+
 .fa-plus,
 .fa-minus {
   transition: transform 0.3s ease;
@@ -212,13 +226,6 @@ ol#combat-tracker .combatant {
 .fa-plus:hover,
 .fa-minus:hover {
   transform: scale(1.5); /* Slightly increases the size */
-}
-
-.ars_frame {
-  background-color: brown;
-  border: 2px solid var(--ars_purple_light);
-  outline: 5px solid var(--ars_red);
-  outline-offset: -20px;
 }
 
 /* This affects the width of the entire scrollbar */

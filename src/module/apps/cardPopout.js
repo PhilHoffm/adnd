@@ -51,7 +51,7 @@ export class ARSCardPopout extends Application {
             classes: ['ars', 'popoutCard'],
             // height: '450',
             // width: '330',
-            resizable: true,
+            resizable: false,
             template: 'systems/ars/templates/chat/parts/chatCard-spell.hbs',
             title: 'Card Popout',
         });
