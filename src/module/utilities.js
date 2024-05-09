@@ -1338,8 +1338,8 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false) {
             item: item,
         });
         // refresh views to make sure the initiative roll buttons are gone.
-        if (actor.sheet) actor.sheet.render();
-        if (actor?.getToken()?.object?.combatHud) actor.getToken().object.combatHud.render();
+        // if (actor.sheet) actor.sheet.render();
+        // if (actor?.getToken()?.object?.combatHud) actor.getToken().object.combatHud.render();
         return true;
     }
     return false;

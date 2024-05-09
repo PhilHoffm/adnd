@@ -163,6 +163,22 @@ export class ARSCombat extends Combat {
         console.log('combatTracker.js ARSCombat _onUpdate', { data, options, id });
 
         await this.combatTurn(data, options, id);
+        this.#handleCombatantSheetRefreshes();
+    }
+
+    _onCreate(data, options, userId) {
+        super._onCreate(data, options, userId);
+        this.#handleCombatantSheetRefreshes();
+    }
+    _onDelete(options, userId) {
+        this.#handleCombatantSheetRefreshes();
+        super._onDelete(options, userId);
+    }
+
+    /**
+     * refresh sheets for actor and combat huds.
+     */
+    #handleCombatantSheetRefreshes() {
         for (const actor of game.combat.combatants.map((co) => co.actor)) {
             if (actor.isOwner && actor.sheet && actor.sheet.rendered) {
                 actor.sheet.render();

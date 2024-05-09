@@ -70,9 +70,11 @@ export class ARSDamage {
 
             // Apply damage adjustments if bDamage is true and targetActor exists
             if (this.isDamage && this.target.actor) {
+                //per dice needs to run first
+                rollTotal = this._processPerDiceResists(rollTotal);
+                //
                 rollTotal = this._processHalfDamageFromSave(rollTotal, halfDamageFromSave);
                 rollTotal = this._processWeaponMagicAndMetalResists(rollTotal);
-                rollTotal = this._processPerDiceResists(rollTotal);
                 rollTotal = this._processResistsByAmount(rollTotal);
                 rollTotal = this._processImmVulnResists(rollTotal);
 
