@@ -85,9 +85,6 @@ export class ARSActorSheet extends ActorSheet {
         };
 
         if (this.actor.isOwner) {
-            // Prepare active effects
-            // dataBundle.effects = prepareActiveEffectCategories(this.actor.effects);
-
             // Prepare ability and save labels, weapon proficiency indicators, and matrix
             this._prepareAbilityAndSaveLabels(dataBundle);
             this._prepareWeaponProficiencyIndicator(dataBundle);
@@ -95,10 +92,6 @@ export class ARSActorSheet extends ActorSheet {
         }
         // prepare memorization data (range/aoe/vsm/etc)
         // await this.actor._prepareMemorization(this.actor.system);
-
-        // Initialize source names for actor effects
-        // const sourceNamePromises = this.actor.effects.map(ae => ae._getSourceName());
-        // await Promise.allSettled(sourceNamePromises);
 
         // Populate formula evaluations and prepare action items
         await actionManager.populateFormulaEvals(this.actor, this.actor.system.actions);

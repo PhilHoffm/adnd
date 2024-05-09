@@ -101,6 +101,7 @@
                 "str": "Strength"
             },
             "actionsTitle": "Actions",
+            "actionItems": "Items",
             "castshape": {
                 "conetype": "Type",
                 "fillColor": "Color",

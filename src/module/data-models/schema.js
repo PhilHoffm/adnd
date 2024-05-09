@@ -109,6 +109,23 @@ export class itemDataSchema extends foundry.abstract.TypeDataModel {
     }
 }
 
+export class currencyDataSchema extends foundry.abstract.TypeDataModel {
+    static defineSchema() {
+        const fields = foundry.data.fields;
+        return {
+            currency: new fields.SchemaField({
+                // using string because we can have formulas in
+                // these for npcs not placed on map
+                pp: new fields.StringField({ default: 0 }),
+                gp: new fields.StringField({ default: 0 }),
+                ep: new fields.StringField({ default: 0 }),
+                sp: new fields.StringField({ default: 0 }),
+                cp: new fields.StringField({ default: 0 }),
+            }),
+        };
+    }
+}
+
 export class actorDataSchema extends foundry.abstract.TypeDataModel {
     // /** @inheritdoc */
     static migrateData(source) {
@@ -199,13 +216,7 @@ export class actorDataSchema extends foundry.abstract.TypeDataModel {
                     water: new fields.StringField({ default: '' }),
                 }),
             }),
-            currency: new fields.ObjectField({
-                pp: new fields.NumberField({ default: 0 }),
-                gp: new fields.NumberField({ default: 0 }),
-                ep: new fields.NumberField({ default: 0 }),
-                sp: new fields.NumberField({ default: 0 }),
-                cp: new fields.NumberField({ default: 0 }),
-            }),
+            ...currencyDataSchema.defineSchema(),
             properties: new fields.ArrayField(new fields.StringField()),
             mods: new fields.ObjectField(),
             matrix: new fields.ArrayField(new fields.ObjectField()),

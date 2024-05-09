@@ -485,11 +485,9 @@ export class ARSActor extends Actor {
         console.trace('actor.js _preUpdate()', { changed, options, user });
         let updateData = undefined;
         if (this.isOwner) {
-            // const actorSystem = foundry.utils.deepClone(this.system);
-            // const mergedData = foundry.utils.mergeObject({ system: actorSystem }, changed);
             updateData = this._getClassHPData();
-            // if (updateData) this.updateSource(updateData);
-            if (updateData) changed = foundry.utils.mergeObject(changed, updateData);
+            // combine new data but use changed as source of truth
+            if (updateData) changed = foundry.utils.mergeObject(updateData, changed);
         }
 
         super._preUpdate(changed, options, user);
