@@ -256,7 +256,8 @@ export default function () {
         if (!spellsByLevel || foundry.utils.isEmpty(spellsByLevel)) {
             return new Handlebars.SafeString('<option value="">No spells Available</option>');
         }
-        if (foundry.utils.isEmpty(game.ars.library.packs.items)) {
+        const systemHasSpells = game.items.some((item) => item.type === 'spell' && item.system.type.toLowerCase() == spellType);
+        if (!systemHasSpells && foundry.utils.isEmpty(game.ars.library.packs.items)) {
             const emptyDbOption = new Handlebars.SafeString(
                 '<option value="">System Spell Data Not Loaded, Close/Re-open sheet once it is.</option>'
             );
