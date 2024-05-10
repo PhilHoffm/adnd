@@ -7,19 +7,18 @@ import * as debug from '../debug.js';
 import { ARS } from '../config.js';
 
 export function migrationChecks() {
+    if (!game.user.isGM) return;
+    const totalDocuments = game.actors.size + game.scenes.size + game.items.size;
+
     const needsUpgrade = '2024.04.31';
-    const systemMigrationVersion = game.settings.get('ars', 'systemMigrationVersion');
-    console.log('migration.js migrationChecks===========', { needsUpgrade, systemMigrationVersion }, game.system.version);
-
-    const needsMigration = systemMigrationVersion && foundry.utils.isNewerVersion(needsUpgrade, systemMigrationVersion);
-
-    console.log('migration.js migrationChecks', { needsUpgrade, systemMigrationVersion, needsMigration }, game.system.version);
-
+    const systemCurrentVersion = game.settings.get('ars', 'systemCurrentVersion') || game.system.version;
+    const needsMigration = foundry.utils.isNewerVersion(needsUpgrade, systemCurrentVersion) && totalDocuments !== 0;
+    console.log('migration.js migrationChecks', { needsUpgrade, systemCurrentVersion, needsMigration }, game.system.version);
     if (needsMigration) {
         console.log('migration.js migrationChecks UPDATING');
         migrateWorld();
     }
-    return game.settings.set('ars', 'systemMigrationVersion', game.system.version);
+    return game.settings.set('ars', 'systemCurrentVersion', game.system.version);
 }
 
 /**
@@ -108,7 +107,7 @@ export async function migrateWorld() {
 
     // Set the migration as complete
     console.log('migration.js migrationChecks UPDATING COMPLETE');
-    game.settings.set('ars', 'systemMigrationVersion', game.system.version);
+    game.settings.set('ars', 'systemCurrentVersion', game.system.version);
     ui.notifications.info(`System Migration to version ${game.system.version} completed!`, { permanent: true });
 }
 
@@ -182,6 +181,7 @@ export const migrateCompendium = async function (pack) {
  * @returns
  */
 export const migrateActorData = function (actor, migrationData) {
+    const systemCurrentVersion = game.settings.get('ars', 'systemCurrentVersion') || game.system.version;
     const updateData = {};
 
     // Actor Data Updates
@@ -189,11 +189,7 @@ export const migrateActorData = function (actor, migrationData) {
         // _migrateActorMovement(actor, updateData);
         _migrateActorActions(actor, updateData);
         _migrateActorEffects(actor, updateData);
-        if (
-            game.settings.get('ars', 'systemMigrationVersion') &&
-            foundry.utils.isNewerVersion('2023.08.17', game.settings.get('ars', 'systemMigrationVersion'))
-        )
-            _migrateActorCurrency(actor, updateData);
+        if (foundry.utils.isNewerVersion('2023.08.17', systemCurrentVersion)) _migrateActorCurrency(actor, updateData);
     }
 
     // Migrate Owned Items
@@ -286,11 +282,9 @@ export const migrateSceneData = function (scene, migrationData) {
  * @returns
  */
 function _migrateTokenObjects(tokenObject, updateData, token) {
+    const systemCurrentVersion = game.settings.get('ars', 'systemCurrentVersion') || game.system.version;
     console.log(`migration.js checking _migrateTokenObjects ${tokenObject.name}`, { tokenObject, token, updateData });
-    if (
-        game.settings.get('ars', 'systemMigrationVersion') &&
-        foundry.utils.isNewerVersion('2023.08.17', game.settings.get('ars', 'systemMigrationVersion'))
-    ) {
+    if (foundry.utils.isNewerVersion('2023.08.17', systemCurrentVersion)) {
         _migrateNPCCurrency(token, updateData);
     }
 
@@ -483,10 +477,8 @@ function _migrateItemEffects(item, updateData) {
  * @param {*} source
  */
 async function _migrateLegacyEffects(source) {
-    if (
-        game.settings.get('ars', 'systemMigrationVersion') &&
-        foundry.utils.isNewerVersion('2024.04.31', game.settings.get('ars', 'systemMigrationVersion'))
-    ) {
+    const systemCurrentVersion = game.settings.get('ars', 'systemCurrentVersion') || game.system.version;
+    if (foundry.utils.isNewerVersion('2024.04.31', systemCurrentVersion)) {
         if (source.effects && source.items) {
             const deleteIds = _duplicatedEffects(source);
             if (deleteIds.size) await source.deleteEmbeddedDocuments('ActiveEffect', Array.from(deleteIds));
@@ -524,340 +516,340 @@ function _duplicatedEffects(parent) {
  * @param {*} updateData
  */
 function _migrateEffectChange_230401(object, effect, change, updateData) {
-    const systemMigrationVersion = game.settings.get('ars', 'systemMigrationVersion');
-    if (systemMigrationVersion && !foundry.utils.isNewerVersion('23.04.01', systemMigrationVersion)) return;
+    const systemCurrentVersion = game.settings.get('ars', 'systemCurrentVersion') || game.system.version;
+    if (foundry.utils.isNewerVersion('23.04.01', systemCurrentVersion)) {
+        let detailsCheck = undefined;
+        try {
+            detailsCheck = JSON.parse(change.value);
+        } catch {}
+        const migratedAlready =
+            detailsCheck &&
+            (foundry.utils.hasProperty(detailsCheck, 'formula') || foundry.utils.hasProperty(detailsCheck, 'properties'));
 
-    let detailsCheck = undefined;
-    try {
-        detailsCheck = JSON.parse(change.value);
-    } catch {}
-    const migratedAlready =
-        detailsCheck &&
-        (foundry.utils.hasProperty(detailsCheck, 'formula') || foundry.utils.hasProperty(detailsCheck, 'properties'));
-
-    if (change.key.toLowerCase() === 'light') {
-        console.log(`migration.js _migrationEffects LIGHT ${object.name}`, { object, effect, change });
-        const opts = change.value
-            .toLowerCase()
-            .split(' ')
-            .map((text) => text.trim());
-        const details = {
-            color: opts[0],
-            dim: opts[1],
-            bright: opts[2] || opts[1],
-            angle: opts[3] || 360,
-            animation: opts[4] || undefined,
-            alpha: opts[5] || undefined,
-        };
-        change.key = 'special.light';
-        change.mode = 0;
-        change.value = JSON.stringify(details);
-    } else if (change.key.toLowerCase() === 'vision') {
-        console.log(`migration.js _migrationEffects VISION ${object.name}`, { object, effect, change });
-        // { name: "special.vision", mode: 0, value: '{"range": 10, "angle": 360, "mode": "basic"}' }
-        const opts = change.value
-            .toLowerCase()
-            .split(' ')
-            .map((text) => text.trim());
-        const details = {
-            range: parseInt(opts[0]) || 10,
-            angle: opts[1] || 360,
-            mode: opts[2] || 'basic',
-        };
-        change.key = 'special.vision';
-        change.mode = 0;
-        change.value = JSON.stringify(details);
-    } else if (change.key.toLowerCase() === 'absorb') {
-        console.log(`migration.js _migrationEffects ABSORB ${object.name}`, { object, effect, change });
-        // { name: "special.absorb", mode: 0, value: '{"amount":10, "damageType":"fire"}' },
-        const opts = change.value
-            .toLowerCase()
-            .split(' ')
-            .map((text) => text.trim());
-        const details = {
-            amount: parseInt(opts[0]) || 10,
-            damageType: opts[1] || 'fire',
-        };
-        change.key = 'special.absorb';
-        change.mode = 0;
-        change.value = JSON.stringify(details);
-    } else if (change.key.toLowerCase() === 'aura') {
-        console.log(`migration.js _migrationEffects AURA ${object.name}`, { object, effect, change });
-        // { name: "special.aura", mode: 0, value: '{"distance": 10, "color": "red", "faction": "friendly", "opacity": "0.50", "shape": "round"}' },
-        const opts = change.value
-            .toLowerCase()
-            .split(' ')
-            .map((text) => text.trim());
-        const details = {
-            distance: parseInt(opts[0]) || 10,
-            color: opts[1] || 'red',
-            faction: opts[2] || 'friendly',
-            opacity: parseFloat(opts[3]) || 0.5,
-            shape: opts[4] || 'round',
-        };
-        change.key = 'special.aura';
-        change.mode = 0;
-        change.value = JSON.stringify(details);
-    } else if (change.key.toLowerCase() === 'system.mods.heal.regen') {
-        console.log(`migration.js _migrationEffects system.mods.heal.regen ${object.name}`, { object, effect, change });
-        const details = {
-            type: 'heal',
-            rate: 1,
-            cycle: 'round',
-            dmgType: '',
-            formula: parseInt(change.value) || 1,
-        };
-        change.key = 'special.ongoing';
-        change.mode = 0;
-        change.value = JSON.stringify(details);
-    } else if (change.key.toLowerCase().startsWith('ongoing ')) {
-        console.log(`migration.js _migrationEffects ONGOING ${object.name}`, { object, effect, change });
-        // { name: "special.ongoing", mode: 0, value: '{"type":"heal", "rate":"1", "cycle": "round", "dmgType": "", "formula": "1d4"}' },
-        const opts = change.key
-            .toLowerCase()
-            .split(' ')
-            .map((text) => text.trim());
-        const valueOpts = change.value
-            .toLowerCase()
-            .split(' ')
-            .map((text) => text.trim());
-        const details = {
-            type: opts[1] || 'heal',
-            rate: parseInt(opts[3]) || 1,
-            cycle: opts[4] || 'round',
-            dmgType: valueOpts[1] || '',
-            formula: valueOpts[0] || 1,
-        };
-        change.key = 'special.ongoing';
-        change.mode = 0;
-        change.value = JSON.stringify(details);
-    } else if (change.key.toLowerCase() === 'mirrorimage') {
-        console.log(`migration.js _migrationEffects MIRRORIMAGE ${object.name}`, { object, effect, change });
-        // { name: "special.mirrorimage", mode: 0, value: 5 },
-        change.key = 'special.mirrorimage';
-        change.mode = 0;
-        change.value = change.value;
-    } else if (change.key.toLowerCase() === 'stoneskin') {
-        console.log(`migration.js _migrationEffects STONESKIN ${object.name}`, { object, effect, change });
-        // { name: "special.stoneskin", mode: 0, value: 5 },
-        change.key = 'special.stoneskin';
-        change.mode = 0;
-        change.value = change.value;
-    } else if (change.key.toLowerCase() === 'status') {
-        console.log(`migration.js _migrationEffects STATUS ${object.name}`, { object, effect, change });
-        // { name: "special.status", mode: 0, value: 'blind' },
-        change.key = 'special.status';
-        change.mode = 0;
-        change.value = change.value;
-    } else if (!migratedAlready) {
-        //check detailsCheck to make sure we only do these once.
-
-        if (change.key.toLowerCase().startsWith('target.')) {
-            console.log(`migration.js _migrationEffects TARGET. ${object.name}`, { object, effect, change });
-            // { name: "target.alignment", mode: 0, value: '{"trigger": "ne,ce,le", "properties": "", "type": "attack", "formula": "1d6"}' },
-            const opts1 = change.key
+        if (change.key.toLowerCase() === 'light') {
+            console.log(`migration.js _migrationEffects LIGHT ${object.name}`, { object, effect, change });
+            const opts = change.value
                 .toLowerCase()
-                .split(':')
+                .split(' ')
                 .map((text) => text.trim());
-            const opts2 = opts1[0]
+            const details = {
+                color: opts[0],
+                dim: opts[1],
+                bright: opts[2] || opts[1],
+                angle: opts[3] || 360,
+                animation: opts[4] || undefined,
+                alpha: opts[5] || undefined,
+            };
+            change.key = 'special.light';
+            change.mode = 0;
+            change.value = JSON.stringify(details);
+        } else if (change.key.toLowerCase() === 'vision') {
+            console.log(`migration.js _migrationEffects VISION ${object.name}`, { object, effect, change });
+            // { name: "special.vision", mode: 0, value: '{"range": 10, "angle": 360, "mode": "basic"}' }
+            const opts = change.value
                 .toLowerCase()
-                .split('.')
+                .split(' ')
                 .map((text) => text.trim());
-            const triggerType = opts2[1];
-            let saveType = '';
-            if (opts1[1]?.startsWith('save')) {
-                // get the saveTypes
-                //save,spell,breath,poison
-                //remove save
-                const arr = opts1[1].split(',');
-                // put everything else in saveType
-                saveType = arr.slice(1).join(',');
+            const details = {
+                range: parseInt(opts[0]) || 10,
+                angle: opts[1] || 360,
+                mode: opts[2] || 'basic',
+            };
+            change.key = 'special.vision';
+            change.mode = 0;
+            change.value = JSON.stringify(details);
+        } else if (change.key.toLowerCase() === 'absorb') {
+            console.log(`migration.js _migrationEffects ABSORB ${object.name}`, { object, effect, change });
+            // { name: "special.absorb", mode: 0, value: '{"amount":10, "damageType":"fire"}' },
+            const opts = change.value
+                .toLowerCase()
+                .split(' ')
+                .map((text) => text.trim());
+            const details = {
+                amount: parseInt(opts[0]) || 10,
+                damageType: opts[1] || 'fire',
+            };
+            change.key = 'special.absorb';
+            change.mode = 0;
+            change.value = JSON.stringify(details);
+        } else if (change.key.toLowerCase() === 'aura') {
+            console.log(`migration.js _migrationEffects AURA ${object.name}`, { object, effect, change });
+            // { name: "special.aura", mode: 0, value: '{"distance": 10, "color": "red", "faction": "friendly", "opacity": "0.50", "shape": "round"}' },
+            const opts = change.value
+                .toLowerCase()
+                .split(' ')
+                .map((text) => text.trim());
+            const details = {
+                distance: parseInt(opts[0]) || 10,
+                color: opts[1] || 'red',
+                faction: opts[2] || 'friendly',
+                opacity: parseFloat(opts[3]) || 0.5,
+                shape: opts[4] || 'round',
+            };
+            change.key = 'special.aura';
+            change.mode = 0;
+            change.value = JSON.stringify(details);
+        } else if (change.key.toLowerCase() === 'system.mods.heal.regen') {
+            console.log(`migration.js _migrationEffects system.mods.heal.regen ${object.name}`, { object, effect, change });
+            const details = {
+                type: 'heal',
+                rate: 1,
+                cycle: 'round',
+                dmgType: '',
+                formula: parseInt(change.value) || 1,
+            };
+            change.key = 'special.ongoing';
+            change.mode = 0;
+            change.value = JSON.stringify(details);
+        } else if (change.key.toLowerCase().startsWith('ongoing ')) {
+            console.log(`migration.js _migrationEffects ONGOING ${object.name}`, { object, effect, change });
+            // { name: "special.ongoing", mode: 0, value: '{"type":"heal", "rate":"1", "cycle": "round", "dmgType": "", "formula": "1d4"}' },
+            const opts = change.key
+                .toLowerCase()
+                .split(' ')
+                .map((text) => text.trim());
+            const valueOpts = change.value
+                .toLowerCase()
+                .split(' ')
+                .map((text) => text.trim());
+            const details = {
+                type: opts[1] || 'heal',
+                rate: parseInt(opts[3]) || 1,
+                cycle: opts[4] || 'round',
+                dmgType: valueOpts[1] || '',
+                formula: valueOpts[0] || 1,
+            };
+            change.key = 'special.ongoing';
+            change.mode = 0;
+            change.value = JSON.stringify(details);
+        } else if (change.key.toLowerCase() === 'mirrorimage') {
+            console.log(`migration.js _migrationEffects MIRRORIMAGE ${object.name}`, { object, effect, change });
+            // { name: "special.mirrorimage", mode: 0, value: 5 },
+            change.key = 'special.mirrorimage';
+            change.mode = 0;
+            change.value = change.value;
+        } else if (change.key.toLowerCase() === 'stoneskin') {
+            console.log(`migration.js _migrationEffects STONESKIN ${object.name}`, { object, effect, change });
+            // { name: "special.stoneskin", mode: 0, value: 5 },
+            change.key = 'special.stoneskin';
+            change.mode = 0;
+            change.value = change.value;
+        } else if (change.key.toLowerCase() === 'status') {
+            console.log(`migration.js _migrationEffects STATUS ${object.name}`, { object, effect, change });
+            // { name: "special.status", mode: 0, value: 'blind' },
+            change.key = 'special.status';
+            change.mode = 0;
+            change.value = change.value;
+        } else if (!migratedAlready) {
+            //check detailsCheck to make sure we only do these once.
+
+            if (change.key.toLowerCase().startsWith('target.')) {
+                console.log(`migration.js _migrationEffects TARGET. ${object.name}`, { object, effect, change });
+                // { name: "target.alignment", mode: 0, value: '{"trigger": "ne,ce,le", "properties": "", "type": "attack", "formula": "1d6"}' },
+                const opts1 = change.key
+                    .toLowerCase()
+                    .split(':')
+                    .map((text) => text.trim());
+                const opts2 = opts1[0]
+                    .toLowerCase()
+                    .split('.')
+                    .map((text) => text.trim());
+                const triggerType = opts2[1];
+                let saveType = '';
+                if (opts1[1]?.startsWith('save')) {
+                    // get the saveTypes
+                    //save,spell,breath,poison
+                    //remove save
+                    const arr = opts1[1].split(',');
+                    // put everything else in saveType
+                    saveType = arr.slice(1).join(',');
+                }
+                const details = {
+                    trigger: opts2[2],
+                    type: saveType ? 'save' : opts1[1] || 'attack',
+                    saveType: saveType ? saveType : undefined,
+                    properties: '',
+                    formula: change.value,
+                };
+                change.key = `target.${triggerType}`;
+                change.mode = 0;
+                change.value = JSON.stringify(details);
+            } else if (change.key.toLowerCase().startsWith('attacker.')) {
+                console.log(`migration.js _migrationEffects ATTACKER. ${object.name}`, { object, effect, change });
+                // { name: "attacker.alignment", mode: 0, value: '{"trigger": "ne,ce,le", "properties": "", "type": "attack", "formula": "1d6"}' },
+                const opts1 = change.key
+                    .toLowerCase()
+                    .split(':')
+                    .map((text) => text.trim());
+                const opts2 = opts1[0]
+                    .toLowerCase()
+                    .split('.')
+                    .map((text) => text.trim());
+                const triggerType = opts2[1];
+                const details = {
+                    trigger: opts2[2],
+                    type: opts1[1] || 'attack',
+                    properties: '',
+                    formula: change.value,
+                };
+                change.key = `attacker.${triggerType}`;
+                change.mode = 0;
+                change.value = JSON.stringify(details);
+            } else if (change.key.toLowerCase() === 'system.mods.saves.paralyzation') {
+                console.log(`migration.js _migrationEffects PARA ${object.name}`, { object, effect, change });
+                // { name: "system.mods.saves.paralyzation", mode: 0, value: '{"formula": "1", "properties": ""}' },
+                const opts = change.value
+                    .toLowerCase()
+                    .split(' ')
+                    .map((text) => text.trim());
+                const details = {
+                    formula: opts[0] || 1,
+                    properties: opts[1] || '',
+                };
+                change.key = 'system.mods.saves.paralyzation';
+                change.mode = 0;
+                change.value = JSON.stringify(details);
+            } else if (change.key.toLowerCase() === 'system.mods.saves.all') {
+                console.log(`migration.js _migrationEffects ALL ${object.name}`, { object, effect, change });
+                // { name: "system.mods.saves.poison", mode: 0, value: '{"formula": "1", "properties": ""}' },
+                const opts = change.value
+                    .toLowerCase()
+                    .split(' ')
+                    .map((text) => text.trim());
+                const details = {
+                    formula: opts[0] || 1,
+                    properties: opts[1] || '',
+                };
+                change.key = 'system.mods.saves.all';
+                change.mode = 0;
+                change.value = JSON.stringify(details);
+            } else if (change.key.toLowerCase() === 'system.mods.saves.poison') {
+                console.log(`migration.js _migrationEffects POISON ${object.name}`, { object, effect, change });
+                // { name: "system.mods.saves.poison", mode: 0, value: '{"formula": "1", "properties": ""}' },
+                const opts = change.value
+                    .toLowerCase()
+                    .split(' ')
+                    .map((text) => text.trim());
+                const details = {
+                    formula: opts[0] || 1,
+                    properties: opts[1] || '',
+                };
+                change.key = 'system.mods.saves.poison';
+                change.mode = 0;
+                change.value = JSON.stringify(details);
+            } else if (change.key.toLowerCase() === 'system.mods.saves.death') {
+                console.log(`migration.js _migrationEffects DEATH ${object.name}`, { object, effect, change });
+                // { name: "system.mods.saves.death", mode: 0, value: '{"formula": "1", "properties": ""}' },
+                const opts = change.value
+                    .toLowerCase()
+                    .split(' ')
+                    .map((text) => text.trim());
+                const details = {
+                    formula: opts[0] || 1,
+                    properties: opts[1] || '',
+                };
+                change.key = 'system.mods.saves.death';
+                change.mode = 0;
+                change.value = JSON.stringify(details);
+            } else if (change.key.toLowerCase() === 'system.mods.saves.rod') {
+                console.log(`migration.js _migrationEffects ROD ${object.name}`, { object, effect, change });
+                // { name: "system.mods.saves.rod", mode: 0, value: '{"formula": "1", "properties": ""}' },
+                const opts = change.value
+                    .toLowerCase()
+                    .split(' ')
+                    .map((text) => text.trim());
+                const details = {
+                    formula: opts[0] || 1,
+                    properties: opts[1] || '',
+                };
+                change.key = 'system.mods.saves.rod';
+                change.mode = 0;
+                change.value = JSON.stringify(details);
+            } else if (change.key.toLowerCase() === 'system.mods.saves.staff') {
+                console.log(`migration.js _migrationEffects STAFF ${object.name}`, { object, effect, change });
+                // { name: "system.mods.saves.staff", mode: 0, value: '{"formula": "1", "properties": ""}' },
+                const opts = change.value
+                    .toLowerCase()
+                    .split(' ')
+                    .map((text) => text.trim());
+                const details = {
+                    formula: opts[0] || 1,
+                    properties: opts[1] || '',
+                };
+                change.key = 'system.mods.saves.staff';
+                change.mode = 0;
+                change.value = JSON.stringify(details);
+            } else if (change.key.toLowerCase() === 'system.mods.saves.wand') {
+                console.log(`migration.js _migrationEffects WAND ${object.name}`, { object, effect, change });
+                // { name: "system.mods.saves.wand", mode: 0, value: '{"formula": "1", "properties": ""}' },
+                const opts = change.value
+                    .toLowerCase()
+                    .split(' ')
+                    .map((text) => text.trim());
+                const details = {
+                    formula: opts[0] || 1,
+                    properties: opts[1] || '',
+                };
+                change.key = 'system.mods.saves.wand';
+                change.mode = 0;
+                change.value = JSON.stringify(details);
+            } else if (change.key.toLowerCase() === 'system.mods.saves.petrification') {
+                console.log(`migration.js _migrationEffects PETRI ${object.name}`, { object, effect, change });
+                // { name: "system.mods.saves.petrification", mode: 0, value: '{"formula": "1", "properties": ""}' },
+                const opts = change.value
+                    .toLowerCase()
+                    .split(' ')
+                    .map((text) => text.trim());
+                const details = {
+                    formula: opts[0] || 1,
+                    properties: opts[1] || '',
+                };
+                change.key = 'system.mods.saves.petrification';
+                change.mode = 0;
+                change.value = JSON.stringify(details);
+            } else if (change.key.toLowerCase() === 'system.mods.saves.polymorph') {
+                console.log(`migration.js _migrationEffects POLY ${object.name}`, { object, effect, change });
+                // { name: "system.mods.saves.polymorph", mode: 0, value: '{"formula": "1", "properties": ""}' },
+                const opts = change.value
+                    .toLowerCase()
+                    .split(' ')
+                    .map((text) => text.trim());
+                const details = {
+                    formula: opts[0] || 1,
+                    properties: opts[1] || '',
+                };
+                change.key = 'system.mods.saves.polymorph';
+                change.mode = 0;
+                change.value = JSON.stringify(details);
+            } else if (change.key.toLowerCase() === 'system.mods.saves.breath') {
+                console.log(`migration.js _migrationEffects BREATH ${object.name}`, { object, effect, change });
+                // { name: "system.mods.saves.breath", mode: 0, value: '{"formula": "1", "properties": ""}' },
+                const opts = change.value
+                    .toLowerCase()
+                    .split(' ')
+                    .map((text) => text.trim());
+                const details = {
+                    formula: opts[0] || 1,
+                    properties: opts[1] || '',
+                };
+                change.key = 'system.mods.saves.breath';
+                change.mode = 0;
+                change.value = JSON.stringify(details);
+            } else if (change.key.toLowerCase() === 'system.mods.saves.spell') {
+                console.log(`migration.js _migrationEffects SPELL ${object.name}`, { object, effect, change });
+                // { name: "system.mods.saves.spell", mode: 0, value: '{"formula": "1", "properties": ""}' },
+                const opts = change.value
+                    .toLowerCase()
+                    .split(' ')
+                    .map((text) => text.trim());
+                const details = {
+                    formula: opts[0] || 1,
+                    properties: opts[1] || '',
+                };
+                change.key = 'system.mods.saves.spell';
+                change.mode = 0;
+                change.value = JSON.stringify(details);
             }
-            const details = {
-                trigger: opts2[2],
-                type: saveType ? 'save' : opts1[1] || 'attack',
-                saveType: saveType ? saveType : undefined,
-                properties: '',
-                formula: change.value,
-            };
-            change.key = `target.${triggerType}`;
-            change.mode = 0;
-            change.value = JSON.stringify(details);
-        } else if (change.key.toLowerCase().startsWith('attacker.')) {
-            console.log(`migration.js _migrationEffects ATTACKER. ${object.name}`, { object, effect, change });
-            // { name: "attacker.alignment", mode: 0, value: '{"trigger": "ne,ce,le", "properties": "", "type": "attack", "formula": "1d6"}' },
-            const opts1 = change.key
-                .toLowerCase()
-                .split(':')
-                .map((text) => text.trim());
-            const opts2 = opts1[0]
-                .toLowerCase()
-                .split('.')
-                .map((text) => text.trim());
-            const triggerType = opts2[1];
-            const details = {
-                trigger: opts2[2],
-                type: opts1[1] || 'attack',
-                properties: '',
-                formula: change.value,
-            };
-            change.key = `attacker.${triggerType}`;
-            change.mode = 0;
-            change.value = JSON.stringify(details);
-        } else if (change.key.toLowerCase() === 'system.mods.saves.paralyzation') {
-            console.log(`migration.js _migrationEffects PARA ${object.name}`, { object, effect, change });
-            // { name: "system.mods.saves.paralyzation", mode: 0, value: '{"formula": "1", "properties": ""}' },
-            const opts = change.value
-                .toLowerCase()
-                .split(' ')
-                .map((text) => text.trim());
-            const details = {
-                formula: opts[0] || 1,
-                properties: opts[1] || '',
-            };
-            change.key = 'system.mods.saves.paralyzation';
-            change.mode = 0;
-            change.value = JSON.stringify(details);
-        } else if (change.key.toLowerCase() === 'system.mods.saves.all') {
-            console.log(`migration.js _migrationEffects ALL ${object.name}`, { object, effect, change });
-            // { name: "system.mods.saves.poison", mode: 0, value: '{"formula": "1", "properties": ""}' },
-            const opts = change.value
-                .toLowerCase()
-                .split(' ')
-                .map((text) => text.trim());
-            const details = {
-                formula: opts[0] || 1,
-                properties: opts[1] || '',
-            };
-            change.key = 'system.mods.saves.all';
-            change.mode = 0;
-            change.value = JSON.stringify(details);
-        } else if (change.key.toLowerCase() === 'system.mods.saves.poison') {
-            console.log(`migration.js _migrationEffects POISON ${object.name}`, { object, effect, change });
-            // { name: "system.mods.saves.poison", mode: 0, value: '{"formula": "1", "properties": ""}' },
-            const opts = change.value
-                .toLowerCase()
-                .split(' ')
-                .map((text) => text.trim());
-            const details = {
-                formula: opts[0] || 1,
-                properties: opts[1] || '',
-            };
-            change.key = 'system.mods.saves.poison';
-            change.mode = 0;
-            change.value = JSON.stringify(details);
-        } else if (change.key.toLowerCase() === 'system.mods.saves.death') {
-            console.log(`migration.js _migrationEffects DEATH ${object.name}`, { object, effect, change });
-            // { name: "system.mods.saves.death", mode: 0, value: '{"formula": "1", "properties": ""}' },
-            const opts = change.value
-                .toLowerCase()
-                .split(' ')
-                .map((text) => text.trim());
-            const details = {
-                formula: opts[0] || 1,
-                properties: opts[1] || '',
-            };
-            change.key = 'system.mods.saves.death';
-            change.mode = 0;
-            change.value = JSON.stringify(details);
-        } else if (change.key.toLowerCase() === 'system.mods.saves.rod') {
-            console.log(`migration.js _migrationEffects ROD ${object.name}`, { object, effect, change });
-            // { name: "system.mods.saves.rod", mode: 0, value: '{"formula": "1", "properties": ""}' },
-            const opts = change.value
-                .toLowerCase()
-                .split(' ')
-                .map((text) => text.trim());
-            const details = {
-                formula: opts[0] || 1,
-                properties: opts[1] || '',
-            };
-            change.key = 'system.mods.saves.rod';
-            change.mode = 0;
-            change.value = JSON.stringify(details);
-        } else if (change.key.toLowerCase() === 'system.mods.saves.staff') {
-            console.log(`migration.js _migrationEffects STAFF ${object.name}`, { object, effect, change });
-            // { name: "system.mods.saves.staff", mode: 0, value: '{"formula": "1", "properties": ""}' },
-            const opts = change.value
-                .toLowerCase()
-                .split(' ')
-                .map((text) => text.trim());
-            const details = {
-                formula: opts[0] || 1,
-                properties: opts[1] || '',
-            };
-            change.key = 'system.mods.saves.staff';
-            change.mode = 0;
-            change.value = JSON.stringify(details);
-        } else if (change.key.toLowerCase() === 'system.mods.saves.wand') {
-            console.log(`migration.js _migrationEffects WAND ${object.name}`, { object, effect, change });
-            // { name: "system.mods.saves.wand", mode: 0, value: '{"formula": "1", "properties": ""}' },
-            const opts = change.value
-                .toLowerCase()
-                .split(' ')
-                .map((text) => text.trim());
-            const details = {
-                formula: opts[0] || 1,
-                properties: opts[1] || '',
-            };
-            change.key = 'system.mods.saves.wand';
-            change.mode = 0;
-            change.value = JSON.stringify(details);
-        } else if (change.key.toLowerCase() === 'system.mods.saves.petrification') {
-            console.log(`migration.js _migrationEffects PETRI ${object.name}`, { object, effect, change });
-            // { name: "system.mods.saves.petrification", mode: 0, value: '{"formula": "1", "properties": ""}' },
-            const opts = change.value
-                .toLowerCase()
-                .split(' ')
-                .map((text) => text.trim());
-            const details = {
-                formula: opts[0] || 1,
-                properties: opts[1] || '',
-            };
-            change.key = 'system.mods.saves.petrification';
-            change.mode = 0;
-            change.value = JSON.stringify(details);
-        } else if (change.key.toLowerCase() === 'system.mods.saves.polymorph') {
-            console.log(`migration.js _migrationEffects POLY ${object.name}`, { object, effect, change });
-            // { name: "system.mods.saves.polymorph", mode: 0, value: '{"formula": "1", "properties": ""}' },
-            const opts = change.value
-                .toLowerCase()
-                .split(' ')
-                .map((text) => text.trim());
-            const details = {
-                formula: opts[0] || 1,
-                properties: opts[1] || '',
-            };
-            change.key = 'system.mods.saves.polymorph';
-            change.mode = 0;
-            change.value = JSON.stringify(details);
-        } else if (change.key.toLowerCase() === 'system.mods.saves.breath') {
-            console.log(`migration.js _migrationEffects BREATH ${object.name}`, { object, effect, change });
-            // { name: "system.mods.saves.breath", mode: 0, value: '{"formula": "1", "properties": ""}' },
-            const opts = change.value
-                .toLowerCase()
-                .split(' ')
-                .map((text) => text.trim());
-            const details = {
-                formula: opts[0] || 1,
-                properties: opts[1] || '',
-            };
-            change.key = 'system.mods.saves.breath';
-            change.mode = 0;
-            change.value = JSON.stringify(details);
-        } else if (change.key.toLowerCase() === 'system.mods.saves.spell') {
-            console.log(`migration.js _migrationEffects SPELL ${object.name}`, { object, effect, change });
-            // { name: "system.mods.saves.spell", mode: 0, value: '{"formula": "1", "properties": ""}' },
-            const opts = change.value
-                .toLowerCase()
-                .split(' ')
-                .map((text) => text.trim());
-            const details = {
-                formula: opts[0] || 1,
-                properties: opts[1] || '',
-            };
-            change.key = 'system.mods.saves.spell';
-            change.mode = 0;
-            change.value = JSON.stringify(details);
         }
     }
 }

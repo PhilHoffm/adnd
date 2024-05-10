@@ -25,8 +25,8 @@ export const registerSystemSettings = function () {
     });
 
     // Internal System Migration Version tracking
-    game.settings.register('ars', 'systemMigrationVersion', {
-        name: 'System Migration Version',
+    game.settings.register('ars', 'systemCurrentVersion', {
+        name: 'System Version',
         scope: 'world',
         config: false,
         type: String,

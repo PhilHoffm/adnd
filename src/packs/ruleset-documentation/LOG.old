@@ -1,3 +1,7 @@
-2024/05/09-15:45:34.979 b4c4 Recovering log #2912
-2024/05/09-15:45:35.064 b4c4 Delete type=0 #2912
-2024/05/09-15:45:35.064 b4c4 Delete type=3 #2911
+2024/05/09-20:13:13.783 bdcc Recovering log #2923
+2024/05/09-20:13:13.867 bdcc Delete type=0 #2923
+2024/05/09-20:13:13.867 bdcc Delete type=3 #2921
+2024/05/09-20:26:53.288 bf24 Level-0 table #2929: started
+2024/05/09-20:26:53.288 bf24 Level-0 table #2929: 0 bytes OK
+2024/05/09-20:26:53.330 bf24 Delete type=0 #2927
+2024/05/09-20:26:53.413 bf24 Manual compaction at level-0 from '!folders!U2Ldt7aJweDVZVtI' @ 72057594037927935 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)
