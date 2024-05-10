@@ -241,6 +241,7 @@ ARS.auraPermissisions = {
     observer: 'ARS.aura.permissions.observer',
     owner: 'ARS.aura.permissions.owner',
     gm: 'ARS.aura.permissions.gm',
+    none: 'ARS.aura.permissions.none',
 };
 
 ARS.damageStyles = {

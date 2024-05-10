@@ -32,12 +32,13 @@
                 {{log "token-config.hbs: this=" this}}
                 <select class="actor-template" name="actorId">
                     {{log "token-config.hbs:this=" this}}
-                    {{#select object.actorId}}
+
+                    {{!-- {{#select object.actorId}}
                         <option value="">{{ localize "None" }}</option>
                         {{#each actors}}
                             <option value="{{this._id}}">{{this.name}}</option>
                         {{/each}}
-                    {{/select}}
+                    {{/select}} --}}
 
                     <option value="">{{ localize "None" }}</option>
                     {{selectOptions actors selected=object.actorId valueAttr="_id" labelAttr="name"}}

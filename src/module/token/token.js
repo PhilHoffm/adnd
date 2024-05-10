@@ -145,14 +145,15 @@ export class ARSToken extends Token {
                         }
                         break;
 
+                    case 'none':
+                        {
+                            // none one can see
+                        }
+                        break;
                     default:
                         hasPermission = game.user.isGM; // default is only GM can see
                         break;
                 }
-                // hasPermission = !!this.document?.actor?.testUserPermission(game.user, auraInfo.permission.toUpperCase());
-
-                // console.log("token.js updateActiveEffectAura", { distance, color, faction, isSquare, opacity })
-                // if (auraInfo && (auraInfo.visibleAura || game.user.isGM)) {
                 if (auraInfo && hasPermission) {
                     const aura = new TokenAura(this, auraInfo.distance, auraInfo.color, auraInfo.isSquare, auraInfo.opacity);
                     this.auraContainer.addChild(aura);
@@ -228,6 +229,33 @@ export class ARSToken extends Token {
 
     // }
 } // end Token
+
+/* -------------------------------------------- */
+
+/**
+ * A filter used to apply a reverse mask on the target display object.
+ * The caller must choose a channel to use (alpha is a good candidate).
+ */
+class ReverseMaskFilter extends AdaptiveFragmentChannelMixin(AbstractBaseMaskFilter) {
+    /** @override */
+    static adaptiveFragmentShader(channel) {
+        return `
+    precision mediump float;
+    varying vec2 vTextureCoord;
+    varying vec2 vMaskTextureCoord;
+    uniform sampler2D uSampler;
+    uniform sampler2D uMaskSampler;
+    void main() {
+      float mask = 1.0 - texture2D(uMaskSampler, vMaskTextureCoord).${channel};
+      gl_FragColor = texture2D(uSampler, vTextureCoord) * mask;
+    }`;
+    }
+
+    /** @override */
+    static defaultUniforms = {
+        uMaskSampler: null,
+    };
+}
 
 /**
  * Token Auras
@@ -459,7 +487,7 @@ export class ARSTokenDocument extends TokenDocument {
             'power',
         ];
 
-        let reducedData = foundry.utils.duplicate(data);
+        let reducedData = foundry.utils.deepClone(data);
         // delete entries we ignore
         ignoreThese.forEach((entry) => {
             delete reducedData[entry];
@@ -864,8 +892,8 @@ export class ARSTokenDocument extends TokenDocument {
                 // console.log("token.js checkForDanglingAuraEffects", { auraAppliedEffects })
                 for (const ae of auraAppliedEffects) {
                     const effectFromUUID = await fromUuid(ae.flags.world.sourceAuraUUID);
-                    const parentSceneId = effectFromUUID?.parent?.actor
-                        ? effectFromUUID.parent.actor?.getToken()?.object?.scene?.id
+                    const parentSceneId = effectFromUUID?.parent
+                        ? effectFromUUID.parent.getToken()?.object?.scene?.id
                         : undefined;
                     if (
                         !effectFromUUID ||

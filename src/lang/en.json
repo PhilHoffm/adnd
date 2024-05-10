@@ -248,7 +248,8 @@
                 "gm": "GM",
                 "limited": "Limited",
                 "observer": "Observer",
-                "owner": "Owner"
+                "owner": "Owner",
+                "none": "None"
             }
         },
         "available": "Available",
