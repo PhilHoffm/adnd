@@ -607,6 +607,16 @@ export const registerSystemSettings = function () {
         type: Boolean,
     });
 
+    //const floatingHudAutoClose = game.settings.get("ars", "floatingHudAutoClose");
+    game.settings.register('ars', 'floatingHudAutoClose', {
+        name: 'SETTINGS.floatingHudAutoClose',
+        hint: 'SETTINGS.floatingHudAutoCloseTT',
+        scope: 'client',
+        config: true,
+        default: true,
+        type: Boolean,
+    });
+
     //const floatingHudAllowPlayer = game.settings.get("ars", "floatingHudAllowPlayer");
     game.settings.register('ars', 'floatingHudAllowPlayer', {
         name: 'SETTINGS.floatingHudAllowPlayer',
