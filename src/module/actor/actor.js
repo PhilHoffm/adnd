@@ -2050,7 +2050,7 @@ export class ARSActor extends Actor {
      * @param {DocumentModificationContext} contextopt Additional context which customizes the creation workflow
      */
     async createEmbeddedDocuments(embeddedName, data, contextopt) {
-        console.trace('actor.js createEmbeddedDocuments create', { embeddedName, data, contextopt });
+        // console.trace('actor.js createEmbeddedDocuments create', { embeddedName, data, contextopt });
 
         for (const newItem of data) {
             const itemsFound = utilitiesManager.findSimilarItem(this, newItem);
@@ -2081,7 +2081,7 @@ export class ARSActor extends Actor {
         }
         // if we didnt splice (dups) everything out then we continue
         if (data.length) {
-            console.trace();
+            // console.trace();
             if (embeddedName === 'Item') {
                 // console.log("actor.js createEmbeddedDocuments checking for sub-items");
                 for (const source of data) {
