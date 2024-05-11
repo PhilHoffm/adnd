@@ -134,13 +134,14 @@
             justify-content: center;
             text-align: center;
             overflow: hidden;
-            width: 15px; /* Width of the bar */
+            width: 24px; /* Width of the bar */
             background-color: var(--ars_navy);
             font-size: var(--font-size-11);
             color: white; /* Text color */
             height: 50px;
             writing-mode: vertical-lr; /* Make text vertical */
             transform: rotate(180deg); /* Flip text to be readable bottom to top */
+            padding: 5px;
         }
 
         legend {
@@ -191,11 +192,11 @@
         .mini-actions-list .mini-action .action-name,
         .item-name {
             color: #fff;
-            background: var(--color-border-dark-1);
-            height: 15px;
+            background: transparent;
             position: relative;
-            top: 32px;
             overflow: hidden;
+            max-height: 36px;
+            font-size: 0.85em;
         }
 
         .hud-actions {
@@ -238,7 +239,7 @@
                 }
 
                 //
-                // combat mini-hud init controls start here 
+                // combat mini-hud init controls start here
                 //
                 .mini-action-init,
                 .mini-action-delayturn,
@@ -252,7 +253,7 @@
                 .mini-action-endturn i {
                     position: absolute;
                     font-size: 32px;
-                    top: 2px;
+                    top: 7px;
                 }
 
                 .initiative-control.roll {
@@ -292,13 +293,14 @@
                 }
 
                 .mini-action-init .item-name,
-                .mini-action-endturn .item-name {
-                    top: 22px;
+                .mini-action-endturn .item-name,
+                .mini-action-delayturn .item-name {
+                    top: 14px;
                     height: auto;
+                    background: transparent;
                 }
                 .mini-action-delayturn .item-name {
-                    top: 34px;
-                    height: auto;
+                    top: 14px;
                 }
                 //
                 // combat mini-hud init controls

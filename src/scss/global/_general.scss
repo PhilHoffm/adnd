@@ -90,6 +90,10 @@
     background: white;
 }
 
+.chat-message .action-name {
+    padding: 5px;
+}
+
 .grid-attack-details {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -145,6 +149,10 @@
 
 .sheet-card.attack-card > .flexrow {
     display: none !important;
+}
+
+.action-description-applied {
+    padding: 5px;
 }
 
 .attack-text {
