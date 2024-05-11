@@ -38,7 +38,7 @@ export class ARSItem extends Item {
 
     /**@override */
     async _onUpdate(data, options, id) {
-        console.log('item.js _onUpdate', { data, options, id });
+        // console.log('item.js _onUpdate', { data, options, id });
         await super._onUpdate(data, options, id);
         if (game.user.id !== id) return;
 
