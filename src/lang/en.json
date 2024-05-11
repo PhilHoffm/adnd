@@ -2,7 +2,7 @@
     "ARS": {
         "ActiveEffects": {
             "categories": {
-                "temporary": "Temorary Effects",
+                "temporary": "Temporary Effects",
                 "passive": "Passive Effects",
                 "inactive": "Inactive Effects",
                 "suppressed": "Suppressed"
@@ -101,6 +101,7 @@
                 "str": "Strength"
             },
             "actionsTitle": "Actions",
+            "actionItems": "Items",
             "castshape": {
                 "conetype": "Type",
                 "fillColor": "Color",
@@ -247,7 +248,8 @@
                 "gm": "GM",
                 "limited": "Limited",
                 "observer": "Observer",
-                "owner": "Owner"
+                "owner": "Owner",
+                "none": "None"
             }
         },
         "available": "Available",
@@ -879,6 +881,8 @@
         "debugModeTT": "Additional console log output, view using F12.",
         "encumbranceIncludeCoin": "Encumbrace: Coin Weight",
         "encumbranceIncludeCoinTT": "Include coins in calculation of actor encumbrance values",
+        "floatingHudAutoClose": "HUD: Auto-Close",
+        "floatingHudAutoCloseTT": "Automatically close HUD when token unselected.",
         "floatingHudAllowPlayer": "HUD: Enable",
         "floatingHudAllowPlayerTT": "Enable Combat HUD, when selecting owned tokens",
         "floatingHudStaticPosition": "HUD: Static Position",
