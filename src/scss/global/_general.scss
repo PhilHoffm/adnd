@@ -183,27 +183,6 @@
     background-color: #7e9f86 !important;
 }
 
-// party sheet revamp
-div.party-sidebar,
-div.party-tracker {
-    padding: 10px;
-}
-
-.party-members nav > * {
-    margin-left: 12px;
-}
-.party-members nav > div {
-    margin-top: 6px;
-    margin-bottom: 21px;
-}
-.sidebar-tab .party-tracker .party-members .entry .member {
-    font-size: 1em;
-}
-.party-awards,
-.party-logs {
-    padding: 8px;
-}
-
 // combat tracker tweaks
 ol#combat-tracker .combatant {
     margin-bottom: 10px;

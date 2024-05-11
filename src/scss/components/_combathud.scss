@@ -192,6 +192,7 @@
         .item-name {
             color: #fff;
             background: var(--color-border-dark-1);
+            background-color: rgba(0, 0, 0, 0.5); /* Grey background with 50% transparency */
             height: 15px;
             position: relative;
             top: 32px;
@@ -233,12 +234,15 @@
 
                 .action-name {
                     border: 0.5px solid #666;
+                    background-color: rgba(0, 0, 0, 0.25); /* black background with 25% transparency */
                     text-align: center;
-                    font-size: 0.8em;
+                    font-size: 0.7em;
+                    // overflow: hidden;
+                    // text-overflow: ellipsis;
                 }
 
                 //
-                // combat mini-hud init controls start here 
+                // combat mini-hud init controls start here
                 //
                 .mini-action-init,
                 .mini-action-delayturn,

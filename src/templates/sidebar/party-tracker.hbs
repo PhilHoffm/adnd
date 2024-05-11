@@ -43,7 +43,7 @@
             </div>
         </nav>
         <div class="party-members">
-            <nav style="margin-bottom: 5px;" class="general-header flexrow">
+            <nav class="members-header general-header flexrow">
                 <div style="flex-grow:1;">
                     {{localize "ARS.party.members"}}
                 </div>
@@ -70,7 +70,7 @@
                         <a class="member-remove control" data-tooltip="Remove party member"><i
                                 class="fas fa-minus"></i></a>
                     </li>
-                    <div style="font-size:small" class="text-trunc">
+                    <div class="member-stats text-trunc">
                         {{member.system.classname}}, {{localize "ARS.armorclassabbr"}}:
                         {{member.system.armorClass.normal}}, {{localize "ARS.hp"}}:
                         {{member.system.attributes.hp.value}}, {{localize "ARS.moveabbrv"}}:

@@ -482,7 +482,7 @@ export class ARSActor extends Actor {
 
     /**@override */
     async _preUpdate(changed, options, user) {
-        console.trace('actor.js _preUpdate()', { changed, options, user });
+        // console.trace('actor.js _preUpdate()', { changed, options, user });
         let updateData = undefined;
         if (this.isOwner) {
             updateData = this._getClassHPData();
@@ -495,7 +495,7 @@ export class ARSActor extends Actor {
 
     /**@override so that we can make sure that items updated such as class/abilities hp calcs will be managed */
     async _onUpdateDescendantDocuments(parent, collection, documents, changes, options, userId) {
-        console.log('actor.js _onUpdateDescendantDocuments', { parent, collection, documents, changes, options, userId });
+        // console.log('actor.js _onUpdateDescendantDocuments', { parent, collection, documents, changes, options, userId });
 
         super._onUpdateDescendantDocuments(parent, collection, documents, changes, options, userId);
 
@@ -522,7 +522,7 @@ export class ARSActor extends Actor {
 
     /** @inheritDoc */
     async _onCreateDescendantDocuments(parent, collection, documents, data, options, userId) {
-        console.log('actor.js _onCreateDescendantDocuments', { parent, collection, documents, data, options, userId });
+        // console.log('actor.js _onCreateDescendantDocuments', { parent, collection, documents, data, options, userId });
         super._onCreateDescendantDocuments(parent, collection, documents, data, options, userId);
         // if (userId === game.userId && collection === 'items') {
         if (this.isOwner && ['items', 'effects'].includes(collection)) {
@@ -536,7 +536,7 @@ export class ARSActor extends Actor {
 
     /** @inheritDoc */
     async _onDeleteDescendantDocuments(parent, collection, documents, ids, options, userId) {
-        console.log('actor.js _onDeleteDescendantDocuments', { parent, collection, documents, ids, options, userId });
+        // console.log('actor.js _onDeleteDescendantDocuments', { parent, collection, documents, ids, options, userId });
         // if (userId === game.userId) {
         super._onDeleteDescendantDocuments(parent, collection, documents, ids, options, userId);
         if (this.isOwner && ['items', 'effects'].includes(collection)) {

@@ -179,29 +179,6 @@
   background-color: #7e9f86 !important;
 }
 
-div.party-sidebar,
-div.party-tracker {
-  padding: 10px;
-}
-
-.party-members nav > * {
-  margin-left: 12px;
-}
-
-.party-members nav > div {
-  margin-top: 6px;
-  margin-bottom: 21px;
-}
-
-.sidebar-tab .party-tracker .party-members .entry .member {
-  font-size: 1em;
-}
-
-.party-awards,
-.party-logs {
-  padding: 8px;
-}
-
 ol#combat-tracker .combatant {
   margin-bottom: 10px;
 }
@@ -1111,28 +1088,6 @@ div.action-resource-trunc > select {
   padding: 2px 0px 2px 8px;
   background-color: var(--ars_navy);
 }
-.ars-combat-hud .specials-group .mini-hud-initiative {
-  padding: 5px;
-  background-color: var(--ars_purple_dark);
-}
-.ars-combat-hud .specials-group .mini-hud-initiative a {
-  padding-right: 5px;
-}
-.ars-combat-hud .specials-group .mini-hud-initiative .initiative-control.roll {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  animation: pulseAnimation 2s infinite;
-}
-.ars-combat-hud .specials-group .mini-hud-initiative .initiative-control.end-turn {
-  animation: combinedPulseFlashEffect 4s infinite;
-}
-.ars-combat-hud .specials-group .mini-hud-initiative .initiative-control:hover i {
-  transform: scale(1.5);
-  /* Scale the icon to 130% of its size */
-  transition: transform 0.3s ease;
-  /* Smooth transition for the transform */
-}
 .ars-combat-hud .mini-hud-effect {
   display: flex;
   justify-content: flex-start;
@@ -1173,13 +1128,17 @@ div.action-resource-trunc > select {
   justify-content: center;
   text-align: center;
   overflow: hidden;
-  width: 15px; /* Width of the bar */
+  width: 15px;
+  /* Width of the bar */
   background-color: var(--ars_navy);
   font-size: var(--font-size-11);
-  color: white; /* Text color */
+  color: white;
+  /* Text color */
   height: 50px;
-  writing-mode: vertical-lr; /* Make text vertical */
-  transform: rotate(180deg); /* Flip text to be readable bottom to top */
+  writing-mode: vertical-lr;
+  /* Make text vertical */
+  transform: rotate(180deg);
+  /* Flip text to be readable bottom to top */
 }
 .ars-combat-hud .action-buttons-menu legend {
   color: white;
@@ -1223,6 +1182,8 @@ div.action-resource-trunc > select {
 .ars-combat-hud .action-buttons-menu .item-name {
   color: #fff;
   background: var(--color-border-dark-1);
+  background-color: rgba(0, 0, 0, 0.5);
+  /* Grey background with 50% transparency */
   height: 15px;
   position: relative;
   top: 32px;
@@ -1260,8 +1221,66 @@ div.action-resource-trunc > select {
 }
 .ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .action-name {
   border: 0.5px solid #666;
+  background-color: rgba(0, 0, 0, 0.25);
+  /* black background with 25% transparency */
   text-align: center;
-  font-size: 0.8em;
+  font-size: 0.7em;
+}
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .mini-action-init,
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .mini-action-delayturn,
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .mini-action-endturn {
+  position: relative;
+  background-color: var(--ars_purple_dark);
+}
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .mini-action-init i,
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .mini-action-delayturn i,
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .mini-action-endturn i {
+  position: absolute;
+  font-size: 32px;
+  top: 2px;
+}
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .initiative-control.roll {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: pulseAnimation 2s;
+  animation-iteration-count: 3;
+}
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .initiative-control.end-turn {
+  animation: combinedPulseFlashEffect 4s;
+  animation-iteration-count: 3;
+}
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .initiative-control:hover i {
+  transform: scale(1.5);
+  /* Scale the icon to 130% of its size */
+  transition: transform 0.3s ease;
+  /* Smooth transition for the transform */
+}
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .mini-action-init i {
+  color: rgb(2, 155, 65);
+  font-size: 32px;
+  left: 7px;
+}
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .mini-action-delayturn i {
+  color: rgb(233, 165, 38);
+  font-size: 32px;
+  position: absolute;
+  left: 10px;
+}
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .mini-action-endturn i {
+  color: rgb(250, 0, 0);
+  font-size: 32px;
+  position: absolute;
+  left: 10px;
+}
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .mini-action-init .item-name,
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .mini-action-endturn .item-name {
+  top: 22px;
+  height: auto;
+}
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .mini-action-delayturn .item-name {
+  top: 34px;
+  height: auto;
 }
 
 .dialog .dialog-content .flexrow {
@@ -3161,6 +3180,9 @@ th.npc-data-label {
   padding: 1px;
   margin: 1px;
 }
+.sidebar-tab .party-tracker .members-header {
+  padding-right: 10px;
+}
 .sidebar-tab .party-tracker .general-header {
   text-align: left;
   padding-left: 5px;
@@ -3200,6 +3222,13 @@ th.npc-data-label {
   align-items: center;
   justify-content: center;
 }
+.sidebar-tab .party-tracker .party-members nav > * {
+  margin-left: 12px;
+}
+.sidebar-tab .party-tracker .party-members nav > div {
+  margin-top: 6px;
+  margin-bottom: 5px;
+}
 .sidebar-tab .party-tracker .party-members .entry {
   align-items: center;
 }
@@ -3214,7 +3243,16 @@ th.npc-data-label {
   margin: 0;
   flex: 0 0 32px;
   height: 32px;
-  margin-right: 10px;
+  margin-right: 5px;
+  margin-bottom: 2px;
+}
+.sidebar-tab .party-tracker .party-members .member-stats {
+  font-size: small;
+  margin-top: 1px;
+  margin-bottom: 15px;
+  padding-bottom: 5px;
+  margin-right: 5px;
+  border-bottom: 3px inset rgb(145, 145, 145);
 }
 .sidebar-tab .party-tracker .party-logs .date {
   color: gray;

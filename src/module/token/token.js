@@ -263,9 +263,6 @@ class ReverseMaskFilter extends AdaptiveFragmentChannelMixin(AbstractBaseMaskFil
 class TokenAura extends PIXI.Graphics {
     constructor(token, distance, color, isSquare = false, opacity = 0.25) {
         super();
-
-        // console.log("TokenAura constructor", { token, distance, color, isSquare, opacity }, this)
-
         const squareGrid = canvas.scene.grid.type === 1;
         const dim = canvas.dimensions;
         const unit = dim.size / dim.distance;
@@ -892,28 +889,31 @@ export class ARSTokenDocument extends TokenDocument {
                 // console.log("token.js checkForDanglingAuraEffects", { auraAppliedEffects })
                 for (const ae of auraAppliedEffects) {
                     const effectFromUUID = await fromUuid(ae.flags.world.sourceAuraUUID);
-                    const parentSceneId = effectFromUUID?.parent
-                        ? effectFromUUID.parent.getToken()?.object?.scene?.id
-                        : undefined;
-                    if (
-                        !effectFromUUID ||
-                        !parentSceneId ||
-                        effectFromUUID.disabled ||
-                        effectFromUUID.isSuppressed ||
-                        parentSceneId != this.object.scene.id
-                    ) {
-                        // console.log(`token.js checkForDanglingAuraEffects removing AE`, this.name, { ae }, ae.uuid)
-                        await this.actor
-                            .deleteEmbeddedDocuments('ActiveEffect', [ae.id])
-                            .catch((err) => console.log(`Cleanup of ${ae.id}: ${err}`));
-                    } else if (effectFromUUID) {
-                        const object = effectFromUUID.parent;
-                        if (['npc', 'character'].includes(object.type)) {
-                            const token = object.getToken();
-                            if (token != this) await this.auraManagement(token, this.object, effectFromUUID);
+                    if (effectFromUUID?.parent instanceof ARSActor) {
+                        const parent = effectFromUUID?.parent;
+                        console.log('parent=>', { parent });
+                        const parentSceneId = effectFromUUID?.parent
+                            ? effectFromUUID.parent?.getToken()?.object?.scene?.id
+                            : undefined;
+                        if (
+                            !effectFromUUID ||
+                            !parentSceneId ||
+                            effectFromUUID.disabled ||
+                            effectFromUUID.isSuppressed ||
+                            parentSceneId != this.object.scene.id
+                        ) {
+                            // console.log(`token.js checkForDanglingAuraEffects removing AE`, this.name, { ae }, ae.uuid)
+                            await this.actor
+                                .deleteEmbeddedDocuments('ActiveEffect', [ae.id])
+                                .catch((err) => console.log(`Cleanup of ${ae.id}: ${err}`));
+                        } else if (effectFromUUID) {
+                            const object = effectFromUUID.parent;
+                            if (['npc', 'character'].includes(object.type)) {
+                                const token = object.getToken();
+                                if (token != this) await this.auraManagement(token, this.object, effectFromUUID);
+                            }
                         }
                     }
-                    // }
                 }
             }
         }

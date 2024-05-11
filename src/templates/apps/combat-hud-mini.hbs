@@ -74,51 +74,51 @@
 
                 <div class="hud-actions">
                     <div class="mini-actions-buttons">
-                        
+
                         {{!-- combat init buttons --}}
                         {{#if (or actor.needsInitiative actor.initiativeActive)}}
 
                             {{!-- bar separator --}}
                             <div class="vertical-bar">{{localize "Initiative"}}</div>
-                            
+
                             {{!-- roll initiative --}}
-                            {{#if actor.needsInitiative}}                                
-                                <li class="initiative-control roll mini-action flexrow"
-                                    data-control="rollInitiative">
-                                    <div class="mini-action-button action-name rollable mini-action-init" data-type="action-name">
+                            {{#if actor.needsInitiative}}
+                                <li class="initiative-control roll mini-action flexrow" data-control="rollInitiative">
+                                    <div class="mini-action-button action-name rollable mini-action-init"
+                                        data-type="action-name">
                                         <i class="fas fa-dice-d20">
                                         </i>
-                                        <div class="item-name">{{localize 'ARS.rollinit'}}</div>                                        
+                                        <div class="item-name">{{localize 'ARS.rollinit'}}</div>
                                     </div>
                                 </li>
                             {{/if}}
 
-                             {{#if actor.initiativeActive}}
+                            {{#if actor.initiativeActive}}
 
                                 {{!-- delay turn --}}
-                                <li class="initiative-control roll mini-action"
-                                    data-control="delayTurn">
-                                    <div class="mini-action-button action-name rollable mini-action-delayturn" data-type="action-name">                                          
-                                         <i class="fas fa-hourglass-end">
+                                <li class="initiative-control roll mini-action" data-control="delayTurn">
+                                    <div class="mini-action-button action-name rollable mini-action-delayturn"
+                                        data-type="action-name">
+                                        <i class="fas fa-hourglass-end">
                                         </i>
-                                        <div class="item-name">{{localize 'ARS.delay'}}</div>                                        
+                                        <div class="item-name">{{localize 'ARS.delay'}}</div>
                                     </div>
                                 </li>
 
                                 {{!-- end turn --}}
-                                <li class="initiative-control roll mini-action flexrow"
-                                    data-control="nextTurn">
-                                    <div class="mini-action-button action-name rollable mini-action-endturn" data-type="action-name">                                             
+                                <li class="initiative-control roll mini-action flexrow" data-control="nextTurn">
+                                    <div class="mini-action-button action-name rollable mini-action-endturn"
+                                        data-type="action-name">
                                         <i class="fas fa-play">
                                         </i>
                                         <div class="item-name">{{localize 'ARS.endturn'}}</div>
                                     </div>
-                                </li>                                 
+                                </li>
 
                             {{/if}}
-                             
+
                         {{/if}}
- 
+
                         {{#if actions.length}}
                             {{!-- <legend>{{localize "ARS.actions.actionsTitle"}}</legend> --}}
                             <div class="vertical-bar">{{localize "ARS.actions.actionsTitle"}}</div>
@@ -166,8 +166,7 @@
                                         data-control-type="weapon" data-id="{{item.id}}" data-type="{{item.type}}"
                                         data-tooltip="{{item.name}}" style="background-image: url('{{item.img}}')">
                                         <div class="mini-action-button action-name rollable flexrow chatCard-roll"
-                                            data-id="{{item.id}}">
-                                            <div class="item-name">{{item.name}}</div>
+                                            data-id="{{item.id}}">{{item.name}}
                                         </div>
                                     </li>
                                 {{/if}}
@@ -181,8 +180,7 @@
                                 <li class="mini-action item with-background-image" data-id="{{item.id}}"
                                     data-type="{{item.type}}" data-tooltip="{{item.name}}"
                                     style="background-image: url('{{item.img}}')">
-                                    <div class="mini-action-button action-name rollable chatCard-roll">
-                                        <div class="item-name">{{item.name}}</div>
+                                    <div class="mini-action-button action-name rollable chatCard-roll">{{item.name}}
                                     </div>
                                 </li>
                             {{/each}}
@@ -203,8 +201,8 @@
                                                     data-owned="{{memslot.owned}}" data-tooltip="{{memslot.name}}"
                                                     style="background-image: url('{{memslot.img}}')">
                                                     <div class="mini-action-button action-name rollable spellCard-roll"
-                                                        data-id="{{memslot.id}}">
-                                                        <div class="item-name">{{memslot.name}}</div>
+                                                        data-id="{{memslot.id}}">{{memslot.name}}
+
                                                     </div>
                                                 </li>
                                             {{/if}}

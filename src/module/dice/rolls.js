@@ -817,7 +817,7 @@ export class ARSRollAttack extends ARSRollCombat {
         }
         this.acHit = acHit;
 
-        // if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
+        if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
         return roll;
     }
 
@@ -844,7 +844,7 @@ export class ARSRollAttack extends ARSRollCombat {
         }
         this.acHit = acHit;
 
-        // if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
+        if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
         return roll;
     }
 }
@@ -1134,7 +1134,10 @@ export class ARSRollSave extends ARSRollCombat {
         // const savingSource = this.target ? this.target.actor : this.actor;
         const savingSource = this.actor;
         if (this.action?.saveCheck?.formula) {
-            const actionSave = utilitiesManager.evaluateFormulaValueSync(this.action.saveCheck.formula, savingSource.getRollData());
+            const actionSave = utilitiesManager.evaluateFormulaValueSync(
+                this.action.saveCheck.formula,
+                savingSource.getRollData()
+            );
 
             bonusFormula.push(`@${formulaName}`);
             rollData = { actionSave };
@@ -1153,7 +1156,10 @@ export class ARSRollSave extends ARSRollCombat {
             if (effectSaveFormulas.length) {
                 for (const saveFormula of effectSaveFormulas) {
                     const formulaName = utilitiesManager.safeKey(saveFormula.name);
-                    const formulaValue = utilitiesManager.evaluateFormulaValueSync(saveFormula.formula, savingSource.getRollData());
+                    const formulaValue = utilitiesManager.evaluateFormulaValueSync(
+                        saveFormula.formula,
+                        savingSource.getRollData()
+                    );
                     bonusSaveEffectFormulas[formulaName] = formulaValue;
                     bonusFormula.push(`@${formulaName}`);
                 }
@@ -1272,7 +1278,7 @@ export class ARSRollSave extends ARSRollCombat {
     async rollSave() {
         let rollOptions = { rollMode: this.rollMode };
         const roll = await this.roll(rollOptions);
-        // if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
+        if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
 
         this.checkTarget = this.target?.actor
             ? this.target.actor.system.saves[this.saveType].value
@@ -1448,7 +1454,7 @@ export class ARSRollSkill extends ARSRollCombat {
     async rollSkill() {
         let rollOptions = { rollMode: this.rollMode };
         const roll = await this.roll(rollOptions);
-        // if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
+        if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
 
         const naturalRoll = this.dice[0].total;
 
@@ -1554,7 +1560,7 @@ export class ARSRollAbilityCheck extends ARSRollCombat {
     async rollAbilityCheck() {
         let rollOptions = { rollMode: this.rollMode };
         const roll = await this.roll(rollOptions);
-        // if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
+        if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
 
         const naturalRoll = this.dice[0].total;
 

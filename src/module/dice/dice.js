@@ -646,7 +646,7 @@ export class ARSDice {
                             },
                             rollMode === 'publicroll'
                         ),
-                    game.dice3d ? 2500 : 0
+                    game.dice3d ? this.constructor.PLAY_AUDIO_DELAY_3D : 0
                 );
             }
         }
@@ -690,7 +690,7 @@ export class ARSDice {
 
     // add a slight delay to playing sound when
     // using DiceSoNice
-    static PLAY_AUDIO_DELAY_3D = 1800;
+    static PLAY_AUDIO_DELAY_3D = 300;
     /**
      *
      * Play melee attack sound
