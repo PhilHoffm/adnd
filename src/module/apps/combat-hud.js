@@ -54,10 +54,13 @@ export class ARSCombatHUD extends Application {
     }
 
     get title() {
-        const move = this.actor.type === 'npc' ? this.actor.system.movement : `${this.actor.system.attributes.movement.value}`;
+        const move =
+            this.actor.type === 'npc' ? this.actor.system.movement : `${this.actor.system.attributes.movement?.value || 0}`;
         // : `${this.actor.system.attributes.movement.value} ${this.actor.system.attributes.movement.unit}`;
 
-        return `${this.actor.name}, AC:${this.actor.system.armorClass.normal} / HP:${this.actor.system.attributes.hp.value} / MV:${move}`;
+        return `${this.actor.name}, AC:${this.actor.system.armorClass?.normal || 10} / HP:${
+            this.actor.system.attributes?.hp?.value || 0
+        } / MV:${move}`;
     }
 
     getData() {
@@ -68,7 +71,9 @@ export class ARSCombatHUD extends Application {
             system: this.actor.system,
             actions: this.actor.system.actions,
             actionList: this.actor.system.actionList,
-            actionCount: Object.keys(this.actor.system.actionList).length,
+            actionCount: !foundry.utils.isEmpty(this.actor.system.actionList)
+                ? Object.keys(this.actor.system?.actionList).length
+                : 0,
             effects: effects,
             hasTempEffects: effects.length,
         };

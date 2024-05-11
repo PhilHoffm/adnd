@@ -378,7 +378,7 @@ export class ARSTokenDocument extends TokenDocument {
 
     /** @override */
     async _onUpdate(data, options, id) {
-        // console.log('token.js ARSTokenDocument _onUpdate', { data, options, id });
+        console.log('token.js ARSTokenDocument _onUpdate', { data, options, id });
         await super._onUpdate(data, options, id);
         if (game.user.id !== id) return;
 
@@ -392,10 +392,10 @@ export class ARSTokenDocument extends TokenDocument {
                 }
             }
             if (game.user.isGM) {
-                // without the timer the token is mid-move sometimes and aura will just get reapplied
-                // if they are stepping out of it. So we wait 1 second.
-                // const _timeout1 = setTimeout(async () => await this.checkForAuras(), 1000);
-                await this.checkForAuras();
+                // without the timer the token is mid-move sometimes
+                // and aura does not get applied correctly
+                const _timeout1 = setTimeout(async () => await this.checkForAuras(), 1000);
+                // await this.checkForAuras();
             }
         }
     }
@@ -842,7 +842,7 @@ export class ARSTokenDocument extends TokenDocument {
                                     },
                                 },
                                 label: `Within AURA:${effect.name}`,
-                                icon: effect.icon,
+                                img: effect.img,
                                 origin: `${token.actor.uuid}`,
                                 'duration.startTime': game.time.worldTime,
                                 transfer: false,

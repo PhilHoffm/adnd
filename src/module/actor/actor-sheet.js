@@ -79,7 +79,7 @@ export class ARSActorSheet extends ActorSheet {
             // Check if the actor has any actions or action inventory
             hasActions:
                 this.actor.system?.actions?.length > 0 ||
-                this.actor.actionInventory.some((item) => item.system?.actions?.length > 0),
+                this.actor.actionInventory?.some((item) => item.system?.actions?.length > 0),
 
             attackMatrixIds: ARS.matrixIds[variant],
         };

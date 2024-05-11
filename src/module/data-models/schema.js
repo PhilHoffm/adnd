@@ -129,89 +129,154 @@ export class currencyDataSchema extends foundry.abstract.TypeDataModel {
 export class actorDataSchema extends foundry.abstract.TypeDataModel {
     // /** @inheritdoc */
     static migrateData(source) {
-        // console.log('actorDataSchema migrateData', { source });
+        console.log('actorDataSchema migrateData', { source }, source.attributes.movement.value);
+        if (!Number.isFinite(source.attributes.movement.value))
+            source.attributes.movement.value = Number(source.attributes.movement.value) || 0;
     }
 
     static defineSchema() {
         const fields = foundry.data.fields;
         return {
-            power: new fields.ObjectField({
+            power: new fields.SchemaField({
                 value: new fields.NumberField({ default: 5 }),
                 min: new fields.NumberField({ default: 0 }),
                 max: new fields.NumberField({ default: 5 }),
             }),
-            abilities: new fields.ObjectField({
-                str: new fields.ObjectField({
-                    value: new fields.NumberField({ default: 10 }),
-                    percent: new fields.NumberField({ default: 0 }),
+            abilities: new fields.SchemaField({
+                str: new fields.SchemaField({
+                    value: new fields.NumberField({ require: true, initial: 9, default: 10 }),
+                    percent: new fields.NumberField({ require: true, initial: 0, default: 0 }),
                 }),
-                dex: new fields.ObjectField({
-                    value: new fields.NumberField({ default: 10 }),
-                    percent: new fields.NumberField({ default: 0 }),
+                dex: new fields.SchemaField({
+                    value: new fields.NumberField({ require: true, initial: 9, default: 10 }),
+                    percent: new fields.NumberField({ require: true, initial: 0, default: 0 }),
                 }),
-                con: new fields.ObjectField({
-                    value: new fields.NumberField({ default: 10 }),
-                    percent: new fields.NumberField({ default: 0 }),
+                con: new fields.SchemaField({
+                    value: new fields.NumberField({ require: true, initial: 9, default: 10 }),
+                    percent: new fields.NumberField({ require: true, initial: 0, default: 0 }),
                 }),
-                int: new fields.ObjectField({
-                    value: new fields.NumberField({ default: 10 }),
-                    percent: new fields.NumberField({ default: 0 }),
+                int: new fields.SchemaField({
+                    value: new fields.NumberField({ require: true, initial: 9, default: 10 }),
+                    percent: new fields.NumberField({ require: true, initial: 0, default: 0 }),
                 }),
-                wis: new fields.ObjectField({
-                    value: new fields.NumberField({ default: 10 }),
-                    percent: new fields.NumberField({ default: 0 }),
+                wis: new fields.SchemaField({
+                    value: new fields.NumberField({ require: true, initial: 9, default: 10 }),
+                    percent: new fields.NumberField({ require: true, initial: 0, default: 0 }),
                 }),
-                cha: new fields.ObjectField({
-                    value: new fields.NumberField({ default: 10 }),
-                    percent: new fields.NumberField({ default: 0 }),
+                cha: new fields.SchemaField({
+                    value: new fields.NumberField({ require: true, initial: 9, default: 10 }),
+                    percent: new fields.NumberField({ require: true, initial: 0, default: 0 }),
                 }),
             }),
-            saves: new fields.ObjectField({
-                paralyzation: new fields.NumberField({ default: 20 }),
-                poison: new fields.NumberField({ default: 20 }),
-                death: new fields.NumberField({ default: 20 }),
-                rod: new fields.NumberField({ default: 20 }),
-                staff: new fields.NumberField({ default: 20 }),
-                wand: new fields.NumberField({ default: 20 }),
-                petrification: new fields.NumberField({ default: 20 }),
-                polymorph: new fields.NumberField({ default: 20 }),
-                breath: new fields.NumberField({ default: 20 }),
-                spell: new fields.NumberField({ default: 20 }),
+            saves: new fields.SchemaField({
+                paralyzation: new fields.SchemaField({
+                    value: new fields.NumberField({ required: true, initial: 20, default: 20 }),
+                    label: new fields.StringField({ default: 'Needs Label' }),
+                }),
+                poison: new fields.SchemaField({
+                    value: new fields.NumberField({ required: true, initial: 20, default: 20 }),
+                    label: new fields.StringField({ default: 'Needs Label' }),
+                }),
+                death: new fields.SchemaField({
+                    value: new fields.NumberField({ required: true, initial: 20, default: 20 }),
+                    label: new fields.StringField({ default: 'Needs Label' }),
+                }),
+                rod: new fields.SchemaField({
+                    value: new fields.NumberField({ required: true, initial: 20, default: 20 }),
+                    label: new fields.StringField({ default: 'Needs Label' }),
+                }),
+                staff: new fields.SchemaField({
+                    value: new fields.NumberField({ required: true, initial: 20, default: 20 }),
+                    label: new fields.StringField({ default: 'Needs Label' }),
+                }),
+                wand: new fields.SchemaField({
+                    value: new fields.NumberField({ required: true, initial: 20, default: 20 }),
+                    label: new fields.StringField({ default: 'Needs Label' }),
+                }),
+                petrification: new fields.SchemaField({
+                    value: new fields.NumberField({ required: true, initial: 20, default: 20 }),
+                    label: new fields.StringField({ default: 'Needs Label' }),
+                }),
+                polymorph: new fields.SchemaField({
+                    value: new fields.NumberField({ required: true, initial: 20, default: 20 }),
+                    label: new fields.StringField({ default: 'Needs Label' }),
+                }),
+                breath: new fields.SchemaField({
+                    value: new fields.NumberField({ required: true, initial: 20, default: 20 }),
+                    label: new fields.StringField({ default: 'Needs Label' }),
+                }),
+                spell: new fields.SchemaField({
+                    value: new fields.NumberField({ required: true, initial: 20, default: 20 }),
+                    label: new fields.StringField({ default: 'Needs Label' }),
+                }),
             }),
             spellInfo: new fields.SchemaField({
-                level: new fields.ObjectField(),
-                memorization: new fields.ObjectField(),
-                slots: new fields.ObjectField(),
-            }),
-            attributes: new fields.ObjectField({
-                ac: new fields.ObjectField({ value: new fields.NumberField({ default: 10 }) }),
-                thaco: new fields.ObjectField({ value: new fields.NumberField({ default: 20 }) }),
-                hp: new fields.ObjectField({
-                    base: new fields.NumberField({ default: 0 }),
-                    value: new fields.NumberField({ default: 0 }),
-                    min: new fields.NumberField({ default: -10 }),
-                    max: new fields.NumberField({ default: 0 }),
-                    temp: new fields.NumberField({ default: 0 }),
-                    tempmax: new fields.NumberField({ default: 0 }),
+                level: new fields.SchemaField({
+                    arcane: new fields.SchemaField({
+                        value: new fields.NumberField({ default: 0 }),
+                        bonus: new fields.NumberField({ default: 0 }),
+                    }),
+                    divine: new fields.SchemaField({
+                        value: new fields.NumberField({ default: 0 }),
+                        bonus: new fields.NumberField({ default: 0 }),
+                    }),
                 }),
-                init: new fields.ObjectField({
+                memorization: new fields.SchemaField({
+                    arcane: new fields.ArrayField(new fields.ObjectField()),
+                    divine: new fields.ArrayField(new fields.ObjectField()),
+                }),
+                slots: new fields.SchemaField({
+                    arcane: new fields.SchemaField({
+                        value: new fields.ObjectField(),
+                        bonus: new fields.ArrayField(new fields.NumberField({ default: 0 })),
+                    }),
+                    divine: new fields.SchemaField({
+                        value: new fields.ObjectField(),
+                        bonus: new fields.ArrayField(new fields.NumberField({ default: 0 })),
+                    }),
+                }),
+            }),
+            attributes: new fields.SchemaField({
+                ac: new fields.SchemaField({ value: new fields.NumberField({ default: 10 }) }),
+                thaco: new fields.SchemaField({ value: new fields.NumberField({ default: 20 }) }),
+                hp: new fields.SchemaField({
+                    base: new fields.NumberField({ required: true, initial: 0, default: 0 }),
+                    value: new fields.NumberField({ required: true, initial: 0, default: 0 }),
+                    min: new fields.NumberField({ required: true, initial: -10, default: -10 }),
+                    max: new fields.NumberField({ required: true, initial: 0, default: 0 }),
+                    percent: new fields.NumberField({ required: true, initial: 0, default: 0 }),
+                    temp: new fields.NumberField({ required: true, initial: 0, default: 0 }),
+                    tempmax: new fields.NumberField({ required: true, initial: 0, default: 0 }),
+                }),
+                init: new fields.SchemaField({
                     value: new fields.NumberField({ default: 0 }),
                     modifier: new fields.NumberField({ default: 0 }),
                 }),
-                movement: new fields.ObjectField({
-                    value: new fields.NumberField({ default: 0 }),
+                movement: new fields.SchemaField({
+                    value: new fields.NumberField({ initial: 0, default: 0 }),
                     unit: new fields.StringField({ default: 'ft' }),
+                }),
+                proficiencies: new fields.SchemaField({
+                    weapon: new fields.SchemaField({
+                        value: new fields.NumberField({ default: 0 }),
+                        used: new fields.NumberField({ default: 0 }),
+                        penalty: new fields.NumberField({ default: 0 }),
+                    }),
+                    skill: new fields.SchemaField({
+                        value: new fields.NumberField({ default: 0 }),
+                        used: new fields.NumberField({ default: 0 }),
+                    }),
                 }),
                 size: new fields.StringField({ default: 'medium' }),
                 identified: new fields.BooleanField({ default: false }),
             }),
             details: new fields.SchemaField({
-                biography: new fields.ObjectField({
+                biography: new fields.SchemaField({
                     value: new fields.StringField({ default: '' }),
                     public: new fields.StringField({ default: '' }),
                     alignment: new fields.StringField({ default: '' }),
                 }),
-                provisions: new fields.ObjectField({
+                provisions: new fields.SchemaField({
                     food: new fields.StringField({ default: '' }),
                     water: new fields.StringField({ default: '' }),
                 }),

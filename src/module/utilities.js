@@ -2366,7 +2366,7 @@ export function getTriggerFormula(
             return changesArray.map((change) => {
                 return {
                     label: change.name ? change.name : 'Proficiency Conditional Trigger',
-                    icon: 'icons/svg/sword.svg', // Customize the icon as needed
+                    img: 'icons/svg/sword.svg', // Customize the icon as needed
                     changes: [{ key: change.key, mode: CONST.ACTIVE_EFFECT_MODES.CUSTOM, value: change.value }],
                 };
             });
