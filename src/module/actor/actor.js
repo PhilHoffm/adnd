@@ -2318,7 +2318,7 @@ export class ARSActor extends Actor {
             return super.testUserPermission(user, permission, options);
         }
         if ([1, 'LIMITED'].includes(permission) && !options) {
-            return this.permission >= CONST.DOCUMENT_PERMISSION_LEVELS.LIMITED;
+            return this.permission >= CONST.DOCUMENT_OWNERSHIP_LEVELS.LIMITED;
         }
         return super.testUserPermission(user, permission, options);
     }
