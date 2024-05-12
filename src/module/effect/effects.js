@@ -64,15 +64,15 @@ export class ARSActiveEffect extends ActiveEffect {
         // const auraFound = this.changes.find((c) => c.key.toLowerCase() === 'special.aura');
         if (this.hasAura) {
             if (game.user.isGM) {
-                if (this.target && this.target instanceof ARSActor) {
+                if (this.parent && this.parent instanceof ARSActor) {
                     try {
-                        await this?.target?.getToken()?.checkForAuras();
+                        await this?.parent?.getToken()?.checkForAuras();
                     } catch (err) {
                         console.warn(`${err}`);
                     }
-                } else if (this.target) {
-                    if (this.target instanceof ARSItem && this?.target?.parent instanceof ARSActor) {
-                        await this.target.refreshEffects();
+                } else if (this.parent) {
+                    if (this.parent instanceof ARSItem && this?.parent?.parent instanceof ARSActor) {
+                        await this.parent.refreshEffects();
                     }
                 }
             }
@@ -91,7 +91,7 @@ export class ARSActiveEffect extends ActiveEffect {
         // const originItem = this?.originItem;
         const originItem = this?.parent instanceof ARSItem ? this.parent : undefined;
         // check to see if target npc and if so we dont suppress for un-identified items
-        if (this.target && ['npc'].includes(this.target?.type)) {
+        if (this.parent && ['npc'].includes(this.parent?.type)) {
             return super.isSuppressed;
             // if the effect comes from a item then we check item identification and supress if not id'd
         } else if (originItem) {
@@ -116,6 +116,28 @@ export class ARSActiveEffect extends ActiveEffect {
     get hasAura() {
         return this.changes.find((c) => c.key.toLowerCase() === 'special.aura');
     }
+
+    /**override */
+    /**
+     * @override
+     *
+     * This is so I can process formula in values
+     *
+     * @param {*} model
+     * @param {*} change
+     * @param {*} field
+     * @returns
+     */
+    static applyField(model, change, field) {
+        field ??= model.schema.getField(change.key);
+        const current = foundry.utils.getProperty(model, change.key);
+        // so we run through formula
+        change.value = utilitiesManager.evaluateFormulaValueSync(change.value, model?.getRollData());
+        const update = field.applyChange(current, model, change);
+        foundry.utils.setProperty(model, change.key, update);
+        return update;
+    }
+
     /**
      * Apply an ActiveEffect that uses an UPGRADE, or DOWNGRADE application mode.
      * Changes which UPGRADE or DOWNGRADE must be numeric to allow for comparison.
@@ -154,18 +176,18 @@ export class ARSActiveEffect extends ActiveEffect {
      * @private
      */
     _castDelta(raw, type) {
-        // console.trace('effects.js ARSActiveEffect', { raw, type });
+        console.trace('effects.js ARSActiveEffect', { raw, type });
         let delta;
         switch (type) {
             case 'boolean':
                 delta = Boolean(this._parseOrString(raw));
                 break;
             case 'number':
-                delta = Number.fromString(utilitiesManager.evaluateFormulaValueSync(raw, this?.target?.getRollData()));
+                delta = Number.fromString(utilitiesManager.evaluateFormulaValueSync(raw, this?.parent?.getRollData()));
                 if (Number.isNaN(delta)) delta = 0;
                 break;
             case 'string':
-                delta = String(utilitiesManager.evaluateFormulaValueSync(raw, this?.target?.getRollData()));
+                delta = String(utilitiesManager.evaluateFormulaValueSync(raw, this?.parent?.getRollData()));
                 break;
             default:
                 // TODO: test if json string, then test if is formula
@@ -176,7 +198,7 @@ export class ARSActiveEffect extends ActiveEffect {
                 const isJSON = utilitiesManager.isJSONString(raw);
                 const isFormula = utilitiesManager.isValidFormula(raw);
                 if (!isJSON && isFormula) {
-                    delta = utilitiesManager.evaluateFormulaValueSync(raw, this?.target?.getRollData());
+                    delta = utilitiesManager.evaluateFormulaValueSync(raw, this?.parent?.getRollData());
                 } else delta = this._parseOrString(raw);
         }
         return delta;
@@ -184,16 +206,16 @@ export class ARSActiveEffect extends ActiveEffect {
 
     /** helper for light and sight updates */
     async _tokenVisionHelper() {
-        if (['character', 'npc'].includes(this?.target?.type)) {
-            await this.target.getToken()?.updateLight();
-            await this.target.getToken()?.updateSight();
+        if (['character', 'npc'].includes(this?.parent?.type)) {
+            await this.parent.getToken()?.updateLight();
+            await this.parent.getToken()?.updateSight();
         }
     }
     /** aura helper for effects with auras */
     async _auraHelper() {
         // if deleting a aura effect
         if (game.user.isGM && this.hasAura) {
-            await this.target.getToken()?.checkForAuras();
+            await this.parent.getToken()?.checkForAuras();
             for (const t of canvas.tokens.placeables) {
                 if (t.hasAura) {
                     await t.updateAuras();
@@ -209,8 +231,8 @@ export class ARSActiveEffect extends ActiveEffect {
     //         return loweredKey === 'system.attributes.hp.base' || loweredKey === 'system.abilities.con.value';
     //     };
     //     if (this.changes.find(_isRelevantChange)) {
-    //         const updatedClassHPData = await this.target._getClassHPData();
-    //         await this.target.update(updatedClassHPData);
+    //         const updatedClassHPData = await this.parent._getClassHPData();
+    //         await this.parent.update(updatedClassHPData);
     //     }
     // }
 }

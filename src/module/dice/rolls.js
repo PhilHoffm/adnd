@@ -817,7 +817,7 @@ export class ARSRollAttack extends ARSRollCombat {
         }
         this.acHit = acHit;
 
-        if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
+        if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
         return roll;
     }
 
@@ -844,7 +844,7 @@ export class ARSRollAttack extends ARSRollCombat {
         }
         this.acHit = acHit;
 
-        if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
+        if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
         return roll;
     }
 }
