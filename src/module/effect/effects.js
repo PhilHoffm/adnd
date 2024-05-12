@@ -64,15 +64,15 @@ export class ARSActiveEffect extends ActiveEffect {
         // const auraFound = this.changes.find((c) => c.key.toLowerCase() === 'special.aura');
         if (this.hasAura) {
             if (game.user.isGM) {
-                if (this.parent && this.parent instanceof ARSActor) {
+                if (this.target && this.target instanceof ARSActor) {
                     try {
                         await this?.parent?.getToken()?.checkForAuras();
                     } catch (err) {
                         console.warn(`${err}`);
                     }
-                } else if (this.parent) {
-                    if (this.parent instanceof ARSItem && this?.parent?.parent instanceof ARSActor) {
-                        await this.parent.refreshEffects();
+                } else if (this.target) {
+                    if (this.target instanceof ARSItem && this?.target?.parent instanceof ARSActor) {
+                        await this.target.refreshEffects();
                     }
                 }
             }
@@ -91,7 +91,7 @@ export class ARSActiveEffect extends ActiveEffect {
         // const originItem = this?.originItem;
         const originItem = this?.parent instanceof ARSItem ? this.parent : undefined;
         // check to see if target npc and if so we dont suppress for un-identified items
-        if (this.parent && ['npc'].includes(this.parent?.type)) {
+        if (this.target && ['npc'].includes(this.target?.type)) {
             return super.isSuppressed;
             // if the effect comes from a item then we check item identification and supress if not id'd
         } else if (originItem) {
@@ -183,11 +183,11 @@ export class ARSActiveEffect extends ActiveEffect {
                 delta = Boolean(this._parseOrString(raw));
                 break;
             case 'number':
-                delta = Number.fromString(utilitiesManager.evaluateFormulaValueSync(raw, this?.parent?.getRollData()));
+                delta = Number.fromString(utilitiesManager.evaluateFormulaValueSync(raw, this?.target?.getRollData()));
                 if (Number.isNaN(delta)) delta = 0;
                 break;
             case 'string':
-                delta = String(utilitiesManager.evaluateFormulaValueSync(raw, this?.parent?.getRollData()));
+                delta = String(utilitiesManager.evaluateFormulaValueSync(raw, this?.target?.getRollData()));
                 break;
             default:
                 // TODO: test if json string, then test if is formula
@@ -198,7 +198,7 @@ export class ARSActiveEffect extends ActiveEffect {
                 const isJSON = utilitiesManager.isJSONString(raw);
                 const isFormula = utilitiesManager.isValidFormula(raw);
                 if (!isJSON && isFormula) {
-                    delta = utilitiesManager.evaluateFormulaValueSync(raw, this?.parent?.getRollData());
+                    delta = utilitiesManager.evaluateFormulaValueSync(raw, this?.target?.getRollData());
                 } else delta = this._parseOrString(raw);
         }
         return delta;
@@ -206,16 +206,16 @@ export class ARSActiveEffect extends ActiveEffect {
 
     /** helper for light and sight updates */
     async _tokenVisionHelper() {
-        if (['character', 'npc'].includes(this?.parent?.type)) {
-            await this.parent.getToken()?.updateLight();
-            await this.parent.getToken()?.updateSight();
+        if (['character', 'npc'].includes(this?.target?.type)) {
+            await this.target.getToken()?.updateLight();
+            await this.target.getToken()?.updateSight();
         }
     }
     /** aura helper for effects with auras */
     async _auraHelper() {
         // if deleting a aura effect
         if (game.user.isGM && this.hasAura) {
-            await this.parent.getToken()?.checkForAuras();
+            await this.target.getToken()?.checkForAuras();
             for (const t of canvas.tokens.placeables) {
                 if (t.hasAura) {
                     await t.updateAuras();
@@ -231,8 +231,8 @@ export class ARSActiveEffect extends ActiveEffect {
     //         return loweredKey === 'system.attributes.hp.base' || loweredKey === 'system.abilities.con.value';
     //     };
     //     if (this.changes.find(_isRelevantChange)) {
-    //         const updatedClassHPData = await this.parent._getClassHPData();
-    //         await this.parent.update(updatedClassHPData);
+    //         const updatedClassHPData = await this.target._getClassHPData();
+    //         await this.target.update(updatedClassHPData);
     //     }
     // }
 }

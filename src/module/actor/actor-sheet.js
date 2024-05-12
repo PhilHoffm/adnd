@@ -1767,8 +1767,10 @@ export class ARSActorSheet extends ActorSheet {
                     name: itemSource.name,
                     type: 'proficiency',
                     // img: CONFIG.ARS.icons.general.proficiency.weapon,
-                    data: {
-                        cost: 1,
+                    system: {
+                        proficiencies: {
+                            cost: 1,
+                        },
                         appliedto: [{ id: itemSource.id }],
                         description: `Auto-created for ${itemSource.name}`,
                     },
