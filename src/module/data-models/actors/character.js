@@ -2,6 +2,7 @@ import { actorDataSchema } from '../schema.js';
 export default class ARSActorCharacter extends actorDataSchema {
     /** @inheritdoc */
     static migrateData(source) {
+        super.migrateData(source);
         // console.log('ARSActorCharacter migrateData', { source });
     }
     /** @inheritDoc */

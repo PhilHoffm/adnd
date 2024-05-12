@@ -1,5 +1,11 @@
 import { actorDataSchema } from '../schema.js';
 export default class ARSActorLootable extends actorDataSchema {
+    /** @inheritdoc */
+    static migrateData(source) {
+        super.migrateData(source);
+        // console.log('ARSActorLootable migrateData', { source }, source.attributes.movement.value);
+    }
+
     /** @inheritDoc */
     static defineSchema() {
         const fields = foundry.data.fields;

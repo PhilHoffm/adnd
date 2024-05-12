@@ -1,3 +1,17 @@
+export class arsBaseDataModel extends foundry.abstract.TypeDataModel {
+    // _initializeSource(data, options = {}) {
+    //     console.log('arsBaseDataModel _initializeSource', { data, options }, this);
+    //     return super._initializeSource(data, options);
+    // }
+
+    static defineSchema() {
+        const fields = foundry.data.fields;
+        return {
+            migrate: new fields.BooleanField({ required: true, initial: false, default: false }),
+        };
+    }
+}
+
 export class itemListSchema {
     static defineSchema() {
         const fields = foundry.data.fields;
@@ -99,17 +113,18 @@ export class itemCostSchema {
     }
 }
 
-export class itemDataSchema extends foundry.abstract.TypeDataModel {
+export class itemDataSchema extends arsBaseDataModel {
     static defineSchema() {
         const fields = foundry.data.fields;
         return {
+            ...super.defineSchema(),
             ...itemDescriptionSchema.defineSchema(),
             ...itemDetailsSchema.defineSchema(),
         };
     }
 }
 
-export class currencyDataSchema extends foundry.abstract.TypeDataModel {
+export class currencyDataSchema extends arsBaseDataModel {
     static defineSchema() {
         const fields = foundry.data.fields;
         return {
@@ -126,17 +141,29 @@ export class currencyDataSchema extends foundry.abstract.TypeDataModel {
     }
 }
 
-export class actorDataSchema extends foundry.abstract.TypeDataModel {
+export class actorDataSchema extends arsBaseDataModel {
     // /** @inheritdoc */
     static migrateData(source) {
-        console.log('actorDataSchema migrateData', { source }, source.attributes.movement.value);
-        if (!Number.isFinite(source.attributes.movement.value))
+        // console.log('actorDataSchema migrateData', { source });
+        if (source.attributes && source.attributes.movement && !Number.isFinite(source.attributes.movement.value)) {
+            console.log('actorDataSchema migrateData 1', { source }, source.attributes.movement.value);
+            source.attributes.movement.text = String(source.attributes.movement.value);
             source.attributes.movement.value = Number(source.attributes.movement.value) || 0;
+            source.migrate = true;
+        }
+        // if (!Number.isFinite(source.attributes.hp.percent)) {
+        //     console.log('actorDataSchema source.attributes.hp.percent 1', { source }, source.attributes.hp.percent);
+        //     source.attributes.hp.percent = Number(source.attributes.hp.percent) || 0;
+        //     source.migrate = true;
+        // }
     }
 
     static defineSchema() {
         const fields = foundry.data.fields;
         return {
+            // insert the schema bits from our base
+            ...super.defineSchema(),
+
             power: new fields.SchemaField({
                 value: new fields.NumberField({ default: 5 }),
                 min: new fields.NumberField({ default: 0 }),
@@ -244,7 +271,7 @@ export class actorDataSchema extends foundry.abstract.TypeDataModel {
                     value: new fields.NumberField({ required: true, initial: 0, default: 0 }),
                     min: new fields.NumberField({ required: true, initial: -10, default: -10 }),
                     max: new fields.NumberField({ required: true, initial: 0, default: 0 }),
-                    percent: new fields.NumberField({ required: true, initial: 0, default: 0 }),
+                    // percent: new fields.NumberField({ required: true, initial: 0, default: 0 }),
                     temp: new fields.NumberField({ required: true, initial: 0, default: 0 }),
                     tempmax: new fields.NumberField({ required: true, initial: 0, default: 0 }),
                 }),
@@ -253,7 +280,9 @@ export class actorDataSchema extends foundry.abstract.TypeDataModel {
                     modifier: new fields.NumberField({ default: 0 }),
                 }),
                 movement: new fields.SchemaField({
-                    value: new fields.NumberField({ initial: 0, default: 0 }),
+                    // migrate value to integer
+                    value: new fields.NumberField({ default: 0 }),
+                    text: new fields.StringField({ initial: '', default: '' }),
                     unit: new fields.StringField({ default: 'ft' }),
                 }),
                 proficiencies: new fields.SchemaField({

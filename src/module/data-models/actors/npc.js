@@ -2,7 +2,13 @@ import { actorDataSchema } from '../schema.js';
 export default class ARSActorNPC extends actorDataSchema {
     /** @inheritdoc */
     static migrateData(source) {
-        // console.log('ARSActorNPC migrateData', { source });
+        super.migrateData(source);
+        // console.log('ARSActorNPC migrateData', { source }, source.attributes.movement.value);
+        // if (!Number.isFinite(source.attributes.movement.value)) {
+        //     console.log('ARSActorNPC migrateData 1', { source }, source.attributes.movement.value);
+        //     source.attributes.movement.value = Number(source.attributes.movement.value) || 0;
+        //     console.log('ARSActorNPC migrateData 1', { source }, source.attributes.movement.value);
+        // }
     }
 
     /** @inheritDoc */
@@ -43,6 +49,14 @@ export default class ARSActorNPC extends actorDataSchema {
                 type: new fields.StringField({ default: '' }),
                 source: new fields.StringField({ default: '' }),
             }),
+            // attributes: new fields.SchemaField({
+            //     movement: new fields.SchemaField({
+            //         // migrate value to integer
+            //         value: new fields.StringField({ default: 0 }),
+            //         text: new fields.StringField({ initial: '', default: '' }),
+            //         unit: new fields.StringField({ default: 'ft' }),
+            //     }),
+            // }),
             morale: new fields.StringField({ default: '' }),
             disablelooting: new fields.BooleanField({ default: false }),
         });
