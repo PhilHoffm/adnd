@@ -435,7 +435,12 @@ export class ARSDice {
                     if (!this.dmgOther?.[i]) {
                         this.dmgOther[i] = _rolledOtherDMG;
                         await _rolledOtherDMG.roll();
-                        if (game.dice3d) await game.dice3d.showForRoll(_rolledOtherDMG, game.user, true);
+                        if (game.dice3d)
+                            await game.dice3d.showForRoll(
+                                _rolledOtherDMG,
+                                game.user,
+                                utilitiesManager.diceRollModeVisibility(this.rollMode)
+                            );
                     }
 
                     const otherDmgType = damageDiceRoll.formulas[i].damageType;
@@ -470,12 +475,7 @@ export class ARSDice {
      * wrapper function to fire off generic Action attack with parameters in right place
      */
     async makeActionAttack(slotInfo) {
-        this.makeGenericAttack(
-            slotInfo,
-            this.action,
-            utilitiesManager.useActionCharge,
-            ARSRollAttack.prototype.rollActionAttack
-        );
+        this.makeGenericAttack(slotInfo, this.action, utilitiesManager.useActionCharge, ARSRollAttack.prototype.rollAttack);
     }
 
     /**
@@ -492,7 +492,7 @@ export class ARSDice {
      * @param {*} slotInfo spellslot info if any
      * @param {*} weaponOrAction weapon or action used
      * @param {*} useResourceFunction useActionCharge() or useWeaponAmmo()
-     * @param {*} rollFunction rollAttack() rollActionAttack()
+     * @param {*} rollFunction rollAttack()
      */
     async makeGenericAttack(slotInfo, weaponOrAction, useResourceFunction, rollFunction) {
         // const isSpellSlot = slotInfo != null;
@@ -814,7 +814,7 @@ export class ARSDice {
             user: game.user.id,
             speaker: sourceSpeaker,
             roll: roll,
-            rollMode: roll.rollMode,
+            rollMode: roll.rollMode ?? game.settings.get('core', 'rollMode'),
             sound: sound,
             style: game.ars.const.CHAT_MESSAGE_STYLES.IC,
             flags: {
@@ -830,6 +830,7 @@ export class ARSDice {
                 },
             },
         };
+        ChatMessage.applyRollMode(chatData, roll.rollMode ?? game.settings.get('core', 'rollMode'));
         return ChatMessage.create(chatData);
     }
 

@@ -523,7 +523,7 @@ export class ARSDamage {
             user: game.user.id,
             speaker: speaker,
             whisper: whisperTargets,
-            rollMode: this.roll.rollMode,
+            rollMode: this.roll.rollMode ?? game.settings.get('core', 'rollMode'),
             flags: {
                 world: {
                     damage: this.isDamage ? -this.totalDamage : this.totalDamage,
@@ -535,7 +535,7 @@ export class ARSDamage {
         if (whisperTargets) {
             delete chatData.rollMode;
             ChatMessage.applyRollMode(chatData, 'whisper');
-        } else ChatMessage.applyRollMode(chatData, this.roll.rollMode);
+        } else ChatMessage.applyRollMode(chatData, this.roll.rollMode ?? game.settings.get('core', 'rollMode'));
         ChatMessage.create(chatData);
 
         //Check is the target his was casting and warn if interrupted

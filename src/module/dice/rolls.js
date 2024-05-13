@@ -280,10 +280,17 @@ export class ARSRollCombat extends ARSRollBase {
             ammoMagic = 0,
             weaponMagic = 0;
 
-        if (this.weapon) {
+        let weaponSource = this.weapon;
+        // if this isnt a weapon attack check actionSource
+        if (!weaponSource && this.action) {
+            if (['melee', 'thrown', 'ranged'].includes(this.attackType) && this.actionSource.type === 'weapon')
+                weaponSource = this.actionSource;
+        }
+
+        if (weaponSource) {
             try {
                 // Get ammo on weapon if it exists
-                ammo = await this.weapon.getAmmo(true);
+                ammo = await weaponSource.getAmmo(true);
             } catch (error) {
                 console.error('Error retrieving ammo data:', error);
                 // Handle error or set ammo to a default value if necessary
@@ -299,9 +306,9 @@ export class ARSRollCombat extends ARSRollBase {
             }
 
             // Calculate weapon modifiers if no ammo or weapon is ranged
-            if (!ammo || this.weapon.system.attack.type === 'ranged') {
-                weaponMod = mode == 'attack' ? this.weapon.system[mode].modifier || 0 : 0;
-                weaponMagic = this.weapon.system[mode].magicBonus || 0;
+            if (!ammo || weaponSource.system.attack.type === 'ranged') {
+                weaponMod = mode == 'attack' ? weaponSource.system[mode].modifier || 0 : 0;
+                weaponMagic = weaponSource.system[mode].magicBonus || 0;
 
                 if (weaponMod != '0') bonusFormula.push('@weaponMod');
                 if (weaponMagic) bonusFormula.push('@weaponMagic');
@@ -319,10 +326,11 @@ export class ARSRollCombat extends ARSRollBase {
                     },
                 };
             }
-        } else if (this.action) {
-            // actions only have a damage formula
-            return undefined;
         }
+        // } else if (this.action) {
+        //     // actions only have a damage formula
+        //     return undefined;
+        // }
 
         // Return a consistent structure even when there are no bonuses ?
         // return {
@@ -797,16 +805,11 @@ export class ARSRollAttack extends ARSRollCombat {
      * @returns {Object} roll
      */
     async rollAttack() {
-        // await this.getAttackMods();
-
         const roll = await this.evaluate({ rollMode: this.rollMode });
 
         const acHit = this.actor.acHit(this.total);
         const naturalRoll = this.dice[0].total;
 
-        // this.fumble = naturalRoll == this.fumbleTarget;
-        // this.critical = naturalRoll == this.criticalTarget;
-        // this.success = acHit <= this.targetAc;
         this.fumble = naturalRoll == (this.fumbleTarget || 1);
         this.critical = naturalRoll == (this.criticalTarget || 20);
 
@@ -817,7 +820,7 @@ export class ARSRollAttack extends ARSRollCombat {
         }
         this.acHit = acHit;
 
-        if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
+        if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, utilitiesManager.diceRollModeVisibility(this.rollMode));
         return roll;
     }
 
@@ -826,27 +829,25 @@ export class ARSRollAttack extends ARSRollCombat {
      *
      * @returns {Object} roll
      */
-    async rollActionAttack() {
-        // await this.getAttackMods();
+    // async rollActionAttack() {
+    //     const roll = await this.evaluate({ rollMode: this.rollMode });
 
-        const roll = await this.evaluate({ rollMode: this.rollMode });
+    //     const acHit = this.actor.acHit(this.total);
+    //     const naturalRoll = this.dice[0].total;
 
-        const acHit = this.actor.acHit(this.total);
-        const naturalRoll = this.dice[0].total;
+    //     this.fumble = naturalRoll == (this.fumbleTarget || 1);
+    //     this.critical = naturalRoll == (this.criticalTarget || 20);
 
-        this.fumble = naturalRoll == (this.fumbleTarget || 1);
-        this.critical = naturalRoll == (this.criticalTarget || 20);
+    //     this.success = acHit <= this.targetAc;
+    //     if (this.variant == 2 && game.ars.config.settings.autohitfail) {
+    //         if (naturalRoll == 1) this.success = false;
+    //         if (naturalRoll == 20) this.success = true;
+    //     }
+    //     this.acHit = acHit;
 
-        this.success = acHit <= this.targetAc;
-        if (this.variant == 2 && game.ars.config.settings.autohitfail) {
-            if (naturalRoll == 1) this.success = false;
-            if (naturalRoll == 20) this.success = true;
-        }
-        this.acHit = acHit;
-
-        if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
-        return roll;
-    }
+    //     if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
+    //     return roll;
+    // }
 }
 
 export class ARSRollDamage extends ARSRollCombat {
@@ -1096,7 +1097,7 @@ export class ARSRollDamage extends ARSRollCombat {
 
         if (this.damageStyle === 'double') this.alter(2, 0);
         const roll = await this.roll(rollOptions);
-        if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
+        if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, utilitiesManager.diceRollModeVisibility(this.rollMode));
 
         return roll;
     }
@@ -1278,7 +1279,7 @@ export class ARSRollSave extends ARSRollCombat {
     async rollSave() {
         let rollOptions = { rollMode: this.rollMode };
         const roll = await this.roll(rollOptions);
-        if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
+        if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, utilitiesManager.diceRollModeVisibility(this.rollMode));
 
         this.checkTarget = this.target?.actor
             ? this.target.actor.system.saves[this.saveType].value
@@ -1454,7 +1455,7 @@ export class ARSRollSkill extends ARSRollCombat {
     async rollSkill() {
         let rollOptions = { rollMode: this.rollMode };
         const roll = await this.roll(rollOptions);
-        if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
+        if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, utilitiesManager.diceRollModeVisibility(this.rollMode));
 
         const naturalRoll = this.dice[0].total;
 
@@ -1560,7 +1561,7 @@ export class ARSRollAbilityCheck extends ARSRollCombat {
     async rollAbilityCheck() {
         let rollOptions = { rollMode: this.rollMode };
         const roll = await this.roll(rollOptions);
-        if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
+        if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, utilitiesManager.diceRollModeVisibility(this.rollMode));
 
         const naturalRoll = this.dice[0].total;
 

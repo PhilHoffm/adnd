@@ -2709,5 +2709,24 @@ export function delayExecution(callback, delay) {
     return timeoutId;
 }
 
+/**
+ * Return whether dice rolls for dice so nice should show to everyone or not
+ * @param {String} rollMode
+ * @returns {Boolean}
+ */
+export function diceRollModeVisibility(rollMode) {
+    console.log('CONST', { CONST });
+    switch (rollMode) {
+        case CONST.DICE_ROLL_MODES.PUBLIC:
+            return true;
+        case CONST.DICE_ROLL_MODES.PRIVATE:
+        case CONST.DICE_ROLL_MODES.BLIND:
+        case CONST.DICE_ROLL_MODES.SELF:
+            return false;
+            break;
+        default:
+            return true;
+    }
+}
 // export async function dothis() {
 // }
