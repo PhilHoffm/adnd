@@ -9,14 +9,13 @@ export default class ARSItemProficiency extends itemDataSchema {
         //     foundry.utils.deepClone(source)
         // );
         // if ('cost' in source && (source.proficiencies?.cost == undefined || source.proficiencies?.cost == null)) {
-        if ('proficiencies' in source && source.cost && source.proficiencies?.cost == null) {
-            if (source?.cost) {
-                console.log('ARSItemProficiency migrateData==>', source.description, {
-                    source,
-                });
-                source.proficiencies.cost = Number(source.cost) || 0;
-                delete source.cost;
-            }
+        if (source.cost && source.proficiencies) {
+            console.log('ARSItemProficiency migrateData==>', source.description, {
+                source,
+            });
+            source.proficiencies.cost = Number(source.cost) || 0;
+            delete source.cost;
+            source.migrate = true;
         }
     }
 
@@ -25,7 +24,7 @@ export default class ARSItemProficiency extends itemDataSchema {
         const fields = foundry.data.fields;
         return foundry.utils.mergeObject(super.defineSchema(), {
             proficiencies: new fields.SchemaField({
-                cost: new fields.NumberField({ required: true, nullable: true, initial: null, min: 0, default: 1 }),
+                cost: new fields.NumberField({ required: true, nullable: false, initial: 1, min: 0, default: 1 }),
             }),
             // name: new fields.StringField(),
             // type: new fields.StringField(),
