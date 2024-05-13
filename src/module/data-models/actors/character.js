@@ -4,6 +4,11 @@ export default class ARSActorCharacter extends actorDataSchema {
     static migrateData(source) {
         super.migrateData(source);
         // console.log('ARSActorCharacter migrateData', { source });
+        if (source.details.xp && !Number.isFinite(source.details.xp)) {
+            console.log('ARSActorCharacter migrateData xp', { source }, source.xp);
+            source.details.xp = Number(source.details.xp) || 0;
+            source.migrate = true;
+        }
     }
     /** @inheritDoc */
     static defineSchema() {

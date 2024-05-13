@@ -380,6 +380,7 @@ export default function () {
             }
         });
 
+
         // last thing we do is initiallize the party-tracker bits
         if (game.user.isGM) {
             migrationChecks();

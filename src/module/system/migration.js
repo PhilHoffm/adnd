@@ -8,6 +8,11 @@ import { ARS } from '../config.js';
 
 export function migrationChecks() {
     if (!game.user.isGM) return;
+    const needActorModelMigration = game.actors.contents.some((actor) => actor.system.migrate === true);
+    const needItemModelMigration = game.items.contents.some((item) => item.system.migrate === true);
+    if (needActorModelMigration) migrateActorModel();
+    if (needItemModelMigration) migrateItemModel();
+
     const totalDocuments = game.actors.size + game.scenes.size + game.items.size;
 
     const needsUpgrade = '2024.04.31';
@@ -21,6 +26,34 @@ export function migrationChecks() {
     return game.settings.set('ars', 'systemCurrentVersion', game.system.version);
 }
 
+/**
+ * Migrate migrationData() fixes to database for actors
+ */
+async function migrateActorModel() {
+    ui.notifications.info('Starting migrateActorModel...');
+    for (const actor of game.actors) {
+        if (actor.system.migrate) {
+            console.log(`migrateActorModel: Updating ${actor.name}...`);
+            await actor.updateSource({ 'system.migrate': false });
+            await actor.update(actor.toObject(), { diff: false, recursive: false });
+        }
+    }
+    ui.notifications.info('...Completed migrateActorModel');
+}
+/**
+ * Migrate migrationData() fixes to database for items
+ */
+async function migrateItemModel() {
+    ui.notifications.info('Starting migrateItemModel...');
+    for (const item of game.items) {
+        if (item.system.migrate) {
+            console.log(`migrateItemModel: Updating ${item.name}...`);
+            await item.updateSource({ 'system.migrate': false });
+            await item.update(item.toObject(), { diff: false, recursive: false });
+        }
+    }
+    ui.notifications.info('...Completed migrateItemModel');
+}
 /**
  *
  * Migrate all world data

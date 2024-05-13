@@ -43,7 +43,7 @@ export default class ARSActorNPC extends actorDataSchema {
                 }),
             }),
             xp: new fields.SchemaField({
-                value: new fields.NumberField({ default: 0 }),
+                value: new fields.StringField({ default: '' }),
             }),
             details: new fields.SchemaField({
                 type: new fields.StringField({ default: '' }),

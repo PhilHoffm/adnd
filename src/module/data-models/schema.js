@@ -152,11 +152,6 @@ export class actorDataSchema extends arsBaseDataModel {
             source.attributes.movement.value = Number(source.attributes.movement.value) || 0;
             source.migrate = true;
         }
-        if (source.xp && !Number.isFinite(source.xp)) {
-            console.log('actorDataSchema migrateData xp 1', { source }, source.xp);
-            source.xp = Number(source.xp) || 0;
-            source.migrate = true;
-        }
 
         // if (!Number.isFinite(source.attributes.hp.percent)) {
         //     console.log('actorDataSchema source.attributes.hp.percent 1', { source }, source.attributes.hp.percent);
@@ -324,8 +319,6 @@ export class actorDataSchema extends arsBaseDataModel {
             rank: new fields.ObjectField(),
             actions: new fields.ArrayField(new fields.ObjectField()),
             alias: new fields.StringField({ default: '' }),
-            xp: new fields.NumberField({ nullable: true, required: true, initial: 0, default: 0 }),
-            applyxp: new fields.NumberField({ nullable: true, required: true, initial: 0, default: 0 }),
         };
     }
 }

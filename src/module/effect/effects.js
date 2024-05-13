@@ -36,7 +36,7 @@ export class ARSActiveEffect extends ActiveEffect {
 
     /** @override */
     async _onDelete(options, id) {
-        console.log('effects.js ARSActiveEffect _onDelete', { options, id });
+        // console.log('effects.js ARSActiveEffect _onDelete', { options, id });
         await super._onDelete(options, id);
 
         if (game.user.isGM) {
@@ -47,7 +47,7 @@ export class ARSActiveEffect extends ActiveEffect {
     }
     /** @override */
     async _onCreate(data, options, id) {
-        console.log('effects.js ARSActiveEffect _onCreate', { data, options, id });
+        // console.log('effects.js ARSActiveEffect _onCreate', { data, options, id });
         await super._onCreate(data, options, id);
 
         if (game.user.isGM) {
@@ -58,7 +58,7 @@ export class ARSActiveEffect extends ActiveEffect {
     }
     /**@override */
     async _onUpdate(data, options, id) {
-        console.log('effects.js ARSActiveEffect _onUpdate', { data, options, id });
+        // console.log('effects.js ARSActiveEffect _onUpdate', { data, options, id });
         await super._onUpdate(data, options, id);
 
         // const auraFound = this.changes.find((c) => c.key.toLowerCase() === 'special.aura');
@@ -176,7 +176,7 @@ export class ARSActiveEffect extends ActiveEffect {
      * @private
      */
     _castDelta(raw, type) {
-        console.trace('effects.js ARSActiveEffect', { raw, type });
+        // console.trace('effects.js ARSActiveEffect', { raw, type });
         let delta;
         switch (type) {
             case 'boolean':
@@ -754,7 +754,12 @@ export async function manageEffectExpirations(worldTime) {
         const _rolledDamage = new ARSRoll(formula, actor.getRollData());
         // _rolledDamage.rollMode = 'gmroll';
         await _rolledDamage.roll();
-        if (game.dice3d) await game.dice3d.showForRoll(_rolledDamage, game.user, utilitiesManager.diceRollModeVisibility(_rolledDamage.rollMode));
+        if (game.dice3d)
+            await game.dice3d.showForRoll(
+                _rolledDamage,
+                game.user,
+                utilitiesManager.diceRollModeVisibility(_rolledDamage.rollMode)
+            );
 
         const dmg = new ARSDamage(isDamage, actor, actor, undefined, dmgType, _rolledDamage);
         await dmg.applyDamageAdjustments();
