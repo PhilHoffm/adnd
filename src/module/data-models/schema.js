@@ -120,6 +120,7 @@ export class itemDataSchema extends arsBaseDataModel {
             ...super.defineSchema(),
             ...itemDescriptionSchema.defineSchema(),
             ...itemDetailsSchema.defineSchema(),
+            alias: new fields.StringField({ default: '' }),
         };
     }
 }

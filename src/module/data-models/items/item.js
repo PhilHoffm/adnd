@@ -5,7 +5,6 @@ export default class ARSItemData extends itemDataSchema {
         const fields = foundry.data.fields;
         return foundry.utils.mergeObject(super.defineSchema(), {
             ...itemCostSchema.defineSchema(),
-            alias: new fields.StringField({ default: '' }),
         });
     }
 }
