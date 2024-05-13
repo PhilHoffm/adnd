@@ -592,7 +592,7 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
     };
 
     let chatData = {
-        user: chatUser,
+        author: chatUser,
         speaker: ChatMessage.getSpeaker({ actor: sourceActor || sourceItem.actor }),
     };
 

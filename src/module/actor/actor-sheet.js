@@ -1581,7 +1581,7 @@ export class ARSActorSheet extends ActorSheet {
                 <div><h2>Applied Experience</h2></div>    
                 <div>${this.actor.name} applied ${xpModifiedPerClass} experience to ${classEntry.name}</div>
             `,
-                        user: game.user.id,
+                        author: game.user.id,
                         speaker: ChatMessage.getSpeaker({ actor: this.actor }),
                         style: game.ars.const.CHAT_MESSAGE_STYLES.OTHER,
                     };

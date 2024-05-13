@@ -241,7 +241,7 @@ export class ARSCombat extends Combat {
         });
         const chatData = {
             content: content,
-            user: game.user.id,
+            author: game.user.id,
             speaker: ChatMessage.getSpeaker({
                 actor: combatant.actor,
                 token: combatant.token,
