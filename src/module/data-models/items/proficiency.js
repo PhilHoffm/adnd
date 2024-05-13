@@ -10,9 +10,14 @@ export default class ARSItemProficiency extends itemDataSchema {
         // );
         // if ('cost' in source && (source.proficiencies?.cost == undefined || source.proficiencies?.cost == null)) {
         if (source.cost && source.proficiencies) {
-            console.log('ARSItemProficiency migrateData==>', source.description, {
-                source,
-            });
+            console.log(
+                'ARSItemProficiency migrateData source.cost',
+                source.description,
+                {
+                    source,
+                },
+                source.cost
+            );
             source.proficiencies.cost = Number(source.cost) || 0;
             delete source.cost;
             source.migrate = true;

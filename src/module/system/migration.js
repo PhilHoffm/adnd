@@ -8,10 +8,20 @@ import { ARS } from '../config.js';
 
 export function migrationChecks() {
     if (!game.user.isGM) return;
-    const needActorModelMigration = game.actors.contents.some((actor) => actor.system.migrate === true);
+    const needActorModelMigration = game.actors.contents.some((actor) => {
+        // Check if the actor itself needs migration
+        if (actor.system.migrate === true) {
+            return true;
+        }
+        // Check if any of the actor's items need migration
+        // Ensure that actor.items is defined and has contents
+        return actor.items && actor.items.contents.some((item) => item.system.migrate === true);
+    });
+    // check if any items in world need migration
     const needItemModelMigration = game.items.contents.some((item) => item.system.migrate === true);
     if (needActorModelMigration) migrateActorModel();
-    if (needItemModelMigration) migrateItemModel();
+    if (needItemModelMigration) migrateItemModel(game.items);
+    // end model migration
 
     const totalDocuments = game.actors.size + game.scenes.size + game.items.size;
 
@@ -37,15 +47,16 @@ async function migrateActorModel() {
             await actor.updateSource({ 'system.migrate': false });
             await actor.update(actor.toObject(), { diff: false, recursive: false });
         }
+        if (actor.items && actor.items.contents.some((item) => item.system.migrate === true)) migrateItemModel(actor.items);
     }
     ui.notifications.info('...Completed migrateActorModel');
 }
 /**
  * Migrate migrationData() fixes to database for items
  */
-async function migrateItemModel() {
+async function migrateItemModel(itemsList) {
     ui.notifications.info('Starting migrateItemModel...');
-    for (const item of game.items) {
+    for (const item of itemsList) {
         if (item.system.migrate) {
             console.log(`migrateItemModel: Updating ${item.name}...`);
             await item.updateSource({ 'system.migrate': false });

@@ -1044,7 +1044,7 @@ export class ARSActor extends Actor {
 
         // melee/ranged specific AC fields
         let armorRangedBase = data.armorClass.armor;
-        let armorRangedMod = 0;
+        let armorRangedMod = armorMod;
 
         if (data.mods?.ac?.ranged?.base) {
             const modValue = parseInt(data.mods.ac.ranged.base || bestArmor);
@@ -1053,7 +1053,7 @@ export class ARSActor extends Actor {
 
         if (data.mods?.ac?.ranged?.value) {
             const modValue = parseInt(data.mods.ac.ranged.value || 0);
-            armorRangedMod = -modValue;
+            armorRangedMod = armorRangedMod + -modValue;
         }
 
         //------------------
@@ -1101,7 +1101,7 @@ export class ARSActor extends Actor {
         let armorFrontMod = armorMod;
         if (data.mods?.ac?.front?.value) {
             const modValue = parseInt(data.mods.ac.front.value || 0);
-            armorFrontMod = -modValue;
+            armorFrontMod = armorFrontMod + -modValue;
         }
         if (data.mods?.formula?.ac?.front?.value) {
             const modValue = utilitiesManager.evaluateFormulaValueSync(data.mods.formula.ac.front.value, rollData);
@@ -1110,7 +1110,7 @@ export class ARSActor extends Actor {
         let armorRearMod = armorMod;
         if (data.mods?.ac?.rear?.value) {
             const modValue = parseInt(data.mods.ac.rear.value || 0);
-            armorRearMod = -modValue;
+            armorRearMod = armorRearMod + -modValue;
         }
         if (data.mods?.formula?.ac?.rear?.value) {
             const modValue = utilitiesManager.evaluateFormulaValueSync(data.mods.formula.ac.rear.value, rollData);
@@ -1126,7 +1126,7 @@ export class ARSActor extends Actor {
         }
         if (data.mods?.ac?.melee?.value) {
             const modValue = parseInt(data.mods.ac.melee.value || 0);
-            armorMeleeMod = -modValue;
+            armorMeleeMod = armorMeleeMod + -modValue;
         }
 
         let armorMeleeBaseFront = armorMeleeBase;
@@ -1137,7 +1137,7 @@ export class ARSActor extends Actor {
         }
         if (data.mods?.ac?.melee?.front?.value) {
             const modValue = parseInt(data.mods.ac.melee.front.value || 0);
-            armorMeleeModFront = -modValue;
+            armorMeleeModFront = armorMeleeModFront + -modValue;
         }
         if (data.mods?.formula?.ac?.melee?.front?.value) {
             const modValue = utilitiesManager.evaluateFormulaValueSync(data.mods.formula.ac.melee.front.value, rollData);
@@ -1146,14 +1146,14 @@ export class ARSActor extends Actor {
         // mods.formula.ac.melee.front.value
 
         let armorMeleeBaseRear = armorMeleeBase;
-        let armorMeleeModRear = 0;
+        let armorMeleeModRear = armorMod;
         if (data.mods?.ac?.melee?.rear?.base) {
             const modValue = parseInt(data.mods.ac.melee.rear.base || bestArmor);
             if (modValue < armorMeleeBaseRear) armorMeleeBaseRear = modValue;
         }
         if (data.mods?.ac?.melee?.front?.value) {
             const modValue = parseInt(data.mods.ac.melee.rear.value || 0);
-            armorMeleeModRear = -modValue;
+            armorMeleeModRear = armorMeleeModRear + -modValue;
         }
         if (data.mods?.formula?.ac?.melee?.rear?.value) {
             const modValue = utilitiesManager.evaluateFormulaValueSync(data.mods.formula.ac.melee.rear.value, rollData);
