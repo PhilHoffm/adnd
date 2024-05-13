@@ -1,70 +1,55 @@
 {{!-- {{log "hud-mini.hbs this" this}} --}}
 
 <div class="main-mini-combat-hud">
-
-    {{#if hasTempEffects}}
-        <div class="items-list effects-list">
-            <div class="mini-hud-effect">
-                {{#each effects as |effect|}}
-                    {{#if effect.isVisible}}
-                        <div class="effect" data-effect-id="{{effect.id}}">
-                            <div class="effect-content">
-                                <img class="effect-image" src="{{effect.img}}" /> {{effect.name}}
+    
+    <div class="mini-combat-hud-subheader">
+         
+        {{!-- class, level, special defense, special actions --}}
+        <div class="mini-hud-sdsa-features">
+            <div class="specials-group">
+                 
+                {{#if (eq actor.type 'npc')}}
+                    {{#if (or actor.system.specialAttacks actor.system.specialDefenses actor.system.magicresist)}}
+                        {{#if actor.system.specialAttacks}}
+                            <div class="mini-hud-sa">
+                                SA: {{actor.system.specialAttacks}}
                             </div>
-                        </div>
+                        {{/if}}
+                        {{#if (or actor.system.specialDefenses actor.system.magicresist)}}
+                            <div class="mini-hud-sd">
+                                {{#if actor.system.specialDefenses}}SD: {{actor.system.specialDefenses}} {{/if}}
+                                {{#if actor.system.magicresist}}MR: {{actor.system.magicresist}}{{/if}}
+                            </div>
+                        {{/if}}
                     {{/if}}
-                {{/each}}
+                {{else}}
+                    <div class="mini-hud-sd">
+                        {{ localize "ARS.classname" }} {{actor.system.classname}}
+                    </div>
+                {{/if}}
             </div>
         </div>
-    {{/if}}
 
-
-    <div class="mini-hud-sdsa-features">
-        <div class="specials-group">
-            {{!-- {{#if (or actor.needsInitiative actor.initiativeActive)}}
-                <div class="mini-hud-initiative">
-                    {{#if actor.needsInitiative}}
-                        <a class="initiative-control roll" data-control="rollInitiative">
-                            <i class="fas fa-dice-d20" style="color: rgb(2, 155, 65);"></i>
-                            {{localize 'ARS.rollinit'}}
-                        </a>
-                    {{/if}}
-
-                    {{#if actor.initiativeActive}}
-                        
-                        <a class="initiative-control" data-control="delayTurn">
-                            <i class="fas fa-hourglass-end" style="color: rgb(233, 165, 38);"></i>
-                            {{localize 'ARS.delay'}}</a>
-
-                        <a class="initiative-control end-turn" data-control="nextTurn">
-                            <i class="fas fa-play" style="color: rgb(250, 0, 0);"></i> {{localize 'ARS.endturn'}}</a>
-                    {{/if}}
+        {{!-- effects list --}}
+        {{#if hasTempEffects}}
+            <div class="items-list effects-list">
+                <div class="mini-hud-effect">
+                    {{#each effects as |effect|}}
+                        {{#if effect.isVisible}}
+                            <div class="effect" data-effect-id="{{effect.id}}">
+                                <div class="effect-content" title="{{effect.name}}">
+                                    <img class="effect-image" src="{{effect.img}}" /> {{effect.name}}
+                                </div>
+                            </div>
+                        {{/if}}
+                    {{/each}}
                 </div>
-            {{/if}} --}}
+            </div>
+        {{/if}}
 
-
-            {{#if (eq actor.type 'npc')}}
-                {{#if (or actor.system.specialAttacks actor.system.specialDefenses actor.system.magicresist)}}
-                    {{#if actor.system.specialAttacks}}
-                        <div class="mini-hud-sa">
-                            SA: {{actor.system.specialAttacks}}
-                        </div>
-                    {{/if}}
-                    {{#if (or actor.system.specialDefenses actor.system.magicresist)}}
-                        <div class="mini-hud-sd">
-                            {{#if actor.system.specialDefenses}}SD: {{actor.system.specialDefenses}} {{/if}}
-                            {{#if actor.system.magicresist}}MR: {{actor.system.magicresist}}{{/if}}
-                        </div>
-                    {{/if}}
-                {{/if}}
-            {{else}}
-                <div class="mini-hud-sd">
-                    {{ localize "ARS.classname" }} {{actor.system.classname}}
-                </div>
-            {{/if}}
-        </div>
     </div>
-
+ 
+    {{!-- buttons --}}
     <div class="action-buttons-menu hud-mini-popup">
         {{!-- actions-block-list-mini --}}
 
