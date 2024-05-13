@@ -132,7 +132,11 @@ export class ARSActiveEffect extends ActiveEffect {
         field ??= model.schema.getField(change.key);
         const current = foundry.utils.getProperty(model, change.key);
         // so we run through formula
-        change.value = utilitiesManager.evaluateFormulaValueSync(change.value, model?.getRollData());
+        const isJSON = utilitiesManager.isJSONString(change.value);
+        const isFormula = utilitiesManager.isValidFormula(change.value);
+        change.value =
+            !isJSON && isFormula ? utilitiesManager.evaluateFormulaValueSync(change.value, model?.getRollData()) : change.value;
+        //
         const update = field.applyChange(current, model, change);
         foundry.utils.setProperty(model, change.key, update);
         return update;
