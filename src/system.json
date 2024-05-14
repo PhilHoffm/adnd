@@ -7,8 +7,11 @@
     "styles": ["ars.css"],
     "socket": true,
     "background": "systems/ars/assets/system/tileset.jpg",
-    "gridDistance": 10,
-    "gridUnits": "ft",
+    "grid": {
+        "units": "ft",
+        "distance": 10,
+        "diagonals": 0
+    },
     "primaryTokenAttribute": "attributes.hp",
     "secondaryTokenAttribute": "attributes.ac",
     "initiative": "1d10",

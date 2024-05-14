@@ -147,7 +147,7 @@ export class actorDataSchema extends arsBaseDataModel {
     static migrateData(source) {
         // console.log('actorDataSchema migrateData', { source });
         if (source.attributes && source.attributes.movement && !Number.isFinite(source.attributes.movement.value)) {
-            console.log('actorDataSchema migrateData movement.value 1', { source }, source.attributes.movement.value);
+            console.log('actorDataSchema migrateData movement.value', { source }, source.attributes.movement.value);
             source.attributes.movement.text = String(source.attributes.movement.value);
             source.attributes.movement.value = Number(source.attributes.movement.value) || 0;
             source.migrate = true;
