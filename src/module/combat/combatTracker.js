@@ -43,7 +43,7 @@ export class ARSCombatTracker extends CombatTracker {
 
         data.game = game;
         // data.turn.css = `${data.turn.css}`
-        // console.log("combatTracker.js getData", { data }, this);
+        console.log('combatTracker.js getData', { data }, this);
 
         if (data.combat?.turns)
             for (let [i, combatant] of data.combat.turns.entries()) {
@@ -54,10 +54,21 @@ export class ARSCombatTracker extends CombatTracker {
                 if (data.turns[turnsIndex]) {
                     data.turns[turnsIndex].index = i;
                     data.turns[turnsIndex].combatant = data.combat.turns[i];
+                    // Actor and Token effects records instead of just the effect image
+                    data.turns[turnsIndex].effects = new Set();
+                    if (combatant.token) {
+                        data.turns[turnsIndex].effects = new Set(combatant.token.actor.temporaryEffects);
+                    }
+                    if (combatant.actor) {
+                        for (const effect of combatant.actor.temporaryEffects) {
+                            if (effect.img) data.turns[turnsIndex].effects.add(effect);
+                        }
+                    }
                 }
             }
 
         // data.turns.for(turn => { console.log("combatTracker.js getData", { turn }) })
+
         return data;
     }
 

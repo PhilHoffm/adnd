@@ -20,18 +20,18 @@ export async function migrationChecks() {
     }
 
     // check for datamodel migrate flag on actor/item
-    const needActorModelMigration = game.actors.contents.some((actor) => {
+    const needActorModelMigration = game.actors.some((actor) => {
         // Check if the actor itself needs migration
         if (actor.system.migrate === true) {
             return true;
         }
         // Check if any of the actor's items need migration
-        return actor.items && actor.items.contents.some((item) => item.system.migrate === true);
+        return actor.items && actor.items.some((item) => item.system.migrate === true);
     });
     // check if any items in world need migration
-    const needItemModelMigration = game.items.contents.some((item) => item.system.migrate === true);
+    const needItemModelMigration = game.items.some((item) => item.system.migrate === true);
     if (needActorModelMigration) migrateActorModel();
-    if (needItemModelMigration) migrateItemModel(game.items);
+    if (needItemModelMigration) migrateItemModel(game.items, 'World');
 
     //game.packs.get('my-data-module.items').locked
     // end model migration
@@ -43,30 +43,35 @@ export async function migrationChecks() {
  * Migrate migrationData() fixes to database for actors
  */
 async function migrateActorModel() {
-    ui.notifications.info('Starting migrateActorModel...');
+    ui.notifications.info('Starting migrateActorModel...', { permanent: true });
+    let count = 0;
     for (const actor of game.actors) {
         if (actor.system.migrate) {
+            count++;
             console.log(`migrateActorModel: Updating ${actor.name}...`);
             await actor.updateSource({ 'system.migrate': false });
             await actor.update(actor.toObject(), { diff: false, recursive: false });
         }
-        if (actor.items && actor.items.contents.some((item) => item.system.migrate === true)) migrateItemModel(actor.items);
+        if (actor.items && actor.items.contents.some((item) => item.system.migrate === true))
+            migrateItemModel(actor.items, actor.name);
     }
-    ui.notifications.info('...Completed migrateActorModel');
+    ui.notifications.info(`...Completed ${count} migrateActorModel`, { permanent: true });
 }
 /**
  * Migrate migrationData() fixes to database for items
  */
-async function migrateItemModel(itemsList) {
-    ui.notifications.info('Starting migrateItemModel...');
+async function migrateItemModel(itemsList, name = '') {
+    ui.notifications.info(`Starting migrateItemModel ${name ? name : ''}...`, { permanent: name == 'World' });
+    let count = 0;
     for (const item of itemsList) {
         if (item.system.migrate) {
+            count++;
             console.log(`migrateItemModel: Updating ${item.name}...`);
             await item.updateSource({ 'system.migrate': false });
             await item.update(item.toObject(), { diff: false, recursive: false });
         }
     }
-    ui.notifications.info('...Completed migrateItemModel');
+    ui.notifications.info(`...Completed ${count} migrateItemModel`, { permanent: name == 'World' });
 }
 /**
  *

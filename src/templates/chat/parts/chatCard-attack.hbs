@@ -22,14 +22,16 @@
         <div style="text-align: center;">
 
             {{!-- main banner - weapon hit or miss --}}
-            <div class="attack-results">                            
-                   {{#if weapon.name }}{{weapon.name}}{{/if}} {{#if succeeded}}{{localize "ARS.hit"}}{{else}}{{localize "ARS.missed"}}{{/if}}{{#if flavor}} {{{flavor}}}{{/if}}
+            <div class="attack-results">
+                {{#if weapon.name }}{{weapon.name}}{{/if}}
+                {{#if succeeded}}{{localize "ARS.hit"}}{{else}}{{localize "ARS.missed"}}{{/if}}{{#if flavor}}
+                    {{{flavor}}}{{/if}}
             </div>
             <div class="attack-result-container">
-              
+
                 {{!-- attack details --}}
                 <div class="attack-text">
-                                      
+
                     {{#if config.settings.autohitfail}}
                         {{#if succeeded}}
                             {{#if critical}}
@@ -39,22 +41,22 @@
                             {{/if}}
                         {{else}}
                             {{#if fumble}}
-                                <b>{{localize "ARS.fumbled"}}</b>                            
+                                <b>{{localize "ARS.fumbled"}}</b>
                             {{/if}}
                         {{/if}}
-                        
+
                     {{else}}
                         {{#if succeeded}}
-                            {{localize "ARS.hit"}} {{localize "ARS.armorclassabbr"}} {{hitnumber}}                        
+                            {{localize "ARS.hit"}} {{localize "ARS.armorclassabbr"}} {{hitnumber}}
                         {{/if}}
-                         
+
                     {{/if}}
                 </div>
 
                 {{!-- gm only container --}}
                 <div class="gm-only-view attack-hit-details">
 
-                      <div class="grid-attack-details" style="margin-top: 5px;">
+                    <div class="grid-attack-details" style="margin-top: 5px;">
                         <div class="grid-item-attack-details">
                             {{localize "ARS.target"}} {{localize "ARS.armorclassabbr"}} {{targetnumber}}
                         </div>
@@ -62,13 +64,13 @@
                             {{#if succeeded}}
                                 {{localize "ARS.hit"}}
                             {{else}}
-                                {{localize "ARS.hit"}} {{localize "ARS.armorclassabbr"}} {{hitnumber}}                                 
+                                {{localize "ARS.hit"}} {{localize "ARS.armorclassabbr"}} {{hitnumber}}
                             {{/if}}
                         </div>
-                       <div class="grid-item-attack-details">
+                        <div class="grid-item-attack-details">
                             {{#if succeeded}}
                                 {{localize "ARS.hit"}}
-                            {{else}}                                
+                            {{else}}
                                 {{localize "ARS.missed"}}
                             {{/if}}
                         </div>
@@ -79,7 +81,7 @@
                             {{else}}
                                 by {{difference}}
                             {{/if}}
-                        </div>                         
+                        </div>
                     </div>
                 </div>
             </div>

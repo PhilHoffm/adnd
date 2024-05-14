@@ -454,7 +454,7 @@ export async function getAttack(
         const throwRadio = form.querySelector('input[name="attackStyleThrown"]:checked');
         const throwInstead = throwRadio ? throwRadio.value === 'thrown' : false;
 
-        console.log('getAttack() throwInstead=', { throwInstead });
+        // console.log('getAttack() throwInstead=', { throwInstead });
 
         attackDice[title.slugify({ strict: true })] = { value: modifier };
         game.user.setFlag('world', 'getAttack', attackDice);

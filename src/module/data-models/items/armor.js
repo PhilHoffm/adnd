@@ -1,5 +1,15 @@
 import { itemDataSchema, itemCostSchema } from '../schema.js';
 export default class ARSItemArmor extends itemDataSchema {
+    static migrateData(source) {
+        // console.log('ARSItemArmor migrateData', { source });
+        //TODO: move armorstyle to attack.armorstyle
+        // if (source.armorstyle) {
+        //     console.log('ARSItemArmor migrateData source.attack.armorstyle', { source }, source.armorstyle);
+        //     source.attack.armorstyle = source.armorstyle;
+        //     delete source.armorstyle;
+        //     source.migrate = true;
+        // }
+    }
     /** @inheritDoc */
     static defineSchema() {
         const fields = foundry.data.fields;

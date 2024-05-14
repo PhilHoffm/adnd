@@ -61,9 +61,6 @@
             </div>
         </div>
         <div class="flexrow">
-            {{!-- <div class="charge-min">
-                            <input type="number" data-dtype="Number" name="system.charges.min" value="{{system.charges.min}}" placeholder="0" />
-                        </div> --}}
             <div class="charge-max">
                 <input type="number" data-dtype="Number" name="system.charges.max" value="{{system.charges.max}}"
                     placeholder="0" {{#unless isGM}}readonly{{/unless}} />
@@ -78,19 +75,15 @@
                 </select>
             </div>
         </div>
-        {{!-- </fieldset> --}}
-        {{!-- </fieldset> --}}
         {{/includes}}
 
         {{!-- variant 2 weapon v armor --}}
         {{#with @root.config.settings as |settings|}}
             {{#with @root.item as |currentItem|}}
 
-                {{!-- {{#if (eq settings.systemVariant '1')}} --}}
                 {{#if (or (eq settings.systemVariant '1') (eq settings.systemVariant '0'))}}
                     {{#if (eq currentItem.type 'weapon')}}
-                        {{!-- <fieldset> --}}
-                        {{!-- <legend>{{ localize "ARS.weaponstyle" }}</legend> --}}
+
                         <div class="general-header">{{ localize "ARS.weaponstyle" }}</div>
                         <div class="flexrow">
                             <div class="weaponstyle-select">
@@ -125,7 +118,6 @@
                                 <div></div>
                             {{/if}}
                         </div>
-                        {{!-- </fieldset> --}}
                     {{/if}}
                 {{/if}} {{!-- end varian 1 --}}
 

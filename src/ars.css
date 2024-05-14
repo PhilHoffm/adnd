@@ -3069,7 +3069,7 @@ th.npc-data-label {
 .app.window-app.ars .message-content .dice-flavor,
 .app.window-app.ars .message-content .check-result,
 .app.window-app.ars .message-content .attack-results {
-  padding: 10px;
+  padding: 3px;
   width: auto;
   text-align: center;
   font-size: 1.2em;

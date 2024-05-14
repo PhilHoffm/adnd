@@ -1,5 +1,16 @@
 import { itemDataSchema, itemSoundSchema, itemCostSchema } from '../schema.js';
 export default class ARSItemWeapon extends itemDataSchema {
+    static migrateData(source) {
+        // console.log('ARSItemWeapon migrateData', { source });
+        //TODO: move weaponstyle to attack.weaponstyle
+        // if (source.weaponstyle) {
+        //     console.log('ARSItemWeapon migrateData source.attack.weaponstyle', { source }, source.weaponstyle);
+        //     source.attack.weaponstyle = source.weaponstyle;
+        //     delete source.weaponstyle;
+        //     source.migrate = true;
+        // }
+    }
+
     /** @inheritDoc */
     static defineSchema() {
         const fields = foundry.data.fields;
@@ -18,7 +29,6 @@ export default class ARSItemWeapon extends itemDataSchema {
                     medium: new fields.StringField({ default: '' }),
                     long: new fields.StringField({ default: '' }),
                 }),
-                weaponstyle: new fields.StringField({ default: '' }),
                 primary: new fields.BooleanField({ default: false }),
             }),
             damage: new fields.SchemaField({
@@ -29,6 +39,7 @@ export default class ARSItemWeapon extends itemDataSchema {
                 modifier: new fields.NumberField({ default: 0 }),
                 magicBonus: new fields.NumberField({ default: 0 }),
             }),
+            weaponstyle: new fields.StringField({ required: true, default: '' }),
         });
     }
 }
