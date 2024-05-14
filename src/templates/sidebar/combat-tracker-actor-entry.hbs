@@ -12,9 +12,6 @@
             style="white-space: normal; overflow: visible;color:{{#if (eq this.combatant.token.disposition 1)}}greenyellow{{else if (eq this.combatant.token.disposition -1)}}orange{{else}}white{{/if}}">
             {{this.name}}
         </h4>
-         
-        {{!-- {{log "combat-tracker-actor-entry.hbs this" this}}
-        {{log "combat-tracker-actor-entry.hbs this.combatant >>>" this.combatant}} --}}
 
         <div class="combatant-controls flexrow">
 
@@ -46,7 +43,7 @@
             {{/if}}
 
             <div class="token-effects">
-                {{#each this.combatant.effects}}
+                {{#each this.effects}}
                     <img class="token-effect" data-tooltip="{{this.name}}" src="{{this.icon}}" />
                 {{/each}}
             </div>

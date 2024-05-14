@@ -43,19 +43,10 @@ export class ARSCombatTracker extends CombatTracker {
 
         data.game = game;
         // data.turn.css = `${data.turn.css}`
-        // console.log("combatTracker.js getData", { data }, this);
+        // console.log('combatTracker.js getData', { data }, this);
 
         if (data.combat?.turns)
             for (let [i, combatant] of data.combat.turns.entries()) {
-                
-                // get actor effects
-                const actorId = combatant.actorId;
-                const actor = data.game.actors.get(actorId);
-                const effects = actor?.getActiveEffects().filter((eff) => eff.isTemporary);
-
-                // extended effects property to include all effect details
-                combatant.effects = effects;
-                
                 data.combat.turns[i].index = i;
                 const turnsIndex = data.turns.findIndex((entry) => {
                     return entry.id === data.combat.turns[i].id;
@@ -63,10 +54,21 @@ export class ARSCombatTracker extends CombatTracker {
                 if (data.turns[turnsIndex]) {
                     data.turns[turnsIndex].index = i;
                     data.turns[turnsIndex].combatant = data.combat.turns[i];
+                    // Actor and Token effects records instead of just the effect image
+                    data.turns[turnsIndex].effects = new Set();
+                    if (combatant.token) {
+                        data.turns[turnsIndex].effects = new Set(combatant.token.actor.temporaryEffects);
+                    }
+                    if (combatant.actor) {
+                        for (const effect of combatant.actor.temporaryEffects) {
+                            if (effect.icon) data.turns[turnsIndex].effects.add(effect);
+                        }
+                    }
                 }
             }
 
         // data.turns.for(turn => { console.log("combatTracker.js getData", { turn }) })
+
         return data;
     }
 
@@ -591,7 +593,6 @@ export class ARSCombat extends Combat {
                 AudioHelper.play({ src: initTurnSound, volume: initVolumeSound });
             }
 
-            
             const panOnInitiative = game.settings.get('ars', 'panOnInitiative');
             if (panOnInitiative && token.isOwner) {
                 canvas.animatePan({ x: token.x, y: token.y, scale: 0.5, duration: 1000 });
