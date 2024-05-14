@@ -2,7 +2,6 @@
 {{!-- {{log "combat-tracker-actor-entry.hbs user" user}}
 {{log "combat-tracker-actor-entry.hbs turn" turn}}
 {{log "combat-tracker-actor-entry.hbs cturn" cturn}} --}}
-
 {{!-- {{log "combat-tracker-actor-entry.hbs this.combatant.token>>>" this.combatant.token}} --}}
 
 <li class="combatant actor directory-item flexrow {{this.css}}" data-combatant-id="{{this.id}}">
@@ -13,6 +12,9 @@
             style="white-space: normal; overflow: visible;color:{{#if (eq this.combatant.token.disposition 1)}}greenyellow{{else if (eq this.combatant.token.disposition -1)}}orange{{else}}white{{/if}}">
             {{this.name}}
         </h4>
+         
+        {{!-- {{log "combat-tracker-actor-entry.hbs this" this}}
+        {{log "combat-tracker-actor-entry.hbs this.combatant >>>" this.combatant}} --}}
 
         <div class="combatant-controls flexrow">
 
@@ -43,10 +45,9 @@
                 {{/if}}
             {{/if}}
 
-
             <div class="token-effects">
-                {{#each this.effects}}
-                    <img class="token-effect" src="{{this}}" />
+                {{#each this.combatant.effects}}
+                    <img class="token-effect" data-tooltip="{{this.name}}" src="{{this.icon}}" />
                 {{/each}}
             </div>
         </div>

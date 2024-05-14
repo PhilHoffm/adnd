@@ -47,6 +47,15 @@ export class ARSCombatTracker extends CombatTracker {
 
         if (data.combat?.turns)
             for (let [i, combatant] of data.combat.turns.entries()) {
+                
+                // get actor effects
+                const actorId = combatant.actorId;
+                const actor = data.game.actors.get(actorId);
+                const effects = actor?.getActiveEffects().filter((eff) => eff.isTemporary);
+
+                // extended effects property to include all effect details
+                combatant.effects = effects;
+                
                 data.combat.turns[i].index = i;
                 const turnsIndex = data.turns.findIndex((entry) => {
                     return entry.id === data.combat.turns[i].id;
