@@ -6,6 +6,15 @@ import { SocketManager } from './sockets.js';
 import * as utilitiesManager from './utilities.js';
 
 export const registerSystemSettings = function () {
+    //@override Left-Click Deselection
+    game.settings.register('core', 'leftClickRelease', {
+        name: 'SETTINGS.LClickReleaseN',
+        hint: 'SETTINGS.LClickReleaseL',
+        scope: 'client',
+        config: true,
+        type: new foundry.data.fields.BooleanField({ initial: true }),
+    });
+
     game.settings.registerMenu('ars', 'arsAudio', {
         name: 'Audio',
         label: 'Audio Options', // The text label used in the button

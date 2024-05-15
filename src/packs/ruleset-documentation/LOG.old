@@ -1,7 +1,7 @@
-2024/05/15-10:12:53.798 5d98 Recovering log #3077
-2024/05/15-10:12:53.918 5d98 Delete type=0 #3077
-2024/05/15-10:12:53.918 5d98 Delete type=3 #3075
-2024/05/15-10:19:32.039 86a8 Level-0 table #3082: started
-2024/05/15-10:19:32.039 86a8 Level-0 table #3082: 0 bytes OK
-2024/05/15-10:19:32.097 86a8 Delete type=0 #3080
-2024/05/15-10:19:32.222 86a8 Manual compaction at level-0 from '!folders!U2Ldt7aJweDVZVtI' @ 72057594037927935 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)
+2024/05/15-17:40:21.571 53e8 Recovering log #3095
+2024/05/15-17:40:21.876 53e8 Delete type=0 #3095
+2024/05/15-17:40:21.876 53e8 Delete type=3 #3093
+2024/05/15-18:34:00.756 9180 Level-0 table #3100: started
+2024/05/15-18:34:00.756 9180 Level-0 table #3100: 0 bytes OK
+2024/05/15-18:34:00.798 9180 Delete type=0 #3098
+2024/05/15-18:34:00.798 9180 Manual compaction at level-0 from '!folders!U2Ldt7aJweDVZVtI' @ 72057594037927935 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)

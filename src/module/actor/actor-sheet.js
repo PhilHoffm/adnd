@@ -1562,8 +1562,8 @@ export class ARSActorSheet extends ActorSheet {
      */
     async _applyExperience(event) {
         console.log('actor-sheet.js _applyExperience', { event });
-        const xpToApply = this.actor.system.applyxp;
-        const xp = this.actor.system.xp;
+        const xpToApply = this.actor.system.details.applyxp;
+        const xp = this.actor.system.details.xp;
         const classCount = this.actor.getActiveClassCount();
         if (!classCount) ui.notifications.error(`No class to apply experience towards.`);
         if (xpToApply > 0 && classCount > 0) {
@@ -1589,7 +1589,7 @@ export class ARSActorSheet extends ActorSheet {
                 }
             });
             // applyxp used, reset to 0
-            this.actor.update({ 'system.applyxp': 0 });
+            this.actor.update({ 'system.details.applyxp': 0 });
         }
     }
 

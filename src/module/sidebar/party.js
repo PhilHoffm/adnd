@@ -440,12 +440,12 @@ export class PartySidebar extends SidebarTab {
     async awardExperienceToActor(actor, xpPerMember) {
         // xp is running total of xp ever received
         // applyXP is newly received XP that is due to be applied to class(s)
-        const applyXP = (actor.system.applyxp || 0) + xpPerMember;
-        const xp = (actor.system.xp || 0) + xpPerMember;
+        const applyXP = (actor.system.details.applyxp || 0) + xpPerMember;
+        const xp = (actor.system.details.xp || 0) + xpPerMember;
         // console.log("party.js _onApplyAwards", actor.name, { applyXP, xp });
         await actor.update({
-            'system.applyxp': applyXP,
-            'system.xp': xp,
+            'system.details.applyxp': applyXP,
+            'system.details.xp': xp,
         });
         let chatData = {
             content: `

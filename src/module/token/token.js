@@ -438,60 +438,56 @@ export class ARSTokenDocument extends TokenDocument {
     static getTrackedAttributes(data, _path = []) {
         // console.log('getTrackedAttributes START', { data, _path });
 
-        if (!data) {
-            data = {};
-            for (let model of Object.values(game.system.model.Actor)) {
-                foundry.utils.mergeObject(data, model);
-            }
+        if (data) {
+            /**
+             * we need to filter the data of getTrackedAttributes()
+             * otherwise it gets in a recursion loop and have stack error
+             *
+             * we NEED to ignore "contains" and "containedIn" but the others are simply
+             * to reduce the spam in the resources drop down for Token config
+             *
+             */
+            // const checkThese = ['attributes', 'abilities', 'details', 'power'];
+            const ignoreThese = [
+                'contains',
+                'containedIn',
+                'config',
+                'matrix',
+                'classes',
+                'inventory',
+                'memorizations',
+                'spellInfo',
+                'actionInventory',
+                'gear',
+                'containers',
+                'skills',
+                'weapons',
+                'spells',
+                'races',
+                'rank',
+                'proficiencies',
+                'activeClasses',
+                'armorClass',
+                'abilityList',
+                'actionList',
+                'actions',
+                'itemActionCount',
+                'mods',
+                'actionCount',
+                'tradeInfo',
+                'power',
+            ];
+
+            let reducedData = foundry.utils.deepClone(data);
+            // delete entries we ignore
+            ignoreThese.forEach((entry) => {
+                delete reducedData[entry];
+            });
+            data = reducedData;
         }
-
-        /**
-         * we need to filter the data of getTrackedAttributes()
-         * otherwise it gets in a recursion loop and have stack error
-         *
-         * we NEED to ignore "contains" and "containedIn" but the others are simply
-         * to reduce the spam in the resources drop down for Token config
-         *
-         */
-        // const checkThese = ['attributes', 'abilities', 'details', 'power'];
-        const ignoreThese = [
-            'contains',
-            'containedIn',
-            'config',
-            'matrix',
-            'classes',
-            'inventory',
-            'memorizations',
-            'spellInfo',
-            'actionInventory',
-            'gear',
-            'containers',
-            'skills',
-            'weapons',
-            'spells',
-            'races',
-            'rank',
-            'proficiencies',
-            'activeClasses',
-            'armorClass',
-            'abilityList',
-            'actionList',
-            'actions',
-            'itemActionCount',
-            'mods',
-            'actionCount',
-            'tradeInfo',
-            'power',
-        ];
-
-        let reducedData = foundry.utils.deepClone(data);
-        // delete entries we ignore
-        ignoreThese.forEach((entry) => {
-            delete reducedData[entry];
-        });
         // console.log("getTrackedAttributes", { reducedData });
         // cleaned up data, now send to the super.
-        return super.getTrackedAttributes(reducedData, _path);
+        return super.getTrackedAttributes(data, _path);
     }
 
     /**
