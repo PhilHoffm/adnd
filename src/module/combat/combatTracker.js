@@ -43,7 +43,7 @@ export class ARSCombatTracker extends CombatTracker {
 
         data.game = game;
         // data.turn.css = `${data.turn.css}`
-        console.log('combatTracker.js getData', { data }, this);
+        // console.log('combatTracker.js getData', { data }, this);
 
         if (data.combat?.turns)
             for (let [i, combatant] of data.combat.turns.entries()) {
