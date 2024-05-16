@@ -27,6 +27,7 @@ import {
     ARSRollTableConfig,
     ARSChatLog,
     ARSChatMessage,
+    ARSUser,
 } from './overrides.js';
 
 import { ARSActiveEffect, ARSActiveEffectConfig } from './effect/effects.js';
@@ -103,6 +104,7 @@ Hooks.once('init', async function () {
             ARSActorBrowser,
             ImportSheet,
         },
+        ARSUser,
         ARSActor,
         ARSItem,
         ARSActorSheet,
@@ -203,6 +205,7 @@ Hooks.once('init', async function () {
         armor: dataModels.armor,
         class: dataModels.class,
     };
+    CONFIG.User.documentClass = ARSUser;
     CONFIG.Combat.documentClass = ARSCombat;
     CONFIG.Combatant.documentClass = ARSCombatant;
     CONFIG.RollTable.documentClass = ARSRollTable;

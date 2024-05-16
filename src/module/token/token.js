@@ -363,7 +363,7 @@ export class ARSTokenDocument extends TokenDocument {
     async _preCreate(data, options, id) {
         console.log('token.js ARSTokenDocument _preCreate', { data, options, id });
         await super._preCreate(data, options, id);
-        if (game.user.isGM && game.ars.config.settings.automateLighting) {
+        if (game.user.isDM && game.ars.config.settings.automateLighting) {
             // set initial light/sight settings checking effects also
             // we have to do this here on creation, otherwise
             // updateSight()/updateLight() will cause errors.
@@ -383,7 +383,7 @@ export class ARSTokenDocument extends TokenDocument {
         if (game.user.id !== id) return;
 
         if (data.hasOwnProperty('x') || data.hasOwnProperty('y') || data.hasOwnProperty('hidden')) {
-            if (!game.user.isGM) {
+            if (!game.user.isDM) {
                 // refresh ct for vision changes since x/y changed?
                 // this is for when other tokens move
                 // console.log("hooks.js updateToken data", { data });
@@ -391,7 +391,7 @@ export class ARSTokenDocument extends TokenDocument {
                     ui.combat.render();
                 }
             }
-            if (game.user.isGM) {
+            if (game.user.isDM) {
                 // without the timer the token is mid-move sometimes
                 // and aura does not get applied correctly
                 const _timeout1 = setTimeout(async () => await this.checkForAuras(), 1000);
@@ -403,7 +403,7 @@ export class ARSTokenDocument extends TokenDocument {
     async _onCreate(data, options, id) {
         console.log('token.js ARSTokenDocument _onCreate', { data, options, id });
         await super._onCreate(data, options, id);
-        if (game.user.isGM) {
+        if (game.user.isDM) {
             if (this.actor.type === 'npc' && !this.actorLink) {
                 await utilitiesManager.postNPCTokenCreate(this);
             }
@@ -416,7 +416,7 @@ export class ARSTokenDocument extends TokenDocument {
     async _onDelete(options, id) {
         console.log('token.js ARSTokenDocument _onDelete', { options, id });
         await super._onDelete(options, id);
-        if (game.user.isGM) {
+        if (game.user.isDM) {
             //we have to wait for the token to get deleted so we wait 1000
             // const _timeout1 = setTimeout(async () => {
             for (const tokenObj of canvas.tokens?.placeables) {
@@ -555,7 +555,7 @@ export class ARSTokenDocument extends TokenDocument {
      */
     async updateLight() {
         // Check if the current user is a game master and if the lighting automation is enabled
-        if (game.user.isGM && game.ars.config.settings.automateLighting) {
+        if (game.user.isDM && game.ars.config.settings.automateLighting) {
             const light = this.getLightSettings();
             // Try to update the token's light properties
             try {
@@ -654,7 +654,7 @@ export class ARSTokenDocument extends TokenDocument {
      */
     async updateSight() {
         // If the user is not the game master, exit early
-        if (game.user.isGM && game.ars.config.settings.automateVision) {
+        if (game.user.isDM && game.ars.config.settings.automateVision) {
             const [sight, detectionModes] = this.getSightSettings();
             // Check if the actor has the 'blind' status effect
             const blind = this?.actor?.hasStatusEffect('blind');

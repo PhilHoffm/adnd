@@ -292,7 +292,6 @@ export class ARSItemBrowser extends Application {
     /** @override to add item population */
     async _render(force = false, options = {}) {
         let worldItems = [];
-        // const packItems = await utilitiesManager.getPackItems('Item', game.user.isGM);
         if (!game?.ars?.library?.packs?.items) {
             ui.notifications.warn(`Item browser is loading pack data...please wait.`);
             return;

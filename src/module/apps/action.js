@@ -89,7 +89,7 @@ export function prepareDerivedData(object) {
 export function buildActionGroups(object, data) {
     // console.log("action.js buildActionGroups", { object, game });
     let actor = object.actor;
-    if (!game.user.isGM && object.documentName === 'Item' && !object.isIdentified) {
+    if (!game.user.isDM && object.documentName === 'Item' && !object.isIdentified) {
         object.system.actionCount = 0;
         return data;
     }

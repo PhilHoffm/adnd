@@ -21,6 +21,7 @@ export class ARSSettingsAudio extends FormApplication {
         let data = super.getData();
         foundry.utils.mergeObject(data, {
             isGM: game.user.isGM,
+            isDM: game.user.isDM,
 
             initVolumeSound: await game.settings.get('ars', 'initVolumeSound'),
             playRoundSound: await game.settings.get('ars', 'playRoundSound'),

@@ -93,6 +93,7 @@ export class ARSItemSheet extends ItemSheet {
 
         const sheetData = {
             isGM: game.user.isGM,
+            isDM: game.user.isDM,
             owner: this.item.isOwner,
             editable: this.isEditable,
             item: baseData.item,

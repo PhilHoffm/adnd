@@ -22,7 +22,7 @@ import * as dialogManager from '../dialog.js';
  * @param {*} html
  */
 export function addPartyTab(app, html) {
-    if (!game.user.isGM) return;
+    if (!game.user.isDM) return;
     // Create tab Party
     // Calculate new tab width
 

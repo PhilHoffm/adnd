@@ -39,7 +39,7 @@ export class ARSActiveEffect extends ActiveEffect {
         // console.log('effects.js ARSActiveEffect _onDelete', { options, id });
         await super._onDelete(options, id);
 
-        if (game.user.isGM) {
+        if (game.user.isDM) {
             await this._tokenVisionHelper();
             // await this._hpHelper();
             await this._auraHelper();
@@ -50,7 +50,7 @@ export class ARSActiveEffect extends ActiveEffect {
         // console.log('effects.js ARSActiveEffect _onCreate', { data, options, id });
         await super._onCreate(data, options, id);
 
-        if (game.user.isGM) {
+        if (game.user.isDM) {
             await this._tokenVisionHelper();
             // await this._hpHelper();
             await this._auraHelper();
@@ -63,7 +63,7 @@ export class ARSActiveEffect extends ActiveEffect {
 
         // const auraFound = this.changes.find((c) => c.key.toLowerCase() === 'special.aura');
         if (this.hasAura) {
-            if (game.user.isGM) {
+            if (game.user.isDM) {
                 if (this.target && this.target instanceof ARSActor) {
                     try {
                         await this?.parent?.getToken()?.checkForAuras();
@@ -79,7 +79,7 @@ export class ARSActiveEffect extends ActiveEffect {
             await this._auraHelper();
         }
 
-        if (game.user.isGM) {
+        if (game.user.isDM) {
             await this._tokenVisionHelper();
         }
     }
@@ -218,7 +218,7 @@ export class ARSActiveEffect extends ActiveEffect {
     /** aura helper for effects with auras */
     async _auraHelper() {
         // if deleting a aura effect
-        if (game.user.isGM && this.hasAura) {
+        if (game.user.isDM && this.hasAura) {
             await this.target.getToken()?.checkForAuras();
             for (const t of canvas.tokens.placeables) {
                 if (t.hasAura) {

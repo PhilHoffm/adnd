@@ -343,6 +343,7 @@ export class ARSDice {
 
         let cardData = {
             isGM: game.user.isGM,
+            isDM: game.user.isDM,
             speaker: sourceSpeaker,
             flavor: `<div data-id="${checkTarget.id}" class="secure-name">${checkTarget.name}</div><div>${roll.label}</div>${
                 checkAgainstName ? `<div><b>${checkAgainstName}</b></div>` : ''
@@ -790,6 +791,7 @@ export class ARSDice {
         const sourceSpeaker = ChatMessage.getSpeaker({ actor: this.actor });
         let cardData = {
             isGM: game.user.isGM,
+            isDM: game.user.isDM,
             config: game.ars.config,
             speaker: sourceSpeaker,
             flavor: `${roll.label}${label}`,

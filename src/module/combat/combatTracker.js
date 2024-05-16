@@ -238,6 +238,7 @@ export class ARSCombat extends Combat {
         const content = await renderTemplate('systems/ars/templates/dice/dice-roll.hbs', {
             ARS,
             isGM: game.user.isGM,
+            isDM: game.user.isDM,
             actor: combatant.actor,
             roll,
             tooltip,
@@ -596,7 +597,7 @@ export class ARSCombat extends Combat {
                 foundry.audio.AudioHelper.play({ src: initRoundSound, volume: initVolumeSound });
             }
             // start of the new round
-            if (game.user.isGM) {
+            if (game.user.isDM) {
                 // we always roll initiative if it's the very first round, so send force boolean
                 await this.reRollInitiative(this.round === 1 && this.turn === 0);
                 this.processNewRound();
@@ -622,7 +623,7 @@ export class ARSCombat extends Combat {
 
             // const turnCount = foundry.utils.getProperty(updateData, "turn");
             // next Combatants Turn
-            if (game.user.isGM) {
+            if (game.user.isDM) {
                 const combatant = this.combatant;
                 let actionText = combatant.getFlag('world', 'init.action');
                 // for npc version of this...(we persist theirs for dm benefit)

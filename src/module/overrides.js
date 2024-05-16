@@ -481,3 +481,13 @@ export class ARSTokenConfig extends TokenConfig {
         return sheetData;
     }
 } // ARSTokenConfig
+
+export class ARSUser extends User {
+    get isDM() {
+        return this.isGMPrimary;
+    }
+    get isGMPrimary() {
+        // return this.hasRole(CONST.USER_ROLES.GAMEMASTER);
+        return game.users.activeGM.id === game.user.id;
+    }
+} // end ARSUser

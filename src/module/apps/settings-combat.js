@@ -22,6 +22,7 @@ export class ARSSettingsCombat extends FormApplication {
         const variant = parseInt(game.ars.config.settings.systemVariant);
         foundry.utils.mergeObject(data, {
             isGM: game.user.isGM,
+            isDM: game.user.isDM,
             isVariant0: variant === 0,
             isVariant1: variant === 1,
             isVariant2: variant === 2,

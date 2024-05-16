@@ -373,7 +373,7 @@ export class ARSActor extends Actor {
 
     /** @override onDelete to fiddle with game.party */
     async _onDelete(options, id) {
-        if (game.user.isGM) {
+        if (game.user.isDM) {
             if (game.party) {
                 game.party.render();
             }
@@ -403,7 +403,7 @@ export class ARSActor extends Actor {
                 }
             });
 
-            if (!game.user.isGM && this.token?.object) {
+            if (!game.user.isDM && this.token?.object) {
                 this.token.object.draw();
             }
         }
@@ -424,7 +424,7 @@ export class ARSActor extends Actor {
             } else if (!this.hasStatusEffect('unconscious') && unconscious) {
                 utilitiesManager.playAudioUnconscious();
             }
-            if (game.user.isGM) utilitiesManager.setHealthStatusMarkers(this);
+            if (game.user.isDM) utilitiesManager.setHealthStatusMarkers(this);
         }
     }
 

@@ -42,7 +42,7 @@ export class ARSItem extends Item {
         await super._onUpdate(data, options, id);
         if (game.user.id !== id) return;
 
-        if (game.user.isGM) {
+        if (game.user.isDM) {
             // console.log('hooks.js updateItem', { item, context, diff, id });
             if (
                 this.actor &&

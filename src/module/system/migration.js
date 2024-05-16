@@ -7,7 +7,7 @@ import * as debug from '../debug.js';
 import { ARS } from '../config.js';
 
 export async function migrationChecks() {
-    if (!game.user.isGM) return;
+    if (!game.user.isDM) return;
     const totalDocuments = game.actors.size + game.scenes.size + game.items.size;
 
     const needsUpgrade = '2024.04.31';
