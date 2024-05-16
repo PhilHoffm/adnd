@@ -1,4 +1,4 @@
-import { itemDataSchema, itemSoundSchema, itemCostSchema } from '../schema.js';
+import { itemDataSchema, itemSoundSchema, itemCostSchema } from './item.js';
 export default class ARSItemSpell extends itemDataSchema {
     /** @inheritDoc */
     static defineSchema() {

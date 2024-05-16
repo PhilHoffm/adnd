@@ -1,4 +1,4 @@
-import { itemDataSchema, itemCostSchema } from '../schema.js';
+import { itemDataSchema, itemCostSchema } from './item.js';
 export default class ARSItemArmor extends itemDataSchema {
     static migrateData(source) {
         // console.log('ARSItemArmor migrateData', { source });

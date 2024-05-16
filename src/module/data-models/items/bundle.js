@@ -1,4 +1,5 @@
-import { itemDataSchema, currencyDataSchema } from '../schema.js';
+import { currencyDataSchema } from '../schema.js';
+import { itemDataSchema } from './item.js';
 export default class ARSItemBundle extends itemDataSchema {
     /** @inheritDoc */
     static defineSchema() {

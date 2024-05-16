@@ -227,6 +227,7 @@ Hooks.once('init', async function () {
     };
 
     console.log('CONFIG===============', CONFIG);
+    // CONFIG.ChatMessage.template
     CONFIG.Canvas.layers.tokens.layerClass = ARSTokenLayer;
     CONFIG.ui.chat = ARSChatLog;
     CONFIG.ui.combat = ARSCombatTracker;

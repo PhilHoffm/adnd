@@ -1,4 +1,8 @@
-import { actorDataSchema } from '../schema.js';
+import { actorDataSchema } from './actor.js';
+
+/**
+ * Schema for Lootables
+ */
 export default class ARSActorLootable extends actorDataSchema {
     /** @inheritdoc */
     static migrateData(source) {

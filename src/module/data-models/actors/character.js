@@ -1,4 +1,8 @@
-import { actorDataSchema } from '../schema.js';
+import { actorDataSchema } from './actor.js';
+
+/**
+ * Schema for Characters
+ */
 export default class ARSActorCharacter extends actorDataSchema {
     /** @inheritdoc */
     static migrateData(source) {

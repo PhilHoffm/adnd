@@ -1,4 +1,4 @@
-import { itemDataSchema, itemSoundSchema } from '../schema.js';
+import { itemDataSchema, itemSoundSchema } from './item.js';
 export default class ARSItemSkill extends itemDataSchema {
     /** @inheritDoc */
     static defineSchema() {

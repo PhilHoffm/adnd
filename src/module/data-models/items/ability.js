@@ -1,4 +1,4 @@
-import { itemDataSchema } from '../schema.js';
+import { itemDataSchema } from './item.js';
 export default class ARSItemAbility extends itemDataSchema {
     /** @inheritDoc */
     static defineSchema() {

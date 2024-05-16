@@ -1,4 +1,4 @@
-import { itemDataSchema } from '../schema.js';
+import { itemDataSchema } from './item.js';
 import * as utilitiesManager from '../../utilities.js';
 export default class ARSItemEncounter extends itemDataSchema {
     /** @inheritDoc */

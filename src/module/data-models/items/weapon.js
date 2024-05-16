@@ -1,4 +1,4 @@
-import { itemDataSchema, itemSoundSchema, itemCostSchema } from '../schema.js';
+import { itemDataSchema, itemSoundSchema, itemCostSchema } from './item.js';
 export default class ARSItemWeapon extends itemDataSchema {
     static migrateData(source) {
         // console.log('ARSItemWeapon migrateData', { source });

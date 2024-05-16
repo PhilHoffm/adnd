@@ -1,4 +1,4 @@
-import { itemDataSchema } from '../schema.js';
+import { itemDataSchema } from './item.js';
 export default class ARSItemProficiency extends itemDataSchema {
     /** @inheritdoc */
     static migrateData(source) {
