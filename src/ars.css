@@ -2298,8 +2298,8 @@ th.npc-data-label {
 .character .combat-stats .hp-icon,
 .npc .combat-stats .hp-icon,
 .lootable .combat-stats .hp-icon {
-  background-image: url("icons/general/health.webp");
-  background-size: 120%;
+  background-image: url("icons/general/heart2.webp");
+  background-size: 100%;
 }
 .character .combat-stats .movement-icon,
 .npc .combat-stats .movement-icon,

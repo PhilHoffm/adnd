@@ -12,6 +12,10 @@ import { ViewState } from '../viewstate.js';
  * @extends {ActorSheet}
  */
 export class ARSActorSheet extends ActorSheet {
+    // foundry.applications.api.HandlebarsApplicationMixin(
+    // foundry.applications.sheets.ActorSheetV2
+    // )
+
     // constructor(...args) {
     //   super(...args);
     //   // for use later

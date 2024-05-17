@@ -1,49 +1,47 @@
-<div class="flexcol">
-    <fieldset class="border-top character-main-block">
-        <legend>{{ localize "ARS.sheet.actor.character" }}</legend>
-        <div class="flexrow">
-            <div style="height: 24px;">
-                <label>{{ localize "ARS.classname" }}</label>
-            </div>
-            <div class="resource" style="padding-right: 10px;">{{#if system.classname}}{{system.classname}}{{else}}No
-                    Class{{/if}}
-            </div>
-            <div>
-                <label>{{ localize "ARS.race" }}</label>
-            </div>
-            <div class="resource">
-                {{#if @root.actor.racename}}{{@root.actor.racename}}{{else}}No Race{{/if}}
-            </div>
+<div class="flexcol character-main-block">
+    <div class="general-header">{{ localize "ARS.sheet.actor.character" }}</div>
+    <div class="flexrow">
+        <div style="height: 24px;">
+            <label>{{ localize "ARS.classname" }}</label>
         </div>
-        <div class="flexrow">
-            <div>
-                <label>{{ localize "ARS.alignment" }}</label>
-            </div>
-            <select class="resource selector" name="system.details.alignment">
-                {{selectOptions config.alignmentTypes selected=system.details.alignment localize=true}}
-            </select>
-            <div>
-                <label>{{ localize "ARS.background" }}</label>
-            </div>
-            <div class="resource">
-                {{#if system.backgroundname}}{{system.backgroundname}}{{else}}No Background{{/if}}
-            </div>
+        <div class="resource" style="padding-right: 10px;">{{#if system.classname}}{{system.classname}}{{else}}No
+                Class{{/if}}
         </div>
+        <div>
+            <label>{{ localize "ARS.race" }}</label>
+        </div>
+        <div class="resource">
+            {{#if @root.actor.racename}}{{@root.actor.racename}}{{else}}No Race{{/if}}
+        </div>
+    </div>
+    <div class="flexrow">
+        <div>
+            <label>{{ localize "ARS.alignment" }}</label>
+        </div>
+        <select class="resource selector" name="system.details.alignment">
+            {{selectOptions config.alignmentTypes selected=system.details.alignment localize=true}}
+        </select>
+        <div>
+            <label>{{ localize "ARS.background" }}</label>
+        </div>
+        <div class="resource">
+            {{#if system.backgroundname}}{{system.backgroundname}}{{else}}No Background{{/if}}
+        </div>
+    </div>
 
-        <div class="flexrow">
-            <div>
-                <label>{{ localize "ARS.size" }}</label>
-            </div>
-            <select class="resource selector" name="system.attributes.size">
-                {{selectOptions config.sizeTypes selected=system.attributes.size localize=true}}
-            </select>
-            <div>
-            </div>
-            <div style="flex-grow:2;">
-            </div>
+    <div class="flexrow">
+        <div>
+            <label>{{ localize "ARS.size" }}</label>
         </div>
+        <select class="resource selector" name="system.attributes.size">
+            {{selectOptions config.sizeTypes selected=system.attributes.size localize=true}}
+        </select>
+        <div>
+        </div>
+        <div style="flex-grow:2;">
+        </div>
+    </div>
 
-    </fieldset>
 </div>
 
 <div class="ability-save-grid">
