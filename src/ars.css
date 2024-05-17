@@ -334,6 +334,7 @@ ol.subdirectory {
 .sheet.item nav.sheet-tabs,
 .character nav.sheet-tabs,
 .npc nav.sheet-tabs {
+  border: none;
   --ars-sheet-header-height: 100px;
   color: white;
 }
@@ -411,7 +412,6 @@ ol.subdirectory {
 .npc nav.sheet-tabs .item :hover {
   text-shadow: none;
   margin: 0;
-  border-color: var(--sheet-tab-color);
   box-shadow: 0 0 6px var(--sheet-tab-color);
   color: var(--sheet-tab-color-active);
   --icon-fill: var(--sheet-tab-color-active);
@@ -422,9 +422,6 @@ ol.subdirectory {
   content: "";
   position: absolute;
   inset: 0.25rem 0.25rem 0.25rem 0;
-  border-radius: 0 5px 5px 0;
-  border: 1px solid var(--sheet-tab-color);
-  border-left: none;
   pointer-events: none;
 }
 
@@ -1973,6 +1970,15 @@ th.npc-data-label {
 .lootable .tab.attributes {
   text-align: left;
 }
+.character .tab.main .character-main-block,
+.character .tab.attributes .character-main-block,
+.npc .tab.main .character-main-block,
+.npc .tab.attributes .character-main-block,
+.lootable .tab.main .character-main-block,
+.lootable .tab.attributes .character-main-block {
+  padding: 0px;
+  margin: 0px;
+}
 .character .tab.main .ability-save-grid,
 .character .tab.attributes .ability-save-grid,
 .npc .tab.main .ability-save-grid,
@@ -2242,111 +2248,106 @@ th.npc-data-label {
 .lootable .tab.attributes .ability-tables td .percent {
   width: 10%;
 }
-.character .tab.combat,
-.npc .tab.combat,
-.lootable .tab.combat {
-  font-size: smaller;
-}
-.character .tab.combat .underline,
-.npc .tab.combat .underline,
-.lootable .tab.combat .underline {
-  border-bottom: 1px solid black;
-}
-.character .tab.combat .weapon-block .noAmmoLeft,
-.npc .tab.combat .weapon-block .noAmmoLeft,
-.lootable .tab.combat .weapon-block .noAmmoLeft {
+.character .weapon-block .noAmmoLeft,
+.npc .weapon-block .noAmmoLeft,
+.lootable .weapon-block .noAmmoLeft {
   opacity: 0.5;
 }
-.character .tab.combat .combat-stats,
-.npc .tab.combat .combat-stats,
-.lootable .tab.combat .combat-stats {
+.character .combat-stats,
+.npc .combat-stats,
+.lootable .combat-stats {
+  font-size: smaller;
   padding: 0px;
-  margin-bottom: 23px;
-  height: 80px;
+  height: 70px;
 }
-.character .tab.combat .combat-stats .combat-box,
-.npc .tab.combat .combat-stats .combat-box,
-.lootable .tab.combat .combat-stats .combat-box {
+.character .combat-stats .underline,
+.npc .combat-stats .underline,
+.lootable .combat-stats .underline {
+  border-bottom: 1px solid black;
+}
+.character .combat-stats .combat-box,
+.npc .combat-stats .combat-box,
+.lootable .combat-stats .combat-box {
   height: 100%;
   justify-content: flex-start;
   align-items: center;
 }
-.character .tab.combat .combat-stats .armor-icon,
-.character .tab.combat .combat-stats .hp-icon,
-.character .tab.combat .combat-stats .movement-icon,
-.character .tab.combat .combat-stats .thaco-icon,
-.npc .tab.combat .combat-stats .armor-icon,
-.npc .tab.combat .combat-stats .hp-icon,
-.npc .tab.combat .combat-stats .movement-icon,
-.npc .tab.combat .combat-stats .thaco-icon,
-.lootable .tab.combat .combat-stats .armor-icon,
-.lootable .tab.combat .combat-stats .hp-icon,
-.lootable .tab.combat .combat-stats .movement-icon,
-.lootable .tab.combat .combat-stats .thaco-icon {
+.character .combat-stats .armor-icon,
+.character .combat-stats .hp-icon,
+.character .combat-stats .movement-icon,
+.character .combat-stats .thaco-icon,
+.npc .combat-stats .armor-icon,
+.npc .combat-stats .hp-icon,
+.npc .combat-stats .movement-icon,
+.npc .combat-stats .thaco-icon,
+.lootable .combat-stats .armor-icon,
+.lootable .combat-stats .hp-icon,
+.lootable .combat-stats .movement-icon,
+.lootable .combat-stats .thaco-icon {
   margin-right: 3px;
   background-position: center;
   background-repeat: no-repeat;
   background-size: 100%;
 }
-.character .tab.combat .combat-stats .armor-icon,
-.npc .tab.combat .combat-stats .armor-icon,
-.lootable .tab.combat .combat-stats .armor-icon {
+.character .combat-stats .armor-icon,
+.npc .combat-stats .armor-icon,
+.lootable .combat-stats .armor-icon {
   background-image: url("icons/general/shield.webp");
   background-size: 90%;
 }
-.character .tab.combat .combat-stats .hp-icon,
-.npc .tab.combat .combat-stats .hp-icon,
-.lootable .tab.combat .combat-stats .hp-icon {
+.character .combat-stats .hp-icon,
+.npc .combat-stats .hp-icon,
+.lootable .combat-stats .hp-icon {
   background-image: url("icons/general/health.webp");
   background-size: 120%;
 }
-.character .tab.combat .combat-stats .movement-icon,
-.npc .tab.combat .combat-stats .movement-icon,
-.lootable .tab.combat .combat-stats .movement-icon {
+.character .combat-stats .movement-icon,
+.npc .combat-stats .movement-icon,
+.lootable .combat-stats .movement-icon {
   background-image: url("icons/general/leather-boot.webp");
 }
-.character .tab.combat .combat-stats .thaco-icon,
-.npc .tab.combat .combat-stats .thaco-icon,
-.lootable .tab.combat .combat-stats .thaco-icon {
+.character .combat-stats .thaco-icon,
+.npc .combat-stats .thaco-icon,
+.lootable .combat-stats .thaco-icon {
   background-image: url("icons/general/combat.webp");
 }
-.character .tab.combat .combat-stats .hp-value,
-.character .tab.combat .combat-stats .ac-value,
-.character .tab.combat .combat-stats .movement-value,
-.character .tab.combat .combat-stats .thaco-value,
-.npc .tab.combat .combat-stats .hp-value,
-.npc .tab.combat .combat-stats .ac-value,
-.npc .tab.combat .combat-stats .movement-value,
-.npc .tab.combat .combat-stats .thaco-value,
-.lootable .tab.combat .combat-stats .hp-value,
-.lootable .tab.combat .combat-stats .ac-value,
-.lootable .tab.combat .combat-stats .movement-value,
-.lootable .tab.combat .combat-stats .thaco-value {
+.character .combat-stats .hp-value,
+.character .combat-stats .ac-value,
+.character .combat-stats .movement-value,
+.character .combat-stats .thaco-value,
+.npc .combat-stats .hp-value,
+.npc .combat-stats .ac-value,
+.npc .combat-stats .movement-value,
+.npc .combat-stats .thaco-value,
+.lootable .combat-stats .hp-value,
+.lootable .combat-stats .ac-value,
+.lootable .combat-stats .movement-value,
+.lootable .combat-stats .thaco-value {
   align-self: center;
   font-size: 1.75em;
   font-weight: 600;
 }
-.character .tab.combat .combat-stats .variant,
-.character .tab.combat .combat-stats .hp-value,
-.character .tab.combat .combat-stats .ac-value,
-.character .tab.combat .combat-stats .movement-value,
-.character .tab.combat .combat-stats .thaco-value,
-.npc .tab.combat .combat-stats .variant,
-.npc .tab.combat .combat-stats .hp-value,
-.npc .tab.combat .combat-stats .ac-value,
-.npc .tab.combat .combat-stats .movement-value,
-.npc .tab.combat .combat-stats .thaco-value,
-.lootable .tab.combat .combat-stats .variant,
-.lootable .tab.combat .combat-stats .hp-value,
-.lootable .tab.combat .combat-stats .ac-value,
-.lootable .tab.combat .combat-stats .movement-value,
-.lootable .tab.combat .combat-stats .thaco-value {
+.character .combat-stats .variant,
+.character .combat-stats .hp-value,
+.character .combat-stats .ac-value,
+.character .combat-stats .movement-value,
+.character .combat-stats .thaco-value,
+.npc .combat-stats .variant,
+.npc .combat-stats .hp-value,
+.npc .combat-stats .ac-value,
+.npc .combat-stats .movement-value,
+.npc .combat-stats .thaco-value,
+.lootable .combat-stats .variant,
+.lootable .combat-stats .hp-value,
+.lootable .combat-stats .ac-value,
+.lootable .combat-stats .movement-value,
+.lootable .combat-stats .thaco-value {
   flex-basis: 20px;
   flex-grow: 0;
 }
-.character .tab.combat .combat-stats label,
-.npc .tab.combat .combat-stats label,
-.lootable .tab.combat .combat-stats label {
+.character .combat-stats label,
+.npc .combat-stats label,
+.lootable .combat-stats label {
   text-align: center;
   margin: 4px;
   height: 50px;
@@ -2354,129 +2355,129 @@ th.npc-data-label {
   flex-grow: 0;
   font-weight: normal;
 }
-.character .tab.combat .combat-stats .combat-value,
-.npc .tab.combat .combat-stats .combat-value,
-.lootable .tab.combat .combat-stats .combat-value {
+.character .combat-stats .combat-value,
+.npc .combat-stats .combat-value,
+.lootable .combat-stats .combat-value {
   text-align: center;
   border-bottom: 1px solid black;
   border-right: 1px solid black;
   font-weight: normal;
 }
-.character .tab.combat .combat-stats .combat-label,
-.npc .tab.combat .combat-stats .combat-label,
-.lootable .tab.combat .combat-stats .combat-label {
+.character .combat-stats .combat-label,
+.npc .combat-stats .combat-label,
+.lootable .combat-stats .combat-label {
   padding: 4px;
   border-right: 1px solid black;
   font-size: 0.98em;
   font-weight: 600;
 }
-.character .tab.combat .actions-block-list .actionGroup.action-list.noCharges,
-.npc .tab.combat .actions-block-list .actionGroup.action-list.noCharges,
-.lootable .tab.combat .actions-block-list .actionGroup.action-list.noCharges {
+.character .actions-block-list .actionGroup.action-list.noCharges,
+.npc .actions-block-list .actionGroup.action-list.noCharges,
+.lootable .actions-block-list .actionGroup.action-list.noCharges {
   opacity: 0.5;
 }
-.character .tab.combat .combat-bar,
-.npc .tab.combat .combat-bar,
-.lootable .tab.combat .combat-bar {
+.character .combat-bar,
+.npc .combat-bar,
+.lootable .combat-bar {
   margin-left: auto;
   font-size: 0.99em;
 }
-.character .tab.combat .combat-bar .combat-value,
-.npc .tab.combat .combat-bar .combat-value,
-.lootable .tab.combat .combat-bar .combat-value {
+.character .combat-bar .combat-value,
+.npc .combat-bar .combat-value,
+.lootable .combat-bar .combat-value {
   text-align: center;
   border-bottom: 1px solid black;
   border-right: 1px solid black;
 }
-.character .tab.combat .combat-bar .combat-label,
-.npc .tab.combat .combat-bar .combat-label,
-.lootable .tab.combat .combat-bar .combat-label {
+.character .combat-bar .combat-label,
+.npc .combat-bar .combat-label,
+.lootable .combat-bar .combat-label {
   font-weight: 700;
 }
-.character .tab.combat .combat-bar .bar,
-.npc .tab.combat .combat-bar .bar,
-.lootable .tab.combat .combat-bar .bar {
+.character .combat-bar .bar,
+.npc .combat-bar .bar,
+.lootable .combat-bar .bar {
   margin: 2px;
   flex-basis: 20px;
   flex-grow: 0;
 }
-.character .tab.combat .combat-bar .bar-right,
-.npc .tab.combat .combat-bar .bar-right,
-.lootable .tab.combat .combat-bar .bar-right {
+.character .combat-bar .bar-right,
+.npc .combat-bar .bar-right,
+.lootable .combat-bar .bar-right {
   margin: 2px;
   margin-left: auto;
   flex-basis: 20px;
   flex-grow: 0;
 }
-.character .tab.combat .combat-bar .initiative-block,
-.npc .tab.combat .combat-bar .initiative-block,
-.lootable .tab.combat .combat-bar .initiative-block {
+.character .combat-bar .initiative-block,
+.npc .combat-bar .initiative-block,
+.lootable .combat-bar .initiative-block {
   margin-left: 5px;
   flex-basis: 30px;
   flex-grow: 0;
 }
-.character .tab.combat .combat-bar .initiative-block .roll-initiative,
-.npc .tab.combat .combat-bar .initiative-block .roll-initiative,
-.lootable .tab.combat .combat-bar .initiative-block .roll-initiative {
+.character .combat-bar .initiative-block .roll-initiative,
+.npc .combat-bar .initiative-block .roll-initiative,
+.lootable .combat-bar .initiative-block .roll-initiative {
   flex-basis: 30px;
   flex-grow: 0;
   font-size: 1.09em;
 }
-.character .tab.combat .combat-bar .initiative-block .roll-initiative:hover, .character .tab.combat .combat-bar .initiative-block .roll-initiative:focus,
-.npc .tab.combat .combat-bar .initiative-block .roll-initiative:hover,
-.npc .tab.combat .combat-bar .initiative-block .roll-initiative:focus,
-.lootable .tab.combat .combat-bar .initiative-block .roll-initiative:hover,
-.lootable .tab.combat .combat-bar .initiative-block .roll-initiative:focus {
+.character .combat-bar .initiative-block .roll-initiative:hover, .character .combat-bar .initiative-block .roll-initiative:focus,
+.npc .combat-bar .initiative-block .roll-initiative:hover,
+.npc .combat-bar .initiative-block .roll-initiative:focus,
+.lootable .combat-bar .initiative-block .roll-initiative:hover,
+.lootable .combat-bar .initiative-block .roll-initiative:focus {
   text-shadow: 0 0 8px red;
   cursor: pointer;
 }
-.character .tab.combat .matrix-block,
-.npc .tab.combat .matrix-block,
-.lootable .tab.combat .matrix-block {
+.character .matrix-block,
+.npc .matrix-block,
+.lootable .matrix-block {
   text-align: center;
   font-size: smaller;
 }
-.character .tab.combat .matrix-block .matrix-label,
-.npc .tab.combat .matrix-block .matrix-label,
-.lootable .tab.combat .matrix-block .matrix-label {
+.character .matrix-block .matrix-label,
+.npc .matrix-block .matrix-label,
+.lootable .matrix-block .matrix-label {
   font-weight: 700;
 }
-.character .tab.combat .matrix-block .matrix-label .ac-label,
-.npc .tab.combat .matrix-block .matrix-label .ac-label,
-.lootable .tab.combat .matrix-block .matrix-label .ac-label {
+.character .matrix-block .matrix-label .ac-label,
+.npc .matrix-block .matrix-label .ac-label,
+.lootable .matrix-block .matrix-label .ac-label {
   border-bottom: 1px solid black;
   border-top: 1px solid black;
   border-right: 1px solid black;
 }
-.character .tab.combat .matrix-block .matrix-label .roll-label,
-.npc .tab.combat .matrix-block .matrix-label .roll-label,
-.lootable .tab.combat .matrix-block .matrix-label .roll-label {
+.character .matrix-block .matrix-label .roll-label,
+.npc .matrix-block .matrix-label .roll-label,
+.lootable .matrix-block .matrix-label .roll-label {
   border-bottom: 1px solid black;
   border-right: 1px solid black;
 }
-.character .tab.combat .matrix-block .ac,
-.character .tab.combat .matrix-block .hit,
-.npc .tab.combat .matrix-block .ac,
-.npc .tab.combat .matrix-block .hit,
-.lootable .tab.combat .matrix-block .ac,
-.lootable .tab.combat .matrix-block .hit {
+.character .matrix-block .ac,
+.character .matrix-block .hit,
+.npc .matrix-block .ac,
+.npc .matrix-block .hit,
+.lootable .matrix-block .ac,
+.lootable .matrix-block .hit {
   padding: 1px;
 }
-.character .tab.combat .matrix-block .ac,
-.npc .tab.combat .matrix-block .ac,
-.lootable .tab.combat .matrix-block .ac {
+.character .matrix-block .ac,
+.npc .matrix-block .ac,
+.lootable .matrix-block .ac {
   border-top: 1px solid black;
   border-left: 1px solid black;
   border-right: 1px solid black;
 }
-.character .tab.combat .matrix-block .hit,
-.npc .tab.combat .matrix-block .hit,
-.lootable .tab.combat .matrix-block .hit {
+.character .matrix-block .hit,
+.npc .matrix-block .hit,
+.lootable .matrix-block .hit {
   border: 1px solid black;
 }
-.character .tab.combat .matrix-block.flexrow .flexcol:hover,
-.npc .tab.combat .matrix-block.flexrow .flexcol:hover,
-.lootable .tab.combat .matrix-block.flexrow .flexcol:hover {
+.character .matrix-block.flexrow .flexcol:hover,
+.npc .matrix-block.flexrow .flexcol:hover,
+.lootable .matrix-block.flexrow .flexcol:hover {
   background: rgb(56, 54, 54);
   color: white;
   scale: 1.3;

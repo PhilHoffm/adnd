@@ -1,9 +1,5 @@
-{{!-- ac/hp/thaco/move/etc --}}
-{{!-- <fieldset class="border-top title-label combat-stats"> --}}
 <div class="combat-stats">
-    {{!-- <legend>{{ localize "ARS.combat" }}</legend>
-     --}}
-    <div class="general-header">{{ localize "ARS.combat" }}</div>
+    {{!-- <div class="general-header">{{ localize "ARS.combat" }}</div> --}}
     <div class="flexrow combat-box">
         {{!-- armor class --}}
         <div style="flex-grow:1;border-right: 1px solid black;" class="flexrow">
@@ -67,7 +63,6 @@
 
         </div>
         {{!-- thaco/attack --}}
-        {{!-- {{#if (or (eq @root.config.settings.systemVariant '1') (eq @root.config.settings.systemVariant '2'))}} --}}
         <div class="flexrow">
             {{#if (eq @root.config.settings.systemVariant '2')}}
                 <label style="padding-top:1.01em;" class="thaco-icon">
@@ -83,7 +78,4 @@
         </div>
 
     </div>
-
-
 </div>
-{{!-- end ac/hp/thaco/move/etc --}}

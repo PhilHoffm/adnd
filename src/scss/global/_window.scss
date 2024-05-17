@@ -70,6 +70,7 @@
 .character,
 .npc {
     nav.sheet-tabs {
+        border: none;
         --ars-sheet-header-height: 100px;
         color: white;
 
@@ -138,7 +139,7 @@
             :hover {
                 text-shadow: none;
                 margin: 0;
-                border-color: var(--sheet-tab-color);
+                // border-color: var(--sheet-tab-color);
                 box-shadow: 0 0 6px var(--sheet-tab-color);
                 color: var(--sheet-tab-color-active);
                 --icon-fill: var(--sheet-tab-color-active);
@@ -147,9 +148,9 @@
                 content: '';
                 position: absolute;
                 inset: 0.25rem 0.25rem 0.25rem 0;
-                border-radius: 0 5px 5px 0;
-                border: 1px solid var(--sheet-tab-color);
-                border-left: none;
+                // border-radius: 0 5px 5px 0;
+                // border: 1px solid var(--sheet-tab-color);
+                // border-left: none;
                 pointer-events: none;
             }
         }

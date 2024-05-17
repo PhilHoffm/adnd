@@ -37,6 +37,22 @@ import * as utilitiesManager from '../utilities.js';
             "inRangeColor": "#f2ed69",
             "outOfRangeColor": "#a80000"
         },
+
+        // "castShape": {
+        //     "angle": { "formula": "" },
+        //     "length": { "formula": "" },
+        //     "radius": { "formula": "" },
+        //     "width": { "formula": "" },
+        //     "shape": { "type": "circle" },
+        //     "selection": { "type": "all" },
+        //     "properties": {
+        //         "radius": { "formula": "" },
+        //         "range": { "formula": "" },
+        //         "inRangeColor": "#f2ed69",
+        //         "outOfRangeColor": "#a80000"
+        //     }
+        // }
+
         "type": "cast",
         "targeting": "",
         "targetShape": {
