@@ -810,6 +810,9 @@ export class PartySidebar extends SidebarTab {
                 case 'day':
                     advance = 60 * 60 * 24 * finalAmount;
                     break;
+                default:
+                    advance = 0;
+                    break;
             }
             console.log('party.js _onTimeAdvance', { type, advance });
             game.time.advance(advance);

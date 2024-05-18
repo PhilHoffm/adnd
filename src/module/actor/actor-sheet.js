@@ -213,8 +213,8 @@ export class ARSActorSheet extends ActorSheet {
             }
         }
 
-        async function handleLootItem(event, data, sourceActor, item) {
-            // const item = await getItemFromUuid(data.uuid);
+        async function handleLootItem(event, context, sourceActor, item) {
+            // const item = await getItemFromUuid(context.uuid);
             if (!item) return null;
 
             const count = item.system?.quantity || 1;
@@ -232,8 +232,9 @@ export class ARSActorSheet extends ActorSheet {
 
             if (!lootCount) return;
 
-            data.data = item.toObject();
-            data.data.system.quantity = lootCount;
+            context.data = item.toObject();
+            context.data.system.quantity = lootCount;
+            context.data.system.sourceUuid = data.uuid;
 
             // const sourceActor = await getSourceActor(data.actorUuid);
             // await handleSourceActor.call(this, sourceActor, item, lootCount);
@@ -246,7 +247,7 @@ export class ARSActorSheet extends ActorSheet {
                 ChatMessage.getSpeaker({ actor: this.actor }),
                 `Acquired Item`,
                 `${this.actor.name} received ${lootCount} ${itemName} from ${sourceActor?.name ?? UNKNOWN_SOURCE}.`,
-                data.data.img,
+                context.data.img,
                 {
                     flags: {
                         world: {
@@ -1071,6 +1072,11 @@ export class ARSActorSheet extends ActorSheet {
         this._disableOverriddenFields(html);
     }
 
+    /**
+     *  toggle item magic state
+     * @param {*} event
+     * @returns
+     */
     #toggleItemMagic(event) {
         if (!game.user.isGM) return;
         const li = $(event.currentTarget).closest('.item');
@@ -1079,6 +1085,11 @@ export class ARSActorSheet extends ActorSheet {
         item.update({ 'system.attributes.magic': !oldValue });
     }
 
+    /**
+     * toggle item identified state
+     * @param {*} event
+     * @returns
+     */
     #toggleItemIdentification(event) {
         if (!game.user.isGM) return;
         const li = $(event.currentTarget).closest('.item');
@@ -1087,6 +1098,11 @@ export class ARSActorSheet extends ActorSheet {
         item.update({ 'system.attributes.identified': !oldValue });
     }
 
+    /**
+     * set item quantity value
+     * @param {*} event
+     * @returns
+     */
     async #setItemQuantity(event) {
         const li = $(event.currentTarget).closest('.item');
         const item = this.actor.items.get(li.data('itemId'));
@@ -1100,6 +1116,7 @@ export class ARSActorSheet extends ActorSheet {
             'Update',
             'Cancel'
         );
+        if (newValue == undefined) return;
         item.update({ 'system.quantity': newValue });
         console.warn(`${game.user.name} changed quantity of ${item.name} to ${newValue} on ${item.actor.name}`, { item });
     }

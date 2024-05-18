@@ -2052,6 +2052,7 @@ export class ARSActor extends Actor {
     async createEmbeddedDocuments(embeddedName, data, contextopt) {
         // console.trace('actor.js createEmbeddedDocuments create', { embeddedName, data, contextopt });
 
+        // check for existing same name items and ask for stack?
         for (const newItem of data) {
             const itemsFound = utilitiesManager.findSimilarItem(this, newItem);
             if (itemsFound?.length) {
@@ -2093,7 +2094,7 @@ export class ARSActor extends Actor {
                         if (!ARS.levelBasedSubitemTypes.includes(source.type))
                             for (const subItem of source.system.itemList) {
                                 const subItemId = subItem.uuid.split('.').pop();
-                                console.log('actor.js createEmbeddedDocuments sub-item', { subItem, subItemId });
+                                // console.log('actor.js createEmbeddedDocuments sub-item', { subItem, subItemId });
                                 // we manage 'class' subitems as characters level up
                                 // so if it's a class item we skip it and if the id is same as us we skip it
                                 if (subItemId !== source._id) {
@@ -2109,9 +2110,9 @@ export class ARSActor extends Actor {
                                     if (newSubItem) {
                                         const newItemData = foundry.utils.deepClone(newSubItem.toObject());
                                         // newItemData.id = subItemId;
-                                        newItemData.sourceuuid = newSubItem.uuid;
                                         // console.log("actor.js createEmbeddedDocuments", { newItemData });
                                         if (newItemData) {
+                                            newItemData.system.sourceUuid = subItem.uuid;
                                             newItemData.system.quantity = subItem.quantity;
                                             createSubItems.push(newItemData);
                                         }

@@ -10,6 +10,7 @@ export class itemDataSchema extends arsBaseDataModel {
             ...super.defineSchema(),
             ...itemDescriptionSchema.defineSchema(),
             ...itemDetailsSchema.defineSchema(),
+            sourceUuid: new fields.StringField({ default: '' }),
             alias: new fields.StringField({ default: '' }),
         };
     }

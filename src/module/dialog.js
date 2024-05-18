@@ -58,7 +58,7 @@ export async function getQuantity(
                     },
                     cancel: {
                         label: cancelLabel,
-                        callback: (html) => resolve(0),
+                        callback: (html) => resolve(undefined),
                     },
                 },
                 default: 'submit',
