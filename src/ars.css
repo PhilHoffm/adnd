@@ -1714,6 +1714,17 @@ input.resource-percent {
   text-align: center;
   align-items: center;
 }
+.inventory .item-boolean {
+  flex-basis: 15px;
+  flex-grow: 0;
+  text-align: center;
+  align-items: center;
+}
+.inventory .item-boolean .item-magic,
+.inventory .item-boolean .item-identified {
+  width: 10px;
+  height: 10px;
+}
 .inventory .item-name {
   flex: 2;
   margin: 0;

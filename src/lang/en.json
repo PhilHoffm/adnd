@@ -448,6 +448,7 @@
         "food": "Food",
         "frequency": "Frequency",
         "fumble": "Fumble",
+        "identification": "Identification",
         "fumbled": "Fumbled",
         "gearSearchFilters": {
             "armor": "Armor",

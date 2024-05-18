@@ -279,6 +279,17 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
         align-items: center;
     }
 
+    .item-boolean {
+        flex-basis: 15px;
+        flex-grow: 0;
+        text-align: center;
+        align-items: center;
+        .item-magic,
+        .item-identified {
+            width: 10px;
+            height: 10px;
+        }
+    }
     .item-name {
         flex: 2;
         margin: 0;

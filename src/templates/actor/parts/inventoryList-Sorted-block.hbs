@@ -1,7 +1,4 @@
 {{log "inventoryList-Sorted-block.hbs this" this}}
-{{!-- <fieldset class="border-top">
-    <legend>{{ localize "ARS.equipment" }}<a class="item-control item-create" data-tooltip="Create item"
-            data-type="item"><i class="fas fa-plus"></i></a></legend> --}}
 
 {{!-- inventory header --}}
 <div class="general-header ars_clps{{#if (getViewState @root.actor.id (concat 'equipment-' tab))}} ars_clps_on{{/if}}"
@@ -36,10 +33,18 @@
                     <div class="item-name">{{localize "ARS.name"}}</div>
                 </div>
                 <div class="item-location">
-                    <div data-tooltip="{{localize " ARS.inventoryItemCarryState" }}"><i class="fas fa-shopping-bag"></i>
+                    <div data-tooltip="{{localize "ARS.inventoryItemCarryState" }}"><i class="fas fa-shopping-bag"></i>
                     </div>
                 </div>
             </div>
+            {{#if isGM}}
+                <div class="item-boolean" data-tooltip="{{localize "ARS.magic"}}">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <div class="item-boolean" data-tooltip="{{localize "ARS.identification"}}">
+                    <i class="fas fa-eye"></i>
+                </div>
+            {{/if}}
             <div class="medium-field"><i class="fas fa-hashtag"></i></div>
             <div class="medium-field"><i class="fas fa-weight-hanging"></i></div>
             <div class="item-context-controls" data-tooltip="{{localize "ARS.modify"}}">
