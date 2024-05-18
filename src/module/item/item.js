@@ -199,7 +199,7 @@ export class ARSItem extends Item {
             for (const prof of profs) {
                 if (prof.system?.attributes?.conditionals)
                     for (const cond of Object.values(prof.system.attributes.conditionals)) {
-                        conditionals.push(mergeObject(cond, { name: prof.name }));
+                        conditionals.push(foundry.utils.mergeObject(cond, { name: prof.name }));
                     }
             }
         }

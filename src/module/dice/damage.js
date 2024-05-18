@@ -114,9 +114,9 @@ export class ARSDamage {
      * @param {number} rollTotal - The initial roll total before adjustments.
      * @returns {number} - The adjusted roll total after applying resistances.
      */
-    _processWeaponMagicAndMetalResists(rollTotal) {
+    async _processWeaponMagicAndMetalResists(rollTotal) {
         if (this.weapon) {
-            const targetEffectFormula = utilitiesManager.getTriggerFormula(
+            const targetEffectFormula = await utilitiesManager.getTriggerFormula(
                 this.token.actor,
                 this?.target?.actor,
                 'target',
@@ -124,7 +124,7 @@ export class ARSDamage {
                 'magicpotency',
                 this.weapon
             );
-            const attackerEffectFormula = utilitiesManager.getTriggerFormula(
+            const attackerEffectFormula = await utilitiesManager.getTriggerFormula(
                 this?.target?.actor,
                 this.token.actor,
                 'target',

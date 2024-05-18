@@ -726,7 +726,7 @@ export class ARSRollAttack extends ARSRollCombat {
 
         const targetAc = this._getTargetAc(this.target);
 
-        const triggerTargetFormula = utilitiesManager.getTriggerFormula(
+        const triggerTargetFormula = await utilitiesManager.getTriggerFormula(
             this.actor,
             this.targetActor,
             'target',
@@ -734,7 +734,7 @@ export class ARSRollAttack extends ARSRollCombat {
             'attack',
             this.actionSource ? this.actionSource : this.weapon
         );
-        const triggerAttackerFormula = utilitiesManager.getTriggerFormula(
+        const triggerAttackerFormula = await utilitiesManager.getTriggerFormula(
             this.targetActor,
             this.actor,
             'attacker',
@@ -1014,7 +1014,7 @@ export class ARSRollDamage extends ARSRollCombat {
             ? this.target.actor.getStatusFormula('damage', '', this.token?.actor)
             : undefined;
 
-        const triggerTargetFormula = utilitiesManager.getTriggerFormula(
+        const triggerTargetFormula = await utilitiesManager.getTriggerFormula(
             this.actor,
             this.targetActor,
             'target',
@@ -1022,7 +1022,7 @@ export class ARSRollDamage extends ARSRollCombat {
             'damage',
             this.actionSource ? this.actionSource : this.weapon
         );
-        const triggerAttackerFormula = utilitiesManager.getTriggerFormula(
+        const triggerAttackerFormula = await utilitiesManager.getTriggerFormula(
             this.targetActor,
             this.actor,
             'attacker',
@@ -1216,7 +1216,7 @@ export class ARSRollSave extends ARSRollCombat {
             ? this.target.actor.getStatusFormula('save', this.saveType, this.token?.actor)
             : undefined;
 
-        const triggerTargetFormula = utilitiesManager.getTriggerFormula(
+        const triggerTargetFormula = await utilitiesManager.getTriggerFormula(
             this.actor,
             this.targetActor,
             'target',
@@ -1224,7 +1224,7 @@ export class ARSRollSave extends ARSRollCombat {
             'save',
             this.actionSource
         );
-        const triggerAttackerFormula = utilitiesManager.getTriggerFormula(
+        const triggerAttackerFormula = await utilitiesManager.getTriggerFormula(
             this.targetActor,
             this.actor,
             'attacker',
