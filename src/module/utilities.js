@@ -438,7 +438,8 @@ async function adjustAmmoQuantity(ammoItem, currentQuantity) {
         await ammoItem.update({ 'system.quantity': currentQuantity - 1 });
     } else {
         // If no ammo is left, remove the ammo item from the weapon.
-        await ammoItem.update({ 'system.resource.-=itemId': null });
+        // await ammoItem.update({ 'system.resource.-=itemId': null });
+        await ammoItem.update({ 'system.resource.itemId': '' });
     }
 }
 

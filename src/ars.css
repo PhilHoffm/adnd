@@ -1714,6 +1714,10 @@ input.resource-percent {
   text-align: center;
   align-items: center;
 }
+.inventory .item-quantity-control {
+  border: 1px inset rgb(184, 184, 184);
+  border-radius: 5px;
+}
 .inventory .item-boolean {
   flex-basis: 15px;
   flex-grow: 0;

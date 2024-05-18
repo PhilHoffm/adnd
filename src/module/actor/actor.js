@@ -1985,7 +1985,8 @@ export class ARSActor extends Actor {
                     'prototypeToken.displayBars': CONST.TOKEN_DISPLAY_MODES.NONE, // Do not display bars
                     'prototypeToken.disposition': CONST.TOKEN_DISPOSITIONS.HOSTILE, // Set disposition as hostile
                     'prototypeToken.name': data.name, // Set token name to actor name
-                    'prototypeToken.bar1.-=attribute': null,
+                    // 'prototypeToken.bar1.-=attribute': null,
+                    'prototypeToken.bar1.attribute': '',
                 },
                 { insertValues: true }
             );
@@ -2487,7 +2488,7 @@ export class ARSActor extends Actor {
                         } else {
                             // Clear the provision id if not available
                             this.update({
-                                [`system.details.provisions.-=${type}`]: null,
+                                [`system.details.provisions.${type}`]: '',
                             });
                         }
                     }

@@ -805,9 +805,10 @@ export class ARSActorSheet extends ActorSheet {
 
                 if (type) {
                     if (await dialogManager.confirm(`Remove daily ${type} item`, 'Confirm')) {
-                        this.actor.update({
-                            [`system.details.provisions.-=${type}`]: null,
+                        await this.actor.update({
+                            [`system.details.provisions.${type}`]: null,
                         });
+                        console.log('');
                     }
                 }
             });
@@ -1112,7 +1113,7 @@ export class ARSActorSheet extends ActorSheet {
             Infinity,
             oldValue,
             `New Quantity`,
-            `New Quantity for ${item.name}`,
+            `Quantity for ${item.name}`,
             'Update',
             'Cancel'
         );

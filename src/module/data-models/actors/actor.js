@@ -169,8 +169,8 @@ export class actorDataSchema extends arsBaseDataModel {
                     alignment: new fields.StringField({ default: '' }),
                 }),
                 provisions: new fields.SchemaField({
-                    food: new fields.StringField({ default: '' }),
-                    water: new fields.StringField({ default: '' }),
+                    food: new fields.StringField({ blank: true, nullable: true, initial: '', default: '' }),
+                    water: new fields.StringField({ blank: true, nullable: true, initial: '', default: '' }),
                 }),
             }),
             ...currencyDataSchema.defineSchema(),
