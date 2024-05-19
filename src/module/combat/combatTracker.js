@@ -229,6 +229,8 @@ export class ARSCombat extends Combat {
         // Produce an initiative roll for the Combatant
         const roll = combatant.getInitiativeRoll(formula, rollData);
         await roll.evaluate();
+        if (game.dice3d) game.dice3d.showForRoll(roll, game.user, utilitiesManager.diceRollModeVisibility(roll.rollMode));
+
         const updates = [{ _id: combatant.id, initiative: roll.total }];
 
         // Construct chat message data
@@ -279,7 +281,7 @@ export class ARSCombat extends Combat {
         if (updateTurn && currentId) {
             await this.update({ turn: this.turns.findIndex((t) => t.id === currentId) });
         }
-
+        ChatMessage.applyRollMode(chatData, chatData.rollMode);
         ChatMessage.create(chatData);
         return this;
     }

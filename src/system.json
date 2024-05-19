@@ -22,7 +22,7 @@
     "license": "LICENSE.md",
     "compatibility": {
         "minimum": "12",
-        "verified": "12.321"
+        "verified": "12.323"
     },
     "authors": [{
         "name": "ADnD Mike",
