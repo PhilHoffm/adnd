@@ -127,6 +127,7 @@ export class ARSNPCSheet extends ARSActorSheet {
         } else if (this.actor.isLootable && game.paused) {
             // console.trace("actor-sheet-npc.js looting error", { force, options })
             ui.notifications.error(`${this.object?.token?.name} cannot be looted while game is paused.`);
+            console.warn(`${this.object?.token?.name} cannot be looted while game is paused.`);
             return undefined;
         }
     }

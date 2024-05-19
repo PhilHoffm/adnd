@@ -62,7 +62,7 @@ export async function getQuantity(
                     },
                 },
                 default: 'submit',
-                close: () => resolve(0),
+                close: () => resolve(undefined),
             },
             options
         ).render(true);

@@ -415,7 +415,7 @@ export async function chatAction(event) {
                 const nTargetHPResult = Math.clamp(newValue, hpPath.min, hpPath.max);
 
                 await utilitiesManager.setActorHealth(targetActor, nTargetHPResult);
-                if (targetToken.hasActiveHUD) canvas.tokens.hud.render();
+                // if (targetToken.hasActiveHUD) canvas.tokens.hud.render();
                 ui.notifications.notify(
                     (isDamage ? 'Restored' : 'Removed') + ` ${adjustment} health on ${targetActor.name}.`,
                     'info'

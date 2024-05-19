@@ -199,7 +199,7 @@ export class ARSCombat extends Combat {
         // refresh active combat huds for initiative buttons (end turn/etc)
         for (const combatant of this.combatants) {
             const token = combatant?.token?.object;
-            if (token.combatHud) token.combatHud.render(true);
+            if (token.combatHud && token.actor.isOwner) token.combatHud.render(true);
         }
     }
     /**@override so we can reset the current initiative indicator to 0 on rollAll*/
