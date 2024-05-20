@@ -94,6 +94,9 @@
                 <label class="general-profs">{{localize "ARS.actorsheet.general.weaponused"}}</label>
                 <label class="general-label">{{localize "ARS.actorsheet.general.nonweapon"}}</label>
                 <label class="general-label">{{localize "ARS.actorsheet.general.nonweaponused"}}</label>
+                <label data-tooltip="Points placed into 'Class' skill modifier field on skills"
+                    class="general-label">{{localize "ARS.actorsheet.general.classpoints"}} </label>
+                <label class="general-label">{{localize "ARS.actorsheet.general.classpointsused"}} </label>
             </div>
             <div class="general-config flexrow">
                 <div>
@@ -110,6 +113,12 @@
                 </div>
                 <div>
                     <label>{{system.attributes.proficiencies.skill.used}}</label>
+                </div>
+                <div>
+                    <label>{{system.attributes.proficiencies.classpoints.value}}</label>
+                </div>
+                <div>
+                    <label>{{system.attributes.proficiencies.classpoints.used}}</label>
                 </div>
             </div>
         </div>

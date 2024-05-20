@@ -150,13 +150,17 @@ export class actorDataSchema extends arsBaseDataModel {
                 }),
                 proficiencies: new fields.SchemaField({
                     weapon: new fields.SchemaField({
-                        value: new fields.NumberField({ default: 0 }),
-                        used: new fields.NumberField({ default: 0 }),
-                        penalty: new fields.NumberField({ default: 0 }),
+                        value: new fields.NumberField({ initial: 0, default: 0 }),
+                        used: new fields.NumberField({ initial: 0, default: 0 }),
+                        penalty: new fields.NumberField({ initial: -4, default: -4 }),
                     }),
                     skill: new fields.SchemaField({
-                        value: new fields.NumberField({ default: 0 }),
-                        used: new fields.NumberField({ default: 0 }),
+                        value: new fields.NumberField({ initial: 0, default: 0 }),
+                        used: new fields.NumberField({ initial: 0, default: 0 }),
+                    }),
+                    classpoints: new fields.SchemaField({
+                        value: new fields.NumberField({ initial: 0, default: 0 }),
+                        used: new fields.NumberField({ initial: 0, default: 0 }),
                     }),
                 }),
                 size: new fields.StringField({ default: 'medium' }),

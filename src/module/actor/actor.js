@@ -803,6 +803,7 @@ export class ARSActor extends Actor {
         let skillProfs = 0;
         let skillEarn = 999;
         let skillStart = 0;
+        let classpointsEarned = 0;
 
         // find the best weapon/non-weapon prof slot count starting and earned per level
         this.classes.forEach((classEntry) => {
@@ -818,6 +819,15 @@ export class ARSActor extends Actor {
 
             if (classEntry.system.proficiencies.penalty > nonProfPenalty)
                 nonProfPenalty = classEntry.system.proficiencies.penalty;
+
+            // calculate class points earned
+            const maxLevelIndex = Math.max(classEntry.system.advancement.length, 0);
+            const currentRanks = Object.values(classEntry.system.ranks);
+
+            currentRanks.slice(0, maxLevelIndex).forEach((rank) => {
+                const classpoints = parseInt(rank.classpoints) || 0;
+                classpointsEarned += classpoints;
+            });
         });
 
         weaponProfs += weaponStart;
@@ -861,11 +871,13 @@ export class ARSActor extends Actor {
         // calculate used weapon/non-weapon profs
         let spentWeapon = 0;
         let spentNonWeapon = 0;
+        let spentClasspoints = 0; //typically thief percent points earns for v2
         for (const profItem of this.proficiencies) {
             spentWeapon += parseInt(profItem.system.proficiencies.cost);
         }
         for (const skillItem of this.skills) {
             spentNonWeapon += parseInt(skillItem.system.features.cost);
+            spentClasspoints += parseInt(skillItem.system.features?.modifiers?.class) || 0;
         }
 
         data.attributes.proficiencies.weapon.used = spentWeapon;
@@ -873,6 +885,8 @@ export class ARSActor extends Actor {
         data.attributes.proficiencies.weapon.value = weaponProfs;
         data.attributes.proficiencies.weapon.penalty = nonProfPenalty;
         data.attributes.proficiencies.skill.value = skillProfs;
+        data.attributes.proficiencies.classpoints.used = spentClasspoints;
+        data.attributes.proficiencies.classpoints.value = classpointsEarned;
     }
 
     /**

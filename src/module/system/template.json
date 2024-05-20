@@ -8,6 +8,7 @@
         "hdformula": "1d6",
         "baseMove": null,
         "baseAC": null,
+        "classpoints": 0,
         "title": "",
 
         "paralyzation": 20,

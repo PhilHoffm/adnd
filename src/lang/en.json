@@ -184,7 +184,9 @@
                 "profslots": "Proficiency Slots",
                 "weapon": "Weapon",
                 "weaponprofs": "Weapon Proficiency Slots",
-                "weaponused": "Used"
+                "weaponused": "Used",
+                "classpoints": "Class Points",
+                "classpointsused": "Used"
             }
         },
         "add": "Add",
