@@ -48,10 +48,14 @@ export default class ARSActorNPC extends actorDataSchema {
             xp: new fields.SchemaField({
                 value: new fields.StringField({ trim: true, default: '' }),
             }),
-            details: new fields.SchemaField({
-                type: new fields.StringField({ trim: true, default: '' }),
-                source: new fields.StringField({ trim: true, default: '' }),
-            }),
+            // details: foundry.utils.mergeObject(super.defineSchema().details, {
+            //     type: new fields.StringField({ trim: true, default: '' }),
+            //     source: new fields.StringField({ trim: true, default: '' }),
+            // }),
+            // details: new fields.SchemaField({
+            //     type: new fields.StringField({ trim: true, default: '' }),
+            //     source: new fields.StringField({ trim: true, default: '' }),
+            // }),
             // attributes: new fields.SchemaField({
             //     movement: new fields.SchemaField({
             //         // migrate value to integer

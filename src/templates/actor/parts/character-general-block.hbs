@@ -94,31 +94,32 @@
                 <label class="general-profs">{{localize "ARS.actorsheet.general.weaponused"}}</label>
                 <label class="general-label">{{localize "ARS.actorsheet.general.nonweapon"}}</label>
                 <label class="general-label">{{localize "ARS.actorsheet.general.nonweaponused"}}</label>
-                <label data-tooltip="Points placed into 'Class' skill modifier field on skills"
-                    class="general-label">{{localize "ARS.actorsheet.general.classpoints"}} </label>
-                <label class="general-label">{{localize "ARS.actorsheet.general.classpointsused"}} </label>
+                <label class="general-label">{{localize "ARS.actorsheet.general.classpoints"}} </label>
+                <label class="general-label"
+                    data-tooltip="Points placed into 'Class' skill modifier field on skills">{{localize "ARS.actorsheet.general.classpointsused"}}
+                </label>
             </div>
             <div class="general-config flexrow">
                 <div>
-                    <label>{{system.attributes.proficiencies.weapon.penalty}}</label>
+                    <label>{{actor.proficiency.weapon.penalty}}</label>
                 </div>
                 <div>
-                    <label>{{system.attributes.proficiencies.weapon.value}}</label>
+                    <label>{{actor.proficiency.weapon.value}}</label>
                 </div>
                 <div>
-                    <label>{{system.attributes.proficiencies.weapon.used}}</label>
+                    <label>{{actor.proficiency.weapon.used}}</label>
                 </div>
                 <div>
-                    <label>{{system.attributes.proficiencies.skill.value}}</label>
+                    <label>{{actor.proficiency.skill.value}}</label>
                 </div>
                 <div>
-                    <label>{{system.attributes.proficiencies.skill.used}}</label>
+                    <label>{{actor.proficiency.skill.used}}</label>
                 </div>
                 <div>
-                    <label>{{system.attributes.proficiencies.classpoints.value}}</label>
+                    <label>{{actor.proficiency.classpoints.value}}</label>
                 </div>
                 <div>
-                    <label>{{system.attributes.proficiencies.classpoints.used}}</label>
+                    <label>{{actor.proficiency.classpoints.used}}</label>
                 </div>
             </div>
         </div>

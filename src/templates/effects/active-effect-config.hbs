@@ -110,7 +110,6 @@
             {{#each data.changes as |change i|}}
                 <li class="effect-change flexrow" data-index="{{i}}">
                     <div class="key">
-                        {{!-- <input type="text" name="changes.{{i}}.key" value="{{change.key}}"/> --}}
                         <input class="effect-change-key" list="predefinedOptions" type="text" name="changes.{{i}}.key"
                             value="{{change.key}}" />
                         <datalist id="predefinedOptions">

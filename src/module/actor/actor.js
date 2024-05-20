@@ -880,13 +880,30 @@ export class ARSActor extends Actor {
             spentClasspoints += parseInt(skillItem.system.features?.modifiers?.class) || 0;
         }
 
-        data.attributes.proficiencies.weapon.used = spentWeapon;
-        data.attributes.proficiencies.skill.used = spentNonWeapon;
-        data.attributes.proficiencies.weapon.value = weaponProfs;
-        data.attributes.proficiencies.weapon.penalty = nonProfPenalty;
-        data.attributes.proficiencies.skill.value = skillProfs;
-        data.attributes.proficiencies.classpoints.used = spentClasspoints;
-        data.attributes.proficiencies.classpoints.value = classpointsEarned;
+        //TODO: move these outside of system? data is this.system.
+        // data.attributes.proficiencies.weapon.used = spentWeapon;
+        // data.attributes.proficiencies.weapon.value = weaponProfs;
+        // data.attributes.proficiencies.weapon.penalty = nonProfPenalty;
+        // data.attributes.proficiencies.skill.used = spentNonWeapon;
+        // data.attributes.proficiencies.skill.value = skillProfs;
+        // data.attributes.proficiencies.classpoints.used = spentClasspoints;
+        // data.attributes.proficiencies.classpoints.value = classpointsEarned;
+
+        this.proficiency = {
+            weapon: {
+                used: spentWeapon,
+                value: weaponProfs,
+                penalty: nonProfPenalty,
+            },
+            skill: {
+                used: spentNonWeapon,
+                value: skillProfs,
+            },
+            classpoints: {
+                used: spentClasspoints,
+                value: classpointsEarned,
+            },
+        };
     }
 
     /**

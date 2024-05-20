@@ -27,11 +27,6 @@ export class actorDataSchema extends arsBaseDataModel {
             // insert the schema bits from our base
             ...super.defineSchema(),
 
-            power: new fields.SchemaField({
-                value: new fields.NumberField({ default: 5 }),
-                min: new fields.NumberField({ default: 0 }),
-                max: new fields.NumberField({ default: 5 }),
-            }),
             abilities: new fields.SchemaField({
                 str: new fields.SchemaField({
                     value: new fields.NumberField({ require: true, initial: 9, default: 10 }),
@@ -148,21 +143,6 @@ export class actorDataSchema extends arsBaseDataModel {
                     text: new fields.StringField({ initial: '', default: '' }),
                     unit: new fields.StringField({ default: 'ft' }),
                 }),
-                proficiencies: new fields.SchemaField({
-                    weapon: new fields.SchemaField({
-                        value: new fields.NumberField({ initial: 0, default: 0 }),
-                        used: new fields.NumberField({ initial: 0, default: 0 }),
-                        penalty: new fields.NumberField({ initial: -4, default: -4 }),
-                    }),
-                    skill: new fields.SchemaField({
-                        value: new fields.NumberField({ initial: 0, default: 0 }),
-                        used: new fields.NumberField({ initial: 0, default: 0 }),
-                    }),
-                    classpoints: new fields.SchemaField({
-                        value: new fields.NumberField({ initial: 0, default: 0 }),
-                        used: new fields.NumberField({ initial: 0, default: 0 }),
-                    }),
-                }),
                 size: new fields.StringField({ default: 'medium' }),
                 identified: new fields.BooleanField({ default: false }),
             }),
@@ -170,12 +150,29 @@ export class actorDataSchema extends arsBaseDataModel {
                 biography: new fields.SchemaField({
                     value: new fields.StringField({ default: '' }),
                     public: new fields.StringField({ default: '' }),
-                    alignment: new fields.StringField({ default: '' }),
+                    source: new fields.StringField({ trim: true, default: '' }),
                 }),
                 provisions: new fields.SchemaField({
                     food: new fields.StringField({ blank: true, nullable: true, initial: '', default: '' }),
                     water: new fields.StringField({ blank: true, nullable: true, initial: '', default: '' }),
                 }),
+                alignment: new fields.StringField({ initial: 'n', trim: true, default: '' }),
+
+                //npc specific
+                type: new fields.StringField({ trim: true, default: '' }),
+                source: new fields.StringField({ trim: true, default: '' }),
+
+                // pc specific
+                age: new fields.StringField({ default: '' }),
+                sex: new fields.StringField({ default: '' }),
+                height: new fields.StringField({ default: '' }),
+                weight: new fields.StringField({ default: '' }),
+                deity: new fields.StringField({ default: '' }),
+                patron: new fields.StringField({ default: '' }),
+                background: new fields.StringField({ default: '' }),
+                notes: new fields.StringField({ default: '' }),
+                xp: new fields.NumberField({ default: 0 }),
+                applyxp: new fields.NumberField({ default: 0 }),
             }),
             ...currencyDataSchema.defineSchema(),
             properties: new fields.ArrayField(new fields.StringField()),
