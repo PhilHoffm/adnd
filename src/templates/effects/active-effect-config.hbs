@@ -1,5 +1,7 @@
 <form autocomplete="off">
 
+    {{log "active-effect-config.hbs"  this}}
+
     <!-- Effect Header -->
     <header class="sheet-header">
         <img class="effect-icon" src="{{ data.img }}" data-edit="icon">
@@ -110,9 +112,9 @@
             {{#each data.changes as |change i|}}
                 <li class="effect-change flexrow" data-index="{{i}}">
                     <div class="key">
-                        <input class="effect-change-key" list="predefinedOptions" type="text" name="changes.{{i}}.key"
-                            value="{{change.key}}" />
-                        <datalist id="predefinedOptions">
+                        <input class="effect-change-key" list="predefinedOptions_{{@root.effect.uuid}}" type="text"
+                            name="changes.{{i}}.key" value="{{change.key}}" />
+                        <datalist id="predefinedOptions_{{@root.effect.uuid}}">
                             {{#each @root.selectEffectKeys}}
                                 {{#unless this.actionOnly}}
                                     <option value="{{this.name}}">
