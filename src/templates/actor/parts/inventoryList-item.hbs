@@ -42,14 +42,13 @@
 
         {{#if isGM}}
             <div class="item-show-magic item-boolean">
-                <input class="item-magic" type="checkbox" name="item.system.attributes.magic}"
-                    {{ checked item.system.attributes.magic }} />
+                <a class="item-magic"><i {{#if item.system.attributes.magic}} style="color:darkblue"
+                        class="fa-solid fa-wand-magic-sparkles" {{else}} class="far fa-circle" {{/if}}></i></a>
 
             </div>
             <div class="item-show-identified item-boolean">
-                <input class="item-identified" type="checkbox" name="item.system.attributes.identified}"
-                    {{ checked item.system.attributes.identified }} />
-
+                <a class="item-identified"><i {{#if item.system.attributes.identified}} style="color:green"
+                        class="fa fa-check-circle" {{else}} class="fa fa-question-circle" {{/if}}></i></a>
             </div>
         {{/if}}
         <div class="item-quantity-control medium-field" data-tooltip="{{item.system.quantity}}">

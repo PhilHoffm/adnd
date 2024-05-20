@@ -1078,12 +1078,13 @@ export class ARSActorSheet extends ActorSheet {
      * @param {*} event
      * @returns
      */
-    #toggleItemMagic(event) {
+    async #toggleItemMagic(event) {
         if (!game.user.isGM) return;
         const li = $(event.currentTarget).closest('.item');
         const item = this.actor.items.get(li.data('itemId'));
         const oldValue = item.system.attributes.magic;
-        item.update({ 'system.attributes.magic': !oldValue });
+        if (await dialogManager.confirm(`Toggle magic state for ${item.name}?`, 'Toggle Magic'))
+            item.update({ 'system.attributes.magic': !oldValue });
     }
 
     /**
@@ -1091,12 +1092,13 @@ export class ARSActorSheet extends ActorSheet {
      * @param {*} event
      * @returns
      */
-    #toggleItemIdentification(event) {
+    async #toggleItemIdentification(event) {
         if (!game.user.isGM) return;
         const li = $(event.currentTarget).closest('.item');
         const item = this.actor.items.get(li.data('itemId'));
         const oldValue = item.system.attributes.identified;
-        item.update({ 'system.attributes.identified': !oldValue });
+        if (await dialogManager.confirm(`Toggle identified state for ${item.name}?`, 'Toggle Magic'))
+            item.update({ 'system.attributes.identified': !oldValue });
     }
 
     /**
