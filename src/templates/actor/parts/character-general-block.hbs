@@ -89,35 +89,49 @@
             <div class="general-subheader flexrow">
                 <label class="general-label">{{localize "ARS.actorsheet.general.penalty"}}</label>
                 <label class="general-profs">{{localize "ARS.actorsheet.general.weapon"}}</label>
-                <label class="general-profs">{{localize "ARS.actorsheet.general.weaponused"}}</label>
                 <label class="general-label">{{localize "ARS.actorsheet.general.nonweapon"}}</label>
-                <label class="general-label">{{localize "ARS.actorsheet.general.nonweaponused"}}</label>
                 <label class="general-label">{{localize "ARS.actorsheet.general.classpoints"}} </label>
-                <label class="general-label"
-                    data-tooltip="Points placed into 'Class' skill modifier field on skills">{{localize "ARS.actorsheet.general.classpointsused"}}
-                </label>
             </div>
             <div class="general-config flexrow">
                 <div>
                     <label>{{actor.proficiency.weapon.penalty}}</label>
                 </div>
-                <div>
-                    <label>{{actor.proficiency.weapon.value}}</label>
+                <div class="flexrow">
+                    <div>{{localize "ARS.actorsheet.general.obtained"}}</div>
+                    <div>{{actor.proficiency.weapon.value}}
+                    </div>
                 </div>
-                <div>
-                    <label>{{actor.proficiency.weapon.used}}</label>
+                <div class="flexrow">
+                    <div>{{localize "ARS.actorsheet.general.obtained"}}</div>
+                    <div>{{actor.proficiency.skill.value}}
+                    </div>
                 </div>
-                <div>
-                    <label>{{actor.proficiency.skill.value}}</label>
+                <div class="flexrow">
+                    <div>{{localize "ARS.actorsheet.general.obtained"}}</div>
+                    <div>
+                        {{actor.proficiency.classpoints.value}}
+                    </div>
                 </div>
+            </div>
+            <div class="general-config flexrow">
                 <div>
-                    <label>{{actor.proficiency.skill.used}}</label>
                 </div>
-                <div>
-                    <label>{{actor.proficiency.classpoints.value}}</label>
+                <div class="flexrow">
+                    <div>{{localize "ARS.actorsheet.general.used"}}</div>
+                    <div>{{actor.proficiency.weapon.used}}
+                    </div>
                 </div>
-                <div>
-                    <label>{{actor.proficiency.classpoints.used}}</label>
+                <div class="flexrow">
+                    <div>{{localize "ARS.actorsheet.general.used"}}</div>
+                    <div>{{actor.proficiency.skill.used}}</div>
+                </div>
+                <div class="flexrow">
+                    <div data-tooltip="Points placed into 'Class' skill modifier field on skills">
+                        {{localize "ARS.actorsheet.general.used"}}
+                    </div>
+                    <div data-tooltip="{{actor.proficiency.classpoints.used}}">
+                        {{actor.proficiency.classpoints.used}}
+                    </div>
                 </div>
             </div>
         </div>

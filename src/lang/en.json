@@ -176,6 +176,8 @@
         },
         "actorsheet": {
             "general": {
+                "obtained": "Obtained",
+                "used": "Used",
                 "nonweapon": "Non-Weapon",
                 "nonweaponprofs": "Non-Weapon Proficiency Slots",
                 "nonweaponused": "Used",

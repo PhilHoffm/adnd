@@ -318,4 +318,13 @@ export default function () {
         // Use Handlebars.SafeString to prevent HTML escaping
         return new Handlebars.SafeString(html);
     });
-}
+
+    // Register a Handlebars helper named 'showPips'
+    Handlebars.registerHelper('showPips', function (number) {
+        let html = '';
+        for (let i = 0; i < number; i++) {
+            html += '<span class="pip">•</span>';
+        }
+        return new Handlebars.SafeString(html);
+    });
+} // end default function

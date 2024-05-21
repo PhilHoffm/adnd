@@ -17,7 +17,8 @@ export default class ARSActorNPC extends actorDataSchema {
     /** @inheritDoc */
     static defineSchema() {
         const fields = foundry.data.fields;
-        return foundry.utils.mergeObject(super.defineSchema(), {
+
+        const npcSchema = foundry.utils.mergeObject(super.defineSchema(), {
             climate: new fields.StringField({ trim: true, default: '' }),
             frequency: new fields.StringField({ trim: true, default: '' }),
             organization: new fields.StringField({ trim: true, default: '' }),
@@ -48,24 +49,21 @@ export default class ARSActorNPC extends actorDataSchema {
             xp: new fields.SchemaField({
                 value: new fields.StringField({ trim: true, default: '' }),
             }),
-            // details: foundry.utils.mergeObject(super.defineSchema().details, {
-            //     type: new fields.StringField({ trim: true, default: '' }),
-            //     source: new fields.StringField({ trim: true, default: '' }),
-            // }),
-            // details: new fields.SchemaField({
-            //     type: new fields.StringField({ trim: true, default: '' }),
-            //     source: new fields.StringField({ trim: true, default: '' }),
-            // }),
-            // attributes: new fields.SchemaField({
-            //     movement: new fields.SchemaField({
-            //         // migrate value to integer
-            //         value: new fields.StringField({ default: 0 }),
-            //         text: new fields.StringField({ initial: '', default: '' }),
-            //         unit: new fields.StringField({ default: 'ft' }),
-            //     }),
-            // }),
             morale: new fields.StringField({ trim: true, default: '' }),
             disablelooting: new fields.BooleanField({ default: false }),
         });
+
+        // npc specific details properties
+        const npcDetails = {
+            type: new fields.StringField({ trim: true, default: '' }),
+            source: new fields.StringField({ trim: true, default: '' }),
+        };
+        // append in npc details
+        npcSchema.details.fields = {
+            ...npcSchema.details.fields,
+            ...npcDetails,
+        };
+
+        return npcSchema;
     }
 }

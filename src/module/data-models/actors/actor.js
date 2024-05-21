@@ -13,12 +13,6 @@ export class actorDataSchema extends arsBaseDataModel {
             source.attributes.movement.value = Number(source.attributes.movement.value) || 0;
             source.migrate = true;
         }
-
-        // if (!Number.isFinite(source.attributes.hp.percent)) {
-        //     console.log('actorDataSchema source.attributes.hp.percent 1', { source }, source.attributes.hp.percent);
-        //     source.attributes.hp.percent = Number(source.attributes.hp.percent) || 0;
-        //     source.migrate = true;
-        // }
     }
 
     static defineSchema() {
@@ -158,21 +152,21 @@ export class actorDataSchema extends arsBaseDataModel {
                 }),
                 alignment: new fields.StringField({ initial: 'n', trim: true, default: '' }),
 
-                //npc specific
-                type: new fields.StringField({ trim: true, default: '' }),
-                source: new fields.StringField({ trim: true, default: '' }),
+                // //npc specific
+                // type: new fields.StringField({ trim: true, default: '' }),
+                // source: new fields.StringField({ trim: true, default: '' }),
 
-                // pc specific
-                age: new fields.StringField({ default: '' }),
-                sex: new fields.StringField({ default: '' }),
-                height: new fields.StringField({ default: '' }),
-                weight: new fields.StringField({ default: '' }),
-                deity: new fields.StringField({ default: '' }),
-                patron: new fields.StringField({ default: '' }),
-                background: new fields.StringField({ default: '' }),
-                notes: new fields.StringField({ default: '' }),
-                xp: new fields.NumberField({ default: 0 }),
-                applyxp: new fields.NumberField({ default: 0 }),
+                // // pc specific
+                // age: new fields.StringField({ default: '' }),
+                // sex: new fields.StringField({ default: '' }),
+                // height: new fields.StringField({ default: '' }),
+                // weight: new fields.StringField({ default: '' }),
+                // deity: new fields.StringField({ default: '' }),
+                // patron: new fields.StringField({ default: '' }),
+                // background: new fields.StringField({ default: '' }),
+                // notes: new fields.StringField({ default: '' }),
+                // xp: new fields.NumberField({ default: 0 }),
+                // applyxp: new fields.NumberField({ default: 0 }),
             }),
             ...currencyDataSchema.defineSchema(),
             properties: new fields.ArrayField(new fields.StringField()),

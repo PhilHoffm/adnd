@@ -995,6 +995,10 @@ div.action-resource-trunc > select {
   flex-shrink: 1;
 }
 
+.ars_clps_container .general-config .flexrow:nth-child(even) {
+  background-color: darkgrey;
+}
+
 .ars-combat-hud {
   background: transparent;
   box-shadow: none;
