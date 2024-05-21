@@ -6,6 +6,7 @@ import * as utilitiesManager from '../utilities.js';
 import * as dialogManager from '../dialog.js';
 import * as debug from '../debug.js';
 import { ViewState } from '../viewstate.js';
+import { ARSItem } from '../item/item.js';
 
 /**
  * Extend the basic ActorSheet with some very simple modifications
@@ -652,6 +653,7 @@ export class ARSActorSheet extends ActorSheet {
             btnItemView = html.find('.item-view'),
             btnItemDelete = html.find('.item-delete'),
             btnAbilityCheck = html.find('.ability-check'),
+            btnAbilityBasedSkills = html.find('.bendbars, .open, .shock, .survival, .chance'), // todo: comma seperated different keys for different variants,
             btnSaveCheck = html.find('.save-check'),
             btnSpellCardRoll = html.find('.spellCard-roll'),
             btnChatCardRoll = html.find('.chatCard-roll'),
@@ -869,6 +871,56 @@ export class ARSActorSheet extends ActorSheet {
                     event: event,
                 }).makeAbilityCheckRoll(abilityType, 'd20', false, true);
             });
+
+            // rollable ability based skill checks
+            btnAbilityBasedSkills.click((event) => {
+
+                // get target value as array in the case of multi-values - like open doors
+                const element = $(event.currentTarget);
+                const arTargets = element.attr('data-value').split(',');
+                let name = '';
+                if (isNaN(arTargets[0])) return;
+
+                // todo: localization ?                
+                const _class = element.attr('class');
+                switch (_class) {
+                    case 'bendbars':
+                        name = 'Bend Bars';
+                        break;
+                    case 'open':
+                        name = 'Open Doors';                        
+                        break;
+                    case 'survival':
+                        name = 'Resurrection Survival';
+                        break;
+                    case 'shock':
+                        name = 'System Shock';
+                        break;
+                    case 'chance':
+                        name = 'Learn Spell';
+                        break;
+                }
+
+                // foreach target make the roll
+                for (const target of arTargets) {
+
+                    // Prepare the item object.
+                    const itemData = {
+                        name: name,
+                        type: 'skill',
+                        data: {
+                            features: { type: 'descending', target: +target, formula: '1d100' },
+                        },
+                    };
+
+                    const tempItem = new ARSItem(itemData, { temporary: true });
+
+                    new ARSDice(this.actor, tempItem, {
+                        event: event,
+                    }).makeSkillRoll();
+                }
+            });
+
             btnSaveCheck.click((event) => {
                 event.preventDefault();
                 const element = event.currentTarget;

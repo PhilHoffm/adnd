@@ -24,6 +24,17 @@
     background: var(--ars_purple_darker);
 }
 
+th:hover {
+    .bendbars,
+    .open,
+    .survival,
+    .shock,
+    .chance {
+        cursor: pointer;
+        text-shadow: 0 0 8px red;
+    }
+}
+
 // experimental popout card - ensure its constrained down to only mini-hud popouts!
 // .ars.popoutCard {
 //     width: auto !important;
