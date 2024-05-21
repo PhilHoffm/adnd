@@ -877,6 +877,8 @@ export class ARSActorSheet extends ActorSheet {
                 // get target value as array in the case of multi-values - like open doors
                 const element = event.currentTarget;
                 const targetValue = +element.getAttribute('data-value').split(',')[0];
+                let rollFormula = 'd100';
+                let rollType = 'descending';
                 let name = '';
                 if (isNaN(targetValue)) return;
 
@@ -886,8 +888,9 @@ export class ARSActorSheet extends ActorSheet {
                     case 'bendbars':
                         name = 'Bend Bars';
                         break;
-                    case 'open':
+                    case 'open':                        
                         name = 'Open Doors';
+                        rollFormula = 'd20';
                         break;
                     case 'survival':
                         name = 'Resurrection Survival';
@@ -900,12 +903,16 @@ export class ARSActorSheet extends ActorSheet {
                         break;
                 }
 
-                // Prepare the item object.
+                // Prepare the temp skill item
                 const itemData = {
                     name: name,
                     type: 'skill',
                     data: {
-                        features: { type: 'descending', target: targetValue, formula: '1d100' },
+                        features: { 
+                            type: rollType, 
+                            target: targetValue, 
+                            formula: rollFormula 
+                        },
                     },
                 };
 
