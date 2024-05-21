@@ -653,7 +653,7 @@ export class ARSActorSheet extends ActorSheet {
             btnItemView = html.find('.item-view'),
             btnItemDelete = html.find('.item-delete'),
             btnAbilityCheck = html.find('.ability-check'),
-            btnAbilityBasedSkills = html.find('.bendbars, .open, .shock, .survival, .chance'), // todo: comma seperated different keys for different variants,
+            btnAbilitySkillCheck = html.find('.ability-skill-check'), // todo: comma seperated different keys for different variants,
             btnSaveCheck = html.find('.save-check'),
             btnSpellCardRoll = html.find('.spellCard-roll'),
             btnChatCardRoll = html.find('.chatCard-roll'),
@@ -873,22 +873,21 @@ export class ARSActorSheet extends ActorSheet {
             });
 
             // rollable ability based skill checks
-            btnAbilityBasedSkills.click((event) => {
-
+            btnAbilitySkillCheck.click((event) => {
                 // get target value as array in the case of multi-values - like open doors
-                const element = $(event.currentTarget);
-                const arTargets = element.attr('data-value').split(',');
+                const element = event.currentTarget;
+                const targetValue = +element.getAttribute('data-value').split(',')[0];
                 let name = '';
-                if (isNaN(arTargets[0])) return;
+                if (isNaN(targetValue)) return;
 
-                // todo: localization ?                
-                const _class = element.attr('class');
-                switch (_class) {
+                // todo: localization ?
+                const field = element.classList[0];
+                switch (field) {
                     case 'bendbars':
                         name = 'Bend Bars';
                         break;
                     case 'open':
-                        name = 'Open Doors';                        
+                        name = 'Open Doors';
                         break;
                     case 'survival':
                         name = 'Resurrection Survival';
@@ -901,24 +900,20 @@ export class ARSActorSheet extends ActorSheet {
                         break;
                 }
 
-                // foreach target make the roll
-                for (const target of arTargets) {
+                // Prepare the item object.
+                const itemData = {
+                    name: name,
+                    type: 'skill',
+                    data: {
+                        features: { type: 'descending', target: targetValue, formula: '1d100' },
+                    },
+                };
 
-                    // Prepare the item object.
-                    const itemData = {
-                        name: name,
-                        type: 'skill',
-                        data: {
-                            features: { type: 'descending', target: +target, formula: '1d100' },
-                        },
-                    };
+                const tempItem = new ARSItem(itemData, { temporary: true });
 
-                    const tempItem = new ARSItem(itemData, { temporary: true });
-
-                    new ARSDice(this.actor, tempItem, {
-                        event: event,
-                    }).makeSkillRoll();
-                }
+                new ARSDice(this.actor, tempItem, {
+                    event: event,
+                }).makeSkillRoll();
             });
 
             btnSaveCheck.click((event) => {
