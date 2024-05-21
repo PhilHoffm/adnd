@@ -4,6 +4,14 @@ import * as dialogManager from '../dialog.js';
 import * as debug from '../debug.js';
 import { SocketManager } from '../sockets.js';
 
+/**
+ *
+ *
+ * try this for item swap?
+ * item.clone({}, {  parent: ActorInstance, save: true }
+ * or ?
+ * await Item.create(item, {parent: recipient})
+ */
 export class TradeManager {
     static async showDialogTradeConfirmation(tradeUser) {
         const tokens = canvas.scene.tokens.filter((token) => {

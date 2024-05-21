@@ -244,7 +244,7 @@ export class ARSRollCombat extends ARSRollBase {
 
             // Check proficiency with the weapon
             if (mode == 'hit' && !this.isProficientWithWeapon(this.actor)) {
-                const profPenalty = parseInt(this.actor.system?.attributes?.proficiencies?.weapon?.penalty, 10) || 0;
+                const profPenalty = parseInt(this.actor.proficiency?.weapon?.penalty, 10) || 0;
                 const weaponNameKey = utilitiesManager.safeKey(this.weapon.name);
                 if (weaponNameKey) {
                     const profName = `${weaponNameKey}_nonproficient`;

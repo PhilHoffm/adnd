@@ -114,6 +114,7 @@ Hooks.once('init', async function () {
         ARSDamage,
         ARSRoll,
         ARSRollTable,
+        ARSAction,
         config: ARS,
         const: CONST,
         macrosManager: macrosManager,
@@ -126,7 +127,7 @@ Hooks.once('init', async function () {
         combatManager: CombatManager,
         migrationManager: migrationManager,
         importManager: ImportManager,
-        arsAction: ARSAction,
+
         library: {},
         //    chat: chat,
         // rollItemMacro: macrosManager.rollItemMacro,

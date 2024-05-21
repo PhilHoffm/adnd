@@ -1093,7 +1093,7 @@ div.action-resource-trunc > select {
   display: flex;
   justify-content: flex-start;
   flex-wrap: wrap;
-  padding: 5px;
+  padding: 3px;
   background-color: var(--ars_purple_dark);
 }
 .ars-combat-hud .mini-hud-effect .effect {
