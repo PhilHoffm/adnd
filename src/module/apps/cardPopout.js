@@ -50,9 +50,10 @@ export class ARSCardPopout extends Application {
         return foundry.utils.mergeObject(super.defaultOptions, {
             classes: ['ars', 'popoutCard'],
             height: 'auto',
-            // height: '450',
-            // width: '330',
-            resizable: false,
+            // weight: 'auto',
+            // height: '250',
+            width: '330',
+            resizable: true,
             template: 'systems/ars/templates/chat/parts/chatCard-spell.hbs',
             title: 'Card Popout',
         });

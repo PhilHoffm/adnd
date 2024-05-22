@@ -33,14 +33,6 @@
   background: #1f1c22 !important;
 }
 
-.ars.popoutCard {
-  width: auto !important;
-  min-width: 10%;
-  max-width: 25%;
-  height: auto !important;
-  max-height: 35%;
-}
-
 .compendium-sidebar .directory-item.compendium .compendium-name {
   flex: none;
   width: auto;

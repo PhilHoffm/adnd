@@ -483,6 +483,12 @@ export class ARSTokenConfig extends TokenConfig {
 } // ARSTokenConfig
 
 export class ARSUser extends User {
+    /**
+     * isDM returns true if the 'isGM' is the primary activeGM
+     * There is only 1 activeGM and any others are just GMs.
+     *
+     * Used for things that should only run once by GM (lighting/vision updates/etc)
+     */
     get isDM() {
         return this.isGMPrimary;
     }
