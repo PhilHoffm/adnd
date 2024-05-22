@@ -159,7 +159,7 @@
 
                         {{!-- weapons  --}}
                         {{#if actor.weapons.length}}
-                            <div class="vertical-bar">{{localize "ARS.weapons"}}</div>
+                            <div style="font-size: 0.75em;" class="vertical-bar">{{localize "ARS.weapons"}}</div>
                             {{#each actor.weapons as |item id|}}
                                 {{#if item.notAmmo}}
                                     <li class="{{#if item.isRanged}}{{#if item.ammoCount}}hasAmmoLeft {{else}}noAmmoLeft {{/if}}{{/if}} mini-action item flexrow weapon-combat with-background-image"

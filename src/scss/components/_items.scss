@@ -290,8 +290,9 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
         align-items: center;
         .item-magic,
         .item-identified {
-            width: 10px;
-            height: 10px;
+            font-size: 0.85em;
+            // width: 10px;
+            // height: 10px;
         }
     }
     .item-name {

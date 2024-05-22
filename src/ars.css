@@ -1129,10 +1129,11 @@ div.action-resource-trunc > select {
   justify-content: center;
   text-align: center;
   overflow: hidden;
-  width: 15px;
+  width: 25px;
   /* Width of the bar */
+  padding: 5px;
   background-color: var(--ars_navy);
-  font-size: var(--font-size-11);
+  font-size: var(--font-size-12);
   color: white;
   /* Text color */
   height: 50px;
@@ -1730,8 +1731,7 @@ input.resource-percent {
 }
 .inventory .item-boolean .item-magic,
 .inventory .item-boolean .item-identified {
-  width: 10px;
-  height: 10px;
+  font-size: 0.85em;
 }
 .inventory .item-name {
   flex: 2;
