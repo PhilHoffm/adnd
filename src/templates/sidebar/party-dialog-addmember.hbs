@@ -5,9 +5,15 @@
     <div class="flexrow">
         <h3>{{title}}</h3>
         <div>
-            {{#if characterList.length }}
+            {{#if characterList }}
+                {{log "party-dialog-addmember.hbs characterList" characterList}}
                 <select class="member-add-select" name="memberAddSelect">
-                    {{selectOptions characterList selected=memberAddSelect nameAttr="id" labelAttr="name" localize=true}}
+                    {{!-- {{#select memberAddSelect}}
+                        {{#each characterList as |actor idx|}}
+                            <option value="{{actor.id}}">{{actor.name}}</option>
+                        {{/each}}
+                    {{/select}} --}}
+                    {{selectOptions characterList selected=memberAddSelect valueAttr="id" labelAttr="name"}}
                 </select>
             {{else}}
                 <label>{{localize "ARS.party.nonewmembers"}}</label>

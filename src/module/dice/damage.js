@@ -70,9 +70,11 @@ export class ARSDamage {
 
             // Apply damage adjustments if bDamage is true and targetActor exists
             if (this.isDamage && this.target.actor) {
+                //per dice needs to run first
                 rollTotal = this._processPerDiceResists(rollTotal);
+                //
                 rollTotal = this._processHalfDamageFromSave(rollTotal, halfDamageFromSave);
-                rollTotal = this._processWeaponMagicAndMetalResists(rollTotal);
+                rollTotal = await this._processWeaponMagicAndMetalResists(rollTotal);
                 rollTotal = this._processResistsByAmount(rollTotal);
                 rollTotal = this._processImmVulnResists(rollTotal);
 
@@ -112,9 +114,9 @@ export class ARSDamage {
      * @param {number} rollTotal - The initial roll total before adjustments.
      * @returns {number} - The adjusted roll total after applying resistances.
      */
-    _processWeaponMagicAndMetalResists(rollTotal) {
+    async _processWeaponMagicAndMetalResists(rollTotal) {
         if (this.weapon) {
-            const targetEffectFormula = utilitiesManager.getTriggerFormula(
+            const targetEffectFormula = await utilitiesManager.getTriggerFormula(
                 this.token.actor,
                 this?.target?.actor,
                 'target',
@@ -122,7 +124,7 @@ export class ARSDamage {
                 'magicpotency',
                 this.weapon
             );
-            const attackerEffectFormula = utilitiesManager.getTriggerFormula(
+            const attackerEffectFormula = await utilitiesManager.getTriggerFormula(
                 this?.target?.actor,
                 this.token.actor,
                 'target',
@@ -136,7 +138,7 @@ export class ARSDamage {
             }
             const pontencyFormula = magicPotencyFormula ? magicPotencyFormula.formula.join(' + ') : '';
             let potencyFormulaValue = pontencyFormula
-                ? utilitiesManager.evaluateFormulaValue(pontencyFormula, magicPotencyFormula.rollData)
+                ? utilitiesManager.evaluateFormulaValueSync(pontencyFormula, magicPotencyFormula.rollData)
                 : 0;
             // const attackMods = {
             //     effects: {
@@ -340,7 +342,7 @@ export class ARSDamage {
         let depletedEffect = []; // Array of depleted effect IDs.
         let updatedEffects = false; // Flag to check if any effects have been updated.
 
-        let effectsBundle = duplicate(this.target.actor.effects);
+        let effectsBundle = foundry.utils.duplicate(this.target.actor.effects);
         effectsBundle.forEach((effect, efindex) => {
             if (!effect.disabled && !effect.isSuppressed) {
                 effect.changes.forEach((change, index) => {
@@ -429,8 +431,8 @@ export class ARSDamage {
 
             // Apply damage or healing, ensuring HP stays within defined bounds
             updatedHP = this.isDamage
-                ? Math.clamped(originalHP - hpAdjustment, hpAttributes.min, hpAttributes.max)
-                : Math.clamped(originalHP + hpAdjustment, hpAttributes.min, hpAttributes.max);
+                ? Math.clamp(originalHP - hpAdjustment, hpAttributes.min, hpAttributes.max)
+                : Math.clamp(originalHP + hpAdjustment, hpAttributes.min, hpAttributes.max);
 
             hpDifference = Math.abs(originalHP - updatedHP);
         }
@@ -521,7 +523,7 @@ export class ARSDamage {
             user: game.user.id,
             speaker: speaker,
             whisper: whisperTargets,
-            rollMode: this.roll.rollMode,
+            rollMode: this.roll.rollMode ?? game.settings.get('core', 'rollMode'),
             flags: {
                 world: {
                     damage: this.isDamage ? -this.totalDamage : this.totalDamage,
@@ -533,7 +535,7 @@ export class ARSDamage {
         if (whisperTargets) {
             delete chatData.rollMode;
             ChatMessage.applyRollMode(chatData, 'whisper');
-        } else ChatMessage.applyRollMode(chatData, this.roll.rollMode);
+        } else ChatMessage.applyRollMode(chatData, this.roll.rollMode ?? game.settings.get('core', 'rollMode'));
         ChatMessage.create(chatData);
 
         //Check is the target his was casting and warn if interrupted

@@ -148,12 +148,12 @@ export class ARSChatMessage extends ChatMessage {
         const messageData = {
             message: context,
             user: game.user,
-            author: this.user,
+            author: this.author,
             alias: this.alias,
             token: token,
             cssClass: [
-                this.type === CONST.CHAT_MESSAGE_TYPES.IC ? 'ic' : null,
-                this.type === CONST.CHAT_MESSAGE_TYPES.EMOTE ? 'emote' : null,
+                this.style === CONST.CHAT_MESSAGE_STYLES.IC ? 'ic' : null,
+                this.style === CONST.CHAT_MESSAGE_STYLES.EMOTE ? 'emote' : null,
                 isWhisper ? 'whisper' : null,
                 this.blind ? 'blind' : null,
             ].filterJoin(' '),
@@ -173,7 +173,7 @@ export class ARSChatMessage extends ChatMessage {
         }
 
         // Define a border color
-        if (this.type === CONST.CHAT_MESSAGE_TYPES.OOC) {
+        if (this.style === CONST.CHAT_MESSAGE_STYLES.OOC) {
             messageData.borderColor = this.user?.color;
         }
 
@@ -349,8 +349,6 @@ export class ARSCompendiumDirectory extends CompendiumDirectory {
 }
 export class ARSRollTable extends RollTable {
     /**
-     * @override because we want more than 5 nested tables.
-     *
      * Evaluate a RollTable by rolling its formula and retrieving a drawn result.
      *
      * Note that this function only performs the roll and identifies the result, the RollTable#draw function should be
@@ -374,12 +372,15 @@ export class ARSRollTable extends RollTable {
      * ```
      */
     async roll({ roll, recursive = true, _depth = 0 } = {}) {
-        const max_depth = 100;
-
-        console.log('overrids.js ARSRollTable roll()', { roll, recursive, _depth });
+        const _MAX_DEPTH = 100;
         // Prevent excessive recursion
-        if (_depth > max_depth) {
-            throw new Error(`Maximum recursion depth exceeded ${max_depth} when attempting to draw from RollTable ${this.id}`);
+        if (_depth > _MAX_DEPTH) {
+            throw new Error(`Maximum recursion depth exceeded when attempting to draw from RollTable ${this.id}`);
+        }
+
+        // If there is no formula, automatically calculate an even distribution
+        if (!this.formula) {
+            await this.normalize();
         }
 
         // Reference the provided roll formula
@@ -388,14 +389,14 @@ export class ARSRollTable extends RollTable {
 
         // Ensure that at least one non-drawn result remains
         const available = this.results.filter((r) => !r.drawn);
-        if (!this.formula || !available.length) {
-            ui.notifications.warn('There are no available results which can be drawn from this table.');
+        if (!available.length) {
+            ui.notifications.warn(game.i18n.localize('TABLE.NoAvailableResults'));
             return { roll, results };
         }
 
         // Ensure that results are available within the minimum/maximum range
-        const minRoll = (await roll.reroll({ minimize: true, async: true })).total;
-        const maxRoll = (await roll.reroll({ maximize: true, async: true })).total;
+        const minRoll = (await roll.reroll({ minimize: true })).total;
+        const maxRoll = (await roll.reroll({ maximize: true })).total;
         const availableRange = available.reduce(
             (range, result) => {
                 const r = result.range;
@@ -417,7 +418,7 @@ export class ARSRollTable extends RollTable {
                 ui.notifications.error(`Failed to draw an available entry from Table ${this.name}, maximum iteration reached`);
                 break;
             }
-            roll = await roll.reroll({ async: true });
+            roll = await roll.reroll();
             results = this.getResultsForRoll(roll.total);
             iter++;
         }
@@ -481,3 +482,18 @@ export class ARSTokenConfig extends TokenConfig {
     }
 } // ARSTokenConfig
 
+export class ARSUser extends User {
+    /**
+     * isDM returns true if the 'isGM' is the primary activeGM
+     * There is only 1 activeGM and any others are just GMs.
+     *
+     * Used for things that should only run once by GM (lighting/vision updates/etc)
+     */
+    get isDM() {
+        return this.isGMPrimary;
+    }
+    get isGMPrimary() {
+        // return this.hasRole(CONST.USER_ROLES.GAMEMASTER);
+        return game.users.activeGM.id === game.user.id;
+    }
+} // end ARSUser

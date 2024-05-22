@@ -22,7 +22,7 @@ import * as dialogManager from '../dialog.js';
  * @param {*} html
  */
 export function addPartyTab(app, html) {
-    if (!game.user.isGM) return;
+    if (!game.user.isDM) return;
     // Create tab Party
     // Calculate new tab width
 
@@ -440,12 +440,12 @@ export class PartySidebar extends SidebarTab {
     async awardExperienceToActor(actor, xpPerMember) {
         // xp is running total of xp ever received
         // applyXP is newly received XP that is due to be applied to class(s)
-        const applyXP = (actor.system.applyxp || 0) + xpPerMember;
-        const xp = (actor.system.xp || 0) + xpPerMember;
+        const applyXP = (actor.system.details.applyxp || 0) + xpPerMember;
+        const xp = (actor.system.details.xp || 0) + xpPerMember;
         // console.log("party.js _onApplyAwards", actor.name, { applyXP, xp });
         await actor.update({
-            'system.applyxp': applyXP,
-            'system.xp': xp,
+            'system.details.applyxp': applyXP,
+            'system.details.xp': xp,
         });
         let chatData = {
             content: `
@@ -454,7 +454,7 @@ export class PartySidebar extends SidebarTab {
                `,
             user: game.user.id,
             speaker: ChatMessage.getSpeaker({ actor: actor }),
-            type: game.ars.const.CHAT_MESSAGE_TYPES.OTHER,
+            style: game.ars.const.CHAT_MESSAGE_STYLES.OTHER,
         };
         //use user current setting? game.settings.get("core", "rollMode")
         // ChatMessage.applyRollMode(chatData, 'selfroll')
@@ -810,6 +810,9 @@ export class PartySidebar extends SidebarTab {
                 case 'day':
                     advance = 60 * 60 * 24 * finalAmount;
                     break;
+                default:
+                    advance = 0;
+                    break;
             }
             console.log('party.js _onTimeAdvance', { type, advance });
             game.time.advance(advance);
@@ -900,9 +903,10 @@ export class PartySidebar extends SidebarTab {
 
         const currentMembers = this.getMembers().map((p) => p.id);
         // const currentMembers = game.party.members.map(p => p.id);
-        console.log('party.js _getCharacter', { currentMembers });
+        // console.log('party.js _getCharacter', { currentMembers });
         const characterList = game.actors.filter((act) => act.type === 'character' && !currentMembers.includes(act.id));
-        console.log('party.js _getCharacter', { characterList });
+        // const characterList = game.actors;
+        // console.log('party.js _getCharacter', { characterList });
 
         const content = await renderTemplate('systems/ars/templates/sidebar/party-dialog-addmember.hbs', {
             text,

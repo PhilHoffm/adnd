@@ -40,7 +40,7 @@ export function renderChatMessages(message, html, data) {
 
     //TODO add data.sound to specials for this to trigger
     // if (message.data.sound)
-    //     AudioHelper.play({ src: message.data.sound });
+    //     foundry.audio.AudioHelper.play({ src: message.data.sound });
 }
 
 /**
@@ -256,7 +256,7 @@ export function _onToggleCardDescription(event) {
  * @param {*} event
  */
 export async function chatAction(event) {
-    console.log('chat.js chatAction - START', { event }, this);
+    // console.log('chat.js chatAction - START', { event }, this);
     event.preventDefault();
     const element = event.currentTarget;
     const dataset = element.dataset;
@@ -412,10 +412,10 @@ export async function chatAction(event) {
 
                 // if it was damage, then we heal, if it was heal, we damage
                 const newValue = isDamage ? hpPath.value + adjustment : hpPath.value - adjustment;
-                const nTargetHPResult = Math.clamped(newValue, hpPath.min, hpPath.max);
+                const nTargetHPResult = Math.clamp(newValue, hpPath.min, hpPath.max);
 
                 await utilitiesManager.setActorHealth(targetActor, nTargetHPResult);
-                if (targetToken.hasActiveHUD) canvas.tokens.hud.render();
+                // if (targetToken.hasActiveHUD) canvas.tokens.hud.render();
                 ui.notifications.notify(
                     (isDamage ? 'Restored' : 'Removed') + ` ${adjustment} health on ${targetActor.name}.`,
                     'info'
@@ -451,7 +451,7 @@ export async function chatAction(event) {
         case 'ability-roll':
             if (sourceAction) {
                 let abilityCheckFormula = sourceAction.abilityCheck.formula
-                    ? (await utilitiesManager.evaluateFormulaValueAsync(
+                    ? (await utilitiesManager.evaluateFormulaValue(
                           this.action.abilityCheck.formula,
                           this.actor.getRollData()
                       )) || 'd20'

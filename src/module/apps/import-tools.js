@@ -169,7 +169,7 @@ export class ImportSheet extends FormApplication {
 
     /** @override */
     static get defaultOptions() {
-        return mergeObject(super.defaultOptions, {
+        return foundry.utils.mergeObject(super.defaultOptions, {
             actionId: undefined,
             classes: ['ars'],
             closeOnSubmit: false,

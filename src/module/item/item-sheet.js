@@ -32,7 +32,7 @@ export class ARSItemSheet extends ItemSheet {
     /** @override */
     static get defaultOptions() {
         // console.log("item-sheet.js defaultOptions this", this);
-        return mergeObject(super.defaultOptions, {
+        return foundry.utils.mergeObject(super.defaultOptions, {
             classes: ['ars', 'sheet', 'item', 'item-sheet'],
             closeOnSubmit: false,
             submitOnClose: true,
@@ -93,6 +93,7 @@ export class ARSItemSheet extends ItemSheet {
 
         const sheetData = {
             isGM: game.user.isGM,
+            isDM: game.user.isDM,
             owner: this.item.isOwner,
             editable: this.isEditable,
             item: baseData.item,
@@ -151,7 +152,7 @@ export class ARSItemSheet extends ItemSheet {
      * @param {*} data
      */
     async _prepareSubItems(data) {
-        console.log('item.js _prepareSubItems', foundry.utils.deepClone(data));
+        // console.log('item.js _prepareSubItems', foundry.utils.deepClone(data));
 
         if (data.system.itemList) {
             for (const entry of data.system.itemList) {
@@ -164,7 +165,7 @@ export class ARSItemSheet extends ItemSheet {
                     continue;
                 }
 
-                console.log('item.js _prepareSubItems', { entry });
+                // console.log('item.js _prepareSubItems', { entry });
                 let item = data.item.actor ? data.item.actor.items.get(entry.id) : await utilitiesManager.getItem(entry.id);
 
                 // if the item isnt on the player (yet due to class level/etc) we look it up ??
@@ -182,7 +183,7 @@ export class ARSItemSheet extends ItemSheet {
                 // const item = data.item.actor ?
                 //   await utilitiesManager.getItem(entry.id) :
                 //   await fromUuid(entry.uuid);
-                console.log('item.js _prepareSubItems===> 1', { entry, item });
+                // console.log('item.js _prepareSubItems===> 1', { entry, item });
                 if (item) {
                     // if (!entry.uuid) {
                     entry.uuid = item.uuid;
@@ -464,7 +465,7 @@ export class ARSItemSheet extends ItemSheet {
         // Get the type of item to create.
         const type = header.dataset.type;
         // Grab any data associated with this control.
-        const data = duplicate(header.dataset);
+        const data = foundry.utils.duplicate(header.dataset);
         // Initialize a default name.
         const name = `New ${type.capitalize()}`;
 
@@ -541,10 +542,10 @@ export class ARSItemSheet extends ItemSheet {
         } else if (data.type === 'Actor' && this.object.type === 'encounter') {
             const npcBundle = foundry.utils.deepClone(this.object.system.npcList || []);
 
-            let npc = duplicate(game.system.template.Item['npclist']);
+            let npc = foundry.utils.duplicate(game.ars.templates['npclist']);
             if (npc.templates instanceof Array) {
                 npc.templates.forEach((t) => {
-                    npc = mergeObject(npc, game.system.template.Item.templates[t]);
+                    npc = foundry.utils.mergeObject(npc, game.ars.templates.templates[t]);
                 });
             }
             let npcRecord = {};
@@ -910,15 +911,15 @@ export class ARSItemSheet extends ItemSheet {
                             : 0;
                     newRank.title = '';
                 } else {
-                    newRank = foundry.utils.deepClone(game.system.template.Item['rank']);
+                    newRank = foundry.utils.deepClone(game.ars.templates['rank']);
                     if (newRank.templates instanceof Array) {
                         newRank.templates.forEach((t) => {
-                            newRank = mergeObject(newRank, game.system.template.Item.templates[t]);
+                            newRank = foundry.utils.mergeObject(newRank, game.ars.templates.templates[t]);
                         });
                     }
 
                     if (!newRank.id) {
-                        newRank.id = randomID(16);
+                        newRank.id = foundry.utils.randomID(16);
                     }
                     delete newRank.templates;
                 }

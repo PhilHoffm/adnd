@@ -20,17 +20,18 @@
 
     <div class="attackResult {{#if succeeded}}hitSuccess{{else}}hitFailed{{/if}}">
         <div style="text-align: center;">
-            <div class="attack-results"
-                style="{{#if succeeded}}background-color: #2bce46;{{else}}background-color: #d90005;color: white;{{/if}}">
-                {{#if succeeded}}{{localize "ARS.hit"}}{{else}}{{localize "ARS.missed"}}{{/if}}
+
+            {{!-- main banner - weapon hit or miss --}}
+            <div class="attack-results">
+                {{#if weapon.name }}{{weapon.name}}{{/if}}
+                {{#if succeeded}}{{localize "ARS.hit"}}{{else}}{{localize "ARS.missed"}}{{/if}}{{#if flavor}}
+                    {{{flavor}}}{{/if}}
             </div>
             <div class="attack-result-container">
-                {{#if flavor}}
-                    <div style="text-align: center;" class="dice-flavor attack-flavor">
-                        {{{flavor}}}
-                    </div>
-                {{/if}}
+
+                {{!-- attack details --}}
                 <div class="attack-text">
+
                     {{#if config.settings.autohitfail}}
                         {{#if succeeded}}
                             {{#if critical}}
@@ -41,32 +42,47 @@
                         {{else}}
                             {{#if fumble}}
                                 <b>{{localize "ARS.fumbled"}}</b>
-                            {{else}}
-                                {{localize "ARS.missed"}}
                             {{/if}}
                         {{/if}}
+
                     {{else}}
                         {{#if succeeded}}
                             {{localize "ARS.hit"}} {{localize "ARS.armorclassabbr"}} {{hitnumber}}
-                        {{else}}
-                            {{localize "ARS.missed"}}
                         {{/if}}
+
                     {{/if}}
                 </div>
+
+                {{!-- gm only container --}}
                 <div class="gm-only-view attack-hit-details">
-                    {{localize "ARS.target"}} {{localize "ARS.armorclassabbr"}} {{targetnumber}},
-                    {{#if succeeded}}
-                        {{localize "ARS.hit"}}
-                    {{else}}
-                        {{localize "ARS.hit"}} {{localize "ARS.armorclassabbr"}} {{hitnumber}},
-                        {{localize "ARS.missed"}}
-                    {{/if}}
-                    {{#if (or (eq @root.config.settings.systemVariant '0') (eq @root.config.settings.systemVariant '1'))}}
-                        {{!-- matrix cap is AC 11 so it will only ever show missed by 1 if its above AC 10 so lets just say missed --}}
-                        {{#ifnoteq hitnumber 11}} by {{difference}}{{/ifnoteq}}
-                    {{else}}
-                        by {{difference}}
-                    {{/if}}
+
+                    <div class="grid-attack-details" style="margin-top: 5px;">
+                        <div class="grid-item-attack-details">
+                            {{localize "ARS.target"}} {{localize "ARS.armorclassabbr"}} {{targetnumber}}
+                        </div>
+                        <div class="grid-item-attack-details">
+                            {{#if succeeded}}
+                                {{localize "ARS.hit"}}
+                            {{else}}
+                                {{localize "ARS.hit"}} {{localize "ARS.armorclassabbr"}} {{hitnumber}}
+                            {{/if}}
+                        </div>
+                        <div class="grid-item-attack-details">
+                            {{#if succeeded}}
+                                {{localize "ARS.hit"}}
+                            {{else}}
+                                {{localize "ARS.missed"}}
+                            {{/if}}
+                        </div>
+                        <div class="grid-item-attack-details">
+                            {{#if (or (eq @root.config.settings.systemVariant '0') (eq @root.config.settings.systemVariant '1'))}}
+                                {{!-- matrix cap is AC 11 so it will only ever show missed by 1 if its above AC 10 so lets just say missed --}}
+                                {{#ifnoteq hitnumber 11}} by {{difference}}{{/ifnoteq}}
+                            {{else}}
+                                by {{difference}}
+                            {{/if}}
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

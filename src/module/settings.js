@@ -6,6 +6,15 @@ import { SocketManager } from './sockets.js';
 import * as utilitiesManager from './utilities.js';
 
 export const registerSystemSettings = function () {
+    //@override Left-Click Deselection
+    game.settings.register('core', 'leftClickRelease', {
+        name: 'SETTINGS.LClickReleaseN',
+        hint: 'SETTINGS.LClickReleaseL',
+        scope: 'client',
+        config: true,
+        type: new foundry.data.fields.BooleanField({ initial: true }),
+    });
+
     game.settings.registerMenu('ars', 'arsAudio', {
         name: 'Audio',
         label: 'Audio Options', // The text label used in the button
@@ -25,8 +34,8 @@ export const registerSystemSettings = function () {
     });
 
     // Internal System Migration Version tracking
-    game.settings.register('ars', 'systemMigrationVersion', {
-        name: 'System Migration Version',
+    game.settings.register('ars', 'systemCurrentVersion', {
+        name: 'System Version',
         scope: 'world',
         config: false,
         type: String,
@@ -296,16 +305,16 @@ export const registerSystemSettings = function () {
         default: false,
         type: Boolean,
         onChange: async (automateEncumbrance) => {
-            if (game.user.isGM) {
-                // trigger encumbrance check or remove all
-                // encumbrance statuses
-                // const disable = !automateEncumbrance;
-                // CONFIG.ARS.settings.automateEncumbrance = automateEncumbrance;
-                // const allPCs = canvas.tokens.placeables.filter((token) => token?.document?.actor?.type === 'character');
-                // for (const token of allPCs) {
-                //     await token.document.updateEncumbranceStatus(disable);
-                // }
-            }
+            // if (game.user.isGM) {
+            // trigger encumbrance check or remove all
+            // encumbrance statuses
+            // const disable = !automateEncumbrance;
+            // CONFIG.ARS.settings.automateEncumbrance = automateEncumbrance;
+            // const allPCs = canvas.tokens.placeables.filter((token) => token?.document?.actor?.type === 'character');
+            // for (const token of allPCs) {
+            //     await token.document.updateEncumbranceStatus(disable);
+            // }
+            // }
         },
     });
 
@@ -602,6 +611,16 @@ export const registerSystemSettings = function () {
         name: 'SETTINGS.floatingHudStaticPosition',
         hint: 'SETTINGS.floatingHudStaticPositionTT',
         scope: 'world',
+        config: true,
+        default: true,
+        type: Boolean,
+    });
+
+    //const floatingHudAutoClose = game.settings.get("ars", "floatingHudAutoClose");
+    game.settings.register('ars', 'floatingHudAutoClose', {
+        name: 'SETTINGS.floatingHudAutoClose',
+        hint: 'SETTINGS.floatingHudAutoCloseTT',
+        scope: 'client',
         config: true,
         default: true,
         type: Boolean,

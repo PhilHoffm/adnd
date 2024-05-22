@@ -74,7 +74,8 @@ class AbilityTemplate extends MeasuredTemplate {
     }
 
     calculateGridTestArea() {
-        const points = this.shape.points
+        // todo: dropped a template - this.shape was undefined
+        const points = this.shape?.points
             ? this.shape.points
             : this.shape.radius
             ? [-this.shape.radius, -this.shape.radius, this.shape.radius, this.shape.radius]
@@ -100,8 +101,8 @@ class AbilityTemplate extends MeasuredTemplate {
             if (points[c + 1] > shapeBounds.bottom) shapeBounds.bottom = points[c + 1];
         }
 
-        const snappedTopLeft = canvas.grid.grid.getSnappedPosition(shapeBounds.left, shapeBounds.top, 1);
-        const snappedBottomRight = canvas.grid.grid.getSnappedPosition(shapeBounds.right, shapeBounds.bottom, 1);
+        const snappedTopLeft = canvas.grid.getSnappedPosition(shapeBounds.left, shapeBounds.top, 1);
+        const snappedBottomRight = canvas.grid.getSnappedPosition(shapeBounds.right, shapeBounds.bottom, 1);
         [shapeBounds.left, shapeBounds.top] = [snappedTopLeft.x, snappedTopLeft.y];
         [shapeBounds.right, shapeBounds.bottom] = [snappedBottomRight.x, snappedBottomRight.y];
 
@@ -109,7 +110,7 @@ class AbilityTemplate extends MeasuredTemplate {
     }
 
     updateTargets() {
-        if (this.document.user.id === game.userId) {
+        if (this.document.author.id === game.userId) {
             // Clear current targets
             game.user.updateTokenTargets();
 
@@ -128,14 +129,14 @@ class AbilityTemplate extends MeasuredTemplate {
                 const shapeBounds = this.calculateGridTestArea(); //}
                 //catch(err){break;}
 
-                const colCount = Math.ceil(shapeBounds.width() / grid.w) + 2; //? Add a padding ring around for any outlier cases
-                const rowCount = Math.ceil(shapeBounds.height() / grid.h) + 2; //? Add a padding ring around for any outlier cases
+                const colCount = Math.ceil(shapeBounds.width() / grid.sizeX) + 2; //? Add a padding ring around for any outlier cases
+                const rowCount = Math.ceil(shapeBounds.height() / grid.sizeY) + 2; //? Add a padding ring around for any outlier cases
 
                 // Get the offset of the template origin relative to the top-left grid space
                 const [tx, ty] = canvas.grid.getTopLeft(this.document.x, this.document.y);
-                const [row0, col0] = grid.grid.getGridPositionFromPixels(shapeBounds.left + tx, shapeBounds.top + ty);
-                const hx = canvas.grid.w / 2;
-                const hy = canvas.grid.h / 2;
+                const [row0, col0] = grid.getGridPositionFromPixels(shapeBounds.left + tx, shapeBounds.top + ty);
+                const hx = canvas.grid.sizeX / 2;
+                const hy = canvas.grid.sizeY / 2;
 
                 // START OF CODE EDIT
                 // Extract and prepare data
@@ -189,10 +190,10 @@ class AbilityTemplate extends MeasuredTemplate {
                 for (let r = -1; r < rowCount; r++) {
                     //? Start on -1 to account for padding ring of cells around test area
                     for (let c = -1; c < colCount; c++) {
-                        const [gx, gy] = canvas.grid.grid.getPixelsFromGridPosition(row0 + r, col0 + c);
+                        const [gx, gy] = canvas.grid.getPixelsFromGridPosition(row0 + r, col0 + c);
                         const testX = gx + hx;
                         const testY = gy + hy;
-                        const testRect = new PIXI.Rectangle(gx, gy, canvas.grid.w, canvas.grid.h).normalize();
+                        const testRect = new PIXI.Rectangle(gx, gy, canvas.grid.sizeX, canvas.grid.sizeY).normalize();
                         let contains = false;
                         switch (this.document.t) {
                             case 'rect': {
@@ -470,7 +471,7 @@ class AbilityTemplate extends MeasuredTemplate {
                             (snapped.x +
                                 (Math.cos((this.document.direction * Math.PI) / 180) *
                                     this.document.distance *
-                                    canvas.grid.grid.w) /
+                                    canvas.grid.sizeX) /
                                     canvas.dimensions.distance /
                                     2),
                         2
@@ -480,13 +481,13 @@ class AbilityTemplate extends MeasuredTemplate {
                                 (snapped.y +
                                     (Math.sin((this.document.direction * Math.PI) / 180) *
                                         this.document.distance *
-                                        canvas.grid.grid.w) /
+                                        canvas.grid.sizeX) /
                                         canvas.dimensions.distance /
                                         2),
                             2
                         )
                 ) /
-                    canvas.grid.grid.w) *
+                    canvas.grid.sizeX) *
                 canvas.dimensions.distance;
         } else if (this.document.flags.orientCenter == true) {
             objectDistance =
@@ -496,7 +497,7 @@ class AbilityTemplate extends MeasuredTemplate {
                             (snapped.x +
                                 (Math.cos((this.document.direction * Math.PI) / 180) *
                                     this.document.distance *
-                                    canvas.grid.grid.w) /
+                                    canvas.grid.sizeX) /
                                     canvas.dimensions.distance /
                                     2),
                         2
@@ -506,13 +507,13 @@ class AbilityTemplate extends MeasuredTemplate {
                                 (snapped.y +
                                     (Math.sin((this.document.direction * Math.PI) / 180) *
                                         this.document.distance *
-                                        canvas.grid.grid.w) /
+                                        canvas.grid.sizeX) /
                                         canvas.dimensions.distance /
                                         2),
                             2
                         )
                 ) /
-                    canvas.grid.grid.w) *
+                    canvas.grid.sizeX) *
                 canvas.dimensions.distance;
         } else {
             objectDistance =
@@ -520,7 +521,7 @@ class AbilityTemplate extends MeasuredTemplate {
                     Math.pow(this.document.flags.actorOrigin_x - snapped.x, 2) +
                         Math.pow(this.document.flags.actorOrigin_y - snapped.y, 2)
                 ) /
-                    canvas.grid.grid.w) *
+                    canvas.grid.sizeX) *
                 canvas.dimensions.distance;
         }
 
@@ -593,7 +594,7 @@ class AbilityTemplate extends MeasuredTemplate {
 
 export class PlaceCastShape {
     static async evaluateFormula(string, Object) {
-        return utilitiesManager.evaluateFormulaValueAsync(string, Object.getRollData());
+        return await utilitiesManager.evaluateFormulaValue(string, Object.getRollData());
     }
 
     /**
@@ -624,14 +625,14 @@ export class PlaceCastShape {
         // Try catch if there is some condition that creates an actor without x,y co-ords.
         try {
             templateData.flags.actorOrigin_x = Number(
-                sourceToken.document.x + (sourceToken.document.width * canvas.grid.grid.w) / 2
+                sourceToken.document.x + (sourceToken.document.width * canvas.grid.sizeX) / 2
             );
         } catch (err) {
             console.log('Actor origin missing', err);
         }
         try {
             templateData.flags.actorOrigin_y = Number(
-                sourceToken.document.y + (sourceToken.document.height * canvas.grid.grid.w) / 2
+                sourceToken.document.y + (sourceToken.document.height * canvas.grid.sizeX) / 2
             );
         } catch (err) {
             console.log('Actor origin missing', err);

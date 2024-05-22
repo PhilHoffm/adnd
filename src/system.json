@@ -2,13 +2,16 @@
   "id": "ars",
   "title": "Advanced Roleplaying System (ARS)",
   "description": "System for playing OSRIC or other classic advanced roleplay games in FoundryVTT",
-  "version": "2024.05.03",
+  "version": "2024.05.20",
   "esmodules": ["module/ars.js"],
   "styles": ["ars.css"],
   "socket": true,
   "background": "systems/ars/assets/system/tileset.jpg",
-  "gridDistance": 10,
-  "gridUnits": "ft",
+  "grid": {
+    "units": "ft",
+    "distance": 10,
+    "diagonals": 0
+  },
   "primaryTokenAttribute": "attributes.hp",
   "secondaryTokenAttribute": "attributes.ac",
   "initiative": "1d10",
@@ -18,8 +21,8 @@
   "download": "https://github.com/adndmike/advanced-roleplay-system/releases/latest/download/ars-latest-release.zip",
   "license": "LICENSE.md",
   "compatibility": {
-    "minimum": "11",
-    "verified": "11.315"
+    "minimum": "12",
+    "verified": "12.323"
   },
   "authors": [
     {

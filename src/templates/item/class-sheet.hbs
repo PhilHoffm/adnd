@@ -285,8 +285,9 @@
                         <div class="class-hdformula text-trunc">HD</div>
                         <div class="class-move  text-trunc">Move</div>
                         <div class="class-ac text-trunc">AC</div>
-                        <div class="class-turn text-trunc">Turn Rank</div>
-                        <div class="class-title text-trunc">Title</div>
+                        <div class="class-turn text-trunc" data-tooltip="Class specific skill points">Class Points</div>
+                        <div class="class-turn text-trunc" data-tooltip="TBD">Turn Rank</div>
+                        <div class="class-title text-trunc" data-tooltip="TBD">Title</div>
                         <div class="class-remove-rank-control short-field"></div>
                     </div>
                 </div>
@@ -315,6 +316,10 @@
                             <div class="class-ac">
                                 <input name="system.ranks.{{index}}.ac" type="text" value="{{rank.ac}}"
                                     data-dtype="Number" />
+                            </div>
+                            <div class="class-points">
+                                <input name="system.ranks.{{index}}.classpoints" type="text"
+                                    value="{{rank.classpoints}}" data-dtype="Number" />
                             </div>
                             <div class="class-turn">
                                 <input name="system.ranks.{{index}}.turnLevel" type="text" value="{{rank.turnLevel}}"

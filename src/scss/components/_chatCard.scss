@@ -87,11 +87,12 @@
 
 .chatCard-hpadjustment {
     .hpdamage {
-        background-color: palevioletred;
+        background-color: #603040;
+        color: white;
     }
 
     .hpheal {
-        background-color: aquamarine;
+        background-color: rgb(109, 105, 136);
     }
 }
 
@@ -107,7 +108,6 @@
     text-align: center;
     align-items: center;
     border: 1px groove;
-    border-radius: 5px;
     margin-top: 1px;
     margin-bottom: 1px;
     margin-right: 2px;
@@ -164,7 +164,11 @@
 .actionChat-list,
 .skill-card,
 .dice-roll,
+.spell-title,
 .tradeChat-list {
+    .a25-image {
+        display: none;
+    }
     .general-subheader {
         background-color: var(--ars_purple_dark);
         color: white !important;
@@ -172,10 +176,8 @@
         align-items: center;
         justify-content: center;
         font-family: var(--font-primary);
-        font-weight: 900 !important;
-        border-radius: 0 5px 5px 0;
-        padding-right: 40px;
-        font-size: 1em !important;
+        font-size: 1.2em !important;
+        padding: 10px;
     }
     .short-field {
         img {
@@ -183,6 +185,7 @@
         }
     }
     .action-icon {
+        display: none;
         flex-basis: 25px;
         flex-grow: 0;
         font-size: 0.99em;
@@ -226,11 +229,11 @@
 .chat-message,
 .app.window-app.ars {
     button {
-        border-radius: 5px;
+        border: 1px solid rgb(221 221 221);
     }
 
     select {
-        border-radius: 5px;
+        border: 1px solid rgb(221 221 221);
     }
     .hpadjustment,
     .testResult {
@@ -243,9 +246,9 @@
         //     background-color: rgb(201, 184, 165);
         // }
         .action-title {
-            font-weight: bold;
             font-size: 1.3em;
             text-align: center;
+            padding: 14px;
         }
 
         .chatCard-description {
@@ -253,7 +256,6 @@
             margin-bottom: 2px;
             background: rgb(240, 239, 209);
             padding: 8px;
-            border-radius: 5px;
         }
         .chatCard-description-short {
             min-height: 5px;
@@ -268,17 +270,17 @@
         .dice-flavor,
         .check-result,
         .attack-results {
-            padding: 10px;
+            padding: 3px;
             width: auto;
             text-align: center;
-            border-radius: 5px;
-            font-size: 1.5em;
+            font-size: 1.2em;
+            line-height: 1.9;
         }
 
         .a25-image {
             flex-basis: 50px;
             flex-grow: 0;
-            background-color: var(--color-text-dark-primary);
+            background-color: transparent;
             img {
                 vertical-align: middle;
             }
@@ -294,12 +296,12 @@
         }
         .dice-roll {
             .initiative-flavor {
-                font-weight: bold;
-                font-size: 1.3em;
+                padding: 10px;
+                width: auto;
                 text-align: center;
-                // background-color: cadetblue;
+                font-size: 1.2em;
                 color: white;
-                padding: 1px;
+                background: #6787b7;
             }
         }
 
@@ -308,8 +310,6 @@
                 display: inline-grid;
                 grid-template-columns: auto auto;
                 margin-top: 2px;
-                border-radius: 5px;
-                background-color: rgba(255, 255, 255, 0.8);
                 padding: 1px;
                 width: 100%;
             }
@@ -323,11 +323,8 @@
             }
 
             .spell-title {
-                font-weight: bold;
-                font-size: 1.3em;
-                color: red;
+                font-size: 1.2em;
                 text-align: center;
-
                 // when linking items players dont own in spell cards
                 .content-link {
                     background-color: black;

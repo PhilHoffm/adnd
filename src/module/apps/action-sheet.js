@@ -11,7 +11,7 @@ export class ActionSheet extends FormApplication {
     }
     /** @override */
     static get defaultOptions() {
-        return mergeObject(super.defaultOptions, {
+        return foundry.utils.mergeObject(super.defaultOptions, {
             actionId: undefined,
             classes: ['ars', 'action-sheet'],
             closeOnSubmit: false,
@@ -101,10 +101,10 @@ export class ActionSheet extends FormApplication {
         let dataUpdate = foundry.utils.deepClone(source.system.actions);
 
         for (const [key, value] of Object.entries(formData)) {
-            setProperty(dataUpdate[actionId], key, value);
+            foundry.utils.setProperty(dataUpdate[actionId], key, value);
         }
 
-        // console.log('action-sheet.js _updateObject UPDATE->', duplicate(dataUpdate));
+        // console.log('action-sheet.js _updateObject UPDATE->', foundry.utils.duplicate(dataUpdate));
         // now set all the changes just made on the item.
         // const applied = await source.update({ "system.actions": dataUpdate });
         await source.update({ 'system.actions': dataUpdate });
@@ -163,7 +163,7 @@ export class ActionSheet extends FormApplication {
             let newDMG = {};
             newDMG.type = 'slashing';
             newDMG.formula = '1d4';
-            newDMG.id = randomID(16);
+            newDMG.id = foundry.utils.randomID(16);
             actionBundle[actionId].otherdmg.push(newDMG);
         }
 
@@ -199,22 +199,22 @@ export class ActionSheet extends FormApplication {
 
         switch (actionToPerform) {
             case 'create':
-                let newActionEffect = duplicate(game.system.template.Item['actionEffect']);
+                let newActionEffect = foundry.utils.duplicate(game.ars.templates['actionEffect']);
 
                 if (newActionEffect.templates instanceof Array) {
                     newActionEffect.templates.forEach((t) => {
-                        newActionEffect = mergeObject(newActionEffect, game.system.template.Item.templates[t]);
+                        newActionEffect = foundry.utils.mergeObject(newActionEffect, game.ars.templates.templates[t]);
                     });
                 }
 
                 if (!newActionEffect.id) {
-                    newActionEffect.id = randomID(16);
+                    newActionEffect.id = foundry.utils.randomID(16);
                 }
                 delete newActionEffect.templates;
 
                 // console.log("action-sheet.js", "onManage_ActionEffects", "newActionEffect", newActionEffect);
 
-                // let actionBundle = duplicate(foundry.utils.getProperty(item, "system.actionEffects") || []);
+                // let actionBundle = foundry.utils.duplicate(foundry.utils.getProperty(item, "system.actionEffects") || []);
                 let actionBundle = foundry.utils.deepClone(foundry.utils.getProperty(item, 'system.actions') || []);
                 actionBundle = Object.values(actionBundle);
                 actionBundle[actionId].effectList.push(newActionEffect);

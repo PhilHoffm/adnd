@@ -45,7 +45,7 @@ export async function runAsGM(data = {}) {
     } else {
         // send data to socket and look for GM to run the command for user
         const dataPacket = {
-            requestId: randomID(16),
+            requestId: foundry.utils.randomID(16),
             type: 'runAsGM',
             ...data,
         };
@@ -249,7 +249,7 @@ export function adjustActorHealth(actor, adjustment) {
 
     // console.log("utilitis.js adjustActorHealth ", { actor, adjustment, nCurrent, nMax, nMin });
 
-    const nNew = Math.clamped(nCurrent + parseInt(adjustment), nMin, nMax);
+    const nNew = Math.clamp(nCurrent + parseInt(adjustment), nMin, nMax);
     setActorHealth(actor, nNew);
 }
 /**
@@ -438,7 +438,8 @@ async function adjustAmmoQuantity(ammoItem, currentQuantity) {
         await ammoItem.update({ 'system.quantity': currentQuantity - 1 });
     } else {
         // If no ammo is left, remove the ammo item from the weapon.
-        await ammoItem.update({ 'system.resource.-=itemId': null });
+        // await ammoItem.update({ 'system.resource.-=itemId': null });
+        await ammoItem.update({ 'system.resource.itemId': '' });
     }
 }
 
@@ -461,7 +462,7 @@ export function getActionCharges(actor, itemSource, action) {
     const cost = action.resource.count.cost;
     const max = Number.isInteger(action.resource.count.max)
         ? action.resource.count.max
-        : evaluateFormulaValue(action.resource.count.max, actor.getRollData());
+        : evaluateFormulaValueSync(action.resource.count.max, actor.getRollData());
     let used = parseInt(action.resource.count.value);
     const remaining = max - used;
     const remainingUses = Math.floor(remaining / cost);
@@ -525,7 +526,7 @@ export async function useActionCharge(actor, action, itemSource) {
     const cost = action.resource.count.cost;
     const max = Number.isInteger(action.resource.count.max)
         ? action.resource.count.max
-        : evaluateFormulaValue(action.resource.count.max, actor.getRollData());
+        : await evaluateFormulaValue(action.resource.count.max, actor.getRollData());
     let used = parseInt(action.resource.count.value);
     let itemId = action.resource.itemId;
 
@@ -633,17 +634,15 @@ export async function useActionCharge(actor, action, itemSource) {
  * @param {*} data
  * @returns
  */
-export async function evaluateFormulaValueAsync(formula, data = {}, options = {}) {
+export async function evaluateFormulaValue(formula, data = {}, options = {}) {
     // console.log('utilities.js evaluateFormulaValueAsync', { formula, data });
     if (formula) {
         let fRoll;
         try {
-            // fRoll = new Roll(String(formula), data).roll({ async: false });
-            fRoll = await new Roll(String(formula), data).roll({ async: true });
+            fRoll = await new Roll(String(formula), data).evaluate();
             // console.log("utilities.js evaluateFormulaValue 2", { formula, data, fRoll });
         } catch (err) {
-            // ui.notifications.error(`utilities.js evaluateFormulaValueAsync() formula process error: ${err}`);
-            console.warn('utilities.js evaluateFormulaValueAsync formula process error', { err, formula, data });
+            console.warn('utilities.js evaluateFormulaValueAsync formula process error', { err, formula, data, options });
             return 0;
         }
 
@@ -666,20 +665,18 @@ export async function evaluateFormulaValueAsync(formula, data = {}, options = {}
  * @param {*} RollData
  * @returns
  */
-export function evaluateFormulaValue(formula, data = {}, options = {}) {
+export function evaluateFormulaValueSync(formula, data = {}, options = {}) {
     // console.log("utilities.js evaluateFormulaValue 1", { formula, data });
     if (formula) {
         let fRoll;
         try {
-            fRoll = new Roll(String(formula), data).roll({ async: false });
-            // console.log("utilities.js evaluateFormulaValue 2", { formula, data, fRoll });
+            fRoll = new Roll(String(formula), data).evaluateSync();
         } catch (err) {
-            // ui.notifications.error(`utilities.js evaluateFormulaValue() formula process error: ${err}`);
-            console.warn('utilities.js evaluateFormulaValue formula process error', { err, data, options });
+            // console.trace();
+            console.warn('utilities.js evaluateFormulaValue formula process error', { err, data, formula, options });
             return 0;
         }
         if (options && options.showRoll) {
-            // game.dice3d.showForRoll(roll, user, synchronize, whisper, blind)
             if (game.dice3d) game.dice3d.showForRoll(fRoll, game.user, false);
         }
         return fRoll.total;
@@ -696,7 +693,7 @@ export function evaluateFormulaValue(formula, data = {}, options = {}) {
  *
  * @param {Object} token NPC Token instance
  */
-export function postNPCTokenCreate(token) {
+export async function postNPCTokenCreate(token) {
     // wont run this if the npc token already has a .max value
     // if (!token.actor.system.attributes.hp.max) {
     const hitdice = String(token.actor.system.hitdice);
@@ -717,7 +714,7 @@ export function postNPCTokenCreate(token) {
     }
 
     if (!hpStatic) {
-        const roll = new Roll(formula).roll({ async: false });
+        const roll = await new Roll(formula).evaluate();
         hp = roll.total;
     }
     // at least 1 hp
@@ -782,7 +779,7 @@ export function postNPCTokenCreate(token) {
      *
      */
     const rollData =
-        mergeObject(token.actor.getRollData(), {
+        foundry.utils.mergeObject(token.actor.getRollData(), {
             // system: {
             attributes: {
                 hp: { max: hp },
@@ -790,7 +787,7 @@ export function postNPCTokenCreate(token) {
             // }
         }) || 0;
 
-    const xpTotal = evaluateFormulaValue(token.actor.system.xp.value, rollData);
+    const xpTotal = await evaluateFormulaValue(token.actor.system.xp.value, rollData);
 
     console.log('utilities.js postNPCTokenCreate', { rollData, xpTotal }, token.actor.system.xp.value);
 
@@ -813,7 +810,7 @@ export function postNPCTokenCreate(token) {
     for (const coin in token.actor.system.currency) {
         const formula = token.actor.system.currency[coin];
         if (formula) {
-            const coinValue = parseInt(evaluateFormulaValue(formula, null)) || 0;
+            const coinValue = parseInt(await evaluateFormulaValue(formula, null)) || 0;
             // actorUpdates[`system.currency.${coin}`] = coinValue;
             token.actor.giveSpecificCurrency(coinValue, coin);
         }
@@ -1076,9 +1073,9 @@ export function chatMessage(
         content: `<div><h2>${title}</h2></div>` + `${imageHTML ? imageHTML : ''}` + `<div>${message}</div>`,
         user: game.user.id,
         speaker: speaker,
-        type: game.ars.const.CHAT_MESSAGE_TYPES.OTHER,
+        style: game.ars.const.CHAT_MESSAGE_STYLES.OTHER,
     };
-    mergeObject(chatData, { ...chatCustomData });
+    foundry.utils.mergeObject(chatData, { ...chatCustomData });
 
     console.log('utilities.js chatMessage()', { speaker, title, message, img, chatCustomData, chatData });
 
@@ -1117,7 +1114,7 @@ export function chatMessagePrivate(
         content: `<div><h2>${title}</h2></div>` + `${imageHTML}` + `<div>${message}</div>`,
         user: game.user.id,
         speaker: speaker,
-        type: CONST.CHAT_MESSAGE_TYPES.WHISPER,
+        style: CONST.CHAT_MESSAGE_STYLES.WHISPER,
         whisper: targetUsers.map((u) => u.id),
         ...chatCustomData,
     };
@@ -1148,7 +1145,7 @@ export async function chatMessageForSideVSideInitiative(speaker, title, roll) {
         roll: roll,
         rollMode: game.settings.get('core', 'rollMode'),
         speaker: speaker,
-        type: game.ars.const.CHAT_MESSAGE_TYPES.OTHER,
+        style: game.ars.const.CHAT_MESSAGE_STYLES.OTHER,
     };
     //use user current setting? game.settings.get("core", "rollMode")
     // ChatMessage.applyRollMode(chatData, game.settings.get("core", "rollMode"));
@@ -1342,9 +1339,6 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false) {
             img: item.img,
             item: item,
         });
-        // refresh views to make sure the initiative roll buttons are gone.
-        if (actor.sheet) actor.sheet.render();
-        if (actor?.getToken()?.object?.combatHud) actor.getToken().object.combatHud.render();
         return true;
     }
     return false;
@@ -1455,7 +1449,7 @@ export async function rollCombatantInitiative(
     //     updateTurn: !startingTurnIndex,
     //     messageOptions: { rawformula: formula, flavor: initOptions.flavor, rollMode: init.rollMode },
     // });
-    const rollData = mergeObject(combatant.actor?.getRollData(), {
+    const rollData = foundry.utils.mergeObject(combatant.actor?.getRollData(), {
         speedfactor: initOptions.initSpeedMod,
         casttime: initOptions.initSpeedMod,
         situational: init.mod,
@@ -1482,7 +1476,7 @@ export async function rollCombatantInitiative(
         await combat.update({ turn: 0 });
     }
     // return combat.turn ? combat : await combat.update({ turn: 0 });
-    if (combatant.actor.sheet) combatant.actor.sheet.render();
+    if (combatant.actor?.sheet?.rendered && combatant.actor.isOwner) combatant.actor.sheet.render();
     return combat;
 }
 
@@ -2154,7 +2148,7 @@ export function diceFixer(diceString) {
  * @param {*} sourceItem
  * @returns
  */
-export function getTriggerFormula(
+export async function getTriggerFormula(
     source,
     opponent,
     directionType = 'target',
@@ -2166,7 +2160,7 @@ export function getTriggerFormula(
         bonusFormula = [];
 
     /** update rollData/bonusFormula */
-    function _updateFormulas(effect, triggerType, details) {
+    async function _updateFormulas(effect, triggerType, details) {
         //TODO: might can remove the details.type on the key here
         const formulaKey = safeKey(`effect.${effect?.name ? effect.name : 'trigger'}.${directionType}.${triggerType}`);
         const formulaTag = `@${formulaKey}`;
@@ -2174,7 +2168,9 @@ export function getTriggerFormula(
         if (typeof rollData[formulaKey] !== 'number') {
             rollData[formulaKey] = 0;
         }
-        rollData[formulaKey] += evaluateFormulaValue(details.formula, source.getRollData());
+        const formulaResult = await evaluateFormulaValue(details.formula, source.getRollData());
+        rollData[formulaKey] += parseInt(formulaResult) || 0;
+        console.log('_updateFormulas', { rollData });
     }
     /**
      * generate and set formula for this trigger
@@ -2185,7 +2181,7 @@ export function getTriggerFormula(
     async function _setFormula(effect, triggerType, details) {
         //attack and damage details.type
         if (details.type.startsWith('damage') && details.type.startsWith(type)) {
-            _updateFormulas(effect, triggerType, details);
+            await _updateFormulas(effect, triggerType, details);
         } else if (combatType && details.type.startsWith('attack') && details.type.startsWith(type)) {
             const checkType = `${type}.${combatType}`;
             switch (checkType) {
@@ -2195,7 +2191,7 @@ export function getTriggerFormula(
                 case `${type}.thrown`:
                     {
                         if (details.type == type || details.type.endsWith(combatType)) {
-                            _updateFormulas(effect, triggerType, details);
+                            await _updateFormulas(effect, triggerType, details);
                         }
                     }
                     break;
@@ -2215,11 +2211,11 @@ export function getTriggerFormula(
                 ?.map((text) => text.trim()) || ['all'];
 
             if (saveTypes.length && (saveTypes.includes(combatType) || saveTypes.includes('all'))) {
-                _updateFormulas(effect, triggerType, details);
+                await _updateFormulas(effect, triggerType, details);
             }
             //save details.type
         } else if (details.type.startsWith('magicpotency') && details.type.startsWith(type)) {
-            _updateFormulas(effect, triggerType, details);
+            await _updateFormulas(effect, triggerType, details);
         } else {
             // ui.notifications.warn(`utilities.js getTriggerFormula() _setFormula ${details.type}`);
             console.log('utilities.js getTriggerFormula _setFormula unknown details.type', { details });
@@ -2232,7 +2228,7 @@ export function getTriggerFormula(
      * @param {*} triggerType
      * @param {*} details
      */
-    function _testTrigger(effect, triggerType, details) {
+    async function _testTrigger(effect, triggerType, details) {
         switch (triggerType) {
             case 'alignment':
                 const alignments = details.trigger
@@ -2240,7 +2236,7 @@ export function getTriggerFormula(
                     .split(',')
                     .map((text) => text.trim());
                 if (alignments.includes(opponent.system.details.alignment)) {
-                    _setFormula(effect, triggerType, details);
+                    await _setFormula(effect, triggerType, details);
                 }
                 break;
 
@@ -2268,7 +2264,7 @@ export function getTriggerFormula(
                     const foundTypeMatch = triggerTypes?.some((typeTrigger) => {
                         return types.includes(typeTrigger);
                     });
-                    if (foundTypeMatch) _setFormula(effect, triggerType, details);
+                    if (foundTypeMatch) await _setFormula(effect, triggerType, details);
                 }
                 break;
 
@@ -2278,7 +2274,7 @@ export function getTriggerFormula(
                     .split(',')
                     .map((text) => text.trim());
                 if (sizes.includes(opponent.system.attributes.size)) {
-                    _setFormula(effect, triggerType, details);
+                    await _setFormula(effect, triggerType, details);
                 }
                 break;
 
@@ -2290,12 +2286,12 @@ export function getTriggerFormula(
                 const maxValue = parseInt(maxDistanceStr || 1);
                 const distance = source.getToken().getDistance(opponent.getToken());
                 if (distance <= maxValue && distance >= minValue) {
-                    _setFormula(effect, triggerType, details);
+                    await _setFormula(effect, triggerType, details);
                 }
                 break;
 
             case 'always':
-                _setFormula(effect, triggerType, details);
+                await _setFormula(effect, triggerType, details);
                 break;
 
             case 'hitdice':
@@ -2322,7 +2318,7 @@ export function getTriggerFormula(
                         .split(',')
                         .map((text) => text.trim());
                     if (propsSearch.every((prop) => actorPropertiesSanitized.includes(prop))) {
-                        _setFormula(effect, triggerType, details);
+                        await _setFormula(effect, triggerType, details);
                     }
                 }
                 break;
@@ -2336,7 +2332,7 @@ export function getTriggerFormula(
                         .split(',')
                         .map((text) => text.trim());
                     if (propsSearch.some((prop) => actorPropertiesSanitized.includes(prop))) {
-                        _setFormula(effect, triggerType, details);
+                        await _setFormula(effect, triggerType, details);
                     }
                 }
                 break;
@@ -2366,19 +2362,19 @@ export function getTriggerFormula(
          * @param {Array} changesArray - An array of objects with key and value properties.
          * @returns {Array} An array of effect data objects.
          */
-        function helper_createEffectsFromConditionals(changesArray) {
+        async function helper_createEffectsFromConditionals(changesArray) {
             if (!changesArray) return [];
             return changesArray.map((change) => {
                 return {
                     label: change.name ? change.name : 'Proficiency Conditional Trigger',
-                    icon: 'icons/svg/sword.svg', // Customize the icon as needed
+                    img: 'icons/svg/sword.svg', // Customize the icon as needed
                     changes: [{ key: change.key, mode: CONST.ACTIVE_EFFECT_MODES.CUSTOM, value: change.value }],
                 };
             });
         }
 
         const sourceEffects = source.getActiveEffects(sourceItem);
-        const conditionalEffects = sourceItem ? helper_createEffectsFromConditionals(sourceItem.conditionals) : [];
+        const conditionalEffects = sourceItem ? await helper_createEffectsFromConditionals(sourceItem.conditionals) : [];
 
         const effectList = conditionalEffects?.length ? sourceEffects.concat(conditionalEffects) : sourceEffects;
         for (const effect of effectList) {
@@ -2398,7 +2394,7 @@ export function getTriggerFormula(
                     const [direction, triggerType] = triggers;
                     if (direction == directionType) {
                         // console.log('----------->', { directionType, direction, effect, change, details });
-                        _testTrigger(effect, triggerType, details);
+                        await _testTrigger(effect, triggerType, details);
                     }
                 } catch (err) {}
             } // end changes
@@ -2674,7 +2670,7 @@ export function playAudioDeath(rollMode = 'publicroll') {
     });
     if (audioPlayTriggers) {
         const audioTriggerDeath = game.settings.get('ars', 'audioTriggerDeath');
-        AudioHelper.play(
+        foundry.audio.AudioHelper.play(
             {
                 src: audioTriggerDeath,
                 volume: audioTriggersVolume,
@@ -2693,7 +2689,7 @@ export function playAudioUnconscious(rollMode = 'publicroll') {
     });
     if (audioPlayTriggers) {
         const audioTriggerUnconscious = game.settings.get('ars', 'audioTriggerUnconscious');
-        AudioHelper.play(
+        foundry.audio.AudioHelper.play(
             {
                 src: audioTriggerUnconscious,
                 volume: audioTriggersVolume,
@@ -2714,5 +2710,24 @@ export function delayExecution(callback, delay) {
     return timeoutId;
 }
 
+/**
+ * Return whether dice rolls for dice so nice should show to everyone or not
+ * @param {String} rollMode
+ * @returns {Boolean}
+ */
+export function diceRollModeVisibility(rollMode) {
+    console.log('CONST', { CONST });
+    switch (rollMode) {
+        case CONST.DICE_ROLL_MODES.PUBLIC:
+            return true;
+        case CONST.DICE_ROLL_MODES.PRIVATE:
+        case CONST.DICE_ROLL_MODES.BLIND:
+        case CONST.DICE_ROLL_MODES.SELF:
+            return false;
+            break;
+        default:
+            return true;
+    }
+}
 // export async function dothis() {
 // }

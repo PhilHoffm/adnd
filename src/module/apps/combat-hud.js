@@ -27,7 +27,7 @@ export class ARSCombatHUD extends Application {
     /** @override */
     static get defaultOptions() {
         return foundry.utils.mergeObject(super.defaultOptions, {
-            // id: randomID(16),
+            // id: foundry.utils.randomID(16),
             classes: ['ars', 'ars-combat-hud'],
             template: 'systems/ars/templates/apps/combat-hud-mini.hbs',
             title: 'Combat HUD',
@@ -54,10 +54,12 @@ export class ARSCombatHUD extends Application {
     }
 
     get title() {
-        const move = this.actor.type === 'npc' ? this.actor.system.movement : `${this.actor.system.attributes.movement.value}`;
+        const move = this.actor.type === 'npc' ? this.actor.system.movement : `${this.actor.system.attributes.movement?.value}`;
         // : `${this.actor.system.attributes.movement.value} ${this.actor.system.attributes.movement.unit}`;
 
-        return `${this.actor.name}, AC:${this.actor.system.armorClass.normal} / HP:${this.actor.system.attributes.hp.value} / MV:${move}`;
+        return `${this.actor.name}, AC:${this.actor.system.armorClass?.normal || 10} / HP:${
+            this.actor.system.attributes?.hp?.value
+        } / MV:${move}`;
     }
 
     getData() {
@@ -68,7 +70,9 @@ export class ARSCombatHUD extends Application {
             system: this.actor.system,
             actions: this.actor.system.actions,
             actionList: this.actor.system.actionList,
-            actionCount: Object.keys(this.actor.system.actionList).length,
+            actionCount: !foundry.utils.isEmpty(this.actor.system.actionList)
+                ? Object.keys(this.actor.system?.actionList).length
+                : 0,
             effects: effects,
             hasTempEffects: effects.length,
         };
@@ -295,7 +299,7 @@ export class ARSCombatHUD extends Application {
      * @param {*} selected
      */
     static activateCombatHud(token, selected) {
-        console.log('activateCombatHud', { token, selected });
+        // console.log('activateCombatHud', { token, selected });
         if (game.settings.get('ars', 'floatingHudAllowPlayer')) {
             if (token?.actor?.type !== 'lootable') {
                 if (selected) {
@@ -305,11 +309,10 @@ export class ARSCombatHUD extends Application {
                         token.combatHud.render(true);
                     }
                 } else if (!selected) {
-                    // if (game.user.isGM && token.combatHud) {
-                    if (token.combatHud) token.combatHud.close();
-                    // } else {
-                    // console.log(`hooks.js NOTHING TO CLOSE Name=${token.actor.name} ID: ${token.id}`);
-                    // }
+                    if (token.combatHud) {
+                        const floatingHudAutoClose = game.settings.get('ars', 'floatingHudAutoClose');
+                        if (floatingHudAutoClose) token.combatHud.close();
+                    }
                 }
             }
         }

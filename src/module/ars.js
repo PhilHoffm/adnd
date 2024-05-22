@@ -7,6 +7,7 @@ import { Enrichers } from './text-enrichers.js';
 // Overrides
 import { ARSActor } from './actor/actor.js';
 import { ARSItem } from './item/item.js';
+import * as dataModels from './data-models/_models.js';
 import { ARSAction } from './action/action.js';
 import { ARSCombatTracker, ARSCombat } from './combat/combatTracker.js';
 import { CombatManager } from './combat/combat.js';
@@ -26,6 +27,7 @@ import {
     ARSRollTableConfig,
     ARSChatLog,
     ARSChatMessage,
+    ARSUser,
 } from './overrides.js';
 
 import { ARSActiveEffect, ARSActiveEffectConfig } from './effect/effects.js';
@@ -102,6 +104,7 @@ Hooks.once('init', async function () {
             ARSActorBrowser,
             ImportSheet,
         },
+        ARSUser,
         ARSActor,
         ARSItem,
         ARSActorSheet,
@@ -111,6 +114,7 @@ Hooks.once('init', async function () {
         ARSDamage,
         ARSRoll,
         ARSRollTable,
+        ARSAction,
         config: ARS,
         const: CONST,
         macrosManager: macrosManager,
@@ -123,7 +127,7 @@ Hooks.once('init', async function () {
         combatManager: CombatManager,
         migrationManager: migrationManager,
         importManager: ImportManager,
-        arsAction: ARSAction,
+
         library: {},
         //    chat: chat,
         // rollItemMacro: macrosManager.rollItemMacro,
@@ -131,6 +135,9 @@ Hooks.once('init', async function () {
 
     // ars config
     CONFIG.ARS = ARS;
+
+    const ars_template = await fetch('/systems/ars/module/system/template.json');
+    game.ars.templates = await ars_template.json();
 
     //
     /**
@@ -176,7 +183,30 @@ Hooks.once('init', async function () {
         ARSRollInitiative,
     ];
     CONFIG.Actor.documentClass = ARSActor;
+    CONFIG.Actor.dataModels = {
+        character: dataModels.character,
+        npc: dataModels.npc,
+        lootable: dataModels.lootable,
+    };
     CONFIG.Item.documentClass = ARSItem;
+    CONFIG.Item.dataModels = {
+        item: dataModels.itemData,
+        bundle: dataModels.bundle,
+        ability: dataModels.ability,
+        race: dataModels.race,
+        proficiency: dataModels.proficiency,
+        currency: dataModels.currency,
+        container: dataModels.container,
+        potion: dataModels.potion,
+        background: dataModels.background,
+        encounter: dataModels.encounter,
+        skill: dataModels.skill,
+        spell: dataModels.spell,
+        weapon: dataModels.weapon,
+        armor: dataModels.armor,
+        class: dataModels.class,
+    };
+    CONFIG.User.documentClass = ARSUser;
     CONFIG.Combat.documentClass = ARSCombat;
     CONFIG.Combatant.documentClass = ARSCombatant;
     CONFIG.RollTable.documentClass = ARSRollTable;
@@ -201,6 +231,7 @@ Hooks.once('init', async function () {
     };
 
     console.log('CONFIG===============', CONFIG);
+    // CONFIG.ChatMessage.template
     CONFIG.Canvas.layers.tokens.layerClass = ARSTokenLayer;
     CONFIG.ui.chat = ARSChatLog;
     CONFIG.ui.combat = ARSCombatTracker;
@@ -289,7 +320,7 @@ Hooks.once('init', async function () {
     const deadIndex = CONFIG.statusEffects.findIndex((entry) => {
         return entry.id === 'dead';
     });
-    if (deadIndex > -1) CONFIG.statusEffects[deadIndex].icon = ARS.icons.general.combat.effects.defeated;
+    if (deadIndex > -1) CONFIG.statusEffects[deadIndex].img = ARS.icons.general.combat.effects.defeated;
 
     // set some global consts to be used
 

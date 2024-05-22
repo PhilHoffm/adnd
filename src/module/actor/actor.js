@@ -300,9 +300,9 @@ export class ARSActor extends Actor {
         // Get the maximum combat level for the current matrix
         const matrixMaxLevel = this.findMatrixHighestLevel(matrix);
         // Clamp the input combatLevel to be within the valid range for the matrix
-        const clampedCombatLevel = Math.max(0, Math.min(combatLevel, matrixMaxLevel));
-        // Return the matrix slice for the clamped combat level
-        return matrix[clampedCombatLevel];
+        const clampCombatLevel = Math.max(0, Math.min(combatLevel, matrixMaxLevel));
+        // Return the matrix slice for the clamp combat level
+        return matrix[clampCombatLevel];
     }
 
     /** getter to return current "best" attack matrix for highest current level */
@@ -373,7 +373,7 @@ export class ARSActor extends Actor {
 
     /** @override onDelete to fiddle with game.party */
     async _onDelete(options, id) {
-        if (game.user.isGM) {
+        if (game.user.isDM) {
             if (game.party) {
                 game.party.render();
             }
@@ -388,8 +388,8 @@ export class ARSActor extends Actor {
         // if (game.user.id !== id) return;
         if (!this.isOwner) return;
         await this.updateEncumbrance();
-        const hpData = this._getClassHPData();
-        if (hpData) await this.update(hpData);
+        // const hpData = this._getClassHPData();
+        // if (hpData) await this.update(hpData);
 
         if (this.type === 'npc' && data?.system?.attributes?.hasOwnProperty('identified')) {
             // refresh the combat-tracker with new display modes
@@ -403,7 +403,7 @@ export class ARSActor extends Actor {
                 }
             });
 
-            if (!game.user.isGM && this.token?.object) {
+            if (!game.user.isDM && this.token?.object) {
                 this.token.object.draw();
             }
         }
@@ -424,7 +424,7 @@ export class ARSActor extends Actor {
             } else if (!this.hasStatusEffect('unconscious') && unconscious) {
                 utilitiesManager.playAudioUnconscious();
             }
-            if (game.user.isGM) utilitiesManager.setHealthStatusMarkers(this);
+            if (game.user.isDM) utilitiesManager.setHealthStatusMarkers(this);
         }
     }
 
@@ -482,26 +482,25 @@ export class ARSActor extends Actor {
 
     /**@override */
     async _preUpdate(changed, options, user) {
-        console.log('actor.js _preUpdate()', { changed, options, user });
+        // console.trace('actor.js _preUpdate()', { changed, options, user });
         let updateData = undefined;
         if (this.isOwner) {
-            const actorSystem = foundry.utils.deepClone(this.system);
-            const mergedData = foundry.utils.mergeObject({ system: actorSystem }, changed);
-            updateData = this._getClassHPData(mergedData);
-            if (updateData) this.updateSource(updateData);
+            updateData = this._getClassHPData();
+            // combine new data but use changed as source of truth
+            if (updateData) changed = foundry.utils.mergeObject(updateData, changed);
         }
 
-        return super._preUpdate(changed, options, user);
+        super._preUpdate(changed, options, user);
     }
 
     /**@override so that we can make sure that items updated such as class/abilities hp calcs will be managed */
     async _onUpdateDescendantDocuments(parent, collection, documents, changes, options, userId) {
-        console.log('actor.js _onUpdateDescendantDocuments', { parent, collection, documents, changes, options, userId });
+        // console.log('actor.js _onUpdateDescendantDocuments', { parent, collection, documents, changes, options, userId });
 
         super._onUpdateDescendantDocuments(parent, collection, documents, changes, options, userId);
 
         // if (userId === game.userId && collection === 'items') {
-        if (this.isOwner && collection === 'items') {
+        if (this.isOwner && ['items', 'effects'].includes(collection)) {
             await this.updateEncumbrance(options);
         }
 
@@ -523,10 +522,10 @@ export class ARSActor extends Actor {
 
     /** @inheritDoc */
     async _onCreateDescendantDocuments(parent, collection, documents, data, options, userId) {
-        console.log('actor.js _onCreateDescendantDocuments', { parent, collection, documents, data, options, userId });
+        // console.log('actor.js _onCreateDescendantDocuments', { parent, collection, documents, data, options, userId });
         super._onCreateDescendantDocuments(parent, collection, documents, data, options, userId);
         // if (userId === game.userId && collection === 'items') {
-        if (this.isOwner && collection === 'items') {
+        if (this.isOwner && ['items', 'effects'].includes(collection)) {
             await this.updateEncumbrance(options);
             const hpData = this._getClassHPData();
             if (hpData) await this.update(hpData);
@@ -537,10 +536,10 @@ export class ARSActor extends Actor {
 
     /** @inheritDoc */
     async _onDeleteDescendantDocuments(parent, collection, documents, ids, options, userId) {
-        console.log('actor.js _onDeleteDescendantDocuments', { parent, collection, documents, ids, options, userId });
+        // console.log('actor.js _onDeleteDescendantDocuments', { parent, collection, documents, ids, options, userId });
         // if (userId === game.userId) {
         super._onDeleteDescendantDocuments(parent, collection, documents, ids, options, userId);
-        if (this.isOwner && collection === 'items') {
+        if (this.isOwner && ['items', 'effects'].includes(collection)) {
             await this.updateEncumbrance(options);
 
             const hpData = this._getClassHPData();
@@ -622,8 +621,8 @@ export class ARSActor extends Actor {
         this.system.initStatusMod = this.initiativeModifier;
         this.system.initSizeMod = this.initiativeModifierForSize;
 
-        const maxHp = this.system.attributes.hp.max;
-        const currentHp = this.system.attributes.hp.value;
+        const maxHp = this.system.attributes.hp?.max || 0;
+        const currentHp = this.system.attributes.hp?.value || 0;
         this.system.attributes.hp.percent = Math.round((currentHp / maxHp) * 100);
 
         //TODO: work on the new actions functionality
@@ -641,7 +640,7 @@ export class ARSActor extends Actor {
     _prepareMemorizationSlotData(data) {
         const systemVariant = ARS.settings.systemVariant;
 
-        // console.log("actor.js _prepareMemorizationSlotData 1", duplicate(data), this)
+        // console.log("actor.js _prepareMemorizationSlotData 1", foundry.utils.duplicate(data), this)
 
         // data.spellInfo.slots.arcane.1 ADD #
         data.memorizations = {};
@@ -708,7 +707,7 @@ export class ARSActor extends Actor {
             }
         }
 
-        // console.log("actor.js _prepareMemorizationSlotData 2", duplicate(data), this)
+        // console.log("actor.js _prepareMemorizationSlotData 2", foundry.utils.duplicate(data), this)
 
         this.hasSpellSlots = hasSpellSlots;
     }
@@ -804,6 +803,7 @@ export class ARSActor extends Actor {
         let skillProfs = 0;
         let skillEarn = 999;
         let skillStart = 0;
+        let classpointsEarned = 0;
 
         // find the best weapon/non-weapon prof slot count starting and earned per level
         this.classes.forEach((classEntry) => {
@@ -819,6 +819,15 @@ export class ARSActor extends Actor {
 
             if (classEntry.system.proficiencies.penalty > nonProfPenalty)
                 nonProfPenalty = classEntry.system.proficiencies.penalty;
+
+            // calculate class points earned
+            const maxLevelIndex = Math.max(classEntry.system.advancement.length, 0);
+            const currentRanks = Object.values(classEntry.system.ranks);
+
+            currentRanks.slice(0, maxLevelIndex).forEach((rank) => {
+                const classpoints = parseInt(rank.classpoints) || 0;
+                classpointsEarned += classpoints;
+            });
         });
 
         weaponProfs += weaponStart;
@@ -828,20 +837,24 @@ export class ARSActor extends Actor {
         this.backgrounds.forEach((backgroundEntry) => {
             if (backgroundEntry.system.proficiencies.weapon)
                 weaponProfs +=
-                    utilitiesManager.evaluateFormulaValue(backgroundEntry.system.proficiencies.weapon, this.getRollData()) || 0;
+                    utilitiesManager.evaluateFormulaValueSync(
+                        backgroundEntry.system.proficiencies.weapon,
+                        this.getRollData()
+                    ) || 0;
             if (backgroundEntry.system.proficiencies.skill)
                 skillProfs +=
-                    utilitiesManager.evaluateFormulaValue(backgroundEntry.system.proficiencies.skill, this.getRollData()) || 0;
+                    utilitiesManager.evaluateFormulaValueSync(backgroundEntry.system.proficiencies.skill, this.getRollData()) ||
+                    0;
         });
 
         //get race system.proficiencies.weapon|skill formula profs
         this.races.forEach((racesEntry) => {
             if (racesEntry.system.proficiencies.weapon)
                 weaponProfs +=
-                    utilitiesManager.evaluateFormulaValue(racesEntry.system.proficiencies.weapon, this.getRollData()) || 0;
+                    utilitiesManager.evaluateFormulaValueSync(racesEntry.system.proficiencies.weapon, this.getRollData()) || 0;
             if (racesEntry.system.proficiencies.skill)
                 skillProfs +=
-                    utilitiesManager.evaluateFormulaValue(racesEntry.system.proficiencies.skill, this.getRollData()) || 0;
+                    utilitiesManager.evaluateFormulaValueSync(racesEntry.system.proficiencies.skill, this.getRollData()) || 0;
         });
         // now apply best prof values at specific levels
         // v2 gets profs on evenly divided levels, v0/v1 get them that many levels after 1
@@ -858,18 +871,39 @@ export class ARSActor extends Actor {
         // calculate used weapon/non-weapon profs
         let spentWeapon = 0;
         let spentNonWeapon = 0;
+        let spentClasspoints = 0; //typically thief percent points earns for v2
         for (const profItem of this.proficiencies) {
-            spentWeapon += parseInt(profItem.system.cost);
+            spentWeapon += parseInt(profItem.system.proficiencies.cost);
         }
         for (const skillItem of this.skills) {
             spentNonWeapon += parseInt(skillItem.system.features.cost);
+            spentClasspoints += parseInt(skillItem.system.features?.modifiers?.class) || 0;
         }
 
-        data.attributes.proficiencies.weapon.used = spentWeapon;
-        data.attributes.proficiencies.skill.used = spentNonWeapon;
-        data.attributes.proficiencies.weapon.value = weaponProfs;
-        data.attributes.proficiencies.weapon.penalty = nonProfPenalty;
-        data.attributes.proficiencies.skill.value = skillProfs;
+        //TODO: move these outside of system? data is this.system.
+        // data.attributes.proficiencies.weapon.used = spentWeapon;
+        // data.attributes.proficiencies.weapon.value = weaponProfs;
+        // data.attributes.proficiencies.weapon.penalty = nonProfPenalty;
+        // data.attributes.proficiencies.skill.used = spentNonWeapon;
+        // data.attributes.proficiencies.skill.value = skillProfs;
+        // data.attributes.proficiencies.classpoints.used = spentClasspoints;
+        // data.attributes.proficiencies.classpoints.value = classpointsEarned;
+
+        this.proficiency = {
+            weapon: {
+                used: spentWeapon,
+                value: weaponProfs,
+                penalty: nonProfPenalty,
+            },
+            skill: {
+                used: spentNonWeapon,
+                value: skillProfs,
+            },
+            classpoints: {
+                used: spentClasspoints,
+                value: classpointsEarned,
+            },
+        };
     }
 
     /**
@@ -879,7 +913,7 @@ export class ARSActor extends Actor {
      * @param {*} data
      */
     _prepareArmorClass(data) {
-        // console.log("actor.js _prepareArmorClass start", this.name, duplicate(data));
+        // console.log("actor.js _prepareArmorClass start", this.name, foundry.utils.duplicate(data));
 
         const useArmorDamage = game.ars.config.settings.systemVariant == '2' && game.ars.config.settings.useArmorDamage;
         const rollData = this.getRollData();
@@ -977,7 +1011,7 @@ export class ARSActor extends Actor {
             armorMod = -modValue;
         }
         if (data.mods?.formula?.ac?.value) {
-            const modFormulaValue = utilitiesManager.evaluateFormulaValue(data.mods.formula.ac.value, this.getRollData());
+            const modFormulaValue = utilitiesManager.evaluateFormulaValueSync(data.mods.formula.ac.value, this.getRollData());
             armorMod = -modFormulaValue;
         }
         // TODO: add an override like data.mods.ac.baseoverride and ac.valueoverride ?
@@ -999,7 +1033,7 @@ export class ARSActor extends Actor {
             let acDexMod = 0;
             this.classes.forEach((classEntry) => {
                 const newAcDex =
-                    parseInt(utilitiesManager.evaluateFormulaValue(classEntry.system.features.acDexFormula, rollData)) || 0;
+                    parseInt(utilitiesManager.evaluateFormulaValueSync(classEntry.system.features.acDexFormula, rollData)) || 0;
                 if (acDexMod > newAcDex) acDexMod = newAcDex;
             });
 
@@ -1008,7 +1042,7 @@ export class ARSActor extends Actor {
 
         if (data.mods?.formula?.ac?.dex) {
             const dexACOverride = data.mods.formula.ac.dex
-                ? utilitiesManager.evaluateFormulaValue(data.mods.formula.ac.dex, rollData)
+                ? utilitiesManager.evaluateFormulaValueSync(data.mods.formula.ac.dex, rollData)
                 : 0;
             data.armorClass.dex = dexACOverride;
         }
@@ -1041,7 +1075,7 @@ export class ARSActor extends Actor {
 
         // melee/ranged specific AC fields
         let armorRangedBase = data.armorClass.armor;
-        let armorRangedMod = 0;
+        let armorRangedMod = armorMod;
 
         if (data.mods?.ac?.ranged?.base) {
             const modValue = parseInt(data.mods.ac.ranged.base || bestArmor);
@@ -1050,7 +1084,7 @@ export class ARSActor extends Actor {
 
         if (data.mods?.ac?.ranged?.value) {
             const modValue = parseInt(data.mods.ac.ranged.value || 0);
-            armorRangedMod = -modValue;
+            armorRangedMod = armorRangedMod + -modValue;
         }
 
         //------------------
@@ -1065,7 +1099,7 @@ export class ARSActor extends Actor {
             armorRangedModFront = -modValue;
         }
         if (data.mods?.formula?.ac?.ranged?.front?.value) {
-            const modValue = utilitiesManager.evaluateFormulaValue(data.mods.formula.ac.ranged.front.value, rollData);
+            const modValue = utilitiesManager.evaluateFormulaValueSync(data.mods.formula.ac.ranged.front.value, rollData);
             armorRangedModFront = armorRangedModFront + -modValue;
         }
 
@@ -1080,7 +1114,7 @@ export class ARSActor extends Actor {
             armorRangedModRear = -modValue;
         }
         if (data.mods?.formula?.ac?.ranged?.rear?.value) {
-            const modValue = utilitiesManager.evaluateFormulaValue(data.mods.formula.ac.ranged.rear.value, rollData);
+            const modValue = utilitiesManager.evaluateFormulaValueSync(data.mods.formula.ac.ranged.rear.value, rollData);
             armorRangedModRear = armorRangedModRear + -modValue;
         }
 
@@ -1098,19 +1132,19 @@ export class ARSActor extends Actor {
         let armorFrontMod = armorMod;
         if (data.mods?.ac?.front?.value) {
             const modValue = parseInt(data.mods.ac.front.value || 0);
-            armorFrontMod = -modValue;
+            armorFrontMod = armorFrontMod + -modValue;
         }
         if (data.mods?.formula?.ac?.front?.value) {
-            const modValue = utilitiesManager.evaluateFormulaValue(data.mods.formula.ac.front.value, rollData);
+            const modValue = utilitiesManager.evaluateFormulaValueSync(data.mods.formula.ac.front.value, rollData);
             armorFrontMod = armorFrontMod + -modValue;
         }
         let armorRearMod = armorMod;
         if (data.mods?.ac?.rear?.value) {
             const modValue = parseInt(data.mods.ac.rear.value || 0);
-            armorRearMod = -modValue;
+            armorRearMod = armorRearMod + -modValue;
         }
         if (data.mods?.formula?.ac?.rear?.value) {
-            const modValue = utilitiesManager.evaluateFormulaValue(data.mods.formula.ac.rear.value, rollData);
+            const modValue = utilitiesManager.evaluateFormulaValueSync(data.mods.formula.ac.rear.value, rollData);
             armorRearMod = armorRearMod + -modValue;
         }
         //----------------
@@ -1123,7 +1157,7 @@ export class ARSActor extends Actor {
         }
         if (data.mods?.ac?.melee?.value) {
             const modValue = parseInt(data.mods.ac.melee.value || 0);
-            armorMeleeMod = -modValue;
+            armorMeleeMod = armorMeleeMod + -modValue;
         }
 
         let armorMeleeBaseFront = armorMeleeBase;
@@ -1134,26 +1168,26 @@ export class ARSActor extends Actor {
         }
         if (data.mods?.ac?.melee?.front?.value) {
             const modValue = parseInt(data.mods.ac.melee.front.value || 0);
-            armorMeleeModFront = -modValue;
+            armorMeleeModFront = armorMeleeModFront + -modValue;
         }
         if (data.mods?.formula?.ac?.melee?.front?.value) {
-            const modValue = utilitiesManager.evaluateFormulaValue(data.mods.formula.ac.melee.front.value, rollData);
+            const modValue = utilitiesManager.evaluateFormulaValueSync(data.mods.formula.ac.melee.front.value, rollData);
             armorMeleeModFront = armorMeleeModFront + -modValue;
         }
         // mods.formula.ac.melee.front.value
 
         let armorMeleeBaseRear = armorMeleeBase;
-        let armorMeleeModRear = 0;
+        let armorMeleeModRear = armorMod;
         if (data.mods?.ac?.melee?.rear?.base) {
             const modValue = parseInt(data.mods.ac.melee.rear.base || bestArmor);
             if (modValue < armorMeleeBaseRear) armorMeleeBaseRear = modValue;
         }
         if (data.mods?.ac?.melee?.front?.value) {
             const modValue = parseInt(data.mods.ac.melee.rear.value || 0);
-            armorMeleeModRear = -modValue;
+            armorMeleeModRear = armorMeleeModRear + -modValue;
         }
         if (data.mods?.formula?.ac?.melee?.rear?.value) {
-            const modValue = utilitiesManager.evaluateFormulaValue(data.mods.formula.ac.melee.rear.value, rollData);
+            const modValue = utilitiesManager.evaluateFormulaValueSync(data.mods.formula.ac.melee.rear.value, rollData);
             armorMeleeModRear = armorMeleeModRear + -modValue;
         }
 
@@ -1411,7 +1445,7 @@ export class ARSActor extends Actor {
         data.actionInventory = this.items.filter(function (item) {
             if (!item.isIdentified) return false;
             if (item.type === 'spell' && item.system?.attributes?.type.toLowerCase() === 'scroll') return true;
-            if (item.type !== 'spell') return true;
+            if (item.type !== 'spell' && item.system?.actions?.length) return true;
         });
         data.actionInventory.sort(utilitiesManager.sortByRecordName);
 
@@ -1898,7 +1932,7 @@ export class ARSActor extends Actor {
      * @param {object} data - Actor data object
      */
     async _createTokenPrototype(data) {
-        console.log('actor.js _createTokenPrototype', { data }, duplicate(data));
+        console.log('actor.js _createTokenPrototype', { data }, foundry.utils.duplicate(data));
         let createData = {};
 
         // Create prototype token for characters
@@ -1906,7 +1940,7 @@ export class ARSActor extends Actor {
             console.log('actor.js _createTokenPrototype createData:PC');
 
             // Set default values for character tokens
-            mergeObject(createData, {
+            foundry.utils.mergeObject(createData, {
                 'prototypeToken.displayName': CONST.TOKEN_DISPLAY_MODES.ALWAYS, // Always display name
                 'prototypeToken.displayBars': CONST.TOKEN_DISPLAY_MODES.ALWAYS, // Always display bars
                 'prototypeToken.disposition': CONST.TOKEN_DISPOSITIONS.FRIENDLY, // Set disposition as friendly
@@ -1952,7 +1986,7 @@ export class ARSActor extends Actor {
             }
 
             // Set default values for NPC tokens
-            mergeObject(
+            foundry.utils.mergeObject(
                 createData,
                 {
                     'prototypeToken.vision': visionRange ? true : false,
@@ -1972,7 +2006,7 @@ export class ARSActor extends Actor {
             // Create prototype token for lootable objects
         } else if (data.type === 'lootable') {
             // Set default values for lootable tokens
-            mergeObject(
+            foundry.utils.mergeObject(
                 createData,
                 {
                     'prototypeToken.vision': false,
@@ -1982,7 +2016,8 @@ export class ARSActor extends Actor {
                     'prototypeToken.displayBars': CONST.TOKEN_DISPLAY_MODES.NONE, // Do not display bars
                     'prototypeToken.disposition': CONST.TOKEN_DISPOSITIONS.HOSTILE, // Set disposition as hostile
                     'prototypeToken.name': data.name, // Set token name to actor name
-                    'prototypeToken.bar1.-=attribute': null,
+                    // 'prototypeToken.bar1.-=attribute': null,
+                    'prototypeToken.bar1.attribute': '',
                 },
                 { insertValues: true }
             );
@@ -2047,8 +2082,9 @@ export class ARSActor extends Actor {
      * @param {DocumentModificationContext} contextopt Additional context which customizes the creation workflow
      */
     async createEmbeddedDocuments(embeddedName, data, contextopt) {
-        console.trace('actor.js createEmbeddedDocuments create', { embeddedName, data, contextopt });
+        // console.trace('actor.js createEmbeddedDocuments create', { embeddedName, data, contextopt });
 
+        // check for existing same name items and ask for stack?
         for (const newItem of data) {
             const itemsFound = utilitiesManager.findSimilarItem(this, newItem);
             if (itemsFound?.length) {
@@ -2078,7 +2114,7 @@ export class ARSActor extends Actor {
         }
         // if we didnt splice (dups) everything out then we continue
         if (data.length) {
-            console.trace();
+            // console.trace();
             if (embeddedName === 'Item') {
                 // console.log("actor.js createEmbeddedDocuments checking for sub-items");
                 for (const source of data) {
@@ -2090,7 +2126,7 @@ export class ARSActor extends Actor {
                         if (!ARS.levelBasedSubitemTypes.includes(source.type))
                             for (const subItem of source.system.itemList) {
                                 const subItemId = subItem.uuid.split('.').pop();
-                                console.log('actor.js createEmbeddedDocuments sub-item', { subItem, subItemId });
+                                // console.log('actor.js createEmbeddedDocuments sub-item', { subItem, subItemId });
                                 // we manage 'class' subitems as characters level up
                                 // so if it's a class item we skip it and if the id is same as us we skip it
                                 if (subItemId !== source._id) {
@@ -2106,9 +2142,9 @@ export class ARSActor extends Actor {
                                     if (newSubItem) {
                                         const newItemData = foundry.utils.deepClone(newSubItem.toObject());
                                         // newItemData.id = subItemId;
-                                        newItemData.sourceuuid = newSubItem.uuid;
                                         // console.log("actor.js createEmbeddedDocuments", { newItemData });
                                         if (newItemData) {
+                                            newItemData.system.sourceUuid = subItem.uuid;
                                             newItemData.system.quantity = subItem.quantity;
                                             createSubItems.push(newItemData);
                                         }
@@ -2315,7 +2351,7 @@ export class ARSActor extends Actor {
             return super.testUserPermission(user, permission, options);
         }
         if ([1, 'LIMITED'].includes(permission) && !options) {
-            return this.permission >= CONST.DOCUMENT_PERMISSION_LEVELS.LIMITED;
+            return this.permission >= CONST.DOCUMENT_OWNERSHIP_LEVELS.LIMITED;
         }
         return super.testUserPermission(user, permission, options);
     }
@@ -2483,7 +2519,7 @@ export class ARSActor extends Actor {
                         } else {
                             // Clear the provision id if not available
                             this.update({
-                                [`system.details.provisions.-=${type}`]: null,
+                                [`system.details.provisions.${type}`]: '',
                             });
                         }
                     }
@@ -2844,7 +2880,7 @@ export class ARSActor extends Actor {
 
         // get effect potency to hit formula
         const potencyFormulaValue = this.system.mods?.formula?.potency?.attack
-            ? utilitiesManager.evaluateFormulaValue(this.system.mods.formula.potency?.attack, this.getRollData())
+            ? utilitiesManager.evaluateFormulaValueSync(this.system.mods.formula.potency?.attack, this.getRollData())
             : 0;
         if (potencyFormulaValue && !isNaN(potencyFormulaValue)) magicPotencyModifier += potencyFormulaValue;
 
@@ -2873,7 +2909,7 @@ export class ARSActor extends Actor {
 
         // check for formula style (effects)
         const potencyResistFormula =
-            utilitiesManager.evaluateFormulaValue(this.system.mods?.formula?.potency?.resist, this.getRollData()) || 0;
+            utilitiesManager.evaluateFormulaValueSync(this.system.mods?.formula?.potency?.resist, this.getRollData()) || 0;
         if (potencyResistFormula && !isNaN(potencyResistFormula)) potencyResist += potencyResistFormula;
 
         // all added together, return
@@ -3169,7 +3205,7 @@ export class ARSActor extends Actor {
 
     /** this is used in _preUpdate() to make sure max hps is correctly set */
     _getClassHPData(actor = this) {
-        // console.log("actor.js _getClassHPData", duplicate(actor));
+        // console.log("actor.js _getClassHPData", foundry.utils.duplicate(actor));
         let updates = null;
         const systemVariant = ARS.settings.systemVariant;
         if (this.activeClasses) {
@@ -3200,7 +3236,10 @@ export class ARSActor extends Actor {
                     const usehpConFormula = classEntry.system.features.hpConFormula ? true : false;
                     const hpBonusConResult =
                         parseInt(
-                            utilitiesManager.evaluateFormulaValue(classEntry.system.features.hpConFormula, this.getRollData())
+                            utilitiesManager.evaluateFormulaValueSync(
+                                classEntry.system.features.hpConFormula,
+                                this.getRollData()
+                            )
                         ) || 0;
                     const lastHDLevel = parseInt(classEntry.system.features.lasthitdice) ?? 999;
                     let advancementArray = Object.values(classEntry.system.advancement);
@@ -4025,7 +4064,7 @@ export class ARSActor extends Actor {
     makeAllItemsSavingsThrow(againstType = 'Crush') {
         for (const item of this.inventoryItems) {
             const saveTarget = ARS.itemSaves[item.getItemMaterialType()][againstType];
-            const saveResult = utilitiesManager.evaluateFormulaValueAsync('1d20', this.getRollData());
+            const saveResult = utilitiesManager.evaluateFormulaValueSync('1d20', this.getRollData());
             const success = saveResult >= saveTarget;
             if (success) {
             } else {

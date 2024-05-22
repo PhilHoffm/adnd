@@ -1,3 +1,4 @@
+{{log "proficiency-sheet.hbs" this}}
 <form class="{{cssClass}}" autocomplete="off">
 
     {{!-- {{log "proficiency-sheet, actor---->" actor}} 
@@ -46,8 +47,8 @@
                         </div>
                     </div>
                     <div class="flexrow">
-                        <div class="short-field"> <input type="number" name="system.cost" value="{{system.cost}}"
-                                data-dtype="Number" /> </div>
+                        <div class="short-field"> <input type="number" name="system.proficiencies.cost"
+                                value="{{system.proficiencies.cost}}" data-dtype="Number" /> </div>
                         <div class=""> <input type="text" name="system.hit" value="{{system.hit}}" /> </div>
                         <div class=""> <input type="text" name="system.damage" value="{{system.damage}}" /> </div>
                         <div class=""> <input type="number" name="system.speed" value="{{system.speed}}"
@@ -69,7 +70,7 @@
                         <li class="flexrow" data-index="{{index}}">
                             <select name="system.appliedto.{{index}}.id">
                                 <option value="">{{localize "ARS.none"}}</option>
-                                {{selectOptions @root.actor.weapons selected=appliedvalue.id nameAttr="id" labelAttr="name" localize=true}}
+                                {{selectOptions @root.actor.weapons selected=appliedvalue.id valueAttr="id" labelAttr="name" localize=true}}
                             </select>
                             <div class="class-rank-remove short-field">
                                 <a class="proficiency-controls remove-appliedto"

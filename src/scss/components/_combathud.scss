@@ -53,6 +53,7 @@
 
     .window-header {
         background: var(--ars_purple_dark);
+        border-bottom: none !important;
     }
 
     .window-content {
@@ -88,38 +89,15 @@
             padding: 2px 0px 2px 8px;
             background-color: var(--ars_navy);
         }
-        .mini-hud-initiative {
-            a {
-                padding-right: 5px;
-            }
-            .initiative-control.roll {
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                animation: pulseAnimation 2s infinite;
-            }
-            .initiative-control.end-turn {
-                // display: inline-flex;
-                // align-items: center;
-                // justify-content: center;
-                animation: combinedPulseFlashEffect 4s infinite;
-            }
-            .initiative-control:hover i {
-                transform: scale(1.5); /* Scale the icon to 130% of its size */
-                transition: transform 0.3s ease; /* Smooth transition for the transform */
-            }
-
-            padding: 2px 0px 2px 8px;
-            background-color: var(--ars_purple_dark);
-        }
     }
 
     $effect-image-size: 24px;
     .mini-hud-effect {
-        padding: 1px;
-        background-color: var(--ars_purple_dark);
         display: flex;
         justify-content: flex-start;
+        flex-wrap: wrap;
+        padding: 3px;
+        background-color: var(--ars_purple_dark);
 
         .effect {
             margin-left: 8px;
@@ -150,6 +128,21 @@
         display: flex;
         flex-direction: row;
         flex-flow: wrap;
+
+        .vertical-bar {
+            display: flex;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            width: 25px; /* Width of the bar */
+            padding: 5px;
+            background-color: var(--ars_navy);
+            font-size: var(--font-size-12);
+            color: white; /* Text color */
+            height: 50px;
+            writing-mode: vertical-lr; /* Make text vertical */
+            transform: rotate(180deg); /* Flip text to be readable bottom to top */
+        }
 
         legend {
             color: white;
@@ -200,6 +193,7 @@
         .item-name {
             color: #fff;
             background: var(--color-border-dark-1);
+            background-color: rgba(0, 0, 0, 0.5); /* Grey background with 50% transparency */
             height: 15px;
             position: relative;
             top: 32px;
@@ -241,9 +235,79 @@
 
                 .action-name {
                     border: 0.5px solid #666;
+                    background-color: rgba(0, 0, 0, 0.25); /* black background with 25% transparency */
                     text-align: center;
-                    font-size: 0.8em;
+                    font-size: 0.7em;
+                    // overflow: hidden;
+                    // text-overflow: ellipsis;
                 }
+
+                //
+                // combat mini-hud init controls start here
+                //
+                .mini-action-init,
+                .mini-action-delayturn,
+                .mini-action-endturn {
+                    position: relative;
+                    background-color: var(--ars_purple_dark);
+                }
+
+                .mini-action-init i,
+                .mini-action-delayturn i,
+                .mini-action-endturn i {
+                    position: absolute;
+                    font-size: 32px;
+                    top: 2px;
+                }
+
+                .initiative-control.roll {
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    animation: pulseAnimation 2s;
+                    animation-iteration-count: 3;
+                }
+                .initiative-control.end-turn {
+                    animation: combinedPulseFlashEffect 4s;
+                    animation-iteration-count: 3;
+                }
+                .initiative-control:hover i {
+                    transform: scale(1.5); /* Scale the icon to 130% of its size */
+                    transition: transform 0.3s ease; /* Smooth transition for the transform */
+                }
+
+                .mini-action-init i {
+                    color: rgb(2, 155, 65);
+                    font-size: 32px;
+                    left: 7px;
+                }
+
+                .mini-action-delayturn i {
+                    color: rgb(233, 165, 38);
+                    font-size: 32px;
+                    position: absolute;
+                    left: 10px;
+                }
+
+                .mini-action-endturn i {
+                    color: rgb(250, 0, 0);
+                    font-size: 32px;
+                    position: absolute;
+                    left: 10px;
+                }
+
+                .mini-action-init .item-name,
+                .mini-action-endturn .item-name {
+                    top: 22px;
+                    height: auto;
+                }
+                .mini-action-delayturn .item-name {
+                    top: 34px;
+                    height: auto;
+                }
+                //
+                // combat mini-hud init controls
+                //
             }
         }
     } // end action-buttons-menu

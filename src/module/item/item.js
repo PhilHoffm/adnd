@@ -13,6 +13,19 @@ import * as debug from '../debug.js';
  * @extends {Item}
  */
 export class ARSItem extends Item {
+    // /** @inheritDoc */
+    // static defineSchema() {
+    //     const fields = foundry.data.fields;
+    //     return foundry.utils.mergeObject(super.defineSchema(), {
+    //         ...itemDescriptionSchema.defineSchema(),
+    //         ...itemDetailsSchema.defineSchema(),
+    //         itemARSTEST: new fields.StringField({ initial: 'Bob123' }),
+    //         alias: new fields.StringField(),
+    //         name: new fields.StringField(),
+    //         type: new fields.StringField(),
+    //     });
+    // }
+
     chatTemplate = {
         // "armor": "systems/ars/templates/chat/parts/chatCard-armor.hbs",
         skill: 'systems/ars/templates/chat/parts/chatCard-skill.hbs',
@@ -25,11 +38,11 @@ export class ARSItem extends Item {
 
     /**@override */
     async _onUpdate(data, options, id) {
-        console.log('item.js _onUpdate', { data, options, id });
+        // console.log('item.js _onUpdate', { data, options, id });
         await super._onUpdate(data, options, id);
         if (game.user.id !== id) return;
 
-        if (game.user.isGM) {
+        if (game.user.isDM) {
             // console.log('hooks.js updateItem', { item, context, diff, id });
             if (
                 this.actor &&
@@ -145,7 +158,7 @@ export class ARSItem extends Item {
 
         //TODO: find a place to do sanity checks on these missing entries
         // if (removedItems.length) {
-        //     const bundle = duplicate(this.system.itemList);
+        //     const bundle = foundry.utils.duplicate(this.system.itemList);
         //     const filteredItems = bundle.filter((item) => !removedItems.includes(item.id));
         //     await this.update({ 'system.itemList': filteredItems });
         // }
@@ -186,7 +199,7 @@ export class ARSItem extends Item {
             for (const prof of profs) {
                 if (prof.system?.attributes?.conditionals)
                     for (const cond of Object.values(prof.system.attributes.conditionals)) {
-                        conditionals.push(mergeObject(cond, { name: prof.name }));
+                        conditionals.push(foundry.utils.mergeObject(cond, { name: prof.name }));
                     }
             }
         }
@@ -355,7 +368,7 @@ export class ARSItem extends Item {
 
         const sourceKeyTag = this.uuid;
         let chatData = {
-            user: game.user.id,
+            author: game.user.id,
             speaker: ChatMessage.getSpeaker({ actor: data.sourceActor }),
             flags: { 'ars.chatCard.sourceId': sourceKeyTag },
         };
@@ -585,7 +598,7 @@ export class ARSItem extends Item {
 
     /**
      * Method to play audio.
-     * Utilizes the AudioHelper.play() function.
+     * Utilizes the foundry.audio.AudioHelper.play() function.
      */
     playAudio() {
         // Use optional chaining to ensure that system, audio, and file properties exist
@@ -602,9 +615,9 @@ export class ARSItem extends Item {
                 volume: parseFloat(this.system.audio?.volume) || 0.5,
             };
 
-            // Play the audio file using AudioHelper.play()
+            // Play the audio file using foundry.audio.AudioHelper.play()
             // The second parameter is a boolean for autoplay. Setting it as false to manually control the audio playback
-            AudioHelper.play(audioConfig, false);
+            foundry.audio.AudioHelper.play(audioConfig, false);
         }
     }
 
@@ -622,7 +635,7 @@ export class ARSItem extends Item {
             // Checks if roll mode is valid
             if (validRollModes.includes(rollMode)) {
                 // Sets timeout to delay audio playing, 3D dice animation requires longer delay
-                const delay = game.dice3d ? 2500 : 0;
+                const delay = game.dice3d ? 300 : 0;
 
                 // Promise to play audio after a delay
                 utilitiesManager.delayExecution(() => {
@@ -636,8 +649,8 @@ export class ARSItem extends Item {
                     // If roll is public, audio is played to all users
                     const isPublicRoll = rollMode === 'publicroll';
 
-                    // Call AudioHelper to play audio
-                    AudioHelper.play(audioParams, isPublicRoll);
+                    // Call foundry.audio.AudioHelper to play audio
+                    foundry.audio.AudioHelper.play(audioParams, isPublicRoll);
                 }, delay);
             }
         }

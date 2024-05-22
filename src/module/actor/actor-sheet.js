@@ -12,6 +12,11 @@ import { ViewState } from '../viewstate.js';
  * @extends {ActorSheet}
  */
 export class ARSActorSheet extends ActorSheet {
+    // foundry.applications.api.HandlebarsApplicationMixin(foundry.applications.sheets.ActorSheetV2) {
+    // foundry.applications.api.HandlebarsApplicationMixin(
+    // foundry.applications.sheets.ActorSheetV2
+    // )
+
     // constructor(...args) {
     //   super(...args);
     //   // for use later
@@ -19,7 +24,7 @@ export class ARSActorSheet extends ActorSheet {
 
     /** @override */
     static get defaultOptions() {
-        return mergeObject(super.defaultOptions, {
+        return foundry.utils.mergeObject(super.defaultOptions, {
             classes: ['ars', 'sheet', 'actor', 'actor-sheet'],
             template: 'systems/ars/templates/actor/character-sheet.hbs',
             actor: this.actor, // for actor access in character-sheet.hbs
@@ -79,15 +84,12 @@ export class ARSActorSheet extends ActorSheet {
             // Check if the actor has any actions or action inventory
             hasActions:
                 this.actor.system?.actions?.length > 0 ||
-                this.actor.actionInventory.some((item) => item.system?.actions?.length > 0),
+                this.actor.actionInventory?.some((item) => item.system?.actions?.length > 0),
 
             attackMatrixIds: ARS.matrixIds[variant],
         };
 
         if (this.actor.isOwner) {
-            // Prepare active effects
-            // dataBundle.effects = prepareActiveEffectCategories(this.actor.effects);
-
             // Prepare ability and save labels, weapon proficiency indicators, and matrix
             this._prepareAbilityAndSaveLabels(dataBundle);
             this._prepareWeaponProficiencyIndicator(dataBundle);
@@ -95,10 +97,6 @@ export class ARSActorSheet extends ActorSheet {
         }
         // prepare memorization data (range/aoe/vsm/etc)
         // await this.actor._prepareMemorization(this.actor.system);
-
-        // Initialize source names for actor effects
-        // const sourceNamePromises = this.actor.effects.map(ae => ae._getSourceName());
-        // await Promise.allSettled(sourceNamePromises);
 
         // Populate formula evaluations and prepare action items
         await actionManager.populateFormulaEvals(this.actor, this.actor.system.actions);
@@ -215,8 +213,8 @@ export class ARSActorSheet extends ActorSheet {
             }
         }
 
-        async function handleLootItem(event, data, sourceActor, item) {
-            // const item = await getItemFromUuid(data.uuid);
+        async function handleLootItem(event, context, sourceActor, item) {
+            // const item = await getItemFromUuid(context.uuid);
             if (!item) return null;
 
             const count = item.system?.quantity || 1;
@@ -234,8 +232,9 @@ export class ARSActorSheet extends ActorSheet {
 
             if (!lootCount) return;
 
-            data.data = item.toObject();
-            data.data.system.quantity = lootCount;
+            context.data = item.toObject();
+            context.data.system.quantity = lootCount;
+            context.data.system.sourceUuid = data.uuid;
 
             // const sourceActor = await getSourceActor(data.actorUuid);
             // await handleSourceActor.call(this, sourceActor, item, lootCount);
@@ -248,7 +247,7 @@ export class ARSActorSheet extends ActorSheet {
                 ChatMessage.getSpeaker({ actor: this.actor }),
                 `Acquired Item`,
                 `${this.actor.name} received ${lootCount} ${itemName} from ${sourceActor?.name ?? UNKNOWN_SOURCE}.`,
-                data.data.img,
+                context.data.img,
                 {
                     flags: {
                         world: {
@@ -674,6 +673,9 @@ export class ARSActorSheet extends ActorSheet {
             btnToggleSearchControls = html.find('.btn_toggle_search'),
             btnCollapsible = html.find('.ars_clps'),
             btnSyncOwnedSpells = html.find('.sync-owned-spells'),
+            btnToggleItemMagic = html.find('.item-show-magic'),
+            btnToggleItemIdentified = html.find('.item-show-identified'),
+            btnItemQuantity = html.find('.item-quantity-control'),
             btnCreateItem = html.find('.item-create');
 
         // do this so the search box is default collapsed view
@@ -803,9 +805,10 @@ export class ARSActorSheet extends ActorSheet {
 
                 if (type) {
                     if (await dialogManager.confirm(`Remove daily ${type} item`, 'Confirm')) {
-                        this.actor.update({
-                            [`system.details.provisions.-=${type}`]: null,
+                        await this.actor.update({
+                            [`system.details.provisions.${type}`]: null,
                         });
+                        console.log('');
                     }
                 }
             });
@@ -939,6 +942,12 @@ export class ARSActorSheet extends ActorSheet {
                 return false;
             });
 
+            // btnToggleItemMagic = html.find('.item-show-magic'),
+            btnToggleItemMagic.click(this.#toggleItemMagic.bind(this));
+            // btnToggleItemIdentified = html.find('.item-show-identified'),
+            btnToggleItemIdentified.click(this.#toggleItemIdentification.bind(this));
+            // btnItemQuantity = html.find('.item-quantity-control'),
+            btnItemQuantity.click(this.#setItemQuantity.bind(this));
             // filter
             selFilter.change(function () {
                 const filter = this.value;
@@ -1064,6 +1073,56 @@ export class ARSActorSheet extends ActorSheet {
         this._disableOverriddenFields(html);
     }
 
+    /**
+     *  toggle item magic state
+     * @param {*} event
+     * @returns
+     */
+    async #toggleItemMagic(event) {
+        if (!game.user.isGM) return;
+        const li = $(event.currentTarget).closest('.item');
+        const item = this.actor.items.get(li.data('itemId'));
+        const oldValue = item.system.attributes.magic;
+        if (await dialogManager.confirm(`Toggle magic state for ${item.name}?`, 'Toggle Magic'))
+            item.update({ 'system.attributes.magic': !oldValue });
+    }
+
+    /**
+     * toggle item identified state
+     * @param {*} event
+     * @returns
+     */
+    async #toggleItemIdentification(event) {
+        if (!game.user.isGM) return;
+        const li = $(event.currentTarget).closest('.item');
+        const item = this.actor.items.get(li.data('itemId'));
+        const oldValue = item.system.attributes.identified;
+        if (await dialogManager.confirm(`Toggle identified state for ${item.name}?`, 'Toggle Magic'))
+            item.update({ 'system.attributes.identified': !oldValue });
+    }
+
+    /**
+     * set item quantity value
+     * @param {*} event
+     * @returns
+     */
+    async #setItemQuantity(event) {
+        const li = $(event.currentTarget).closest('.item');
+        const item = this.actor.items.get(li.data('itemId'));
+        const oldValue = item.system.quantity;
+        const newValue = await dialogManager.getQuantity(
+            0,
+            Infinity,
+            oldValue,
+            `New Quantity`,
+            `Quantity for ${item.name}`,
+            'Update',
+            'Cancel'
+        );
+        if (newValue == undefined) return;
+        item.update({ 'system.quantity': newValue });
+        console.warn(`${game.user.name} changed quantity of ${item.name} to ${newValue} on ${item.actor.name}`, { item });
+    }
     /**
      *
      * Context menu to modify items owned by actor
@@ -1284,7 +1343,7 @@ export class ARSActorSheet extends ActorSheet {
             };
 
             // get spellInfo on this actor to modify.
-            const spellInfo = duplicate(this.actor.system.spellInfo);
+            const spellInfo = foundry.utils.duplicate(this.actor.system.spellInfo);
             // Iterating over the spellNames object to call helperFindSpells for each spell type
             Object.entries(spellNames).forEach(([spellType, spellNameList]) => {
                 if (!spellNameList) return;
@@ -1569,8 +1628,8 @@ export class ARSActorSheet extends ActorSheet {
      */
     async _applyExperience(event) {
         console.log('actor-sheet.js _applyExperience', { event });
-        const xpToApply = this.actor.system.applyxp;
-        const xp = this.actor.system.xp;
+        const xpToApply = this.actor.system.details.applyxp;
+        const xp = this.actor.system.details.xp;
         const classCount = this.actor.getActiveClassCount();
         if (!classCount) ui.notifications.error(`No class to apply experience towards.`);
         if (xpToApply > 0 && classCount > 0) {
@@ -1588,15 +1647,15 @@ export class ARSActorSheet extends ActorSheet {
                 <div><h2>Applied Experience</h2></div>    
                 <div>${this.actor.name} applied ${xpModifiedPerClass} experience to ${classEntry.name}</div>
             `,
-                        user: game.user.id,
+                        author: game.user.id,
                         speaker: ChatMessage.getSpeaker({ actor: this.actor }),
-                        type: game.ars.const.CHAT_MESSAGE_TYPES.OTHER,
+                        style: game.ars.const.CHAT_MESSAGE_STYLES.OTHER,
                     };
                     ChatMessage.create(chatData);
                 }
             });
             // applyxp used, reset to 0
-            this.actor.update({ 'system.applyxp': 0 });
+            this.actor.update({ 'system.details.applyxp': 0 });
         }
     }
 
@@ -1678,11 +1737,6 @@ export class ARSActorSheet extends ActorSheet {
 
         if (actionToPerform) {
             let memSlots = foundry.utils.deepClone(this.actor.system.spellInfo.memorization);
-            // if (memSlots[type][level][index].cast && !game.user.isGM)
-            //   return ui.notifications.error(`GM is required to toggle use or remove memorized spell for spell slots once it's been used.`)
-
-            // if (await dialogManager.confirm(`Are you sure you want to ${actionToPerform} this spell?`)) {
-
             let confirmed = false;
             confirmed = await dialogManager.confirm(`Are you sure you want to ${actionToPerform} this spell?`);
             switch (actionToPerform) {
@@ -1774,8 +1828,10 @@ export class ARSActorSheet extends ActorSheet {
                     name: itemSource.name,
                     type: 'proficiency',
                     // img: CONFIG.ARS.icons.general.proficiency.weapon,
-                    data: {
-                        cost: 1,
+                    system: {
+                        proficiencies: {
+                            cost: 1,
+                        },
                         appliedto: [{ id: itemSource.id }],
                         description: `Auto-created for ${itemSource.name}`,
                     },
@@ -2167,7 +2223,7 @@ export class ARSActorSheet extends ActorSheet {
             // dataBundle, advancementBundle, advancement =
             //   this._reconfigureHealth(sourceClass, dataBundle, advancementBundle, advancement, levelup);
             await this._configureHealth(sourceClass, advancementBundle, advancement, levelup, processingDrop);
-            // console.log("actor-sheet.js", "_updateForLevelChange dataBundle=--", duplicate(dataBundle));
+            // console.log("actor-sheet.js", "_updateForLevelChange dataBundle=--", foundry.utils.duplicate(dataBundle));
 
             // pop last entry in advancement records if removing level
             if (!levelup) {
@@ -2238,7 +2294,7 @@ export class ARSActorSheet extends ActorSheet {
                 const levelIndex = advancement.level - 1;
 
                 const hpFormula = currentRanks[levelIndex].hdformula;
-                const roll = await new Roll(String(hpFormula), this.actor.getRollData()).roll({ async: true });
+                const roll = await new Roll(String(hpFormula), this.actor.getRollData()).evaluate();
                 let speaker = ChatMessage.getSpeaker({ actor: this.actor });
                 // we calculate hp based on number classes/etc in _prepareClassData using the advancement[] array
                 const addHP = roll.total;
@@ -2268,7 +2324,7 @@ export class ARSActorSheet extends ActorSheet {
             }
         }
 
-        // console.log("actor-sheet.js", "_configureHealth dataBundle=--", duplicate(dataBundle));
+        // console.log("actor-sheet.js", "_configureHealth dataBundle=--", foundry.utils.duplicate(dataBundle));
     }
 
     /**
