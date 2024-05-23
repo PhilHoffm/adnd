@@ -52,8 +52,8 @@
     }
 
     .window-header {
-        background: var(--ars_purple_dark);
-        border-bottom: none !important;
+        background: var(--ars_purple_dark_header);
+        border-bottom: none;
     }
 
     .window-content {
@@ -75,20 +75,35 @@
             opacity: 0.5;
         }
     }
+
+    .mini-combat-hud-subheader {
+        display: flex;
+        // grid-template-columns: 35% 65%;
+        // grid-template-rows: 1fr;
+        // column-gap: 5px;
+        background-color: var(--ars_purple_darker);
+        font-size: 0.85em;
+    }
+
     /* Specific styling for elements under 'mini-hud-sa' and 'mini-hud-sd' classes */
     .specials-group {
         color: white;
         overflow-wrap: break-word; /* Allows the text to wrap onto the next line */
 
         .mini-hud-sa {
-            padding: 2px 0px 2px 8px;
-            background-color: rgb(128, 39, 39);
+            padding: 8px 0px 2px 8px;
         }
 
         .mini-hud-sd {
-            padding: 2px 0px 2px 8px;
-            background-color: var(--ars_navy);
+            padding: 8px 0px 2px 8px;
         }
+    }
+
+    .mini-hud-sdsa-features .specials-group {
+        display: flex;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        padding: 5px;
     }
 
     $effect-image-size: 24px;
@@ -97,7 +112,6 @@
         justify-content: flex-start;
         flex-wrap: wrap;
         padding: 3px;
-        background-color: var(--ars_purple_dark);
 
         .effect {
             margin-left: 8px;
@@ -134,8 +148,7 @@
             justify-content: center;
             text-align: center;
             overflow: hidden;
-            width: 25px; /* Width of the bar */
-            padding: 5px;
+            width: 15px; /* Width of the bar */
             background-color: var(--ars_navy);
             font-size: var(--font-size-12);
             color: white; /* Text color */
@@ -194,15 +207,15 @@
             color: #fff;
             background: var(--color-border-dark-1);
             background-color: rgba(0, 0, 0, 0.5); /* Grey background with 50% transparency */
-            height: 15px;
             position: relative;
-            top: 32px;
             overflow: hidden;
+            max-height: 36px;
+            font-size: 0.85em;
         }
 
         .hud-actions {
             pointer-events: all;
-            margin: 2px;
+            // margin: 2px;
 
             .mini-actions-buttons {
                 margin-bottom: 4px;
@@ -249,7 +262,7 @@
                 .mini-action-delayturn,
                 .mini-action-endturn {
                     position: relative;
-                    background-color: var(--ars_purple_dark);
+                    background-color: var(--ars_purple_darker);
                 }
 
                 .mini-action-init i,

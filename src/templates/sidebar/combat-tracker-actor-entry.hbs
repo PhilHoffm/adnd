@@ -2,7 +2,6 @@
 {{!-- {{log "combat-tracker-actor-entry.hbs user" user}}
 {{log "combat-tracker-actor-entry.hbs turn" turn}}
 {{log "combat-tracker-actor-entry.hbs cturn" cturn}} --}}
-
 {{!-- {{log "combat-tracker-actor-entry.hbs this.combatant.token>>>" this.combatant.token}} --}}
 
 <li class="combatant actor directory-item flexrow {{this.css}}" data-combatant-id="{{this.id}}">
@@ -42,7 +41,6 @@
                         <i class="fas fa-hourglass-end" style="color: white;"></i></a>
                 {{/if}}
             {{/if}}
-
 
             <div class="token-effects">
                 {{#each this.effects}}

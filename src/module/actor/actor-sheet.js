@@ -6,6 +6,7 @@ import * as utilitiesManager from '../utilities.js';
 import * as dialogManager from '../dialog.js';
 import * as debug from '../debug.js';
 import { ViewState } from '../viewstate.js';
+import { ARSItem } from '../item/item.js';
 
 /**
  * Extend the basic ActorSheet with some very simple modifications
@@ -651,6 +652,7 @@ export class ARSActorSheet extends ActorSheet {
             btnItemView = html.find('.item-view'),
             btnItemDelete = html.find('.item-delete'),
             btnAbilityCheck = html.find('.ability-check'),
+            btnAbilitySkillCheck = html.find('.ability-skill-check'), // todo: comma seperated different keys for different variants,
             btnSaveCheck = html.find('.save-check'),
             btnSpellCardRoll = html.find('.spellCard-roll'),
             btnChatCardRoll = html.find('.chatCard-roll'),
@@ -872,6 +874,75 @@ export class ARSActorSheet extends ActorSheet {
                     event: event,
                 }).makeAbilityCheckRoll(abilityType, 'd20', false, true);
             });
+
+            // rollable ability based skill checks
+            btnAbilitySkillCheck.click((event) => {
+                // todo: open doors has two seperate rolls
+                // I could put target values into an array and just roll both or allow some type of choice
+                const element = event.currentTarget;               
+                const field = element.getAttribute('data-field');
+                const systemVariant = parseInt(game.ars.config.settings.systemVariant);                
+                let targetValue = element.getAttribute('data-value');
+                let rollFormula = 'd100';
+                let rollType = 'descending';
+                let name = '';               
+
+                // todo: localization of names ?
+                switch (field) {
+                    case 'bendbars':
+                        name = 'Bend Bars';
+                        break;
+                    case 'open':
+                        name = 'Open Doors';
+                        const strengthValue = this.actor.computedStrengthValue;
+                        const strengthData = ARS.strengthTable[systemVariant][strengthValue];
+                        const openDoorData = strengthData[4];
+
+                        // osric and variant 1
+                        if (systemVariant !== 2) {
+                            rollFormula = openDoorData[0];
+                            targetValue = openDoorData[1];                                                    
+                        } 
+                        // variant 2
+                        else {                        
+                            rollFormula = 'd20';
+                            targetValue = openDoorData[0];                            
+                        }
+
+                        break;
+                    case 'survival':
+                        name = 'Resurrection Survival';
+                        break;
+                    case 'shock':
+                        name = 'System Shock';
+                        break;
+                    case 'chance':
+                        name = 'Learn Spell';
+                        break;
+                }
+
+                if (isNaN(targetValue)) return;
+
+                // Prepare the temp skill item
+                const itemData = {
+                    name: name,
+                    type: 'skill',
+                    data: {
+                        features: {
+                            type: rollType,
+                            target: targetValue,
+                            formula: rollFormula,
+                        },
+                    },
+                };
+
+                const tempItem = new ARSItem(itemData, { temporary: true });
+
+                new ARSDice(this.actor, tempItem, {
+                    event: event,
+                }).makeSkillRoll();
+            });
+
             btnSaveCheck.click((event) => {
                 event.preventDefault();
                 const element = event.currentTarget;
