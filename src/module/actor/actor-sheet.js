@@ -874,23 +874,38 @@ export class ARSActorSheet extends ActorSheet {
 
             // rollable ability based skill checks
             btnAbilitySkillCheck.click((event) => {
-                // get target value as array in the case of multi-values - like open doors
-                const element = event.currentTarget;
-                const targetValue = +element.getAttribute('data-value').split(',')[0];
+                // todo: open doors has two seperate rolls
+                // I could put target values into an array and just roll both or allow some type of choice
+                const element = event.currentTarget;               
+                const field = element.getAttribute('data-field');
+                const systemVariant = parseInt(game.ars.config.settings.systemVariant);                
+                let targetValue = element.getAttribute('data-value');
                 let rollFormula = 'd100';
                 let rollType = 'descending';
-                let name = '';
-                if (isNaN(targetValue)) return;
+                let name = '';               
 
-                // todo: localization ?
-                const field = element.classList[0];
+                // todo: localization of names ?
                 switch (field) {
                     case 'bendbars':
                         name = 'Bend Bars';
                         break;
-                    case 'open':                        
+                    case 'open':
                         name = 'Open Doors';
-                        rollFormula = 'd20';
+                        const strengthValue = this.actor.computedStrengthValue;
+                        const strengthData = ARS.strengthTable[systemVariant][strengthValue];
+                        const openDoorData = strengthData[4];
+
+                        // osric and variant 1
+                        if (systemVariant !== 2) {
+                            rollFormula = openDoorData[0];
+                            targetValue = openDoorData[1];                                                    
+                        } 
+                        // variant 2
+                        else {                        
+                            rollFormula = 'd20';
+                            targetValue = openDoorData[0];                            
+                        }
+
                         break;
                     case 'survival':
                         name = 'Resurrection Survival';
@@ -903,15 +918,17 @@ export class ARSActorSheet extends ActorSheet {
                         break;
                 }
 
+                if (isNaN(targetValue)) return;
+
                 // Prepare the temp skill item
                 const itemData = {
                     name: name,
                     type: 'skill',
                     data: {
-                        features: { 
-                            type: rollType, 
-                            target: targetValue, 
-                            formula: rollFormula 
+                        features: {
+                            type: rollType,
+                            target: targetValue,
+                            formula: rollFormula,
                         },
                     },
                 };

@@ -148,9 +148,9 @@ export class ARSActor extends Actor {
     get encumbrance() {
         // Parse system variant configuration setting to an integer
         const systemVariant = parseInt(game.ars.config.settings.systemVariant);
-
+      
         // Compute strength value based on ability
-        const strengthValue = this.computedStrengthValue();
+        const strengthValue = this.computedStrengthValue;
 
         switch (systemVariant) {
             /**
@@ -272,7 +272,7 @@ export class ARSActor extends Actor {
      *
      * @returns index
      */
-    computedStrengthValue() {
+     get computedStrengthValue() {
         const str = this.system.abilities.str;
         // If the value isn't 18 or there's no percent, simply return the value
         if (str.value !== 18 || str.percent <= 0) return str.value;
