@@ -612,15 +612,19 @@ export class ARSCombat extends Combat {
                 foundry.audio.AudioHelper.play({ src: initTurnSound, volume: initVolumeSound });
             }
 
+            // always 'select' on turn - no matter if pan/zoom is on
             const panOnInitiative = game.settings.get('ars', 'panOnInitiative');
+            if (token.isOwner) {
+                token?.object?.control({ releaseOthers: true });
+            }
+
+            // pan and zoom
             if (panOnInitiative && token.isOwner) {
                 canvas.animatePan({ x: token.x, y: token.y, scale: Math.max(1, canvas.stage.scale.x), duration: 1000 });
                 // canvas.animatePan({ x: token.data.x, y: token.data.y, scale: Math.max(1, canvas.stage.scale.x), duration: 1000 });
-
                 // this will select the token so vision/etc is updated
                 // if you use the pan option it will instant pan, not the slow method as above
-                // token?.object?.control({ releaseOthers: true, pan: panOnInitiative });
-                token?.object?.control({ releaseOthers: true });
+                // token?.object?.control({ releaseOthers: true, pan: panOnInitiative });                 
             }
 
             // const turnCount = foundry.utils.getProperty(updateData, "turn");
