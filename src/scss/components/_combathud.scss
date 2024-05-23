@@ -98,7 +98,7 @@
             padding: 8px 0px 2px 8px;
         }
     }
-    
+
     .mini-hud-sdsa-features .specials-group {
         display: flex;
         justify-content: flex-start;
@@ -111,7 +111,7 @@
         display: flex;
         justify-content: flex-start;
         flex-wrap: wrap;
-        padding: 5px;
+        padding: 3px;
 
         .effect {
             margin-left: 8px;
@@ -148,14 +148,13 @@
             justify-content: center;
             text-align: center;
             overflow: hidden;
-            width: 24px; /* Width of the bar */
+            width: 15px; /* Width of the bar */
             background-color: var(--ars_navy);
             font-size: var(--font-size-11);
             color: white; /* Text color */
             height: 50px;
             writing-mode: vertical-lr; /* Make text vertical */
             transform: rotate(180deg); /* Flip text to be readable bottom to top */
-            padding: 5px;
         }
 
         legend {
@@ -206,7 +205,8 @@
         .mini-actions-list .mini-action .action-name,
         .item-name {
             color: #fff;
-            background: transparent;
+            background: var(--color-border-dark-1);
+            background-color: rgba(0, 0, 0, 0.5); /* Grey background with 50% transparency */
             position: relative;
             overflow: hidden;
             max-height: 36px;
@@ -215,7 +215,7 @@
 
         .hud-actions {
             pointer-events: all;
-            margin: 2px;
+            // margin: 2px;
 
             .mini-actions-buttons {
                 margin-bottom: 4px;
@@ -248,8 +248,11 @@
 
                 .action-name {
                     border: 0.5px solid #666;
+                    background-color: rgba(0, 0, 0, 0.25); /* black background with 25% transparency */
                     text-align: center;
-                    font-size: 0.8em;
+                    font-size: 0.7em;
+                    // overflow: hidden;
+                    // text-overflow: ellipsis;
                 }
 
                 //
@@ -259,7 +262,7 @@
                 .mini-action-delayturn,
                 .mini-action-endturn {
                     position: relative;
-                    background-color: var(--ars_purple_darker); 
+                    background-color: var(--ars_purple_darker);
                 }
 
                 .mini-action-init i,
@@ -267,7 +270,7 @@
                 .mini-action-endturn i {
                     position: absolute;
                     font-size: 32px;
-                    top: 7px;
+                    top: 2px;
                 }
 
                 .initiative-control.roll {
@@ -307,14 +310,13 @@
                 }
 
                 .mini-action-init .item-name,
-                .mini-action-endturn .item-name,
-                .mini-action-delayturn .item-name {
-                    top: 14px;
+                .mini-action-endturn .item-name {
+                    top: 22px;
                     height: auto;
-                    background: transparent;
                 }
                 .mini-action-delayturn .item-name {
-                    top: 14px;
+                    top: 34px;
+                    height: auto;
                 }
                 //
                 // combat mini-hud init controls
