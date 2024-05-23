@@ -138,7 +138,7 @@ export class ARSItemBrowser extends Application {
     }
 
     static get defaultOptions() {
-        return mergeObject(super.defaultOptions, {
+        return foundry.utils.mergeObject(super.defaultOptions, {
             resizable: true,
             minimizable: true,
             id: 'item-browser-sheet',
@@ -162,7 +162,7 @@ export class ARSItemBrowser extends Application {
         const data = await super.getData();
 
         // data.documentTypes = ['all', ...game.system.documentTypes.Item];
-        const docTypes = ['all', ...game.system.documentTypes.Item];
+        const docTypes = ['all', ...Object.keys(game.system.documentTypes.Item)];
         // Convert the array to an object with keys and values being the same
         data.documentTypes = docTypes.reduce((acc, type) => {
             acc[type] = utilitiesManager.capitalize(type);
@@ -278,7 +278,7 @@ export class ARSItemBrowser extends Application {
         });
 
         // add listeners for the specific fields
-        for (const tag of game.system.documentTypes.Item) {
+        for (const tag of Object.keys(game.system.documentTypes.Item)) {
             if (this.filters[tag]) {
                 const specialFilters = this.filters[tag];
                 for (const filter of Object.keys(specialFilters)) {
@@ -292,7 +292,6 @@ export class ARSItemBrowser extends Application {
     /** @override to add item population */
     async _render(force = false, options = {}) {
         let worldItems = [];
-        // const packItems = await utilitiesManager.getPackItems('Item', game.user.isGM);
         if (!game?.ars?.library?.packs?.items) {
             ui.notifications.warn(`Item browser is loading pack data...please wait.`);
             return;

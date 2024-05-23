@@ -13,12 +13,9 @@ export async function buildPackItemList() {
     console.log('Building pack items list for game.ars.library.packs.items', {
         game,
     });
-    const packItems = await utilitiesManager.getPackItems('Item', game.user.isGM);
+    const packItems = await utilitiesManager.getPackItems('Item', game.user.isDM);
 
-    // let packActors = [];
-    // if (game.user.isGM) packActors = await utilitiesManager.getPackItems('Actor', game.user.isGM);
-
-    if (!game.ars.library.packs?.items) mergeObject(game.ars.library.packs, { items: packItems });
+    if (!game.ars.library.packs?.items) foundry.utils.mergeObject(game.ars.library.packs, { items: packItems });
     else game.ars.library.packs.items = packItems;
 
     console.log('Pack list built as game.ars.library.packs.items', {
@@ -35,9 +32,9 @@ export async function buildPackActorList() {
     });
 
     let packActors = [];
-    if (game.user.isGM) packActors = await utilitiesManager.getPackItems('Actor', game.user.isGM);
+    if (game.user.isDM) packActors = await utilitiesManager.getPackItems('Actor', game.user.isDM);
 
-    if (!game.ars.library.packs?.actors) mergeObject(game.ars.library.packs, { actors: packActors });
+    if (!game.ars.library.packs?.actors) foundry.utils.mergeObject(game.ars.library.packs, { actors: packActors });
     else game.ars.library.packs.actors = packActors;
     console.log('Pack list built as game.ars.library.packs.actors', {
         packActors,

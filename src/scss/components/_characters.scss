@@ -30,6 +30,10 @@
 
     .tab.main,
     .tab.attributes {
+        .character-main-block {
+            padding: 0px;
+            margin: 0px;
+        }
         text-align: left;
 
         .ability-save-grid {
@@ -190,179 +194,176 @@
         }
     }
 
-    .tab.combat {
+    .weapon-block {
+        .noAmmoLeft {
+            opacity: 0.5;
+        }
+    }
+    .combat-stats {
         font-size: smaller;
+        padding: 0px;
+        // margin-bottom: 5px;
+        height: 70px;
 
         .underline {
             border-bottom: 1px solid black;
         }
 
-        .weapon-block {
-            .noAmmoLeft {
-                opacity: 0.5;
-            }
+        .combat-box {
+            height: 100%;
+            justify-content: flex-start;
+            align-items: center;
+            // flex-wrap: wrap;
         }
-        .combat-stats {
-            padding: 0px;
-            margin-bottom: 23px;
-            height: 80px;
 
-            .combat-box {
-                height: 100%;
-                justify-content: flex-start;
-                align-items: center;
-                // flex-wrap: wrap;
-            }
-
-            .armor-icon,
-            .hp-icon,
-            .movement-icon,
-            .thaco-icon {
-                margin-right: 3px;
-                background-position: center;
-                background-repeat: no-repeat;
-                // height:100%;
-                // background-size: 70px 55px;
-                background-size: 100%;
-            }
-            .armor-icon {
-                background-image: url('icons/general/shield.webp');
-                // background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)), url("icons/general/shield.webp");
-                background-size: 90%;
-            }
-            .hp-icon {
-                background-image: url('icons/general/health.webp');
-                background-size: 120%;
-            }
-            .movement-icon {
-                // background-size: 36px 47px;
-                background-image: url('icons/general/leather-boot.webp');
-            }
-            .thaco-icon {
-                background-image: url('icons/general/combat.webp');
-            }
-
-            .hp-value,
-            .ac-value,
-            .movement-value,
-            .thaco-value {
-                align-self: center;
-                font-size: 1.75em;
-                font-weight: 600;
-            }
-            .variant,
-            .hp-value,
-            .ac-value,
-            .movement-value,
-            .thaco-value {
-                flex-basis: 20px;
-                flex-grow: 0;
-            }
-            label {
-                text-align: center;
-                margin: 4px;
-                height: 50px;
-                flex-basis: 50px;
-                flex-grow: 0;
-                font-weight: normal;
-            }
-            .combat-value {
-                text-align: center;
-                border-bottom: 1px solid black;
-                border-right: 1px solid black;
-                font-weight: normal;
-            }
-            .combat-label {
-                padding: 4px;
-                border-right: 1px solid black;
-                font-size: 0.98em;
-                font-weight: 600;
-            }
+        .armor-icon,
+        .hp-icon,
+        .movement-icon,
+        .thaco-icon {
+            margin-right: 3px;
+            background-position: center;
+            background-repeat: no-repeat;
+            // height:100%;
+            // background-size: 70px 55px;
+            background-size: 100%;
         }
-        .actions-block-list {
-            .actionGroup.action-list.noCharges {
-                opacity: 0.5;
-            }
+        .armor-icon {
+            background-image: url('icons/general/shield.webp');
+            // background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)), url("icons/general/shield.webp");
+            background-size: 90%;
         }
-        .combat-bar {
+        .hp-icon {
+            background-image: url('icons/general/heart2.webp');
+            background-size: 100%;
+        }
+        .movement-icon {
+            // background-size: 36px 47px;
+            background-image: url('icons/general/leather-boot.webp');
+        }
+        .thaco-icon {
+            background-image: url('icons/general/combat.webp');
+        }
+
+        .hp-value,
+        .ac-value,
+        .movement-value,
+        .thaco-value {
+            align-self: center;
+            font-size: 1.75em;
+            font-weight: 600;
+        }
+        .variant,
+        .hp-value,
+        .ac-value,
+        .movement-value,
+        .thaco-value {
+            flex-basis: 20px;
+            flex-grow: 0;
+        }
+        label {
+            text-align: center;
+            margin: 4px;
+            height: 50px;
+            flex-basis: 50px;
+            flex-grow: 0;
+            font-weight: normal;
+        }
+        .combat-value {
+            text-align: center;
+            border-bottom: 1px solid black;
+            border-right: 1px solid black;
+            font-weight: normal;
+        }
+        .combat-label {
+            padding: 4px;
+            border-right: 1px solid black;
+            font-size: 0.98em;
+            font-weight: 600;
+        }
+    }
+    .actions-block-list {
+        .actionGroup.action-list.noCharges {
+            opacity: 0.5;
+        }
+    }
+    .combat-bar {
+        margin-left: auto;
+        font-size: 0.99em;
+
+        .combat-value {
+            text-align: center;
+            border-bottom: 1px solid black;
+            border-right: 1px solid black;
+        }
+
+        .combat-label {
+            font-weight: 700;
+        }
+
+        .bar {
+            margin: 2px;
+            flex-basis: 20px;
+            flex-grow: 0;
+        }
+        .bar-right {
+            margin: 2px;
             margin-left: auto;
-            font-size: 0.99em;
+            flex-basis: 20px;
+            flex-grow: 0;
+        }
+        .initiative-block {
+            margin-left: 5px;
+            flex-basis: 30px;
+            flex-grow: 0;
 
-            .combat-value {
-                text-align: center;
-                border-bottom: 1px solid black;
-                border-right: 1px solid black;
-            }
-
-            .combat-label {
-                font-weight: 700;
-            }
-
-            .bar {
-                margin: 2px;
-                flex-basis: 20px;
-                flex-grow: 0;
-            }
-            .bar-right {
-                margin: 2px;
-                margin-left: auto;
-                flex-basis: 20px;
-                flex-grow: 0;
-            }
-            .initiative-block {
-                margin-left: 5px;
+            .roll-initiative {
                 flex-basis: 30px;
                 flex-grow: 0;
-
-                .roll-initiative {
-                    flex-basis: 30px;
-                    flex-grow: 0;
-                    font-size: 1.09em;
-                    &:hover,
-                    &:focus {
-                        text-shadow: 0 0 8px red;
-                        cursor: pointer;
-                    }
+                font-size: 1.09em;
+                &:hover,
+                &:focus {
+                    text-shadow: 0 0 8px red;
+                    cursor: pointer;
                 }
             }
         }
+    }
 
-        .matrix-block {
-            text-align: center;
-            font-size: smaller;
-            .matrix-label {
-                font-weight: 700;
-                // padding-left: 2px;
-                .ac-label {
-                    border-bottom: 1px solid black;
-                    border-top: 1px solid black;
-                    border-right: 1px solid black;
-                }
-                .roll-label {
-                    border-bottom: 1px solid black;
-                    border-right: 1px solid black;
-                }
-            }
-            .ac,
-            .hit {
-                padding: 1px;
-            }
-            .ac {
+    .matrix-block {
+        text-align: center;
+        font-size: smaller;
+        .matrix-label {
+            font-weight: 700;
+            // padding-left: 2px;
+            .ac-label {
+                border-bottom: 1px solid black;
                 border-top: 1px solid black;
-                border-left: 1px solid black;
                 border-right: 1px solid black;
             }
-            .hit {
-                border: 1px solid black;
+            .roll-label {
+                border-bottom: 1px solid black;
+                border-right: 1px solid black;
             }
         }
-
-        // nice little interactive matrix
-        .matrix-block.flexrow .flexcol:hover {
-            background: rgb(56, 54, 54);
-            color: white;
-            scale: 1.3;
+        .ac,
+        .hit {
+            padding: 1px;
         }
+        .ac {
+            border-top: 1px solid black;
+            border-left: 1px solid black;
+            border-right: 1px solid black;
+        }
+        .hit {
+            border: 1px solid black;
+        }
+    }
+
+    // nice little interactive matrix
+    .matrix-block.flexrow .flexcol:hover {
+        background: rgb(56, 54, 54);
+        color: white;
+        scale: 1.3;
     }
 
     .tab.items {

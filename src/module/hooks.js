@@ -15,7 +15,7 @@ import { CombatManager } from './combat/combat.js';
 import * as dialogManager from './dialog.js';
 import * as combatTracker from './combat/combatTracker.js';
 import * as initLibrary from './library.js';
-import * as encounterManager from './item/encounter.js';
+import * as encounterManager from './data-models/items/encounter.js';
 import * as debug from './debug.js';
 import { addPartyTab } from './sidebar/party.js';
 import { ARSItemBrowserManager, ARSItemBrowser } from './apps/item-browser.js';
@@ -42,7 +42,7 @@ export default function () {
      *
      */
     Hooks.on('createItem', (item, options, userId) => {
-        if (!game.user.isGM) return;
+        if (!game.user.isDM) return;
         // console.log("hooks.js createItem", { item, options, userId });
         // if (item.type === 'spell') initLibrary.refreshWorldSpellsList();
         item.postCreateItem();
@@ -63,7 +63,7 @@ export default function () {
     // });
 
     Hooks.on('applyActiveEffect', (actor, effectData, change, value, changes) => {
-        if (!game.user.isGM) return;
+        if (!game.user.isDM) return;
         // console.log("hooks.js applyActiveEffect", { actor, effectData, change, value, changes });
 
         if (['character', 'npc'].includes(actor.type)) {
@@ -380,8 +380,9 @@ export default function () {
             }
         });
 
+
         // last thing we do is initiallize the party-tracker bits
-        if (game.user.isGM) {
+        if (game.user.isDM) {
             migrationChecks();
 
             game.party.initializePartyTracker();
@@ -707,7 +708,7 @@ export default function () {
         //         ui.combat.render();
         //     }
         // });
-        if (!game.user.isGM) {
+        if (!game.user.isDM) {
             if (game.ars.config.settings.ctShowOnlyVisible) {
                 ui.combat.render();
             }
@@ -728,20 +729,20 @@ export default function () {
     Hooks.on('closeARSLootableSheet', (lootable, html) => {
         // console.log("hooks.js closeARSLootableSheet", { lootable, html }, lootable.alreadyBeeingLooted)
         // when pc closes the loot window, remove opened flag
-        if (!game.user.isGM) {
+        if (!game.user.isDM) {
             _unlockSheet(lootable);
         }
     });
     Hooks.on('closeARSNPCSheet', (lootable, html) => {
         // console.log("hooks.js closeARSNPCSheet", { lootable, html }, lootable.alreadyBeeingLooted)
         // when pc closes the loot window, remove opened flag
-        if (!game.user.isGM) {
+        if (!game.user.isDM) {
             _unlockSheet(lootable);
         }
     });
     // toggle the lock flag on a lootable npc
     function _unlockSheet(sheet) {
-        if (!game.user.isGM) {
+        if (!game.user.isDM) {
             utilitiesManager.runAsGM({
                 sourceFunction: 'hooks.js: _unlockSheet',
                 operation: 'actorUpdate',

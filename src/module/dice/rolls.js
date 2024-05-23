@@ -67,7 +67,7 @@ export class ARSRoll extends ARSRollBase {
      */
 
     async render({ flavor, template = this.constructor.CHAT_TEMPLATE, isPrivate = false } = {}) {
-        if (!this._evaluated) await this.evaluate({ async: true });
+        if (!this._evaluated) await this.evaluate();
         const chatData = {
             formula: isPrivate ? '???' : this._formula,
             flavor: isPrivate ? null : flavor,
@@ -147,7 +147,7 @@ export class ARSRollCombat extends ARSRollBase {
         formulaTypes.forEach((ft) => {
             if (ft && ft?.formula?.length) {
                 formula += ' + ' + ft.formula.join(' + ');
-                rollData = mergeObject(rollData, ft.rollData);
+                rollData = foundry.utils.mergeObject(rollData, ft.rollData);
             }
         });
 
@@ -174,7 +174,7 @@ export class ARSRollCombat extends ARSRollBase {
         const tokenRollData = actor.getRollData();
         if (actor.system?.mods?.check?.formula) {
             bonusFormula.push('@checkFormula');
-            checkFormula = utilitiesManager.evaluateFormulaValue(actor.system?.mods?.check?.formula, tokenRollData);
+            checkFormula = utilitiesManager.evaluateFormulaValueSync(actor.system?.mods?.check?.formula, tokenRollData);
         }
         if (actor.system?.mods?.check?.value) {
             bonusFormula.push('@checkModValue');
@@ -225,7 +225,7 @@ export class ARSRollCombat extends ARSRollBase {
                         const profName = profItem?.name ? utilitiesManager.safeKey(profItem?.name) : undefined;
                         // formula within formula cause issues, such as if "profItem.system.hit" was "@ranks.levels.thief"
                         // so we evaluate formula and add it as a calculated formula under the prof name
-                        const weaponHitMod = utilitiesManager.evaluateFormulaValue(
+                        const weaponHitMod = utilitiesManager.evaluateFormulaValueSync(
                             profItem.system[mode],
                             this.actor.getRollData()
                         );
@@ -244,7 +244,7 @@ export class ARSRollCombat extends ARSRollBase {
 
             // Check proficiency with the weapon
             if (mode == 'hit' && !this.isProficientWithWeapon(this.actor)) {
-                const profPenalty = parseInt(this.actor.system?.attributes?.proficiencies?.weapon?.penalty, 10) || 0;
+                const profPenalty = parseInt(this.actor.proficiency?.weapon?.penalty, 10) || 0;
                 const weaponNameKey = utilitiesManager.safeKey(this.weapon.name);
                 if (weaponNameKey) {
                     const profName = `${weaponNameKey}_nonproficient`;
@@ -280,10 +280,17 @@ export class ARSRollCombat extends ARSRollBase {
             ammoMagic = 0,
             weaponMagic = 0;
 
-        if (this.weapon) {
+        let weaponSource = this.weapon;
+        // if this isnt a weapon attack check actionSource
+        if (!weaponSource && this.action) {
+            if (['melee', 'thrown', 'ranged'].includes(this.attackType) && this.actionSource.type === 'weapon')
+                weaponSource = this.actionSource;
+        }
+
+        if (weaponSource) {
             try {
                 // Get ammo on weapon if it exists
-                ammo = await this.weapon.getAmmo(true);
+                ammo = await weaponSource.getAmmo(true);
             } catch (error) {
                 console.error('Error retrieving ammo data:', error);
                 // Handle error or set ammo to a default value if necessary
@@ -299,9 +306,9 @@ export class ARSRollCombat extends ARSRollBase {
             }
 
             // Calculate weapon modifiers if no ammo or weapon is ranged
-            if (!ammo || this.weapon.system.attack.type === 'ranged') {
-                weaponMod = mode == 'attack' ? this.weapon.system[mode].modifier || 0 : 0;
-                weaponMagic = this.weapon.system[mode].magicBonus || 0;
+            if (!ammo || weaponSource.system.attack.type === 'ranged') {
+                weaponMod = mode == 'attack' ? weaponSource.system[mode].modifier || 0 : 0;
+                weaponMagic = weaponSource.system[mode].magicBonus || 0;
 
                 if (weaponMod != '0') bonusFormula.push('@weaponMod');
                 if (weaponMagic) bonusFormula.push('@weaponMagic');
@@ -319,10 +326,11 @@ export class ARSRollCombat extends ARSRollBase {
                     },
                 };
             }
-        } else if (this.action) {
-            // actions only have a damage formula
-            return undefined;
         }
+        // } else if (this.action) {
+        //     // actions only have a damage formula
+        //     return undefined;
+        // }
 
         // Return a consistent structure even when there are no bonuses ?
         // return {
@@ -391,7 +399,7 @@ export class ARSRollAttack extends ARSRollCombat {
             let statusAcMod = 0;
             if (targetStatusFormula?.formula) {
                 const formula = targetStatusFormula.formula.join(' + ');
-                statusAcMod = utilitiesManager.evaluateFormulaValue(formula, targetStatusFormula.rollData);
+                statusAcMod = utilitiesManager.evaluateFormulaValueSync(formula, targetStatusFormula.rollData);
             }
             //TODO: get system.mods.acstatus
             const acstatus = target?.actor.system?.mods?.acstatus?.toLowerCase() || '';
@@ -718,7 +726,7 @@ export class ARSRollAttack extends ARSRollCombat {
 
         const targetAc = this._getTargetAc(this.target);
 
-        const triggerTargetFormula = utilitiesManager.getTriggerFormula(
+        const triggerTargetFormula = await utilitiesManager.getTriggerFormula(
             this.actor,
             this.targetActor,
             'target',
@@ -726,7 +734,7 @@ export class ARSRollAttack extends ARSRollCombat {
             'attack',
             this.actionSource ? this.actionSource : this.weapon
         );
-        const triggerAttackerFormula = utilitiesManager.getTriggerFormula(
+        const triggerAttackerFormula = await utilitiesManager.getTriggerFormula(
             this.targetActor,
             this.actor,
             'attacker',
@@ -772,7 +780,7 @@ export class ARSRollAttack extends ARSRollCombat {
         formulaTypes.forEach((ft) => {
             if (ft && ft?.formula?.length) {
                 formula += (formula ? ' + ' : '') + ft.formula.join(' + ');
-                rollData = mergeObject(rollData, ft.rollData);
+                rollData = foundry.utils.mergeObject(rollData, ft.rollData);
             }
         });
 
@@ -797,16 +805,11 @@ export class ARSRollAttack extends ARSRollCombat {
      * @returns {Object} roll
      */
     async rollAttack() {
-        // await this.getAttackMods();
-
-        const roll = await this.roll({ async: true, rollMode: this.rollMode });
+        const roll = await this.evaluate({ rollMode: this.rollMode });
 
         const acHit = this.actor.acHit(this.total);
         const naturalRoll = this.dice[0].total;
 
-        // this.fumble = naturalRoll == this.fumbleTarget;
-        // this.critical = naturalRoll == this.criticalTarget;
-        // this.success = acHit <= this.targetAc;
         this.fumble = naturalRoll == (this.fumbleTarget || 1);
         this.critical = naturalRoll == (this.criticalTarget || 20);
 
@@ -817,7 +820,7 @@ export class ARSRollAttack extends ARSRollCombat {
         }
         this.acHit = acHit;
 
-        // if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
+        if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, utilitiesManager.diceRollModeVisibility(this.rollMode));
         return roll;
     }
 
@@ -826,27 +829,25 @@ export class ARSRollAttack extends ARSRollCombat {
      *
      * @returns {Object} roll
      */
-    async rollActionAttack() {
-        // await this.getAttackMods();
+    // async rollActionAttack() {
+    //     const roll = await this.evaluate({ rollMode: this.rollMode });
 
-        const roll = await this.roll({ async: true, rollMode: this.rollMode });
+    //     const acHit = this.actor.acHit(this.total);
+    //     const naturalRoll = this.dice[0].total;
 
-        const acHit = this.actor.acHit(this.total);
-        const naturalRoll = this.dice[0].total;
+    //     this.fumble = naturalRoll == (this.fumbleTarget || 1);
+    //     this.critical = naturalRoll == (this.criticalTarget || 20);
 
-        this.fumble = naturalRoll == (this.fumbleTarget || 1);
-        this.critical = naturalRoll == (this.criticalTarget || 20);
+    //     this.success = acHit <= this.targetAc;
+    //     if (this.variant == 2 && game.ars.config.settings.autohitfail) {
+    //         if (naturalRoll == 1) this.success = false;
+    //         if (naturalRoll == 20) this.success = true;
+    //     }
+    //     this.acHit = acHit;
 
-        this.success = acHit <= this.targetAc;
-        if (this.variant == 2 && game.ars.config.settings.autohitfail) {
-            if (naturalRoll == 1) this.success = false;
-            if (naturalRoll == 20) this.success = true;
-        }
-        this.acHit = acHit;
-
-        // if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
-        return roll;
-    }
+    //     if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
+    //     return roll;
+    // }
 }
 
 export class ARSRollDamage extends ARSRollCombat {
@@ -1013,7 +1014,7 @@ export class ARSRollDamage extends ARSRollCombat {
             ? this.target.actor.getStatusFormula('damage', '', this.token?.actor)
             : undefined;
 
-        const triggerTargetFormula = utilitiesManager.getTriggerFormula(
+        const triggerTargetFormula = await utilitiesManager.getTriggerFormula(
             this.actor,
             this.targetActor,
             'target',
@@ -1021,7 +1022,7 @@ export class ARSRollDamage extends ARSRollCombat {
             'damage',
             this.actionSource ? this.actionSource : this.weapon
         );
-        const triggerAttackerFormula = utilitiesManager.getTriggerFormula(
+        const triggerAttackerFormula = await utilitiesManager.getTriggerFormula(
             this.targetActor,
             this.actor,
             'attacker',
@@ -1069,7 +1070,7 @@ export class ARSRollDamage extends ARSRollCombat {
         formulaTypes.forEach((ft) => {
             if (ft && ft?.formula?.length) {
                 formula += ' + ' + ft.formula.join(' + ');
-                rollData = mergeObject(rollData, ft.rollData);
+                rollData = foundry.utils.mergeObject(rollData, ft.rollData);
             }
         });
 
@@ -1092,11 +1093,11 @@ export class ARSRollDamage extends ARSRollCombat {
         const damagedRolled = await this.getDamageMods(isDamage);
         if (!damagedRolled) return undefined;
 
-        let rollOptions = { rollMode: this.rollMode, maximize: this.damageStyle === 'max', async: true };
+        let rollOptions = { rollMode: this.rollMode, maximize: this.damageStyle === 'max' };
 
         if (this.damageStyle === 'double') this.alter(2, 0);
         const roll = await this.roll(rollOptions);
-        if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
+        if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, utilitiesManager.diceRollModeVisibility(this.rollMode));
 
         return roll;
     }
@@ -1134,7 +1135,10 @@ export class ARSRollSave extends ARSRollCombat {
         // const savingSource = this.target ? this.target.actor : this.actor;
         const savingSource = this.actor;
         if (this.action?.saveCheck?.formula) {
-            const actionSave = utilitiesManager.evaluateFormulaValue(this.action.saveCheck.formula, savingSource.getRollData());
+            const actionSave = utilitiesManager.evaluateFormulaValueSync(
+                this.action.saveCheck.formula,
+                savingSource.getRollData()
+            );
 
             bonusFormula.push(`@${formulaName}`);
             rollData = { actionSave };
@@ -1153,7 +1157,10 @@ export class ARSRollSave extends ARSRollCombat {
             if (effectSaveFormulas.length) {
                 for (const saveFormula of effectSaveFormulas) {
                     const formulaName = utilitiesManager.safeKey(saveFormula.name);
-                    const formulaValue = utilitiesManager.evaluateFormulaValue(saveFormula.formula, savingSource.getRollData());
+                    const formulaValue = utilitiesManager.evaluateFormulaValueSync(
+                        saveFormula.formula,
+                        savingSource.getRollData()
+                    );
                     bonusSaveEffectFormulas[formulaName] = formulaValue;
                     bonusFormula.push(`@${formulaName}`);
                 }
@@ -1209,7 +1216,7 @@ export class ARSRollSave extends ARSRollCombat {
             ? this.target.actor.getStatusFormula('save', this.saveType, this.token?.actor)
             : undefined;
 
-        const triggerTargetFormula = utilitiesManager.getTriggerFormula(
+        const triggerTargetFormula = await utilitiesManager.getTriggerFormula(
             this.actor,
             this.targetActor,
             'target',
@@ -1217,7 +1224,7 @@ export class ARSRollSave extends ARSRollCombat {
             'save',
             this.actionSource
         );
-        const triggerAttackerFormula = utilitiesManager.getTriggerFormula(
+        const triggerAttackerFormula = await utilitiesManager.getTriggerFormula(
             this.targetActor,
             this.actor,
             'attacker',
@@ -1255,7 +1262,7 @@ export class ARSRollSave extends ARSRollCombat {
         formulaTypes.forEach((ft) => {
             if (ft && ft?.formula?.length) {
                 formula += ' + ' + ft.formula.join(' + ');
-                rollData = mergeObject(rollData, ft.rollData);
+                rollData = foundry.utils.mergeObject(rollData, ft.rollData);
             }
         });
 
@@ -1270,9 +1277,9 @@ export class ARSRollSave extends ARSRollCombat {
     }
 
     async rollSave() {
-        let rollOptions = { rollMode: this.rollMode, async: true };
+        let rollOptions = { rollMode: this.rollMode };
         const roll = await this.roll(rollOptions);
-        // if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
+        if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, utilitiesManager.diceRollModeVisibility(this.rollMode));
 
         this.checkTarget = this.target?.actor
             ? this.target.actor.system.saves[this.saveType].value
@@ -1341,7 +1348,7 @@ export class ARSRollSkill extends ARSRollCombat {
         });
 
         const modFormula = this.skill.system.features.modifiers.formula ? this.skill.system.features.modifiers.formula : 0;
-        let modRoll = modFormula ? utilitiesManager.evaluateFormulaValue(modFormula, this.actor.getRollData()) : '';
+        let modRoll = modFormula ? utilitiesManager.evaluateFormulaValueSync(modFormula, this.actor.getRollData()) : '';
         if (modRoll) {
             bonusFormula.push('@skillModFormula');
             rollData['skillModFormula'] = modRoll;
@@ -1365,7 +1372,7 @@ export class ARSRollSkill extends ARSRollCombat {
         const tokenRollData = this.actor.getRollData();
         if (this.actor.system.mods.skill?.[this.safekey]) {
             bonusFormula.push(`@${this.safekey}`);
-            checkNameFormulaValue = utilitiesManager.evaluateFormulaValue(
+            checkNameFormulaValue = utilitiesManager.evaluateFormulaValueSync(
                 this.actor.system.mods.skill?.[this.safekey],
                 tokenRollData
             );
@@ -1428,7 +1435,7 @@ export class ARSRollSkill extends ARSRollCombat {
         formulaTypes.forEach((ft) => {
             if (ft && ft?.formula?.length) {
                 formula += ' + ' + ft.formula.join(' + ');
-                rollData = mergeObject(rollData, ft.rollData);
+                rollData = foundry.utils.mergeObject(rollData, ft.rollData);
             }
         });
         if (formula) {
@@ -1446,15 +1453,15 @@ export class ARSRollSkill extends ARSRollCombat {
     }
 
     async rollSkill() {
-        let rollOptions = { rollMode: this.rollMode, async: true };
+        let rollOptions = { rollMode: this.rollMode };
         const roll = await this.roll(rollOptions);
-        // if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
+        if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, utilitiesManager.diceRollModeVisibility(this.rollMode));
 
         const naturalRoll = this.dice[0].total;
 
         this.checkTargetFormula = this.checkTarget; // save this incase we want to display in chat card
         // convert the checkTarget to a evaluated number.
-        this.checkTarget = await utilitiesManager.evaluateFormulaValueAsync(this.checkTarget, this.actor.getRollData());
+        this.checkTarget = await utilitiesManager.evaluateFormulaValue(this.checkTarget, this.actor.getRollData());
         this.fumble = naturalRoll == 1;
         this.critical = naturalRoll == 20;
         this.success = this.ascending ? roll.total >= this.checkTarget : roll.total <= this.checkTarget;
@@ -1533,7 +1540,7 @@ export class ARSRollAbilityCheck extends ARSRollCombat {
         formulaTypes.forEach((ft) => {
             if (ft && ft?.formula?.length) {
                 formula += ' + ' + ft.formula.join(' + ');
-                rollData = mergeObject(rollData, ft.rollData);
+                rollData = foundry.utils.mergeObject(rollData, ft.rollData);
             }
         });
         if (formula) {
@@ -1552,9 +1559,9 @@ export class ARSRollAbilityCheck extends ARSRollCombat {
     }
 
     async rollAbilityCheck() {
-        let rollOptions = { rollMode: this.rollMode, async: true };
+        let rollOptions = { rollMode: this.rollMode };
         const roll = await this.roll(rollOptions);
-        // if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
+        if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, utilitiesManager.diceRollModeVisibility(this.rollMode));
 
         const naturalRoll = this.dice[0].total;
 

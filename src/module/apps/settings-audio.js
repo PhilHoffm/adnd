@@ -5,7 +5,7 @@ import * as debug from '../debug.js';
 
 export class ARSSettingsAudio extends FormApplication {
     static get defaultOptions() {
-        return mergeObject(super.defaultOptions, {
+        return foundry.utils.mergeObject(super.defaultOptions, {
             id: 'ars-settings-audio-form',
             title: 'Configure Game Settings - Audio',
             template: 'systems/ars/templates/apps/settings-audio.hbs',
@@ -19,8 +19,9 @@ export class ARSSettingsAudio extends FormApplication {
 
     async getData() {
         let data = super.getData();
-        mergeObject(data, {
+        foundry.utils.mergeObject(data, {
             isGM: game.user.isGM,
+            isDM: game.user.isDM,
 
             initVolumeSound: await game.settings.get('ars', 'initVolumeSound'),
             playRoundSound: await game.settings.get('ars', 'playRoundSound'),

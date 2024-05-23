@@ -1,4 +1,5 @@
-<div class="flexcol">
+<div class="flexcol character-main-block">
+    <div class="general-header">{{ localize "ARS.sheet.actor.character" }}</div>
     <div class="flexrow">
         <div style="height: 24px;">
             <label>{{ localize "ARS.classname" }}</label>
@@ -40,15 +41,11 @@
         <div style="flex-grow:2;">
         </div>
     </div>
-</div>
 
-{{!-- combat stats --}}
-<div class="tab combat">
-    {{> "systems/ars/templates/actor/parts/combat-stats-block.hbs"}}
 </div>
 
 <div class="ability-save-grid">
- 
+
     {{!-- ability scores --}}
     {{> "systems/ars/templates/actor/parts/abilityScore-block.hbs"}}
 

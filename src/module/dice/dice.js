@@ -113,10 +113,8 @@ export class ARSDice {
             const autoSaveOnAttack = new ARSDice(this.actor, this.action, this.options).makeSaveRoll(true);
         } else if (forceAbilityCheck) {
             let abilityCheckFormula = this.action.abilityCheck.formula
-                ? (await utilitiesManager.evaluateFormulaValueAsync(
-                      this.action.abilityCheck.formula,
-                      this.actor.getRollData()
-                  )) || 'd20'
+                ? (await utilitiesManager.evaluateFormulaValue(this.action.abilityCheck.formula, this.actor.getRollData())) ||
+                  'd20'
                 : 'd20';
             const autoAbilityCheckOnAttack = new ARSDice(this.actor, this.action, this.options).makeAbilityCheckRoll(
                 this.action.abilityCheck.type,
@@ -345,6 +343,7 @@ export class ARSDice {
 
         let cardData = {
             isGM: game.user.isGM,
+            isDM: game.user.isDM,
             speaker: sourceSpeaker,
             flavor: `<div data-id="${checkTarget.id}" class="secure-name">${checkTarget.name}</div><div>${roll.label}</div>${
                 checkAgainstName ? `<div><b>${checkAgainstName}</b></div>` : ''
@@ -368,7 +367,7 @@ export class ARSDice {
             speaker: sourceSpeaker,
             roll: roll,
             rollMode: roll.rollMode,
-            type: game.ars.const.CHAT_MESSAGE_TYPES.ROLL,
+            style: game.ars.const.CHAT_MESSAGE_STYLES.IC,
             flags: {
                 world: {
                     context: {
@@ -437,7 +436,12 @@ export class ARSDice {
                     if (!this.dmgOther?.[i]) {
                         this.dmgOther[i] = _rolledOtherDMG;
                         await _rolledOtherDMG.roll();
-                        if (game.dice3d) await game.dice3d.showForRoll(_rolledOtherDMG, game.user, true);
+                        if (game.dice3d)
+                            await game.dice3d.showForRoll(
+                                _rolledOtherDMG,
+                                game.user,
+                                utilitiesManager.diceRollModeVisibility(this.rollMode)
+                            );
                     }
 
                     const otherDmgType = damageDiceRoll.formulas[i].damageType;
@@ -472,12 +476,7 @@ export class ARSDice {
      * wrapper function to fire off generic Action attack with parameters in right place
      */
     async makeActionAttack(slotInfo) {
-        this.makeGenericAttack(
-            slotInfo,
-            this.action,
-            utilitiesManager.useActionCharge,
-            ARSRollAttack.prototype.rollActionAttack
-        );
+        this.makeGenericAttack(slotInfo, this.action, utilitiesManager.useActionCharge, ARSRollAttack.prototype.rollAttack);
     }
 
     /**
@@ -494,7 +493,7 @@ export class ARSDice {
      * @param {*} slotInfo spellslot info if any
      * @param {*} weaponOrAction weapon or action used
      * @param {*} useResourceFunction useActionCharge() or useWeaponAmmo()
-     * @param {*} rollFunction rollAttack() rollActionAttack()
+     * @param {*} rollFunction rollAttack()
      */
     async makeGenericAttack(slotInfo, weaponOrAction, useResourceFunction, rollFunction) {
         // const isSpellSlot = slotInfo != null;
@@ -594,7 +593,7 @@ export class ARSDice {
                     const autoSaveOnAttack = new ARSDice(this.actor, this.action, this.options).makeSaveRoll(true);
                 } else if (attackRoll.success && this.action && autoCheck && this.action.abilityCheck.type !== 'none') {
                     let abilityCheckFormula = this.action.abilityCheck.formula
-                        ? (await utilitiesManager.evaluateFormulaValueAsync(
+                        ? (await utilitiesManager.evaluateFormulaValueSync(
                               this.action.abilityCheck.formula,
                               this.actor.getRollData()
                           )) || 'd20'
@@ -641,14 +640,14 @@ export class ARSDice {
             if (['publicroll', 'selfroll', 'gmroll'].includes(rollMode)) {
                 utilitiesManager.delayExecution(
                     () =>
-                        AudioHelper.play(
+                        foundry.audio.AudioHelper.play(
                             {
                                 src: success ? audioTriggerCheckSuccess : audioTriggerCheckFail,
                                 volume: audioTriggersVolume,
                             },
                             rollMode === 'publicroll'
                         ),
-                    game.dice3d ? 2500 : 0
+                    game.dice3d ? this.constructor.PLAY_AUDIO_DELAY_3D : 0
                 );
             }
         }
@@ -661,7 +660,10 @@ export class ARSDice {
             const audioTriggerCast = game.settings.get('ars', 'audioTriggerCast');
 
             if (['publicroll', 'selfroll', 'gmroll'].includes(rollMode)) {
-                AudioHelper.play({ src: audioTriggerCast, volume: audioTriggersVolume }, rollMode === 'publicroll');
+                foundry.audio.AudioHelper.play(
+                    { src: audioTriggerCast, volume: audioTriggersVolume },
+                    rollMode === 'publicroll'
+                );
             }
         }
     }
@@ -689,7 +691,7 @@ export class ARSDice {
 
     // add a slight delay to playing sound when
     // using DiceSoNice
-    static PLAY_AUDIO_DELAY_3D = 1800;
+    static PLAY_AUDIO_DELAY_3D = 300;
     /**
      *
      * Play melee attack sound
@@ -709,7 +711,7 @@ export class ARSDice {
             if (['publicroll', 'selfroll', 'gmroll'].includes(rollMode)) {
                 utilitiesManager.delayExecution(
                     () =>
-                        AudioHelper.play(
+                        foundry.audio.AudioHelper.play(
                             {
                                 src: success ? (crit ? audioTriggerMeleeCrit : audioTriggerMeleeHit) : audioTriggerMeleeMiss,
                                 volume: audioTriggersVolume,
@@ -746,7 +748,7 @@ export class ARSDice {
             if (['publicroll', 'selfroll', 'gmroll'].includes(rollMode)) {
                 utilitiesManager.delayExecution(
                     () =>
-                        AudioHelper.play(
+                        foundry.audio.AudioHelper.play(
                             {
                                 src: success ? (crit ? audioTriggerRangeCrit : audioTriggerRangeHit) : audioTriggerRangeMiss,
                                 volume: audioTriggersVolume,
@@ -789,6 +791,7 @@ export class ARSDice {
         const sourceSpeaker = ChatMessage.getSpeaker({ actor: this.actor });
         let cardData = {
             isGM: game.user.isGM,
+            isDM: game.user.isDM,
             config: game.ars.config,
             speaker: sourceSpeaker,
             flavor: `${roll.label}${label}`,
@@ -813,9 +816,9 @@ export class ARSDice {
             user: game.user.id,
             speaker: sourceSpeaker,
             roll: roll,
-            rollMode: roll.rollMode,
+            rollMode: roll.rollMode ?? game.settings.get('core', 'rollMode'),
             sound: sound,
-            type: game.ars.const.CHAT_MESSAGE_TYPES.ROLL,
+            style: game.ars.const.CHAT_MESSAGE_STYLES.IC,
             flags: {
                 world: {
                     context: {
@@ -829,6 +832,7 @@ export class ARSDice {
                 },
             },
         };
+        ChatMessage.applyRollMode(chatData, roll.rollMode ?? game.settings.get('core', 'rollMode'));
         return ChatMessage.create(chatData);
     }
 
@@ -857,7 +861,7 @@ export class ARSDice {
          *
          */
         function effectChangeReductionHelper(effect, chindex) {
-            const changeBundle = duplicate(effect.changes);
+            const changeBundle = foundry.utils.duplicate(effect.changes);
             changeBundle[chindex].value -= 1;
             effect.update({ changes: changeBundle });
         }

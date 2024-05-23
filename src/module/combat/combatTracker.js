@@ -61,7 +61,7 @@ export class ARSCombatTracker extends CombatTracker {
                     }
                     if (combatant.actor) {
                         for (const effect of combatant.actor.temporaryEffects) {
-                            if (effect.icon) data.turns[turnsIndex].effects.add(effect);
+                            if (effect.img) data.turns[turnsIndex].effects.add(effect);
                         }
                     }
                 }
@@ -174,6 +174,22 @@ export class ARSCombat extends Combat {
         console.log('combatTracker.js ARSCombat _onUpdate', { data, options, id });
 
         await this.combatTurn(data, options, id);
+        this.#handleCombatantSheetRefreshes();
+    }
+
+    _onCreate(data, options, userId) {
+        super._onCreate(data, options, userId);
+        this.#handleCombatantSheetRefreshes();
+    }
+    _onDelete(options, userId) {
+        this.#handleCombatantSheetRefreshes();
+        super._onDelete(options, userId);
+    }
+
+    /**
+     * refresh sheets for actor and combat huds.
+     */
+    #handleCombatantSheetRefreshes() {
         for (const actor of game.combat.combatants.map((co) => co.actor)) {
             if (actor.isOwner && actor.sheet && actor.sheet.rendered) {
                 actor.sheet.render();
@@ -183,7 +199,7 @@ export class ARSCombat extends Combat {
         // refresh active combat huds for initiative buttons (end turn/etc)
         for (const combatant of this.combatants) {
             const token = combatant?.token?.object;
-            if (token.combatHud) token.combatHud.render(true);
+            if (token.combatHud && token.actor.isOwner) token.combatHud.render(true);
         }
     }
     /**@override so we can reset the current initiative indicator to 0 on rollAll*/
@@ -212,7 +228,9 @@ export class ARSCombat extends Combat {
 
         // Produce an initiative roll for the Combatant
         const roll = combatant.getInitiativeRoll(formula, rollData);
-        await roll.evaluate({ async: true });
+        await roll.evaluate();
+        if (game.dice3d) game.dice3d.showForRoll(roll, game.user, utilitiesManager.diceRollModeVisibility(roll.rollMode));
+
         const updates = [{ _id: combatant.id, initiative: roll.total }];
 
         // Construct chat message data
@@ -222,6 +240,7 @@ export class ARSCombat extends Combat {
         const content = await renderTemplate('systems/ars/templates/dice/dice-roll.hbs', {
             ARS,
             isGM: game.user.isGM,
+            isDM: game.user.isDM,
             actor: combatant.actor,
             roll,
             tooltip,
@@ -236,7 +255,7 @@ export class ARSCombat extends Combat {
         });
         const chatData = {
             content: content,
-            user: game.user.id,
+            author: game.user.id,
             speaker: ChatMessage.getSpeaker({
                 actor: combatant.actor,
                 token: combatant.token,
@@ -244,7 +263,7 @@ export class ARSCombat extends Combat {
             }),
             roll: roll,
             rollMode: chatRollMode,
-            type: game.ars.const.CHAT_MESSAGE_TYPES.ROLL,
+            style: game.ars.const.CHAT_MESSAGE_STYLES.IC,
         };
 
         // If the combatant is hidden, use a private roll unless an alternative rollMode was explicitly requested
@@ -262,7 +281,7 @@ export class ARSCombat extends Combat {
         if (updateTurn && currentId) {
             await this.update({ turn: this.turns.findIndex((t) => t.id === currentId) });
         }
-
+        ChatMessage.applyRollMode(chatData, chatData.rollMode);
         ChatMessage.create(chatData);
         return this;
     }
@@ -469,7 +488,7 @@ export class ARSCombat extends Combat {
                 const _roll = async (formula) => {
                     let roll;
                     try {
-                        roll = await new Roll(String(formula)).roll({ async: true });
+                        roll = await new Roll(String(formula)).evaluate();
                         if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
                     } catch (err) {
                         console.error(err);
@@ -571,16 +590,16 @@ export class ARSCombat extends Combat {
     async combatTurn(data, options, id) {
         console.log('combatTracker.js combatTurn 1', { data, options, id }, this);
         const initVolumeSound = game.settings.get('ars', 'initVolumeSound');
-        const roundUpdate = hasProperty(data, 'round');
-        const turnUpdate = hasProperty(data, 'turn');
+        const roundUpdate = foundry.utils.hasProperty(data, 'round');
+        const turnUpdate = foundry.utils.hasProperty(data, 'turn');
         if (roundUpdate && !game.ars.config.muteInitiativeSound) {
             const initRoundSound = game.settings.get('ars', 'initRoundSound');
             const playRoundSound = game.settings.get('ars', 'playRoundSound');
             if (playRoundSound) {
-                AudioHelper.play({ src: initRoundSound, volume: initVolumeSound });
+                foundry.audio.AudioHelper.play({ src: initRoundSound, volume: initVolumeSound });
             }
             // start of the new round
-            if (game.user.isGM) {
+            if (game.user.isDM) {
                 // we always roll initiative if it's the very first round, so send force boolean
                 await this.reRollInitiative(this.round === 1 && this.turn === 0);
                 this.processNewRound();
@@ -590,12 +609,12 @@ export class ARSCombat extends Combat {
             const playTurnSound = game.settings.get('ars', 'playTurnSound');
             if (token.isOwner && playTurnSound && this.turn !== 0) {
                 const initTurnSound = game.settings.get('ars', 'initTurnSound');
-                AudioHelper.play({ src: initTurnSound, volume: initVolumeSound });
+                foundry.audio.AudioHelper.play({ src: initTurnSound, volume: initVolumeSound });
             }
 
             const panOnInitiative = game.settings.get('ars', 'panOnInitiative');
             if (panOnInitiative && token.isOwner) {
-                canvas.animatePan({ x: token.x, y: token.y, scale: 0.5, duration: 1000 });
+                canvas.animatePan({ x: token.x, y: token.y, scale: Math.max(1, canvas.stage.scale.x), duration: 1000 });
                 // canvas.animatePan({ x: token.data.x, y: token.data.y, scale: Math.max(1, canvas.stage.scale.x), duration: 1000 });
 
                 // this will select the token so vision/etc is updated
@@ -606,7 +625,7 @@ export class ARSCombat extends Combat {
 
             // const turnCount = foundry.utils.getProperty(updateData, "turn");
             // next Combatants Turn
-            if (game.user.isGM) {
+            if (game.user.isDM) {
                 const combatant = this.combatant;
                 let actionText = combatant.getFlag('world', 'init.action');
                 // for npc version of this...(we persist theirs for dm benefit)
@@ -640,7 +659,7 @@ export class ARSCombat extends Combat {
  */
 // export async function _preUpdateCombat(combat, updateData, options, userId) {
 // if (!game.user.isGM) return;
-// const roundUpdate = hasProperty(updateData, 'round');
-// const turnUpdate = hasProperty(updateData, 'turn');
+// const roundUpdate = foundry.utils.hasProperty(updateData, 'round');
+// const turnUpdate = foundry.utils.hasProperty(updateData, 'turn');
 // console.log("combatTracker.js _preUpdateCombat", { combat, updateData, options, userId, roundUpdate, turnUpdate });
 // }

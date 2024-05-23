@@ -176,6 +176,8 @@
         },
         "actorsheet": {
             "general": {
+                "obtained": "Obtained",
+                "used": "Used",
                 "nonweapon": "Non-Weapon",
                 "nonweaponprofs": "Non-Weapon Proficiency Slots",
                 "nonweaponused": "Used",
@@ -184,7 +186,9 @@
                 "profslots": "Proficiency Slots",
                 "weapon": "Weapon",
                 "weaponprofs": "Weapon Proficiency Slots",
-                "weaponused": "Used"
+                "weaponused": "Used",
+                "classpoints": "Class Points",
+                "classpointsused": "Used"
             }
         },
         "add": "Add",
@@ -448,6 +452,7 @@
         "food": "Food",
         "frequency": "Frequency",
         "fumble": "Fumble",
+        "identification": "Identification",
         "fumbled": "Fumbled",
         "gearSearchFilters": {
             "armor": "Armor",
@@ -710,6 +715,7 @@
         "skills": "Skills",
         "slotsperlevel": "Spell-Slots-Per-Level",
         "source": "Source",
+        "specials": "Specials",
         "specialAttacks": "Special Attacks",
         "specialDefenses": "Special Defenses",
         "spell": "Spell",
@@ -735,7 +741,7 @@
             "advancement": "Advancement",
             "attributes": "Attributes",
             "buildtools": "Build Tools",
-            "combat": "Combat",
+            "combat": "Actions",
             "conditionals": "Conditionals",
             "description": "Description",
             "details": "Details",

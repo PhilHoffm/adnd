@@ -58,11 +58,11 @@ export async function getQuantity(
                     },
                     cancel: {
                         label: cancelLabel,
-                        callback: (html) => resolve(0),
+                        callback: (html) => resolve(undefined),
                     },
                 },
                 default: 'submit',
-                close: () => resolve(0),
+                close: () => resolve(undefined),
             },
             options
         ).render(true);
@@ -454,7 +454,7 @@ export async function getAttack(
         const throwRadio = form.querySelector('input[name="attackStyleThrown"]:checked');
         const throwInstead = throwRadio ? throwRadio.value === 'thrown' : false;
 
-        console.log('getAttack() throwInstead=', { throwInstead });
+        // console.log('getAttack() throwInstead=', { throwInstead });
 
         attackDice[title.slugify({ strict: true })] = { value: modifier };
         game.user.setFlag('world', 'getAttack', attackDice);

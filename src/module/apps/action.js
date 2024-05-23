@@ -89,7 +89,7 @@ export function prepareDerivedData(object) {
 export function buildActionGroups(object, data) {
     // console.log("action.js buildActionGroups", { object, game });
     let actor = object.actor;
-    if (!game.user.isGM && object.documentName === 'Item' && !object.isIdentified) {
+    if (!game.user.isDM && object.documentName === 'Item' && !object.isIdentified) {
         object.system.actionCount = 0;
         return data;
     }
@@ -139,7 +139,7 @@ export function buildActionGroups(object, data) {
             // const collapsedState = game.user.getFlag('ars', dataKey) || 'none';
 
             data[entry.name] = {
-                // id: randomID(16),
+                // id: foundry.utils.randomID(16),
                 tag: tag,
                 img: actionList[0]?.img ?? 'icons/svg/d20-grey.svg',
                 source: object,
@@ -301,19 +301,19 @@ export async function onManage_action(object, actionToPerform = 'create', { inde
  * @returns
  */
 export function createActionEntry(object, index, actionGroup = '') {
-    let action = duplicate(game.system.template.Item['action']);
-    if (action.templates instanceof Array) {
-        action.templates.forEach((t) => {
-            action = mergeObject(action, game.system.template.Item.templates[t]);
-        });
-    }
+    let action = foundry.utils.duplicate(game.ars.templates['action']);
+    // if (action.templates instanceof Array) {
+    //     action.templates.forEach((t) => {
+    //         action = foundry.utils.mergeObject(action, game.ars.templates.templates[t]);
+    //     });
+    // }
 
     // add save and ability check templates into action as well, will be action[x].save/action[x].abilityCheck
-    action = mergeObject(action, game.system.template.Item['saveCheck']);
-    action = mergeObject(action, game.system.template.Item['castShapeProperties']);
-    action = mergeObject(action, game.system.template.Item['abilityCheck']);
+    action = foundry.utils.mergeObject(action, game.ars.templates['saveCheck']);
+    action = foundry.utils.mergeObject(action, game.ars.templates['castShapeProperties']);
+    action = foundry.utils.mergeObject(action, game.ars.templates['abilityCheck']);
     if (!action.id) {
-        action.id = randomID(16);
+        action.id = foundry.utils.randomID(16);
     }
     delete action.templates;
     let actionName = 'unknown';
@@ -476,12 +476,12 @@ export async function populateFormulaEvals(object, actions) {
             if (action.formula) {
                 try {
                     let roll = new Roll(action.formula, rollData);
-                    await roll.evaluate({ async: true });
+                    await roll.evaluate();
                     action.formulaEvaluated = roll.formula;
                 } catch (err) {
                     console.error(`action.js populateFormulaEvals error ${err}`, {
                         object,
-                        actions,
+                        action,
                         rollData,
                     });
                     action.formulaEvaluated = action.formula;
@@ -707,3 +707,79 @@ export async function onDropAction(event, object) {
         console.error(`onDropAction: Error handling drop action for type '${data.type}'.`, error);
     }
 }
+
+// export class ARSActionData {
+//     static defineSchema() {
+//         const fields = foundry.data.fields;
+//         return {
+//             img: new fields.StringField({ default: 'icons/weapons/staves/staff-ornate-red.webp' }),
+//             ability: new fields.StringField({ default: 'none' }),
+//             castShapeAngle: new fields.ObjectField({
+//                 formula: new fields.StringField({ default: '' }),
+//             }),
+//             castShapeLength: new fields.ObjectField({
+//                 formula: new fields.StringField({ default: '' }),
+//             }),
+//             castShapeRadius: new fields.ObjectField({
+//                 formula: new fields.StringField({ default: '' }),
+//             }),
+//             castShapeWidth: new fields.ObjectField({
+//                 formula: new fields.StringField({ default: '' }),
+//             }),
+//             castShapeProperties: new fields.ObjectField({
+//                 structure: {
+//                     castShapeRadius: new fields.ObjectField({
+//                         formula: new fields.StringField({ default: '' }),
+//                     }),
+//                     range: new fields.ObjectField({
+//                         formula: new fields.StringField({ default: '' }),
+//                     }),
+//                     inRangeColor: new fields.StringField({ default: '#f2ed69' }),
+//                     outOfRangeColor: new fields.StringField({ default: '#a80000' }),
+//                 },
+//             }),
+//             type: new fields.StringField({ default: 'cast' }),
+//             targeting: new fields.StringField({ default: '' }),
+//             targetShape: new fields.ObjectField({
+//                 type: new fields.StringField({ default: 'circle' }),
+//             }),
+//             targetShapeSelection: new fields.ObjectField({
+//                 type: new fields.StringField({ default: 'all' }),
+//             }),
+//             successAction: new fields.StringField({ default: '' }),
+//             formula: new fields.StringField({ default: '' }),
+//             otherdmg: new fields.ArrayField({ elementType: new fields.StringField() }),
+//             effectList: new fields.ArrayField({ elementType: new fields.StringField() }),
+//             effect: new fields.ObjectField({
+//                 duration: new fields.ObjectField({
+//                     formula: new fields.StringField({ default: '' }),
+//                     type: new fields.StringField({ default: 'round' }),
+//                 }),
+//                 changes: new fields.ArrayField({ elementType: new fields.StringField() }),
+//             }),
+//             // itemList: new fields.ArrayField({ elementType: new fields.StringField() }),
+//             speed: new fields.IntegerField({ default: 0 }),
+//             damagetype: new fields.StringField({ default: 'slashing' }),
+//             dmonlytext: new fields.StringField({ default: '' }),
+//             resource: new fields.ObjectField({
+//                 type: new fields.StringField({ default: 'none' }),
+//                 itemId: new fields.StringField({ default: '' }),
+//                 reusetime: new fields.StringField({ default: '' }),
+//                 count: new fields.ObjectField({
+//                     cost: new fields.IntegerField({ default: 1 }),
+//                     min: new fields.IntegerField({ default: 0 }),
+//                     max: new fields.IntegerField({ default: 1 }),
+//                     value: new fields.IntegerField({ default: 0 }),
+//                 }),
+//             }),
+//             parentuuid: new fields.StringField({ default: '' }),
+//             magicpotency: new fields.IntegerField({ default: 0 }),
+//             misc: new fields.StringField({ default: '' }),
+//             properties: new fields.ArrayField( new fields.StringField() ),
+//             saveCheck: new fields.ObjectField({
+//                 formula: new fields.StringField({ default: '' }),
+//                 type: new fields.StringField({ default: 'spell' }),
+//             }),
+//         };
+//     }
+// }

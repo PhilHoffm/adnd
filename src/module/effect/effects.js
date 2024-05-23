@@ -36,10 +36,10 @@ export class ARSActiveEffect extends ActiveEffect {
 
     /** @override */
     async _onDelete(options, id) {
-        console.log('effects.js ARSActiveEffect _onDelete', { options, id });
+        // console.log('effects.js ARSActiveEffect _onDelete', { options, id });
         await super._onDelete(options, id);
 
-        if (game.user.isGM) {
+        if (game.user.isDM) {
             await this._tokenVisionHelper();
             // await this._hpHelper();
             await this._auraHelper();
@@ -47,10 +47,10 @@ export class ARSActiveEffect extends ActiveEffect {
     }
     /** @override */
     async _onCreate(data, options, id) {
-        console.log('effects.js ARSActiveEffect _onCreate', { data, options, id });
+        // console.log('effects.js ARSActiveEffect _onCreate', { data, options, id });
         await super._onCreate(data, options, id);
 
-        if (game.user.isGM) {
+        if (game.user.isDM) {
             await this._tokenVisionHelper();
             // await this._hpHelper();
             await this._auraHelper();
@@ -58,15 +58,15 @@ export class ARSActiveEffect extends ActiveEffect {
     }
     /**@override */
     async _onUpdate(data, options, id) {
-        console.log('effects.js ARSActiveEffect _onUpdate', { data, options, id });
+        // console.log('effects.js ARSActiveEffect _onUpdate', { data, options, id });
         await super._onUpdate(data, options, id);
 
         // const auraFound = this.changes.find((c) => c.key.toLowerCase() === 'special.aura');
         if (this.hasAura) {
-            if (game.user.isGM) {
+            if (game.user.isDM) {
                 if (this.target && this.target instanceof ARSActor) {
                     try {
-                        await this?.target?.getToken()?.checkForAuras();
+                        await this?.parent?.getToken()?.checkForAuras();
                     } catch (err) {
                         console.warn(`${err}`);
                     }
@@ -79,7 +79,7 @@ export class ARSActiveEffect extends ActiveEffect {
             await this._auraHelper();
         }
 
-        if (game.user.isGM) {
+        if (game.user.isDM) {
             await this._tokenVisionHelper();
         }
     }
@@ -116,6 +116,32 @@ export class ARSActiveEffect extends ActiveEffect {
     get hasAura() {
         return this.changes.find((c) => c.key.toLowerCase() === 'special.aura');
     }
+
+    /**override */
+    /**
+     * @override
+     *
+     * This is so I can process formula in values
+     *
+     * @param {*} model
+     * @param {*} change
+     * @param {*} field
+     * @returns
+     */
+    static applyField(model, change, field) {
+        field ??= model.schema.getField(change.key);
+        const current = foundry.utils.getProperty(model, change.key);
+        // so we run through formula
+        const isJSON = utilitiesManager.isJSONString(change.value);
+        const isFormula = utilitiesManager.isValidFormula(change.value);
+        change.value =
+            !isJSON && isFormula ? utilitiesManager.evaluateFormulaValueSync(change.value, model?.getRollData()) : change.value;
+        //
+        const update = field.applyChange(current, model, change);
+        foundry.utils.setProperty(model, change.key, update);
+        return update;
+    }
+
     /**
      * Apply an ActiveEffect that uses an UPGRADE, or DOWNGRADE application mode.
      * Changes which UPGRADE or DOWNGRADE must be numeric to allow for comparison.
@@ -161,11 +187,11 @@ export class ARSActiveEffect extends ActiveEffect {
                 delta = Boolean(this._parseOrString(raw));
                 break;
             case 'number':
-                delta = Number.fromString(utilitiesManager.evaluateFormulaValue(raw, this?.target?.getRollData()));
+                delta = Number.fromString(utilitiesManager.evaluateFormulaValueSync(raw, this?.target?.getRollData()));
                 if (Number.isNaN(delta)) delta = 0;
                 break;
             case 'string':
-                delta = String(utilitiesManager.evaluateFormulaValue(raw, this?.target?.getRollData()));
+                delta = String(utilitiesManager.evaluateFormulaValueSync(raw, this?.target?.getRollData()));
                 break;
             default:
                 // TODO: test if json string, then test if is formula
@@ -176,7 +202,7 @@ export class ARSActiveEffect extends ActiveEffect {
                 const isJSON = utilitiesManager.isJSONString(raw);
                 const isFormula = utilitiesManager.isValidFormula(raw);
                 if (!isJSON && isFormula) {
-                    delta = utilitiesManager.evaluateFormulaValue(raw, this?.target?.getRollData());
+                    delta = utilitiesManager.evaluateFormulaValueSync(raw, this?.target?.getRollData());
                 } else delta = this._parseOrString(raw);
         }
         return delta;
@@ -192,7 +218,7 @@ export class ARSActiveEffect extends ActiveEffect {
     /** aura helper for effects with auras */
     async _auraHelper() {
         // if deleting a aura effect
-        if (game.user.isGM && this.hasAura) {
+        if (game.user.isDM && this.hasAura) {
             await this.target.getToken()?.checkForAuras();
             for (const t of canvas.tokens.placeables) {
                 if (t.hasAura) {
@@ -225,7 +251,7 @@ export class ARSActiveEffect extends ActiveEffect {
 export class ARSActiveEffectConfig extends ActiveEffectConfig {
     /** @override */
     static get defaultOptions() {
-        return mergeObject(super.defaultOptions, {
+        return foundry.utils.mergeObject(super.defaultOptions, {
             classes: ['sheet', 'active-effect-sheet'],
             title: 'EFFECT.ConfigTitle',
             template: 'systems/ars/templates/effects/active-effect-config.hbs',
@@ -300,7 +326,7 @@ export async function onManageActiveEffect(event, owner) {
             return await owner.createEmbeddedDocuments('ActiveEffect', [
                 {
                     name: 'New Effect',
-                    icon: 'icons/svg/aura.svg',
+                    img: 'icons/svg/aura.svg',
                     origin: owner.uuid,
                     'duration.rounds': li.dataset.effectType === 'temporary' ? 1 : undefined,
                     disabled: li.dataset.effectType === 'inactive',
@@ -423,12 +449,12 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
         const data = await Promise.all(promises);
         return str.replace(regex, () => data.shift());
     }
-    const _evaluateFormulaValue = (match, formulaActor, regexCleanup, p1, offset, string) => {
+    const _evaluateFormulaValue = async (match, formulaActor, regexCleanup, p1, offset, string) => {
         /// evaluate [[1d6]] or [[@valid.formula +3]] in key/value before applying
         let formula = p1.replace(regexCleanup, '');
         //be able to formulate source or target actor using {{}} for source and [[]] for target
         const rollData = formulaActor ? formulaActor.getRollData() : null;
-        const formulaResult = utilitiesManager.evaluateFormulaValue(formula, rollData);
+        const formulaResult = await utilitiesManager.evaluateFormulaValue(formula, rollData);
         return formulaResult;
     };
     const _evalKeys = async (changes) => {
@@ -508,9 +534,8 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
     // let durationRollResult;
     const formula = action.effect.duration.formula || '';
     // console.log("effects.js applyActionEffect", { formula });
-    // if (formula) durationRollResult = await new Roll(String(formula), sourceActor.data).roll({ async: true });
     const rollData = sourceActor ? sourceActor.getRollData() : sourceItem.getRollData();
-    const durationRollResult = formula ? utilitiesManager.evaluateFormulaValue(formula, rollData) : 0;
+    const durationRollResult = formula ? await utilitiesManager.evaluateFormulaValue(formula, rollData) : 0;
     // console.log("effects.js applyActionEffect", { durationRollResult });
     let effectDuration = utilitiesManager.convertTimeToSeconds(formula ? durationRollResult : 0, action.effect.duration.type);
 
@@ -532,8 +557,8 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
                 },
                 statuses: statusIds, // status is a Set now
                 label: action.name,
-                icon: action.img,
-                // id: randomID(16),
+                img: action.img,
+                // id: foundry.utils.randomID(16),
                 origin: `${targetToken?.actor?.uuid || sourceItem.uuid}`,
                 'duration.seconds': effectDuration,
                 // "duration.rounds": effectDuration,
@@ -567,7 +592,7 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
     };
 
     let chatData = {
-        user: chatUser,
+        author: chatUser,
         speaker: ChatMessage.getSpeaker({ actor: sourceActor || sourceItem.actor }),
     };
 
@@ -733,7 +758,12 @@ export async function manageEffectExpirations(worldTime) {
         const _rolledDamage = new ARSRoll(formula, actor.getRollData());
         // _rolledDamage.rollMode = 'gmroll';
         await _rolledDamage.roll();
-        if (game.dice3d) await game.dice3d.showForRoll(_rolledDamage, game.user, true);
+        if (game.dice3d)
+            await game.dice3d.showForRoll(
+                _rolledDamage,
+                game.user,
+                utilitiesManager.diceRollModeVisibility(_rolledDamage.rollMode)
+            );
 
         const dmg = new ARSDamage(isDamage, actor, actor, undefined, dmgType, _rolledDamage);
         await dmg.applyDamageAdjustments();
@@ -910,7 +940,7 @@ export function getAuraInfo(effect) {
     let auraInfo = undefined;
     // console.log("effects.js getAuraInfo", { effect })
     //only a single aura allowed per "effect"
-    const change = effect.hasAura;// changes.find((c) => c.key.toLowerCase() === 'special.aura');
+    const change = effect.hasAura; // changes.find((c) => c.key.toLowerCase() === 'special.aura');
     if (change && change.value) {
         try {
             // let [distance, color, faction, opacity, shape] = change.value.toLowerCase().trim().split(" ");

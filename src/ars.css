@@ -17,6 +17,8 @@
   --ars_navy: #2a2e75;
   --ars_cyan: #22c0fc;
   --ars_purple_dark: #25163f;
+  --ars_purple_darker: #1f1c22;
+  --ars_purple_dark_header: #342f3a;
   --ars_purple_light: #2e2631;
   --ars_purple_light2: #7c6378;
   --ars_red: #e22522;
@@ -24,198 +26,7 @@
   --ars_yellow: #e8dbae;
   --ars_highlight: #e3dadc;
   --ars_goldenrod: #daa520;
-}
-
-#sidebar.app,
-.app.tab.sidebar-tab.sidebar-popout,
-.journal-sheet {
-  background: #1f1c22 !important;
-}
-
-.ars.popoutCard {
-  width: auto !important;
-  min-width: 10%;
-  max-width: 25%;
-  height: auto !important;
-  max-height: 35%;
-}
-
-.compendium-sidebar .directory-item.compendium .compendium-name {
-  flex: none;
-  width: auto;
-  max-width: 100% !important;
-  text-align: left;
-  font-size: 0.9em;
-}
-
-.compendium-sidebar .directory-item.compendium {
-  align-items: flex-start;
-}
-
-.message-header.flexrow {
-  background: white;
-  padding: 3px;
-}
-
-.attack-text-breakdown {
-  display: flex;
-}
-
-.apply-dmg,
-.actor-save-img,
-.message-sender .a25-image {
-  display: none;
-}
-
-.message-sender > .flexrow .secure-name {
-  text-align: left !important;
-}
-
-.chat-message {
-  background-image: url(ui/frame_a.png) !important;
-  background-color: white !important;
-  background-size: 100% 100% !important;
-  background-repeat: no-repeat;
-  padding: 20px;
-}
-
-.chat-message .message-content {
-  background: white;
-}
-
-.grid-attack-details {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-gap: 16px;
-  overflow: hidden;
-}
-
-.grid-attack-details .grid-item-attack-details {
-  height: 20px;
-  position: relative;
-}
-
-.grid-attack-details .grid-item-attack-details::after {
-  content: "";
-  position: absolute;
-  height: calc(100% + 16px);
-  width: 2px;
-  background: grey;
-  right: -9px;
-}
-
-.attack-result-container {
-  background-color: white !important;
-  border: none;
-}
-
-.attackResult {
-  border: none !important;
-}
-
-.attack-results {
-  color: white;
-}
-
-.sheet-card.attack-card .hitSuccess .attack-results {
-  background-color: #7e9f86 !important;
-}
-
-.sheet-card.attack-card .hitFailed .attack-results {
-  background-color: #864c4c !important;
-}
-
-.sheet-card.attack-card .hitSuccess .attack-result-container {
-  background-color: #e1e9de !important;
-}
-
-.sheet-card.attack-card .hitFailed .attack-result-container {
-  background-color: #d3b4b4 !important;
-}
-
-.attack-text-weapon-name {
-  text-align: center;
-  font-size: 1.2em;
-}
-
-.sheet-card.attack-card > .flexrow {
-  display: none !important;
-}
-
-.attack-text {
-  line-height: 1.7;
-  font-size: 1.2em;
-  font-weight: 500;
-}
-
-.dice-roll .dice-formula {
-  border: none;
-  box-shadow: none;
-}
-
-.dice-roll .dice-formula input {
-  background: rgba(204, 204, 204, 0.3490196078);
-  border: 1px solid white;
-  box-shadow: none;
-  margin: 0 !important;
-}
-
-.dice-result > div {
-  background: url(../ui/parchment.jpg) repeat !important;
-  border: none !important;
-}
-
-.succeedCheck .flexrow,
-.failedCheck .flexrow {
-  color: white;
-}
-
-.failedCheck .flexrow {
-  background-color: #864c4c !important;
-}
-
-.succeedCheck .flexrow {
-  background-color: #7e9f86 !important;
-}
-
-div.party-sidebar,
-div.party-tracker {
-  padding: 10px;
-}
-
-.party-members nav > * {
-  margin-left: 12px;
-}
-
-.party-members nav > div {
-  margin-top: 6px;
-  margin-bottom: 21px;
-}
-
-.sidebar-tab .party-tracker .party-members .entry .member {
-  font-size: 1em;
-}
-
-.party-awards,
-.party-logs {
-  padding: 8px;
-}
-
-ol#combat-tracker .combatant {
-  margin-bottom: 10px;
-}
-
-.effect-change input,
-.effect-change select {
-  min-width: 100px;
-}
-.effect-change textarea {
-  min-height: 80px;
-  min-width: 100px;
-  width: 200px;
-  height: 100px;
-  max-width: 85%;
-  max-height: 50%;
+  --ars_grey: grey;
 }
 
 .fa-plus,
@@ -344,8 +155,200 @@ ol.subdirectory {
   opacity: 1;
 }
 
+#sidebar.app,
+.app.tab.sidebar-tab.sidebar-popout,
+.journal-sheet {
+  background: var(--ars_purple_darker);
+}
+
 .directory-item.compendium > img {
   display: none;
+}
+
+.compendium-sidebar .directory-item.compendium .compendium-name {
+  flex: none;
+  width: auto;
+  max-width: 100% !important;
+  text-align: left;
+  font-size: 0.9em;
+}
+
+.compendium-sidebar .directory-item.compendium {
+  align-items: flex-start;
+}
+
+.message-header.flexrow {
+  background: white;
+  padding: 3px;
+}
+
+.attack-text-breakdown {
+  display: flex;
+}
+
+.apply-dmg,
+.actor-save-img,
+.message-sender .a25-image {
+  display: none;
+}
+
+.message-sender > .flexrow .secure-name {
+  text-align: left !important;
+}
+
+.chat-message {
+  background-image: url(ui/frame_a.png) !important;
+  background-color: white !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat;
+  padding: 20px;
+}
+
+.chat-message .message-content {
+  background: white;
+}
+
+.chat-message .action-name {
+  padding: 5px;
+}
+
+.grid-attack-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-gap: 16px;
+  overflow: hidden;
+}
+
+.grid-attack-details .grid-item-attack-details {
+  height: 20px;
+  position: relative;
+}
+
+.grid-attack-details .grid-item-attack-details::after {
+  content: "";
+  position: absolute;
+  height: calc(100% + 16px);
+  width: 2px;
+  background: grey;
+  right: -9px;
+}
+
+.attack-result-container {
+  background-color: white !important;
+  border: none;
+}
+
+.attackResult {
+  border: none !important;
+}
+
+.attack-results {
+  color: white;
+}
+
+.sheet-card.attack-card .hitSuccess .attack-results {
+  background-color: #7e9f86 !important;
+}
+
+.sheet-card.attack-card .hitFailed .attack-results {
+  background-color: #864c4c !important;
+}
+
+.sheet-card.attack-card .hitSuccess .attack-result-container {
+  background-color: #e1e9de !important;
+}
+
+.sheet-card.attack-card .hitFailed .attack-result-container {
+  background-color: #d3b4b4 !important;
+}
+
+.attack-text-weapon-name {
+  text-align: center;
+  font-size: 1.2em;
+}
+
+.sheet-card.attack-card > .flexrow {
+  display: none !important;
+}
+
+.action-description-applied {
+  padding: 5px;
+}
+
+.attack-text {
+  line-height: 1.7;
+  font-size: 1.2em;
+  font-weight: 500;
+}
+
+.dice-roll .dice-formula {
+  border: none;
+  box-shadow: none;
+}
+
+.dice-roll .dice-formula input {
+  background: rgba(204, 204, 204, 0.3490196078);
+  border: 1px solid white;
+  box-shadow: none;
+  margin: 0 !important;
+}
+
+.dice-result > div {
+  background: url(../ui/parchment.jpg) repeat !important;
+  border: none !important;
+}
+
+.succeedCheck .flexrow,
+.failedCheck .flexrow {
+  color: white;
+}
+
+.failedCheck .flexrow {
+  background-color: #864c4c !important;
+}
+
+.succeedCheck .flexrow {
+  background-color: #7e9f86 !important;
+}
+
+div.party-sidebar,
+div.party-tracker {
+  padding: 10px;
+}
+
+.party-members nav > * {
+  margin-left: 12px;
+}
+
+.party-members nav > div {
+  margin-top: 6px;
+  margin-bottom: 21px;
+}
+
+.sidebar-tab .party-tracker .party-members .entry .member {
+  font-size: 1em;
+}
+
+.party-awards,
+.party-logs {
+  padding: 8px;
+}
+
+ol#combat-tracker .combatant {
+  margin-bottom: 10px;
+}
+
+.effect-change input,
+.effect-change select {
+  min-width: 100px;
+}
+.effect-change textarea {
+  min-height: 80px;
+  min-width: 100px;
+  width: 200px;
+  height: 100px;
+  max-width: 85%;
+  max-height: 50%;
 }
 
 .window-app {
@@ -355,6 +358,7 @@ ol.subdirectory {
 .sheet.item nav.sheet-tabs,
 .character nav.sheet-tabs,
 .npc nav.sheet-tabs {
+  border: none;
   --ars-sheet-header-height: 100px;
   color: white;
 }
@@ -427,7 +431,6 @@ ol.subdirectory {
 .npc nav.sheet-tabs .item :hover {
   text-shadow: none;
   margin: 0;
-  border-color: var(--sheet-tab-color);
   box-shadow: 0 0 6px var(--sheet-tab-color);
   color: var(--sheet-tab-color-active);
   --icon-fill: var(--sheet-tab-color-active);
@@ -438,9 +441,6 @@ ol.subdirectory {
   content: "";
   position: absolute;
   inset: 0.25rem 0.25rem 0.25rem 0;
-  border-radius: 0 5px 5px 0;
-  border: 1px solid var(--sheet-tab-color);
-  border-left: none;
   pointer-events: none;
 }
 
@@ -1010,6 +1010,10 @@ div.action-resource-trunc > select {
   flex-shrink: 1;
 }
 
+.ars_clps_container .general-config .flexrow:nth-child(even) {
+  background-color: darkgrey;
+}
+
 .ars-combat-hud {
   background: transparent;
   box-shadow: none;
@@ -1060,8 +1064,8 @@ div.action-resource-trunc > select {
   display: block;
 }
 .ars-combat-hud .window-header {
-  background: var(--ars_purple_dark);
-  border-bottom: none !important;
+  background: var(--ars_purple_dark_header);
+  border-bottom: none;
 }
 .ars-combat-hud .window-content {
   background: transparent;
@@ -1076,44 +1080,32 @@ div.action-resource-trunc > select {
 .ars-combat-hud .mini-actions-list .noCharges {
   opacity: 0.5;
 }
+.ars-combat-hud .mini-combat-hud-subheader {
+  display: flex;
+  background-color: var(--ars_purple_darker);
+  font-size: 0.85em;
+}
 .ars-combat-hud .specials-group {
   color: white;
   overflow-wrap: break-word; /* Allows the text to wrap onto the next line */
 }
 .ars-combat-hud .specials-group .mini-hud-sa {
-  padding: 2px 0px 2px 8px;
-  background-color: rgb(128, 39, 39);
+  padding: 8px 0px 2px 8px;
 }
 .ars-combat-hud .specials-group .mini-hud-sd {
-  padding: 2px 0px 2px 8px;
-  background-color: var(--ars_navy);
+  padding: 8px 0px 2px 8px;
 }
-.ars-combat-hud .specials-group .mini-hud-initiative {
+.ars-combat-hud .mini-hud-sdsa-features .specials-group {
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
   padding: 5px;
-  background-color: var(--ars_purple_dark);
-}
-.ars-combat-hud .specials-group .mini-hud-initiative a {
-  padding-right: 5px;
-}
-.ars-combat-hud .specials-group .mini-hud-initiative .initiative-control.roll {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  animation: pulseAnimation 2s infinite;
-}
-.ars-combat-hud .specials-group .mini-hud-initiative .initiative-control.end-turn {
-  animation: combinedPulseFlashEffect 4s infinite;
-}
-.ars-combat-hud .specials-group .mini-hud-initiative .initiative-control:hover i {
-  transform: scale(1.5); /* Scale the icon to 130% of its size */
-  transition: transform 0.3s ease; /* Smooth transition for the transform */
 }
 .ars-combat-hud .mini-hud-effect {
   display: flex;
   justify-content: flex-start;
   flex-wrap: wrap;
   padding: 5px;
-  background-color: var(--ars_purple_dark);
 }
 .ars-combat-hud .mini-hud-effect .effect {
   margin-left: 8px;
@@ -1146,13 +1138,15 @@ div.action-resource-trunc > select {
   justify-content: center;
   text-align: center;
   overflow: hidden;
-  width: 15px; /* Width of the bar */
+  width: 25px; /* Width of the bar */
+  padding: 5px;
   background-color: var(--ars_navy);
-  font-size: var(--font-size-11);
+  font-size: var(--font-size-12);
   color: white; /* Text color */
   height: 50px;
   writing-mode: vertical-lr; /* Make text vertical */
   transform: rotate(180deg); /* Flip text to be readable bottom to top */
+  padding: 5px;
 }
 .ars-combat-hud .action-buttons-menu legend {
   color: white;
@@ -1196,10 +1190,12 @@ div.action-resource-trunc > select {
 .ars-combat-hud .action-buttons-menu .item-name {
   color: #fff;
   background: var(--color-border-dark-1);
+  background-color: rgba(0, 0, 0, 0.5); /* Grey background with 50% transparency */
   height: 15px;
   position: relative;
-  top: 32px;
   overflow: hidden;
+  max-height: 36px;
+  font-size: 0.85em;
 }
 .ars-combat-hud .action-buttons-menu .hud-actions {
   pointer-events: all;
@@ -1233,8 +1229,64 @@ div.action-resource-trunc > select {
 }
 .ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .action-name {
   border: 0.5px solid #666;
+  background-color: rgba(0, 0, 0, 0.25); /* black background with 25% transparency */
   text-align: center;
-  font-size: 0.8em;
+  font-size: 0.7em;
+}
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .mini-action-init,
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .mini-action-delayturn,
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .mini-action-endturn {
+  position: relative;
+  background-color: var(--ars_purple_darker);
+}
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .mini-action-init i,
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .mini-action-delayturn i,
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .mini-action-endturn i {
+  position: absolute;
+  font-size: 32px;
+  top: 7px;
+}
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .initiative-control.roll {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: pulseAnimation 2s;
+  animation-iteration-count: 3;
+}
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .initiative-control.end-turn {
+  animation: combinedPulseFlashEffect 4s;
+  animation-iteration-count: 3;
+}
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .initiative-control:hover i {
+  transform: scale(1.5); /* Scale the icon to 130% of its size */
+  transition: transform 0.3s ease; /* Smooth transition for the transform */
+}
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .mini-action-init i {
+  color: rgb(2, 155, 65);
+  font-size: 32px;
+  left: 7px;
+}
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .mini-action-delayturn i {
+  color: rgb(233, 165, 38);
+  font-size: 32px;
+  position: absolute;
+  left: 10px;
+}
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .mini-action-endturn i {
+  color: rgb(250, 0, 0);
+  font-size: 32px;
+  position: absolute;
+  left: 10px;
+}
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .mini-action-init .item-name,
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .mini-action-endturn .item-name,
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .mini-action-delayturn .item-name {
+  top: 14px;
+  height: auto;
+  background: transparent;
+}
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .mini-action-delayturn .item-name {
+  top: 14px;
 }
 
 .dialog .dialog-content .flexrow {
@@ -1669,6 +1721,20 @@ input.resource-percent {
   text-align: center;
   align-items: center;
 }
+.inventory .item-quantity-control {
+  border: 1px inset rgb(184, 184, 184);
+  border-radius: 5px;
+}
+.inventory .item-boolean {
+  flex-basis: 15px;
+  flex-grow: 0;
+  text-align: center;
+  align-items: center;
+}
+.inventory .item-boolean .item-magic,
+.inventory .item-boolean .item-identified {
+  font-size: 0.85em;
+}
 .inventory .item-name {
   flex: 2;
   margin: 0;
@@ -1915,6 +1981,15 @@ th.npc-data-label {
 .lootable .tab.main,
 .lootable .tab.attributes {
   text-align: left;
+}
+.character .tab.main .character-main-block,
+.character .tab.attributes .character-main-block,
+.npc .tab.main .character-main-block,
+.npc .tab.attributes .character-main-block,
+.lootable .tab.main .character-main-block,
+.lootable .tab.attributes .character-main-block {
+  padding: 0px;
+  margin: 0px;
 }
 .character .tab.main .ability-save-grid,
 .character .tab.attributes .ability-save-grid,
@@ -2185,111 +2260,106 @@ th.npc-data-label {
 .lootable .tab.attributes .ability-tables td .percent {
   width: 10%;
 }
-.character .tab.combat,
-.npc .tab.combat,
-.lootable .tab.combat {
-  font-size: smaller;
-}
-.character .tab.combat .underline,
-.npc .tab.combat .underline,
-.lootable .tab.combat .underline {
-  border-bottom: 1px solid black;
-}
-.character .tab.combat .weapon-block .noAmmoLeft,
-.npc .tab.combat .weapon-block .noAmmoLeft,
-.lootable .tab.combat .weapon-block .noAmmoLeft {
+.character .weapon-block .noAmmoLeft,
+.npc .weapon-block .noAmmoLeft,
+.lootable .weapon-block .noAmmoLeft {
   opacity: 0.5;
 }
-.character .tab.combat .combat-stats,
-.npc .tab.combat .combat-stats,
-.lootable .tab.combat .combat-stats {
+.character .combat-stats,
+.npc .combat-stats,
+.lootable .combat-stats {
+  font-size: smaller;
   padding: 0px;
-  margin-bottom: 23px;
-  height: 80px;
+  height: 70px;
 }
-.character .tab.combat .combat-stats .combat-box,
-.npc .tab.combat .combat-stats .combat-box,
-.lootable .tab.combat .combat-stats .combat-box {
+.character .combat-stats .underline,
+.npc .combat-stats .underline,
+.lootable .combat-stats .underline {
+  border-bottom: 1px solid black;
+}
+.character .combat-stats .combat-box,
+.npc .combat-stats .combat-box,
+.lootable .combat-stats .combat-box {
   height: 100%;
   justify-content: flex-start;
   align-items: center;
 }
-.character .tab.combat .combat-stats .armor-icon,
-.character .tab.combat .combat-stats .hp-icon,
-.character .tab.combat .combat-stats .movement-icon,
-.character .tab.combat .combat-stats .thaco-icon,
-.npc .tab.combat .combat-stats .armor-icon,
-.npc .tab.combat .combat-stats .hp-icon,
-.npc .tab.combat .combat-stats .movement-icon,
-.npc .tab.combat .combat-stats .thaco-icon,
-.lootable .tab.combat .combat-stats .armor-icon,
-.lootable .tab.combat .combat-stats .hp-icon,
-.lootable .tab.combat .combat-stats .movement-icon,
-.lootable .tab.combat .combat-stats .thaco-icon {
+.character .combat-stats .armor-icon,
+.character .combat-stats .hp-icon,
+.character .combat-stats .movement-icon,
+.character .combat-stats .thaco-icon,
+.npc .combat-stats .armor-icon,
+.npc .combat-stats .hp-icon,
+.npc .combat-stats .movement-icon,
+.npc .combat-stats .thaco-icon,
+.lootable .combat-stats .armor-icon,
+.lootable .combat-stats .hp-icon,
+.lootable .combat-stats .movement-icon,
+.lootable .combat-stats .thaco-icon {
   margin-right: 3px;
   background-position: center;
   background-repeat: no-repeat;
   background-size: 100%;
 }
-.character .tab.combat .combat-stats .armor-icon,
-.npc .tab.combat .combat-stats .armor-icon,
-.lootable .tab.combat .combat-stats .armor-icon {
+.character .combat-stats .armor-icon,
+.npc .combat-stats .armor-icon,
+.lootable .combat-stats .armor-icon {
   background-image: url("icons/general/shield.webp");
   background-size: 90%;
 }
-.character .tab.combat .combat-stats .hp-icon,
-.npc .tab.combat .combat-stats .hp-icon,
-.lootable .tab.combat .combat-stats .hp-icon {
-  background-image: url("icons/general/health.webp");
-  background-size: 120%;
+.character .combat-stats .hp-icon,
+.npc .combat-stats .hp-icon,
+.lootable .combat-stats .hp-icon {
+  background-image: url("icons/general/heart2.webp");
+  background-size: 100%;
 }
-.character .tab.combat .combat-stats .movement-icon,
-.npc .tab.combat .combat-stats .movement-icon,
-.lootable .tab.combat .combat-stats .movement-icon {
+.character .combat-stats .movement-icon,
+.npc .combat-stats .movement-icon,
+.lootable .combat-stats .movement-icon {
   background-image: url("icons/general/leather-boot.webp");
 }
-.character .tab.combat .combat-stats .thaco-icon,
-.npc .tab.combat .combat-stats .thaco-icon,
-.lootable .tab.combat .combat-stats .thaco-icon {
+.character .combat-stats .thaco-icon,
+.npc .combat-stats .thaco-icon,
+.lootable .combat-stats .thaco-icon {
   background-image: url("icons/general/combat.webp");
 }
-.character .tab.combat .combat-stats .hp-value,
-.character .tab.combat .combat-stats .ac-value,
-.character .tab.combat .combat-stats .movement-value,
-.character .tab.combat .combat-stats .thaco-value,
-.npc .tab.combat .combat-stats .hp-value,
-.npc .tab.combat .combat-stats .ac-value,
-.npc .tab.combat .combat-stats .movement-value,
-.npc .tab.combat .combat-stats .thaco-value,
-.lootable .tab.combat .combat-stats .hp-value,
-.lootable .tab.combat .combat-stats .ac-value,
-.lootable .tab.combat .combat-stats .movement-value,
-.lootable .tab.combat .combat-stats .thaco-value {
+.character .combat-stats .hp-value,
+.character .combat-stats .ac-value,
+.character .combat-stats .movement-value,
+.character .combat-stats .thaco-value,
+.npc .combat-stats .hp-value,
+.npc .combat-stats .ac-value,
+.npc .combat-stats .movement-value,
+.npc .combat-stats .thaco-value,
+.lootable .combat-stats .hp-value,
+.lootable .combat-stats .ac-value,
+.lootable .combat-stats .movement-value,
+.lootable .combat-stats .thaco-value {
   align-self: center;
   font-size: 1.75em;
   font-weight: 600;
 }
-.character .tab.combat .combat-stats .variant,
-.character .tab.combat .combat-stats .hp-value,
-.character .tab.combat .combat-stats .ac-value,
-.character .tab.combat .combat-stats .movement-value,
-.character .tab.combat .combat-stats .thaco-value,
-.npc .tab.combat .combat-stats .variant,
-.npc .tab.combat .combat-stats .hp-value,
-.npc .tab.combat .combat-stats .ac-value,
-.npc .tab.combat .combat-stats .movement-value,
-.npc .tab.combat .combat-stats .thaco-value,
-.lootable .tab.combat .combat-stats .variant,
-.lootable .tab.combat .combat-stats .hp-value,
-.lootable .tab.combat .combat-stats .ac-value,
-.lootable .tab.combat .combat-stats .movement-value,
-.lootable .tab.combat .combat-stats .thaco-value {
+.character .combat-stats .variant,
+.character .combat-stats .hp-value,
+.character .combat-stats .ac-value,
+.character .combat-stats .movement-value,
+.character .combat-stats .thaco-value,
+.npc .combat-stats .variant,
+.npc .combat-stats .hp-value,
+.npc .combat-stats .ac-value,
+.npc .combat-stats .movement-value,
+.npc .combat-stats .thaco-value,
+.lootable .combat-stats .variant,
+.lootable .combat-stats .hp-value,
+.lootable .combat-stats .ac-value,
+.lootable .combat-stats .movement-value,
+.lootable .combat-stats .thaco-value {
   flex-basis: 20px;
   flex-grow: 0;
 }
-.character .tab.combat .combat-stats label,
-.npc .tab.combat .combat-stats label,
-.lootable .tab.combat .combat-stats label {
+.character .combat-stats label,
+.npc .combat-stats label,
+.lootable .combat-stats label {
   text-align: center;
   margin: 4px;
   height: 50px;
@@ -2297,129 +2367,129 @@ th.npc-data-label {
   flex-grow: 0;
   font-weight: normal;
 }
-.character .tab.combat .combat-stats .combat-value,
-.npc .tab.combat .combat-stats .combat-value,
-.lootable .tab.combat .combat-stats .combat-value {
+.character .combat-stats .combat-value,
+.npc .combat-stats .combat-value,
+.lootable .combat-stats .combat-value {
   text-align: center;
   border-bottom: 1px solid black;
   border-right: 1px solid black;
   font-weight: normal;
 }
-.character .tab.combat .combat-stats .combat-label,
-.npc .tab.combat .combat-stats .combat-label,
-.lootable .tab.combat .combat-stats .combat-label {
+.character .combat-stats .combat-label,
+.npc .combat-stats .combat-label,
+.lootable .combat-stats .combat-label {
   padding: 4px;
   border-right: 1px solid black;
   font-size: 0.98em;
   font-weight: 600;
 }
-.character .tab.combat .actions-block-list .actionGroup.action-list.noCharges,
-.npc .tab.combat .actions-block-list .actionGroup.action-list.noCharges,
-.lootable .tab.combat .actions-block-list .actionGroup.action-list.noCharges {
+.character .actions-block-list .actionGroup.action-list.noCharges,
+.npc .actions-block-list .actionGroup.action-list.noCharges,
+.lootable .actions-block-list .actionGroup.action-list.noCharges {
   opacity: 0.5;
 }
-.character .tab.combat .combat-bar,
-.npc .tab.combat .combat-bar,
-.lootable .tab.combat .combat-bar {
+.character .combat-bar,
+.npc .combat-bar,
+.lootable .combat-bar {
   margin-left: auto;
   font-size: 0.99em;
 }
-.character .tab.combat .combat-bar .combat-value,
-.npc .tab.combat .combat-bar .combat-value,
-.lootable .tab.combat .combat-bar .combat-value {
+.character .combat-bar .combat-value,
+.npc .combat-bar .combat-value,
+.lootable .combat-bar .combat-value {
   text-align: center;
   border-bottom: 1px solid black;
   border-right: 1px solid black;
 }
-.character .tab.combat .combat-bar .combat-label,
-.npc .tab.combat .combat-bar .combat-label,
-.lootable .tab.combat .combat-bar .combat-label {
+.character .combat-bar .combat-label,
+.npc .combat-bar .combat-label,
+.lootable .combat-bar .combat-label {
   font-weight: 700;
 }
-.character .tab.combat .combat-bar .bar,
-.npc .tab.combat .combat-bar .bar,
-.lootable .tab.combat .combat-bar .bar {
+.character .combat-bar .bar,
+.npc .combat-bar .bar,
+.lootable .combat-bar .bar {
   margin: 2px;
   flex-basis: 20px;
   flex-grow: 0;
 }
-.character .tab.combat .combat-bar .bar-right,
-.npc .tab.combat .combat-bar .bar-right,
-.lootable .tab.combat .combat-bar .bar-right {
+.character .combat-bar .bar-right,
+.npc .combat-bar .bar-right,
+.lootable .combat-bar .bar-right {
   margin: 2px;
   margin-left: auto;
   flex-basis: 20px;
   flex-grow: 0;
 }
-.character .tab.combat .combat-bar .initiative-block,
-.npc .tab.combat .combat-bar .initiative-block,
-.lootable .tab.combat .combat-bar .initiative-block {
+.character .combat-bar .initiative-block,
+.npc .combat-bar .initiative-block,
+.lootable .combat-bar .initiative-block {
   margin-left: 5px;
   flex-basis: 30px;
   flex-grow: 0;
 }
-.character .tab.combat .combat-bar .initiative-block .roll-initiative,
-.npc .tab.combat .combat-bar .initiative-block .roll-initiative,
-.lootable .tab.combat .combat-bar .initiative-block .roll-initiative {
+.character .combat-bar .initiative-block .roll-initiative,
+.npc .combat-bar .initiative-block .roll-initiative,
+.lootable .combat-bar .initiative-block .roll-initiative {
   flex-basis: 30px;
   flex-grow: 0;
   font-size: 1.09em;
 }
-.character .tab.combat .combat-bar .initiative-block .roll-initiative:hover, .character .tab.combat .combat-bar .initiative-block .roll-initiative:focus,
-.npc .tab.combat .combat-bar .initiative-block .roll-initiative:hover,
-.npc .tab.combat .combat-bar .initiative-block .roll-initiative:focus,
-.lootable .tab.combat .combat-bar .initiative-block .roll-initiative:hover,
-.lootable .tab.combat .combat-bar .initiative-block .roll-initiative:focus {
+.character .combat-bar .initiative-block .roll-initiative:hover, .character .combat-bar .initiative-block .roll-initiative:focus,
+.npc .combat-bar .initiative-block .roll-initiative:hover,
+.npc .combat-bar .initiative-block .roll-initiative:focus,
+.lootable .combat-bar .initiative-block .roll-initiative:hover,
+.lootable .combat-bar .initiative-block .roll-initiative:focus {
   text-shadow: 0 0 8px red;
   cursor: pointer;
 }
-.character .tab.combat .matrix-block,
-.npc .tab.combat .matrix-block,
-.lootable .tab.combat .matrix-block {
+.character .matrix-block,
+.npc .matrix-block,
+.lootable .matrix-block {
   text-align: center;
   font-size: smaller;
 }
-.character .tab.combat .matrix-block .matrix-label,
-.npc .tab.combat .matrix-block .matrix-label,
-.lootable .tab.combat .matrix-block .matrix-label {
+.character .matrix-block .matrix-label,
+.npc .matrix-block .matrix-label,
+.lootable .matrix-block .matrix-label {
   font-weight: 700;
 }
-.character .tab.combat .matrix-block .matrix-label .ac-label,
-.npc .tab.combat .matrix-block .matrix-label .ac-label,
-.lootable .tab.combat .matrix-block .matrix-label .ac-label {
+.character .matrix-block .matrix-label .ac-label,
+.npc .matrix-block .matrix-label .ac-label,
+.lootable .matrix-block .matrix-label .ac-label {
   border-bottom: 1px solid black;
   border-top: 1px solid black;
   border-right: 1px solid black;
 }
-.character .tab.combat .matrix-block .matrix-label .roll-label,
-.npc .tab.combat .matrix-block .matrix-label .roll-label,
-.lootable .tab.combat .matrix-block .matrix-label .roll-label {
+.character .matrix-block .matrix-label .roll-label,
+.npc .matrix-block .matrix-label .roll-label,
+.lootable .matrix-block .matrix-label .roll-label {
   border-bottom: 1px solid black;
   border-right: 1px solid black;
 }
-.character .tab.combat .matrix-block .ac,
-.character .tab.combat .matrix-block .hit,
-.npc .tab.combat .matrix-block .ac,
-.npc .tab.combat .matrix-block .hit,
-.lootable .tab.combat .matrix-block .ac,
-.lootable .tab.combat .matrix-block .hit {
+.character .matrix-block .ac,
+.character .matrix-block .hit,
+.npc .matrix-block .ac,
+.npc .matrix-block .hit,
+.lootable .matrix-block .ac,
+.lootable .matrix-block .hit {
   padding: 1px;
 }
-.character .tab.combat .matrix-block .ac,
-.npc .tab.combat .matrix-block .ac,
-.lootable .tab.combat .matrix-block .ac {
+.character .matrix-block .ac,
+.npc .matrix-block .ac,
+.lootable .matrix-block .ac {
   border-top: 1px solid black;
   border-left: 1px solid black;
   border-right: 1px solid black;
 }
-.character .tab.combat .matrix-block .hit,
-.npc .tab.combat .matrix-block .hit,
-.lootable .tab.combat .matrix-block .hit {
+.character .matrix-block .hit,
+.npc .matrix-block .hit,
+.lootable .matrix-block .hit {
   border: 1px solid black;
 }
-.character .tab.combat .matrix-block.flexrow .flexcol:hover,
-.npc .tab.combat .matrix-block.flexrow .flexcol:hover,
-.lootable .tab.combat .matrix-block.flexrow .flexcol:hover {
+.character .matrix-block.flexrow .flexcol:hover,
+.npc .matrix-block.flexrow .flexcol:hover,
+.lootable .matrix-block.flexrow .flexcol:hover {
   background: rgb(56, 54, 54);
   color: white;
   scale: 1.3;
@@ -2996,7 +3066,7 @@ th.npc-data-label {
 .app.window-app.ars .message-content .dice-flavor,
 .app.window-app.ars .message-content .check-result,
 .app.window-app.ars .message-content .attack-results {
-  padding: 10px;
+  padding: 3px;
   width: auto;
   text-align: center;
   font-size: 1.2em;
@@ -3107,6 +3177,9 @@ th.npc-data-label {
   padding: 1px;
   margin: 1px;
 }
+.sidebar-tab .party-tracker .members-header {
+  padding-right: 10px;
+}
 .sidebar-tab .party-tracker .general-header {
   text-align: left;
   padding-left: 5px;
@@ -3146,6 +3219,13 @@ th.npc-data-label {
   align-items: center;
   justify-content: center;
 }
+.sidebar-tab .party-tracker .party-members nav > * {
+  margin-left: 12px;
+}
+.sidebar-tab .party-tracker .party-members nav > div {
+  margin-top: 6px;
+  margin-bottom: 5px;
+}
 .sidebar-tab .party-tracker .party-members .entry {
   align-items: center;
 }
@@ -3160,7 +3240,16 @@ th.npc-data-label {
   margin: 0;
   flex: 0 0 32px;
   height: 32px;
-  margin-right: 10px;
+  margin-right: 5px;
+  margin-bottom: 2px;
+}
+.sidebar-tab .party-tracker .party-members .member-stats {
+  font-size: small;
+  margin-top: 1px;
+  margin-bottom: 15px;
+  padding-bottom: 5px;
+  margin-right: 5px;
+  border-bottom: 3px inset rgb(145, 145, 145);
 }
 .sidebar-tab .party-tracker .party-logs .date {
   color: gray;

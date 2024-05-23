@@ -1,9 +1,37 @@
-import * as effectManager from '../effect/effects.js';
-import * as chatManager from '../chat.js';
-import * as utilitiesManager from '../utilities.js';
-import * as debug from '../debug.js';
-import * as macrosManager from '../macros.js';
-import * as actionManager from '../apps/action.js';
+import { itemDataSchema } from './item.js';
+import * as utilitiesManager from '../../utilities.js';
+export default class ARSItemEncounter extends itemDataSchema {
+    /** @inheritDoc */
+    static defineSchema() {
+        const fields = foundry.data.fields;
+        return foundry.utils.mergeObject(super.defineSchema(), {
+            proficiencies: new fields.SchemaField({
+                weapon: new fields.StringField({ required: true }),
+                skill: new fields.StringField({ required: true }),
+            }),
+            // name: new fields.StringField(),
+            // type: new fields.StringField(),
+
+            npcList: new fields.ArrayField(
+                new fields.SchemaField({
+                    id: new fields.StringField({ required: true }),
+                    uuid: new fields.StringField({ required: true }),
+                    name: new fields.StringField({ required: true }),
+                    img: new fields.StringField({ required: true }),
+                    count: new fields.StringField({ initial: '1', default: '1' }),
+                    pack: new fields.StringField({ nullable: true }),
+                    hp: new fields.NumberField({ integer: true, default: 0 }),
+                    xp: new fields.NumberField({ integer: true, default: 0 }),
+                })
+            ),
+        });
+    }
+
+    /** @inheritdoc */
+    static migrateData(source) {
+        // console.log('ARSItemEncounter migratePropertiesData', { source });
+    }
+}
 
 /**
  *
@@ -42,22 +70,6 @@ export async function encounterDrop(item, dropData) {
                 usedLocations.push(`${newLocation.x}:${newLocation.y}`);
                 return { x: newLocation.x, y: newLocation.y };
             }
-
-            // Update dx, dy based on direction
-            // switch (direction) {
-            //     case 0:
-            //         dx++;
-            //         break; // Move right
-            //     case 1:
-            //         dy++;
-            //         break; // Move down
-            //     case 2:
-            //         dx--;
-            //         break; // Move left
-            //     case 3:
-            //         dy--;
-            //         break; // Move up
-            // }
 
             switch (direction) {
                 case 0: // Move right
@@ -132,75 +144,6 @@ export async function encounterDrop(item, dropData) {
         });
     }
 
-    // function getNextSpiralPosition(startX, startY, tokenWidth, tokenHeight, step, gridSize) {
-    //     let thisStep = step;
-    //     const startDirection = step % 8;
-    //     // let first = true;
-    //     let distanceMultiplier = 1;
-    //     let x = startX,
-    //         y = startY;
-
-    //     while (x > 0 && y > 0 && x < canvas.grid.width && y < canvas.grid.height) {
-    //         // Directions: 0 = right, 1 = down, 2 = left, 3 = up
-    //         let direction = thisStep % 8;
-    //         let distance = Math.floor((thisStep + 2) / 8);
-
-    //         switch (direction) {
-    //             case 0: // Move right
-    //                 x += distance * gridSize;
-    //                 break;
-    //             case 1: // Move down
-    //                 y += distance * gridSize;
-    //                 break;
-    //             case 2: // Move left
-    //                 x -= distance * gridSize;
-    //                 break;
-    //             case 3: // Move up
-    //                 y -= distance * gridSize;
-    //                 break;
-
-    //             case 4: // Move up right
-    //                 x += distance * gridSize;
-    //                 y -= distance * gridSize;
-    //                 break;
-
-    //             case 5: // Move up left
-    //                 x -= distance * gridSize;
-    //                 y -= distance * gridSize;
-    //                 break;
-
-    //             case 6: // Move down left
-    //                 x -= distance * gridSize;
-    //                 y += distance * gridSize;
-    //                 break;
-
-    //             case 7: // Move down right
-    //                 x += distance * gridSize;
-    //                 y += distance * gridSize;
-    //                 break;
-    //         }
-
-    //         const gridWidth = tokenWidth * canvas.grid.w;
-    //         const gridHeight = tokenHeight * canvas.grid.h;
-    //         const snappedPosition = canvas.grid.getSnappedPosition(x, y);
-    //         const newLocation = {
-    //             x: snappedPosition.x + canvas.grid.w / 2 - gridWidth / 2,
-    //             y: snappedPosition.y + canvas.grid.h / 2 - gridHeight / 2,
-    //         };
-
-    //         // if (isPositionUnoccupied(newLocation.x, newLocation.y, tokenWidth, tokenHeight)) {
-    //         // console.log(`encounter.js isPositionUnoccupied() SET:`, { newLocation });
-    //         // usedLocations.push(`${newLocation.x}:${newLocation.y}`);
-    //         return newLocation;
-    //         // }
-    //         // if (!first && startDirection == direction) distanceMultiplier = distanceMultiplier * 2;
-    //         // thisStep++;
-    //         // first = false;
-    //     }
-    //     console.log(`encounter.js getNextSpiralPosition() NO EMPTY SPACE`);
-    //     return undefined;
-    // }
-
     if (item) {
         for await (const npcr of item.system.npcList) {
             let actor = npcr.uuid ? await fromUuid(npcr.uuid) : await game.actors.get(npcr.id);
@@ -218,27 +161,11 @@ export async function encounterDrop(item, dropData) {
                     actor.update({ folder: dumpfolder.id });
                 }
 
-                const countFor = utilitiesManager.evaluateFormulaValue(npcr.count) || 1;
+                const countFor = (await utilitiesManager.evaluateFormulaValue(npcr.count)) || 1;
                 console.log(`encounter.js EncounterDrop() spawning ${countFor} ${actor.name}`);
                 for (let i = 0; i < countFor; i++) {
                     // Prepare the Token data
                     const td = await actor.getTokenDocument({ x: dropData.x, y: dropData.y, hidden: event.altKey });
-
-                    // console.log(`encounter.js ...START EncounterDrop() getTokenDocument`, { td });
-
-                    // const tokenPosision = getNextSpiralPosition(
-                    //     dropData.x,
-                    //     dropData.y,
-                    //     td.width,
-                    //     td.height,
-                    //     i,
-                    //     canvas.grid.size
-                    // );
-                    // await td.updateSource({
-                    //     x: tokenPosision.x,
-                    //     y: tokenPosision.y,
-                    // });
-                    // console.log(`encounter.js EncounterDrop() updateSource`, { td, tokenPosision });
 
                     // Find an unoccupied position
                     const unoccupiedPosition = findUnoccupiedPosition(td.x, td.y, td.width, td.height);

@@ -11,7 +11,7 @@
         <div class="general-subheader action-title">
             {{#if item}}
                 {{#if item.isOwned}}
-                    {{item.name}}
+                    {{item.name}}: {{#if actionGroupData.name}}{{actionGroupData.name}}{{else}}{{actionGroup}}{{/if}}
                 {{/if}}
             {{else}}
                 {{#if actionGroupData.name}}{{actionGroupData.name}}{{else}}{{actionGroup}}{{/if}}
@@ -19,30 +19,19 @@
         </div>
     </div>
 {{/ifnoteq}}
-{{!-- <fieldset> --}}
-{{!-- <legend>{{ actionGroupData.data.name }}</legend> --}}
-{{!-- <div class="general-header">{{ actionGroupData.data.name }}</div> --}}
 {{#if actionGroupData.description}}
     <div class="chatCard-description">
-        {{!-- <div style="display: block" class="chatCard-description-short">
-            {{{ actionGroupData.description }}}
-        </div> --}}
         <div style="display: none" class="chatCard-description-full">
             {{{ actionGroupData.description }}}
         </div>
         {{#if actionGroupData.description}}
             <div class="chatCard-expand-view"><i class="fas fa-expand-alt"></i></div>
         {{/if}}
-        {{!-- <div class="chatCard-expand-view"><i class="fas fa-compress-alt"></i></div> --}}
     </div>
 {{/if}}
 
 <div class="flexcol">
     {{#each actionGroupData.actions as |action index|}}
-        {{!-- {{#each actions as |action index|}}
-            {{log "chatCard-actions-block.hbs action" action}} --}}
-
-
         <div class="actionChat-list" data-owner-id="{{@root.owner}}" data-source-actor-id="{{@root.sourceActor.id}}"
             data-source-token-id="{{@root.sourceToken.id}}" data-item-id="{{@root.item.id}}"
             data-item-uuid="{{@root.sourceItem.uuid}}" data-action-id="{{action.index}}">
@@ -84,7 +73,6 @@
             {{#includes action.type 'melee||ranged||thrown'}}
                 <button class="chatCard-button" data-action="action-attack-roll">
                     <div class="flexrow">
-                        {{!-- <img class="actionImage" src="{{action.img}}" data-tooltip="{{action.name}}" width="24"height="24" /> --}}
                         <div class="action-icon">
                             <img src="{{action.img}}" data-tooltip="{{action.name}}" />
                         </div>
@@ -167,8 +155,6 @@
                         <div class="short-field action-icon">
                             <img class="" src="{{action.img}}" data-tooltip="{{action.name}}" />
                         </div>
-                        {{!-- <div class="center-text text-trunc">{{localize "ARS.chat.item-effect"}}
-                            ({{#if action.misc}}{{{action.misc}}}{{else}}{{{action.effect.changes.0.key}}}{{/if}})</div> --}}
                         <div class="center-text text-trunc">{{@root.item.name}}
                             ({{#if action.misc}}{{{action.misc}}}{{else}}{{{action.effect.changes.0.key}}}{{/if}})</div>
                     </div>
@@ -216,4 +202,3 @@
 
     {{/each}}
 </div>
-{{!-- </fieldset> --}}

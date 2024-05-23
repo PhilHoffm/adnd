@@ -245,7 +245,7 @@
         // .weapon-card {
         //     background-color: rgb(201, 184, 165);
         // }
-        .action-title {             
+        .action-title {
             font-size: 1.3em;
             text-align: center;
             padding: 14px;
@@ -270,7 +270,7 @@
         .dice-flavor,
         .check-result,
         .attack-results {
-            padding: 10px;
+            padding: 3px;
             width: auto;
             text-align: center;
             font-size: 1.2em;
@@ -322,8 +322,8 @@
                 text-overflow: ellipsis;
             }
 
-            .spell-title {                
-                font-size: 1.2em;                
+            .spell-title {
+                font-size: 1.2em;
                 text-align: center;
                 // when linking items players dont own in spell cards
                 .content-link {

@@ -212,7 +212,7 @@ export default function () {
     Handlebars.registerHelper('getproperty', function (data, varpath) {
         if (data && varpath) {
             try {
-                const value = getProperty(data, varpath);
+                const value = foundry.utils.getProperty(data, varpath);
                 return value;
             } catch (err) {
                 return `handlebars.js getproperty error: ${err}`;
@@ -256,7 +256,8 @@ export default function () {
         if (!spellsByLevel || foundry.utils.isEmpty(spellsByLevel)) {
             return new Handlebars.SafeString('<option value="">No spells Available</option>');
         }
-        if (foundry.utils.isEmpty(game.ars.library.packs.items)) {
+        const systemHasSpells = game.items.some((item) => item.type === 'spell' && item.system.type.toLowerCase() == spellType);
+        if (!systemHasSpells && foundry.utils.isEmpty(game.ars.library.packs.items)) {
             const emptyDbOption = new Handlebars.SafeString(
                 '<option value="">System Spell Data Not Loaded, Close/Re-open sheet once it is.</option>'
             );
@@ -317,4 +318,13 @@ export default function () {
         // Use Handlebars.SafeString to prevent HTML escaping
         return new Handlebars.SafeString(html);
     });
-}
+
+    // Register a Handlebars helper named 'showPips'
+    Handlebars.registerHelper('showPips', function (number) {
+        let html = '';
+        for (let i = 0; i < number; i++) {
+            html += '<span class="pip">•</span>';
+        }
+        return new Handlebars.SafeString(html);
+    });
+} // end default function

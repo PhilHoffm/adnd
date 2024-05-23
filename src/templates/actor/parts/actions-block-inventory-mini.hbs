@@ -8,7 +8,8 @@
                     {{#each item.system.actionList as |actionGroup actionGroupName|}}
                         <li class="actionCard-roll {{#if actionGroup.data.hasResource}}{{#if actionGroup.data.hasUses}}hasCharges {{else}}noCharges {{/if}}{{/if}}mini-action action-header with-background-image flexrow"
                             data-action-group="{{actionGroupName}}" data-sourceitem-id="{{item.id}}"
-                            data-tooltip="{{item.name}}" style="background-image: url('{{actionGroup.img}}')">
+                            data-tooltip="{{item.name}}: {{actionGroupName}}"
+                            style="background-image: url('{{actionGroup.img}}')">
                             <div class="mini-action-button action-name rollable" data-type="action-name">
                                 {{actionGroupName}}
                             </div>

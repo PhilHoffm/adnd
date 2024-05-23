@@ -4,11 +4,9 @@
     <div class="character">
         <header class="sheet-header character">
             <img class="profile-img" style="" src="{{actor.img}}" data-edit="img" data-tooltip="{{actor.name}}" />
-            {{!-- <h1 class="character-name"> --}}
             <input style="height:100%; flex-grow: 3; font-size:1.5em; margin:1px;" name="name" type="text"
                 value="{{actor.name}}" placeholder="Name" />
-            {{!-- </h1> --}}
-            
+
             <div class="flexrow" style="height: 60px; max-width: 30px;">
                 <a class="content-link" style="margin-bottom: auto; flex-basis: 15px;flex-grow:0;" draggable="true"
                     data-uuid={{config.HELP.actor.character.uuid}} data-id={{config.HELP.actor.character.id}}
@@ -22,17 +20,15 @@
 
             </div>
         </header>
+        <div class="general-header">{{ localize "ARS.combat" }}</div>
+        {{> "systems/ars/templates/actor/parts/combat-stats-block.hbs"}}
 
         <nav class="sheet-tabs" data-group="primary">
             <div class="tabs flexrow">
 
                 <a class="item tab-item" data-tab="main" data-tooltip="{{ localize "ARS.tabs.main" }}">
-                    {{!-- <div class="icon-text-container"> --}}
                     <i class="fas fa-dice-d20"></i>
-                    {{!-- <span>{{localize "ARS.tabs.main"}}</span> --}}
-                    {{!-- </div> --}}
                 </a>
-
 
                 <a class="item tab-item" data-tab="combat" data-tooltip="{{ localize "ARS.tabs.combat" }}">
                     <i class="fas fa-swords"></i>
@@ -63,13 +59,6 @@
                 <a class="item tab-item" data-tab="description" data-tooltip="{{ localize "ARS.tabs.description" }}">
                     <i class="fas fa-feather"></i>
                 </a>
-
-                {{!-- <a class="item" data-tab="main"><i class="fas fa-dice-d20"></i> {{localize "ARS.tabs.main"}}</a> --}}
-                {{!-- <a class="item" data-tab="combat"><i class="fas fa-swords"></i> {{localize "ARS.tabs.combat"}}</a> --}}
-                {{!-- <a class="item" data-tab="items"><i class="fas fa-backpack"></i> {{localize "ARS.tabs.items"}}</a> --}}
-                {{!-- <a class="item" data-tab="proficiencies"><i class="fas fa-ruler"></i> {{localize "ARS.tabs.proficiencies"}}</a> --}}
-                {{!-- <a class="item" data-tab="details"><i class="fas fa-search"></i> {{localize "ARS.tabs.details"}}</a> --}}
-                {{!-- <a class="item" data-tab="description"><i class="fas fa-file-alt"></i>{{localize "ARS.tabs.description"}}</a> --}}
             </div>
         </nav>
 
@@ -85,14 +74,17 @@
             <div class="tab combat" data-group="primary" data-tab="combat">
                 {{> "systems/ars/templates/actor/tabs/tab-combat.hbs" tab="combat"}}
             </div>
+            {{!-- end combat tab --}}
 
+
+            {{!-- spell slots tab --}}
             {{#if actor.hasSpellSlots}}
                 <div class="tab spells" data-group="primary" data-tab="spells">
                     {{> "systems/ars/templates/actor/tabs/tab-spells.hbs" tab="spells"}}
                 </div>
             {{/if}}
 
-            {{!-- end combat tab --}}
+            {{!-- effects --}}
             <div class="tab effects" data-group="primary" data-tab="effects">
                 <div class="general-header ars_clps{{#if (getViewState @root.actor.id "effects")}} ars_clps_on{{/if}}"
                     data-vs-control="effects">{{ localize "ARS.effects" }}</div>
@@ -124,16 +116,6 @@
 
             {{!-- details Tab --}}
             <div class="tab details" data-group="primary" data-tab="details">
-                {{!-- <fieldset>
-                    <legend>{{ localize "ARS.effects" }}</legend> --}}
-                {{!-- <div class="general-header ars_clps{{#if (getViewState @root.actor.id "effects")}} ars_clps_on{{/if}}"
-                    data-vs-control="effects">{{ localize "ARS.effects" }}</div>
-                <div class="ars_clps_container" style="margin-bottom: 5px;">
-                    {{> "systems/ars/templates/effects/parts/active-effects.hbs"}}
-                </div> --}}
-                {{!-- <div class="general-footer"></div> --}}
-                {{!-- </fieldset> --}}
-
                 <div class="race-background-block">
                     {{> "systems/ars/templates/actor/parts/itemsByTypeList-block.hbs" tab="details" itemsByTypeList=config.detailsItemTypes}}
                 </div>
@@ -148,8 +130,6 @@
 
             {{!-- Description/Notes Tab--}}
             <div class="tab description" data-group="primary" data-tab="description">
-                {{!-- <fieldset class="border-top ">
-                    <legend>{{ localize "ARS.characterdescription" }}</legend> --}}
                 <div class="general-header">{{ localize "ARS.characterdescription" }}</div>
                 <div class="desc-block flexrow">
                     <label class="desc-label">{{ localize "ARS.age" }}</label>

@@ -5,7 +5,7 @@ import * as debug from '../debug.js';
 
 export class ARSSettingsCombat extends FormApplication {
     static get defaultOptions() {
-        return mergeObject(super.defaultOptions, {
+        return foundry.utils.mergeObject(super.defaultOptions, {
             id: 'ars-settings-combat-form',
             title: 'Configure Game Settings - Combat',
             template: 'systems/ars/templates/apps/settings-combat.hbs',
@@ -20,8 +20,9 @@ export class ARSSettingsCombat extends FormApplication {
     async getData() {
         let data = super.getData();
         const variant = parseInt(game.ars.config.settings.systemVariant);
-        mergeObject(data, {
+        foundry.utils.mergeObject(data, {
             isGM: game.user.isGM,
+            isDM: game.user.isDM,
             isVariant0: variant === 0,
             isVariant1: variant === 1,
             isVariant2: variant === 2,
