@@ -1121,7 +1121,10 @@ export class ARSActorSheet extends ActorSheet {
         );
         if (newValue == undefined) return;
         item.update({ 'system.quantity': newValue });
-        console.warn(`${game.user.name} changed quantity of ${item.name} to ${newValue} on ${item.actor.name}`, { item });
+        console.warn(
+            `${game.user.name} changed quantity of ${item.name} from ${oldValue} to ${newValue} on ${item.actor.name}`,
+            { item }
+        );
     }
     /**
      *

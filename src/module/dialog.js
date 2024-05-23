@@ -36,33 +36,32 @@ export async function getQuantity(
         default_amount,
     });
 
-    const _onDialogSubmit = (html) => {
-        const form = html[0].querySelector('form');
-        let quantity = 0;
-        quantity = form.quantity.value;
-        if (quantity < mincount) quantity = mincount;
-        if (quantity > maxcount) quantity = maxcount;
-
-        return parseInt(quantity);
-    };
-
     return new Promise((resolve) => {
-        new Dialog(
+        new foundry.applications.api.DialogV2(
             {
-                title,
+                window: { title },
                 content,
-                buttons: {
-                    submit: {
-                        label: confirmLabel,
-                        callback: (html) => resolve(_onDialogSubmit(html)),
+                buttons: [
+                    {
+                        action: 'accept',
+                        label: 'Accept',
+                        icon: 'fas fa-check',
+                        default: true,
+                        callback: (event, button, dialog) => {
+                            let quantity = button.form.elements.quantity.value;
+                            quantity = Math.max(mincount, Math.min(maxcount, quantity));
+                            resolve(parseInt(quantity) || 0);
+                        },
                     },
-                    cancel: {
-                        label: cancelLabel,
-                        callback: (html) => resolve(undefined),
+                    {
+                        action: 'cancel',
+                        label: game.i18n.localize('ARS.cancel'),
+                        icon: 'fas fa-times',
+                        callback: () => {
+                            resolve(undefined);
+                        },
                     },
-                },
-                default: 'submit',
-                close: () => resolve(undefined),
+                ],
             },
             options
         ).render(true);
@@ -80,9 +79,10 @@ export async function getQuantity(
  */
 export async function confirm(question = `<p>Are you sure?</p>`, title = 'Confirmation', options = {}) {
     // console.log("utilities.js dialogConfirm", { title, question });
-    return Dialog.confirm({
-        title: title,
+    return foundry.applications.api.DialogV2.confirm({
+        window: { title },
         content: question,
+        modal: true,
         yes: () => {
             return true;
         },
@@ -121,27 +121,31 @@ export async function askLongRest(title = 'Long Rest Options', options = {}) {
     `;
 
     return new Promise((resolve) => {
-        const dialog = new Dialog({
-            title,
+        const dialog = new foundry.applications.api.DialogV2({
+            window: { title },
+            modal: true,
             content,
-            buttons: {
-                confirm: {
-                    icon: '<i class="fas fa-check"></i>',
+            buttons: [
+                {
+                    action: 'confirm',
                     label: 'Confirm',
-                    callback: (html) => {
-                        const longRest = html.find('[name="longRest"]').is(':checked');
-                        const consumeProvisions = html.find('[name="consumeProvisions"]').is(':checked');
+                    icon: 'fas fa-check',
+                    callback: (event, button, dialog) => {
+                        const longRest = button.form.elements.longRest.checked;
+                        const consumeProvisions = button.form.elements.consumeProvisions.checked;
                         resolve({ longRest, consumeProvisions });
                     },
                 },
-                cancel: {
-                    icon: '<i class="fas fa-times"></i>',
-                    label: 'Cancel',
-                    callback: () => resolve({ cancel: true }),
+                {
+                    action: 'cancel',
+                    icon: 'fas fa-times',
+                    label: game.i18n.localize('ARS.cancel'),
+                    default: true,
+                    callback: () => {
+                        resolve({ cancel: true });
+                    },
                 },
-            },
-            default: 'confirm',
-            close: () => resolve({ cancel: true }),
+            ],
             ...options,
         });
         dialog.render(true);
@@ -193,38 +197,39 @@ export async function getSituational(
         CONFIG,
         defaultRollMode,
     });
-
-    const _onDialogSubmit = (html) => {
-        const form = html[0].querySelector('form');
-        let modifier = 0;
-        modifier = parseInt(form.modifier.value);
-        if (isNaN(modifier)) modifier = 0;
-        if (modifier < min) modifier = min;
-        if (modifier > max) modifier = max;
-
-        situationalDice[safeKey] = { value: modifier };
-        game.user.setFlag('world', 'situationalDice', situationalDice);
-        // game.settings.get("core", "rollMode")
-        return { mod: modifier, rollMode: form.rollMode.value };
-    };
-
     return new Promise((resolve) => {
-        let dialog = new Dialog(
+        let dialog = new foundry.applications.api.DialogV2(
             {
-                title,
+                window: { title },
                 content,
-                buttons: {
-                    submit: {
+                buttons: [
+                    {
+                        action: 'apply',
                         label: game.i18n.localize('ARS.apply'),
-                        callback: (html) => resolve(_onDialogSubmit(html)),
+                        icon: 'fas fa-check',
+                        callback: (event, button, dialog) => {
+                            const rollMode = button.form.elements.rollMode.value;
+                            let modifier = parseInt(button.form.elements.modifier.value) || 0;
+                            modifier = Math.max(min, Math.min(max, modifier));
+
+                            situationalDice[safeKey] = { value: modifier };
+                            game.user.setFlag('world', 'situationalDice', situationalDice);
+
+                            resolve({ mod: modifier, rollMode: rollMode });
+                        },
                     },
-                    cancel: {
+                    {
+                        action: 'cancel',
+                        icon: 'fas fa-times',
                         label: game.i18n.localize('ARS.cancel'),
-                        callback: (html) => resolve({ cancel: true }),
+                        default: true,
+                        callback: () => {
+                            resolve({ cancel: true });
+                        },
                     },
-                },
-                default: 'submit',
-                close: () => resolve({ cancel: true }),
+                ],
+                // default: 'submit',
+                // close: () => resolve({ cancel: true }),
             },
             options
         );
@@ -255,30 +260,31 @@ export async function getInventoryItem(actor, question = 'Select Item Resource',
         type: options?.type ?? '',
         inventoryList: options?.inventory ? options.inventory : actor.inventory,
     });
-
-    const _onDialogSubmit = (html) => {
-        const form = html[0].querySelector('form');
-        const itemId = form.inventorySelect.value || undefined;
-        return itemId;
-    };
-
     return new Promise((resolve) => {
-        new Dialog(
+        new foundry.applications.api.DialogV2(
             {
-                title,
+                window: { title },
                 content,
-                buttons: {
-                    submit: {
-                        label: 'Select',
-                        callback: (html) => resolve(_onDialogSubmit(html)),
+                buttons: [
+                    {
+                        action: 'submit',
+                        label: 'Select', // game.i18n.localize('ARS.apply'),
+                        icon: 'fas fa-check',
+
+                        default: true,
+                        callback: (event, button, dialog) => {
+                            const itemId = button.form.inventorySelect.value || undefined;
+                            resolve(itemId);
+                        },
                     },
-                    cancel: {
+                    {
+                        action: 'cancel',
                         label: game.i18n.localize('ARS.cancel'),
-                        callback: (html) => resolve(''),
+                        icon: 'fas fa-times',
+
+                        callback: (event, button, dialog) => resolve(''),
                     },
-                },
-                default: 'submit',
-                close: () => resolve(undefined),
+                ],
             },
             options
         ).render(true);
@@ -321,21 +327,18 @@ export async function showItems(
     });
 
     return new Promise((resolve) => {
-        new Dialog(
-            {
-                title,
-                content,
-                buttons: {
-                    submit: {
-                        label: game.i18n.localize('ARS.close'),
-                        callback: (html) => resolve(undefined),
-                    },
+        new foundry.applications.api.DialogV2({
+            window: { title: title },
+            content: content,
+            buttons: [
+                {
+                    action: 'submit',
+                    label: game.i18n.localize('ARS.close'),
+                    default: true,
+                    callback: (event, button, dialog) => resolve(undefined),
                 },
-                default: 'submit',
-                close: () => resolve(undefined),
-            },
-            options
-        ).render(true);
+            ],
+        }).render({ force: true });
     });
 }
 
@@ -349,11 +352,13 @@ export async function showItems(
  * @returns
  */
 export async function showNotification(content = 'Empty notice text', buttontext = 'OK', title = 'Notification') {
-    const response = await Dialog.prompt({
-        title: `${title}`,
+    const response = await foundry.applications.api.DialogV2.prompt({
+        window: { title: `${title}` },
         content: `${content}`,
-        label: `${buttontext}`,
-        callback: async (html) => {},
+        ok: {
+            label: `${buttontext}`,
+            callback: async (html) => {},
+        },
     });
 
     return response;
@@ -379,31 +384,30 @@ export async function getString(text = '', question = 'Enter the string:', title
             </div>
         </form>`;
 
-    const _onDialogSubmit = (html) => {
-        const form = html[0].querySelector('form');
-        return form.enteredText.value;
-    };
-
     return await new Promise((resolve) => {
-        new Dialog(
-            {
-                title,
-                content,
-                buttons: {
-                    submit: {
-                        label: game.i18n.localize('ARS.submit'),
-                        callback: (html) => resolve(_onDialogSubmit(html)),
-                    },
-                    cancel: {
-                        label: game.i18n.localize('ARS.cancel'),
-                        callback: (html) => resolve(''),
+        new foundry.applications.api.DialogV2({
+            window: { title: title },
+            content: content,
+            buttons: [
+                {
+                    action: 'submit',
+                    label: game.i18n.localize('ARS.submit'),
+                    icon: 'fas fa-check',
+
+                    default: true,
+                    callback: (event, button, dialog) => {
+                        const enteredText = button.form.elements.enteredText.value;
+                        resolve(enteredText);
                     },
                 },
-                default: 'submit',
-                close: () => resolve(''),
-            },
-            options
-        ).render(true);
+                {
+                    action: 'cancel',
+                    label: game.i18n.localize('ARS.cancel'),
+                    icon: 'fas fa-times',
+                    callback: (event, button, dialog) => resolve(''),
+                },
+            ],
+        }).render({ force: true });
     });
 }
 
@@ -445,44 +449,46 @@ export async function getAttack(
         weapon,
     });
 
-    const _onDialogSubmit = (html) => {
-        const form = html[0].querySelector('form');
-        let modifier = 0;
-        modifier = parseInt(form.modifier.value);
-        if (isNaN(modifier)) modifier = 0;
-        const acLocation = form.acLocation.value;
-        const throwRadio = form.querySelector('input[name="attackStyleThrown"]:checked');
-        const throwInstead = throwRadio ? throwRadio.value === 'thrown' : false;
-
-        // console.log('getAttack() throwInstead=', { throwInstead });
-
-        attackDice[title.slugify({ strict: true })] = { value: modifier };
-        game.user.setFlag('world', 'getAttack', attackDice);
-        const result = { mod: modifier, rollMode: form.rollMode.value, acLocation: acLocation, throwInstead: throwInstead };
-        // console.log("dialog.js getAttack", { result })
-        return result;
-    };
-
     return new Promise((resolve) => {
-        let dialog = new Dialog(
-            {
-                title,
-                content,
-                buttons: {
-                    submit: {
-                        label: attackLable,
-                        callback: (html) => resolve(_onDialogSubmit(html)),
-                    },
-                    cancel: {
-                        label: cancelLabel,
-                        callback: (html) => resolve({ cancel: true }),
+        let dialog = new foundry.applications.api.DialogV2({
+            window: { title: title },
+            content: content,
+            buttons: [
+                {
+                    action: 'submit',
+                    label: attackLable ? attackLable : game.i18n.localize('ARS.apply'),
+                    icon: 'fas fa-check',
+
+                    default: true,
+                    callback: (event, button, dialog) => {
+                        const form = button.form.elements;
+                        let modifier = parseInt(form.modifier.value) || 0;
+                        const acLocation = form.acLocation.value;
+                        const throwRadio = form.acLocation.checked;
+                        const rollMode = form.rollMode.value;
+                        const throwInstead = throwRadio ? throwRadio.value === 'thrown' : false;
+
+                        attackDice[title.slugify({ strict: true })] = { value: modifier };
+                        game.user.setFlag('world', 'getAttack', attackDice);
+
+                        const result = {
+                            mod: modifier,
+                            rollMode: rollMode,
+                            acLocation: acLocation,
+                            throwInstead: throwInstead,
+                        };
+
+                        resolve(result);
                     },
                 },
-                default: 'submit',
-                close: () => resolve({ cancel: true }),
-            },
-            options
-        );
+                {
+                    action: 'cancel',
+                    label: cancelLabel ? cancelLabel : game.i18n.localize('ARS.cancel'),
+                    icon: 'fas fa-times',
+                    callback: (event, button, dialog) => resolve({ cancel: true }),
+                },
+            ],
+        });
         if (event) {
             dialog.position.left = event.clientX;
             dialog.position.top = event.clientY;
@@ -527,44 +533,49 @@ export async function getDamage(
         defaultRollMode,
     });
 
-    const _onDialogSubmit = (html) => {
-        const form = html[0].querySelector('form');
-        let modifier = 0;
-        modifier = parseInt(form.modifier.value);
-        if (isNaN(modifier)) modifier = 0;
-        const dmgAdjustment = form.dmgAdjustment.value;
-
-        damageDice[title.slugify({ strict: true })] = { value: modifier };
-        game.user.setFlag('world', 'getDamage', damageDice);
-        const result = { mod: modifier, rollMode: form.rollMode.value, dmgAdjustment: dmgAdjustment };
-        return result;
-    };
-
     return new Promise((resolve) => {
-        let dialog = new Dialog(
-            {
-                title,
-                content,
-                buttons: {
-                    submit: {
-                        label: damageLabel,
-                        callback: (html) => resolve(_onDialogSubmit(html)),
-                    },
-                    cancel: {
-                        label: cancelLabel,
-                        callback: (html) => resolve({ cancel: true }),
+        let dialog = new foundry.applications.api.DialogV2({
+            window: { title },
+            content: content,
+            buttons: [
+                {
+                    action: 'submit',
+                    label: damageLabel,
+                    label: damageLabel ? damageLabel : game.i18n.localize('ARS.apply'),
+                    icon: 'fas fa-check',
+                    default: true,
+                    callback: (event, button, dialog) => {
+                        const form = button.form;
+                        let modifier = parseInt(form.elements.modifier.value) || 0;
+                        const dmgAdjustment = form.dmgAdjustment.value;
+
+                        damageDice[title.slugify({ strict: true })] = { value: modifier };
+                        game.user.setFlag('world', 'getDamage', damageDice);
+
+                        const result = {
+                            mod: modifier,
+                            rollMode: form.elements.rollMode.value,
+                            dmgAdjustment: dmgAdjustment,
+                        };
+
+                        resolve(result);
                     },
                 },
-                default: 'submit',
-                close: () => resolve({ cancel: true }),
-            },
-            options
-        );
+                {
+                    action: 'cancel',
+                    label: cancelLabel ? cancelLabel : game.i18n.localize('ARS.cancel'),
+                    icon: 'fas fa-times',
+                    callback: (event, button, dialog) => resolve({ cancel: true }),
+                },
+            ],
+        });
+
         if (event) {
             dialog.position.left = event.clientX;
             dialog.position.top = event.clientY;
         }
-        dialog.render(true);
+
+        dialog.render({ force: true });
     });
 }
 
@@ -584,14 +595,11 @@ export async function getInitiative(
     casting = false,
     options = {}
 ) {
-    // console.log("dialog.js getInitiative", { question, title, flavor, casting })
     let defmod = 0;
-    // let casting = false;
 
     const defaultRollMode = game.settings.get('core', 'rollMode');
     // we set a flag on this user that stores this situational value and reuse it if it exists
     const situationalDice = (await game.user.getFlag('world', 'situationalInitiative')) || [];
-    // console.log("dialog.js dialogGetSituational", situationalDice)
     if (situationalDice[title.slugify({ strict: true })]) {
         const mod = parseInt(situationalDice[title.slugify({ strict: true })].value) || 0;
         if (mod) defmod = mod;
@@ -607,41 +615,42 @@ export async function getInitiative(
         defaultRollMode,
     });
 
-    const _onDialogSubmit = (html) => {
-        const form = html[0].querySelector('form');
-        let actionText = form.actiontext.value ?? '';
-        let modifier = 0;
-        let casting = false;
-        modifier = parseInt(form.modifier.value);
-
-        casting = form.casting.checked;
-        // console.log("dialog.js getInitiative casting", { casting }, form.casting)
-        if (isNaN(modifier)) modifier = 0;
-
-        situationalDice[title.slugify({ strict: true })] = { value: modifier, casting: casting };
-        game.user.setFlag('world', 'situationalInitiative', situationalDice);
-        return { mod: modifier, casting: casting, action: actionText, rollMode: form.rollMode.value };
-    };
-
     return new Promise((resolve) => {
-        new Dialog(
-            {
-                title,
-                content,
-                buttons: {
-                    submit: {
-                        label: 'Apply',
-                        callback: (html) => resolve(_onDialogSubmit(html)),
-                    },
-                    cancel: {
-                        label: 'None',
-                        callback: (html) => resolve({ mod: undefined, rollMode: undefined }),
+        new foundry.applications.api.DialogV2({
+            window: { title: title },
+            content: content,
+            buttons: [
+                {
+                    action: 'submit',
+                    label: game.i18n.localize('ARS.apply'),
+                    icon: 'fas fa-check',
+                    default: true,
+                    callback: (event, button, dialog) => {
+                        const form = button.form.elements;
+                        let actionText = form.actiontext.value ?? '';
+                        let modifier = parseInt(form.modifier.value) || 0;
+                        let casting = form.casting.checked;
+
+                        situationalDice[title.slugify({ strict: true })] = { value: modifier, casting: casting };
+                        game.user.setFlag('world', 'situationalInitiative', situationalDice);
+
+                        const result = {
+                            mod: modifier,
+                            casting: casting,
+                            action: actionText,
+                            rollMode: form.rollMode.value,
+                        };
+
+                        resolve(result);
                     },
                 },
-                default: 'submit',
-                close: () => resolve({ mod: undefined, rollMode: undefined }),
-            },
-            options
-        ).render(true);
+                {
+                    action: 'cancel',
+                    label: game.i18n.localize('ARS.cancel'),
+                    icon: 'fas fa-times',
+                    callback: (event, button, dialog) => resolve({ mod: undefined, rollMode: undefined }),
+                },
+            ],
+        }).render({ force: true });
     });
 }

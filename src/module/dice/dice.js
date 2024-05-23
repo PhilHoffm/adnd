@@ -378,6 +378,7 @@ export class ARSDice {
                 },
             },
         };
+        ChatMessage.applyRollMode(chatData, roll.rollMode ?? game.settings.get('core', 'rollMode'));
         return ChatMessage.create(chatData);
     }
     /**

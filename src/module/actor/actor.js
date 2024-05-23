@@ -1349,6 +1349,7 @@ export class ARSActor extends Actor {
             `Rear ${data.armorClass.rear}<p/>` +
             `Shieldless ${data.armorClass.shieldless}<p/>` +
             `No Dexterity ${data.armorClass.nodex}<p/>` +
+            `Touch ${data.armorClass.touch}<p/>` +
             `Melee ${data.armorClass.melee}<p/>` +
             `Melee Rear ${data.armorClass.meleerear}<p/>` +
             `Ranged ${data.armorClass.ranged}<p/>` +
