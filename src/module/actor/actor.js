@@ -544,6 +544,8 @@ export class ARSActor extends Actor {
 
             const hpData = this._getClassHPData();
             if (hpData) await this.update(hpData);
+            await this.getToken()?.updateLight();
+            await this.getToken()?.updateSight();
         }
     }
 
