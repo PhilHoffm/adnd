@@ -28,12 +28,12 @@ export default class ARSActorNPC extends actorDataSchema {
             inlair: new fields.StringField({ trim: true, default: '' }),
             treasureType: new fields.StringField({ trim: true, default: '' }),
             numberAppearing: new fields.StringField({ trim: true, default: '' }),
-            movement: new fields.StringField({ trim: true, default: '' }),
-            hitdice: new fields.StringField({ trim: true, default: '1' }),
+            movement: new fields.StringField({ trim: true, initial: '12', default: '' }),
+            hitdice: new fields.StringField({ trim: true, initial: '1', default: '1' }),
             hitediceNotes: new fields.StringField({ trim: true, default: '' }),
             hpCalculation: new fields.StringField({ trim: true, default: '' }),
             numberAttacks: new fields.StringField({ trim: true, default: '' }),
-            damage: new fields.StringField({ trim: true, default: '1d6' }),
+            damage: new fields.StringField({ trim: true, initial: '1d6', default: '1d6' }),
             specialAttacks: new fields.StringField({ trim: true, default: '' }),
             specialDefenses: new fields.StringField({ trim: true, default: '' }),
             sizenote: new fields.StringField({ trim: true, default: '' }),
@@ -43,7 +43,12 @@ export default class ARSActorNPC extends actorDataSchema {
             resistances: new fields.SchemaField({
                 weapon: new fields.SchemaField({
                     magicpotency: new fields.NumberField({ default: 0 }),
-                    metals: new fields.ArrayField(new fields.StringField({ trim: true, default: '' })),
+                    metals: new fields.ArrayField(
+                        new fields.SchemaField({
+                            type: new fields.StringField({ trim: true, initial: 'silver', default: 'silver' }),
+                            protection: new fields.StringField({ trim: true, initial: 'halve', default: 'halve' }),
+                        })
+                    ),
                 }),
             }),
             xp: new fields.SchemaField({
@@ -51,6 +56,7 @@ export default class ARSActorNPC extends actorDataSchema {
             }),
             morale: new fields.StringField({ trim: true, default: '' }),
             disablelooting: new fields.BooleanField({ default: false }),
+            matrixTable: new fields.StringField({ trim: true, initial: 'fighter', default: '' }),
         });
 
         // npc specific details properties

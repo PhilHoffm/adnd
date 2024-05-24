@@ -633,14 +633,18 @@ export class ARSTokenDocument extends TokenDocument {
             // Handle NPC vision settings
             if (token.actor.type === 'npc') {
                 const visionCheck = `${token.actor.system?.specialDefenses} ${token.actor.system?.specialAttacks}`;
-                const [match, ...remain] = visionCheck.match(/vision (\d+)/i) || [];
-                visionRange = match ? parseInt(remain[0]) : 0;
+                try {
+                    const [match, ...remain] = visionCheck.match(/vision (\d+)/i) || [];
+                    visionRange = match ? parseInt(remain[0]) : 0;
 
-                if (visionRange) {
-                    sight.enabled = true;
-                    sight.range = visionRange;
-                } else {
-                    setSight(token.actor);
+                    if (visionRange) {
+                        sight.enabled = true;
+                        sight.range = visionRange;
+                    } else {
+                        setSight(token.actor);
+                    }
+                } catch (err) {
+                    ui.notifications.error(`Error in token.js getSightSettings() ${err}`);
                 }
                 // Handle character vision settings
             } else if (token.actor.type === 'character') {

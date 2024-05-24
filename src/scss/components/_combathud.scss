@@ -146,9 +146,10 @@
         .vertical-bar {
             display: flex;
             justify-content: center;
+            flex-direction: column;
             text-align: center;
             overflow: hidden;
-            width: 15px; /* Width of the bar */
+            width: 20px; /* Width of the bar */
             background-color: var(--ars_navy);
             font-size: var(--font-size-12);
             color: white; /* Text color */

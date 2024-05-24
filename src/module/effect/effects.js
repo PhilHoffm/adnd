@@ -468,7 +468,7 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
             const regExTargetCleanup = /[\[\]]/g;
 
             // check for source formula
-            if (changes[index].key.match(regExSource)) {
+            if (changes[index].key?.match(regExSource)) {
                 changes[index].key = await replaceAsync(
                     changes[index].key,
                     sourceActor,
@@ -477,7 +477,7 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
                     _evaluateFormulaValue
                 );
             }
-            if (changes[index].value.match(regExSource)) {
+            if (changes[index].value?.match(regExSource)) {
                 changes[index].value = await replaceAsync(
                     changes[index].value,
                     sourceActor,
@@ -488,7 +488,7 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
             }
 
             // check for target formula
-            if (changes[index].key.match(regExTarget)) {
+            if (changes[index].key?.match(regExTarget)) {
                 changes[index].key = await replaceAsync(
                     changes[index].key,
                     targetToken.actor,
@@ -497,7 +497,7 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
                     _evaluateFormulaValue
                 );
             }
-            if (changes[index].value.match(regExTarget)) {
+            if (changes[index].value?.match(regExTarget)) {
                 changes[index].value = await replaceAsync(
                     changes[index].value,
                     targetToken.actor,

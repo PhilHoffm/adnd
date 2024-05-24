@@ -329,6 +329,7 @@ export async function showItems(
     return new Promise((resolve) => {
         new foundry.applications.api.DialogV2({
             window: { title: title },
+            modal: true,
             content: content,
             buttons: [
                 {
@@ -355,6 +356,7 @@ export async function showNotification(content = 'Empty notice text', buttontext
     const response = await foundry.applications.api.DialogV2.prompt({
         window: { title: `${title}` },
         content: `${content}`,
+        modal: true,
         ok: {
             label: `${buttontext}`,
             callback: async (html) => {},
@@ -388,6 +390,7 @@ export async function getString(text = '', question = 'Enter the string:', title
         new foundry.applications.api.DialogV2({
             window: { title: title },
             content: content,
+            modal: true,
             buttons: [
                 {
                     action: 'submit',
@@ -619,6 +622,7 @@ export async function getInitiative(
         new foundry.applications.api.DialogV2({
             window: { title: title },
             content: content,
+            modal: true,
             buttons: [
                 {
                     action: 'submit',

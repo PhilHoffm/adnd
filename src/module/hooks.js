@@ -380,7 +380,6 @@ export default function () {
             }
         });
 
-
         // last thing we do is initiallize the party-tracker bits
         if (game.user.isDM) {
             migrationChecks();
@@ -668,10 +667,15 @@ export default function () {
         const loadSceneRegex = /\/loadscene\s([a-zA-Z0-9]{16})/;
         if (loadSceneRegex.test(message)) {
             if (game.user.isGM) {
-                const match = message.match(loadSceneRegex);
-                const sceneId = match[1];
-                Enrichers.loadScene(sceneId);
-                return false;
+                try {
+                    const match = message.match(loadSceneRegex);
+                    const sceneId = match[1];
+                    Enrichers.loadScene(sceneId);
+                    return false;
+                } catch (err) {
+                    ui.notifications.error(`Error in hooks.js chatMessage ${err}`);
+                    return false;
+                }
             }
         }
 

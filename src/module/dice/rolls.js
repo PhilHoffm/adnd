@@ -985,7 +985,7 @@ export class ARSRollDamage extends ARSRollCombat {
     }
 
     #extractMultiplier(str) {
-        const match = str.match(/x(\d)/);
+        const match = str?.match(/x(\d)/);
         if (match) {
             return match[1];
         } else {

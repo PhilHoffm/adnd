@@ -707,10 +707,14 @@ export async function postNPCTokenCreate(token) {
     } else if (hpCalc.length > 0) {
         formula = hpCalc;
     } else if (hitdice.length > 0) {
-        const aHitDice = hitdice.match(/^(\d+)(.*)/);
-        const sHitDice = aHitDice[1];
-        const sRemaining = aHitDice[2];
-        formula = sHitDice + 'd8' + sRemaining;
+        try {
+            const aHitDice = hitdice.match(/^(\d+)(.*)/);
+            const sHitDice = aHitDice[1];
+            const sRemaining = aHitDice[2];
+            formula = sHitDice + 'd8' + sRemaining;
+        } catch (err) {
+            ui.notifications.error(`Error in utilities.js postNPCTokenCreate() ${err}`);
+        }
     }
 
     if (!hpStatic) {
@@ -756,13 +760,17 @@ export async function postNPCTokenCreate(token) {
     }
 
     // if we have a list of damage entries and nothing in actions or no weapons, create some
-    const damageList = token.actor.system.damage.match(/(\d+[\-dD]\d+([\-\+]\d+)?)/g);
-    // token.actor.weapons
-    // if (damageList?.length && token.actor.system?.weapons?.length < 1) {
-    if (damageList?.length && token.actor?.weapons?.length < 1) {
-        if (!token.actor.system.actions || token.actor.system.actions?.length < 1) {
-            actionManager.createActionForNPCToken(token, damageList);
+    try {
+        const damageList = token.actor.system.damage.match(/(\d+[\-dD]\d+([\-\+]\d+)?)/g);
+        // token.actor.weapons
+        // if (damageList?.length && token.actor.system?.weapons?.length < 1) {
+        if (damageList?.length && token.actor?.weapons?.length < 1) {
+            if (!token.actor.system.actions || token.actor.system.actions?.length < 1) {
+                actionManager.createActionForNPCToken(token, damageList);
+            }
         }
+    } catch (err) {
+        ui.notifications.error(`Error in utilities.js postNPCTokenCreate() ${err}`);
     }
 
     // calculate size when dropped.
@@ -2023,18 +2031,22 @@ export function convertToDiceRoll(range) {
 export function effectiveLevel(hitDice) {
     // Helper function to extract hit dice value and modifier from the hit dice string
     function helperGetHitDice(hitDice) {
-        const hitDiceString = String(hitDice);
-        const [, hitDiceValue, , modifierType, modifierValue] = hitDiceString.match(/^(\d+)(([+\-])(\d+))?/);
+        try {
+            const hitDiceString = String(hitDice);
+            const [, hitDiceValue, , modifierType, modifierValue] = hitDiceString?.match(/^(\d+)(([+\-])(\d+))?/);
 
-        if (hitDiceValue) {
-            const parsedHitDiceValue = parseInt(hitDiceValue);
-            const parsedModifierType = modifierType || '';
-            const parsedModifierValue = modifierValue || 0;
-            const calculatedModifierValue = parseInt(`${parsedModifierType}${parsedModifierValue}`) || 0;
+            if (hitDiceValue) {
+                const parsedHitDiceValue = parseInt(hitDiceValue);
+                const parsedModifierType = modifierType || '';
+                const parsedModifierValue = modifierValue || 0;
+                const calculatedModifierValue = parseInt(`${parsedModifierType}${parsedModifierValue}`) || 0;
 
-            return [parsedHitDiceValue, calculatedModifierValue];
+                return [parsedHitDiceValue, calculatedModifierValue];
+            }
+        } catch (err) {
+            ui.notifications.error(`Error in utilities.js effectiveLevel() ${err}`);
+            return [1, 0];
         }
-
         return [1, 0];
     }
 
@@ -2111,7 +2123,7 @@ export function safeKey(str) {
  */
 export function diceFixer(diceString) {
     let fixedRoll = '';
-    const rollValues = diceString.match(/^(\d+)[\-](\d+)$/);
+    const rollValues = diceString?.match(/^(\d+)[\-](\d+)$/);
     let nCount = rollValues[1];
     let nSize = rollValues[2];
     if (nCount === 1) {
@@ -2431,7 +2443,7 @@ export function refreshAllActorSheetsOpened() {
  */
 export function getUniqueWordsAsArray(text) {
     // Convert the text to lowercase and then split into words using a regular expression.
-    const words = text.toLowerCase().match(/\b\w+\b/g);
+    const words = text?.toLowerCase()?.match(/\b\w+\b/g);
 
     // Use a Set to remove duplicates and then convert it back to an array
     const uniqueWords = Array.from(new Set(words));

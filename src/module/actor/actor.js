@@ -148,7 +148,7 @@ export class ARSActor extends Actor {
     get encumbrance() {
         // Parse system variant configuration setting to an integer
         const systemVariant = parseInt(game.ars.config.settings.systemVariant);
-      
+
         // Compute strength value based on ability
         const strengthValue = this.computedStrengthValue;
 
@@ -272,7 +272,7 @@ export class ARSActor extends Actor {
      *
      * @returns index
      */
-     get computedStrengthValue() {
+    get computedStrengthValue() {
         const str = this.system.abilities.str;
         // If the value isn't 18 or there's no percent, simply return the value
         if (str.value !== 18 || str.percent <= 0) return str.value;
@@ -2810,23 +2810,29 @@ export class ARSActor extends Actor {
             const hitDiceString = String(this.system.hitdice);
 
             if (hitDiceString) {
-                // Extract the hit dice value and modifier from the hit dice string using a regex pattern
-                const [, hitDiceValue, , modifierType, modifierValue] = hitDiceString?.match(/^(\d+)(([+\-])(\d+))?/);
+                try {
+                    // Extract the hit dice value and modifier from the hit dice string using a regex pattern
+                    const [_stub1, hitDiceValue, _stub2, modifierType, modifierValue] =
+                        hitDiceString?.match(/^(\d+)(([+\-])(\d+))?/);
 
-                // If there is a hit dice value and/or modifier in the hit dice string
-                if (hitDiceValue) {
-                    // Parse the hit dice value as an integer
-                    const parsedHitDiceValue = parseInt(hitDiceValue);
+                    // If there is a hit dice value and/or modifier in the hit dice string
+                    if (hitDiceValue) {
+                        // Parse the hit dice value as an integer
+                        const parsedHitDiceValue = parseInt(hitDiceValue);
 
-                    // Set default modifier type and value
-                    const parsedModifierType = modifierType || '';
-                    const parsedModifierValue = modifierValue || 0;
+                        // Set default modifier type and value
+                        const parsedModifierType = modifierType || '';
+                        const parsedModifierValue = modifierValue || 0;
 
-                    // Calculate the modifier value by combining the modifier type and value
-                    const calculatedModifierValue = parseInt(`${parsedModifierType}${parsedModifierValue}`) || 0;
+                        // Calculate the modifier value by combining the modifier type and value
+                        const calculatedModifierValue = parseInt(`${parsedModifierType}${parsedModifierValue}`) || 0;
 
-                    // Return the hit dice value and modifier as an array
-                    return [parsedHitDiceValue, calculatedModifierValue];
+                        // Return the hit dice value and modifier as an array
+                        return [parsedHitDiceValue, calculatedModifierValue];
+                    }
+                } catch (err) {
+                    ui.notifications.error(`Error in actor.js getHitDice() ${err}`);
+                    return [0, 0];
                 }
             } else {
                 // If the object type is not 'npc', return the maximum level and 0 as the modifier

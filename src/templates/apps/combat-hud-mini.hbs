@@ -1,13 +1,13 @@
 {{!-- {{log "hud-mini.hbs this" this}} --}}
 
 <div class="main-mini-combat-hud">
-    
+
     <div class="mini-combat-hud-subheader">
-         
+
         {{!-- class, level, special defense, special actions --}}
         <div class="mini-hud-sdsa-features">
             <div class="specials-group">
-                 
+
                 {{#if (eq actor.type 'npc')}}
                     {{#if (or actor.system.specialAttacks actor.system.specialDefenses actor.system.magicresist)}}
                         {{#if actor.system.specialAttacks}}
@@ -48,7 +48,7 @@
         {{/if}}
 
     </div>
- 
+
     {{!-- buttons --}}
     <div class="action-buttons-menu hud-mini-popup">
         {{!-- actions-block-list-mini --}}
@@ -64,7 +64,7 @@
                         {{#if (or actor.needsInitiative actor.initiativeActive)}}
 
                             {{!-- bar separator --}}
-                            <div class="vertical-bar">{{localize "Initiative"}}</div>
+                            <div class="vertical-bar">{{localize "ARS.initiative"}}</div>
 
                             {{!-- roll initiative --}}
                             {{#if actor.needsInitiative}}
@@ -114,7 +114,7 @@
                                     data-tooltip="{{actionGroupName}}"
                                     style="background-image: url('{{actionGroup.img}}')">
                                     <div class="mini-action-button action-name rollable" data-type="action-name">
-                                         <div class="item-name">{{actionGroupName}}</div>                                       
+                                        <div class="item-name">{{actionGroupName}}</div>
                                     </div>
                                 </li>
                             {{/each}}
@@ -133,7 +133,7 @@
                                             style="background-image: url('{{actionGroup.img}}')">
                                             <div class="mini-action-button action-name rollable"
                                                 data-type="action-name">
-                                                 <div class="item-name">{{actionGroupName}}</div>                                               
+                                                <div class="item-name">{{actionGroupName}}</div>
                                             </div>
                                         </li>
                                     {{/each}}
@@ -144,7 +144,7 @@
 
                         {{!-- weapons  --}}
                         {{#if actor.weapons.length}}
-                            <div style="font-size: 0.75em;" class="vertical-bar">{{localize "ARS.weapons"}}</div>
+                            <div class="vertical-bar">{{localize "ARS.wpns"}}</div>
                             {{#each actor.weapons as |item id|}}
                                 {{#if item.notAmmo}}
                                     <li class="{{#if item.isRanged}}{{#if item.ammoCount}}hasAmmoLeft {{else}}noAmmoLeft {{/if}}{{/if}} mini-action item flexrow weapon-combat with-background-image"

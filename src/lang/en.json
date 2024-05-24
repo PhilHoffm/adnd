@@ -814,6 +814,7 @@
             "ranged": "Ranged",
             "thrown": "Thrown"
         },
+        "wpns": "Wpns",
         "weapons": "Weapons",
         "weaponstyle": "Weapon Style (Weapon v Armor)",
         "weight": "Weight",

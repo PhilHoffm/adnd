@@ -1,7 +1,10 @@
+const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 import * as chatManager from '../chat.js';
 import * as utilitiesManager from '../utilities.js';
 
 export class ARSCardPopout extends Application {
+    // this is for AppV2
+    // export class ARSCardPopout extends HandlebarsApplicationMixin(ApplicationV2) {
     constructor(context, options = {}) {
         const _mousePosOffset = 50;
         console.log('ARSCardPopout constructor', { context, options });
@@ -43,6 +46,46 @@ export class ARSCardPopout extends Application {
         this.position.top = context.event.clientY + _mousePosOffset;
 
         console.log('ARSCardPopout constructor', this);
+    }
+
+    //appV2 specific
+    static DEFAULT_OPTIONS = {
+        tag: 'popoutcard',
+        classes: ['app-ars', 'app-popoutCard'],
+        window: {
+            title: 'Card Popout',
+            resizable: true,
+            icon: 'fas fa-dragon',
+            // contentTag: 'contentTagwhatgoesthis',
+            contentClasses: ['ars', 'popoutCard'],
+        },
+        position: {
+            width: 'auto',
+            height: 'auto',
+            // zIndex: number
+        },
+    }; // end DEFAULT_OPTIONS
+
+    //appV2 specific
+    static PARTS = {
+        skill: { template: 'systems/ars/templates/chat/parts/chatCard-skill.hbs' },
+        weapon: { template: 'systems/ars/templates/chat/parts/chatCard-weapon.hbs' },
+        spell: { template: 'systems/ars/templates/chat/parts/chatCard-spell.hbs' },
+        action: { template: 'systems/ars/templates/chat/parts/chatCard-action.hbs' },
+        potion: { template: 'systems/ars/templates/chat/parts/chatCard-action.hbs' },
+
+        //     header: { template: '' },
+        //     tabs: { template: '' },
+        //     description: { template: '' },
+        //     foo: { template: '' },
+        //     bar: { template: '' },
+    };
+
+    //appV2 get template... ish
+    _configureRenderOptions(options) {
+        super._configureRenderOptions(options);
+        // set the parts to only the proper card
+        options.parts = [this.properCard.type];
     }
 
     /** @override */
@@ -87,6 +130,38 @@ export class ARSCardPopout extends Application {
         let context = await super.getData();
         this.context.isPopout = true;
         context = foundry.utils.mergeObject(context, this.context);
+
+        const descriptionSource =
+            this.item?.system?.description && context.actionGroupData
+                ? this.item.system.description
+                : this.properCard.description;
+
+        if (descriptionSource) {
+            const enrichedDescription = await TextEditor.enrichHTML(descriptionSource, { async: true });
+
+            if (this.item?.system?.description && context.actionGroupData) {
+                context.itemDescription = enrichedDescription;
+                context.actionGroupData.description = enrichedDescription;
+            } else {
+                context.itemDescription = enrichedDescription;
+            }
+        }
+
+        if (this.item && this.item?.pack)
+            this.item.packLink = await TextEditor.enrichHTML(`@Compendium[${this.item.pack}.${this.item.id}]`, { async: true });
+
+        if (this.item && !this.item?.isOwned)
+            this.item.itemLink = await TextEditor.enrichHTML(`@Item[${this.item.id}]`, { async: true });
+
+        return context;
+    }
+
+    //appV2 "getData()"
+    async _prepareContext(options) {
+        let context = {
+            isPopout: true,
+            ...this.context,
+        };
 
         const descriptionSource =
             this.item?.system?.description && context.actionGroupData

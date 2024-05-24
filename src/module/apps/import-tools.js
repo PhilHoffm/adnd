@@ -74,7 +74,7 @@ export class ImportManager {
                     return lines
                         .map((line, index) => {
                             console.log('Processing line ' + (index + 1) + ': ', line); // Log each line
-                            let match = line.match(/^(\d+)(-\d+)?\s+(.+)/);
+                            let match = line?.match(/^(\d+)(-\d+)?\s+(.+)/);
                             if (!match) {
                                 console.log('No match for line: ', line); // Log if no match is found
                                 return null;

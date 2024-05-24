@@ -157,7 +157,7 @@ export class ARSActorBrowser extends Application {
         data.actors = data.actors.filter(
             (i) =>
                 (i.type === this.filters.type || this.filters.type === 'all') &&
-                (!this.filters.general.name || i.name.match(new RegExp(`${this.filters.general.name}`, 'ig')))
+                (!this.filters.general.name || i.name?.match(new RegExp(`${this.filters.general.name}`, 'ig')))
         );
 
         // if this item type has special filters...

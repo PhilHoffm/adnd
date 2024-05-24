@@ -27,6 +27,7 @@
   --ars_highlight: #e3dadc;
   --ars_goldenrod: #daa520;
   --ars_grey: grey;
+  --ars_dice_background: rgb(196, 196, 196);
 }
 
 .fa-plus,
@@ -295,8 +296,16 @@ ol.subdirectory {
 }
 
 .dice-result > div {
-  background: url(../ui/parchment.jpg) repeat !important;
-  border: none !important;
+  background-color: var(--ars_dice_background);
+  flex: 0 0 100%;
+  position: relative;
+  margin: 0;
+  line-height: 24px;
+  text-align: center;
+  border: 2px solid var(--color-border-light-2);
+  border-radius: 3px;
+  box-shadow: 0 0 2px #fff inset;
+  word-break: break-all;
 }
 
 .succeedCheck .flexrow,
@@ -1160,9 +1169,10 @@ div.action-resource-trunc > select {
 .ars-combat-hud .action-buttons-menu .vertical-bar {
   display: flex;
   justify-content: center;
+  flex-direction: column;
   text-align: center;
   overflow: hidden;
-  width: 15px;
+  width: 20px;
   /* Width of the bar */
   background-color: var(--ars_navy);
   font-size: var(--font-size-12);
@@ -2954,8 +2964,18 @@ th.npc-data-label {
   font-size: larger;
 }
 
+.dice-roll > .dice-result > .dice-total,
 .rolledText.rolledTotal.dice-total {
-  background-color: white;
+  flex: 0 0 100%;
+  position: relative;
+  margin: 0;
+  line-height: 24px;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--color-border-light-2);
+  border-radius: 3px;
+  box-shadow: 0 0 2px #fff inset;
+  word-break: break-all;
 }
 
 .card-buttons {

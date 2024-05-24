@@ -12,6 +12,7 @@
     --ars_highlight: #e3dadc;
     --ars_goldenrod: #daa520;
     --ars_grey: grey;
+    --ars_dice_background: rgb(196, 196, 196);
 }
 
 .fa-plus,
@@ -185,7 +186,7 @@ ol.subdirectory {
 .directory-item.compendium > img {
     display: none;
 }
- 
+
 // experimental popout card - ensure its constrained down to only mini-hud popouts!
 // .ars.popoutCard {
 //     width: auto !important;
@@ -313,8 +314,17 @@ ol.subdirectory {
     margin: 0 !important;
 }
 .dice-result > div {
-    background: url(../ui/parchment.jpg) repeat !important;
-    border: none !important;
+    background-color: var(--ars_dice_background);
+    flex: 0 0 100%;
+    position: relative;
+    margin: 0;
+    line-height: 24px;
+    text-align: center;
+    // background: rgba(0, 0, 0, 0.1);
+    border: 2px solid var(--color-border-light-2);
+    border-radius: 3px;
+    box-shadow: 0 0 2px #fff inset;
+    word-break: break-all;
 }
 
 // skill check tweaks

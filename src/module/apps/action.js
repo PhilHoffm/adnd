@@ -422,7 +422,7 @@ function createActionFromDamage(object, damageList, actionBundle, actionName = '
             actionDamage = createActionEntry(object, actionBundle.length);
             let diceString = '';
             try {
-                const match = dmg.match(/^(\d+[\-]\d+$)/) || null;
+                const match = dmg?.match(/^(\d+[\-]\d+$)/) || null;
                 if (match && match[1]) diceString = match[1];
             } catch (err) {}
 

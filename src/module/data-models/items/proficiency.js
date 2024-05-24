@@ -2,24 +2,19 @@ import { itemDataSchema } from './item.js';
 export default class ARSItemProficiency extends itemDataSchema {
     /** @inheritdoc */
     static migrateData(source) {
-        // console.log(
-        //     'ARSItemProficiency migrateData',
-        //     { source },
-        //     source.proficiencies?.cost,
-        //     foundry.utils.deepClone(source)
-        // );
+        // console.log('ARSItemProficiency migrateData', { source }, source?.proficiencies?.cost, source?.cost);
         // if ('cost' in source && (source.proficiencies?.cost == undefined || source.proficiencies?.cost == null)) {
-        if (source.cost && source.proficiencies) {
+        if (source?.cost && source.proficiencies) {
             console.log(
-                'ARSItemProficiency migrateData source.cost',
-                source.description,
+                `ARSItemProficiency migrateData source.cost=${source.cost} source.proficiencies=${source.proficiencies?.cost}`,
                 {
                     source,
-                },
-                source.cost
+                }
             );
             source.proficiencies.cost = Number(source.cost) || 0;
-            delete source.cost;
+            // source.cost = undefined;
+            source.cost = undefined;
+            // delete source.cost;
             source.migrate = true;
         }
     }
@@ -39,8 +34,8 @@ export default class ARSItemProficiency extends itemDataSchema {
             damage: new fields.StringField({ default: '' }),
             speed: new fields.NumberField({ default: 0 }),
             attacks: new fields.StringField({ default: '' }),
-            // this can be removed someday, moved to proficiencies.cost to not collide with item.cost
-            // cost: new fields.StringField({ nullable: true, required: false }),
+            // TODO: this can be removed someday (v13?), moved to proficiencies.cost to not collide with item.cost
+            cost: new fields.StringField({ nullable: true, initial: null, required: false }),
         });
     }
 }

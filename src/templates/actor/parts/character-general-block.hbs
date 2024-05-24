@@ -163,7 +163,7 @@
                             value="{{metal.type}}" />
                         <div class="npc-resistance-metal">
                             <select name="system.resistances.weapon.metals.{{index}}.protection">
-                                {{selectOptions ../config.metalprotections selected=metal.protection
+                                {{selectOptions @root.config.metalprotections selected=metal.protection
                                 localize=true}}
                             </select>
 

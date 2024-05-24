@@ -122,8 +122,20 @@
     font-weight: bold;
     font-size: larger;
 }
+.dice-roll > .dice-result > .dice-total,
 .rolledText.rolledTotal.dice-total {
-    background-color: white;
+    // background-color: white;
+    // background-color: var(--ars_dice_background);
+    flex: 0 0 100%;
+    position: relative;
+    margin: 0;
+    line-height: 24px;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--color-border-light-2);
+    border-radius: 3px;
+    box-shadow: 0 0 2px #fff inset;
+    word-break: break-all;
 }
 
 .card-buttons {
