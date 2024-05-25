@@ -21,10 +21,6 @@ export class actorDataSchema extends arsBaseDataModel {
         return {
             // insert the schema bits from our base
             ...super.defineSchema(),
-            //TODO: name this actionGroups?
-            // serialized action group data
-            arsActions: new fields.ArrayField(new fields.ObjectField()),
-
             abilities: new fields.SchemaField({
                 str: new fields.SchemaField({
                     value: new fields.NumberField({ require: true, initial: 9, default: 10 }),
@@ -179,6 +175,8 @@ export class actorDataSchema extends arsBaseDataModel {
             rank: new fields.ObjectField(),
             actions: new fields.ArrayField(new fields.ObjectField()),
             alias: new fields.StringField({ default: '' }),
+            //TODO: serialized action group data
+            actionGroups: new fields.ArrayField(new fields.ObjectField()),
         };
     }
 }

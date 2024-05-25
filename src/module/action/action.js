@@ -362,6 +362,9 @@ export class ARSActionGroup {
                 throw new Error('Invalid action structure. Each action must be an object with a `sort` property.');
             }
 
+            // property pointing to parent group the action resides in
+            action.parentGroup = this;
+
             // Process each action based on its type to set flags.
             switch (action.type) {
                 case 'cast':
@@ -547,8 +550,10 @@ export class ARSActionGroup {
      * @param {*} allGroups
      * @returns
      */
-    static saveAll(source = undefined, allGroups = []) {
-        return source.update({ 'system.actionGroups': this.serializeGroups(allGroups) });
+    static async saveAll(source = undefined, allGroups = []) {
+        await source.update({ 'system.actionGroups': this.serializeGroups(allGroups) });
+        // refresh maps with saved data.
+        return this.loadAll(source);
     }
 
     /**

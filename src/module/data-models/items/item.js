@@ -11,12 +11,11 @@ export class itemDataSchema extends arsBaseDataModel {
             ...super.defineSchema(),
             ...itemDescriptionSchema.defineSchema(),
             ...itemDetailsSchema.defineSchema(),
-            //TODO: name this actionGroups?
-            // serialized action group data
-            arsActions: new fields.ArrayField(new fields.ObjectField()),
-
             sourceUuid: new fields.StringField({ default: '' }),
             alias: new fields.StringField({ default: '' }),
+            actions: new fields.ArrayField(new fields.ObjectField()),
+            //TODO: serialized action group data
+            actionGroups: new fields.ArrayField(new fields.ObjectField()),
         };
     }
 }
@@ -90,7 +89,6 @@ export class itemDetailsSchema {
             resource: new fields.SchemaField({
                 itemId: new fields.StringField({ required: true, default: '' }),
             }),
-            actions: new fields.ArrayField(new fields.ObjectField()),
             quantity: new fields.NumberField({ required: true, initial: 0, default: 0 }),
             weight: new fields.NumberField({ required: true, initial: 0, default: 0 }),
             itemList: new fields.ArrayField(new fields.SchemaField({ ...itemListSchema.defineSchema() })),
