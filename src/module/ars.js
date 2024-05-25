@@ -144,11 +144,6 @@ Hooks.once('init', async function () {
     /**
      * Turn off legacy ActiveEffects (.parent now .target on effects)
      *
-     * Before this can be set to false, need to migrate actors and remove duplicate effect entries
-     * and add a UI to see "items granting effects" on actor sheet.
-     * //TODO: do this before switching to V12
-     *
-     * I can still use effect.target
      */
     CONFIG.ActiveEffect.legacyTransferral = false;
     //
@@ -159,7 +154,6 @@ Hooks.once('init', async function () {
         decimals: 2,
     };
 
-    //TODO: this should be a configurable setting
     if (CONFIG.Combat?.skipDefeated === undefined) CONFIG.Combat.skipDefeated = true;
 
     // round/turn time (in seconds)

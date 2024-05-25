@@ -555,6 +555,7 @@ export class ARSActionGroup {
     static async saveAll(source = undefined) {
         await source.update({ 'system.actionGroups': this.serializeGroups(source.actionGroups) });
         // refresh Map() with saved data by loading the new saved data
+        // this might be moved to actor.prepareData()??
         return this.loadAll(source);
     }
 

@@ -13,8 +13,6 @@ import * as utilitiesManager from '../utilities.js';
  */
 import { ActionSheet } from '../apps/action-sheet.js';
 
-//TODO: make this a action class
-
 /**
  *
  * This really isnt a prepareDerivedData but the idea works
@@ -22,14 +20,6 @@ import { ActionSheet } from '../apps/action-sheet.js';
  * @param {*} object
  */
 export function prepareDerivedData(object) {
-    //TODO messing about with mapping objects
-    // if (object.system?.actions) {
-    //     object.system.actionMap = object.system.actionMap ? object.system.actionMap : new Map();
-    //     object.system?.actions.forEach((action) => {
-    //         object.system.actionMap.set(action.id, action);
-    //     });
-    // }
-    //--end
     new Promise((resolve, reject) => {
         buildActionGroups(object, (object.system.actionList = {}));
         resolve();
@@ -133,10 +123,6 @@ export function buildActionGroups(object, data) {
             const tag = entry.name ? entry.name.slugify({ strict: true }) : undefined;
 
             const collapsedState = object.getFlag('ars', `actions.${entry.name}.display.collapsedState`) || 'none';
-
-            //TODO: move to game.user*
-            // const dataKey = `viewState.${object.id}.collapsedState`;
-            // const collapsedState = game.user.getFlag('ars', dataKey) || 'none';
 
             data[entry.name] = {
                 // id: foundry.utils.randomID(16),
@@ -584,7 +570,6 @@ export async function toggleActionView(event) {
 
     const source = sourceObject.documentName === 'Token' ? sourceObject.actor : sourceObject;
 
-    //TODO: move to game.user*
     const dataKey = `viewState.${source.id}.collapsedState`;
     const collapsedState = source.getFlag('ars', `actions.${actionGroup}.display.collapsedState`) || 'none';
     // const collapsedState = game.user.getFlag('ars', dataKey) || 'none';

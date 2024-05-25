@@ -475,7 +475,7 @@ export class ARSCombat extends Combat {
             // things initiative has started and adds last person in init to roll
             await this.setFlag('ars', 'beginningOfRound', true);
             await this.resetAll();
-            // TODO: we do this to block sounds due to how foundry handles initiative
+            // we do this to block sounds due to how foundry handles initiative
             // need to figure out how to detect when start of round rolls and mute during that
             // but foundry isnt aware of new round start rolls versus next person getting initiative, it sees it all the same?
             game.ars.config.muteInitiativeSound = true;

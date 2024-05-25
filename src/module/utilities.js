@@ -146,17 +146,6 @@ async function runGMCommand(data) {
             }
             break;
 
-        case 'updateActiveEffect':
-            {
-                //TODO: Do we need something like this?
-                // if (targetActor && data.update) {
-                //     await targetActor.effects.update(data.update);
-                // } else if (targetToken && data.update) {
-                //     await targetToken.actor.effects.update(data.update);
-                // }
-            }
-            break;
-
         case 'deleteActiveEffect':
             await targetToken.actor.deleteEmbeddedDocuments('ActiveEffect', data.effectIds);
             break;
@@ -2173,7 +2162,6 @@ export async function getTriggerFormula(
 
     /** update rollData/bonusFormula */
     async function _updateFormulas(effect, triggerType, details) {
-        //TODO: might can remove the details.type on the key here
         const formulaKey = safeKey(`effect.${effect?.name ? effect.name : 'trigger'}.${directionType}.${triggerType}`);
         const formulaTag = `@${formulaKey}`;
         if (!bonusFormula.includes(formulaTag)) bonusFormula.push(formulaTag);

@@ -269,6 +269,7 @@ export class ARSRollCombat extends ARSRollBase {
 
     /**
      * //TODO: make it so the tooltip is obscured for magic on non-ID'd items???
+     * 
      * Calculates attack bonuses from both a weapon and its ammunition.
      * Returns an object with formula and roll data if any bonuses exist.
      */
@@ -773,8 +774,6 @@ export class ARSRollAttack extends ARSRollCombat {
             targetStatusFormula,
         ];
 
-        //TODO: switch to _insertFormula
-
         // Build formula string and merge rollData
         let rollData = foundry.utils.deepClone(this.rollData);
         formulaTypes.forEach((ft) => {
@@ -1063,8 +1062,6 @@ export class ARSRollDamage extends ARSRollCombat {
             targetStatusFormula,
         ];
 
-        //TODO: switch to _insertFormula
-
         // Build formula string and merge rollData
         let rollData = foundry.utils.deepClone(this.rollData);
         formulaTypes.forEach((ft) => {
@@ -1256,7 +1253,6 @@ export class ARSRollSave extends ARSRollCombat {
             saveTargetStatusFormula,
         ];
 
-        //TODO: switch to _insertFormula
         // Build formula string and merge rollData
         let rollData = foundry.utils.deepClone(this.rollData);
         formulaTypes.forEach((ft) => {

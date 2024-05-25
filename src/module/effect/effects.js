@@ -194,7 +194,7 @@ export class ARSActiveEffect extends ActiveEffect {
                 delta = String(utilitiesManager.evaluateFormulaValueSync(raw, this?.target?.getRollData()));
                 break;
             default:
-                // TODO: test if json string, then test if is formula
+                // test if json string, then test if is formula
                 // BUG: Need to sort out ordering of ability score modifiers
                 // like @abilities.dex.reaction
                 // derived data before effects are dealt with... but then effects
@@ -576,7 +576,7 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
     const appliedEffect = Object?.values(effect)?.[0];
     console.log('effects.js applyActionEffect', { appliedEffect });
 
-    // TODO what does .priority do?
+    // what does .priority do?
     // effect.changes.priority =
 
     let cardData = {
@@ -699,7 +699,7 @@ export async function manageEffectExpirations(worldTime) {
             let reRender = false;
             // console.log("effects.js manageEffectExpirations _expireEffects", { actor });
             const expiredEffects = [];
-            const disableEffects = []; //TODO add option to disable only expired effect?
+            const disableEffects = [];
             for (const effect of actor.getActiveEffects()) {
                 // console.log("effects.js manageEffectExpirations _expireEffects !effect.disabled && !effect.isSuppressed");
                 if (effect.duration?.seconds) {

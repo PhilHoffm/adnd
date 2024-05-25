@@ -389,7 +389,6 @@ export class ARSActorSheet extends ActorSheet {
                 return;
             }
 
-            // TODO: Should find a better place for this method to live.
             function containsItem(currentItem, targetItem) {
                 if (targetItem == null || currentItem == null) {
                     return false;
@@ -601,30 +600,6 @@ export class ARSActorSheet extends ActorSheet {
             },
         },
     ];
-
-    _onItemSummary(event) {
-        // TODO this is not implemented yet.
-        // event.preventDefault();
-        // let li = $(event.currentTarget).parents(".item");
-        // let item = this.actor.items.get(li.data("id"));
-        // let description = TextEditor.enrichHTML(item.system.description);
-        // console.log("actor-sheet.js _onItemSummary", { event, li, item, description })
-        // // Toggle summary
-        // if (li.hasClass("expanded")) {
-        //   let summary = li.parents(".item-entry").children(".item-summary");
-        //   summary.slideUp(200, () => summary.remove());
-        //   console.log("actor-sheet.js _onItemSummary summary", { summary })
-        // } else {
-        //   // Add item tags
-        //   let div = $(
-        //     `<div class="item-summary">${description}</div>`
-        //   );
-        //   li.parents(".item-entry").append(div.hide());
-        //   div.slideDown(200);
-        //   console.log("actor-sheet.js _onItemSummary summary", { div })
-        // }
-        // li.toggleClass("expanded");
-    }
 
     /** @override */
     activateListeners(html) {

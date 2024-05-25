@@ -110,6 +110,7 @@ export class ARSItem extends Item {
 
         //TODO: work on the new actions functionality
         // this.actionGroups = ARSAction.convertFromActionBundle(this, this.system.actions);
+        // this.actionGroups = ARSActionGroup.loadAll(this);
     }
 
     /**
@@ -155,13 +156,6 @@ export class ARSItem extends Item {
                 }
             }
         }
-
-        //TODO: find a place to do sanity checks on these missing entries
-        // if (removedItems.length) {
-        //     const bundle = foundry.utils.duplicate(this.system.itemList);
-        //     const filteredItems = bundle.filter((item) => !removedItems.includes(item.id));
-        //     await this.update({ 'system.itemList': filteredItems });
-        // }
 
         this.contains = contains;
     }
@@ -519,7 +513,6 @@ export class ARSItem extends Item {
      * @returns
      */
     async getStatBlock() {
-        //TODO make this look pretty, add image?
         let statblock = `<div class="lbl_attack_dialog" style="text-align:center;"><b>${this.name}</b>`;
         // ARS.has one range/dmg for ammo so we use weapon otherwise we use ammo for variants
         const ammo = game.ars.config.settings.systemVariant == '0' ? this : await this.getAmmo(true);

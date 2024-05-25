@@ -682,7 +682,7 @@ export default function () {
         return true;
     });
 
-    //TODO add custom command lines
+    // add custom command lines
     // Hooks.on('chatMessage', async (log, data, chatData) => {
     //     console.log('hooks.js chatMessage2', { log, data, chatData });
     //     if (data[0] !== '/') return;
@@ -758,7 +758,6 @@ export default function () {
         }
     }
 
-    //TODO add sounds for each of these
     Hooks.on('postRollAbility', (target, success, type, sourceActor) => {
         // console.log("hooks.js postAbilityRoll", { target, success, type, sourceActor });
     });

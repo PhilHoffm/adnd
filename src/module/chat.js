@@ -38,9 +38,6 @@ export function renderChatMessages(message, html, data) {
     // hide secure values
     updateForSecureValues(message, html);
 
-    //TODO add data.sound to specials for this to trigger
-    // if (message.data.sound)
-    //     foundry.audio.AudioHelper.play({ src: message.data.sound });
 }
 
 /**

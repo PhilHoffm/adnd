@@ -421,7 +421,6 @@ export class ARSDamage {
         if (!this.target && !this.isSelf) return 0;
         const target = this.isSelf ? this.actor : this.target?.actor;
 
-        //TODO: allow below 0 for PCs?
         let hpAdjustment = Math.max(this.totalDamage, 0);
         let hpDifference = 0,
             updatedHP;

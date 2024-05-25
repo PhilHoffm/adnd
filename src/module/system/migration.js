@@ -469,7 +469,7 @@ function _migrateAction(object, action, updateData) {
     let actionBundle = foundry.utils.deepClone(foundry.utils.getProperty(object, 'system.actions') || []);
     actionBundle = Object.values(actionBundle);
     for (const [index, change] of action.effect.changes.entries()) {
-        //TODO: test if the action needs to be updated!!!
+        // test if the action needs to be updated!!!
         // console.log("migration.js _migrateAction", { index, change })
         // _migrateEffectChange_230401(object, action.effect, change, updateData);
         // actionBundle[action.index].effect.changes[index].key = change.key;
