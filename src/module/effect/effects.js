@@ -857,7 +857,7 @@ export async function manageEffectExpirations(worldTime) {
                                 // console.log("effects.js _ongoingEffects", { byTurn, turnsPassed, count, remaining });
                             }
                             // apply count many of the ongoing effects
-                            const _MAX_COUNT_TRIGGERS = actor.type === 'character' ? 10 : 1; // incase someone advances things by large amount.
+                            const _MAX_COUNT_TRIGGERS = actor.type === 'character' ? 30 : 1; // incase someone advances things by large amount.
                             const _LOTS_OF_TIME_PASSED = 20; // we dont show dice rolls after this many
                             // const resultOngoing = { token: undefined, total: 0, dmgTypes: '' };
                             if (count > _LOTS_OF_TIME_PASSED) {

@@ -550,12 +550,11 @@ export class ARSActionGroup {
      * Save all actionGroups on source
      *
      * @param {*} source
-     * @param {*} allGroups
      * @returns
      */
-    static async saveAll(source = undefined, allGroups = []) {
-        await source.update({ 'system.actionGroups': this.serializeGroups(allGroups) });
-        // refresh maps with saved data.
+    static async saveAll(source = undefined) {
+        await source.update({ 'system.actionGroups': this.serializeGroups(source.actionGroups) });
+        // refresh Map() with saved data by loading the new saved data
         return this.loadAll(source);
     }
 
@@ -563,7 +562,7 @@ export class ARSActionGroup {
      * Load the actionGroups for this source
      *
      * @param {*} source
-     * @returns
+     * @returns @returns {Map(ARSActionGroup)}
      */
     static loadAll(source = undefined) {
         const actionGroups = this.deserializeGroups(source.system.actionGroups);
@@ -573,7 +572,7 @@ export class ARSActionGroup {
     }
     //convenience function to save all from a actionGroup entry
     save() {
-        return ARSActionGroup.saveAll(this.source, this.source.actionGroups);
+        return ARSActionGroup.saveAll(this.source);
     }
 
     //convenience function to load all all from a actionGroup entry
