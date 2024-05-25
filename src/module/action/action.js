@@ -330,15 +330,14 @@ export class ARSActionGroup {
     /**
      *
      * @param {Object} actor or item object this action group is from
-     * @param {String} name
-     * @param {Number} speed
+     * @param {Obect} context
      * @param {Array} actions
      */
-    constructor(object = undefined, name = 'unknown-group', speed = 0, actions = []) {
+    constructor(object = undefined, context = { name: 'unknown-group', speed: 0 }, actions = []) {
         // Initialize the instance with provided values or defaults.
         this.source = object;
-        this.name = name;
-        this.speedfactor = speed;
+        this.name = context?.name;
+        this.speedfactor = context?.speed;
         this.actions = new Map(); // Initialize an empty Map to store action details.
 
         // Sort actions based on their sort value to ensure processing order.
@@ -400,7 +399,7 @@ export class ARSActionGroup {
         actions.forEach((action) => this.add(action));
 
         // Generate a unique ID for the instance for identification purposes.
-        this.id = foundry.utils.randomID(16);
+        this.id = context.id ? context.id : foundry.utils.randomID(16);
     }
 
     // Convert the class instance to a simple object
@@ -514,7 +513,7 @@ export class ARSActionGroup {
         }
 
         const source = fromUuidSync(data.sourceuuid);
-        return new ARSActionGroup(source, data.name, data.speedfactor, actions);
+        return new ARSActionGroup(source, { id: data.id, name: data.name, speed: data.speedfactor }, actions);
     }
 
     /** deserialize an array of serialized ARSActionGroup objects */
@@ -528,7 +527,11 @@ export class ARSActionGroup {
         serializedGroups.forEach((groupData) => {
             const source = fromUuidSync(groupData.sourceuuid);
             const actions = (groupData.actions || []).map((actionData) => ARSAction.deserialize(actionData));
-            const group = new ARSActionGroup(source, groupData.name, groupData.speedfactor, actions);
+            const group = new ARSActionGroup(
+                source,
+                { id: groupData.id, name: groupData.name, speed: groupData.speedfactor },
+                actions
+            );
             deserializedMap.set(groupData.id, group);
         });
 
