@@ -519,37 +519,57 @@ export class ARSActionGroup {
         if (!Array.isArray(serializedGroups)) {
             throw new Error('Expected an array of serialized groups');
         }
-        return serializedGroups.map((groupData) => {
+
+        const deserializedMap = new Map();
+
+        serializedGroups.forEach((groupData) => {
             const source = fromUuidSync(groupData.sourceuuid);
             const actions = (groupData.actions || []).map((actionData) => ARSAction.deserialize(actionData));
-            return new ARSActionGroup(source, groupData.name, groupData.speedfactor, actions);
+            const group = new ARSActionGroup(source, groupData.name, groupData.speedfactor, actions);
+            deserializedMap.set(groupData.id, group);
         });
+
+        return deserializedMap;
     }
 
     /** serialize an array of ARSActionGroup class objects */
-    static serializeGroups(allGroups = []) {
-        if (!Array.isArray(allGroups)) {
-            throw new Error('Expected an array of ARSActionGroup instances');
+    static serializeGroups(allGroups = new Map()) {
+        if (!(allGroups instanceof Map)) {
+            throw new Error('Expected a Map of ARSActionGroup instances');
         }
-        return allGroups.map((group) => group.serialize());
+        return Array.from(allGroups.values()).map((group) => group.serialize());
     }
 
     /**
-     * Save this actionGroup to source
+     * Save all actionGroups on source
+     *
+     * @param {*} source
+     * @param {*} allGroups
+     * @returns
      */
+    static saveAll(source = undefined, allGroups = []) {
+        return source.update({ 'system.actionGroups': this.serializeGroups(allGroups) });
+    }
+
+    /**
+     * Load the actionGroups for this source
+     *
+     * @param {*} source
+     * @returns
+     */
+    static loadAll(source = undefined) {
+        const actionGroups = this.deserializeGroups(source.system.actionGroups);
+        // set the top level map
+        source.actionGroups = actionGroups;
+        return actionGroups;
+    }
+    //convenience function to save all from a actionGroup entry
     save() {
-        console.log(`Saving actionGroups ${this.name}`, this);
-        this.source.update({ 'system.actionGroups': this.serialize() });
+        return ARSActionGroup.saveAll(this.source, this.source.actionGroups);
     }
 
-    /**
-     * Load the actionGroups saved on source
-     *
-     * @param {Object} source
-     * @returns {ARSActionGroup Array} actionGroup array
-     *
-     */
-    static load(source = undefined) {
-        return this.deserialize(source.system.actionGroups);
+    //convenience function to load all all from a actionGroup entry
+    load() {
+        return ARSActionGroup.loadAll(this.source);
     }
 } // end class ARSActionGroup

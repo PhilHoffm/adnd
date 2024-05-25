@@ -8,6 +8,7 @@ export class arsBaseDataModel extends foundry.abstract.TypeDataModel {
         const fields = foundry.data.fields;
         return {
             migrate: new fields.BooleanField({ required: true, initial: false, default: false }),
+            actionGroups: new fields.ArrayField(new fields.ObjectField()),
         };
     }
 }

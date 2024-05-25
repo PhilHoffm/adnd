@@ -8,7 +8,7 @@ import { Enrichers } from './text-enrichers.js';
 import { ARSActor } from './actor/actor.js';
 import { ARSItem } from './item/item.js';
 import * as dataModels from './data-models/_models.js';
-import { ARSAction } from './action/action.js';
+import { ARSAction, ARSActionGroup } from './action/action.js';
 import { ARSCombatTracker, ARSCombat } from './combat/combatTracker.js';
 import { CombatManager } from './combat/combat.js';
 import { PartySidebar } from './sidebar/party.js';
@@ -115,6 +115,7 @@ Hooks.once('init', async function () {
         ARSRoll,
         ARSRollTable,
         ARSAction,
+        ARSActionGroup,
         config: ARS,
         const: CONST,
         macrosManager: macrosManager,
