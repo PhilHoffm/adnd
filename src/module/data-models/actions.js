@@ -1,7 +1,8 @@
 // import { currencyDataSchema } from './schema.js';
+const fields = foundry.data.fields;
 export class actionDataSchema {
     static defineSchema() {
-        const fields = foundry.data.fields;
+        
         return {
             //TODO: define action schema
         };
@@ -9,7 +10,7 @@ export class actionDataSchema {
 }
 export class actionGroupDataSchema {
     static defineSchema() {
-        const fields = foundry.data.fields;
+        
         return {
             actionGroup: new fields.ArrayField({
                 ...actionDataSchema.defineSchema(),
@@ -21,7 +22,7 @@ export class actionGroupDataSchema {
 
 export class ARSActionsSchema {
     static defineSchema() {
-        const fields = foundry.data.fields;
+        
         return {
             actionGroups: new fields.ArrayField({
                 ...actionGroupDataSchema.defineSchema(),

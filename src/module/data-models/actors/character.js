@@ -1,4 +1,5 @@
 import { actorDataSchema } from './actor.js';
+const fields = foundry.data.fields;
 
 /**
  * Schema for Characters
@@ -23,7 +24,6 @@ export default class ARSActorCharacter extends actorDataSchema {
     }
     /** @inheritDoc */
     static defineSchema() {
-        const fields = foundry.data.fields;
         const parentSchema = super.defineSchema();
 
         // character specific details data

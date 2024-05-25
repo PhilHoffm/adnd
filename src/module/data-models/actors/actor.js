@@ -1,5 +1,7 @@
 import { arsBaseDataModel, currencyDataSchema } from '../schema.js';
 
+const fields = foundry.data.fields;
+
 /**
  * Base Actor schema
  */
@@ -16,10 +18,12 @@ export class actorDataSchema extends arsBaseDataModel {
     }
 
     static defineSchema() {
-        const fields = foundry.data.fields;
         return {
             // insert the schema bits from our base
             ...super.defineSchema(),
+            //TODO: name this actionGroups?
+            // serialized action group data
+            arsActions: new fields.ArrayField(new fields.ObjectField()),
 
             abilities: new fields.SchemaField({
                 str: new fields.SchemaField({
@@ -190,7 +194,6 @@ export default class ARSActorData extends actorDataSchema {
 
     /** @inheritDoc */
     static defineSchema() {
-        const fields = foundry.data.fields;
         return foundry.utils.mergeObject(super.defineSchema(), {});
     }
 }

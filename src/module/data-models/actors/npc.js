@@ -1,4 +1,5 @@
 import { actorDataSchema } from './actor.js';
+const fields = foundry.data.fields;
 /**
  * Schema for NPC
  */
@@ -16,8 +17,6 @@ export default class ARSActorNPC extends actorDataSchema {
 
     /** @inheritDoc */
     static defineSchema() {
-        const fields = foundry.data.fields;
-
         const npcSchema = foundry.utils.mergeObject(super.defineSchema(), {
             climate: new fields.StringField({ trim: true, default: '' }),
             frequency: new fields.StringField({ trim: true, default: '' }),

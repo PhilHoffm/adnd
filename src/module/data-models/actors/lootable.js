@@ -1,4 +1,5 @@
 import { actorDataSchema } from './actor.js';
+const fields = foundry.data.fields;
 
 /**
  * Schema for Lootables
@@ -12,7 +13,6 @@ export default class ARSActorLootable extends actorDataSchema {
 
     /** @inheritDoc */
     static defineSchema() {
-        const fields = foundry.data.fields;
         return foundry.utils.mergeObject(super.defineSchema(), {
             lootable: new fields.BooleanField({ default: false }),
         });

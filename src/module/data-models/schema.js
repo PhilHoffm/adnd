@@ -1,3 +1,4 @@
+const fields = foundry.data.fields;
 export class arsBaseDataModel extends foundry.abstract.TypeDataModel {
     // _initializeSource(data, options = {}) {
     //     console.log('arsBaseDataModel _initializeSource', { data, options }, this);
@@ -5,10 +6,8 @@ export class arsBaseDataModel extends foundry.abstract.TypeDataModel {
     // }
 
     static defineSchema() {
-        const fields = foundry.data.fields;
         return {
             migrate: new fields.BooleanField({ required: true, initial: false, default: false }),
-            actionGroups: new fields.ArrayField(new fields.ObjectField()),
         };
     }
 }
@@ -18,7 +17,6 @@ export class arsBaseDataModel extends foundry.abstract.TypeDataModel {
  */
 export class currencyDataSchema extends arsBaseDataModel {
     static defineSchema() {
-        const fields = foundry.data.fields;
         return {
             currency: new fields.SchemaField({
                 // using string because we can have formulas in

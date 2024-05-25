@@ -1,15 +1,20 @@
 import { arsBaseDataModel } from '../schema.js';
 
+const fields = foundry.data.fields;
+
 /**
  * Base item Schema
  */
 export class itemDataSchema extends arsBaseDataModel {
     static defineSchema() {
-        const fields = foundry.data.fields;
         return {
             ...super.defineSchema(),
             ...itemDescriptionSchema.defineSchema(),
             ...itemDetailsSchema.defineSchema(),
+            //TODO: name this actionGroups?
+            // serialized action group data
+            arsActions: new fields.ArrayField(new fields.ObjectField()),
+
             sourceUuid: new fields.StringField({ default: '' }),
             alias: new fields.StringField({ default: '' }),
         };
@@ -20,7 +25,6 @@ export class itemDataSchema extends arsBaseDataModel {
  */
 export class itemListSchema {
     static defineSchema() {
-        const fields = foundry.data.fields;
         return {
             uuid: new fields.StringField({ required: true }),
             sourceuuid: new fields.StringField({ required: true }),
@@ -38,7 +42,6 @@ export class itemListSchema {
  */
 export class itemDescriptionSchema {
     static defineSchema() {
-        const fields = foundry.data.fields;
         return {
             description: new fields.StringField({ required: true, default: '' }),
             dmonlytext: new fields.StringField({ required: true, default: '' }),
@@ -51,7 +54,6 @@ export class itemDescriptionSchema {
  */
 export class itemDetailsSchema {
     static defineSchema() {
-        const fields = foundry.data.fields;
         return {
             // alias: new fields.StringField({ required: true, default: '' }),
             attributes: new fields.SchemaField({
@@ -103,7 +105,6 @@ export class itemDetailsSchema {
  */
 export class itemSoundSchema {
     static defineSchema() {
-        const fields = foundry.data.fields;
         return {
             audio: new fields.SchemaField({
                 file: new fields.StringField({ required: true, default: '' }),
@@ -121,7 +122,6 @@ export class itemSoundSchema {
  */
 export class itemCostSchema {
     static defineSchema() {
-        const fields = foundry.data.fields;
         return {
             cost: new fields.SchemaField({
                 value: new fields.NumberField({ required: true, initial: 0, default: 0 }),
@@ -137,7 +137,6 @@ export class itemCostSchema {
 export default class ARSItemData extends itemDataSchema {
     /** @inheritDoc */
     static defineSchema() {
-        const fields = foundry.data.fields;
         return foundry.utils.mergeObject(super.defineSchema(), {
             ...itemCostSchema.defineSchema(),
         });
