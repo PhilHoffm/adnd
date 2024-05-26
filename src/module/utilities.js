@@ -2110,7 +2110,7 @@ export function safeKey(str) {
  * @param {String} diceString
  * @returns
  */
-export function diceFixer(diceString) {
+export function diceFixerOLD(diceString) {
     let fixedRoll = '';
     const rollValues = diceString?.match(/^(\d+)[\-](\d+)$/);
     let nCount = rollValues[1];
@@ -2135,6 +2135,37 @@ export function diceFixer(diceString) {
     }
 
     return fixedRoll;
+}
+export function diceFixer(rangeStr) {
+    const [min, max] = rangeStr.split('-').map(Number);
+    if (isNaN(min) || isNaN(max) || min >= max) {
+        throw new Error('Invalid range string. Ensure it is in the format "min-max" with min < max.');
+    }
+
+    const range = max - min + 1;
+    let diceRoll = '';
+
+    if (range <= 6) {
+        diceRoll = `1d${range} + ${min - 1}`;
+    } else {
+        const diceCombinations = [
+            { sides: 4, count: Math.ceil(range / 4) },
+            { sides: 6, count: Math.ceil(range / 6) },
+            { sides: 8, count: Math.ceil(range / 8) },
+            { sides: 10, count: Math.ceil(range / 10) },
+            { sides: 12, count: Math.ceil(range / 12) },
+            { sides: 20, count: Math.ceil(range / 20) },
+        ];
+
+        for (const combo of diceCombinations) {
+            if (combo.sides * combo.count >= range) {
+                diceRoll = `${combo.count}d${combo.sides} + ${min - 1}`;
+                break;
+            }
+        }
+    }
+
+    return diceRoll;
 }
 
 /**

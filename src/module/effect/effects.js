@@ -754,7 +754,7 @@ export async function manageEffectExpirations(worldTime) {
     }
 
     async function applyOngoing(actor, formula, isDamage, dmgType = '', hideDice = false) {
-        console.log('dice.js applyOngoing', actor, formula, isDamage, dmgType);
+        console.log('dice.js applyOngoing', { actor, formula, isDamage, dmgType });
         const _rolledDamage = new ARSRoll(formula, actor.getRollData());
         // _rolledDamage.rollMode = 'gmroll';
         await _rolledDamage.roll();
@@ -762,10 +762,18 @@ export async function manageEffectExpirations(worldTime) {
             await game.dice3d.showForRoll(
                 _rolledDamage,
                 game.user,
-                utilitiesManager.diceRollModeVisibility(_rolledDamage.rollMode)
+                false
+
+                // utilitiesManager.diceRollModeVisibility(_rolledDamage.rollMode)
             );
 
-        const dmg = new ARSDamage(isDamage, actor, actor, undefined, dmgType, _rolledDamage);
+        //need this so that undo/npc damage is correct
+        let targetToken = actor.getToken()?.object;
+        if (actor.type !== 'character') {
+            targetToken = actor.token?.object;
+        }
+
+        const dmg = new ARSDamage(isDamage, actor, targetToken, undefined, dmgType, _rolledDamage);
         await dmg.applyDamageAdjustments();
         console.log('dice.js makeDamageRoll', { dmg, _rolledDamage });
         // send damage chat message

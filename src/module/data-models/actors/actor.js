@@ -117,7 +117,7 @@ export class actorDataSchema extends arsBaseDataModel {
             }),
             attributes: new fields.SchemaField({
                 ac: new fields.SchemaField({ value: new fields.NumberField({ initial: 10, default: 10 }) }),
-                thaco: new fields.SchemaField({ value: new fields.NumberField({ default: 20 }) }),
+                thaco: new fields.SchemaField({ value: new fields.NumberField({ initial: 20, default: 20 }) }),
                 hp: new fields.SchemaField({
                     base: new fields.NumberField({ required: true, initial: 0, default: 0 }),
                     value: new fields.NumberField({ required: true, initial: 0, default: 0 }),

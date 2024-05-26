@@ -2929,12 +2929,13 @@ th.npc-data-label {
   background-color: rgb(194, 167, 167);
 }
 
-.chatCard-hpadjustment .hpdamage {
+.chatCard-hpadjustment .hpadjustment.hpdamage {
   background-color: #603040;
   color: white;
 }
-.chatCard-hpadjustment .hpheal {
-  background-color: rgb(109, 105, 136);
+.chatCard-hpadjustment .hpadjustment.hpheal {
+  background-color: rgb(0, 80, 19);
+  color: white;
 }
 
 .attackResult,
