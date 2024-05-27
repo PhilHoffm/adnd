@@ -758,14 +758,15 @@ export async function manageEffectExpirations(worldTime) {
         const _rolledDamage = new ARSRoll(formula, actor.getRollData());
         // _rolledDamage.rollMode = 'gmroll';
         await _rolledDamage.roll();
-        if (game.dice3d)
-            await game.dice3d.showForRoll(
-                _rolledDamage,
-                game.user,
-                false
+        // dont show dice rolls to anyone but the GM
+        // if (game.dice3d)
+        //     await game.dice3d.showForRoll(
+        //         _rolledDamage,
+        //         game.user,
+        //         false
 
-                // utilitiesManager.diceRollModeVisibility(_rolledDamage.rollMode)
-            );
+        //         // utilitiesManager.diceRollModeVisibility(_rolledDamage.rollMode)
+        //     );
 
         //need this so that undo/npc damage is correct
         let targetToken = actor.getToken()?.object;

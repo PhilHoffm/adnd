@@ -28,6 +28,8 @@
   --ars_goldenrod: #daa520;
   --ars_grey: grey;
   --ars_dice_background: rgb(196, 196, 196);
+  --ars_success_green: #7e9f86;
+  --ars_failure_red: rgb(194, 167, 167);
 }
 
 .fa-plus,
@@ -306,19 +308,6 @@ ol.subdirectory {
   border-radius: 3px;
   box-shadow: 0 0 2px #fff inset;
   word-break: break-all;
-}
-
-.succeedCheck .flexrow,
-.failedCheck .flexrow {
-  color: white;
-}
-
-.failedCheck .flexrow {
-  background-color: #864c4c !important;
-}
-
-.succeedCheck .flexrow {
-  background-color: #7e9f86 !important;
 }
 
 div.party-sidebar,
@@ -2913,28 +2902,32 @@ th.npc-data-label {
   justify-content: right;
 }
 
-.failedCheck {
-  background-color: rgb(194, 167, 167);
+.testResult.failedCheck {
+  background-color: var(--ars_failure_red);
+  color: black;
 }
 
-.succeedCheck {
-  background-color: rgb(198, 218, 198);
+.testResult.succeedCheck {
+  background-color: var(--ars_success_green);
+  color: white;
 }
 
 .hitSuccess {
-  background-color: rgb(198, 218, 198);
+  background-color: var(--ars_success_green);
+  color: white;
 }
 
 .hitFailed {
   background-color: rgb(194, 167, 167);
+  color: black;
 }
 
 .chatCard-hpadjustment .hpadjustment.hpdamage {
-  background-color: #603040;
-  color: white;
+  background-color: var(--ars_failure_red);
+  color: black;
 }
 .chatCard-hpadjustment .hpadjustment.hpheal {
-  background-color: rgb(0, 80, 19);
+  background-color: var(--ars_success_green);
   color: white;
 }
 

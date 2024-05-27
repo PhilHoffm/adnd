@@ -524,10 +524,11 @@ export class ARSItemTrade extends Application {
                 user: game.user.id,
                 speaker: ChatMessage.getSpeaker({ actor: this.trader.actor }),
                 style: game.ars.const.CHAT_MESSAGE_STYLES.OTHER,
+                rollMode: game.settings.get('core', 'rollMode'),
             };
             //use user current setting? game.settings.get("core", "rollMode")
-            const rollMode = game.settings.get('core', 'rollMode');
-            if (rollMode) ChatMessage.applyRollMode(chatData, rollMode);
+            // const rollMode = game.settings.get('core', 'rollMode');
+            // if (rollMode) ChatMessage.applyRollMode(chatData, rollMode);
             ChatMessage.create(chatData);
         }
 

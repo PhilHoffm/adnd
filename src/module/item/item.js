@@ -628,7 +628,7 @@ export class ARSItem extends Item {
             // Checks if roll mode is valid
             if (validRollModes.includes(rollMode)) {
                 // Sets timeout to delay audio playing, 3D dice animation requires longer delay
-                const delay = game.dice3d ? 300 : 0;
+                const delay = game.dice3d ? 1500 : 0;
 
                 // Promise to play audio after a delay
                 utilitiesManager.delayExecution(() => {

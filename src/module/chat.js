@@ -37,7 +37,6 @@ export function renderChatMessages(message, html, data) {
 
     // hide secure values
     updateForSecureValues(message, html);
-
 }
 
 /**
@@ -460,10 +459,9 @@ export async function chatAction(event) {
             break;
 
         case 'skill-roll':
-            const skillCheckRoll = await new ARSDice(sourceToken ?? sourceActor, sourceItem, {
+            await new ARSDice(sourceToken ?? sourceActor, sourceItem, {
                 event: event,
             }).makeSkillRoll();
-            console.log('chat.js chatAction skill-roll', { skillCheckRoll });
             break;
 
         case 'use-roll':

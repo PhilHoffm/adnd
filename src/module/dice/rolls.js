@@ -269,7 +269,7 @@ export class ARSRollCombat extends ARSRollBase {
 
     /**
      * //TODO: make it so the tooltip is obscured for magic on non-ID'd items???
-     * 
+     *
      * Calculates attack bonuses from both a weapon and its ammunition.
      * Returns an object with formula and roll data if any bonuses exist.
      */
@@ -819,7 +819,7 @@ export class ARSRollAttack extends ARSRollCombat {
         }
         this.acHit = acHit;
 
-        if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, utilitiesManager.diceRollModeVisibility(this.rollMode));
+        // if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, utilitiesManager.diceRollModeVisibility(this.rollMode));
         return roll;
     }
 
@@ -1094,7 +1094,7 @@ export class ARSRollDamage extends ARSRollCombat {
 
         if (this.damageStyle === 'double') this.alter(2, 0);
         const roll = await this.roll(rollOptions);
-        if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, utilitiesManager.diceRollModeVisibility(this.rollMode));
+        // if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, utilitiesManager.diceRollModeVisibility(this.rollMode));
 
         return roll;
     }
@@ -1275,7 +1275,7 @@ export class ARSRollSave extends ARSRollCombat {
     async rollSave() {
         let rollOptions = { rollMode: this.rollMode };
         const roll = await this.roll(rollOptions);
-        if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, utilitiesManager.diceRollModeVisibility(this.rollMode));
+        // if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, utilitiesManager.diceRollModeVisibility(this.rollMode));
 
         this.checkTarget = this.target?.actor
             ? this.target.actor.system.saves[this.saveType].value
@@ -1451,7 +1451,10 @@ export class ARSRollSkill extends ARSRollCombat {
     async rollSkill() {
         let rollOptions = { rollMode: this.rollMode };
         const roll = await this.roll(rollOptions);
-        if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, utilitiesManager.diceRollModeVisibility(this.rollMode));
+        // if (utilitiesManager.diceRollShowSelf(this.rollMode)) {
+        //     if (game.dice3d)
+        //         await game.dice3d.showForRoll(roll, game.user, utilitiesManager.diceRollModeVisibility(this.rollMode));
+        // }
 
         const naturalRoll = this.dice[0].total;
 
@@ -1557,7 +1560,7 @@ export class ARSRollAbilityCheck extends ARSRollCombat {
     async rollAbilityCheck() {
         let rollOptions = { rollMode: this.rollMode };
         const roll = await this.roll(rollOptions);
-        if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, utilitiesManager.diceRollModeVisibility(this.rollMode));
+        // if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, utilitiesManager.diceRollModeVisibility(this.rollMode));
 
         const naturalRoll = this.dice[0].total;
 

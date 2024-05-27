@@ -357,6 +357,7 @@ export class ARSDice {
             tooltip: await roll.getTooltip(),
             roll: roll,
             source: roll.actor,
+            // type: CONST.CHAT_MESSAGE_TYPES.ROLL,
             // data: data,
         };
 
@@ -365,7 +366,7 @@ export class ARSDice {
             content: content,
             user: game.user.id,
             speaker: sourceSpeaker,
-            roll: roll,
+            rolls: [roll],
             rollMode: roll.rollMode,
             style: game.ars.const.CHAT_MESSAGE_STYLES.IC,
             flags: {
@@ -378,7 +379,7 @@ export class ARSDice {
                 },
             },
         };
-        ChatMessage.applyRollMode(chatData, roll.rollMode ?? game.settings.get('core', 'rollMode'));
+        // ChatMessage.applyRollMode(chatData, roll.rollMode ?? game.settings.get('core', 'rollMode'));
         return ChatMessage.create(chatData);
     }
     /**
@@ -437,12 +438,12 @@ export class ARSDice {
                     if (!this.dmgOther?.[i]) {
                         this.dmgOther[i] = _rolledOtherDMG;
                         await _rolledOtherDMG.roll();
-                        if (game.dice3d)
-                            await game.dice3d.showForRoll(
-                                _rolledOtherDMG,
-                                game.user,
-                                utilitiesManager.diceRollModeVisibility(this.rollMode)
-                            );
+                        // if (game.dice3d)
+                        //     await game.dice3d.showForRoll(
+                        //         _rolledOtherDMG,
+                        //         game.user,
+                        //         utilitiesManager.diceRollModeVisibility(this.rollMode)
+                        //     );
                     }
 
                     const otherDmgType = damageDiceRoll.formulas[i].damageType;
@@ -692,7 +693,7 @@ export class ARSDice {
 
     // add a slight delay to playing sound when
     // using DiceSoNice
-    static PLAY_AUDIO_DELAY_3D = 300;
+    static PLAY_AUDIO_DELAY_3D = 1500;
     /**
      *
      * Play melee attack sound
@@ -816,7 +817,7 @@ export class ARSDice {
             content: content,
             user: game.user.id,
             speaker: sourceSpeaker,
-            roll: roll,
+            rolls: [roll],
             rollMode: roll.rollMode ?? game.settings.get('core', 'rollMode'),
             sound: sound,
             style: game.ars.const.CHAT_MESSAGE_STYLES.IC,
@@ -833,7 +834,7 @@ export class ARSDice {
                 },
             },
         };
-        ChatMessage.applyRollMode(chatData, roll.rollMode ?? game.settings.get('core', 'rollMode'));
+        // ChatMessage.applyRollMode(chatData, roll.rollMode ?? game.settings.get('core', 'rollMode'));
         return ChatMessage.create(chatData);
     }
 

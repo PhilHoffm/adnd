@@ -229,7 +229,7 @@ export class ARSCombat extends Combat {
         // Produce an initiative roll for the Combatant
         const roll = combatant.getInitiativeRoll(formula, rollData);
         await roll.evaluate();
-        if (game.dice3d) game.dice3d.showForRoll(roll, game.user, utilitiesManager.diceRollModeVisibility(roll.rollMode));
+        // if (game.dice3d) game.dice3d.showForRoll(roll, game.user, utilitiesManager.diceRollModeVisibility(roll.rollMode));
 
         const updates = [{ _id: combatant.id, initiative: roll.total }];
 
@@ -261,7 +261,7 @@ export class ARSCombat extends Combat {
                 token: combatant.token,
                 alias: combatant.name,
             }),
-            roll: roll,
+            rolls: [roll],
             rollMode: chatRollMode,
             style: game.ars.const.CHAT_MESSAGE_STYLES.IC,
         };
@@ -281,7 +281,7 @@ export class ARSCombat extends Combat {
         if (updateTurn && currentId) {
             await this.update({ turn: this.turns.findIndex((t) => t.id === currentId) });
         }
-        ChatMessage.applyRollMode(chatData, chatData.rollMode);
+        // ChatMessage.applyRollMode(chatData, chatData.rollMode);
         ChatMessage.create(chatData);
         return this;
     }
@@ -489,7 +489,7 @@ export class ARSCombat extends Combat {
                     let roll;
                     try {
                         roll = await new Roll(String(formula)).evaluate();
-                        if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
+                        // if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
                     } catch (err) {
                         console.error(err);
                         ui.notifications.error(`Initiative dice formula evaluation failed: ${err.message}`);

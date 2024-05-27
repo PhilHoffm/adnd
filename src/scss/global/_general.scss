@@ -13,6 +13,8 @@
     --ars_goldenrod: #daa520;
     --ars_grey: grey;
     --ars_dice_background: rgb(196, 196, 196);
+    --ars_success_green: #7e9f86;
+    --ars_failure_red: rgb(194, 167, 167);
 }
 
 .fa-plus,
@@ -325,18 +327,6 @@ ol.subdirectory {
     border-radius: 3px;
     box-shadow: 0 0 2px #fff inset;
     word-break: break-all;
-}
-
-// skill check tweaks
-.succeedCheck .flexrow,
-.failedCheck .flexrow {
-    color: white;
-}
-.failedCheck .flexrow {
-    background-color: #864c4c !important;
-}
-.succeedCheck .flexrow {
-    background-color: #7e9f86 !important;
 }
 
 // party sheet tweaks
