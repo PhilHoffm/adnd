@@ -13,8 +13,10 @@
     --ars_goldenrod: #daa520;
     --ars_grey: grey;
     --ars_dice_background: rgb(196, 196, 196);
-    --ars_success_green: #7e9f86;
-    --ars_failure_red: rgb(194, 167, 167);
+    --ars_success_header_green: #7e9f86;
+    --ars_success_green: #e1e9de;
+    --ars_failure_red: #d3b4b4;
+    --ars_failure_header_red: #864c4c;
 }
 
 .fa-plus,
@@ -226,85 +228,7 @@ ol.subdirectory {
 .message-sender > .flexrow .secure-name {
     text-align: left !important;
 }
-.chat-message {
-    background-image: url(ui/frame_a.png) !important;
-    background-color: white !important;
-    background-size: 100% 100% !important;
-    background-repeat: no-repeat;
-    padding: 20px;
 
-    // position: relative;
-    // box-sizing: border-box;
-    // width: 100%;
-    // min-height: 6em;
-    // margin-top: 5px;
-    // border: 15px solid black;
-    // border-image-source: url(https://app.roll20.net/images/dndstyling/vital-top.svg);
-    // border-image-slice: 35 15;
-    // border-image-width: auto;
-    // border-image-repeat: round;
-}
-.chat-message .message-content {
-    background: white;
-}
-.chat-message .action-name {
-    padding: 5px;
-}
-.grid-attack-details {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-gap: 16px;
-    overflow: hidden;
-}
-.grid-attack-details .grid-item-attack-details {
-    height: 20px;
-    position: relative;
-}
-.grid-attack-details .grid-item-attack-details::after {
-    content: '';
-    position: absolute;
-    height: calc(100% + 16px);
-    width: 2px;
-    background: grey;
-    right: -9px;
-}
-.attack-result-container {
-    background-color: white !important;
-    border: none;
-}
-.attackResult {
-    border: none !important;
-}
-.attack-results {
-    color: white;
-}
-.sheet-card.attack-card .hitSuccess .attack-results {
-    background-color: #7e9f86 !important;
-}
-.sheet-card.attack-card .hitFailed .attack-results {
-    background-color: #864c4c !important;
-}
-.sheet-card.attack-card .hitSuccess .attack-result-container {
-    background-color: #e1e9de !important;
-}
-.sheet-card.attack-card .hitFailed .attack-result-container {
-    background-color: #d3b4b4 !important;
-}
-.attack-text-weapon-name {
-    text-align: center;
-    font-size: 1.2em;
-}
-.sheet-card.attack-card > .flexrow {
-    display: none !important;
-}
-.action-description-applied {
-    padding: 5px;
-}
-.attack-text {
-    line-height: 1.7;
-    font-size: 1.2em;
-    font-weight: 500;
-}
 .dice-roll .dice-formula {
     border: none;
     box-shadow: none;

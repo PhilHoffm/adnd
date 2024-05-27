@@ -28,8 +28,10 @@
   --ars_goldenrod: #daa520;
   --ars_grey: grey;
   --ars_dice_background: rgb(196, 196, 196);
-  --ars_success_green: #7e9f86;
-  --ars_failure_red: rgb(194, 167, 167);
+  --ars_success_header_green: #7e9f86;
+  --ars_success_green: #e1e9de;
+  --ars_failure_red: #d3b4b4;
+  --ars_failure_header_red: #864c4c;
 }
 
 .fa-plus,
@@ -198,91 +200,6 @@ ol.subdirectory {
 
 .message-sender > .flexrow .secure-name {
   text-align: left !important;
-}
-
-.chat-message {
-  background-image: url(ui/frame_a.png) !important;
-  background-color: white !important;
-  background-size: 100% 100% !important;
-  background-repeat: no-repeat;
-  padding: 20px;
-}
-
-.chat-message .message-content {
-  background: white;
-}
-
-.chat-message .action-name {
-  padding: 5px;
-}
-
-.grid-attack-details {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-gap: 16px;
-  overflow: hidden;
-}
-
-.grid-attack-details .grid-item-attack-details {
-  height: 20px;
-  position: relative;
-}
-
-.grid-attack-details .grid-item-attack-details::after {
-  content: "";
-  position: absolute;
-  height: calc(100% + 16px);
-  width: 2px;
-  background: grey;
-  right: -9px;
-}
-
-.attack-result-container {
-  background-color: white !important;
-  border: none;
-}
-
-.attackResult {
-  border: none !important;
-}
-
-.attack-results {
-  color: white;
-}
-
-.sheet-card.attack-card .hitSuccess .attack-results {
-  background-color: #7e9f86 !important;
-}
-
-.sheet-card.attack-card .hitFailed .attack-results {
-  background-color: #864c4c !important;
-}
-
-.sheet-card.attack-card .hitSuccess .attack-result-container {
-  background-color: #e1e9de !important;
-}
-
-.sheet-card.attack-card .hitFailed .attack-result-container {
-  background-color: #d3b4b4 !important;
-}
-
-.attack-text-weapon-name {
-  text-align: center;
-  font-size: 1.2em;
-}
-
-.sheet-card.attack-card > .flexrow {
-  display: none !important;
-}
-
-.action-description-applied {
-  padding: 5px;
-}
-
-.attack-text {
-  line-height: 1.7;
-  font-size: 1.2em;
-  font-weight: 500;
 }
 
 .dice-roll .dice-formula {
@@ -2832,11 +2749,6 @@ th.npc-data-label {
 }
 
 /* #endregion */
-.attack-result-container {
-  text-align: center;
-  padding: 5px;
-}
-
 .check-flavor.dice-flavor {
   margin-top: 5px;
   margin-bottom: 5px;
@@ -2902,26 +2814,6 @@ th.npc-data-label {
   justify-content: right;
 }
 
-.testResult.failedCheck {
-  background-color: var(--ars_failure_red);
-  color: black;
-}
-
-.testResult.succeedCheck {
-  background-color: var(--ars_success_green);
-  color: white;
-}
-
-.hitSuccess {
-  background-color: var(--ars_success_green);
-  color: rgb(71, 71, 71);
-}
-
-.hitFailed {
-  background-color: rgb(194, 167, 167);
-  color: black;
-}
-
 .chatCard-hpadjustment .hpadjustment.hpdamage {
   background-color: var(--ars_failure_red);
   color: black;
@@ -2938,11 +2830,9 @@ th.npc-data-label {
 .undoButton,
 .spellCard-name,
 .weaponCard-name {
-  background-color: var(--ars_highlight);
   justify-content: center;
   text-align: center;
   align-items: center;
-  border: 1px groove;
   margin-top: 1px;
   margin-bottom: 1px;
   margin-right: 2px;
@@ -3102,6 +2992,160 @@ th.npc-data-label {
 .app.window-app.ars .message-content .testResult {
   border-radius: 5px;
 }
+.chat-message .window-content .attack-result-block .check-result,
+.chat-message .window-content .hpadjustment .check-result,
+.chat-message .window-content .dice-flavor .check-result,
+.chat-message .window-content .testResult .check-result,
+.chat-message .message-content .attack-result-block .check-result,
+.chat-message .message-content .hpadjustment .check-result,
+.chat-message .message-content .dice-flavor .check-result,
+.chat-message .message-content .testResult .check-result,
+.app.window-app.ars .window-content .attack-result-block .check-result,
+.app.window-app.ars .window-content .hpadjustment .check-result,
+.app.window-app.ars .window-content .dice-flavor .check-result,
+.app.window-app.ars .window-content .testResult .check-result,
+.app.window-app.ars .message-content .attack-result-block .check-result,
+.app.window-app.ars .message-content .hpadjustment .check-result,
+.app.window-app.ars .message-content .dice-flavor .check-result,
+.app.window-app.ars .message-content .testResult .check-result {
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
+}
+.chat-message .window-content .attack-result-block .succeedCheck .check-result,
+.chat-message .window-content .hpadjustment .succeedCheck .check-result,
+.chat-message .window-content .dice-flavor .succeedCheck .check-result,
+.chat-message .window-content .testResult .succeedCheck .check-result,
+.chat-message .message-content .attack-result-block .succeedCheck .check-result,
+.chat-message .message-content .hpadjustment .succeedCheck .check-result,
+.chat-message .message-content .dice-flavor .succeedCheck .check-result,
+.chat-message .message-content .testResult .succeedCheck .check-result,
+.app.window-app.ars .window-content .attack-result-block .succeedCheck .check-result,
+.app.window-app.ars .window-content .hpadjustment .succeedCheck .check-result,
+.app.window-app.ars .window-content .dice-flavor .succeedCheck .check-result,
+.app.window-app.ars .window-content .testResult .succeedCheck .check-result,
+.app.window-app.ars .message-content .attack-result-block .succeedCheck .check-result,
+.app.window-app.ars .message-content .hpadjustment .succeedCheck .check-result,
+.app.window-app.ars .message-content .dice-flavor .succeedCheck .check-result,
+.app.window-app.ars .message-content .testResult .succeedCheck .check-result {
+  background-color: var(--ars_success_header_green);
+  color: white;
+}
+.chat-message .window-content .attack-result-block .failedCheck .check-result,
+.chat-message .window-content .hpadjustment .failedCheck .check-result,
+.chat-message .window-content .dice-flavor .failedCheck .check-result,
+.chat-message .window-content .testResult .failedCheck .check-result,
+.chat-message .message-content .attack-result-block .failedCheck .check-result,
+.chat-message .message-content .hpadjustment .failedCheck .check-result,
+.chat-message .message-content .dice-flavor .failedCheck .check-result,
+.chat-message .message-content .testResult .failedCheck .check-result,
+.app.window-app.ars .window-content .attack-result-block .failedCheck .check-result,
+.app.window-app.ars .window-content .hpadjustment .failedCheck .check-result,
+.app.window-app.ars .window-content .dice-flavor .failedCheck .check-result,
+.app.window-app.ars .window-content .testResult .failedCheck .check-result,
+.app.window-app.ars .message-content .attack-result-block .failedCheck .check-result,
+.app.window-app.ars .message-content .hpadjustment .failedCheck .check-result,
+.app.window-app.ars .message-content .dice-flavor .failedCheck .check-result,
+.app.window-app.ars .message-content .testResult .failedCheck .check-result {
+  color: white;
+  background-color: var(--ars_failure_header_red);
+}
+.chat-message .window-content .attack-result-block .check-details-block .check-status-block .left-side,
+.chat-message .window-content .hpadjustment .check-details-block .check-status-block .left-side,
+.chat-message .window-content .dice-flavor .check-details-block .check-status-block .left-side,
+.chat-message .window-content .testResult .check-details-block .check-status-block .left-side,
+.chat-message .message-content .attack-result-block .check-details-block .check-status-block .left-side,
+.chat-message .message-content .hpadjustment .check-details-block .check-status-block .left-side,
+.chat-message .message-content .dice-flavor .check-details-block .check-status-block .left-side,
+.chat-message .message-content .testResult .check-details-block .check-status-block .left-side,
+.app.window-app.ars .window-content .attack-result-block .check-details-block .check-status-block .left-side,
+.app.window-app.ars .window-content .hpadjustment .check-details-block .check-status-block .left-side,
+.app.window-app.ars .window-content .dice-flavor .check-details-block .check-status-block .left-side,
+.app.window-app.ars .window-content .testResult .check-details-block .check-status-block .left-side,
+.app.window-app.ars .message-content .attack-result-block .check-details-block .check-status-block .left-side,
+.app.window-app.ars .message-content .hpadjustment .check-details-block .check-status-block .left-side,
+.app.window-app.ars .message-content .dice-flavor .check-details-block .check-status-block .left-side,
+.app.window-app.ars .message-content .testResult .check-details-block .check-status-block .left-side {
+  width: 50%;
+  border-right: 1px groove black;
+}
+.chat-message .window-content .attack-result-block .check-details-block .check-status-block .right-side,
+.chat-message .window-content .hpadjustment .check-details-block .check-status-block .right-side,
+.chat-message .window-content .dice-flavor .check-details-block .check-status-block .right-side,
+.chat-message .window-content .testResult .check-details-block .check-status-block .right-side,
+.chat-message .message-content .attack-result-block .check-details-block .check-status-block .right-side,
+.chat-message .message-content .hpadjustment .check-details-block .check-status-block .right-side,
+.chat-message .message-content .dice-flavor .check-details-block .check-status-block .right-side,
+.chat-message .message-content .testResult .check-details-block .check-status-block .right-side,
+.app.window-app.ars .window-content .attack-result-block .check-details-block .check-status-block .right-side,
+.app.window-app.ars .window-content .hpadjustment .check-details-block .check-status-block .right-side,
+.app.window-app.ars .window-content .dice-flavor .check-details-block .check-status-block .right-side,
+.app.window-app.ars .window-content .testResult .check-details-block .check-status-block .right-side,
+.app.window-app.ars .message-content .attack-result-block .check-details-block .check-status-block .right-side,
+.app.window-app.ars .message-content .hpadjustment .check-details-block .check-status-block .right-side,
+.app.window-app.ars .message-content .dice-flavor .check-details-block .check-status-block .right-side,
+.app.window-app.ars .message-content .testResult .check-details-block .check-status-block .right-side {
+  width: 50%;
+}
+.chat-message .window-content .attack-result-block .check-details-block .succeedCheck,
+.chat-message .window-content .hpadjustment .check-details-block .succeedCheck,
+.chat-message .window-content .dice-flavor .check-details-block .succeedCheck,
+.chat-message .window-content .testResult .check-details-block .succeedCheck,
+.chat-message .message-content .attack-result-block .check-details-block .succeedCheck,
+.chat-message .message-content .hpadjustment .check-details-block .succeedCheck,
+.chat-message .message-content .dice-flavor .check-details-block .succeedCheck,
+.chat-message .message-content .testResult .check-details-block .succeedCheck,
+.app.window-app.ars .window-content .attack-result-block .check-details-block .succeedCheck,
+.app.window-app.ars .window-content .hpadjustment .check-details-block .succeedCheck,
+.app.window-app.ars .window-content .dice-flavor .check-details-block .succeedCheck,
+.app.window-app.ars .window-content .testResult .check-details-block .succeedCheck,
+.app.window-app.ars .message-content .attack-result-block .check-details-block .succeedCheck,
+.app.window-app.ars .message-content .hpadjustment .check-details-block .succeedCheck,
+.app.window-app.ars .message-content .dice-flavor .check-details-block .succeedCheck,
+.app.window-app.ars .message-content .testResult .check-details-block .succeedCheck {
+  background-color: var(--ars_success_green);
+  border-bottom-left-radius: 5px;
+  border-bottom-right-radius: 5px;
+}
+.chat-message .window-content .attack-result-block .check-details-block .failedCheck,
+.chat-message .window-content .hpadjustment .check-details-block .failedCheck,
+.chat-message .window-content .dice-flavor .check-details-block .failedCheck,
+.chat-message .window-content .testResult .check-details-block .failedCheck,
+.chat-message .message-content .attack-result-block .check-details-block .failedCheck,
+.chat-message .message-content .hpadjustment .check-details-block .failedCheck,
+.chat-message .message-content .dice-flavor .check-details-block .failedCheck,
+.chat-message .message-content .testResult .check-details-block .failedCheck,
+.app.window-app.ars .window-content .attack-result-block .check-details-block .failedCheck,
+.app.window-app.ars .window-content .hpadjustment .check-details-block .failedCheck,
+.app.window-app.ars .window-content .dice-flavor .check-details-block .failedCheck,
+.app.window-app.ars .window-content .testResult .check-details-block .failedCheck,
+.app.window-app.ars .message-content .attack-result-block .check-details-block .failedCheck,
+.app.window-app.ars .message-content .hpadjustment .check-details-block .failedCheck,
+.app.window-app.ars .message-content .dice-flavor .check-details-block .failedCheck,
+.app.window-app.ars .message-content .testResult .check-details-block .failedCheck {
+  background-color: var(--ars_failure_red);
+  border-bottom-left-radius: 5px;
+  border-bottom-right-radius: 5px;
+}
+.chat-message .window-content .attack-result-block .check-details-block .check-name,
+.chat-message .window-content .hpadjustment .check-details-block .check-name,
+.chat-message .window-content .dice-flavor .check-details-block .check-name,
+.chat-message .window-content .testResult .check-details-block .check-name,
+.chat-message .message-content .attack-result-block .check-details-block .check-name,
+.chat-message .message-content .hpadjustment .check-details-block .check-name,
+.chat-message .message-content .dice-flavor .check-details-block .check-name,
+.chat-message .message-content .testResult .check-details-block .check-name,
+.app.window-app.ars .window-content .attack-result-block .check-details-block .check-name,
+.app.window-app.ars .window-content .hpadjustment .check-details-block .check-name,
+.app.window-app.ars .window-content .dice-flavor .check-details-block .check-name,
+.app.window-app.ars .window-content .testResult .check-details-block .check-name,
+.app.window-app.ars .message-content .attack-result-block .check-details-block .check-name,
+.app.window-app.ars .message-content .hpadjustment .check-details-block .check-name,
+.app.window-app.ars .message-content .dice-flavor .check-details-block .check-name,
+.app.window-app.ars .message-content .testResult .check-details-block .check-name {
+  font-weight: bold;
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
 .chat-message .window-content .action-title,
 .chat-message .message-content .action-title,
 .app.window-app.ars .window-content .action-title,
@@ -3151,6 +3195,30 @@ th.npc-data-label {
   text-align: center;
   font-size: 1.2em;
   line-height: 1.9;
+}
+.chat-message .window-content .attack-results,
+.chat-message .message-content .attack-results,
+.app.window-app.ars .window-content .attack-results,
+.app.window-app.ars .message-content .attack-results {
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
+  color: white;
+}
+.chat-message .window-content .attack-result-container,
+.chat-message .message-content .attack-result-container,
+.app.window-app.ars .window-content .attack-result-container,
+.app.window-app.ars .message-content .attack-result-container {
+  text-align: center;
+  padding: 5px;
+  border-bottom-left-radius: 5px;
+  border-bottom-right-radius: 5px;
+}
+.chat-message .window-content .gm-only-view,
+.chat-message .message-content .gm-only-view,
+.app.window-app.ars .window-content .gm-only-view,
+.app.window-app.ars .message-content .gm-only-view {
+  border-bottom-left-radius: 5px;
+  border-bottom-right-radius: 5px;
 }
 .chat-message .window-content .a25-image,
 .chat-message .message-content .a25-image,
@@ -3230,6 +3298,82 @@ th.npc-data-label {
 .app.window-app.ars .window-content .spell-card .spell-title .content-link,
 .app.window-app.ars .message-content .spell-card .spell-title .content-link {
   background-color: black;
+}
+
+.chat-message {
+  border-radius: 0px;
+}
+
+.chat-message {
+  background-image: url(ui/frame_a.png) !important;
+  background-color: white !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat;
+  padding: 20px;
+}
+
+.chat-message .message-content {
+  background: white;
+}
+
+.chat-message .action-name {
+  padding: 5px;
+}
+
+.grid-attack-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-gap: 16px;
+  overflow: hidden;
+}
+
+.grid-attack-details .grid-item-attack-details {
+  height: 20px;
+  position: relative;
+}
+
+.grid-attack-details .grid-item-attack-details::after {
+  content: "";
+  position: absolute;
+  height: calc(100% + 16px);
+  width: 2px;
+  background: grey;
+  right: -9px;
+}
+
+.sheet-card.attack-card .hitSuccess .attack-results {
+  background-color: var(--ars_success_header_green);
+}
+
+.sheet-card.attack-card .hitFailed .attack-results {
+  background-color: var(--ars_failure_header_red);
+}
+
+.sheet-card.attack-card .hitSuccess .attack-result-container {
+  background-color: #e1e9de;
+}
+
+.sheet-card.attack-card .hitFailed .attack-result-container {
+  background-color: #d3b4b4;
+}
+
+.attack-text-weapon-name {
+  text-align: center;
+  font-size: 1.2em;
+}
+
+.sheet-card.attack-card > .flexrow {
+  display: none;
+}
+
+.action-description-applied {
+  padding: 5px;
+}
+
+.attack-text {
+  line-height: 1.7;
+  font-size: 1.2em;
+  font-weight: 500;
 }
 
 .character table,

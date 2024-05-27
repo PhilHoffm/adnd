@@ -1,19 +1,21 @@
 {{ log "chat/chatCard-check.hbs" this }}
 
 <div class="sheet-card">
-    <div class="testResult {{#if passedcheck}}succeedCheck{{else}}failedCheck{{/if}}">
-        {{!-- <div class="flexrow"> --}}
-        {{!-- <div class="actor-save-img">
+    <div class="testResult">
+        <div class="{{#if passedcheck}}succeedCheck{{else}}failedCheck{{/if}}">
+            {{!-- <div class="testResult {{#if passedcheck}}succeedCheck{{else}}failedCheck{{/if}}"> --}}
+            {{!-- <div class="flexrow"> --}}
+            {{!-- <div class="actor-save-img">
                 {{#if roll.target.document.texture.src}}
                     <img src="{{roll.target.document.texture.src}}" width="50" height="50" />
                 {{else}}
                     <img src="{{source.img}}" width="50" height="50" />
                 {{/if}}
             </div> --}}
-        <div class="check-result">
-            {{#if passedcheck}}{{localize "ARS.succeeded"}}{{else}}{{localize "ARS.failed"}}{{/if}}
-        </div>
-        {{!-- <div class="actor-save-img">
+            <div class="check-result">
+                {{#if passedcheck}}{{localize "ARS.succeeded"}}{{else}}{{localize "ARS.failed"}}{{/if}}
+            </div>
+            {{!-- <div class="actor-save-img">
                 {{#if roll.actionSource.img}}
                     <img src="{{roll.actionSource.img}}" width="50" height="50" />
                 {{else}}
@@ -22,16 +24,52 @@
                     {{/if}}
                 {{/if}}
             </div> --}}
-        {{!-- </div> --}}
-        {{#if flavor}}
+            {{!-- </div> --}}
+
+            {{!-- `<div data-id="${checkTarget.id}" class="check-flavor-name secure-name">${
+                checkTarget.name
+            }</div><div class="check-flavor-label">${roll.label}</div>${
+                checkAgainstName ? `<div class="check-flavor-against"><b>${checkAgainstName}</b></div>` : ''
+            }` --}}
+
+            {{!-- {{#if flavor}}
             <div style="text-align: center;" class="check-flavor dice-flavor">
                 {{{flavor}}}
             </div>
-        {{/if}}
-        <div class="check-test">
+        {{/if}} --}}
+
+            <div class="check-details-block">
+                <div class="{{#if passedcheck}}succeedCheck{{else}}failedCheck{{/if}}">
+                    <div data-id="{{checkTarget.id}}" class="check-name secure-name">
+                        {{checkTarget.name}}
+                    </div>
+                    <div style="display: flex; align-items: left" class="check-status-block">
+                        <div class="left-side flexcol">
+                            <div class="check-roll-label">
+                                {{roll.label}}
+                            </div>
+                            <div>
+                                {{#if checkAgainstName}}{{checkAgainstName}}{{/if}}
+                            </div>
+                        </div>
+                        <div class="right-side flexcol">
+                            <div class="check-test">
+                                <a data-tooltip="{{roll.checkTargetFormula}}">{{localize "ARS.target"}}
+                                    {{targetnumber}}</a>
+                            </div>
+                            <div>
+                                {{#if difference}}by {{difference}}{{/if}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {{!-- <div class="check-test">
             {{#if passedcheck}}{{localize "ARS.succeeded"}}{{else}}{{localize "ARS.failed"}}{{/if}} {{#if difference}}by
                 {{difference}}{{/if}}, <a data-tooltip="{{roll.checkTargetFormula}}">{{localize "ARS.target"}}
                 {{targetnumber}}</a>
+        </div> --}}
         </div>
     </div>
 

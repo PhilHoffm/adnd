@@ -345,6 +345,8 @@ export class ARSDice {
             isGM: game.user.isGM,
             isDM: game.user.isDM,
             speaker: sourceSpeaker,
+            checkTarget,
+            checkAgainstName,
             flavor: `<div data-id="${checkTarget.id}" class="check-flavor-name secure-name">${
                 checkTarget.name
             }</div><div class="check-flavor-label">${roll.label}</div>${

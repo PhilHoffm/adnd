@@ -1,8 +1,3 @@
-.attack-result-container {
-    text-align: center;
-    padding: 5px;
-}
-
 .check-flavor.dice-flavor {
     margin-top: 5px;
     margin-bottom: 5px;
@@ -66,27 +61,27 @@
     }
 }
 
-.testResult.failedCheck {
-    background-color: var(--ars_failure_red);
-    color: black;
-}
+// .testResult.failedCheck {
+//     background-color: var(--ars_failure_red);
+//     color: black;
+// }
 
-.testResult.succeedCheck {
-    background-color: var(--ars_success_green);
-    color: white;
-}
+// .testResult.succeedCheck {
+//     background-color: var(--ars_success_green);
+//     color: white;
+// }
 
-.hitSuccess {
-    // background-color: rgb(216, 209, 157);
-    background-color: var(--ars_success_green);
-    color: rgb(71, 71, 71);
-}
+// .hitSuccess {
+//     // background-color: rgb(216, 209, 157);
+//     background-color: var(--ars_success_green);
+//     color: rgb(71, 71, 71);
+// }
 
-.hitFailed {
-    // background-color: rgb(198, 202, 218);
-    background-color: rgb(194, 167, 167);
-    color: black;
-}
+// .hitFailed {
+//     // background-color: rgb(198, 202, 218);
+//     background-color: rgb(194, 167, 167);
+//     color: black;
+// }
 
 .chatCard-hpadjustment {
     .hpadjustment.hpdamage {
@@ -107,11 +102,11 @@
 .undoButton,
 .spellCard-name,
 .weaponCard-name {
-    background-color: var(--ars_highlight);
+    // background-color: var(--ars_highlight);
     justify-content: center;
     text-align: center;
     align-items: center;
-    border: 1px groove;
+    // border: 1px groove;
     margin-top: 1px;
     margin-bottom: 1px;
     margin-right: 2px;
@@ -259,6 +254,50 @@
         .dice-flavor,
         .testResult {
             border-radius: 5px;
+            .check-result {
+                border-top-left-radius: 5px;
+                border-top-right-radius: 5px;
+            }
+            .succeedCheck {
+                .check-result {
+                    background-color: var(--ars_success_header_green);
+                    color: white;
+                }
+            }
+            .failedCheck {
+                .check-result {
+                    color: white;
+                    background-color: var(--ars_failure_header_red);
+                }
+            }
+            .check-details-block {
+                .check-status-block {
+                    .left-side {
+                        width: 50%;
+                        border-right: 1px groove black;
+                        // text-align: left;
+                    }
+                    .right-side {
+                        width: 50%;
+                        // text-align: right;
+                    }
+                }
+                .succeedCheck {
+                    background-color: var(--ars_success_green);
+                    border-bottom-left-radius: 5px;
+                    border-bottom-right-radius: 5px;
+                }
+                .failedCheck {
+                    background-color: var(--ars_failure_red);
+                    border-bottom-left-radius: 5px;
+                    border-bottom-right-radius: 5px;
+                }
+                .check-name {
+                    font-weight: bold;
+                    padding-top: 5px;
+                    padding-bottom: 5px;
+                }
+            }
         }
         // .weapon-card {
         //     background-color: rgb(201, 184, 165);
@@ -295,6 +334,24 @@
             line-height: 1.9;
         }
 
+        .attack-results {
+            border-top-left-radius: 5px;
+            border-top-right-radius: 5px;
+            color: white;
+        }
+
+        .attack-result-container {
+            text-align: center;
+            padding: 5px;
+            border-bottom-left-radius: 5px;
+            border-bottom-right-radius: 5px;
+            // border: none;
+        }
+
+        .gm-only-view {
+            border-bottom-left-radius: 5px;
+            border-bottom-right-radius: 5px;
+        }
         .a25-image {
             flex-basis: 50px;
             flex-grow: 0;
@@ -366,3 +423,77 @@
 // 	background: url(ui/textured_paper.png) repeat;
 //     // background: white;
 // }
+
+.chat-message {
+    border-radius: 0px;
+}
+.chat-message {
+    background-image: url(ui/frame_a.png) !important;
+    background-color: white !important;
+    background-size: 100% 100% !important;
+    background-repeat: no-repeat;
+    padding: 20px;
+
+    // position: relative;
+    // box-sizing: border-box;
+    // width: 100%;
+    // min-height: 6em;
+    // margin-top: 5px;
+    // border: 15px solid black;
+    // border-image-source: url(https://app.roll20.net/images/dndstyling/vital-top.svg);
+    // border-image-slice: 35 15;
+    // border-image-width: auto;
+    // border-image-repeat: round;
+}
+.chat-message .message-content {
+    background: white;
+}
+.chat-message .action-name {
+    padding: 5px;
+}
+.grid-attack-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-gap: 16px;
+    overflow: hidden;
+}
+.grid-attack-details .grid-item-attack-details {
+    height: 20px;
+    position: relative;
+}
+.grid-attack-details .grid-item-attack-details::after {
+    content: '';
+    position: absolute;
+    height: calc(100% + 16px);
+    width: 2px;
+    background: grey;
+    right: -9px;
+}
+
+.sheet-card.attack-card .hitSuccess .attack-results {
+    background-color: var(--ars_success_header_green);
+}
+.sheet-card.attack-card .hitFailed .attack-results {
+    background-color: var(--ars_failure_header_red);
+}
+.sheet-card.attack-card .hitSuccess .attack-result-container {
+    background-color: #e1e9de;
+}
+.sheet-card.attack-card .hitFailed .attack-result-container {
+    background-color: #d3b4b4;
+}
+.attack-text-weapon-name {
+    text-align: center;
+    font-size: 1.2em;
+}
+.sheet-card.attack-card > .flexrow {
+    display: none;
+}
+.action-description-applied {
+    padding: 5px;
+}
+.attack-text {
+    line-height: 1.7;
+    font-size: 1.2em;
+    font-weight: 500;
+}

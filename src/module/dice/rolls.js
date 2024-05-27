@@ -1117,9 +1117,9 @@ export class ARSRollSave extends ARSRollCombat {
         super(actorOrToken, action, target, formula, rollData, options);
         this.saveType = typeof action === 'string' ? action : action?.saveCheck?.type;
         if (typeof action === 'string') {
-            this.label = `Save Versus ${game.i18n.localize(`ARS.saveTypes.${this.saveType}`)}`;
+            this.label = `${game.i18n.localize('ARS.save')}:${game.i18n.localize(`ARS.saveTypes.${this.saveType}`)}`;
         } else {
-            this.label = `Save Versus ` + game.i18n.localize(`ARS.saveTypes.${this.saveType}`);
+            this.label = game.i18n.localize('ARS.save') + ':' + game.i18n.localize(`ARS.saveTypes.${this.saveType}`);
         }
 
         // console.log('rolls.js ARSRollSave constructor', this);

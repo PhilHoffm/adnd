@@ -1,6 +1,6 @@
 {{ log "chat/chatCard-attack.hbs this" this }}
 <div class="sheet-card attack-card">
-    <div class="flexrow" style="background-color: var(--color-text-dark-primary);">
+    {{!-- <div class="flexrow" style="background-color: var(--color-text-dark-primary);">
         <div class="a25-image">
             {{#if target}}
                 <img src="{{target.document.texture.src}}" width="50" height="50" />
@@ -16,10 +16,10 @@
                 data-tooltip="{{#if weapon.isIdentifiedRaw}}{{{weapon.name}}}{{else}}{{concat (localize "ARS.unknown") (concat " " weapon.type)}}{{/if}}"
                 width="50" height="50" />
         </div>
-    </div>
+    </div> --}}
 
     <div class="attackResult {{#if succeeded}}hitSuccess{{else}}hitFailed{{/if}}">
-        <div style="text-align: center;">
+        <div>
 
             {{!-- main banner - weapon hit or miss --}}
             <div class="attack-results">
