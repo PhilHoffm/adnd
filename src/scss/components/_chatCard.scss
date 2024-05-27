@@ -4,15 +4,14 @@
 }
 
 .check-flavor.dice-flavor {
-    margin-top: 10px;
-    margin-bottom: 10px;
-    padding: 5px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    padding: 2px;
 }
 
 .check-test {
     margin-bottom: 10px;
 }
-
 .sheet-card .spell-details,
 .sheet-card .chat-description {
     padding: 10px !important;
@@ -80,7 +79,7 @@
 .hitSuccess {
     // background-color: rgb(216, 209, 157);
     background-color: var(--ars_success_green);
-    color: white;
+    color: rgb(71, 71, 71);
 }
 
 .hitFailed {
@@ -252,13 +251,15 @@
     select {
         border: 1px solid rgb(221 221 221);
     }
-    .hpadjustment,
-    .testResult {
-        margin-bottom: 10px;
-    }
 
     .window-content,
     .message-content {
+        .attack-result-block,
+        .hpadjustment,
+        .dice-flavor,
+        .testResult {
+            border-radius: 5px;
+        }
         // .weapon-card {
         //     background-color: rgb(201, 184, 165);
         // }

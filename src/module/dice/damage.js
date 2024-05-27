@@ -464,18 +464,18 @@ export class ARSDamage {
             ? `<a data-value="" class="secure-value"> (absorbed ${this.totalAbsorbed}) </a>`
             : '';
         let context =
-            `<div data-id="${this.target?.id}" class="secure-name">${this.actor.name}</div>` +
-            `<a data-value="${this.roll.total}" class="secure-value">${this.totalDamage}</a>` +
+            `<div data-id="${this.target?.id}" class="damage-card secure-name">${this.actor.name}</div>` +
+            `<a data-value="${this.roll.total}" class="damage-card secure-value">${this.totalDamage}</a>` +
             `${absorbedInformation}` +
             ` ${damageTypeLocalized}${this.isDamage ? ' damage' : ' healing'}${flavor ? ` ${flavor.toUpperCase()}` : ''}`;
 
         if (this.target) {
             context =
-                `<div data-id="${this.target?.id}" class="secure-name">${this.target?.name}</div>` +
-                `<a data-value="${this.roll.total}" class="secure-value">${this.totalDamage}</a> ` +
+                `<div data-id="${this.target?.id}" class="damage-card secure-name">${this.target?.name}</div>` +
+                `<a data-value="${this.roll.total}" class="damage-card secure-value">${this.totalDamage}</a> ` +
                 `${absorbedInformation}` +
                 `${damageTypeLocalized}${this.isDamage ? ' damage' : ' healing'}` +
-                `${flavor ? `<div>${flavor.toUpperCase()}</div>` : ''}`;
+                `${flavor ? `<divdamage-card-flavor>${flavor.toUpperCase()}</div>` : ''}`;
         }
 
         let speaker = ChatMessage.getSpeaker({ actor: this.actor });

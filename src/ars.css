@@ -2838,9 +2838,9 @@ th.npc-data-label {
 }
 
 .check-flavor.dice-flavor {
-  margin-top: 10px;
-  margin-bottom: 10px;
-  padding: 5px;
+  margin-top: 5px;
+  margin-bottom: 5px;
+  padding: 2px;
 }
 
 .check-test {
@@ -2914,7 +2914,7 @@ th.npc-data-label {
 
 .hitSuccess {
   background-color: var(--ars_success_green);
-  color: white;
+  color: rgb(71, 71, 71);
 }
 
 .hitFailed {
@@ -3084,11 +3084,23 @@ th.npc-data-label {
 .app.window-app.ars select {
   border: 1px solid rgb(221, 221, 221);
 }
-.chat-message .hpadjustment,
-.chat-message .testResult,
-.app.window-app.ars .hpadjustment,
-.app.window-app.ars .testResult {
-  margin-bottom: 10px;
+.chat-message .window-content .attack-result-block,
+.chat-message .window-content .hpadjustment,
+.chat-message .window-content .dice-flavor,
+.chat-message .window-content .testResult,
+.chat-message .message-content .attack-result-block,
+.chat-message .message-content .hpadjustment,
+.chat-message .message-content .dice-flavor,
+.chat-message .message-content .testResult,
+.app.window-app.ars .window-content .attack-result-block,
+.app.window-app.ars .window-content .hpadjustment,
+.app.window-app.ars .window-content .dice-flavor,
+.app.window-app.ars .window-content .testResult,
+.app.window-app.ars .message-content .attack-result-block,
+.app.window-app.ars .message-content .hpadjustment,
+.app.window-app.ars .message-content .dice-flavor,
+.app.window-app.ars .message-content .testResult {
+  border-radius: 5px;
 }
 .chat-message .window-content .action-title,
 .chat-message .message-content .action-title,

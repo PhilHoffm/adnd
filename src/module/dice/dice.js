@@ -345,8 +345,10 @@ export class ARSDice {
             isGM: game.user.isGM,
             isDM: game.user.isDM,
             speaker: sourceSpeaker,
-            flavor: `<div data-id="${checkTarget.id}" class="secure-name">${checkTarget.name}</div><div>${roll.label}</div>${
-                checkAgainstName ? `<div><b>${checkAgainstName}</b></div>` : ''
+            flavor: `<div data-id="${checkTarget.id}" class="check-flavor-name secure-name">${
+                checkTarget.name
+            }</div><div class="check-flavor-label">${roll.label}</div>${
+                checkAgainstName ? `<div class="check-flavor-against"><b>${checkAgainstName}</b></div>` : ''
             }`,
             passedcheck: roll.success,
             targetnumber: roll.checkTarget,
@@ -947,7 +949,7 @@ export class ARSDice {
             }
         }
 
-        label += `<div data-id="${target.id}" class="secure-name">${target.name}</div> `;
+        label += `<div data-id="${target.id}" class="hit-specials secure-name">${target.name}</div> `;
 
         // Displacement/Mirrorimage/Stoneskin tests
         let depletedEffect = [];
