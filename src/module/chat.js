@@ -134,8 +134,13 @@ function updateForSecureValues(message, html) {
         secureValues.each(async (i, secureValue) => {
             // console.log("updateForSecureValues", { secureValue }, secureValue.dataset);
             const value = secureValue.dataset?.value;
+            const uuid = message.system?.targetUuid ?? undefined;
+            const actor = await fromUuid(uuid);
+            // console.log('updateForSecureValues', { uuid, value, actor });
             // console.log("updateForSecureValues", secureValue.innerHTML);
-            if (!game.user.isGM && value) {
+            // allowing owner to see their own actual damage (saves/etc)
+            const secureIndividual = game.user.isGM || (actor && actor.isOwner);
+            if (!secureIndividual) {
                 // if not GM we show the value in data-value=''
                 secureValue.innerHTML = `${value}`;
             }

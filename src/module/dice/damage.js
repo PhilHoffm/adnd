@@ -465,7 +465,7 @@ export class ARSDamage {
             : '';
         let context =
             `<div data-id="${this.target?.id}" class="damage-card secure-name">${this.actor.name}</div>` +
-            `<a data-value="${this.roll.total}" class="damage-card secure-value">${this.totalDamage}</a>` +
+            `<a data-id="${this.target?.id}" data-value="${this.roll.total}" class="damage-card secure-value">${this.totalDamage}</a>` +
             `${absorbedInformation}` +
             ` ${damageTypeLocalized}${this.isDamage ? ' damage' : ' healing'}${flavor ? ` ${flavor.toUpperCase()}` : ''}`;
 
@@ -526,6 +526,8 @@ export class ARSDamage {
                 world: {
                     damage: this.isDamage ? -this.totalDamage : this.totalDamage,
                     damageType: this.damagetype,
+                    targetUuid: this.target?.uuid,
+                    targetId: this.target?.id,
                 },
             },
             rolls: [this.roll],
@@ -535,7 +537,9 @@ export class ARSDamage {
             ChatMessage.applyRollMode(chatData, 'whisper');
         }
         // } else ChatMessage.applyRollMode(chatData, this.roll.rollMode ?? game.settings.get('core', 'rollMode'));
-        ChatMessage.create(chatData);
+        const chatMsg = await ChatMessage.create(chatData);
+        const targetUuid = this.target instanceof ARSToken ? this.target.document.uuid : this.target?.actor?.uuid;
+        await chatMsg.update({ 'system.targetUuid': targetUuid });
 
         //Check is the target his was casting and warn if interrupted
         if (this.isDamage && this.target?.combatant && this.target.combatant.getFlag('world', 'initCasting')) {
