@@ -70,6 +70,25 @@ export async function createARSMacro(dropData, slot) {
             }
             break;
 
+        case 'JournalEntry':
+            const journalEntry = await fromUuid(dropData.uuid);
+            if (journalEntry) {
+                const command =
+                    `// Macro to use RollTable\n` +
+                    `const journal = fromUuidSync('${journalEntry.uuid}');\n` +
+                    `journal.sheet.render(true);\n`;
+
+                foundry.utils.mergeObject(macroData, {
+                    name: journalEntry.name,
+                    img: journalEntry.img,
+                    command: command,
+                });
+            } else {
+                ui.notifications.error(`Cannot find journal to create macro for "${dropData.uuid}".`);
+                return true;
+            }
+            break;
+
         case 'Actor':
             const actorEntry = await fromUuid(dropData.uuid);
             if (actorEntry) {
