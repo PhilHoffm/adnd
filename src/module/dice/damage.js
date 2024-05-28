@@ -458,7 +458,7 @@ export class ARSDamage {
      */
     async sendDamageChatCard(hpDifference, flavor = '', whisperActors = undefined) {
         const damageTypeLocalized = this.isDamage ? game.i18n.localize('ARS.damageTypes.' + this.damagetype) : '';
-        const diceHTMLToolTips = await this.roll.getTooltip();
+        // const diceHTMLToolTips = await this.roll.getTooltip();
         // if we absorned anyting, create a inser for that html
         const absorbedInformation = this.totalAbsorbed
             ? `<a data-value="" class="secure-value"> (absorbed ${this.totalAbsorbed}) </a>`
@@ -481,7 +481,7 @@ export class ARSDamage {
         let speaker = ChatMessage.getSpeaker({ actor: this.actor });
 
         //this is so we get all a per dice roll result break down in chat card
-        this.roll.diceToolTip = await this.roll.getTooltip();
+        this.roll.diceToolTip = await this.roll?.getTooltip();
 
         let cardData = {
             speaker: speaker,
@@ -517,19 +517,25 @@ export class ARSDamage {
             // Combine GM IDs and OWNER IDs, ensuring no duplicates.
             whisperTargets = [...gms.map((user) => user.id), ...ownerIds];
         }
+        const targetUuid = this.target instanceof ARSToken ? this.target.document.uuid : this.target?.actor?.uuid;
+
         let chatData = {
             content: content,
             user: game.user.id,
             speaker: speaker,
             whisper: whisperTargets,
-            flags: {
-                world: {
-                    damage: this.isDamage ? -this.totalDamage : this.totalDamage,
-                    damageType: this.damagetype,
-                    targetUuid: this.target?.uuid,
-                    targetId: this.target?.id,
-                },
+            // using this instead of flags
+            system: {
+                targetUuid: targetUuid,
+                damage: this.isDamage ? -this.totalDamage : this.totalDamage,
+                damageType: this.damagetype,
             },
+            // flags: {
+            //     world: {
+            //         damage: this.isDamage ? -this.totalDamage : this.totalDamage,
+            //         damageType: this.damagetype,
+            //     },
+            // },
             rolls: [this.roll],
             rollMode: this.roll.rollMode ?? game.settings.get('core', 'rollMode'),
         };
@@ -537,9 +543,7 @@ export class ARSDamage {
             ChatMessage.applyRollMode(chatData, 'whisper');
         }
         // } else ChatMessage.applyRollMode(chatData, this.roll.rollMode ?? game.settings.get('core', 'rollMode'));
-        const chatMsg = await ChatMessage.create(chatData);
-        const targetUuid = this.target instanceof ARSToken ? this.target.document.uuid : this.target?.actor?.uuid;
-        await chatMsg.update({ 'system.targetUuid': targetUuid });
+        ChatMessage.create(chatData);
 
         //Check is the target his was casting and warn if interrupted
         if (this.isDamage && this.target?.combatant && this.target.combatant.getFlag('world', 'initCasting')) {

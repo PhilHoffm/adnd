@@ -139,7 +139,7 @@ function updateForSecureValues(message, html) {
             // console.log('updateForSecureValues', { uuid, value, actor });
             // console.log("updateForSecureValues", secureValue.innerHTML);
             // allowing owner to see their own actual damage (saves/etc)
-            const secureIndividual = game.user.isGM || (actor && actor.isOwner);
+            const secureIndividual = game.user.isGM || (actor && (actor.type == 'character' || actor.isOwner));
             if (!secureIndividual) {
                 // if not GM we show the value in data-value=''
                 secureValue.innerHTML = `${value}`;

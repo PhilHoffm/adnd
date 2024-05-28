@@ -5,6 +5,8 @@ import * as debug from './debug.js';
 import * as chatManager from './chat.js';
 import * as utilitiesManager from './utilities.js';
 import * as dialogManager from './dialog.js';
+import { ARSDamage } from './dice/damage.js';
+import { ARSRollDamage } from './dice/rolls.js';
 // import { ARSRollAttack, ARSRollDamage } from './dice/rolls.js';
 
 /**
@@ -211,13 +213,30 @@ export class ARSChatLog extends ChatLog {
     _getEntryContextOptions() {
         let contextOptions = super._getEntryContextOptions();
 
-        function applyDamageHelper(li, adjustment) {
+        async function applyDamageHelper(li, adjustment) {
             const message = game.messages.get(li.data('messageId'));
-            const damage = message.getFlag('world', 'damage');
+            const damage = message.system.damage;
+            const damageType = message.system.damageType;
             const adjustedDamage = Math.round(damage * adjustment);
-            console.log(`overrides.js _getEntryContextOptions applyDamageHelper ${(damage, adjustedDamage)}`);
+            console.log(`overrides.js _getEntryContextOptions applyDamageHelper ${(damage, damageType, adjustedDamage)}`);
+            const isDamage = adjustedDamage < 0;
             for (const target of game.user.targets) {
-                utilitiesManager.adjustActorHealth(target.actor, adjustedDamage);
+                // utilitiesManager.adjustActorHealth(target.actor, adjustedDamage);
+
+                const damageDiceRoll = new ARSRollDamage(
+                    target.actor,
+                    undefined,
+                    target,
+                    String(Math.abs(adjustedDamage)),
+                    {},
+                    { skipSitiational: true }
+                );
+                await damageDiceRoll.rollDamage(isDamage);
+                const arsdmg = new ARSDamage(isDamage, target.actor, target, undefined, damageType, damageDiceRoll);
+                await arsdmg.applyDamageAdjustments();
+                const diff = arsdmg.applyDamageToActor();
+                // // send damage chat message
+                arsdmg.sendDamageChatCard(diff, ' (Manually Applied)');
             }
         }
 
@@ -241,7 +260,7 @@ export class ARSChatLog extends ChatLog {
             icon: '<i class="fa-solid fa-swords"></i>',
             condition: (li) => {
                 const message = game.messages.get(li.data('messageId'));
-                return game.user.isGM && message.getFlag('world', 'damage') ? true : false;
+                return game.user.isGM && message.system.damage ? true : false;
             },
             callback: (li) => {
                 applyDamageHelper(li, 1);
@@ -253,7 +272,7 @@ export class ARSChatLog extends ChatLog {
             icon: '<i class="fa-solid fa-swords"></i>',
             condition: (li) => {
                 const message = game.messages.get(li.data('messageId'));
-                return game.user.isGM && message.getFlag('world', 'damage') ? true : false;
+                return game.user.isGM && message.system.damage ? true : false;
             },
             callback: (li) => {
                 applyDamageHelper(li, 0.5);
@@ -265,7 +284,7 @@ export class ARSChatLog extends ChatLog {
             icon: '<i class="fa-solid fa-swords"></i>',
             condition: (li) => {
                 const message = game.messages.get(li.data('messageId'));
-                return game.user.isGM && message.getFlag('world', 'damage') ? true : false;
+                return game.user.isGM && message.system.damage ? true : false;
             },
             callback: (li) => {
                 applyDamageHelper(li, 0.25);

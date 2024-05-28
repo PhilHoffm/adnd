@@ -961,6 +961,9 @@ export class ARSRollDamage extends ARSRollCombat {
     }
 
     _getAdditionalDamageFormula() {
+        if (!this.weapon && !this.action) {
+            return [{ formula: this.originalFormula }];
+        }
         let formulas = [];
         const otherDmg = this.weapon ? this.weapon.system.damage.otherdmg : this.action.otherdmg;
         for (const key in otherDmg) {
@@ -976,6 +979,9 @@ export class ARSRollDamage extends ARSRollCombat {
     }
 
     _getAllDamageFormulas(target) {
+        if (!this.weapon && !this.action) {
+            return [{ formula: this.originalFormula }];
+        }
         const weaponDamage = this._getWeaponDamageFormula(target);
         const additionalDamage = this._getAdditionalDamageFormula();
         const formulas = weaponDamage.concat(additionalDamage);
