@@ -50,60 +50,23 @@ export async function createARSMacro(dropData, slot) {
             }
             break;
 
-        case 'RollTable':
-            const tableEntry = await fromUuid(dropData.uuid);
-            if (tableEntry) {
-                const command =
-                    `// Macro to use RollTable\n` +
-                    `const rollTable = fromUuidSync('${tableEntry.uuid}');\n` +
-                    `rollTable.sheet.render(true);\n`;
-
-                foundry.utils.mergeObject(macroData, {
-                    name: tableEntry.name,
-                    img: tableEntry.img,
-                    command: command,
-                    // flags: { "ars.itemMacro": true }
-                });
-            } else {
-                ui.notifications.error(`Cannot find table to create macro for "${dropData.uuid}".`);
-                return true;
-            }
-            break;
-
-        case 'JournalEntry':
-            const journalEntry = await fromUuid(dropData.uuid);
-            if (journalEntry) {
-                const command =
-                    `// Macro to use RollTable\n` +
-                    `const journal = fromUuidSync('${journalEntry.uuid}');\n` +
-                    `journal.sheet.render(true);\n`;
-
-                foundry.utils.mergeObject(macroData, {
-                    name: journalEntry.name,
-                    img: journalEntry.img,
-                    command: command,
-                });
-            } else {
-                ui.notifications.error(`Cannot find journal to create macro for "${dropData.uuid}".`);
-                return true;
-            }
-            break;
-
         case 'Actor':
-            const actorEntry = await fromUuid(dropData.uuid);
-            if (actorEntry) {
+        case 'RollTable':
+        case 'JournalEntry':
+            const objectEntry = await fromUuid(dropData.uuid);
+            if (objectEntry) {
                 const command =
-                    `// Macro to use Actor\n` +
-                    `const actorEntry = fromUuidSync('${actorEntry.uuid}');\n` +
-                    `actorEntry.sheet.render(true);\n`;
+                    `// Macro to use ${dropData.type}\n` +
+                    `const entry = fromUuidSync('${objectEntry.uuid}');\n` +
+                    `entry.sheet.render(true);\n`;
 
                 foundry.utils.mergeObject(macroData, {
-                    name: actorEntry.name,
-                    img: actorEntry.img,
+                    name: objectEntry.name,
+                    img: objectEntry.img,
                     command: command,
                 });
             } else {
-                ui.notifications.error(`Cannot find actor to create macro for "${dropData.uuid}".`);
+                ui.notifications.error(`Cannot find ${dropData.type} to create macro for "${dropData.uuid}".`);
                 return true;
             }
             break;
