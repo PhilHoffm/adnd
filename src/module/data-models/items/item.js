@@ -75,7 +75,7 @@ export class itemDetailsSchema {
                 ),
                 identified: new fields.BooleanField({ default: true }),
                 infiniteammo: new fields.BooleanField({ required: true, default: false }),
-                size: new fields.StringField({ initia: 'medium', required: true, default: 'medium' }),
+                size: new fields.StringField({ initial: 'medium', required: true, default: 'medium' }),
             }),
             charges: new fields.SchemaField({
                 value: new fields.NumberField({ required: true, initial: 0, default: 0 }),
