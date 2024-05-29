@@ -981,7 +981,6 @@
             "ability": "Ability",
             "armor": "Armor",
             "background": "Background",
-            "bundle": "Bundle",
             "class": "Class",
             "container": "Container",
             "currency": "Currency",
@@ -992,7 +991,8 @@
             "race": "Race",
             "skill": "Skill",
             "spell": "Spell",
-            "weapon": "Weapon"
+            "weapon": "Weapon",
+            "bundle": "Bundle"
         }
     }
 }
