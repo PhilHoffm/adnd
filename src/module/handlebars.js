@@ -327,4 +327,9 @@ export default function () {
         }
         return new Handlebars.SafeString(html);
     });
+
+    // Register the Handlebars helper
+    Handlebars.registerHelper('mapToArray', function (map) {
+        return Array.from(map.values());
+    });
 } // end default function

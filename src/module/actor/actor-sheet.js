@@ -7,6 +7,7 @@ import * as dialogManager from '../dialog.js';
 import * as debug from '../debug.js';
 import { ViewState } from '../viewstate.js';
 import { ARSItem } from '../item/item.js';
+import { manageActionGroups, manageActions } from '../action/action.js';
 
 /**
  * Extend the basic ActorSheet with some very simple modifications
@@ -637,6 +638,8 @@ export class ARSActorSheet extends ActorSheet {
             btnMemspellSelect = html.find('.memspell-select'),
             actionSheetBlock = html.find('.action-sheet-block'),
             btnActionControls = html.find('.action-controls'),
+            btnActionControlsV2 = html.find('.action-controlsV2'),
+            btnActionGroupControlsV2 = html.find('.action-group-controlsV2'),
             btnActionToggleView = html.find('.action-toggle-view'),
             btnClassControl = html.find('.class-control'),
             btnWeaponMetalControls = html.find('.weapon-metal-controls'),
@@ -854,13 +857,13 @@ export class ARSActorSheet extends ActorSheet {
             btnAbilitySkillCheck.click((event) => {
                 // todo: open doors has two seperate rolls
                 // I could put target values into an array and just roll both or allow some type of choice
-                const element = event.currentTarget;               
+                const element = event.currentTarget;
                 const field = element.getAttribute('data-field');
-                const systemVariant = parseInt(game.ars.config.settings.systemVariant);                
+                const systemVariant = parseInt(game.ars.config.settings.systemVariant);
                 let targetValue = element.getAttribute('data-value');
                 let rollFormula = 'd100';
                 let rollType = 'descending';
-                let name = '';               
+                let name = '';
 
                 // todo: localization of names ?
                 switch (field) {
@@ -876,12 +879,12 @@ export class ARSActorSheet extends ActorSheet {
                         // osric and variant 1
                         if (systemVariant !== 2) {
                             rollFormula = openDoorData[0];
-                            targetValue = openDoorData[1];                                                    
-                        } 
+                            targetValue = openDoorData[1];
+                        }
                         // variant 2
-                        else {                        
+                        else {
                             rollFormula = 'd20';
-                            targetValue = openDoorData[0];                            
+                            targetValue = openDoorData[0];
                         }
 
                         break;
@@ -949,6 +952,8 @@ export class ARSActorSheet extends ActorSheet {
             // management links for action data
             actionSheetBlock.on('drop', this._onDropAction.bind(this));
             btnActionControls.click(this._onManage_action.bind(this));
+            btnActionControlsV2.click((event) => manageActions(event, this.actor));
+            btnActionGroupControlsV2.click((event) => manageActionGroups(event, this.actor));
             btnActionToggleView.click(actionManager.toggleActionView.bind(this));
 
             // management of class options

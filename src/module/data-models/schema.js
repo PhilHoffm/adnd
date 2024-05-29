@@ -7,7 +7,16 @@ export class arsBaseDataModel extends foundry.abstract.TypeDataModel {
 
     static defineSchema() {
         return {
-            migrate: new fields.BooleanField({ required: true, initial: false, default: false }),
+            migrate: new fields.BooleanField({
+                hint: 'Flag to trigger migration process on next reload',
+                label: 'Needs Migration',
+                nullable: false,
+                required: true,
+                initial: false,
+                default: false,
+                gmOnly: true,
+                
+            }),
         };
     }
 }

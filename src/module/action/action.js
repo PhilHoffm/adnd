@@ -283,6 +283,7 @@ export class ARSAction {
      * @returns
      */
     static convertFromActionBundle(actionSource, bundle) {
+        console.log('ARSAction convertFromActionBundle', { actionSource, bundle });
         if (!Array.isArray(bundle) || bundle.length === 0) {
             // throw new Error('Invalid or empty bundle provided');
             return [];
@@ -315,7 +316,7 @@ export class ARSAction {
             const actionWithSpeed = groupActions.find((action) => ['cast', 'melee', 'thrown', 'ranged'].includes(action.type));
             const speed = actionWithSpeed ? actionWithSpeed.speed : 0;
 
-            const newGroup = new ARSActionGroup(actionSource, name, speed, groupActions);
+            const newGroup = new ARSActionGroup(actionSource, { name, speed }, groupActions);
             actionGroups.set(newGroup.id, newGroup);
         });
 
@@ -334,6 +335,7 @@ export class ARSActionGroup {
      * @param {Array} actions
      */
     constructor(object = undefined, context = { name: 'unknown-group', speed: 0 }, actions = []) {
+        console.log('ARSActionGroup constructor', { object, context, actions });
         // Initialize the instance with provided values or defaults.
         this.source = object;
         this.name = context?.name;
@@ -341,7 +343,7 @@ export class ARSActionGroup {
         this.actions = new Map(); // Initialize an empty Map to store action details.
 
         // Sort actions based on their sort value to ensure processing order.
-        actions.sort((a, b) => a.sort - b.sort);
+        actions?.sort((a, b) => a.sort - b.sort);
 
         // Flags to track specific types of actions present in the input.
         let hasMelee = false,
@@ -581,3 +583,68 @@ export class ARSActionGroup {
         return ARSActionGroup.loadAll(this.source);
     }
 } // end class ARSActionGroup
+
+export async function manageActions(event, object) {
+    event.stopPropagation();
+
+    event.preventDefault();
+    const element = event.currentTarget;
+    const dataset = element.dataset;
+    const li = element.closest('li');
+    const actionToPerform = dataset.action;
+    const actionGroupId = li.dataset.actionGroupId;
+    const actionId = dataset.actionId;
+    // const effectId = li.dataset.effectId;
+
+    const actionGroup = object.actionGroups.get(actionGroupId);
+
+    console.log('action.js manageActions', { object, element, dataset, li, actionToPerform, actionGroup });
+    switch (actionToPerform) {
+        case 'create':
+            actionGroup.add(new ARSAction(object, { name: `${actionGroup.name}`, speed: 0 }));
+            object.sheet.render();
+            break;
+
+        case 'delete':
+            actionGroup.actions.delete(actionId);
+            object.sheet.render();
+            break;
+
+        default:
+            console.log('action.js manageActions Unknown actionToPerform type=', actionToPerform);
+            break;
+    }
+}
+export async function manageActionGroups(event, object) {
+    event.stopPropagation();
+
+    event.preventDefault();
+    const element = event.currentTarget;
+    const dataset = element.dataset;
+    const li = element.closest('li');
+    const actionToPerform = dataset.action;
+    const actionGroupId = li?.dataset?.actionGroupId;
+    const actionId = dataset.actionId;
+
+    // const effectId = li.dataset.effectId;
+
+    console.log('action.js manageActionGroups', { object, element, dataset, li, actionToPerform });
+    switch (actionToPerform) {
+        case 'create':
+            const newActionGroup = new ARSActionGroup(object, { name: 'New Group' }, [
+                new ARSAction(object, { name: `New Action`, speed: 0 }),
+            ]);
+            object.actionGroups.set(newActionGroup.id, newActionGroup);
+            object.sheet.render();
+            break;
+
+        case 'delete':
+            object.actionGroups.delete();
+            object.sheet.render(actionGroupId);
+            break;
+
+        default:
+            console.log('action.js manageActionGroups Unknown actionToPerform type=', actionToPerform);
+            break;
+    }
+}

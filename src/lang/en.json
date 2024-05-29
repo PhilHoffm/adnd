@@ -114,6 +114,7 @@
                 "template": "Template"
             },
             "create": "Create new action",
+            "create-group": "Create new Action Group",
             "duration": {
                 "type": {
                     "day": "Day",

@@ -628,7 +628,7 @@ export class ARSActor extends Actor {
         this.system.attributes.hp.percent = Math.round((currentHp / maxHp) * 100);
 
         //TODO: work on the new actions functionality
-        // this.actionGroups = ARSAction.convertFromActionBundle(this, this.system.actions);
+        this.actionGroups = ARSAction.convertFromActionBundle(this, this.system.actions);
         // this.actionGroups = ARSActionGroup.loadAll(this);
     }
 
@@ -1706,8 +1706,11 @@ export class ARSActor extends Actor {
             token = this.token;
         } else {
             // Otherwise, try to find the first active token among all tokens.
+            // token = canvas.tokens.placeables.find((t) => t.actor?.id === this.id);
+            // if (!token) {
             const activeTokens = this.getActiveTokens(true, true);
             token = activeTokens.length > 0 ? activeTokens[0] : this.sheet?.token;
+            // }
         }
 
         return token;
