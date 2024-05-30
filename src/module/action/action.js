@@ -1,7 +1,9 @@
 import { ARS } from '../config.js';
 import { ARSItem } from '../item/item.js';
 import { ARSActor } from '../actor/actor.js';
+import { ActionSheet } from './action-sheet.js';
 import * as utilitiesManager from '../utilities.js';
+import * as dialogManager from '../dialog.js';
 /**
  * //TODO:
  * 
@@ -228,11 +230,12 @@ export class ARSAction {
 
         // Create a serialized representation of the ARSAction instance.
         // Use object destructuring to exclude the `source` property and manually include all other properties.
-        const { ...serialized } = this; // Exclude `source` from the serialized data.
+        const { ...serialized } = this;
 
+        // remove thse from serialization (item/owner object, add these via its uuid during load/creation)
         delete serialized.source;
         delete serialized.parentGroup;
-        
+
         // Return the serialized data with the source UUID explicitly added.
         return {
             ...serialized, // Spread the remaining properties of the action
@@ -251,6 +254,14 @@ export class ARSAction {
         return Object.assign({}, this);
     }
 
+    /**
+     * convience function to save.
+     *
+     * @returns
+     */
+    save() {
+        return this.parentGroup.save();
+    }
     /**
      *
      * Create ARSAction from raw actionObject (not ARSAction yet)
@@ -562,7 +573,7 @@ export class ARSActionGroup {
         await source.update({ 'system.actionGroups': serializedGroups });
         // refresh Map() with saved data by loading the new saved data
         // this might be moved to actor.prepareData()??
-        return this.loadAll(source);
+        // return this.loadAll(source);
     }
 
     /**
@@ -597,23 +608,29 @@ export async function manageActions(event, object) {
     const li = element.closest('li');
     const actionToPerform = dataset.action;
     const actionGroupId = li.dataset.actionGroupId;
-    const actionId = dataset.actionId;
+    const actionId = li.dataset.actionId;
     // const effectId = li.dataset.effectId;
 
     const actionGroup = object.actionGroups.get(actionGroupId);
+    const action = actionGroup.actions.get(actionId) ?? undefined;
 
     console.log('action.js manageActions', { object, element, dataset, li, actionToPerform, actionGroup });
     switch (actionToPerform) {
         case 'create':
             actionGroup.add(new ARSAction(object, { name: `${actionGroup.name}`, speed: 0 }));
             await actionGroup.save();
-            // object.sheet.render();
             break;
 
         case 'delete':
-            actionGroup.actions.delete(actionId);
-            await actionGroup.save();
-            // object.sheet.render();
+            if (await dialogManager.confirm('Delete action?', `Delete ${action.name}`)) {
+                actionGroup.actions.delete(actionId);
+                await actionGroup.save();
+            }
+            break;
+
+        case 'edit':
+            const actionSheet = new ActionSheet(action);
+            actionSheet.render(true);
             break;
 
         default:
@@ -632,6 +649,8 @@ export async function manageActionGroups(event, object) {
     const actionGroupId = li?.dataset?.actionGroupId;
     const actionId = dataset.actionId;
 
+    const actionGroup = object.actionGroups.get(actionGroupId) ?? undefined;
+
     // const actionGroup = object.actionGroups?.get(actionGroupId) ?? undefined;
     // const effectId = li.dataset.effectId;
 
@@ -647,9 +666,10 @@ export async function manageActionGroups(event, object) {
             break;
 
         case 'delete':
-            object.actionGroups.delete(actionGroupId);
-            await ARSActionGroup.saveAll(object);
-            // object.sheet.render();
+            if (await dialogManager.confirm('Delete Action Group?', `Delete ${actionGroup.name}`)) {
+                object.actionGroups.delete(actionGroupId);
+                await ARSActionGroup.saveAll(object);
+            }
             break;
 
         default:

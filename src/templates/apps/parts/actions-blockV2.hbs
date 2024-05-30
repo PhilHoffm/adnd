@@ -35,10 +35,14 @@
                                 </a>
                             </div>
                         {{/if}}
-                        <div class="action-control-buttons green short-field">
-                            <a style="vertical-align: middle;" class="action-controlsV2"
+                        <div class="action-control-buttons">
+                            <a style="vertical-align: middle;" class="action-controlsV2 green"
                                 data-tooltip="{{ localize "ARS.actions.group.create" }}" data-action="create">
                                 <i class="fas fa-plus"></i>
+                            </a>
+                            <a style="vertical-align: middle;" class="action-group-controlsV2 red"
+                                data-tooltip="{{ localize "ARS.actions.group.delete" }}" data-action="delete">
+                                <i class="fas fa-trash"></i>
                             </a>
                         </div>
                     </li>
@@ -146,10 +150,10 @@
 
                                 {{!-- Controls (delete/edit) --}}
                                 <div class="action-control">
-                                    <a class="action-controlsV2 hidden" data-tooltip="Edit Item" data-action="edit"><i
+                                    <a class="action-controlsV2" data-tooltip="Edit Item" data-action="edit"><i
                                             class="fas fa-edit"></i></a>
-                                    <a class="action-controlsV2 hidden" data-action="delete"
-                                        data-tooltip="Delete Item"><i class="fas fa-trash"></i></a>
+                                    <a class="action-controlsV2" data-action="delete" data-tooltip="Delete Item"><i
+                                            class="fas fa-trash"></i></a>
 
                                 </div>
                             </li>

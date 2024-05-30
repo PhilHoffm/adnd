@@ -95,10 +95,21 @@ div.action-resource-trunc > select {
 }
 
 .action-control-buttons {
+    flex-basis: 55px;
+    flex-grow: 0;
+    text-align: center;
+    font-size: 0.99em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
     align-content: center;
     text-align: center;
     .green {
         color: rgb(90, 163, 18);
+    }
+    .red {
+        color: rgb(255, 0, 0);
     }
 }
 
