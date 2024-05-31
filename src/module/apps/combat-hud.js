@@ -20,6 +20,8 @@ export class ARSCombatHUD extends Application {
         token.popoutCards = [];
         this.autoClose = game.settings.get('ars', 'floatingHudAutoClose');
         this.options.id = `ars-combat-hud-${this.token.id}`;
+        if (!game.user.combatHuds) game.user.combatHuds = [];
+        game.user.combatHuds.push(this);
     } // end constructor
 
     /** @override */
@@ -320,6 +322,11 @@ export class ARSCombatHUD extends Application {
         delete this?.token?.combatHud;
         delete this?.token?.popoutCards;
 
+        const index = game.user.combatHuds.indexOf(this);
+        if (index !== -1) {
+            game.user.combatHuds.splice(index, 1);
+        }
+
         await super.close({ force: true });
         //for some reason super.close() doesn't seem to shut it down
         // entirely when the automated initiative target goes to next
@@ -345,10 +352,13 @@ export class ARSCombatHUD extends Application {
                         token.combatHud.render(true);
                     }
                 } else if (!selected) {
-                    if (token.combatHud) {
-                        const floatingHudAutoClose = game.settings.get('ars', 'floatingHudAutoClose');
-                        if (token.combatHud.autoClose && floatingHudAutoClose) token.combatHud.close();
+                    // if (token.combatHud) {
+                    const floatingHudAutoClose = game.settings.get('ars', 'floatingHudAutoClose');
+                    for (const hud of game.user.combatHuds) {
+                        if (hud.autoClose && floatingHudAutoClose) hud.close();
                     }
+                    // if (token.combatHud.autoClose && floatingHudAutoClose) token.combatHud.close();
+                    // }
                 }
             }
         }
