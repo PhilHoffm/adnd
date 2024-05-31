@@ -18,6 +18,7 @@ export class ARSCombatHUD extends Application {
         if (token.combatHud) this.#closepopoutCards();
         token.combatHud = this;
         token.popoutCards = [];
+        this.autoClose = game.settings.get('ars', 'floatingHudAutoClose');
         this.options.id = `ars-combat-hud-${this.token.id}`;
     } // end constructor
 
@@ -80,6 +81,30 @@ export class ARSCombatHUD extends Application {
         return context;
     } // end getData
 
+    /**@override to add auto close toggle */
+    _getHeaderButtons() {
+        const buttons = super._getHeaderButtons();
+        const autoCloseButton = {
+            label: 'Auto-Close',
+            hint: 'Close hud when token unselected',
+            class: 'autoClose',
+            icon: this.autoClose ? 'fas fa-door-closed' : 'fas fa-door-open',
+            onclick: () => this.#toggleAutoClose(),
+        };
+
+        // Find the index of the "Close" button
+        const closeButtonIndex = buttons.findIndex((button) => button.label === 'Close');
+
+        // Insert the "Auto-Close" button before the "Close" button
+        if (closeButtonIndex !== -1) {
+            buttons.splice(closeButtonIndex, 0, autoCloseButton);
+        } else {
+            // If the "Close" button is not found, push the "Auto-Close" button to the end
+            buttons.push(autoCloseButton);
+        }
+        return buttons;
+    }
+
     activateListeners(html) {
         super.activateListeners(html);
 
@@ -141,6 +166,17 @@ export class ARSCombatHUD extends Application {
             }
         });
     } // end activateListeners
+
+    /** toggle auto close option in header */
+    #toggleAutoClose() {
+        this.autoClose = !this.autoClose;
+        const iconElement = this.element.find('.header-button.control.autoClose i');
+        if (this.autoClose) {
+            iconElement.removeClass('fa-door-open').addClass('fa-door-closed');
+        } else {
+            iconElement.removeClass('fa-door-closed').addClass('fa-door-open');
+        }
+    }
 
     _onDragStart(event) {
         console.log('combat-hud.js _onDragStart', { event });
@@ -311,7 +347,7 @@ export class ARSCombatHUD extends Application {
                 } else if (!selected) {
                     if (token.combatHud) {
                         const floatingHudAutoClose = game.settings.get('ars', 'floatingHudAutoClose');
-                        if (floatingHudAutoClose) token.combatHud.close();
+                        if (token.combatHud.autoClose && floatingHudAutoClose) token.combatHud.close();
                     }
                 }
             }
