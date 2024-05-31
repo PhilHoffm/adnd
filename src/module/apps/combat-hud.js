@@ -90,7 +90,7 @@ export class ARSCombatHUD extends Application {
             label: 'Auto-Close',
             hint: 'Close hud when token unselected',
             class: 'autoClose',
-            icon: this.autoClose ? 'fas fa-door-closed' : 'fas fa-door-open',
+            icon: this.autoClose ? 'fas fa-check' : 'fas fa-ban',
             onclick: () => this.#toggleAutoClose(),
         };
 
@@ -174,9 +174,9 @@ export class ARSCombatHUD extends Application {
         this.autoClose = !this.autoClose;
         const iconElement = this.element.find('.header-button.control.autoClose i');
         if (this.autoClose) {
-            iconElement.removeClass('fa-door-open').addClass('fa-door-closed');
+            iconElement.removeClass('fa-ban').addClass('fa-check');
         } else {
-            iconElement.removeClass('fa-door-closed').addClass('fa-door-open');
+            iconElement.removeClass('fa-check').addClass('fa-ban');
         }
     }
 
@@ -345,6 +345,13 @@ export class ARSCombatHUD extends Application {
         // console.log('activateCombatHud', { token, selected });
         if (game.settings.get('ars', 'floatingHudAllowPlayer')) {
             if (token?.actor?.type !== 'lootable') {
+                const floatingHudAutoClose = game.settings.get('ars', 'floatingHudAutoClose');
+                // handle closing huds here
+                if (game.user.combatHuds)
+                    for (const hud of game.user.combatHuds) {
+                        if (hud.autoClose && floatingHudAutoClose) hud.close();
+                    }
+
                 if (selected) {
                     if (!token.combatHud) {
                         new ARSCombatHUD(token).createHud();
@@ -353,10 +360,6 @@ export class ARSCombatHUD extends Application {
                     }
                 } else if (!selected) {
                     // if (token.combatHud) {
-                    const floatingHudAutoClose = game.settings.get('ars', 'floatingHudAutoClose');
-                    for (const hud of game.user.combatHuds) {
-                        if (hud.autoClose && floatingHudAutoClose) hud.close();
-                    }
                     // if (token.combatHud.autoClose && floatingHudAutoClose) token.combatHud.close();
                     // }
                 }
