@@ -197,6 +197,8 @@ export class ARSAction {
             this.parentuuid = source?.uuid ? source.uuid : undefined;
         }
         this.id = data.id || foundry.utils.randomID(16);
+
+        this.#populateFormulaEvals();
     }
 
     // serialize() {
@@ -246,6 +248,7 @@ export class ARSAction {
         // remove thse from serialization (item/owner object, add these via its uuid during load/creation)
         delete serialized.source;
         delete serialized.parentGroup;
+        delete serialized.formulaEvaluated;
 
         // Return the serialized data with the source UUID explicitly added.
         return {
@@ -271,6 +274,7 @@ export class ARSAction {
      * @returns
      */
     save() {
+        console.log('triggering action save', this);
         return this.parentGroup.save();
     }
     /**
@@ -346,6 +350,23 @@ export class ARSAction {
         });
 
         return actionGroups;
+    }
+
+    /**
+     * Helper function to process visual formula for chatCards/etc
+     */
+    async #populateFormulaEvals() {
+        if (this.formula) {
+            let rollData = this.source?.getRollData() ?? '';
+            if (this.source instanceof ARSItem && this.source.isOwned) rollData = this.source?.actor?.getRollData() ?? '';
+            try {
+                let roll = new Roll(this.formula, rollData);
+                await roll.evaluate();
+                this.formulaEvaluated = roll.formula;
+            } catch (err) {
+                console.warn(`action.js #populateFormulaEvals formula ${this.formula}`, { err });
+            }
+        }
     }
 } // end class ARSAction
 
@@ -591,6 +612,7 @@ export class ARSActionGroup {
      */
     static async saveAll(source = undefined) {
         const serializedGroups = this.serializeGroups(source.actionGroups);
+        console.log('action.js saveAll', { source, serializedGroups });
         await source.update({ 'system.actionGroups': serializedGroups });
         // refresh Map() with saved data by loading the new saved data
         // this might be moved to actor.prepareData()??

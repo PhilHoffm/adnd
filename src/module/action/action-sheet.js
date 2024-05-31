@@ -1,5 +1,6 @@
 // import { onManageAction_ActiveEffect } from "../effects.js";
-import * as actionManager from '../apps/action.js';
+// import * as actionManager from '../apps/action.js';
+import { ARSActionGroup } from './action.js';
 
 /**
  * A specialized form used to select from a checklist of attributes, traits, or properties
@@ -13,7 +14,6 @@ export class ActionSheet extends FormApplication {
     /** @override */
     static get defaultOptions() {
         return foundry.utils.mergeObject(super.defaultOptions, {
-            actionId: undefined,
             classes: ['ars', 'action-sheet'],
             closeOnSubmit: false,
             height: 400,
@@ -57,7 +57,7 @@ export class ActionSheet extends FormApplication {
         const data = item;
         data.config = CONFIG.ARS;
         data.const = CONST;
-        const actionId = this.options.actionId;
+        // ARSActionGroup.loadAll(this.action.source);
         const action = this.action;
 
         const actionData = {
@@ -71,7 +71,7 @@ export class ActionSheet extends FormApplication {
             item: this.object,
             config: data.config,
             action: action,
-            actionId: actionId,
+            actionId: this.action.id,
             selectEffectKeys: game.ars.config.selectEffectKeys,
         };
 
@@ -84,15 +84,20 @@ export class ActionSheet extends FormApplication {
     /** @override */
     async _updateObject(event, formData) {
         for (const [key, value] of Object.entries(formData)) {
+            console.log('_updateObject=', { key, value }, this.action);
             foundry.utils.setProperty(this.action, key, value);
         }
+        // const action = this.action.parentGroup.actions.get(this.action.id);
         await this.action.save();
+        // await ARSActionGroup.saveAll(this.action.source);
         this.render(true);
     }
 
     /**
      *
-     * updates sheet when a key is selected that we know about to defaults
+     * updates sheet when a key is selected that we know about and set defaults.
+     *
+     * This automates some prepopulated values to show some presetup value that are probably json
      *
      * @param {*} event
      */
@@ -102,16 +107,29 @@ export class ActionSheet extends FormApplication {
         const value = element.value;
         const li = element.closest('li');
         const index = li.dataset.index;
+        console.log('action-sheet.js _updateKeyValue', { element, value, li, index });
         if (value) {
+            const findObjectByName = (arr, name) => {
+                return arr.find((obj) => obj.name === name);
+            };
             // block submitOnChange for this
-            event.stopPropagation();
-            const details = game.ars.config.selectEffectKeys.find((a) => a.name === value);
-            const actionId = this.options.actionId;
+            // event.stopPropagation();
+            // const details = game.ars.config.selectEffectKeys.find((a) => a.name === value);
+            const details = findObjectByName(game.ars.config.selectEffectKeys, value);
             if (details) {
-                this.action.effect.changes[index].key = details.name;
-                this.action.effect.changes[index].mode = details.mode;
-                this.action.effect.changes[index].value = details.value;
+                console.log('action-sheet.js _updateKeyValue', { details }, this);
+                this.action.effect.changes[index] = {
+                    key: details.name,
+                    mode: details.mode,
+                    value: details.value,
+                };
+
+                //BUG: for some reason the action isnt the same and this fixes it as a hack. look at this later
+                // const action = this.action.parentGroup.actions.get(this.action.id);
+
                 await this.action.save();
+                // this.action.parentGroup.load();
+                // this.render();
             }
         }
     }
@@ -156,8 +174,6 @@ export class ActionSheet extends FormApplication {
     async onManage_ActionEffects(event) {
         event.preventDefault();
         const element = event.currentTarget;
-        const actionId = this.options.actionId;
-        const item = this.object;
         const dataset = element.dataset;
         const li = element.closest('li');
         const actionToPerform = dataset.action;
@@ -219,7 +235,7 @@ export class ActionSheet extends FormApplication {
      */
     async _onEffectControl(event) {
         event.preventDefault();
-        // console.log("action-sheet.js _addEffectChange event", event);
+        console.log('action-sheet.js _onEffectControl event', event);
         const element = event.currentTarget;
         const index = element.closest('li')?.dataset?.index;
 
@@ -235,6 +251,7 @@ export class ActionSheet extends FormApplication {
                 await this.action.save();
                 break;
         }
+        this.render();
     }
 
     /**
