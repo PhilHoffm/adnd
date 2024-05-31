@@ -14,9 +14,13 @@ import * as dialogManager from '../dialog.js';
  * 
  *       "action":{
          "img":"",
-         "templates":[
-            "itemDescription"
-         ],
+        //  "templates":[
+        //     "itemDescription"
+        //  ],
+        "abilityCheck": {
+            "type": "none",
+            "formula": ""
+        }
         "castShapeAngle": {
             "formula": ""
         },
@@ -127,7 +131,6 @@ export class ARSAction {
         } else {
             this.img = ARS.icons.general.combat.cast;
         }
-        this.ability = data.ability || 'none';
 
         //TODO: switch to this
         // "castShape": {
@@ -181,6 +184,13 @@ export class ARSAction {
 
         this.saveCheck = data.saveCheck || { formula: '', type: 'spell' };
 
+        this.ability = data.ability || 'none';
+
+        this.abilityCheck = data.abilityCheck || {
+            type: 'none',
+            formula: '',
+        };
+
         this.parentuuid = data?.parentuuid ? data.parentuuid : undefined;
 
         if (!this.parentuuid) {
@@ -196,6 +206,7 @@ export class ARSAction {
     //         name: this.name,
     //         img: this.img,
     //         ability: this.ability,
+    //         abilityCheck : this.abilityCheck,
     //         castShapeAngle: this.castShapeAngle,
     //         castShapeLength: this.castShapeLength,
     //         castShapeRadius: this.castShapeRadius,
@@ -354,6 +365,14 @@ export class ARSActionGroup {
         this.source = object;
         this.name = context?.name;
         this.speedfactor = context?.speed;
+        if (context.img) {
+            this.img = context.img;
+        } else if (object?.img) {
+            this.img = object.img;
+        } else {
+            this.img = ARS.icons.general.combat.cast;
+        }
+        this.description = context.description ? context.description : object?.description ?? '';
         this.actions = new Map(); // Initialize an empty Map to store action details.
 
         // Sort actions based on their sort value to ensure processing order.
@@ -512,6 +531,8 @@ export class ARSActionGroup {
         return {
             id: this.id,
             name: this.name,
+            img: this.img ?? '',
+            description: this.description ?? '',
             speedfactor: this.speedfactor,
             actions: actionsSerialized,
             sourceuuid: this.source.uuid,
@@ -599,6 +620,51 @@ export class ARSActionGroup {
     }
 } // end class ARSActionGroup
 
+/**
+ * Finds an action by its ID within a nested Map structure.
+ *
+ * @param {Map} actionGroups - A Map of action groups, where each group contains a Map of actions.
+ * @param {string} actionId - The ID of the action to find.
+ * @returns {object|null} - The action object if found, otherwise null.
+ */
+export function findActionById(actionGroups, actionId) {
+    // Check if actionGroups is a Map
+    if (!(actionGroups instanceof Map)) {
+        console.error('Invalid input: actionGroups should be a Map');
+        return null;
+    }
+
+    // Check if actionId is provided and is a non-empty string
+    if (typeof actionId !== 'string' || actionId.trim() === '') {
+        console.error('Invalid input: actionId should be a non-empty string');
+        return null;
+    }
+
+    // Iterate through each action group in the Map
+    for (const [groupKey, actionGroup] of actionGroups) {
+        // Check if the actionGroup has a Map of actions
+        if (actionGroup.actions instanceof Map) {
+            // Iterate through each action in the actionGroup's actions Map
+            for (const [actionKey, action] of actionGroup.actions) {
+                // Check if the current action's ID matches the provided actionId
+                if (action.id === actionId) {
+                    return action;
+                }
+            }
+        } else {
+            console.warn(`actionGroup with key ${groupKey} does not contain a Map of actions`);
+        }
+    }
+
+    // Return null if no action with the given ID is found
+    return null;
+}
+
+/**
+ * Manage actions (add/delete/edit)
+ * @param {*} event
+ * @param {*} object
+ */
 export async function manageActions(event, object) {
     event.stopPropagation();
 
@@ -638,6 +704,13 @@ export async function manageActions(event, object) {
             break;
     }
 }
+
+/**
+ * Manage Action Groups (add/delete/edit)
+ *
+ * @param {*} event
+ * @param {*} object
+ */
 export async function manageActionGroups(event, object) {
     event.stopPropagation();
 
@@ -666,12 +739,18 @@ export async function manageActionGroups(event, object) {
             break;
 
         case 'delete':
-            if (await dialogManager.confirm('Delete Action Group?', `Delete ${actionGroup.name}`)) {
+            if (await dialogManager.confirm('Delete Action Group and all actions within?', `Delete ${actionGroup.name}`)) {
                 object.actionGroups.delete(actionGroupId);
                 await ARSActionGroup.saveAll(object);
             }
             break;
 
+        case 'edit':
+            const result = await dialogManager.getActionGroupDetails(actionGroup, `Edit Action Group: ${actionGroup.name}`);
+            if (result.name) actionGroup.name = result.name;
+            if (result.speed) actionGroup.speedfactor = result.speed;
+            await actionGroup.save();
+            break;
         default:
             console.log('action.js manageActionGroups Unknown actionToPerform type=', actionToPerform);
             break;

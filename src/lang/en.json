@@ -139,7 +139,8 @@
             },
             "expand": "Expand",
             "group": {
-                "create": "Create action in this group"
+                "create": "Create action in this group",
+                "delete": "Delete this Action Group"
             },
             "properties": "Properties",
             "propertieshelp": "Comma delimited list of custom properties",

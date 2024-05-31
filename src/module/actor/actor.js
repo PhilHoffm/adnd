@@ -18,6 +18,9 @@ export class ARSActor extends Actor {
         action: 'systems/ars/templates/chat/parts/chatCard-action.hbs',
     };
 
+    chatTemplateV2 = {
+        action: 'systems/ars/templates/chat/parts/chatCard-actionV2.hbs',
+    };
     //getter to return actor alias
     get alias() {
         return this.system.alias;
@@ -1793,6 +1796,46 @@ export class ARSActor extends Actor {
         return ChatMessage.create(chatData);
     }
 
+    async _chatRollV2(context = {}, actionSource = this) {
+        const actionKeyTag = `${this.id}_${context.actionGroup}`;
+        let chatData = {
+            speaker: ChatMessage.getSpeaker({ actor: this }),
+            user: game.user.id,
+            flags: { 'ars.chatCard.sourceId': actionKeyTag },
+        };
+
+        const token = this.getToken();
+
+        // console.log("actor.js _chatRoll this ", this);
+        // console.log("actor.js _chatRoll token===================", { token });
+        console.log('actor.js _chatRoll', { context, actionSource });
+
+        const actions = context.actionGroup;
+
+        let cardData = {
+            ...context,
+            config: ARS,
+            ...this,
+            item: context.item,
+            owner: this.id,
+            sourceActor: this,
+            sourceToken: token,
+        };
+
+        const popoutCard = new ARSCardPopout(cardData).render(true);
+
+        // check the last message in chat to see if it matches this item, dont reprint if so.
+        let lastMsg = game.messages.contents.length - 1;
+        let lastEntry = game.messages.contents[lastMsg];
+        const lastMsgSourceId = lastEntry?.flags?.ars?.chatCard?.sourceId;
+        if (lastMsgSourceId === actionKeyTag) {
+            console.warn(`${context.actionGroup} is already in the chat output as last message.`);
+            return null;
+        }
+
+        chatData.content = await renderTemplate(this.chatTemplateV2[context.type], cardData);
+        return ChatMessage.create(chatData);
+    }
     /**
      * Returns the level of the given class record.
      *

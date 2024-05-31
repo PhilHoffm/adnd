@@ -11,7 +11,7 @@
                         data-source-uuid="{{actionGroup.source.uuid}}" data-source-id="{{actionGroup.source.id}}"
                         data-action-group-id="{{actionGroup.id}}">
 
-                        <div class="flexrow action-groupname rollable actionCard-roll action-name">
+                        <div class="flexrow action-groupname rollable actionCard-roll-V2 action-name">
                             <div class="action-image" style="background-image: url('{{actionGroup.img}}')">
                             </div>
                             <div class="action-name text-trunc">
@@ -36,13 +36,18 @@
                             </div>
                         {{/if}}
                         <div class="action-control-buttons">
+                            {{!-- create action --}}
                             <a style="vertical-align: middle;" class="action-controlsV2 green"
                                 data-tooltip="{{ localize "ARS.actions.group.create" }}" data-action="create">
                                 <i class="fas fa-plus"></i>
                             </a>
+                            {{!-- edit --}}
+                            <a class="action-group-controlsV2 action-group-edit" data-tooltip="Edit Item"
+                                data-action="edit"><i class="fas fa-edit"></i></a>
+                            {{!-- delete --}}
                             <a style="vertical-align: middle;" class="action-group-controlsV2 red"
                                 data-tooltip="{{ localize "ARS.actions.group.delete" }}" data-action="delete">
-                                <i class="fas fa-trash"></i>
+                                <i class="fas fa-times"></i>
                             </a>
                         </div>
                     </li>
@@ -51,6 +56,7 @@
                 <div class="action-collapse" style="display: {{actionGroup.collapsedState}}"
                     id="action-expand-{{actionGroup.tag}}" data-action-group="{{actionGroup.name}}">
                     {{#each (mapToArray actionGroup.actions) as |action|}}
+                        {{log "actions-blockV2.hbs action=>" action}}
                         <div class="action-header action-items">
                             <li class="flexrow reveal-hidden actionEntry" data-action-group-id="{{actionGroup.id}}"
                                 data-action-id="{{action.id}}" data-sourceitem-id="{{../../item.id}}">
@@ -150,8 +156,13 @@
 
                                 {{!-- Controls (delete/edit) --}}
                                 <div class="action-control">
+                                    {{!-- move --}}
+                                    <a class="action-controlsV2" data-action="move" data-tooltip="Move Action"><i
+                                            class="fa fa-arrows"></i></a>
+                                    {{!-- edit --}}
                                     <a class="action-controlsV2" data-tooltip="Edit Item" data-action="edit"><i
                                             class="fas fa-edit"></i></a>
+                                    {{!-- delete --}}
                                     <a class="action-controlsV2" data-action="delete" data-tooltip="Delete Item"><i
                                             class="fas fa-trash"></i></a>
 

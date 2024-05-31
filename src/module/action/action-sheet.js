@@ -130,6 +130,8 @@ export class ActionSheet extends FormApplication {
         const actionId = this.options.actionId;
         const index = Number(dataset.index);
 
+        console.log('action-sheet.js _onActionDamageOtherControl', { dataset, index });
+
         if (element.classList.contains('add-damage')) {
             // console.log("_onActionDamageOtherControl", "add-damage otherdmg", otherdmg);
             let newDMG = {};
@@ -161,6 +163,7 @@ export class ActionSheet extends FormApplication {
         const actionToPerform = dataset.action;
         const effectId = li.dataset.effectId;
 
+        console.log('action-sheet.js onManage_ActionEffects', { dataset, li, actionToPerform, effectId });
         switch (actionToPerform) {
             case 'create':
                 let newActionEffect = foundry.utils.duplicate(game.ars.templates['actionEffect']);
@@ -219,6 +222,9 @@ export class ActionSheet extends FormApplication {
         // console.log("action-sheet.js _addEffectChange event", event);
         const element = event.currentTarget;
         const index = element.closest('li')?.dataset?.index;
+
+        console.log('action-sheet.js _onEffectControl', { element, index });
+
         switch (element.dataset.action) {
             case 'add':
                 this.action.effect.changes.push({ mode: 0, key: '', value: '' });

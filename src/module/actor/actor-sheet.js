@@ -633,6 +633,7 @@ export class ARSActorSheet extends ActorSheet {
             btnSpellCardRoll = html.find('.spellCard-roll'),
             btnChatCardRoll = html.find('.chatCard-roll'),
             btnActionCardRoll = html.find('.actionCard-roll'),
+            btnActionCardRollV2 = html.find('.actionCard-roll-V2'),
             btnEffectControl = html.find('.effect-control'),
             btnMemorizationControls = html.find('.memorization-controls'),
             btnMemspellSelect = html.find('.memspell-select'),
@@ -682,11 +683,10 @@ export class ARSActorSheet extends ActorSheet {
             // event.dataTransfer.setDragImage(preview, 10, 10);
         };
 
-        // draglinks
-        dragLinks.each(function () {
-            this.setAttribute('draggable', true);
-            this.addEventListener('dragstart', _dragLinkHandler, false);
-        });
+        if (dragLinks.length) {
+            dragLinks[0].setAttribute('draggable', true);
+            dragLinks[0].addEventListener('dragstart', _dragLinkHandler, false);
+        }
 
         // Everything below here is only needed if the sheet is editable
         if (!this.options.editable && !this.actor.isLootable) return;
@@ -937,6 +937,10 @@ export class ARSActorSheet extends ActorSheet {
             btnActionCardRoll.click(
                 // direct action roll
                 this._actionChatRoll.bind(this)
+            );
+            btnActionCardRollV2.click(
+                // direct action roll
+                this._actionChatRollV2.bind(this)
             );
 
             // Active Effect management
@@ -2045,14 +2049,10 @@ export class ARSActorSheet extends ActorSheet {
      * @param {*} event
      */
     async _actionChatRoll(event) {
-        // console.log("actor-sheet.js _actionChatRoll", { event });
-
-        // console.log("actor-sheet.js _actionChatRoll this", this)
         const li = event.currentTarget.closest('li');
         const actionGroup = li.dataset.actionGroup;
+        const actionGroupId = li.dataset.actionGroupId;
         const itemId = li.dataset.sourceitemId;
-
-        // console.log("actor-sheet.js _actionChatRoll 213123", { li, itemId, actionGroup }, li.dataset);
 
         let item;
         if (itemId) {
@@ -2068,9 +2068,31 @@ export class ARSActorSheet extends ActorSheet {
 
         const actionSource = item ? item : this.actor;
 
-        // console.log("actor-sheet.js _actionChatRoll item", item);
-        // console.log("actor-sheet.js _actionChatRoll actionSource", actionSource);
         this.actor._chatRoll(data, actionSource);
+    }
+
+    async _actionChatRollV2(event) {
+        const li = event.currentTarget.closest('li');
+        const actionGroupId = li.dataset.actionGroupId;
+        const itemId = li.dataset.sourceitemId;
+
+        const actionGroup = this.actor.actionGroups.get(actionGroupId);
+
+        let item;
+        if (itemId) {
+            item = this.actor.getEmbeddedDocument('Item', itemId);
+        }
+
+        const context = {
+            actionGroup: actionGroup,
+            type: 'action',
+            item: item,
+            event: event,
+        };
+
+        const actionSource = item ? item : this.actor;
+
+        this.actor._chatRollV2(context, actionSource);
     }
 
     /**

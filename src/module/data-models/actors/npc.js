@@ -7,6 +7,11 @@ export default class ARSActorNPC extends actorDataSchema {
     /** @inheritdoc */
     static migrateData(source) {
         super.migrateData(source);
+        if (source.hitediceNotes) {
+            source.hitdiceNotes = source.hitediceNotes;
+            delete source.hitediceNotes;
+            source.migrate = true;
+        }
         // console.log('ARSActorNPC migrateData', { source }, source.attributes.movement.value);
         // if (!Number.isFinite(source.attributes.movement.value)) {
         //     console.log('ARSActorNPC migrateData 1', { source }, source.attributes.movement.value);
@@ -29,7 +34,10 @@ export default class ARSActorNPC extends actorDataSchema {
             numberAppearing: new fields.StringField({ trim: true, default: '' }),
             movement: new fields.StringField({ trim: true, initial: '12', default: '' }),
             hitdice: new fields.StringField({ trim: true, initial: '1', default: '1' }),
+            //TODO: remove this in v13 (it is a typoe)
             hitediceNotes: new fields.StringField({ trim: true, default: '' }),
+            //
+            hitdiceNotes: new fields.StringField({ trim: true, default: '' }),
             hpCalculation: new fields.StringField({ trim: true, default: '' }),
             numberAttacks: new fields.StringField({ trim: true, default: '' }),
             damage: new fields.StringField({ trim: true, initial: '1d6', default: '1d6' }),

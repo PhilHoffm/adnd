@@ -878,6 +878,9 @@ div.action-resource-trunc > select {
 .action-control-buttons .red {
   color: rgb(255, 0, 0);
 }
+.action-control-buttons .action-group-edit {
+  font-size: 0.85em;
+}
 
 .action-control {
   padding-right: 5px;
@@ -952,7 +955,12 @@ div.action-resource-trunc > select {
 .ars-combat-hud {
   background: transparent;
   box-shadow: none;
+  border-radius: 5px;
   /* Specific styling for elements under 'mini-hud-sa' and 'mini-hud-sd' classes */
+}
+.ars-combat-hud header {
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
 }
 @keyframes pulseAnimation {
   0% {
@@ -1117,6 +1125,7 @@ div.action-resource-trunc > select {
   word-wrap: break-word;
   border: 0.5px solid #fff;
   overflow: hidden;
+  border-radius: 5px;
 }
 .ars-combat-hud .action-buttons-menu .mini-action-button .memorization-slot {
   border: none;
@@ -1124,6 +1133,7 @@ div.action-resource-trunc > select {
 .ars-combat-hud .action-buttons-menu li.mini-action {
   height: 50px;
   width: 50px;
+  border-radius: 5px;
 }
 .ars-combat-hud .action-buttons-menu li.mini-action:hover, .ars-combat-hud .action-buttons-menu li.mini-action:focus {
   transform: scale(1.2);

@@ -1,5 +1,7 @@
 import * as debug from './debug.js';
 import * as actionManager from './apps/action.js';
+import * as actionGroupManager from './action/action.js';
+
 import { ARSDice } from './dice/dice.js';
 import { PlaceCastShape } from './castshape/castshape.js';
 import * as effectManager from './effect/effects.js';
@@ -283,6 +285,7 @@ export async function chatAction(event) {
     // console.log("item.js chatAction bCast", { event, element, dataset, performAction, parentDataset, bCastSpell });
     // an "action" record
     const actionId = parentDataset.actionId;
+    const actionGroupId = parentDataset.actionGroupId;
     // source Actor and Token Id if avaliable
     const sourceActorId = parentDataset.sourceActorId;
     const sourceTokenId = parentDataset.sourceTokenId;
@@ -342,9 +345,19 @@ export async function chatAction(event) {
     }
 
     // action item or from actor
-    const sourceAction = sourceItem
+    let sourceAction = sourceItem
         ? actionManager.getAction(sourceItem, actionId)
         : actionManager.getAction(sourceActor, actionId);
+
+    //logic to handle the V2 actions
+    const sourceObject = sourceItem ? sourceItem : sourceActor;
+    let actionGroup = undefined;
+    if (sourceObject && actionId && actionGroupId) {
+        sourceAction = actionGroupManager.findActionById(sourceObject.actionGroups, actionId);
+        // actionGroup = sourceObject.actionGroups.get(actionGroupId);
+        // sourceAction = actionGroup.actions.get(actionId);
+    }
+    //
 
     const slotInfo = slotType
         ? {

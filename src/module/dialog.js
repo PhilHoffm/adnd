@@ -658,3 +658,58 @@ export async function getInitiative(
         }).render({ force: true });
     });
 }
+
+/**
+ * Get action group name and initiative speed
+ * @param {*} actionGroup
+ * @param {*} title
+ * @returns
+ */
+export async function getActionGroupDetails(actionGroup, title = 'Edit Action Group') {
+    const content = `
+        <form>
+          <div class="form-group">
+            <label for="actionGroupName">Name:</label>
+            <input type="text" id="actionGroupName" name="actionGroupName" value="${actionGroup.name}">
+          </div>
+          <div class="form-group">
+            <label for="actionGroupSpeed">Initiative:</label>
+            <input type="number" id="actionGroupSpeed" name="actionGroupSpeed" value="${actionGroup.speedfactor}">
+          </div>
+        </form>
+      `;
+
+    return new Promise((resolve) => {
+        new foundry.applications.api.DialogV2({
+            window: { title: title },
+            content: content,
+            modal: true,
+            buttons: [
+                {
+                    action: 'submit',
+                    label: game.i18n.localize('ARS.apply'),
+                    icon: 'fas fa-check',
+                    default: true,
+                    callback: (event, button, dialog) => {
+                        const form = button.form;
+                        let actionGroupName = form.actionGroupName.value ?? actionGroup.name;
+                        let actionGroupSpeed = parseInt(form.actionGroupSpeed.value) || actionGroup.speed;
+
+                        const result = {
+                            name: actionGroupName,
+                            speed: actionGroupSpeed,
+                        };
+
+                        resolve(result);
+                    },
+                },
+                {
+                    action: 'cancel',
+                    label: game.i18n.localize('ARS.cancel'),
+                    icon: 'fas fa-times',
+                    callback: (event, button, dialog) => resolve({ name: undefined, speed: undefined }),
+                },
+            ],
+        }).render({ force: true });
+    });
+}

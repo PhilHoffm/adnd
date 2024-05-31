@@ -1,6 +1,12 @@
 .ars-combat-hud {
     background: transparent;
     box-shadow: none;
+    border-radius: 5px;
+
+    header {
+        border-top-left-radius: 5px;
+        border-top-right-radius: 5px;
+    }
 
     @keyframes pulseAnimation {
         0% {
@@ -177,6 +183,8 @@
             border: 0.5px solid #fff;
             overflow: hidden;
 
+            border-radius: 5px;
+
             .memorization-slot {
                 border: none;
             }
@@ -185,6 +193,7 @@
         li.mini-action {
             height: 50px;
             width: 50px;
+            border-radius: 5px;
 
             &:hover,
             &:focus {
