@@ -164,6 +164,9 @@ input[disabled] {
     // border: 1px solid var(--color-border-light-tertiary) !important;
     background: var(--ars_highlight);
 }
+input[type="number"] {
+    padding-right: 0px;
+}
 
 ol.subdirectory {
     margin-left: 10px;
