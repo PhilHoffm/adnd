@@ -3144,3 +3144,38 @@ ARS.defaultStatusEffects = [
         icon: 'icons/magic/perception/third-eye-blue-red.webp',
     },
 ];
+
+// thief_skills_update: spencerg - variant2 = table 27 - misc mods for thief skills based on dex and armor
+ARS.thiefSkillDexAdjustments = {
+    // ARS
+    0: {
+        
+    },
+    // variant 1
+    1: {
+        
+    },
+    // variant 2
+    2: {
+        0: ['pick pockets', 'open locks', 'find/remove traps', 'move silently', 'hide in shadows' ],
+        1: [-15, -10, -10, -20, -10],
+        2: [-15, -10, -10, -20, -10],
+        3: [-15, -10, -10, -20, -10],
+        4: [-15, -10, -10, -20, -10],
+        5: [-15, -10, -10, -20, -10],
+        6: [-15, -10, -10, -20, -10],
+        7: [-15, -10, -10, -20, -10],
+        8: [-15, -10, -10, -20, -10],
+        9: [-15, -10, -10, -20, -10],
+        10: [-10, -5, -10, -15, -5],
+        11: [-5, 0, -5, -10, 0],
+        12: [0, 0, 0, -5, 0],
+        13: [0, 0, 0, 0, 0],
+        14: [0, 0, 0, 0, 0],
+        15: [0, 0, 0, 0, 0],
+        16: [0, 5, 0, 0, 0],
+        17: [5, 10, 0, 5, 5],
+        18: [10, 15, 5, 10, 10],
+        19: [15, 20, 10, 15, 15]
+    }
+};
