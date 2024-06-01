@@ -1338,19 +1338,21 @@ export class ARSRollSkill extends ARSRollCombat {
     _getSkillModFormula() {
         let bonusFormula = [];
         let rollData = {};
+        const skill = this.skill;
+        const isThiefSkill = skill.system.groups === 'Thief';
 
         ['class', 'background', 'ability', 'armor', 'item', 'race', 'other'].forEach((modType) => {
             if (this.skill.system.features.modifiers[modType]) {
                 const formulaKey = `skill_${modType}`;
                 const formulaValue = parseInt(this.skill.system.features.modifiers[modType]) || 0;
-                
+
                 bonusFormula.push(`@${formulaKey}`);
                 rollData[formulaKey] = formulaValue;
             }
         });
 
-        // thief_skills_update: spencerg - variant2 = table 27 - misc mods for thief skills based on dex and armor
-        this._thiefSkillsDexAndArmorAdjustments(bonusFormula, rollData);
+        // dex/armor based modifiers for thief skills
+        if (isThiefSkill) this._thiefSkillsDexAndArmorAdjustments(bonusFormula, rollData);
 
         const modFormula = this.skill.system.features.modifiers.formula ? this.skill.system.features.modifiers.formula : 0;
         let modRoll = modFormula ? utilitiesManager.evaluateFormulaValueSync(modFormula, this.actor.getRollData()) : '';
@@ -1364,19 +1366,18 @@ export class ARSRollSkill extends ARSRollCombat {
         }
     }
 
-    // thief_skills_update: spencerg - variant2 = table 27 - misc mods for thief skills based on dex and armor
+    // thief skills: extended automation for dex/armor based modifiers (table 28/29 phb)
     _thiefSkillsDexAndArmorAdjustments(bonusFormula, rollData) {
-        // todo: utility to check 'is' applicable thief skill - only fall into this private method if true
-        // todo: get armor utility (fuzzy match)
-        // todo: create table 28 conifg.js
-        const tblDexMods = ARS.thiefSkillDexAdjustments[this.variant];
         const actor = this.actor;
-        const skillName = this.skill.name.toLowerCase();
+        const skill = this.skill;
+        const tblDexMods = ARS.thiefSkillDexAdjustments[this.variant];
+        const tblArmorMods = ARS.thiefSkillArmorAdjustments[this.variant];
+        const skillName = skill.name.toLowerCase();
         const skillIndex = tblDexMods[0]?.indexOf(skillName);
+
+        // table 28 - thieving skill dexterity adjustments
         let dex = actor.system.abilities.dex.value;
         if (dex > 19) dex = 19;
-
-        // extract dex based skill check modifier from table
         const dexMod = tblDexMods[dex][skillIndex];
         if (dexMod) {
             const formulaKey = `rogue_dex_mod`;
@@ -1384,6 +1385,28 @@ export class ARSRollSkill extends ARSRollCombat {
             bonusFormula.push(`@${formulaKey}`);
             rollData[formulaKey] = formulaValue;
         }
+
+        // table 29 - thieving skill armor adjustments
+        const armorWorn = actor.armors.find((armor) => armor.isWornArmor);
+        const armorName = armorWorn?.name?.toLowerCase() || '';
+        const row = tblArmorMods[skillName];
+        let armorMod = 0;
+
+        // no armor
+        if (!armorWorn) {
+            armorMod = row[0];
+        } else if (armorName.includes('elven')) {
+            armorMod = row[1];
+        } else if (armorName.includes('leather')) {
+            armorMod = row[2];
+        } else {
+            return;
+        }
+
+        const formulaKey = `rogue_armor_mod`;
+        const formulaValue = armorMod;
+        bonusFormula.push(`@${formulaKey}`);
+        rollData[formulaKey] = formulaValue;
     }
 
     _getSkillFormulaFromEquipment() {

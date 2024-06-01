@@ -3148,16 +3148,12 @@ ARS.defaultStatusEffects = [
 // thief_skills_update: spencerg - variant2 = table 27 - misc mods for thief skills based on dex and armor
 ARS.thiefSkillDexAdjustments = {
     // ARS
-    0: {
-        
-    },
+    0: {},
     // variant 1
-    1: {
-        
-    },
+    1: {},
     // variant 2
     2: {
-        0: ['pick pockets', 'open locks', 'find/remove traps', 'move silently', 'hide in shadows' ],
+        0: ['pick pockets', 'open locks', 'find/remove traps', 'move silently', 'hide in shadows'],
         1: [-15, -10, -10, -20, -10],
         2: [-15, -10, -10, -20, -10],
         3: [-15, -10, -10, -20, -10],
@@ -3177,5 +3173,23 @@ ARS.thiefSkillDexAdjustments = {
         17: [5, 10, 0, 5, 5],
         18: [10, 15, 5, 10, 10],
         19: [15, 20, 10, 15, 15]
+    }
+};
+
+ARS.thiefSkillArmorAdjustments = {
+    // ARS
+    0: {},
+    // variant 1
+    1: {},
+    // variant 2
+    2: {
+        0: ['none', 'elven', 'leather'],
+        'pick pockets': [5, -20, -30],
+        'open locks': [0, -5, -10],
+        'find/remove traps': [0, -5, -10],
+        'move silently': [10, -10, -20],
+        'hide in shadows': [5, -10, -20],
+        'detect noise': [0, -5, -10],
+        'climb walls': [10, -20, -30]
     }
 };
