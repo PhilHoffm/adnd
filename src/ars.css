@@ -273,6 +273,7 @@ ol#combat-tracker .combatant {
 
 .sheet.item nav.sheet-tabs,
 .character nav.sheet-tabs,
+.action-sheet nav.sheet-tabs,
 .npc nav.sheet-tabs {
   border: none;
   --ars-sheet-header-height: 100px;
@@ -282,6 +283,8 @@ ol#combat-tracker .combatant {
 .sheet.item nav.sheet-tabs .tabs,
 .character nav.sheet-tabs .tab-items,
 .character nav.sheet-tabs .tabs,
+.action-sheet nav.sheet-tabs .tab-items,
+.action-sheet nav.sheet-tabs .tabs,
 .npc nav.sheet-tabs .tab-items,
 .npc nav.sheet-tabs .tabs {
   --tab-full-width: 56px;
@@ -302,6 +305,8 @@ ol#combat-tracker .combatant {
 .sheet.item nav.sheet-tabs .tabs .active,
 .character nav.sheet-tabs .tab-items .active,
 .character nav.sheet-tabs .tabs .active,
+.action-sheet nav.sheet-tabs .tab-items .active,
+.action-sheet nav.sheet-tabs .tabs .active,
 .npc nav.sheet-tabs .tab-items .active,
 .npc nav.sheet-tabs .tabs .active {
   margin: 0;
@@ -316,6 +321,8 @@ ol#combat-tracker .combatant {
 .sheet.item nav.sheet-tabs .tabs :hover,
 .character nav.sheet-tabs .tab-items :hover,
 .character nav.sheet-tabs .tabs :hover,
+.action-sheet nav.sheet-tabs .tab-items :hover,
+.action-sheet nav.sheet-tabs .tabs :hover,
 .npc nav.sheet-tabs .tab-items :hover,
 .npc nav.sheet-tabs .tabs :hover {
   margin-left: calc((var(--tab-full-width) - var(--tab-hover-width)) * -1);
@@ -327,6 +334,7 @@ ol#combat-tracker .combatant {
 }
 .sheet.item nav.sheet-tabs .item,
 .character nav.sheet-tabs .item,
+.action-sheet nav.sheet-tabs .item,
 .npc nav.sheet-tabs .item {
   width: var(--tab-full-width);
   height: 60px;
@@ -348,6 +356,8 @@ ol#combat-tracker .combatant {
 .sheet.item nav.sheet-tabs .item :hover,
 .character nav.sheet-tabs .item .active,
 .character nav.sheet-tabs .item :hover,
+.action-sheet nav.sheet-tabs .item .active,
+.action-sheet nav.sheet-tabs .item :hover,
 .npc nav.sheet-tabs .item .active,
 .npc nav.sheet-tabs .item :hover {
   text-shadow: none;
@@ -358,6 +368,7 @@ ol#combat-tracker .combatant {
 }
 .sheet.item nav.sheet-tabs .item ::after,
 .character nav.sheet-tabs .item ::after,
+.action-sheet nav.sheet-tabs .item ::after,
 .npc nav.sheet-tabs .item ::after {
   content: "";
   position: absolute;

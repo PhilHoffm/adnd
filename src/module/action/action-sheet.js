@@ -2,10 +2,6 @@
 // import * as actionManager from '../apps/action.js';
 import { ARSActionGroup } from './action.js';
 
-/**
- * A specialized form used to select from a checklist of attributes, traits, or properties
- * @implements {FormApplication}
- */
 export class ActionSheet extends FormApplication {
     constructor(object = {}, options = {}) {
         super(object, options);
@@ -15,27 +11,46 @@ export class ActionSheet extends FormApplication {
     static get defaultOptions() {
         return foundry.utils.mergeObject(super.defaultOptions, {
             classes: ['ars', 'action-sheet'],
-            closeOnSubmit: false,
-            height: 400,
+            closeOnSubmit: true,
+            width: 500,
+            height: 350,
             // id: 'action-sheet',
             resizable: true,
-            submitOnChange: true,
-            submitOnClose: true,
-            template: 'systems/ars/templates/apps/action-sheet.hbs',
-            title: 'Item Action',
-            width: 500,
+            // submitOnChange: true,
+            // submitOnClose: true,
+            template: 'systems/ars/templates/apps/actionV2/action-sheet.hbs',
+            title: 'Action',
+            tabs: [
+                {
+                    navSelector: '.sheet-tabs',
+                    contentSelector: 'section.sheet-body',
+                    initial: 'main',
+                },
+            ],
         });
     }
 
     get id() {
-        return `${this.object.id}_${this.object.system?.id}`;
+        return `${this.action.id}`;
     }
     /** @override */
     activateListeners(html) {
         super.activateListeners(html);
 
         // Everything below here is only needed if the sheet is editable
-        if (!this.options.editable) return;
+        if (!this.action.source.isOwner) return;
+
+        //look for changes here and accept.
+        html.find('.action-type-select').change((event) => {
+            console.log('action-type-select', { event });
+            this.action.type = event.target.value;
+            this.render();
+        });
+        html.find('.action-type-select').change((event) => {
+            console.log('action-type-select', { event });
+            this.action.type = event.target.value;
+            this.render();
+        });
 
         //manage the "other" damage on actions (add/remove)
         html.find('.action-control').click(this._onActionDamageOtherControl.bind(this));
@@ -53,36 +68,27 @@ export class ActionSheet extends FormApplication {
 
     /** @override */
     async getData() {
-        const item = this.object;
-        const data = item;
-        data.config = CONFIG.ARS;
-        data.const = CONST;
-        // ARSActionGroup.loadAll(this.action.source);
-        const action = this.action;
-
-        const actionData = {
-            data: data,
-            owner: item.isOwner,
-            actor: item.actor,
-            editable: this.isEditable,
-            isEditable: this.isEditable,
-            enrichedDesc: await TextEditor.enrichHTML(action?.description, { async: true }), //secrets: this?.actor?.isOwner,rollData: this.object.getRollData(),
-            enrichedMisc: await TextEditor.enrichHTML(action?.misc, { async: true }),
-            item: this.object,
-            config: data.config,
-            action: action,
-            actionId: this.action.id,
+        let context = {
+            item: this.action,
+            action: this.action,
+            actor: this.action.source?.actor,
+            config: CONFIG.ARS,
+            const: CONST,
+            enrichedDesc: await TextEditor.enrichHTML(this.action?.description, { async: true }),
+            enrichedMisc: await TextEditor.enrichHTML(this.action?.misc, { async: true }),
             selectEffectKeys: game.ars.config.selectEffectKeys,
+            isEditable: this.action.source.isOwner,
+            owner: this.action.source.isOwner,
         };
 
-        // console.log('action-sheet.js getData ', { actionData });
-        return actionData;
+        return context;
     }
 
     /* -------------------------------------------- */
 
     /** @override */
     async _updateObject(event, formData) {
+        console.log('_updateObject=', { event, formData }, this.action);
         for (const [key, value] of Object.entries(formData)) {
             console.log('_updateObject=', { key, value }, this.action);
             foundry.utils.setProperty(this.action, key, value);

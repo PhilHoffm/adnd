@@ -57,6 +57,7 @@ export const preloadTemplates = async function () {
         'systems/ars/templates/apps/parts/action-properties-block.hbs',
         'systems/ars/templates/apps/parts/actions-block.hbs',
         'systems/ars/templates/apps/parts/actions-blockV2.hbs',
+        'systems/ars/templates/apps/actionV2/action-tab-main.hbs',
         // Effects
         'systems/ars/templates/effects/parts/active-effects.hbs',
         //mini
