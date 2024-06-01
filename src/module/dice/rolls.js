@@ -1351,7 +1351,7 @@ export class ARSRollSkill extends ARSRollCombat {
             }
         });
 
-        // dex/armor based modifiers for thief skills
+        // advanced_automation: dex/armor based modifiers for thief skills - only fall into this if skill is 'thief' grouped
         if (isThiefSkill) this._thiefSkillsDexAndArmorAdjustments(bonusFormula, rollData);
 
         const modFormula = this.skill.system.features.modifiers.formula ? this.skill.system.features.modifiers.formula : 0;
@@ -1366,7 +1366,7 @@ export class ARSRollSkill extends ARSRollCombat {
         }
     }
 
-    // thief skills: extended automation for dex/armor based modifiers (table 28/29 phb)
+    // advanced_automation: thief skills: extended automation for dex/armor based modifiers (table 28/29 phb)
     _thiefSkillsDexAndArmorAdjustments(bonusFormula, rollData) {
         const actor = this.actor;
         const skill = this.skill;

@@ -3145,13 +3145,15 @@ ARS.defaultStatusEffects = [
     },
 ];
 
-// thief_skills_update: spencerg - variant2 = table 27 - misc mods for thief skills based on dex and armor
+// #region advanced_automation: encapsulate all of these extended features behind an 'advanced automation' series of options
+
+// misc mods for thief skills based on dex
 ARS.thiefSkillDexAdjustments = {
     // ARS
     0: {},
     // variant 1
     1: {},
-    // variant 2
+    // variant 2 - table 28
     2: {
         0: ['pick pockets', 'open locks', 'find/remove traps', 'move silently', 'hide in shadows'],
         1: [-15, -10, -10, -20, -10],
@@ -3172,16 +3174,17 @@ ARS.thiefSkillDexAdjustments = {
         16: [0, 5, 0, 0, 0],
         17: [5, 10, 0, 5, 5],
         18: [10, 15, 5, 10, 10],
-        19: [15, 20, 10, 15, 15]
-    }
+        19: [15, 20, 10, 15, 15],
+    },
 };
 
+// misc mods for thief skills based on armor worn
 ARS.thiefSkillArmorAdjustments = {
     // ARS
     0: {},
     // variant 1
     1: {},
-    // variant 2
+    // variant 2 - table 29
     2: {
         0: ['none', 'elven', 'leather'],
         'pick pockets': [5, -20, -30],
@@ -3190,6 +3193,163 @@ ARS.thiefSkillArmorAdjustments = {
         'move silently': [10, -10, -20],
         'hide in shadows': [5, -10, -20],
         'detect noise': [0, -5, -10],
-        'climb walls': [10, -20, -30]
+        'climb walls': [10, -20, -30],
+    },
+};
+
+// punching, wrestling, martial arts, overbear and various other modifiers
+ARS.martialCombat = {
+    // ARS
+    0: {},
+    // variant 1
+    1: {},
+    // variant 2
+    2: {
+        punching: {
+            20: ['Haymaker', '2', '10'],
+            19: ['Wild swing', '0', '1'],
+            18: ['Rabbit punch', '1', '3'],
+            17: ['Kidney punch', '1', '5'],
+            16: ['Glancing blow', '1', '2'],
+            15: ['Jab', '2', '6'],
+            14: ['Uppercut', '1', '8'],
+            13: ['Hook', '2', '9'],
+            12: ['Kidney punch', '1', '5'],
+            11: ['Hook', '2', '10'],
+            10: ['Glancing blow', '1', '3'],
+            9: ['Combination', '1', '10'],
+            8: ['Uppercut', '1', '9'],
+            7: ['Combination', '2', '10'],
+            6: ['Jab', '2', '8'],
+            5: ['Glancing blow', '1', '3'],
+            4: ['Rabbit punch', '2', '5'],
+            3: ['Hook', '2', '12'],
+            2: ['Uppercut', '2', '15'],
+            1: ['Wild swing', '0', '2'],
+            0: ['Haymaker', '2', '25'],
+        },
+
+        martialArts: {
+            20: ['Head Punch', '3', '15'],
+            19: ['High Kick', '2', '10'],
+            18: ['Vitals-Kick', '2', '8'],
+            17: ['Vitals-Punch', '2', '5'],
+            16: ['Head Bash', '2', '5'],
+            15: ['Side Kick', '1', '3'],
+            14: ['Elbow Shot', '1', '1'],
+            13: ['Body-Punch', '1', '2'],
+            12: ['Low Kick', '1', '1'],
+            11: ['Graze', '0', '1'],
+            10: ['Body-Punch', '1', '2'],
+            9: ['Low Kick', '1', '1'],
+            8: ['Body-Punch', '1', '2'],
+            7: ['Knee-Shot', '1', '3'],
+            6: ['Side Kick', '1', '5'],
+            5: ['Head Bash', '1', '10'],
+            4: ['Vitals-Punch', '2', '10'],
+            3: ['Vitals-Kick', '2', '15'],
+            2: ['High Kick', '2', '20'],
+            1: ['Head Punch', '3', '30'],
+            0: ['Head Punch', '3', '30'],
+        },
+
+        wrestling: {
+            20: ['Bear hug', '2', '10', 'Restrained'],
+            19: ['Arm twist', '0', '1', ''],
+            18: ['Kick', '1', '3', ''],
+            17: ['Trip', '1', '5', ''],
+            16: ['Elbow smash', '1', '2', ''],
+            15: ['Arm lock', '2', '6', 'Restrained'],
+            14: ['Leg twist', '1', '8', ''],
+            13: ['Leg lock', '2', '9', 'Restrained'],
+            12: ['Throw', '1', '5', 'Break'],
+            11: ['Gouge', '2', '10', 'Break'],
+            10: ['Elbow smash', '1', '3', ''],
+            9: ['Leg lock', '1', '10', 'Restrained'],
+            8: ['Headlock', '1', '9', 'Restrained'],
+            7: ['Throw', '2', '10', 'Break'],
+            6: ['Gouge', '2', '8', 'Break'],
+            5: ['Kick', '1', '3', ''],
+            4: ['Arm lock', '2', '5', 'Restrained'],
+            3: ['Gouge', '2', '12', 'Break'],
+            2: ['Headlock', '2', '15', ''],
+            1: ['Leg twist', '0', '2', ''],
+            0: ['Bearhug', '2', '25', 'Restrained'],
+        },
+
+        wrestleInArmorPenalities: {
+            ['studded leather']: -1,
+            ['ring mail']: -2,
+            ['ringmail']: -2,
+            ['scale mail']: -2,
+            ['scalemail']: -2,
+            ['brigandine']: -2,
+            ['chain mail']: -2,
+            ['chainmail']: -2,
+            ['chain']: -2,
+            ['bronze plate mail']: -5,
+            ['banded mail']: -5,
+            ['bandedmail']: -5,
+            ['splint mail']: -5,
+            ['splintmail']: -5,
+            ['splint']: -5,
+            ['half plate']: -5,
+            ['field plate']: -8,
+            ['full plate']: -10,
+            ['plate mail']: -5,
+            ['platemail']: -5,
+            ['plate']: -5,
+        }         
     }
 };
+
+// misc rules implementations
+ARS.optionalRules = {
+    // ARS
+    0: {},
+    // variant 1
+    1: {},
+    // variant 2
+    2: {
+        dexPenalitiesForArmor: {
+            ['robes']: 0,
+            ['garments']: 0,
+            ['studded leather']: -1,
+            ['leather armor']: 0,
+            ['padded armor']: 0,
+            ['ring mail']: -1,
+            ['ringmail']: -1,
+            ['scale mail']: -2,
+            ['scalemail']: -2,
+            ['hide armor']: -3,
+            ['brigandine']: -2,
+            ['chain mail']: -2,
+            ['chainmail']: -2,
+            ['chain']: -2,
+            ['bronze plate mail']: -3,
+            ['banded mail']: -2,
+            ['bandedmail']: -2,
+            ['splint mail']: -2,
+            ['splintmail']: -2,
+            ['splint']: -2,
+            ['half plate']: -2,
+            ['field plate']: -3,
+            ['full plate']: -3,
+            ['plate mail']: -3,
+            ['platemail']: -3,
+            ['plate']: -3,
+            ['buckler']: 0,
+            ['small shield']: -1,
+            ['shield, small']: -1,
+            ['medium shield']: -2,
+            ['shield, medium']: -2,
+            ['body shield']: -3,
+            ['shield, body']: -3,
+            ['tower shield']: -4,
+            ['shield, tower']: -4,
+            ['shield']: -1,
+        }
+    }
+};
+
+// #endregion
