@@ -2850,7 +2850,7 @@ th.npc-data-label {
   color: black;
 }
 .chatCard-hpadjustment .hpadjustment.hpheal {
-  background-color: var(--ars_success_green);
+  background-color: var(--ars_success_header_green);
   color: white;
 }
 
