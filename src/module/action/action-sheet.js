@@ -120,7 +120,7 @@ export class ActionSheet extends FormApplication {
          * this.action.save() worked for all other values... *shrug*
          */
         await ARSActionGroup.saveGroup(this.action.parentGroup);
-        // await this.action();
+        // await this.action.save();
         // this.render(true);
     }
 
