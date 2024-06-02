@@ -905,10 +905,11 @@ export class ARSActorSheet extends ActorSheet {
                 const itemData = {
                     name: name,
                     type: 'skill',
-                    data: {
+                    system: {
                         features: {
                             type: rollType,
                             target: targetValue,
+                            ability: 'none',
                             formula: rollFormula,
                         },
                     },
