@@ -2447,10 +2447,17 @@ export class ARSActor extends Actor {
         // reset daily actions on actor directly
         const actionBundle = foundry.utils.deepClone(this.system.actions) || [];
         for (let act = 0; act < actionBundle.length; act++) {
+            const action = this.system.actions[act];
+
+            // Check if action exists and its parent is identified
+            if (!action || (!action.parent && !action.parent?.isIdentifiedRaw)) continue;
+
+            // Check if reusetime is daily and set count value to 0
             if (actionBundle[act].resource.reusetime === 'daily') {
                 actionBundle[act].resource.count.value = 0;
             }
         }
+
         await this.update({
             'system.spellInfo.memorization': memBundle,
             'system.actions': actionBundle,
@@ -2458,8 +2465,10 @@ export class ARSActor extends Actor {
 
         // scan invenfory of actor for items with daily resets
         for (const item of this.items) {
-            if (item.system?.charges?.reuse === 'daily') {
-                item.update({ 'system.charges.value': 0 });
+            if (item.isIdentifiedRaw) {
+                if (item.system?.charges?.reuse === 'daily') {
+                    item.update({ 'system.charges.value': 0 });
+                }
             }
         }
 
