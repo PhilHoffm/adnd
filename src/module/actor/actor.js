@@ -2426,19 +2426,22 @@ export class ARSActor extends Actor {
         // reset all spell memorizations
         const memBundle = foundry.utils.deepClone(this.system.spellInfo.memorization);
         for (const spellType of ['arcane', 'divine']) {
-            for (let level = 0; level < memBundle[spellType].length; level++) {
-                for (let slot = 0; slot < Object.values(memBundle[spellType][level]).length; slot++) {
+            const spellLevels = Object.keys(memBundle[spellType]);
+            for (const level of spellLevels) {
+                const spellSlots = Object.keys(memBundle[spellType][level]);
+                for (const slot of spellSlots) {
                     memBundle[spellType][level][slot].cast = false;
 
                     // refresh spell info
                     const spellId = memBundle[spellType][level][slot].id;
                     let spellItem = this.getEmbeddedDocument('Item', spellId);
-                    // spell isnt local so we check the global list
+                    // spell isn't local so we check the global list
                     if (!spellItem) spellItem = await utilitiesManager.getItem(spellId);
                     if (spellItem) memBundle[spellType][level][slot].spellItem = spellItem.toObject();
                 }
             }
         }
+
         //
 
         // reset daily actions on actor directly
@@ -2448,7 +2451,7 @@ export class ARSActor extends Actor {
                 actionBundle[act].resource.count.value = 0;
             }
         }
-        this.update({
+        await this.update({
             'system.spellInfo.memorization': memBundle,
             'system.actions': actionBundle,
         });
