@@ -631,6 +631,46 @@ export class ARSActionGroup {
         source.actionGroups = actionGroups;
         return actionGroups;
     }
+
+    /**
+     *
+     * Save a specific ActionGroup.
+     * @param {ARSActionGroup} actionGroup - The ActionGroup to be saved.
+     * @returns {Promise<void>}
+     *
+     */
+    static async saveGroup(actionGroup) {
+        if (!(actionGroup instanceof ARSActionGroup)) {
+            throw new Error('Invalid ActionGroup provided');
+        }
+
+        const serializedGroup = actionGroup.serialize();
+        console.log('Saving specific ActionGroup', { serializedGroup });
+
+        // Assuming 'source' here refers to the actor or item the ActionGroup belongs to.
+        const source = actionGroup.source;
+        if (!source) {
+            throw new Error('ActionGroup has no source to save to');
+        }
+
+        // Find the specific action group within the source's action groups
+        const existingGroups = source.system.actionGroups || [];
+        const groupIndex = existingGroups.findIndex((group) => group.id === serializedGroup.id);
+
+        if (groupIndex !== -1) {
+            // Update the existing action group
+            existingGroups[groupIndex] = serializedGroup;
+        } else {
+            // Add the new action group
+            existingGroups.push(serializedGroup);
+        }
+
+        await source.update({ 'system.actionGroups': existingGroups });
+
+        // Optionally, re-load the action groups to ensure consistency
+        // ARSActionGroup.loadAll(source);
+    }
+
     //convenience function to save all from a actionGroup entry
     save() {
         return ARSActionGroup.saveAll(this.source);

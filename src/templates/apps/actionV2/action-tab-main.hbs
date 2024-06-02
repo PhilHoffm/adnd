@@ -469,6 +469,8 @@
         </div>
         <div class="changes-list">
             {{#each action.effect.changes as |change i|}}
+                {{log "change = " change}}
+                {{log "index = " i}}
                 <li class="effect-change flexrow" data-index="{{i}}">
 
                     <div style="flex-grow: 2;" class="key">
@@ -486,8 +488,8 @@
                         </select>
                     </div>
                     <div style="flex-grow: 2;" class="value">
-                        <textarea class="action-effect-value" type="text"
-                            name="effect.changes.{{i}}.value">{{change.value}}</textarea>
+                        <textarea class="action-effect-value" type="text" name="effect.changes.{{i}}.value"
+                            value="{{change.value}}">{{change.value}}</textarea>
                     </div>
                     <div class="effect-controls">
                         <a class="effect-control" data-action="delete"><i class="fas fa-trash"></i></a>

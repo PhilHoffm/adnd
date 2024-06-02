@@ -12,14 +12,17 @@ export class ActionSheet extends FormApplication {
         return foundry.utils.mergeObject(super.defaultOptions, {
             classes: ['ars', 'action-sheet'],
             closeOnSubmit: true,
-            width: 500,
-            height: 350,
+            // width: 500,
+            // height: 350,
+            width: 'auto',
+            height: 'auto',
             // id: 'action-sheet',
             resizable: true,
             // submitOnChange: true,
             // submitOnClose: true,
             template: 'systems/ars/templates/apps/actionV2/action-sheet.hbs',
             title: 'Action',
+            scrollY: ['.sheet-body'],
             tabs: [
                 {
                     navSelector: '.sheet-tabs',
@@ -63,9 +66,19 @@ export class ActionSheet extends FormApplication {
 
         html.find('.general-properties-controls').click(this._manageProperties.bind(this));
 
-        html.find('.changes-list .effect-change .effect-change-key').change((event) => this._updateKeyValue(event));
+        html.find('.changes-list .effect-change .effect-change-key').change((event) =>
+            this._updateEffectChangeProperties(event)
+        );
     }
 
+    static _MIN_EFFECT_WIDTH = 550;
+
+    _render(force, options) {
+        if (this.action.type === 'effect') {
+            options.width = this.constructor._MIN_EFFECT_WIDTH;
+        }
+        return super._render(force, options);
+    }
     /** @override */
     async getData() {
         let context = {
@@ -86,17 +99,29 @@ export class ActionSheet extends FormApplication {
 
     /* -------------------------------------------- */
 
+    // async _onSubmit(event) {
+    //     event.preventDefault();
+    //     const formData = new FormData(event.target);
+    //     console.log('_onSubmit=', { event,formData });
+    // }
     /** @override */
     async _updateObject(event, formData) {
-        console.log('_updateObject=', { event, formData }, this.action);
+        console.log('_updateObject=', { event, formData });
+
         for (const [key, value] of Object.entries(formData)) {
-            console.log('_updateObject=', { key, value }, this.action);
+            console.log('_updateObject=', { key, value });
             foundry.utils.setProperty(this.action, key, value);
         }
-        // const action = this.action.parentGroup.actions.get(this.action.id);
-        await this.action.save();
-        // await ARSActionGroup.saveAll(this.action.source);
-        this.render(true);
+        /**
+         * I am not sure why the action source effect.changes.* version
+         * of this action is not the same as this.action but to save it
+         * so that it is I had to create a save of the parentGroup.
+         *
+         * this.action.save() worked for all other values... *shrug*
+         */
+        await ARSActionGroup.saveGroup(this.action.parentGroup);
+        // await this.action();
+        // this.render(true);
     }
 
     /**
@@ -107,13 +132,13 @@ export class ActionSheet extends FormApplication {
      *
      * @param {*} event
      */
-    async _updateKeyValue(event) {
-        // console.log("action-sheet.js _updateKeyValue-------------->", { event }, this);
+    async _updateEffectChangeProperties(event) {
+        // console.log("action-sheet.js _updateEffectChangeProperties-------------->", { event }, this);
         const element = event.currentTarget;
         const value = element.value;
         const li = element.closest('li');
         const index = li.dataset.index;
-        console.log('action-sheet.js _updateKeyValue', { element, value, li, index });
+        console.log('action-sheet.js _updateEffectChangeProperties', { element, value, li, index });
         if (value) {
             const findObjectByName = (arr, name) => {
                 return arr.find((obj) => obj.name === name);
@@ -123,19 +148,13 @@ export class ActionSheet extends FormApplication {
             // const details = game.ars.config.selectEffectKeys.find((a) => a.name === value);
             const details = findObjectByName(game.ars.config.selectEffectKeys, value);
             if (details) {
-                console.log('action-sheet.js _updateKeyValue', { details }, this);
+                console.log('action-sheet.js _updateEffectChangeProperties', { details }, this);
                 this.action.effect.changes[index] = {
                     key: details.name,
                     mode: details.mode,
                     value: details.value,
                 };
-
-                //BUG: for some reason the action isnt the same and this fixes it as a hack. look at this later
-                // const action = this.action.parentGroup.actions.get(this.action.id);
-
-                await this.action.save();
-                // this.action.parentGroup.load();
-                // this.render();
+                this.render();
             }
         }
     }
