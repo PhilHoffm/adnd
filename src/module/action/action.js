@@ -750,13 +750,16 @@ export async function manageActions(event, object) {
     // const effectId = li.dataset.effectId;
     const sourceitemUuid = li.dataset.sourceitemUuid;
 
+    // find the source of this actionGroup
     const sourceObject = sourceitemUuid ? await fromUuid(sourceitemUuid) : object;
 
+    // find the actionGroup
     const actionGroup = sourceObject.actionGroups.get(actionGroupId);
 
+    // find the action in the group
     const action = actionGroup.actions.get(actionId) ?? undefined;
 
-    console.log('action.js manageActions', { sourceObject, element, dataset, li, actionToPerform, actionGroup });
+    console.log('action.js manageActions', { sourceObject, element, dataset, li, actionToPerform, actionGroup, action });
     switch (actionToPerform) {
         case 'create':
             actionGroup.add(new ARSAction(sourceObject, { name: `${actionGroup.name}`, speed: 0 }));
