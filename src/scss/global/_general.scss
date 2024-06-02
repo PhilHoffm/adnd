@@ -208,6 +208,21 @@ ol.subdirectory {
 //     max-height: 35%;
 // }
 
+// todo: I'm going to play with this more
+// .check-status-block::after {
+//     content: 'VS';
+//     font-size: 1.2em;
+//     font-weight: 800;
+//     background-color: var(--ars_success_green);
+//     position: relative;     
+//     background: #e1e9db;   
+//     width: 25px;
+// }
+// .failedCheck .check-status-block::after {
+//     background-color: var(--ars_failure_red);
+// }
+
+
 // compendium sidebar tweaks
 .compendium-sidebar .directory-item.compendium .compendium-name {
     flex: none;

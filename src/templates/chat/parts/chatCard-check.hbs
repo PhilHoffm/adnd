@@ -46,19 +46,20 @@
                     <div style="display: flex; align-items: left" class="check-status-block">
                         <div class="left-side flexcol">
                             <div class="check-roll-label">
-                                {{roll.label}}
+                                <a data-tooltip="{{total}}">Total: {{total}}</a>
                             </div>
                             <div>
-                                {{#if checkAgainstName}}{{checkAgainstName}}{{/if}}
+                                {{roll.label}}
+                                {{!-- {{#if checkAgainstName}}{{checkAgainstName}}{{/if}} --}}
                             </div>
                         </div>
                         <div class="right-side flexcol">
-                            <div class="check-test">
+                            <div class="check-test"> 
                                 <a data-tooltip="{{roll.checkTargetFormula}}">{{localize "ARS.target"}}
                                     {{targetnumber}}</a>
                             </div>
                             <div>
-                                {{#if difference}}by {{difference}}{{/if}}
+                                {{#if difference}}{{#if passedcheck}}{{localize "ARS.succeeded"}}{{else}}{{localize "ARS.failed"}}{{/if}} by {{difference}}{{/if}}
                             </div>
                         </div>
                     </div>

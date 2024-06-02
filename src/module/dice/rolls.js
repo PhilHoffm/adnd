@@ -1339,7 +1339,7 @@ export class ARSRollSkill extends ARSRollCombat {
         let bonusFormula = [];
         let rollData = {};
         const skill = this.skill;
-        const isThiefSkill = skill.system.groups === 'Thief';
+        const isRogueSkill = skill?.getIsRogueSkill;
 
         ['class', 'background', 'ability', 'armor', 'item', 'race', 'other'].forEach((modType) => {
             if (this.skill.system.features.modifiers[modType]) {
@@ -1352,7 +1352,7 @@ export class ARSRollSkill extends ARSRollCombat {
         });
 
         // advanced_automation: dex/armor based modifiers for thief skills - only fall into this if skill is 'thief' grouped
-        if (isThiefSkill) this._thiefSkillsDexAndArmorAdjustments(bonusFormula, rollData);
+        if (isRogueSkill) this._thiefSkillsDexAndArmorAdjustments(bonusFormula, rollData);
 
         const modFormula = this.skill.system.features.modifiers.formula ? this.skill.system.features.modifiers.formula : 0;
         let modRoll = modFormula ? utilitiesManager.evaluateFormulaValueSync(modFormula, this.actor.getRollData()) : '';
@@ -1402,7 +1402,7 @@ export class ARSRollSkill extends ARSRollCombat {
         } else {
             return;
         }
-
+        
         const formulaKey = `rogue_armor_mod`;
         const formulaValue = armorMod;
         bonusFormula.push(`@${formulaKey}`);
@@ -1482,9 +1482,12 @@ export class ARSRollSkill extends ARSRollCombat {
         let formula = '';
         const formulaTypes = [situational, checkEffectFormula, skillEffectFormula, skillModFormula, skillFormulaFromEquipment];
         let rollData = foundry.utils.deepClone(this.rollData);
+        let totalMod = 0; // look: this property is only used for roguelike skills (points based)
         formulaTypes.forEach((ft) => {
             if (ft && ft?.formula?.length) {
                 formula += ' + ' + ft.formula.join(' + ');
+                const sumValues = Object.values(ft.rollData).reduce((a, b) => a + b, 0);
+                totalMod += sumValues;
                 rollData = foundry.utils.mergeObject(rollData, ft.rollData);
             }
         });
@@ -1493,6 +1496,7 @@ export class ARSRollSkill extends ARSRollCombat {
         }
         // rework the formula/terms for the modifiers.
         if (formula) {
+            this.totalMod = totalMod;
             this.rawformula = formula;
             this.terms = this.constructor.parse(this.rawformula, rollData);
             this._formula = this.resetFormula();

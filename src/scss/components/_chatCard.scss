@@ -4,7 +4,8 @@
     padding: 2px;
 }
 
-.check-test {
+.check-test,
+.check-roll-label {
     margin-bottom: 10px;
 }
 .sheet-card .spell-details,
@@ -275,11 +276,11 @@
                     .left-side {
                         width: 50%;
                         border-right: 1px groove black;
-                        // text-align: left;
+                        padding: 0px 5px 5px 5px;
                     }
                     .right-side {
                         width: 50%;
-                        // text-align: right;
+                        padding: 0px 5px 5px 5px;
                     }
                 }
                 .succeedCheck {
