@@ -1314,7 +1314,7 @@ export class ARSRollSkill extends ARSRollCombat {
         // console.log('rolls.js ARSRollCheck constructor', { actorOrToken, skill, target, formula, rollData, options });
         formula = skill ? skill.system.features.formula : '';
         super(actorOrToken, undefined, target, formula, rollData, options);
-        this.label = `CHECK: ${skill?.name}`;
+        this.label = `Skill: ${skill?.name}`;
         this.skill = skill;
         if (skill) {
             this.abilityCheck = skill.system.features.ability !== 'none';
