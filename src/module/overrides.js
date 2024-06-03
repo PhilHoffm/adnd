@@ -236,7 +236,7 @@ export class ARSChatLog extends ChatLog {
                 await arsdmg.applyDamageAdjustments();
                 const diff = arsdmg.applyDamageToActor();
                 // // send damage chat message
-                arsdmg.sendDamageChatCard(diff, ' (Manually Applied)');
+                arsdmg.sendDamageChatCard(diff, {flavor: ' (Manually Applied)'});
             }
         }
 
