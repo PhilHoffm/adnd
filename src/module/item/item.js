@@ -694,4 +694,9 @@ export class ARSItem extends Item {
             await containedIn.update({ 'system.itemList': newBundle });
         }
     }
+
+    // determine if the item is a rogue skill
+    get getIsRogueSkill() {
+        return this?.system?.groups?.toLowerCase() === 'thief';        
+    }
 } // end ARSitem

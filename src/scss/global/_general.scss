@@ -109,6 +109,7 @@ legend {
     color: #fff;
     margin: 3px 0 3px 0;
     padding-left: 6px;
+    border-radius: 5px;
 }
 
 .general-subheader {
@@ -116,6 +117,8 @@ legend {
     font-weight: normal;
     background: var(--color-border-light-primary);
     padding: 3px;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
 }
 
 .general-footer {
@@ -164,6 +167,9 @@ input[disabled] {
     // border: 1px solid var(--color-border-light-tertiary) !important;
     background: var(--ars_highlight);
 }
+input[type='number'] {
+    padding-right: 0px !important;
+}
 
 ol.subdirectory {
     margin-left: 10px;
@@ -191,6 +197,10 @@ ol.subdirectory {
     display: none;
 }
 
+.compendium.directory .directory-header .header-banner {
+    background-image: none !important;
+}
+
 // experimental popout card - ensure its constrained down to only mini-hud popouts!
 // .ars.popoutCard {
 //     width: auto !important;
@@ -198,6 +208,20 @@ ol.subdirectory {
 //     max-width: 25%;
 //     height: auto !important;
 //     max-height: 35%;
+// }
+
+// todo: I'm going to play with this more
+// .check-status-block::after {
+//     content: 'VS';
+//     font-size: 1.2em;
+//     font-weight: 800;
+//     background-color: var(--ars_success_green);
+//     position: relative;
+//     background: #e1e9db;
+//     width: 25px;
+// }
+// .failedCheck .check-status-block::after {
+//     background-color: var(--ars_failure_red);
 // }
 
 // compendium sidebar tweaks
@@ -214,7 +238,7 @@ ol.subdirectory {
 
 // chat card tweaks - extensive
 .message-header.flexrow {
-    background: white;
+    // background: white;
     padding: 3px;
 }
 .attack-text-breakdown {
@@ -229,29 +253,16 @@ ol.subdirectory {
     text-align: left !important;
 }
 
-.dice-roll .dice-formula {
-    border: none;
-    box-shadow: none;
-}
-.dice-roll .dice-formula input {
-    background: #cccccc59;
-    border: 1px solid white;
-    box-shadow: none;
-    margin: 0 !important;
-}
-.dice-result > div {
-    background-color: var(--ars_dice_background);
-    flex: 0 0 100%;
-    position: relative;
-    margin: 0;
-    line-height: 24px;
-    text-align: center;
-    // background: rgba(0, 0, 0, 0.1);
-    border: 2px solid var(--color-border-light-2);
-    border-radius: 3px;
-    box-shadow: 0 0 2px #fff inset;
-    word-break: break-all;
-}
+// .dice-roll .dice-formula {
+//     border: none !important;
+//     box-shadow: none !important;
+// }
+// .dice-roll .dice-formula input {
+//     background: white;
+//     border: none;
+//     box-shadow: none;
+//     margin: 0 !important;
+// }
 
 // party sheet tweaks
 div.party-sidebar,

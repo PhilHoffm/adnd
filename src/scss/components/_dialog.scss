@@ -1,4 +1,10 @@
 .dialog {
+    select,
+    input[type],
+    textarea {
+        background: white;
+    }
+
     .dialog-content {
         .flexrow {
             align-items: center;
@@ -22,13 +28,14 @@
             }
         }
     }
+
     input[type='number']::-webkit-inner-spin-button {
         -webkit-appearance: auto;
         opacity: 1;
     }
     input[name='modifier'] {
         margin-left: 2px;
-        width: 25%;
+        width: 35%;
     }
 }
 
