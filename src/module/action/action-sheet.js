@@ -288,6 +288,7 @@ export class ActionSheet extends FormApplication {
      */
     async _manageProperties(event) {
         event.preventDefault();
+        // event.stopPropagation();
         const element = event.currentTarget;
         const dataset = element.dataset;
         const li = element.closest('li');
@@ -295,23 +296,20 @@ export class ActionSheet extends FormApplication {
         const actionCommand = dataset.action;
         const actionId = this.options.actionId;
 
-        // console.log("action-sheet.js _manageProperties", this.object);
+        console.log('action-sheet.js _manageProperties', this.object);
 
         switch (actionCommand) {
             case 'create':
-                await this._onSubmit(event); // do this first as we don't save items onchange (it's onclose)
                 this.action.properties.push('');
-                await this.action.save();
                 break;
 
             case 'remove':
                 if (index) {
-                    await this._onSubmit(event);
                     this.action.properties.splice(index, 1);
-                    await this.action.save();
                 }
                 break;
         }
+        this.render();
     }
     /* ----------------------------------------- */
 }
