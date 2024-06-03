@@ -419,11 +419,25 @@
     border-radius: 0px;
 }
 .chat-message {
+    position: relative;
     background-image: url(ui/frame_a.png) !important;
     background: white;
     background-size: 100% 100% !important;
     background-repeat: no-repeat;
     padding: 20px;
+}
+
+li.chat-message.message.flexcol.whisper::before,
+li.chat-message.message.flexcol.whisper.blind::before {
+    position: absolute;
+    top: 6px;
+    margin-left: 2px;
+}
+li.chat-message.message.flexcol.whisper::before {
+    content: 'Private';
+}
+li.chat-message.message.flexcol.whisper.blind::before {
+    content: 'Blind';
 }
 
 .chat-message .action-name {
