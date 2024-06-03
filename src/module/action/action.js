@@ -114,9 +114,10 @@ export class ARSAction {
      * @param {Number} atIndex sort index number
      *
      */
-    constructor(source = {}, data = {}, atIndex = 0) {
+    constructor(source = {}, data = {}) {
         this.source = source;
-        this.sort = atIndex;
+        // this.sort = atIndex ? atIndex : 0;
+        this.sort = data.sort ?? undefined;
         if (data.name) {
             this.name = data.name;
         } else if (source?.name) {
@@ -327,18 +328,20 @@ export class ARSAction {
         }
 
         const actions = {};
-
+        let sortOrder = 1;
         // First loop: Create ARSAction instances and group them by name
         for (const action of bundle) {
             if (!action || !action.name) {
                 throw new Error('Invalid action structure in bundle');
             }
 
-            const newAction = new ARSAction(actionSource, action, action?.sort ? action.sort : action?.index);
+            const newAction = new ARSAction(actionSource, action);
             if (!actions[action.name]) {
                 actions[action.name] = [];
             }
+            newAction.sort = sortOrder;
             actions[action.name].push(newAction);
+            sortOrder++;
         }
 
         const actionGroups = new Map();
@@ -414,6 +417,7 @@ export class ARSActionGroup {
         const item = object instanceof ARSItem ? object : undefined;
 
         let speedTop = 0;
+        let sortOrder = 1;
 
         // Iterate over each action to configure and evaluate its properties.
         actions.forEach((action) => {
@@ -449,7 +453,10 @@ export class ARSActionGroup {
                     hasUses = utilitiesManager.getActionCharges(actor, item, action);
                 }
             }
+            if (!action.sort) action.sort = sortOrder;
             this.add(action);
+
+            sortOrder++;
         });
 
         this.speed = speedTop;

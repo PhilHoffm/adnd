@@ -694,11 +694,8 @@ export async function getActionGroupDetails(actionGroup, title = 'Edit Action Gr
                     callback: (event, button, dialog) => {
                         const form = button.form;
                         let actionGroupName = form.actionGroupName.value ?? actionGroup.name;
-                        let actionGroupSpeed = parseInt(form.actionGroupSpeed.value) || actionGroup.speed;
-
                         const result = {
                             name: actionGroupName,
-                            speed: actionGroupSpeed,
                         };
 
                         resolve(result);

@@ -1100,7 +1100,7 @@ export class ARSRollDamage extends ARSRollCombat {
 
         if (this.damageStyle === 'double') this.alter(2, 0);
         const roll = await this.roll(rollOptions);
-        // if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, utilitiesManager.diceRollModeVisibility(this.rollMode));
+        if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, utilitiesManager.diceRollModeVisibility(this.rollMode));
 
         return roll;
     }

@@ -456,7 +456,7 @@ export class ARSDice {
             const diff = arsdmg.applyDamageToActor();
             // send damage chat message
             let weaponDmgFlavor = damageDiceRoll.damageStyle != 'normal' ? damageDiceRoll.damageStyle : '';
-            arsdmg.sendDamageChatCard(diff, weaponDmgFlavor);
+            arsdmg.sendDamageChatCard(diff, { flavor: weaponDmgFlavor, showRolls: false });
 
             // if we have other damage on weapon process with simple rolls
             if (damageDiceRoll.formulas.length > 1) {
@@ -490,7 +490,7 @@ export class ARSDice {
                     // console.log('dice.js makeDamageRoll', { dmgOther, _rolledOtherDMG });
                     // send damage chat message
                     const otherDiff = dmgOther.applyDamageToActor();
-                    dmgOther.sendDamageChatCard(otherDiff, 'Other');
+                    dmgOther.sendDamageChatCard(otherDiff, { flavor: 'Other', showRolls: false });
                 }
             }
         }

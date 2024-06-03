@@ -779,7 +779,7 @@ export async function manageEffectExpirations(worldTime) {
         console.log('dice.js makeDamageRoll', { dmg, _rolledDamage });
         // send damage chat message
         const otherDiff = dmg.applyDamageToActor();
-        dmg.sendDamageChatCard(otherDiff, 'ONGOING', [actor]);
+        dmg.sendDamageChatCard(otherDiff, { flavor: ' ONGOING', showRolls: false, whisperActors: [actor] });
     }
 
     /**

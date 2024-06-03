@@ -456,8 +456,11 @@ export class ARSDamage {
      * @param {String} flavor
      * @param {Array} array of actors to send the message to privately
      */
-    async sendDamageChatCard(hpDifference, flavor = '', whisperActors = undefined) {
+    async sendDamageChatCard(hpDifference, options = { flavor: '', whisperActors: undefined, showRolls: true }) {
         const damageTypeLocalized = this.isDamage ? game.i18n.localize('ARS.damageTypes.' + this.damagetype) : '';
+        const whisperActors = options.whisperActors;
+        let flavor = options.flavor;
+        let showRolls = options.showRolls;
         // const diceHTMLToolTips = await this.roll.getTooltip();
         // if we absorned anyting, create a inser for that html
         const absorbedInformation = this.totalAbsorbed
@@ -536,7 +539,7 @@ export class ARSDamage {
             //         damageType: this.damagetype,
             //     },
             // },
-            rolls: [this.roll],
+            rolls: showRolls ? [this.roll] : [],
             rollMode: this.roll.rollMode ?? game.settings.get('core', 'rollMode'),
         };
         if (whisperTargets) {

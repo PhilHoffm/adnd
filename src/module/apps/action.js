@@ -592,7 +592,7 @@ export function onDragStart(event) {
         console.error('onDragStart: Invalid event or missing event properties.');
         return;
     }
-    console.log('item-sheet.js _onDragStart', { event });
+    console.log('action.js _onDragStart', { event });
     event.stopPropagation();
     const element = event.target;
     const listItem = element.closest('li');
@@ -606,13 +606,13 @@ export function onDragStart(event) {
         console.error('onDragStart: Missing necessary data attributes.');
         return;
     }
-    console.log('actor-sheet.js _onDragStart', { element, actionGroup, sourceUuid });
+    console.log('action.js _onDragStart', { element, actionGroup, sourceUuid });
     const dragData = {
         type: 'Action',
         uuid: sourceUuid,
         actionGroup,
     };
-    console.log('item-sheet.js _onDragStart', { dragData });
+    console.log('action.js _onDragStart', { dragData });
     event.dataTransfer.setData('text/plain', JSON.stringify(dragData));
     // const img = ARS.icons.general.actions.default;
     // const preview = DragDrop.createDragImage(img, 20, 20);

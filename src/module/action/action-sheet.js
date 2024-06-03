@@ -45,13 +45,11 @@ export class ActionSheet extends FormApplication {
 
         //look for changes here and accept.
         html.find('.action-type-select').change((event) => {
-            console.log('action-type-select', { event });
             this.action.type = event.target.value;
             this.render();
         });
-        html.find('.action-type-select').change((event) => {
-            console.log('action-type-select', { event });
-            this.action.type = event.target.value;
+        html.find('.action-resource-type').change((event) => {
+            this.action.resource.type = event.target.value;
             this.render();
         });
 
@@ -74,9 +72,12 @@ export class ActionSheet extends FormApplication {
     static _MIN_EFFECT_WIDTH = 550;
 
     _render(force, options) {
+        //ensure some minimum widths
         if (this.action.type === 'effect') {
             options.width = this.constructor._MIN_EFFECT_WIDTH;
         }
+        if (this._tabs[0].active == 'description') options.width = this.constructor._MIN_EFFECT_WIDTH;
+
         return super._render(force, options);
     }
     /** @override */
@@ -287,6 +288,7 @@ export class ActionSheet extends FormApplication {
      */
     async _manageProperties(event) {
         event.preventDefault();
+        // event.stopPropagation();
         const element = event.currentTarget;
         const dataset = element.dataset;
         const li = element.closest('li');
@@ -294,23 +296,20 @@ export class ActionSheet extends FormApplication {
         const actionCommand = dataset.action;
         const actionId = this.options.actionId;
 
-        // console.log("action-sheet.js _manageProperties", this.object);
+        console.log('action-sheet.js _manageProperties', this.object);
 
         switch (actionCommand) {
             case 'create':
-                await this._onSubmit(event); // do this first as we don't save items onchange (it's onclose)
                 this.action.properties.push('');
-                await this.action.save();
                 break;
 
             case 'remove':
                 if (index) {
-                    await this._onSubmit(event);
                     this.action.properties.splice(index, 1);
-                    await this.action.save();
                 }
                 break;
         }
+        this.render();
     }
     /* ----------------------------------------- */
 }
