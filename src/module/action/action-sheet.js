@@ -45,13 +45,11 @@ export class ActionSheet extends FormApplication {
 
         //look for changes here and accept.
         html.find('.action-type-select').change((event) => {
-            console.log('action-type-select', { event });
             this.action.type = event.target.value;
             this.render();
         });
-        html.find('.action-type-select').change((event) => {
-            console.log('action-type-select', { event });
-            this.action.type = event.target.value;
+        html.find('.action-resource-type').change((event) => {
+            this.action.resource.type = event.target.value;
             this.render();
         });
 

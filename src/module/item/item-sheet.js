@@ -52,6 +52,10 @@ export class ARSItemSheet extends ItemSheet {
             ],
             dragDrop: [
                 {
+                    dragSelector: '.action-move-control',
+                    dropSelector: '.action-move-control',
+                },
+                {
                     dragSelector: '.action-groupname',
                     dropSelector: null,
                 },
@@ -384,6 +388,7 @@ export class ARSItemSheet extends ItemSheet {
             manageActionGroups(event, this.item);
         });
 
+        // html.find('.action-move-control').
         // class-sheet
         html.find('.rank-controls').click(this.onManage_ClassRanks.bind(this));
 
@@ -453,17 +458,6 @@ export class ARSItemSheet extends ItemSheet {
     }
 
     /**
-     *
-     * Fires when someone drops a spell onto the actions tab.
-     * We copy the actions from the spell to the item directly
-     *
-     * @param {*} event
-     */
-    async _onDropAction(event) {
-        actionManager.onDropAction(event, this.item);
-    }
-
-    /**
      * Handle creating a new Owned Item for the actor using initial data defined in the HTML dataset
      * @param {Event} event   The originating click event
      * @private
@@ -506,92 +500,142 @@ export class ARSItemSheet extends ItemSheet {
      * @param {*} event
      */
     async _onDrop(event) {
-        event.preventDefault();
-        event.stopPropagation();
+        const classes = Array.from(event.currentTarget.classList);
+        if (classes.includes('action-move-control')) {
+            event.preventDefault();
+            // Get the dropped data (in case of text data, for example)
+            const data = event.dataTransfer.getData('text');
+            // Logging the dropped data for demonstration purposes
+            console.log('item-sheet.js _onDragDrop Dropped data:', data);
+            // get values
+            const context = JSON.parse(data);
+            const source = await fromUuid(context.sourceUuid);
+            const actionGroup = source.actionGroups.get(context.actionGroupId);
+            const action = actionGroup.actions.get(context.actionId);
+            console.log('item-sheet.js _onDragDrop', { source, actionGroup, action });
 
-        // console.log("item-sheet.js _onDrop event", event);
-        console.log('item-sheet.js _onDrop this', this);
-        let data;
-        try {
-            data = JSON.parse(event.dataTransfer.getData('text/plain'));
-            // if (data.type !== "Item" && data.type !== "Actor") return;
-        } catch (err) {
-            console.log(`item-sheet.js _onDrop error:${err}`);
-            console.log(event.dataTransfer.getData('text/plain'));
-            console.log(err);
-            return false;
-        }
+            const element = event.currentTarget;
+            const listItem = element.closest('li');
+            const actionId = listItem.dataset.actionId;
+            const actionGroupId = listItem.dataset.actionGroupId;
+            const sourceUuid = listItem.dataset.sourceitemUuid;
+            const targetSource = await fromUuid(sourceUuid);
+            const targetActionGroup = targetSource.actionGroups.get(actionGroupId);
+            const targetAction = targetActionGroup.actions.get(actionId);
 
-        console.log('item-sheet.js _onDrop ', { data });
+            console.log('item-sheet.js _onDragDrop', { targetSource, targetActionGroup, targetAction });
 
-        if (data.type === 'Item') {
-            if (['skill', 'proficiency', 'potion'].includes(this.type)) {
-                // skills dont have items in items
-            } else {
-                if (
-                    this.item.id !== data.id &&
-                    !this.object.system.itemList.find((entry) => {
-                        entry.id === data.id;
-                    })
-                ) {
-                    const bundle = foundry.utils.deepClone(this.object.system.itemList || []);
-                    bundle.push({
-                        // id: data.id ? data.id : data.uuid.split('.').pop(),
-                        id: data.id,
-                        uuid: data.uuid,
-                        sourceuuid: this.object.uuid,
-                    });
-                    console.log('item-sheet.js _onDrop itemList', bundle, data);
-                    this.object.update({ 'system.itemList': bundle });
-                } else {
-                    console.log('item-sheet.js _onDrop already there or is self !', { data }, this.item);
-                    ui.notifications.error(`Item already there or is self`);
-                }
-            }
-        } else if (data.type === 'Actor' && this.object.type === 'encounter') {
-            const npcBundle = foundry.utils.deepClone(this.object.system.npcList || []);
+            targetActionGroup.moveAction(action, targetAction);
+            await targetActionGroup.save();
 
-            let npc = foundry.utils.duplicate(game.ars.templates['npclist']);
-            if (npc.templates instanceof Array) {
-                npc.templates.forEach((t) => {
-                    npc = foundry.utils.mergeObject(npc, game.ars.templates.templates[t]);
-                });
-            }
-            let npcRecord = {};
-            if (data.pack) {
-                npcRecord = await game.packs.get(data.pack).getDocument(data.id);
-            } else {
-                npcRecord = data.id ? game.actors.get(data.id) : await fromUuid(data.uuid);
-            }
-
-            npc.name = npcRecord.name;
-            npc.id = npcRecord.id;
-            npc.uuid = npcRecord.uuid;
-            npc.img = npcRecord.img;
-            npc.count = 1;
-            npc.xp = npcRecord.system.xp.value;
-            npc.pack = npcRecord.pack;
-            npcBundle.push(npc);
-
-            this.object.update({ 'system.npcList': npcBundle });
+            // get target action details.
         } else {
-            // console.log("item-sheet.js _onDrop", data.type)
-        }
+            event.preventDefault();
+            event.stopPropagation();
+            // console.log("item-sheet.js _onDrop event", event);
+            console.log('item-sheet.js _onDrop this', this);
+            let data;
+            try {
+                data = JSON.parse(event.dataTransfer.getData('text/plain'));
+                // if (data.type !== "Item" && data.type !== "Actor") return;
+            } catch (err) {
+                console.log(`item-sheet.js _onDrop error:${err}`);
+                console.log(event.dataTransfer.getData('text/plain'));
+                console.log(err);
+                return false;
+            }
 
-        // let item = game.items.get(data.id);
-        // // await this.object.addAction(item.data);
-        // console.log("item-sheet.js", "_onDrop", "event.dataTransfer.getData('text/plain')", event.dataTransfer.getData('text/plain'))
-        // console.log("Drop completed", { item });
-        // console.log(item.data)
+            console.log('item-sheet.js _onDrop ', { data });
+
+            if (data.type === 'Item') {
+                if (['skill', 'proficiency', 'potion'].includes(this.type)) {
+                    // skills dont have items in items
+                } else {
+                    if (
+                        this.item.id !== data.id &&
+                        !this.object.system.itemList.find((entry) => {
+                            entry.id === data.id;
+                        })
+                    ) {
+                        const bundle = foundry.utils.deepClone(this.object.system.itemList || []);
+                        bundle.push({
+                            // id: data.id ? data.id : data.uuid.split('.').pop(),
+                            id: data.id,
+                            uuid: data.uuid,
+                            sourceuuid: this.object.uuid,
+                        });
+                        console.log('item-sheet.js _onDrop itemList', bundle, data);
+                        this.object.update({ 'system.itemList': bundle });
+                    } else {
+                        console.log('item-sheet.js _onDrop already there or is self !', { data }, this.item);
+                        ui.notifications.error(`Item already there or is self`);
+                    }
+                }
+            } else if (data.type === 'Actor' && this.object.type === 'encounter') {
+                const npcBundle = foundry.utils.deepClone(this.object.system.npcList || []);
+
+                let npc = foundry.utils.duplicate(game.ars.templates['npclist']);
+                if (npc.templates instanceof Array) {
+                    npc.templates.forEach((t) => {
+                        npc = foundry.utils.mergeObject(npc, game.ars.templates.templates[t]);
+                    });
+                }
+                let npcRecord = {};
+                if (data.pack) {
+                    npcRecord = await game.packs.get(data.pack).getDocument(data.id);
+                } else {
+                    npcRecord = data.id ? game.actors.get(data.id) : await fromUuid(data.uuid);
+                }
+
+                npc.name = npcRecord.name;
+                npc.id = npcRecord.id;
+                npc.uuid = npcRecord.uuid;
+                npc.img = npcRecord.img;
+                npc.count = 1;
+                npc.xp = npcRecord.system.xp.value;
+                npc.pack = npcRecord.pack;
+                npcBundle.push(npc);
+
+                this.object.update({ 'system.npcList': npcBundle });
+            } else {
+                // console.log("item-sheet.js _onDrop", data.type)
+            }
+
+            // let item = game.items.get(data.id);
+            // // await this.object.addAction(item.data);
+            // console.log("item-sheet.js", "_onDrop", "event.dataTransfer.getData('text/plain')", event.dataTransfer.getData('text/plain'))
+            // console.log("Drop completed", { item });
+            // console.log(item.data)
+        }
 
         return false;
     }
 
     _onDragStart(event) {
-        actionManager.onDragStart(event);
-    }
-    _onDragDrop(event) {
-        console.log('item-sheet.js _onDragDrop', { event });
+        console.log('item-sheet.js _onDragStart', { event });
+
+        const classes = Array.from(event.target.classList);
+        if (classes.includes('action-move-control')) {
+            console.log('Has action-move-control class');
+            event.stopPropagation();
+            const element = event.target;
+            const listItem = element.closest('li');
+            const actionId = listItem.dataset.actionId;
+            const actionGroupId = listItem.dataset.actionGroupId;
+            const sourceUuid = listItem.dataset.sourceitemUuid;
+            const dragData = {
+                type: 'Action',
+                sourceUuid: sourceUuid,
+                actionId: actionId,
+                actionGroupId: actionGroupId,
+            };
+            console.log('item-sheet.js _onDragStart', { dragData });
+            event.dataTransfer.setData('text/plain', JSON.stringify(dragData));
+            return false;
+        } // end action-move-control
+        else {
+            actionManager.onDragStart(event);
+        }
     }
     _canDragStart(event) {
         console.log('item-sheet.js _canDragStart', { event });
@@ -600,6 +644,22 @@ export class ARSItemSheet extends ItemSheet {
     _canDragDrop(event) {
         console.log('item-sheet.js _canDragDrop', { event });
         return this.item.isOwner;
+    }
+
+    /**
+     *
+     * Fires when someone drops a spell onto the actions tab.
+     * We copy the actions from the spell to the item directly
+     *
+     * @param {*} event
+     */
+    async _onDropAction(event) {
+        const classes = Array.from(event.currentTarget.classList);
+        if (classes.includes('action-move-control')) {
+            return false;
+        } else {
+            return actionManager.onDropAction(event, this.item);
+        }
     }
 
     /**

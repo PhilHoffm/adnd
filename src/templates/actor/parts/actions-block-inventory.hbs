@@ -13,6 +13,7 @@
 {{/if}}
 
 
+{{!-- V2 item actions --}}
 {{#each actor.items as |item id|}}
     {{#if item.actionGroups.size}}
         {{> "systems/ars/templates/apps/parts/actions-blockV2.hbs" actor=@root.actor actionGroups=item.actionGroups item=item}}

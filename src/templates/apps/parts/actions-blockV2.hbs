@@ -7,7 +7,7 @@
             <div
                 class="actionGroup action-list {{#if actionGroup.hasResource}}{{#if actionGroup.hasUses}}hasCharges{{else}}noCharges{{/if}}{{/if}}">
                 <div class="action">
-                    <li class="flexrow" data-sourceitem-id="{{../item.id}}"
+                    <li class="action-item flexrow" data-sourceitem-id="{{../item.id}}"
                         data-source-uuid="{{actionGroup.source.uuid}}" data-source-id="{{actionGroup.source.id}}"
                         data-action-group-id="{{actionGroup.id}}">
 
@@ -157,7 +157,7 @@
                                 {{!-- Controls (delete/edit) --}}
                                 <div class="action-control">
                                     {{!-- move --}}
-                                    <a class="action-controlsV2" data-action="move" data-tooltip="Move Action"><i
+                                    <a class="action-move-control" data-action="move" data-tooltip="Move Action"><i
                                             class="fa fa-arrows"></i></a>
                                     {{!-- edit --}}
                                     <a class="action-controlsV2" data-tooltip="Edit Item" data-action="edit"><i
