@@ -91,7 +91,7 @@
     }
 
     .hpadjustment.hpheal {
-        background-color: var(--ars_success_green);
+        background-color: var(--ars_success_header_green);
         color: white;
     }
 }
@@ -229,6 +229,7 @@
         .attack-result-block,
         .hpadjustment,
         .dice-flavor,
+        .sheet-card,
         .testResult {
             border-radius: 5px;
             .check-result {
@@ -275,11 +276,24 @@
                     padding-bottom: 5px;
                 }
             }
+            .action-card {
+                border-radius: 5px;
+                .chatCard-action {
+                    .action-card-image-title {
+                        .action-title {
+                            border-top-left-radius: 5px;
+                            border-top-right-radius: 5px;
+                        }
+                    }
+                }
+            }
         }
         // .weapon-card {
         //     background-color: rgb(201, 184, 165);
         // }
+
         .action-title {
+            color: red;
             font-size: 1.3em;
             text-align: center;
             padding: 14px;

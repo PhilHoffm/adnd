@@ -3,10 +3,10 @@
 
 {{#ifnoteq actionGroup.source.type 'spell'}}
     <div class="flexrow action-card-image-title">
-        <div class="a25-image" style="">
+        {{!-- <div class="a25-image" style="">
             <img src="{{#if actionGroup.img}}{{actionGroup.img}}{{else}}{{item.img}}{{/if}}"
                 data-tooltip="{{actionGroup.name}}" width="50" height="50" />
-        </div>
+        </div> --}}
         <div class="general-subheader action-title">
             {{#if item}}
                 {{#if item.isOwned}}
@@ -135,7 +135,7 @@
             {{/if}}
 
             {{#if (eq action.type 'effect')}}
-                {{!-- {{log "action.effect.tooltip" action}} --}}
+                {{log "action.effect EFFECT" action.effect}}
                 <button class="chatCard-button text-trunc" data-action="action-effect-roll"
                     data-tooltip="{{action.effect.toolTip}}">
                     <div class="flexrow">
@@ -157,7 +157,8 @@
                             <img class="" src="{{action.img}}" data-tooltip="{{action.name}}" />
                         </div>
                         <div class="center-text text-trunc">{{@root.item.name}}
-                            ({{#if action.misc}}{{{action.misc}}}{{else}}{{{action.effect.changes.0.key}}}{{/if}})</div>
+                            {{#if action.misc}}({{{action.misc}}}){{else}}{{#if action.effect.changes.0.key}}({{{action.effect.changes.0.key}}}){{/if}}{{/if}}
+                        </div>
                     </div>
                 </button>
             {{/if}}

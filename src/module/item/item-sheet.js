@@ -3,6 +3,8 @@ import { onManageActiveEffect, prepareActiveEffectCategories } from '../effect/e
 // import * as utils from "../utils.js";
 import * as actionManager from '../apps/action.js';
 import * as utilitiesManager from '../utilities.js';
+import { manageActionGroups, manageActions } from '../action/action.js';
+
 import * as debug from '../debug.js';
 import { ARSItem } from './item.js';
 
@@ -374,6 +376,13 @@ export class ARSItemSheet extends ItemSheet {
             this.object.update({ 'system.npcList': bundle });
         });
         html.find('.action-controls').click(this._onManage_action.bind(this));
+
+        html.find('.action-controlsV2').click((event) => {
+            manageActions(event, this.item);
+        });
+        html.find('.action-group-controlsV2').click((event) => {
+            manageActionGroups(event, this.item);
+        });
 
         // class-sheet
         html.find('.rank-controls').click(this.onManage_ClassRanks.bind(this));

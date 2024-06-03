@@ -237,6 +237,9 @@ export class ARSAction {
     //     };
     // }
 
+    get uuid() {
+        return `${this.source.uuid}.Action.${this.id}`;
+    }
     serialize() {
         // Extract the source UUID if available, otherwise use a placeholder
         const sourceUuid = this.source && this.source.uuid ? this.source.uuid : 'unknown-source';
@@ -258,8 +261,8 @@ export class ARSAction {
     }
 
     /** deserilize data into class based style for ease of use */
-    static deserialize(data = {}) {
-        const source = fromUuidSync(data.sourceuuid);
+    static deserialize(source, data = {}) {
+        // const source = fromUuidSync(data.sourceuuid);
         return new ARSAction(source, data);
     }
 
@@ -385,7 +388,7 @@ export class ARSActionGroup {
         // Initialize the instance with provided values or defaults.
         this.source = object;
         this.name = context?.name;
-        this.speedfactor = context?.speed;
+        this.speed = context?.speed;
         if (context.img) {
             this.img = context.img;
         } else if (object?.img) {
@@ -410,6 +413,8 @@ export class ARSActionGroup {
         const actor = object instanceof ARSActor ? object : object.actor;
         const item = object instanceof ARSItem ? object : undefined;
 
+        let speedTop = 0;
+
         // Iterate over each action to configure and evaluate its properties.
         actions.forEach((action) => {
             // Ensure each action is a valid object with necessary properties.
@@ -417,6 +422,8 @@ export class ARSActionGroup {
                 throw new Error('Invalid action structure. Each action must be an object with a `sort` property.');
             }
 
+            // track the highest speed
+            if (['cast', 'melee', 'ranged', 'thrown'].includes(action.type) && action.speed > speedTop) speedTop = action.speed;
             // property pointing to parent group the action resides in
             action.parentGroup = this;
 
@@ -442,8 +449,10 @@ export class ARSActionGroup {
                     hasUses = utilitiesManager.getActionCharges(actor, item, action);
                 }
             }
+            this.add(action);
         });
 
+        this.speed = speedTop;
         // Store flags as instance properties.
         this.hasMelee = hasMelee;
         this.hasCast = hasCast;
@@ -452,7 +461,7 @@ export class ARSActionGroup {
         this.hasUses = hasUses;
 
         // Add each action to the instance's Map for further processing or reference.
-        actions.forEach((action) => this.add(action));
+        // actions.forEach((action) => this.add(action));
 
         // Generate a unique ID for the instance for identification purposes.
         this.id = context.id ? context.id : foundry.utils.randomID(16);
@@ -554,28 +563,29 @@ export class ARSActionGroup {
             name: this.name,
             img: this.img ?? '',
             description: this.description ?? '',
-            speedfactor: this.speedfactor,
+            // speed: this.speed,
             actions: actionsSerialized,
             sourceuuid: this.source.uuid,
         };
     }
 
-    /** deserilize data into class based style for ease of use */
-    static deserialize(data = {}) {
-        const actions = [];
+    // /** deserilize data into class based style for ease of use */
+    // static deserialize(source, data = {}) {
+    //     const actions = [];
 
-        if (data.actions) {
-            for (const [id, action] of Object.entries(data.actions)) {
-                actions.push(action.deserialize());
-            }
-        }
+    //     if (data.actions) {
+    //         for (const [id, action] of Object.entries(data.actions)) {
+    //             actions.push(action.deserialize(source));
+    //         }
+    //     }
 
-        const source = fromUuidSync(data.sourceuuid);
-        return new ARSActionGroup(source, { id: data.id, name: data.name, speed: data.speedfactor }, actions);
-    }
+    //     // const source = fromUuidSync(data.sourceuuid);
+    //     return new ARSActionGroup(source, { id: data.id, name: data.name, speed: data.speed }, actions);
+    // }
 
     /** deserialize an array of serialized ARSActionGroup objects */
-    static deserializeGroups(serializedGroups = []) {
+    static deserializeGroups(source) {
+        const serializedGroups = source.system.actionGroups;
         if (!Array.isArray(serializedGroups)) {
             throw new Error('Expected an array of serialized groups');
         }
@@ -583,11 +593,11 @@ export class ARSActionGroup {
         const deserializedMap = new Map();
 
         serializedGroups.forEach((groupData) => {
-            const source = fromUuidSync(groupData.sourceuuid);
-            const actions = (groupData.actions || []).map((actionData) => ARSAction.deserialize(actionData));
+            // const source = fromUuidSync(groupData.sourceuuid);
+            const actions = (groupData.actions || []).map((actionData) => ARSAction.deserialize(source, actionData));
             const group = new ARSActionGroup(
                 source,
-                { id: groupData.id, name: groupData.name, speed: groupData.speedfactor },
+                { id: groupData.id, name: groupData.name, speed: groupData.speed },
                 actions
             );
             deserializedMap.set(groupData.id, group);
@@ -626,11 +636,51 @@ export class ARSActionGroup {
      * @returns @returns {Map(ARSActionGroup)}
      */
     static loadAll(source = undefined) {
-        const actionGroups = this.deserializeGroups(source.system.actionGroups);
+        const actionGroups = this.deserializeGroups(source);
         // set the top level map
         source.actionGroups = actionGroups;
         return actionGroups;
     }
+
+    /**
+     *
+     * Save a specific ActionGroup.
+     * @param {ARSActionGroup} actionGroup - The ActionGroup to be saved.
+     * @returns {Promise<void>}
+     *
+     */
+    static async saveGroup(actionGroup) {
+        if (!(actionGroup instanceof ARSActionGroup)) {
+            throw new Error('Invalid ActionGroup provided');
+        }
+
+        const serializedGroup = actionGroup.serialize();
+        console.log('Saving specific ActionGroup', { serializedGroup });
+
+        // Assuming 'source' here refers to the actor or item the ActionGroup belongs to.
+        const source = actionGroup.source;
+        if (!source) {
+            throw new Error('ActionGroup has no source to save to');
+        }
+
+        // Find the specific action group within the source's action groups
+        const existingGroups = source.system.actionGroups || [];
+        const groupIndex = existingGroups.findIndex((group) => group.id === serializedGroup.id);
+
+        if (groupIndex !== -1) {
+            // Update the existing action group
+            existingGroups[groupIndex] = serializedGroup;
+        } else {
+            // Add the new action group
+            existingGroups.push(serializedGroup);
+        }
+
+        await source.update({ 'system.actionGroups': existingGroups });
+
+        // Optionally, re-load the action groups to ensure consistency
+        // ARSActionGroup.loadAll(source);
+    }
+
     //convenience function to save all from a actionGroup entry
     save() {
         return ARSActionGroup.saveAll(this.source);
@@ -698,14 +748,21 @@ export async function manageActions(event, object) {
     const actionGroupId = li.dataset.actionGroupId;
     const actionId = li.dataset.actionId;
     // const effectId = li.dataset.effectId;
+    const sourceitemUuid = li.dataset.sourceitemUuid;
 
-    const actionGroup = object.actionGroups.get(actionGroupId);
+    // find the source of this actionGroup
+    const sourceObject = sourceitemUuid ? await fromUuid(sourceitemUuid) : object;
+
+    // find the actionGroup
+    const actionGroup = sourceObject.actionGroups.get(actionGroupId);
+
+    // find the action in the group
     const action = actionGroup.actions.get(actionId) ?? undefined;
 
-    console.log('action.js manageActions', { object, element, dataset, li, actionToPerform, actionGroup });
+    console.log('action.js manageActions', { sourceObject, element, dataset, li, actionToPerform, actionGroup, action });
     switch (actionToPerform) {
         case 'create':
-            actionGroup.add(new ARSAction(object, { name: `${actionGroup.name}`, speed: 0 }));
+            actionGroup.add(new ARSAction(sourceObject, { name: `${actionGroup.name}`, speed: 0 }));
             await actionGroup.save();
             break;
 
@@ -770,7 +827,6 @@ export async function manageActionGroups(event, object) {
         case 'edit':
             const result = await dialogManager.getActionGroupDetails(actionGroup, `Edit Action Group: ${actionGroup.name}`);
             if (result.name) actionGroup.name = result.name;
-            if (result.speed) actionGroup.speedfactor = result.speed;
             await actionGroup.save();
             break;
         default:

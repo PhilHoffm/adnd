@@ -176,7 +176,7 @@ export class ARSChatMessage extends ChatMessage {
 
         // Define a border color
         if (this.style === CONST.CHAT_MESSAGE_STYLES.OOC) {
-            messageData.borderColor = this.user?.color;
+            messageData.borderColor = this.author?.color;
         }
 
         // Render the chat message

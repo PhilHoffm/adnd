@@ -73,6 +73,31 @@ export class ARSCombatTracker extends CombatTracker {
     }
 
     /**
+     * Handle click events on Combat control buttons
+     * @private
+     * @param {Event} event   The originating mousedown event
+     */
+    async _onCombatControl(event) {
+        event.preventDefault();
+        const combat = this.viewed;
+        const ctrl = event.currentTarget;
+        if (ctrl.getAttribute('disabled')) return;
+        else ctrl.setAttribute('disabled', true);
+        try {
+            const fn = combat[ctrl.dataset.control];
+            if (fn) {
+                const processCommand =
+                    ctrl.dataset.control == 'nextRound'
+                        ? await dialogManager.confirm('Are you sure you want to advance to next round?')
+                        : true;
+                if (processCommand) await fn.bind(combat)();
+            }
+        } finally {
+            ctrl.removeAttribute('disabled');
+        }
+    }
+
+    /**
      * Handle a Combatant control toggle
      * @private
      * @param {Event} event   The originating mousedown event

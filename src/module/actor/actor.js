@@ -2426,37 +2426,49 @@ export class ARSActor extends Actor {
         // reset all spell memorizations
         const memBundle = foundry.utils.deepClone(this.system.spellInfo.memorization);
         for (const spellType of ['arcane', 'divine']) {
-            for (let level = 0; level < memBundle[spellType].length; level++) {
-                for (let slot = 0; slot < Object.values(memBundle[spellType][level]).length; slot++) {
+            const spellLevels = Object.keys(memBundle[spellType]);
+            for (const level of spellLevels) {
+                const spellSlots = Object.keys(memBundle[spellType][level]);
+                for (const slot of spellSlots) {
                     memBundle[spellType][level][slot].cast = false;
 
                     // refresh spell info
                     const spellId = memBundle[spellType][level][slot].id;
                     let spellItem = this.getEmbeddedDocument('Item', spellId);
-                    // spell isnt local so we check the global list
+                    // spell isn't local so we check the global list
                     if (!spellItem) spellItem = await utilitiesManager.getItem(spellId);
                     if (spellItem) memBundle[spellType][level][slot].spellItem = spellItem.toObject();
                 }
             }
         }
+
         //
 
         // reset daily actions on actor directly
         const actionBundle = foundry.utils.deepClone(this.system.actions) || [];
         for (let act = 0; act < actionBundle.length; act++) {
+            const action = this.system.actions[act];
+
+            // Check if action exists and its parent is identified
+            if (!action || (!action.parent && !action.parent?.isIdentifiedRaw)) continue;
+
+            // Check if reusetime is daily and set count value to 0
             if (actionBundle[act].resource.reusetime === 'daily') {
                 actionBundle[act].resource.count.value = 0;
             }
         }
-        this.update({
+
+        await this.update({
             'system.spellInfo.memorization': memBundle,
             'system.actions': actionBundle,
         });
 
         // scan invenfory of actor for items with daily resets
         for (const item of this.items) {
-            if (item.system?.charges?.reuse === 'daily') {
-                item.update({ 'system.charges.value': 0 });
+            if (item.isIdentifiedRaw) {
+                if (item.system?.charges?.reuse === 'daily') {
+                    item.update({ 'system.charges.value': 0 });
+                }
             }
         }
 
