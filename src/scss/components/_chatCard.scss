@@ -420,25 +420,12 @@
 }
 .chat-message {
     background-image: url(ui/frame_a.png) !important;
-    background-color: white !important;
+    background: white;
     background-size: 100% 100% !important;
     background-repeat: no-repeat;
     padding: 20px;
+}
 
-    // position: relative;
-    // box-sizing: border-box;
-    // width: 100%;
-    // min-height: 6em;
-    // margin-top: 5px;
-    // border: 15px solid black;
-    // border-image-source: url(https://app.roll20.net/images/dndstyling/vital-top.svg);
-    // border-image-slice: 35 15;
-    // border-image-width: auto;
-    // border-image-repeat: round;
-}
-.chat-message .message-content {
-    background: white;
-}
 .chat-message .action-name {
     padding: 5px;
 }
