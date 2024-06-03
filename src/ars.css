@@ -267,6 +267,10 @@ ol#combat-tracker .combatant {
   max-height: 50%;
 }
 
+img {
+  border-radius: 5px;
+}
+
 .window-app {
   font-family: "Arial", "Sans-serif";
 }

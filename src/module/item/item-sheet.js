@@ -98,6 +98,7 @@ export class ARSItemSheet extends ItemSheet {
         const baseData = await super.getData();
 
         const sheetData = {
+            useActionV2: game.ars.config.settings.useActionV2,
             isGM: game.user.isGM,
             isDM: game.user.isDM,
             owner: this.item.isOwner,

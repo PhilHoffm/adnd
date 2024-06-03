@@ -3,14 +3,18 @@
     data-vs-control="actions-{{tab}}">
     {{ localize "ARS.actions.actionsTitle" }} <a class="item-control action-controls action-create"
         data-tooltip="{{ localize "ARS.actions.create" }}" data-action="create"><i class="fas fa-plus"></i></a>
-    {{!-- v2 actions test --}}
-    <a class="action-group-controlsV2" data-tooltip="{{ localize "ARS.actions.create-group" }}" data-action="create"><i
-            class="fas fa-plus"></i></a>
+    {{#if useActionV2}}
+        {{!-- v2 actions test --}}
+        <a class="action-group-controlsV2" data-tooltip="{{ localize "ARS.actions.create-group" }}"
+            data-action="create"><i class="fas fa-plus"></i></a>
+    {{/if}}
 </div>
 <div class="action-block ars_clps_container">
     <div class="actions">
         {{> "systems/ars/templates/apps/parts/actions-block.hbs" actor=actor actions=system.actions actionList=system.actionList showActionHeader=true }}
-        {{> "systems/ars/templates/apps/parts/actions-blockV2.hbs" actor=actor actionGroups=actor.actionGroups}}
+        {{#if useActionV2}}
+            {{> "systems/ars/templates/apps/parts/actions-blockV2.hbs" actor=actor actionGroups=actor.actionGroups}}
+        {{/if}}
         {{> "systems/ars/templates/actor/parts/actions-block-inventory.hbs"}}
     </div>
 </div>

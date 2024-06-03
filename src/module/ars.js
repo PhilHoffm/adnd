@@ -137,8 +137,10 @@ Hooks.once('init', async function () {
     // ars config
     CONFIG.ARS = ARS;
 
+    // some templates remain for ranks, actions that will be around for awhile
     const ars_template = await fetch('/systems/ars/module/system/template.json');
     game.ars.templates = await ars_template.json();
+    //
 
     //
     /**
@@ -246,6 +248,9 @@ Hooks.once('init', async function () {
 
     CONFIG.Combat.initiative.formula = game.settings.get('ars', 'initiativeFormula');
     CONFIG.ARS.settings = {
+        // during debug of the action refactor we want to have it visible.
+        useActionV2: true,
+        //
         autohitfail: game.settings.get('ars', 'useAutoHitFailDice'),
         automateLighting: game.settings.get('ars', 'automateLighting'),
         automateVision: game.settings.get('ars', 'automateVision'),

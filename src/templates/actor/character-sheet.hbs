@@ -7,11 +7,12 @@
             <input style="height:100%; flex-grow: 3; font-size:1.5em; margin:1px;" name="name" type="text"
                 value="{{actor.name}}" placeholder="Name" />
 
-            <div class="flexrow" style="height: 60px; max-width: 30px;">
-                <a class="content-link" style="margin-bottom: auto; flex-basis: 15px;flex-grow:0;" draggable="true"
-                    data-uuid={{config.HELP.actor.character.uuid}} data-id={{config.HELP.actor.character.id}}
-                    data-type={{config.HELP.actor.character.type}} data-pack={{config.HELP.actor.character.pack}}
-                    data-tooltip="Documentation: Character Sheet"><i class="fas fa-file-lines"></i>?</a>
+            <div class="flexrow help-character-sheet" style="height: 60px; max-width: 30px;">
+                <a class="content-link" data-link="" style="margin-bottom: auto; flex-basis: 15px;flex-grow:0;"
+                    draggable="true" data-uuid={{config.HELP.actor.character.uuid}}
+                    data-id={{config.HELP.actor.character.id}} data-type={{config.HELP.actor.character.type}}
+                    data-pack={{config.HELP.actor.character.pack}} data-tooltip="Documentation: Character Sheet"><i
+                        class="fas fa-file-lines"></i>?</a>
                 {{#if game.user.isGM}}
                     <i data-tooltip="Clone Character to NPC"
                         style="margin-left: auto;margin-top: auto;flex-basis: 15px;flex-grow:0;"
@@ -33,7 +34,7 @@
                 <a class="item tab-item" data-tab="combat" data-tooltip="{{ localize "ARS.tabs.combat" }}">
                     <i class="fas fa-swords"></i>
                 </a>
-                
+
                 {{#if actor.hasSpellSlots}}
                     <a class="item tab-item" data-tab="spells" data-tooltip="{{ localize "ARS.tabs.spells" }}">
                         <i class="fas fa-book-reader"></i>

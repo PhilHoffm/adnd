@@ -66,6 +66,8 @@ export class ARSActorSheet extends ActorSheet {
 
         // Data bundle object contains all the necessary data for the actor sheet
         const dataBundle = {
+            useActionV2: game.ars.config.settings.useActionV2,
+            isDM: game.user.isDM,
             isGM: game.user.isGM,
             isNPC: this.actor.type === 'npc',
             isPC: this.actor.type === 'character',
