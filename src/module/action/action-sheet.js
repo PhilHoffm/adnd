@@ -72,9 +72,12 @@ export class ActionSheet extends FormApplication {
     static _MIN_EFFECT_WIDTH = 550;
 
     _render(force, options) {
+        //ensure some minimum widths
         if (this.action.type === 'effect') {
             options.width = this.constructor._MIN_EFFECT_WIDTH;
         }
+        if (this._tabs[0].active == 'description') options.width = this.constructor._MIN_EFFECT_WIDTH;
+
         return super._render(force, options);
     }
     /** @override */

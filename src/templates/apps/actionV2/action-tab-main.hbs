@@ -139,8 +139,7 @@
                         {{selectOptions config.resources selected=action.resource.type localize=true}}
                     </select>
                 </div>
-                {{#if (eq action.resource.type 'none')}}
-                {{else}}
+                {{#ifnoteq action.resource.type 'none'}}
                     {{#if (eq action.resource.type 'charged')}}
                         <div class="action-resource-trunc">
                             <select class="action-resource-reuse" name="resource.reusetime">
@@ -179,7 +178,7 @@
                                 value="{{action.resource.count.max}}" />
                         </div>
                     {{/if}}
-                {{/if}}
+                {{/ifnoteq}}
             </li>
         </div>
 
@@ -384,7 +383,7 @@
             </div>
         </div>
 
-
+    </div>
 {{/includes}}
 
 {{#if (eq action.type 'damage')}}
@@ -499,7 +498,6 @@
         </div>
     </div>
 {{/includes}}
-</div>
 
 {{#if (eq action.type 'damage')}}
     {{#if (eq this.item.type 'weapon')}}
@@ -514,6 +512,7 @@
         </div>
     {{/if}}
 {{/if}}
+
 
 {{#includes action.type 'cast||castmelee||castranged'}}
     <div class="cast-properties">
