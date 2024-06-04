@@ -330,47 +330,20 @@ export class ARSDice {
     async _sendCheckResultsMessage(roll) {
         const sourceSpeaker = ChatMessage.getSpeaker({ actor: this.actor });
         const checkTarget = roll.target ? roll.target : roll.actor;
-        const skill = this.skill;
-
-        // todo: delete me
+        let rogueSkill = this.skill?.getIsRogueSkill;
         let checkAgainstName = roll.action?.name || '';
 
-        // todo: delete me after review
-        // if rogue skill - the target is the sum of all modifiers + base     
-        // - thoughts...
-        // - did you extend this to ability/save/skills... am i missing something else ?
-        // - id like the math adjustments to happen 100% in roll.js
-        // - 1d100 vs. (total mods) not 1d100 - (total mods) vs. target
-        // - total should just be your total - a 1d100 roll + sit mods, ect. the target is total mods of everyrhing compbined
-        // - looks like getMods() is use EXCLUSIVELY by skills - I'm already doing the mod totalling in there... I think thats where 
-        // all this needs to happen
-        const isRogueSkill = skill?.getIsRogueSkill;
-        let total = roll.total;
-        if (isRogueSkill) {
-            // // rogue skill target value (BASE + modifiers listed inside *features.modifiers - excluding 'formula'
-            const base = +skill.system.features.target;
-            const totalCheckTarget = roll.totalMod; // this is good, but all this should happen in dice
-            roll.checkTarget = totalCheckTarget + base; 
-            total = totalCheckTarget + roll.total; // i hate this - i have to force reset it below .. see roll._total
-        }
+        if (rogueSkill) roll.checkTargetFormula = roll.rawformula;
 
-        // todo: delete me
-        // dont need these, the text is already in the check
-        // if (!checkAgainstName && roll.abilityType) {
-        //     checkAgainstName = game.i18n.localize(`ARS.abilityTypes.${roll.abilityType}`);
-        // } else if (!checkAgainstName && this.saveType) {
-        //     checkAgainstName = game.i18n.localize(`ARS.saveTypes.${this.saveType}`);
-        // } else {
-        //     ui.notifications.warn('dice.js _sendCheckResultsMessage: Unknown check name');
-        // }
-        roll._total = total
+        roll.diceToolTip = await roll.getTooltip();
+
+        // card data for ability/save/skill checks
         let cardData = {
             isGM: game.user.isGM,
             isDM: game.user.isDM,
             speaker: sourceSpeaker,
-            total: total,
+            total: roll.total,
             checkTarget,
-            checkAgainstName,
 
             // todo: delete me
             flavor: `<div data-id="${checkTarget.id}" class="check-flavor-name secure-name">${
