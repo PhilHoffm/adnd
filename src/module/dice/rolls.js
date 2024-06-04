@@ -1402,7 +1402,7 @@ export class ARSRollSkill extends ARSRollCombat {
         } else {
             return;
         }
-        
+
         const formulaKey = `rogue_armor_mod`;
         const formulaValue = armorMod;
         bonusFormula.push(`@${formulaKey}`);
@@ -1482,24 +1482,47 @@ export class ARSRollSkill extends ARSRollCombat {
         let formula = '';
         const formulaTypes = [situational, checkEffectFormula, skillEffectFormula, skillModFormula, skillFormulaFromEquipment];
         let rollData = foundry.utils.deepClone(this.rollData);
-        let totalMod = 0; // look: this property is only used for roguelike skills (points based)
+
+        // special
+        const isRogueSkill = this.skill?.getIsRogueSkill;
+        let rogueSkillTotalTarget = 0;
+        let rogueSkillRollBreakdown = [];
+
+        // build string formulas for roll
         formulaTypes.forEach((ft) => {
             if (ft && ft?.formula?.length) {
                 formula += ' + ' + ft.formula.join(' + ');
-                const sumValues = Object.values(ft.rollData).reduce((a, b) => a + b, 0);
-                totalMod += sumValues;
                 rollData = foundry.utils.mergeObject(rollData, ft.rollData);
+
+                // when rolling a rogue skill, build a special breakdown summary AND the target number to beat (BASE + All modifiers)
+                if (isRogueSkill) {
+                    for (const [key, value] of Object.entries(ft.rollData)) {
+                        rogueSkillRollBreakdown.push(`@${key}: ${value}`);
+                    }
+                    const sumValues = Object.values(ft.rollData).reduce((a, b) => a + b, 0);
+                    rogueSkillTotalTarget += sumValues;
+                }
             }
         });
+
+        // final string formula
         if (formula) {
             formula = `${rollFormula}${this.descending ? ` -(${formula})` : formula}`;
         }
-        // rework the formula/terms for the modifiers.
+
+        // parse the formula/terms for the modifiers
         if (formula) {
-            this.totalMod = totalMod;
             this.rawformula = formula;
-            this.terms = this.constructor.parse(this.rawformula, rollData);
+            this.terms = this.constructor.parse(isRogueSkill ? `1d100` : formula, rollData);
             this._formula = this.resetFormula();
+
+            // special - if skill check for rogue skills the check target is total modifiers + base score in the given skill
+            if (isRogueSkill) {
+                // adjust final check target value and the string tooltip for the breakdown
+                const base = +this.skill.system.features.target;
+                this.checkTarget = rogueSkillTotalTarget + base;
+                this.rawformula = rogueSkillRollBreakdown.join(' + ');
+            }
         }
 
         // console.log('rolls.js ARSRollSave getMods  this', this, { formula });
