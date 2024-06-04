@@ -2078,24 +2078,28 @@ export class ARSActorSheet extends ActorSheet {
         const li = event.currentTarget.closest('li');
         const actionGroupId = li.dataset.actionGroupId;
         const itemId = li.dataset.sourceitemId;
+        const sourceUuid = li.dataset.sourceUuid;
 
-        const actionGroup = this.actor.actionGroups.get(actionGroupId);
+        const source = await fromUuid(sourceUuid);
+        const actionGroup = source.actionGroups.get(actionGroupId);
+        const item = source;
 
-        let item;
-        if (itemId) {
-            item = this.actor.getEmbeddedDocument('Item', itemId);
-        }
+        // let item;
+        // if (itemId) {
+        //     item = this.actor.getEmbeddedDocument('Item', itemId);
+        // }
 
         const context = {
-            actionGroup: actionGroup,
+            actionGroup,
+            actionGroups: source.actionGroups,
             type: 'action',
-            item: item,
-            event: event,
+            item,
+            event,
         };
 
-        const actionSource = item ? item : this.actor;
+        // const actionSource = item ? item : this.actor;
 
-        this.actor._chatRollV2(context, actionSource);
+        this.actor._chatRollV2(context, source);
     }
 
     /**

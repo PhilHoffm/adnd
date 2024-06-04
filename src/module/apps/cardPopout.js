@@ -22,10 +22,18 @@ export class ARSCardPopout extends Application {
         this.token = context.sourceToken || this.actor.getToken();
 
         // Additional properties
-        this.actionGroup = context.actionGroup || null;
-        this.actionGroupData = context.actionGroupData || null;
-        this.actionGroups = context.actionGroups || null;
-        this.actions = context.actions || null;
+        let cardDescription = this.item ? this.item.system.description : context?.actionGroupData?.description || '';
+
+        if (context.actionV2) {
+            this.actionV2 = true;
+            this.actionGroup = context.actionGroup || null;
+            cardDescription = this.actionGroup.description;
+        } else {
+            this.actionGroup = context.actionGroup || null;
+            this.actionGroupData = context.actionGroupData || null;
+            this.actionGroups = context.actionGroups || null;
+            this.actions = context.actions || null;
+        }
 
         // Streamlined conditional assignment for cardType
         let cardType = context.type || this.item?.type;
@@ -35,7 +43,7 @@ export class ARSCardPopout extends Application {
             type: cardType,
             id: this.item ? this.item.id : this.actor ? this.actor.id : null,
             name: this.item ? this.item.name : this.actionGroup || '',
-            description: this.item ? this.item.system.description : context?.actionGroupData?.description || '',
+            description: cardDescription,
         };
 
         if (this.token?.object && this.token.object.combatHud) {
@@ -48,45 +56,45 @@ export class ARSCardPopout extends Application {
         console.log('ARSCardPopout constructor', this);
     }
 
-    //appV2 specific
-    static DEFAULT_OPTIONS = {
-        tag: 'popoutcard',
-        classes: ['app-ars', 'app-popoutCard'],
-        window: {
-            title: 'Card Popout',
-            resizable: true,
-            icon: 'fas fa-dragon',
-            // contentTag: 'contentTagwhatgoesthis',
-            contentClasses: ['ars', 'popoutCard'],
-        },
-        position: {
-            width: 'auto',
-            height: 'auto',
-            // zIndex: number
-        },
-    }; // end DEFAULT_OPTIONS
+    // //appV2 specific
+    // static DEFAULT_OPTIONS = {
+    //     tag: 'popoutcard',
+    //     classes: ['app-ars', 'app-popoutCard'],
+    //     window: {
+    //         title: 'Card Popout',
+    //         resizable: true,
+    //         icon: 'fas fa-dragon',
+    //         // contentTag: 'contentTagwhatgoesthis',
+    //         contentClasses: ['ars', 'popoutCard'],
+    //     },
+    //     position: {
+    //         width: 'auto',
+    //         height: 'auto',
+    //         // zIndex: number
+    //     },
+    // }; // end DEFAULT_OPTIONS
 
-    //appV2 specific
-    static PARTS = {
-        skill: { template: 'systems/ars/templates/chat/parts/chatCard-skill.hbs' },
-        weapon: { template: 'systems/ars/templates/chat/parts/chatCard-weapon.hbs' },
-        spell: { template: 'systems/ars/templates/chat/parts/chatCard-spell.hbs' },
-        action: { template: 'systems/ars/templates/chat/parts/chatCard-action.hbs' },
-        potion: { template: 'systems/ars/templates/chat/parts/chatCard-action.hbs' },
+    // //appV2 specific
+    // static PARTS = {
+    //     skill: { template: 'systems/ars/templates/chat/parts/chatCard-skill.hbs' },
+    //     weapon: { template: 'systems/ars/templates/chat/parts/chatCard-weapon.hbs' },
+    //     spell: { template: 'systems/ars/templates/chat/parts/chatCard-spell.hbs' },
+    //     action: { template: 'systems/ars/templates/chat/parts/chatCard-action.hbs' },
+    //     potion: { template: 'systems/ars/templates/chat/parts/chatCard-action.hbs' },
 
-        //     header: { template: '' },
-        //     tabs: { template: '' },
-        //     description: { template: '' },
-        //     foo: { template: '' },
-        //     bar: { template: '' },
-    };
+    //     //     header: { template: '' },
+    //     //     tabs: { template: '' },
+    //     //     description: { template: '' },
+    //     //     foo: { template: '' },
+    //     //     bar: { template: '' },
+    // };
 
-    //appV2 get template... ish
-    _configureRenderOptions(options) {
-        super._configureRenderOptions(options);
-        // set the parts to only the proper card
-        options.parts = [this.properCard.type];
-    }
+    // //appV2 get template... ish
+    // _configureRenderOptions(options) {
+    //     super._configureRenderOptions(options);
+    //     // set the parts to only the proper card
+    //     options.parts = [this.properCard.type];
+    // }
 
     /** @override */
     static get defaultOptions() {
@@ -108,6 +116,8 @@ export class ARSCardPopout extends Application {
         spell: 'systems/ars/templates/chat/parts/chatCard-spell.hbs',
         action: 'systems/ars/templates/chat/parts/chatCard-action.hbs',
         potion: 'systems/ars/templates/chat/parts/chatCard-action.hbs',
+        actionV2: 'systems/ars/templates/chat/parts/chatCard-actionV2.hbs',
+        potionV2: 'systems/ars/templates/chat/parts/chatCard-actionV2.hbs',
     };
 
     get id() {
@@ -118,9 +128,10 @@ export class ARSCardPopout extends Application {
     }
 
     get template() {
-        let hbsfile = this.constructor.cardTemplate['action'];
+        let hbsfile = this.constructor.cardTemplate[`action${this.actionV2 ? 'V2' : ''}`];
+        const cardType = this.actionV2 ? `${this.properCard.type}V2` : this.properCard.type;
         try {
-            hbsfile = this.constructor.cardTemplate[this.properCard.type] ?? this.constructor.cardTemplate['action'];
+            hbsfile = this.constructor.cardTemplate[cardType] ?? this.constructor.cardTemplate['action'];
         } catch (err) {
             console.error(`cardPopout.js template error: ${err}`);
         }
@@ -157,36 +168,36 @@ export class ARSCardPopout extends Application {
     }
 
     //appV2 "getData()"
-    async _prepareContext(options) {
-        let context = {
-            isPopout: true,
-            ...this.context,
-        };
+    // async _prepareContext(options) {
+    //     let context = {
+    //         isPopout: true,
+    //         ...this.context,
+    //     };
 
-        const descriptionSource =
-            this.item?.system?.description && context.actionGroupData
-                ? this.item.system.description
-                : this.properCard.description;
+    //     const descriptionSource =
+    //         this.item?.system?.description && context.actionGroupData
+    //             ? this.item.system.description
+    //             : this.properCard.description;
 
-        if (descriptionSource) {
-            const enrichedDescription = await TextEditor.enrichHTML(descriptionSource, { async: true });
+    //     if (descriptionSource) {
+    //         const enrichedDescription = await TextEditor.enrichHTML(descriptionSource, { async: true });
 
-            if (this.item?.system?.description && context.actionGroupData) {
-                context.itemDescription = enrichedDescription;
-                context.actionGroupData.description = enrichedDescription;
-            } else {
-                context.itemDescription = enrichedDescription;
-            }
-        }
+    //         if (this.item?.system?.description && context.actionGroupData) {
+    //             context.itemDescription = enrichedDescription;
+    //             context.actionGroupData.description = enrichedDescription;
+    //         } else {
+    //             context.itemDescription = enrichedDescription;
+    //         }
+    //     }
 
-        if (this.item && this.item?.pack)
-            this.item.packLink = await TextEditor.enrichHTML(`@Compendium[${this.item.pack}.${this.item.id}]`, { async: true });
+    //     if (this.item && this.item?.pack)
+    //         this.item.packLink = await TextEditor.enrichHTML(`@Compendium[${this.item.pack}.${this.item.id}]`, { async: true });
 
-        if (this.item && !this.item?.isOwned)
-            this.item.itemLink = await TextEditor.enrichHTML(`@Item[${this.item.id}]`, { async: true });
+    //     if (this.item && !this.item?.isOwned)
+    //         this.item.itemLink = await TextEditor.enrichHTML(`@Item[${this.item.id}]`, { async: true });
 
-        return context;
-    }
+    //     return context;
+    // }
 
     activateListeners(html) {
         super.activateListeners(html);
@@ -195,6 +206,7 @@ export class ARSCardPopout extends Application {
     }
 
     close() {
+        // this will close any popoutCards that were opened by this popout.
         if (this?.token?.object?.popoutCards) this.token.object.popoutCards.pop(this);
         super.close();
     }

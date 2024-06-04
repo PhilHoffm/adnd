@@ -353,9 +353,9 @@ export async function chatAction(event) {
     const sourceObject = sourceItem ? sourceItem : sourceActor;
     let actionGroup = undefined;
     if (sourceObject && actionId && actionGroupId) {
-        sourceAction = actionGroupManager.findActionById(sourceObject.actionGroups, actionId);
-        // actionGroup = sourceObject.actionGroups.get(actionGroupId);
-        // sourceAction = actionGroup.actions.get(actionId);
+        // sourceAction = actionGroupManager.findActionById(sourceObject.actionGroups, actionId);
+        actionGroup = sourceObject.actionGroups.get(actionGroupId);
+        sourceAction = actionGroup.actions.get(actionId);
     }
     //
 
