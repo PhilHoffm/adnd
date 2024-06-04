@@ -428,7 +428,7 @@ export function getEffectsByChangesKey(keymatch, effects) {
  *
  */
 export async function applyActionEffect(sourceObject, targetToken, action, chatUser = game.user.id) {
-    console.log('effects.js applyActionEffect ', { sourceObject, targetToken, action, chatUser });
+    // console.log('effects.js applyActionEffect ', { sourceObject, targetToken, action, chatUser });
     const sourceActor = sourceObject instanceof ARSActor ? sourceObject : undefined;
     const sourceItem = sourceObject instanceof ARSItem ? sourceObject : undefined;
     /**
@@ -515,7 +515,7 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
     //look for a status "effect" entry (will only use last one, not multiple)
     let statusIds = [];
     action.effect.changes.forEach(async (change, index) => {
-        console.log('effects.js applyActionEffect', { change, index });
+        // console.log('effects.js applyActionEffect', { change, index });
         if (change.key.toLowerCase() === 'special.status' && change.value) {
             statusIds = statusIds.concat(
                 change.value
@@ -574,7 +574,7 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
     );
     // console.log("effects.js effect", { effect });
     const appliedEffect = Object?.values(effect)?.[0];
-    console.log('effects.js applyActionEffect', { appliedEffect });
+    // console.log('effects.js applyActionEffect', { appliedEffect });
 
     // what does .priority do?
     // effect.changes.priority =
