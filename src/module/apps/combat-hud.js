@@ -68,6 +68,9 @@ export class ARSCombatHUD extends Application {
     getData() {
         const effects = this.actor.getActiveEffects().filter((eff) => eff.isTemporary);
         const context = {
+            useActionV2: game.ars.config.settings.useActionV2,
+            isGM: game.user.isGM,
+            isDM: game.user.isDM,
             token: this.token,
             actor: this.actor,
             system: this.actor.system,
@@ -112,6 +115,7 @@ export class ARSCombatHUD extends Application {
 
         const btnMiniHud = html.find('.chatCard-roll, .spellCard-roll');
         const btnMiniHudAction = html.find('.actionCard-roll');
+        const btnActionCardRollV2 = html.find('.actionCard-rollV2');
 
         const hudInitiativeControl = html.find('.initiative-control');
 
@@ -123,6 +127,10 @@ export class ARSCombatHUD extends Application {
         // weapon/skills/spells...
         btnMiniHud.click((e) => {
             this.actor.sheet._itemChatRoll.bind(this.actor.sheet)(e);
+        });
+
+        btnActionCardRollV2.click((e) => {
+            this.actor.sheet._actionChatRollV2.bind(this.actor.sheet)(e);
         });
 
         /**

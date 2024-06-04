@@ -1797,7 +1797,7 @@ export class ARSActor extends Actor {
     }
 
     async _chatRollV2(context = {}, actionSource = this) {
-        const actionKeyTag = `${this.id}_${context.actionGroup}`;
+        const actionKeyTag = `${this.id}_${context.actionGroup.name}`;
         let chatData = {
             speaker: ChatMessage.getSpeaker({ actor: this }),
             user: game.user.id,
@@ -1806,17 +1806,13 @@ export class ARSActor extends Actor {
 
         const token = this.getToken();
 
-        // console.log("actor.js _chatRoll this ", this);
-        // console.log("actor.js _chatRoll token===================", { token });
-        console.log('actor.js _chatRoll', { context, actionSource });
-
-        const actions = context.actionGroup;
+        console.log('actor.js _chatRollV2', { context, actionSource });
 
         let cardData = {
+            actionV2: true,
             ...context,
             config: ARS,
-            ...this,
-            item: context.item,
+            // ...this,
             owner: this.id,
             sourceActor: this,
             sourceToken: token,

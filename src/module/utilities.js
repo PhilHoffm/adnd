@@ -662,7 +662,7 @@ export function evaluateFormulaValueSync(formula, data = {}, options = {}) {
             fRoll = new Roll(String(formula), data).evaluateSync();
         } catch (err) {
             // console.trace();
-            console.warn('utilities.js evaluateFormulaValue formula process error', { err, data, formula, options });
+            console.warn('utilities.js evaluateFormulaValue formula process', { err, data, formula, options });
             return 0;
         }
         if (options && options.showRoll) {

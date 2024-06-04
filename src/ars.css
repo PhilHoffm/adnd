@@ -108,6 +108,7 @@ legend {
   color: #fff;
   margin: 3px 0 3px 0;
   padding-left: 6px;
+  border-radius: 5px;
 }
 
 .general-subheader {
@@ -115,6 +116,8 @@ legend {
   font-weight: normal;
   background: var(--color-border-light-primary);
   padding: 3px;
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
 }
 
 .general-footer {
@@ -152,6 +155,10 @@ input[disabled] {
   background: var(--ars_highlight);
 }
 
+input[type=number] {
+  padding-right: 0px !important;
+}
+
 ol.subdirectory {
   margin-left: 10px;
 }
@@ -171,6 +178,10 @@ ol.subdirectory {
   display: none;
 }
 
+.compendium.directory .directory-header .header-banner {
+  background-image: none !important;
+}
+
 .compendium-sidebar .directory-item.compendium .compendium-name {
   flex: none;
   width: auto;
@@ -184,7 +195,6 @@ ol.subdirectory {
 }
 
 .message-header.flexrow {
-  background: white;
   padding: 3px;
 }
 
@@ -200,31 +210,6 @@ ol.subdirectory {
 
 .message-sender > .flexrow .secure-name {
   text-align: left !important;
-}
-
-.dice-roll .dice-formula {
-  border: none;
-  box-shadow: none;
-}
-
-.dice-roll .dice-formula input {
-  background: rgba(204, 204, 204, 0.3490196078);
-  border: 1px solid white;
-  box-shadow: none;
-  margin: 0 !important;
-}
-
-.dice-result > div {
-  background-color: var(--ars_dice_background);
-  flex: 0 0 100%;
-  position: relative;
-  margin: 0;
-  line-height: 24px;
-  text-align: center;
-  border: 2px solid var(--color-border-light-2);
-  border-radius: 3px;
-  box-shadow: 0 0 2px #fff inset;
-  word-break: break-all;
 }
 
 div.party-sidebar,
@@ -265,6 +250,10 @@ ol#combat-tracker .combatant {
   height: 100px;
   max-width: 85%;
   max-height: 50%;
+}
+
+img {
+  border-radius: 5px;
 }
 
 .window-app {
@@ -1263,6 +1252,11 @@ div.action-resource-trunc > select {
   height: auto;
 }
 
+.dialog select,
+.dialog input[type],
+.dialog textarea {
+  background: white;
+}
 .dialog .dialog-content .flexrow {
   align-items: center;
 }
@@ -1288,7 +1282,7 @@ div.action-resource-trunc > select {
 }
 .dialog input[name=modifier] {
   margin-left: 2px;
-  width: 25%;
+  width: 35%;
 }
 
 .attack_dialog .lbl_attack_dialog {
@@ -2786,7 +2780,8 @@ th.npc-data-label {
   padding: 2px;
 }
 
-.check-test {
+.check-test,
+.check-roll-label {
   margin-bottom: 10px;
 }
 
@@ -2879,35 +2874,8 @@ th.npc-data-label {
   font-size: larger;
 }
 
-.dice-roll > .dice-result > .dice-total,
-.rolledText.rolledTotal.dice-total {
-  flex: 0 0 100%;
-  position: relative;
-  margin: 0;
-  line-height: 24px;
-  text-align: center;
-  background: rgba(0, 0, 0, 0.1);
-  border: 1px solid var(--color-border-light-2);
-  border-radius: 3px;
-  box-shadow: 0 0 2px #fff inset;
-  word-break: break-all;
-}
-
-.card-buttons {
-  margin-top: 4px;
-  border-radius: 5px;
-}
-
 .chatCard-button {
-  height: 34px;
-  width: 99%;
   margin-bottom: 2px !important;
-}
-
-.chatCard-button:hover {
-  box-shadow: none !important;
-  background-color: var(--color-border-light-primary);
-  color: white;
 }
 
 .chatCard-button .flexrow .action-icon {
@@ -3119,6 +3087,7 @@ th.npc-data-label {
 .app.window-app.ars .message-content .testResult .check-details-block .check-status-block .left-side {
   width: 50%;
   border-right: 1px groove black;
+  padding: 0px 5px 5px 5px;
 }
 .chat-message .window-content .attack-result-block .check-details-block .check-status-block .right-side,
 .chat-message .window-content .hpadjustment .check-details-block .check-status-block .right-side,
@@ -3141,6 +3110,7 @@ th.npc-data-label {
 .app.window-app.ars .message-content .sheet-card .check-details-block .check-status-block .right-side,
 .app.window-app.ars .message-content .testResult .check-details-block .check-status-block .right-side {
   width: 50%;
+  padding: 0px 5px 5px 5px;
 }
 .chat-message .window-content .attack-result-block .check-details-block .succeedCheck,
 .chat-message .window-content .hpadjustment .check-details-block .succeedCheck,
@@ -3419,15 +3389,27 @@ th.npc-data-label {
 }
 
 .chat-message {
+  position: relative;
   background-image: url(ui/frame_a.png) !important;
-  background-color: white !important;
+  background: white;
   background-size: 100% 100% !important;
   background-repeat: no-repeat;
   padding: 20px;
 }
 
-.chat-message .message-content {
-  background: white;
+li.chat-message.message.flexcol.whisper::before,
+li.chat-message.message.flexcol.whisper.blind::before {
+  position: absolute;
+  top: 6px;
+  margin-left: 2px;
+}
+
+li.chat-message.message.flexcol.whisper::before {
+  content: "Private";
+}
+
+li.chat-message.message.flexcol.whisper.blind::before {
+  content: "Blind";
 }
 
 .chat-message .action-name {

@@ -32,7 +32,7 @@
 
 <div class="flexcol">
     {{#each (mapToArray actionGroup.actions) as |action|}}
-        {{log "action = " action}}
+        {{log "actionV2 = " action}}
         <div class="actionChat-list" data-owner-id="{{@root.owner}}" data-source-actor-id="{{@root.sourceActor.id}}"
             data-source-token-id="{{@root.sourceToken.id}}" data-item-id="{{@root.item.id}}"
             data-item-uuid="{{@root.sourceItem.uuid}}" data-action-group-id="{{@root.actionGroup.id}}"
