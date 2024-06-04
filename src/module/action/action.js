@@ -841,3 +841,77 @@ export async function manageActionGroups(event, object) {
             break;
     }
 }
+
+/**
+ *
+ * build drag package for action
+ *
+ * @param {*} event
+ * @returns
+ */
+export async function onDragActionStart(event) {
+    console.log('action.js onDragStart', { event });
+    const classes = Array.from(event.target.classList);
+    if (classes.includes('action-move-control')) {
+        console.log('Has action-move-control class');
+        event.stopPropagation();
+        const element = event.target;
+        const listItem = element.closest('li');
+        const actionId = listItem.dataset.actionId;
+        const actionGroupId = listItem.dataset.actionGroupId;
+        const sourceUuid = listItem.dataset.sourceitemUuid;
+        const dragData = {
+            type: 'Action',
+            sourceUuid: sourceUuid,
+            actionId: actionId,
+            actionGroupId: actionGroupId,
+        };
+        console.log('action.js onDragStart', { dragData });
+        event.dataTransfer.setData('text/plain', JSON.stringify(dragData));
+        return true;
+    } // end action-move-control
+    return false;
+}
+
+/**
+ *
+ * capture onDrops for actions (move/copy/etc)
+ *
+ * @param {*} event
+ * @returns
+ */
+export async function onDropAction(event) {
+    console.log('action.js onDropAction', { event });
+    const classes = Array.from(event.currentTarget.classList);
+    if (classes.includes('action-move-control')) {
+        event.preventDefault();
+        // Get the dropped data (in case of text data, for example)
+        const data = event.dataTransfer.getData('text');
+        // Logging the dropped data for demonstration purposes
+        console.log('action.js onDropAction Dropped data:', data);
+        // get values
+        const context = JSON.parse(data);
+        const source = await fromUuid(context.sourceUuid);
+        const actionGroup = source.actionGroups.get(context.actionGroupId);
+        const action = actionGroup.actions.get(context.actionId);
+        console.log('action.js onDropAction', { source, actionGroup, action });
+
+        const element = event.currentTarget;
+        const listItem = element.closest('li');
+        const actionId = listItem.dataset.actionId;
+        const actionGroupId = listItem.dataset.actionGroupId;
+        const sourceUuid = listItem.dataset.sourceitemUuid;
+        const targetSource = await fromUuid(sourceUuid);
+        const targetActionGroup = targetSource.actionGroups.get(actionGroupId);
+        const targetAction = targetActionGroup.actions.get(actionId);
+
+        console.log('action.js onDropAction', { targetSource, targetActionGroup, targetAction });
+
+        targetActionGroup.moveAction(action, targetAction);
+        await targetActionGroup.save();
+
+        return true;
+        // get target action details.
+    }
+    return false;
+}

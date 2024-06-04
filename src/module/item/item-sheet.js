@@ -3,7 +3,7 @@ import { onManageActiveEffect, prepareActiveEffectCategories } from '../effect/e
 // import * as utils from "../utils.js";
 import * as actionManager from '../apps/action.js';
 import * as utilitiesManager from '../utilities.js';
-import { manageActionGroups, manageActions } from '../action/action.js';
+import { manageActionGroups, manageActions, onDragActionStart, onDropAction } from '../action/action.js';
 
 import * as debug from '../debug.js';
 import { ARSItem } from './item.js';
@@ -501,36 +501,37 @@ export class ARSItemSheet extends ItemSheet {
      * @param {*} event
      */
     async _onDrop(event) {
-        const classes = Array.from(event.currentTarget.classList);
-        if (classes.includes('action-move-control')) {
-            event.preventDefault();
-            // Get the dropped data (in case of text data, for example)
-            const data = event.dataTransfer.getData('text');
-            // Logging the dropped data for demonstration purposes
-            console.log('item-sheet.js _onDragDrop Dropped data:', data);
-            // get values
-            const context = JSON.parse(data);
-            const source = await fromUuid(context.sourceUuid);
-            const actionGroup = source.actionGroups.get(context.actionGroupId);
-            const action = actionGroup.actions.get(context.actionId);
-            console.log('item-sheet.js _onDragDrop', { source, actionGroup, action });
+        // const classes = Array.from(event.currentTarget.classList);
+        // if (classes.includes('action-move-control')) {
+        //     event.preventDefault();
+        //     // Get the dropped data (in case of text data, for example)
+        //     const data = event.dataTransfer.getData('text');
+        //     // Logging the dropped data for demonstration purposes
+        //     console.log('item-sheet.js _onDragDrop Dropped data:', data);
+        //     // get values
+        //     const context = JSON.parse(data);
+        //     const source = await fromUuid(context.sourceUuid);
+        //     const actionGroup = source.actionGroups.get(context.actionGroupId);
+        //     const action = actionGroup.actions.get(context.actionId);
+        //     console.log('item-sheet.js _onDragDrop', { source, actionGroup, action });
 
-            const element = event.currentTarget;
-            const listItem = element.closest('li');
-            const actionId = listItem.dataset.actionId;
-            const actionGroupId = listItem.dataset.actionGroupId;
-            const sourceUuid = listItem.dataset.sourceitemUuid;
-            const targetSource = await fromUuid(sourceUuid);
-            const targetActionGroup = targetSource.actionGroups.get(actionGroupId);
-            const targetAction = targetActionGroup.actions.get(actionId);
+        //     const element = event.currentTarget;
+        //     const listItem = element.closest('li');
+        //     const actionId = listItem.dataset.actionId;
+        //     const actionGroupId = listItem.dataset.actionGroupId;
+        //     const sourceUuid = listItem.dataset.sourceitemUuid;
+        //     const targetSource = await fromUuid(sourceUuid);
+        //     const targetActionGroup = targetSource.actionGroups.get(actionGroupId);
+        //     const targetAction = targetActionGroup.actions.get(actionId);
 
-            console.log('item-sheet.js _onDragDrop', { targetSource, targetActionGroup, targetAction });
+        //     console.log('item-sheet.js _onDragDrop', { targetSource, targetActionGroup, targetAction });
 
-            targetActionGroup.moveAction(action, targetAction);
-            await targetActionGroup.save();
+        //     targetActionGroup.moveAction(action, targetAction);
+        //     await targetActionGroup.save();
 
-            // get target action details.
-        } else {
+        //     // get target action details.
+        // } else {
+        if (!await onDropAction(event)) {
             event.preventDefault();
             event.stopPropagation();
             // console.log("item-sheet.js _onDrop event", event);
@@ -612,31 +613,32 @@ export class ARSItemSheet extends ItemSheet {
         return false;
     }
 
-    _onDragStart(event) {
+    async _onDragStart(event) {
         console.log('item-sheet.js _onDragStart', { event });
 
-        const classes = Array.from(event.target.classList);
-        if (classes.includes('action-move-control')) {
-            console.log('Has action-move-control class');
-            event.stopPropagation();
-            const element = event.target;
-            const listItem = element.closest('li');
-            const actionId = listItem.dataset.actionId;
-            const actionGroupId = listItem.dataset.actionGroupId;
-            const sourceUuid = listItem.dataset.sourceitemUuid;
-            const dragData = {
-                type: 'Action',
-                sourceUuid: sourceUuid,
-                actionId: actionId,
-                actionGroupId: actionGroupId,
-            };
-            console.log('item-sheet.js _onDragStart', { dragData });
-            event.dataTransfer.setData('text/plain', JSON.stringify(dragData));
-            return false;
-        } // end action-move-control
-        else {
-            actionManager.onDragStart(event);
-        }
+        if (!await onDragActionStart(event)) actionManager.onDragStart(event);
+        // const classes = Array.from(event.target.classList);
+        // if (classes.includes('action-move-control')) {
+        //     console.log('Has action-move-control class');
+        //     event.stopPropagation();
+        //     const element = event.target;
+        //     const listItem = element.closest('li');
+        //     const actionId = listItem.dataset.actionId;
+        //     const actionGroupId = listItem.dataset.actionGroupId;
+        //     const sourceUuid = listItem.dataset.sourceitemUuid;
+        //     const dragData = {
+        //         type: 'Action',
+        //         sourceUuid: sourceUuid,
+        //         actionId: actionId,
+        //         actionGroupId: actionGroupId,
+        //     };
+        //     console.log('item-sheet.js _onDragStart', { dragData });
+        //     event.dataTransfer.setData('text/plain', JSON.stringify(dragData));
+        //     return false;
+        // } // end action-move-control
+        // else {
+        //     actionManager.onDragStart(event);
+        // }
     }
     _canDragStart(event) {
         console.log('item-sheet.js _canDragStart', { event });

@@ -7,7 +7,7 @@ import * as dialogManager from '../dialog.js';
 import * as debug from '../debug.js';
 import { ViewState } from '../viewstate.js';
 import { ARSItem } from '../item/item.js';
-import { manageActionGroups, manageActions } from '../action/action.js';
+import { manageActionGroups, manageActions, onDragActionStart, onDropAction } from '../action/action.js';
 
 /**
  * Extend the basic ActorSheet with some very simple modifications
@@ -43,6 +43,10 @@ export class ARSActorSheet extends ActorSheet {
             // dragDrop: [{ dragSelector: ".item-list .item", dropSelector: "form" }],
             // dragDrop: [{ dropSelector: 'action-block' }],
             dragDrop: [
+                {
+                    dragSelector: '.action-move-control',
+                    dropSelector: '.action-move-control',
+                },
                 {
                     dragSelector: '.action-groupname',
                     dropSelector: null,
@@ -109,13 +113,11 @@ export class ARSActorSheet extends ActorSheet {
         return dataBundle;
     }
 
-    _onDragStart(event) {
-        actionManager.onDragStart(event);
+    async _onDragStart(event) {
+        if (!(await onDragActionStart(event))) actionManager.onDragStart(event);
+        // actionManager.onDragStart(event);
     }
 
-    _onDragDrop(event) {
-        // console.log('actor-sheet.js _onDragDrop', { event });
-    }
     _canDragStart(event) {
         // console.log('actor-sheet.js _canDragStart', { event });
         return this.actor.isOwner;
@@ -127,25 +129,29 @@ export class ARSActorSheet extends ActorSheet {
 
     /** @override so we can drop coins */
     async _onDrop(event) {
-        // console.log('actor-sheet.js _onDrop', { event });
+        // check if we had action drop
+        if (!(await onDropAction(event))) {
+            console.log('actor-sheet.js _onDrop', { event });
 
-        const data = TextEditor.getDragEventData(event);
-        const actor = this.actor;
+            const data = TextEditor.getDragEventData(event);
+            const actor = this.actor;
 
-        console.log('actor-sheet.js _onDrop', { event, data });
+            console.log('actor-sheet.js _onDrop', { event, data });
 
-        /**
-         * A hook event that fires when some useful data is dropped onto an ActorSheet.
-         * @function dropActorSheetData
-         * @memberof hookEvents
-         * @param {Actor} actor      The Actor
-         * @param {ActorSheet} sheet The ActorSheet application
-         * @param {object} data      The data that has been dropped onto the sheet
-         */
-        const allowed = Hooks.call('dropActorSheetData', actor, this, data);
-        if (allowed === false) return;
+            /**
+             * A hook event that fires when some useful data is dropped onto an ActorSheet.
+             * @function dropActorSheetData
+             * @memberof hookEvents
+             * @param {Actor} actor      The Actor
+             * @param {ActorSheet} sheet The ActorSheet application
+             * @param {object} data      The data that has been dropped onto the sheet
+             */
+            const allowed = Hooks.call('dropActorSheetData', actor, this, data);
+            if (allowed === false) return;
 
-        return this._handleOnDrop(event, data);
+            return this._handleOnDrop(event, data);
+        }
+        return false;
     }
 
     // handle the ondrop w/data
