@@ -808,33 +808,42 @@ export async function manageActionGroups(event, object) {
     const actionGroupId = li?.dataset?.actionGroupId;
     const actionId = dataset.actionId;
 
-    const actionGroup = object.actionGroups.get(actionGroupId) ?? undefined;
+    const sourceitemUuid = li.dataset.sourceUuid;
+
+    // find the source of this actionGroup
+    const sourceObject = sourceitemUuid ? await fromUuid(sourceitemUuid) : object;
+
+    // find the actionGroup
+    const actionGroup = sourceObject.actionGroups.get(actionGroupId);
+
+    // const actionGroup = object.actionGroups.get(actionGroupId) ?? undefined;
 
     // const actionGroup = object.actionGroups?.get(actionGroupId) ?? undefined;
     // const effectId = li.dataset.effectId;
 
-    console.log('action.js manageActionGroups', { object, element, dataset, li, actionToPerform });
+    console.log('action.js manageActionGroups', { sourceObject, element, dataset, li, actionToPerform });
     switch (actionToPerform) {
         case 'create':
-            const newActionGroup = new ARSActionGroup(object, { name: 'New Group' }, [
-                new ARSAction(object, { name: `New Action`, speed: 0 }),
+            const newActionGroup = new ARSActionGroup(sourceObject, { name: 'New Group' }, [
+                new ARSAction(sourceObject, { name: `New Action`, speed: 0 }),
             ]);
-            object.actionGroups.set(newActionGroup.id, newActionGroup);
+            sourceObject.actionGroups.set(newActionGroup.id, newActionGroup);
             await newActionGroup.save();
             // object.sheet.render();
             break;
 
         case 'delete':
             if (await dialogManager.confirm('Delete Action Group and all actions within?', `Delete ${actionGroup.name}`)) {
-                object.actionGroups.delete(actionGroupId);
-                await ARSActionGroup.saveAll(object);
+                sourceObject.actionGroups.delete(actionGroupId);
+                await ARSActionGroup.saveAll(sourceObject);
             }
             break;
 
         case 'edit':
-            const result = await dialogManager.getActionGroupDetails(actionGroup, `Edit Action Group: ${actionGroup.name}`);
-            if (result.name) actionGroup.name = result.name;
-            await actionGroup.save();
+            new ActionGroupAppV2({ actionGroup }, {}).render(true);
+            // const result = await dialogManager.getActionGroupDetails(actionGroup, `Edit Action Group: ${actionGroup.name}`);
+            // if (result.name) actionGroup.name = result.name;
+            // await actionGroup.save();
             break;
         default:
             console.log('action.js manageActionGroups Unknown actionToPerform type=', actionToPerform);
@@ -914,4 +923,184 @@ export async function onDropAction(event) {
         // get target action details.
     }
     return false;
+}
+const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
+
+export class ActionGroupAppV2 extends HandlebarsApplicationMixin(ApplicationV2) {
+    constructor(context, options = {}) {
+        super(options);
+        this.actionGroup = context.actionGroup;
+        // this.#dragDrop = this.#createDragDropHandlers();
+    }
+    //appV2 specific
+    static DEFAULT_OPTIONS = {
+        tag: 'action-group-editor',
+        classes: ['app-ars', 'app-action-group-editor'],
+        window: {
+            title: 'Edit Action Group',
+            resizable: true,
+            icon: 'fas fa-edit',
+            // contentTag: 'contentTagwhatgoesthis',
+            contentClasses: ['ars', 'action-group-editor'],
+        },
+        position: {
+            width: 'auto',
+            height: 'auto',
+            // zIndex: number
+        },
+        form: {
+            handler: ActionGroupAppV2.formHandler,
+            submitOnChange: false,
+            closeOnSubmit: true,
+        },
+        // dragDrop: [{ dragSelector: '[data-drag]', dropSelector: null }],
+    }; // end DEFAULT_OPTIONS
+
+    static async formHandler(event, form, formData) {
+        console.log('action.js ActionGroupAppV2 formHandler ', { event, form, formData });
+    }
+
+    //appV2 specific
+    static PARTS = {
+        body: { template: 'systems/ars/templates/apps/actionV2/action-group-editor.hbs' },
+        //     header: { template: '' },
+        //     tabs: { template: '' },
+        //     description: { template: '' },
+        //     foo: { template: '' },
+        //     bar: { template: '' },
+    };
+
+    // appV2 "getData()"
+    async _prepareContext(options) {
+        let context = {
+            isGM: game.user.isGM,
+            isDM: game.user.isDM,
+            isOwner: this.actionGroup.source.isOwner,
+            actionGroup: this.actionGroup,
+            buttons: [{ type: 'submit', icon: 'fa-solid fa-save', label: 'SETTINGS.Save' }],
+        };
+
+        context.enrichedDescription = await TextEditor.enrichHTML(this.actionGroup.description, {
+            // Only show secret blocks to owner
+            secrets: this.actionGroup.source.isOwner,
+            // For Actors and Items
+            rollData: this.actionGroup.source.getRollData,
+            async: true,
+        });
+
+        // await TextEditor.enrichHTML(this.actionGroup.description, { async: true });
+
+        return context;
+    }
+
+    // async _preparePartContext(partId, context) {
+    //     context.partId = `${this.id}-${partId}`;
+    //     return context;
+    //   }
+
+    // //appV2 get template... ish
+    // _configureRenderOptions(options) {
+    //     super._configureRenderOptions(options);
+    //     // set the parts to only the proper card
+    //     options.parts = [this.properCard.type];
+    // }
+
+    // /**
+    //  * Create drag-and-drop workflow handlers for this Application
+    //  * @returns {DragDrop[]}     An array of DragDrop handlers
+    //  * @private
+    //  */
+    // #createDragDropHandlers() {
+    //     return this.options.dragDrop.map((d) => {
+    //         d.permissions = {
+    //             dragstart: this._canDragStart.bind(this),
+    //             drop: this._canDragDrop.bind(this),
+    //         };
+    //         d.callbacks = {
+    //             dragstart: this._onDragStart.bind(this),
+    //             dragover: this._onDragOver.bind(this),
+    //             drop: this._onDrop.bind(this),
+    //         };
+    //         return new DragDrop(d);
+    //     });
+    // }
+
+    // #dragDrop;
+
+    // // Optional: Add getter to access the private property
+
+    // /**
+    //  * Returns an array of DragDrop instances
+    //  * @type {DragDrop[]}
+    //  */
+    // get dragDrop() {
+    //     return this.#dragDrop;
+    // }
+
+    // _onRender(context, options) {
+    //     this.#dragDrop.forEach((d) => d.bind(this.element));
+    // }
+
+    // /**
+    //  * Define whether a user is able to begin a dragstart workflow for a given drag selector
+    //  * @param {string} selector       The candidate HTML selector for dragging
+    //  * @returns {boolean}             Can the current user drag this selector?
+    //  * @protected
+    //  */
+    // _canDragStart(selector) {
+    //     // game.user fetches the current user
+    //     return this.isEditable;
+    // }
+
+    // /**
+    //  * Define whether a user is able to conclude a drag-and-drop workflow for a given drop selector
+    //  * @param {string} selector       The candidate HTML selector for the drop target
+    //  * @returns {boolean}             Can the current user drop on this selector?
+    //  * @protected
+    //  */
+    // _canDragDrop(selector) {
+    //     // game.user fetches the current user
+    //     return this.isEditable;
+    // }
+
+    // /**
+    //  * Callback actions which occur at the beginning of a drag start workflow.
+    //  * @param {DragEvent} event       The originating DragEvent
+    //  * @protected
+    //  */
+    // _onDragStart(event) {
+    //     const el = event.currentTarget;
+    //     if ('link' in event.target.dataset) return;
+
+    //     // Extract the data you need
+    //     let dragData = null;
+
+    //     if (!dragData) return;
+
+    //     // Set data transfer
+    //     event.dataTransfer.setData('text/plain', JSON.stringify(dragData));
+    // }
+
+    // /**
+    //  * Callback actions which occur when a dragged element is over a drop target.
+    //  * @param {DragEvent} event       The originating DragEvent
+    //  * @protected
+    //  */
+    // _onDragOver(event) {}
+
+    // /**
+    //  * Callback actions which occur when a dragged element is dropped on a target.
+    //  * @param {DragEvent} event       The originating DragEvent
+    //  * @protected
+    //  */
+    // async _onDrop(event) {
+    //     const data = TextEditor.getDragEventData(event);
+
+    //     // Handle different data types
+    //     switch (
+    //         data.type
+    //         // write your cases
+    //     ) {
+    //     }
+    // }
 }

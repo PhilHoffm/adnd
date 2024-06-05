@@ -697,6 +697,6 @@ export class ARSItem extends Item {
 
     // determine if the item is a rogue skill
     get getIsRogueSkill() {
-        return this?.system?.groups?.toLowerCase() === 'thief';        
+        return this?.system?.groups?.toLowerCase() === 'thief';
     }
 } // end ARSitem

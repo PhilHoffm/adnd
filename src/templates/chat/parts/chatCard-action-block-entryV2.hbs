@@ -35,8 +35,8 @@
         {{log "actionV2 = " action}}
         <div class="actionChat-list" data-owner-id="{{@root.owner}}" data-source-actor-id="{{@root.sourceActor.id}}"
             data-source-token-id="{{@root.sourceToken.id}}" data-item-id="{{@root.item.id}}"
-            data-item-uuid="{{@root.sourceItem.uuid}}" data-action-group-id="{{@root.actionGroup.id}}"
-            data-action-id="{{action.id}}">
+            data-item-uuid="{{@root.actionGroup.source.uuid}}" data-source-uuid="{{@root.actionGroup.source.uuid}}"
+            data-action-group-id="{{@root.actionGroup.id}}" data-action-id="{{action.id}}">
 
             {{#if (eq action.type 'use')}}
                 <button class="chatCard-button" class="chatCard-button" data-action="use-roll">
@@ -187,7 +187,8 @@
             {{else}}
                 <div class="text-trunc" data-owner-id="{{@root.owner}}" data-source-actor-id="{{@root.sourceActor.id}}"
                     data-source-token-id="{{@root.sourceToken.id}}" data-item-id="{{@root.item.id}}"
-                    data-item-uuid="{{@root.sourceItem.uuid}}" data-action-id="{{action.id}}"
+                    data-item-uuid="{{@root.actionGroup.source.uuid}}"
+                    data-source-uuid="{{@root.actionGroup.source.uuid}}" data-action-id="{{action.id}}"
                     data-action-group-id="{{@root.actionGroup.id}}">
                     <button class="chatCard-button" data-action="save-roll">
                         <div class="flexrow">
