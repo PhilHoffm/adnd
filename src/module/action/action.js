@@ -1,7 +1,7 @@
 import { ARS } from '../config.js';
 import { ARSItem } from '../item/item.js';
 import { ARSActor } from '../actor/actor.js';
-import { ActionSheet } from './action-sheet.js';
+import { ActionSheet, ActionGroupSheet } from './action-sheet.js';
 import * as utilitiesManager from '../utilities.js';
 import * as dialogManager from '../dialog.js';
 /**
@@ -391,7 +391,6 @@ export class ARSActionGroup {
         // Initialize the instance with provided values or defaults.
         this.source = object;
         this.name = context?.name;
-        this.speed = context?.speed;
         if (context.img) {
             this.img = context.img;
         } else if (object?.img) {
@@ -602,11 +601,7 @@ export class ARSActionGroup {
         serializedGroups.forEach((groupData) => {
             // const source = fromUuidSync(groupData.sourceuuid);
             const actions = (groupData.actions || []).map((actionData) => ARSAction.deserialize(source, actionData));
-            const group = new ARSActionGroup(
-                source,
-                { id: groupData.id, name: groupData.name, speed: groupData.speed },
-                actions
-            );
+            const group = new ARSActionGroup(source, { ...groupData }, actions);
             deserializedMap.set(groupData.id, group);
         });
 
@@ -633,7 +628,10 @@ export class ARSActionGroup {
         await source.update({ 'system.actionGroups': serializedGroups });
         // refresh Map() with saved data by loading the new saved data
         // this might be moved to actor.prepareData()??
-        // return this.loadAll(source);
+        // re-load the action groups to ensure consistency
+        // do this because dont have a prepareData for just actions
+        // for things like calculated speed for the actionGroup
+        source.actionGroups = this.loadAll(source);
     }
 
     /**
@@ -684,8 +682,9 @@ export class ARSActionGroup {
 
         await source.update({ 'system.actionGroups': existingGroups });
 
-        // Optionally, re-load the action groups to ensure consistency
+        // re-load the action groups to ensure consistency
         // ARSActionGroup.loadAll(source);
+        actionGroup.source.actionGroups = this.loadAll(source);
     }
 
     //convenience function to save all from a actionGroup entry
@@ -764,7 +763,7 @@ export async function manageActions(event, object) {
     const actionGroup = sourceObject.actionGroups.get(actionGroupId);
 
     // find the action in the group
-    const action = actionGroup.actions.get(actionId) ?? undefined;
+    const action = actionGroup ? actionGroup.actions.get(actionId) ?? undefined : undefined;
 
     console.log('action.js manageActions', { sourceObject, element, dataset, li, actionToPerform, actionGroup, action });
     switch (actionToPerform) {
@@ -808,13 +807,13 @@ export async function manageActionGroups(event, object) {
     const actionGroupId = li?.dataset?.actionGroupId;
     const actionId = dataset.actionId;
 
-    const sourceitemUuid = li.dataset.sourceUuid;
+    const sourceitemUuid = li?.dataset?.sourceitemUuid ?? undefined;
 
     // find the source of this actionGroup
     const sourceObject = sourceitemUuid ? await fromUuid(sourceitemUuid) : object;
 
     // find the actionGroup
-    const actionGroup = sourceObject.actionGroups.get(actionGroupId);
+    const actionGroup = actionGroupId ? sourceObject.actionGroups.get(actionGroupId) : undefined;
 
     // const actionGroup = object.actionGroups.get(actionGroupId) ?? undefined;
 
@@ -840,7 +839,9 @@ export async function manageActionGroups(event, object) {
             break;
 
         case 'edit':
-            new ActionGroupAppV2({ actionGroup }, {}).render(true);
+            // new ActionGroupSheet({ actionGroup }, {}).render(true);
+            const actionGroupEditSheet = new ActionGroupSheet({ actionGroup }, {});
+            actionGroupEditSheet.render(true);
             // const result = await dialogManager.getActionGroupDetails(actionGroup, `Edit Action Group: ${actionGroup.name}`);
             // if (result.name) actionGroup.name = result.name;
             // await actionGroup.save();
@@ -923,184 +924,4 @@ export async function onDropAction(event) {
         // get target action details.
     }
     return false;
-}
-const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
-
-export class ActionGroupAppV2 extends HandlebarsApplicationMixin(ApplicationV2) {
-    constructor(context, options = {}) {
-        super(options);
-        this.actionGroup = context.actionGroup;
-        // this.#dragDrop = this.#createDragDropHandlers();
-    }
-    //appV2 specific
-    static DEFAULT_OPTIONS = {
-        tag: 'action-group-editor',
-        classes: ['app-ars', 'app-action-group-editor'],
-        window: {
-            title: 'Edit Action Group',
-            resizable: true,
-            icon: 'fas fa-edit',
-            // contentTag: 'contentTagwhatgoesthis',
-            contentClasses: ['ars', 'action-group-editor'],
-        },
-        position: {
-            width: 'auto',
-            height: 'auto',
-            // zIndex: number
-        },
-        form: {
-            handler: ActionGroupAppV2.formHandler,
-            submitOnChange: false,
-            closeOnSubmit: true,
-        },
-        // dragDrop: [{ dragSelector: '[data-drag]', dropSelector: null }],
-    }; // end DEFAULT_OPTIONS
-
-    static async formHandler(event, form, formData) {
-        console.log('action.js ActionGroupAppV2 formHandler ', { event, form, formData });
-    }
-
-    //appV2 specific
-    static PARTS = {
-        body: { template: 'systems/ars/templates/apps/actionV2/action-group-editor.hbs' },
-        //     header: { template: '' },
-        //     tabs: { template: '' },
-        //     description: { template: '' },
-        //     foo: { template: '' },
-        //     bar: { template: '' },
-    };
-
-    // appV2 "getData()"
-    async _prepareContext(options) {
-        let context = {
-            isGM: game.user.isGM,
-            isDM: game.user.isDM,
-            isOwner: this.actionGroup.source.isOwner,
-            actionGroup: this.actionGroup,
-            buttons: [{ type: 'submit', icon: 'fa-solid fa-save', label: 'SETTINGS.Save' }],
-        };
-
-        context.enrichedDescription = await TextEditor.enrichHTML(this.actionGroup.description, {
-            // Only show secret blocks to owner
-            secrets: this.actionGroup.source.isOwner,
-            // For Actors and Items
-            rollData: this.actionGroup.source.getRollData,
-            async: true,
-        });
-
-        // await TextEditor.enrichHTML(this.actionGroup.description, { async: true });
-
-        return context;
-    }
-
-    // async _preparePartContext(partId, context) {
-    //     context.partId = `${this.id}-${partId}`;
-    //     return context;
-    //   }
-
-    // //appV2 get template... ish
-    // _configureRenderOptions(options) {
-    //     super._configureRenderOptions(options);
-    //     // set the parts to only the proper card
-    //     options.parts = [this.properCard.type];
-    // }
-
-    // /**
-    //  * Create drag-and-drop workflow handlers for this Application
-    //  * @returns {DragDrop[]}     An array of DragDrop handlers
-    //  * @private
-    //  */
-    // #createDragDropHandlers() {
-    //     return this.options.dragDrop.map((d) => {
-    //         d.permissions = {
-    //             dragstart: this._canDragStart.bind(this),
-    //             drop: this._canDragDrop.bind(this),
-    //         };
-    //         d.callbacks = {
-    //             dragstart: this._onDragStart.bind(this),
-    //             dragover: this._onDragOver.bind(this),
-    //             drop: this._onDrop.bind(this),
-    //         };
-    //         return new DragDrop(d);
-    //     });
-    // }
-
-    // #dragDrop;
-
-    // // Optional: Add getter to access the private property
-
-    // /**
-    //  * Returns an array of DragDrop instances
-    //  * @type {DragDrop[]}
-    //  */
-    // get dragDrop() {
-    //     return this.#dragDrop;
-    // }
-
-    // _onRender(context, options) {
-    //     this.#dragDrop.forEach((d) => d.bind(this.element));
-    // }
-
-    // /**
-    //  * Define whether a user is able to begin a dragstart workflow for a given drag selector
-    //  * @param {string} selector       The candidate HTML selector for dragging
-    //  * @returns {boolean}             Can the current user drag this selector?
-    //  * @protected
-    //  */
-    // _canDragStart(selector) {
-    //     // game.user fetches the current user
-    //     return this.isEditable;
-    // }
-
-    // /**
-    //  * Define whether a user is able to conclude a drag-and-drop workflow for a given drop selector
-    //  * @param {string} selector       The candidate HTML selector for the drop target
-    //  * @returns {boolean}             Can the current user drop on this selector?
-    //  * @protected
-    //  */
-    // _canDragDrop(selector) {
-    //     // game.user fetches the current user
-    //     return this.isEditable;
-    // }
-
-    // /**
-    //  * Callback actions which occur at the beginning of a drag start workflow.
-    //  * @param {DragEvent} event       The originating DragEvent
-    //  * @protected
-    //  */
-    // _onDragStart(event) {
-    //     const el = event.currentTarget;
-    //     if ('link' in event.target.dataset) return;
-
-    //     // Extract the data you need
-    //     let dragData = null;
-
-    //     if (!dragData) return;
-
-    //     // Set data transfer
-    //     event.dataTransfer.setData('text/plain', JSON.stringify(dragData));
-    // }
-
-    // /**
-    //  * Callback actions which occur when a dragged element is over a drop target.
-    //  * @param {DragEvent} event       The originating DragEvent
-    //  * @protected
-    //  */
-    // _onDragOver(event) {}
-
-    // /**
-    //  * Callback actions which occur when a dragged element is dropped on a target.
-    //  * @param {DragEvent} event       The originating DragEvent
-    //  * @protected
-    //  */
-    // async _onDrop(event) {
-    //     const data = TextEditor.getDragEventData(event);
-
-    //     // Handle different data types
-    //     switch (
-    //         data.type
-    //         // write your cases
-    //     ) {
-    //     }
-    // }
 }

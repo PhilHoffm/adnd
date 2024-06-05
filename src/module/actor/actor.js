@@ -632,7 +632,7 @@ export class ARSActor extends Actor {
 
         //TODO: work on the new actions functionality
         // this.actionGroups = ARSAction.convertFromActionBundle(this, this.system.actions);
-        this.actionGroups = ARSActionGroup.loadAll(this);
+        if (!this.actionGroups) this.actionGroups = ARSActionGroup.loadAll(this);
     }
 
     /**

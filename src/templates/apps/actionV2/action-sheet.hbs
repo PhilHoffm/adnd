@@ -29,13 +29,15 @@
                 <div class="general-header" data-tooltip="Shown when cast">
                     {{localize "ARS.details"}}
                 </div>
-                <div class="short-editor">
+                <div class="short-editor" style=" min-width: 400px;">
                     {{editor enrichedMisc target="misc" button=true editable=isEditable }}
                 </div>
             {{/includes}}
 
             <div class="general-header">{{localize "ARS.description"}}</div>
-            {{editor enrichedDesc target="description" button=true editable=isEditable }}
+            <div class="description-text" style="min-width: 400px;">
+                {{editor enrichedDesc target="description" button=true editable=isEditable }}
+            </div>
         </div>
     </section>
 

@@ -1,19 +1,15 @@
-<div class="action-group-edit-body">
-    <form>
-        <label for="actionGroupName">Name:</label>
-        <input class="action-group-name" type="text" name="actionGroupName" value="{{actionGroup.name}}">
+{{log "action-group-editor.hbs this" this}}
+<form class="action-group-edit-body">
+    <label for="actionGroupName">Name:</label>
+    <input class="action-group-name" type="text" name="name" value="{{actionGroup.name}}">
 
-        <label for="actionGroupDescription">Description:</label>
-        {{!-- <input class="action-group-description" type="number" name="actionGroupDescription"
-            value="{{actionGroup.description}}"> --}}
+    <label for="actionGroupDescription">Description:</label>
 
-        {{!-- {{editor enrichedDescription target="actionGroup.description" editable=isOwner button=true engine=prosemirror" collaborate=false}} --}}
+    <div class="description-text">
+        {{editor enrichedDescription target="description" button=true editable=isOwner engine=prosemirror}}
+    </div>
 
-        {{editor enrichedDescription target="actionGroup.description" button=true editable=isOwner}}
-
-        <footer class="sheet-footer">
-            <button type="submit"><i class="fas fa-save"></i> {{localize "ARS.submit"}}</button>
-        </footer>
-
-    </form>
-</div>
+    <footer class="sheet-footer">
+        <button type="submit"><i class="fas fa-save"></i> {{localize "ARS.submit"}}</button>
+    </footer>
+</form>
