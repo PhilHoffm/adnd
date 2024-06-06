@@ -2761,5 +2761,42 @@ export function diceRollModeVisibility(rollMode, self = false) {
     }
 }
 
+/**
+ *
+ * Find Token by ID and return it
+ *
+ * @param {string} tokenId - The ID of the token to find.
+ * @param {string} [sceneId] - The ID of the scene to search. If not provided, searches all scenes.
+ * @returns {Token|null} The found Token object or null if not found.
+ *
+ */
+export function getTokenById(tokenId, sceneId = null) {
+    // Check if a specific sceneId is provided
+    if (sceneId) {
+        // Try to find the specified scene using the provided sceneId
+        let scene = game.scenes.get(sceneId);
+        // If the scene is found, try to find the token within that scene
+        if (scene) {
+            let token = scene.tokens.get(tokenId);
+            // If the token is found, return the token object
+            if (token) {
+                return token;
+            }
+        }
+    } else {
+        // If no sceneId is provided, loop through all scenes in the game
+        for (let scene of game.scenes.contents) {
+            // Try to find the token within the current scene using the provided tokenId
+            let token = scene.tokens.get(tokenId);
+            // If the token is found, return the token object
+            if (token) {
+                return token;
+            }
+        }
+    }
+    // If the token is not found in the specified or all scenes, return null
+    return null;
+}
+
 // export async function dothis() {
 // }

@@ -21,6 +21,32 @@ import { ARSRollDamage } from './dice/rolls.js';
  */
 export class ARSCombatant extends Combatant {
     /**@override */
+    _onCreate(data, options, userId) {
+        // console.log('ARSCombatant _onCreate', { data, options, userId });
+        super._onCreate(data, options, userId);
+
+        const token = utilitiesManager.getTokenById(data.tokenId, data.sceneId);
+        if (token?.actor && token.actor.type !== 'character') {
+            console.log('ARSCombatant _onCreate', { token });
+            const worldTime = game.time.worldTime;
+
+            // Define an async function and immediately invoke it
+            (async () => {
+                for (const effect of token.actor.temporaryEffects) {
+                    console.log(`Setting new start time for token ${token.name} for effect ${effect.name}.`, {
+                        token,
+                        effect,
+                        worldTime,
+                    });
+                    await effect.update({
+                        'duration.startTime': worldTime,
+                    });
+                }
+            })();
+        }
+    }
+
+    /**@override */
     get isNPC() {
         // return !this.actor || !this.players.length;
         return !this.actor || this.actor.type === 'npc';
@@ -236,7 +262,7 @@ export class ARSChatLog extends ChatLog {
                 await arsdmg.applyDamageAdjustments();
                 const diff = arsdmg.applyDamageToActor();
                 // // send damage chat message
-                arsdmg.sendDamageChatCard(diff, {flavor: ' (Manually Applied)'});
+                arsdmg.sendDamageChatCard(diff, { flavor: ' (Manually Applied)' });
             }
         }
 
