@@ -415,7 +415,6 @@ export class ARSActionGroup {
         const actor = object instanceof ARSActor ? object : object.actor;
         const item = object instanceof ARSItem ? object : undefined;
 
-        let speedTop = 0;
         let sortOrder = 1;
 
         // Iterate over each action to configure and evaluate its properties.
@@ -425,8 +424,6 @@ export class ARSActionGroup {
                 throw new Error('Invalid action structure. Each action must be an object with a `sort` property.');
             }
 
-            // track the highest speed
-            if (['cast', 'melee', 'ranged', 'thrown'].includes(action.type) && action.speed > speedTop) speedTop = action.speed;
             // property pointing to parent group the action resides in
             action.parentGroup = this;
 
@@ -458,7 +455,6 @@ export class ARSActionGroup {
             sortOrder++;
         });
 
-        this.speed = speedTop;
         // Store flags as instance properties.
         this.hasMelee = hasMelee;
         this.hasCast = hasCast;
@@ -471,6 +467,16 @@ export class ARSActionGroup {
 
         // Generate a unique ID for the instance for identification purposes.
         this.id = context.id ? context.id : foundry.utils.randomID(16);
+    }
+
+    get speed() {
+        // Define the valid action types
+        const validActionTypes = ['cast', 'melee', 'ranged', 'thrown'];
+
+        // Use Array.from to convert the Map's values to an array and then use reduce
+        return Array.from(this.actions.values()).reduce((maxSpeed, action) => {
+            return validActionTypes.includes(action.type) && action.speed > maxSpeed ? action.speed : maxSpeed;
+        }, 0);
     }
 
     // Convert the class instance to a simple object

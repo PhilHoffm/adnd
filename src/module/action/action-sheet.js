@@ -555,6 +555,7 @@ export class ActionGroupSheet extends FormApplication {
             isDM: game.user.isDM,
             isOwner: this.actionGroup.source.isOwner,
             actionGroup: this.actionGroup,
+            speed: this.actionGroup.speed,
         };
 
         // context.enrichedDescription = await TextEditor.enrichHTML(this.actionGroup.description, {
