@@ -212,7 +212,11 @@ export class PartySidebar extends SidebarTab {
     }
 
     getLogs() {
-        return game.settings.get('ars', 'partyLogs') || [];
+        let partyLogs = game.settings.get('ars', 'partyLogs') || [];
+        if (Array.isArray(partyLogs)) {
+            partyLogs.sort().reverse();
+        }
+        return partyLogs;
     }
     async setLogs(logsList) {
         await game.settings.set('ars', 'partyLogs', logsList);

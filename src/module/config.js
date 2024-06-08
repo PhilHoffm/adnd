@@ -2521,6 +2521,8 @@ ARS.itemTypes = {
     Ammunition: 'Ammunition',
     Animal: 'Animal',
     Art: 'Art',
+    Bracer: 'Bracer',
+    Cloak: 'Cloak',
     Clothing: 'Clothing',
     'Daily Food and Lodging': 'Daily Food and Lodging',
     'Equipment Packs': 'Equipment Packs',
@@ -2528,6 +2530,7 @@ ARS.itemTypes = {
     Gem: 'Gem',
     Jewelry: 'Jewelry',
     Provisions: 'Provisions',
+    Ring: 'Ring',
     Scroll: 'Scroll',
     Service: 'Service',
     'Herb or Spice': 'Herb or Spice',
@@ -3299,8 +3302,8 @@ ARS.martialCombat = {
             ['plate mail']: -5,
             ['platemail']: -5,
             ['plate']: -5,
-        }         
-    }
+        },
+    },
 };
 
 // misc rules implementations
@@ -3348,8 +3351,8 @@ ARS.optionalRules = {
             ['tower shield']: -4,
             ['shield, tower']: -4,
             ['shield']: -1,
-        }
-    }
+        },
+    },
 };
 
 // #endregion

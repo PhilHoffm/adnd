@@ -2805,7 +2805,7 @@ export function getTokenById(tokenId, sceneId = null) {
  *
  * @param {String} effectId
  * @param {String} actorId
- * @returns
+ * @returns {String} hash of the 2 ids.
  */
 export function createHashFromIds(effectId, actorId) {
     const combinedString = `${effectId}-${actorId}`;

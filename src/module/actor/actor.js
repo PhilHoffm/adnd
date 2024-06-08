@@ -147,6 +147,27 @@ export class ARSActor extends Actor {
         return active;
     }
 
+    /**
+     * returns true if the actor is wearing armor.
+     */
+    get wearingArmor() {
+        const nonArmorAttributes = ['ring', 'bracer', 'cloak'];
+    
+        // Filter items to find equipped armors that are not rings, bracers, or cloaks
+        const armors = this.items.filter((item) => {
+          const itemType = item.system?.attributes?.type?.toLowerCase();
+          const itemSubtype = item.system?.attributes?.subtype?.toLowerCase();
+          return (
+            item.system?.location?.state === 'equipped' &&
+            !nonArmorAttributes.includes(itemType) &&
+            !nonArmorAttributes.includes(itemSubtype)
+          );
+        });
+    
+        // Return true if any matching armor is found
+        return armors.length > 0;
+      }
+    }
     // Property to get the encumbrance value
     get encumbrance() {
         // Parse system variant configuration setting to an integer

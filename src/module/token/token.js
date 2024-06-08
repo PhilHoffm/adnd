@@ -860,10 +860,12 @@ export class ARSTokenDocument extends TokenDocument {
     }
 
     /**
-     * Check for any effects applied from a Aura that are no longer active (happens on delete effect/actor/token)
-     * @param {*} t
+     *
+     * Check for any effects applied from a Aura
+     * that are no longer active which can happen when token
+     * deleted or moved to another scene.
+     *
      */
-
     async checkForDanglingAuraEffects() {
         if (this?.actor) {
             const auraAppliedEffects = this?.actor?.effects?.filter((e) => {
