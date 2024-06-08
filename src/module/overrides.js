@@ -25,9 +25,17 @@ export class ARSCombatant extends Combatant {
         // console.log('ARSCombatant _onCreate', { data, options, userId });
         super._onCreate(data, options, userId);
 
+        /**
+         * here we set the "startTime" on any temporary effects for
+         * npcs that get added to the combat tracker.
+         *
+         * Do this so that effects on a npc timer starts at a more
+         * intellingent place because they sit around on the map
+         * indefinitely.
+         */
         const token = utilitiesManager.getTokenById(data.tokenId, data.sceneId);
         if (token?.actor && token.actor.type !== 'character') {
-            console.log('ARSCombatant _onCreate', { token });
+            // console.log('ARSCombatant _onCreate', { token });
             const worldTime = game.time.worldTime;
 
             // Define an async function and immediately invoke it

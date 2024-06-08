@@ -512,7 +512,7 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
 
     // console.log("effects.js applyActionEffect", { sourceActor, targetToken, action });
 
-    //look for a status "effect" entry (will only use last one, not multiple)
+    //look for a status "effect" entry
     let statusIds = [];
     action.effect.changes.forEach(async (change, index) => {
         // console.log('effects.js applyActionEffect', { change, index });
@@ -525,6 +525,8 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
             );
         }
     });
+
+    // here we look for status effects the actor is immune too and if match dont apply
     if (targetToken?.actor?.isStatusImmune(Array.isArray(statusIds) ? statusIds : [statusIds])) {
         ui.notifications.warn(`${targetToken.actor.name} is immune to ${statusIds}.`);
         return;

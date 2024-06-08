@@ -1202,7 +1202,8 @@ export function convertTimeToSeconds(count = 1, type = 'round') {
     }
 
     // console.log("utilities.js convertTimeToSeconds count * timeMultiplier", count * timeMultiplier)
-    return count * timeMultiplier;
+    const result = count ? count * timeMultiplier : undefined;
+    return result;
 }
 
 /**
@@ -2796,6 +2797,26 @@ export function getTokenById(tokenId, sceneId = null) {
     }
     // If the token is not found in the specified or all scenes, return null
     return null;
+}
+
+/**
+ *
+ * Create a hash id that is the same using the provided effectId and actorId
+ *
+ * @param {String} effectId
+ * @param {String} actorId
+ * @returns
+ */
+export function createHashFromIds(effectId, actorId) {
+    const combinedString = `${effectId}-${actorId}`;
+    let hash = 0;
+    for (let i = 0; i < combinedString.length; i++) {
+        const char = combinedString.charCodeAt(i);
+        hash = (hash << 5) - hash + char;
+        hash |= 0; // Convert to 32bit integer
+    }
+    const uniqueId = Math.abs(hash).toString(36).padStart(16, '0').slice(0, 16);
+    return uniqueId;
 }
 
 // export async function dothis() {
