@@ -12,6 +12,10 @@
 .sheet-card .chat-description {
     padding: 10px !important;
 }
+.sheet-card .spell-details {
+    background: #fff;
+    border-radius: 5px;
+}
 
 .chatCard-expand-view {
     height: 15px;
@@ -110,8 +114,6 @@
     // border: 1px groove;
     margin-top: 1px;
     margin-bottom: 1px;
-    margin-right: 2px;
-    margin-left: 2px;
 }
 
 .center-text {
@@ -121,10 +123,6 @@
 .rolledTotal {
     font-weight: bold;
     font-size: larger;
-}
-
-.chatCard-button {
-    margin-bottom: 2px !important;
 }
 
 .chatCard-button .flexrow .action-icon {
@@ -154,19 +152,6 @@
 .dice-roll,
 .spell-title,
 .tradeChat-list {
-    .a25-image {
-        display: none;
-    }
-    .general-subheader {
-        background-color: var(--ars_purple_dark);
-        color: white !important;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-family: var(--font-primary);
-        font-size: 1.2em !important;
-        padding: 10px;
-    }
     .short-field {
         img {
             border: none;
@@ -216,13 +201,13 @@
 
 .chat-message,
 .app.window-app.ars {
-    button {
-        border: 1px solid rgb(221 221 221);
-    }
+    // button {
+    //     border: 1px solid rgb(221 221 221);
+    // }
 
-    select {
-        border: 1px solid rgb(221 221 221);
-    }
+    // select {
+    //     border: 1px solid rgb(221 221 221);
+    // }
 
     .window-content,
     .message-content {
@@ -280,6 +265,7 @@
                 border-radius: 5px;
                 .chatCard-action {
                     .action-card-image-title {
+                        margin-bottom: 5px;
                         .action-title {
                             border-top-left-radius: 5px;
                             border-top-right-radius: 5px;
@@ -293,17 +279,24 @@
         // }
 
         .action-title {
-            color: red;
-            font-size: 1.3em;
+            display: flex;
+            flex-wrap: nowrap;
+            align-content: center;
+            justify-content: center;
+            align-items: center;
+            width: auto;
             text-align: center;
-            padding: 14px;
+            font-size: 1.1em;
+            background: var(--ars_action_title);
+            border-radius: 8px;
+            color: white;
         }
-
         .chatCard-description {
             margin-top: 2px;
             margin-bottom: 2px;
-            background: rgb(240, 239, 209);
             padding: 8px;
+            background-color: #f9f4e0;
+            border-radius: 8px;
         }
         .chatCard-description-short {
             min-height: 5px;
@@ -318,11 +311,11 @@
         .dice-flavor,
         .check-result,
         .attack-results {
-            padding: 3px;
+            padding: 5px;
             width: auto;
             text-align: center;
-            font-size: 1.2em;
-            line-height: 1.9;
+            font-size: 1.1em;
+            line-height: 1.2;
         }
 
         .attack-results {
@@ -333,7 +326,7 @@
 
         .attack-result-container {
             text-align: center;
-            padding: 5px;
+            // padding: 5px;
             border-bottom-left-radius: 5px;
             border-bottom-right-radius: 5px;
             // border: none;
@@ -344,12 +337,23 @@
             border-bottom-right-radius: 5px;
         }
         .a25-image {
-            flex-basis: 50px;
+            overflow: hidden;
+            flex-basis: 40px;
             flex-grow: 0;
             background-color: transparent;
+            border-radius: 5px;
+            margin-right: 2px;
             img {
                 vertical-align: middle;
+                width: 40px;
+                height: 40px;
             }
+            .a25-token {
+                transform: scale(1.5);
+            }
+        }
+        .a25-image + span {
+            margin-left: 10px;
         }
 
         .actor-save-img,
@@ -392,10 +396,11 @@
                 font-size: 1.2em;
                 text-align: center;
                 // when linking items players dont own in spell cards
-                .content-link {
-                    background-color: black;
-                }
             }
+        }
+
+        .content-link {
+            background-color: transparent;
         }
     }
 }
@@ -416,28 +421,26 @@
 // }
 
 .chat-message {
-    border-radius: 0px;
-}
-.chat-message {
     position: relative;
-    background-image: url(ui/frame_a.png) !important;
-    background: white;
+    /* background: url(ui/frame_a.png), #fff !important; */
     background-size: 100% 100% !important;
     background-repeat: no-repeat;
-    padding: 20px;
+    padding: 5px;
+    background: white;
 }
 
 li.chat-message.message.flexcol.whisper::before,
 li.chat-message.message.flexcol.whisper.blind::before {
-    position: absolute;
     top: 6px;
-    margin-left: 2px;
+    margin-left: 4px;
+    font-family: 'Font Awesome 6 Pro';
+    font-weight: 900;
 }
 li.chat-message.message.flexcol.whisper::before {
-    content: 'Private';
+    content: '\f21b';
 }
 li.chat-message.message.flexcol.whisper.blind::before {
-    content: 'Blind';
+    content: '\f070';
 }
 
 .chat-message .action-name {
@@ -446,8 +449,9 @@ li.chat-message.message.flexcol.whisper.blind::before {
 .grid-attack-details {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    grid-gap: 16px;
+    grid-gap: 5px;
     overflow: hidden;
+    padding: 5px;
 }
 .grid-attack-details .grid-item-attack-details {
     height: 20px;
@@ -478,9 +482,7 @@ li.chat-message.message.flexcol.whisper.blind::before {
     text-align: center;
     font-size: 1.2em;
 }
-.sheet-card.attack-card > .flexrow {
-    display: none;
-}
+
 .action-description-applied {
     padding: 5px;
 }
@@ -488,4 +490,8 @@ li.chat-message.message.flexcol.whisper.blind::before {
     line-height: 1.7;
     font-size: 1.2em;
     font-weight: 500;
+}
+
+button.chatCard-button {
+    margin-bottom: 2px;
 }

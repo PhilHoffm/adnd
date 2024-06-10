@@ -1,22 +1,27 @@
 {{ log "chat/chatCard-attack.hbs this" this }}
 <div class="sheet-card attack-card">
-    {{!-- <div class="flexrow" style="background-color: var(--color-text-dark-primary);">
-        <div class="a25-image">
-            {{#if target}}
-                <img src="{{target.document.texture.src}}" width="50" height="50" />
-            {{/if}}
-        </div>
-        <div class="action-title general-subheader">
+    <div class="flexrow">
+        
+        {{!-- todo: remove - its just the weapon name --}}
+        {{!-- <div class="action-title">
             <div class="secure-name" data-type="item" data-uuid="{{weapon.uuid}}" data-id="{{weapon.id}}">
                 {{weapon.name}}
             </div>
-        </div>
-        <div class="a25-image" style="">
+        </div> --}}
+        <div class="a25-image" >
             <img src="{{weapon.img}}"
                 data-tooltip="{{#if weapon.isIdentifiedRaw}}{{{weapon.name}}}{{else}}{{concat (localize "ARS.unknown") (concat " " weapon.type)}}{{/if}}"
                 width="50" height="50" />
         </div>
-    </div> --}}
+        {{#if target}}
+            <div class="a25-image">
+                
+                {{!-- todo: add data-tooltip="target.name" --}}
+                <img class="a25-token" src="{{target.document.texture.src}}" width="50" height="50" />
+                
+            </div>
+        {{/if}}
+    </div>
 
     <div class="attackResult {{#if succeeded}}hitSuccess{{else}}hitFailed{{/if}}">
         <div>
@@ -24,8 +29,7 @@
             {{!-- main banner - weapon hit or miss --}}
             <div class="attack-results">
                 {{#if weapon.name }}{{weapon.name}}{{/if}}
-                {{#if succeeded}}{{localize "ARS.hit"}}{{else}}{{localize "ARS.missed"}}{{/if}}{{#if flavor}}
-                    {{{flavor}}}{{/if}}
+                {{#if succeeded}}{{localize "ARS.hit"}}{{else}}{{localize "ARS.missed"}}{{/if}} {{#if flavor}}{{{flavor}}}{{/if}}
             </div>
             <div class="attack-result-container">
 
@@ -56,7 +60,7 @@
                 {{!-- gm only container --}}
                 <div class="gm-only-view attack-hit-details">
 
-                    <div class="grid-attack-details" style="margin-top: 5px;">
+                    <div class="grid-attack-details">
                         <div class="grid-item-attack-details">
                             {{localize "ARS.target"}} {{localize "ARS.armorclassabbr"}} {{targetnumber}}
                         </div>

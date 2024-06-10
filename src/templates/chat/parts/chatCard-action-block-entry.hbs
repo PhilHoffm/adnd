@@ -1,14 +1,16 @@
 {{log "chatCard-action-block-entry.hbs this" this}}
 
-
 {{#ifnoteq actionGroupData.source.type 'spell'}}
+    
     <div class="flexrow action-card-image-title">
+        
         <div class="a25-image" style="">
             <img src="{{#if actionGroupData.img}}{{actionGroupData.img}}{{else}}{{item.img}}{{/if}}"
                 data-tooltip="{{#if actionGroupData.name}}{{actionGroupData.name}}{{else}}{{actionGroup}}{{/if}}"
                 width="50" height="50" />
         </div>
-        <div class="general-subheader action-title">
+
+        <div class="action-title">
             {{#if item}}
                 {{#if item.isOwned}}
                     {{item.name}}: {{#if actionGroupData.name}}{{actionGroupData.name}}{{else}}{{actionGroup}}{{/if}}
@@ -24,6 +26,12 @@
         <div style="display: none" class="chatCard-description-full">
             {{{ actionGroupData.description }}}
         </div>
+
+        {{!-- you need to have this for actions to avoid the blank action description --}}
+        {{!-- {{#if item.hasDescription}}
+                <div class="chatCard-expand-view"><i class="fas fa-expand-alt"></i></div>
+        {{/if}} --}}
+
         {{#if actionGroupData.description}}
             <div class="chatCard-expand-view"><i class="fas fa-expand-alt"></i></div>
         {{/if}}

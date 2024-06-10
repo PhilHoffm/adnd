@@ -14,12 +14,11 @@
         {{!-- <legend>{{localize "ARS.spell" }}</legend> --}}
         {{!-- <div class="general-header">{{localize "ARS.spell" }}</div> --}}
         <div class="action-card spell-card item">
-            <div class="flexrow spell-card-image-title">
-                <div class="a25-image" style="">
-                    <img src="{{item.img}}" data-tooltip="{{item.name}}" width="50" height="50" />
-                </div>
-                <div class="general-subheader spell-title">
-                    {{#if item.pack}}
+            
+             <div class="flexrow">             
+                <div class="a25-image"><img src="{{item.img}}" data-tooltip="{{item.name}}" width="50" height="50" /></div>
+                <div class="action-title">
+                     {{#if item.pack}}
                         {{#if isPopout}}
                             {{{item.packLink}}}
                         {{else}}
@@ -38,7 +37,7 @@
                     {{/if}}
                 </div>
             </div>
-
+ 
             <div class="grid-container spell-details">
                 <div class="grid-item" data-tooltip="{{item.system.range}}"><strong>Rng:</strong> {{item.system.range}}
                 </div>
@@ -74,6 +73,7 @@
                 </div>
 
             </div>
+
             <div class="chatCard-description">
                 {{!-- <div style="display: block" class="chatCard-description-short">
                     {{#if isPopout}}
