@@ -1762,7 +1762,6 @@ export class ARSActorSheet extends ActorSheet {
         }
 
         if (!item) {
-            spellInfogetData;
             ui.notifications.error(`Unable to find spell item.`);
             return;
         }

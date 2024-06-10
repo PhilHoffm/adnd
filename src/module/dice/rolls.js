@@ -1288,9 +1288,13 @@ export class ARSRollSave extends ARSRollCombat {
             : this.actor.system.saves[this.saveType].value;
         const naturalRoll = this.dice[0].total;
 
-        this.fumble = naturalRoll == this.fumbleTarget;
-        this.critical = naturalRoll == this.criticalTarget;
+        this.fumble = naturalRoll == 1;
+        this.critical = naturalRoll == 20;
         this.success = roll.total >= this.checkTarget;
+        if (this.variant == 1) {
+            if (this.fumble) this.success = false;
+        }
+
         this.checkDiff = Math.abs(roll.total - this.checkTarget);
 
         return roll;
@@ -1645,9 +1649,11 @@ export class ARSRollAbilityCheck extends ARSRollCombat {
 
         const naturalRoll = this.dice[0].total;
 
-        this.fumble = naturalRoll == 1;
-        this.critical = naturalRoll == 20;
+        this.critical = naturalRoll == 1;
+        this.fumble = naturalRoll == 20;
         this.success = roll.total <= this.checkTarget;
+        if (this.fumble) this.success = false;
+        if (this.critical) this.success = true;
         this.checkDiff = Math.abs(roll.total - this.checkTarget);
         return roll;
     }
