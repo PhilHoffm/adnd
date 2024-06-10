@@ -336,7 +336,7 @@ export class ARSDice {
         if (rogueSkill) roll.checkTargetFormula = roll.rawformula;
 
         roll.diceToolTip = await roll.getTooltip();
-
+ 
         // card data for ability/save/skill checks
         let cardData = {
             isGM: game.user.isGM,
@@ -950,7 +950,7 @@ export class ARSDice {
             }
         }
 
-        label += `<div data-id="${target.id}" class="hit-specials secure-name">${target.name}</div> `;
+        label += `<span data-id="${target.id}" class="hit-specials secure-name">${target.name}</span> `;
 
         // Displacement/Mirrorimage/Stoneskin tests
         let depletedEffect = [];

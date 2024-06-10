@@ -43,6 +43,7 @@ $hud-max-width: 550px;
         height: 24px;
         width: 24px;
         margin-right: 5px;
+        border-radius: 5px;
     }
 }
 
@@ -178,6 +179,7 @@ div.action-resource-trunc > select {
             border: none;
             margin-right: 5px;
             flex-shrink: 1;
+            border-radius: 5px;
         }
     }
 }

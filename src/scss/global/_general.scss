@@ -1,5 +1,6 @@
 :root {
     --ars_navy: #2a2e75;
+    --ars_action_title: #39526c;
     --ars_cyan: #22c0fc;
     --ars_purple_dark: #25163f;
     --ars_purple_darker: #1f1c22;
@@ -149,22 +150,15 @@ legend {
 select,
 input[type],
 textarea {
-    // height: calc(var(--form-field-height) + 1px);
-    // background: rgba(0, 0, 0, 0.05);
-    background: white;
+    background: white !important;
     margin: 2px 2px 2px 0px !important;
-    // border: 1px solid var(--color-border-light-tertiary);
-    // border-radius: 3px;
-    // padding: 0 3px;
-    // text-overflow: ellipsis;
-    // font-family: inherit;
-    // font-size: inherit;
+    border-radius: 5px;
+    color: var(--color-text-dark-primary) !important;
 }
 input[type='range'] {
     background: transparent;
 }
-input[disabled] {
-    // border: 1px solid var(--color-border-light-tertiary) !important;
+input[disabled]:not([name='formula']) {
     background: var(--ars_highlight);
 }
 input[type='number'] {
@@ -201,29 +195,6 @@ ol.subdirectory {
     background-image: none !important;
 }
 
-// experimental popout card - ensure its constrained down to only mini-hud popouts!
-// .ars.popoutCard {
-//     width: auto !important;
-//     min-width: 10%;
-//     max-width: 25%;
-//     height: auto !important;
-//     max-height: 35%;
-// }
-
-// todo: I'm going to play with this more
-// .check-status-block::after {
-//     content: 'VS';
-//     font-size: 1.2em;
-//     font-weight: 800;
-//     background-color: var(--ars_success_green);
-//     position: relative;
-//     background: #e1e9db;
-//     width: 25px;
-// }
-// .failedCheck .check-status-block::after {
-//     background-color: var(--ars_failure_red);
-// }
-
 // compendium sidebar tweaks
 .compendium-sidebar .directory-item.compendium .compendium-name {
     flex: none;
@@ -236,6 +207,10 @@ ol.subdirectory {
     align-items: flex-start;
 }
 
+.directory-item.compendium .level1 {
+    background: var(--ars_purple_dark_header);
+}
+
 // chat card tweaks - extensive
 .message-header.flexrow {
     // background: white;
@@ -244,25 +219,10 @@ ol.subdirectory {
 .attack-text-breakdown {
     display: flex;
 }
-.apply-dmg,
-.actor-save-img,
-.message-sender .a25-image {
-    display: none;
-}
+
 .message-sender > .flexrow .secure-name {
     text-align: left !important;
 }
-
-// .dice-roll .dice-formula {
-//     border: none !important;
-//     box-shadow: none !important;
-// }
-// .dice-roll .dice-formula input {
-//     background: white;
-//     border: none;
-//     box-shadow: none;
-//     margin: 0 !important;
-// }
 
 // party sheet tweaks
 div.party-sidebar,
@@ -309,4 +269,22 @@ ol#combat-tracker .combatant {
 
 img {
     border-radius: 5px;
+}
+
+.rolledTotal.dice-total {
+    background: transparent;
+    padding: 2px;
+}
+
+.dice-total.rolledTotal::before {
+    content: '\f424';
+    font-family: 'Font Awesome 6 Pro';
+    position: absolute;
+    font-size: 14px;
+    left: 1px;
+    width: 23px;
+    height: 23px;
+    border: 1px solid #fff;
+    border-radius: 6px;
+    background: #bfbfbf;
 }

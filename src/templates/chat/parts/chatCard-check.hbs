@@ -1,6 +1,26 @@
 {{ log "chat/chatCard-check.hbs" this }}
 
 <div class="sheet-card">
+
+    <div class="flexrow">        
+        <div class="a25-image">
+            {{#if roll.target.document.texture.src}}
+                <img class="a25-token" src="{{roll.target.document.texture.src}}" width="50" height="50" />
+            {{else}}
+                <img class="a25-token" src="{{source.img}}" width="50" height="50" />
+            {{/if}}
+        </div>
+        <div class="a25-image">
+            {{#if roll.actionSource.img}}
+                <img class="a25-token" src="{{roll.actionSource.img}}" width="50" height="50" />
+            {{else}}
+                {{#if roll.skill.img}}
+                    <img src="{{roll.skill.img}}" width="50" height="50" />
+                {{/if}}
+            {{/if}}
+        </div>        
+    </div>
+
     <div class="testResult">
         <div class="{{#if passedcheck}}succeedCheck{{else}}failedCheck{{/if}}">
 

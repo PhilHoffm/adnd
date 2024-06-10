@@ -11,8 +11,11 @@
             {{!-- {{log "chatCard-dice-roll.hbs roll.diceToolTip" roll.diceToolTip}}  --}}
             {{{roll.diceToolTip}}}
         {{/if}}
-        <div class="rolledText rolledTotal dice-total">{{roll.total}}
+        <div class="rolledText rolledTotal dice-total" title="Expand for Details">{{roll.total}}
+            
             {{!-- <input class="rolledTotal" type="text" name="total" value="{{roll.total}}" disabled /> --}}
         </div>
     </div>
 </div>
+
+

@@ -224,6 +224,7 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
             border: none;
             margin-right: 5px;
             flex-shrink: 1;
+            border-radius: 5px;
         }
 
         .icon-row {
@@ -252,7 +253,7 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
     li.item:hover,
     .item-entry:hover {
         transition: all 0.3s ease;
-        transform: scale(1.02); /* Slightly increases the size */
+        transform: scale(1.01); /* Slightly increases the size */
     }
 }
 
