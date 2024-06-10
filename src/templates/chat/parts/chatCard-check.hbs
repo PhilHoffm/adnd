@@ -3,11 +3,13 @@
 <div class="sheet-card">
     <div class="testResult">
         <div class="{{#if passedcheck}}succeedCheck{{else}}failedCheck{{/if}}">
-            
+
             <div class="check-result">
-                {{#if passedcheck}}{{localize "ARS.succeeded"}}{{else}}{{localize "ARS.failed"}}{{/if}}
+                {{#if passedcheck}}{{localize "ARS.succeeded"}}{{else}}{{localize "ARS.failed"}}{{/if}}{{#if critical}}
+                    <b>{{ localize "ARS.critical" }}</b>{{/if}}{{#if fumble}} <b>{{localize "ARS.fumbled"}}</b>{{/if}}
+
             </div>
-             
+
             <div class="check-details-block">
                 <div class="{{#if passedcheck}}succeedCheck{{else}}failedCheck{{/if}}">
                     <div data-id="{{checkTarget.id}}" class="check-name secure-name">
@@ -19,22 +21,23 @@
                                 <a data-tooltip="{{total}}">Total: {{total}}</a>
                             </div>
                             <div>
-                                {{roll.label}}                                
+                                {{roll.label}}
                             </div>
                         </div>
                         <div class="right-side flexcol">
-                            <div class="check-test"> 
+                            <div class="check-test">
                                 <a data-tooltip="{{roll.checkTargetFormula}}">
                                     {{localize "ARS.target"}} {{targetnumber}}
                                 </a>
                             </div>
                             <div>
-                                {{#if difference}}{{#if passedcheck}}{{localize "ARS.succeeded"}}{{else}}{{localize "ARS.failed"}}{{/if}} by {{difference}}{{/if}}
+                                {{#if difference}}{{#if passedcheck}}{{localize "ARS.succeeded"}}{{else}}{{localize "ARS.failed"}}{{/if}}
+                                    by {{difference}}{{/if}}
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>           
+            </div>
         </div>
     </div>
 
