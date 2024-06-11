@@ -492,7 +492,7 @@
         "initiative": "Initiative",
         "inlair": "Lair Probability",
         "intelligence": "Intelligence",
-        "inventoryItemCarryState": "Item carried, not-carried or equipped",
+        "inventoryItemCarryState": "Click carried state icon to change",
         "inventoryTypeMaps": {
             "ability": "abilityList",
             "armor": "armors",
