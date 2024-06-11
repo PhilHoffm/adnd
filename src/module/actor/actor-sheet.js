@@ -652,7 +652,7 @@ export class ARSActorSheet extends ActorSheet {
             btnActionToggleView = html.find('.action-toggle-view'),
             btnClassControl = html.find('.class-control'),
             btnWeaponMetalControls = html.find('.weapon-metal-controls'),
-            btnItemLocationControls = html.find('.item-location-controls'),
+            // btnItemLocationControls = html.find('.item-location-controls'),
             btnItemImage = html.find('.item-image'),
             btnCloneCovertActor = html.find('.clone-covert-actor'),
             btnGeneralPropertiesControls = html.find('.general-properties-controls'),
@@ -704,6 +704,12 @@ export class ARSActorSheet extends ActorSheet {
             const li = $(event.currentTarget).closest('.item');
             const item = this.actor.items.get(li.data('itemId'));
             this._openItemModifyContextMenu(event, item);
+        });
+
+        html.find('.item-location-controls').click((event) => {
+            const li = $(event.currentTarget).closest('.item');
+            const item = this.actor.items.get(li.data('itemId'));
+            this._openItemLocationContextMenu(event, item);
         });
 
         // Item Dragging
@@ -972,7 +978,7 @@ export class ARSActorSheet extends ActorSheet {
             // management of class options
             btnClassControl.click(this._classControl.bind(this));
             btnWeaponMetalControls.click(this._manageWeaponMetals.bind(this));
-            btnItemLocationControls.click(this._itemLocationControls.bind(this));
+            // btnItemLocationControls.click(this._itemLocationControls.bind(this));
             btnItemImage.click((event) => this.onItemImageClicked(event, html));
             btnCloneCovertActor.click(async (event) => {
                 const newType = this.actor.type === 'character' ? 'npc' : 'character';
@@ -1288,6 +1294,61 @@ export class ARSActorSheet extends ActorSheet {
                             }
                         }
                     }
+                    break;
+                case 'cancel':
+                    menu.remove();
+                    break;
+            }
+            menu.remove(); // Remove the menu after an action is selected
+        });
+
+        // Use 'mouseleave' event to remove the menu when the mouse leaves the menu area
+        menu.on('mouseleave', () => {
+            menu.remove();
+        });
+    }
+    /**
+     *
+     * Context menu to select specific item location, nocarried, carried, equipped
+     *
+     * @param {*} event
+     * @param {*} item
+     * @returns
+     */
+    _openItemLocationContextMenu(event, item) {
+        if (!item) return;
+        // Generate the HTML for the context menu using divs
+        let menuHtml = `
+            <div class="modify-context-menu">
+                <div class="action" data-action="notcarried"><i class="fas fa-exclamation-circle"></i> Not-Carried</div>
+                <div class="action" data-action="carried"><i class="fas fa-box"></i> Carried</div>
+                <div class="action" data-action="equipped"><i class="fas fa-shield-halved"></i> Equipped</div>
+                <div class="action" data-action="cancel"><i class='fa-solid fa-circle-xmark'></i></i> Cancel</div>                
+            </div>
+        `;
+
+        let menu = $(menuHtml).appendTo(document.body);
+
+        // Position the menu at the event's pageX and pageY slightly adjusted to make sure
+        // mouse is inside the context menu
+        menu.css({
+            top: `${event.clientY + 5}px`,
+            left: `${event.clientX + 10}px`,
+        });
+
+        // Handle clicks on the menu options
+        menu.on('click', 'div[data-action]', async (e) => {
+            const action = $(e.target).closest('div[data-action]').data('action');
+            const currentLocationState = item.system.location.state;
+            switch (action) {
+                case 'notcarried':
+                    if (currentLocationState !== 'nocarried') await item.update({ 'system.location.state': 'nocarried' });
+                    break;
+                case 'carried':
+                    if (currentLocationState !== 'carried') await item.update({ 'system.location.state': 'carried' });
+                    break;
+                case 'equipped':
+                    if (currentLocationState !== 'equipped') await item.update({ 'system.location.state': 'equipped' });
                     break;
                 case 'cancel':
                     menu.remove();
@@ -1964,38 +2025,38 @@ export class ARSActorSheet extends ActorSheet {
      *
      * @param {*} event
      */
-    async _itemLocationControls(event) {
-        // console.log("actor-sheet.js _itemLocationControls", { event });
-        const li = $(event.currentTarget).parents('.item');
-        const itemId = li.data('id');
+    // async _itemLocationControls(event) {
+    //     // console.log("actor-sheet.js _itemLocationControls", { event });
+    //     const li = $(event.currentTarget).parents('.item');
+    //     const itemId = li.data('id');
 
-        const item = this.actor.getEmbeddedDocument('Item', itemId);
+    //     const item = this.actor.getEmbeddedDocument('Item', itemId);
 
-        // bug: noticed a runtime here - where items 'armor move ceiling item?' had a null location value - added op?.chain for protection for now, suggest always ensure
-        // value here - pass through model with default fallbacks
-        const carriedState = item.system.location?.state;
-        const locationState = game.ars.library.const.location;
-        let newState = locationState.NOCARRIED;
+    //     // bug: noticed a runtime here - where items 'armor move ceiling item?' had a null location value - added op?.chain for protection for now, suggest always ensure
+    //     // value here - pass through model with default fallbacks
+    //     const carriedState = item.system.location?.state;
+    //     const locationState = game.ars.library.const.location;
+    //     let newState = locationState.NOCARRIED;
 
-        let containedItems = [];
-        switch (carriedState) {
-            case locationState.NOCARRIED:
-                newState = locationState.CARRIED;
-                break;
+    //     let containedItems = [];
+    //     switch (carriedState) {
+    //         case locationState.NOCARRIED:
+    //             newState = locationState.CARRIED;
+    //             break;
 
-            case locationState.CARRIED:
-                if (item.containedIn) {
-                    // cannot equip something in a bag
-                    newState = locationState.NOCARRIED;
-                } else {
-                    newState = locationState.EQUIPPED;
-                }
-                break;
-        }
+    //         case locationState.CARRIED:
+    //             if (item.containedIn) {
+    //                 // cannot equip something in a bag
+    //                 newState = locationState.NOCARRIED;
+    //             } else {
+    //                 newState = locationState.EQUIPPED;
+    //             }
+    //             break;
+    //     }
 
-        await this.setItemLocationState(item, newState);
-        Hooks.call('updateItemLocationState', this.actor, item);
-    }
+    //     await this.setItemLocationState(item, newState);
+    //     Hooks.call('updateItemLocationState', this.actor, item);
+    // }
 
     /**
      *

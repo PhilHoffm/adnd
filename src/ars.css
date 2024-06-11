@@ -15,6 +15,7 @@
 /* Global styles */
 :root {
   --ars_navy: #2a2e75;
+  --ars_action_title: #39526c;
   --ars_cyan: #22c0fc;
   --ars_purple_dark: #25163f;
   --ars_purple_darker: #1f1c22;
@@ -143,15 +144,17 @@ legend {
 select,
 input[type],
 textarea {
-  background: white;
+  background: white !important;
   margin: 2px 2px 2px 0px !important;
+  border-radius: 5px;
+  color: var(--color-text-dark-primary) !important;
 }
 
 input[type=range] {
   background: transparent;
 }
 
-input[disabled] {
+input[disabled]:not([name=formula]) {
   background: var(--ars_highlight);
 }
 
@@ -194,18 +197,16 @@ ol.subdirectory {
   align-items: flex-start;
 }
 
+.directory-item.compendium .level1 {
+  background: var(--ars_purple_dark_header);
+}
+
 .message-header.flexrow {
   padding: 3px;
 }
 
 .attack-text-breakdown {
   display: flex;
-}
-
-.apply-dmg,
-.actor-save-img,
-.message-sender .a25-image {
-  display: none;
 }
 
 .message-sender > .flexrow .secure-name {
@@ -254,6 +255,24 @@ ol#combat-tracker .combatant {
 
 img {
   border-radius: 5px;
+}
+
+.rolledTotal.dice-total {
+  background: transparent;
+  padding: 2px;
+}
+
+.dice-total.rolledTotal::before {
+  content: "\f424";
+  font-family: "Font Awesome 6 Pro";
+  position: absolute;
+  font-size: 14px;
+  left: 1px;
+  width: 23px;
+  height: 23px;
+  border: 1px solid #fff;
+  border-radius: 6px;
+  background: #bfbfbf;
 }
 
 .window-app {
@@ -811,6 +830,7 @@ img {
   height: 24px;
   width: 24px;
   margin-right: 5px;
+  border-radius: 5px;
 }
 
 .action-block-images {
@@ -946,6 +966,7 @@ div.action-resource-trunc > select {
   border: none;
   margin-right: 5px;
   flex-shrink: 1;
+  border-radius: 5px;
 }
 
 .ars_clps_container .general-config .flexrow:nth-child(even) {
@@ -1252,11 +1273,6 @@ div.action-resource-trunc > select {
   height: auto;
 }
 
-.dialog select,
-.dialog input[type],
-.dialog textarea {
-  background: white;
-}
 .dialog .dialog-content .flexrow {
   align-items: center;
 }
@@ -1642,6 +1658,7 @@ input.resource-percent {
   border: none;
   margin-right: 5px;
   flex-shrink: 1;
+  border-radius: 5px;
 }
 .item-titles .item .icon-row .tooltip,
 .item-list .item .icon-row .tooltip {
@@ -1668,7 +1685,7 @@ input.resource-percent {
 .item-list li.item:hover,
 .item-list .item-entry:hover {
   transition: all 0.3s ease;
-  transform: scale(1.02);
+  transform: scale(1.01);
   /* Slightly increases the size */
 }
 
@@ -2774,6 +2791,12 @@ th.npc-data-label {
 }
 
 /* #endregion */
+/* #region misc */
+.prof-details > div {
+  padding: 5px;
+}
+
+/* #endregion */
 .check-flavor.dice-flavor {
   margin-top: 5px;
   margin-bottom: 5px;
@@ -2788,6 +2811,11 @@ th.npc-data-label {
 .sheet-card .spell-details,
 .sheet-card .chat-description {
   padding: 10px !important;
+}
+
+.sheet-card .spell-details {
+  background: #fff;
+  border-radius: 5px;
 }
 
 .chatCard-expand-view {
@@ -2861,8 +2889,6 @@ th.npc-data-label {
   align-items: center;
   margin-top: 1px;
   margin-bottom: 1px;
-  margin-right: 2px;
-  margin-left: 2px;
 }
 
 .center-text {
@@ -2872,10 +2898,6 @@ th.npc-data-label {
 .rolledTotal {
   font-weight: bold;
   font-size: larger;
-}
-
-.chatCard-button {
-  margin-bottom: 2px !important;
 }
 
 .chatCard-button .flexrow .action-icon {
@@ -2896,33 +2918,6 @@ th.npc-data-label {
   padding: 1px;
 }
 
-.action-card .a25-image,
-.attack-card .a25-image,
-.weapon-card .a25-image,
-.actionChat-list .a25-image,
-.skill-card .a25-image,
-.dice-roll .a25-image,
-.spell-title .a25-image,
-.tradeChat-list .a25-image {
-  display: none;
-}
-.action-card .general-subheader,
-.attack-card .general-subheader,
-.weapon-card .general-subheader,
-.actionChat-list .general-subheader,
-.skill-card .general-subheader,
-.dice-roll .general-subheader,
-.spell-title .general-subheader,
-.tradeChat-list .general-subheader {
-  background-color: var(--ars_purple_dark);
-  color: white !important;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-primary);
-  font-size: 1.2em !important;
-  padding: 10px;
-}
 .action-card .short-field img,
 .attack-card .short-field img,
 .weapon-card .short-field img,
@@ -2966,14 +2961,6 @@ th.npc-data-label {
   margin-right: 10px;
 }
 
-.chat-message button,
-.app.window-app.ars button {
-  border: 1px solid rgb(221, 221, 221);
-}
-.chat-message select,
-.app.window-app.ars select {
-  border: 1px solid rgb(221, 221, 221);
-}
 .chat-message .window-content .attack-result-block,
 .chat-message .window-content .hpadjustment,
 .chat-message .window-content .dice-flavor,
@@ -3206,6 +3193,28 @@ th.npc-data-label {
 .app.window-app.ars .message-content .testResult .action-card {
   border-radius: 5px;
 }
+.chat-message .window-content .attack-result-block .action-card .chatCard-action .action-card-image-title,
+.chat-message .window-content .hpadjustment .action-card .chatCard-action .action-card-image-title,
+.chat-message .window-content .dice-flavor .action-card .chatCard-action .action-card-image-title,
+.chat-message .window-content .sheet-card .action-card .chatCard-action .action-card-image-title,
+.chat-message .window-content .testResult .action-card .chatCard-action .action-card-image-title,
+.chat-message .message-content .attack-result-block .action-card .chatCard-action .action-card-image-title,
+.chat-message .message-content .hpadjustment .action-card .chatCard-action .action-card-image-title,
+.chat-message .message-content .dice-flavor .action-card .chatCard-action .action-card-image-title,
+.chat-message .message-content .sheet-card .action-card .chatCard-action .action-card-image-title,
+.chat-message .message-content .testResult .action-card .chatCard-action .action-card-image-title,
+.app.window-app.ars .window-content .attack-result-block .action-card .chatCard-action .action-card-image-title,
+.app.window-app.ars .window-content .hpadjustment .action-card .chatCard-action .action-card-image-title,
+.app.window-app.ars .window-content .dice-flavor .action-card .chatCard-action .action-card-image-title,
+.app.window-app.ars .window-content .sheet-card .action-card .chatCard-action .action-card-image-title,
+.app.window-app.ars .window-content .testResult .action-card .chatCard-action .action-card-image-title,
+.app.window-app.ars .message-content .attack-result-block .action-card .chatCard-action .action-card-image-title,
+.app.window-app.ars .message-content .hpadjustment .action-card .chatCard-action .action-card-image-title,
+.app.window-app.ars .message-content .dice-flavor .action-card .chatCard-action .action-card-image-title,
+.app.window-app.ars .message-content .sheet-card .action-card .chatCard-action .action-card-image-title,
+.app.window-app.ars .message-content .testResult .action-card .chatCard-action .action-card-image-title {
+  margin-bottom: 5px;
+}
 .chat-message .window-content .attack-result-block .action-card .chatCard-action .action-card-image-title .action-title,
 .chat-message .window-content .hpadjustment .action-card .chatCard-action .action-card-image-title .action-title,
 .chat-message .window-content .dice-flavor .action-card .chatCard-action .action-card-image-title .action-title,
@@ -3233,10 +3242,17 @@ th.npc-data-label {
 .chat-message .message-content .action-title,
 .app.window-app.ars .window-content .action-title,
 .app.window-app.ars .message-content .action-title {
-  color: red;
-  font-size: 1.3em;
+  display: flex;
+  flex-wrap: nowrap;
+  align-content: center;
+  justify-content: center;
+  align-items: center;
+  width: auto;
   text-align: center;
-  padding: 14px;
+  font-size: 1.1em;
+  background: var(--ars_action_title);
+  border-radius: 8px;
+  color: white;
 }
 .chat-message .window-content .chatCard-description,
 .chat-message .message-content .chatCard-description,
@@ -3244,8 +3260,9 @@ th.npc-data-label {
 .app.window-app.ars .message-content .chatCard-description {
   margin-top: 2px;
   margin-bottom: 2px;
-  background: rgb(240, 239, 209);
   padding: 8px;
+  background-color: #f9f4e0;
+  border-radius: 8px;
 }
 .chat-message .window-content .chatCard-description-short,
 .chat-message .message-content .chatCard-description-short,
@@ -3274,11 +3291,11 @@ th.npc-data-label {
 .app.window-app.ars .message-content .dice-flavor,
 .app.window-app.ars .message-content .check-result,
 .app.window-app.ars .message-content .attack-results {
-  padding: 3px;
+  padding: 5px;
   width: auto;
   text-align: center;
-  font-size: 1.2em;
-  line-height: 1.9;
+  font-size: 1.1em;
+  line-height: 1.2;
 }
 .chat-message .window-content .attack-results,
 .chat-message .message-content .attack-results,
@@ -3293,7 +3310,6 @@ th.npc-data-label {
 .app.window-app.ars .window-content .attack-result-container,
 .app.window-app.ars .message-content .attack-result-container {
   text-align: center;
-  padding: 5px;
   border-bottom-left-radius: 5px;
   border-bottom-right-radius: 5px;
 }
@@ -3308,15 +3324,32 @@ th.npc-data-label {
 .chat-message .message-content .a25-image,
 .app.window-app.ars .window-content .a25-image,
 .app.window-app.ars .message-content .a25-image {
-  flex-basis: 50px;
+  overflow: hidden;
+  flex-basis: 40px;
   flex-grow: 0;
   background-color: transparent;
+  border-radius: 5px;
+  margin-right: 2px;
 }
 .chat-message .window-content .a25-image img,
 .chat-message .message-content .a25-image img,
 .app.window-app.ars .window-content .a25-image img,
 .app.window-app.ars .message-content .a25-image img {
   vertical-align: middle;
+  width: 40px;
+  height: 40px;
+}
+.chat-message .window-content .a25-image .a25-token,
+.chat-message .message-content .a25-image .a25-token,
+.app.window-app.ars .window-content .a25-image .a25-token,
+.app.window-app.ars .message-content .a25-image .a25-token {
+  transform: scale(1.5);
+}
+.chat-message .window-content .a25-image + span,
+.chat-message .message-content .a25-image + span,
+.app.window-app.ars .window-content .a25-image + span,
+.app.window-app.ars .message-content .a25-image + span {
+  margin-left: 10px;
 }
 .chat-message .window-content .actor-save-img,
 .chat-message .window-content .actor-damage-img,
@@ -3377,39 +3410,36 @@ th.npc-data-label {
   font-size: 1.2em;
   text-align: center;
 }
-.chat-message .window-content .spell-card .spell-title .content-link,
-.chat-message .message-content .spell-card .spell-title .content-link,
-.app.window-app.ars .window-content .spell-card .spell-title .content-link,
-.app.window-app.ars .message-content .spell-card .spell-title .content-link {
-  background-color: black;
-}
-
-.chat-message {
-  border-radius: 0px;
+.chat-message .window-content .content-link,
+.chat-message .message-content .content-link,
+.app.window-app.ars .window-content .content-link,
+.app.window-app.ars .message-content .content-link {
+  background-color: transparent;
 }
 
 .chat-message {
   position: relative;
-  background-image: url(ui/frame_a.png) !important;
-  background: white;
+  /* background: url(ui/frame_a.png), #fff !important; */
   background-size: 100% 100% !important;
   background-repeat: no-repeat;
-  padding: 20px;
+  padding: 5px;
+  background: white;
 }
 
 li.chat-message.message.flexcol.whisper::before,
 li.chat-message.message.flexcol.whisper.blind::before {
-  position: absolute;
   top: 6px;
-  margin-left: 2px;
+  margin-left: 4px;
+  font-family: "Font Awesome 6 Pro";
+  font-weight: 900;
 }
 
 li.chat-message.message.flexcol.whisper::before {
-  content: "Private";
+  content: "\f21b";
 }
 
 li.chat-message.message.flexcol.whisper.blind::before {
-  content: "Blind";
+  content: "\f070";
 }
 
 .chat-message .action-name {
@@ -3419,8 +3449,9 @@ li.chat-message.message.flexcol.whisper.blind::before {
 .grid-attack-details {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  grid-gap: 16px;
+  grid-gap: 5px;
   overflow: hidden;
+  padding: 5px;
 }
 
 .grid-attack-details .grid-item-attack-details {
@@ -3458,10 +3489,6 @@ li.chat-message.message.flexcol.whisper.blind::before {
   font-size: 1.2em;
 }
 
-.sheet-card.attack-card > .flexrow {
-  display: none;
-}
-
 .action-description-applied {
   padding: 5px;
 }
@@ -3470,6 +3497,10 @@ li.chat-message.message.flexcol.whisper.blind::before {
   line-height: 1.7;
   font-size: 1.2em;
   font-weight: 500;
+}
+
+button.chatCard-button {
+  margin-bottom: 2px;
 }
 
 .character table,
