@@ -2619,6 +2619,21 @@ th.npc-data-label {
 .lootable .inventory {
   min-height: 24px;
 }
+.character .item-location-controls,
+.npc .item-location-controls,
+.lootable .item-location-controls {
+  color: #000;
+  /* Initial color of the icon */
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+.character .item-location-controls:hover,
+.npc .item-location-controls:hover,
+.lootable .item-location-controls:hover {
+  transform: scale(1.5);
+  /* Grow the icon */
+  color: var(--ars_red);
+  /* Change the color of the icon */
+}
 
 .item-damage.text-trunc,
 .item-type.text-trunc {

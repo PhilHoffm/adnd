@@ -476,6 +476,16 @@
     .inventory {
         min-height: 24px;
     }
+
+    .item-location-controls {
+        // font-size: 24px; /* Initial size of the icon */
+        color: #000; /* Initial color of the icon */
+        transition: transform 0.3s ease, color 0.3s ease;
+    }
+    .item-location-controls:hover {
+        transform: scale(1.5); /* Grow the icon */
+        color: var(--ars_red); /* Change the color of the icon */
+    }
 }
 
 // todo: Mike, put these where you think they should go! I'm using best guess
