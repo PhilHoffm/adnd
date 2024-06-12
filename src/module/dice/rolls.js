@@ -1375,7 +1375,7 @@ export class ARSRollSkill extends ARSRollCombat {
         const actor = this.actor;
         const skill = this.skill;
         const tblDexMods = ARS.thiefSkillDexAdjustments[this.variant];
-        const tblArmorMods = ARS.thiefSkillArmorAdjustments[this.variant];
+        const tblArmorMods = ARS.thiefNoArmorAdjustments[this.variant];
         const skillName = skill.name.toLowerCase();
         const skillIndex = tblDexMods[0]?.indexOf(skillName);
 
@@ -1393,9 +1393,8 @@ export class ARSRollSkill extends ARSRollCombat {
         // table 29 - thieving skill armor adjustments - check if 'no amor' is worn and apply bonus to attempt of thief skill
         // note: penalties for leather/elven chain need to be setup on the armor itself
         const noArmor = !actor.wearingArmor;
-        const armorName = noArmor?.name?.toLowerCase() || '';
         const row = tblArmorMods[skillName];
-        
+
         // no armor
         if (noArmor) {
             const armorMod = row[0];
@@ -1403,7 +1402,7 @@ export class ARSRollSkill extends ARSRollCombat {
             const formulaValue = armorMod;
             bonusFormula.push(`@${formulaKey}`);
             rollData[formulaKey] = formulaValue;
-        }         
+        }
     }
 
     _getSkillFormulaFromEquipment() {

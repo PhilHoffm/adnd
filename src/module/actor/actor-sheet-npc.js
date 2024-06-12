@@ -25,12 +25,12 @@ export class ARSNPCSheet extends ARSActorSheet {
             return `systems/ars/templates/actor/npc-sheet.hbs`;
         } else if (!this.actor.isOwner) {
             if (this.canLoot) {
-                console.log('actor-sheet.js template using npc-loot-sheet');
+                // console.log('actor-sheet.js template using npc-loot-sheet');
                 this.position.width = 500;
                 this.position.height = 500;
                 return `systems/ars/templates/actor/npc-loot-sheet.hbs`;
             } else {
-                console.log('actor-sheet.js template using npc-limited-sheet');
+                // console.log('actor-sheet.js template using npc-limited-sheet');
                 return `systems/ars/templates/actor/npc-limited-sheet.hbs`;
             }
         }

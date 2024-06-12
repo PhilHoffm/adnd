@@ -618,7 +618,7 @@ export class PartySidebar extends SidebarTab {
     async addDefeatedAward(token) {
         if (game.user.isGM) {
             console.log('party.js addDefeatedAward', { token });
-            if (token.actor.type === 'npc') {
+            if (token.actor && token.actor.type === 'npc') {
                 const dupe =
                     this.getAwards().filter((awrd) => {
                         return awrd.sourceId === token.id;

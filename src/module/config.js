@@ -3182,7 +3182,7 @@ ARS.thiefSkillDexAdjustments = {
 };
 
 // misc mods for thief skills based on armor worn
-ARS.thiefSkillArmorAdjustments = {
+ARS.thiefNoArmorAdjustments = {
     // ARS
     0: {},
     // variant 1
