@@ -4,6 +4,8 @@
     "repository": "https://gitlab.com/foundryprojects/systems/advanced-roleplay-system",
     "rawURL": "https://gitlab.com/foundryprojects/systems/advanced-roleplay-system/-/raw",
 
+    "downloadURL": "https://github.com/adndmike/advanced-roleplay-system/releases/download",
+    "downloadFileName": "ars-latest-release.zip",
     "installManifest": "https://github.com/adndmike/advanced-roleplay-system/releases/latest/download/system.json",
     "installDownload": "https://github.com/adndmike/advanced-roleplay-system/releases/latest/download/ars-latest-release.zip"
 }

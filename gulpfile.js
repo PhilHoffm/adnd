@@ -401,6 +401,8 @@ function updateManifest(cb) {
     const config = getConfig(),
         manifest = getManifest(),
         rawURL = config.rawURL,
+        downloadURL = config.downloadURL,
+        downloadFileName = config.downloadFileName,
         installDownload = config.installDownload,
         installManifest = config.installManifest;
     (repoURL = config.repository), (manifestRoot = manifest.root);
@@ -460,7 +462,10 @@ function updateManifest(cb) {
         // manifest.file.manifest = `${rawURL}/main/${manifestRoot}/${manifest.name}`;
         manifest.file.manifest = installManifest;
         // manifest.file.download = result;
-        manifest.file.download = installDownload;
+        const downloadData = `${downloadURL}/${manifest.file.version}/${downloadFileName}`;
+        console.log('updateManifest: new download path=', { downloadData });
+        manifest.file.download = downloadData;
+        // manifest.file.download = installDownload;
 
         const prettyProjectJson = stringify(manifest.file, { maxLength: 35 });
 
