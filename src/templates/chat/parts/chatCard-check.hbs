@@ -30,6 +30,7 @@
                 {{else}}
                     {{localize "ARS.failed"}}
                 {{/if}}
+                {{!-- if a skill 20 is fumble, 1 is crit --}}
                 {{#if roll.isSkill}}
                     {{#if critical}}
                         <b>{{ localize "ARS.fumbled" }}</b>
@@ -37,8 +38,8 @@
                     {{#if fumble}}
                         <b>{{localize "ARS.critical"}}</b>
                     {{/if}}
-                {{/if}}
-                {{#if (or roll.isAbilityCheck roll.isSave)}}
+                {{else}}
+                    {{!-- ability/save check 1 is fumble, 20 is crit --}}
                     {{#if critical}}
                         <b>{{ localize "ARS.critical" }}</b>
                     {{/if}}
