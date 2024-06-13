@@ -25,32 +25,33 @@ export class actorDataSchema extends arsBaseDataModel {
             source.migrate = true;
         }
 
-        // check that memorization slots are not mucked up
-        if (source?.spellInfo?.memorization) {
-            /**
-             *
-             * @param {Object} arcane/divine slot objects
-             * @param {Number} 9 or 7
-             */
-            function ensureKeys(type, obj, range) {
-                // console.log(`>>>>>>>>>>>checking ${type}`, range, obj, source);
-                for (let num = 0; num <= range; num++) {
-                    if (!(num in obj)) {
-                        console.warn(`${type} missing slot ${num} as =${obj[num]}`, { obj, source });
-                        // obj[num] = {}; // or some default value
-                        // source.migrate = true;
-                    }
-                }
-            }
+        // // check that memorization slots are not mucked up
+        // if (source?.spellInfo?.memorization) {
+        //     /**
+        //      *
+        //      * @param {Object} arcane/divine slot objects
+        //      * @param {Number} 9 or 7
+        //      */
+        //     function ensureKeys(type, obj, range) {
+        //         console.log(`>>>>>>>>>>>checking ${type}`, range, obj, source);
+        //         for (let num = 0; num <= range; num++) {
+        //             if (!(num in obj)) {
+        //                 console.warn(`${type} missing slot ${num} as =${obj[num]}`, { obj, source });
+        //                 obj[num] = {}; // or some default value
+        //                 // source.migrate = true;
+        //             }
+        //             source.spellInfo.memorization[`${type}Test`][num] = Object.values(obj[num]);
+        //         }
+        //     }
 
-            const limits = { arcane: 9, divine: 7 };
-            const properties = Object.keys(limits);
+        //     const limits = { arcane: 9, divine: 7 };
+        //     const properties = Object.keys(limits);
 
-            properties.forEach((prop) => {
-                source.spellInfo.memorization[prop] = source.spellInfo.memorization[prop] || {};
-                ensureKeys(prop, source.spellInfo.memorization[prop], limits[prop]);
-            });
-        }
+        //     properties.forEach((prop) => {
+        //         source.spellInfo.memorization[prop] = source.spellInfo.memorization[prop] || {};
+        //         ensureKeys(prop, source.spellInfo.memorization[prop], limits[prop]);
+        //     });
+        // }
     }
 
     static defineSchema() {
@@ -139,6 +140,11 @@ export class actorDataSchema extends arsBaseDataModel {
                 memorization: new fields.SchemaField({
                     // arcaneTest: new fields.ArrayField(new fields.ObjectField({ required: true }), {
                     //     initial: () => Array(10).fill({}), //() => Array.from({ length: 10 }, () => ({})),,
+                    //     min: 10,
+                    //     max: 10,
+                    // }),
+                    // divineTest: new fields.ArrayField(new fields.ObjectField({ required: true }), {
+                    //     initial: () => Array(8).fill({}),
                     //     min: 10,
                     //     max: 10,
                     // }),

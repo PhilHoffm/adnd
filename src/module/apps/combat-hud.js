@@ -219,7 +219,8 @@ export class ARSCombatHUD extends Application {
     }
     _canDragStart(event) {
         // console.log('combat-hud.js _canDragStart', { event });
-        return true;
+        // return true;
+        return false;
     }
     _canDragDrop(event) {
         // console.log('combat-hud.js _canDragDrop', { event });

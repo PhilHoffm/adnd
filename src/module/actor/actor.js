@@ -695,32 +695,32 @@ export class ARSActor extends Actor {
                     slotsCount[spellType] += parseInt(slotCount);
                 }
 
-                // memSlots[spellType][level][index] = { name: item.name, level: level, img: item.img, cast: false, id: item.id, uuid: item.uuid, };
                 // populate prepSlots that don't exist so we have blanks to fill in character sheet
-
                 if (slotCount < 1 || !data.spellInfo.memorization[spellType][index]) {
                     data.spellInfo.memorization[spellType][index] = {};
                 }
 
-                let prepSlots = Object.values(data.spellInfo.memorization[spellType][index]).length || 0;
-                if (prepSlots < slotCount) {
-                    // add blank slots that were added
-                    for (let i = prepSlots; i < slotCount; i++) {
+                // Ensure the structure has the correct size and no skipped numbers
+                let prepSlots = Object.keys(data.spellInfo.memorization[spellType][index]).map(Number);
+                prepSlots.sort((a, b) => a - b);
+
+                // Fill in any missing slots
+                for (let i = 0; i < slotCount; i++) {
+                    if (!data.spellInfo.memorization[spellType][index][i]) {
                         data.spellInfo.memorization[spellType][index][i] = {
                             name: null,
                             level: index,
                         };
                     }
-                } else if (prepSlots > slotCount) {
-                    // remove slots that no longer exist
-                    for (let i = prepSlots; i > slotCount; i--) {
-                        delete data.spellInfo.memorization[spellType][index][
-                            Object.keys(data.spellInfo.memorization[spellType][index])[
-                                Object.keys(data.spellInfo.memorization[spellType][index]).length - 1
-                            ]
-                        ];
-                    }
                 }
+
+                // Remove any extra slots beyond slotCount
+                Object.keys(data.spellInfo.memorization[spellType][index]).forEach((key) => {
+                    if (parseInt(key) >= slotCount) {
+                        delete data.spellInfo.memorization[spellType][index][key];
+                    }
+                });
+
             });
 
             if (bTypeHasSlots) {
