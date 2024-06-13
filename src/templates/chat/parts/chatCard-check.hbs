@@ -2,7 +2,7 @@
 
 <div class="sheet-card">
 
-    <div class="flexrow">        
+    <div class="flexrow">
         <div class="a25-image">
             {{#if roll.target.document.texture.src}}
                 <img class="a25-token" src="{{roll.target.document.texture.src}}" width="50" height="50" />
@@ -18,15 +18,34 @@
                     <img src="{{roll.skill.img}}" width="50" height="50" />
                 {{/if}}
             {{/if}}
-        </div>        
+        </div>
     </div>
 
     <div class="testResult">
         <div class="{{#if passedcheck}}succeedCheck{{else}}failedCheck{{/if}}">
 
             <div class="check-result">
-                {{#if passedcheck}}{{localize "ARS.succeeded"}}{{else}}{{localize "ARS.failed"}}{{/if}}{{#if critical}}
-                    <b>{{ localize "ARS.critical" }}</b>{{/if}}{{#if fumble}} <b>{{localize "ARS.fumbled"}}</b>{{/if}}
+                {{#if passedcheck}}
+                    {{localize "ARS.succeeded"}}
+                {{else}}
+                    {{localize "ARS.failed"}}
+                {{/if}}
+                {{#if roll.isSkill}}
+                    {{#if critical}}
+                        <b>{{ localize "ARS.fumbled" }}</b>
+                    {{/if}}
+                    {{#if fumble}}
+                        <b>{{localize "ARS.critical"}}</b>
+                    {{/if}}
+                {{/if}}
+                {{#if (or roll.isAbilityCheck roll.isSave)}}
+                    {{#if critical}}
+                        <b>{{ localize "ARS.critical" }}</b>
+                    {{/if}}
+                    {{#if fumble}}
+                        <b>{{localize "ARS.fumbled"}}</b>
+                    {{/if}}
+                {{/if}}
 
             </div>
 

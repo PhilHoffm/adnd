@@ -37,8 +37,8 @@ export class actorDataSchema extends arsBaseDataModel {
                 for (let num = 0; num <= range; num++) {
                     if (!(num in obj)) {
                         console.warn(`${type} missing slot ${num} as =${obj[num]}`, { obj, source });
-                        obj[num] = {}; // or some default value
-                        source.migrate = true;
+                        // obj[num] = {}; // or some default value
+                        // source.migrate = true;
                     }
                 }
             }

@@ -379,6 +379,7 @@ export class ARSRollAttack extends ARSRollCombat {
         this.critical = false;
         this.fumble = false;
 
+        this.isAttack = true;
         // console.log('rolls.js ARSRollAttack constructor', this);
     }
 
@@ -1127,6 +1128,7 @@ export class ARSRollSave extends ARSRollCombat {
         } else {
             this.label = game.i18n.localize('ARS.save') + ':' + game.i18n.localize(`ARS.saveTypes.${this.saveType}`);
         }
+        this.isSave = true;
 
         // console.log('rolls.js ARSRollSave constructor', this);
     }
@@ -1329,6 +1331,7 @@ export class ARSRollSkill extends ARSRollCombat {
             this.ascending = skill.system.features.type === 'ascending';
             this.descending = skill.system.features.type !== 'ascending';
         }
+        this.isSkill = true;
 
         // console.log('rolls.js ARSRollCheck constructor', this);
     }
@@ -1575,6 +1578,7 @@ export class ARSRollAbilityCheck extends ARSRollCombat {
                 : this.actor?.system?.abilities[abilityType]?.value) || '10';
 
         // console.log('rolls.js ARSRollAbilityCheck constructor', this);
+        this.isAbilityCheck = true;
     }
 
     async _getSitational() {
