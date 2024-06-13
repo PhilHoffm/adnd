@@ -2,18 +2,54 @@ import { arsBaseDataModel, currencyDataSchema } from '../schema.js';
 
 const fields = foundry.data.fields;
 
+// function addSpellSlots(count) {
+//     const slots = [];
+//     for (let i = 0; i <= count; i++) {
+//         // slots.push(new fields.ObjectField({ required: true }));
+//         slots.push(new fields.ObjectField({}));
+//     }
+//     return slots;
+// }
+
 /**
  * Base Actor schema
  */
 export class actorDataSchema extends arsBaseDataModel {
     // /** @inheritdoc */
     static migrateData(source) {
-        // console.log('actorDataSchema migrateData', { source });
+        // console.log('source---', { source });
         if (source.attributes && source.attributes.movement && !Number.isFinite(source.attributes.movement.value)) {
             console.log('actorDataSchema migrateData movement.value', { source }, source.attributes.movement.value);
             source.attributes.movement.text = String(source.attributes.movement.value);
             source.attributes.movement.value = Number(source.attributes.movement.value) || 0;
             source.migrate = true;
+        }
+
+        // check that memorization slots are not mucked up
+        if (source?.spellInfo?.memorization) {
+            /**
+             *
+             * @param {Object} arcane/divine slot objects
+             * @param {Number} 9 or 7
+             */
+            function ensureKeys(type, obj, range) {
+                // console.log(`>>>>>>>>>>>checking ${type}`, range, obj, source);
+                for (let num = 0; num <= range; num++) {
+                    if (!(num in obj)) {
+                        console.warn(`${type} missing slot ${num} as =${obj[num]}`, { obj, source });
+                        obj[num] = {}; // or some default value
+                        source.migrate = true;
+                    }
+                }
+            }
+
+            const limits = { arcane: 9, divine: 7 };
+            const properties = Object.keys(limits);
+
+            properties.forEach((prop) => {
+                source.spellInfo.memorization[prop] = source.spellInfo.memorization[prop] || {};
+                ensureKeys(prop, source.spellInfo.memorization[prop], limits[prop]);
+            });
         }
     }
 
@@ -101,6 +137,23 @@ export class actorDataSchema extends arsBaseDataModel {
                     }),
                 }),
                 memorization: new fields.SchemaField({
+                    // arcaneTest: new fields.ArrayField(new fields.ObjectField({ required: true }), {
+                    //     initial: () => Array(10).fill({}), //() => Array.from({ length: 10 }, () => ({})),,
+                    //     min: 10,
+                    //     max: 10,
+                    // }),
+                    // arcaneTest2: new fields.SchemaField(new fields.ObjectField({ required: true }), {
+                    //     initial: () => Object.fromEntries(Array.from(Array(10).fill({}), (_, i) => [i, {}])),
+                    // }),
+                    // arcaneTest: new fields.ArrayField(new fields.ObjectField({ required: true }), {
+                    //     validate: (c) => c.length === 10,
+                    //     validationError: 'must be a length-10 array of integer coordinates',
+                    // }),
+                    // divineTest: new fields.ArrayField(new fields.ObjectField({ required: true }), {
+                    //     validate: (c) => c.length === 8,
+                    //     validationError: 'must be a length-8 array of integer coordinates',
+                    // }),
+                    // divineTest: new fields.ArrayField(addSpellSlots(7)),
                     arcane: new fields.SchemaField({
                         0: new fields.ObjectField({ required: true }),
                         1: new fields.ObjectField({ required: true }),
