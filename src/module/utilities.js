@@ -2273,13 +2273,7 @@ export async function getTriggerFormula(
                 break;
 
             case 'type':
-                let types =
-                    opponent.type === 'character'
-                        ? opponent.details?.race?.name
-                              ?.toLowerCase()
-                              .split(',')
-                              .map((text) => text.trim())
-                        : undefined;
+                let types = opponent.type === 'character' ? opponent.types : undefined;
                 if (opponent.type !== 'character') {
                     if (opponent.system.details.type) {
                         types = opponent.system.details.type

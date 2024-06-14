@@ -373,6 +373,27 @@ export class ARSActor extends Actor {
         return mSlice;
     }
 
+    /** getter that returns the "types" from class/race for trigger.type evaluation  */
+    get types() {
+        // Combine classes and races arrays into one array
+        const typesItems = [...this.classes, ...this.races]; // Use spread operator instead of Array.concat
+        let types = [];
+
+        // Iterate over each item in the combined array
+        for (const item of typesItems) {
+            // Check if the item has a 'type' property in its system object
+            if (item.system.type) {
+                // Split the type string by commas and add to the types array
+                const splits = item.system.type.split(',').map((type) => type.trim());
+                types = types.concat(splits);
+            }
+        }
+
+        // Return the unique types
+        return [...new Set(types)]; // Ensure types are unique
+        // return types;
+    }
+
     /**
      *
      * called before actor created
