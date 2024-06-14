@@ -872,22 +872,24 @@ export class ARSTokenDocument extends TokenDocument {
                 return e.system?.aura?.isAura;
             });
 
-            for (const ae of auraAppliedEffects) {
-                const origin = await fromUuid(ae.system.aura.originUuid);
-                const originEffect = await fromUuid(ae.system.aura.effectUuid);
-                const parentSceneId = origin.getToken()?.object?.scene?.id ?? undefined;
-                if (
-                    !originEffect ||
-                    !parentSceneId ||
-                    originEffect.disabled ||
-                    originEffect.isSuppressed ||
-                    parentSceneId != this.object.scene.id
-                ) {
-                    ae?.delete();
-                } else {
-                    if (['npc', 'character'].includes(origin.type)) {
-                        const token = origin.getToken();
-                        if (token != this) await this.auraManagement(token, this.object, originEffect);
+            if (auraAppliedEffects) {
+                for (const ae of auraAppliedEffects) {
+                    const origin = await fromUuid(ae.system.aura.originUuid);
+                    const originEffect = await fromUuid(ae.system.aura.effectUuid);
+                    const parentSceneId = origin ? origin.getToken()?.object?.scene?.id : undefined;
+                    if (
+                        !originEffect ||
+                        !parentSceneId ||
+                        originEffect.disabled ||
+                        originEffect.isSuppressed ||
+                        parentSceneId != this.object.scene.id
+                    ) {
+                        ae?.delete();
+                    } else {
+                        if (['npc', 'character'].includes(origin.type)) {
+                            const token = origin.getToken();
+                            if (token != this) await this.auraManagement(token, this.object, originEffect);
+                        }
                     }
                 }
             }

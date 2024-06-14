@@ -720,7 +720,6 @@ export class ARSActor extends Actor {
                         delete data.spellInfo.memorization[spellType][index][key];
                     }
                 });
-
             });
 
             if (bTypeHasSlots) {
@@ -2830,6 +2829,7 @@ export class ARSActor extends Actor {
      * @returns
      */
     get effectiveLevel() {
+        const _MAX_EFFECTIVE_HD = 99;
         // Return the max level if the actor is not an NPC
         if (this.type !== 'npc') {
             return this.getMaxLevel();
@@ -2861,8 +2861,8 @@ export class ARSActor extends Actor {
             effectiveHD = hdValue + bonusHD + (modValue > 0 ? 1 : modValue < 0 ? -1 : 0);
         }
 
-        // Ensure the effective HD is within the valid range of 0 to 21
-        effectiveHD = Math.min(Math.max(effectiveHD, 0), 21);
+        // Ensure the effective HD is within the valid range of 0 to _MAX_EFFECTIVE_HD
+        effectiveHD = Math.min(Math.max(effectiveHD, 0), _MAX_EFFECTIVE_HD);
 
         // Return the effective HD
         return effectiveHD;
