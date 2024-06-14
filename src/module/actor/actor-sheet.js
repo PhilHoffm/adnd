@@ -2569,6 +2569,7 @@ export class ARSActorSheet extends ActorSheet {
         console.log('actor-sheet.js _reconfigureAcademics source.system.itemList=', source.system.itemList);
         for (const subItem of source.system.itemList) {
             const subItemLevel = parseInt(subItem.level) || 0;
+            const subItemSkillTarget = parseInt(subItem.skilltarget) || 0;
             // console.log("actor-sheet.js _reconfigureAcademics", { subItem })
             let abilityItem = this.actor.getEmbeddedDocument('Item', subItem.id);
             // console.log("actor-sheet.js _reconfigureAcademics", { abilityItem })
@@ -2590,6 +2591,9 @@ export class ARSActorSheet extends ActorSheet {
                 // console.log("actor-sheet.js _reconfigureAcademics", { newAbility })
                 if (newAbility) {
                     const newAbilityData = foundry.utils.deepClone(newAbility.toObject());
+                    if (newAbility.type == 'skill' && subItemSkillTarget) {
+                        newAbilityData.system.features.target = subItemSkillTarget;
+                    }
                     addAbilities.push(newAbilityData);
                     addAbilitiesIds.push(newAbility.id);
                 }

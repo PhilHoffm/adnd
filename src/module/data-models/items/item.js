@@ -33,6 +33,7 @@ export class itemListSchema {
             id: new fields.StringField({ required: true }),
             count: new fields.NumberField({ initial: 0, integer: true, default: 0 }),
             level: new fields.NumberField({ initial: 0, integer: true, default: 0 }),
+            skilltarget: new fields.NumberField({ initial: 0, integer: true, default: 0 }),
         };
     }
 }

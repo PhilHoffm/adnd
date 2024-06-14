@@ -564,6 +564,8 @@
         "kit": "Kit",
         "learned": "Learned",
         "level": "Level",
+        "levelabbr": "Lvl",
+        "skillabbr": "SK",
         "loadScene": "View Scene",
         "loadingItemBrowser": "Loading Pack Data",
         "loadingItems": "Loading Data",

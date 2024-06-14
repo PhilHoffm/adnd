@@ -16,7 +16,15 @@
                         </div>
                     </div>
                     <div class="item flexrow general-subheader">
-                        <div class="short-field" style="font-size: 1.01em;">Lvl</div>
+                        <div class="short-field" style="font-size: 1.01em;" data-tooltip="Level gained">
+                            {{localize 'ARS.levelabbr'}}
+                        </div>
+                        {{#if (eq type 'skill') }}
+                            <div class="short-field" style="font-size: 1.01em;"
+                                data-tooltip="Skill target value applied, if 0 not changed">
+                                {{localize 'ARS.skillabbr'}}
+                            </div>
+                        {{/if}}
                         <div class="item-image"></div>
                         <div class="item-name">Name</div>
                     </div>
@@ -26,7 +34,13 @@
                                 class="item flexrow" data-type="level" data-uuid="{{subitem.uuid}}"
                                 data-id="{{subitem.id}}" data-index="{{index}}">
                                 <div class="short-field"><input class="class-subitem-level" type="number"
-                                        value="{{subitem.level}}" data-dtype="Number" /></div>
+                                        value="{{subitem.level}}" data-type="level" data-dtype="Number" /></div>
+
+                                {{#if (eq type 'skill') }}
+                                    <div class="short-field"><input class="class-subitem-skilltarget"
+                                            data-type="skilltarget" type="number" value="{{subitem.skilltarget}}"
+                                            data-dtype="Number" /></div>
+                                {{/if}}
                                 <div class="item-image"><img src="{{subitem.img}}" data-tooltip="{{subitem.name}}"
                                         width="24" height="24" />
                                 </div>

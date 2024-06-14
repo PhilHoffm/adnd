@@ -423,6 +423,7 @@ export class ARSItemSheet extends ItemSheet {
 
         // html.find('.class-subitem-level').change(this._classSubItemLevel.bind(this));
         html.find('.class-subitem-level').change(this._subItemAdjustment.bind(this));
+        html.find('.class-subitem-skilltarget').change(this._subItemAdjustment.bind(this));
         html.find('.bundle-subitem-count').change(this._subItemAdjustment.bind(this));
         html.find('.encounter-npc-count').change(this._npcListAdjustment.bind(this));
         html.find('.item-subitem-quantity').change(this._subItemAdjustment.bind(this));
@@ -531,7 +532,7 @@ export class ARSItemSheet extends ItemSheet {
 
         //     // get target action details.
         // } else {
-        if (!await onDropAction(event)) {
+        if (!(await onDropAction(event))) {
             event.preventDefault();
             event.stopPropagation();
             // console.log("item-sheet.js _onDrop event", event);
@@ -616,7 +617,7 @@ export class ARSItemSheet extends ItemSheet {
     async _onDragStart(event) {
         console.log('item-sheet.js _onDragStart', { event });
 
-        if (!await onDragActionStart(event)) actionManager.onDragStart(event);
+        if (!(await onDragActionStart(event))) actionManager.onDragStart(event);
         // const classes = Array.from(event.target.classList);
         // if (classes.includes('action-move-control')) {
         //     console.log('Has action-move-control class');
@@ -746,7 +747,7 @@ export class ARSItemSheet extends ItemSheet {
      */
     _subItemAdjustment(event) {
         const index = $(event.currentTarget).closest('li').data('index');
-        const type = $(event.currentTarget).closest('li').data('type');
+        const type = $(event.currentTarget).data('type');
         const value = event.target.value;
         const bundle = foundry.utils.deepClone(this.object.system.itemList || []);
         bundle[index][type] = value;
