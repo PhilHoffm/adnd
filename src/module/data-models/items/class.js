@@ -34,6 +34,7 @@ export default class ARSItemClass extends itemDataSchema {
                     earnLevel: new fields.NumberField({ required: true, initial: 3, default: 3 }),
                 }),
             }),
+            type: new fields.StringField({ initial: '', required: true, trim: true, default: '' }),
             matrixTable: new fields.StringField({ default: '' }),
             ranks: new fields.ArrayField(new fields.ObjectField()),
         });

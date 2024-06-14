@@ -80,9 +80,10 @@
                     </div>
                 {{/if}}
 
-                <div class="item-titles">
-                    <div class="item-header" align="center">Proficiencies</div>
-                </div>
+                <div class="general-header">{{ localize "ARS.type" }}</div>
+                <input type="text" name="system.type" value="{{system.type}}" />
+
+                <div class="general-header">{{ localize "ARS.proficiencies" }}</div>
                 <div class="item-titles">
                     <div class="item-subheader flexrow flex-text-center">
                         <div class="class-weaponprofs-start text-trunc" data-tooltip="Non-proficiency penalty">Penalty
@@ -126,9 +127,7 @@
                 </li>
 
                 <div class="item-titles">
-                    <div class="class-rank-header">
-                        <div class="item-header" align="center">Calculations</div>
-                    </div>
+                    <div class="general-header">{{ localize "ARS.calculations" }}</div>
                     <div class="item-subheader flexrow flex-text-center">
                         <div class="flex2 class-weaponprofs-start text-trunc">AC</div>
                         <div class="flex2 class-weaponprofs-start text-trunc">HP</div>
@@ -170,10 +169,9 @@
                 </div>
 
                 <div class="item-titles">
-                    <div class="class-rank-header">
-                        <div class="item-header" data-tooltip="Typically used for priest and/or specialty priests"
-                            align="center">Focuses</div>
-                    </div>
+                    <div class="general-header" data-tooltip="Typically used for priest and/or specialty priests">
+                        {{ localize "ARS.focuses" }}</div>
+
                     <div class="item-subheader flexrow flex-text-center">
                         <div class="class-focus text-trunc">Major</div>
                         <div class="class-focus text-trunc">Minor</div>
