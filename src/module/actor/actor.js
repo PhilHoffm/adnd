@@ -169,6 +169,8 @@ export class ARSActor extends Actor {
     }
     // Property to get the encumbrance value
     get encumbrance() {
+        // const automateEncumbrance = game.settings.get('ars', 'automateEncumbrance');
+        // if (!automateEncumbrance) return '';
         // Parse system variant configuration setting to an integer
         const systemVariant = parseInt(game.ars.config.settings.systemVariant);
 
@@ -477,6 +479,8 @@ export class ARSActor extends Actor {
      *
      */
     async updateEncumbrance() {
+        const automateEncumbrance = game.settings.get('ars', 'automateEncumbrance');
+
         const statuses = [];
         // current encumbrance status
         const encumbranceState = this.encumbrance;
@@ -492,7 +496,7 @@ export class ARSActor extends Actor {
         // get current status effect if any
         const effect = this.effects.get(staticid);
         // if no encumbrance nuke the effect
-        if (!statuses.length) return effect?.delete();
+        if (!statuses.length || !automateEncumbrance) return effect?.delete();
 
         // build status effect
         const encData = CONFIG.statusEffects.find((effect) => effect.id === encId);
