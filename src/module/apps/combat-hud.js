@@ -20,7 +20,7 @@ export class ARSCombatHUD extends Application {
         token.popoutCards = [];
         this.autoClose = game.settings.get('ars', 'floatingHudAutoClose');
         this.options.id = `ars-combat-hud-${this.token.id}`;
-        if (!game.user.combatHuds) game.user.combatHuds = [];
+        if (game.user.combatHuds == null) game.user.combatHuds = [];
         game.user.combatHuds.push(this);
     } // end constructor
 
@@ -324,6 +324,11 @@ export class ARSCombatHUD extends Application {
     }
 
     async close() {
+        const index = game.user.combatHuds.indexOf(this);
+        if (index !== -1) {
+            game.user.combatHuds.splice(index, 1);
+        }
+
         this.#saveWindowPosition();
         this.#closepopoutCards();
 
@@ -331,16 +336,11 @@ export class ARSCombatHUD extends Application {
         delete this?.token?.combatHud;
         delete this?.token?.popoutCards;
 
-        const index = game.user.combatHuds.indexOf(this);
-        if (index !== -1) {
-            game.user.combatHuds.splice(index, 1);
-        }
-
-        await super.close({ force: true });
+        return super.close();
         //for some reason super.close() doesn't seem to shut it down
         // entirely when the automated initiative target goes to next
         // actor for GM. This fixed that tho im sure there is a reason to not do this.
-        delete this;
+        // delete this;
     }
 
     /**
@@ -350,28 +350,36 @@ export class ARSCombatHUD extends Application {
      * @param {*} token
      * @param {*} selected
      */
-    static activateCombatHud(token, selected) {
+    static async activateCombatHud(token, selected) {
         // console.log('activateCombatHud', { token, selected });
         if (game.settings.get('ars', 'floatingHudAllowPlayer')) {
             if (token?.actor?.type !== 'lootable') {
                 const floatingHudAutoClose = game.settings.get('ars', 'floatingHudAutoClose');
                 // handle closing huds here
-                if (game.user.combatHuds)
+                if (game.user.combatHuds?.length) {
                     for (const hud of game.user.combatHuds) {
-                        if (hud.autoClose && floatingHudAutoClose) hud.close();
+                        if (selected && hud?.token == token) {
+                            //
+                        } else if (hud.autoClose && floatingHudAutoClose) {
+                            // utilitiesManager.delayExecution(await hud.close(), 1500);
+                            await hud.close();
+                        }
                     }
+                }
 
                 if (selected) {
                     if (!token.combatHud) {
-                        new ARSCombatHUD(token).createHud();
+                        const cHud = new ARSCombatHUD(token);
+                        cHud.createHud();
                     } else {
                         token.combatHud.render(true);
                     }
-                } else if (!selected) {
-                    // if (token.combatHud) {
-                    // if (token.combatHud.autoClose && floatingHudAutoClose) token.combatHud.close();
-                    // }
                 }
+                // else if (!selected) {
+                //     if (token.combatHud) {
+                //         if (token.combatHud.autoClose && floatingHudAutoClose) token.combatHud.close();
+                //     }
+                // }
             }
         }
     }

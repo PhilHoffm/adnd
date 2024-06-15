@@ -615,7 +615,7 @@ export default function () {
     /** hook triggers when user clicks on token. */
     Hooks.on('controlToken', async (token, selected) => {
         // console.log('hooks.js controlToken', { token, selected });
-        ARSCombatHUD.activateCombatHud(token, selected);
+        await ARSCombatHUD.activateCombatHud(token, selected);
         // if (game.settings.get('ars', 'floatingHudAllowPlayer')) {
         //     if (token?.actor?.type !== 'lootable') {
         //         if (selected) {

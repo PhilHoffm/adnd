@@ -266,6 +266,7 @@
         "cancel": "Cancel",
         "casttime": "Cast Time",
         "casttimeAbbr": "CT",
+        "costabbr": "$",
         "characterdescription": "Character Description",
         "chat": {
             "ability": "Ability",

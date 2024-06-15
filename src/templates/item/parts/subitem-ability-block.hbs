@@ -17,12 +17,18 @@
                     </div>
                     <div class="item flexrow general-subheader">
                         <div class="short-field" style="font-size: 1.01em;" data-tooltip="Level gained">
-                            {{localize 'ARS.levelabbr'}}
+                            <i style="font-size:0.85em;color: black;" class="fas fa-check-circle"></i>
                         </div>
+                        {{#includes type 'skill||proficiency'}}
+                            <div class="short-field" style="font-size: 1.01em;"
+                                data-tooltip="Non-Weapon or Weapon proficiency point cost when applied">
+                                <i style="font-size:0.85em" class="fa-solid fa-coins"></i>
+                            </div>
+                        {{/includes}}
                         {{#if (eq type 'skill') }}
                             <div class="short-field" style="font-size: 1.01em;"
                                 data-tooltip="Skill target value applied, if 0 not changed">
-                                {{localize 'ARS.skillabbr'}}
+                                <i style="font-size:0.85em" class="fas fa-fist-raised"></i>
                             </div>
                         {{/if}}
                         <div class="item-image"></div>
@@ -36,6 +42,10 @@
                                 <div class="short-field"><input class="class-subitem-level" type="number"
                                         value="{{subitem.level}}" data-type="level" data-dtype="Number" /></div>
 
+                                {{#includes type 'skill||proficiency'}}
+                                    <div class="short-field"><input class="class-subitem-cost" data-type="cost"
+                                            type="number" value="{{subitem.cost}}" data-dtype="Number" /></div>
+                                {{/includes}}
                                 {{#if (eq type 'skill') }}
                                     <div class="short-field"><input class="class-subitem-skilltarget"
                                             data-type="skilltarget" type="number" value="{{subitem.skilltarget}}"

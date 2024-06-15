@@ -424,6 +424,7 @@ export class ARSItemSheet extends ItemSheet {
         // html.find('.class-subitem-level').change(this._classSubItemLevel.bind(this));
         html.find('.class-subitem-level').change(this._subItemAdjustment.bind(this));
         html.find('.class-subitem-skilltarget').change(this._subItemAdjustment.bind(this));
+        html.find('.class-subitem-cost').change(this._subItemAdjustment.bind(this));
         html.find('.bundle-subitem-count').change(this._subItemAdjustment.bind(this));
         html.find('.encounter-npc-count').change(this._npcListAdjustment.bind(this));
         html.find('.item-subitem-quantity').change(this._subItemAdjustment.bind(this));

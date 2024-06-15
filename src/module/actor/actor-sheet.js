@@ -2570,6 +2570,7 @@ export class ARSActorSheet extends ActorSheet {
         for (const subItem of source.system.itemList) {
             const subItemLevel = parseInt(subItem.level) || 0;
             const subItemSkillTarget = parseInt(subItem.skilltarget) || 0;
+            const subItemProfCost = parseInt(subItem.cost) || 0;
             // console.log("actor-sheet.js _reconfigureAcademics", { subItem })
             let abilityItem = this.actor.getEmbeddedDocument('Item', subItem.id);
             // console.log("actor-sheet.js _reconfigureAcademics", { abilityItem })
@@ -2593,7 +2594,12 @@ export class ARSActorSheet extends ActorSheet {
                     const newAbilityData = foundry.utils.deepClone(newAbility.toObject());
                     if (newAbility.type == 'skill' && subItemSkillTarget) {
                         newAbilityData.system.features.target = subItemSkillTarget;
+                        if (!isNaN(subItemProfCost)) newAbilityData.system.features.cost = subItemProfCost;
                     }
+                    if (['skill', 'proficiency'].includes(newAbility.type)) {
+                        if (subItemProfCost > -1) newAbilityData.system.features.cost = subItemProfCost;
+                    }
+
                     addAbilities.push(newAbilityData);
                     addAbilitiesIds.push(newAbility.id);
                 }
