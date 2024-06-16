@@ -14,10 +14,9 @@
         </div>
     {{/if}}
     {{#each system.itemList as |subitem index|}}
-        <li class="item flexrow" data-type="quantity" data-uuid="{{subitem.uuid}}" data-id="{{subitem.id}}"
-            data-index="{{index}}">
-            <div class="short-field"><input class="item-subitem-quantity" type="number" value="{{subitem.quantity}}"
-                    data-dtype="Number" placeholder="1" /></div>
+        <li class="item flexrow" data-uuid="{{subitem.uuid}}" data-id="{{subitem.id}}" data-index="{{index}}">
+            <div class="short-field"><input class="item-subitem-quantity" data-type="quantity" type="number"
+                    value="{{subitem.quantity}}" data-dtype="Number" placeholder="1" /></div>
             <div class="item-image"><img src="{{subitem.img}}" data-tooltip="{{subitem.name}}" width="24" height="24" />
             </div>
             <div class="text-trunc">{{subitem.name}}</div>

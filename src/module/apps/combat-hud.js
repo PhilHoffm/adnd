@@ -356,22 +356,24 @@ export class ARSCombatHUD extends Application {
             if (token?.actor?.type !== 'lootable') {
                 const floatingHudAutoClose = game.settings.get('ars', 'floatingHudAutoClose');
                 // handle closing huds here
+                const controlled = canvas.tokens.controlled;
                 if (game.user.combatHuds?.length) {
                     for (const hud of game.user.combatHuds) {
-                        if (selected && hud?.token == token) {
-                            //
-                        } else if (hud.autoClose && floatingHudAutoClose) {
-                            // utilitiesManager.delayExecution(await hud.close(), 1500);
-                            await hud.close();
-                        }
+                        // if not a currently controlled token, remove hud if autoclose
+                        if (!controlled.includes(token))
+                            if (hud.autoClose && floatingHudAutoClose) {
+                                await hud.close();
+                            }
                     }
                 }
 
                 if (selected) {
+                    // if selected and token hud doesnt exist, make one
                     if (!token.combatHud) {
                         const cHud = new ARSCombatHUD(token);
                         cHud.createHud();
                     } else {
+                        // otherwise force re-render it
                         token.combatHud.render(true);
                     }
                 }

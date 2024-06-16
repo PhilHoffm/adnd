@@ -31,6 +31,7 @@ export class itemListSchema {
             name: new fields.StringField({ required: true }),
             img: new fields.StringField({ required: true }),
             id: new fields.StringField({ required: true }),
+            quantity: new fields.NumberField({ initial: 1, integer: true, default: 1 }),
             count: new fields.NumberField({ initial: 0, integer: true, default: 0 }),
             cost: new fields.NumberField({ nullable: true, initial: 0, integer: true, default: 0 }),
             level: new fields.NumberField({ initial: 0, integer: true, default: 0 }),
