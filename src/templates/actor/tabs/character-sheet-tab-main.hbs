@@ -4,13 +4,14 @@
         <div style="height: 24px;">
             <label>{{ localize "ARS.classname" }}</label>
         </div>
-        <div class="resource" style="padding-right: 10px;">{{#if system.classname}}{{system.classname}}{{else}}No
+        <div class="character-class character-browser-director resource" data-type="class" style="padding-right: 10px;">
+            {{#if system.classname}}{{system.classname}}{{else}}No
                 Class{{/if}}
         </div>
         <div>
             <label>{{ localize "ARS.race" }}</label>
         </div>
-        <div class="resource">
+        <div class="character-race character-browser-director resource" data-type="race">
             {{#if @root.actor.racename}}{{@root.actor.racename}}{{else}}No Race{{/if}}
         </div>
     </div>
@@ -18,13 +19,13 @@
         <div>
             <label>{{ localize "ARS.alignment" }}</label>
         </div>
-        <select class="resource selector" name="system.details.alignment">
+        <select class="character-alignment resource selector" name="system.details.alignment">
             {{selectOptions config.alignmentTypes selected=system.details.alignment localize=true}}
         </select>
         <div>
             <label>{{ localize "ARS.background" }}</label>
         </div>
-        <div class="resource">
+        <div class="character-background character-browser-director resource" data-type="background">
             {{#if system.backgroundname}}{{system.backgroundname}}{{else}}No Background{{/if}}
         </div>
     </div>
@@ -33,7 +34,7 @@
         <div>
             <label>{{ localize "ARS.size" }}</label>
         </div>
-        <select class="resource selector" name="system.attributes.size">
+        <select class="character-size resource selector" name="system.attributes.size">
             {{selectOptions config.sizeTypes selected=system.attributes.size localize=true}}
         </select>
         <div>

@@ -8,6 +8,7 @@ import * as debug from '../debug.js';
 import { ViewState } from '../viewstate.js';
 import { ARSItem } from '../item/item.js';
 import { manageActionGroups, manageActions, onDragActionStart, onDropAction } from '../action/action.js';
+import { ARSItemBrowser } from '../apps/item-browser.js';
 
 /**
  * Extend the basic ActorSheet with some very simple modifications
@@ -665,6 +666,7 @@ export class ARSActorSheet extends ActorSheet {
             btnToggleItemMagic = html.find('.item-show-magic'),
             btnToggleItemIdentified = html.find('.item-show-identified'),
             btnItemQuantity = html.find('.item-quantity-control'),
+            btnCharacterBrowserDirector = html.find('.character-browser-director'),
             btnCreateItem = html.find('.item-create');
 
         // do this so the search box is default collapsed view
@@ -1132,6 +1134,9 @@ export class ARSActorSheet extends ActorSheet {
 
             // #endregion
 
+            //open item browser with filter set to specific item type
+            btnCharacterBrowserDirector.click(this.#characterBrowserDirector.bind(this));
+
             /**
              * This is a context menu for weapons and mem-slots to roll initiative with them
              *
@@ -1143,6 +1148,38 @@ export class ARSActorSheet extends ActorSheet {
         this._disableOverriddenFields(html);
     }
 
+    /**
+     * Open item browser for data-type as filter
+     * @param {*} event
+     */
+    #characterBrowserDirector(event) {
+        const type = $(event.currentTarget).data('type');
+        // game.ars.ui.itembrowser.filters.type = 'skill'
+        // game.ars.ui.itembrowser.filters.general.name='move'
+        // game.ars.ui.itembrowser.filters.skill.groups.value = 'rogue|general'
+        // game.ars.ui.itembrowser.render(true)
+
+        let filterString = '';
+        switch (type) {
+            case 'class':
+                if (this.actor.classes.length < 1) filterString = 'class';
+                break;
+            case 'race':
+                if (this.actor.races.length < 1) filterString = 'race';
+                break;
+            case 'background':
+                if (this.actor.backgrounds.length < 1) filterString = 'background';
+                break;
+            default:
+                ui.notifications.warn(`Unknown data-type for #characterBrowserDirector (${type})`);
+                break;
+        }
+        if (filterString) {
+            if (!game.ars.ui.itembrowser) game.ars.ui.itembrowser = new ARSItemBrowser();
+            game.ars.ui.itembrowser.filters.type = filterString;
+            game.ars.ui.itembrowser.render(true);
+        }
+    }
     /**
      *  toggle item magic state
      * @param {*} event
