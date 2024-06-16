@@ -3189,14 +3189,14 @@ ARS.thiefNoArmorAdjustments = {
     1: {},
     // variant 2 - table 29
     2: {
-        0: ['none', 'elven', 'leather'],
-        'pick pockets': [5, -20, -30],
-        'open locks': [0, -5, -10],
-        'find/remove traps': [0, -5, -10],
-        'move silently': [10, -10, -20],
-        'hide in shadows': [5, -10, -20],
-        'detect noise': [0, -5, -10],
-        'climb walls': [10, -20, -30],
+        0: ['none', 'elven', 'padded, hide, studded leather', 'chain or ring mail'],
+        'pick pockets':         [5, -20, -30, -25],
+        'open locks':           [0, -5, -10, -10],
+        'find/remove traps':    [0, -5, -10, -10],
+        'move silently':        [10, -10, -20, -15],
+        'hide in shadows':      [5, -10, -20, -15],
+        'detect noise':         [0, -5, -10, -5],
+        'climb walls':          [10, -20, -30, -25],
     },
 };
 
