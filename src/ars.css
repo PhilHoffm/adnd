@@ -144,10 +144,10 @@ legend {
 select,
 input[type],
 textarea {
-  background: white !important;
+  background: white;
   margin: 2px 2px 2px 0px !important;
   border-radius: 5px;
-  color: var(--color-text-dark-primary) !important;
+  color: var(--color-text-dark-primary);
 }
 
 input[type=range] {
