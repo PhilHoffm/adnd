@@ -507,10 +507,6 @@ export async function useActionCharge(actor, action, itemSource) {
 
     if (!game.ars.config.chargedActions.includes(action.type) || action.resource.type == 'none') return true;
 
-    let actionBundle = itemSource
-        ? foundry.utils.deepClone(itemSource.system.actions)
-        : foundry.utils.deepClone(actor.system.actions);
-
     const type = action.resource.type;
     const cost = action.resource.count.cost;
     const max = Number.isInteger(action.resource.count.max)
@@ -530,15 +526,9 @@ export async function useActionCharge(actor, action, itemSource) {
     switch (type) {
         case 'charged':
             if (used + cost <= max) {
-                actionBundle[action.index].resource.count.value = used + cost;
-                if (!actionBundle[action.index].resource.trackTime)
-                    actionBundle[action.index].resource.trackTime = game.time.worldTime;
-                itemSource
-                    ? await itemSource.update({
-                          'system.actions': actionBundle,
-                      })
-                    : await actor.update({ 'system.actions': actionBundle });
-                // console.log("utilities.js useActionCharge TRUE")
+                action.resource.count.value = used + cost;
+                if (!action.resource.trackTime) action.resource.trackTime = game.time.worldTime;
+                action.parentGroup.save();
                 return true;
             } else {
                 // no charges left
@@ -549,33 +539,27 @@ export async function useActionCharge(actor, action, itemSource) {
         case 'item':
         case 'powered':
             if (!itemId && type !== 'powered') {
-                if ((['potion'].includes(itemSource.type) || itemSource.isScroll) && itemSource.system.quantity) {
-                    itemId = itemSource.id;
+                if ((['potion'].includes(action.source.type) || action.source.isScroll) && action.source.system.quantity) {
+                    itemId = action.source.id;
                 }
                 // if still no itemId prompt
                 if (!itemId) {
                     itemId = await dialogManager.getInventoryItem(actor, `Resource for ${action.name}`, `Select Resource`);
                 }
                 if (!itemId) return false;
-                actionBundle[action.index].resource.itemId = itemId;
-                if (itemSource) {
-                    await itemSource.update({ 'system.actions': actionBundle });
-                } else {
-                    await actor.update({ 'system.actions': actionBundle });
-                }
-            } else if (!itemId && type === 'powered' && itemSource) {
-                actionBundle[action.index].resource.itemId = itemSource.id;
-                await itemSource.update({ 'system.actions': actionBundle });
+                action.resource.itemId = itemId;
+                action.parentGroup.save();
+            } else if (!itemId && type === 'powered' && action.source) {
+                action.resource.itemId = action.source.id;
+                action.parentGroup.save();
             }
             let item = await actor.getEmbeddedDocument('Item', itemId);
-            if (!item && itemSource && type === 'powered') item = itemSource;
+            if (!item && action.source && type === 'powered') item = action.source;
 
             if (item) {
                 if (type === 'item') {
                     let itemCount = item.system.quantity;
-                    // console.log("utilities.js useActionCharge itemCount", itemCount)
                     if (itemCount - cost >= 0) {
-                        // console.log("utilities.js useActionCharge itemCount - cost", (itemCount - cost))
                         await item.update({
                             'system.quantity': itemCount - cost,
                         });
@@ -583,14 +567,8 @@ export async function useActionCharge(actor, action, itemSource) {
                     } else {
                         // no more left, remove this item so next time it prompts to select
                         if (itemCount <= 0) {
-                            actionBundle[action.index].resource.itemId = '';
-                            itemSource
-                                ? await itemSource.update({
-                                      'system.actions': actionBundle,
-                                  })
-                                : await actor.update({
-                                      'system.actions': actionBundle,
-                                  });
+                            action.resource.itemId = '';
+                            action.parentGroup.save();
                         }
                         return false;
                     }
@@ -613,6 +591,7 @@ export async function useActionCharge(actor, action, itemSource) {
             }
             break;
     }
+    // action.parentGroup.save();
     // console.log("utilities.js useActionCharge FALSE")
     return false;
 }

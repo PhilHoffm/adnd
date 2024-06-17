@@ -2181,7 +2181,8 @@ export class ARSActorSheet extends ActorSheet {
         const li = event.currentTarget.closest('li');
         const actionGroupId = li.dataset.actionGroupId;
         const itemId = li.dataset.sourceitemId;
-        const sourceUuid = li.dataset.sourceUuid;
+        // const sourceUuid = li.dataset.sourceUuid;
+        const sourceUuid = li.dataset.sourceitemUuid;
 
         const source = await fromUuid(sourceUuid);
         const actionGroup = source.actionGroups.get(actionGroupId);

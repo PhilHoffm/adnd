@@ -109,8 +109,7 @@ export class ARSItem extends Item {
         });
 
         //TODO: work on the new actions functionality
-        // this.actionGroups = ARSAction.convertFromActionBundle(this, this.system.actions);
-        // this.actionGroups = ARSActionGroup.loadAll(this);
+        this.actionGroups = ARSAction.convertFromActionBundle(this, this.system.actions);
         if (!this.actionGroups) this.actionGroups = ARSActionGroup.loadAll(this);
     }
 

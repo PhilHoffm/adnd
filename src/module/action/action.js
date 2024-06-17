@@ -409,12 +409,20 @@ export class ARSActionGroup {
             hasCast = false,
             hasDamage = false,
             hasResource = false,
-            hasUses = false;
+            hasUses = false,
+            isSpell = false;
 
         // Determine the type of `object` to set `actor` and `item` appropriately.
         const actor = object instanceof ARSActor ? object : object.actor;
         const item = object instanceof ARSItem ? object : undefined;
 
+        this.isSpell = false;
+        this.isScroll = false;
+
+        if (item && item.type == 'spell') {
+            this.isSpell = !item.isScroll;
+            this.isScroll = item.isScroll;
+        }
         let sortOrder = 1;
 
         // Iterate over each action to configure and evaluate its properties.
