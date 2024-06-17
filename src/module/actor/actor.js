@@ -3296,7 +3296,7 @@ export class ARSActor extends Actor {
         } else {
             // no classes
             if (this.type === 'character') {
-                this.system.classname = 'No Class';
+                this.system.classname = '';
             }
         }
 
@@ -3306,10 +3306,11 @@ export class ARSActor extends Actor {
 
         if (racename) {
             this.racename = racename;
-        }
+        } else this.racename = '';
+
         if (backgroundname) {
             this.system.backgroundname = backgroundname;
-        }
+        } else this.system.backgroundname = '';
     }
 
     /** this is used in _preUpdate() to make sure max hps is correctly set */
