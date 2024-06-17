@@ -3,8 +3,7 @@ import { onManageActiveEffect, prepareActiveEffectCategories } from '../effect/e
 // import * as utils from "../utils.js";
 import * as actionManager from '../apps/action.js';
 import * as utilitiesManager from '../utilities.js';
-import { manageActionGroups, manageActions, onDragActionStart, onDropAction } from '../action/action.js';
-
+import { manageActionGroups, manageActions, toggleActionView, onDragActionStart, onDropAction } from '../action/action.js';
 import * as debug from '../debug.js';
 import { ARSItem } from './item.js';
 
@@ -296,7 +295,11 @@ export class ARSItemSheet extends ItemSheet {
         // Everything below here is only needed if the sheet is editable
         if (!this.options.editable) return;
 
-        html.find('.action-toggle-view').click(actionManager.toggleActionView.bind(this));
+        if (!game.ars.config.settings.useActionV2) {
+            html.find('.action-toggle-view').click(actionManager.toggleActionView.bind(this));
+        } else {
+            html.find('.action-toggle-view').click(toggleActionView.bind(this));
+        }
 
         html.find('.tab, .actions, .active').on('drop', this._onDropAction.bind(this));
 

@@ -2,6 +2,7 @@ import { ARS } from '../config.js';
 import { ARSItem } from '../item/item.js';
 import { ARSActor } from '../actor/actor.js';
 import { ActionSheet, ActionGroupSheet } from './action-sheet.js';
+import { ARSToken } from '../token/token.js';
 import * as utilitiesManager from '../utilities.js';
 import * as dialogManager from '../dialog.js';
 /**
@@ -409,8 +410,7 @@ export class ARSActionGroup {
             hasCast = false,
             hasDamage = false,
             hasResource = false,
-            hasUses = false,
-            isSpell = false;
+            hasUses = false;
 
         // Determine the type of `object` to set `actor` and `item` appropriately.
         const actor = object instanceof ARSActor ? object : object.actor;
@@ -475,6 +475,8 @@ export class ARSActionGroup {
 
         // Generate a unique ID for the instance for identification purposes.
         this.id = context.id ? context.id : foundry.utils.randomID(16);
+        const collapsedState = object.getFlag('ars', `actions.${this.id}.display.collapsedState`) || 'none';
+        this.collapsedState = collapsedState;
     }
 
     get speed() {
@@ -938,4 +940,37 @@ export async function onDropAction(event) {
         // get target action details.
     }
     return false;
+}
+
+/**
+ *
+ * Toggle action group view state collapsed or full
+ *
+ * The is a set/getFlag setting stored on the object with actions and as map it to the name of the action group
+ *
+ * @param {*} event
+ */
+export async function toggleActionView(event) {
+    console.log('action.js toggleActionView', { event });
+
+    const element = event.currentTarget;
+    // const dataset = element.dataset;
+    const li = element.closest('li');
+    // const actionGroup = li.dataset.actionGroup;
+    const sourceUuid = li.getAttribute('data-sourceitem-uuid');
+    const sourceObject = await fromUuid(sourceUuid);
+
+    const actionGroupId = li.getAttribute('data-action-group-id');
+    const actionGroup = sourceObject.actionGroups.get(actionGroupId);
+
+    const source = sourceObject instanceof ARSToken ? sourceObject.actor : sourceObject;
+
+    const dataKey = `viewState.${source.id}.collapsedState`;
+    const collapsedState = source.getFlag('ars', `actions.${actionGroupId}.display.collapsedState`) || 'none';
+    // const collapsedState = game.user.getFlag('ars', dataKey) || 'none';
+    const newState = collapsedState === 'none' ? 'block' : 'none';
+    actionGroup.collapsedState = newState;
+    await source.setFlag('ars', `actions.${actionGroupId}.display.collapsedState`, newState);
+    actionGroup.save();
+    await game.user.setFlag('ars', dataKey, newState);
 }

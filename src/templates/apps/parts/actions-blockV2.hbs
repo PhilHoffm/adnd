@@ -3,8 +3,11 @@
 <div class="action-sheet-block">
     {{#if actionGroups.size}}
         {{#each (mapToArray actionGroups) as |actionGroup|}}
+            {{!-- {{log "actions-blockV2.hbs @root.isItemSheet" @root.isItemSheet}}
+            {{log "actions-blockV2.hbs (isfalse @actionGroup.isSpell)" (isfalse @actionGroup.isSpell)}}
+            {{log "actions-blockV2.hbs (or @root.isItemSheet (isfalse @actionGroup.isSpell))" (or @root.isItemSheet (isfalse @actionGroup.isSpell))}} --}}
             {{#if (or @root.isItemSheet (isfalse @actionGroup.isSpell)) }}
-                {{!-- {{else}} --}}
+                {{!-- {{log "SHOWING ACTION NAME=" actionGroup.name}} --}}
                 <div
                     class="actionGroup action-list {{#if actionGroup.hasResource}}{{#if actionGroup.hasUses}}hasCharges{{else}}noCharges{{/if}}{{/if}}">
                     <div class="action">
@@ -22,7 +25,7 @@
                             </div>
 
                             <div class="action-control-buttons short-field">
-                                <a class="action-controls action-toggle-view" data-action="toggle-view">
+                                <a class="action-toggle-view" data-action="toggle-view">
                                     <i style="vertical-align: middle;"
                                         class="fas {{#if (eq actionGroup.collapsedState 'none')}}fa-caret-right{{else}}fa-caret-down{{/if}}"></i>
                                 </a>
@@ -30,7 +33,7 @@
 
                             {{#if ../item}}
                                 <div class="action-control-buttons short-field">
-                                    <a class="action-controls action-view-source"
+                                    <a class="action-controlsV2 action-view-source"
                                         data-tooltip="{{ localize "ARS.actions.viewsource" }}"
                                         data-action="view-source">
                                         <i class='fa fa-cog'></i>

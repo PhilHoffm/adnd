@@ -7,7 +7,7 @@ import * as dialogManager from '../dialog.js';
 import * as debug from '../debug.js';
 import { ViewState } from '../viewstate.js';
 import { ARSItem } from '../item/item.js';
-import { manageActionGroups, manageActions, onDragActionStart, onDropAction } from '../action/action.js';
+import { manageActionGroups, manageActions, toggleActionView, onDragActionStart, onDropAction } from '../action/action.js';
 import { ARSItemBrowser } from '../apps/item-browser.js';
 
 /**
@@ -975,7 +975,8 @@ export class ARSActorSheet extends ActorSheet {
             btnActionControls.click(this._onManage_action.bind(this));
             btnActionControlsV2.click((event) => manageActions(event, this.actor));
             btnActionGroupControlsV2.click((event) => manageActionGroups(event, this.actor));
-            btnActionToggleView.click(actionManager.toggleActionView.bind(this));
+            if (game.ars.config.settings.useActionV2) btnActionToggleView.click(toggleActionView.bind(this));
+            else btnActionToggleView.click(actionManager.toggleActionView.bind(this));
 
             // management of class options
             btnClassControl.click(this._classControl.bind(this));

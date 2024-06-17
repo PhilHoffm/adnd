@@ -564,7 +564,7 @@ export async function toggleActionView(event) {
     // const dataset = element.dataset;
     const li = element.closest('li');
     // const actionGroup = li.dataset.actionGroup;
-    const sourceUuid = li.getAttribute('data-source-uuid');
+    const sourceUuid = li.getAttribute('data-sourceitem-uuid');
     const sourceObject = await fromUuid(sourceUuid);
 
     const actionGroup = li.getAttribute('data-action-group');
@@ -600,7 +600,7 @@ export function onDragStart(event) {
         console.error('onDragStart: Failed to find the closest list item.');
         return;
     }
-    const sourceUuid = listItem.getAttribute('data-source-uuid');
+    const sourceUuid = listItem.getAttribute('data-sourceitem-uuid');
     const actionGroup = listItem.getAttribute('data-action-group');
     if (!sourceUuid || !actionGroup) {
         console.error('onDragStart: Missing necessary data attributes.');

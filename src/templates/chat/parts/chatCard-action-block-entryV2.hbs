@@ -37,7 +37,7 @@
                 <div class="actionChat-list" data-owner-id="{{@root.owner}}"
                     data-source-actor-id="{{@root.sourceActor.id}}" data-source-token-id="{{@root.sourceToken.id}}"
                     data-item-id="{{@root.item.id}}" data-item-uuid="{{action.source.uuid}}"
-                    data-source-uuid="{{action.source.uuid}}" data-action-group-id="{{action.parentGroup.id}}"
+                    data-sourceitem-uuid="{{action.source.uuid}}" data-action-group-id="{{action.parentGroup.id}}"
                     data-action-id="{{action.id}}">
 
                     {{#if (eq action.type 'use')}}
@@ -196,7 +196,7 @@
                             data-source-actor-id="{{@root.sourceActor.id}}"
                             data-source-token-id="{{@root.sourceToken.id}}" data-item-id="{{@root.item.id}}"
                             data-item-uuid="{{@root.actionGroup.source.uuid}}"
-                            data-source-uuid="{{@root.actionGroup.source.uuid}}" data-action-id="{{action.id}}"
+                            data-sourceitem-uuid="{{@root.actionGroup.source.uuid}}" data-action-id="{{action.id}}"
                             data-action-group-id="{{@root.actionGroup.id}}">
                             <button class="chatCard-button" data-action="save-roll">
                                 <div class="flexrow">

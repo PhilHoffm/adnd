@@ -205,9 +205,9 @@ export class ARSCardPopout extends Application {
         html.on('click', '.card-buttons button', chatManager.chatAction);
     }
 
-    close() {
+    async close() {
         // this will close any popoutCards that were opened by this popout.
         if (this?.token?.object?.popoutCards) this.token.object.popoutCards.pop(this);
-        super.close();
+        return super.close();
     }
 }

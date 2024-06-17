@@ -337,7 +337,7 @@ export default function () {
      * returns true is boolean is false
      */
     Handlebars.registerHelper('isfalse', function (a) {
-        if (!a) return false;
-        else return true;
+        if (!a) return true;
+        else return false;
     });
 } // end default function
