@@ -259,7 +259,7 @@ export function _onToggleCardDescription(event) {
  * @param {*} event
  */
 export async function chatAction(event) {
-    // console.log('chat.js chatAction - START', { event }, this);
+    console.log('chat.js chatAction - START', { event }, this);
     event.preventDefault();
     const element = event.currentTarget;
     const dataset = element.dataset;
@@ -280,7 +280,8 @@ export async function chatAction(event) {
 
     // options specific to buttons
     const closest = event.currentTarget.closest('.card-buttons');
-    const bCastSpell = !closest.classList.contains('chatCard-action');
+    // const bCastSpell = !closest.classList.contains('chatCard-action');
+    const bCastSpell = closest.classList.contains('spell-card-cast');
 
     // console.log("item.js chatAction bCast", { event, element, dataset, performAction, parentDataset, bCastSpell });
     // an "action" record

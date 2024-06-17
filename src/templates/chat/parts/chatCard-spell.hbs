@@ -10,15 +10,13 @@
         </div>
     {{/if}}
     <div class="owner-only-view">
-        {{!-- <fieldset class="border-top"> --}}
-        {{!-- <legend>{{localize "ARS.spell" }}</legend> --}}
-        {{!-- <div class="general-header">{{localize "ARS.spell" }}</div> --}}
         <div class="action-card spell-card item">
-            
-             <div class="flexrow">             
-                <div class="a25-image"><img src="{{item.img}}" data-tooltip="{{item.name}}" width="50" height="50" /></div>
+
+            <div class="flexrow">
+                <div class="a25-image"><img src="{{item.img}}" data-tooltip="{{item.name}}" width="50" height="50" />
+                </div>
                 <div class="action-title">
-                     {{#if item.pack}}
+                    {{#if item.pack}}
                         {{#if isPopout}}
                             {{{item.packLink}}}
                         {{else}}
@@ -37,12 +35,10 @@
                     {{/if}}
                 </div>
             </div>
- 
+
             <div class="grid-container spell-details">
                 <div class="grid-item" data-tooltip="{{item.system.range}}"><strong>Rng:</strong> {{item.system.range}}
                 </div>
-
-                {{!-- <div class="grid-item">2</div> --}}
 
                 <div class="grid-item">
                     <strong>Comp:</strong>
@@ -75,13 +71,6 @@
             </div>
 
             <div class="chatCard-description">
-                {{!-- <div style="display: block" class="chatCard-description-short">
-                    {{#if isPopout}}
-                        {{{ itemDescription }}}
-                    {{else}}
-                        {{{ item.system.description }}}
-                    {{/if}}
-                </div> --}}
                 <div style="display: none" class="chatCard-description-full">
                     {{#if isPopout}}
                         {{{ itemDescription }}}
@@ -92,13 +81,19 @@
                 {{#if (or item.system.description itemDescription)}}
                     <div class="chatCard-expand-view"><i class="fas fa-expand-alt"></i></div>
                 {{/if}}
-                {{!-- <div class="chatCard-expand-view"><i class="fas fa-compress-alt"></i></div> --}}
             </div>
 
-            <div class="card-buttons" data-type="{{slotType}}" data-index="{{slotIndex}}" data-level="{{slotLevel}}">
-                {{> "systems/ars/templates/chat/parts/chatCard-actions-block.hbs" }}
-            </div>
+            {{#if useActionV2}}
+                <div class="card-buttons spell-card-cast" data-type="{{slotType}}" data-index="{{slotIndex}}"
+                    data-level="{{slotLevel}}">
+                    {{> "systems/ars/templates/chat/parts/chatCard-actions-blockV2.hbs" }}
+                </div>
+            {{else}}
+                <div class="card-buttons" data-type="{{slotType}}" data-index="{{slotIndex}}"
+                    data-level="{{slotLevel}}">
+                    {{> "systems/ars/templates/chat/parts/chatCard-actions-block.hbs" }}
+                </div>
+            {{/if}}
         </div>
-        {{!-- </fieldset> --}}
     </div>
 </div>

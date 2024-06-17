@@ -528,7 +528,7 @@ export async function useActionCharge(actor, action, itemSource) {
             if (used + cost <= max) {
                 action.resource.count.value = used + cost;
                 if (!action.resource.trackTime) action.resource.trackTime = game.time.worldTime;
-                action.parentGroup.save();
+                await action.parentGroup.save();
                 return true;
             } else {
                 // no charges left
@@ -548,10 +548,10 @@ export async function useActionCharge(actor, action, itemSource) {
                 }
                 if (!itemId) return false;
                 action.resource.itemId = itemId;
-                action.parentGroup.save();
+                await action.parentGroup.save();
             } else if (!itemId && type === 'powered' && action.source) {
                 action.resource.itemId = action.source.id;
-                action.parentGroup.save();
+                await action.parentGroup.save();
             }
             let item = await actor.getEmbeddedDocument('Item', itemId);
             if (!item && action.source && type === 'powered') item = action.source;
@@ -568,7 +568,7 @@ export async function useActionCharge(actor, action, itemSource) {
                         // no more left, remove this item so next time it prompts to select
                         if (itemCount <= 0) {
                             action.resource.itemId = '';
-                            action.parentGroup.save();
+                            await action.parentGroup.save();
                         }
                         return false;
                     }

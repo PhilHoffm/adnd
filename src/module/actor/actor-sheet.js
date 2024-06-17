@@ -2275,7 +2275,8 @@ export class ARSActorSheet extends ActorSheet {
                 this.actor._makeAttackWithItem(event, item);
             } else {
                 // chatCard for actions/etc
-                item._chatRoll(data);
+                if (game.ars.config.settings.useActionV2) item._chatRollV2(data);
+                else item._chatRoll(data);
             }
         }
     }

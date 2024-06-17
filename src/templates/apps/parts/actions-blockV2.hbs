@@ -3,9 +3,8 @@
 <div class="action-sheet-block">
     {{#if actionGroups.size}}
         {{#each (mapToArray actionGroups) as |actionGroup|}}
-            {{log "actions-blockV2.hbs actionGroup=>" actionGroup}}
-            {{#if actionGroup.isSpell}}
-            {{else}}
+            {{#if (or @root.isItemSheet (isfalse @actionGroup.isSpell)) }}
+                {{!-- {{else}} --}}
                 <div
                     class="actionGroup action-list {{#if actionGroup.hasResource}}{{#if actionGroup.hasUses}}hasCharges{{else}}noCharges{{/if}}{{/if}}">
                     <div class="action">

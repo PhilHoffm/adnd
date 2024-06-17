@@ -3,9 +3,6 @@
 <div class="action-sheet-block">
     {{#if actions.length}}
         {{#each actionList as |actionGroup actionGroupName|}}
-            {{!-- {{log "actions-block.hbs actionGroup" actionGroup}}
-            {{log "actions-block.hbs actionGroupName" actionGroupName}}
-            {{log "actions-block.hbs actionGroup.data.hasUses" actionGroup.data.hasUses}} --}}
             <div
                 class="actionGroup action-list {{#if actionGroup.data.hasResource}}{{#if actionGroup.data.hasUses}}hasCharges{{else}}noCharges{{/if}}{{/if}}">
                 <div class="action">
@@ -14,10 +11,8 @@
 
                         <div class="flexrow action-groupname rollable actionCard-roll action-name">
                             <div class="action-image" style="background-image: url('{{actionGroup.img}}')">
-                                {{!-- <img src="{{actionGroup.img}}" data-tooltip="{{actionGroupName}}" width="24" height="24" /> --}}
                             </div>
                             <div class="action-name text-trunc">
-                                {{!-- {{#if ../item.type}}{{capfirst ../item.type}}:{{/if}} {{actionGroupName}} --}}
                                 {{#if ../item.name}}{{../item.name}}:{{/if}} {{actionGroupName}}
                                 {{#if actionGroup.data.hasResource}}{{#if actionGroup.data.hasUses}}(x{{actionGroup.data.hasUses}}){{/if}}{{/if}}
                             </div>
@@ -27,8 +22,6 @@
                             <a class="action-controls action-toggle-view" data-action="toggle-view">
                                 <i style="vertical-align: middle;"
                                     class="fas {{#if (eq actionGroup.collapsedState 'none')}}fa-caret-right{{else}}fa-caret-down{{/if}}"></i>
-                                {{!-- <i id="action-icon-{{actionGroup.tag}}" style="vertical-align: middle;"
-                                    class="fas fa-caret-right"></i> --}}
                             </a>
                         </div>
 

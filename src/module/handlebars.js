@@ -332,4 +332,12 @@ export default function () {
     Handlebars.registerHelper('mapToArray', function (map) {
         return Array.from(map.values());
     });
+
+    /**
+     * returns true is boolean is false
+     */
+    Handlebars.registerHelper('isfalse', function (a) {
+        if (!a) return false;
+        else return true;
+    });
 } // end default function
