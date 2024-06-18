@@ -292,7 +292,7 @@ export class ARSAction {
      */
     static createFromOldAction(actionObject) {
         if (typeof actionObject !== 'object' || actionObject === null) {
-            throw new Error('Invalid actionObject provided to ARSAction createFromAction');
+            console.error('Invalid actionObject provided to ARSAction createFromAction');
         }
 
         // Copy all enumerable properties from actionObject to this
@@ -317,7 +317,7 @@ export class ARSAction {
      * @returns
      */
     static convertFromActionBundle(actionSource, bundle) {
-        console.log('ARSAction convertFromActionBundle', { actionSource, bundle });
+        console.log(`ARSAction convertFromActionBundle ${actionSource.name}`, { actionSource, bundle });
         if (!Array.isArray(bundle) || bundle.length === 0) {
             // throw new Error('Invalid or empty bundle provided');
             return [];
@@ -352,7 +352,11 @@ export class ARSAction {
             const actionWithSpeed = groupActions.find((action) => ['cast', 'melee', 'thrown', 'ranged'].includes(action.type));
             const speed = actionWithSpeed ? actionWithSpeed.speed : 0;
 
-            const newGroup = new ARSActionGroup(actionSource, { name, speed }, groupActions);
+            const newGroup = new ARSActionGroup(
+                actionSource,
+                { name: `${actionSource.name}: ${name}`, speed, description: actionSource.system?.description },
+                groupActions
+            );
             actionGroups.set(newGroup.id, newGroup);
         });
 
@@ -627,7 +631,7 @@ export class ARSActionGroup {
     /** serialize an array of ARSActionGroup class objects */
     static serializeGroups(allGroups = new Map()) {
         if (!(allGroups instanceof Map)) {
-            throw new Error('Expected a Map of ARSActionGroup instances');
+            console.error('Expected a Map of ARSActionGroup instances');
         }
         return Array.from(allGroups.values()).map((group) => group.serialize());
     }

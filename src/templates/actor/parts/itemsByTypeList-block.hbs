@@ -1,4 +1,4 @@
-{{log "itemByTypeList-block.hbs" this}}
+{{!-- {{log "itemByTypeList-block.hbs" this}} --}}
 {{#each itemsByTypeList as |catagory id|}}
     <div class="general-header ars_clps{{#if (getViewState @root.actor.id (concat (concat 'itembytypelist-' @root.tab) catagory)) }} ars_clps_on{{/if}}"
         data-vs-control="itembytypelist-{{@root.tab}}{{catagory}}">

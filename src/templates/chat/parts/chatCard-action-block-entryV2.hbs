@@ -1,7 +1,7 @@
 {{log "chatCard-action-block-entryV2.hbs this" this}}
 
 
-{{log "chatCard-action-block-entryV2.hbs actionGroup" actionGroup}}
+{{!-- {{log "chatCard-action-block-entryV2.hbs actionGroup" actionGroup}} --}}
 
 {{#ifnoteq actionGroup.source.type 'spell'}}
     <div class="flexrow action-card-image-title">
@@ -36,7 +36,7 @@
 
 <div class="flexcol">
     {{#each (mapToArray actionGroup.actions) as |action|}}
-        {{log "actionV2 action = " action}}
+        {{!-- {{log "actionV2 action = " action}} --}}
         <div class="actionChat-list" data-owner-id="{{@root.owner}}" data-source-actor-id="{{@root.sourceActor.id}}"
             data-source-token-id="{{@root.sourceToken.id}}" data-item-id="{{@root.item.id}}"
             data-item-uuid="{{action.source.uuid}}" data-sourceitem-uuid="{{action.source.uuid}}"
@@ -142,7 +142,7 @@
             {{/if}}
 
             {{#if (eq action.type 'effect')}}
-                {{log "action.effect EFFECT" action.effect}}
+                {{!-- {{log "action.effect EFFECT" action.effect}} --}}
                 <button class="chatCard-button text-trunc" data-action="action-effect-roll"
                     data-tooltip="{{action.effect.toolTip}}">
                     <div class="flexrow">

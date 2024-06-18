@@ -1,6 +1,6 @@
 {{log "actions-blockV2.hbs this=>" this}}
 
-<div class="action-sheet-block">
+<div class="action-sheet-block actions-blockV2-hbs">
     {{#if actionGroup.actions.size}}
         {{#if (or @root.isItemSheet (isfalse @actionGroup.isSpell)) }}
             <div
@@ -14,7 +14,8 @@
                             <div class="action-image" style="background-image: url('{{actionGroup.img}}')">
                             </div>
                             <div class="action-name text-trunc">
-                                {{#if ../item.name}}{{../item.name}}:{{/if}} {{actionGroup.name}}
+                                {{!-- {{#if actionGroup.source.name}}{{actionGroup.source.name}}:{{/if}}  --}}
+                                {{actionGroup.name}}
                                 {{#if actionGroup.hasResource}}{{#if actionGroup.hasUses}}(x{{actionGroup.hasUses}}){{/if}}{{/if}}
                             </div>
                         </div>
@@ -56,8 +57,9 @@
                     id="action-expand-{{actionGroup.tag}}" data-action-group="{{actionGroup.name}}">
                     {{#each (mapToArray actionGroup.actions) as |action|}}
                         <div class="action-header action-items">
-                            <li class="flexrow reveal-hidden actionEntry" data-action-group-id="{{actionGroup.id}}"
-                                data-action-id="{{action.id}}" data-sourceitem-uuid="{{action.source.uuid}}">
+                            <li class="flexrow reveal-hidden actionEntry"
+                                data-action-group-id="{{action.parentGroup.id}}" data-action-id="{{action.id}}"
+                                data-sourceitem-uuid="{{action.source.uuid}}">
                                 {{!-- displace a little for collapse view --}}
                                 <div style="flex: 0 0 24px"></div>
 

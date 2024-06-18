@@ -2792,5 +2792,38 @@ export function createHashFromIds(effectId, actorId) {
     return uniqueId;
 }
 
-// export async function dothis() {
-// }
+export function dothis() {
+    ui.notifications.info(`Starting action to actionV2...`);
+    function processObject(obj) {
+        // if (obj.system.actions.length && !obj.system.actionGroups?.length) {
+        if (obj.system.actions.length && !obj.system.actionGroups?.length) {
+            // console.log(`Processing ${obj.name}'s actions to actionsV2`, { obj });
+            obj.actionGroups = game.ars.ARSAction.convertFromActionBundle(obj, obj.system.actions);
+            game.ars.ARSActionGroup.saveAll(obj);
+        }
+    }
+
+    function processActor(actor) {
+        processObject(actor);
+        for (const item of actor.items) {
+            processObject(item);
+        }
+    }
+
+    for (const scene of game.scenes) {
+        // console.log(`${obj.name}`, { obj });
+        for (const token of scene.tokens) {
+            // console.log(`Processing token ${token.name}`, { token });
+            processActor(token.actor);
+        }
+    }
+
+    for (const actor of game.actors) {
+        processActor(actor);
+    }
+
+    for (const item of game.items) {
+        processObject(item);
+    }
+    ui.notifications.info(`...DONE`);
+}

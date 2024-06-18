@@ -1,7 +1,7 @@
 {{log "actions-block-inventory.hbs this" this}}
 {{#if actor.actionInventory}}
     {{#each actor.actionInventory as |item id|}}
-        {{log "actions-block-inventory.hbs item" item}}
+        {{!-- {{log "actions-block-inventory.hbs item" item}} --}}
         {{#if (eq item.system.location.state 'nocarried') }}
             {{!-- do nothin, not showing actions for not carried gear --}}
         {{else}}

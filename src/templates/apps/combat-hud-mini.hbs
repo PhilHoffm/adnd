@@ -122,7 +122,7 @@
                         {{#if useActionV2}}
                             {{#if actor.actionGroups.size}}
                                 {{#each (mapToArray actor.actionGroups) as |actionGroup|}}
-                                    {{log "combat-hud-mini.hbs actor actionGroup=>" actionGroup}}
+                                    {{!-- {{log "combat-hud-mini.hbs actor actionGroup=>" actionGroup}} --}}
                                     <li class="actionCard-rollV2 {{#if actionGroup.hasResource}}{{#if actionGroup.hasUses}}hasCharges {{else}}noCharges {{/if}}{{/if}} mini-action action-header with-background-image flexrow"
                                         data-action-group="{{actionGroup.name}}"
                                         data-sourceitem-uuid="{{actionGroup.source.uuid}}"
@@ -162,7 +162,7 @@
                             {{#each actor.items as |item id|}}
                                 {{#if item.actionGroups.size}}
                                     {{#each (mapToArray item.actionGroups) as |actionGroup|}}
-                                        {{log "combat-hud-mini.hbs item actionGroup=>" actionGroup}}
+                                        {{!-- {{log "combat-hud-mini.hbs item actionGroup=>" actionGroup}} --}}
                                         <li class="actionCard-rollV2 {{#if actionGroup.hasResource}}{{#if actionGroup.hasUses}}hasCharges {{else}}noCharges {{/if}}{{/if}} mini-action action-header with-background-image flexrow"
                                             data-sourceitem-uuid="{{actionGroup.source.uuid}}"
                                             data-action-group-id="{{actionGroup.id}}"
