@@ -5,13 +5,20 @@
 
 {{#ifnoteq actionGroup.source.type 'spell'}}
     <div class="flexrow action-card-image-title">
+        <div class="a25-image" style="">
+            <img src="{{#if actionGroup.img}}{{actionGroup.img}}{{else}}{{actionGroup.source.img}}{{/if}}"
+                data-tooltip="{{#if actionGroup.name}}{{actionGroup.name}}{{else}}{{actionGroup.source.name}}{{/if}}"
+                width="50" height="50" />
+        </div>
         <div class="action-title">
-            {{#if item}}
-                {{#if item.isOwned}}
-                    {{item.name}}: {{actionGroup.name}}
-                {{/if}}
-            {{else}}
+            {{#if actionGroup.name}}
                 {{actionGroup.name}}
+            {{else}}
+                {{#if actionGroup.source}}
+                    {{#if actionGroup.source.isOwned}}
+                        {{actionGroup.source.name}}: {{actionGroup.name}}
+                    {{/if}}
+                {{/if}}
             {{/if}}
         </div>
     </div>
