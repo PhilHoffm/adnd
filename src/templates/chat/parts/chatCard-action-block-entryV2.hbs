@@ -22,17 +22,17 @@
             {{/if}}
         </div>
     </div>
-{{/ifnoteq}}
-{{#if actionGroup.description}}
-    <div class="chatCard-description">
-        <div style="display: none" class="chatCard-description-full">
-            {{{ actionGroup.description }}}
+    {{#if actionGroup.description}}
+        <div class="chatCard-description chatCard-action-block-entryV2-hbs">
+            <div style="display: none" class="chatCard-description-full">
+                {{{ actionGroup.description }}}
+            </div>
+            {{#if actionGroup.description}}
+                <div class="chatCard-expand-view"><i class="fas fa-expand-alt"></i></div>
+            {{/if}}
         </div>
-        {{#if actionGroup.description}}
-            <div class="chatCard-expand-view"><i class="fas fa-expand-alt"></i></div>
-        {{/if}}
-    </div>
-{{/if}}
+    {{/if}}
+{{/ifnoteq}}
 
 <div class="flexcol">
     {{#each (mapToArray actionGroup.actions) as |action|}}
