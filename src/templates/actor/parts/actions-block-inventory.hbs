@@ -17,7 +17,9 @@
     {{!-- V2 item actions --}}
     {{#each actor.items as |item id|}}
         {{#if item.actionGroups.size}}
-            {{> "systems/ars/templates/apps/parts/actions-blockV2.hbs" actor=@root.actor actionGroups=item.actionGroups item=item}}
+            {{#each (mapToArray item.actionGroups) as |actionGroup|}}
+                {{> "systems/ars/templates/apps/parts/actions-blockV2.hbs" actor=@root.actor actionGroup=actionGroup item=item}}
+            {{/each}}
         {{/if}}
     {{/each}}
 {{/if}}

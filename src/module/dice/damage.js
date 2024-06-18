@@ -524,7 +524,7 @@ export class ARSDamage {
 
         let chatData = {
             content: content,
-            user: game.user.id,
+            author: game.user.id,
             speaker: speaker,
             whisper: whisperTargets,
             // using this instead of flags

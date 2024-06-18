@@ -1047,7 +1047,7 @@ export function chatMessage(
     let chatData = {
         title: title,
         content: `<div><h2>${title}</h2></div>` + `${imageHTML ? imageHTML : ''}` + `<div>${message}</div>`,
-        user: game.user.id,
+        author: game.user.id,
         speaker: speaker,
         style: game.ars.const.CHAT_MESSAGE_STYLES.OTHER,
     };
@@ -1088,7 +1088,7 @@ export function chatMessagePrivate(
     const chatData = {
         title: title,
         content: `<div><h2>${title}</h2></div>` + `${imageHTML}` + `<div>${message}</div>`,
-        user: game.user.id,
+        author: game.user.id,
         speaker: speaker,
         style: CONST.CHAT_MESSAGE_STYLES.WHISPER,
         whisper: targetUsers.map((u) => u.id),
@@ -1117,7 +1117,7 @@ export async function chatMessageForSideVSideInitiative(speaker, title, roll) {
     let chatData = {
         title: title,
         content: content,
-        user: game.user.id,
+        author: game.user.id,
         rolls: [roll],
         rollMode: game.settings.get('core', 'rollMode'),
         speaker: speaker,

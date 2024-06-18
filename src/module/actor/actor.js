@@ -428,7 +428,7 @@ export class ARSActor extends Actor {
 
     // /**@override */
     async _onUpdate(data, options, id) {
-        console.log('actor.js _onUpdate', { data, options, id });
+        // console.log('actor.js _onUpdate', { data, options, id });
 
         await super._onUpdate(data, options, id);
         // if (game.user.id !== id) return;
@@ -1797,7 +1797,7 @@ export class ARSActor extends Actor {
         const actionKeyTag = `${this.id}_${data.actionGroup}`;
         let chatData = {
             speaker: ChatMessage.getSpeaker({ actor: this }),
-            user: game.user.id,
+            author: game.user.id,
             flags: { 'ars.chatCard.sourceId': actionKeyTag },
         };
 
@@ -1844,7 +1844,7 @@ export class ARSActor extends Actor {
         const actionKeyTag = `${this.id}_${context.actionGroup.name}`;
         let chatData = {
             speaker: ChatMessage.getSpeaker({ actor: this }),
-            user: game.user.id,
+            author: game.user.id,
             flags: { 'ars.chatCard.sourceId': actionKeyTag },
         };
 

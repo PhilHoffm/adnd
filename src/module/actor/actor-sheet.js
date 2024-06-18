@@ -2179,6 +2179,7 @@ export class ARSActorSheet extends ActorSheet {
     }
 
     async _actionChatRollV2(event) {
+        console.log('actor-sheet.js _actionChatRollV2', { event });
         const li = event.currentTarget.closest('li');
         const actionGroupId = li.dataset.actionGroupId;
         const itemId = li.dataset.sourceitemId;
@@ -2196,7 +2197,6 @@ export class ARSActorSheet extends ActorSheet {
 
         const context = {
             actionGroup,
-            actionGroups: source.actionGroups,
             type: 'action',
             item,
             event,

@@ -13,7 +13,11 @@
     <div class="actions">
         {{> "systems/ars/templates/apps/parts/actions-block.hbs" actor=actor actions=system.actions actionList=system.actionList showActionHeader=true }}
         {{#if useActionV2}}
-            {{> "systems/ars/templates/apps/parts/actions-blockV2.hbs" actor=actor actionGroups=actor.actionGroups}}
+            {{#if actor.actionGroups.size}}
+                {{#each (mapToArray actor.actionGroups) as |actionGroup|}}
+                    {{> "systems/ars/templates/apps/parts/actions-blockV2.hbs" actor=actor actionGroup=actionGroup}}
+                {{/each}}
+            {{/if}}
         {{/if}}
         {{> "systems/ars/templates/actor/parts/actions-block-inventory.hbs"}}
     </div>

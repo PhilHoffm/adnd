@@ -1,6 +1,4 @@
 {{log "chatCard-spell.hbs THIS-->" this}}
-{{log "chatCard-spell.hbs actions-->" actions}}
-{{log "chatCard-spell.hbs item-->" item}}
 
 <div class="sheet-card">
     {{#if isPopout}}
@@ -86,7 +84,11 @@
             {{#if useActionV2}}
                 <div class="card-buttons spell-card-cast" data-type="{{slotType}}" data-index="{{slotIndex}}"
                     data-level="{{slotLevel}}">
-                    {{> "systems/ars/templates/chat/parts/chatCard-actions-blockV2.hbs" }}
+                    {{#if actionGroups.size}}
+                        {{#each (mapToArray actionGroups) as |actionGroup|}}
+                            {{> "systems/ars/templates/chat/parts/chatCard-actions-blockV2.hbs" actionGroup=actionGroup}}
+                        {{/each}}
+                    {{/if}}
                 </div>
             {{else}}
                 <div class="card-buttons" data-type="{{slotType}}" data-index="{{slotIndex}}"

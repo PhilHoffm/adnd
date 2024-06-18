@@ -9,8 +9,8 @@
             {{#if game.user.isGM}}
                 <div class="help-info-clone"
                     style="display: flex;flex-direction: column;align-items: center;justify-content: space-between; max-width: 30px;height: 60px; max-width: 30px;">
-                    <a class="content-link" data-link="" style="margin-top: 0; flex-basis: 15px;flex-grow:0;" draggable="true"
-                        data-uuid={{config.HELP.actor.npc.uuid}} data-id={{config.HELP.actor.npc.id}}
+                    <a class="content-link" data-link="" style="margin-top: 0; flex-basis: 15px;flex-grow:0;"
+                        draggable="true" data-uuid={{config.HELP.actor.npc.uuid}} data-id={{config.HELP.actor.npc.id}}
                         data-type={{config.HELP.actor.npc.type}} data-pack={{config.HELP.actor.npc.pack}}
                         data-tooltip="Documentation: NPC Sheet"><i class="fas fa-file-lines"></i>?</a>
 
@@ -137,6 +137,9 @@
 
             {{!-- Combat --}}
             <div class="tab combat" data-group="primary" data-tab="combat">
+                <div class="general-header">{{ localize "ARS.combat" }}</div>
+                {{> "systems/ars/templates/actor/parts/combat-stats-block.hbs"}}
+
                 {{> "systems/ars/templates/actor/tabs/tab-combat.hbs" tab="combat"}}
             </div>
 

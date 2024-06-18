@@ -71,7 +71,7 @@ export class ARSRoll extends ARSRollBase {
         const chatData = {
             formula: isPrivate ? '???' : this._formula,
             flavor: isPrivate ? null : flavor,
-            user: game.user.id,
+            author: game.user.id,
             rawformula: this.rawformula,
             tooltip: isPrivate ? '' : await this.getTooltip(),
             total: isPrivate ? '?' : Math.round(this.total * 100) / 100,

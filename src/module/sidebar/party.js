@@ -456,7 +456,7 @@ export class PartySidebar extends SidebarTab {
                    <div><h2>Experience Awarded!</h2></div>    
                    <div>${actor.name} earned ${xpPerMember} experience</div>
                `,
-            user: game.user.id,
+            author: game.user.id,
             speaker: ChatMessage.getSpeaker({ actor: actor }),
             style: game.ars.const.CHAT_MESSAGE_STYLES.OTHER,
         };

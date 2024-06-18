@@ -401,30 +401,31 @@ export class ARSItem extends Item {
         return ChatMessage.create(chatData);
     }
 
-    async _chatRollV2(data = {}) {
-        console.log('item.js _chatRollV2', { data });
+    async _chatRollV2(context = {}) {
+        console.log('item.js _chatRollV2', { context });
 
         const sourceKeyTag = this.uuid;
         let chatData = {
             author: game.user.id,
-            speaker: ChatMessage.getSpeaker({ actor: data.sourceActor }),
+            speaker: ChatMessage.getSpeaker({ actor: context.sourceActor }),
             flags: { 'ars.chatCard.sourceId': sourceKeyTag },
         };
 
-        // console.log("item.js _chatRollV2", { data });
+        // console.log("item.js _chatRollV2", { context });
 
-        // await actionManager.populateFormulaEvals(data.sourceActor, data.actions);
+        // await actionManager.populateFormulaEvals(context.sourceActor, context.actions);
 
         let cardData = {
             config: ARS,
             useActionV2: true,
             ...this,
-            item: data.item,
-            sourceActor: data.sourceActor,
-            sourceToken: data.sourceToken,
-            owner: data.sourceActor.id,
-            actionGroup: this.actionGroups,
-            ...data,
+            item: context.item,
+            sourceActor: context.sourceActor,
+            sourceToken: context.sourceToken,
+            owner: context.sourceActor.id,
+            actionGroup: context.actionGroup,
+            actionGroups: this.actionGroups,
+            ...context,
         };
 
         // make the popout card for them to view (this is the window card, not the card in chat)
@@ -438,7 +439,7 @@ export class ARSItem extends Item {
             console.warn(`${this.name} is already in the chat output as last message.`);
             return null;
         }
-        const templateType = data.type ? data.type : this.type;
+        const templateType = context.type ? context.type : this.type;
         chatData.content = await renderTemplate(this.chatTemplate[templateType], cardData);
         return ChatMessage.create(chatData);
     }

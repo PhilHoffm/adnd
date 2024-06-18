@@ -279,7 +279,7 @@ export class ARSAction {
      * @returns
      */
     save() {
-        console.log('triggering action save', this);
+        // console.log('triggering action save', this);
         return this.parentGroup.save();
     }
     /**
@@ -371,7 +371,7 @@ export class ARSAction {
                 await roll.evaluate();
                 this.formulaEvaluated = roll.formula;
             } catch (err) {
-                console.warn(`action.js #populateFormulaEvals formula ${this.formula}`, { err });
+                console.warn(`action.js #populateFormulaEvals formula ${this.formula}`, { err }, this);
             }
         }
     }
@@ -388,7 +388,7 @@ export class ARSActionGroup {
      * @param {Array} actions
      */
     constructor(object = undefined, context = { name: 'unknown-group', speed: 0 }, actions = []) {
-        console.log('ARSActionGroup constructor', { object, context, actions });
+        // console.log('ARSActionGroup constructor', { object, context, actions });
         // Initialize the instance with provided values or defaults.
         this.source = object;
         this.name = context?.name;
@@ -640,7 +640,7 @@ export class ARSActionGroup {
      */
     static async saveAll(source = undefined) {
         const serializedGroups = this.serializeGroups(source.actionGroups);
-        console.log('action.js saveAll', { source, serializedGroups });
+        // console.log('action.js saveAll', { source, serializedGroups });
         await source.update({ 'system.actionGroups': serializedGroups });
         // refresh Map() with saved data by loading the new saved data
         // this might be moved to actor.prepareData()??
@@ -676,7 +676,7 @@ export class ARSActionGroup {
         }
 
         const serializedGroup = actionGroup.serialize();
-        console.log('Saving specific ActionGroup', { serializedGroup });
+        // console.log('Saving specific ActionGroup', { serializedGroup });
 
         // Assuming 'source' here refers to the actor or item the ActionGroup belongs to.
         const source = actionGroup.source;
@@ -951,7 +951,7 @@ export async function onDropAction(event) {
  * @param {*} event
  */
 export async function toggleActionView(event) {
-    console.log('action.js toggleActionView', { event });
+    // console.log('action.js toggleActionView', { event });
 
     const element = event.currentTarget;
     // const dataset = element.dataset;
