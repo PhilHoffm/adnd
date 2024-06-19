@@ -317,15 +317,17 @@ export class ARSAction {
      * @returns
      */
     static convertFromActionBundle(actionSource, bundle) {
-        console.log(`ARSAction convertFromActionBundle ${actionSource.name}`, { actionSource, bundle });
+        // console.log(`ARSAction convertFromActionBundle ${actionSource.name}`, { actionSource, bundle });
+        const actionGroups = new Map();
+
         if (!Array.isArray(bundle) || bundle.length === 0) {
             // throw new Error('Invalid or empty bundle provided');
-            return [];
+            return actionGroups;
         }
 
         if (!game.user.isGM && actionSource instanceof ARSItem && !actionSource.isIdentified) {
             actionSource.system.actionCount = 0;
-            return [];
+            return actionGroups;
         }
 
         const actions = {};
@@ -345,16 +347,22 @@ export class ARSAction {
             sortOrder++;
         }
 
-        const actionGroups = new Map();
-
         // Second loop: Create ARSActionGroup instances from the grouped actions
         Object.entries(actions).forEach(([name, groupActions]) => {
             const actionWithSpeed = groupActions.find((action) => ['cast', 'melee', 'thrown', 'ranged'].includes(action.type));
             const speed = actionWithSpeed ? actionWithSpeed.speed : 0;
 
+            let actionGroupName = `${actionSource.name}: ${name}`;
+            const agNames = actionSource.name.split(':').map((text) => text.trim());
+            if (agNames.length >= 2 && agNames[0] == agNames[1]) {
+                actionGroupName = agNames[0];
+            }
+            if (actionSource.name == name) {
+                actionGroupName = actionSource.name;
+            }
             const newGroup = new ARSActionGroup(
                 actionSource,
-                { name: `${actionSource.name}: ${name}`, speed, description: actionSource.system?.description },
+                { name: actionGroupName, speed, description: actionSource.system?.description },
                 groupActions
             );
             actionGroups.set(newGroup.id, newGroup);

@@ -11,10 +11,14 @@ export async function migrationChecks() {
     const totalDocuments = game.actors.size + game.scenes.size + game.items.size;
 
     // previous '2024.04.31';
-    const versionNeedsUpgrade = '2024.06.06';
+    const versionNeedsUpgrade = '2024.06.05';
     const systemCurrentVersion = game.settings.get('ars', 'systemCurrentVersion') || game.system.version;
     const needsMigration = foundry.utils.isNewerVersion(versionNeedsUpgrade, systemCurrentVersion) && totalDocuments !== 0;
-    console.log('migration.js migrationChecks', { versionNeedsUpgrade, systemCurrentVersion, needsMigration }, game.system.version);
+    console.log(
+        'migration.js migrationChecks',
+        { versionNeedsUpgrade, systemCurrentVersion, needsMigration },
+        game.system.version
+    );
     if (needsMigration) {
         console.log('migration.js migrationChecks UPDATING');
         await migrateWorld();
@@ -91,7 +95,7 @@ export async function migrateWorld() {
     // Migrate World Actors
     for (let a of game.actors) {
         try {
-            const updateData = migrateActorData(a.toObject(), migrationData);
+            const updateData = migrateActorData(a.toObject(), migrationData, a);
             if (!foundry.utils.isEmpty(updateData)) {
                 console.log(`Migrating Actor document ${a.name}`);
                 await a.update(updateData, { enforceTypes: false });
@@ -153,7 +157,7 @@ export async function migrateWorld() {
 
     // Migrate World Compendium Packs
     for (let p of game.packs) {
-        if (p.metadata.package !== 'world') continue;
+        if (p.metadata.packageType !== 'world') continue;
         if (!['Actor', 'Item', 'Scene'].includes(p.documentName)) continue;
         await migrateCompendium(p);
     }
@@ -187,7 +191,9 @@ export const migrateCompendium = async function (pack) {
     const documents = await pack.getDocuments();
 
     // Iterate over compendium entries - applying fine-tuned migration functions
+    console.log('migrateCompendium documents', { documents });
     for (let doc of documents) {
+        console.log('migrateCompendium', { doc });
         let updateData = {};
         try {
             const source = doc.toObject();
@@ -243,7 +249,13 @@ export const migrateActorData = function (actor, migrationData, actorProper = un
         // _migrateActorActions(actor, updateData);
         _migrateActorEffects(actor, updateData);
         if (foundry.utils.isNewerVersion('2023.08.17', systemCurrentVersion)) _migrateActorCurrency(actor, updateData);
-        if (actorProper) _migrateActions(actorProper);
+
+        if (actorProper.uuid) {
+            // for this update we store uuid into the source for the action
+            const actorUuid = actor;
+            actorUuid.uuid = actorProper.uuid;
+            _migrateActions(actorUuid, updateData);
+        }
     }
 
     // Migrate Owned Items
@@ -251,7 +263,8 @@ export const migrateActorData = function (actor, migrationData, actorProper = un
     const items = actor.items.reduce((arr, i) => {
         // Migrate the Owned Item
         const itemData = i instanceof CONFIG.Item.documentClass ? i.toObject() : i;
-        let itemUpdate = migrateItemData(itemData, migrationData, i);
+        const itemProper = actorProper ? actorProper.getEmbeddedDocument('Item', i._id) : undefined;
+        let itemUpdate = migrateItemData(itemData, migrationData, itemProper);
 
         // Update the Owned Item
         if (!foundry.utils.isEmpty(itemUpdate)) {
@@ -272,14 +285,19 @@ export const migrateActorData = function (actor, migrationData, actorProper = un
  * @param {*} migrationData
  * @returns
  */
-export const migrateItemData = function (item, migrationData, itemProper = undefined) {
+export const migrateItemData = function (item, migrateData, itemProper = undefined) {
     const updateData = {};
 
     // _migrateCost(item, updateData);
     // _migrateItemClass(item, updateData);
     // _migrateItemActions(item, updateData)
     // _migrateItemEffects(item, updateData)
-    if (itemProper) _migrateActions(itemProper);
+    if (itemProper.uuid) {
+        // for this update we store uuid into the source for the action
+        const itemUuid = item;
+        itemUuid.uuid = itemProper.uuid;
+        _migrateActions(itemUuid, updateData);
+    }
 
     // console.log(`migration.js migrateItemData ${item.name}`, { updateData })
     return updateData;
@@ -466,13 +484,14 @@ function _migrateItemActions(item, updateData) {
  * @param {*} object
  * @param {*} updateData
  */
-function _migrateActions(object) {
+function _migrateActions(object, updateData) {
     const systemCurrentVersion = game.settings.get('ars', 'systemCurrentVersion') || game.system.version;
 
-    if (foundry.utils.isNewerVersion('2024.06.18', systemCurrentVersion)) {
+    if (foundry.utils.isNewerVersion('2024.06.05', systemCurrentVersion)) {
         const actionGroups = game.ars.ARSAction.convertFromActionBundle(object, object.system.actions);
         const serialized = game.ars.ARSActionGroup.serializeGroups(actionGroups);
-        object.update({ 'system.actionGroups': serialized });
+        // object.update({ 'system.actionGroups': serialized });
+        updateData['system.actionGroups'] = serialized;
     }
 }
 
