@@ -422,7 +422,7 @@ export class ARSActionGroup {
             hasCast = false,
             hasDamage = false,
             hasResource = false,
-            hasUses = false;
+            hasUses = 0;
 
         // Determine the type of `object` to set `actor` and `item` appropriately.
         const actor = object instanceof ARSActor ? object : object.actor;
@@ -598,6 +598,7 @@ export class ARSActionGroup {
         // Set the sort property on the action
         action.sort = sortIndex;
 
+        action.parentGroup = this;
         // Insert action into the map
         this.actions.set(action.id, action);
 
@@ -760,6 +761,47 @@ export class ARSActionGroup {
         targetObject.actionGroups.set(group.id, group);
     }
 
+    /**
+     * prepareDerivedData for this object when needed
+     *
+     * @param {*} object
+     */
+    static prepareDerivedData(actor, object) {
+        for (const actionGroup of object.actionGroups.values()) {
+            actionGroup.hasCast = false;
+            actionGroup.hasMelee = false;
+            actionGroup.hasDamage = false;
+            actionGroup.hasResource = false;
+            actionGroup.hasUses = 0;
+
+            for (const action of actionGroup.actions.values()) {
+                // refresh this information
+                switch (action.type) {
+                    case 'cast':
+                        actionGroup.hasCast = true;
+                        break;
+                    case 'melee':
+                        actionGroup.hasMelee = true;
+                        break;
+                    case 'damage':
+                    case 'heal':
+                        actionGroup.hasDamage = true;
+                        break;
+                    default:
+                        break;
+                }
+                if (action.resource?.type !== 'none') {
+                    actionGroup.hasResource = true;
+                    if (actor) {
+                        actionGroup.hasUses = utilitiesManager.getActionCharges(actor, object, action);
+                    }
+                }
+                // if (actor && action.resource.type !== 'none') {
+                //     actionGroup.hasUses = utilitiesManager.getActionCharges(actor, object, action);
+                // }
+            }
+        }
+    }
     //convenience function to save all from a actionGroup entry
     save() {
         return ARSActionGroup.saveAll(this.source);
@@ -1053,4 +1095,72 @@ export async function toggleActionView(event) {
     await source.setFlag('ars', `actions.${actionGroupId}.display.collapsedState`, newState);
     actionGroup.save();
     await game.user.setFlag('ars', dataKey, newState);
+}
+
+/**
+ *
+ * Helper to create actions for simple damagelist/name and dmgType
+ *
+ */
+async function createActionFromDamage(object, damageList, actionName = 'Attack', actionSpeed = 0) {
+    // create base actionGroup
+    const actionGroup = new ARSActionGroup(object, { name: actionName }, []);
+    // create melee action entry
+    const meleeAction = new ARSAction(object, { name: `${actionGroup.name}`, speed: actionSpeed });
+    meleeAction.type = 'melee';
+    meleeAction.ability = 'none';
+    meleeAction.abilityCheck.type = 'none';
+    meleeAction.saveCheck.type = 'none';
+    meleeAction.img = ARS.icons.general.combat[meleeAction.type];
+    actionGroup.add(meleeAction);
+    object.actionGroups.set(actionGroup.id, actionGroup);
+
+    function _createActionEntry(actionName, dmgType, diceString) {
+        const newAction = new ARSAction(object, { name: `${actionGroup.name}`, speed: actionSpeed });
+        newAction.name = actionName;
+        newAction.damagetype = dmgType;
+        newAction.type = 'damage';
+        newAction.ability = 'none';
+        newAction.formula = diceString;
+        newAction.abilityCheck.type = 'none';
+        newAction.saveCheck.type = 'none';
+        newAction.img = ARS.icons.general.combat[newAction.type];
+        actionGroup.add(newAction);
+    }
+
+    const _actionDamage = (dmg, dmgType = 'slashing') => {
+        if (dmg) {
+            let diceString = '';
+            try {
+                const match = dmg?.match(/^(\d+[\-]\d+$)/) || null;
+                if (match && match[1]) diceString = match[1];
+            } catch (err) {}
+
+            if (diceString) {
+                diceString = utilitiesManager.diceFixer(diceString);
+            } else {
+                diceString = dmg;
+            }
+
+            _createActionEntry(actionName, dmgType, diceString);
+        } else {
+            // console.log("createActionFromDamage", { object, dmg, actionBundle });
+        }
+    };
+
+    // create damage entries for each valid damage dice we find in string
+    damageList.forEach((entry) => {
+        if (entry.dmg) {
+            _actionDamage(entry.dmg, entry.dmgType);
+        } else {
+            _actionDamage(entry);
+        }
+    });
+
+    return actionGroup.save();
+}
+export function createActionForNPCToken(token, damageList, actionName = 'Attack') {
+    if (damageList && damageList.length) {
+        return createActionFromDamage(token.actor, damageList, actionName);
+    }
 }

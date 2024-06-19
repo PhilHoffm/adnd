@@ -1,13 +1,12 @@
 import { ARS } from '../config.js';
 import { ARSDice } from '../dice/dice.js';
-import * as action from '../apps/action.js';
 import * as utilitiesManager from '../utilities.js';
 import { ARSCardPopout } from '../apps/cardPopout.js';
 import * as effectManager from '../effect/effects.js';
 import * as dialogManager from '../dialog.js';
 import * as debug from '../debug.js';
 import { ARSAction, ARSActionGroup } from '../action/action.js';
-import { ARSRoll, ARSRollAttack, ARSRollBase, ARSRollCombat, ARSRollDamage, ARSRollInitiative } from '../dice/rolls.js';
+// import { ARSRoll, ARSRollAttack, ARSRollBase, ARSRollCombat, ARSRollDamage, ARSRollInitiative } from '../dice/rolls.js';
 
 /**
  * Extend the base Actor entity by defining a custom roll data structure which is ideal for the Simple system.
@@ -616,7 +615,7 @@ export class ARSActor extends Actor {
         // @system.abilities.*, ability fields like opendoors, spell failure
         this._buildAbilityFields(data);
 
-        action.prepareDerivedData(this);
+        // action.prepareDerivedData(this);
 
         // this._prepareCharacterItems(data);
 
@@ -678,6 +677,7 @@ export class ARSActor extends Actor {
         //TODO: work on the new actions functionality
         // this.actionGroups = ARSAction.convertFromActionBundle(this, this.system.actions);
         if (!this.actionGroups) this.actionGroups = ARSActionGroup.loadAll(this);
+        ARSActionGroup.prepareDerivedData(this, this);
     }
 
     /**
@@ -2314,19 +2314,18 @@ export class ARSActor extends Actor {
                             if (item.system?.attributes?.type.toLowerCase() !== 'scroll') break;
                         case 'potion':
                         case 'item':
-                            if (item.system.actions.length) {
+                            if (item.system.actionGroups.length) {
                                 let updateItemTarget = false;
-                                const actionBundle = foundry.utils.deepClone(item.system.actions);
-                                for (const [index, action] of actionBundle.entries()) {
-                                    // resource item type item?
-                                    // if (action?.resource?.type === 'item' && !action?.resource?.itemId) {
-                                    if (action?.resource?.type === 'item') {
-                                        updateItemTarget = true;
-                                        action.resource.itemId = item.id;
+                                for (const actionGroup of item.actionGroups.values()) {
+                                    for (const action of actionGroup.actions.values()) {
+                                        if (action?.resource?.type === 'item') {
+                                            updateItemTarget = true;
+                                            action.resource.itemId = item.id;
+                                        }
                                     }
                                 }
 
-                                if (updateItemTarget) item.update({ 'system.actions': actionBundle });
+                                if (updateItemTarget) await ARSActionGroup.saveAll(item);
                             }
                             break;
                         default:
@@ -2485,22 +2484,20 @@ export class ARSActor extends Actor {
         //
 
         // reset daily actions on actor directly
-        const actionBundle = foundry.utils.deepClone(this.system.actions) || [];
-        for (let act = 0; act < actionBundle.length; act++) {
-            const action = this.system.actions[act];
-
-            // Check if action exists and its parent is identified
-            if (!action || (!action.parent && !action.parent?.isIdentifiedRaw)) continue;
-
-            // Check if reusetime is daily and set count value to 0
-            if (actionBundle[act].resource.reusetime === 'daily') {
-                actionBundle[act].resource.count.value = 0;
+        let updateActorActions = false;
+        for (const actionGroup of this.actionGroups.values()) {
+            for (const action of actionGroup.actions.values()) {
+                if (!action || (!action.parent && !action.parent?.isIdentifiedRaw)) continue;
+                if (action.resource.reusetime === 'daily') {
+                    action.resource.count.value = 0;
+                    updateActorActions = true;
+                }
             }
         }
+        if (updateActorActions) await ARSActionGroup.saveAll(this);
 
         await this.update({
             'system.spellInfo.memorization': memBundle,
-            'system.actions': actionBundle,
         });
 
         // scan invenfory of actor for items with daily resets
@@ -2553,44 +2550,45 @@ export class ARSActor extends Actor {
         }
 
         // scan inventory of actor for items with daily resets actions
-        let updateBundle = false;
+        // reset daily actions on actor directly
+        let updateItemActions = false;
         for (const item of this.items) {
-            const itemActionBundle = foundry.utils.deepClone(item.system.actions) || [];
-            for (let act = 0; act < itemActionBundle.length; act++) {
-                const reuseTime = itemActionBundle[act].resource.reusetime;
+            for (const actionGroup of item.actionGroups.values()) {
+                for (const action of actionGroup.actions.values()) {
+                    if (!item.isIdentifiedRaw) continue;
 
-                if (itemActionBundle[act].resource.type === 'charged' && itemActionBundle[act].resource.reusetime === 'daily') {
-                    itemActionBundle[act].resource.count.value = 0;
-                    _sendNoticeHelper(this, itemActionBundle[act].name, reuseTime);
-                    updateBundle = true;
-                } else if (
-                    itemActionBundle[act].resource.type === 'charged' &&
-                    itemActionBundle[act].resource.reusetime !== 'daily'
-                ) {
-                    const trackTime = itemActionBundle[act].resource.trackTime;
-                    if (!trackTime) continue;
-                    const currentTime = game.time.worldTime;
-                    const diffTime = currentTime - trackTime;
-                    if (
-                        (reuseTime === 'weekly' && diffTime >= CONFIG.time.weekTime) ||
-                        (reuseTime === 'monthly' && diffTime >= CONFIG.time.monthTime)
-                    ) {
-                        _sendNoticeHelper(this, itemActionBundle[act].name, reuseTime);
-                        itemActionBundle[act].resource.trackTime = 0;
-                        itemActionBundle[act].resource.count.value = 0;
-                        updateBundle = true;
+                    const reuseTime = action.resource.reusetime;
+
+                    if (action.resource.type === 'charged' && action.resource.reusetime === 'daily') {
+                        action.resource.count.value = 0;
+                        _sendNoticeHelper(this, action.name, reuseTime);
+                        updateItemActions = true;
+                    } else if (action.resource.type === 'charged' && action.resource.reusetime !== 'daily') {
+                        const trackTime = action.resource.trackTime;
+                        if (!trackTime) continue;
+                        const currentTime = game.time.worldTime;
+                        const diffTime = currentTime - trackTime;
+                        if (
+                            (reuseTime === 'weekly' && diffTime >= CONFIG.time.weekTime) ||
+                            (reuseTime === 'monthly' && diffTime >= CONFIG.time.monthTime) ||
+                            diffTime < 0
+                        ) {
+                            _sendNoticeHelper(this, action.name, reuseTime);
+                            action.resource.trackTime = 0;
+                            action.resource.count.value = 0;
+                            updateItemActions = true;
+                        }
                     }
                 }
             }
-            // only update this item if changes made
-            if (updateBundle)
-                item.update({
-                    'system.actions': itemActionBundle,
-                });
-        } // end for
-
+            if (updateItemActions) {
+                await ARSActionGroup.saveAll(item);
+            }
+        }
         // only send messages if changes made, bulk
-        if (updateBundle) _sendConsolidatedMessagesByActor();
+        if (updateItemActions) {
+            _sendConsolidatedMessagesByActor();
+        }
 
         // Only execute if game settings allow for food and water consumption and the entity type is 'character'
         // if (game.ars.config.settings.consumeFoodWater && this.type === 'character') {

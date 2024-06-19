@@ -1,5 +1,4 @@
 import * as debug from './debug.js';
-import * as actionManager from './apps/action.js';
 import * as actionGroupManager from './action/action.js';
 
 import { ARSDice } from './dice/dice.js';
@@ -346,9 +345,7 @@ export async function chatAction(event) {
     }
 
     // action item or from actor
-    let sourceAction = sourceItem
-        ? actionManager.getAction(sourceItem, actionId)
-        : actionManager.getAction(sourceActor, actionId);
+    let sourceAction = undefined;
 
     //logic to handle the V2 actions
     const sourceObject = sourceItem ? sourceItem : sourceActor;

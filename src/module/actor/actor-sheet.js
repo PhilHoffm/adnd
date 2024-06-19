@@ -1,7 +1,6 @@
 import { ARS } from '../config.js';
 import { ARSDice } from '../dice/dice.js';
 import { onManageActiveEffect, prepareActiveEffectCategories } from '../effect/effects.js';
-import * as actionManager from '../apps/action.js';
 import * as utilitiesManager from '../utilities.js';
 import * as dialogManager from '../dialog.js';
 import * as debug from '../debug.js';
@@ -48,7 +47,7 @@ export class ARSActorSheet extends ActorSheet {
                     initial: 'main',
                 },
             ],
-            // dragDrop: [{ dragSelector: ".item-list .item", dropSelector: "form" }],
+            // dragDrop: [{ dragSelector: null, dropSelector: '.tab .items' }],
             // dragDrop: [{ dropSelector: 'action-block' }],
             dragDrop: [
                 {
@@ -58,6 +57,9 @@ export class ARSActorSheet extends ActorSheet {
                 {
                     dragSelector: '.actionGroup-move-control',
                     dropSelector: '.actionGroup-move-control',
+                },
+                {
+                    // dropSelector: '.inventory',
                 },
                 // ,
                 // {
@@ -119,16 +121,11 @@ export class ARSActorSheet extends ActorSheet {
         // prepare memorization data (range/aoe/vsm/etc)
         // await this.actor._prepareMemorization(this.actor.system);
 
-        // Populate formula evaluations and prepare action items
-        // await actionManager.populateFormulaEvals(this.actor, this.actor.system.actions);
-        // await this._prepareActionItems();
 
         return dataBundle;
     }
 
     async _onDragStart(event) {
-        // if (!(await onDragActionStart(event))) actionManager.onDragStart(event);
-        // actionManager.onDragStart(event);
         return await onDragActionStart.bind(this.actor)(event);
     }
 
@@ -143,10 +140,9 @@ export class ARSActorSheet extends ActorSheet {
 
     /** @override so we can drop coins */
     async _onDrop(event) {
+        console.log('actor-sheet.js _onDrop', { event });
         // check if we had action drop
         if (!(await onDropAction.bind(this.actor)(event))) {
-            console.log('actor-sheet.js _onDrop', { event });
-
             const data = TextEditor.getDragEventData(event);
             const actor = this.actor;
 
@@ -579,15 +575,6 @@ export class ARSActorSheet extends ActorSheet {
 
         // console.log("actor-sheet.js _prepareWeaponProficiencyIndicator", [profWeapons, data])
     }
-
-    /**
-     * initialize the formula evaluations of actions on items held for QOL view
-     */
-    // async _prepareActionItems() {
-    //     for (const item of this.actor.items) {
-    //         await actionManager.populateFormulaEvals(item, item.system.actions);
-    //     }
-    // }
 
     /**
      * Used for added edit/delete context menu to items
@@ -1645,8 +1632,7 @@ export class ARSActorSheet extends ActorSheet {
                         for (const actionGroup of spell.actionGroups.values()) {
                             ARSActionGroup.copyGroup(actionGroup, this.actor);
                         }
-                        ARSActionGroup.saveAll(this.actor);
-                        // await actionManager.copyActionsToObject(this.actor, spell);
+                        await ARSActionGroup.saveAll(this.actor);
                     }
                 }
             }
@@ -2257,7 +2243,7 @@ export class ARSActorSheet extends ActorSheet {
                     item: item,
                     sourceActor: this.actor,
                     sourceToken: this.token,
-                    actions: item.system.actions,
+                    // actions: item.system.actions,
                 };
             }
         } else {
@@ -2266,7 +2252,7 @@ export class ARSActorSheet extends ActorSheet {
                 item: item,
                 sourceActor: this.actor,
                 sourceToken: this.token,
-                actions: this.actor.system.actions,
+                // actions: this.actor.system.actions,
             };
         }
 
@@ -2846,30 +2832,10 @@ export class ARSActorSheet extends ActorSheet {
      */
     _disableOverriddenFields(html) {
         for (const override of Object.keys(foundry.utils.flattenObject(this.actor.overrides))) {
-            // const proficiencyToggles = {
-            //   ability: /system\.abilities\.([^.]+)\.proficient/,
-            //   skill: /system\.skills\.([^.]+)\.value/,
-            //   tool: /system\.tools\.([^.]+)\.value/
-            // };
-
             html.find(`input[name="${override}"],select[name="${override}"]`).each((i, el) => {
                 el.disabled = true;
                 el.dataset.tooltip = 'ARS.ActiveEffectOverrideWarning';
             });
-
-            // for ( const [key, regex] of Object.entries(proficiencyToggles) ) {
-            //   const [, match] = override.match(regex) || [];
-            //   if ( match ) {
-            //     const toggle = html.find(`li[data-${key}="${match}"] .proficiency-toggle`);
-            //     toggle.addClass("disabled");
-            //     toggle.attr("data-tooltip", "DND5E.ActiveEffectOverrideWarning");
-            //   }
-            // }
-
-            // const [, spell] = override.match(/system\.spells\.(spell\d)\.override/) || [];
-            // if (spell) {
-            //   html.find(`.spell-max[data-level="${spell}"]`).attr("data-tooltip", "ARS.ActiveEffectOverrideWarning");
-            // }
         }
     }
 } // end actor-sheet

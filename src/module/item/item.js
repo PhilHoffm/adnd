@@ -1,9 +1,7 @@
 import { ARS } from '../config.js';
-import * as actionManager from '../apps/action.js';
 import { ARSDice } from '../dice/dice.js';
 import * as effectManager from '../effect/effects.js';
 import * as utilitiesManager from '../utilities.js';
-import * as action from '../apps/action.js';
 import { ARSCardPopout } from '../apps/cardPopout.js';
 import { ARSAction, ARSActionGroup } from '../action/action.js';
 import * as debug from '../debug.js';
@@ -75,9 +73,6 @@ export class ARSItem extends Item {
             // for v10
             this.name = this.getName();
 
-            // console.log("item.js prepareDerivedData itemData", itemData);
-            action.prepareDerivedData(this);
-
             // todo: utility -- unless foundry has something like this?
             // detect actual description by scrubbing html/whitespace
             const node = document.createElement('div');
@@ -111,6 +106,7 @@ export class ARSItem extends Item {
         //TODO: work on the new actions functionality
         // this.actionGroups = ARSAction.convertFromActionBundle(this, this.system.actions);
         if (!this.actionGroups) this.actionGroups = ARSActionGroup.loadAll(this);
+        ARSActionGroup.prepareDerivedData(this.parent, this);
     }
 
     /**
@@ -369,8 +365,6 @@ export class ARSItem extends Item {
 
         // console.log("item.js _chatRoll", { data });
 
-        await actionManager.populateFormulaEvals(data.sourceActor, data.actions);
-
         const rAG = this.system.actionList[this.system.actions[0]?.name];
         let cardData = {
             config: ARS,
@@ -410,10 +404,6 @@ export class ARSItem extends Item {
             speaker: ChatMessage.getSpeaker({ actor: context.sourceActor }),
             flags: { 'ars.chatCard.sourceId': sourceKeyTag },
         };
-
-        // console.log("item.js _chatRollV2", { context });
-
-        // await actionManager.populateFormulaEvals(context.sourceActor, context.actions);
 
         let cardData = {
             config: ARS,

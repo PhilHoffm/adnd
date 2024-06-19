@@ -1,6 +1,6 @@
 import { ARS } from './config.js';
 import * as effectManager from './effect/effects.js';
-import * as actionManager from './apps/action.js';
+import { createActionForNPCToken } from './action/action.js';
 import * as initLibrary from './library.js';
 import * as dialogManager from './dialog.js';
 import { ARSCharacterSheet } from './actor/actor-sheet-character.js';
@@ -441,11 +441,6 @@ async function adjustAmmoQuantity(ammoItem, currentQuantity) {
  * @returns
  */
 export function getActionCharges(actor, itemSource, action) {
-    // console.log("utilities.js getActionCharges", actor?.name, action?.name, {
-    //     actor,
-    //     itemSource,
-    //     action,
-    // });
     if (!actor || !action) return 0;
     const type = action.resource.type;
     const cost = action.resource.count.cost;
@@ -733,8 +728,8 @@ export async function postNPCTokenCreate(token) {
         // token.actor.weapons
         // if (damageList?.length && token.actor.system?.weapons?.length < 1) {
         if (damageList?.length && token.actor?.weapons?.length < 1) {
-            if (!token.actor.system.actions || token.actor.system.actions?.length < 1) {
-                actionManager.createActionForNPCToken(token, damageList);
+            if (!token.actor.system.actionGroups || token.actor.system.actionGroups?.length < 1) {
+                await createActionForNPCToken(token, damageList);
             }
         }
     } catch (err) {
@@ -2793,16 +2788,16 @@ export function createHashFromIds(effectId, actorId) {
 export function dothis() {
     /**
      * this is the code used to convert old actions to new style
-     * 
+     *
      * this might be used in older migrate style
-     * 
+     *
      * const ag1 = game.ars.ARSAction.convertFromActionBundle(_token.actor, _token.actor.system.actions);
-     * 
+     *
      * const t1 = game.ars.ARSActionGroup.serializeGroups(ag1);
-     *       
+     *
      * _token.actor.update({'system.actionGroups':t1})
-     * 
-     * 
+     *
+     *
      */
     ui.notifications.info(`Starting action to actionV2...`);
 

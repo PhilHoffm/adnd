@@ -1,5 +1,3 @@
-// import { onManageAction_ActiveEffect } from "../effects.js";
-// import * as actionManager from '../apps/action.js';
 import { ARSActionGroup } from './action.js';
 
 export class ActionSheet extends FormApplication {

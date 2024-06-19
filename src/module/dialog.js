@@ -1,5 +1,4 @@
 import * as effectManager from './effect/effects.js';
-import * as actionManager from './apps/action.js';
 import * as utilitiesManager from './utilities.js';
 import * as debug from './debug.js';
 

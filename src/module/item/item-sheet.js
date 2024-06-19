@@ -1,7 +1,6 @@
 import { ARS } from '../config.js';
 import { onManageActiveEffect, prepareActiveEffectCategories } from '../effect/effects.js';
 // import * as utils from "../utils.js";
-import * as actionManager from '../apps/action.js';
 import * as utilitiesManager from '../utilities.js';
 import { manageActionGroups, manageActions, toggleActionView, onDragActionStart, onDropAction } from '../action/action.js';
 import * as debug from '../debug.js';
