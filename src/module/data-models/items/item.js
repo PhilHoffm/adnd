@@ -15,7 +15,7 @@ export class itemDataSchema extends arsBaseDataModel {
             alias: new fields.StringField({ default: '' }),
             actions: new fields.ArrayField(new fields.ObjectField()),
             //TODO: serialized action group data
-            actionGroups: new fields.ArrayField(new fields.ObjectField()),
+            actionGroups: new fields.ArrayField(new fields.ObjectField(), { required: true }),
         };
     }
 }

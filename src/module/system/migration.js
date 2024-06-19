@@ -108,7 +108,7 @@ export async function migrateWorld() {
     // Migrate World Items
     for (let i of game.items) {
         try {
-            const updateData = migrateItemData(i.toObject(), migrationData);
+            const updateData = migrateItemData(i.toObject(), migrationData, i);
             if (!foundry.utils.isEmpty(updateData)) {
                 console.log(`Migrating Item document ${i.name}`);
                 await i.update(updateData, { enforceTypes: false });
@@ -192,7 +192,7 @@ export const migrateCompendium = async function (pack) {
             const source = doc.toObject();
             switch (documentName) {
                 case 'Actor':
-                    updateData = migrateActorData(source, migrationData);
+                    updateData = migrateActorData(source, migrationData, doc);
                     // cleanup for legacyTransfer change
                     _migrateLegacyEffects(doc);
                     // if (source.effects && source.items) {
@@ -201,7 +201,7 @@ export const migrateCompendium = async function (pack) {
                     // }
                     break;
                 case 'Item':
-                    updateData = migrateItemData(source, migrationData);
+                    updateData = migrateItemData(source, migrationData, doc);
                     break;
                 case 'Scene':
                     updateData = migrateSceneData(doc.data, migrationData);
@@ -232,16 +232,18 @@ export const migrateCompendium = async function (pack) {
  * @param {*} migrationData
  * @returns
  */
-export const migrateActorData = function (actor, migrationData) {
+export const migrateActorData = function (actor, migrationData, actorProper = undefined) {
     const systemCurrentVersion = game.settings.get('ars', 'systemCurrentVersion') || game.system.version;
     const updateData = {};
 
     // Actor Data Updates
     if (actor.system) {
         // _migrateActorMovement(actor, updateData);
-        _migrateActorActions(actor, updateData);
+        // _migrateActorActions(actor, updateData);
+        // _migrateActions(actor,updateData);
         _migrateActorEffects(actor, updateData);
         if (foundry.utils.isNewerVersion('2023.08.17', systemCurrentVersion)) _migrateActorCurrency(actor, updateData);
+        if (actorProper) _migrateActions(actorProper);
     }
 
     // Migrate Owned Items
@@ -249,7 +251,7 @@ export const migrateActorData = function (actor, migrationData) {
     const items = actor.items.reduce((arr, i) => {
         // Migrate the Owned Item
         const itemData = i instanceof CONFIG.Item.documentClass ? i.toObject() : i;
-        let itemUpdate = migrateItemData(itemData, migrationData);
+        let itemUpdate = migrateItemData(itemData, migrationData, i);
 
         // Update the Owned Item
         if (!foundry.utils.isEmpty(itemUpdate)) {
@@ -270,13 +272,14 @@ export const migrateActorData = function (actor, migrationData) {
  * @param {*} migrationData
  * @returns
  */
-export const migrateItemData = function (item, migrationData) {
+export const migrateItemData = function (item, migrationData, itemProper = undefined) {
     const updateData = {};
 
     // _migrateCost(item, updateData);
     // _migrateItemClass(item, updateData);
     // _migrateItemActions(item, updateData)
     // _migrateItemEffects(item, updateData)
+    if (itemProper) _migrateActions(itemProper);
 
     // console.log(`migration.js migrateItemData ${item.name}`, { updateData })
     return updateData;
@@ -454,6 +457,23 @@ function _migrateItemActions(item, updateData) {
         for (const action of item.system.actions) {
             if (action.effect.changes.length) _migrateAction(item, action, updateData);
         }
+}
+
+/**
+ *
+ * Migrate actions to actionGroups
+ *
+ * @param {*} object
+ * @param {*} updateData
+ */
+function _migrateActions(object) {
+    const systemCurrentVersion = game.settings.get('ars', 'systemCurrentVersion') || game.system.version;
+
+    if (foundry.utils.isNewerVersion('2024.06.18', systemCurrentVersion)) {
+        const actionGroups = game.ars.ARSAction.convertFromActionBundle(object, object.system.actions);
+        const serialized = game.ars.ARSActionGroup.serializeGroups(actionGroups);
+        object.update({ 'system.actionGroups': serialized });
+    }
 }
 
 /**

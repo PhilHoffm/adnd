@@ -300,7 +300,7 @@ export class actorDataSchema extends arsBaseDataModel {
             actions: new fields.ArrayField(new fields.ObjectField()),
             alias: new fields.StringField({ default: '' }),
             //TODO: serialized action group data
-            actionGroups: new fields.ArrayField(new fields.ObjectField()),
+            actionGroups: new fields.ArrayField(new fields.ObjectField(), { required: true }),
         };
     }
 }

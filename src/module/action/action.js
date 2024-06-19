@@ -368,7 +368,7 @@ export class ARSAction {
      */
     async #populateFormulaEvals() {
         if (this.formula) {
-            let rollData = this.source?.getRollData() ?? '';
+            let rollData = this.source?.getRollData ? this.source?.getRollData() ?? '' : '';
             if (this.source instanceof ARSItem && this.source.isOwned) rollData = this.source?.actor?.getRollData() ?? '';
             try {
                 let roll = new Roll(this.formula, rollData);
@@ -479,7 +479,9 @@ export class ARSActionGroup {
 
         // Generate a unique ID for the instance for identification purposes.
         this.id = context.id ? context.id : foundry.utils.randomID(16);
-        const collapsedState = object.getFlag('ars', `actions.${this.id}.display.collapsedState`) || 'none';
+        const collapsedState = object.getFlag
+            ? object.getFlag('ars', `actions.${this.id}.display.collapsedState`) || 'none'
+            : 'none';
         this.collapsedState = collapsedState;
     }
 

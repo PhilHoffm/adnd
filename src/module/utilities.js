@@ -1697,9 +1697,9 @@ export function escapeRegExp(string) {
  * @param {*} matchToType Only compare itemToMatch against items of this type (optional) i.e. look for a name of weapon itemToMatch in proficiency item names
  * @returns
  */
-export function findSimilarItem(targetActor, itemToMatch, itemTypes = ['item', 'weapon'], matchToType = null) {
+export function findSimilarItem(targetActor, itemToMatch, itemTypes = ['item', 'weapon', 'currency'], matchToType = null) {
     const MIN_WORD_LENGTH = 3;
-    const ignoreAttributeTypes = [
+    const attributeTypes = [
         // "alchemical",
         'ammunition',
         // "animal",
@@ -1720,8 +1720,6 @@ export function findSimilarItem(targetActor, itemToMatch, itemTypes = ['item', '
         'other',
     ];
 
-    // console.log("utilities.js findSimilarItem", { targetActor, itemToMatch, itemTypes, matchToType });
-
     //if this isnt a item type valid to look for, return not found
     if (
         (itemTypes.length && !itemTypes.includes(itemToMatch.type)) ||
@@ -1734,7 +1732,7 @@ export function findSimilarItem(targetActor, itemToMatch, itemTypes = ['item', '
     if (
         !matchToType &&
         !['type', 'subtype'].some((attr) =>
-            ignoreAttributeTypes.includes(itemToMatch?.system?.attributes?.[attr]?.toLowerCase() ?? '')
+            attributeTypes.includes(itemToMatch?.system?.attributes?.[attr]?.toLowerCase() ?? '')
         )
     ) {
         return undefined;
@@ -2793,7 +2791,22 @@ export function createHashFromIds(effectId, actorId) {
 }
 
 export function dothis() {
+    /**
+     * this is the code used to convert old actions to new style
+     * 
+     * this might be used in older migrate style
+     * 
+     * const ag1 = game.ars.ARSAction.convertFromActionBundle(_token.actor, _token.actor.system.actions);
+     * 
+     * const t1 = game.ars.ARSActionGroup.serializeGroups(ag1);
+     *       
+     * _token.actor.update({'system.actionGroups':t1})
+     * 
+     * 
+     */
     ui.notifications.info(`Starting action to actionV2...`);
+
+    // convert the bundle to actionGroups
     function processObject(obj) {
         // if (obj.system.actions.length && !obj.system.actionGroups?.length) {
         if (obj.system.actions.length && !obj.system.actionGroups?.length) {
@@ -2803,6 +2816,7 @@ export function dothis() {
         }
     }
 
+    // convert actor and their contained items actions
     function processActor(actor) {
         processObject(actor);
         for (const item of actor.items) {
@@ -2810,6 +2824,7 @@ export function dothis() {
         }
     }
 
+    // check all scenes and convert all tokens actions
     for (const scene of game.scenes) {
         // console.log(`${obj.name}`, { obj });
         for (const token of scene.tokens) {
@@ -2818,10 +2833,12 @@ export function dothis() {
         }
     }
 
+    // check all actors in world and process actions
     for (const actor of game.actors) {
         processActor(actor);
     }
 
+    // check all items in world and process actions
     for (const item of game.items) {
         processObject(item);
     }
