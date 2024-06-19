@@ -10,7 +10,8 @@ export async function migrationChecks() {
     if (!game.user.isDM) return;
     const totalDocuments = game.actors.size + game.scenes.size + game.items.size;
 
-    const needsUpgrade = '2024.04.31';
+    // previous '2024.04.31';
+    const needsUpgrade = '2024.06.06';
     const systemCurrentVersion = game.settings.get('ars', 'systemCurrentVersion') || game.system.version;
     const needsMigration = foundry.utils.isNewerVersion(needsUpgrade, systemCurrentVersion) && totalDocuments !== 0;
     console.log('migration.js migrationChecks', { needsUpgrade, systemCurrentVersion, needsMigration }, game.system.version);
@@ -240,7 +241,6 @@ export const migrateActorData = function (actor, migrationData, actorProper = un
     if (actor.system) {
         // _migrateActorMovement(actor, updateData);
         // _migrateActorActions(actor, updateData);
-        // _migrateActions(actor,updateData);
         _migrateActorEffects(actor, updateData);
         if (foundry.utils.isNewerVersion('2023.08.17', systemCurrentVersion)) _migrateActorCurrency(actor, updateData);
         if (actorProper) _migrateActions(actorProper);
