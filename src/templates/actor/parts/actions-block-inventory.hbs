@@ -1,16 +1,14 @@
 {{log "actions-block-inventory.hbs this" this}}
-{{#if actor.actionInventory}}
+{{!-- {{#if actor.actionInventory}}
     {{#each actor.actionInventory as |item id|}}
-        {{!-- {{log "actions-block-inventory.hbs item" item}} --}}
         {{#if (eq item.system.location.state 'nocarried') }}
-            {{!-- do nothin, not showing actions for not carried gear --}}
         {{else}}
             {{#if item.system.actions}}
                 {{> "systems/ars/templates/apps/parts/actions-block.hbs" actor=@root.actor actions=item.system.actions actionList=item.system.actionList item=item}}
             {{/if}}
         {{/if}}
     {{/each}}
-{{/if}}
+{{/if}} --}}
 
 
 {{#if useActionV2}}

@@ -542,6 +542,43 @@ export class ARSActionGroup {
         });
     }
 
+    /**
+     *
+     * Move a group within a source to position of targetGroup
+     *
+     * @param {Object} groupToMove
+     *
+     */
+    // moveGroup(groupToMove) {
+    //     const targetGroup = this;
+    //     const targetSourceParent = targetGroup.source?.parent;
+
+    //     if (!targetSourceParent.actionGroups.has(groupToMove.id)) {
+    //         throw new Error('groupToMove not found in the sources group');
+    //     }
+
+    //     let groupList = Array.from(targetSourceParent.actionGroups.values());
+
+    //     // Remove groupToMove from its current position
+    //     groupList = groupList.filter((group) => group.id !== groupToMove.id);
+
+    //     // Determine the insertion index for groupToMove
+    //     let targetIndex = targetGroup ? groupList.findIndex((group) => group.id === targetGroup.id) : groupList.length;
+    //     if (targetGroup && targetIndex === -1) {
+    //         throw new Error('targetGroup not found in the group');
+    //     }
+
+    //     // Insert groupToMove at the target index or at the end if targetGroup is null
+    //     groupList.splice(targetIndex, 0, groupToMove);
+
+    //     // Update the index and sort value for each action based on its new position
+    //     targetSourceParent.actionGroups.clear();
+    //     groupList.forEach((group, index) => {
+    //         group.sort = index; // Update the action's sort property to match its index
+    //         targetSourceParent.actionGroups.set(group.id, group);
+    //     });
+    // }
+
     add(action, sortIndex = undefined) {
         if (!action || typeof action !== 'object') {
             throw new Error('Invalid action provided');
@@ -715,6 +752,12 @@ export class ARSActionGroup {
         // re-load the action groups to ensure consistency
         // ARSActionGroup.loadAll(source);
         actionGroup.source.actionGroups = this.loadAll(source);
+    }
+
+    static copyGroup(sourceGroup, targetObject) {
+        const group = foundry.utils.deepClone(sourceGroup);
+        group.id = foundry.utils.randomID(16);
+        targetObject.actionGroups.set(group.id, group);
     }
 
     //convenience function to save all from a actionGroup entry
@@ -892,22 +935,25 @@ export async function manageActionGroups(event, object) {
 export async function onDragActionStart(event) {
     console.log('action.js onDragStart', { event });
     const classes = Array.from(event.target.classList);
-    if (classes.includes('action-move-control')) {
+    if (classes.includes('action-move-control') || classes.includes('actionGroup-move-control')) {
         console.log('Has action-move-control class');
         event.stopPropagation();
+        const dragtype = classes.includes('actionGroup-move-control') ? 'ActionGroup' : 'Action';
         const element = event.target;
         const listItem = element.closest('li');
-        const actionId = listItem.dataset.actionId;
-        const actionGroupId = listItem.dataset.actionGroupId;
-        const sourceUuid = listItem.dataset.sourceitemUuid;
-        const dragData = {
-            type: 'Action',
-            sourceUuid: sourceUuid,
-            actionId: actionId,
-            actionGroupId: actionGroupId,
-        };
-        console.log('action.js onDragStart', { dragData });
-        event.dataTransfer.setData('text/plain', JSON.stringify(dragData));
+        if (listItem) {
+            const actionId = listItem.dataset.actionId;
+            const actionGroupId = listItem.dataset.actionGroupId;
+            const sourceUuid = listItem.dataset.sourceitemUuid;
+            const dragData = {
+                type: dragtype,
+                sourceUuid: sourceUuid,
+                actionId: actionId,
+                actionGroupId: actionGroupId,
+            };
+            console.log('action.js onDragStart', { dragData });
+            event.dataTransfer.setData('text/plain', JSON.stringify(dragData));
+        }
         return true;
     } // end action-move-control
     return false;
@@ -923,32 +969,52 @@ export async function onDragActionStart(event) {
 export async function onDropAction(event) {
     console.log('action.js onDropAction', { event });
     const classes = Array.from(event.currentTarget.classList);
-    if (classes.includes('action-move-control')) {
+    if (classes.includes('action-move-control') || classes.includes('actionGroup-move-control')) {
         event.preventDefault();
+        const droptype = classes.includes('actionGroup-move-control') ? 'ActionGroup' : 'Action';
         // Get the dropped data (in case of text data, for example)
         const data = event.dataTransfer.getData('text');
         // Logging the dropped data for demonstration purposes
         console.log('action.js onDropAction Dropped data:', data);
         // get values
         const context = JSON.parse(data);
-        const source = await fromUuid(context.sourceUuid);
-        const actionGroup = source.actionGroups.get(context.actionGroupId);
-        const action = actionGroup.actions.get(context.actionId);
-        console.log('action.js onDropAction', { source, actionGroup, action });
+        console.log('action.js onDropAction Dropped context:', context);
+        if (context.type == droptype) {
+            const source = await fromUuid(context.sourceUuid);
+            const actionGroup = source.actionGroups.get(context.actionGroupId);
+            const action = actionGroup.actions.get(context.actionId);
+            console.log('action.js onDropAction', { source, actionGroup, action });
 
-        const element = event.currentTarget;
-        const listItem = element.closest('li');
-        const actionId = listItem.dataset.actionId;
-        const actionGroupId = listItem.dataset.actionGroupId;
-        const sourceUuid = listItem.dataset.sourceitemUuid;
-        const targetSource = await fromUuid(sourceUuid);
-        const targetActionGroup = targetSource.actionGroups.get(actionGroupId);
-        const targetAction = targetActionGroup.actions.get(actionId);
+            const element = event.currentTarget;
+            const listItem = element.closest('li');
+            if (listItem) {
+                const actionId = listItem.dataset.actionId;
+                const actionGroupId = listItem.dataset.actionGroupId;
+                const sourceUuid = listItem.dataset.sourceitemUuid;
+                const targetSource = await fromUuid(sourceUuid);
+                const targetActionGroup = targetSource.actionGroups.get(actionGroupId);
+                const targetAction = targetActionGroup.actions.get(actionId);
 
-        console.log('action.js onDropAction', { targetSource, targetActionGroup, targetAction });
+                console.log('action.js onDropAction', { targetSource, targetActionGroup, targetAction });
 
-        targetActionGroup.moveAction(action, targetAction);
-        await targetActionGroup.save();
+                if (context.type == 'Action') {
+                    targetActionGroup.moveAction(action, targetAction);
+                } else if (context.type == 'ActionGroup') {
+                    if (source != targetSource) {
+                        ARSActionGroup.copyGroup(actionGroup, this);
+                        await ARSActionGroup.saveAll(targetSource);
+                    }
+                    // targetActionGroup.moveGroup(actionGroup);
+                }
+                await targetActionGroup.save();
+                // this happens when dropping actiongroup on actor/item w/o actions or not on actions
+            } else if (context.type == 'ActionGroup') {
+                if (source != this) {
+                    ARSActionGroup.copyGroup(actionGroup, this);
+                    await ARSActionGroup.saveAll(this);
+                }
+            }
+        }
 
         return true;
         // get target action details.

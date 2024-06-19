@@ -7,7 +7,14 @@ import * as dialogManager from '../dialog.js';
 import * as debug from '../debug.js';
 import { ViewState } from '../viewstate.js';
 import { ARSItem } from '../item/item.js';
-import { manageActionGroups, manageActions, toggleActionView, onDragActionStart, onDropAction } from '../action/action.js';
+import {
+    manageActionGroups,
+    manageActions,
+    toggleActionView,
+    onDragActionStart,
+    onDropAction,
+    ARSActionGroup,
+} from '../action/action.js';
 import { ARSItemBrowser } from '../apps/item-browser.js';
 
 /**
@@ -49,9 +56,14 @@ export class ARSActorSheet extends ActorSheet {
                     dropSelector: '.action-move-control',
                 },
                 {
-                    dragSelector: '.action-groupname',
-                    dropSelector: null,
+                    dragSelector: '.actionGroup-move-control',
+                    dropSelector: '.actionGroup-move-control',
                 },
+                // ,
+                // {
+                //     dragSelector: '.action-groupname',
+                //     dropSelector: null,
+                // },
             ],
         });
     }
@@ -108,15 +120,16 @@ export class ARSActorSheet extends ActorSheet {
         // await this.actor._prepareMemorization(this.actor.system);
 
         // Populate formula evaluations and prepare action items
-        await actionManager.populateFormulaEvals(this.actor, this.actor.system.actions);
-        await this._prepareActionItems();
+        // await actionManager.populateFormulaEvals(this.actor, this.actor.system.actions);
+        // await this._prepareActionItems();
 
         return dataBundle;
     }
 
     async _onDragStart(event) {
-        if (!(await onDragActionStart(event))) actionManager.onDragStart(event);
+        // if (!(await onDragActionStart(event))) actionManager.onDragStart(event);
         // actionManager.onDragStart(event);
+        return await onDragActionStart.bind(this.actor)(event);
     }
 
     _canDragStart(event) {
@@ -131,7 +144,7 @@ export class ARSActorSheet extends ActorSheet {
     /** @override so we can drop coins */
     async _onDrop(event) {
         // check if we had action drop
-        if (!(await onDropAction(event))) {
+        if (!(await onDropAction.bind(this.actor)(event))) {
             console.log('actor-sheet.js _onDrop', { event });
 
             const data = TextEditor.getDragEventData(event);
@@ -570,11 +583,11 @@ export class ARSActorSheet extends ActorSheet {
     /**
      * initialize the formula evaluations of actions on items held for QOL view
      */
-    async _prepareActionItems() {
-        for (const item of this.actor.items) {
-            await actionManager.populateFormulaEvals(item, item.system.actions);
-        }
-    }
+    // async _prepareActionItems() {
+    //     for (const item of this.actor.items) {
+    //         await actionManager.populateFormulaEvals(item, item.system.actions);
+    //     }
+    // }
 
     /**
      * Used for added edit/delete context menu to items
@@ -968,15 +981,12 @@ export class ARSActorSheet extends ActorSheet {
             btnMemspellSelect.change(this._onSelectedSpell.bind(this));
             // this is no longer used in favor of combo box selection
             // html.find('.memorization-slot-empty').on("drop", this._onDropSpell.bind(this));
-            // html.find('.action-block').on("drop", this._onDropAction.bind(this));
 
             // management links for action data
-            actionSheetBlock.on('drop', this._onDropAction.bind(this));
-            btnActionControls.click(this._onManage_action.bind(this));
+            // btnActionControls.click(this._onManage_action.bind(this));
             btnActionControlsV2.click((event) => manageActions(event, this.actor));
             btnActionGroupControlsV2.click((event) => manageActionGroups(event, this.actor));
-            if (game.ars.config.settings.useActionV2) btnActionToggleView.click(toggleActionView.bind(this));
-            else btnActionToggleView.click(actionManager.toggleActionView.bind(this));
+            btnActionToggleView.click(toggleActionView.bind(this));
 
             // management of class options
             btnClassControl.click(this._classControl.bind(this));
@@ -1631,7 +1641,12 @@ export class ARSActorSheet extends ActorSheet {
                 if (foundList.length) {
                     for (const spell of foundList) {
                         console.log(`Adding ${spell.name} as action to ${this.actor.name}`, { spell });
-                        await actionManager.copyActionsToObject(this.actor, spell);
+                        // copy all actionGroups on this item.
+                        for (const actionGroup of spell.actionGroups.values()) {
+                            ARSActionGroup.copyGroup(actionGroup, this.actor);
+                        }
+                        ARSActionGroup.saveAll(this.actor);
+                        // await actionManager.copyActionsToObject(this.actor, spell);
                     }
                 }
             }
@@ -1670,17 +1685,6 @@ export class ARSActorSheet extends ActorSheet {
                 }
                 break;
         }
-    }
-
-    /**
-     *
-     * Fires when someone drops a spell onto the combat tab.
-     * We copy the actions from the spell to the actor directly
-     *
-     * @param {*} event
-     */
-    async _onDropAction(event) {
-        actionManager.onDropAction(event, this.actor);
     }
 
     /**
@@ -2304,33 +2308,33 @@ export class ARSActorSheet extends ActorSheet {
      *
      * @param {*} event
      */
-    async _onManage_action(event) {
-        // console.log("actor-sheet.js _onManage_action", { event });
-        event.stopPropagation();
-        const element = event.currentTarget;
-        // const item = this.object;
-        const dataset = element.dataset;
-        const actionToPerform = dataset.action;
-        const li = element.closest('li');
-        let index = 0;
-        let itemId;
-        // let actionGroup;
-        // let actionId;
-        const actionInfo = {
-            index: 0,
-            actionGroup: '',
-            actionId: '',
-        };
-        if (li) {
-            actionInfo.actionId = li.dataset.actionId;
-            actionInfo.index = li.dataset.id;
-            actionInfo.actionGroup = li.dataset.actionGroup || '';
-            itemId = li.dataset.sourceitemId;
-        }
-        let item = itemId ? this.actor.getEmbeddedDocument('Item', itemId) : undefined;
-        let sourceObject = item ? item : this.actor;
-        return actionManager.onManage_action(sourceObject, actionToPerform, actionInfo);
-    }
+    // async _onManage_action(event) {
+    //     // console.log("actor-sheet.js _onManage_action", { event });
+    //     event.stopPropagation();
+    //     const element = event.currentTarget;
+    //     // const item = this.object;
+    //     const dataset = element.dataset;
+    //     const actionToPerform = dataset.action;
+    //     const li = element.closest('li');
+    //     let index = 0;
+    //     let itemId;
+    //     // let actionGroup;
+    //     // let actionId;
+    //     const actionInfo = {
+    //         index: 0,
+    //         actionGroup: '',
+    //         actionId: '',
+    //     };
+    //     if (li) {
+    //         actionInfo.actionId = li.dataset.actionId;
+    //         actionInfo.index = li.dataset.id;
+    //         actionInfo.actionGroup = li.dataset.actionGroup || '';
+    //         itemId = li.dataset.sourceitemId;
+    //     }
+    //     let item = itemId ? this.actor.getEmbeddedDocument('Item', itemId) : undefined;
+    //     let sourceObject = item ? item : this.actor;
+    //     return actionManager.onManage_action(sourceObject, actionToPerform, actionInfo);
+    // }
 
     /**
      *

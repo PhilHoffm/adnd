@@ -104,8 +104,7 @@
 
                         {{/if}}
 
-                        {{#if actions.length}}
-                            {{!-- <legend>{{localize "ARS.actions.actionsTitle"}}</legend> --}}
+                        {{!-- {{#if actions.length}}
                             <div class="vertical-bar">{{localize "ARS.actions.actionsTitle"}}</div>
 
                             {{#each system.actionList as |actionGroup actionGroupName|}}
@@ -118,7 +117,7 @@
                                     </div>
                                 </li>
                             {{/each}}
-                        {{/if}}
+                        {{/if}} --}}
                         {{#if useActionV2}}
                             {{#if actor.actionGroups.size}}
                                 {{#each (mapToArray actor.actionGroups) as |actionGroup|}}
@@ -139,7 +138,7 @@
                         {{!-- buttons for actions on items --}}
                         {{!-- {{> "systems/ars/templates/actor/parts/actions-block-inventory-mini.hbs"}} --}}
 
-                        {{#if actor.system.itemActionCount}}
+                        {{!-- {{#if actor.system.itemActionCount}}
                             <div class="vertical-bar">{{localize "ARS.actions.actionItems"}}</div>
                             {{#each actor.actionInventory as |item id|}}
                                 {{#if item.system.actionCount}}
@@ -156,7 +155,7 @@
                                     {{/each}}
                                 {{/if}}
                             {{/each}}
-                        {{/if}}
+                        {{/if}} --}}
 
                         {{#if useActionV2}}
                             {{#each actor.items as |item id|}}

@@ -10,7 +10,8 @@
                         data-sourceitem-uuid="{{actionGroup.source.uuid}}" data-source-id="{{actionGroup.source.id}}"
                         data-action-group-id="{{actionGroup.id}}">
 
-                        <div class="flexrow action-groupname rollable actionCard-roll-V2 action-name">
+                        <div
+                            class="flexrow action-groupname rollable actionCard-roll-V2 action-name actionGroup-move-control">
                             <div class="action-image" style="background-image: url('{{actionGroup.img}}')">
                             </div>
                             <div class="action-name text-trunc">
@@ -57,7 +58,7 @@
                     id="action-expand-{{actionGroup.tag}}" data-action-group="{{actionGroup.name}}">
                     {{#each (mapToArray actionGroup.actions) as |action|}}
                         <div class="action-header action-items">
-                            <li class="flexrow reveal-hidden actionEntry"
+                            <li class="flexrow reveal-hidden actionEntry action-move-control"
                                 data-action-group-id="{{action.parentGroup.id}}" data-action-id="{{action.id}}"
                                 data-sourceitem-uuid="{{action.source.uuid}}">
                                 {{!-- displace a little for collapse view --}}
@@ -157,8 +158,7 @@
                                 {{!-- Controls (delete/edit) --}}
                                 <div class="action-control">
                                     {{!-- move --}}
-                                    <a class="action-move-control" data-action="move" data-tooltip="Move Action"><i
-                                            class="fa fa-arrows"></i></a>
+                                    {{!-- <a class="action-move-control" data-action="move" data-tooltip="Move Action"><i class="fa fa-arrows"></i></a> --}}
                                     {{!-- edit --}}
                                     <a class="action-controlsV2" data-tooltip="Edit Item" data-action="edit"><i
                                             class="fas fa-edit"></i></a>
