@@ -11,10 +11,10 @@ export async function migrationChecks() {
     const totalDocuments = game.actors.size + game.scenes.size + game.items.size;
 
     // previous '2024.04.31';
-    const needsUpgrade = '2024.06.06';
+    const versionNeedsUpgrade = '2024.06.06';
     const systemCurrentVersion = game.settings.get('ars', 'systemCurrentVersion') || game.system.version;
-    const needsMigration = foundry.utils.isNewerVersion(needsUpgrade, systemCurrentVersion) && totalDocuments !== 0;
-    console.log('migration.js migrationChecks', { needsUpgrade, systemCurrentVersion, needsMigration }, game.system.version);
+    const needsMigration = foundry.utils.isNewerVersion(versionNeedsUpgrade, systemCurrentVersion) && totalDocuments !== 0;
+    console.log('migration.js migrationChecks', { versionNeedsUpgrade, systemCurrentVersion, needsMigration }, game.system.version);
     if (needsMigration) {
         console.log('migration.js migrationChecks UPDATING');
         await migrateWorld();
