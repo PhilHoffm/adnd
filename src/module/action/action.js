@@ -755,7 +755,14 @@ export class ARSActionGroup {
         actionGroup.source.actionGroups = this.loadAll(source);
     }
 
-    static copyGroup(sourceGroup, targetObject) {
+    /**
+     * Copy source actionGroup to targetObject
+     *
+     * @param {*} sourceGroup
+     * @param {*} targetObject
+     *
+     */
+    static copyActionGroup(sourceGroup, targetObject) {
         const group = foundry.utils.deepClone(sourceGroup);
         group.id = foundry.utils.randomID(16);
         targetObject.actionGroups.set(group.id, group);
@@ -1013,6 +1020,7 @@ export async function onDropAction(event) {
     const classes = Array.from(event.currentTarget.classList);
     if (classes.includes('action-move-control') || classes.includes('actionGroup-move-control')) {
         event.preventDefault();
+        event.stopPropagation();
         const droptype = classes.includes('actionGroup-move-control') ? 'ActionGroup' : 'Action';
         // Get the dropped data (in case of text data, for example)
         const data = event.dataTransfer.getData('text');
@@ -1043,7 +1051,7 @@ export async function onDropAction(event) {
                     targetActionGroup.moveAction(action, targetAction);
                 } else if (context.type == 'ActionGroup') {
                     if (source != targetSource) {
-                        ARSActionGroup.copyGroup(actionGroup, this);
+                        ARSActionGroup.copyActionGroup(actionGroup, this);
                         await ARSActionGroup.saveAll(targetSource);
                     }
                     // targetActionGroup.moveGroup(actionGroup);
@@ -1052,9 +1060,19 @@ export async function onDropAction(event) {
                 // this happens when dropping actiongroup on actor/item w/o actions or not on actions
             } else if (context.type == 'ActionGroup') {
                 if (source != this) {
-                    ARSActionGroup.copyGroup(actionGroup, this);
+                    ARSActionGroup.copyActionGroup(actionGroup, this);
                     await ARSActionGroup.saveAll(this);
                 }
+            }
+        } else if (context.type === 'Item') {
+            const item = await fromUuid(context.uuid);
+            if (item) {
+                // copy all actionGroups on this item.
+                for (const actionGroup of item.actionGroups.values()) {
+                    ARSActionGroup.copyActionGroup(actionGroup, this);
+                }
+                await ARSActionGroup.saveAll(this);
+                this.sheet.render();
             }
         }
 

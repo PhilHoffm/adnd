@@ -1629,7 +1629,7 @@ export class ARSActorSheet extends ActorSheet {
                         console.log(`Adding ${spell.name} as action to ${this.actor.name}`, { spell });
                         // copy all actionGroups on this item.
                         for (const actionGroup of spell.actionGroups.values()) {
-                            ARSActionGroup.copyGroup(actionGroup, this.actor);
+                            ARSActionGroup.copyActionGroup(actionGroup, this.actor);
                         }
                         await ARSActionGroup.saveAll(this.actor);
                     }
