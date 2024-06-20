@@ -29,8 +29,8 @@ export class ARSItem extends Item {
         skill: 'systems/ars/templates/chat/parts/chatCard-skill.hbs',
         weapon: 'systems/ars/templates/chat/parts/chatCard-weapon.hbs',
         spell: 'systems/ars/templates/chat/parts/chatCard-spell.hbs',
-        action: 'systems/ars/templates/chat/parts/chatCard-action.hbs',
-        potion: 'systems/ars/templates/chat/parts/chatCard-action.hbs',
+        action: 'systems/ars/templates/chat/parts/chatCard-actionV2.hbs',
+        potion: 'systems/ars/templates/chat/parts/chatCard-actionV2.hbs',
         // "power": "systems/ars/templates/chat/parts/chatCard-power.hbs"
     };
 

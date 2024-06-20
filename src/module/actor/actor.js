@@ -14,12 +14,9 @@ import { ARSAction, ARSActionGroup } from '../action/action.js';
  */
 export class ARSActor extends Actor {
     chatTemplate = {
-        action: 'systems/ars/templates/chat/parts/chatCard-action.hbs',
-    };
-
-    chatTemplateV2 = {
         action: 'systems/ars/templates/chat/parts/chatCard-actionV2.hbs',
     };
+
     //getter to return actor alias
     get alias() {
         return this.system.alias;
@@ -1873,7 +1870,7 @@ export class ARSActor extends Actor {
             return null;
         }
 
-        chatData.content = await renderTemplate(this.chatTemplateV2[context.type], cardData);
+        chatData.content = await renderTemplate(this.chatTemplate[context.type], cardData);
         return ChatMessage.create(chatData);
     }
     /**
