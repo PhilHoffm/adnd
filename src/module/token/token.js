@@ -931,7 +931,8 @@ export class ARSTokenLayer extends TokenLayer {
             const actorData = game.actors.fromCompendium(actor);
             // actor = await Actor.implementation.create(actorData);
             //** new piece -cel
-            actor = await Actor.implementation.create({ ...actorData, id: data.id, _id: data.id }, { keepId: true });
+            const staticId = data.uuid.split('.').pop();
+            actor = await Actor.implementation.create({ ...actorData, id: staticId, _id: staticId }, { keepId: true });
             const dumpfolder = await utilitiesManager.getFolder('Map Drops', 'Actor');
             // console.log("overrides.js _onDropActorData", { dumpfolder });
             // actor.update({ 'folder': dumpfolder.id });

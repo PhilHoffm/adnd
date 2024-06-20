@@ -5,6 +5,7 @@
  */
 import * as debug from '../debug.js';
 import { ARS } from '../config.js';
+import { ARSActionGroup } from '../action/action.js';
 
 export async function migrationChecks() {
     if (!game.user.isDM) return;
@@ -99,6 +100,7 @@ export async function migrateWorld() {
             if (!foundry.utils.isEmpty(updateData)) {
                 console.log(`Migrating Actor document ${a.name}`);
                 await a.update(updateData, { enforceTypes: false });
+                ARSActionGroup.loadAll(a);
             }
             //CONFIG.ActiveEffect.legacyTransferral changes
             _migrateLegacyEffects(a);
@@ -117,6 +119,7 @@ export async function migrateWorld() {
             if (!foundry.utils.isEmpty(updateData)) {
                 console.log(`Migrating Item document ${i.name}`);
                 await i.update(updateData, { enforceTypes: false });
+                ARSActionGroup.loadAll(i);
             }
         } catch (err) {
             err.message = `Failed system migration for Item ${i.name}: ${err.message}`;
@@ -218,6 +221,7 @@ export const migrateCompendium = async function (pack) {
             // Save the entry, if data was changed
             if (foundry.utils.isEmpty(updateData)) continue;
             await doc.update(updateData);
+            ARSActionGroup.loadAll(doc);
             console.log(`Migrated ${documentName} document ${doc.name} in Compendium ${pack.collection}`);
         } catch (err) {
             // Handle migration failures
