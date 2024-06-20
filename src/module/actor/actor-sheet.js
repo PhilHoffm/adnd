@@ -2633,10 +2633,16 @@ export class ARSActorSheet extends ActorSheet {
                         newAbilityData.system.features.target = subItemSkillTarget;
                         if (!isNaN(subItemProfCost)) newAbilityData.system.features.cost = subItemProfCost;
                     }
-                    if (['skill', 'proficiency'].includes(newAbility.type)) {
-                        if (subItemProfCost > -1) newAbilityData.system.features.cost = subItemProfCost;
+                    if (subItemProfCost > -1) {
+                        switch (newAbility.type) {
+                            case 'skill':
+                                newAbilityData.system.features.cost = subItemProfCost;
+                                break;
+                            case 'proficiency':
+                                newAbilityData.system.proficiencies.cost = subItemProfCost;
+                                break;
+                        }
                     }
-
                     addAbilities.push(newAbilityData);
                     addAbilitiesIds.push(newAbility.id);
                 }
