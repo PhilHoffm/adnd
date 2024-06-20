@@ -1085,7 +1085,6 @@ export function chatMessagePrivate(
         content: `<div><h2>${title}</h2></div>` + `${imageHTML}` + `<div>${message}</div>`,
         author: game.user.id,
         speaker: speaker,
-        style: CONST.CHAT_MESSAGE_STYLES.WHISPER,
         whisper: targetUsers.map((u) => u.id),
         ...chatCustomData,
     };

@@ -2501,13 +2501,13 @@ export class ARSActor extends Actor {
         });
 
         // scan invenfory of actor for items with daily resets
-        for (const item of this.items) {
-            if (item.isIdentifiedRaw) {
-                if (item.system?.charges?.reuse === 'daily') {
-                    item.update({ 'system.charges.value': 0 });
-                }
-            }
-        }
+        // for (const item of this.items) {
+        //     if (item.isIdentifiedRaw) {
+        //         if (item.system?.charges?.reuse === 'daily') {
+        //             item.update({ 'system.charges.value': 0 });
+        //         }
+        //     }
+        // }
 
         /**
          * these _send* helpers take the notices for the recharged ability,
@@ -2555,7 +2555,7 @@ export class ARSActor extends Actor {
         for (const item of this.items) {
             for (const actionGroup of item.actionGroups.values()) {
                 for (const action of actionGroup.actions.values()) {
-                    if (!item.isIdentifiedRaw) continue;
+                    if (!item.isIdentifiedRaw && !ARS.nonInventoryTypes.includes(item.type)) continue;
 
                     const reuseTime = action.resource.reusetime;
 
