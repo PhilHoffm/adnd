@@ -2596,7 +2596,7 @@ export async function updateActorSpellsFromSources(actor) {
 
         // Check if there's anything left to update after excluding properties
         if (!foundry.utils.isEmpty(diff) && !foundry.utils.isEmpty(diff.system)) {
-            ui.notifications.warn(`Updating ${spell.name}.`, { permanent: true });
+            // ui.notifications.warn(`Updating ${spell.name}.`);
             console.log(`Updating ${spell.name}`, { spell, foundSpell }, diff);
             await spell.update({ system: diff.system });
         }
@@ -2611,7 +2611,11 @@ export async function updateActorSpellsFromSources(actor) {
     }
 
     // Search for matches in game.items and loaded compendiums
+
+    let loopTotal = game.items.size;
+    let loopCount = 0;
     for (let spell of actor.spells) {
+        loopCount++;
         let matches = [];
         game.items.forEach((item) => {
             if (validSpellMatch(item, spell)) {
@@ -2653,8 +2657,13 @@ export async function updateActorSpellsFromSources(actor) {
             // If there is exactly one match, update the spell directly
             updateSpell(spell, matches[0].item);
         }
+        SceneNavigation.displayProgressBar({
+            label: `Updating spell ${spell.name}`,
+            pct: Math.round((loopCount * 100) / loopTotal),
+        });
     }
-    ui.notifications.notify(`Update complete.`, { permanent: true });
+    SceneNavigation.displayProgressBar({ label: 'Updating spells', pct: 100 });
+    ui.notifications.notify(`Update complete.`);
 }
 
 export function playAudioDeath(rollMode = 'publicroll') {

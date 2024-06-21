@@ -211,7 +211,10 @@ export async function migrateWorld() {
     // Set the migration as complete
     console.log('migration.js migrationChecks UPDATING COMPLETE');
     game.settings.set('ars', 'systemCurrentVersion', game.system.version);
-    ui.notifications.info(`System Migration to version ${game.system.version} completed!`, { permanent: true });
+    ui.notifications.info(
+        `System Migration to version ${game.system.version} completed! It is recommended to reload now (PRESS F5)`,
+        { permanent: true }
+    );
 }
 
 /**
