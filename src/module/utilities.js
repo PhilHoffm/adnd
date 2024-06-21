@@ -62,10 +62,8 @@ export async function runAsGM(data = {}) {
  * @param {*} data Requested command data
  */
 export async function processGMCommand(data = {}) {
-    // const findGM = game.user === game.users.filter((user) => user.isGM && user.active).sort((a, b) => a.id - b.id)[0];
-    const activeGMs = game.users.filter((user) => user.isGM && user.active);
-    const findGM = activeGMs.length ? activeGMs[0] : null;
-    console.trace('processGMCommand', { data, activeGMs, findGM });
+    const findGM = game.users.activeGM;
+    console.trace('processGMCommand', { data, findGM });
     if (!findGM) {
         ui.notifications.error(`No GM connected to process requested command.`);
         console.trace('processGMCommand No GM connected to process requested command.');
@@ -1195,6 +1193,8 @@ export async function getPackItems(objectType = 'Item', isGM = false) {
     let packItems = [];
     let count = 0;
 
+    console.groupCollapsed('ARS | Loaded Compendium Data');
+
     SceneNavigation.displayProgressBar({
         label: `${game.i18n.localize('ARS.loadingItemBrowser')}`,
         // pct: ((count / allItemPacks.length) * 100).toFixed(0),
@@ -1223,7 +1223,7 @@ export async function getPackItems(objectType = 'Item', isGM = false) {
         label: `${game.i18n.localize('ARS.loadingItemBrowser')}`,
         pct: 100,
     });
-
+    console.groupEnd();
     return packItems;
 }
 

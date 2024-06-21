@@ -12,12 +12,12 @@ export async function migrationChecks() {
     const totalDocuments = game.actors.size + game.scenes.size + game.items.size;
 
     // previous '2024.04.31';
-    const versionNeedsUpgrade = '2024.06.05';
+    const _MIGRATE_VERSION = '2024.06.05';
     const systemCurrentVersion = game.settings.get('ars', 'systemCurrentVersion') || game.system.version;
-    const needsMigration = foundry.utils.isNewerVersion(versionNeedsUpgrade, systemCurrentVersion) && totalDocuments !== 0;
+    const needsMigration = foundry.utils.isNewerVersion(_MIGRATE_VERSION, systemCurrentVersion) && totalDocuments !== 0;
     console.log(
         'migration.js migrationChecks',
-        { versionNeedsUpgrade, systemCurrentVersion, needsMigration },
+        { _MIGRATE_VERSION, systemCurrentVersion, needsMigration },
         game.system.version
     );
     if (needsMigration) {
@@ -50,6 +50,8 @@ export async function migrationChecks() {
  */
 async function migrateActorModel() {
     ui.notifications.info('Starting migrateActorModel...', { permanent: true });
+    let loopTotal = game.actors.size;
+    let loopCount = 0;
     let count = 0;
     for (const actor of game.actors) {
         if (actor.system.migrate) {
@@ -60,7 +62,15 @@ async function migrateActorModel() {
         }
         if (actor.items && actor.items.contents.some((item) => item.system.migrate === true))
             migrateItemModel(actor.items, actor.name);
+        SceneNavigation.displayProgressBar({
+            label: 'Migrating datamodel actors',
+            pct: Math.round((loopCount * 100) / loopTotal),
+        });
     }
+    SceneNavigation.displayProgressBar({
+        label: 'Migrating datamodel items',
+        pct: Math.round((loopCount * 100) / loopTotal),
+    });
     ui.notifications.info(`...Completed ${count} migrateActorModel`, { permanent: true });
 }
 /**
@@ -68,15 +78,23 @@ async function migrateActorModel() {
  */
 async function migrateItemModel(itemsList, name = '') {
     ui.notifications.info(`Starting migrateItemModel ${name ? name : ''}...`, { permanent: name == 'World' });
+    let loopTotal = itemsList.length;
+    let loopCount = 0;
     let count = 0;
     for (const item of itemsList) {
+        loopCount++;
         if (item.system.migrate) {
             count++;
             console.log(`migrateItemModel: Updating ${item.name}...`);
             await item.updateSource({ 'system.migrate': false });
             await item.update(item.toObject(), { diff: false, recursive: false });
         }
+        SceneNavigation.displayProgressBar({
+            label: 'Migrating datamodel items',
+            pct: Math.round((loopCount * 100) / loopTotal),
+        });
     }
+    SceneNavigation.displayProgressBar({ label: 'Migrating datamodel items', pct: 100 });
     ui.notifications.info(`...Completed ${count} migrateItemModel`, { permanent: name == 'World' });
 }
 /**
@@ -94,7 +112,11 @@ export async function migrateWorld() {
     let migrationData;
 
     // Migrate World Actors
+    let loopTotal = game.actors.size;
+    let loopCount = 0;
+    console.groupCollapsed('ARS | Actor Migration');
     for (let a of game.actors) {
+        loopCount++;
         try {
             const updateData = migrateActorData(a.toObject(), migrationData, a);
             if (!foundry.utils.isEmpty(updateData)) {
@@ -110,10 +132,17 @@ export async function migrateWorld() {
             err.message = `Failed system migration for Actor ${a.name}: ${err.message}`;
             console.error(err);
         }
+        SceneNavigation.displayProgressBar({ label: 'Migrating actors', pct: Math.round((loopCount * 100) / loopTotal) });
     }
+    SceneNavigation.displayProgressBar({ label: 'Migrating actors', pct: 100 });
+    console.groupEnd();
 
     // Migrate World Items
+    loopTotal = game.items.size;
+    loopCount = 0;
+    console.groupCollapsed('ARS | Item Migration');
     for (let i of game.items) {
+        loopCount++;
         try {
             const updateData = migrateItemData(i.toObject(), migrationData, i);
             if (!foundry.utils.isEmpty(updateData)) {
@@ -125,8 +154,10 @@ export async function migrateWorld() {
             err.message = `Failed system migration for Item ${i.name}: ${err.message}`;
             console.error(err);
         }
+        SceneNavigation.displayProgressBar({ label: 'Migrating items', pct: Math.round((loopCount * 100) / loopTotal) });
     }
-
+    SceneNavigation.displayProgressBar({ label: 'Migrating items', pct: 100 });
+    console.groupEnd();
     // // Migrate World Macros
     // for (const m of game.macros) {
     //     try {
@@ -142,7 +173,11 @@ export async function migrateWorld() {
     // }
 
     // Migrate Actor Override Tokens
+    loopTotal = game.items.size;
+    loopCount = 0;
+    console.groupCollapsed('ARS | Scene Migration');
     for (let s of game.scenes) {
+        loopCount++;
         try {
             const updateData = migrateSceneData(s, migrationData);
             if (!foundry.utils.isEmpty(updateData)) {
@@ -156,15 +191,23 @@ export async function migrateWorld() {
             err.message = `Failed system migration for Scene ${s.name}: ${err.message}`;
             console.error(err);
         }
+        SceneNavigation.displayProgressBar({ label: 'Migrating scenes', pct: Math.round((loopCount * 100) / loopTotal) });
     }
-
+    SceneNavigation.displayProgressBar({ label: 'Migrating scenes', pct: 100 });
+    console.groupEnd();
     // Migrate World Compendium Packs
+    loopTotal = game.items.size;
+    loopCount = 0;
+    console.groupCollapsed('ARS | Pack Migration');
     for (let p of game.packs) {
+        loopCount++;
         if (p.metadata.packageType !== 'world') continue;
         if (!['Actor', 'Item', 'Scene'].includes(p.documentName)) continue;
         await migrateCompendium(p);
+        SceneNavigation.displayProgressBar({ label: 'Migrating world packs', pct: Math.round((loopCount * 100) / loopTotal) });
     }
-
+    SceneNavigation.displayProgressBar({ label: 'Migrating world packs', pct: 100 });
+    console.groupEnd();
     // Set the migration as complete
     console.log('migration.js migrationChecks UPDATING COMPLETE');
     game.settings.set('ars', 'systemCurrentVersion', game.system.version);
