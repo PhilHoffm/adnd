@@ -85,7 +85,6 @@ export class ARSActorSheet extends ActorSheet {
 
         // Data bundle object contains all the necessary data for the actor sheet
         const dataBundle = {
-            useActionV2: game.ars.config.settings.useActionV2,
             isDM: game.user.isDM,
             isGM: game.user.isGM,
             isNPC: this.actor.type === 'npc',
@@ -1706,7 +1705,7 @@ export class ARSActorSheet extends ActorSheet {
             // ui.notifications.warn(`Memorization slots are not currently able to be set as macros.`);
             const itemSource = owned
                 ? await this.actor.getEmbeddedDocument('Item', itemId)
-                : await utilitiesManager.getItem(itemId); 
+                : await utilitiesManager.getItem(itemId);
             const item = itemSource.toObject();
 
             event.dataTransfer.setData(
@@ -1845,7 +1844,7 @@ export class ARSActorSheet extends ActorSheet {
         let item = this.actor.getEmbeddedDocument('Item', spellId);
         // spell isnt local so we check the global list
         if (!item) {
-            item = await utilitiesManager.getItem(spellId); 
+            item = await utilitiesManager.getItem(spellId);
             campaignItem = true;
         }
 
@@ -2264,8 +2263,9 @@ export class ARSActorSheet extends ActorSheet {
                 this.actor._makeAttackWithItem(event, item);
             } else {
                 // chatCard for actions/etc
-                if (game.ars.config.settings.useActionV2) item._chatRollV2(data);
-                else item._chatRoll(data);
+                // if (game.ars.config.settings.useActionV2)
+                item._chatRollV2(data);
+                // else item._chatRoll(data);
             }
         }
     }

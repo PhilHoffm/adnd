@@ -407,7 +407,6 @@ export class ARSItem extends Item {
 
         let cardData = {
             config: ARS,
-            useActionV2: true,
             ...this,
             item: context.item,
             sourceActor: context.sourceActor,

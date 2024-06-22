@@ -1,6 +1,6 @@
 import { ARS } from './config.js';
 import * as effectManager from './effect/effects.js';
-import { createActionForNPCToken } from './action/action.js';
+import { ARSActionGroup, createActionForNPCToken } from './action/action.js';
 import * as initLibrary from './library.js';
 import * as dialogManager from './dialog.js';
 import { ARSCharacterSheet } from './actor/actor-sheet-character.js';
@@ -2603,6 +2603,7 @@ export async function updateActorSpellsFromSources(actor) {
             // ui.notifications.warn(`Updating ${spell.name}.`);
             console.log(`Updating ${spell.name}`, { spell, foundSpell }, diff);
             await spell.update({ system: diff.system });
+            ARSActionGroup.loadAll(spell);
         }
     }
 

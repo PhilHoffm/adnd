@@ -244,9 +244,6 @@ Hooks.once('init', async function () {
 
     CONFIG.Combat.initiative.formula = game.settings.get('ars', 'initiativeFormula');
     CONFIG.ARS.settings = {
-        // during debug of the action refactor we want to have it visible.
-        useActionV2: true,
-        //
         autohitfail: game.settings.get('ars', 'useAutoHitFailDice'),
         automateLighting: game.settings.get('ars', 'automateLighting'),
         automateVision: game.settings.get('ars', 'automateVision'),

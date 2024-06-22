@@ -81,7 +81,6 @@ export class ActionSheet extends FormApplication {
     /** @override */
     async getData() {
         let context = {
-            useActionV2: game.ars.config.settings.useActionV2,
             isDM: game.user.isDM,
             isGM: game.user.isGM,
             item: this.action,

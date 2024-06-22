@@ -81,21 +81,18 @@
                 {{/if}}
             </div>
 
-            {{#if useActionV2}}
-                <div class="card-buttons spell-card-cast" data-type="{{slotType}}" data-index="{{slotIndex}}"
-                    data-level="{{slotLevel}}">
-                    {{#if actionGroups.size}}
-                        {{#each (mapToArray actionGroups) as |actionGroup|}}
-                            {{> "systems/ars/templates/chat/parts/chatCard-actions-blockV2.hbs" actionGroup=actionGroup}}
-                        {{/each}}
-                    {{/if}}
-                </div>
-            {{else}}
-                {{!-- <div class="card-buttons" data-type="{{slotType}}" data-index="{{slotIndex}}"
+            <div class="card-buttons spell-card-cast" data-type="{{slotType}}" data-index="{{slotIndex}}"
+                data-level="{{slotLevel}}">
+                {{#if actionGroups.size}}
+                    {{#each (mapToArray actionGroups) as |actionGroup|}}
+                        {{> "systems/ars/templates/chat/parts/chatCard-actions-blockV2.hbs" actionGroup=actionGroup}}
+                    {{/each}}
+                {{/if}}
+            </div>
+            {{!-- <div class="card-buttons" data-type="{{slotType}}" data-index="{{slotIndex}}"
                     data-level="{{slotLevel}}">
                     {{> "systems/ars/templates/chat/parts/chatCard-actions-block.hbs" }}
                 </div> --}}
-            {{/if}}
         </div>
     </div>
 </div>
