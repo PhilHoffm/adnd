@@ -103,9 +103,7 @@
                             {{/if}}
 
                         {{/if}}
-
                         {{!-- {{#if actions.length}}
-                            <div class="vertical-bar">{{localize "ARS.actions.actionsTitle"}}</div>
 
                             {{#each system.actionList as |actionGroup actionGroupName|}}
                                 <li class="actionCard-roll {{#if actionGroup.data.hasResource}}{{#if actionGroup.data.hasUses}}hasCharges {{else}}noCharges {{/if}}{{/if}} mini-action action-header with-background-image flexrow"
@@ -120,6 +118,7 @@
                         {{/if}} --}}
                         {{#if useActionV2}}
                             {{#if actor.actionGroups.size}}
+                                <div class="vertical-bar">{{localize "ARS.actions.actionsTitle"}}</div>
                                 {{#each (mapToArray actor.actionGroups) as |actionGroup|}}
                                     <li class="actionCard-rollV2 {{#if actionGroup.hasResource}}{{#if actionGroup.hasUses}}hasCharges {{else}}noCharges {{/if}}{{/if}} mini-action action-header with-background-image flexrow"
                                         data-action-group="{{actionGroup.name}}"
@@ -133,12 +132,10 @@
                                 {{/each}}
                             {{/if}}
                         {{/if}}
-
                         {{!-- buttons for actions on items --}}
                         {{!-- {{> "systems/ars/templates/actor/parts/actions-block-inventory-mini.hbs"}} --}}
 
                         {{!-- {{#if actor.system.itemActionCount}}
-                            <div class="vertical-bar">{{localize "ARS.actions.actionItems"}}</div>
                             {{#each actor.actionInventory as |item id|}}
                                 {{#if item.system.actionCount}}
                                     {{#each item.system.actionList as |actionGroup actionGroupName|}}
@@ -157,25 +154,28 @@
                         {{/if}} --}}
 
                         {{#if useActionV2}}
-                            {{#each actor.items as |item id|}}
-                                {{#if item.actionGroups.size}}
-                                    {{#each (mapToArray item.actionGroups) as |actionGroup|}}
-                                        {{#if (isfalse actionGroup.isSpell)}}
-                                            <li class="actionCard-rollV2 {{#if actionGroup.hasResource}}{{#if actionGroup.hasUses}}hasCharges {{else}}noCharges {{/if}}{{/if}} mini-action action-header with-background-image flexrow"
-                                                data-sourceitem-uuid="{{actionGroup.source.uuid}}"
-                                                data-action-group-id="{{actionGroup.id}}"
-                                                data-tooltip="{{actionGroup.name}}"
-                                                data-action-group-id="actionGroup.id"
-                                                style="background-image: url('{{actionGroup.img}}')">
-                                                <div class="mini-action-button action-name rollable"
-                                                    data-type="action-name">
-                                                    <div class="item-name">{{actionGroup.name}}</div>
-                                                </div>
-                                            </li>
-                                        {{/if}}
-                                    {{/each}}
-                                {{/if}}
-                            {{/each}}
+                            {{#if actor.hasActionItems}}
+                                <div class="vertical-bar">{{localize "ARS.actions.actionItems"}}</div>
+                                {{#each actor.items as |item id|}}
+                                    {{#if item.actionGroups.size}}
+                                        {{#each (mapToArray item.actionGroups) as |actionGroup|}}
+                                            {{#if (isfalse actionGroup.isSpell)}}
+                                                <li class="actionCard-rollV2 {{#if actionGroup.hasResource}}{{#if actionGroup.hasUses}}hasCharges {{else}}noCharges {{/if}}{{/if}} mini-action action-header with-background-image flexrow"
+                                                    data-sourceitem-uuid="{{actionGroup.source.uuid}}"
+                                                    data-action-group-id="{{actionGroup.id}}"
+                                                    data-tooltip="{{actionGroup.name}}"
+                                                    data-action-group-id="actionGroup.id"
+                                                    style="background-image: url('{{actionGroup.img}}')">
+                                                    <div class="mini-action-button action-name rollable"
+                                                        data-type="action-name">
+                                                        <div class="item-name">{{actionGroup.name}}</div>
+                                                    </div>
+                                                </li>
+                                            {{/if}}
+                                        {{/each}}
+                                    {{/if}}
+                                {{/each}}
+                            {{/if}}
                         {{/if}}
 
                         {{!-- weapons  --}}

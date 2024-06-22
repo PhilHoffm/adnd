@@ -1706,7 +1706,7 @@ export class ARSActorSheet extends ActorSheet {
             // ui.notifications.warn(`Memorization slots are not currently able to be set as macros.`);
             const itemSource = owned
                 ? await this.actor.getEmbeddedDocument('Item', itemId)
-                : await utilitiesManager.getItem(itemId); //await this.actor._getSpellById(game.ars.library.spells[type].all, itemId);
+                : await utilitiesManager.getItem(itemId); 
             const item = itemSource.toObject();
 
             event.dataTransfer.setData(
@@ -1845,7 +1845,7 @@ export class ARSActorSheet extends ActorSheet {
         let item = this.actor.getEmbeddedDocument('Item', spellId);
         // spell isnt local so we check the global list
         if (!item) {
-            item = await utilitiesManager.getItem(spellId); // this.actor._getSpellById(game.ars.library.spells[type].all, spellId);
+            item = await utilitiesManager.getItem(spellId); 
             campaignItem = true;
         }
 
@@ -2225,7 +2225,6 @@ export class ARSActorSheet extends ActorSheet {
         if (slotType) {
             // if spell not in inventory, check global
             if (!item) {
-                // item = await this.actor._getSpellById(game.ars.library.spells[slotType].all, itemID);
                 item = await utilitiesManager.getItem(itemID);
             }
 

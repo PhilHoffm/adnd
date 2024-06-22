@@ -339,7 +339,6 @@ export async function chatAction(event) {
     if (bCastSpell) {
         // if spell not in inventory check global list
         if (!sourceItem && slotType) {
-            // item = await sourceActor._getSpellById(game.ars.library.spells[slotType].all, itemId);
             sourceItem = await utilitiesManager.getItem(itemId);
         }
     }

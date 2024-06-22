@@ -2680,6 +2680,11 @@ export class ARSActor extends Actor {
         }
     }
 
+    /**getter to return if the actor has any items on them that have actions. */
+    get hasActionItems() {
+        return this.items.some((item) => item.isIdentified && item.actionGroups && item.actionGroups.size > 0);
+    }
+
     /**
      * getter for spellsByLevel array
      */

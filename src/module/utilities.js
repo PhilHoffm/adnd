@@ -872,11 +872,11 @@ export async function getItem(itemId) {
  * @param {*} name
  * @returns
  */
-export function getItemByName(name) {
-    let item = getWorldItemByName(name);
-    if (!item) item = getPackItemByName(name);
-    return item;
-}
+// export function getItemByName(name) {
+//     let item = getWorldItemByName(name);
+//     if (!item) item = getPackItemByName(name);
+//     return item;
+// }
 
 /**
  *
@@ -888,7 +888,7 @@ export function getItemByName(name) {
 export async function getPackItem(itemId) {
     let item;
     const allItemPacks = game.packs.filter((i) => i.metadata.type === 'Item');
-    // console.log("utilities.js getPackItem", { allItemPacks });
+    // console.log('utilities.js getPackItem', { allItemPacks });
     for (const pack of allItemPacks) {
         const foundItem = await game.packs.get(pack.collection).getDocument(itemId);
         if (foundItem) {
@@ -898,6 +898,8 @@ export async function getPackItem(itemId) {
             break;
         }
     }
+    // const itemIdx = game.ars.library.packs.itemsIndex.find((item) => item.id == `_${itemId}`);
+    // const item = fromUuidSync(itemIdx.uuid);
     return item;
 }
 
@@ -921,9 +923,9 @@ export function getWorldItem(itemId) {
  * @param {*} name
  * @returns
  */
-export function getPackItemByName(name) {
-    return game.ars.library.packs.items.find((entry) => entry.name.toLowerCase() === name.toLowerCase());
-}
+// export function getPackItemByName(name) {
+//     return game.ars.library.packs.items.find((entry) => entry.name.toLowerCase() === name.toLowerCase());
+// }
 
 /**
  *
@@ -1212,6 +1214,8 @@ export async function getPackItems(objectType = 'Item', isGM = false) {
                 pct: percent,
             });
 
+            // const fields = ['system'];
+            // const itemsIndex = await pack.getIndex({ fields });
             const items = await pack.getDocuments();
             console.log(`Loaded ${pack.title} ${objectType}:`, { items });
             packItems = packItems.concat(items);
