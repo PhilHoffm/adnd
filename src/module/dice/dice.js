@@ -336,7 +336,7 @@ export class ARSDice {
         if (rogueSkill) roll.checkTargetFormula = roll.rawformula;
 
         roll.diceToolTip = await roll.getTooltip();
- 
+
         // card data for ability/save/skill checks
         let cardData = {
             isGM: game.user.isGM,

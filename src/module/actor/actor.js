@@ -3198,9 +3198,10 @@ export class ARSActor extends Actor {
      * @param {*} action
      * @returns
      */
-    getSystemSaveModifiers(action) {
+    async getSystemSaveModifiers(action) {
         const effectMods = [];
-        const item = fromUuidSync(action?.parentuuid);
+        // const item = fromUuidSync(action?.parentuuid);
+        const item = await fromUuid(action?.parentuuid);
         let hasProperties = false;
         if (item && item.system.attributes?.properties) hasProperties = true;
         if (action && action.properties.length) hasProperties = true;

@@ -668,7 +668,12 @@ export class ARSActionGroup {
 
         serializedGroups.forEach((groupData) => {
             // const source = fromUuidSync(groupData.sourceuuid);
-            const actions = (groupData.actions || []).map((actionData) => ARSAction.deserialize(source, actionData));
+
+            const actions = (groupData.actions || []).map((actionData) => {
+                // set parentuuid to this source, it might have changed.
+                actionData.parentuuid = source.uuid;
+                return ARSAction.deserialize(source, actionData);
+            });
             const group = new ARSActionGroup(source, { ...groupData }, actions);
             deserializedMap.set(groupData.id, group);
         });
