@@ -193,11 +193,11 @@
             {{#if (eq action.saveCheck.type 'none')}}
                 {{!-- Do nothing --}}
             {{else}}
-                <div class="text-trunc" data-owner-id="{{@root.owner}}" data-source-actor-id="{{@root.sourceActor.id}}"
-                    data-source-token-id="{{@root.sourceToken.id}}" data-item-id="{{@root.item.id}}"
-                    data-item-uuid="{{@root.actionGroup.source.uuid}}"
-                    data-sourceitem-uuid="{{@root.actionGroup.source.uuid}}" data-action-id="{{action.id}}"
-                    data-action-group-id="{{@root.actionGroup.id}}">
+                <div class="chatCard-action-block-entry-hbs-save text-trunc" data-owner-id="{{@root.owner}}"
+                    data-source-actor-id="{{@root.sourceActor.id}}" data-source-token-id="{{@root.sourceToken.id}}"
+                    data-item-id="{{@root.item.id}}" data-item-uuid="{{action.source.uuid}}"
+                    data-sourceitem-uuid="{{action.source.uuid}}" data-action-id="{{action.id}}"
+                    data-action-group-id="{{action.parentGroup.id}}">
                     <button class="chatCard-button" data-action="save-roll">
                         <div class="flexrow">
                             <div class="action-icon"><img src="{{action.img}}" data-tooltip="{{action.name}}" />
