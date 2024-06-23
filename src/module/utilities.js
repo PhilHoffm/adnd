@@ -283,17 +283,14 @@ export async function setHealthStatusMarkers(targetActor) {
         // check to see if they need dead mark or remove dead mark
         // if ((!dead && alreadyDown) || (dead && !alreadyDown)) {
         if ((!hasUnconsciousStatus && isUnconscious) || (hasUnconsciousStatus && !isUnconscious)) {
-            await token.toggleEffect(effectUnconscious, {
+            await token.actor.toggleStatusEffect('unconscious', {
                 overlay: isUnconscious,
                 active: isUnconscious,
             });
         }
 
         if ((!hasDeathStatus && isDead) || (hasDeathStatus && !isDead)) {
-            await token.toggleEffect(effectDead, {
-                overlay: isDead,
-                active: isDead,
-            });
+            await token.actor.toggleStatusEffect('dead', { overlay: isDead, active: isDead });
         }
         // if (hasDeathStatus && isDead) {
         //     // dont need to add it, we have it already
