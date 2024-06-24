@@ -149,21 +149,61 @@ export class ARSAction {
         //         "outOfRangeColor": "#a80000"
         //     }
         // }
-        this.castShapeAngle = data.castShapeAngle || { formula: '' };
-        this.castShapeLength = data.castShapeLength || { formula: '' };
-        this.castShapeRadius = data.castShapeRadius || { formula: '' };
-        this.castShapeWidth = data.castShapeWidth || { formula: '' };
-        this.castShapeProperties = data.castShapeProperties || {
-            castShapeRadius: { formula: '' },
-            range: { formula: '' },
-            inRangeColor: '#f2ed69',
-            outOfRangeColor: '#a80000',
-        };
+        if (data?.targetShapeSelection) {
+            this.castShape = {
+                // angle: { formula: data.castShapeAngle },
+                // length: { formula: data.castShapeLength },
+                // radius: { formula: data.castShapeRadius },
+                // width: { formula: data.castShapeWidth },
+
+                shape: { type: data.targetShape?.type },
+                coneShape: { type: data.targetShapeConeType?.type },
+                selection: { type: data.targetShapeSelection?.type },
+
+                properties: {
+                    radius: { formula: data.castShapeProperties?.radius?.formula },
+                    range: { formula: data.castShapeProperties?.range?.formula },
+                    angle: { formula: data.castShapeProperties?.castShapeAngle?.formula },
+                    length: { formula: data.castShapeProperties?.castShapeLength?.formula },
+                    inRangeColor: data.castShapeProperties?.inRangeColor,
+                    outOfRangeColor: data.castShapeProperties?.outOfRangeColor,
+                },
+            };
+        } else {
+            this.castShape = data.castShape || {
+                // angle: { formula: '' },
+                // length: { formula: '' },
+                // radius: { formula: '' },
+                // width: { formula: '' },
+
+                shape: { type: 'circle' },
+                coneShape: { type: 'circle' },
+                selection: { type: 'all' },
+                properties: {
+                    radius: { formula: '' },
+                    range: { formula: '' },
+                    angle: { formula: '' },
+                    length: { formula: '' },
+                    inRangeColor: '#f2ed69',
+                    outOfRangeColor: '#a80000',
+                },
+            };
+        }
+        // this.castShapeAngle = data.castShapeAngle || { formula: '' };
+        // this.castShapeLength = data.castShapeLength || { formula: '' };
+        // this.castShapeRadius = data.castShapeRadius || { formula: '' };
+        // this.castShapeWidth = data.castShapeWidth || { formula: '' };
+        // this.castShapeProperties = data.castShapeProperties || {
+        //     castShapeRadius: { formula: '' },
+        //     range: { formula: '' },
+        //     inRangeColor: '#f2ed69',
+        //     outOfRangeColor: '#a80000',
+        // };
 
         this.type = data.type || 'cast';
         this.targeting = data.targeting || '';
-        this.targetShape = data.targetShape || { type: 'circle' };
-        this.targetShapeSelection = data.targetShapeSelection || { type: 'all' };
+        // this.targetShape = data.targetShape || { type: 'circle' };
+        // this.targetShapeSelection = data.targetShapeSelection || { type: 'all' };
 
         this.successAction = data.successAction || '';
         this.formula = data.formula || '';

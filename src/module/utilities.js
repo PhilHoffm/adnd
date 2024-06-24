@@ -2795,7 +2795,7 @@ export function createHashFromIds(effectId, actorId) {
     return uniqueId;
 }
 
-export function dothis() {
+export async function dothis() {
     /**
      * this is the code used to convert old actions to new style
      *
@@ -2812,20 +2812,23 @@ export function dothis() {
     ui.notifications.info(`Starting action to actionV2...`);
 
     // convert the bundle to actionGroups
-    function processObject(obj) {
-        // if (obj.system.actions.length && !obj.system.actionGroups?.length) {
+    async function processObject(obj) {
+        console.log(`Processing object ${obj.name}...`);
         if (obj.system.actions.length && !obj.system.actionGroups?.length) {
             // console.log(`Processing ${obj.name}'s actions to actionsV2`, { obj });
             obj.actionGroups = game.ars.ARSAction.convertFromActionBundle(obj, obj.system.actions);
-            game.ars.ARSActionGroup.saveAll(obj);
+            await game.ars.ARSActionGroup.saveAll(obj);
+        } else if (obj.system.actionGroups?.length) {
+            // to save the new format of castShape
+            await game.ars.ARSActionGroup.saveAll(obj);
         }
     }
 
     // convert actor and their contained items actions
-    function processActor(actor) {
+    async function processActor(actor) {
         processObject(actor);
         for (const item of actor.items) {
-            processObject(item);
+            await processObject(item);
         }
     }
 
@@ -2834,18 +2837,18 @@ export function dothis() {
         // console.log(`${obj.name}`, { obj });
         for (const token of scene.tokens) {
             // console.log(`Processing token ${token.name}`, { token });
-            processActor(token.actor);
+            await processActor(token.actor);
         }
     }
 
     // check all actors in world and process actions
     for (const actor of game.actors) {
-        processActor(actor);
+        await processActor(actor);
     }
 
     // check all items in world and process actions
     for (const item of game.items) {
-        processObject(item);
+        await processObject(item);
     }
     ui.notifications.info(`...DONE`);
 }

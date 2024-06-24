@@ -1,9 +1,5 @@
 import { ARS } from '../config.js';
 import * as utilitiesManager from '../utilities.js';
-import * as effectManager from '../effect/effects.js';
-import { CombatManager } from '../combat/combat.js';
-import * as dialogManager from '../dialog.js';
-import * as debug from '../debug.js';
 import { LineToBoxCollision } from '../castshape/linetoboxcollision.js';
 
 /**
@@ -611,15 +607,15 @@ export class PlaceCastShape {
             x: 0,
             y: 0,
             distance: 0,
-            fillColor: sourceAction.castShapeProperties?.inRangeColor,
+            fillColor: sourceAction.castShape.properties?.inRangeColor,
             flags: {
                 spellrange: 0,
                 actorOrigin_x: 0,
                 actorOrigin_y: 0,
                 orientCenter: false,
-                inRangeColor: sourceAction.castShapeProperties.inRangeColor,
-                outOfRangeColor: sourceAction.castShapeProperties.outOfRangeColor,
-                targetShapeSelection: sourceAction.targetShapeSelection?.type,
+                inRangeColor: sourceAction.castShape.properties.inRangeColor,
+                outOfRangeColor: sourceAction.castShape.properties.outOfRangeColor,
+                targetShapeSelection: sourceAction.castShape.selection?.type,
             },
         };
         // Try catch if there is some condition that creates an actor without x,y co-ords.
@@ -638,14 +634,14 @@ export class PlaceCastShape {
             console.log('Actor origin missing', err);
         }
 
-        switch (sourceAction.targetShape.type) {
+        switch (sourceAction.castShape.shape.type) {
             case 'circle':
                 let circleRadius = await PlaceCastShape.evaluateFormula(
-                    sourceAction.castShapeProperties.castShapeRadius.formula,
+                    sourceAction.castShape.properties.radius.formula,
                     sourceActor
                 );
                 let circlecastRange = await PlaceCastShape.evaluateFormula(
-                    sourceAction.castShapeProperties.range.formula,
+                    sourceAction.castShape.properties.range.formula,
                     sourceActor
                 );
                 templateData.t = 'circle';
@@ -655,15 +651,15 @@ export class PlaceCastShape {
 
             case 'ray':
                 let rayLength = await PlaceCastShape.evaluateFormula(
-                    sourceAction.castShapeProperties.castShapeLength.formula,
+                    sourceAction.castShape.properties.length.formula,
                     sourceActor
                 );
                 let rayWidth = await PlaceCastShape.evaluateFormula(
-                    sourceAction.castShapeProperties.castShapeWidth.formula,
+                    sourceAction.castShape.properties.width.formula,
                     sourceActor
                 );
                 let raycastRange = await PlaceCastShape.evaluateFormula(
-                    sourceAction.castShapeProperties.range.formula,
+                    sourceAction.castShape.properties.range.formula,
                     sourceActor
                 );
                 templateData.t = 'ray';
@@ -674,15 +670,15 @@ export class PlaceCastShape {
 
             case 'ray2': // used for creating a rectangle that rotates around the middle cursor
                 let ray2Length = await PlaceCastShape.evaluateFormula(
-                    sourceAction.castShapeProperties.castShapeLength.formula,
+                    sourceAction.castShape.properties.length.formula,
                     sourceActor
                 );
                 let ray2Width = await PlaceCastShape.evaluateFormula(
-                    sourceAction.castShapeProperties.castShapeWidth.formula,
+                    sourceAction.castShape.properties.width.formula,
                     sourceActor
                 );
                 let ray2castRange = await PlaceCastShape.evaluateFormula(
-                    sourceAction.castShapeProperties.range.formula,
+                    sourceAction.castShape.properties.range.formula,
                     sourceActor
                 );
                 templateData.t = 'ray';
@@ -694,15 +690,15 @@ export class PlaceCastShape {
 
             case 'rectangle':
                 let rectangleLength = await PlaceCastShape.evaluateFormula(
-                    sourceAction.castShapeProperties.castShapeLength.formula,
+                    sourceAction.castShape.properties.length.formula,
                     sourceActor
                 );
                 let rectangleWidth = await PlaceCastShape.evaluateFormula(
-                    sourceAction.castShapeProperties.castShapeWidth.formula,
+                    sourceAction.castShape.properties.width.formula,
                     sourceActor
                 );
                 let rectanglecastRange = await PlaceCastShape.evaluateFormula(
-                    sourceAction.castShapeProperties.range.formula,
+                    sourceAction.castShape.properties.range.formula,
                     sourceActor
                 );
                 templateData.t = 'rect';
@@ -719,18 +715,18 @@ export class PlaceCastShape {
             case 'cone':
                 let coneAngle = 0;
                 let coneLength = await PlaceCastShape.evaluateFormula(
-                    sourceAction.castShapeProperties.castShapeLength.formula,
+                    sourceAction.castShape.properties.length.formula,
                     sourceActor
                 );
 
-                if (sourceAction.targetShapeConeType?.type == 'angle') {
+                if (sourceAction.castShape.coneShape?.type == 'angle') {
                     coneAngle = await PlaceCastShape.evaluateFormula(
-                        sourceAction.castShapeProperties.castShapeAngle?.formula ?? 20,
+                        sourceAction.castShape.properties.angle?.formula ?? 20,
                         sourceActor
                     );
                 } else {
                     let conewidth = await PlaceCastShape.evaluateFormula(
-                        sourceAction.castShapeProperties.castShapeWidth?.formula ?? 10,
+                        sourceAction.castShape.properties.width?.formula ?? 10,
                         sourceActor
                     );
                     // conewidth = conewidth * coneLength; // Apply ratio of Y width per X length - Only needed if the width is a ratio dependant on Length.
@@ -739,7 +735,7 @@ export class PlaceCastShape {
                 }
 
                 let conecastRange = await PlaceCastShape.evaluateFormula(
-                    sourceAction.castShapeProperties.range.formula,
+                    sourceAction.castShape.properties.range.formula,
                     sourceActor
                 );
                 templateData.t = 'cone';
