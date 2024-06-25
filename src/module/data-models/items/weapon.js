@@ -18,12 +18,13 @@ export default class ARSItemWeapon extends itemDataSchema {
             ...itemSoundSchema.defineSchema(),
             ...itemCostSchema.defineSchema(),
             attack: new fields.SchemaField({
-                speed: new fields.NumberField({ default: 1 }),
-                type: new fields.StringField({ default: 'melee' }),
+                speed: new fields.NumberField({ initial: 0, default: 1 }),
+                speedmod: new fields.StringField({ initial: '', default: '' }),
+                type: new fields.StringField({ initial: 'melee', default: 'melee' }),
                 perRound: new fields.StringField({ default: '1/1' }),
-                modifier: new fields.NumberField({ default: 0 }),
-                magicBonus: new fields.NumberField({ default: 0 }),
-                magicPotency: new fields.NumberField({ default: 0 }),
+                modifier: new fields.NumberField({ initial: 0, default: 0 }),
+                magicBonus: new fields.NumberField({ initial: 0, default: 0 }),
+                magicPotency: new fields.NumberField({ initial: 0, default: 0 }),
                 range: new fields.SchemaField({
                     short: new fields.StringField({ default: '' }),
                     medium: new fields.StringField({ default: '' }),

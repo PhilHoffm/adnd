@@ -151,17 +151,12 @@ export class ARSAction {
         // }
         if (data?.targetShapeSelection) {
             this.castShape = {
-                // angle: { formula: data.castShapeAngle },
-                // length: { formula: data.castShapeLength },
-                // radius: { formula: data.castShapeRadius },
-                // width: { formula: data.castShapeWidth },
-
                 shape: { type: data.targetShape?.type },
                 coneShape: { type: data.targetShapeConeType?.type },
                 selection: { type: data.targetShapeSelection?.type },
 
                 properties: {
-                    radius: { formula: data.castShapeProperties?.radius?.formula },
+                    radius: { formula: data.castShapeProperties.castShapeRadius?.formula },
                     range: { formula: data.castShapeProperties?.range?.formula },
                     angle: { formula: data.castShapeProperties?.castShapeAngle?.formula },
                     length: { formula: data.castShapeProperties?.castShapeLength?.formula },
@@ -171,11 +166,6 @@ export class ARSAction {
             };
         } else {
             this.castShape = data.castShape || {
-                // angle: { formula: '' },
-                // length: { formula: '' },
-                // radius: { formula: '' },
-                // width: { formula: '' },
-
                 shape: { type: 'circle' },
                 coneShape: { type: 'circle' },
                 selection: { type: 'all' },

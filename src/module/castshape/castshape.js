@@ -111,7 +111,7 @@ class AbilityTemplate extends MeasuredTemplate {
             game.user.updateTokenTargets();
 
             // If selection is none, return
-            if (this.document.flags.targetShapeSelection == 'none') {
+            if (this.document.flags.targetShapeSelection == 'none' || !this.shape) {
                 return;
             }
 
