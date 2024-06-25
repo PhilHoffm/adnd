@@ -1427,6 +1427,13 @@ export class ARSActor extends Actor {
             })
             .sort(utilitiesManager.sortByRecordName);
 
+            
+        data.abilities = this.items
+        .filter(function (item) {
+            return item.type === 'ability';
+        })
+        .sort(utilitiesManager.sortByRecordName);
+
         data.skills = this.items
             .filter(function (item) {
                 return item.type === 'skill';

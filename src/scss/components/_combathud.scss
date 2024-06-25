@@ -76,11 +76,6 @@
             opacity: 0.5;
         }
     }
-    .mini-actions-list {
-        .noCharges {
-            opacity: 0.5;
-        }
-    }
 
     .mini-combat-hud-subheader {
         display: flex;
@@ -331,6 +326,10 @@
                 //
                 // combat mini-hud init controls
                 //
+
+                .noCharges {
+                    opacity: 0.5;
+                }
             }
         }
     } // end action-buttons-menu

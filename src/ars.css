@@ -1052,9 +1052,6 @@ div.action-resource-trunc > select {
 .ars-combat-hud .mini-weapon-list .noAmmoLeft {
   opacity: 0.5;
 }
-.ars-combat-hud .mini-actions-list .noCharges {
-  opacity: 0.5;
-}
 .ars-combat-hud .mini-combat-hud-subheader {
   display: flex;
   background-color: var(--ars_purple_darker);
@@ -1271,6 +1268,9 @@ div.action-resource-trunc > select {
 .ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .mini-action-delayturn .item-name {
   top: 34px;
   height: auto;
+}
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .noCharges {
+  opacity: 0.5;
 }
 
 .dialog .dialog-content .flexrow {
