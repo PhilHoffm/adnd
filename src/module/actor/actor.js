@@ -55,7 +55,7 @@ export class ARSActor extends Actor {
     }
     /** getting for identified */
     get isIdentified() {
-        return this.system.attributes.identified;
+        return this.system.attributes.identified || this.isOwner;
     }
 
     get needsInitiative() {

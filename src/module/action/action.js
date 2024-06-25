@@ -6,106 +6,12 @@ import { ARSToken } from '../token/token.js';
 import * as utilitiesManager from '../utilities.js';
 import * as dialogManager from '../dialog.js';
 /**
- * //TODO:
- * 
- * Actions that are attached to items or actors, basically in anything
- * 
- * This class will take the old action object and put it into 
- * the class and it will become a ARSAction object
- * 
- *       "action":{
-         "img":"",
-        //  "templates":[
-        //     "itemDescription"
-        //  ],
-        "abilityCheck": {
-            "type": "none",
-            "formula": ""
-        }
-        "castShapeAngle": {
-            "formula": ""
-        },
-        "castShapeLength": {
-            "formula": ""
-        },
-        "castShapeRadius": {
-            "formula": ""
-        },
-        "castShapeWidth": {
-            "formula": ""
-        },
-        "castShapeProperties": {
-            "castShapeRadius": {
-                "formula": ""
-            },
-            "range": {
-                "formula": ""
-            },
-            "inRangeColor": "#f2ed69",
-            "outOfRangeColor": "#a80000"
-        },
-
-        // "castShape": {
-        //     "angle": { "formula": "" },
-        //     "length": { "formula": "" },
-        //     "radius": { "formula": "" },
-        //     "width": { "formula": "" },
-        //     "shape": { "type": "circle" },
-        //     "selection": { "type": "all" },
-        //     "properties": {
-        //         "radius": { "formula": "" },
-        //         "range": { "formula": "" },
-        //         "inRangeColor": "#f2ed69",
-        //         "outOfRangeColor": "#a80000"
-        //     }
-        // }
-
-        "type": "cast",
-        "targeting": "",
-        "targetShape": {
-            "type": "circle"
-        },
-        "targetShapeSelection": {
-            "type": "all"
-        },         
-         "ability":"none",
-         "type":"cast",
-         "targeting":"",
-         "successAction":"",
-         "targetType": "",
-         "formula":"",
-         "otherdmg":[
-            
-         ],
-         "effectList":[
-            
-         ],
-         "effect":{
-            "duration":{
-               "formula":"",
-               "type":"round"
-            },
-            "changes":[
-               
-            ]
-         },
-         "speed":0,
-         "damagetype":"slashing",
-         "resource":{
-            "type":"none",
-            "itemId":"",
-            "reusetime":"",
-            "count":{
-               "cost":1,
-               "min":0,
-               "max":1,
-               "value":0
-            }
-         },
-         "magicpotency": 0,
-         "properties":[]
-      },
- * 
+ *
+ *
+ * Actions that are attached to items or actors,
+ * basically in anything
+ *
+ *
  */
 export class ARSAction {
     /**
@@ -134,21 +40,8 @@ export class ARSAction {
             this.img = ARS.icons.general.combat.cast;
         }
 
-        //TODO: switch to this
-        // "castShape": {
-        //     "angle": { "formula": "" },
-        //     "length": { "formula": "" },
-        //     "radius": { "formula": "" },
-        //     "width": { "formula": "" },
-        //     "shape": { "type": "circle" },
-        //     "selection": { "type": "all" },
-        //     "properties": {
-        //         "radius": { "formula": "" },
-        //         "range": { "formula": "" },
-        //         "inRangeColor": "#f2ed69",
-        //         "outOfRangeColor": "#a80000"
-        //     }
-        // }
+        //if the old style castShape vars exist, convert
+        // to new style
         if (data?.targetShapeSelection) {
             this.castShape = {
                 shape: { type: data.targetShape?.type },
@@ -165,6 +58,7 @@ export class ARSAction {
                 },
             };
         } else {
+            // new style structure for castShape
             this.castShape = data.castShape || {
                 shape: { type: 'circle' },
                 coneShape: { type: 'circle' },
@@ -179,21 +73,9 @@ export class ARSAction {
                 },
             };
         }
-        // this.castShapeAngle = data.castShapeAngle || { formula: '' };
-        // this.castShapeLength = data.castShapeLength || { formula: '' };
-        // this.castShapeRadius = data.castShapeRadius || { formula: '' };
-        // this.castShapeWidth = data.castShapeWidth || { formula: '' };
-        // this.castShapeProperties = data.castShapeProperties || {
-        //     castShapeRadius: { formula: '' },
-        //     range: { formula: '' },
-        //     inRangeColor: '#f2ed69',
-        //     outOfRangeColor: '#a80000',
-        // };
 
         this.type = data.type || 'cast';
         this.targeting = data.targeting || '';
-        // this.targetShape = data.targetShape || { type: 'circle' };
-        // this.targetShapeSelection = data.targetShapeSelection || { type: 'all' };
 
         this.successAction = data.successAction || '';
         this.formula = data.formula || '';
@@ -1102,10 +984,11 @@ export async function onDropAction(event) {
         } else if (context.type === 'Item') {
             const item = await fromUuid(context.uuid);
             if (item) {
-                // copy all actionGroups on this item.
-                for (const actionGroup of item.actionGroups.values()) {
-                    ARSActionGroup.copyActionGroup(actionGroup, this);
-                }
+                if (await dialogManager.confirm(`Copy all actions on ${item.name} here?`, 'Copy Actions?'))
+                    // copy all actionGroups on this item.
+                    for (const actionGroup of item.actionGroups.values()) {
+                        ARSActionGroup.copyActionGroup(actionGroup, this);
+                    }
                 await ARSActionGroup.saveAll(this);
                 this.sheet.render();
             }

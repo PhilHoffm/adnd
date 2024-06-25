@@ -174,11 +174,10 @@
             </div>
         {{/if}}
     {{else}}
-        {{#if hasActions}}
-        {{else}}
-            <div align="center"
-                data-tooltip="Drop items with actions here to copy it's actions or click the + to create your own">
-                <i>...{{localize "ARS.empty"}}...</i>
+        {{!-- if no actions and not an inventory item show drop text --}}
+        {{#if (and (not isInventory) (not hasActions))}}
+            <div align="center">
+                <i>{{localize 'ARS.drophere'}}</i>
             </div>
         {{/if}}
     {{/if}}

@@ -15,7 +15,7 @@
 {{#each actor.items as |item id|}}
     {{#if item.actionGroups.size}}
         {{#each (mapToArray item.actionGroups) as |actionGroup|}}
-            {{> "systems/ars/templates/apps/parts/actions-blockV2.hbs" actor=@root.actor actionGroup=actionGroup item=item}}
+            {{> "systems/ars/templates/apps/parts/actions-blockV2.hbs" actor=@root.actor actionGroup=actionGroup item=item isInventory=true}}
         {{/each}}
     {{/if}}
 {{/each}}
