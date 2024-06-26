@@ -87,7 +87,8 @@
 
                 {{#each (lookup @root.filters @root.filters.type) as |search field|}}
                     <div class="text-trunc item-filter-value item-filter-{{removedots field}}">
-                        <div>{{getproperty actor.system field}}</div>
+                        <div class="text-trunc" data-tooltip="{{getproperty actor.system field}}">
+                            {{getproperty actor.system field}}</div>
                     </div>
                 {{/each}}
 

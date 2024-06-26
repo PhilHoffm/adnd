@@ -375,7 +375,7 @@ export class ARSDice {
             flags: {
                 world: {
                     context: {
-                        action: this.action.serialize(),
+                        action: this?.action?.serialize(),
                         actorUuid: roll.actor.uuid,
                         itemUuid: this.actionSource?.uuid,
                     },
