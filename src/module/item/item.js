@@ -116,6 +116,8 @@ export class ARSItem extends Item {
         // console.log("item.js _prepareContains", this);
         let contains = [];
         let removedItems = [];
+        let junk = [];
+        let capacityCarried = 0;
         if (this.system?.itemList?.length) {
             for (const carried of this.system.itemList) {
                 try {
@@ -135,14 +137,18 @@ export class ARSItem extends Item {
                         ? await fromUuid(carried.uuid)
                         : game.items.get(carried.id);
 
-                    if (this.name.includes('Armour'))
-                        console.log('item.js _prepareContainers', this.name, {
-                            carried,
-                            subItem,
-                        });
+                    // if (this.name.includes('Armour'))
+                    //     console.log('item.js _prepareContainers', this.name, {
+                    //         carried,
+                    //         subItem,
+                    //     });
                     if (subItem) {
                         contains.push(subItem);
+                        junk.push(subItem.name);
                         subItem.containedIn = this;
+                        const count = parseFloat(subItem.system?.quantity) || 0;
+                        const weight = parseFloat(subItem.system?.weight) || 0;
+                        capacityCarried += count * weight;
                     } else {
                         removedItems.push(carried.id);
                     }
@@ -151,6 +157,10 @@ export class ARSItem extends Item {
                     // this.actor.items don't exist during certain phases but eventually do.
                 }
             }
+            this.capacity = {
+                value: parseFloat(capacityCarried).toFixed(2) || 0,
+                names: junk.join('+'),
+            };
         }
 
         this.contains = contains;
