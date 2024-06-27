@@ -24,7 +24,7 @@ export async function getQuantity(
     cancelLabel = 'Leave',
     options = {}
 ) {
-    console.log('utilities.js getQuantity', { mincount, maxcount, default_amount });
+    // console.log('utilities.js getQuantity', { mincount, maxcount, default_amount });
     // if default set to 0 we set it to maxcount (for loot mode)
     if (!default_amount) default_amount = maxcount;
 

@@ -82,6 +82,7 @@ ARS.HELP = {
             uuid: 'Compendium.ars.ruleset-documentation.JournalEntry.kzvNpONYJCTf5kXR',
             id: 'kzvNpONYJCTf5kX',
             type: 'JournalEntryPage',
+            icon: 'fa fa-question-circle',
         },
     },
     actor: {
@@ -91,6 +92,7 @@ ARS.HELP = {
             uuid: 'Compendium.ars.ruleset-documentation.JournalEntry.kzvNpONYJCTf5kXR.JournalEntryPage.uBCmQMYzQrS7W86L',
             id: 'uBCmQMYzQrS7W86L',
             type: 'JournalEntryPage',
+            icon: 'fa fa-question-circle',
         },
         character: {
             pack: 'ars.ruleset-documentation',
@@ -98,6 +100,7 @@ ARS.HELP = {
             uuid: 'Compendium.ars.ruleset-documentation.JournalEntry.kzvNpONYJCTf5kXR.JournalEntryPage.EUVFTxQ30N0yfGrW',
             id: 'EUVFTxQ30N0yfGrW',
             type: 'JournalEntryPage',
+            icon: 'fa fa-question-circle',
         },
         npc: {
             pack: 'ars.ruleset-documentation',
@@ -105,6 +108,25 @@ ARS.HELP = {
             uuid: 'Compendium.ars.ruleset-documentation.JournalEntry.kzvNpONYJCTf5kXR.JournalEntryPage.LqDmdyNqIbpO5v8T',
             id: 'LqDmdyNqIbpO5v8T',
             type: 'JournalEntryPage',
+            icon: 'fa fa-question-circle',
+        },
+    },
+    action: {
+        general: {
+            pack: 'ars.ruleset-documentation',
+            hash: '',
+            uuid: 'Compendium.ars.ruleset-documentation.JournalEntry.kzvNpONYJCTf5kXR.JournalEntryPage.fLx3E4PhLICALwCG',
+            id: 'fLx3E4PhLICALwCG',
+            type: 'JournalEntryPage',
+            icon: 'fa fa-question-circle',
+        },
+        resources: {
+            pack: 'ars.ruleset-documentation',
+            hash: 'resources',
+            uuid: 'Compendium.ars.ruleset-documentation.JournalEntry.kzvNpONYJCTf5kXR.JournalEntryPage.fLx3E4PhLICALwCG',
+            id: 'fLx3E4PhLICALwCG',
+            type: 'JournalEntryPage',
+            icon: 'fa fa-question-circle',
         },
     },
 };
@@ -3190,13 +3212,13 @@ ARS.thiefNoArmorAdjustments = {
     // variant 2 - table 29
     2: {
         0: ['none', 'elven', 'padded, hide, studded leather', 'chain or ring mail'],
-        'pick pockets':         [5, -20, -30, -25],
-        'open locks':           [0, -5, -10, -10],
-        'find/remove traps':    [0, -5, -10, -10],
-        'move silently':        [10, -10, -20, -15],
-        'hide in shadows':      [5, -10, -20, -15],
-        'detect noise':         [0, -5, -10, -5],
-        'climb walls':          [10, -20, -30, -25],
+        'pick pockets': [5, -20, -30, -25],
+        'open locks': [0, -5, -10, -10],
+        'find/remove traps': [0, -5, -10, -10],
+        'move silently': [10, -10, -20, -15],
+        'hide in shadows': [5, -10, -20, -15],
+        'detect noise': [0, -5, -10, -5],
+        'climb walls': [10, -20, -30, -25],
     },
 };
 

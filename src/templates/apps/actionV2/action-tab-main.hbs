@@ -1,8 +1,13 @@
-{{log "actionV2/action-sheet.hbs THIS===" this}}
+{{log "actionV2/action-tab-main.hbs THIS===" this}}
 
 <div class="flexrow sheet-header">
     <img class="action-image" style="margin-right: 6px;" src="{{action.img}}" data-edit="img" />
     <input class="charname" name="name" type="text" value="{{action.name}}" placeholder="Name" />
+    <a class="content-link" style="border: none;margin-left: auto; flex-basis: 15px;flex-grow:0;" data-link=""
+        draggable="true" data-uuid={{@root.config.HELP.action.general.uuid}}
+        data-id={{@root.config.HELP.action.general.id}} data-type={{@root.config.HELP.actor.action.general.type}}
+        data-pack={{@root.config.HELP.action.general.pack}} data-tooltip="Documentation: Actions"><i
+            class="{{@root.config.HELP.action.general.icon}}"></i></a>
 </div>
 
 <div class="action-titles">
@@ -133,7 +138,16 @@
         </li>
         <div class="actions-list">
             <li class="actions-list-data flexrow">
-                <div class="action-resource-title-resource"></div>
+                <div class="action-resource-trunc" style="margin: auto;">
+                    <a class="content-link" style="border:none" data-link="" draggable="true"
+                        data-hash={{@root.config.HELP.action.resources.hash}}
+                        data-uuid={{@root.config.HELP.action.resources.uuid}}
+                        data-id={{@root.config.HELP.action.resources.id}}
+                        data-type={{@root.config.HELP.actor.action.resources.type}}
+                        data-pack={{@root.config.HELP.action.resources.pack}}
+                        data-tooltip="Documentation: Action: Resources"><i
+                            class="{{@root.config.HELP.action.resources.icon}}"></i></a>
+                </div>
                 <div class="action-resource-trunc">
                     <select class="action-resource-type" name="resource.type">
                         {{selectOptions config.resources selected=action.resource.type localize=true}}

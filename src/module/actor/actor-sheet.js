@@ -982,7 +982,7 @@ export class ARSActorSheet extends ActorSheet {
                 const newType = this.actor.type === 'character' ? 'npc' : 'character';
                 if (
                     await dialogManager.confirm(
-                        `Are you sure you want to clone and convert ${this.actor.name} to a ${newType}?`,
+                        `Are you sure you want to create a ${newType} clone of ${this.actor.name}?`,
                         'Clone Conversion'
                     )
                 ) {

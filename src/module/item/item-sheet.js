@@ -573,15 +573,15 @@ export class ARSItemSheet extends ItemSheet {
     }
 
     async _onDragStart(event) {
-        console.log('item-sheet.js _onDragStart', { event });
+        // console.log('item-sheet.js _onDragStart', { event });
         return await onDragActionStart.bind(this.actor)(event);
     }
     _canDragStart(event) {
-        console.log('item-sheet.js _canDragStart', { event });
+        // console.log('item-sheet.js _canDragStart', { event });
         return this.item.isOwner;
     }
     _canDragDrop(event) {
-        console.log('item-sheet.js _canDragDrop', { event });
+        // console.log('item-sheet.js _canDragDrop', { event });
         return this.item.isOwner;
     }
 
