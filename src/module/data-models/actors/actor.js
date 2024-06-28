@@ -58,6 +58,22 @@ export class actorDataSchema extends arsBaseDataModel {
         return {
             // insert the schema bits from our base
             ...super.defineSchema(),
+            psionics: {
+                mthaco: {
+                    value: new fields.NumberField({ require: true, initial: 0, default: 0 }),   
+                    base: new fields.NumberField({ require: true, initial: 0, default: 0 }),   
+                },
+                mac : {
+                    base: new fields.NumberField({ require: true, initial: 0, default: 0 }),   
+                    value: new fields.NumberField({ require: true, initial: 0, default: 0 }),   
+                },
+                psp: {
+                    base: new fields.NumberField({ require: true, initial: 0, default: 0 }),   
+                    value: new fields.NumberField({ require: true, initial: 0, default: 0 }),   
+                    min: new fields.NumberField({ require: true, initial: 0, default: 0 }),
+                    max: new fields.NumberField({ require: true, initial: 0, default: 0 }),
+                }
+            },
             abilities: new fields.SchemaField({
                 str: new fields.SchemaField({
                     value: new fields.NumberField({ require: true, initial: 9, default: 10 }),
