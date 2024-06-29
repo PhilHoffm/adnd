@@ -825,7 +825,8 @@ img {
   flex: auto 1;
 }
 
-.action-sheet .action-image {
+.action-sheet .action-image,
+.actionGroup-sheet .action-image {
   flex: 0 0 24px;
   height: 24px;
   width: 24px;
