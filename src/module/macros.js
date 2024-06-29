@@ -19,8 +19,8 @@ export async function createARSMacro(dropData, slot) {
             const actor = fromUuidSync(dropData.actorUuid);
             const command =
                 `// Macro to use Memorization slot created for "${actor.name}"\n` +
-                `const actor = fromUuidSync('${dropData.actorUuid}');\n` +
-                `const spell = fromUuidSync('${dropData.uuid}');\n` +
+                `const actor = await fromUuid('${dropData.actorUuid}');\n` +
+                `const spell = await fromUuid('${dropData.uuid}');\n` +
                 `const macroData = {actor:actor,slotIndex:${dropData.macroData.index},slotLevel:${dropData.macroData.level},slotType:'${dropData.macroData.type}'};\n` +
                 `spell.runMacro(macroData);\n`;
 
@@ -38,7 +38,7 @@ export async function createARSMacro(dropData, slot) {
             if (['weapon', 'skill', 'potion'].includes(item.type)) {
                 const command =
                     `// Macro to use Item created for "${item.actor.name}"\n` +
-                    `const item = fromUuidSync('${item.uuid}');\n` +
+                    `const item = await fromUuid('${item.uuid}');\n` +
                     `item.runMacro();\n`;
 
                 foundry.utils.mergeObject(macroData, {
@@ -57,7 +57,7 @@ export async function createARSMacro(dropData, slot) {
             if (objectEntry) {
                 const command =
                     `// Macro to use ${dropData.type}\n` +
-                    `const entry = fromUuidSync('${objectEntry.uuid}');\n` +
+                    `const entry = await fromUuid('${objectEntry.uuid}');\n` +
                     `entry.sheet.render(true);\n`;
 
                 foundry.utils.mergeObject(macroData, {

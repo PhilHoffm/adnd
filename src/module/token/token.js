@@ -822,6 +822,20 @@ export class ARSTokenDocument extends TokenDocument {
                     aC.key = aC.key.toLowerCase()?.replace(/^aura\./, '');
                     return aC;
                 });
+
+            //look for a status "effect" entry
+            let statusIds = [];
+            auraChanges.forEach(async (change, index) => {
+                // console.log('token.js auraManagement ', { change, index });
+                if (change.key.toLowerCase() === 'special.status' && change.value) {
+                    statusIds = statusIds.concat(
+                        change.value
+                            .toLowerCase()
+                            .split(',')
+                            .map((text) => text.trim()) || []
+                    );
+                }
+            });
             const auraEffectData = {
                 label: `Within AURA:${effect.name}`,
                 img: effect.img,
@@ -829,6 +843,7 @@ export class ARSTokenDocument extends TokenDocument {
                 'duration.startTime': game.time.worldTime,
                 transfer: false,
                 changes: auraChanges,
+                statuses: statusIds, // make sure we apply statuses as well
                 system: {
                     aura: {
                         originUuid: token.actor.uuid,
@@ -837,6 +852,7 @@ export class ARSTokenDocument extends TokenDocument {
                     },
                 },
             };
+            
 
             // console.log('ARSTokenDocument auraManagement', { auraChanges, auraEffectData });
 

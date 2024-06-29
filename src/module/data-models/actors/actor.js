@@ -58,86 +58,90 @@ export class actorDataSchema extends arsBaseDataModel {
         return {
             // insert the schema bits from our base
             ...super.defineSchema(),
-            psionics: new fields.SchemaField({
-                mthaco: new fields.SchemaField({
-                    value: new fields.NumberField({ require: true, initial: 0, default: 0 }),
-                    base: new fields.NumberField({ require: true, initial: 0, default: 0 }),
-                }),
-                mac: new fields.SchemaField({
-                    base: new fields.NumberField({ require: true, initial: 0, default: 0 }),
-                    value: new fields.NumberField({ require: true, initial: 0, default: 0 }),
-                }),
-                psp: new fields.SchemaField({
-                    base: new fields.NumberField({ require: true, initial: 0, default: 0 }),
-                    value: new fields.NumberField({ require: true, initial: 0, default: 0 }),
-                    min: new fields.NumberField({ require: true, initial: 0, default: 0 }),
-                    max: new fields.NumberField({ require: true, initial: 0, default: 0 }),
-                }),
-            }),
             abilities: new fields.SchemaField({
                 str: new fields.SchemaField({
-                    value: new fields.NumberField({ require: true, initial: 9, default: 10 }),
+                    //TODO: Eventually... base on abilities/saves will be used as "base" value to more easily deal with effects/etc
+                    // not used yet
+                    base: new fields.NumberField({ require: true, initial: 0, default: 10 }),
+                    //
+
+                    value: new fields.NumberField({ require: true, initial: 0, default: 10 }),
                     percent: new fields.NumberField({ require: true, initial: 0, default: 0 }),
                 }),
                 dex: new fields.SchemaField({
+                    base: new fields.NumberField({ require: true, initial: 0, default: 10 }),
                     value: new fields.NumberField({ require: true, initial: 9, default: 10 }),
                     percent: new fields.NumberField({ require: true, initial: 0, default: 0 }),
                 }),
                 con: new fields.SchemaField({
+                    base: new fields.NumberField({ require: true, initial: 0, default: 10 }),
                     value: new fields.NumberField({ require: true, initial: 9, default: 10 }),
                     percent: new fields.NumberField({ require: true, initial: 0, default: 0 }),
                 }),
                 int: new fields.SchemaField({
+                    base: new fields.NumberField({ require: true, initial: 0, default: 10 }),
                     value: new fields.NumberField({ require: true, initial: 9, default: 10 }),
                     percent: new fields.NumberField({ require: true, initial: 0, default: 0 }),
                 }),
                 wis: new fields.SchemaField({
+                    base: new fields.NumberField({ require: true, initial: 0, default: 10 }),
                     value: new fields.NumberField({ require: true, initial: 9, default: 10 }),
                     percent: new fields.NumberField({ require: true, initial: 0, default: 0 }),
                 }),
                 cha: new fields.SchemaField({
+                    base: new fields.NumberField({ require: true, initial: 0, default: 10 }),
                     value: new fields.NumberField({ require: true, initial: 9, default: 10 }),
                     percent: new fields.NumberField({ require: true, initial: 0, default: 0 }),
                 }),
             }),
             saves: new fields.SchemaField({
                 paralyzation: new fields.SchemaField({
+                    base: new fields.NumberField({ require: true, initial: 0, default: 20 }),
                     value: new fields.NumberField({ required: true, initial: 20, default: 20 }),
                     label: new fields.StringField({ default: 'Needs Label' }),
                 }),
                 poison: new fields.SchemaField({
+                    base: new fields.NumberField({ require: true, initial: 0, default: 20 }),
                     value: new fields.NumberField({ required: true, initial: 20, default: 20 }),
                     label: new fields.StringField({ default: 'Needs Label' }),
                 }),
                 death: new fields.SchemaField({
+                    base: new fields.NumberField({ require: true, initial: 0, default: 20 }),
                     value: new fields.NumberField({ required: true, initial: 20, default: 20 }),
                     label: new fields.StringField({ default: 'Needs Label' }),
                 }),
                 rod: new fields.SchemaField({
+                    base: new fields.NumberField({ require: true, initial: 0, default: 20 }),
                     value: new fields.NumberField({ required: true, initial: 20, default: 20 }),
                     label: new fields.StringField({ default: 'Needs Label' }),
                 }),
                 staff: new fields.SchemaField({
+                    base: new fields.NumberField({ require: true, initial: 0, default: 20 }),
                     value: new fields.NumberField({ required: true, initial: 20, default: 20 }),
                     label: new fields.StringField({ default: 'Needs Label' }),
                 }),
                 wand: new fields.SchemaField({
+                    base: new fields.NumberField({ require: true, initial: 0, default: 20 }),
                     value: new fields.NumberField({ required: true, initial: 20, default: 20 }),
                     label: new fields.StringField({ default: 'Needs Label' }),
                 }),
                 petrification: new fields.SchemaField({
+                    base: new fields.NumberField({ require: true, initial: 0, default: 20 }),
                     value: new fields.NumberField({ required: true, initial: 20, default: 20 }),
                     label: new fields.StringField({ default: 'Needs Label' }),
                 }),
                 polymorph: new fields.SchemaField({
+                    base: new fields.NumberField({ require: true, initial: 0, default: 20 }),
                     value: new fields.NumberField({ required: true, initial: 20, default: 20 }),
                     label: new fields.StringField({ default: 'Needs Label' }),
                 }),
                 breath: new fields.SchemaField({
+                    base: new fields.NumberField({ require: true, initial: 0, default: 20 }),
                     value: new fields.NumberField({ required: true, initial: 20, default: 20 }),
                     label: new fields.StringField({ default: 'Needs Label' }),
                 }),
                 spell: new fields.SchemaField({
+                    base: new fields.NumberField({ require: true, initial: 0, default: 20 }),
                     value: new fields.NumberField({ required: true, initial: 20, default: 20 }),
                     label: new fields.StringField({ default: 'Needs Label' }),
                 }),
@@ -309,6 +313,23 @@ export class actorDataSchema extends arsBaseDataModel {
                     7: new fields.ObjectField({ required: true }),
                 }),
             }),
+            psionics: new fields.SchemaField({
+                mthaco: new fields.SchemaField({
+                    value: new fields.NumberField({ require: true, initial: 0, default: 0 }),
+                    base: new fields.NumberField({ require: true, initial: 0, default: 0 }),
+                }),
+                mac: new fields.SchemaField({
+                    base: new fields.NumberField({ require: true, initial: 0, default: 0 }),
+                    value: new fields.NumberField({ require: true, initial: 0, default: 0 }),
+                }),
+                psp: new fields.SchemaField({
+                    base: new fields.NumberField({ require: true, initial: 0, default: 0 }),
+                    value: new fields.NumberField({ require: true, initial: 0, default: 0 }),
+                    min: new fields.NumberField({ require: true, initial: 0, default: 0 }),
+                    max: new fields.NumberField({ require: true, initial: 0, default: 0 }),
+                }),
+            }),
+
             properties: new fields.ArrayField(new fields.StringField()),
             mods: new fields.ObjectField(),
             matrix: new fields.ArrayField(new fields.ObjectField()),
