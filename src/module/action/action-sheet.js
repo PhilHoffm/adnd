@@ -46,6 +46,16 @@ export class ActionSheet extends FormApplication {
             this.action.type = event.target.value;
             this.render();
         });
+        html.find('.action-targetShape-type').change((event) => {
+            this.action.castShape.shape.type = event.target.value;
+            this.render();
+        });
+
+        html.find('.action-coneShape-type').change((event) => {
+            this.action.castShape.coneShape.type = event.target.value;
+            this.render();
+        });
+
         html.find('.action-resource-type').change((event) => {
             this.action.resource.type = event.target.value;
             this.render();

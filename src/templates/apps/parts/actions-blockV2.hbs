@@ -1,7 +1,8 @@
 {{log "actions-blockV2.hbs this=>" this}}
 
 <div class="action-sheet-block actions-blockV2-hbs">
-    {{#if (and actionGroup.actions.size actionGroup.source.isIdentified)}}
+    {{!-- {{#if (and actionGroup.actions.size actionGroup.source.isIdentified)}} --}}
+    {{#if actionGroup.source.isIdentified}}
         {{#if (or @root.isItemSheet (isfalse actionGroup.isSpell)) }}
             <div
                 class="actionGroup action-list {{#if actionGroup.hasResource}}{{#if actionGroup.hasUses}}hasCharges{{else}}noCharges{{/if}}{{/if}}">

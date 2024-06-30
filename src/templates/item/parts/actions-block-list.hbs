@@ -14,6 +14,10 @@
             {{#each (mapToArray item.actionGroups) as |actionGroup|}}
                 {{> "systems/ars/templates/apps/parts/actions-blockV2.hbs" actor=item.actor actionGroup=actionGroup}}
             {{/each}}
+        {{else}}
+            <div class="actionGroup-move-control" style="text-align: center; font-style: italic;">
+                <i>{{localize 'ARS.drophere'}}</i>
+            </div>
         {{/if}}
     </div>
 </div>

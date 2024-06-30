@@ -54,6 +54,10 @@ export class ARSItemSheet extends ItemSheet {
                     dropSelector: '.action-move-control',
                 },
                 {
+                    dragSelector: '.actionGroup-move-control',
+                    dropSelector: '.actionGroup-move-control',
+                },
+                {
                     dragSelector: '.action-groupname',
                     dropSelector: null,
                 },

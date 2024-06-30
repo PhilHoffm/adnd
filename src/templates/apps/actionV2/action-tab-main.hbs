@@ -301,7 +301,7 @@
 
             {{/if}}
             {{#if (eq action.castShape.shape.type 'cone')}}
-                <select style="flex: 0 0 100px;width: 100px;" name="castShape.coneShape.type">
+                <select class="action-coneShape-type" style="flex: 0 0 100px;width: 100px;" name="castShape.coneShape.type">
                     {{selectOptions config.targetShapeConeType selected=action.castShape.coneShape.type localize=true}}
                 </select>
                 {{#if (eq action.castShape.coneShape.type 'ratio')}}

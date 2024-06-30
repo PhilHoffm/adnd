@@ -53,6 +53,7 @@ export class ARSAction {
                     range: { formula: data.castShapeProperties?.range?.formula },
                     angle: { formula: data.castShapeProperties?.castShapeAngle?.formula },
                     length: { formula: data.castShapeProperties?.castShapeLength?.formula },
+                    width: { formula: data.castShapeProperties?.castShapeWidth?.formula },
                     inRangeColor: data.castShapeProperties?.inRangeColor,
                     outOfRangeColor: data.castShapeProperties?.outOfRangeColor,
                 },
@@ -68,6 +69,7 @@ export class ARSAction {
                     range: { formula: '' },
                     angle: { formula: '' },
                     length: { formula: '' },
+                    width: { formula: '' },
                     inRangeColor: '#f2ed69',
                     outOfRangeColor: '#a80000',
                 },
@@ -680,8 +682,22 @@ export class ARSActionGroup {
      *
      */
     static copyActionGroup(sourceGroup, targetObject) {
+        // const groupData = sourceGroup.serialize();
+        // groupData.id = foundry.utils.randomID(16);
+        // groupData.sourceuuid = targetObject.uuid;
+        // for (const action of groupData.actions) {
+        //     action.id = foundry.utils.randomID(16);
+        //     action.sourceuuid = targetObject.uuid;
+        // }
+        // const group = new ARSActionGroup(targetObject, { ...groupData }, groupData.actions);
         const group = foundry.utils.deepClone(sourceGroup);
         group.id = foundry.utils.randomID(16);
+        group.sourceuuid = targetObject.uuid;
+        for (const action of sourceGroup.actions.values()) {
+            action.id = foundry.utils.randomID(16);
+            action.sourceuuid = targetObject.uuid;
+        }
+        group.sortActions();
         targetObject.actionGroups.set(group.id, group);
     }
 
@@ -968,12 +984,18 @@ export async function onDropAction(event) {
                     targetActionGroup.moveAction(action, targetAction);
                 } else if (context.type == 'ActionGroup') {
                     if (source != targetSource) {
-                        ARSActionGroup.copyActionGroup(actionGroup, this);
-                        await ARSActionGroup.saveAll(targetSource);
+                        if (source.uuid == this.uuid) {
+                            ui.notifications.error(`Action already exists on ${this.name}`);
+                            return;
+                        } else {
+                            ARSActionGroup.copyActionGroup(actionGroup, this);
+                            await ARSActionGroup.saveAll(targetSource);
+                        }
                     }
                     // targetActionGroup.moveGroup(actionGroup);
                 }
                 await targetActionGroup.save();
+                this.sheet.render();
                 // this happens when dropping actiongroup on actor/item w/o actions or not on actions
             } else if (context.type == 'ActionGroup') {
                 if (source != this) {
