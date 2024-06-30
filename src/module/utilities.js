@@ -1692,7 +1692,12 @@ export function escapeRegExp(string) {
  * @param {*} matchToType Only compare itemToMatch against items of this type (optional) i.e. look for a name of weapon itemToMatch in proficiency item names
  * @returns
  */
-export function findSimilarItem(targetActor, itemToMatch, itemTypes = ['item', 'weapon', 'currency'], matchToType = null) {
+export function findSimilarItem(
+    targetActor,
+    itemToMatch,
+    itemTypes = ['item', 'weapon', 'currency', 'potion'],
+    matchToType = null
+) {
     const MIN_WORD_LENGTH = 3;
     const attributeTypes = [
         // "alchemical",
@@ -1725,6 +1730,7 @@ export function findSimilarItem(targetActor, itemToMatch, itemTypes = ['item', '
 
     // if only matching a item, only look at specific attribute types, not everything
     if (
+        (itemToMatch.system.attributes.type != '' || itemToMatch.system.attributes.subtype != '') &&
         !matchToType &&
         !['type', 'subtype'].some((attr) =>
             attributeTypes.includes(itemToMatch?.system?.attributes?.[attr]?.toLowerCase() ?? '')
