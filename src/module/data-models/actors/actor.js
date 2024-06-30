@@ -334,9 +334,9 @@ export class actorDataSchema extends arsBaseDataModel {
             mods: new fields.ObjectField(),
             matrix: new fields.ArrayField(new fields.ObjectField()),
             rank: new fields.ObjectField(),
+            tradeInfo: new fields.ObjectField(),
             actions: new fields.ArrayField(new fields.ObjectField()),
             alias: new fields.StringField({ default: '' }),
-            //TODO: serialized action group data
             actionGroups: new fields.ArrayField(new fields.ObjectField(), { required: true }),
         };
     }

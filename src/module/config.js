@@ -1910,6 +1910,7 @@ ARS.itemSaves = {
         oils: [],
     },
     1: {
+        // [acid, blow-crushing, blow-normal, disintegrate, fall, fireball, fire-magical, fire-normal, frost, lightning, electricity]
         bone_ivory: [11, 16, 10, 20, 6, 17, 9, 3, 2, 8, 1],
         pottery: [4, 18, 12, 19, 11, 5, 3, 2, 4, 2, 1],
         cloth: [12, 6, 3, 20, 2, 20, 16, 13, 1, 18, 1],
@@ -1930,30 +1931,29 @@ ARS.itemSaves = {
         // potions: [],
         // oils: [],
     },
+
     2: {
-        //no metal_soft, mirror, crystal_vial
-        bone_ivory: [11, 16, 10, 20, 6, 17, 9, 3, 2, 8, 1],
-        cloth: [12, 6, 3, 20, 2, 20, 16, 13, 1, 18, 1],
-
-        glass: [5, 20, 15, 20, 14, 11, 7, 4, 6, 17, 1],
-        // mirror: [5, 20, 15, 20, 14, 11, 7, 4, 6, 17, 1],
-        // crystal_vial: [5, 20, 15, 20, 14, 11, 7, 4, 6, 17, 1],
-
-        leather_book: [10, 4, 2, 20, 1, 13, 6, 4, 3, 13, 1],
-
-        potions: [],
-        oils: [],
-        // liquid: [15, 0, 0, 20, 0, 15, 14, 13, 12, 18, 15],
-
-        metal: [7, 6, 2, 17, 2, 6, 2, 1, 1, 11, 1],
-        // metal_soft: [7, 6, 2, 17, 2, 6, 2, 1, 1, 11, 1],
-
-        paper: [16, 11, 6, 20, 0, 25, 21, 18, 2, 20, 1],
-        pottery: [4, 18, 12, 19, 11, 5, 3, 2, 4, 2, 1],
-        rock_crystal_gem: [3, 17, 7, 18, 4, 7, 3, 2, 1, 14, 2],
+        // [Acid, Crushing Blow, Disintegration, Fall, Fire-Magical, Fire-Normal, Cold, Lightning, Electricity]
+        //
+        bone_ivory: [],
+        pottery: [],
+        cloth: [],
         rope: [],
-        wood_thin: [9, 13, 6, 20, 2, 15, 11, 9, 1, 10, 1],
-        wood_thick: [8, 10, 3, 19, 1, 11, 7, 5, 1, 12, 1],
+
+        // crystal_vial: [5, 20, 15, 20, 14, 11, 7, 4, 6, 17, 1],
+        glass: [],
+        // mirror: [5, 20, 15, 20, 14, 11, 7, 4, 6, 17, 1],
+
+        leather_book: [],
+        // liquid: [15, 0, 0, 20, 0, 15, 14, 13, 12, 18, 15],
+        potions: [15, 0, 19, 0, 17, 4, 13, 18, 15],
+        oils: [16, 0, 19, 0, 19, 17, 5, 19, 16],
+        metal: [],
+        // metal_soft: [7, 6, 2, 17, 2, 6, 2, 1, 1, 11, 1],
+        paper: [],
+        rock_crystal_gem: [],
+        wood_thin: [],
+        wood_thick: [],
     },
 };
 
