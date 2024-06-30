@@ -12,7 +12,7 @@ export async function migrationChecks() {
     const totalDocuments = game.actors.size + game.scenes.size + game.items.size;
 
     // previous '2024.04.31';
-    const _MIGRATE_VERSION = '2024.06.05';
+    const _MIGRATE_VERSION = '2024.06.12';
     const systemCurrentVersion = game.settings.get('ars', 'systemCurrentVersion') || game.system.version;
     const needsMigration = foundry.utils.isNewerVersion(_MIGRATE_VERSION, systemCurrentVersion) && totalDocuments !== 0;
     console.log(
@@ -537,7 +537,7 @@ function _migrateItemActions(item, updateData) {
 function _migrateActions(object, updateData) {
     const systemCurrentVersion = game.settings.get('ars', 'systemCurrentVersion') || game.system.version;
 
-    if (foundry.utils.isNewerVersion('2024.06.05', systemCurrentVersion)) {
+    if (foundry.utils.isNewerVersion('2024.06.12', systemCurrentVersion)) {
         const actionGroups = game.ars.ARSAction.convertFromActionBundle(object, object.system.actions);
         const serialized = game.ars.ARSActionGroup.serializeGroups(actionGroups);
         // object.update({ 'system.actionGroups': serialized });
