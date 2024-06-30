@@ -37,7 +37,7 @@ export const preloadTemplates = async function () {
         'systems/ars/templates/actor/parts/actions-block-inventory-mini.hbs',
 
         // hud actions
-        'systems/ars/templates/actor/parts/actions-block-list-mini.hbs',
+        // 'systems/ars/templates/actor/parts/actions-block-list-mini.hbs',
         'systems/ars/templates/actor/parts/itemsByTypeList-block.hbs',
         // "systems/ars/templates/actor/hud/hud-mini.hbs",
 
@@ -55,7 +55,7 @@ export const preloadTemplates = async function () {
 
         // Actions
         'systems/ars/templates/apps/parts/action-properties-block.hbs',
-        'systems/ars/templates/apps/parts/actions-block.hbs',
+        // 'systems/ars/templates/apps/parts/actions-block.hbs',
         'systems/ars/templates/apps/parts/actions-blockV2.hbs',
         'systems/ars/templates/apps/actionV2/action-tab-main.hbs',
         'systems/ars/templates/apps/actionV2/action-group-editor.hbs',
@@ -63,7 +63,7 @@ export const preloadTemplates = async function () {
         // Effects
         'systems/ars/templates/effects/parts/active-effects.hbs',
         //mini
-        'systems/ars/templates/apps/parts/actions-block-mini.hbs',
+        // 'systems/ars/templates/apps/parts/actions-block-mini.hbs',
         //sidebar
         'systems/ars/templates/sidebar/party-tracker.hbs',
         'systems/ars/templates/sidebar/combat-tracker-actor-entry.hbs',

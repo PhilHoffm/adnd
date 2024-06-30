@@ -373,9 +373,12 @@ export default function () {
 
         game.socket.on('system.ars', (context) => {
             console.log('hooks.js game.socket.on', { context });
+            // process commands only GM can perform
             if (context.type === 'runAsGM') {
                 if (game.user.isGM) utilitiesManager.processGMCommand(context);
             } else {
+                // throw messages around between all players
+                // used for request trade mostly right now
                 SocketManager.socketedCommunication(context);
             }
         });

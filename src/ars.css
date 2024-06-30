@@ -825,7 +825,8 @@ img {
   flex: auto 1;
 }
 
-.action-sheet .action-image {
+.action-sheet .action-image,
+.actionGroup-sheet .action-image {
   flex: 0 0 24px;
   height: 24px;
   width: 24px;
@@ -1052,9 +1053,6 @@ div.action-resource-trunc > select {
 .ars-combat-hud .mini-weapon-list .noAmmoLeft {
   opacity: 0.5;
 }
-.ars-combat-hud .mini-actions-list .noCharges {
-  opacity: 0.5;
-}
 .ars-combat-hud .mini-combat-hud-subheader {
   display: flex;
   background-color: var(--ars_purple_darker);
@@ -1271,6 +1269,9 @@ div.action-resource-trunc > select {
 .ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .mini-action-delayturn .item-name {
   top: 34px;
   height: auto;
+}
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .noCharges {
+  opacity: 0.5;
 }
 
 .dialog .dialog-content .flexrow {
@@ -3708,9 +3709,6 @@ article.journal-entry-page section.journal-page-content .container-sidebar-image
 article.journal-entry-page .editor-content .container-sidebar-image .image-sidebar-left,
 .editor section.journal-page-content .container-sidebar-image .image-sidebar-left,
 .editor .editor-content .container-sidebar-image .image-sidebar-left {
-  width: 100px;
-  /* Adjust the width as needed */
-  height: auto;
   margin-right: 5px;
   /* Space between text and image */
 }
@@ -3718,9 +3716,6 @@ article.journal-entry-page section.journal-page-content .container-sidebar-image
 article.journal-entry-page .editor-content .container-sidebar-image .image-sidebar-right,
 .editor section.journal-page-content .container-sidebar-image .image-sidebar-right,
 .editor .editor-content .container-sidebar-image .image-sidebar-right {
-  width: 100px;
-  /* Adjust the width as needed */
-  height: auto;
   margin-left: 5px;
   /* Space between text and image */
 }
@@ -3732,6 +3727,17 @@ article.journal-entry-page .editor-content .container-sidebar-image .text-block-
 .editor section.journal-page-content .container-sidebar-image .text-block-left,
 .editor .editor-content .container-sidebar-image .text-block-right,
 .editor .editor-content .container-sidebar-image .text-block-left {
+  margin-left: 5px;
+  /* Space between image and text */
+}
+article.journal-entry-page section.journal-page-content .container-sidebar-image .block-right,
+article.journal-entry-page section.journal-page-content .container-sidebar-image .block-left,
+article.journal-entry-page .editor-content .container-sidebar-image .block-right,
+article.journal-entry-page .editor-content .container-sidebar-image .block-left,
+.editor section.journal-page-content .container-sidebar-image .block-right,
+.editor section.journal-page-content .container-sidebar-image .block-left,
+.editor .editor-content .container-sidebar-image .block-right,
+.editor .editor-content .container-sidebar-image .block-left {
   margin-left: 5px;
   /* Space between image and text */
 }

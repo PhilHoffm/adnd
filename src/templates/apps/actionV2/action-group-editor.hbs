@@ -1,15 +1,19 @@
 {{log "action-group-editor.hbs this" this}}
 <form class="action-group-edit-body">
-    <label for="actionGroupName">Name:</label>
-    <input class="action-group-name" type="text" name="name" value="{{actionGroup.name}}">
+    <div class="block-name-img">
+        <label for="action-group-name">Name:</label>
+        <div class="action-group-name-flex flexrow">
+            <img class="action-image" style="margin-top:auto; margin-right: 6px;" src="{{actionGroup.img}}"
+                data-edit="img" />
+            <input class="action-group-name" type="text" name="name" value="{{actionGroup.name}}">
+        </div>
+    </div>
+    <div class="block-description">
+        <label for="description-text">Description:</label>
 
-    {{!-- <label for="actionGroupSpeed">Speed:</label>
-    <div>{{speed}}</div> --}}
-
-    <label for="actionGroupDescription">Description:</label>
-
-    <div class="description-text">
-        {{editor enrichedDescription target="description" button=true editable=isOwner engine=prosemirror}}
+        <div class="description-text">
+            {{editor enrichedDescription target="description" button=true editable=isOwner engine=prosemirror}}
+        </div>
     </div>
 
     <footer class="sheet-footer">

@@ -20,8 +20,10 @@
             {{/if}}
             <div class="item-name text-trunc {{item.css}} item-preview">
                 <h4>
-                    <div>
-                        {{item.name}}
+                    <div class="inventory-item-name">
+                        {{item.name}}{{#if (eq item.type 'container')}} (carries
+                            {{item.capacity.value}}
+                            lb){{/if}}
                         {{#if (and (eq item.type 'spell') (eq item.system.type "Arcane") )}}
                             {{#unless item.system.learned}}
                                 <span style="color:crimson;">

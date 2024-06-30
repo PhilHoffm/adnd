@@ -2,109 +2,16 @@ import { ARS } from '../config.js';
 import { ARSItem } from '../item/item.js';
 import { ARSActor } from '../actor/actor.js';
 import { ActionSheet, ActionGroupSheet } from './action-sheet.js';
+import { ARSToken } from '../token/token.js';
 import * as utilitiesManager from '../utilities.js';
 import * as dialogManager from '../dialog.js';
 /**
- * //TODO:
- * 
- * Actions that are attached to items or actors, basically in anything
- * 
- * This class will take the old action object and put it into 
- * the class and it will become a ARSAction object
- * 
- *       "action":{
-         "img":"",
-        //  "templates":[
-        //     "itemDescription"
-        //  ],
-        "abilityCheck": {
-            "type": "none",
-            "formula": ""
-        }
-        "castShapeAngle": {
-            "formula": ""
-        },
-        "castShapeLength": {
-            "formula": ""
-        },
-        "castShapeRadius": {
-            "formula": ""
-        },
-        "castShapeWidth": {
-            "formula": ""
-        },
-        "castShapeProperties": {
-            "castShapeRadius": {
-                "formula": ""
-            },
-            "range": {
-                "formula": ""
-            },
-            "inRangeColor": "#f2ed69",
-            "outOfRangeColor": "#a80000"
-        },
-
-        // "castShape": {
-        //     "angle": { "formula": "" },
-        //     "length": { "formula": "" },
-        //     "radius": { "formula": "" },
-        //     "width": { "formula": "" },
-        //     "shape": { "type": "circle" },
-        //     "selection": { "type": "all" },
-        //     "properties": {
-        //         "radius": { "formula": "" },
-        //         "range": { "formula": "" },
-        //         "inRangeColor": "#f2ed69",
-        //         "outOfRangeColor": "#a80000"
-        //     }
-        // }
-
-        "type": "cast",
-        "targeting": "",
-        "targetShape": {
-            "type": "circle"
-        },
-        "targetShapeSelection": {
-            "type": "all"
-        },         
-         "ability":"none",
-         "type":"cast",
-         "targeting":"",
-         "successAction":"",
-         "targetType": "",
-         "formula":"",
-         "otherdmg":[
-            
-         ],
-         "effectList":[
-            
-         ],
-         "effect":{
-            "duration":{
-               "formula":"",
-               "type":"round"
-            },
-            "changes":[
-               
-            ]
-         },
-         "speed":0,
-         "damagetype":"slashing",
-         "resource":{
-            "type":"none",
-            "itemId":"",
-            "reusetime":"",
-            "count":{
-               "cost":1,
-               "min":0,
-               "max":1,
-               "value":0
-            }
-         },
-         "magicpotency": 0,
-         "properties":[]
-      },
- * 
+ *
+ *
+ * Actions that are attached to items or actors,
+ * basically in anything
+ *
+ *
  */
 export class ARSAction {
     /**
@@ -133,36 +40,42 @@ export class ARSAction {
             this.img = ARS.icons.general.combat.cast;
         }
 
-        //TODO: switch to this
-        // "castShape": {
-        //     "angle": { "formula": "" },
-        //     "length": { "formula": "" },
-        //     "radius": { "formula": "" },
-        //     "width": { "formula": "" },
-        //     "shape": { "type": "circle" },
-        //     "selection": { "type": "all" },
-        //     "properties": {
-        //         "radius": { "formula": "" },
-        //         "range": { "formula": "" },
-        //         "inRangeColor": "#f2ed69",
-        //         "outOfRangeColor": "#a80000"
-        //     }
-        // }
-        this.castShapeAngle = data.castShapeAngle || { formula: '' };
-        this.castShapeLength = data.castShapeLength || { formula: '' };
-        this.castShapeRadius = data.castShapeRadius || { formula: '' };
-        this.castShapeWidth = data.castShapeWidth || { formula: '' };
-        this.castShapeProperties = data.castShapeProperties || {
-            castShapeRadius: { formula: '' },
-            range: { formula: '' },
-            inRangeColor: '#f2ed69',
-            outOfRangeColor: '#a80000',
-        };
+        //if the old style castShape vars exist, convert
+        // to new style
+        if (data?.targetShapeSelection) {
+            this.castShape = {
+                shape: { type: data.targetShape?.type },
+                coneShape: { type: data.targetShapeConeType?.type },
+                selection: { type: data.targetShapeSelection?.type },
+
+                properties: {
+                    radius: { formula: data.castShapeProperties.castShapeRadius?.formula },
+                    range: { formula: data.castShapeProperties?.range?.formula },
+                    angle: { formula: data.castShapeProperties?.castShapeAngle?.formula },
+                    length: { formula: data.castShapeProperties?.castShapeLength?.formula },
+                    inRangeColor: data.castShapeProperties?.inRangeColor,
+                    outOfRangeColor: data.castShapeProperties?.outOfRangeColor,
+                },
+            };
+        } else {
+            // new style structure for castShape
+            this.castShape = data.castShape || {
+                shape: { type: 'circle' },
+                coneShape: { type: 'circle' },
+                selection: { type: 'all' },
+                properties: {
+                    radius: { formula: '' },
+                    range: { formula: '' },
+                    angle: { formula: '' },
+                    length: { formula: '' },
+                    inRangeColor: '#f2ed69',
+                    outOfRangeColor: '#a80000',
+                },
+            };
+        }
 
         this.type = data.type || 'cast';
         this.targeting = data.targeting || '';
-        this.targetShape = data.targetShape || { type: 'circle' };
-        this.targetShapeSelection = data.targetShapeSelection || { type: 'all' };
 
         this.successAction = data.successAction || '';
         this.formula = data.formula || '';
@@ -278,7 +191,7 @@ export class ARSAction {
      * @returns
      */
     save() {
-        console.log('triggering action save', this);
+        // console.log('triggering action save', this);
         return this.parentGroup.save();
     }
     /**
@@ -291,7 +204,7 @@ export class ARSAction {
      */
     static createFromOldAction(actionObject) {
         if (typeof actionObject !== 'object' || actionObject === null) {
-            throw new Error('Invalid actionObject provided to ARSAction createFromAction');
+            console.error('Invalid actionObject provided to ARSAction createFromAction');
         }
 
         // Copy all enumerable properties from actionObject to this
@@ -316,15 +229,17 @@ export class ARSAction {
      * @returns
      */
     static convertFromActionBundle(actionSource, bundle) {
-        console.log('ARSAction convertFromActionBundle', { actionSource, bundle });
+        // console.log(`ARSAction convertFromActionBundle ${actionSource.name}`, { actionSource, bundle });
+        const actionGroups = new Map();
+
         if (!Array.isArray(bundle) || bundle.length === 0) {
             // throw new Error('Invalid or empty bundle provided');
-            return [];
+            return actionGroups;
         }
 
         if (!game.user.isGM && actionSource instanceof ARSItem && !actionSource.isIdentified) {
             actionSource.system.actionCount = 0;
-            return [];
+            return actionGroups;
         }
 
         const actions = {};
@@ -344,14 +259,24 @@ export class ARSAction {
             sortOrder++;
         }
 
-        const actionGroups = new Map();
-
         // Second loop: Create ARSActionGroup instances from the grouped actions
         Object.entries(actions).forEach(([name, groupActions]) => {
             const actionWithSpeed = groupActions.find((action) => ['cast', 'melee', 'thrown', 'ranged'].includes(action.type));
             const speed = actionWithSpeed ? actionWithSpeed.speed : 0;
 
-            const newGroup = new ARSActionGroup(actionSource, { name, speed }, groupActions);
+            let actionGroupName = `${actionSource.name}: ${name}`;
+            const agNames = actionSource.name.split(':').map((text) => text.trim());
+            if (agNames.length >= 2 && agNames[0] == agNames[1]) {
+                actionGroupName = agNames[0];
+            }
+            if (actionSource.name == name) {
+                actionGroupName = actionSource.name;
+            }
+            const newGroup = new ARSActionGroup(
+                actionSource,
+                { name: actionGroupName, speed, description: actionSource.system?.description },
+                groupActions
+            );
             actionGroups.set(newGroup.id, newGroup);
         });
 
@@ -363,14 +288,14 @@ export class ARSAction {
      */
     async #populateFormulaEvals() {
         if (this.formula) {
-            let rollData = this.source?.getRollData() ?? '';
+            let rollData = this.source?.getRollData ? this.source?.getRollData() ?? '' : '';
             if (this.source instanceof ARSItem && this.source.isOwned) rollData = this.source?.actor?.getRollData() ?? '';
             try {
                 let roll = new Roll(this.formula, rollData);
                 await roll.evaluate();
                 this.formulaEvaluated = roll.formula;
             } catch (err) {
-                console.warn(`action.js #populateFormulaEvals formula ${this.formula}`, { err });
+                console.warn(`action.js #populateFormulaEvals formula ${this.formula}`, { err }, this);
             }
         }
     }
@@ -387,7 +312,7 @@ export class ARSActionGroup {
      * @param {Array} actions
      */
     constructor(object = undefined, context = { name: 'unknown-group', speed: 0 }, actions = []) {
-        console.log('ARSActionGroup constructor', { object, context, actions });
+        // console.log('ARSActionGroup constructor', { object, context, actions });
         // Initialize the instance with provided values or defaults.
         this.source = object;
         this.name = context?.name;
@@ -409,12 +334,19 @@ export class ARSActionGroup {
             hasCast = false,
             hasDamage = false,
             hasResource = false,
-            hasUses = false;
+            hasUses = 0;
 
         // Determine the type of `object` to set `actor` and `item` appropriately.
         const actor = object instanceof ARSActor ? object : object.actor;
         const item = object instanceof ARSItem ? object : undefined;
 
+        this.isSpell = false;
+        this.isScroll = false;
+
+        if (item && item.type == 'spell') {
+            this.isSpell = !item.isScroll;
+            this.isScroll = item.isScroll;
+        }
         let sortOrder = 1;
 
         // Iterate over each action to configure and evaluate its properties.
@@ -467,6 +399,10 @@ export class ARSActionGroup {
 
         // Generate a unique ID for the instance for identification purposes.
         this.id = context.id ? context.id : foundry.utils.randomID(16);
+        const collapsedState = object.getFlag
+            ? object.getFlag('ars', `actions.${this.id}.display.collapsedState`) || 'none'
+            : 'none';
+        this.collapsedState = collapsedState;
     }
 
     get speed() {
@@ -518,6 +454,43 @@ export class ARSActionGroup {
         });
     }
 
+    /**
+     *
+     * Move a group within a source to position of targetGroup
+     *
+     * @param {Object} groupToMove
+     *
+     */
+    // moveGroup(groupToMove) {
+    //     const targetGroup = this;
+    //     const targetSourceParent = targetGroup.source?.parent;
+
+    //     if (!targetSourceParent.actionGroups.has(groupToMove.id)) {
+    //         throw new Error('groupToMove not found in the sources group');
+    //     }
+
+    //     let groupList = Array.from(targetSourceParent.actionGroups.values());
+
+    //     // Remove groupToMove from its current position
+    //     groupList = groupList.filter((group) => group.id !== groupToMove.id);
+
+    //     // Determine the insertion index for groupToMove
+    //     let targetIndex = targetGroup ? groupList.findIndex((group) => group.id === targetGroup.id) : groupList.length;
+    //     if (targetGroup && targetIndex === -1) {
+    //         throw new Error('targetGroup not found in the group');
+    //     }
+
+    //     // Insert groupToMove at the target index or at the end if targetGroup is null
+    //     groupList.splice(targetIndex, 0, groupToMove);
+
+    //     // Update the index and sort value for each action based on its new position
+    //     targetSourceParent.actionGroups.clear();
+    //     groupList.forEach((group, index) => {
+    //         group.sort = index; // Update the action's sort property to match its index
+    //         targetSourceParent.actionGroups.set(group.id, group);
+    //     });
+    // }
+
     add(action, sortIndex = undefined) {
         if (!action || typeof action !== 'object') {
             throw new Error('Invalid action provided');
@@ -537,6 +510,7 @@ export class ARSActionGroup {
         // Set the sort property on the action
         action.sort = sortIndex;
 
+        action.parentGroup = this;
         // Insert action into the map
         this.actions.set(action.id, action);
 
@@ -606,7 +580,12 @@ export class ARSActionGroup {
 
         serializedGroups.forEach((groupData) => {
             // const source = fromUuidSync(groupData.sourceuuid);
-            const actions = (groupData.actions || []).map((actionData) => ARSAction.deserialize(source, actionData));
+
+            const actions = (groupData.actions || []).map((actionData) => {
+                // set parentuuid to this source, it might have changed.
+                actionData.parentuuid = source.uuid;
+                return ARSAction.deserialize(source, actionData);
+            });
             const group = new ARSActionGroup(source, { ...groupData }, actions);
             deserializedMap.set(groupData.id, group);
         });
@@ -617,7 +596,7 @@ export class ARSActionGroup {
     /** serialize an array of ARSActionGroup class objects */
     static serializeGroups(allGroups = new Map()) {
         if (!(allGroups instanceof Map)) {
-            throw new Error('Expected a Map of ARSActionGroup instances');
+            console.error('Expected a Map of ARSActionGroup instances');
         }
         return Array.from(allGroups.values()).map((group) => group.serialize());
     }
@@ -630,7 +609,7 @@ export class ARSActionGroup {
      */
     static async saveAll(source = undefined) {
         const serializedGroups = this.serializeGroups(source.actionGroups);
-        console.log('action.js saveAll', { source, serializedGroups });
+        // console.log('action.js saveAll', { source, serializedGroups });
         await source.update({ 'system.actionGroups': serializedGroups });
         // refresh Map() with saved data by loading the new saved data
         // this might be moved to actor.prepareData()??
@@ -666,7 +645,7 @@ export class ARSActionGroup {
         }
 
         const serializedGroup = actionGroup.serialize();
-        console.log('Saving specific ActionGroup', { serializedGroup });
+        // console.log('Saving specific ActionGroup', { serializedGroup });
 
         // Assuming 'source' here refers to the actor or item the ActionGroup belongs to.
         const source = actionGroup.source;
@@ -693,6 +672,60 @@ export class ARSActionGroup {
         actionGroup.source.actionGroups = this.loadAll(source);
     }
 
+    /**
+     * Copy source actionGroup to targetObject
+     *
+     * @param {*} sourceGroup
+     * @param {*} targetObject
+     *
+     */
+    static copyActionGroup(sourceGroup, targetObject) {
+        const group = foundry.utils.deepClone(sourceGroup);
+        group.id = foundry.utils.randomID(16);
+        targetObject.actionGroups.set(group.id, group);
+    }
+
+    /**
+     * prepareDerivedData for this object when needed
+     *
+     * @param {*} object
+     */
+    static prepareDerivedData(actor, object) {
+        for (const actionGroup of object.actionGroups.values()) {
+            actionGroup.hasCast = false;
+            actionGroup.hasMelee = false;
+            actionGroup.hasDamage = false;
+            actionGroup.hasResource = false;
+            actionGroup.hasUses = 0;
+
+            for (const action of actionGroup.actions.values()) {
+                // refresh this information
+                switch (action.type) {
+                    case 'cast':
+                        actionGroup.hasCast = true;
+                        break;
+                    case 'melee':
+                        actionGroup.hasMelee = true;
+                        break;
+                    case 'damage':
+                    case 'heal':
+                        actionGroup.hasDamage = true;
+                        break;
+                    default:
+                        break;
+                }
+                if (action.resource?.type !== 'none') {
+                    actionGroup.hasResource = true;
+                    if (actor) {
+                        actionGroup.hasUses = utilitiesManager.getActionCharges(actor, object, action);
+                    }
+                }
+                // if (actor && action.resource.type !== 'none') {
+                //     actionGroup.hasUses = utilitiesManager.getActionCharges(actor, object, action);
+                // }
+            }
+        }
+    }
     //convenience function to save all from a actionGroup entry
     save() {
         return ARSActionGroup.saveAll(this.source);
@@ -868,22 +901,25 @@ export async function manageActionGroups(event, object) {
 export async function onDragActionStart(event) {
     console.log('action.js onDragStart', { event });
     const classes = Array.from(event.target.classList);
-    if (classes.includes('action-move-control')) {
+    if (classes.includes('action-move-control') || classes.includes('actionGroup-move-control')) {
         console.log('Has action-move-control class');
         event.stopPropagation();
+        const dragtype = classes.includes('actionGroup-move-control') ? 'ActionGroup' : 'Action';
         const element = event.target;
         const listItem = element.closest('li');
-        const actionId = listItem.dataset.actionId;
-        const actionGroupId = listItem.dataset.actionGroupId;
-        const sourceUuid = listItem.dataset.sourceitemUuid;
-        const dragData = {
-            type: 'Action',
-            sourceUuid: sourceUuid,
-            actionId: actionId,
-            actionGroupId: actionGroupId,
-        };
-        console.log('action.js onDragStart', { dragData });
-        event.dataTransfer.setData('text/plain', JSON.stringify(dragData));
+        if (listItem) {
+            const actionId = listItem.dataset.actionId;
+            const actionGroupId = listItem.dataset.actionGroupId;
+            const sourceUuid = listItem.dataset.sourceitemUuid;
+            const dragData = {
+                type: dragtype,
+                sourceUuid: sourceUuid,
+                actionId: actionId,
+                actionGroupId: actionGroupId,
+            };
+            console.log('action.js onDragStart', { dragData });
+            event.dataTransfer.setData('text/plain', JSON.stringify(dragData));
+        }
         return true;
     } // end action-move-control
     return false;
@@ -899,35 +935,168 @@ export async function onDragActionStart(event) {
 export async function onDropAction(event) {
     console.log('action.js onDropAction', { event });
     const classes = Array.from(event.currentTarget.classList);
-    if (classes.includes('action-move-control')) {
+    if (classes.includes('action-move-control') || classes.includes('actionGroup-move-control')) {
         event.preventDefault();
+        event.stopPropagation();
+        const droptype = classes.includes('actionGroup-move-control') ? 'ActionGroup' : 'Action';
         // Get the dropped data (in case of text data, for example)
         const data = event.dataTransfer.getData('text');
         // Logging the dropped data for demonstration purposes
         console.log('action.js onDropAction Dropped data:', data);
         // get values
         const context = JSON.parse(data);
-        const source = await fromUuid(context.sourceUuid);
-        const actionGroup = source.actionGroups.get(context.actionGroupId);
-        const action = actionGroup.actions.get(context.actionId);
-        console.log('action.js onDropAction', { source, actionGroup, action });
+        console.log('action.js onDropAction Dropped context:', context);
+        if (context.type == droptype) {
+            const source = await fromUuid(context.sourceUuid);
+            const actionGroup = source.actionGroups.get(context.actionGroupId);
+            const action = actionGroup.actions.get(context.actionId);
+            console.log('action.js onDropAction', { source, actionGroup, action });
 
-        const element = event.currentTarget;
-        const listItem = element.closest('li');
-        const actionId = listItem.dataset.actionId;
-        const actionGroupId = listItem.dataset.actionGroupId;
-        const sourceUuid = listItem.dataset.sourceitemUuid;
-        const targetSource = await fromUuid(sourceUuid);
-        const targetActionGroup = targetSource.actionGroups.get(actionGroupId);
-        const targetAction = targetActionGroup.actions.get(actionId);
+            const element = event.currentTarget;
+            const listItem = element.closest('li');
+            if (listItem) {
+                const actionId = listItem.dataset.actionId;
+                const actionGroupId = listItem.dataset.actionGroupId;
+                const sourceUuid = listItem.dataset.sourceitemUuid;
+                const targetSource = await fromUuid(sourceUuid);
+                const targetActionGroup = targetSource.actionGroups.get(actionGroupId);
+                const targetAction = targetActionGroup.actions.get(actionId);
 
-        console.log('action.js onDropAction', { targetSource, targetActionGroup, targetAction });
+                console.log('action.js onDropAction', { targetSource, targetActionGroup, targetAction });
 
-        targetActionGroup.moveAction(action, targetAction);
-        await targetActionGroup.save();
+                if (context.type == 'Action') {
+                    targetActionGroup.moveAction(action, targetAction);
+                } else if (context.type == 'ActionGroup') {
+                    if (source != targetSource) {
+                        ARSActionGroup.copyActionGroup(actionGroup, this);
+                        await ARSActionGroup.saveAll(targetSource);
+                    }
+                    // targetActionGroup.moveGroup(actionGroup);
+                }
+                await targetActionGroup.save();
+                // this happens when dropping actiongroup on actor/item w/o actions or not on actions
+            } else if (context.type == 'ActionGroup') {
+                if (source != this) {
+                    ARSActionGroup.copyActionGroup(actionGroup, this);
+                    await ARSActionGroup.saveAll(this);
+                }
+            }
+        } else if (context.type === 'Item') {
+            const item = await fromUuid(context.uuid);
+            if (item) {
+                if (await dialogManager.confirm(`Copy all actions on ${item.name} here?`, 'Copy Actions?'))
+                    // copy all actionGroups on this item.
+                    for (const actionGroup of item.actionGroups.values()) {
+                        ARSActionGroup.copyActionGroup(actionGroup, this);
+                    }
+                await ARSActionGroup.saveAll(this);
+                this.sheet.render();
+            }
+        }
 
         return true;
         // get target action details.
     }
     return false;
+}
+
+/**
+ *
+ * Toggle action group view state collapsed or full
+ *
+ * The is a set/getFlag setting stored on the object with actions and as map it to the name of the action group
+ *
+ * @param {*} event
+ */
+export async function toggleActionView(event) {
+    // console.log('action.js toggleActionView', { event });
+
+    const element = event.currentTarget;
+    // const dataset = element.dataset;
+    const li = element.closest('li');
+    // const actionGroup = li.dataset.actionGroup;
+    const sourceUuid = li.getAttribute('data-sourceitem-uuid');
+    const sourceObject = await fromUuid(sourceUuid);
+
+    const actionGroupId = li.getAttribute('data-action-group-id');
+    const actionGroup = sourceObject.actionGroups.get(actionGroupId);
+
+    const source = sourceObject instanceof ARSToken ? sourceObject.actor : sourceObject;
+
+    const dataKey = `viewState.${source.id}.collapsedState`;
+    const collapsedState = source.getFlag('ars', `actions.${actionGroupId}.display.collapsedState`) || 'none';
+    // const collapsedState = game.user.getFlag('ars', dataKey) || 'none';
+    const newState = collapsedState === 'none' ? 'block' : 'none';
+    actionGroup.collapsedState = newState;
+    await source.setFlag('ars', `actions.${actionGroupId}.display.collapsedState`, newState);
+    actionGroup.save();
+    await game.user.setFlag('ars', dataKey, newState);
+}
+
+/**
+ *
+ * Helper to create actions for simple damagelist/name and dmgType
+ *
+ */
+async function createActionFromDamage(object, damageList, actionName = 'Attack', actionSpeed = 0) {
+    // create base actionGroup
+    const actionGroup = new ARSActionGroup(object, { name: actionName }, []);
+    // create melee action entry
+    const meleeAction = new ARSAction(object, { name: `${actionGroup.name}`, speed: actionSpeed });
+    meleeAction.type = 'melee';
+    meleeAction.ability = 'none';
+    meleeAction.abilityCheck.type = 'none';
+    meleeAction.saveCheck.type = 'none';
+    meleeAction.img = ARS.icons.general.combat[meleeAction.type];
+    actionGroup.add(meleeAction);
+    object.actionGroups.set(actionGroup.id, actionGroup);
+
+    function _createActionEntry(actionName, dmgType, diceString) {
+        const newAction = new ARSAction(object, { name: `${actionGroup.name}`, speed: actionSpeed });
+        newAction.name = actionName;
+        newAction.damagetype = dmgType;
+        newAction.type = 'damage';
+        newAction.ability = 'none';
+        newAction.formula = diceString;
+        newAction.abilityCheck.type = 'none';
+        newAction.saveCheck.type = 'none';
+        newAction.img = ARS.icons.general.combat[newAction.type];
+        actionGroup.add(newAction);
+    }
+
+    const _actionDamage = (dmg, dmgType = 'slashing') => {
+        if (dmg) {
+            let diceString = '';
+            try {
+                const match = dmg?.match(/^(\d+[\-]\d+$)/) || null;
+                if (match && match[1]) diceString = match[1];
+            } catch (err) {}
+
+            if (diceString) {
+                diceString = utilitiesManager.diceFixer(diceString);
+            } else {
+                diceString = dmg;
+            }
+
+            _createActionEntry(actionName, dmgType, diceString);
+        } else {
+            // console.log("createActionFromDamage", { object, dmg, actionBundle });
+        }
+    };
+
+    // create damage entries for each valid damage dice we find in string
+    damageList.forEach((entry) => {
+        if (entry.dmg) {
+            _actionDamage(entry.dmg, entry.dmgType);
+        } else {
+            _actionDamage(entry);
+        }
+    });
+
+    return actionGroup.save();
+}
+export function createActionForNPCToken(token, damageList, actionName = 'Attack') {
+    if (damageList && damageList.length) {
+        return createActionFromDamage(token.actor, damageList, actionName);
+    }
 }

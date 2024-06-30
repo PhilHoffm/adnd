@@ -14,8 +14,7 @@ export class arsBaseDataModel extends foundry.abstract.TypeDataModel {
                 required: true,
                 initial: false,
                 default: false,
-                gmOnly: true,
-                
+                gmOnly: true,                
             }),
         };
     }

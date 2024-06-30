@@ -1,9 +1,7 @@
 import { ARS } from '../config.js';
-import * as actionManager from '../apps/action.js';
 import { ARSDice } from '../dice/dice.js';
 import * as effectManager from '../effect/effects.js';
 import * as utilitiesManager from '../utilities.js';
-import * as action from '../apps/action.js';
 import { ARSCardPopout } from '../apps/cardPopout.js';
 import { ARSAction, ARSActionGroup } from '../action/action.js';
 import * as debug from '../debug.js';
@@ -31,8 +29,8 @@ export class ARSItem extends Item {
         skill: 'systems/ars/templates/chat/parts/chatCard-skill.hbs',
         weapon: 'systems/ars/templates/chat/parts/chatCard-weapon.hbs',
         spell: 'systems/ars/templates/chat/parts/chatCard-spell.hbs',
-        action: 'systems/ars/templates/chat/parts/chatCard-action.hbs',
-        potion: 'systems/ars/templates/chat/parts/chatCard-action.hbs',
+        action: 'systems/ars/templates/chat/parts/chatCard-actionV2.hbs',
+        potion: 'systems/ars/templates/chat/parts/chatCard-actionV2.hbs',
         // "power": "systems/ars/templates/chat/parts/chatCard-power.hbs"
     };
 
@@ -75,9 +73,6 @@ export class ARSItem extends Item {
             // for v10
             this.name = this.getName();
 
-            // console.log("item.js prepareDerivedData itemData", itemData);
-            action.prepareDerivedData(this);
-
             // todo: utility -- unless foundry has something like this?
             // detect actual description by scrubbing html/whitespace
             const node = document.createElement('div');
@@ -110,8 +105,8 @@ export class ARSItem extends Item {
 
         //TODO: work on the new actions functionality
         // this.actionGroups = ARSAction.convertFromActionBundle(this, this.system.actions);
-        // this.actionGroups = ARSActionGroup.loadAll(this);
         if (!this.actionGroups) this.actionGroups = ARSActionGroup.loadAll(this);
+        ARSActionGroup.prepareDerivedData(this.parent, this);
     }
 
     /**
@@ -121,6 +116,8 @@ export class ARSItem extends Item {
         // console.log("item.js _prepareContains", this);
         let contains = [];
         let removedItems = [];
+        let junk = [];
+        let capacityCarried = 0;
         if (this.system?.itemList?.length) {
             for (const carried of this.system.itemList) {
                 try {
@@ -140,14 +137,18 @@ export class ARSItem extends Item {
                         ? await fromUuid(carried.uuid)
                         : game.items.get(carried.id);
 
-                    if (this.name.includes('Armour'))
-                        console.log('item.js _prepareContainers', this.name, {
-                            carried,
-                            subItem,
-                        });
+                    // if (this.name.includes('Armour'))
+                    //     console.log('item.js _prepareContainers', this.name, {
+                    //         carried,
+                    //         subItem,
+                    //     });
                     if (subItem) {
                         contains.push(subItem);
+                        junk.push(subItem.name);
                         subItem.containedIn = this;
+                        const count = parseFloat(subItem.system?.quantity) || 0;
+                        const weight = parseFloat(subItem.system?.weight) || 0;
+                        capacityCarried += count * weight;
                     } else {
                         removedItems.push(carried.id);
                     }
@@ -156,6 +157,10 @@ export class ARSItem extends Item {
                     // this.actor.items don't exist during certain phases but eventually do.
                 }
             }
+            this.capacity = {
+                value: parseFloat(capacityCarried).toFixed(2) || 0,
+                names: junk.join('+'),
+            };
         }
 
         this.contains = contains;
@@ -370,8 +375,6 @@ export class ARSItem extends Item {
 
         // console.log("item.js _chatRoll", { data });
 
-        await actionManager.populateFormulaEvals(data.sourceActor, data.actions);
-
         const rAG = this.system.actionList[this.system.actions[0]?.name];
         let cardData = {
             config: ARS,
@@ -402,6 +405,43 @@ export class ARSItem extends Item {
         return ChatMessage.create(chatData);
     }
 
+    async _chatRollV2(context = {}) {
+        console.log('item.js _chatRollV2', { context });
+
+        const sourceKeyTag = this.uuid;
+        let chatData = {
+            author: game.user.id,
+            speaker: ChatMessage.getSpeaker({ actor: context.sourceActor }),
+            flags: { 'ars.chatCard.sourceId': sourceKeyTag },
+        };
+
+        let cardData = {
+            config: ARS,
+            ...this,
+            item: context.item,
+            sourceActor: context.sourceActor,
+            sourceToken: context.sourceToken,
+            owner: context.sourceActor.id,
+            actionGroup: context.actionGroup,
+            actionGroups: this.actionGroups,
+            ...context,
+        };
+
+        // make the popout card for them to view (this is the window card, not the card in chat)
+        const popoutCard = new ARSCardPopout(cardData).render(true);
+
+        // check the last message in chat to see if it matches this item, dont reprint if so.
+        let lastMsg = game.messages.contents.length - 1;
+        let lastEntry = game.messages.contents[lastMsg];
+        const lastMsgSourceId = lastEntry?.flags?.ars?.chatCard?.sourceId;
+        if (lastMsgSourceId === sourceKeyTag) {
+            console.warn(`${this.name} is already in the chat output as last message.`);
+            return null;
+        }
+        const templateType = context.type ? context.type : this.type;
+        chatData.content = await renderTemplate(this.chatTemplate[templateType], cardData);
+        return ChatMessage.create(chatData);
+    }
     /**
      *
      * This runs a item in macro bar, looking for actions, skill item or memslots

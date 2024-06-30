@@ -1,5 +1,4 @@
 import * as debug from './debug.js';
-import * as actionManager from './apps/action.js';
 import * as actionGroupManager from './action/action.js';
 
 import { ARSDice } from './dice/dice.js';
@@ -259,7 +258,7 @@ export function _onToggleCardDescription(event) {
  * @param {*} event
  */
 export async function chatAction(event) {
-    // console.log('chat.js chatAction - START', { event }, this);
+    console.log('chat.js chatAction - START', { event }, this);
     event.preventDefault();
     const element = event.currentTarget;
     const dataset = element.dataset;
@@ -280,7 +279,8 @@ export async function chatAction(event) {
 
     // options specific to buttons
     const closest = event.currentTarget.closest('.card-buttons');
-    const bCastSpell = !closest.classList.contains('chatCard-action');
+    // const bCastSpell = !closest.classList.contains('chatCard-action');
+    const bCastSpell = closest.classList.contains('spell-card-cast');
 
     // console.log("item.js chatAction bCast", { event, element, dataset, performAction, parentDataset, bCastSpell });
     // an "action" record
@@ -339,15 +339,12 @@ export async function chatAction(event) {
     if (bCastSpell) {
         // if spell not in inventory check global list
         if (!sourceItem && slotType) {
-            // item = await sourceActor._getSpellById(game.ars.library.spells[slotType].all, itemId);
             sourceItem = await utilitiesManager.getItem(itemId);
         }
     }
 
     // action item or from actor
-    let sourceAction = sourceItem
-        ? actionManager.getAction(sourceItem, actionId)
-        : actionManager.getAction(sourceActor, actionId);
+    let sourceAction = undefined;
 
     //logic to handle the V2 actions
     const sourceObject = sourceItem ? sourceItem : sourceActor;

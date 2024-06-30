@@ -1,9 +1,8 @@
 {{log "actions-blockV2.hbs this=>" this}}
 
-<div class="action-sheet-block">
-    {{#if actionGroups.size}}
-        {{#each (mapToArray actionGroups) as |actionGroup|}}
-            {{log "actions-blockV2.hbs actionGroup=>" actionGroup}}
+<div class="action-sheet-block actions-blockV2-hbs">
+    {{#if (and actionGroup.actions.size actionGroup.source.isIdentified)}}
+        {{#if (or @root.isItemSheet (isfalse actionGroup.isSpell)) }}
             <div
                 class="actionGroup action-list {{#if actionGroup.hasResource}}{{#if actionGroup.hasUses}}hasCharges{{else}}noCharges{{/if}}{{/if}}">
                 <div class="action">
@@ -11,17 +10,19 @@
                         data-sourceitem-uuid="{{actionGroup.source.uuid}}" data-source-id="{{actionGroup.source.id}}"
                         data-action-group-id="{{actionGroup.id}}">
 
-                        <div class="flexrow action-groupname rollable actionCard-roll-V2 action-name">
+                        <div
+                            class="flexrow action-groupname rollable actionCard-roll-V2 action-name actionGroup-move-control">
                             <div class="action-image" style="background-image: url('{{actionGroup.img}}')">
                             </div>
                             <div class="action-name text-trunc">
-                                {{#if ../item.name}}{{../item.name}}:{{/if}} {{actionGroup.name}}
+                                {{!-- {{#if actionGroup.source.name}}{{actionGroup.source.name}}:{{/if}}  --}}
+                                {{actionGroup.name}}
                                 {{#if actionGroup.hasResource}}{{#if actionGroup.hasUses}}(x{{actionGroup.hasUses}}){{/if}}{{/if}}
                             </div>
                         </div>
 
                         <div class="action-control-buttons short-field">
-                            <a class="action-controls action-toggle-view" data-action="toggle-view">
+                            <a class="action-toggle-view" data-action="toggle-view">
                                 <i style="vertical-align: middle;"
                                     class="fas {{#if (eq actionGroup.collapsedState 'none')}}fa-caret-right{{else}}fa-caret-down{{/if}}"></i>
                             </a>
@@ -29,7 +30,7 @@
 
                         {{#if ../item}}
                             <div class="action-control-buttons short-field">
-                                <a class="action-controls action-view-source"
+                                <a class="action-controlsV2 action-view-source"
                                     data-tooltip="{{ localize "ARS.actions.viewsource" }}" data-action="view-source">
                                     <i class='fa fa-cog'></i>
                                 </a>
@@ -56,10 +57,10 @@
                 <div class="action-collapse" style="display: {{actionGroup.collapsedState}}"
                     id="action-expand-{{actionGroup.tag}}" data-action-group="{{actionGroup.name}}">
                     {{#each (mapToArray actionGroup.actions) as |action|}}
-                        {{log "actions-blockV2.hbs action=>" action}}
                         <div class="action-header action-items">
-                            <li class="flexrow reveal-hidden actionEntry" data-action-group-id="{{actionGroup.id}}"
-                                data-action-id="{{action.id}}" data-sourceitem-uuid="{{action.source.uuid}}">
+                            <li class="flexrow reveal-hidden actionEntry action-move-control"
+                                data-action-group-id="{{action.parentGroup.id}}" data-action-id="{{action.id}}"
+                                data-sourceitem-uuid="{{action.source.uuid}}">
                                 {{!-- displace a little for collapse view --}}
                                 <div style="flex: 0 0 24px"></div>
 
@@ -157,8 +158,7 @@
                                 {{!-- Controls (delete/edit) --}}
                                 <div class="action-control">
                                     {{!-- move --}}
-                                    <a class="action-move-control" data-action="move" data-tooltip="Move Action"><i
-                                            class="fa fa-arrows"></i></a>
+                                    {{!-- <a class="action-move-control" data-action="move" data-tooltip="Move Action"><i class="fa fa-arrows"></i></a> --}}
                                     {{!-- edit --}}
                                     <a class="action-controlsV2" data-tooltip="Edit Item" data-action="edit"><i
                                             class="fas fa-edit"></i></a>
@@ -172,18 +172,14 @@
                     {{/each}}
                 </div>
             </div>
-        {{/each}}
+        {{/if}}
     {{else}}
-        {{#if hasActions}}
-        {{else}}
-            <div align="center"
-                data-tooltip="Drop items with actions here to copy it's actions or click the + to create your own">
-                <i>...{{localize "ARS.empty"}}...</i>
+        {{!-- if no actions and not an inventory item show drop text --}}
+        {{#if (and (not isInventory) (not hasActions))}}
+            <div align="center">
+                <i>{{localize 'ARS.drophere'}}</i>
             </div>
         {{/if}}
     {{/if}}
 
 </div>
-
-{{!-- </div>
-</div> --}}

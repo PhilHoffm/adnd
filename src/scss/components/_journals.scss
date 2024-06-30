@@ -64,19 +64,23 @@ article.journal-entry-page,
             display: flex;
 
             .image-sidebar-left {
-                width: 100px; /* Adjust the width as needed */
-                height: auto;
+                // width: 100px; /* Adjust the width as needed */
+                // height: auto;
                 margin-right: 5px; /* Space between text and image */
             }
 
             .image-sidebar-right {
-                width: 100px; /* Adjust the width as needed */
-                height: auto;
+                // width: 100px; /* Adjust the width as needed */
+                // height: auto;
                 margin-left: 5px; /* Space between text and image */
             }
 
             .text-block-right,
             .text-block-left {
+                margin-left: 5px; /* Space between image and text */
+            }
+            .block-right,
+            .block-left {
                 margin-left: 5px; /* Space between image and text */
             }
         }

@@ -1,5 +1,4 @@
 import * as effectManager from './effect/effects.js';
-import * as actionManager from './apps/action.js';
 import * as utilitiesManager from './utilities.js';
 import * as debug from './debug.js';
 
@@ -25,7 +24,7 @@ export async function getQuantity(
     cancelLabel = 'Leave',
     options = {}
 ) {
-    console.log('utilities.js getQuantity', { mincount, maxcount, default_amount });
+    // console.log('utilities.js getQuantity', { mincount, maxcount, default_amount });
     // if default set to 0 we set it to maxcount (for loot mode)
     if (!default_amount) default_amount = maxcount;
 

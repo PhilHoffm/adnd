@@ -1,9 +1,9 @@
 {{log "chatCard-action-block-entry.hbs this" this}}
 
 {{#ifnoteq actionGroupData.source.type 'spell'}}
-    
+
     <div class="flexrow action-card-image-title">
-        
+
         <div class="a25-image" style="">
             <img src="{{#if actionGroupData.img}}{{actionGroupData.img}}{{else}}{{item.img}}{{/if}}"
                 data-tooltip="{{#if actionGroupData.name}}{{actionGroupData.name}}{{else}}{{actionGroup}}{{/if}}"
@@ -22,7 +22,7 @@
     </div>
 {{/ifnoteq}}
 {{#if actionGroupData.description}}
-    <div class="chatCard-description">
+    <div class="chatCard-description chatCard-action-block-entry-hbs">
         <div style="display: none" class="chatCard-description-full">
             {{{ actionGroupData.description }}}
         </div>
@@ -193,7 +193,7 @@
             {{else}}
                 <div class="text-trunc" data-owner-id="{{@root.owner}}" data-source-actor-id="{{@root.sourceActor.id}}"
                     data-source-token-id="{{@root.sourceToken.id}}" data-item-id="{{@root.item.id}}"
-                    data-item-uuid="{{@root.sourceItem.uuid}}" data-action-id="{{action.index}}">
+                    data-item-uuid="{{action.source.uuid}}" data-action-id="{{action.id}}">
                     <button class="chatCard-button" data-action="save-roll">
                         <div class="flexrow">
                             <div class="action-icon"><img src="{{action.img}}" data-tooltip="{{action.name}}" /></div>

@@ -1,5 +1,3 @@
-// import { onManageAction_ActiveEffect } from "../effects.js";
-// import * as actionManager from '../apps/action.js';
 import { ARSActionGroup } from './action.js';
 
 export class ActionSheet extends FormApplication {
@@ -83,7 +81,6 @@ export class ActionSheet extends FormApplication {
     /** @override */
     async getData() {
         let context = {
-            useActionV2: game.ars.config.settings.useActionV2,
             isDM: game.user.isDM,
             isGM: game.user.isGM,
             item: this.action,
@@ -240,9 +237,11 @@ export class ActionSheet extends FormApplication {
     onEditImage(event) {
         // console.log("action-sheet.js", "onEditImage", { event });
         if (event.currentTarget.dataset.edit === 'img') {
+            const current = this.action.img || '';
             const fp = new FilePicker({
                 type: 'image',
-                current: this.img,
+                // current: this.img,
+                current,
                 callback: (path) => {
                     event.currentTarget.src = path;
                     return this._onSubmit(event);
@@ -570,5 +569,34 @@ export class ActionGroupSheet extends FormApplication {
         context.enrichedDescription = await TextEditor.enrichHTML(this.actionGroup.description, { async: true });
 
         return context;
+    }
+
+    activateListeners(html) {
+        super.activateListeners(html);
+
+        // Everything below here is only needed if the sheet is editable
+        if (!this.actionGroup.source.isOwner) return;
+
+        html.find('.action-image').click((ev) => {
+            this._onEditImage(ev);
+        });
+    }
+
+    _onEditImage(event) {
+        const attr = event.currentTarget.dataset.edit;
+        const current = foundry.utils.getProperty(this.actionGroup, attr);
+        const img = this.img;
+        const fp = new FilePicker({
+            current,
+            type: 'image',
+            redirectToRoot: img ? [img] : [],
+            callback: (path) => {
+                event.currentTarget.src = path;
+                // if (this.options.submitOnChange) return this._onSubmit(event);
+            },
+            top: this.position.top + 40,
+            left: this.position.left + 10,
+        });
+        return fp.browse();
     }
 }

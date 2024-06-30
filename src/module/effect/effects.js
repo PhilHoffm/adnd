@@ -547,16 +547,21 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
         'ActiveEffect',
         [
             {
-                // flags: statusId ? { core: { statusId } } : {},
-                flags: {
-                    world: {
-                        sourceActor: sourceActor?.uuid || sourceItem.uuid,
-                        sourceItem: sourceItem?.uuid,
-                        //TODO: work on mode to hide certain effects from players but still be active (not supressed/etc)
-                        // all=default, gmonly
-                        permissions: 'all',
-                    },
-                },
+                // flags: {
+                //     world: {
+                //         sourceActor: sourceActor?.uuid || sourceItem.uuid,
+                //         sourceItem: sourceItem?.uuid,
+                //         //TODO: work on mode to hide certain effects from players but still be active (not supressed/etc)
+                //         // all=default, gmonly
+                //         permissions: 'all',
+                //     },
+                // },
+                // system : {
+                //     originActorUuid: sourceActor?.uuid,
+                //     originItemUuid: sourceItem.uuid,
+                //     permissions: 'all',
+
+                // },
                 statuses: statusIds, // status is a Set now
                 label: action.name,
                 img: action.img,

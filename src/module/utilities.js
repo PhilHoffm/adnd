@@ -1,6 +1,6 @@
 import { ARS } from './config.js';
 import * as effectManager from './effect/effects.js';
-import * as actionManager from './apps/action.js';
+import { ARSActionGroup, createActionForNPCToken } from './action/action.js';
 import * as initLibrary from './library.js';
 import * as dialogManager from './dialog.js';
 import { ARSCharacterSheet } from './actor/actor-sheet-character.js';
@@ -62,10 +62,8 @@ export async function runAsGM(data = {}) {
  * @param {*} data Requested command data
  */
 export async function processGMCommand(data = {}) {
-    // const findGM = game.user === game.users.filter((user) => user.isGM && user.active).sort((a, b) => a.id - b.id)[0];
-    const activeGMs = game.users.filter((user) => user.isGM && user.active);
-    const findGM = activeGMs.length ? activeGMs[0] : null;
-    console.trace('processGMCommand', { data, activeGMs, findGM });
+    const findGM = game.users.activeGM;
+    console.trace('processGMCommand', { data, findGM });
     if (!findGM) {
         ui.notifications.error(`No GM connected to process requested command.`);
         console.trace('processGMCommand No GM connected to process requested command.');
@@ -285,17 +283,14 @@ export async function setHealthStatusMarkers(targetActor) {
         // check to see if they need dead mark or remove dead mark
         // if ((!dead && alreadyDown) || (dead && !alreadyDown)) {
         if ((!hasUnconsciousStatus && isUnconscious) || (hasUnconsciousStatus && !isUnconscious)) {
-            await token.toggleEffect(effectUnconscious, {
+            await token.actor.toggleStatusEffect('unconscious', {
                 overlay: isUnconscious,
                 active: isUnconscious,
             });
         }
 
         if ((!hasDeathStatus && isDead) || (hasDeathStatus && !isDead)) {
-            await token.toggleEffect(effectDead, {
-                overlay: isDead,
-                active: isDead,
-            });
+            await token.actor.toggleStatusEffect('dead', { overlay: isDead, active: isDead });
         }
         // if (hasDeathStatus && isDead) {
         //     // dont need to add it, we have it already
@@ -441,11 +436,6 @@ async function adjustAmmoQuantity(ammoItem, currentQuantity) {
  * @returns
  */
 export function getActionCharges(actor, itemSource, action) {
-    // console.log("utilities.js getActionCharges", actor?.name, action?.name, {
-    //     actor,
-    //     itemSource,
-    //     action,
-    // });
     if (!actor || !action) return 0;
     const type = action.resource.type;
     const cost = action.resource.count.cost;
@@ -507,10 +497,6 @@ export async function useActionCharge(actor, action, itemSource) {
 
     if (!game.ars.config.chargedActions.includes(action.type) || action.resource.type == 'none') return true;
 
-    let actionBundle = itemSource
-        ? foundry.utils.deepClone(itemSource.system.actions)
-        : foundry.utils.deepClone(actor.system.actions);
-
     const type = action.resource.type;
     const cost = action.resource.count.cost;
     const max = Number.isInteger(action.resource.count.max)
@@ -530,15 +516,9 @@ export async function useActionCharge(actor, action, itemSource) {
     switch (type) {
         case 'charged':
             if (used + cost <= max) {
-                actionBundle[action.index].resource.count.value = used + cost;
-                if (!actionBundle[action.index].resource.trackTime)
-                    actionBundle[action.index].resource.trackTime = game.time.worldTime;
-                itemSource
-                    ? await itemSource.update({
-                          'system.actions': actionBundle,
-                      })
-                    : await actor.update({ 'system.actions': actionBundle });
-                // console.log("utilities.js useActionCharge TRUE")
+                action.resource.count.value = used + cost;
+                if (!action.resource.trackTime) action.resource.trackTime = game.time.worldTime;
+                await action.parentGroup.save();
                 return true;
             } else {
                 // no charges left
@@ -549,33 +529,27 @@ export async function useActionCharge(actor, action, itemSource) {
         case 'item':
         case 'powered':
             if (!itemId && type !== 'powered') {
-                if ((['potion'].includes(itemSource.type) || itemSource.isScroll) && itemSource.system.quantity) {
-                    itemId = itemSource.id;
+                if ((['potion'].includes(action.source.type) || action.source.isScroll) && action.source.system.quantity) {
+                    itemId = action.source.id;
                 }
                 // if still no itemId prompt
                 if (!itemId) {
                     itemId = await dialogManager.getInventoryItem(actor, `Resource for ${action.name}`, `Select Resource`);
                 }
                 if (!itemId) return false;
-                actionBundle[action.index].resource.itemId = itemId;
-                if (itemSource) {
-                    await itemSource.update({ 'system.actions': actionBundle });
-                } else {
-                    await actor.update({ 'system.actions': actionBundle });
-                }
-            } else if (!itemId && type === 'powered' && itemSource) {
-                actionBundle[action.index].resource.itemId = itemSource.id;
-                await itemSource.update({ 'system.actions': actionBundle });
+                action.resource.itemId = itemId;
+                await action.parentGroup.save();
+            } else if (!itemId && type === 'powered' && action.source) {
+                action.resource.itemId = action.source.id;
+                await action.parentGroup.save();
             }
             let item = await actor.getEmbeddedDocument('Item', itemId);
-            if (!item && itemSource && type === 'powered') item = itemSource;
+            if (!item && action.source && type === 'powered') item = action.source;
 
             if (item) {
                 if (type === 'item') {
                     let itemCount = item.system.quantity;
-                    // console.log("utilities.js useActionCharge itemCount", itemCount)
                     if (itemCount - cost >= 0) {
-                        // console.log("utilities.js useActionCharge itemCount - cost", (itemCount - cost))
                         await item.update({
                             'system.quantity': itemCount - cost,
                         });
@@ -583,14 +557,8 @@ export async function useActionCharge(actor, action, itemSource) {
                     } else {
                         // no more left, remove this item so next time it prompts to select
                         if (itemCount <= 0) {
-                            actionBundle[action.index].resource.itemId = '';
-                            itemSource
-                                ? await itemSource.update({
-                                      'system.actions': actionBundle,
-                                  })
-                                : await actor.update({
-                                      'system.actions': actionBundle,
-                                  });
+                            action.resource.itemId = '';
+                            await action.parentGroup.save();
                         }
                         return false;
                     }
@@ -613,6 +581,7 @@ export async function useActionCharge(actor, action, itemSource) {
             }
             break;
     }
+    // action.parentGroup.save();
     // console.log("utilities.js useActionCharge FALSE")
     return false;
 }
@@ -754,8 +723,8 @@ export async function postNPCTokenCreate(token) {
         // token.actor.weapons
         // if (damageList?.length && token.actor.system?.weapons?.length < 1) {
         if (damageList?.length && token.actor?.weapons?.length < 1) {
-            if (!token.actor.system.actions || token.actor.system.actions?.length < 1) {
-                actionManager.createActionForNPCToken(token, damageList);
+            if (!token.actor.system.actionGroups || token.actor.system.actionGroups?.length < 1) {
+                await createActionForNPCToken(token, damageList);
             }
         }
     } catch (err) {
@@ -900,11 +869,11 @@ export async function getItem(itemId) {
  * @param {*} name
  * @returns
  */
-export function getItemByName(name) {
-    let item = getWorldItemByName(name);
-    if (!item) item = getPackItemByName(name);
-    return item;
-}
+// export function getItemByName(name) {
+//     let item = getWorldItemByName(name);
+//     if (!item) item = getPackItemByName(name);
+//     return item;
+// }
 
 /**
  *
@@ -916,7 +885,7 @@ export function getItemByName(name) {
 export async function getPackItem(itemId) {
     let item;
     const allItemPacks = game.packs.filter((i) => i.metadata.type === 'Item');
-    // console.log("utilities.js getPackItem", { allItemPacks });
+    // console.log('utilities.js getPackItem', { allItemPacks });
     for (const pack of allItemPacks) {
         const foundItem = await game.packs.get(pack.collection).getDocument(itemId);
         if (foundItem) {
@@ -926,6 +895,8 @@ export async function getPackItem(itemId) {
             break;
         }
     }
+    // const itemIdx = game.ars.library.packs.itemsIndex.find((item) => item.id == `_${itemId}`);
+    // const item = fromUuidSync(itemIdx.uuid);
     return item;
 }
 
@@ -949,9 +920,9 @@ export function getWorldItem(itemId) {
  * @param {*} name
  * @returns
  */
-export function getPackItemByName(name) {
-    return game.ars.library.packs.items.find((entry) => entry.name.toLowerCase() === name.toLowerCase());
-}
+// export function getPackItemByName(name) {
+//     return game.ars.library.packs.items.find((entry) => entry.name.toLowerCase() === name.toLowerCase());
+// }
 
 /**
  *
@@ -1068,7 +1039,7 @@ export function chatMessage(
     let chatData = {
         title: title,
         content: `<div><h2>${title}</h2></div>` + `${imageHTML ? imageHTML : ''}` + `<div>${message}</div>`,
-        user: game.user.id,
+        author: game.user.id,
         speaker: speaker,
         style: game.ars.const.CHAT_MESSAGE_STYLES.OTHER,
     };
@@ -1109,9 +1080,8 @@ export function chatMessagePrivate(
     const chatData = {
         title: title,
         content: `<div><h2>${title}</h2></div>` + `${imageHTML}` + `<div>${message}</div>`,
-        user: game.user.id,
+        author: game.user.id,
         speaker: speaker,
-        style: CONST.CHAT_MESSAGE_STYLES.WHISPER,
         whisper: targetUsers.map((u) => u.id),
         ...chatCustomData,
     };
@@ -1138,7 +1108,7 @@ export async function chatMessageForSideVSideInitiative(speaker, title, roll) {
     let chatData = {
         title: title,
         content: content,
-        user: game.user.id,
+        author: game.user.id,
         rolls: [roll],
         rollMode: game.settings.get('core', 'rollMode'),
         speaker: speaker,
@@ -1222,6 +1192,8 @@ export async function getPackItems(objectType = 'Item', isGM = false) {
     let packItems = [];
     let count = 0;
 
+    console.groupCollapsed('ARS | Loaded Compendium Data');
+
     SceneNavigation.displayProgressBar({
         label: `${game.i18n.localize('ARS.loadingItemBrowser')}`,
         // pct: ((count / allItemPacks.length) * 100).toFixed(0),
@@ -1239,6 +1211,8 @@ export async function getPackItems(objectType = 'Item', isGM = false) {
                 pct: percent,
             });
 
+            // const fields = ['system'];
+            // const itemsIndex = await pack.getIndex({ fields });
             const items = await pack.getDocuments();
             console.log(`Loaded ${pack.title} ${objectType}:`, { items });
             packItems = packItems.concat(items);
@@ -1250,7 +1224,7 @@ export async function getPackItems(objectType = 'Item', isGM = false) {
         label: `${game.i18n.localize('ARS.loadingItemBrowser')}`,
         pct: 100,
     });
-
+    console.groupEnd();
     return packItems;
 }
 
@@ -1718,9 +1692,14 @@ export function escapeRegExp(string) {
  * @param {*} matchToType Only compare itemToMatch against items of this type (optional) i.e. look for a name of weapon itemToMatch in proficiency item names
  * @returns
  */
-export function findSimilarItem(targetActor, itemToMatch, itemTypes = ['item', 'weapon'], matchToType = null) {
+export function findSimilarItem(
+    targetActor,
+    itemToMatch,
+    itemTypes = ['item', 'weapon', 'currency', 'potion'],
+    matchToType = null
+) {
     const MIN_WORD_LENGTH = 3;
-    const ignoreAttributeTypes = [
+    const attributeTypes = [
         // "alchemical",
         'ammunition',
         // "animal",
@@ -1741,8 +1720,6 @@ export function findSimilarItem(targetActor, itemToMatch, itemTypes = ['item', '
         'other',
     ];
 
-    // console.log("utilities.js findSimilarItem", { targetActor, itemToMatch, itemTypes, matchToType });
-
     //if this isnt a item type valid to look for, return not found
     if (
         (itemTypes.length && !itemTypes.includes(itemToMatch.type)) ||
@@ -1753,9 +1730,10 @@ export function findSimilarItem(targetActor, itemToMatch, itemTypes = ['item', '
 
     // if only matching a item, only look at specific attribute types, not everything
     if (
+        (itemToMatch.system.attributes.type != '' || itemToMatch.system.attributes.subtype != '') &&
         !matchToType &&
         !['type', 'subtype'].some((attr) =>
-            ignoreAttributeTypes.includes(itemToMatch?.system?.attributes?.[attr]?.toLowerCase() ?? '')
+            attributeTypes.includes(itemToMatch?.system?.attributes?.[attr]?.toLowerCase() ?? '')
         )
     ) {
         return undefined;
@@ -2625,9 +2603,10 @@ export async function updateActorSpellsFromSources(actor) {
 
         // Check if there's anything left to update after excluding properties
         if (!foundry.utils.isEmpty(diff) && !foundry.utils.isEmpty(diff.system)) {
-            ui.notifications.warn(`Updating ${spell.name}.`, { permanent: true });
+            // ui.notifications.warn(`Updating ${spell.name}.`);
             console.log(`Updating ${spell.name}`, { spell, foundSpell }, diff);
             await spell.update({ system: diff.system });
+            ARSActionGroup.loadAll(spell);
         }
     }
 
@@ -2640,7 +2619,11 @@ export async function updateActorSpellsFromSources(actor) {
     }
 
     // Search for matches in game.items and loaded compendiums
+
+    let loopTotal = game.items.size;
+    let loopCount = 0;
     for (let spell of actor.spells) {
+        loopCount++;
         let matches = [];
         game.items.forEach((item) => {
             if (validSpellMatch(item, spell)) {
@@ -2682,8 +2665,13 @@ export async function updateActorSpellsFromSources(actor) {
             // If there is exactly one match, update the spell directly
             updateSpell(spell, matches[0].item);
         }
+        SceneNavigation.displayProgressBar({
+            label: `Updating spell ${spell.name}`,
+            pct: Math.round((loopCount * 100) / loopTotal),
+        });
     }
-    ui.notifications.notify(`Update complete.`, { permanent: true });
+    SceneNavigation.displayProgressBar({ label: 'Updating spells', pct: 100 });
+    ui.notifications.notify(`Update complete.`);
 }
 
 export function playAudioDeath(rollMode = 'publicroll') {
@@ -2813,5 +2801,60 @@ export function createHashFromIds(effectId, actorId) {
     return uniqueId;
 }
 
-// export async function dothis() {
-// }
+export async function dothis() {
+    /**
+     * this is the code used to convert old actions to new style
+     *
+     * this might be used in older migrate style
+     *
+     * const ag1 = game.ars.ARSAction.convertFromActionBundle(_token.actor, _token.actor.system.actions);
+     *
+     * const t1 = game.ars.ARSActionGroup.serializeGroups(ag1);
+     *
+     * _token.actor.update({'system.actionGroups':t1})
+     *
+     *
+     */
+    ui.notifications.info(`Starting action to actionV2...`);
+
+    // convert the bundle to actionGroups
+    async function processObject(obj) {
+        console.log(`Processing object ${obj.name}...`);
+        if (obj.system.actions.length && !obj.system.actionGroups?.length) {
+            // console.log(`Processing ${obj.name}'s actions to actionsV2`, { obj });
+            obj.actionGroups = game.ars.ARSAction.convertFromActionBundle(obj, obj.system.actions);
+            await game.ars.ARSActionGroup.saveAll(obj);
+        } else if (obj.system.actionGroups?.length) {
+            // to save the new format of castShape
+            await game.ars.ARSActionGroup.saveAll(obj);
+        }
+    }
+
+    // convert actor and their contained items actions
+    async function processActor(actor) {
+        processObject(actor);
+        for (const item of actor.items) {
+            await processObject(item);
+        }
+    }
+
+    // check all scenes and convert all tokens actions
+    for (const scene of game.scenes) {
+        // console.log(`${obj.name}`, { obj });
+        for (const token of scene.tokens) {
+            // console.log(`Processing token ${token.name}`, { token });
+            await processActor(token.actor);
+        }
+    }
+
+    // check all actors in world and process actions
+    for (const actor of game.actors) {
+        await processActor(actor);
+    }
+
+    // check all items in world and process actions
+    for (const item of game.items) {
+        await processObject(item);
+    }
+    ui.notifications.info(`...DONE`);
+}

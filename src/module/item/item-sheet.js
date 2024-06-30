@@ -1,10 +1,8 @@
 import { ARS } from '../config.js';
 import { onManageActiveEffect, prepareActiveEffectCategories } from '../effect/effects.js';
 // import * as utils from "../utils.js";
-import * as actionManager from '../apps/action.js';
 import * as utilitiesManager from '../utilities.js';
-import { manageActionGroups, manageActions, onDragActionStart, onDropAction } from '../action/action.js';
-
+import { manageActionGroups, manageActions, toggleActionView, onDragActionStart, onDropAction } from '../action/action.js';
 import * as debug from '../debug.js';
 import { ARSItem } from './item.js';
 
@@ -98,7 +96,7 @@ export class ARSItemSheet extends ItemSheet {
         const baseData = await super.getData();
 
         const sheetData = {
-            useActionV2: game.ars.config.settings.useActionV2,
+            isItemSheet: true,
             isGM: game.user.isGM,
             isDM: game.user.isDM,
             owner: this.item.isOwner,
@@ -145,7 +143,7 @@ export class ARSItemSheet extends ItemSheet {
 
         await this._prepareSubItems(sheetData);
 
-        await actionManager.populateFormulaEvals(this.item, this.item.system.actions);
+        // await actionManager.populateFormulaEvals(this.item, this.item.system.actions);
 
         return sheetData;
     }
@@ -295,9 +293,7 @@ export class ARSItemSheet extends ItemSheet {
         // Everything below here is only needed if the sheet is editable
         if (!this.options.editable) return;
 
-        html.find('.action-toggle-view').click(actionManager.toggleActionView.bind(this));
-
-        html.find('.tab, .actions, .active').on('drop', this._onDropAction.bind(this));
+        html.find('.action-toggle-view').click(toggleActionView.bind(this));
 
         // Update sub-items on items
         html.find('.item-delete').click((event) => this._confirmItemDelete(event));
@@ -380,7 +376,7 @@ export class ARSItemSheet extends ItemSheet {
             bundle[index].img = npc.img;
             this.object.update({ 'system.npcList': bundle });
         });
-        html.find('.action-controls').click(this._onManage_action.bind(this));
+        // html.find('.action-controls').click(this._onManage_action.bind(this));
 
         html.find('.action-controlsV2').click((event) => {
             manageActions(event, this.item);
@@ -503,45 +499,13 @@ export class ARSItemSheet extends ItemSheet {
      * @param {*} event
      */
     async _onDrop(event) {
-        // const classes = Array.from(event.currentTarget.classList);
-        // if (classes.includes('action-move-control')) {
-        //     event.preventDefault();
-        //     // Get the dropped data (in case of text data, for example)
-        //     const data = event.dataTransfer.getData('text');
-        //     // Logging the dropped data for demonstration purposes
-        //     console.log('item-sheet.js _onDragDrop Dropped data:', data);
-        //     // get values
-        //     const context = JSON.parse(data);
-        //     const source = await fromUuid(context.sourceUuid);
-        //     const actionGroup = source.actionGroups.get(context.actionGroupId);
-        //     const action = actionGroup.actions.get(context.actionId);
-        //     console.log('item-sheet.js _onDragDrop', { source, actionGroup, action });
-
-        //     const element = event.currentTarget;
-        //     const listItem = element.closest('li');
-        //     const actionId = listItem.dataset.actionId;
-        //     const actionGroupId = listItem.dataset.actionGroupId;
-        //     const sourceUuid = listItem.dataset.sourceitemUuid;
-        //     const targetSource = await fromUuid(sourceUuid);
-        //     const targetActionGroup = targetSource.actionGroups.get(actionGroupId);
-        //     const targetAction = targetActionGroup.actions.get(actionId);
-
-        //     console.log('item-sheet.js _onDragDrop', { targetSource, targetActionGroup, targetAction });
-
-        //     targetActionGroup.moveAction(action, targetAction);
-        //     await targetActionGroup.save();
-
-        //     // get target action details.
-        // } else {
-        if (!(await onDropAction(event))) {
+        if (!(await onDropAction.bind(this.item)(event))) {
             event.preventDefault();
             event.stopPropagation();
-            // console.log("item-sheet.js _onDrop event", event);
             console.log('item-sheet.js _onDrop this', this);
             let data;
             try {
                 data = JSON.parse(event.dataTransfer.getData('text/plain'));
-                // if (data.type !== "Item" && data.type !== "Actor") return;
             } catch (err) {
                 console.log(`item-sheet.js _onDrop error:${err}`);
                 console.log(event.dataTransfer.getData('text/plain'));
@@ -563,7 +527,6 @@ export class ARSItemSheet extends ItemSheet {
                     ) {
                         const bundle = foundry.utils.deepClone(this.object.system.itemList || []);
                         bundle.push({
-                            // id: data.id ? data.id : data.uuid.split('.').pop(),
                             id: data.id,
                             uuid: data.uuid,
                             sourceuuid: this.object.uuid,
@@ -604,67 +567,22 @@ export class ARSItemSheet extends ItemSheet {
             } else {
                 // console.log("item-sheet.js _onDrop", data.type)
             }
-
-            // let item = game.items.get(data.id);
-            // // await this.object.addAction(item.data);
-            // console.log("item-sheet.js", "_onDrop", "event.dataTransfer.getData('text/plain')", event.dataTransfer.getData('text/plain'))
-            // console.log("Drop completed", { item });
-            // console.log(item.data)
         }
 
         return false;
     }
 
     async _onDragStart(event) {
-        console.log('item-sheet.js _onDragStart', { event });
-
-        if (!(await onDragActionStart(event))) actionManager.onDragStart(event);
-        // const classes = Array.from(event.target.classList);
-        // if (classes.includes('action-move-control')) {
-        //     console.log('Has action-move-control class');
-        //     event.stopPropagation();
-        //     const element = event.target;
-        //     const listItem = element.closest('li');
-        //     const actionId = listItem.dataset.actionId;
-        //     const actionGroupId = listItem.dataset.actionGroupId;
-        //     const sourceUuid = listItem.dataset.sourceitemUuid;
-        //     const dragData = {
-        //         type: 'Action',
-        //         sourceUuid: sourceUuid,
-        //         actionId: actionId,
-        //         actionGroupId: actionGroupId,
-        //     };
-        //     console.log('item-sheet.js _onDragStart', { dragData });
-        //     event.dataTransfer.setData('text/plain', JSON.stringify(dragData));
-        //     return false;
-        // } // end action-move-control
-        // else {
-        //     actionManager.onDragStart(event);
-        // }
+        // console.log('item-sheet.js _onDragStart', { event });
+        return await onDragActionStart.bind(this.actor)(event);
     }
     _canDragStart(event) {
-        console.log('item-sheet.js _canDragStart', { event });
+        // console.log('item-sheet.js _canDragStart', { event });
         return this.item.isOwner;
     }
     _canDragDrop(event) {
-        console.log('item-sheet.js _canDragDrop', { event });
+        // console.log('item-sheet.js _canDragDrop', { event });
         return this.item.isOwner;
-    }
-
-    /**
-     *
-     * Fires when someone drops a spell onto the actions tab.
-     * We copy the actions from the spell to the item directly
-     *
-     * @param {*} event
-     */
-    async _onDropAction(event) {
-        const classes = Array.from(event.currentTarget.classList);
-        if (classes.includes('action-move-control')) {
-            return false;
-        } else {
-            return actionManager.onDropAction(event, this.item);
-        }
     }
 
     /**
@@ -1015,31 +933,31 @@ export class ARSItemSheet extends ItemSheet {
         }
     }
 
-    async _onManage_action(event) {
-        // console.log("item-sheet.js _onManage_action", { event });
+    // async _onManage_action(event) {
+    //     // console.log("item-sheet.js _onManage_action", { event });
 
-        event.preventDefault();
-        const element = event.currentTarget;
-        // const item = this.object;
-        const dataset = element.dataset;
-        const actionToPerform = dataset.action;
-        const li = element.closest('li');
-        // const index = li.dataset.id;
-        // const actionId = li.dataset.actionId;
-        // const actionGroup = li.dataset.actionGroup || "";
+    //     event.preventDefault();
+    //     const element = event.currentTarget;
+    //     // const item = this.object;
+    //     const dataset = element.dataset;
+    //     const actionToPerform = dataset.action;
+    //     const li = element.closest('li');
+    //     // const index = li.dataset.id;
+    //     // const actionId = li.dataset.actionId;
+    //     // const actionGroup = li.dataset.actionGroup || "";
 
-        const actionInfo = {
-            index: 0,
-            actionGroup: '',
-            actionId: '',
-        };
+    //     const actionInfo = {
+    //         index: 0,
+    //         actionGroup: '',
+    //         actionId: '',
+    //     };
 
-        actionInfo.actionId = li.dataset.actionId;
-        actionInfo.index = li.dataset.id;
-        actionInfo.actionGroup = li.dataset.actionGroup || '';
+    //     actionInfo.actionId = li.dataset.actionId;
+    //     actionInfo.index = li.dataset.id;
+    //     actionInfo.actionGroup = li.dataset.actionGroup || '';
 
-        return actionManager.onManage_action(this.item, actionToPerform, actionInfo);
-    }
+    //     return actionManager.onManage_action(this.item, actionToPerform, actionInfo);
+    // }
 
     /**
      * Confirm a click to delete item

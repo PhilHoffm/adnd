@@ -598,12 +598,11 @@ export class ImportSheet extends FormApplication {
                 name: npcName,
                 type: 'npc',
                 img: npcImage,
-                data: {
+                system: {
                     ...newData,
                 },
             },
             {
-                temporary: false,
                 renderSheet: true,
             }
         );

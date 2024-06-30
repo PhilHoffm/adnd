@@ -336,7 +336,7 @@ export class ARSDice {
         if (rogueSkill) roll.checkTargetFormula = roll.rawformula;
 
         roll.diceToolTip = await roll.getTooltip();
- 
+
         // card data for ability/save/skill checks
         let cardData = {
             isGM: game.user.isGM,
@@ -367,7 +367,7 @@ export class ARSDice {
         const content = await renderTemplate('systems/ars/templates/chat/parts/chatCard-check.hbs', cardData);
         let chatData = {
             content: content,
-            user: game.user.id,
+            author: game.user.id,
             speaker: sourceSpeaker,
             rolls: [roll],
             rollMode: roll.rollMode,
@@ -375,7 +375,7 @@ export class ARSDice {
             flags: {
                 world: {
                     context: {
-                        action: this.action,
+                        action: this?.action?.serialize(),
                         actorUuid: roll.actor.uuid,
                         itemUuid: this.actionSource?.uuid,
                     },
@@ -818,7 +818,7 @@ export class ARSDice {
         const content = await renderTemplate('systems/ars/templates/chat/parts/chatCard-attack.hbs', cardData);
         let chatData = {
             content: content,
-            user: game.user.id,
+            author: game.user.id,
             speaker: sourceSpeaker,
             rolls: [roll],
             rollMode: roll.rollMode ?? game.settings.get('core', 'rollMode'),

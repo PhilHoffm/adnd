@@ -79,8 +79,6 @@ export class ARSCardPopout extends Application {
     //     skill: { template: 'systems/ars/templates/chat/parts/chatCard-skill.hbs' },
     //     weapon: { template: 'systems/ars/templates/chat/parts/chatCard-weapon.hbs' },
     //     spell: { template: 'systems/ars/templates/chat/parts/chatCard-spell.hbs' },
-    //     action: { template: 'systems/ars/templates/chat/parts/chatCard-action.hbs' },
-    //     potion: { template: 'systems/ars/templates/chat/parts/chatCard-action.hbs' },
 
     //     //     header: { template: '' },
     //     //     tabs: { template: '' },
@@ -114,10 +112,8 @@ export class ARSCardPopout extends Application {
         skill: 'systems/ars/templates/chat/parts/chatCard-skill.hbs',
         weapon: 'systems/ars/templates/chat/parts/chatCard-weapon.hbs',
         spell: 'systems/ars/templates/chat/parts/chatCard-spell.hbs',
-        action: 'systems/ars/templates/chat/parts/chatCard-action.hbs',
-        potion: 'systems/ars/templates/chat/parts/chatCard-action.hbs',
-        actionV2: 'systems/ars/templates/chat/parts/chatCard-actionV2.hbs',
-        potionV2: 'systems/ars/templates/chat/parts/chatCard-actionV2.hbs',
+        action: 'systems/ars/templates/chat/parts/chatCard-actionV2.hbs',
+        potion: 'systems/ars/templates/chat/parts/chatCard-actionV2.hbs',
     };
 
     get id() {
@@ -128,8 +124,8 @@ export class ARSCardPopout extends Application {
     }
 
     get template() {
-        let hbsfile = this.constructor.cardTemplate[`action${this.actionV2 ? 'V2' : ''}`];
-        const cardType = this.actionV2 ? `${this.properCard.type}V2` : this.properCard.type;
+        let hbsfile = this.constructor.cardTemplate[`action`];
+        const cardType = this.properCard.type;
         try {
             hbsfile = this.constructor.cardTemplate[cardType] ?? this.constructor.cardTemplate['action'];
         } catch (err) {
@@ -205,9 +201,9 @@ export class ARSCardPopout extends Application {
         html.on('click', '.card-buttons button', chatManager.chatAction);
     }
 
-    close() {
+    async close() {
         // this will close any popoutCards that were opened by this popout.
         if (this?.token?.object?.popoutCards) this.token.object.popoutCards.pop(this);
-        super.close();
+        return super.close();
     }
 }

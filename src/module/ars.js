@@ -57,7 +57,6 @@ import { ARSItemSheet } from './item/item-sheet.js';
 import { ARSItemBrowser } from './apps/item-browser.js';
 import { ARSActorBrowser } from './apps/actor-browser.js';
 import { ARSCombatHUD } from './apps/combat-hud.js';
-import { ActionSheet } from './apps/action-sheet.js';
 import { ImportSheet, ImportManager } from './apps/import-tools.js';
 // Import Helpers
 // import * as chat from "./chat.js";
@@ -66,7 +65,6 @@ import * as effectManager from './effect/effects.js';
 import * as chatManager from './chat.js';
 import * as utilitiesManager from './utilities.js';
 import * as macrosManager from './macros.js';
-import * as actionManager from './apps/action.js';
 import * as dialogManager from './dialog.js';
 import * as migrationManager from './system/migration.js';
 import * as initHooks from './hooks.js';
@@ -83,7 +81,6 @@ Hooks.once('init', async function () {
         // Variable we use to make sure we don't run the same request if we have multiple GMs.
         runAsGMRequestIds: [],
         applications: {
-            ActionSheet,
             ARSCharacterSheet,
             ARSCombatHUD,
             ARSNPCSheet,
@@ -121,7 +118,6 @@ Hooks.once('init', async function () {
         macrosManager: macrosManager,
         chatManager: chatManager,
         effectManager: effectManager,
-        actionManager: actionManager,
         actionsManager: actionsManager,
         utilitiesManager: utilitiesManager,
         dialogManager: dialogManager,
@@ -208,6 +204,7 @@ Hooks.once('init', async function () {
     CONFIG.Combatant.documentClass = ARSCombatant;
     CONFIG.RollTable.documentClass = ARSRollTable;
     CONFIG.ActiveEffect.documentClass = ARSActiveEffect;
+    // CONFIG.ActiveEffect.dataModels.custom = dataModels.activeEffectData;
     CONFIG.Token.documentClass = ARSTokenDocument;
     CONFIG.Token.objectClass = ARSToken;
     CONFIG.Token.prototypeSheetClass = ARSTokenConfig;
@@ -248,9 +245,6 @@ Hooks.once('init', async function () {
 
     CONFIG.Combat.initiative.formula = game.settings.get('ars', 'initiativeFormula');
     CONFIG.ARS.settings = {
-        // during debug of the action refactor we want to have it visible.
-        useActionV2: false,
-        //
         autohitfail: game.settings.get('ars', 'useAutoHitFailDice'),
         automateLighting: game.settings.get('ars', 'automateLighting'),
         automateVision: game.settings.get('ars', 'automateVision'),

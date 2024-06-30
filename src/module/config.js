@@ -82,6 +82,7 @@ ARS.HELP = {
             uuid: 'Compendium.ars.ruleset-documentation.JournalEntry.kzvNpONYJCTf5kXR',
             id: 'kzvNpONYJCTf5kX',
             type: 'JournalEntryPage',
+            icon: 'fa fa-question-circle',
         },
     },
     actor: {
@@ -91,6 +92,7 @@ ARS.HELP = {
             uuid: 'Compendium.ars.ruleset-documentation.JournalEntry.kzvNpONYJCTf5kXR.JournalEntryPage.uBCmQMYzQrS7W86L',
             id: 'uBCmQMYzQrS7W86L',
             type: 'JournalEntryPage',
+            icon: 'fa fa-question-circle',
         },
         character: {
             pack: 'ars.ruleset-documentation',
@@ -98,6 +100,7 @@ ARS.HELP = {
             uuid: 'Compendium.ars.ruleset-documentation.JournalEntry.kzvNpONYJCTf5kXR.JournalEntryPage.EUVFTxQ30N0yfGrW',
             id: 'EUVFTxQ30N0yfGrW',
             type: 'JournalEntryPage',
+            icon: 'fa fa-question-circle',
         },
         npc: {
             pack: 'ars.ruleset-documentation',
@@ -105,6 +108,25 @@ ARS.HELP = {
             uuid: 'Compendium.ars.ruleset-documentation.JournalEntry.kzvNpONYJCTf5kXR.JournalEntryPage.LqDmdyNqIbpO5v8T',
             id: 'LqDmdyNqIbpO5v8T',
             type: 'JournalEntryPage',
+            icon: 'fa fa-question-circle',
+        },
+    },
+    action: {
+        general: {
+            pack: 'ars.ruleset-documentation',
+            hash: '',
+            uuid: 'Compendium.ars.ruleset-documentation.JournalEntry.kzvNpONYJCTf5kXR.JournalEntryPage.fLx3E4PhLICALwCG',
+            id: 'fLx3E4PhLICALwCG',
+            type: 'JournalEntryPage',
+            icon: 'fa fa-question-circle',
+        },
+        resources: {
+            pack: 'ars.ruleset-documentation',
+            hash: 'resources',
+            uuid: 'Compendium.ars.ruleset-documentation.JournalEntry.kzvNpONYJCTf5kXR.JournalEntryPage.fLx3E4PhLICALwCG',
+            id: 'fLx3E4PhLICALwCG',
+            type: 'JournalEntryPage',
+            icon: 'fa fa-question-circle',
         },
     },
 };
@@ -1888,6 +1910,7 @@ ARS.itemSaves = {
         oils: [],
     },
     1: {
+        // [acid, blow-crushing, blow-normal, disintegrate, fall, fireball, fire-magical, fire-normal, frost, lightning, electricity]
         bone_ivory: [11, 16, 10, 20, 6, 17, 9, 3, 2, 8, 1],
         pottery: [4, 18, 12, 19, 11, 5, 3, 2, 4, 2, 1],
         cloth: [12, 6, 3, 20, 2, 20, 16, 13, 1, 18, 1],
@@ -1908,30 +1931,29 @@ ARS.itemSaves = {
         // potions: [],
         // oils: [],
     },
+
     2: {
-        //no metal_soft, mirror, crystal_vial
-        bone_ivory: [11, 16, 10, 20, 6, 17, 9, 3, 2, 8, 1],
-        cloth: [12, 6, 3, 20, 2, 20, 16, 13, 1, 18, 1],
-
-        glass: [5, 20, 15, 20, 14, 11, 7, 4, 6, 17, 1],
-        // mirror: [5, 20, 15, 20, 14, 11, 7, 4, 6, 17, 1],
-        // crystal_vial: [5, 20, 15, 20, 14, 11, 7, 4, 6, 17, 1],
-
-        leather_book: [10, 4, 2, 20, 1, 13, 6, 4, 3, 13, 1],
-
-        potions: [],
-        oils: [],
-        // liquid: [15, 0, 0, 20, 0, 15, 14, 13, 12, 18, 15],
-
-        metal: [7, 6, 2, 17, 2, 6, 2, 1, 1, 11, 1],
-        // metal_soft: [7, 6, 2, 17, 2, 6, 2, 1, 1, 11, 1],
-
-        paper: [16, 11, 6, 20, 0, 25, 21, 18, 2, 20, 1],
-        pottery: [4, 18, 12, 19, 11, 5, 3, 2, 4, 2, 1],
-        rock_crystal_gem: [3, 17, 7, 18, 4, 7, 3, 2, 1, 14, 2],
+        // [Acid, Crushing Blow, Disintegration, Fall, Fire-Magical, Fire-Normal, Cold, Lightning, Electricity]
+        //
+        bone_ivory: [],
+        pottery: [],
+        cloth: [],
         rope: [],
-        wood_thin: [9, 13, 6, 20, 2, 15, 11, 9, 1, 10, 1],
-        wood_thick: [8, 10, 3, 19, 1, 11, 7, 5, 1, 12, 1],
+
+        // crystal_vial: [5, 20, 15, 20, 14, 11, 7, 4, 6, 17, 1],
+        glass: [],
+        // mirror: [5, 20, 15, 20, 14, 11, 7, 4, 6, 17, 1],
+
+        leather_book: [],
+        // liquid: [15, 0, 0, 20, 0, 15, 14, 13, 12, 18, 15],
+        potions: [15, 0, 19, 0, 17, 4, 13, 18, 15],
+        oils: [16, 0, 19, 0, 19, 17, 5, 19, 16],
+        metal: [],
+        // metal_soft: [7, 6, 2, 17, 2, 6, 2, 1, 1, 11, 1],
+        paper: [],
+        rock_crystal_gem: [],
+        wood_thin: [],
+        wood_thick: [],
     },
 };
 
@@ -3190,13 +3212,13 @@ ARS.thiefNoArmorAdjustments = {
     // variant 2 - table 29
     2: {
         0: ['none', 'elven', 'padded, hide, studded leather', 'chain or ring mail'],
-        'pick pockets':         [5, -20, -30, -25],
-        'open locks':           [0, -5, -10, -10],
-        'find/remove traps':    [0, -5, -10, -10],
-        'move silently':        [10, -10, -20, -15],
-        'hide in shadows':      [5, -10, -20, -15],
-        'detect noise':         [0, -5, -10, -5],
-        'climb walls':          [10, -20, -30, -25],
+        'pick pockets': [5, -20, -30, -25],
+        'open locks': [0, -5, -10, -10],
+        'find/remove traps': [0, -5, -10, -10],
+        'move silently': [10, -10, -20, -15],
+        'hide in shadows': [5, -10, -20, -15],
+        'detect noise': [0, -5, -10, -5],
+        'climb walls': [10, -20, -30, -25],
     },
 };
 

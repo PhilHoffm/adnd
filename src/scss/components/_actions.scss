@@ -36,7 +36,8 @@ $hud-max-width: 550px;
     flex: auto 1;
 }
 
-.action-sheet {
+.action-sheet,
+.actionGroup-sheet {
     .action-image {
         // flex: auto 1;
         flex: 0 0 24px;
