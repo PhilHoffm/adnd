@@ -291,15 +291,25 @@ export class ARSActorSheet extends ActorSheet {
             const operation = remainingQuantity <= 0 ? 'deleteEmbeddedDocuments' : 'itemUpdate';
             const update = remainingQuantity <= 0 ? {} : { 'system.quantity': remainingQuantity };
 
-            await utilitiesManager.runAsGM({
-                sourceFunction: 'actor-sheet.js handleSourceActor',
-                operation,
-                user: game.user.id,
-                targetTokenId: sourceActor.getToken()?.id,
-                targetActorId: sourceActor.id,
-                targetItemId: item.id,
-                update,
-            });
+            if (sourceActor.isOwner) {
+                if (operation == 'deleteEmbeddedDocuments') {
+                    await sourceActor.deleteEmbeddedDocuments('Item', [item.id]);
+                } else {
+                    await item.update(update);
+                }
+                sourceActor.sheet.render(true);
+            } else {
+                await utilitiesManager.runAsGM({
+                    sourceFunction: 'actor-sheet.js handleSourceActor',
+                    operation,
+                    user: game.user.id,
+                    targetTokenId: sourceActor.getToken()?.id,
+                    targetActorId: sourceActor.id,
+                    targetItemId: item.id,
+                    update,
+                });
+                sourceActor.sheet.render(true);
+            }
         }
 
         /**
