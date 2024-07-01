@@ -51,6 +51,7 @@
         "system": "ars",
         "path": "packs/ruleset-documentation",
         "type": "JournalEntry",
+        "banner": "",
         "flags": {},
         "ownership": {
             "PLAYER": "OBSERVER",

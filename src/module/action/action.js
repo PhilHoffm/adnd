@@ -329,7 +329,7 @@ export class ARSActionGroup {
         this.actions = new Map(); // Initialize an empty Map to store action details.
 
         // Sort actions based on their sort value to ensure processing order.
-        actions?.sort((a, b) => a.sort - b.sort);
+        if (actions.length) actions?.sort((a, b) => a.sort - b.sort);
 
         // Flags to track specific types of actions present in the input.
         let hasMelee = false,
@@ -352,42 +352,44 @@ export class ARSActionGroup {
         let sortOrder = 1;
 
         // Iterate over each action to configure and evaluate its properties.
-        actions.forEach((action) => {
-            // Ensure each action is a valid object with necessary properties.
-            if (typeof action !== 'object' || !('sort' in action)) {
-                throw new Error('Invalid action structure. Each action must be an object with a `sort` property.');
-            }
-
-            // property pointing to parent group the action resides in
-            action.parentGroup = this;
-
-            // Process each action based on its type to set flags.
-            switch (action.type) {
-                case 'cast':
-                    hasCast = true;
-                    break;
-                case 'melee':
-                    hasMelee = true;
-                    break;
-                case 'damage':
-                case 'heal':
-                    hasDamage = true;
-                    break;
-            }
-
-            // Check if the action involves resources and update flags accordingly.
-            if (action.resource?.type !== 'none') {
-                hasResource = true;
-                // Calculate resource uses if applicable.
-                if (actor && action.resource.type !== 'none') {
-                    hasUses = utilitiesManager.getActionCharges(actor, item, action);
+        if (actions.length) {
+            actions.forEach((action) => {
+                // Ensure each action is a valid object with necessary properties.
+                if (typeof action !== 'object' || !('sort' in action)) {
+                    throw new Error('Invalid action structure. Each action must be an object with a `sort` property.');
                 }
-            }
-            if (!action.sort) action.sort = sortOrder;
-            this.add(action);
 
-            sortOrder++;
-        });
+                // property pointing to parent group the action resides in
+                action.parentGroup = this;
+
+                // Process each action based on its type to set flags.
+                switch (action.type) {
+                    case 'cast':
+                        hasCast = true;
+                        break;
+                    case 'melee':
+                        hasMelee = true;
+                        break;
+                    case 'damage':
+                    case 'heal':
+                        hasDamage = true;
+                        break;
+                }
+
+                // Check if the action involves resources and update flags accordingly.
+                if (action.resource?.type !== 'none') {
+                    hasResource = true;
+                    // Calculate resource uses if applicable.
+                    if (actor && action.resource.type !== 'none') {
+                        hasUses = utilitiesManager.getActionCharges(actor, item, action);
+                    }
+                }
+                if (!action.sort) action.sort = sortOrder;
+                this.add(action);
+
+                sortOrder++;
+            });
+        }
 
         // Store flags as instance properties.
         this.hasMelee = hasMelee;
@@ -571,6 +573,20 @@ export class ARSActionGroup {
     //     return new ARSActionGroup(source, { id: data.id, name: data.name, speed: data.speed }, actions);
     // }
 
+    static deserialize(source, serializedGroup) {
+        if (!Array.isArray(serializedGroup)) {
+            throw new Error('Expected an array of serialized groups');
+        }
+
+        const actions = (serializedGroup.actions || []).map((actionData) => {
+            // set parentuuid to this source, it might have changed.
+            actionData.parentuuid = source.uuid;
+            return ARSAction.deserialize(source, actionData);
+        });
+        const group = new ARSActionGroup(source, { ...serializedGroup }, actions);
+        return group;
+    }
+
     /** deserialize an array of serialized ARSActionGroup objects */
     static deserializeGroups(source) {
         const serializedGroups = source.system.actionGroups;
@@ -682,23 +698,42 @@ export class ARSActionGroup {
      *
      */
     static copyActionGroup(sourceGroup, targetObject) {
-        // const groupData = sourceGroup.serialize();
-        // groupData.id = foundry.utils.randomID(16);
-        // groupData.sourceuuid = targetObject.uuid;
-        // for (const action of groupData.actions) {
+        // const newAction = new ARSAction(object, { name: `${actionGroup.name}`, speed: actionSpeed });
+        // newAction.name = actionName;
+        // newAction.damagetype = dmgType;
+        // newAction.type = 'damage';
+        // newAction.ability = 'none';
+        // newAction.formula = diceString;
+        // newAction.abilityCheck.type = 'none';
+        // newAction.saveCheck.type = 'none';
+        // newAction.img = ARS.icons.general.combat[newAction.type];
+        // actionGroup.add(newAction);
+
+        const groupData = sourceGroup.serialize();
+        groupData.id = foundry.utils.randomID(16);
+        groupData.sourceuuid = targetObject.uuid;
+        const actions = groupData.actions;
+        delete groupData.actions;
+        const group = new ARSActionGroup(targetObject, { ...groupData }, {});
+        for (const action of actions) {
+            action.id = foundry.utils.randomID(16);
+            action.parentuuid = targetObject.uuid;
+            const newAction = new ARSAction(targetObject, { ...action });
+            group.add(newAction);
+        }
+
+        // const group = foundry.utils.deepClone(sourceGroup);
+        // group.id = foundry.utils.randomID(16);
+        // group.sourceuuid = targetObject.uuid;
+        // group.source = targetObject;
+        // for (const action of sourceGroup.actions.values()) {
         //     action.id = foundry.utils.randomID(16);
         //     action.sourceuuid = targetObject.uuid;
+        //     action.source = targetObject;
         // }
-        // const group = new ARSActionGroup(targetObject, { ...groupData }, groupData.actions);
-        const group = foundry.utils.deepClone(sourceGroup);
-        group.id = foundry.utils.randomID(16);
-        group.sourceuuid = targetObject.uuid;
-        for (const action of sourceGroup.actions.values()) {
-            action.id = foundry.utils.randomID(16);
-            action.sourceuuid = targetObject.uuid;
-        }
         group.sortActions();
         targetObject.actionGroups.set(group.id, group);
+        this.prepareDerivedData(targetObject instanceof ARSActor ? targetObject : undefined, targetObject);
     }
 
     /**
@@ -982,19 +1017,26 @@ export async function onDropAction(event) {
 
                 if (context.type == 'Action') {
                     targetActionGroup.moveAction(action, targetAction);
+                    await targetActionGroup.save();
                 } else if (context.type == 'ActionGroup') {
                     if (source != targetSource) {
                         if (source.uuid == this.uuid) {
                             ui.notifications.error(`Action already exists on ${this.name}`);
                             return;
                         } else {
-                            ARSActionGroup.copyActionGroup(actionGroup, this);
-                            await ARSActionGroup.saveAll(targetSource);
+                            if (
+                                await dialogManager.confirm(
+                                    `Copy actions on ${actionGroup.name} onto ${targetSource.name}?`,
+                                    'Copy Actions?'
+                                )
+                            ) {
+                                ARSActionGroup.copyActionGroup(actionGroup, targetSource);
+                                await ARSActionGroup.saveAll(targetSource);
+                            }
                         }
                     }
                     // targetActionGroup.moveGroup(actionGroup);
                 }
-                await targetActionGroup.save();
                 this.sheet.render();
                 // this happens when dropping actiongroup on actor/item w/o actions or not on actions
             } else if (context.type == 'ActionGroup') {
@@ -1014,6 +1056,8 @@ export async function onDropAction(event) {
                 await ARSActionGroup.saveAll(this);
                 this.sheet.render();
             }
+        } else if (context.type != droptype) {
+            ui.notifications.info(`${context.type} cannot be dropped on a ${droptype} area.`);
         }
 
         return true;

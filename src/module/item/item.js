@@ -610,7 +610,7 @@ export class ARSItem extends Item {
                 break;
         }
 
-        console.log('item.js getRange', { ranged });
+        // console.log('item.js getRange', { ranged });
         return ranged;
     }
 

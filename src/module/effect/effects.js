@@ -219,10 +219,12 @@ export class ARSActiveEffect extends ActiveEffect {
     async _auraHelper() {
         // if deleting a aura effect
         if (game.user.isDM && this.hasAura) {
-            await this.target.getToken()?.checkForAuras();
-            for (const t of canvas.tokens.placeables) {
-                if (t.hasAura) {
-                    await t.updateAuras();
+            if (await this.target?.getToken) {
+                await this.target.getToken()?.checkForAuras();
+                for (const t of canvas.tokens.placeables) {
+                    if (t.hasAura) {
+                        await t.updateAuras();
+                    }
                 }
             }
         }

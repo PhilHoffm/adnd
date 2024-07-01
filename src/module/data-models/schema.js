@@ -14,11 +14,15 @@ export class arsBaseDataModel extends foundry.abstract.TypeDataModel {
                 required: true,
                 initial: false,
                 default: false,
-                gmOnly: true,                
+                gmOnly: true,
             }),
         };
     }
 }
+
+/**
+ * look into "choices" option on StringField({choices: {a: 'a',b: 'b'}}) ??
+ */
 
 /**
  * Currency data schema used in actors and items

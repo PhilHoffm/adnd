@@ -37,7 +37,7 @@ export class ARSDice {
      * @param {*} options
      */
     constructor(actorOrToken, attackObject, options = {}) {
-        console.log('dice.js ARSDice constructor', { actorOrToken, attackObject, options });
+        // console.log('dice.js ARSDice constructor', { actorOrToken, attackObject, options });
 
         if (actorOrToken instanceof ARSActor) {
             this.token = actorOrToken?.getToken()?.object || undefined;

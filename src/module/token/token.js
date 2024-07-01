@@ -676,72 +676,45 @@ export class ARSTokenDocument extends TokenDocument {
     }
 
     /**
-     * //BUG:
-     * This doesn't work perfectly with tokens that are not scale/size 1:1. Anything above/below and it skews
-     * some distances but I'm not sure why.
      *
-     * Get the distance to a token
+     * Calculate the distance between this token and targetToken
      *
-     * @param {TokenDocument} tokenDocument
-     * @returns {Number} The distance between the tokens
-     *
+     * @param {TokenDocument} targetToken
+     * @returns
      */
-    getDistance(tokenDocument = undefined, positions = undefined) {
-        const sourceDocument = this;
-        // console.log("token.js getDistance", { sourceDocument, tokenDocument })
-        if (!tokenDocument) {
-            ui.notifications.error(`token.js getDistance() requires tokenDocument target [${tokenDocument}]`);
-            return {};
-        }
-
-        const sourceToken = sourceDocument.object;
-        const targetToken = tokenDocument.object;
-
-        // gridsize (5/10/etc)
+    getDistance(targetToken) {
+        const tokenA = this.object;
+        const tokenB = targetToken.object;
+        // Get the grid distance (distance per grid unit)
         const gridDistance = canvas.scene.grid.distance;
-        // pixels per grid (50/100/200/etc)
+        // Get the grid size (pixels per grid unit)
         const gridSize = canvas.scene.grid.size;
-        // types of grid unit, (ft/mile/yard/etc)
-        const gridUnits = canvas.scene.grid.units;
 
-        // // figure out the size of the tokens so we can account for it's space
-        const sourceDisplacement = Math.max(sourceDocument.height, sourceDocument.width) / 2;
-        const targetDisplacement = Math.max(tokenDocument.height, tokenDocument.width) / 2;
+        // Calculate the distance in pixels from the center of tokenA to the center of tokenB
+        const centerDx = tokenA.x - tokenB.x;
+        const centerDy = tokenA.y - tokenB.y;
+        const centerDistanceInPixels = Math.sqrt(centerDx * centerDx + centerDy * centerDy);
 
-        const tokenDisplacement = sourceDisplacement + targetDisplacement;
-        let tokenSpace = tokenDisplacement * gridSize;
+        // Calculate the minimum distance needed to be added to the centers to measure edge-to-edge distance
+        const tokenAEdgeOffset = (tokenA.document.width * gridSize) / 2;
+        const tokenBEdgeOffset = (tokenB.document.width * gridSize) / 2;
+        const edgeOffset = tokenAEdgeOffset + tokenBEdgeOffset;
 
-        const sourceCenter = positions ? positions.source.center : sourceToken.center;
-        const targetCenter = positions ? positions.target.center : targetToken.center;
-        const ray = new Ray(sourceCenter, targetCenter);
+        // Subtract the edge offset from the center distance
+        const distanceInPixels = Math.max(centerDistanceInPixels - edgeOffset, 0);
 
-        // console.log({ sourceToken, targetToken, positions }, `token.js Center ${sourceToken.name}: X:${sourceCenter.x} Y:${sourceCenter.y} and ${targetToken.name}: X:${targetCenter.x} Y:${targetCenter.y}`);
+        // Convert the distance in pixels to distance in grid units
+        const distanceInGridUnits = distanceInPixels / gridSize;
 
-        // const ray = new Ray(sourceCenter, targetCenter);
+        // Convert the distance in grid units to the actual game distance
+        const actualDistance = distanceInGridUnits * gridDistance;
 
-        let nx = Math.abs(ray.dx);
-        let ny = Math.abs(ray.dy);
-
-        // Determine the number of straight and diagonal moves
-        let nd = Math.min(nx, ny);
-        let ns = Math.abs(ny - nx);
-        // let lineDistance = (nd + ns);
-        let rayDistance = Math.abs(ray.dx);
-        // let rayDistance = (nd + ns);
-        let range = rayDistance > 0 ? rayDistance - tokenSpace : 0;
-        let tokenReduction = tokenSpace;
-        // angles are slightly different, so if nx is < than ny, we adjust
-        if (nd < ny) {
-            ns = Math.abs(ny - nd);
-            tokenReduction = tokenSpace - nx;
-            range = ns - tokenReduction;
-        }
-
-        // const rayDistance = Math.abs(ray.dx);
-        const between = range > 0 ? Math.floor((range / gridSize) * gridDistance) : 0;
-        if (game.ars?.config?.settings?.debugMode)
-            console.log(`Distance between ${sourceToken.name} and ${targetToken.name} is ${between} ${gridUnits}`);
-        return between;
+        console.log(
+            `${tokenA.name} to ${tokenB.name} = ${actualDistance}`,
+            { gridDistance, gridSize, distanceInPixels },
+            Math.round(actualDistance)
+        );
+        return Math.round(actualDistance);
     }
 
     /**
@@ -787,7 +760,7 @@ export class ARSTokenDocument extends TokenDocument {
      * @param {*} positions
      * @returns
      */
-    async auraManagement(token, t, effect, positions = undefined) {
+    async auraManagement(token, t, effect) {
         if (!token || !t) return;
         if (!t.document) return;
 
@@ -802,12 +775,12 @@ export class ARSTokenDocument extends TokenDocument {
         // }
         if (auraInfo) {
             // if token.object.center doesn't exist, the token is probably being/deleted or loaded in another scene
-            const tokenDistance = token?.object?.center ? token.getDistance(t.document, positions) : Infinity;
+            const tokenDistance = token?.object?.center ? token.getDistance(t.document) : Infinity;
 
             // check that token disposition matches what aura is suppose to effect and they are in the aura
             const activeTarget = auraInfo.faction === 'all' || t.document.disposition === auraInfo.disposition;
 
-            const auraEnable = activeTarget && tokenDistance < auraInfo.distance;
+            const auraEnable = activeTarget && tokenDistance <= auraInfo.distance;
             const auraEffectId = utilitiesManager.createHashFromIds(effect.id, token.actor.id); // `${effect.id}-${token.actor.id}`;
             const auraEffect = t.document.actor.effects.get(auraEffectId);
             // console.log('ARSTokenDocument auraManagement', { token, t, effect, auraEnable, auraEffectId, auraEffect });

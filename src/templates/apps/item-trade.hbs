@@ -17,7 +17,7 @@
                 {{#each trader.inventory as |item index| }}
                     <div class="trade-item flexrow">
                         <div class="item-image"><img src="{{item.img}}" data-tooltip="{{item.name}}" /></div>
-                        <a class="trader-inventory-item" data-uuid="{{item.uuid}}">{{item.name}}</a>
+                        <a class="trader-inventory-item text-trunc" data-uuid="{{item.uuid}}">{{item.name}}</a>
                         <a class="trader-inventory-item-quantity" data-tooltip="Quantity">{{item.system.quantity}}</a>
                     </div>
                 {{/each}}
@@ -35,7 +35,7 @@
                         {{#each trader.offer as |item index| }}
                             <div class="trade-item flexrow">
                                 <div class="item-image"><img src="{{item.img}}" data-tooltip="{{item.name}}" /></div>
-                                <a class="trader-trade-item" data-uuid="{{item.uuid}}">{{item.name}}</a>
+                                <a class="trader-trade-item text-trunc" data-uuid="{{item.uuid}}">{{item.name}}</a>
                                 <a class="trader-trade-item-quantity"
                                     data-tooltip="Quantity offered in trade">{{item.quantity}}</a>
                             </div>
@@ -46,9 +46,9 @@
                 <div style="flex-basis:50px;flex-grow: 0;">
                     <hr />
                     <h3 align="center">Barter Status</h3>
-                    <div style="text-align:center;">
-                        <b style="color:{{#if customer.accepted}}green{{else}}red{{/if}}">{{#if customer.accepted}}Trade
-                                Accepted!
+                    <div
+                        style="text-align:center;border: 3px groove;border-radius: 5px; background-color:{{#if customer.accepted}}green{{else}}red{{/if}};color:white">
+                        <b>{{#if customer.accepted}}Trade Accepted!
                             {{else}}Considering Trade...{{/if}}</b>
                     </div>
                 </div>
