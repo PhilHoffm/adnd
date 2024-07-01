@@ -363,50 +363,50 @@ export class ARSItem extends Item {
      *
      * @param {*} data
      */
-    async _chatRoll(data = {}) {
-        console.log('item.js _chatRoll', { data });
+    // async _chatRoll(data = {}) {
+    //     console.log('item.js _chatRoll', { data });
 
-        const sourceKeyTag = this.uuid;
-        let chatData = {
-            author: game.user.id,
-            speaker: ChatMessage.getSpeaker({ actor: data.sourceActor }),
-            flags: { 'ars.chatCard.sourceId': sourceKeyTag },
-        };
+    //     const sourceKeyTag = this.uuid;
+    //     let chatData = {
+    //         author: game.user.id,
+    //         speaker: ChatMessage.getSpeaker({ actor: data.sourceActor }),
+    //         flags: { 'ars.chatCard.sourceId': sourceKeyTag },
+    //     };
 
-        // console.log("item.js _chatRoll", { data });
+    //     // console.log("item.js _chatRoll", { data });
 
-        const rAG = this.system.actionList[this.system.actions[0]?.name];
-        let cardData = {
-            config: ARS,
-            ...this,
-            item: data.item,
-            sourceActor: data.sourceActor,
-            sourceToken: data.sourceToken,
-            owner: data.sourceActor.id,
-            actions: data.actions,
-            actionGroupData: rAG,
-            actionGroups: this.system.actionList,
-            ...data,
-        };
+    //     const rAG = this.system.actionList[this.system.actions[0]?.name];
+    //     let cardData = {
+    //         config: ARS,
+    //         ...this,
+    //         item: data.item,
+    //         sourceActor: data.sourceActor,
+    //         sourceToken: data.sourceToken,
+    //         owner: data.sourceActor.id,
+    //         actions: data.actions,
+    //         actionGroupData: rAG,
+    //         actionGroups: this.system.actionList,
+    //         ...data,
+    //     };
 
-        // make the popout card for them to view (this is the window card, not the card in chat)
-        const popoutCard = new ARSCardPopout(cardData).render(true);
+    //     // make the popout card for them to view (this is the window card, not the card in chat)
+    //     const popoutCard = new ARSCardPopout(cardData).render(true);
 
-        // check the last message in chat to see if it matches this item, dont reprint if so.
-        let lastMsg = game.messages.contents.length - 1;
-        let lastEntry = game.messages.contents[lastMsg];
-        const lastMsgSourceId = lastEntry?.flags?.ars?.chatCard?.sourceId;
-        if (lastMsgSourceId === sourceKeyTag) {
-            console.warn(`${this.name} is already in the chat output as last message.`);
-            return null;
-        }
-        const templateType = data.type ? data.type : this.type;
-        chatData.content = await renderTemplate(this.chatTemplate[templateType], cardData);
-        return ChatMessage.create(chatData);
-    }
+    //     // check the last message in chat to see if it matches this item, dont reprint if so.
+    //     let lastMsg = game.messages.contents.length - 1;
+    //     let lastEntry = game.messages.contents[lastMsg];
+    //     const lastMsgSourceId = lastEntry?.flags?.ars?.chatCard?.sourceId;
+    //     if (lastMsgSourceId === sourceKeyTag) {
+    //         console.warn(`${this.name} is already in the chat output as last message.`);
+    //         return null;
+    //     }
+    //     const templateType = data.type ? data.type : this.type;
+    //     chatData.content = await renderTemplate(this.chatTemplate[templateType], cardData);
+    //     return ChatMessage.create(chatData);
+    // }
 
-    async _chatRollV2(context = {}) {
-        console.log('item.js _chatRollV2', { context });
+    async _chatRoll(context = {}) {
+        console.log('item.js _chatRoll', { context });
 
         const sourceKeyTag = this.uuid;
         let chatData = {

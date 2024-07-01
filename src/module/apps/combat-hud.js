@@ -113,15 +113,15 @@ export class ARSCombatHUD extends Application {
         super.activateListeners(html);
 
         const btnMiniHud = html.find('.chatCard-roll, .spellCard-roll');
-        const btnMiniHudAction = html.find('.actionCard-roll');
+        // const btnMiniHudAction = html.find('.actionCard-roll');
         const btnActionCardRollV2 = html.find('.actionCard-rollV2');
 
         const hudInitiativeControl = html.find('.initiative-control');
 
-        // Actions...
-        btnMiniHudAction.click((e) => {
-            this.actor.sheet._actionChatRoll.bind(this.actor.sheet)(e);
-        });
+        // // Actions...
+        // btnMiniHudAction.click((e) => {
+        //     this.actor.sheet._actionChatRoll.bind(this.actor.sheet)(e);
+        // });
 
         // weapon/skills/spells...
         btnMiniHud.click((e) => {
@@ -129,7 +129,7 @@ export class ARSCombatHUD extends Application {
         });
 
         btnActionCardRollV2.click((e) => {
-            this.actor.sheet._actionChatRollV2.bind(this.actor.sheet)(e);
+            this.actor.sheet._actionChatRoll.bind(this.actor.sheet)(e);
         });
 
         /**

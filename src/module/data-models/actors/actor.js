@@ -330,13 +330,21 @@ export class actorDataSchema extends arsBaseDataModel {
                 }),
             }),
 
+            // generic properties used for various things.
             properties: new fields.ArrayField(new fields.StringField()),
+            // mods data from effects/etc
             mods: new fields.ObjectField(),
+            // combat matrix for v0/1
             matrix: new fields.ArrayField(new fields.ObjectField()),
+            // current ranks/levels
             rank: new fields.ObjectField(),
+            // data points for trading between players with request trade
             tradeInfo: new fields.ObjectField(),
+            // old actions, can be removed in v13
             actions: new fields.ArrayField(new fields.ObjectField()),
+            // name shown when not identified
             alias: new fields.StringField({ default: '' }),
+            // actions within actionGroups
             actionGroups: new fields.ArrayField(new fields.ObjectField(), { required: true }),
         };
     }

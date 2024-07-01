@@ -2801,7 +2801,18 @@ export function createHashFromIds(effectId, actorId) {
     return uniqueId;
 }
 
-export async function dothis() {
+/**
+ * Convert the old *.system.actions to the new *.system.actionGroups
+ *
+ * Incase something is missed in a migration this can be used.
+ *
+ * This is safe to use as it will only convert items that do not
+ * have a *.system.actionGroup but do have .actions.
+ *
+ *
+ * This can be removed after v13 probably
+ */
+export async function ConvertOldActionsManually() {
     /**
      * this is the code used to convert old actions to new style
      *
@@ -2812,7 +2823,6 @@ export async function dothis() {
      * const t1 = game.ars.ARSActionGroup.serializeGroups(ag1);
      *
      * _token.actor.update({'system.actionGroups':t1})
-     *
      *
      */
     ui.notifications.info(`Starting action to actionV2...`);

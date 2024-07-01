@@ -1012,8 +1012,7 @@ export class ARSItemSheet extends ItemSheet {
      */
     async _actionChatRoll(event) {
         const actionGroup = event.currentTarget.closest('li.action-header').dataset.actionGroup;
-        // console.log("item-sheet.js _actionChatRoll", { event, actionGroup });
-        // console.log("item-sheet.js _actionChatRoll", this);
+
 
         if (this.item.isOwned) {
             // items need to be owned to trigger an action on them

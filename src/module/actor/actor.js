@@ -1797,54 +1797,54 @@ export class ARSActor extends Actor {
      *
      * @param {*} data
      */
-    async _chatRoll(data = {}, actionSource = this) {
-        const actionKeyTag = `${this.id}_${data.actionGroup}`;
-        let chatData = {
-            speaker: ChatMessage.getSpeaker({ actor: this }),
-            author: game.user.id,
-            flags: { 'ars.chatCard.sourceId': actionKeyTag },
-        };
+    // async _chatRoll(data = {}, actionSource = this) {
+    //     const actionKeyTag = `${this.id}_${data.actionGroup}`;
+    //     let chatData = {
+    //         speaker: ChatMessage.getSpeaker({ actor: this }),
+    //         author: game.user.id,
+    //         flags: { 'ars.chatCard.sourceId': actionKeyTag },
+    //     };
 
-        const token = this.getToken();
+    //     const token = this.getToken();
 
-        // console.log("actor.js _chatRoll this ", this);
-        // console.log("actor.js _chatRoll token===================", { token });
-        console.log('actor.js _chatRoll', { data, actionSource });
+    //     // console.log("actor.js _chatRoll this ", this);
+    //     // console.log("actor.js _chatRoll token===================", { token });
+    //     console.log('actor.js _chatRoll', { data, actionSource });
 
-        const actions = data.actionGroup
-            ? actionSource.system.actionList[data.actionGroup].actions
-            : actionSource.system.actionList;
-        const rAG = actionSource.system.actionList[data.actionGroup];
+    //     const actions = data.actionGroup
+    //         ? actionSource.system.actionList[data.actionGroup].actions
+    //         : actionSource.system.actionList;
+    //     const rAG = actionSource.system.actionList[data.actionGroup];
 
-        let cardData = {
-            actionGroupData: rAG,
-            actionGroups: actionSource.system.actionList,
-            ...data,
-            actions: actions,
-            config: ARS,
-            ...this,
-            item: data.item,
-            owner: this.id,
-            sourceActor: this,
-            sourceToken: token,
-        };
+    //     let cardData = {
+    //         actionGroupData: rAG,
+    //         actionGroups: actionSource.system.actionList,
+    //         ...data,
+    //         actions: actions,
+    //         config: ARS,
+    //         ...this,
+    //         item: data.item,
+    //         owner: this.id,
+    //         sourceActor: this,
+    //         sourceToken: token,
+    //     };
 
-        const popoutCard = new ARSCardPopout(cardData).render(true);
+    //     const popoutCard = new ARSCardPopout(cardData).render(true);
 
-        // check the last message in chat to see if it matches this item, dont reprint if so.
-        let lastMsg = game.messages.contents.length - 1;
-        let lastEntry = game.messages.contents[lastMsg];
-        const lastMsgSourceId = lastEntry?.flags?.ars?.chatCard?.sourceId;
-        if (lastMsgSourceId === actionKeyTag) {
-            console.warn(`${data.actionGroup} is already in the chat output as last message.`);
-            return null;
-        }
+    //     // check the last message in chat to see if it matches this item, dont reprint if so.
+    //     let lastMsg = game.messages.contents.length - 1;
+    //     let lastEntry = game.messages.contents[lastMsg];
+    //     const lastMsgSourceId = lastEntry?.flags?.ars?.chatCard?.sourceId;
+    //     if (lastMsgSourceId === actionKeyTag) {
+    //         console.warn(`${data.actionGroup} is already in the chat output as last message.`);
+    //         return null;
+    //     }
 
-        chatData.content = await renderTemplate(this.chatTemplate[data.type], cardData);
-        return ChatMessage.create(chatData);
-    }
+    //     chatData.content = await renderTemplate(this.chatTemplate[data.type], cardData);
+    //     return ChatMessage.create(chatData);
+    // }
 
-    async _chatRollV2(context = {}, actionSource = this) {
+    async _chatRoll(context = {}, actionSource = this) {
         const actionKeyTag = `${this.id}_${context.actionGroup.name}`;
         let chatData = {
             speaker: ChatMessage.getSpeaker({ actor: this }),
@@ -1854,7 +1854,7 @@ export class ARSActor extends Actor {
 
         const token = this.getToken();
 
-        console.log('actor.js _chatRollV2', { context, actionSource });
+        console.log('actor.js _chatRoll', { context, actionSource });
 
         let cardData = {
             actionV2: true,

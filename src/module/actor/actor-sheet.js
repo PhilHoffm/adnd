@@ -649,7 +649,7 @@ export class ARSActorSheet extends ActorSheet {
             btnSaveCheck = html.find('.save-check'),
             btnSpellCardRoll = html.find('.spellCard-roll'),
             btnChatCardRoll = html.find('.chatCard-roll'),
-            btnActionCardRoll = html.find('.actionCard-roll'),
+            // btnActionCardRoll = html.find('.actionCard-roll'),
             btnActionCardRollV2 = html.find('.actionCard-roll-V2'),
             btnEffectControl = html.find('.effect-control'),
             btnMemorizationControls = html.find('.memorization-controls'),
@@ -959,13 +959,13 @@ export class ARSActorSheet extends ActorSheet {
             // Roll handlers, click handlers, etc. would go here.
             btnSpellCardRoll.click(this._itemChatRoll.bind(this));
             btnChatCardRoll.click(this._itemChatRoll.bind(this));
+            // btnActionCardRoll.click(
+            //     // direct action roll
+            //     this._actionChatRoll.bind(this)
+            // );
             btnActionCardRoll.click(
                 // direct action roll
                 this._actionChatRoll.bind(this)
-            );
-            btnActionCardRollV2.click(
-                // direct action roll
-                this._actionChatRollV2.bind(this)
             );
 
             // Active Effect management
@@ -2153,31 +2153,31 @@ export class ARSActorSheet extends ActorSheet {
      *
      * @param {*} event
      */
+    // async _actionChatRoll(event) {
+    //     const li = event.currentTarget.closest('li');
+    //     const actionGroup = li.dataset.actionGroup;
+    //     const actionGroupId = li.dataset.actionGroupId;
+    //     const itemId = li.dataset.sourceitemId;
+
+    //     let item;
+    //     if (itemId) {
+    //         item = this.actor.getEmbeddedDocument('Item', itemId);
+    //     }
+
+    //     const data = {
+    //         actionGroup: actionGroup,
+    //         type: 'action',
+    //         item: item,
+    //         event: event,
+    //     };
+
+    //     const actionSource = item ? item : this.actor;
+
+    //     this.actor._chatRoll(data, actionSource);
+    // }
+
     async _actionChatRoll(event) {
-        const li = event.currentTarget.closest('li');
-        const actionGroup = li.dataset.actionGroup;
-        const actionGroupId = li.dataset.actionGroupId;
-        const itemId = li.dataset.sourceitemId;
-
-        let item;
-        if (itemId) {
-            item = this.actor.getEmbeddedDocument('Item', itemId);
-        }
-
-        const data = {
-            actionGroup: actionGroup,
-            type: 'action',
-            item: item,
-            event: event,
-        };
-
-        const actionSource = item ? item : this.actor;
-
-        this.actor._chatRoll(data, actionSource);
-    }
-
-    async _actionChatRollV2(event) {
-        console.log('actor-sheet.js _actionChatRollV2', { event });
+        console.log('actor-sheet.js _actionChatRoll', { event });
         const li = event.currentTarget.closest('li');
         const actionGroupId = li.dataset.actionGroupId;
         const itemId = li.dataset.sourceitemId;
@@ -2202,7 +2202,7 @@ export class ARSActorSheet extends ActorSheet {
 
         // const actionSource = item ? item : this.actor;
 
-        this.actor._chatRollV2(context, source);
+        this.actor._chatRoll(context, source);
     }
 
     /**
@@ -2274,7 +2274,7 @@ export class ARSActorSheet extends ActorSheet {
             } else {
                 // chatCard for actions/etc
                 // if (game.ars.config.settings.useActionV2)
-                item._chatRollV2(data);
+                item._chatRoll(data);
                 // else item._chatRoll(data);
             }
         }
