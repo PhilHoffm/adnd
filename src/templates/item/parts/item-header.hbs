@@ -57,7 +57,7 @@
 
         {{#includes item.type 'item||container||armor||weapon||potion||spell||currency'}}
             <div class="item-titles">
-                <div class="flexrow item-header item-header-titles">
+                <div class="flexrow general-header">
                     <div class="item-quantity short-number">
                         <label class="resource-label">Quantity</label>
                     </div>
@@ -124,6 +124,29 @@
                     {{/if}}
                 {{/if}}
             </div>
+
+            {{#if (eq item.type 'container')}}
+                <div class="flexrow general-header">
+                    {{!-- titles --}}
+                    <div class="item-quantity short-number">
+                        <label class="resource-label">Max Capacity</label>
+                    </div>
+                    <div class="item-quantity short-number">
+                        <label class="resource-label">Weight Reduction</label>
+                    </div>
+                </div>
+                <div class="flexrow">
+                    {{!-- inputs --}}
+                    {{#if item.isIdentified}}
+                        <input type="number" name="system.capacity.max" value="{{system.capacity.max}}"
+                            data-dtype="Number" />
+                        <input type="number" name="system.capacity.weightreduction"
+                            value="{{system.capacity.weightreduction}}" data-dtype="Number" />
+                    {{else}}
+                        <div></div>
+                    {{/if}}
+                </div>
+            {{/if}}
         {{/includes}}
     </div>
 
