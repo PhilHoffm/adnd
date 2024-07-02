@@ -157,9 +157,9 @@ export class ARSItem extends Item {
                     // this.actor.items don't exist during certain phases but eventually do.
                 }
             }
-            if (this.system.capacity?.weightreduction) {
-                capacityCarried = (capacityCarried * this.system.capacity.weightreduction) / 100;
-            }
+            // if (this.system.capacity?.weightreduction) {
+            //     capacityCarried = (capacityCarried * this.system.capacity.weightreduction) / 100;
+            // }
             const roundedCarryWeight = parseFloat(capacityCarried).toFixed(2) || 0;
 
             let overloaded = false;

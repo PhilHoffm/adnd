@@ -267,7 +267,7 @@ export class ARSActor extends Actor {
             carriedweight += count * weight;
             if (item.containedIn && item.containedIn.system.capacity?.weightreduction) {
                 const weightreduction = item.containedIn.system.capacity.weightreduction;
-                carriedweight = (carriedweight * weightreduction) / 100;
+                carriedweight = (carriedweight *(100- weightreduction)) / 100;
             }
         });
 
