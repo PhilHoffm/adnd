@@ -43,9 +43,16 @@
             0,
             0
         ],
+        "psionic": {
+            "disciplines": 0,
+            "sciences": 0,
+            "devotions": 0,
+            "defenceModes": 0
+        },
         "casterlevel": {
             "arcane": 0,
-            "divine": 0
+            "divine": 0,
+            "psionic": 1
         }
     },
     "saveCheck": {

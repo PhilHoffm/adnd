@@ -995,6 +995,7 @@
             "race": "Race",
             "skill": "Skill",
             "spell": "Spell",
+            "power": "Power",
             "weapon": "Weapon"
         }
     }

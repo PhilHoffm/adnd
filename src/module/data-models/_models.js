@@ -17,6 +17,7 @@ export { default as background } from './items/background.js';
 export { default as encounter } from './items/encounter.js';
 export { default as skill } from './items/skill.js';
 export { default as spell } from './items/spell.js';
+export { default as power } from './items/power.js';
 export { default as weapon } from './items/weapon.js';
 export { default as armor } from './items/armor.js';
 export { default as class } from './items/class.js';

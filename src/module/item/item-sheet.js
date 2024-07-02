@@ -905,6 +905,10 @@ export class ARSItemSheet extends ItemSheet {
                         rankBundle[previousRank].casterlevel['divine'] > 0
                             ? rankBundle[previousRank].casterlevel['divine'] + 1
                             : 0;
+                    newRank.casterlevel['psionic'] =
+                    rankBundle[previousRank].casterlevel['psionic'] > 0
+                        ? rankBundle[previousRank].casterlevel['psionic'] + 1
+                        : 0;
                     newRank.title = '';
                 } else {
                     newRank = foundry.utils.deepClone(game.ars.templates['rank']);

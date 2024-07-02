@@ -23,8 +23,9 @@
             "potion",
             "proficiency",
             "race",
-            "spell",
+            "spell",           
             "skill",
+            "power",
             "weapon"
         ],
 
@@ -32,7 +33,7 @@
         "class": {},
         "armor": {},
         "weapon": {},
-        "spell": {},
+        "spell": {},       
         "bundle": {},
         "ability": {},
         "race": {},
@@ -42,6 +43,7 @@
         "background": {},
         "encounter": {},
         "potion": {},
-        "skill": {}
+        "skill": {},
+        "power": {}
     }
 }
