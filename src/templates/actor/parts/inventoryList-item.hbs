@@ -27,9 +27,9 @@
                                 lb)</a>{{/if}}
                         {{#if (and (eq item.type 'spell') (eq item.system.type "Arcane") )}}
                             {{#unless item.system.learned}}
-                                <span style="color:crimson;">
+                               <a class="btn-learn-magic" style="color:crimson;">
                                     (<b>{{localize "ARS.notlearned"}}</b>)
-                                </span>
+                                </a>
                             {{/unless}}
                         {{/if}}
                     </div>
