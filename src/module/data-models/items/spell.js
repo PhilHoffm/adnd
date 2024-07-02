@@ -10,8 +10,8 @@ export default class ARSItemSpell extends itemDataSchema {
             type: new fields.StringField({ default: 'Arcane' }),
             level: new fields.NumberField({ required: true, default: 1 }),
             learned: new fields.BooleanField({ default: false }),
-            school: new fields.StringField({ default: '', nullable: true }),
-            sphere: new fields.StringField({ default: '', nullable: true }),
+            school: new fields.StringField({ default: '', nullable: true, required: false }),
+            sphere: new fields.StringField({ default: '', nullable: true, required: false }),
             range: new fields.StringField({ default: '' }),
             components: new fields.SchemaField({
                 verbal: new fields.BooleanField({ default: true }),

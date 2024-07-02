@@ -459,12 +459,13 @@ export async function chatAction(event) {
 
             break;
 
+        //BUG: Look at this and resolve
         case 'ability-roll':
             if (sourceAction) {
                 let abilityCheckFormula = sourceAction.abilityCheck.formula
                     ? (await utilitiesManager.evaluateFormulaValue(
-                          this.action.abilityCheck.formula,
-                          this.actor.getRollData()
+                          sourceAction.abilityCheck.formula,
+                          sourceActor.getRollData()
                       )) || 'd20'
                     : 'd20';
                 const autoAbilityCheckOnAttack = new ARSDice(sourceToken ?? sourceActor, sourceAction, {

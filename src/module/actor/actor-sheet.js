@@ -650,7 +650,7 @@ export class ARSActorSheet extends ActorSheet {
             btnSpellCardRoll = html.find('.spellCard-roll'),
             btnChatCardRoll = html.find('.chatCard-roll'),
             // btnActionCardRoll = html.find('.actionCard-roll'),
-            btnActionCardRollV2 = html.find('.actionCard-roll-V2'),
+            btnActionCardRoll = html.find('.actionCard-roll-V2'),
             btnEffectControl = html.find('.effect-control'),
             btnMemorizationControls = html.find('.memorization-controls'),
             btnMemspellSelect = html.find('.memspell-select'),
@@ -2177,7 +2177,7 @@ export class ARSActorSheet extends ActorSheet {
     // }
 
     async _actionChatRoll(event) {
-        console.log('actor-sheet.js _actionChatRoll', { event });
+        // console.log('actor-sheet.js _actionChatRoll', { event });
         const li = event.currentTarget.closest('li');
         const actionGroupId = li.dataset.actionGroupId;
         const itemId = li.dataset.sourceitemId;

@@ -254,6 +254,25 @@ export class ARSActor extends Actor {
         return '';
     }
 
+    get carriedweight() {
+        // calculate weight carried/encumbrance
+        const weightItems = this.items.filter((item) => {
+            return ['equipped', 'carried'].includes(item.system?.location?.state);
+        });
+
+        let carriedweight = 0;
+        weightItems.forEach((item) => {
+            const count = parseFloat(item.system?.quantity) || 0;
+            const weight = parseFloat(item.system?.weight) || 0;
+            carriedweight += count * weight;
+            if (item.containedIn && item.containedIn.system.capacity?.weightreduction) {
+                const weightreduction = item.containedIn.system.capacity.weightreduction;
+                carriedweight = (carriedweight *(100- weightreduction)) / 100;
+            }
+        });
+
+        return carriedweight;
+    }
     /**
      * get the variant 2 style optional natural weapon initiative modifiers for size
      */
@@ -1427,12 +1446,11 @@ export class ARSActor extends Actor {
             })
             .sort(utilitiesManager.sortByRecordName);
 
-            
         data.abilities = this.items
-        .filter(function (item) {
-            return item.type === 'ability';
-        })
-        .sort(utilitiesManager.sortByRecordName);
+            .filter(function (item) {
+                return item.type === 'ability';
+            })
+            .sort(utilitiesManager.sortByRecordName);
 
         data.skills = this.items
             .filter(function (item) {
@@ -1547,30 +1565,35 @@ export class ARSActor extends Actor {
             );
         });
 
-        // calculate weight carried/encumbrance
-        const weightItems = this.items.filter((item) => {
-            return ['equipped', 'carried'].includes(item.system?.location?.state);
-        });
+        // // calculate weight carried/encumbrance
+        // const weightItems = this.items.filter((item) => {
+        //     return ['equipped', 'carried'].includes(item.system?.location?.state);
+        // });
 
-        let carriedweight = 0;
-        weightItems.forEach((item) => {
-            const count = parseFloat(item.system?.quantity) || 0;
-            const weight = parseFloat(item.system?.weight) || 0;
-            carriedweight += count * weight;
-        });
+        // let carriedweight = 0;
+        // weightItems.forEach((item) => {
+        //     const count = parseFloat(item.system?.quantity) || 0;
+        //     const weight = parseFloat(item.system?.weight) || 0;
+        //     carriedweight += count * weight;
+        //     if (item.containedIn && item.system.capacity?.weightreduction) {
+        //         const weightreduction = item.system.capacity.weightreduction;
+        //         carriedweight = (carriedweight * weightreduction) / 100;
+        //     }
+        // });
 
-        //add coin weight carried
-        if (game.ars.config.settings.encumbranceIncludeCoin) {
-            const coinWeight = 1 / ARS.currencyWeight[game.ars.config.settings.systemVariant];
-            let coinCount = 0;
-            for (const coin in this.system.currency) {
-                if (!isNaN(this.system.currency[coin])) coinCount += parseInt(this.system.currency[coin]) || 0;
-            }
-            if (coinCount) {
-                const coinTotalWeight = coinCount * coinWeight;
-                carriedweight += coinTotalWeight;
-            }
-        }
+        // dont need this, they can just uncarry their coins
+        // //add coin weight carried
+        // if (game.ars.config.settings.encumbranceIncludeCoin) {
+        //     const coinWeight = 1 / ARS.currencyWeight[game.ars.config.settings.systemVariant];
+        //     let coinCount = 0;
+        //     for (const coin in this.system.currency) {
+        //         if (!isNaN(this.system.currency[coin])) coinCount += parseInt(this.system.currency[coin]) || 0;
+        //     }
+        //     if (coinCount) {
+        //         const coinTotalWeight = coinCount * coinWeight;
+        //         carriedweight += coinTotalWeight;
+        //     }
+        // }
 
         // osric/1e have a 150 base + str allow
         // 2e uses value listed
@@ -1587,7 +1610,7 @@ export class ARSActor extends Actor {
         }
 
         this.maxWeight = maxWeight;
-        this.carriedweight = Number(carriedweight).toFixed(2);
+        // this.carriedweight = Number(carriedweight).toFixed(2);
 
         this.dailyprovisions = {
             food: this.system.details?.provisions?.food

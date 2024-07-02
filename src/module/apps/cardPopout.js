@@ -7,7 +7,7 @@ export class ARSCardPopout extends Application {
     // export class ARSCardPopout extends HandlebarsApplicationMixin(ApplicationV2) {
     constructor(context, options = {}) {
         const _mousePosOffset = 50;
-        console.log('ARSCardPopout constructor', { context, options });
+        // console.log('ARSCardPopout constructor', { context, options });
         super(options); // Ensure the parent class is designed to handle the options
 
         // Validating context object
@@ -53,7 +53,7 @@ export class ARSCardPopout extends Application {
         this.position.left = context.event.clientX + _mousePosOffset;
         this.position.top = context.event.clientY + _mousePosOffset;
 
-        console.log('ARSCardPopout constructor', this);
+        // console.log('ARSCardPopout constructor', this);
     }
 
     // //appV2 specific

@@ -21,9 +21,10 @@
             <div class="item-name text-trunc {{item.css}} item-preview">
                 <h4>
                     <div class="inventory-item-name">
-                        {{item.name}}{{#if (eq item.type 'container')}} (carries
-                            {{item.capacity.value}}
-                            lb){{/if}}
+                        {{item.name}}{{#if (eq item.type 'container')}} <a
+                                style="{{#if item.capacity.overloaded}}color:red{{/if}}">({{#if item.capacity.overloaded}}OVERFLOWING{{else}}carries{{/if}}
+                                {{item.capacity.value}}
+                                lb)</a>{{/if}}
                         {{#if (and (eq item.type 'spell') (eq item.system.type "Arcane") )}}
                             {{#unless item.system.learned}}
                                 <span style="color:crimson;">

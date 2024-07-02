@@ -1264,11 +1264,11 @@ export async function cleanStaleSheetLocks(sheet) {
  * @returns
  */
 export async function rollInitiativeWithSpeed(actor, item, manualRoll = false) {
-    console.log('utilities.js rollInitiativeWithSpeed', {
-        actor,
-        item,
-        manualRoll,
-    });
+    // console.log('utilities.js rollInitiativeWithSpeed', {
+    //     actor,
+    //     item,
+    //     manualRoll,
+    // });
     const initiativeUseSpeed = game.settings.get('ars', 'initiativeUseSpeed');
     if (initiativeUseSpeed && item && actor.getCombatant() && (!actor.initiative || (actor.initiative && manualRoll))) {
         const combatant = actor.getCombatant();
@@ -2868,3 +2868,4 @@ export async function ConvertOldActionsManually() {
     }
     ui.notifications.info(`...DONE`);
 }
+
