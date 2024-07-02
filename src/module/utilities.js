@@ -2829,9 +2829,10 @@ export async function ConvertOldActionsManually() {
 
     // convert the bundle to actionGroups
     async function processObject(obj) {
-        console.log(`Processing object ${obj.name}...`);
+        // console.log(`Processing object ${obj.name}...`);
         if (obj.system.actions.length && !obj.system.actionGroups?.length) {
             // console.log(`Processing ${obj.name}'s actions to actionsV2`, { obj });
+
             obj.actionGroups = game.ars.ARSAction.convertFromActionBundle(obj, obj.system.actions);
             await game.ars.ARSActionGroup.saveAll(obj);
         } else if (obj.system.actionGroups?.length) {
@@ -2866,6 +2867,5 @@ export async function ConvertOldActionsManually() {
     for (const item of game.items) {
         await processObject(item);
     }
-    ui.notifications.info(`...DONE`);
+    ui.notifications.info(`...DONE`, { permanent: true });
 }
-

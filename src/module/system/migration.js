@@ -15,6 +15,8 @@ export async function migrationChecks() {
     const _MIGRATE_VERSION = '2024.06.12';
     const systemCurrentVersion = game.settings.get('ars', 'systemCurrentVersion') || game.system.version;
     const needsMigration = foundry.utils.isNewerVersion(_MIGRATE_VERSION, systemCurrentVersion) && totalDocuments !== 0;
+    // const needsMigration = false;
+
     console.log(
         'migration.js migrationChecks',
         { _MIGRATE_VERSION, systemCurrentVersion, needsMigration },

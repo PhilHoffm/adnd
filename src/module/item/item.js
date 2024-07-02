@@ -173,6 +173,12 @@ export class ARSItem extends Item {
                 names: containedNames.join('+'),
                 overloaded,
             };
+        } else {
+            this.capacity = {
+                value: 0,
+                names: '',
+                overloaded: false,
+            };
         }
 
         this.contains = contains;
