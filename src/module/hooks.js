@@ -497,7 +497,7 @@ export default function () {
             worldTime,
             advanceTime,
         });
-        if (game.user.isGM) {
+        if (game.user.isDM) {
             await effectManager.manageEffectExpirations(worldTime);
         }
     });
