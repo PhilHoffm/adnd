@@ -5,13 +5,13 @@
             <label>{{ localize "ARS.classname" }}</label>
         </div>
         <div class="character-class character-browser-director resource" data-type="class" style="padding-right: 10px;">
-            {{#if system.classname}}{{system.classname}}{{else}}{{localize 'ARS.clicktoadd'}}{{/if}}
+            {{#if system.classname}}{{system.classname}}{{else}}<a>{{localize 'ARS.clicktoadd'}}</a>{{/if}}
         </div>
         <div>
             <label>{{ localize "ARS.race" }}</label>
         </div>
         <div class="character-race character-browser-director resource" data-type="race">
-            {{#if @root.actor.racename}}{{@root.actor.racename}}{{else}}{{localize 'ARS.clicktoadd'}}{{/if}}
+            {{#if @root.actor.racename}}{{@root.actor.racename}}{{else}}<a>{{localize 'ARS.clicktoadd'}}</a>{{/if}}
         </div>
     </div>
     <div class="flexrow">
@@ -25,7 +25,7 @@
             <label>{{ localize "ARS.background" }}</label>
         </div>
         <div class="character-background character-browser-director resource" data-type="background">
-            {{#if system.backgroundname}}{{system.backgroundname}}{{else}}{{localize 'ARS.clicktoadd'}}{{/if}}
+            {{#if system.backgroundname}}{{system.backgroundname}}{{else}}<a>{{localize 'ARS.clicktoadd'}}</a>{{/if}}
         </div>
     </div>
 

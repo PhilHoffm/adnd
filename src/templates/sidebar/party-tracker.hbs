@@ -57,12 +57,16 @@
             </nav>
             <nav class="list flexcol">
                 {{#each members as |member| }}
+                <div class="tracker-entry-bar">
+
+                    <img class="token-image" src="{{member.img}}" data-tooltip="{{member.name}}" />
+
                     <li class="entry actor flexrow" data-index="{{index}}" data-id="{{member.id}}">
-                        <img class="token-image" src="{{member.img}}" data-tooltip="{{member.name}}" />
+
                         <span class="member">{{member.name}}</span>
                         {{#if member.flags.world.henchman}} <i
-                                data-tooltip="Member is a henchman getting reduced experience awards"
-                                class="control henchman fas fa-user-check"></i>{{/if}}
+                            data-tooltip="Member is a henchman getting reduced experience awards"
+                            class="control henchman fas fa-user-check"></i>{{/if}}
                         <a class="member-configure control" data-tooltip="Adjust henchman status"><i
                                 class="fas fa-cog"></i></a>
                         <a class="member-longrest control" data-tooltip="Long rest for member"><i
@@ -76,6 +80,8 @@
                         {{member.system.attributes.hp.value}}, {{localize "ARS.moveabbrv"}}:
                         {{member.system.attributes.movement.value}} {{member.system.attributes.movement.unit}}
                     </div>
+                </div>
+
                 {{/each}}
             </nav>
         </div>
@@ -94,35 +100,34 @@
             </nav>
             <nav class="list flexcol">
                 {{#if awards.length}}
-                    <div class="general-subheader award-titles">
-                        <li class="flexrow">
-                            <div class="award-xp">XP</div>
-                            <div class="text-trunc">{{localize "ARS.party.description"}}</div>
-                            <div style="flex: 0 0 100px; max-width: 100px;">{{localize "ARS.party.destination"}}</div>
-                            <div class="control"></div>
-                        </li>
-                    </div>
+                <div class="general-subheader award-titles">
+                    <li class="flexrow">
+                        <div class="award-xp">XP</div>
+                        <div class="text-trunc">{{localize "ARS.party.description"}}</div>
+                        <div style="flex: 0 0 100px; max-width: 100px;">{{localize "ARS.party.destination"}}</div>
+                        <div class="control"></div>
+                    </li>
+                </div>
                 {{/if}}
                 {{#each awards as |award index|}}
-                    <li class="flexrow" data-index="{{index}}">
-                        <div>
-                            <input class="award-xp" type="number" value="{{award.xp}}" data-dtype="Number" />
-                        </div>
-                        <div class="text-trunc">
-                            <input class="award-text" type="text" value="{{award.text}}"
-                                placeholder="Award description" />
-                        </div>
-                        <div style="flex: 0 0 100px; max-width: 100px;">
-                            <select class="award-destination">
+                <li class="flexrow" data-index="{{index}}">
+                    <div>
+                        <input class="award-xp" type="number" value="{{award.xp}}" data-dtype="Number" />
+                    </div>
+                    <div class="text-trunc">
+                        <input class="award-text" type="text" value="{{award.text}}" placeholder="Award description" />
+                    </div>
+                    <div style="flex: 0 0 100px; max-width: 100px;">
+                        <select class="award-destination">
 
-                                <option value="">{{localize "ARS.party.party"}}</option>
-                                {{selectOptions ../members selected=targetId valueAttr="id" labelAttr="name" localize=true}}
-                            </select>
-                        </div>
-                        <div class="control">
-                            <a class="award-delete" data-tooltip="Delete award"><i class="fas fa-minus"></i></a>
-                        </div>
-                    </li>
+                            <option value="">{{localize "ARS.party.party"}}</option>
+                            {{selectOptions ../members selected=targetId valueAttr="id" labelAttr="name" localize=true}}
+                        </select>
+                    </div>
+                    <div class="control">
+                        <a class="award-delete" data-tooltip="Delete award"><i class="fas fa-minus"></i></a>
+                    </div>
+                </li>
                 {{/each}}
             </nav>
         </div>
@@ -136,10 +141,10 @@
             </nav>
             <nav class="list flexcol">
                 {{#each logs as |log index|}}
-                    <span data-index="{{index}}">
-                        <div class="date">[{{log.date}}]</div>
-                        <div class="log"> {{log.text}}</div>
-                    </span>
+                <span data-index="{{index}}">
+                    <div class="date">[{{log.date}}]</div>
+                    <div class="log"> {{log.text}}</div>
+                </span>
                 {{/each}}
             </nav>
         </div>
