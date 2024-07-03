@@ -189,7 +189,9 @@ export class ARSDice {
             this._playAudioCheck(abilityRollCheck.success, abilityRollCheck.rollMode);
 
             this._sendCheckResultsMessage(abilityRollCheck);
+            
             // console.log('dice.js makeAbilityCheckRoll', { abilityRollCheck });
+           
         }
 
         if (!game.user.targets.size) {
@@ -234,6 +236,7 @@ export class ARSDice {
         this._playAudioCheck(skillCheck.success, skillCheck.rollMode);
         this._sendCheckResultsMessage(skillCheck);
         // console.log('dice.js makeSkillRoll', { skillCheck });
+        return skillCheck;
     }
     /**
      * Make a save check

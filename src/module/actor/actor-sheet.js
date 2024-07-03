@@ -675,7 +675,8 @@ export class ARSActorSheet extends ActorSheet {
             btnToggleItemIdentified = html.find('.item-show-identified'),
             btnItemQuantity = html.find('.item-quantity-control'),
             btnCharacterBrowserDirector = html.find('.character-browser-director'),
-            btnCreateItem = html.find('.item-create');
+            btnCreateItem = html.find('.item-create'),
+            btnLearnMagic = html.find('.btn-learn-magic'); 
 
         // do this so the search box is default collapsed view
         searchControls.toggle();
@@ -944,6 +945,47 @@ export class ARSActorSheet extends ActorSheet {
                 new ARSDice(this.actor, tempItem, {
                     event: event,
                 }).makeSkillRoll();
+            });
+
+            // learn magic automation
+            btnLearnMagic.click(async function (event) {
+                event.stopImmediatePropagation();
+
+                const element = event.currentTarget;
+                const li = element.closest('li');
+                const itemId = li.dataset.id;
+                const rollFormula = 'd100';
+                const rollType = 'descending';                
+                const targetValue = actor.system.abilities.int.chance;
+                const item = await actor.getEmbeddedDocument('Item', itemId);
+                const spellName = item.name;
+                const name = `Learn Magic ( ${spellName} )`;
+
+                // Prepare the temp skill item
+                const itemData = {
+                    name: name,
+                    type: 'skill',
+                    img: 'icons/skills/trades/academics-book-study-purple.webp',
+                    system: {
+                        features: {
+                            type: rollType,
+                            target: targetValue,
+                            ability: 'none',
+                            formula: rollFormula,
+                        },
+                    },
+                };
+
+                const tempItem = new ARSItem(itemData, { temporary: true });
+                const skillCheck = await new ARSDice(actor, tempItem, {
+                    event: event,
+                }).makeSkillRoll();
+                 
+                if (skillCheck.success) {
+                    item.update({
+                        'system.learned': true,
+                    });
+                }
             });
 
             btnSaveCheck.click((event) => {
