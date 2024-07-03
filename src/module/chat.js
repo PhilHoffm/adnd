@@ -458,7 +458,7 @@ export async function chatAction(event) {
             );
 
             break;
-        
+
         case 'ability-roll':
             if (sourceAction) {
                 let abilityCheckFormula = sourceAction.abilityCheck.formula ? sourceAction.abilityCheck.formula : '1d20';

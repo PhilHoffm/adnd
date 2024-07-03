@@ -267,7 +267,7 @@ export class ARSActor extends Actor {
             carriedweight += count * weight;
             if (item.containedIn && item.containedIn.system.capacity?.weightreduction) {
                 const weightreduction = item.containedIn.system.capacity.weightreduction;
-                carriedweight = (carriedweight *(100- weightreduction)) / 100;
+                carriedweight = (carriedweight * (100 - weightreduction)) / 100;
             }
         });
 
@@ -401,7 +401,7 @@ export class ARSActor extends Actor {
             // Check if the item has a 'type' property in its system object
             if (item.system.type) {
                 // Split the type string by commas and add to the types array
-                const splits = item.system.type.split(',').map((type) => type.trim());
+                const splits = item.system.type.split(',').map((type) => type.trim().toLowerCase());
                 types = types.concat(splits);
             }
         }

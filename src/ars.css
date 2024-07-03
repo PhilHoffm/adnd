@@ -171,6 +171,10 @@ ol.subdirectory {
   opacity: 1;
 }
 
+img {
+  border-radius: 5px;
+}
+
 #sidebar.app,
 .app.tab.sidebar-tab.sidebar-popout,
 .journal-sheet {
@@ -201,41 +205,6 @@ ol.subdirectory {
   background: var(--ars_purple_dark_header);
 }
 
-.message-header.flexrow {
-  padding: 3px;
-}
-
-.attack-text-breakdown {
-  display: flex;
-}
-
-.message-sender > .flexrow .secure-name {
-  text-align: left !important;
-}
-
-div.party-sidebar,
-div.party-tracker {
-  padding: 10px;
-}
-
-.party-members nav > * {
-  margin-left: 12px;
-}
-
-.party-members nav > div {
-  margin-top: 6px;
-  margin-bottom: 21px;
-}
-
-.sidebar-tab .party-tracker .party-members .entry .member {
-  font-size: 1em;
-}
-
-.party-awards,
-.party-logs {
-  padding: 8px;
-}
-
 ol#combat-tracker .combatant {
   margin-bottom: 10px;
 }
@@ -251,28 +220,6 @@ ol#combat-tracker .combatant {
   height: 100px;
   max-width: 85%;
   max-height: 50%;
-}
-
-img {
-  border-radius: 5px;
-}
-
-.rolledTotal.dice-total {
-  background: transparent;
-  padding: 2px;
-}
-
-.dice-total.rolledTotal::before {
-  content: "\f424";
-  font-family: "Font Awesome 6 Pro";
-  position: absolute;
-  font-size: 14px;
-  left: 1px;
-  width: 23px;
-  height: 23px;
-  border: 1px solid #fff;
-  border-radius: 6px;
-  background: #bfbfbf;
 }
 
 .window-app {
@@ -2916,6 +2863,24 @@ th.npc-data-label {
   font-size: larger;
 }
 
+.rolledTotal.dice-total {
+  background: transparent;
+  padding: 2px;
+}
+
+.dice-total.rolledTotal::before {
+  content: "\f424";
+  font-family: "Font Awesome 6 Pro";
+  position: absolute;
+  font-size: 14px;
+  left: 1px;
+  width: 23px;
+  height: 23px;
+  border: 1px solid #fff;
+  border-radius: 6px;
+  background: #bfbfbf;
+}
+
 .chatCard-button .flexrow .action-icon {
   flex-basis: 32px;
 }
@@ -3442,6 +3407,10 @@ th.npc-data-label {
   background: white;
 }
 
+.message-sender > .flexrow .secure-name {
+  text-align: left !important;
+}
+
 li.chat-message.message.flexcol.whisper::before,
 li.chat-message.message.flexcol.whisper.blind::before {
   top: 6px;
@@ -3560,6 +3529,7 @@ button.chatCard-button {
   text-align: center;
   font-weight: bold;
   padding: 3px;
+  background: none;
 }
 .sidebar-tab .party-tracker .general-footer {
   min-height: 3px;
@@ -3590,33 +3560,37 @@ button.chatCard-button {
   margin-left: 12px;
 }
 .sidebar-tab .party-tracker .party-members nav > div {
-  margin-top: 6px;
-  margin-bottom: 5px;
+  margin-top: 0px;
+  margin-bottom: 2px;
+}
+.sidebar-tab .party-tracker .party-members .tracker-entry-bar {
+  background: var(--color-text-selection);
+  border-radius: 6px;
+  padding: 5px;
+  color: var(--color-dark-2);
+}
+.sidebar-tab .party-tracker .party-members .tracker-entry-bar .token-image {
+  width: 50px;
+  margin-right: 10px;
+  float: left;
 }
 .sidebar-tab .party-tracker .party-members .entry {
   align-items: center;
 }
 .sidebar-tab .party-tracker .party-members .entry .member {
-  font-size: large;
+  font-size: 1.2em;
+  font-family: "Signika";
+  color: var(--color-border-dark-4);
   font-weight: bold;
 }
 .sidebar-tab .party-tracker .party-members .entry .henchman {
   color: aqua;
 }
-.sidebar-tab .party-tracker .party-members .entry .token-image {
-  margin: 0;
-  flex: 0 0 32px;
-  height: 32px;
-  margin-right: 5px;
-  margin-bottom: 2px;
-}
 .sidebar-tab .party-tracker .party-members .member-stats {
+  font-family: "Signika";
   font-size: small;
-  margin-top: 1px;
-  margin-bottom: 15px;
-  padding-bottom: 5px;
+  margin-top: 3px;
   margin-right: 5px;
-  border-bottom: 3px inset rgb(145, 145, 145);
 }
 .sidebar-tab .party-tracker .party-logs .date {
   color: gray;

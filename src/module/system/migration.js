@@ -15,6 +15,8 @@ export async function migrationChecks() {
     const _MIGRATE_VERSION = '2024.06.12';
     const systemCurrentVersion = game.settings.get('ars', 'systemCurrentVersion') || game.system.version;
     const needsMigration = foundry.utils.isNewerVersion(_MIGRATE_VERSION, systemCurrentVersion) && totalDocuments !== 0;
+    // const needsMigration = false;
+
     console.log(
         'migration.js migrationChecks',
         { _MIGRATE_VERSION, systemCurrentVersion, needsMigration },
@@ -670,9 +672,8 @@ function _migrateEffectChange_230401(object, effect, change, updateData) {
         if (change.key.toLowerCase() === 'light') {
             console.log(`migration.js _migrationEffects LIGHT ${object.name}`, { object, effect, change });
             const opts = change.value
-                .toLowerCase()
                 .split(' ')
-                .map((text) => text.trim());
+                .map((text) => text.trim().toLowerCase());
             const details = {
                 color: opts[0],
                 dim: opts[1],
@@ -688,9 +689,8 @@ function _migrateEffectChange_230401(object, effect, change, updateData) {
             console.log(`migration.js _migrationEffects VISION ${object.name}`, { object, effect, change });
             // { name: "special.vision", mode: 0, value: '{"range": 10, "angle": 360, "mode": "basic"}' }
             const opts = change.value
-                .toLowerCase()
                 .split(' ')
-                .map((text) => text.trim());
+                .map((text) => text.trim().toLowerCase());
             const details = {
                 range: parseInt(opts[0]) || 10,
                 angle: opts[1] || 360,
@@ -703,10 +703,9 @@ function _migrateEffectChange_230401(object, effect, change, updateData) {
             console.log(`migration.js _migrationEffects ABSORB ${object.name}`, { object, effect, change });
             // { name: "special.absorb", mode: 0, value: '{"amount":10, "damageType":"fire"}' },
             const opts = change.value
-                .toLowerCase()
-                .split(' ')
-                .map((text) => text.trim());
-            const details = {
+            .split(' ')
+            .map((text) => text.trim().toLowerCase());
+        const details = {
                 amount: parseInt(opts[0]) || 10,
                 damageType: opts[1] || 'fire',
             };
@@ -717,10 +716,9 @@ function _migrateEffectChange_230401(object, effect, change, updateData) {
             console.log(`migration.js _migrationEffects AURA ${object.name}`, { object, effect, change });
             // { name: "special.aura", mode: 0, value: '{"distance": 10, "color": "red", "faction": "friendly", "opacity": "0.50", "shape": "round"}' },
             const opts = change.value
-                .toLowerCase()
-                .split(' ')
-                .map((text) => text.trim());
-            const details = {
+            .split(' ')
+            .map((text) => text.trim().toLowerCase());
+        const details = {
                 distance: parseInt(opts[0]) || 10,
                 color: opts[1] || 'red',
                 faction: opts[2] || 'friendly',
@@ -746,14 +744,12 @@ function _migrateEffectChange_230401(object, effect, change, updateData) {
             console.log(`migration.js _migrationEffects ONGOING ${object.name}`, { object, effect, change });
             // { name: "special.ongoing", mode: 0, value: '{"type":"heal", "rate":"1", "cycle": "round", "dmgType": "", "formula": "1d4"}' },
             const opts = change.key
-                .toLowerCase()
-                .split(' ')
-                .map((text) => text.trim());
-            const valueOpts = change.value
-                .toLowerCase()
-                .split(' ')
-                .map((text) => text.trim());
-            const details = {
+            .split(' ')
+            .map((text) => text.trim().toLowerCase());
+        const valueOpts = change.value
+        .split(' ')
+        .map((text) => text.trim().toLowerCase());
+    const details = {
                 type: opts[1] || 'heal',
                 rate: parseInt(opts[3]) || 1,
                 cycle: opts[4] || 'round',
@@ -788,13 +784,11 @@ function _migrateEffectChange_230401(object, effect, change, updateData) {
                 console.log(`migration.js _migrationEffects TARGET. ${object.name}`, { object, effect, change });
                 // { name: "target.alignment", mode: 0, value: '{"trigger": "ne,ce,le", "properties": "", "type": "attack", "formula": "1d6"}' },
                 const opts1 = change.key
-                    .toLowerCase()
                     .split(':')
-                    .map((text) => text.trim());
+                    .map((text) => text.trim().toLowerCase());
                 const opts2 = opts1[0]
-                    .toLowerCase()
                     .split('.')
-                    .map((text) => text.trim());
+                    .map((text) => text.trim().toLowerCase());
                 const triggerType = opts2[1];
                 let saveType = '';
                 if (opts1[1]?.startsWith('save')) {
@@ -819,13 +813,11 @@ function _migrateEffectChange_230401(object, effect, change, updateData) {
                 console.log(`migration.js _migrationEffects ATTACKER. ${object.name}`, { object, effect, change });
                 // { name: "attacker.alignment", mode: 0, value: '{"trigger": "ne,ce,le", "properties": "", "type": "attack", "formula": "1d6"}' },
                 const opts1 = change.key
-                    .toLowerCase()
                     .split(':')
-                    .map((text) => text.trim());
+                    .map((text) => text.trim().toLowerCase());
                 const opts2 = opts1[0]
-                    .toLowerCase()
                     .split('.')
-                    .map((text) => text.trim());
+                    .map((text) => text.trim().toLowerCase());
                 const triggerType = opts2[1];
                 const details = {
                     trigger: opts2[2],
@@ -840,9 +832,8 @@ function _migrateEffectChange_230401(object, effect, change, updateData) {
                 console.log(`migration.js _migrationEffects PARA ${object.name}`, { object, effect, change });
                 // { name: "system.mods.saves.paralyzation", mode: 0, value: '{"formula": "1", "properties": ""}' },
                 const opts = change.value
-                    .toLowerCase()
                     .split(' ')
-                    .map((text) => text.trim());
+                    .map((text) => text.trim().toLowerCase());
                 const details = {
                     formula: opts[0] || 1,
                     properties: opts[1] || '',
@@ -854,9 +845,8 @@ function _migrateEffectChange_230401(object, effect, change, updateData) {
                 console.log(`migration.js _migrationEffects ALL ${object.name}`, { object, effect, change });
                 // { name: "system.mods.saves.poison", mode: 0, value: '{"formula": "1", "properties": ""}' },
                 const opts = change.value
-                    .toLowerCase()
                     .split(' ')
-                    .map((text) => text.trim());
+                    .map((text) => text.trim().toLowerCase());
                 const details = {
                     formula: opts[0] || 1,
                     properties: opts[1] || '',
@@ -868,9 +858,8 @@ function _migrateEffectChange_230401(object, effect, change, updateData) {
                 console.log(`migration.js _migrationEffects POISON ${object.name}`, { object, effect, change });
                 // { name: "system.mods.saves.poison", mode: 0, value: '{"formula": "1", "properties": ""}' },
                 const opts = change.value
-                    .toLowerCase()
                     .split(' ')
-                    .map((text) => text.trim());
+                    .map((text) => text.trim().toLowerCase());
                 const details = {
                     formula: opts[0] || 1,
                     properties: opts[1] || '',
@@ -882,9 +871,8 @@ function _migrateEffectChange_230401(object, effect, change, updateData) {
                 console.log(`migration.js _migrationEffects DEATH ${object.name}`, { object, effect, change });
                 // { name: "system.mods.saves.death", mode: 0, value: '{"formula": "1", "properties": ""}' },
                 const opts = change.value
-                    .toLowerCase()
                     .split(' ')
-                    .map((text) => text.trim());
+                    .map((text) => text.trim().toLowerCase());
                 const details = {
                     formula: opts[0] || 1,
                     properties: opts[1] || '',
@@ -896,9 +884,8 @@ function _migrateEffectChange_230401(object, effect, change, updateData) {
                 console.log(`migration.js _migrationEffects ROD ${object.name}`, { object, effect, change });
                 // { name: "system.mods.saves.rod", mode: 0, value: '{"formula": "1", "properties": ""}' },
                 const opts = change.value
-                    .toLowerCase()
                     .split(' ')
-                    .map((text) => text.trim());
+                    .map((text) => text.trim().toLowerCase());
                 const details = {
                     formula: opts[0] || 1,
                     properties: opts[1] || '',
@@ -910,9 +897,8 @@ function _migrateEffectChange_230401(object, effect, change, updateData) {
                 console.log(`migration.js _migrationEffects STAFF ${object.name}`, { object, effect, change });
                 // { name: "system.mods.saves.staff", mode: 0, value: '{"formula": "1", "properties": ""}' },
                 const opts = change.value
-                    .toLowerCase()
                     .split(' ')
-                    .map((text) => text.trim());
+                    .map((text) => text.trim().toLowerCase());
                 const details = {
                     formula: opts[0] || 1,
                     properties: opts[1] || '',
@@ -924,9 +910,8 @@ function _migrateEffectChange_230401(object, effect, change, updateData) {
                 console.log(`migration.js _migrationEffects WAND ${object.name}`, { object, effect, change });
                 // { name: "system.mods.saves.wand", mode: 0, value: '{"formula": "1", "properties": ""}' },
                 const opts = change.value
-                    .toLowerCase()
                     .split(' ')
-                    .map((text) => text.trim());
+                    .map((text) => text.trim().toLowerCase());
                 const details = {
                     formula: opts[0] || 1,
                     properties: opts[1] || '',
@@ -938,9 +923,8 @@ function _migrateEffectChange_230401(object, effect, change, updateData) {
                 console.log(`migration.js _migrationEffects PETRI ${object.name}`, { object, effect, change });
                 // { name: "system.mods.saves.petrification", mode: 0, value: '{"formula": "1", "properties": ""}' },
                 const opts = change.value
-                    .toLowerCase()
                     .split(' ')
-                    .map((text) => text.trim());
+                    .map((text) => text.trim().toLowerCase());
                 const details = {
                     formula: opts[0] || 1,
                     properties: opts[1] || '',
@@ -952,9 +936,8 @@ function _migrateEffectChange_230401(object, effect, change, updateData) {
                 console.log(`migration.js _migrationEffects POLY ${object.name}`, { object, effect, change });
                 // { name: "system.mods.saves.polymorph", mode: 0, value: '{"formula": "1", "properties": ""}' },
                 const opts = change.value
-                    .toLowerCase()
                     .split(' ')
-                    .map((text) => text.trim());
+                    .map((text) => text.trim().toLowerCase());
                 const details = {
                     formula: opts[0] || 1,
                     properties: opts[1] || '',
@@ -966,9 +949,8 @@ function _migrateEffectChange_230401(object, effect, change, updateData) {
                 console.log(`migration.js _migrationEffects BREATH ${object.name}`, { object, effect, change });
                 // { name: "system.mods.saves.breath", mode: 0, value: '{"formula": "1", "properties": ""}' },
                 const opts = change.value
-                    .toLowerCase()
                     .split(' ')
-                    .map((text) => text.trim());
+                    .map((text) => text.trim().toLowerCase());
                 const details = {
                     formula: opts[0] || 1,
                     properties: opts[1] || '',
@@ -980,9 +962,8 @@ function _migrateEffectChange_230401(object, effect, change, updateData) {
                 console.log(`migration.js _migrationEffects SPELL ${object.name}`, { object, effect, change });
                 // { name: "system.mods.saves.spell", mode: 0, value: '{"formula": "1", "properties": ""}' },
                 const opts = change.value
-                    .toLowerCase()
                     .split(' ')
-                    .map((text) => text.trim());
+                    .map((text) => text.trim().toLowerCase());
                 const details = {
                     formula: opts[0] || 1,
                     properties: opts[1] || '',

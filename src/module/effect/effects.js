@@ -521,9 +521,8 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
         if (change.key.toLowerCase() === 'special.status' && change.value) {
             statusIds = statusIds.concat(
                 change.value
-                    .toLowerCase()
                     .split(',')
-                    .map((text) => text.trim()) || []
+                    .map((text) => text.trim().toLowerCase()) || []
             );
         }
     });

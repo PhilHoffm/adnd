@@ -801,12 +801,7 @@ export class ARSTokenDocument extends TokenDocument {
             auraChanges.forEach(async (change, index) => {
                 // console.log('token.js auraManagement ', { change, index });
                 if (change.key.toLowerCase() === 'special.status' && change.value) {
-                    statusIds = statusIds.concat(
-                        change.value
-                            .toLowerCase()
-                            .split(',')
-                            .map((text) => text.trim()) || []
-                    );
+                    statusIds = statusIds.concat(change.value.split(',').map((text) => text.trim().toLowerCase()) || []);
                 }
             });
             const auraEffectData = {

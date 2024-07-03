@@ -65,7 +65,7 @@ export class actorDataSchema extends arsBaseDataModel {
                     base: new fields.NumberField({ require: true, initial: 0, default: 10 }),
                     //
 
-                    value: new fields.NumberField({ require: true, initial: 0, default: 10 }),
+                    value: new fields.NumberField({ require: true, initial: 9, default: 10 }),
                     percent: new fields.NumberField({ require: true, initial: 0, default: 0 }),
                 }),
                 dex: new fields.SchemaField({
