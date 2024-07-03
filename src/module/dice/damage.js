@@ -298,9 +298,8 @@ export class ARSDamage {
                     if (change.key === `system.mods.${resistanceType}`) {
                         // Parse resistances and compare them to the current damage type
                         const resists = change.value
-                            .toLowerCase()
                             .split(',')
-                            .map((text) => text.trim());
+                            .map((text) => text.trim().toLowerCase());
                         if (resists.includes('all') || resists.includes(this.damagetype.toLowerCase())) {
                             // Apply the appropriate resistance/immunity/vulnerability modification
                             switch (resistanceType) {
