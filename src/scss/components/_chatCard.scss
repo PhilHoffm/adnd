@@ -125,6 +125,24 @@
     font-size: larger;
 }
 
+.rolledTotal.dice-total {
+    background: transparent;
+    padding: 2px;
+}
+
+.dice-total.rolledTotal::before {
+    content: '\f424';
+    font-family: 'Font Awesome 6 Pro';
+    position: absolute;
+    font-size: 14px;
+    left: 1px;
+    width: 23px;
+    height: 23px;
+    border: 1px solid #fff;
+    border-radius: 6px;
+    background: #bfbfbf;
+}
+
 .chatCard-button .flexrow .action-icon {
     flex-basis: 32px;
 }
@@ -349,7 +367,7 @@
                 height: 40px;
             }
             .a25-token {
-                transform: scale(1.5);
+                transform: scale(1.8);
             }
         }
         .a25-image + span {
@@ -427,6 +445,10 @@
     background-repeat: no-repeat;
     padding: 5px;
     background: white;
+}
+
+.message-sender > .flexrow .secure-name {
+    text-align: left !important;
 }
 
 li.chat-message.message.flexcol.whisper::before,

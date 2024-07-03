@@ -156,7 +156,8 @@ textarea {
     border-radius: 5px;
     color: var(--color-text-dark-primary);
 }
-input[type='range'] {
+
+input[type='range'], input[name="casting"] {
     background: transparent;
 }
 input[disabled]:not([name='formula']) {
@@ -176,8 +177,11 @@ ol.subdirectory {
     opacity: 1;
 }
 
-// #region spencer -- all of this will be shelved in proper files when complete
+img {
+    border-radius: 6px;
+}
 
+// #region spencer staging area for rapid css
 // todo: shelve this css when completely finished -
 
 // sidebar, popout and journal - new ars purple darker color
@@ -191,7 +195,6 @@ ol.subdirectory {
 .directory-item.compendium > img {
     display: none;
 }
-
 .compendium.directory .directory-header .header-banner {
     background-image: none !important;
 }
@@ -207,42 +210,8 @@ ol.subdirectory {
 .compendium-sidebar .directory-item.compendium {
     align-items: flex-start;
 }
-
 .directory-item.compendium .level1 {
     background: var(--ars_purple_dark_header);
-}
-
-// chat card tweaks - extensive
-.message-header.flexrow {
-    // background: white;
-    padding: 3px;
-}
-.attack-text-breakdown {
-    display: flex;
-}
-
-.message-sender > .flexrow .secure-name {
-    text-align: left !important;
-}
-
-// party sheet tweaks
-div.party-sidebar,
-div.party-tracker {
-    padding: 10px;
-}
-.party-members nav > * {
-    margin-left: 12px;
-}
-.party-members nav > div {
-    margin-top: 6px;
-    margin-bottom: 21px;
-}
-.sidebar-tab .party-tracker .party-members .entry .member {
-    font-size: 1em;
-}
-.party-awards,
-.party-logs {
-    padding: 8px;
 }
 
 // combat tracker tweaks
@@ -267,27 +236,3 @@ ol#combat-tracker .combatant {
 }
 
 // #endregion spencer stops here
-
-img {
-    border-radius: 5px;
-}
-
-.rolledTotal.dice-total {
-    background: transparent;
-    padding: 2px;
-}
-
-.dice-total.rolledTotal::before {
-    content: '\f424';
-    font-family: 'Font Awesome 6 Pro';
-    position: absolute;
-    font-size: 14px;
-    left: 1px;
-    width: 23px;
-    height: 23px;
-    border: 1px solid #fff;
-    border-radius: 6px;
-    background: #bfbfbf;
-}
-
-.psionics-progression { display: none; }

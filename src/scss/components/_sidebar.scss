@@ -19,8 +19,8 @@
             text-align: center;
             font-weight: bold;
             padding: 3px;
+            background: none;
         }
-
         .general-footer {
             min-height: 3px;
             width: 100%;
@@ -58,34 +58,46 @@
                 margin-left: 12px;
             }
             nav > div {
-                margin-top: 6px;
-                margin-bottom: 5px;
+                margin-top: 0px;
+                margin-bottom: 2px;
+            }
+            .tracker-entry-bar {
+                background: var(--color-text-selection);                
+                border-radius: 6px;
+                padding: 5px;
+                color: var(--color-dark-2);   
+                
+                .token-image {
+                    width: 50px;
+                    margin-right: 10px;
+                    float: left;
+                }
             }
 
             .entry {
-                align-items: center;
+                align-items: top;
                 .member {
-                    font-size: large;
+                    font-size: 1.2em;
+                    font-family: 'Signika';
+                    color: var(--color-border-dark-4);
                     font-weight: bold;
                 }
                 .henchman {
                     color: aqua;
                 }
-                .token-image {
-                    margin: 0;
-                    flex: 0 0 32px;
-                    height: 32px;
-                    margin-right: 5px;
-                    margin-bottom: 2px;
-                }
+                // .token-image {
+                //     margin: 0;
+                //     flex: 0 0 32px;
+                //     height: 32px;
+                //     margin-right: 5px;
+                //     margin-bottom: 2px;
+                // }
             }
             .member-stats {
+                font-family: 'Signika';
                 font-size: small;
-                margin-top: 1px;
-                margin-bottom: 15px;
-                padding-bottom: 5px;
+                margin-top: 3px;                
                 margin-right: 5px;
-                border-bottom: 3px inset rgb(145, 145, 145);
             }
         }
         .party-logs {

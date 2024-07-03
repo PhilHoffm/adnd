@@ -2241,30 +2241,22 @@ export async function getTriggerFormula(
     async function _testTrigger(effect, triggerType, details) {
         switch (triggerType) {
             case 'alignment':
-                const alignments = details.trigger
-                    .toLowerCase()
-                    .split(',')
-                    .map((text) => text.trim());
+                const alignments = details.trigger.split(',').map((text) => text.trim().toLowerCase());
                 if (alignments.includes(opponent.system.details.alignment)) {
                     await _setFormula(effect, triggerType, details);
                 }
                 break;
 
             case 'type':
-                let types = opponent.type === 'character' ? opponent.types : undefined;
+                let types = opponent.types;
                 if (opponent.type !== 'character') {
                     if (opponent.system.details.type) {
-                        types = opponent.system.details.type
-                            .toLowerCase()
-                            .split(',')
-                            .map((text) => text.trim());
+                        types = opponent.system.details.type.split(',').map((text) => text.trim().toLowerCase());
                     }
                 }
+
                 if (types?.length) {
-                    const triggerTypes = details.trigger
-                        ?.toLowerCase()
-                        .split(',')
-                        .map((text) => text.trim());
+                    const triggerTypes = details.trigger?.split(',').map((text) => text.trim().toLowerCase());
                     const foundTypeMatch = triggerTypes?.some((typeTrigger) => {
                         return types.includes(typeTrigger);
                     });
@@ -2273,10 +2265,7 @@ export async function getTriggerFormula(
                 break;
 
             case 'size':
-                const sizes = details.trigger
-                    .toLowerCase()
-                    .split(',')
-                    .map((text) => text.trim());
+                const sizes = details.trigger.split(',').map((text) => text.trim().toLowerCase());
                 if (sizes.includes(opponent.system.attributes.size)) {
                     await _setFormula(effect, triggerType, details);
                 }
@@ -2317,10 +2306,7 @@ export async function getTriggerFormula(
                     const actorPropertiesSanitized = Object.values(opponent.system?.properties).map((value) =>
                         value.toLowerCase().trim()
                     );
-                    const propsSearch = details.trigger
-                        .toLowerCase()
-                        .split(',')
-                        .map((text) => text.trim());
+                    const propsSearch = details.trigger.split(',').map((text) => text.trim().toLowerCase());
                     if (propsSearch.every((prop) => actorPropertiesSanitized.includes(prop))) {
                         await _setFormula(effect, triggerType, details);
                     }
@@ -2331,10 +2317,7 @@ export async function getTriggerFormula(
                     const actorPropertiesSanitized = Object.values(opponent.system?.properties).map((value) =>
                         value.toLowerCase().trim()
                     );
-                    const propsSearch = details.trigger
-                        .toLowerCase()
-                        .split(',')
-                        .map((text) => text.trim());
+                    const propsSearch = details.trigger.split(',').map((text) => text.trim().toLowerCase());
                     if (propsSearch.some((prop) => actorPropertiesSanitized.includes(prop))) {
                         await _setFormula(effect, triggerType, details);
                     }
@@ -2388,10 +2371,7 @@ export async function getTriggerFormula(
                     //target.alignment to [target, alignement]
                     //^direction ^
                     //            \-triggerType
-                    const triggers = change.key
-                        .toLowerCase()
-                        .split('.')
-                        .map((text) => text.trim());
+                    const triggers = change.key.split('.').map((text) => text.trim().toLowerCase());
                     // [target, alignement]
                     // direction = target
                     // triggerType = alignment
@@ -2829,9 +2809,10 @@ export async function ConvertOldActionsManually() {
 
     // convert the bundle to actionGroups
     async function processObject(obj) {
-        console.log(`Processing object ${obj.name}...`);
+        // console.log(`Processing object ${obj.name}...`);
         if (obj.system.actions.length && !obj.system.actionGroups?.length) {
             // console.log(`Processing ${obj.name}'s actions to actionsV2`, { obj });
+
             obj.actionGroups = game.ars.ARSAction.convertFromActionBundle(obj, obj.system.actions);
             await game.ars.ARSActionGroup.saveAll(obj);
         } else if (obj.system.actionGroups?.length) {
@@ -2866,6 +2847,5 @@ export async function ConvertOldActionsManually() {
     for (const item of game.items) {
         await processObject(item);
     }
-    ui.notifications.info(`...DONE`);
+    ui.notifications.info(`...DONE`, { permanent: true });
 }
-
