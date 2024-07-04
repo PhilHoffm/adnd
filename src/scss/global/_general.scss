@@ -156,7 +156,8 @@ textarea {
     border-radius: 5px;
     color: var(--color-text-dark-primary);
 }
-input[type='range'] {
+
+input[type='range'], input[name="casting"] {
     background: transparent;
 }
 input[disabled]:not([name='formula']) {
@@ -177,7 +178,7 @@ ol.subdirectory {
 }
 
 img {
-    border-radius: 5px;
+    border-radius: 6px;
 }
 
 // #region spencer staging area for rapid css
