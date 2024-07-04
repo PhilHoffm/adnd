@@ -124,18 +124,25 @@ export class ARSDamage {
                 'magicpotency',
                 this.weapon
             );
-            const attackerEffectFormula = await utilitiesManager.getTriggerFormula(
-                this?.target?.actor,
-                this.token.actor,
-                'target',
-                '',
-                'magicpotency',
-                this.weapon
-            );
+            // const attackerEffectFormula = await utilitiesManager.getTriggerFormula(
+            //     this?.target?.actor,
+            //     this.token.actor,
+            //     'target',
+            //     '',
+            //     'magicpotency',
+            //     this.weapon
+            // );
             let magicPotencyFormula = targetEffectFormula;
-            if (attackerEffectFormula && attackerEffectFormula.formula) {
-                magicPotencyFormula = targetEffectFormula.concat(attackerEffectFormula);
-            }
+
+            // I dont think there is a situation where attacker should affect potency. It's always the target of the attacker.
+
+            // if (attackerEffectFormula && attackerEffectFormula.formula) {
+            //     // magicPotencyFormula = targetEffectFormula.concat(attackerEffectFormula);
+            //     const formula = [targetEffectFormula.formula, attackerEffectFormula.formula];
+            //     const rollData = { ...targetEffectFormula.rollData, ...attackerEffectFormula.rollData };
+            //     magicPotencyFormula = { formula, rollData };
+            // }
+
             const pontencyFormula = magicPotencyFormula ? magicPotencyFormula.formula.join(' + ') : '';
             let potencyFormulaValue = pontencyFormula
                 ? utilitiesManager.evaluateFormulaValueSync(pontencyFormula, magicPotencyFormula.rollData)
@@ -297,9 +304,7 @@ export class ARSDamage {
                 for (const change of effect.changes) {
                     if (change.key === `system.mods.${resistanceType}`) {
                         // Parse resistances and compare them to the current damage type
-                        const resists = change.value
-                            .split(',')
-                            .map((text) => text.trim().toLowerCase());
+                        const resists = change.value.split(',').map((text) => text.trim().toLowerCase());
                         if (resists.includes('all') || resists.includes(this.damagetype.toLowerCase())) {
                             // Apply the appropriate resistance/immunity/vulnerability modification
                             switch (resistanceType) {

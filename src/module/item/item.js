@@ -118,11 +118,10 @@ export class ARSItem extends Item {
         let removedItems = [];
         let containedNames = [];
         let capacityCarried = 0;
+
         if (this.system?.itemList?.length) {
             for (const carried of this.system.itemList) {
                 try {
-                    // const subItem = this.actor ? this.actor.items.get(carried.id) : game.items.get(carried.id);
-                    // const subItem = this.actor ? this.actor.items.get(carried.id) : await utilitiesManager.getItem(carried.id);
                     if (!this.actor && !carried.uuid) {
                         // ui.notifications.warn(`Item ${this.name} contains ${carried.name} and it does not have actor/owner and is missing uuid.`);
                         console.log(
@@ -137,11 +136,6 @@ export class ARSItem extends Item {
                         ? await fromUuid(carried.uuid)
                         : game.items.get(carried.id);
 
-                    // if (this.name.includes('Armour'))
-                    //     console.log('item.js _prepareContainers', this.name, {
-                    //         carried,
-                    //         subItem,
-                    //     });
                     if (subItem) {
                         contains.push(subItem);
                         containedNames.push(subItem.name);
@@ -149,6 +143,10 @@ export class ARSItem extends Item {
                         const count = parseFloat(subItem.system?.quantity) || 0;
                         const weight = parseFloat(subItem.system?.weight) || 0;
                         capacityCarried += count * weight;
+                        //if subItem is also container...
+                        if (subItem.contains.length && subItem?.capacity?.value) {
+                            capacityCarried += parseFloat(subItem.capacity.value) || 0.0;
+                        }
                     } else {
                         removedItems.push(carried.id);
                     }
@@ -157,9 +155,6 @@ export class ARSItem extends Item {
                     // this.actor.items don't exist during certain phases but eventually do.
                 }
             }
-            // if (this.system.capacity?.weightreduction) {
-            //     capacityCarried = (capacityCarried * this.system.capacity.weightreduction) / 100;
-            // }
             const roundedCarryWeight = parseFloat(capacityCarried).toFixed(2) || 0;
 
             let overloaded = false;

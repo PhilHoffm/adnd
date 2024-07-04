@@ -59,6 +59,7 @@ export class itemDetailsSchema {
         return {
             // alias: new fields.StringField({ required: true, default: '' }),
             attributes: new fields.SchemaField({
+                material: new fields.StringField({ required: true, default: '' }),
                 rarity: new fields.StringField({ required: true, default: '' }),
                 type: new fields.StringField({ required: true, default: '' }),
                 subtype: new fields.StringField({ required: true, default: '' }),

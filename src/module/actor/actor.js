@@ -255,6 +255,17 @@ export class ARSActor extends Actor {
     }
 
     get carriedweight() {
+        function getFinalWeightReduction(item) {
+            let currentItem = item.containedIn;
+            while (currentItem) {
+                if (!currentItem.containedIn) {
+                    return currentItem?.system?.capacity?.weightreduction;
+                }
+                currentItem = currentItem?.containedIn || undefined;
+            }
+            return 0;
+        }
+
         // calculate weight carried/encumbrance
         const weightItems = this.items.filter((item) => {
             return ['equipped', 'carried'].includes(item.system?.location?.state);
@@ -264,10 +275,13 @@ export class ARSActor extends Actor {
         weightItems.forEach((item) => {
             const count = parseFloat(item.system?.quantity) || 0;
             const weight = parseFloat(item.system?.weight) || 0;
-            carriedweight += count * weight;
-            if (item.containedIn && item.containedIn.system.capacity?.weightreduction) {
-                const weightreduction = item.containedIn.system.capacity.weightreduction;
-                carriedweight = (carriedweight * (100 - weightreduction)) / 100;
+            const itemWeight = count * weight;
+            const weightReduction = getFinalWeightReduction(item);
+
+            if (weightReduction) {
+                carriedweight += (itemWeight * (100 - weightReduction)) / 100;
+            } else {
+                carriedweight += itemWeight;
             }
         });
 

@@ -709,11 +709,11 @@ export class ARSTokenDocument extends TokenDocument {
         // Convert the distance in grid units to the actual game distance
         const actualDistance = distanceInGridUnits * gridDistance;
 
-        console.log(
-            `${tokenA.name} to ${tokenB.name} = ${actualDistance}`,
-            { gridDistance, gridSize, distanceInPixels },
-            Math.round(actualDistance)
-        );
+        // console.log(
+        //     `${tokenA.name} to ${tokenB.name} = ${actualDistance}`,
+        //     { gridDistance, gridSize, distanceInPixels },
+        //     Math.round(actualDistance)
+        // );
         return Math.round(actualDistance);
     }
 
