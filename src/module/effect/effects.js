@@ -317,7 +317,7 @@ export async function onManageActiveEffect(event, owner) {
     const Uuid = li.dataset.effectUuid;
     const Id = li.dataset.effectId;
     let effect = owner.effects.get(Id) ?? null;
-    if (!effect && Uuid) effect = fromUuidSync(Uuid) || null;
+    if (!effect && Uuid) effect = (await fromUuid(Uuid)) || null;
 
     // const effect = li.dataset.effectId ? owner.effects.get(li.dataset.effectId) : null;
 
@@ -519,11 +519,7 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
     action.effect.changes.forEach(async (change, index) => {
         // console.log('effects.js applyActionEffect', { change, index });
         if (change.key.toLowerCase() === 'special.status' && change.value) {
-            statusIds = statusIds.concat(
-                change.value
-                    .split(',')
-                    .map((text) => text.trim().toLowerCase()) || []
-            );
+            statusIds = statusIds.concat(change.value.split(',').map((text) => text.trim().toLowerCase()) || []);
         }
     });
 
