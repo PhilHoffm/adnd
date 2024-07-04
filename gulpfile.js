@@ -462,7 +462,8 @@ function updateManifest(cb) {
         // manifest.file.manifest = `${rawURL}/main/${manifestRoot}/${manifest.name}`;
         manifest.file.manifest = installManifest;
         // manifest.file.download = result;
-        const downloadData = `${downloadURL}/${manifest.file.version}/${downloadFileName}`;
+        // const downloadData = `${downloadURL}/${manifest.file.version}/${downloadFileName}`;
+        const downloadData = `${downloadURL}/${manifest.file.version}/ars-v${manifest.file.version}.zip`;
         console.log('updateManifest: new download path=', { downloadData });
         manifest.file.download = downloadData;
         // manifest.file.download = installDownload;

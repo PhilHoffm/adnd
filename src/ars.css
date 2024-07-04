@@ -150,7 +150,7 @@ textarea {
   color: var(--color-text-dark-primary);
 }
 
-input[type=range] {
+input[type=range], input[name=casting] {
   background: transparent;
 }
 
@@ -169,6 +169,10 @@ ol.subdirectory {
 #pause img {
   content: url("assets/system/pause.png");
   opacity: 1;
+}
+
+img {
+  border-radius: 6px;
 }
 
 #sidebar.app,
@@ -3359,7 +3363,7 @@ th.npc-data-label {
 .chat-message .message-content .a25-image .a25-token,
 .app.window-app.ars .window-content .a25-image .a25-token,
 .app.window-app.ars .message-content .a25-image .a25-token {
-  transform: scale(1.5);
+  transform: scale(1.8);
 }
 .chat-message .window-content .a25-image + span,
 .chat-message .message-content .a25-image + span,
@@ -3594,7 +3598,7 @@ button.chatCard-button {
   margin-bottom: 5px;
 }
 .sidebar-tab .party-tracker .party-members .entry {
-  align-items: center;
+  align-items: top;
 }
 .sidebar-tab .party-tracker .party-members .entry .member {
   font-size: large;
