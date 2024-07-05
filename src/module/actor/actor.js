@@ -285,7 +285,7 @@ export class ARSActor extends Actor {
             }
         });
 
-        return carriedweight;
+        return Number(carriedweight).toFixed(2);
     }
     /**
      * get the variant 2 style optional natural weapon initiative modifiers for size
