@@ -1730,7 +1730,7 @@ export function findSimilarItem(
 
     // if only matching a item, only look at specific attribute types, not everything
     if (
-        (itemToMatch.system.attributes.type != '' || itemToMatch.system.attributes.subtype != '') &&
+        (itemToMatch.system.attributes?.type != '' || itemToMatch.system.attributes?.subtype != '') &&
         !matchToType &&
         !['type', 'subtype'].some((attr) =>
             attributeTypes.includes(itemToMatch?.system?.attributes?.[attr]?.toLowerCase() ?? '')
