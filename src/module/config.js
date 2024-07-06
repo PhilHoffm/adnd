@@ -1887,47 +1887,80 @@ ARS.itemSaveTypes = {
 /**
  * Saves for specific item material, referenced by itemSaveTypes index
  */
+ARS.itemSaveChoices = {
+    bone_ivory: 'Bone or Ivory',
+    pottery_ceramic: 'Ceramic or Pottery',
+    cloth: 'Cloth',
+    crystal_vial: 'Crystal or Vial',
+    glass: 'Glass',
+    mirror: 'Mirror',
+
+    leather_book: 'Leather or Book',
+    oils: 'Oils',
+    potions: 'Potions or Liquid',
+
+    // metal: [13, 7, 17, 3, 6, 2, 2, 12, 2],
+    metal: 'Metal',
+    metal_soft: 'Metal, Soft',
+
+    paper: 'Paper or Parchment',
+    rock_gem: 'Stone, Rock or Gem',
+
+    rope: 'Rope',
+    wood_thick: 'Wood, Thin',
+    wood_thin: 'Wood, Thick',
+};
+
 ARS.itemSaves = {
     0: {
+        // [acid, blow-crushing, blow-normal, disintegrate, fall, fireball, fire-magical, fire-normal, frost, lightning, electricity]
         bone_ivory: [11, 16, 10, 20, 6, 17, 9, 3, 2, 8, 1],
-        pottery: [4, 18, 12, 19, 11, 5, 3, 2, 4, 2, 1],
+        pottery_ceramic: [4, 18, 12, 19, 11, 5, 3, 2, 4, 2, 1],
         cloth: [12, 6, 3, 20, 2, 20, 16, 13, 1, 18, 1],
-
         crystal_vial: [6, 19, 14, 20, 13, 10, 6, 3, 7, 15, 5],
         glass: [5, 20, 15, 20, 14, 11, 7, 4, 6, 17, 1],
         mirror: [12, 20, 15, 20, 13, 14, 9, 5, 6, 18, 1],
 
         leather_book: [10, 4, 2, 20, 1, 13, 6, 4, 3, 13, 1],
-        liquid: [15, 0, 0, 20, 0, 15, 14, 13, 12, 18, 15],
+        // liquid: [15, 0, 0, 20, 0, 15, 14, 13, 12, 18, 15],
+        oils: [15, 0, 0, 20, 0, 15, 14, 13, 12, 18, 15],
+        potions: [15, 0, 0, 20, 0, 15, 14, 13, 12, 18, 15],
+
         metal: [7, 6, 2, 17, 2, 6, 2, 1, 1, 11, 1],
         metal_soft: [13, 14, 9, 19, 4, 18, 13, 5, 1, 16, 1],
+
         paper: [16, 11, 6, 20, 0, 25, 21, 18, 2, 20, 1],
-        rock_crystal_gem: [3, 17, 7, 18, 4, 7, 3, 2, 1, 14, 2],
+        rock_gem: [3, 17, 7, 18, 4, 7, 3, 2, 1, 14, 2],
+
+        rope: [8, 10, 3, 19, 1, 11, 7, 5, 1, 12, 1],
         wood_thin: [9, 13, 6, 20, 2, 15, 11, 9, 1, 10, 1],
         wood_thick: [8, 10, 3, 19, 1, 11, 7, 5, 1, 12, 1],
-
-        potions: [],
-        oils: [],
     },
     1: {
         // [acid, blow-crushing, blow-normal, disintegrate, fall, fireball, fire-magical, fire-normal, frost, lightning, electricity]
         bone_ivory: [11, 16, 10, 20, 6, 17, 9, 3, 2, 8, 1],
-        pottery: [4, 18, 12, 19, 11, 5, 3, 2, 4, 2, 1],
+        pottery_ceramic: [4, 18, 12, 19, 11, 5, 3, 2, 4, 2, 1],
         cloth: [12, 6, 3, 20, 2, 20, 16, 13, 1, 18, 1],
-
         crystal_vial: [6, 19, 14, 20, 13, 10, 6, 3, 7, 15, 5],
         glass: [5, 20, 15, 20, 14, 11, 7, 4, 6, 17, 1],
         mirror: [12, 20, 15, 20, 13, 14, 9, 5, 6, 18, 1],
 
         leather_book: [10, 4, 2, 20, 1, 13, 6, 4, 3, 13, 1],
-        liquid: [15, 0, 0, 20, 0, 15, 14, 13, 12, 18, 15],
+        // liquid: [15, 0, 0, 20, 0, 15, 14, 13, 12, 18, 15],
+        oils: [15, 0, 0, 20, 0, 15, 14, 13, 12, 18, 15],
+        potions: [15, 0, 0, 20, 0, 15, 14, 13, 12, 18, 15],
+
         metal: [7, 6, 2, 17, 2, 6, 2, 1, 1, 11, 1],
         metal_soft: [13, 14, 9, 19, 4, 18, 13, 5, 1, 16, 1],
+
         paper: [16, 11, 6, 20, 0, 25, 21, 18, 2, 20, 1],
-        rock_crystal_gem: [3, 17, 7, 18, 4, 7, 3, 2, 1, 14, 2],
+        rock_gem: [3, 17, 7, 18, 4, 7, 3, 2, 1, 14, 2],
+
+        rope: [8, 10, 3, 19, 1, 11, 7, 5, 1, 12, 1],
         wood_thin: [9, 13, 6, 20, 2, 15, 11, 9, 1, 10, 1],
         wood_thick: [8, 10, 3, 19, 1, 11, 7, 5, 1, 12, 1],
 
+        // pottery: [4, 18, 12, 19, 11, 5, 3, 2, 4, 2, 1],
         // potions: [],
         // oils: [],
     },
@@ -1935,25 +1968,27 @@ ARS.itemSaves = {
     2: {
         // [Acid, Crushing Blow, Disintegration, Fall, Fire-Magical, Fire-Normal, Cold, Lightning, Electricity]
         //
-        bone_ivory: [],
-        pottery: [],
-        cloth: [],
-        rope: [],
+        bone_ivory: [11, 16, 19, 6, 9, 3, 2, 8, 2],
+        pottery_ceramic: [4, 18, 19, 11, 3, 2, 4, 2, 2],
+        cloth: [12, 0, 19, 0, 16, 13, 2, 18, 2],
+        crystal_vial: [3, 17, 18, 8, 3, 2, 2, 14, 2],
+        glass: [5, 20, 19, 14, 7, 4, 6, 17, 2],
+        mirror: [5, 20, 19, 14, 7, 4, 6, 17, 2],
 
-        // crystal_vial: [5, 20, 15, 20, 14, 11, 7, 4, 6, 17, 1],
-        glass: [],
-        // mirror: [5, 20, 15, 20, 14, 11, 7, 4, 6, 17, 1],
-
-        leather_book: [],
-        // liquid: [15, 0, 0, 20, 0, 15, 14, 13, 12, 18, 15],
-        potions: [15, 0, 19, 0, 17, 4, 13, 18, 15],
+        leather_book: [10, 3, 19, 2, 6, 4, 3, 13, 2],
         oils: [16, 0, 19, 0, 19, 17, 5, 19, 16],
-        metal: [],
-        // metal_soft: [7, 6, 2, 17, 2, 6, 2, 1, 1, 11, 1],
-        paper: [],
-        rock_crystal_gem: [],
-        wood_thin: [],
-        wood_thick: [],
+        potions: [15, 0, 19, 0, 17, 4, 13, 18, 15],
+
+        // metal: [13, 7, 17, 3, 6, 2, 2, 12, 2],
+        metal: [13, 7, 17, 3, 6, 2, 2, 12, 2],
+        metal_soft: [13, 7, 17, 3, 6, 2, 2, 12, 2],
+
+        paper: [16, 7, 19, 0, 19, 19, 2, 19, 2],
+        rock_gem: [3, 17, 18, 8, 3, 2, 2, 14, 2],
+
+        rope: [12, 2, 19, 0, 10, 6, 2, 12, 2],
+        wood_thick: [8, 10, 19, 2, 7, 5, 2, 9, 2],
+        wood_thin: [9, 13, 19, 2, 11, 9, 2, 10, 2],
     },
 };
 

@@ -1,3 +1,4 @@
+import { ARS } from './config.js';
 import * as effectManager from './effect/effects.js';
 import * as utilitiesManager from './utilities.js';
 import * as debug from './debug.js';
@@ -708,5 +709,52 @@ export async function getActionGroupDetails(actionGroup, title = 'Edit Action Gr
                 },
             ],
         }).render({ force: true });
+    });
+}
+
+/**
+ * Create a dialog that prompts the user to select an item save type from ARS.itemSaveTypes.
+ * @returns {Promise<number>} The index of the selected choice.
+ */
+export async function promptItemSaveType() {
+    const variant = game.ars.config.settings.systemVariant;
+    // Define the array of item save types
+    const itemSaveTypes = ARS.itemSaveTypes[variant];
+
+    // Construct the HTML content for the select input
+    const selectOptions = itemSaveTypes.map((type, index) => `<option value="${index}">${type}</option>`).join('');
+
+    // Create a promise to handle the dialog resolution
+    return new Promise((resolve, reject) => {
+        // Create and render the dialog
+        new Dialog({
+            title: 'Select Item Save Type',
+            content: `
+          <form>
+            <div class="form-group">
+              <label>Select Save Type:</label>
+              <select name="saveType">${selectOptions}</select>
+            </div>
+          </form>
+        `,
+            buttons: {
+                submit: {
+                    icon: '<i class="fas fa-check"></i>',
+                    label: 'Save',
+                    callback: (html) => {
+                        // Get the selected index from the form
+                        const selectedIndex = parseInt(html.find("[name='saveType']").val(), 10);
+                        resolve(selectedIndex);
+                    },
+                },
+                cancel: {
+                    icon: '<i class="fas fa-times"></i>',
+                    label: 'Cancel',
+                    callback: () => reject(-1),
+                },
+            },
+            default: 'submit',
+            close: () => reject(-1),
+        }).render(true);
     });
 }

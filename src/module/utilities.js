@@ -590,6 +590,7 @@ export async function useActionCharge(actor, action, itemSource) {
  * Evaluate a formula to it's total number value, async
  * @param {String} formula
  * @param {*} data
+ * @param {*} options
  * @returns
  */
 export async function evaluateFormulaValue(formula, data = {}, options = {}) {

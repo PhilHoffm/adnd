@@ -41,6 +41,22 @@
                 </select>
             </div>
         </div>
+
+        <div class="item-titles">
+            <div class="general-subheader flexrow">
+                <div class="item-type">
+                    <label class="resource-label">{{localize "ARS.material"}}</label>
+                </div>
+            </div>
+        </div>
+        <div class="flexrow">
+            <div class="item-type">
+                <select name="system.attributes.material">
+                    <option value="">{{localize "ARS.none"}}</option>
+                    {{selectOptions config.itemSaveChoices selected=system.attributes.material localize=true}}
+                </select>
+            </div>
+        </div>
         {{!-- <fieldset class="border-top"> --}}
         {{!-- <legend>{{ localize "ARS.itemcharges" }}</legend> --}}
         <div class="general-header">{{ localize "ARS.itemcharges" }}</div>

@@ -64,6 +64,7 @@ export default class ARSActorNPC extends actorDataSchema {
             morale: new fields.StringField({ trim: true, default: '' }),
             disablelooting: new fields.BooleanField({ default: false }),
             matrixTable: new fields.StringField({ trim: true, initial: 'fighter', default: '' }),
+            opened: new fields.StringField({ default: '' }),
         });
 
         // npc specific details properties

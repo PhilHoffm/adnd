@@ -1,5 +1,5 @@
 import { arsBaseDataModel } from '../schema.js';
-
+import { ARS } from '../../config.js';
 const fields = foundry.data.fields;
 
 /**
@@ -59,7 +59,12 @@ export class itemDetailsSchema {
         return {
             // alias: new fields.StringField({ required: true, default: '' }),
             attributes: new fields.SchemaField({
-                material: new fields.StringField({ required: true, default: '' }),
+                material: new fields.StringField({
+                    choices: ARS.itemSaveChoices,
+                    required: true,
+                    default: '',
+                    initial: 'leather_book',
+                }),
                 rarity: new fields.StringField({ required: true, default: '' }),
                 type: new fields.StringField({ required: true, default: '' }),
                 subtype: new fields.StringField({ required: true, default: '' }),

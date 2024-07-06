@@ -1541,7 +1541,7 @@ export class ARSActor extends Actor {
         });
 
         data.carried = this.items.filter(function (item) {
-            return item.system?.location?.state === 'carried';
+            return item.system?.location?.state === 'carried' || item.system?.location?.state === 'equipped';
         });
 
         // carried items with quantity
@@ -4214,20 +4214,66 @@ export class ARSActor extends Actor {
      *
      * Bulk item save for all items in inventory for actor
      *
-     * @param {*} againstType
+     * @param {Number} againstType index of ARS.itemSaveTypes[variant][??]
      */
-    makeAllItemsSavingsThrow(againstType = 'Crush') {
-        for (const item of this.inventoryItems) {
-            const saveTarget = ARS.itemSaves[item.getItemMaterialType()][againstType];
-            const saveResult = utilitiesManager.evaluateFormulaValueSync('1d20', this.getRollData());
-            const success = saveResult >= saveTarget;
-            if (success) {
-            } else {
+    async makeAllItemsSavingsThrow(againstType = undefined) {
+        function getTopContainedParent(item) {
+            let currentItem = item.containedIn;
+            while (currentItem) {
+                if (!currentItem.containedIn) {
+                    return currentItem;
+                }
+                currentItem = currentItem?.containedIn || undefined;
             }
-        } // end for
+            return item;
+        }
 
-        //TODO: create chatMessage and list result of each item in a single chat message.
-        // show icon of item: Name RED on failed, GREEN on success with text "SAVED!" or "FAILED!"
+        const variant = game.ars.config.settings.systemVariant;
+
+        if (!againstType) againstType = await dialogManager.promptItemSaveType();
+        if (againstType >= 0) {
+            let listSaved = [];
+            let listFailed = [];
+            for (const item of this.inventoryCarried) {
+                if (!item.containedIn) {
+                    const saveTarget = ARS.itemSaves[variant][item.system.attributes.material][againstType];
+                    const saveResult = await utilitiesManager.evaluateFormulaValue('1d20', this.getRollData(), {
+                        showRoll: false,
+                    });
+                    const success = saveResult >= saveTarget;
+                    if (success) {
+                        console.log(`${item.name} SAVED!`, { item, saveResult, success });
+                        listSaved.push({ item, rolled: saveResult });
+                    } else {
+                        console.log(`${item.name} FAILED!`, { item, saveResult, success });
+                        listFailed.push({ item, rolled: saveResult });
+                        if (item.contains) {
+                            for (const contained of item.contains) {
+                                listFailed.push({ item: contained, rolled: saveResult });
+                            }
+                        }
+                    }
+                }
+            } // end for
+
+            console.log('makeAllItemsSavingsThrow', { listSaved, listFailed });
+            let chatMessageText = '';
+            // chatMessageText += `<div><b>Saved List</b>`;
+            // for (const entry of listSaved) {
+            //     chatMessageText += `<div>${entry.item.name} rolled ${entry.rolled}</div>`;
+            // }
+            // chatMessageText += `</div>`;
+            chatMessageText += `<div><b>Failed Saved List</b>`;
+            for (const entry of listFailed) {
+                if (entry.item.containedIn) {
+                    chatMessageText += `<div> ${getTopContainedParent(entry.item).name}: ${entry.item.name}</div>`;
+                } else {
+                    chatMessageText += `<div>${entry.item.name} rolled ${entry.rolled}</div>`;
+                }
+            }
+            chatMessageText += `</div>`;
+            utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this }), 'Item Saves', chatMessageText);
+        }
     }
 
     /**

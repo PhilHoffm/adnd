@@ -727,13 +727,6 @@ export class ARSItem extends Item {
     }
 
     /**
-     * return the material type of this item
-     */
-    getItemMaterialType() {
-        return 'metal';
-    }
-
-    /**
      * Remove a contained item from container
      *
      * @param {*} item
