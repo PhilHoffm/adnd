@@ -4228,6 +4228,14 @@ export class ARSActor extends Actor {
             return item;
         }
 
+        function getAllContained(item, listFailed, saveResult, formula) {
+            for (const contained of item.contains) {
+                listFailed.push({ item: contained, rolled: saveResult, formula });
+                if (contained.contains) {
+                    getAllContained(contained, listFailed, saveResult, formula);
+                }
+            }
+        }
         const variant = game.ars.config.settings.systemVariant;
 
         if (!againstType) againstType = await dialogManager.promptItemSaveType();
@@ -4237,20 +4245,22 @@ export class ARSActor extends Actor {
             for (const item of this.inventoryCarried) {
                 if (!item.containedIn) {
                     const saveTarget = ARS.itemSaves[variant][item.system.attributes.material][againstType];
+                    let modifier = item.system?.protection?.modifier || 0;
+                    if (item.type == 'weapon') modifier = item.system?.attack?.magicPotency || 0;
+                    const formula = `1d20${modifier ? '+' : ''}${modifier ? modifier : ''}`;
                     const saveResult = await utilitiesManager.evaluateFormulaValue('1d20', this.getRollData(), {
                         showRoll: false,
                     });
+
                     const success = saveResult >= saveTarget;
                     if (success) {
                         console.log(`${item.name} SAVED!`, { item, saveResult, success });
-                        listSaved.push({ item, rolled: saveResult, saveTarget });
+                        listSaved.push({ item, rolled: saveResult, saveTarget, formula });
                     } else {
                         console.log(`${item.name} FAILED!`, { item, saveResult, success });
-                        listFailed.push({ item, rolled: saveResult, saveTarget });
+                        listFailed.push({ item, rolled: saveResult, saveTarget, formula });
                         if (item.contains) {
-                            for (const contained of item.contains) {
-                                listFailed.push({ item: contained, rolled: saveResult });
-                            }
+                            getAllContained(item, listFailed, saveResult, formula);
                         }
                     }
                 }
@@ -4258,20 +4268,24 @@ export class ARSActor extends Actor {
 
             console.log('makeAllItemsSavingsThrow', { listSaved, listFailed });
             let chatMessageText = '';
-            // chatMessageText += `<div><b>Saved List</b>`;
-            // for (const entry of listSaved) {
-            //     chatMessageText += `<div>${entry.item.name} rolled ${entry.rolled}</div>`;
-            // }
-            // chatMessageText += `</div>`;
-            chatMessageText += `<div><b>Failed Saved List</b>`;
-            for (const entry of listFailed) {
-                if (entry.item.containedIn) {
-                    chatMessageText += `<div> ${getTopContainedParent(entry.item).name}: ${entry.item.name}</div>`;
-                } else {
-                    chatMessageText += `<div>${entry.item.name} rolled ${entry.rolled} target ${entry.saveTarget}</div>`;
+            if (!listFailed.length) {
+                chatMessageText += `<div><b>Saved List</b>`;
+                for (const entry of listSaved) {
+                    chatMessageText += `<div>${entry.item.name} rolled <a data-tooltip="${entry.formula}">${entry.rolled}</a> target ${entry.saveTarget}</div>`;
                 }
+                chatMessageText += `</div>`;
+            } else {
+                chatMessageText += `<div><b>Failed Saved List</b>`;
+                for (const entry of listFailed) {
+                    if (entry.item.containedIn) {
+                        chatMessageText += `<div> ${getTopContainedParent(entry.item).name}: ${entry.item.name}</div>`;
+                    } else {
+                        chatMessageText += `<div>${entry.item.name} rolled <a data-tooltip="${entry.formula}">${entry.rolled}</a> target ${entry.saveTarget}</div>`;
+                    }
+                }
+                chatMessageText += `</div>`;
             }
-            chatMessageText += `</div>`;
+
             utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this }), 'Item Saves', chatMessageText);
         }
     }
