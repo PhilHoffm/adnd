@@ -4243,10 +4243,10 @@ export class ARSActor extends Actor {
                     const success = saveResult >= saveTarget;
                     if (success) {
                         console.log(`${item.name} SAVED!`, { item, saveResult, success });
-                        listSaved.push({ item, rolled: saveResult });
+                        listSaved.push({ item, rolled: saveResult, saveTarget });
                     } else {
                         console.log(`${item.name} FAILED!`, { item, saveResult, success });
-                        listFailed.push({ item, rolled: saveResult });
+                        listFailed.push({ item, rolled: saveResult, saveTarget });
                         if (item.contains) {
                             for (const contained of item.contains) {
                                 listFailed.push({ item: contained, rolled: saveResult });
@@ -4268,7 +4268,7 @@ export class ARSActor extends Actor {
                 if (entry.item.containedIn) {
                     chatMessageText += `<div> ${getTopContainedParent(entry.item).name}: ${entry.item.name}</div>`;
                 } else {
-                    chatMessageText += `<div>${entry.item.name} rolled ${entry.rolled}</div>`;
+                    chatMessageText += `<div>${entry.item.name} rolled ${entry.rolled} target ${entry.saveTarget}</div>`;
                 }
             }
             chatMessageText += `</div>`;

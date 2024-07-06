@@ -59,6 +59,9 @@ export class ARSToken extends Token {
         return d;
     }
 
+    /**
+     * Update aura settings
+     */
     updateAuras() {
         // console.log("ARSToken TokenAura _updateAuras 1 ===>", this)
         if (this.document?.flags?.world?.aura) {

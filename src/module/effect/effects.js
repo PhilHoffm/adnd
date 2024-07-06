@@ -66,7 +66,10 @@ export class ARSActiveEffect extends ActiveEffect {
             if (game.user.isDM) {
                 if (this.target && this.target instanceof ARSActor) {
                     try {
-                        await this?.parent?.getToken()?.checkForAuras();
+                        const token = this.target?.getToken();
+                        await token.checkForAuras();
+                        await token.object.updateAuras();
+                        // await this?.parent?.getToken()?.checkForAuras();
                     } catch (err) {
                         console.warn(`${err}`);
                     }
@@ -742,7 +745,7 @@ export async function manageEffectExpirations(worldTime) {
                 reRender = true;
             }
             if (expiredEffects.length) {
-                //TODO: Feature. capture expired effects and look for follow up 
+                //TODO: Feature. capture expired effects and look for follow up
                 // effect that is attached to this one?
                 actor.deleteEmbeddedDocuments('ActiveEffect', expiredEffects, { 'expiry-reason': 'expired duration' });
                 console.log('effects.js manageEffectExpirations _expireEffects expired ------->', { actor });
