@@ -1907,8 +1907,8 @@ ARS.itemSaveChoices = {
     rock_gem: 'Stone, Rock or Gem',
 
     rope: 'Rope',
-    wood_thick: 'Wood, Thin',
-    wood_thin: 'Wood, Thick',
+    wood_thick: 'Wood, Thick',
+    wood_thin: 'Wood, Thin',
 };
 
 ARS.itemSaves = {
