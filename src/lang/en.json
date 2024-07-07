@@ -981,7 +981,8 @@
         "Actor": {
             "character": "Player Character",
             "lootable": "Lootable",
-            "npc": "Non-Player Character"
+            "npc": "Non-Player Character",
+            "merchant": "NPC Merchant"
         },
         "Item": {
             "ability": "Ability",

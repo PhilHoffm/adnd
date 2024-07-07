@@ -1,5 +1,6 @@
 // export { default as activeEffectData } from './effects/activeeffect.js';
 
+export { default as merchant } from './actors/merchant.js';
 export { default as actorData } from './actors/actor.js';
 export { default as npc } from './actors/npc.js';
 export { default as character } from './actors/character.js';

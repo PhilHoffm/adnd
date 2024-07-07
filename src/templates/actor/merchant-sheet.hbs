@@ -1,0 +1,49 @@
+<!-- This is the actor-sheet-merchant.html file for ARS -->
+<!-- It defines the HTML structure for the Merchant ActorSheet -->
+
+<form class="ars-actor-sheet-merchant" autocomplete="off">
+  <header class="sheet-header">
+    <h1>{{name}}</h1>
+  </header>
+
+  <div class="sheet-content">
+    <div class="merchant-info">
+      <h2>Merchant Information</h2>
+      <div class="form-group">
+        <label for="buy-markup">Buy Markup</label>
+        <input type="number" name="buy-markup" class="set-buy-markup" value="{{markup.buy}}" step="0.01" />
+      </div>
+      <div class="form-group">
+        <label for="sell-markup">Sell Markup</label>
+        <input type="number" name="sell-markup" class="set-sell-markup" value="{{markup.sell}}" step="0.01" />
+      </div>
+    </div>
+
+    <div class="items">
+      <h2>Items for Sale</h2>
+      <ul class="item-list">
+        {{#each items}}
+        <li class="item" data-item-id="{{this._id}}">
+          <h3>{{this.name}}</h3>
+          <p>Price: {{this.data.price}}</p>
+          <button type="button" class="buy-item-button" data-item-id="{{this._id}}">Buy</button>
+        </li>
+        {{/each}}
+      </ul>
+    </div>
+
+    <div class="player-items">
+      <h2>Sell Your Items</h2>
+      <ul class="item-list">
+        <!-- Assuming `playerItems` is passed to the template with the player's items -->
+        {{#each playerItems}}
+        <li class="item" data-item-id="{{this._id}}">
+          <h3>{{this.name}}</h3>
+          <p>Price: {{this.data.price}}</p>
+          <button type="button" class="sell-item-button" data-item-id="{{this._id}}">Sell</button>
+        </li>
+        {{/each}}
+      </ul>
+    </div>
+  </div>
+</form>

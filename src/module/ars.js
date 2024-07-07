@@ -52,6 +52,8 @@ import { ARSActorSheet } from './actor/actor-sheet.js';
 import { ARSLootableSheet } from './actor/actor-sheet-lootable.js';
 import { ARSNPCSheet } from './actor/actor-sheet-npc.js';
 import { ARSCharacterSheet } from './actor/actor-sheet-character.js';
+import { ARSMerchantSheet } from './actor/actor-sheet-merchant.js';
+
 // import { ARSJournalSheet } from './journal/journal-sheet.js';
 import { ARSItemSheet } from './item/item-sheet.js';
 import { ARSItemBrowser } from './apps/item-browser.js';
@@ -180,6 +182,7 @@ Hooks.once('init', async function () {
         character: dataModels.character,
         npc: dataModels.npc,
         lootable: dataModels.lootable,
+        // merchant: dataModels.merchant,
     };
     CONFIG.Item.documentClass = ARSItem;
     CONFIG.Item.dataModels = {
@@ -283,6 +286,11 @@ Hooks.once('init', async function () {
         makeDefault: true,
         label: 'ARS.sheet.actor.lootable',
     });
+    // Actors.registerSheet('ars', ARSMerchantSheet, {
+    //     types: ['merchant'],
+    //     makeDefault: true,
+    //     label: 'ARS.sheet.actor.merchant',
+    // });
 
     Items.unregisterSheet('core', ItemSheet);
     Items.registerSheet('ars', ARSItemSheet, { makeDefault: true });
