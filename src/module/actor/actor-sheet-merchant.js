@@ -1,26 +1,32 @@
-export class ARSMerchantSheet extends ARSActorSheet {
+// import { ARSActorSheet } from './actor/actor-sheet.js';
+// import { ARSNPCSheet } from './actor-sheet-npc.js';
+export class ARSMerchantSheet extends ActorSheet {
     //TODO: prototype work for merchant
 
     /**
      * Specify the path to the HTML template.
      */
     static get defaultOptions() {
-        return mergeObject(super.defaultOptions, {
+        return foundry.utils.mergeObject(super.defaultOptions, {
             classes: ['ars', 'sheet', 'actor', 'merchant'],
-            template: 'modules/templates/actor-sheet-merchant.hbs',
+            template: 'systems/ars/templates/actor/merchant-sheet.hbs',
             width: 600,
             height: 400,
-            tabs: [{ navSelector: '.sheet-tabs', contentSelector: '.sheet-body', initial: 'description' }],
+            actor: this.actor,
+            secrets: [],
+            // tabs: [{ navSelector: '.sheet-tabs', contentSelector: '.sheet-body', initial: 'description' }],
         });
     }
 
     /**
      * Get the data for the Merchant Actor Sheet.
      */
-    getData() {
+    async getData() {
         const context = super.getData();
-        context.items = this.actor.items.toObject();
-        context.markup = this.actor.system.markup;
+        context.isGM = game.user.isGM;
+        context.isDM = game.user.isDM;
+        context.actor = this.actor;
+        context.items = this.actor.items;
         context.playerItems = []; // populate this based on the context
         return context;
     }
@@ -29,20 +35,36 @@ export class ARSMerchantSheet extends ARSActorSheet {
      * Activate event listeners for the Merchant Actor Sheet.
      */
     activateListeners(html) {
+        console.log('merchant activateListeners', { html });
         super.activateListeners(html);
         // Add additional listeners for Merchant specific actions
-        html.find('.buy-item-button').click(this._onBuyItemButtonClick.bind(this));
-        html.find('.sell-item-button').click(this._onSellItemButtonClick.bind(this));
-        html.find('.set-buy-markup').change(this._onSetBuyMarkup.bind(this));
-        html.find('.set-sell-markup').change(this._onSetSellMarkup.bind(this));
+        html.find('.buy-item-button').click((event) => this._onBuyItemButtonClick.bind(this)(event));
+        html.find('.sell-item-button').click((event) => this._onSellItemButtonClick.bind(this)(event));
+        html.find('.set-buy-markup').change((event) => this._onSetBuyMarkup.bind(this)(event));
+        html.find('.set-sell-markup').change((event) => this._onSetSellMarkup.bind(this)(event));
     }
 
     /**
      * Handle buy item button clicks.
      */
     _onBuyItemButtonClick(event) {
+        console.log('_onBuyItemButtonClick', { event });
         event.preventDefault();
         // Handle the buy item button click
+        const element = event.currentTarget;
+        const itemId = element.dataset.itemId;
+        const item = this.actor.getOwnedItem(itemId);
+        const price = this.actor.sellItem(item);
+        console.log(`Sold item: ${item.name} for ${price}`);
+    }
+
+    /**
+     * Handle sell item button clicks.
+     */
+    _onSellItemButtonClick(event) {
+        console.log('_onSellItemButtonClick', { event });
+        event.preventDefault();
+        // Handle the sell item button click
         const element = event.currentTarget;
         const itemId = element.dataset.itemId;
         // get item details from actor selling
@@ -53,34 +75,5 @@ export class ARSMerchantSheet extends ARSActorSheet {
                 console.log(`Bought item: ${result.item.name} for ${result.cost}`);
             }
         }
-    }
-
-    /**
-     * Handle sell item button clicks.
-     */
-    _onSellItemButtonClick(event) {
-        event.preventDefault();
-        // Handle the sell item button click
-        const element = event.currentTarget;
-        const itemId = element.dataset.itemId;
-        const item = this.actor.getOwnedItem(itemId);
-        const price = this.actor.sellItem(item);
-        console.log(`Sold item: ${item.name} for ${price}`);
-    }
-
-    /**
-     * Handle setting buy markup.
-     */
-    _onSetBuyMarkup(event) {
-        const value = parseFloat(event.currentTarget.value);
-        this.actor.setBuyMarkup(value);
-    }
-
-    /**
-     * Handle setting sell markup.
-     */
-    _onSetSellMarkup(event) {
-        const value = parseFloat(event.currentTarget.value);
-        this.actor.setSellMarkup(value);
     }
 }

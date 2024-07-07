@@ -14,12 +14,10 @@ export default class ARSActorMerchantData extends actorDataSchema {
     /** @inheritDoc */
     static defineSchema() {
         return foundry.utils.mergeObject(super.defineSchema(), {
-            // lootable: new fields.BooleanField({ default: false }),
             markup: new fields.SchemaField({
-                buy: new fields.NumberField({ require: true, initial: 1.0, default: 1.0 }),
-                sell: new fields.NumberField({ require: true, initial: 1.0, default: 1.0 }),
+                buy: new fields.NumberField({ integer: false, require: true, initial: 1.0, default: 1.0 }),
+                sell: new fields.NumberField({ integer: false, require: true, initial: 1.0, default: 1.0 }),
             }),
-            opened: new fields.StringField({ default: '' }),
         });
     }
 }

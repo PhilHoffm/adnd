@@ -182,7 +182,7 @@ Hooks.once('init', async function () {
         character: dataModels.character,
         npc: dataModels.npc,
         lootable: dataModels.lootable,
-        // merchant: dataModels.merchant,
+        merchant: dataModels.merchant,
     };
     CONFIG.Item.documentClass = ARSItem;
     CONFIG.Item.dataModels = {
@@ -286,11 +286,11 @@ Hooks.once('init', async function () {
         makeDefault: true,
         label: 'ARS.sheet.actor.lootable',
     });
-    // Actors.registerSheet('ars', ARSMerchantSheet, {
-    //     types: ['merchant'],
-    //     makeDefault: true,
-    //     label: 'ARS.sheet.actor.merchant',
-    // });
+    Actors.registerSheet('ars', ARSMerchantSheet, {
+        types: ['merchant'],
+        makeDefault: true,
+        label: 'ARS.sheet.actor.merchant',
+    });
 
     Items.unregisterSheet('core', ItemSheet);
     Items.registerSheet('ars', ARSItemSheet, { makeDefault: true });
