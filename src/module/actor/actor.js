@@ -855,7 +855,9 @@ export class ARSActor extends Actor {
             const className = classEntry.name.slugify({ strict: true });
             if (className) {
                 // get advancement records for this class to find level
-                const advancement = classEntry.system?.advancement ? Object.values(classEntry.system.advancement) : undefined;
+                const advancement = classEntry.system?.advancement
+                    ? Object.values(classEntry.system.advancement)
+                    : undefined;
                 const level = this.getClassLevel(classEntry);
                 if (level) {
                     data.rank.levels[className] =
@@ -923,18 +925,22 @@ export class ARSActor extends Actor {
                     ) || 0;
             if (backgroundEntry.system.proficiencies.skill)
                 skillProfs +=
-                    utilitiesManager.evaluateFormulaValueSync(backgroundEntry.system.proficiencies.skill, this.getRollData()) ||
-                    0;
+                    utilitiesManager.evaluateFormulaValueSync(
+                        backgroundEntry.system.proficiencies.skill,
+                        this.getRollData()
+                    ) || 0;
         });
 
         //get race system.proficiencies.weapon|skill formula profs
         this.races.forEach((racesEntry) => {
             if (racesEntry.system.proficiencies.weapon)
                 weaponProfs +=
-                    utilitiesManager.evaluateFormulaValueSync(racesEntry.system.proficiencies.weapon, this.getRollData()) || 0;
+                    utilitiesManager.evaluateFormulaValueSync(racesEntry.system.proficiencies.weapon, this.getRollData()) ||
+                    0;
             if (racesEntry.system.proficiencies.skill)
                 skillProfs +=
-                    utilitiesManager.evaluateFormulaValueSync(racesEntry.system.proficiencies.skill, this.getRollData()) || 0;
+                    utilitiesManager.evaluateFormulaValueSync(racesEntry.system.proficiencies.skill, this.getRollData()) ||
+                    0;
         });
         // now apply best prof values at specific levels
         // v2 gets profs on evenly divided levels, v0/v1 get them that many levels after 1
@@ -1005,29 +1011,33 @@ export class ARSActor extends Actor {
         let ringArmor = 0;
         let cloakArmor = 0;
         let otherArmor = 0;
-
+        let protectionPointsMax = 0;
+        let protectionPoints = 0;
         let wornMagicArmor = false;
         let wornArmor = false;
         let wornLeatherArmor = false;
-
         let wornMagicShield = false;
         let wornShield = false;
-
         let wornWarding = false;
-
         let wornRing = false;
         let bestWornRing = 0;
         let wornCloak = false;
         let bestWornCloak = 0;
 
+        // iterate armor items and accum various statistics
         for (const item of this.armors) {
-            //if using armor damage and the protection points are 0 and max protection points > 0 dont coint it.
-            if (
-                useArmorDamage &&
-                parseInt(item.system.protection.points.value) < 1 &&
-                parseInt(item.system.protection.points.max) > 0
-            )
+            // accum the total armor points/damage if using the armor damage system
+            const protectMax = parseInt(item.system.protection.points.max);
+            const protectPoints = parseInt(item.system.protection.points.value);
+            if (item.isWornArmorOrShield) {
+                protectionPointsMax += parseInt(protectMax);
+                protectionPoints += parseInt(protectPoints);
+            }
+
+            // if using armor damage and the protection points are 0 and max protection points > 0 dont count it.
+            if (useArmorDamage && protectMax > 0 && protectPoints < 1) {
                 continue;
+            }
 
             // console.log("actor.js _prepareArmorClass", item)
             if (item.system.location.state === 'equipped') {
@@ -1039,7 +1049,8 @@ export class ARSActor extends Actor {
                             if (item.system.protection.type === 'armor') {
                                 if (item.system.attributes.magic && !wornMagicArmor) wornMagicArmor = true;
                                 if (!wornArmor) wornArmor = true;
-                                if (!wornLeatherArmor && item.name.toLowerCase().includes('leather')) wornLeatherArmor = true;
+                                if (!wornLeatherArmor && item.name.toLowerCase().includes('leather'))
+                                    wornLeatherArmor = true;
                             } else {
                                 if (!wornWarding) wornWarding = true;
                             }
@@ -1091,7 +1102,10 @@ export class ARSActor extends Actor {
             armorMod = -modValue;
         }
         if (data.mods?.formula?.ac?.value) {
-            const modFormulaValue = utilitiesManager.evaluateFormulaValueSync(data.mods.formula.ac.value, this.getRollData());
+            const modFormulaValue = utilitiesManager.evaluateFormulaValueSync(
+                data.mods.formula.ac.value,
+                this.getRollData()
+            );
             armorMod = -modFormulaValue;
         }
         // TODO: add an override like data.mods.ac.baseoverride and ac.valueoverride ?
@@ -1113,7 +1127,8 @@ export class ARSActor extends Actor {
             let acDexMod = 0;
             this.classes.forEach((classEntry) => {
                 const newAcDex =
-                    parseInt(utilitiesManager.evaluateFormulaValueSync(classEntry.system.features.acDexFormula, rollData)) || 0;
+                    parseInt(utilitiesManager.evaluateFormulaValueSync(classEntry.system.features.acDexFormula, rollData)) ||
+                    0;
                 if (acDexMod > newAcDex) acDexMod = newAcDex;
             });
 
@@ -1295,6 +1310,11 @@ export class ARSActor extends Actor {
                 data.armorClass.other +
                 data.armorClass.dex
         );
+
+        // armor damage - represents the total health of eqquiped armor as a % - rendered at progress bar on combat stats
+        let armorDamage = Math.floor((protectionPoints / protectionPointsMax) * 100);
+        if (isNaN(armorDamage)) armorDamage = null;
+        data.armorClass.armorDamage = armorDamage;
 
         // remove shield
         data.armorClass.shieldless = Math.min(
@@ -2699,7 +2719,9 @@ export class ARSActor extends Actor {
                         item.update({
                             'system.quantity': item.system.quantity - 1,
                         });
-                        chatText.push(`${this.name} consumed a use of ${item.name} with ${item.system.quantity - 1} remaing`);
+                        chatText.push(
+                            `${this.name} consumed a use of ${item.name} with ${item.system.quantity - 1} remaing`
+                        );
                     } else {
                         // If the item does not exist, inform the user
                         console.log(`${this.name} did not have ${type} to consume`);
@@ -3134,7 +3156,9 @@ export class ARSActor extends Actor {
 
         if (!CONFIG.ActiveEffect.legacyTransferral) {
             this.items.forEach((item) => {
-                const itemTransferedEffects = item.effects.filter((eff) => eff.transfer && !eff.disabled && !eff.isSuppressed);
+                const itemTransferedEffects = item.effects.filter(
+                    (eff) => eff.transfer && !eff.disabled && !eff.isSuppressed
+                );
                 if (itemTransferedEffects.length) activeEffects = activeEffects.concat(itemTransferedEffects);
             });
         }
@@ -4197,7 +4221,8 @@ export class ARSActor extends Actor {
         }
 
         // Retrieve effects that have status immunities
-        const statusImmuneEffects = effectManager.getEffectsByChangesKey('special.statusimmune', this.getActiveEffects()) || [];
+        const statusImmuneEffects =
+            effectManager.getEffectsByChangesKey('special.statusimmune', this.getActiveEffects()) || [];
 
         // Create a set of all status immunities
         const statusImmunities = new Set(

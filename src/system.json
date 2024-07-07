@@ -4,7 +4,17 @@
   "description": "System for playing OSRIC or other classic advanced roleplay games in FoundryVTT",
   "version": "2024.07.05",
   "esmodules": ["module/ars.js"],
-  "styles": ["ars.css"],
+  "styles": ["ars.css", "https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/codemirror.min.css"],
+  "scripts": [
+    "https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/codemirror.min.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/mode/javascript/javascript.min.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/mode/htmlmixed/htmlmixed.min.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/mode/json/json.min.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.14.0/beautify.min.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.14.0/beautify-css.min.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.14.0/beautify-html.min.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.14.0/beautify-json.min.js"
+  ],  
   "socket": true,
   "background": "systems/ars/assets/system/tileset.jpg",
   "grid": {
