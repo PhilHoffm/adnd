@@ -5,6 +5,7 @@ import * as utilitiesManager from '../utilities.js';
 import { manageActionGroups, manageActions, toggleActionView, onDragActionStart, onDropAction } from '../action/action.js';
 import * as debug from '../debug.js';
 import { ARSItem } from './item.js';
+import * as dialogManager from '../dialog.js';
 
 /**
  * Extend the basic ItemSheet with some very simple modifications
@@ -299,6 +300,11 @@ export class ARSItemSheet extends ItemSheet {
 
         html.find('.action-toggle-view').click(toggleActionView.bind(this));
 
+        html.find('.item-save-control').click(async () => {
+            const againstType = await dialogManager.promptItemSaveType();
+            if (againstType >= 0) this.item.itemSave(againstType);
+        });
+        
         // Update sub-items on items
         html.find('.item-delete').click((event) => this._confirmItemDelete(event));
         // Update sub-items on items
@@ -1012,7 +1018,6 @@ export class ARSItemSheet extends ItemSheet {
      */
     async _actionChatRoll(event) {
         const actionGroup = event.currentTarget.closest('li.action-header').dataset.actionGroup;
-
 
         if (this.item.isOwned) {
             // items need to be owned to trigger an action on them

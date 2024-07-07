@@ -47,6 +47,9 @@
                 <div class="item-type">
                     <label class="resource-label">{{localize "ARS.material"}}</label>
                 </div>
+                <div class="item-save-button">
+                    <label class="resource-label">{{localize "ARS.save-item"}}</label>
+                </div>
             </div>
         </div>
         <div class="flexrow">
@@ -55,6 +58,10 @@
                     <option value="">{{localize "ARS.none"}}</option>
                     {{selectOptions config.itemSaveChoices selected=system.attributes.material localize=true}}
                 </select>
+            </div>
+            <div class="item-save-button">
+                <button class="item-save-control" style="height:90%;"><a><i class="fas fa-check"></i>
+                        {{localize "ARS.save"}}</a></button>
             </div>
         </div>
         {{!-- <fieldset class="border-top"> --}}

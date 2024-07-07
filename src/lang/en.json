@@ -668,6 +668,7 @@
         "rollinit": "Roll Initiative",
         "sa": "SA",
         "save": "Save",
+        "save-item": "Item Save",
         "saves": "Saves",
         "saveTypes": {
             "abbr": {

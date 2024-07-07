@@ -746,4 +746,35 @@ export class ARSItem extends Item {
     get getIsRogueSkill() {
         return this?.system?.groups?.toLowerCase() === 'thief';
     }
+
+    /**
+     *
+     * Make a item save for this item
+     *
+     * @param {Number} againstType index of the type to save against
+     *
+     *
+     */
+    async itemSave(againstType) {
+        const variant = game.ars.config.settings.systemVariant;
+        const saveTarget = ARS.itemSaves[variant][this.system.attributes.material][againstType];
+        const saveType = ARS.itemSaveTypes[variant][againstType];
+        let modifier = this.system?.protection?.modifier || 0;
+        if (this.type == 'weapon') modifier = this.system?.attack?.magicPotency || 0;
+        const formula = `1d20${modifier ? '+' : ''}${modifier ? modifier : ''}`;
+        const saveResult = await utilitiesManager.evaluateFormulaValue('1d20', this.getRollData(), {
+            showRoll: true,
+        });
+        const success = saveResult >= saveTarget;
+        // return { success, saveResult, saveTarget, formula };
+
+        const chatMessageText = `<div><b style="color:${success ? 'green' : 'red'}">${this.name}${
+            success ? ' Succeeded ' : ' Failed '
+        }Save against ${saveType}</b>
+                <div>${this.name} rolled <a data-tooltip="${formula}">${saveResult}</a> target ${saveTarget}
+                </div>
+                </div>`;
+
+        utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this?.actor }), 'Item Save', chatMessageText);
+    }
 } // end ARSitem

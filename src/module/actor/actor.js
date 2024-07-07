@@ -4236,23 +4236,25 @@ export class ARSActor extends Actor {
                 }
             }
         }
-        const variant = game.ars.config.settings.systemVariant;
 
         if (!againstType) againstType = await dialogManager.promptItemSaveType();
+        const variant = game.ars.config.settings.systemVariant;
+        const saveType = ARS.itemSaveTypes[variant][againstType];
         if (againstType >= 0) {
             let listSaved = [];
             let listFailed = [];
             for (const item of this.inventoryCarried) {
                 if (!item.containedIn) {
                     const saveTarget = ARS.itemSaves[variant][item.system.attributes.material][againstType];
+
                     let modifier = item.system?.protection?.modifier || 0;
                     if (item.type == 'weapon') modifier = item.system?.attack?.magicPotency || 0;
                     const formula = `1d20${modifier ? '+' : ''}${modifier ? modifier : ''}`;
                     const saveResult = await utilitiesManager.evaluateFormulaValue('1d20', this.getRollData(), {
                         showRoll: false,
                     });
-
                     const success = saveResult >= saveTarget;
+
                     if (success) {
                         console.log(`${item.name} SAVED!`, { item, saveResult, success });
                         listSaved.push({ item, rolled: saveResult, saveTarget, formula });
@@ -4269,13 +4271,13 @@ export class ARSActor extends Actor {
             console.log('makeAllItemsSavingsThrow', { listSaved, listFailed });
             let chatMessageText = '';
             if (!listFailed.length) {
-                chatMessageText += `<div><b>Saved List</b>`;
+                chatMessageText += `<div><b style="color:green">Saved List against ${saveType}</b>`;
                 for (const entry of listSaved) {
                     chatMessageText += `<div>${entry.item.name} rolled <a data-tooltip="${entry.formula}">${entry.rolled}</a> target ${entry.saveTarget}</div>`;
                 }
                 chatMessageText += `</div>`;
             } else {
-                chatMessageText += `<div><b>Failed Saved List</b>`;
+                chatMessageText += `<div><b style="color:red">Failed Saved List against ${saveType}</b>`;
                 for (const entry of listFailed) {
                     if (entry.item.containedIn) {
                         chatMessageText += `<div> ${getTopContainedParent(entry.item).name}: ${entry.item.name}</div>`;
