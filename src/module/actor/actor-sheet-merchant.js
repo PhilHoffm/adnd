@@ -1,5 +1,7 @@
 // import { ARSActorSheet } from './actor/actor-sheet.js';
 // import { ARSNPCSheet } from './actor-sheet-npc.js';
+import * as utilitiesManager from '../utilities.js';
+import * as dialogManager from '../dialog.js';
 export class ARSMerchantSheet extends ActorSheet {
     //TODO: prototype work for merchant
 
@@ -18,65 +20,144 @@ export class ARSMerchantSheet extends ActorSheet {
         });
     }
 
+    close() {
+        console.log('ARSMerchantSheet closed...');
+        this.customer = undefined;
+        super.close();
+    }
     /**
      * Get the data for the Merchant Actor Sheet.
      */
     async getData() {
+        if (!game.user.isGM) this.customer = game.user;
         const context = super.getData();
         context.isGM = game.user.isGM;
         context.isDM = game.user.isDM;
         context.actor = this.actor;
-        context.items = this.calculateItemCosts(this.actor.system.markup.sell);
+        this.sellingList = this.calculateItemCosts(this.actor.system.markup.sell);
+        context.items = this.sellingList;
         context.playerItems = []; // populate this based on the context
         return context;
     }
 
-    // Function to calculate the new price after markup
-    calculateMarkupPrice(cost, markupPercent) {
-        // Convert the markup percentage to a decimal
-        const markupDecimal = markupPercent / 100;
-        // Calculate the markup amount
-        const markupAmount = cost * markupDecimal;
-        // Calculate the new price after applying the markup
-        const newPrice = cost + markupAmount;
-        return newPrice;
-    }
-
+    /**
+     * calculate costs of each item using markup and sort
+     *
+     * @param {*} markup
+     * @returns
+     */
     calculateItemCosts(markup) {
+        function sortByItemName(arr) {
+            return arr.sort((a, b) => {
+                const nameA = a.item.name.toUpperCase();
+                const nameB = b.item.name.toUpperCase();
+
+                if (nameA < nameB) {
+                    return -1;
+                }
+                if (nameA > nameB) {
+                    return 1;
+                }
+                return 0; // names are equal
+            });
+        }
+        // Function to calculate the new price after markup
+        function calculateMarkupPrice(cost, markupPercent) {
+            // Convert the markup percentage to a decimal
+            const markupDecimal = markupPercent / 100;
+            // Calculate the markup amount
+            const markupAmount = cost * markupDecimal;
+            // Calculate the new price after applying the markup
+            const newPrice = cost + markupAmount;
+            return newPrice;
+        }
+
         const sellingList = [];
         for (const item of this.actor.items) {
-            const cost = this.calculateMarkupPrice(item.system.cost.value, markup);
+            const cost = Math.round(calculateMarkupPrice(item.system.cost.value, markup));
             sellingList.push({ item, cost });
         }
-        return sellingList;
+        const list = sortByItemName(sellingList);
+        return list;
     }
+
+    //** get actor to place item on */
+    #getTargetActor() {
+        const token = canvas.tokens.controlled?.[0];
+        let actor = game.user.character;
+        if (token && token.isOwner) {
+            actor = token.actor;
+        }
+        return actor;
+    }
+
     /**
      * Activate event listeners for the Merchant Actor Sheet.
      */
     activateListeners(html) {
-        console.log('merchant activateListeners', { html });
         super.activateListeners(html);
         // Add additional listeners for Merchant specific actions
         html.find('.item-buy').click((event) => this._onBuyItemButtonClick.bind(this)(event));
+        html.find('.item-take').click((event) => this._onTakeItemButtonClick.bind(this)(event));
+        html.find('.item-remove').click((event) => this._onItemRemoveClick.bind(this)(event));
+
         html.find('.sell-item-button').click((event) => this._onSellItemButtonClick.bind(this)(event));
         html.find('.set-buy-markup').change((event) => this._onSetBuyMarkup.bind(this)(event));
         html.find('.set-sell-markup').change((event) => this._onSetSellMarkup.bind(this)(event));
+
+        // item-view, used for pack items in memorization-slots
+        html.find('.item').click(async (event) => {
+            const element = event.currentTarget;
+            const li = element.closest('li');
+            const itemId = li.dataset.itemId;
+            const entry = this.sellingList.find((ent) => ent.item.id == itemId);
+
+            if (!entry?.item) {
+                ui.notifications.error(`Item cannot be found in world inventory.`);
+                return;
+            }
+            entry.item.sheet.render(true);
+        });
     }
 
     /**
      * Handle buy item button clicks.
      */
     _onBuyItemButtonClick(event) {
-        console.log('_onBuyItemButtonClick', { event });
         event.preventDefault();
         // Handle the buy item button click
         const element = event.currentTarget;
-        const itemId = element.dataset.itemId;
-        const item = this.actor.getEmbeddedDocument('Item', itemId);
-        const price = this.actor.sellItem(item);
-        console.log(`Sold item: ${item.name} for ${price}`);
+        const li = element.closest('li');
+        const itemId = li.dataset.itemId;
+        const entry = this.sellingList.find((ent) => ent.item.id == itemId);
+        // const item = this.actor.getEmbeddedDocument('Item', itemId);
+        if (entry) {
+            const actor = this.#getTargetActor();
+            if (actor != this.actor) {
+                utilitiesManager.purchaseItem(actor, entry.item, true, entry.cost);
+            } else {
+                ui.notifications.error('Cannot trade with self');
+            }
+        }
     }
 
+    _onTakeItemButtonClick(event) {
+        console.log('_onTakeItemButtonClick', { event });
+        event.preventDefault();
+        // Handle the take item button click
+        const element = event.currentTarget;
+        const li = element.closest('li');
+        const itemId = li.dataset.itemId;
+        const entry = this.sellingList.find((ent) => ent.item.id == itemId);
+        if (entry) {
+            const actor = this.#getTargetActor();
+            if (actor != this.actor) {
+                utilitiesManager.purchaseItem(actor, entry.item, false, entry.cost);
+            } else {
+                ui.notifications.error('Cannot trade with self');
+            }
+        }
+    }
     /**
      * Handle sell item button clicks.
      */
@@ -96,6 +177,22 @@ export class ARSMerchantSheet extends ActorSheet {
         }
     }
 
+    /**
+     * Remove a item from merchant so its no longer for sale
+     *
+     * @param {*} event
+     */
+    async _onItemRemoveClick(event) {
+        const element = event.currentTarget;
+        const li = element.closest('li');
+        const itemId = li.dataset.itemId;
+        const entry = this.sellingList.find((ent) => ent.item.id == itemId);
+        if (entry.item) {
+            if (await dialogManager.confirm(`Remove ${entry.item.name} from merchant?`, 'Remove Sale Item')) {
+                this.actor.deleteEmbeddedDocuments('Item', [entry.item.id]);
+            }
+        }
+    }
     _onSetBuyMarkup(event) {}
     _onSetSellMarkup(event) {}
 }

@@ -1678,7 +1678,7 @@ export async function giveCurrency(actor, copperBaseGiven) {
  * @param {*} buy
  * @returns
  */
-export async function purchaseItem(actor, item, buy) {
+export async function purchaseItem(actor, item, buy, cost) {
     console.log('utilities.js purchaseItem', { actor, item, buy });
     if (item) {
         if (actor) {
@@ -1697,7 +1697,7 @@ export async function purchaseItem(actor, item, buy) {
                 let purchaseDetails = '';
                 let changeDetails = '';
                 if (buy) {
-                    const price = item.retail * count;
+                    const price = cost * count;
                     const currency = item.system.cost.currency;
                     const purchase = calculateCopperBase(actor.currency, price, currency);
                     if (!purchase.canBuy) {

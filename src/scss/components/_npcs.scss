@@ -93,3 +93,19 @@ th.npc-data-input,
 th.npc-data-label {
     padding: 0px;
 }
+
+.merchant {
+    .rollable {
+        &:hover,
+        &:focus {
+            cursor: pointer;
+            text-shadow: 0 0 8px red;
+        }
+    }
+    .merchant-controls {
+        flex: 0 0 53px;
+        flex-grow: 0;
+        flex-shrink: 0;
+        text-align: right;
+    }
+}

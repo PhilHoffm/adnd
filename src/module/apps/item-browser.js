@@ -383,7 +383,7 @@ export class ARSItemBrowser extends Application {
         if (item) {
             const actor = this._getTargetOfItem();
             // this._aquireItem(actor, item, buy);
-            utilitiesManager.purchaseItem(actor, item, buy);
+            utilitiesManager.purchaseItem(actor, item, buy, item.retail);
         } else {
             ui.notifications.error(`Unable to find item ${pack ? pack : ''} ${itemId}`);
         }
