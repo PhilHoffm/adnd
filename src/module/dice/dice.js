@@ -634,13 +634,6 @@ export class ARSDice {
     _playAudioCheck(success = true, rollMode = 'publicroll') {
         const audioPlayTriggers = game.settings.get('ars', 'audioPlayTriggers');
         const audioTriggersVolume = game.settings.get('ars', 'audioTriggersVolume');
-        // console.log('dice.js playAudioCheck', {
-        //     success,
-        //     rollMode,
-        //     audioPlayTriggers,
-        //     audioTriggersVolume,
-        // });
-
         if (audioPlayTriggers) {
             const audioTriggerCheckFail = game.settings.get('ars', 'audioTriggerCheckFail');
             const audioTriggerCheckSuccess = game.settings.get('ars', 'audioTriggerCheckSuccess');

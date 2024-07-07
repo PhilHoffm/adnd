@@ -766,6 +766,8 @@ export class ARSItem extends Item {
             showRoll: true,
         });
         const success = saveResult >= saveTarget;
+        const dice = new ARSDice(this);
+        dice._playAudioCheck(success);
         // return { success, saveResult, saveTarget, formula };
 
         const chatMessageText = `<div><b style="color:${success ? 'green' : 'red'}">${this.name}${
@@ -775,6 +777,6 @@ export class ARSItem extends Item {
                 </div>
                 </div>`;
 
-        utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this?.actor }), 'Item Save', chatMessageText);
+        await utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this?.actor }), 'Item Save', chatMessageText);
     }
 } // end ARSitem

@@ -4269,15 +4269,16 @@ export class ARSActor extends Actor {
             } // end for
 
             console.log('makeAllItemsSavingsThrow', { listSaved, listFailed });
+            const dice = await new ARSDice(this);
             let chatMessageText = '';
             if (!listFailed.length) {
-                chatMessageText += `<div><b style="color:green">Saved List against ${saveType}</b>`;
+                chatMessageText += `<div><b style="color:green">Save Success List against ${saveType}</b>`;
                 for (const entry of listSaved) {
                     chatMessageText += `<div>${entry.item.name} rolled <a data-tooltip="${entry.formula}">${entry.rolled}</a> target ${entry.saveTarget}</div>`;
                 }
                 chatMessageText += `</div>`;
             } else {
-                chatMessageText += `<div><b style="color:red">Failed Saved List against ${saveType}</b>`;
+                chatMessageText += `<div><b style="color:red">Save Failed List against ${saveType}</b>`;
                 for (const entry of listFailed) {
                     if (entry.item.containedIn) {
                         chatMessageText += `<div> ${getTopContainedParent(entry.item).name}: ${entry.item.name}</div>`;
@@ -4288,6 +4289,7 @@ export class ARSActor extends Actor {
                 chatMessageText += `</div>`;
             }
 
+            dice._playAudioCheck(!listFailed.length);
             utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this }), 'Item Saves', chatMessageText);
         }
     }
