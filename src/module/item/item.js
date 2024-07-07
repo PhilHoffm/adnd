@@ -246,20 +246,18 @@ export class ARSItem extends Item {
     get isArmor() {
         return this.type === 'armor' && this.system?.protection?.type.toLowerCase() === 'armor';
     }
-    get isShield() {
-        const fuck = this.type === 'armor';
-        const off = this.system?.protection?.type.toLowerCase() === 'shield';
+    get isShield() {        
         return this.type === 'armor' && this.system?.protection?.type.toLowerCase() === 'shield';
     }
     get isWornArmor() {
         return this.isArmor && ['equipped'].includes(this.system?.location?.state);
     }
-    get isWornShield() {
-        const fuck = this.isShield;
-        const off = ['equipped'].includes(this.system?.location?.state);
-
+    get isWornShield() {        
         return this.isShield && ['equipped'].includes(this.system?.location?.state);
     }
+    get isWornArmorOrShield() {
+        return (this.isShield || this.isArmor) && ['equipped'].includes(this.system?.location?.state);
+    }     
     get isScroll() {
         return this.type === 'spell' && this.system?.attributes?.type?.toLowerCase() === 'scroll';
     }

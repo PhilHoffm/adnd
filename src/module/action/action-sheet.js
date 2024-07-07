@@ -1,4 +1,5 @@
 import { ARSActionGroup } from './action.js';
+import * as utilitiesManager from '../utilities.js';
 
 export class ActionSheet extends FormApplication {
     constructor(object = {}, options = {}) {
@@ -68,13 +69,16 @@ export class ActionSheet extends FormApplication {
             this.onEditImage(ev);
         });
 
-        html.find('.effect-control').click(this._onEffectControl.bind(this));
+        html.find('.effect-control').not('.cm-launch').click(this._onEffectControl.bind(this));
 
         html.find('.general-properties-controls').click(this._manageProperties.bind(this));
 
         html.find('.changes-list .effect-change .effect-change-key').change((event) =>
             this._updateEffectChangeProperties(event)
         );
+
+        // setup codemirror for effects textareas
+        utilitiesManager.initCodeMirror(html);
     }
 
     static _MIN_EFFECT_WIDTH = 550;

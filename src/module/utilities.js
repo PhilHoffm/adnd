@@ -2945,3 +2945,69 @@ export async function ConvertOldActionsManually() {
     }
     ui.notifications.info(`...DONE`, { permanent: true });
 }
+
+/**
+ * Initialize codeMirror dynamically on (n) textareas within a given scope
+ * @param {$element} container - scope 
+ */
+export async function initCodeMirror (container) {
+     
+    // codemirror for effects
+    container.not('.cm-initialized').on('click', '.cm-launch', function (e) {
+        const effectContainer = $(this).closest('.effect-change');
+        const textarea = effectContainer.find('.effect-editor')[0];
+        const toolbar = effectContainer.find('.cm-toolbar');
+        const btnFormat = toolbar.find('#format-code');
+        const btnClose = toolbar.find('#close');
+
+        // if toggling instance - change back to textarea and destroy
+        if (textarea.codemirrorInstance) {
+            textarea.codemirrorInstance.toTextArea();
+            textarea.codemirrorInstance = null;
+            toolbar.hide();
+            return;
+        }
+
+        // expose toolbar
+        toolbar.show();
+
+        // initialization
+        const cmInstance = CodeMirror.fromTextArea(textarea, {
+            mode: 'application/json',
+            lineNumbers: true,
+            theme: 'default',
+        });
+
+        // on change - update source textarea
+        cmInstance.on('change', (cm) => {
+            textarea.value = cm.getValue();
+        });
+
+        // format
+        btnFormat.click((e) => {
+            try {
+                const code = cmInstance.getValue();
+                const formattedCode = js_beautify(JSON.stringify(JSON.parse(code), null, 2));
+                cmInstance.setValue(formattedCode);
+            } catch (e) {
+                console.error('JSON formatting error:', e);
+            }
+            return false;
+        });
+
+        // destroy codemirror instance
+        btnClose.click(() => {
+            textarea.value = cmInstance.getValue();
+            cmInstance.toTextArea();
+            textarea.codemirrorInstance = null;
+            toolbar.hide();
+            return false;
+        });
+
+        // set instance to node
+        textarea.codemirrorInstance = cmInstance;
+    });
+
+    // tag as completed so that it never double initializes
+    container.addClass('cm-initialized');
+}

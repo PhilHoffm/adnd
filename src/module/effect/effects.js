@@ -138,7 +138,9 @@ export class ARSActiveEffect extends ActiveEffect {
         const isJSON = utilitiesManager.isJSONString(change.value);
         const isFormula = utilitiesManager.isValidFormula(change.value);
         change.value =
-            !isJSON && isFormula ? utilitiesManager.evaluateFormulaValueSync(change.value, model?.getRollData()) : change.value;
+            !isJSON && isFormula
+                ? utilitiesManager.evaluateFormulaValueSync(change.value, model?.getRollData())
+                : change.value;
         //
         const update = field.applyChange(current, model, change);
         foundry.utils.setProperty(model, change.key, update);
@@ -280,6 +282,9 @@ export class ARSActiveEffectConfig extends ActiveEffectConfig {
         super.activateListeners(html);
 
         html.find('.changes-list .effect-change .effect-change-key').change((event) => this._updateKeyValue(event));
+
+        // setup codemirror for effects textareas
+        utilitiesManager.initCodeMirror(html);
     }
 
     async _updateKeyValue(event) {
@@ -419,7 +424,9 @@ export function getEffectsByChangesKey(keymatch, effects) {
         return [];
     }
 
-    return effects.filter((effect) => effect.changes?.some((change) => change.key?.toLowerCase() === keymatch.toLowerCase()));
+    return effects.filter((effect) =>
+        effect.changes?.some((change) => change.key?.toLowerCase() === keymatch.toLowerCase())
+    );
 }
 
 /**
@@ -539,7 +546,10 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
     const rollData = sourceActor ? sourceActor.getRollData() : sourceItem.getRollData();
     const durationRollResult = formula ? await utilitiesManager.evaluateFormulaValue(formula, rollData) : 0;
     // console.log("effects.js applyActionEffect", { durationRollResult });
-    let effectDuration = utilitiesManager.convertTimeToSeconds(formula ? durationRollResult : 0, action.effect.duration.type);
+    let effectDuration = utilitiesManager.convertTimeToSeconds(
+        formula ? durationRollResult : 0,
+        action.effect.duration.type
+    );
 
     // let newChanges = action.effect.changes; // loop through changes, update key/value looking for evaluation of things like "[1d8]" or [@system.abilities.str.value/2] sorta things.
     const targetOfEffect = targetToken?.actor || sourceItem;
@@ -603,7 +613,10 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
         speaker: ChatMessage.getSpeaker({ actor: sourceActor || sourceItem.actor }),
     };
 
-    chatData.content = await renderTemplate('systems/ars/templates/chat/parts/chatCard-action-effectApplied.hbs', cardData);
+    chatData.content = await renderTemplate(
+        'systems/ars/templates/chat/parts/chatCard-action-effectApplied.hbs',
+        cardData
+    );
 
     ChatMessage.create(chatData);
     // });

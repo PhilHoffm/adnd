@@ -204,6 +204,13 @@
         padding: 0px;
         // margin-bottom: 5px;
         height: 70px;
+        overflow: hidden;
+
+        .combat-stats-breakdown .flexrow > div {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
 
         .underline {
             border-bottom: 1px solid black;
