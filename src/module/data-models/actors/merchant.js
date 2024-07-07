@@ -15,8 +15,8 @@ export default class ARSActorMerchantData extends actorDataSchema {
     static defineSchema() {
         return foundry.utils.mergeObject(super.defineSchema(), {
             markup: new fields.SchemaField({
-                buy: new fields.NumberField({ integer: false, require: true, initial: 1.0, default: 1.0 }),
-                sell: new fields.NumberField({ integer: false, require: true, initial: 1.0, default: 1.0 }),
+                buy: new fields.NumberField({ integer: true, require: true, initial: -20, default: -20 }),
+                sell: new fields.NumberField({ integer: true, require: true, initial: 20, default: 20 }),
             }),
         });
     }

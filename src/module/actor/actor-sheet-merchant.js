@@ -26,11 +26,30 @@ export class ARSMerchantSheet extends ActorSheet {
         context.isGM = game.user.isGM;
         context.isDM = game.user.isDM;
         context.actor = this.actor;
-        context.items = this.actor.items;
+        context.items = this.calculateItemCosts(this.actor.system.markup.sell);
         context.playerItems = []; // populate this based on the context
         return context;
     }
 
+    // Function to calculate the new price after markup
+    calculateMarkupPrice(cost, markupPercent) {
+        // Convert the markup percentage to a decimal
+        const markupDecimal = markupPercent / 100;
+        // Calculate the markup amount
+        const markupAmount = cost * markupDecimal;
+        // Calculate the new price after applying the markup
+        const newPrice = cost + markupAmount;
+        return newPrice;
+    }
+
+    calculateItemCosts(markup) {
+        const sellingList = [];
+        for (const item of this.actor.items) {
+            const cost = this.calculateMarkupPrice(item.system.cost.value, markup);
+            sellingList.push({ item, cost });
+        }
+        return sellingList;
+    }
     /**
      * Activate event listeners for the Merchant Actor Sheet.
      */
@@ -38,7 +57,7 @@ export class ARSMerchantSheet extends ActorSheet {
         console.log('merchant activateListeners', { html });
         super.activateListeners(html);
         // Add additional listeners for Merchant specific actions
-        html.find('.buy-item-button').click((event) => this._onBuyItemButtonClick.bind(this)(event));
+        html.find('.item-buy').click((event) => this._onBuyItemButtonClick.bind(this)(event));
         html.find('.sell-item-button').click((event) => this._onSellItemButtonClick.bind(this)(event));
         html.find('.set-buy-markup').change((event) => this._onSetBuyMarkup.bind(this)(event));
         html.find('.set-sell-markup').change((event) => this._onSetSellMarkup.bind(this)(event));
@@ -53,7 +72,7 @@ export class ARSMerchantSheet extends ActorSheet {
         // Handle the buy item button click
         const element = event.currentTarget;
         const itemId = element.dataset.itemId;
-        const item = this.actor.getOwnedItem(itemId);
+        const item = this.actor.getEmbeddedDocument('Item', itemId);
         const price = this.actor.sellItem(item);
         console.log(`Sold item: ${item.name} for ${price}`);
     }
@@ -76,4 +95,7 @@ export class ARSMerchantSheet extends ActorSheet {
             }
         }
     }
+
+    _onSetBuyMarkup(event) {}
+    _onSetSellMarkup(event) {}
 }

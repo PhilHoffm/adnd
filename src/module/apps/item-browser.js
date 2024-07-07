@@ -381,7 +381,9 @@ export class ARSItemBrowser extends Application {
 
         console.log('item-browser.js _itemAquire 3', { item, buy });
         if (item) {
-            this._aquireItem(item, buy);
+            const actor = this._getTargetOfItem();
+            // this._aquireItem(actor, item, buy);
+            utilitiesManager.purchaseItem(actor, item, buy);
         } else {
             ui.notifications.error(`Unable to find item ${pack ? pack : ''} ${itemId}`);
         }
@@ -404,11 +406,9 @@ export class ARSItemBrowser extends Application {
      * @param {*} item
      * @param {Boolean} purchase
      * @returns
-     */
-    async _aquireItem(item, buy) {
-        console.log('item-browser.js _aquireItem', { item, buy });
+   async _aquireItem(actor, item, buy) {
+        console.log('item-browser.js _aquireItem', { actor, item, buy });
         if (item) {
-            const actor = this._getTargetOfItem();
             if (actor) {
                 const count = ['item', 'container', 'potion', 'weapon'].includes(item.type)
                     ? await dialogManager.getQuantity(
@@ -425,12 +425,9 @@ export class ARSItemBrowser extends Application {
                     let purchaseDetails = '';
                     let changeDetails = '';
                     if (buy) {
-                        // console.log("item-browser.js _aquireItem", { count })
                         const price = item.retail * count;
                         const currency = item.system.cost.currency;
                         const purchase = utilitiesManager.calculateCopperBase(actor.currency, price, currency);
-                        // const purchase = utilitiesManager.calculateCoins(actor.system.currency, price, currency);
-                        // console.log("item-browser.js _aquireItem", { purchase })
                         if (!purchase.canBuy) {
                             // if (!purchase) {
                             ui.notifications.error(
@@ -450,12 +447,6 @@ export class ARSItemBrowser extends Application {
                                 .map(([currency, value]) => `${value} ${currency.toUpperCase()}`)
                                 .join(', ');
 
-                            // let update = {};
-                            // Object.entries(purchase.available)
-                            //     .map(([currency, value]) => update[`system.currency.${currency}`] = value);
-
-                            // console.log("item-browser.js _aquireItem", { update, purchaseDetails, changeDetails })
-
                             ui.notifications.notify(
                                 `${actor.name} purchased ${count} ${item.name} and spent ${purchaseDetails}` +
                                     (changeDetails ? ` and received ${changeDetails} in change` : '')
@@ -465,7 +456,6 @@ export class ARSItemBrowser extends Application {
                                 `${actor.name} purchased ${count} ${item.name} and ${purchaseDetails}` +
                                     (changeDetails ? ` and received ${changeDetails} in change` : '')
                             );
-                            // await actor.update(update);
                         }
                     }
                     const itemData = item.toObject();
@@ -503,6 +493,7 @@ export class ARSItemBrowser extends Application {
             }
         }
     }
+     */
     /**
      * Create drag data to drop
      *

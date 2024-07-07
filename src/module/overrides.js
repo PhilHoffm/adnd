@@ -527,10 +527,10 @@ export class ARSTokenConfig extends TokenConfig {
 
     /**@override */
     async getData() {
-        console.log('overrides.js ARSTokenConfig getData', {});
+        // console.log('overrides.js ARSTokenConfig getData', {});
         const sheetData = await super.getData();
         sheetData.config = ARS;
-        console.log('overrides.js ARSTokenConfig getData', { sheetData });
+        // console.log('overrides.js ARSTokenConfig getData', { sheetData });
         return sheetData;
     }
 } // ARSTokenConfig

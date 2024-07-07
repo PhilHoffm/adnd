@@ -13,14 +13,14 @@
                     <div class="merchant-info">
                         <h2>Merchant Information</h2>
                         <div class="form-group">
-                            <label >Purchase Markup</label>
-                            <input type="float" name="system.markup.buy" class="set-buy-markup"
-                                value="{{actor.system.markup.buy}}" step="0.01" />
+                            <label>Buy Markup</label>
+                            <input type="number" name="system.markup.buy" class="set-buy-markup"
+                                value="{{actor.system.markup.buy}}" step="10" />
                         </div>
                         <div class="form-group">
-                            <label >Sell Markdown</label>
-                            <input type="float" name="system.markup.sell" class="set-sell-markup"
-                                value="{{actor.system.markup.sell}}" step="0.01" />
+                            <label>Sell Markup</label>
+                            <input type="number" name="system.markup.sell" class="set-sell-markup"
+                                value="{{actor.system.markup.sell}}" step="10" />
                         </div>
                     </div>
                 {{/if}}
@@ -28,11 +28,12 @@
                 <div class="items">
                     <h2>Items for Sale</h2>
                     <div class="item-list">
-                        {{#each items}}
+                        {{#each items as |entry index|}}
                             <li class="flexrow item" data-item-id="{{this.uuid}}">
-                                <div>{{this.name}}</div>
-                                <div>Price: {{this.system.cost.value}} {{this.system.cost.currency}}</div>
-                                <button type="button" class="buy-item-button" data-item-id="{{this.uuid}}">Buy</button>
+                                <div>{{entry.item.name}}</div>
+                                <div>Price: {{entry.cost}} {{entry.item.system.cost.currency}}</div>
+                                <div data-tooltip="Buy"><a class="item-buy" data-item-uuid="{{this.uuid}}"><i
+                                            class="fa-solid fa-coins"></i></a></div>
                             </li>
                         {{/each}}
                     </div>
