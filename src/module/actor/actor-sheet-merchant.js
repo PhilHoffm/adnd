@@ -72,6 +72,7 @@ export class ARSMerchantSheet extends ActorSheet {
         context.isGM = game.user.isGM;
         context.isDM = game.user.isDM;
         context.actor = this.actor;
+        context.customer = this.customer.actor;
         //
         this.sellingList = this.calculateItemCosts(this.actor.items, this.actor.system.markup.sell);
         context.items = this.sellingList;

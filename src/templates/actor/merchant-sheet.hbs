@@ -49,7 +49,7 @@
 
             <div class="tab buy" data-group="primary" data-tab="buy">
                 <div class="items">
-                    <h2>Items for Sale</h2>
+                    <h2>Items for Sale to {{customer.name}}</h2>
                     <div class="item-list">
                         {{#each items as |entry index|}}
                             {{#if entry.canSell}}
@@ -80,7 +80,7 @@
 
             <div class="tab sell" data-group="primary" data-tab="sell">
                 <div class="player-items">
-                    <h2>Sell Your Items</h2>
+                    <h2>Sell Your Items on {{customer.name}}</h2>
                     <div class="item-list">
 
                         {{#each playerItems as |entry index|}}
