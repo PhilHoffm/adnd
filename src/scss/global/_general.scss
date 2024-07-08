@@ -220,7 +220,6 @@ ol#combat-tracker .combatant {
     margin-bottom: 10px;
 }
 
-
 // #endregion spencer stops here
 
 // #region combat stats revamp - shelve when 100% complete - - pun intended
@@ -301,3 +300,15 @@ ol#combat-tracker .combatant {
 }
 
 // #endregion
+
+.item-save-quicknav:hover {
+    background-color: var(--ars_highlight);
+}
+
+.item-save-quicknav.contained {
+    margin-left: 15px;
+}
+
+.item-save-highlight {
+    background-color: orange !important;
+}

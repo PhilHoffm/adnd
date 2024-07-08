@@ -4242,6 +4242,7 @@ export class ARSActor extends Actor {
      * @param {Number} againstType index of ARS.itemSaveTypes[variant][??]
      */
     async makeAllItemsSavingsThrow(againstType = undefined) {
+ 
         function getTopContainedParent(item) {
             let currentItem = item.containedIn;
             while (currentItem) {
@@ -4261,7 +4262,7 @@ export class ARSActor extends Actor {
                 }
             }
         }
-
+ 
         if (!againstType) againstType = await dialogManager.promptItemSaveType();
         const variant = game.ars.config.settings.systemVariant;
         const saveType = ARS.itemSaveTypes[variant][againstType];
@@ -4305,10 +4306,11 @@ export class ARSActor extends Actor {
             } else {
                 chatMessageText += `<div><b style="color:red">Save Failed List against ${saveType}</b>`;
                 for (const entry of listFailed) {
+                     
                     if (entry.item.containedIn) {
-                        chatMessageText += `<div> ${getTopContainedParent(entry.item).name}: ${entry.item.name}</div>`;
+                        chatMessageText += `<div class="item-save-quicknav contained" data-id="${this.id}" data-item-id="${entry.item.id}">${getTopContainedParent(entry.item).name}: ${entry.item.name}</div>`;
                     } else {
-                        chatMessageText += `<div>${entry.item.name} rolled <a data-tooltip="${entry.formula}">${entry.rolled}</a> target ${entry.saveTarget}</div>`;
+                        chatMessageText += `<div class="item-save-quicknav" data-id="${this.id}" data-item-id="${entry.item.id}">${entry.item.name} rolled <a data-tooltip="${entry.formula}">${entry.rolled}</a> target ${entry.saveTarget}</div>`;
                     }
                 }
                 chatMessageText += `</div>`;
@@ -4318,6 +4320,8 @@ export class ARSActor extends Actor {
             utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this }), 'Item Saves', chatMessageText);
         }
     }
+
+     
 
     /**
      * * Finds an ActiveEffect by ID either on the actor directly or on any items owned by the actor.
