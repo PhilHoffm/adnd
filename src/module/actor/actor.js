@@ -855,9 +855,7 @@ export class ARSActor extends Actor {
             const className = classEntry.name.slugify({ strict: true });
             if (className) {
                 // get advancement records for this class to find level
-                const advancement = classEntry.system?.advancement
-                    ? Object.values(classEntry.system.advancement)
-                    : undefined;
+                const advancement = classEntry.system?.advancement ? Object.values(classEntry.system.advancement) : undefined;
                 const level = this.getClassLevel(classEntry);
                 if (level) {
                     data.rank.levels[className] =
@@ -925,22 +923,18 @@ export class ARSActor extends Actor {
                     ) || 0;
             if (backgroundEntry.system.proficiencies.skill)
                 skillProfs +=
-                    utilitiesManager.evaluateFormulaValueSync(
-                        backgroundEntry.system.proficiencies.skill,
-                        this.getRollData()
-                    ) || 0;
+                    utilitiesManager.evaluateFormulaValueSync(backgroundEntry.system.proficiencies.skill, this.getRollData()) ||
+                    0;
         });
 
         //get race system.proficiencies.weapon|skill formula profs
         this.races.forEach((racesEntry) => {
             if (racesEntry.system.proficiencies.weapon)
                 weaponProfs +=
-                    utilitiesManager.evaluateFormulaValueSync(racesEntry.system.proficiencies.weapon, this.getRollData()) ||
-                    0;
+                    utilitiesManager.evaluateFormulaValueSync(racesEntry.system.proficiencies.weapon, this.getRollData()) || 0;
             if (racesEntry.system.proficiencies.skill)
                 skillProfs +=
-                    utilitiesManager.evaluateFormulaValueSync(racesEntry.system.proficiencies.skill, this.getRollData()) ||
-                    0;
+                    utilitiesManager.evaluateFormulaValueSync(racesEntry.system.proficiencies.skill, this.getRollData()) || 0;
         });
         // now apply best prof values at specific levels
         // v2 gets profs on evenly divided levels, v0/v1 get them that many levels after 1
@@ -1049,8 +1043,7 @@ export class ARSActor extends Actor {
                             if (item.system.protection.type === 'armor') {
                                 if (item.system.attributes.magic && !wornMagicArmor) wornMagicArmor = true;
                                 if (!wornArmor) wornArmor = true;
-                                if (!wornLeatherArmor && item.name.toLowerCase().includes('leather'))
-                                    wornLeatherArmor = true;
+                                if (!wornLeatherArmor && item.name.toLowerCase().includes('leather')) wornLeatherArmor = true;
                             } else {
                                 if (!wornWarding) wornWarding = true;
                             }
@@ -1102,10 +1095,7 @@ export class ARSActor extends Actor {
             armorMod = -modValue;
         }
         if (data.mods?.formula?.ac?.value) {
-            const modFormulaValue = utilitiesManager.evaluateFormulaValueSync(
-                data.mods.formula.ac.value,
-                this.getRollData()
-            );
+            const modFormulaValue = utilitiesManager.evaluateFormulaValueSync(data.mods.formula.ac.value, this.getRollData());
             armorMod = -modFormulaValue;
         }
         // TODO: add an override like data.mods.ac.baseoverride and ac.valueoverride ?
@@ -1127,8 +1117,7 @@ export class ARSActor extends Actor {
             let acDexMod = 0;
             this.classes.forEach((classEntry) => {
                 const newAcDex =
-                    parseInt(utilitiesManager.evaluateFormulaValueSync(classEntry.system.features.acDexFormula, rollData)) ||
-                    0;
+                    parseInt(utilitiesManager.evaluateFormulaValueSync(classEntry.system.features.acDexFormula, rollData)) || 0;
                 if (acDexMod > newAcDex) acDexMod = newAcDex;
             });
 
@@ -2719,9 +2708,7 @@ export class ARSActor extends Actor {
                         item.update({
                             'system.quantity': item.system.quantity - 1,
                         });
-                        chatText.push(
-                            `${this.name} consumed a use of ${item.name} with ${item.system.quantity - 1} remaing`
-                        );
+                        chatText.push(`${this.name} consumed a use of ${item.name} with ${item.system.quantity - 1} remaing`);
                     } else {
                         // If the item does not exist, inform the user
                         console.log(`${this.name} did not have ${type} to consume`);
@@ -3156,9 +3143,7 @@ export class ARSActor extends Actor {
 
         if (!CONFIG.ActiveEffect.legacyTransferral) {
             this.items.forEach((item) => {
-                const itemTransferedEffects = item.effects.filter(
-                    (eff) => eff.transfer && !eff.disabled && !eff.isSuppressed
-                );
+                const itemTransferedEffects = item.effects.filter((eff) => eff.transfer && !eff.disabled && !eff.isSuppressed);
                 if (itemTransferedEffects.length) activeEffects = activeEffects.concat(itemTransferedEffects);
             });
         }
@@ -4221,8 +4206,7 @@ export class ARSActor extends Actor {
         }
 
         // Retrieve effects that have status immunities
-        const statusImmuneEffects =
-            effectManager.getEffectsByChangesKey('special.statusimmune', this.getActiveEffects()) || [];
+        const statusImmuneEffects = effectManager.getEffectsByChangesKey('special.statusimmune', this.getActiveEffects()) || [];
 
         // Create a set of all status immunities
         const statusImmunities = new Set(
@@ -4242,7 +4226,6 @@ export class ARSActor extends Actor {
      * @param {Number} againstType index of ARS.itemSaveTypes[variant][??]
      */
     async makeAllItemsSavingsThrow(againstType = undefined) {
- 
         function getTopContainedParent(item) {
             let currentItem = item.containedIn;
             while (currentItem) {
@@ -4256,13 +4239,13 @@ export class ARSActor extends Actor {
 
         function getAllContained(item, listFailed, saveResult, formula) {
             for (const contained of item.contains) {
-                listFailed.push({ item: contained, rolled: saveResult, formula });
+                listFailed.push({ item: contained, rolled: saveResult, formula, parent: getTopContainedParent(contained) });
                 if (contained.contains) {
                     getAllContained(contained, listFailed, saveResult, formula);
                 }
             }
         }
- 
+
         if (!againstType) againstType = await dialogManager.promptItemSaveType();
         const variant = game.ars.config.settings.systemVariant;
         const saveType = ARS.itemSaveTypes[variant][againstType];
@@ -4296,32 +4279,30 @@ export class ARSActor extends Actor {
 
             console.log('makeAllItemsSavingsThrow', { listSaved, listFailed });
             const dice = await new ARSDice(this);
-            let chatMessageText = '';
-            if (!listFailed.length) {
-                chatMessageText += `<div><b style="color:green">Save Success List against ${saveType}</b>`;
-                for (const entry of listSaved) {
-                    chatMessageText += `<div>${entry.item.name} rolled <a data-tooltip="${entry.formula}">${entry.rolled}</a> target ${entry.saveTarget}</div>`;
-                }
-                chatMessageText += `</div>`;
-            } else {
-                chatMessageText += `<div><b style="color:red">Save Failed List against ${saveType}</b>`;
-                for (const entry of listFailed) {
-                     
-                    if (entry.item.containedIn) {
-                        chatMessageText += `<div class="item-save-quicknav contained" data-id="${this.id}" data-item-id="${entry.item.id}">${getTopContainedParent(entry.item).name}: ${entry.item.name}</div>`;
-                    } else {
-                        chatMessageText += `<div class="item-save-quicknav" data-id="${this.id}" data-item-id="${entry.item.id}">${entry.item.name} rolled <a data-tooltip="${entry.formula}">${entry.rolled}</a> target ${entry.saveTarget}</div>`;
-                    }
-                }
-                chatMessageText += `</div>`;
-            }
-
             dice._playAudioCheck(!listFailed.length);
-            utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this }), 'Item Saves', chatMessageText);
+            // -----------------------
+            const content = await renderTemplate('systems/ars/templates/chat/chatCard-itemSaves.hbs', {
+                actor: this,
+                listFailed,
+                listSaved,
+                saveType,
+            });
+
+            let chatData = {
+                title: 'Item Saves',
+                content: content,
+                author: game.user.id,
+                // rolls: [roll],
+                rollMode: game.settings.get('core', 'rollMode'),
+                speaker: ChatMessage.getSpeaker({ actor: this }),
+                style: CONST.CHAT_MESSAGE_STYLES.IC,
+            };
+            // use user current setting? game.settings.get("core", "rollMode")
+            ChatMessage.applyRollMode(chatData, game.settings.get('core', 'rollMode'));
+            ChatMessage.create(chatData);
+            // -----------------------
         }
     }
-
-     
 
     /**
      * * Finds an ActiveEffect by ID either on the actor directly or on any items owned by the actor.

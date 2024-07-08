@@ -3490,6 +3490,53 @@ th.npc-data-label {
 .app.window-app.ars .message-content .content-link {
   background-color: transparent;
 }
+.chat-message .window-content .chatCard-itemSaves .save-list .contained i,
+.chat-message .message-content .chatCard-itemSaves .save-list .contained i,
+.app.window-app.ars .window-content .chatCard-itemSaves .save-list .contained i,
+.app.window-app.ars .message-content .chatCard-itemSaves .save-list .contained i {
+  margin-right: 5px;
+  font-size: 0.25em;
+}
+.chat-message .window-content .chatCard-itemSaves .save-list .item-save-quicknav:hover,
+.chat-message .message-content .chatCard-itemSaves .save-list .item-save-quicknav:hover,
+.app.window-app.ars .window-content .chatCard-itemSaves .save-list .item-save-quicknav:hover,
+.app.window-app.ars .message-content .chatCard-itemSaves .save-list .item-save-quicknav:hover {
+  background-color: var(--ars_highlight);
+}
+.chat-message .window-content .chatCard-itemSaves .save-list div:nth-of-type(odd),
+.chat-message .message-content .chatCard-itemSaves .save-list div:nth-of-type(odd),
+.app.window-app.ars .window-content .chatCard-itemSaves .save-list div:nth-of-type(odd),
+.app.window-app.ars .message-content .chatCard-itemSaves .save-list div:nth-of-type(odd) {
+  background-color: rgb(230, 229, 224);
+}
+.chat-message .window-content .chatCard-itemSaves .save-list div:nth-of-type(even),
+.chat-message .message-content .chatCard-itemSaves .save-list div:nth-of-type(even),
+.app.window-app.ars .window-content .chatCard-itemSaves .save-list div:nth-of-type(even),
+.app.window-app.ars .message-content .chatCard-itemSaves .save-list div:nth-of-type(even) {
+  background-color: rgb(212, 212, 211);
+}
+.chat-message .window-content .chatCard-itemSaves .failed-saves-title,
+.chat-message .message-content .chatCard-itemSaves .failed-saves-title,
+.app.window-app.ars .window-content .chatCard-itemSaves .failed-saves-title,
+.app.window-app.ars .message-content .chatCard-itemSaves .failed-saves-title {
+  text-align: center;
+  background-color: red;
+  border-radius: 5px;
+  color: white;
+}
+.chat-message .window-content .chatCard-itemSaves .success-saves-title,
+.chat-message .message-content .chatCard-itemSaves .success-saves-title,
+.app.window-app.ars .window-content .chatCard-itemSaves .success-saves-title,
+.app.window-app.ars .message-content .chatCard-itemSaves .success-saves-title {
+  text-align: center;
+  background-color: rgb(19, 116, 6);
+  border-radius: 5px;
+  color: white;
+}
+
+.item-save-highlight {
+  background-color: orange !important;
+}
 
 .chat-message {
   position: relative;
