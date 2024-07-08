@@ -2956,8 +2956,10 @@ export async function ConvertOldActionsManually() {
  * @param {$element} container - scope
  */
 export async function initCodeMirror(container) {
-    // codemirror for effects
-    container.not('.cm-initialized').on('click', '.cm-launch', function (e) {
+        
+    // delegate button launch event to the container
+    container.not('.cm-initialized').on('click', '.cm-launch', function (e) {        
+
         const effectContainer = $(this).closest('.effect-change');
         const textarea = effectContainer.find('.effect-editor')[0];
         const toolbar = effectContainer.find('.cm-toolbar');
