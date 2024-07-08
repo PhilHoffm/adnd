@@ -1579,10 +1579,31 @@ export async function payCopperBase(actor, costInBase, costCurrency) {
 
     // Apply all the queued updates and deletions
     for (const { item, quantity } of updateList) {
-        await item.update({ 'system.quantity': quantity });
+        // await item.update({ 'system.quantity': quantity });
+        await runAsGM({
+            sourceFunction: 'utilities.js payCopperBase',
+            operation: 'itemUpdate',
+            user: game.user.id,
+            targetTokenId: actor.getToken()?.id,
+            targetActorId: actor.id,
+            targetItemId: item.id,
+            update: { 'system.quantity': quantity },
+        });
     }
+
+    // delete coins with 0 count
     if (deleteList.length) {
-        await actor.deleteEmbeddedDocuments('Item', deleteList);
+        // await actor.deleteEmbeddedDocuments('Item', deleteList);
+        for (const itemId of deleteList) {
+            await runAsGM({
+                sourceFunction: 'actor-sheet.js handleSourceActor',
+                operation: 'deleteEmbeddedDocuments',
+                user: game.user.id,
+                targetTokenId: actor.getToken()?.id,
+                targetActorId: actor.id,
+                targetItemId: itemId,
+            });
+        }
     }
 
     // Calculate change if any
@@ -1661,9 +1682,19 @@ export async function giveCurrency(actor, copperBaseGiven) {
     }
 
     if (currencyItems.length > 0) {
-        await actor.createEmbeddedDocuments('Item', currencyItems, {
-            hideChanges: true,
-        });
+        // await actor.createEmbeddedDocuments('Item', currencyItems, {
+        //     hideChanges: true,
+        // });
+        for (const itemData of currencyItems) {
+            await runAsGM({
+                sourceFunction: 'utilities.js giveCurrency()',
+                operation: 'createEmbeddedDocuments',
+                user: game.user.id,
+                targetTokenId: actor.getToken()?.id,
+                targetActorId: actor.id,
+                itemData,
+            });
+        }
     }
 
     return { ...change };
@@ -1680,22 +1711,26 @@ export async function giveCurrency(actor, copperBaseGiven) {
  * @param {Number} quantity available
  * @returns {Number} total count of items given
  */
-export async function purchaseItem(actor, item, buy, cost, quantity = 10000) {
+export async function purchaseItem(actor, item, buy, cost, quantity = 10000, count = 0) {
     console.log('utilities.js purchaseItem', { actor, item, buy });
+
+    async function getCount(quantity, item) {
+        return ['item', 'container', 'potion', 'weapon'].includes(item.type)
+            ? await dialogManager.getQuantity(
+                  0,
+                  quantity,
+                  1,
+                  `${buy ? 'Buy' : 'Take'} how many ${item.name}?`,
+                  `Aquire Item`,
+                  `${buy ? 'Buy' : 'Take'}`,
+                  'Cancel'
+              )
+            : 1;
+    }
     let finalCount = 0;
     if (item) {
         if (actor) {
-            const count = ['item', 'container', 'potion', 'weapon'].includes(item.type)
-                ? await dialogManager.getQuantity(
-                      0,
-                      quantity,
-                      1,
-                      `${buy ? 'Buy' : 'Take'} how many ${item.name}?`,
-                      `Aquire Item`,
-                      `${buy ? 'Buy' : 'Take'}`,
-                      'Cancel'
-                  )
-                : 1;
+            if (!count) count = await getCount(quantity, item);
             if (count && count > 0) {
                 let purchaseDetails = '';
                 let changeDetails = '';
@@ -1734,8 +1769,18 @@ export async function purchaseItem(actor, item, buy, cost, quantity = 10000) {
                 finalCount = count;
                 const itemData = item.toObject();
                 itemData.system.quantity = count;
-                const itemAquired = await actor.createEmbeddedDocuments('Item', [itemData]);
-                console.log('utilities.js purchaseItem', { itemAquired });
+                // const itemAquired = await actor.createEmbeddedDocuments('Item', [itemData]);
+                // have to runAsGM because players can sell to merchant
+                await runAsGM({
+                    sourceFunction: 'utilities.js purchaseItem()',
+                    operation: 'createEmbeddedDocuments',
+                    user: game.user.id,
+                    targetTokenId: actor.getToken()?.id,
+                    targetActorId: actor.id,
+                    itemData,
+                });
+
+                console.log('utilities.js purchaseItem', { itemData });
                 const msg = chatMessage(
                     ChatMessage.getSpeaker({ actor: actor }),
                     `Aquired Item`,
@@ -1748,7 +1793,7 @@ export async function purchaseItem(actor, item, buy, cost, quantity = 10000) {
                         flags: {
                             world: {
                                 item: {
-                                    itemAquired,
+                                    itemData,
                                 },
                                 details: {
                                     purchased: buy,

@@ -2231,17 +2231,28 @@ export class ARSActor extends Actor {
                 for (let i = 0; i < itemsFound.length; i++) {
                     const itemFound = itemsFound[i];
                     // console.log("actor.js createEmbeddedDocuments create", { itemFound });
-                    const combine = await dialogManager.confirm(
-                        `Combine ${newItem.name} and ${itemFound.name}?`,
-                        `Found Similar Item ${itemFound.type.toUpperCase()}:${itemFound.name}`
-                    );
+                    let combine = false;
+                    if (
+                        this.type == 'merchant' &&
+                        itemFound.system.cost.value == newItem.system.cost.value &&
+                        itemFound.system.cost.currency == newItem.system.cost.currency
+                    ) {
+                        combine = true;
+                    } else {
+                        combine = await dialogManager.confirm(
+                            `Combine ${newItem.name} and ${itemFound.name}?`,
+                            `Found Similar Item ${itemFound.type.toUpperCase()}:${itemFound.name}`
+                        );
+                    }
                     if (combine) {
-                        const addQuantity = parseInt(newItem.system.quantity);
+                        const a = parseInt(newItem.system.quantity);
+                        const b = parseInt(itemFound.system.quantity);
+                        const newQuantity = a + b;
                         // this is a way to avoid double checking encumbrance, we check
                         // at end of creation.
                         itemFound.skipEncumbranceCheck = true;
                         await itemFound.update({
-                            'system.quantity': parseInt(itemFound.system.quantity) + addQuantity,
+                            'system.quantity': newQuantity,
                         });
                         const index = data.findIndex((item) => item.name === newItem.name);
                         if (index !== -1) {

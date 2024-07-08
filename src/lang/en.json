@@ -761,7 +761,9 @@
             "main": "Main",
             "notes": "Notes",
             "proficiencies": "Proficiencies",
-            "spells": "Spells"
+            "spells": "Spells",
+            "buy": "Buy",
+            "sell": "Sell"
         },
         "target": "Target",
         "targeting": {

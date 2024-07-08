@@ -1,6 +1,7 @@
 <!-- This is the actor-sheet-merchant.html file for ARS -->
 <!-- It defines the HTML structure for the Merchant ActorSheet -->
 
+{{log "merchant-sheet.hbs" this}}
 <div class="merchant">
     <form class="ars-actor-sheet-merchant" autocomplete="off">
         <div class="outlined-text"
@@ -31,8 +32,22 @@
             {{/if}}
         </div>
 
-        <div class="sheet-content">
-            <section class="sheet-body">
+        <nav class="sheet-tabs" data-group="primary">
+            <div class="tabs flexrow">
+
+                <a class="tab-item" data-tab="buy" data-tooltip="{{ localize "ARS.tabs.buy" }}">
+                    <i class="fas fa-cart-arrow-down"></i>
+                </a>
+
+                <a class="tab-item" data-tab="sell" data-tooltip="{{ localize "ARS.tabs.sell" }}">
+                    <i class="fa-solid fa-coins"></i>
+                </a>
+            </div>
+        </nav>
+
+        <section class="sheet-body">
+
+            <div class="tab buy" data-group="primary" data-tab="buy">
                 <div class="items">
                     <h2>Items for Sale</h2>
                     <div class="item-list">
@@ -49,8 +64,8 @@
                                         </div>
                                     {{/if}}
                                     <div style="margin:auto;" class="merchant-controls"><a data-tooltip="Buy"
-                                            class="item-buy"><i class="fa-solid fa-coins"></i></a>{{#if @root.isGM}} <a
-                                                data-tooltip="Take" class="item-take"><i
+                                            class="item-buy"><i class="fa-solid fa-coins"></i></a>{{#if @root.isGM}}
+                                            <a data-tooltip="Take" class="item-take"><i
                                                     class="fas fa-hand-paper"></i></a>
                                             <a data-tooltip="Remove" class="item-remove"><i
                                                     class="fas fa-trash"></i></a>{{/if}}
@@ -60,22 +75,41 @@
                         {{/each}}
                     </div>
                 </div>
+            </div>
 
-                {{!-- <div class="player-items">
+
+            <div class="tab sell" data-group="primary" data-tab="sell">
+                <div class="player-items">
                     <h2>Sell Your Items</h2>
                     <div class="item-list">
-                        {{#each playerItems}}
-                            <li class="flexrow item" data-item-id="{{this.uuid}}">
-                                <div>{{this.name}}</div>
-                                <div>Price: {{this.system.cost.value}} {{this.system.cost.currency}}</div>
-                                <button type="button" class="sell-item-button"
-                                    data-item-id="{{this.uuid}}">Sell</button>
-                            </li>
+
+                        {{#each playerItems as |entry index|}}
+                            {{#if entry.canSell}}
+                                <li class="flexrow" data-item-id="{{entry.item.id}}"
+                                    data-item-uuid="{{entry.item.uuid}}">
+                                    <div class="item-sellable item rollable">{{entry.item.name}}</div>
+                                    <div style="margin:auto;">{{entry.cost}} {{entry.item.system.cost.currency}}
+                                    </div>
+                                    {{#if @root.isGM}}
+                                        <div class="item-quantity-control medium-field">
+                                            {{entry.item.system.quantity}}
+                                        </div>
+                                    {{/if}}
+                                    <div style="margin:auto;" class="merchant-controls"><a data-tooltip="Sell"
+                                            class="item-sell"><i class="fa-solid fa-coins"></i></a>{{#if @root.isGM}}
+                                            <a data-tooltip="Take" class="item-take"><i
+                                                    class="fas fa-hand-paper"></i></a>
+                                            <a data-tooltip="Remove" class="item-remove"><i
+                                                    class="fas fa-trash"></i></a>{{/if}}
+                                    </div>
+                                </li>
+                            {{/if}}
                         {{/each}}
                     </div>
-                </div> --}}
-            </section>
-        </div>
+                </div>
+            </div>
+        </section>
+
     </form>
     <div {{!-- style="padding:5px; background: url('systems/ars/assets/system/shop-footer.webp') no-repeat center center;background-size: cover;"> --}}
         style="padding: 5px;"> </div>

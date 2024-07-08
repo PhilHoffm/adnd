@@ -3,6 +3,13 @@
 import * as utilitiesManager from '../utilities.js';
 import * as dialogManager from '../dialog.js';
 export class ARSMerchantSheet extends ActorSheet {
+    constructor(options = {}) {
+        super(options);
+        this.customer = {
+            actor: undefined,
+            user: undefined,
+        };
+    }
     //TODO: prototype work for merchant
 
     /**
@@ -16,8 +23,13 @@ export class ARSMerchantSheet extends ActorSheet {
             height: 'auto',
             actor: this.actor,
             secrets: [],
-            // tabs: [{ navSelector: '.sheet-tabs', contentSelector: '.sheet-body', initial: 'description' }],
-            // item-sellable
+            tabs: [
+                {
+                    navSelector: '.sheet-tabs',
+                    contentSelector: 'section.sheet-body',
+                    initial: 'buy',
+                },
+            ],
             dragDrop: [
                 {
                     dragSelector: '.item-sellable',
@@ -43,22 +55,30 @@ export class ARSMerchantSheet extends ActorSheet {
 
     /** override to capture close  */
     close() {
-        // console.log('ARSMerchantSheet closed...');
-        this.customer = undefined;
+        this.customer.user = undefined;
+        this.customer.actor = undefined;
         super.close();
     }
     /**
      * Get the data for the Merchant Actor Sheet.
      */
     async getData() {
-        if (!game.user.isGM) this.customer = game.user;
+        if (!this.customer.actor) {
+            this.customer.actor = await dialogManager.selectTradingActor();
+            if (!this.customer.actor) this.close();
+            this.customer.actor.apps[this.appId] = this;
+        }
         const context = super.getData();
         context.isGM = game.user.isGM;
         context.isDM = game.user.isDM;
         context.actor = this.actor;
-        this.sellingList = this.calculateItemCosts(this.actor.system.markup.sell);
+        //
+        this.sellingList = this.calculateItemCosts(this.actor.items, this.actor.system.markup.sell);
         context.items = this.sellingList;
-        context.playerItems = []; // populate this based on the context
+
+        // customer items
+        this.playerItems = this.calculateItemCosts(this.customer.actor.inventoryCarried, this.actor.system.markup.buy);
+        context.playerItems = this.playerItems;
         return context;
     }
 
@@ -68,7 +88,7 @@ export class ARSMerchantSheet extends ActorSheet {
      * @param {*} markup
      * @returns
      */
-    calculateItemCosts(markup) {
+    calculateItemCosts(items, markup) {
         function sortByItemName(arr) {
             return arr.sort((a, b) => {
                 const nameA = a.item.name.toUpperCase();
@@ -95,9 +115,10 @@ export class ARSMerchantSheet extends ActorSheet {
         }
 
         const sellingList = [];
-        for (const item of this.actor.items) {
+        for (const item of items) {
+            if (item.type == 'currency' && !game.user.isGM) continue;
             const cost = Math.round(calculateMarkupPrice(item.system.cost.value, markup));
-            const canSell = item.system.quantity > 0 || game.user.isGM;
+            const canSell = (item.system.quantity > 0 && cost > 0) || game.user.isGM;
             sellingList.push({ item, cost, canSell });
         }
         const list = sortByItemName(sellingList);
@@ -124,9 +145,10 @@ export class ARSMerchantSheet extends ActorSheet {
         html.find('.item-take').click((event) => this._onTakeItemButtonClick.bind(this)(event));
         html.find('.item-remove').click((event) => this._onItemRemoveClick.bind(this)(event));
 
-        html.find('.sell-item-button').click((event) => this._onSellItemButtonClick.bind(this)(event));
-        html.find('.set-buy-markup').change((event) => this._onSetBuyMarkup.bind(this)(event));
-        html.find('.set-sell-markup').change((event) => this._onSetSellMarkup.bind(this)(event));
+        html.find('.item-sell').click((event) => this._onSellItemButtonClick.bind(this)(event));
+
+        // html.find('.set-buy-markup').change((event) => this._onSetBuyMarkup.bind(this)(event));
+        // html.find('.set-sell-markup').change((event) => this._onSetSellMarkup.bind(this)(event));
 
         // item-view, used for pack items in memorization-slots
         html.find('.item').click(async (event) => {
@@ -159,17 +181,16 @@ export class ARSMerchantSheet extends ActorSheet {
         const entry = this.sellingList.find((ent) => ent.item.id == itemId);
         // const item = this.actor.getEmbeddedDocument('Item', itemId);
         if (entry) {
-            const actor = this.#getTargetActor();
-            if (actor != this.actor) {
+            if (this.customer.actor != this.actor) {
                 const count = await utilitiesManager.purchaseItem(
-                    actor,
+                    this.customer.actor,
                     entry.item,
                     true,
                     entry.cost,
                     entry.item.system.quantity
                 );
                 if (count) {
-                    this.#reduceQuantity(entry.item, count);
+                    this.#reduceQuantity(entry.item, count, false);
                 }
             } else {
                 ui.notifications.error('Cannot trade with self');
@@ -177,22 +198,32 @@ export class ARSMerchantSheet extends ActorSheet {
         }
     }
 
-    async #reduceQuantity(item, count) {
+    async #reduceQuantity(item, count, deleteEmpty = false) {
         if (item.system.quantity != -1) {
             let newTotal = item.system.quantity - count;
-            if (newTotal < 0) newTotal = 0;
-            // item.update({ 'system.quantity': newTotal });
-            const update = { 'system.quantity': newTotal };
+            if (newTotal > 0) {
+                // item.update({ 'system.quantity': newTotal });
+                const update = { 'system.quantity': newTotal };
 
-            await utilitiesManager.runAsGM({
-                sourceFunction: 'actor-sheet-merchant.js #reduceQuantity',
-                operation: 'itemUpdate',
-                user: game.user.id,
-                targetTokenId: this.actor.getToken()?.id,
-                targetActorId: this.actor.id,
-                targetItemId: item.id,
-                update,
-            });
+                await utilitiesManager.runAsGM({
+                    sourceFunction: 'actor-sheet-merchant.js #reduceQuantity',
+                    operation: 'itemUpdate',
+                    user: game.user.id,
+                    targetTokenId: this.actor.getToken()?.id,
+                    targetActorId: this.actor.id,
+                    targetItemId: item.id,
+                    update,
+                });
+            } else if (deleteEmpty) {
+                await utilitiesManager.runAsGM({
+                    sourceFunction: 'actor-sheet-merchant.js #reduceQuantity',
+                    operation: 'deleteEmbeddedDocuments',
+                    user: game.user.id,
+                    targetTokenId: item.actor.getToken()?.id,
+                    targetActorId: item.actor.id,
+                    targetItemId: item.id,
+                });
+            }
         }
     }
 
@@ -205,17 +236,17 @@ export class ARSMerchantSheet extends ActorSheet {
         const itemId = li.dataset.itemId;
         const entry = this.sellingList.find((ent) => ent.item.id == itemId);
         if (entry) {
-            const actor = this.#getTargetActor();
-            if (actor != this.actor) {
+            // const actor = this.#getTargetActor();
+            if (this.customer.actor != this.actor) {
                 const count = await utilitiesManager.purchaseItem(
-                    actor,
+                    this.customer.actor,
                     entry.item,
                     false,
                     entry.cost,
                     entry.item.system.quantity
                 );
                 if (count) {
-                    this.#reduceQuantity(entry.item, count);
+                    this.#reduceQuantity(entry.item, count, false);
                 }
             } else {
                 ui.notifications.error('Cannot trade with self');
@@ -225,18 +256,47 @@ export class ARSMerchantSheet extends ActorSheet {
     /**
      * Handle sell item button clicks.
      */
-    _onSellItemButtonClick(event) {
+    async _onSellItemButtonClick(event) {
         console.log('_onSellItemButtonClick', { event });
         event.preventDefault();
         // Handle the sell item button click
         const element = event.currentTarget;
-        const itemId = element.dataset.itemId;
+        const li = element.closest('li');
+        // const itemUuid = li.dataset.itemUuid;
+        const itemId = li.dataset.itemId;
         // get item details from actor selling
-        // const item = fromUuid(itemUuid);
-        if (item) {
-            const result = this.actor.buyItem(item);
-            if (result) {
-                console.log(`Bought item: ${result.item.name} for ${result.cost}`);
+        const entry = this.playerItems.find((ent) => ent.item.id == itemId);
+        // const item = this.actor.getEmbeddedDocument('Item', itemId);
+        if (entry) {
+            if (this.customer.actor != this.actor) {
+                const count = await dialogManager.getQuantity(
+                    0,
+                    entry.item.system.quantity,
+                    1,
+                    `Sell how many ${entry.item.name} (max: ${entry.item.system.quantity}) ?`,
+                    `Selling Item`,
+                    `Sell`,
+                    'Cancel'
+                );
+                if (count > 0) {
+                    const numberTaken = await utilitiesManager.purchaseItem(
+                        this.actor,
+                        entry.item,
+                        true,
+                        entry.cost,
+                        -1,
+                        count
+                    );
+                    const currentCount = entry.item.system.quantity;
+                    const newCount = currentCount - numberTaken;
+                    if (newCount <= 0) {
+                        this.customer.actor.deleteEmbeddedDocuments('Item', [entry.item.id]);
+                    } else {
+                        entry.item.update({ 'system.quantity': newCount });
+                    }
+                }
+            } else {
+                ui.notifications.error('Cannot trade with self');
             }
         }
     }
