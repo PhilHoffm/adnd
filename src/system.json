@@ -2,9 +2,12 @@
   "id": "ars",
   "title": "Advanced Roleplaying System (ARS)",
   "description": "System for playing OSRIC or other classic advanced roleplay games in FoundryVTT",
-  "version": "2024.07.07",
+  "version": "2024.07.08",
   "esmodules": ["module/ars.js"],
-  "styles": ["ars.css", "https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/codemirror.min.css"],
+  "styles": [
+    "ars.css",
+    "https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/codemirror.min.css"
+  ],
   "scripts": [
     "https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/codemirror.min.js",
     "https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/mode/javascript/javascript.min.js",
@@ -14,7 +17,7 @@
     "https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.14.0/beautify-css.min.js",
     "https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.14.0/beautify-html.min.js",
     "https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.14.0/beautify-json.min.js"
-  ],  
+  ],
   "socket": true,
   "background": "systems/ars/assets/system/tileset.jpg",
   "grid": {
@@ -28,7 +31,7 @@
   "url": "https://gitlab.com/foundryprojects/systems/advanced-roleplay-system",
   "bugs": "https://gitlab.com/foundryprojects/systems/advanced-roleplay-system/-/issues",
   "manifest": "https://github.com/adndmike/advanced-roleplay-system/releases/latest/download/system.json",
-  "download": "https://github.com/adndmike/advanced-roleplay-system/releases/download/2024.07.07/ars-v2024.07.07.zip",
+  "download": "https://github.com/adndmike/advanced-roleplay-system/releases/download/2024.07.08/ars-v2024.07.08.zip",
   "license": "LICENSE.md",
   "compatibility": {
     "minimum": "12",
