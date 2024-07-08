@@ -1673,19 +1673,22 @@ export async function giveCurrency(actor, copperBaseGiven) {
  *
  * Actor purchase item (or take if buy false)
  *
- * @param {*} actor
- * @param {*} item
- * @param {*} buy
- * @returns
+ * @param {Object} actor to get item
+ * @param {Object} item to give to actor
+ * @param {Boolean} buy charge if buy, free if false
+ * @param {Number} cost per item cost of item
+ * @param {Number} quantity available
+ * @returns {Number} total count of items given
  */
-export async function purchaseItem(actor, item, buy, cost) {
+export async function purchaseItem(actor, item, buy, cost, quantity = 10000) {
     console.log('utilities.js purchaseItem', { actor, item, buy });
+    let finalCount = 0;
     if (item) {
         if (actor) {
             const count = ['item', 'container', 'potion', 'weapon'].includes(item.type)
                 ? await dialogManager.getQuantity(
                       0,
-                      10000,
+                      quantity,
                       1,
                       `${buy ? 'Buy' : 'Take'} how many ${item.name}?`,
                       `Aquire Item`,
@@ -1703,7 +1706,7 @@ export async function purchaseItem(actor, item, buy, cost) {
                     if (!purchase.canBuy) {
                         // if (!purchase) {
                         ui.notifications.error(`${actor.name} cannot afford ${price} ${currency} for ${count} ${item.name}`);
-                        return;
+                        return 0;
                     } else {
                         const buyIt = await payCopperBase(actor, purchase.costBase, currency);
 
@@ -1728,6 +1731,7 @@ export async function purchaseItem(actor, item, buy, cost) {
                         );
                     }
                 }
+                finalCount = count;
                 const itemData = item.toObject();
                 itemData.system.quantity = count;
                 const itemAquired = await actor.createEmbeddedDocuments('Item', [itemData]);
@@ -1762,6 +1766,7 @@ export async function purchaseItem(actor, item, buy, cost) {
             ui.notifications.error(`ERROR: Must control an actor (GM: or select token) to aquire items.`);
         }
     }
+    return finalCount;
 }
 
 /**
@@ -2948,10 +2953,9 @@ export async function ConvertOldActionsManually() {
 
 /**
  * Initialize codeMirror dynamically on (n) textareas within a given scope
- * @param {$element} container - scope 
+ * @param {$element} container - scope
  */
-export async function initCodeMirror (container) {
-     
+export async function initCodeMirror(container) {
     // codemirror for effects
     container.not('.cm-initialized').on('click', '.cm-launch', function (e) {
         const effectContainer = $(this).closest('.effect-change');

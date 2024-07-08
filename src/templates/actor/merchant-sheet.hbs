@@ -34,17 +34,26 @@
                     <h2>Items for Sale</h2>
                     <div class="item-list">
                         {{#each items as |entry index|}}
-                            <li class="flexrow" data-item-id="{{entry.item.id}}" data-item-uuid="{{entry.item.uuid}}">
-                                <div class="item rollable">{{entry.item.name}}</div>
-                                <div style="margin:auto;">{{entry.cost}} {{entry.item.system.cost.currency}}
-                                </div>
-                                <div style="margin:auto;" class="merchant-controls"><a data-tooltip="Buy"
-                                        class="item-buy"><i class="fa-solid fa-coins"></i></a>{{#if @root.isGM}} <a
-                                            data-tooltip="Take" class="item-take"><i class="fas fa-hand-paper"></i></a>
-                                        <a data-tooltip="Remove" class="item-remove"><i
-                                                class="fas fa-trash"></i></a>{{/if}}
-                                </div>
-                            </li>
+                            {{#if entry.canSell}}
+                                <li class="flexrow" data-item-id="{{entry.item.id}}"
+                                    data-item-uuid="{{entry.item.uuid}}">
+                                    <div class="item rollable">{{entry.item.name}}</div>
+                                    <div style="margin:auto;">{{entry.cost}} {{entry.item.system.cost.currency}}
+                                    </div>
+                                    {{#if @root.isGM}}
+                                        <div class="item-quantity-control medium-field">
+                                            {{entry.item.system.quantity}}
+                                        </div>
+                                    {{/if}}
+                                    <div style="margin:auto;" class="merchant-controls"><a data-tooltip="Buy"
+                                            class="item-buy"><i class="fa-solid fa-coins"></i></a>{{#if @root.isGM}} <a
+                                                data-tooltip="Take" class="item-take"><i
+                                                    class="fas fa-hand-paper"></i></a>
+                                            <a data-tooltip="Remove" class="item-remove"><i
+                                                    class="fas fa-trash"></i></a>{{/if}}
+                                    </div>
+                                </li>
+                            {{/if}}
                         {{/each}}
                     </div>
                 </div>

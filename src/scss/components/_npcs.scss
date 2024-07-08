@@ -108,4 +108,10 @@ th.npc-data-label {
         flex-shrink: 0;
         text-align: right;
     }
+
+    .item-quantity-control {
+        margin: auto;
+        border: 1px inset rgb(184, 184, 184);
+        border-radius: 5px;
+    }
 }

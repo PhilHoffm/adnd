@@ -352,7 +352,8 @@ export class ARSCombatHUD extends Application {
     static async activateCombatHud(token, selected) {
         // console.log('activateCombatHud', { token, selected });
         if (game.settings.get('ars', 'floatingHudAllowPlayer')) {
-            if (token?.actor?.type !== 'lootable') {
+            if (!['lootable', 'merchant'].includes(token?.actor?.type)) {
+                // if (token?.actor?.type !== 'lootable') {
                 const floatingHudAutoClose = game.settings.get('ars', 'floatingHudAutoClose');
                 // handle closing huds here
                 const controlled = canvas.tokens.controlled;

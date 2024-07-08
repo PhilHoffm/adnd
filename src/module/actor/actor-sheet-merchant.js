@@ -13,15 +13,16 @@ export class ARSMerchantSheet extends ActorSheet {
             classes: ['ars', 'sheet', 'actor', 'merchant'],
             template: 'systems/ars/templates/actor/merchant-sheet.hbs',
             width: 600,
-            height: 400,
+            height: 'auto',
             actor: this.actor,
             secrets: [],
             // tabs: [{ navSelector: '.sheet-tabs', contentSelector: '.sheet-body', initial: 'description' }],
         });
     }
 
+    /** override to capture close  */
     close() {
-        console.log('ARSMerchantSheet closed...');
+        // console.log('ARSMerchantSheet closed...');
         this.customer = undefined;
         super.close();
     }
@@ -75,7 +76,8 @@ export class ARSMerchantSheet extends ActorSheet {
         const sellingList = [];
         for (const item of this.actor.items) {
             const cost = Math.round(calculateMarkupPrice(item.system.cost.value, markup));
-            sellingList.push({ item, cost });
+            const canSell = item.system.quantity > 0 || game.user.isGM;
+            sellingList.push({ item, cost, canSell });
         }
         const list = sortByItemName(sellingList);
         return list;
@@ -118,12 +120,14 @@ export class ARSMerchantSheet extends ActorSheet {
             }
             entry.item.sheet.render(true);
         });
+
+        html.find('.item-quantity-control').click(this.#setItemQuantity.bind(this));
     }
 
     /**
      * Handle buy item button clicks.
      */
-    _onBuyItemButtonClick(event) {
+    async _onBuyItemButtonClick(event) {
         event.preventDefault();
         // Handle the buy item button click
         const element = event.currentTarget;
@@ -134,14 +138,44 @@ export class ARSMerchantSheet extends ActorSheet {
         if (entry) {
             const actor = this.#getTargetActor();
             if (actor != this.actor) {
-                utilitiesManager.purchaseItem(actor, entry.item, true, entry.cost);
+                const count = await utilitiesManager.purchaseItem(
+                    actor,
+                    entry.item,
+                    true,
+                    entry.cost,
+                    entry.item.system.quantity
+                );
+                if (count) {
+                    this.#reduceQuantity(entry.item, count);
+                }
             } else {
                 ui.notifications.error('Cannot trade with self');
             }
         }
     }
 
-    _onTakeItemButtonClick(event) {
+    async #reduceQuantity(item, count) {
+        if (item.system.quantity != -1) {
+            let newTotal = item.system.quantity - count;
+            if (newTotal < 0) newTotal = 0;
+            // if (game.user.isGM)
+            // item.update({ 'system.quantity': newTotal });
+            // const update = { 'system.quantity': newTotal };
+            const update = { 'system.quantity': newTotal };
+
+            await utilitiesManager.runAsGM({
+                sourceFunction: 'actor-sheet-merchant.js #reduceQuantity',
+                operation: 'itemUpdate',
+                user: game.user.id,
+                targetTokenId: this.actor.getToken()?.id,
+                targetActorId: this.actor.id,
+                targetItemId: item.id,
+                update,
+            });
+        }
+    }
+
+    async _onTakeItemButtonClick(event) {
         console.log('_onTakeItemButtonClick', { event });
         event.preventDefault();
         // Handle the take item button click
@@ -152,7 +186,16 @@ export class ARSMerchantSheet extends ActorSheet {
         if (entry) {
             const actor = this.#getTargetActor();
             if (actor != this.actor) {
-                utilitiesManager.purchaseItem(actor, entry.item, false, entry.cost);
+                const count = await utilitiesManager.purchaseItem(
+                    actor,
+                    entry.item,
+                    false,
+                    entry.cost,
+                    entry.item.system.quantity
+                );
+                if (count) {
+                    this.#reduceQuantity(entry.item, count);
+                }
             } else {
                 ui.notifications.error('Cannot trade with self');
             }
@@ -193,6 +236,36 @@ export class ARSMerchantSheet extends ActorSheet {
             }
         }
     }
-    _onSetBuyMarkup(event) {}
-    _onSetSellMarkup(event) {}
+
+    /**
+     * Edit quantity directly from list
+     *
+     * @param {*} event
+     * @returns
+     */
+    async #setItemQuantity(event) {
+        const element = event.currentTarget;
+        const li = element.closest('li');
+        const itemId = li.dataset.itemId;
+        const entry = this.sellingList.find((ent) => ent.item.id == itemId);
+        if (entry) {
+            const item = entry.item;
+            const oldValue = item.system.quantity;
+            const newValue = await dialogManager.getQuantity(
+                -1,
+                Infinity,
+                oldValue,
+                `New Quantity`,
+                `Quantity for ${item.name}`,
+                'Update',
+                'Cancel'
+            );
+            if (newValue == undefined) return;
+            item.update({ 'system.quantity': newValue });
+            console.warn(
+                `${game.user.name} changed quantity of ${item.name} from ${oldValue} to ${newValue} on ${item.actor.name}`,
+                { item }
+            );
+        }
+    }
 }

@@ -83,7 +83,7 @@ fieldset.border-bottom {
 }
 
 fieldset {
-  border: 1px solid #000;
+  border: 1px solid var(--color-text-dark-primary);
   padding-top: 3px;
   margin: 1px;
   margin-top: 2px;
@@ -150,7 +150,8 @@ textarea {
   color: var(--color-text-dark-primary);
 }
 
-input[type=range], input[name=casting] {
+input[type=range],
+input[name=casting] {
   background: transparent;
 }
 
@@ -209,17 +210,71 @@ ol#combat-tracker .combatant {
   margin-bottom: 10px;
 }
 
-.effect-change input,
-.effect-change select {
-  min-width: 100px;
+.armor-damage {
+  margin-top: 3px;
+  padding: 3px;
 }
-.effect-change textarea {
-  min-height: 80px;
-  min-width: 100px;
-  width: 200px;
-  height: 100px;
-  max-width: 85%;
-  max-height: 50%;
+
+#progress-container {
+  display: block;
+  width: 100%;
+  background-color: white;
+  border-radius: 42px;
+  padding: 1px;
+}
+
+#progress-bar {
+  height: 15px;
+  width: 0;
+  min-width: 5%;
+  background-color: #4caf50;
+  color: white;
+  text-shadow: 1px 1px 2px rgb(0, 0, 0);
+  border-radius: 45px;
+  text-align: center;
+  display: flex;
+  align-content: center;
+  justify-content: center;
+  align-items: center;
+}
+
+#actor-browser-sheet,
+#item-browser-sheet {
+  height: 50%;
+}
+
+#actor-browser-sheet .general-header,
+#actor-browser-sheet .general-subheader,
+#item-browser-sheet .general-header,
+#item-browser-sheet .general-subheader {
+  padding: 6px !important;
+}
+
+#actor-browser-sheet .general-subheader,
+#item-browser-sheet .general-subheader {
+  background-color: transparent;
+  padding: 6px;
+}
+
+.item-browser-sheet .item-list {
+  padding: 6px;
+  border-radius: 6px;
+}
+
+.CodeMirror {
+  width: 650px;
+}
+
+.cm-toolbar {
+  display: none;
+  margin-bottom: 3px;
+}
+
+.cm-toolbar button {
+  width: 100px;
+  margin-right: 0px;
+  line-height: 20px;
+  border-radius: 6px;
 }
 
 .window-app {
@@ -1283,7 +1338,7 @@ form .form-group.stacked > div {
 }
 
 #item-browser-sheet .search-filters-box {
-  background-color: rgb(199, 199, 199);
+  border-radius: 6px;
 }
 #item-browser-sheet .item-header,
 #item-browser-sheet .filter-titles {
@@ -1343,11 +1398,21 @@ form .form-group.stacked > div {
   text-shadow: 0 0 8px red;
 }
 
+.effect-change input,
+.effect-change select {
+  min-width: 100px;
+}
 .effect-change textarea {
   min-height: 80px;
-  min-width: 100px;
-  max-width: 200px;
-  max-height: 100px;
+  min-width: 250px;
+  width: 250px;
+  height: 100px;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.effect-change.effects-header {
+  overflow: hidden;
 }
 
 .resource-label {
@@ -1899,6 +1964,11 @@ th.npc-data-label {
   flex-shrink: 0;
   text-align: right;
 }
+.merchant .item-quantity-control {
+  margin: auto;
+  border: 1px inset rgb(184, 184, 184);
+  border-radius: 5px;
+}
 
 .character select,
 .npc select,
@@ -2226,6 +2296,14 @@ th.npc-data-label {
   font-size: smaller;
   padding: 0px;
   height: 70px;
+  overflow: hidden;
+}
+.character .combat-stats .combat-stats-breakdown .flexrow > div,
+.npc .combat-stats .combat-stats-breakdown .flexrow > div,
+.lootable .combat-stats .combat-stats-breakdown .flexrow > div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 .character .combat-stats .underline,
 .npc .combat-stats .underline,
