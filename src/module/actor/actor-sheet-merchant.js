@@ -17,7 +17,28 @@ export class ARSMerchantSheet extends ActorSheet {
             actor: this.actor,
             secrets: [],
             // tabs: [{ navSelector: '.sheet-tabs', contentSelector: '.sheet-body', initial: 'description' }],
+            // item-sellable
+            dragDrop: [
+                {
+                    dragSelector: '.item-sellable',
+                },
+            ],
         });
+    }
+
+    // give pcs limited view if lootable
+    get permission() {
+        if (game.user.isGM) {
+            return super.permission;
+        }
+        return Math.max(super.permission, CONST.DOCUMENT_OWNERSHIP_LEVELS.OBSERVER);
+    }
+
+    _canDragStart(event) {
+        return false;
+    }
+    _canDragDrop(event) {
+        return game.user.isGM;
     }
 
     /** override to capture close  */
@@ -109,16 +130,18 @@ export class ARSMerchantSheet extends ActorSheet {
 
         // item-view, used for pack items in memorization-slots
         html.find('.item').click(async (event) => {
-            const element = event.currentTarget;
-            const li = element.closest('li');
-            const itemId = li.dataset.itemId;
-            const entry = this.sellingList.find((ent) => ent.item.id == itemId);
+            if (game.user.isGM) {
+                const element = event.currentTarget;
+                const li = element.closest('li');
+                const itemId = li.dataset.itemId;
+                const entry = this.sellingList.find((ent) => ent.item.id == itemId);
 
-            if (!entry?.item) {
-                ui.notifications.error(`Item cannot be found in world inventory.`);
-                return;
+                if (!entry?.item) {
+                    ui.notifications.error(`Item cannot be found in ${this.actor.name} inventory.`);
+                    return;
+                }
+                entry.item.sheet.render(true);
             }
-            entry.item.sheet.render(true);
         });
 
         html.find('.item-quantity-control').click(this.#setItemQuantity.bind(this));
@@ -158,9 +181,7 @@ export class ARSMerchantSheet extends ActorSheet {
         if (item.system.quantity != -1) {
             let newTotal = item.system.quantity - count;
             if (newTotal < 0) newTotal = 0;
-            // if (game.user.isGM)
             // item.update({ 'system.quantity': newTotal });
-            // const update = { 'system.quantity': newTotal };
             const update = { 'system.quantity': newTotal };
 
             await utilitiesManager.runAsGM({
