@@ -1,5 +1,5 @@
-2024/07/08-18:18:11.242 cba4 Recovering log #3379
-2024/07/08-18:18:11.281 cba4 Level-0 table #3381: started
-2024/07/08-18:18:11.362 cba4 Level-0 table #3381: 458645 bytes OK
-2024/07/08-18:18:11.457 cba4 Delete type=0 #3379
-2024/07/08-18:18:11.457 cba4 Delete type=3 #3378
+2024/07/09-01:02:47.219 ded4 Recovering log #3382
+2024/07/09-01:02:47.219 ded4 Level-0 table #3384: started
+2024/07/09-01:02:47.273 ded4 Level-0 table #3384: 5406 bytes OK
+2024/07/09-01:02:47.339 ded4 Delete type=0 #3382
+2024/07/09-01:02:47.339 ded4 Delete type=3 #3380

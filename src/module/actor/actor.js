@@ -4267,10 +4267,12 @@ export class ARSActor extends Actor {
                 if (!item.containedIn) {
                     const saveTarget = ARS.itemSaves[variant][item.system.attributes.material][againstType];
 
-                    let modifier = item.system?.protection?.modifier || 0;
+                    let modifier = item.system.attributes.magic ? 1 : 0;
+                    if (item.system?.protection?.modifier) modifier = item.system?.protection?.modifier || 0;
                     if (item.type == 'weapon') modifier = item.system?.attack?.magicPotency || 0;
+                    if ((variant == 0 || variant == 1) && item.system?.attack?.magicPotency) modifier += 1;
                     const formula = `1d20${modifier ? '+' : ''}${modifier ? modifier : ''}`;
-                    const saveResult = await utilitiesManager.evaluateFormulaValue('1d20', this.getRollData(), {
+                    const saveResult = await utilitiesManager.evaluateFormulaValue(formula, this.getRollData(), {
                         showRoll: false,
                     });
                     const success = saveResult >= saveTarget;
