@@ -747,18 +747,17 @@ export class ARSItem extends Item {
 
     /**
      *
-     * Make a item save for this item
+     * Roll and item save... move to ARSRoll?
      *
-     * @param {Number} againstType index of the type to save against
-     *
-     *
+     * @param {*} againstType
+     * @returns
      */
-    async itemSave(againstType) {
+    async itemRollSave(againstType) {
         const variant = game.ars.config.settings.systemVariant;
         const saveTarget = ARS.itemSaves[variant][this.system.attributes.material][againstType];
         const saveType = ARS.itemSaveTypes[variant][againstType];
-        const listSaved = [];
-        const listFailed = [];
+        // const listSaved = [];
+        // const listFailed = [];
 
         let modifier = this.system.attributes.magic ? 1 : 0;
         if (this.system?.protection?.modifier) modifier = this.system?.protection?.modifier || 0;
@@ -769,6 +768,22 @@ export class ARSItem extends Item {
             showRoll: false,
         });
         const success = saveResult >= saveTarget;
+
+        return { success, saveResult, saveTarget, saveType, formula };
+    }
+    /**
+     *
+     * Make a item save for this item
+     *
+     * @param {Number} againstType index of the type to save against
+     *
+     *
+     */
+    async itemSave(againstType) {
+        const listSaved = [];
+        const listFailed = [];
+
+        const { success, saveResult, saveTarget, saveType, formula } = await this.itemRollSave(againstType);
 
         if (success) {
             listSaved.push({ item: this, rolled: saveResult, saveTarget, formula });

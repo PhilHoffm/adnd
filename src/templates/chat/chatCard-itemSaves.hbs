@@ -8,13 +8,16 @@
                 {{#each listFailed as |entry index|}}
                     {{#if entry.parent}}
                         <div class="save item-save-quicknav contained" data-id="{{@root.actor.id}}"
-                            data-item-id="{{entry.item.id}}">
+                            data-item-id="{{entry.item.id}}"
+                            style="{{#if entry.success}}color:green;{{else}}color:red;{{/if}}">
                             <i class="fa fa-circle"></i>
-                            {{entry.item.name}}
+                            {{entry.item.name}} rolled <a data-tooltip="{{entry.formula}}">{{entry.rolled}}</a> target
+                            {{entry.saveTarget}}
                         </div>
                     {{else}}
                         <div class="save item-save-quicknav" data-id="{{@root.actor.id}}"
-                            data-item-id="{{entry.item.id}}">
+                            data-item-id="{{entry.item.id}}"
+                            style="{{#if entry.item.contains.length}}font-weight:bolder{{/if}}">
                             {{entry.item.name}} rolled <a data-tooltip="{{entry.formula}}">{{entry.rolled}}</a> target
                             {{entry.saveTarget}}
                         </div>
