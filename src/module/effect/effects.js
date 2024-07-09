@@ -138,9 +138,7 @@ export class ARSActiveEffect extends ActiveEffect {
         const isJSON = utilitiesManager.isJSONString(change.value);
         const isFormula = utilitiesManager.isValidFormula(change.value);
         change.value =
-            !isJSON && isFormula
-                ? utilitiesManager.evaluateFormulaValueSync(change.value, model?.getRollData())
-                : change.value;
+            !isJSON && isFormula ? utilitiesManager.evaluateFormulaValueSync(change.value, model?.getRollData()) : change.value;
         //
         const update = field.applyChange(current, model, change);
         foundry.utils.setProperty(model, change.key, update);
@@ -424,9 +422,7 @@ export function getEffectsByChangesKey(keymatch, effects) {
         return [];
     }
 
-    return effects.filter((effect) =>
-        effect.changes?.some((change) => change.key?.toLowerCase() === keymatch.toLowerCase())
-    );
+    return effects.filter((effect) => effect.changes?.some((change) => change.key?.toLowerCase() === keymatch.toLowerCase()));
 }
 
 /**
@@ -546,10 +542,7 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
     const rollData = sourceActor ? sourceActor.getRollData() : sourceItem.getRollData();
     const durationRollResult = formula ? await utilitiesManager.evaluateFormulaValue(formula, rollData) : 0;
     // console.log("effects.js applyActionEffect", { durationRollResult });
-    let effectDuration = utilitiesManager.convertTimeToSeconds(
-        formula ? durationRollResult : 0,
-        action.effect.duration.type
-    );
+    let effectDuration = utilitiesManager.convertTimeToSeconds(formula ? durationRollResult : 0, action.effect.duration.type);
 
     // let newChanges = action.effect.changes; // loop through changes, update key/value looking for evaluation of things like "[1d8]" or [@system.abilities.str.value/2] sorta things.
     const targetOfEffect = targetToken?.actor || sourceItem;
@@ -613,10 +606,7 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
         speaker: ChatMessage.getSpeaker({ actor: sourceActor || sourceItem.actor }),
     };
 
-    chatData.content = await renderTemplate(
-        'systems/ars/templates/chat/parts/chatCard-action-effectApplied.hbs',
-        cardData
-    );
+    chatData.content = await renderTemplate('systems/ars/templates/chat/parts/chatCard-action-effectApplied.hbs', cardData);
 
     ChatMessage.create(chatData);
     // });
@@ -646,8 +636,10 @@ export async function applyActionEffectHelper(sourceObject, sourceAction) {
                 sourceFunction: 'applyActionEffectHelper',
                 user: game.user.id,
                 targetActorId: target.actor.id,
+                targetActorUuid: target.actor.uuid,
                 targetTokenId: target.id,
                 sourceActorId: sourceActor.id,
+                sourceActorUuid: sourceActor.uuid,
                 sourceTokenId: sourceActor.token ? sourceActor.token.id : null,
                 sourceAction: sourceAction,
             });
@@ -659,6 +651,7 @@ export async function applyActionEffectHelper(sourceObject, sourceAction) {
             sourceFunction: 'applyActionEffectHelper',
             user: game.user.id,
             sourceActorId: sourceActor?.id || sourceItem.actor.id,
+            sourceActorUuid: sourceActor?.uuid || sourceItem.actor.uuid,
             sourceTokenId: sourceActor?.token ? sourceActor.token.id : null,
             sourceAction: sourceAction,
             sourceItem: sourceItem.uuid,

@@ -222,6 +222,7 @@ export class ARSMerchantSheet extends ActorSheet {
                     user: game.user.id,
                     targetTokenId: this.actor.getToken()?.id,
                     targetActorId: this.actor.id,
+                    targetActorUuid: this.actor.uuid,
                     targetItemId: item.id,
                     update,
                 });
@@ -232,6 +233,7 @@ export class ARSMerchantSheet extends ActorSheet {
                     user: game.user.id,
                     targetTokenId: item.actor.getToken()?.id,
                     targetActorId: item.actor.id,
+                    targetActorUuid: item.actor.uuid,
                     targetItemId: item.id,
                 });
             }

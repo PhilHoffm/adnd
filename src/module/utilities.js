@@ -112,7 +112,9 @@ export async function processGMCommand(data = {}) {
 async function runGMCommand(data) {
     console.log('utilitis.js runGMCommand', { data });
 
-    const sourceActor = data.sourceActorId ? game.actors.get(data.sourceActorId) : undefined;
+    // const sourceActor = data.sourceActorId ? game.actors.get(data.sourceActorId) : undefined;
+    const sourceActor = data.sourceActorUuid ? await fromUuid(data.sourceActorUuid) : game.actors.get(data.sourceActorId);
+
     const sourceToken = data.sourceTokenId ? canvas.tokens.get(data.sourceTokenId) : undefined;
     const targetActor = data.targetActorUuid ? await fromUuid(data.targetActorUuid) : game.actors.get(data.targetActorId);
     const targetToken = data.targetTokenId ? canvas.tokens.get(data.targetTokenId) : undefined;
@@ -989,6 +991,7 @@ export async function deleteSaveCache(targetToken) {
         user: game.user.id,
         targetTokenId: targetToken.id,
         targetActorId: targetToken.actor.id,
+        targetActorUuid: targetToken.actor.uuid,
         // sourceActorId: sourceActor.id,
         flag: {
             tag: 'saveCache',
@@ -1009,7 +1012,9 @@ export async function setSaveCache(sourceActor, targetToken) {
         user: game.user.id,
         targetTokenId: targetToken.id,
         targetActorId: targetToken.actor.id,
+        targetActorUuid: targetToken.actor.uuid,
         sourceActorId: sourceActor.id,
+        sourceActorUuid: sourceActor.uuid,
         flag: {
             tag: 'saveCache',
             data: { save: 'halve', sourceId: sourceActor.id },
@@ -1249,6 +1254,7 @@ export async function cleanStaleSheetLocks(sheet) {
                 user: game.user.id,
                 targetTokenId: sheet.object.token.id,
                 targetActorId: sheet.object?.token?.id ? undefined : sheet.actor.id,
+                targetActorUuid: sheet.object?.token?.uuid ? undefined : sheet.actor.uuid,
                 update: { 'system.opened': null },
             });
         }
@@ -1586,6 +1592,7 @@ export async function payCopperBase(actor, costInBase, costCurrency) {
             user: game.user.id,
             targetTokenId: actor.getToken()?.id,
             targetActorId: actor.id,
+            targetActorUuid: actor.uuid,
             targetItemId: item.id,
             update: { 'system.quantity': quantity },
         });
@@ -1601,6 +1608,7 @@ export async function payCopperBase(actor, costInBase, costCurrency) {
                 user: game.user.id,
                 targetTokenId: actor.getToken()?.id,
                 targetActorId: actor.id,
+                targetActorUuid: actor.uuid,
                 targetItemId: itemId,
             });
         }

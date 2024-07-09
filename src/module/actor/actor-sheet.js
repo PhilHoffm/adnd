@@ -305,6 +305,7 @@ export class ARSActorSheet extends ActorSheet {
                     user: game.user.id,
                     targetTokenId: sourceActor.getToken()?.id,
                     targetActorId: sourceActor.id,
+                    targetActorUuid: sourceActor.uuid,
                     targetItemId: item.id,
                     update,
                 });

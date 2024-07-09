@@ -778,17 +778,6 @@ export class ARSItem extends Item {
 
         const dice = new ARSDice(this);
         dice._playAudioCheck(success);
-        // return { success, saveResult, saveTarget, formula };
-
-        // const chatMessageText = `<div><b style="color:${success ? 'green' : 'red'}">${this.name}${
-        //     success ? ' Succeeded ' : ' Failed '
-        // }Save against ${saveType}</b>
-        //         <div>${this.name} rolled <a data-tooltip="${formula}">${saveResult}</a> target ${saveTarget}
-        //         </div>
-        //         </div>`;
-
-        // await utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this?.actor }), 'Item Save', chatMessageText);
-
         const content = await renderTemplate('systems/ars/templates/chat/chatCard-itemSaves.hbs', {
             actor: this.actor,
             listFailed,
