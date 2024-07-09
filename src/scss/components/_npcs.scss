@@ -95,6 +95,10 @@ th.npc-data-label {
 }
 
 .merchant {
+    label {
+        padding-right: 3px;
+        padding-left: 3px;
+    }
     .rollable {
         &:hover,
         &:focus {
@@ -109,6 +113,9 @@ th.npc-data-label {
         text-align: right;
     }
 
+    .merchant-information {
+        font-size: 1.5em;
+    }
     .item-quantity-control {
         margin: auto;
         border: 1px inset rgb(184, 184, 184);
@@ -119,5 +126,8 @@ th.npc-data-label {
         color: white;
         text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000,
             -2px 2px 0 #000, 2px 2px 0 #000, -3px -3px 0 #000, 3px -3px 0 #000, -3px 3px 0 #000, 3px 3px 0 #000;
+
+        font: bolder;
+        background-size: cover;
     }
 }

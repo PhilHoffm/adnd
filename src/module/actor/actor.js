@@ -2231,17 +2231,28 @@ export class ARSActor extends Actor {
                 for (let i = 0; i < itemsFound.length; i++) {
                     const itemFound = itemsFound[i];
                     // console.log("actor.js createEmbeddedDocuments create", { itemFound });
-                    const combine = await dialogManager.confirm(
-                        `Combine ${newItem.name} and ${itemFound.name}?`,
-                        `Found Similar Item ${itemFound.type.toUpperCase()}:${itemFound.name}`
-                    );
+                    let combine = false;
+                    if (
+                        this.type == 'merchant' &&
+                        itemFound.system.cost.value == newItem.system.cost.value &&
+                        itemFound.system.cost.currency == newItem.system.cost.currency
+                    ) {
+                        combine = true;
+                    } else {
+                        combine = await dialogManager.confirm(
+                            `Combine ${newItem.name} and ${itemFound.name}?`,
+                            `Found Similar Item ${itemFound.type.toUpperCase()}:${itemFound.name}`
+                        );
+                    }
                     if (combine) {
-                        const addQuantity = parseInt(newItem.system.quantity);
+                        const a = parseInt(newItem.system.quantity);
+                        const b = parseInt(itemFound.system.quantity);
+                        const newQuantity = a + b;
                         // this is a way to avoid double checking encumbrance, we check
                         // at end of creation.
                         itemFound.skipEncumbranceCheck = true;
                         await itemFound.update({
-                            'system.quantity': parseInt(itemFound.system.quantity) + addQuantity,
+                            'system.quantity': newQuantity,
                         });
                         const index = data.findIndex((item) => item.name === newItem.name);
                         if (index !== -1) {
@@ -4237,32 +4248,46 @@ export class ARSActor extends Actor {
             return item;
         }
 
-        function getAllContained(item, listFailed, saveResult, formula) {
+        async function getAllContained(item, listFailed) {
             for (const contained of item.contains) {
-                listFailed.push({ item: contained, rolled: saveResult, formula, parent: getTopContainedParent(contained) });
+                const { success, saveResult, saveTarget, saveType, formula } = await contained.itemRollSave(againstType);
+                listFailed.push({
+                    item: contained,
+                    rolled: saveResult,
+                    formula,
+                    parent: getTopContainedParent(contained),
+                    success,
+                    saveTarget,
+                    saveType,
+                });
                 if (contained.contains) {
-                    getAllContained(contained, listFailed, saveResult, formula);
+                    await getAllContained(contained, listFailed);
                 }
             }
         }
 
         if (!againstType) againstType = await dialogManager.promptItemSaveType();
-        const variant = game.ars.config.settings.systemVariant;
-        const saveType = ARS.itemSaveTypes[variant][againstType];
+        // const variant = game.ars.config.settings.systemVariant;
+        let saveTypeUsed = ''; //ARS.itemSaveTypes[variant][againstType];
         if (againstType >= 0) {
             let listSaved = [];
             let listFailed = [];
             for (const item of this.inventoryCarried) {
                 if (!item.containedIn) {
-                    const saveTarget = ARS.itemSaves[variant][item.system.attributes.material][againstType];
+                    const { success, saveResult, saveTarget, saveType, formula } = await item.itemRollSave(againstType);
+                    saveTypeUsed = saveType;
 
-                    let modifier = item.system?.protection?.modifier || 0;
-                    if (item.type == 'weapon') modifier = item.system?.attack?.magicPotency || 0;
-                    const formula = `1d20${modifier ? '+' : ''}${modifier ? modifier : ''}`;
-                    const saveResult = await utilitiesManager.evaluateFormulaValue('1d20', this.getRollData(), {
-                        showRoll: false,
-                    });
-                    const success = saveResult >= saveTarget;
+                    // const saveTarget = ARS.itemSaves[variant][item.system.attributes.material][againstType];
+
+                    // let modifier = item.system.attributes.magic ? 1 : 0;
+                    // if (item.system?.protection?.modifier) modifier = item.system?.protection?.modifier || 0;
+                    // if (item.type == 'weapon') modifier = item.system?.attack?.magicPotency || 0;
+                    // if ((variant == 0 || variant == 1) && item.system?.attack?.magicPotency) modifier += 1;
+                    // const formula = `1d20${modifier ? '+' : ''}${modifier ? modifier : ''}`;
+                    // const saveResult = await utilitiesManager.evaluateFormulaValue(formula, this.getRollData(), {
+                    //     showRoll: false,
+                    // });
+                    // const success = saveResult >= saveTarget;
 
                     if (success) {
                         console.log(`${item.name} SAVED!`, { item, saveResult, success });
@@ -4271,7 +4296,7 @@ export class ARSActor extends Actor {
                         console.log(`${item.name} FAILED!`, { item, saveResult, success });
                         listFailed.push({ item, rolled: saveResult, saveTarget, formula });
                         if (item.contains) {
-                            getAllContained(item, listFailed, saveResult, formula);
+                            await getAllContained(item, listFailed);
                         }
                     }
                 }
@@ -4285,7 +4310,7 @@ export class ARSActor extends Actor {
                 actor: this,
                 listFailed,
                 listSaved,
-                saveType,
+                saveType: saveTypeUsed,
             });
 
             let chatData = {

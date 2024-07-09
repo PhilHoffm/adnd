@@ -403,8 +403,10 @@ export class ARSDamage {
                 operation: 'deleteActiveEffect',
                 user: game.user.id,
                 targetActorId: this.target.actor.id,
+                targetActorUuid: this.target.actor.uuid,
                 targetTokenId: this.target.id,
                 sourceActorId: this.token.actor.id,
+                sourceActorUuid: this.token.actor.uuid,
                 effectIds: depletedEffect,
             });
         }
@@ -446,6 +448,7 @@ export class ARSDamage {
             user: game.user.id,
             targetTokenId: this?.target?.id,
             targetActorId: this?.target?.id,
+            targetActorUuid: this?.target?.uuid,
             targetHPresult: updatedHP,
         });
 
@@ -498,7 +501,9 @@ export class ARSDamage {
             adjustment: hpDifference,
             roll: this.roll,
             sourceActorId: this.token?.actor?.id,
+            sourceActorUuid: this.token?.actor?.uuid,
             targetActorId: this.target?.actor?.id,
+            targetActorUuid: this.target?.actor?.uuid,
             targetToken: this.target,
             owner: this.actor.id,
             game: game,

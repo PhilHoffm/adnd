@@ -405,6 +405,7 @@ export class ARSItemTrade extends Application {
         SocketManager.notify(game.user.id, this.customer.userId, 'tradeAcceptUpdated', {
             fromActorId: this.trader.actor.id,
             targetActorId: this.customer.actor.id,
+            targetActorUuid: this.customer.actor.uuid,
             ...context,
         });
     }
@@ -414,6 +415,7 @@ export class ARSItemTrade extends Application {
         SocketManager.notify(game.user.id, this.customer.userId, 'tradeOfferUpdated', {
             fromActorId: this.trader.actor.id,
             targetActorId: this.customer.actor.id,
+            targetActorUuid: this.customer.actor.uuid,
             ...context,
         });
     }
@@ -424,6 +426,7 @@ export class ARSItemTrade extends Application {
         SocketManager.notify(game.user.id, this.customer.userId, 'tradeAskedToTrade', {
             fromActorId: this.trader.actor.id,
             targetActorId: this.customer?.actor?.id,
+            targetActorUuid: this.customer?.actor?.uuid,
         });
     }
 
@@ -442,6 +445,7 @@ export class ARSItemTrade extends Application {
         SocketManager.notify(game.user.id, this.customer.userId, 'tradeCompletedReceiving', {
             fromActorId: this.trader.actor.id,
             targetActorId: this.customer.actor.id,
+            targetActorUuid: this.customer.actor.uuid,
         });
     }
 

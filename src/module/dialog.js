@@ -758,3 +758,79 @@ export async function promptItemSaveType() {
         }).render(true);
     });
 }
+
+/**
+ * Dialog to prompt user for actor to trade as
+ */
+export async function selectTradingActor() {
+    return new Promise((resolve, reject) => {
+        // Get the current user
+        const user = game.user;
+
+        // Get all actors owned by the user
+        const ownedActors = game.user.isGM ? [] : game.actors.filter((actor) => actor.isOwner);
+
+        // If the user is a GM, add tokens on the map and all 'character' actors to the list
+        let additionalOptions = [];
+        if (user.isGM) {
+            // Add all tokens on the map
+            const tokensOnMap = canvas.tokens.placeables.filter((token) => token.actor);
+            additionalOptions = additionalOptions.concat(
+                tokensOnMap.map((token) => ({ id: token.actor.id, name: `Token: ${token.name}` }))
+            );
+
+            // Add all actors of type 'character'
+            const characterActors = game.actors.filter((actor) => actor.type === 'character');
+            additionalOptions = additionalOptions.concat(
+                characterActors.map((actor) => ({ id: actor.id, name: `Actor: ${actor.name}` }))
+            );
+        }
+
+        // Combine owned actors and additional options for GM
+        const actorOptions = ownedActors.map((actor) => ({ id: actor.id, name: actor.name })).concat(additionalOptions);
+
+        // Create the dialog using DialogV2
+        const dialog = new foundry.applications.api.DialogV2({
+            window: {
+                title: 'Select Your Character',
+                modal: true,
+            },
+            content: `
+                    <form>
+                        <div class="form-group">
+                            <label for="actor-select">Choose an Actor:</label>
+                            <select id="actor-select" name="actor-select">
+                                ${actorOptions.map((option) => `<option value="${option.id}">${option.name}</option>`).join('')}
+                            </select>
+                        </div>
+                    </form>
+                `,
+
+            buttons: [
+                {
+                    action: 'select',
+                    label: 'Select',
+                    default: true,
+                    callback: (event, button, dialog) => {
+                        const selectedActorId = dialog.querySelector('[name="actor-select"]').value;
+                        const selectedActor =
+                            game.actors.get(selectedActorId) ||
+                            canvas.tokens.placeables.find((token) => token.actor?.id === selectedActorId)?.actor;
+                        if (selectedActor) {
+                            resolve(selectedActor);
+                        } else {
+                            reject('No actor found for the selected ID.');
+                        }
+                    },
+                },
+                {
+                    action: 'cancel',
+                    label: 'Cancel',
+                    callback: () => reject('User canceled the selection.'),
+                },
+            ],
+        });
+
+        dialog.render(true);
+    });
+}

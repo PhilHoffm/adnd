@@ -284,6 +284,7 @@ ol#combat-tracker .combatant {
 .sheet.item nav.sheet-tabs,
 .character nav.sheet-tabs,
 .action-sheet nav.sheet-tabs,
+.merchant nav.sheet-tabs,
 .npc nav.sheet-tabs {
   border: none;
   --ars-sheet-header-height: 100px;
@@ -295,6 +296,8 @@ ol#combat-tracker .combatant {
 .character nav.sheet-tabs .tabs,
 .action-sheet nav.sheet-tabs .tab-items,
 .action-sheet nav.sheet-tabs .tabs,
+.merchant nav.sheet-tabs .tab-items,
+.merchant nav.sheet-tabs .tabs,
 .npc nav.sheet-tabs .tab-items,
 .npc nav.sheet-tabs .tabs {
   --tab-full-width: 56px;
@@ -317,6 +320,8 @@ ol#combat-tracker .combatant {
 .character nav.sheet-tabs .tabs .active,
 .action-sheet nav.sheet-tabs .tab-items .active,
 .action-sheet nav.sheet-tabs .tabs .active,
+.merchant nav.sheet-tabs .tab-items .active,
+.merchant nav.sheet-tabs .tabs .active,
 .npc nav.sheet-tabs .tab-items .active,
 .npc nav.sheet-tabs .tabs .active {
   margin: 0;
@@ -333,6 +338,8 @@ ol#combat-tracker .combatant {
 .character nav.sheet-tabs .tabs :hover,
 .action-sheet nav.sheet-tabs .tab-items :hover,
 .action-sheet nav.sheet-tabs .tabs :hover,
+.merchant nav.sheet-tabs .tab-items :hover,
+.merchant nav.sheet-tabs .tabs :hover,
 .npc nav.sheet-tabs .tab-items :hover,
 .npc nav.sheet-tabs .tabs :hover {
   margin-left: calc((var(--tab-full-width) - var(--tab-hover-width)) * -1);
@@ -343,9 +350,15 @@ ol#combat-tracker .combatant {
   /* Include transform in the transition */
 }
 .sheet.item nav.sheet-tabs .item,
+.sheet.item nav.sheet-tabs .tab-item,
 .character nav.sheet-tabs .item,
+.character nav.sheet-tabs .tab-item,
 .action-sheet nav.sheet-tabs .item,
-.npc nav.sheet-tabs .item {
+.action-sheet nav.sheet-tabs .tab-item,
+.merchant nav.sheet-tabs .item,
+.merchant nav.sheet-tabs .tab-item,
+.npc nav.sheet-tabs .item,
+.npc nav.sheet-tabs .tab-item {
   width: var(--tab-full-width);
   height: 60px;
   position: relative;
@@ -364,12 +377,24 @@ ol#combat-tracker .combatant {
 }
 .sheet.item nav.sheet-tabs .item .active,
 .sheet.item nav.sheet-tabs .item :hover,
+.sheet.item nav.sheet-tabs .tab-item .active,
+.sheet.item nav.sheet-tabs .tab-item :hover,
 .character nav.sheet-tabs .item .active,
 .character nav.sheet-tabs .item :hover,
+.character nav.sheet-tabs .tab-item .active,
+.character nav.sheet-tabs .tab-item :hover,
 .action-sheet nav.sheet-tabs .item .active,
 .action-sheet nav.sheet-tabs .item :hover,
+.action-sheet nav.sheet-tabs .tab-item .active,
+.action-sheet nav.sheet-tabs .tab-item :hover,
+.merchant nav.sheet-tabs .item .active,
+.merchant nav.sheet-tabs .item :hover,
+.merchant nav.sheet-tabs .tab-item .active,
+.merchant nav.sheet-tabs .tab-item :hover,
 .npc nav.sheet-tabs .item .active,
-.npc nav.sheet-tabs .item :hover {
+.npc nav.sheet-tabs .item :hover,
+.npc nav.sheet-tabs .tab-item .active,
+.npc nav.sheet-tabs .tab-item :hover {
   text-shadow: none;
   margin: 0;
   box-shadow: 0 0 6px var(--sheet-tab-color);
@@ -377,9 +402,15 @@ ol#combat-tracker .combatant {
   --icon-fill: var(--sheet-tab-color-active);
 }
 .sheet.item nav.sheet-tabs .item ::after,
+.sheet.item nav.sheet-tabs .tab-item ::after,
 .character nav.sheet-tabs .item ::after,
+.character nav.sheet-tabs .tab-item ::after,
 .action-sheet nav.sheet-tabs .item ::after,
-.npc nav.sheet-tabs .item ::after {
+.action-sheet nav.sheet-tabs .tab-item ::after,
+.merchant nav.sheet-tabs .item ::after,
+.merchant nav.sheet-tabs .tab-item ::after,
+.npc nav.sheet-tabs .item ::after,
+.npc nav.sheet-tabs .tab-item ::after {
   content: "";
   position: absolute;
   inset: 0.25rem 0.25rem 0.25rem 0;
@@ -1954,6 +1985,10 @@ th.npc-data-label {
   padding: 0px;
 }
 
+.merchant label {
+  padding-right: 3px;
+  padding-left: 3px;
+}
 .merchant .rollable:hover, .merchant .rollable:focus {
   cursor: pointer;
   text-shadow: 0 0 8px red;
@@ -1964,6 +1999,9 @@ th.npc-data-label {
   flex-shrink: 0;
   text-align: right;
 }
+.merchant .merchant-information {
+  font-size: 1.5em;
+}
 .merchant .item-quantity-control {
   margin: auto;
   border: 1px inset rgb(184, 184, 184);
@@ -1972,6 +2010,8 @@ th.npc-data-label {
 .merchant .outlined-text {
   color: white;
   text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000, -3px -3px 0 #000, 3px -3px 0 #000, -3px 3px 0 #000, 3px 3px 0 #000;
+  font: bolder;
+  background-size: cover;
 }
 
 .character select,

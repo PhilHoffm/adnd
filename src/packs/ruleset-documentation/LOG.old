@@ -1,3 +1,5 @@
-2024/07/07-01:07:53.036 cb84 Recovering log #3371
-2024/07/07-01:07:53.117 cb84 Delete type=0 #3371
-2024/07/07-01:07:53.117 cb84 Delete type=3 #3370
+2024/07/09-01:02:47.219 ded4 Recovering log #3382
+2024/07/09-01:02:47.219 ded4 Level-0 table #3384: started
+2024/07/09-01:02:47.273 ded4 Level-0 table #3384: 5406 bytes OK
+2024/07/09-01:02:47.339 ded4 Delete type=0 #3382
+2024/07/09-01:02:47.339 ded4 Delete type=3 #3380

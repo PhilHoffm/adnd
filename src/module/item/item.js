@@ -246,18 +246,18 @@ export class ARSItem extends Item {
     get isArmor() {
         return this.type === 'armor' && this.system?.protection?.type.toLowerCase() === 'armor';
     }
-    get isShield() {        
+    get isShield() {
         return this.type === 'armor' && this.system?.protection?.type.toLowerCase() === 'shield';
     }
     get isWornArmor() {
         return this.isArmor && ['equipped'].includes(this.system?.location?.state);
     }
-    get isWornShield() {        
+    get isWornShield() {
         return this.isShield && ['equipped'].includes(this.system?.location?.state);
     }
     get isWornArmorOrShield() {
         return (this.isShield || this.isArmor) && ['equipped'].includes(this.system?.location?.state);
-    }     
+    }
     get isScroll() {
         return this.type === 'spell' && this.system?.attributes?.type?.toLowerCase() === 'scroll';
     }
@@ -747,6 +747,32 @@ export class ARSItem extends Item {
 
     /**
      *
+     * Roll and item save... move to ARSRoll?
+     *
+     * @param {*} againstType
+     * @returns
+     */
+    async itemRollSave(againstType) {
+        const variant = game.ars.config.settings.systemVariant;
+        const saveTarget = ARS.itemSaves[variant][this.system.attributes.material][againstType];
+        const saveType = ARS.itemSaveTypes[variant][againstType];
+        // const listSaved = [];
+        // const listFailed = [];
+
+        let modifier = this.system.attributes.magic ? 1 : 0;
+        if (this.system?.protection?.modifier) modifier = this.system?.protection?.modifier || 0;
+        if (this.type == 'weapon') modifier = this.system?.attack?.magicPotency || 0;
+        if ((variant == 0 || variant == 1) && this.system?.attack?.magicPotency) modifier += 1;
+        const formula = `1d20${modifier ? '+' : ''}${modifier ? modifier : ''}`;
+        const saveResult = await utilitiesManager.evaluateFormulaValue(formula, this.getRollData(), {
+            showRoll: false,
+        });
+        const success = saveResult >= saveTarget;
+
+        return { success, saveResult, saveTarget, saveType, formula };
+    }
+    /**
+     *
      * Make a item save for this item
      *
      * @param {Number} againstType index of the type to save against
@@ -754,27 +780,37 @@ export class ARSItem extends Item {
      *
      */
     async itemSave(againstType) {
-        const variant = game.ars.config.settings.systemVariant;
-        const saveTarget = ARS.itemSaves[variant][this.system.attributes.material][againstType];
-        const saveType = ARS.itemSaveTypes[variant][againstType];
-        let modifier = this.system?.protection?.modifier || 0;
-        if (this.type == 'weapon') modifier = this.system?.attack?.magicPotency || 0;
-        const formula = `1d20${modifier ? '+' : ''}${modifier ? modifier : ''}`;
-        const saveResult = await utilitiesManager.evaluateFormulaValue('1d20', this.getRollData(), {
-            showRoll: true,
-        });
-        const success = saveResult >= saveTarget;
+        const listSaved = [];
+        const listFailed = [];
+
+        const { success, saveResult, saveTarget, saveType, formula } = await this.itemRollSave(againstType);
+
+        if (success) {
+            listSaved.push({ item: this, rolled: saveResult, saveTarget, formula });
+        } else {
+            listFailed.push({ item: this, rolled: saveResult, saveTarget, formula });
+        }
+
         const dice = new ARSDice(this);
         dice._playAudioCheck(success);
-        // return { success, saveResult, saveTarget, formula };
+        const content = await renderTemplate('systems/ars/templates/chat/chatCard-itemSaves.hbs', {
+            actor: this.actor,
+            listFailed,
+            listSaved,
+            saveType,
+        });
 
-        const chatMessageText = `<div><b style="color:${success ? 'green' : 'red'}">${this.name}${
-            success ? ' Succeeded ' : ' Failed '
-        }Save against ${saveType}</b>
-                <div>${this.name} rolled <a data-tooltip="${formula}">${saveResult}</a> target ${saveTarget}
-                </div>
-                </div>`;
-
-        await utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this?.actor }), 'Item Save', chatMessageText);
+        let chatData = {
+            title: 'Item Saves',
+            content: content,
+            author: game.user.id,
+            // rolls: [roll],
+            rollMode: game.settings.get('core', 'rollMode'),
+            speaker: ChatMessage.getSpeaker({ actor: this.actor }),
+            style: CONST.CHAT_MESSAGE_STYLES.IC,
+        };
+        // use user current setting? game.settings.get("core", "rollMode")
+        ChatMessage.applyRollMode(chatData, game.settings.get('core', 'rollMode'));
+        ChatMessage.create(chatData);
     }
 } // end ARSitem

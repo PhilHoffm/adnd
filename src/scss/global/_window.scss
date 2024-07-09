@@ -69,6 +69,7 @@
 .sheet.item,
 .character,
 .action-sheet,
+.merchant,
 .npc {
     nav.sheet-tabs {
         border: none;
@@ -112,7 +113,8 @@
             }
         }
 
-        .item {
+        .item,
+        .tab-item {
             width: var(--tab-full-width);
             height: 60px;
             position: relative;
