@@ -188,7 +188,9 @@ export class ARSMerchantSheet extends ActorSheet {
                     entry.item,
                     true,
                     entry.cost,
-                    entry.item.system.quantity
+                    entry.item.system.quantity,
+                    undefined,
+                    this.actor
                 );
                 if (count) {
                     this.#reduceQuantity(entry.item, count, false);
@@ -286,7 +288,8 @@ export class ARSMerchantSheet extends ActorSheet {
                         true,
                         entry.cost,
                         -1,
-                        count
+                        count,
+                        this.customer.actor
                     );
                     const currentCount = entry.item.system.quantity;
                     const newCount = currentCount - numberTaken;

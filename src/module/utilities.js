@@ -1654,6 +1654,7 @@ export async function giveCurrency(actor, copperBaseGiven) {
             });
             if (coinItem) {
                 // update existing coin item
+                change[currencyOrder] += Math.ceil(count);
                 const quantity = parseInt(coinItem.system.quantity) || 0;
                 const newQuantity = quantity + count;
                 await coinItem.update({ 'system.quantity': newQuantity });
@@ -1709,10 +1710,13 @@ export async function giveCurrency(actor, copperBaseGiven) {
  * @param {Boolean} buy charge if buy, free if false
  * @param {Number} cost per item cost of item
  * @param {Number} quantity available
+ * @param {Number} count amount taken/purchased
+ * @param {Object} merchant actor who gets the amount spent (if any)
  * @returns {Number} total count of items given
+ *
  */
-export async function purchaseItem(actor, item, buy, cost, quantity = 10000, count = 0) {
-    console.log('utilities.js purchaseItem', { actor, item, buy });
+export async function purchaseItem(actor, item, buy, cost, quantity = 10000, count = 0, merchant = undefined) {
+    console.log('utilities.js purchaseItem', { actor, item, buy, cost, quantity, count, merchant });
 
     async function getCount(quantity, item) {
         return ['item', 'container', 'potion', 'weapon'].includes(item.type)
@@ -1728,6 +1732,7 @@ export async function purchaseItem(actor, item, buy, cost, quantity = 10000, cou
             : 1;
     }
     let finalCount = 0;
+    let amountPaid = undefined;
     if (item) {
         if (actor) {
             if (!count) count = await getCount(quantity, item);
@@ -1764,6 +1769,10 @@ export async function purchaseItem(actor, item, buy, cost, quantity = 10000, cou
                             `${actor.name} purchased ${count} ${item.name} and ${purchaseDetails}` +
                                 (changeDetails ? ` and received ${changeDetails} in change` : '')
                         );
+                        if (merchant) {
+                            const changeGiven = calculateCopperBase(buyIt.spent, 0, '');
+                            amountPaid = await giveCurrency(merchant, changeGiven.avaliable);
+                        }
                     }
                 }
                 finalCount = count;
@@ -1781,30 +1790,42 @@ export async function purchaseItem(actor, item, buy, cost, quantity = 10000, cou
                 });
 
                 console.log('utilities.js purchaseItem', { itemData });
-                const msg = chatMessage(
-                    ChatMessage.getSpeaker({ actor: actor }),
-                    `Aquired Item`,
-                    `${buy ? 'Bought' : 'Took'} ${count} ${itemData.name}` +
-                        (purchaseDetails ? ` and spent ${purchaseDetails}` : ``) +
-                        (changeDetails ? ` and received ${changeDetails} in change` : '') +
-                        '.',
-                    itemData.img,
-                    {
-                        flags: {
-                            world: {
-                                item: {
-                                    itemData,
-                                },
-                                details: {
-                                    purchased: buy,
-                                    spent: purchaseDetails,
-                                    change: changeDetails,
-                                },
+                let messageText = `
+                <div>
+                    ${buy ? 'Bought' : 'Took'} ${count} ${itemData.name}
+                    ${purchaseDetails ? ` and spent ${purchaseDetails}` : ''}
+                    ${changeDetails ? ` and received ${changeDetails} in change` : ''}.
+                </div>                
+            `;
+                if (merchant) {
+                    const currencyToString = (currency) => {
+                        return Object.entries(currency)
+                            .filter(([key, value]) => value !== 0)
+                            .map(([key, value]) => `${value} ${key.toUpperCase()}`)
+                            .join(', ');
+                    };
+                    messageText += `
+                <div>
+                ${merchant.name} received ${currencyToString(amountPaid)}.
+                </div>
+                `;
+                }
+
+                const msg = chatMessage(ChatMessage.getSpeaker({ actor: actor }), `Aquired Item`, messageText, itemData.img, {
+                    flags: {
+                        world: {
+                            item: {
+                                itemData,
+                            },
+                            details: {
+                                purchased: buy,
+                                spent: purchaseDetails,
+                                change: changeDetails,
                             },
                         },
-                        rollMode: game.user.isGM ? 'selfroll' : '',
-                    }
-                );
+                    },
+                    rollMode: game.user.isGM ? 'selfroll' : '',
+                });
                 console.log('ITEM-BROWSER', `${actor.name} aquired ${count} ${itemData.name}.`);
             }
         } else {
