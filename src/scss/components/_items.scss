@@ -281,8 +281,9 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
     }
 
     .item-quantity-control {
-        border: 1px inset rgb(184, 184, 184);
+        border: 1px solid rgb(184, 184, 184);        
         border-radius: 5px;
+        height: 27px;
     }
     .item-boolean {
         flex-basis: 15px;
