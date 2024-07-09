@@ -718,43 +718,39 @@ export async function getActionGroupDetails(actionGroup, title = 'Edit Action Gr
  */
 export async function promptItemSaveType() {
     const variant = game.ars.config.settings.systemVariant;
-    // Define the array of item save types
     const itemSaveTypes = ARS.itemSaveTypes[variant];
-
-    // Construct the HTML content for the select input
     const selectOptions = itemSaveTypes.map((type, index) => `<option value="${index}">${type}</option>`).join('');
 
-    // Create a promise to handle the dialog resolution
     return new Promise((resolve, reject) => {
-        // Create and render the dialog
-        new Dialog({
-            title: 'Select Item Save Type',
+        new foundry.applications.api.DialogV2({
             content: `
-          <form>
-            <div class="form-group">
-              <label>Select Save Type:</label>
-              <select name="saveType">${selectOptions}</select>
-            </div>
-          </form>
-        `,
-            buttons: {
-                submit: {
-                    icon: '<i class="fas fa-check"></i>',
+                <form>
+                    <div class="form-group">
+                        <label>Select Save Type:</label>
+                        <select name="saveType">${selectOptions}</select>
+                    </div>
+                </form>
+            `,
+            buttons: [
+                {
+                    action: 'save',
                     label: 'Save',
-                    callback: (html) => {
-                        // Get the selected index from the form
-                        const selectedIndex = parseInt(html.find("[name='saveType']").val(), 10);
+                    icon: 'fas fa-check',
+                    callback: (event, button, dialog) => {
+                        const selectedIndex = parseInt(dialog.querySelector("[name='saveType']").value, 10);
                         resolve(selectedIndex);
                     },
                 },
-                cancel: {
-                    icon: '<i class="fas fa-times"></i>',
+                {
+                    action: 'cancel',
                     label: 'Cancel',
-                    callback: () => reject(-1),
+                    icon: 'fas fa-times',
+                    callback: () => resolve(-1),
                 },
-            },
-            default: 'submit',
-            close: () => reject(-1),
+            ],
+            defaultButton: 'save',
+            close: () => resolve(-1),
+            window: { title: 'Select Item Save Type' },
         }).render(true);
     });
 }

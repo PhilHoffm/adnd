@@ -747,17 +747,15 @@ export class ARSItem extends Item {
 
     /**
      *
-     * Roll and item save... move to ARSRoll?
+     * Roll item save... move to ARSRoll?
      *
      * @param {*} againstType
      * @returns
      */
-    async itemRollSave(againstType) {
+    async itemRollSave(againstType, showRoll = false) {
         const variant = game.ars.config.settings.systemVariant;
         const saveTarget = ARS.itemSaves[variant][this.system.attributes.material][againstType];
         const saveType = ARS.itemSaveTypes[variant][againstType];
-        // const listSaved = [];
-        // const listFailed = [];
 
         let modifier = this.system.attributes.magic ? 1 : 0;
         if (this.system?.protection?.modifier) modifier = this.system?.protection?.modifier || 0;
@@ -765,7 +763,7 @@ export class ARSItem extends Item {
         if ((variant == 0 || variant == 1) && this.system?.attack?.magicPotency) modifier += 1;
         const formula = `1d20${modifier ? '+' : ''}${modifier ? modifier : ''}`;
         const saveResult = await utilitiesManager.evaluateFormulaValue(formula, this.getRollData(), {
-            showRoll: false,
+            showRoll,
         });
         const success = saveResult >= saveTarget;
 
@@ -773,7 +771,7 @@ export class ARSItem extends Item {
     }
     /**
      *
-     * Make a item save for this item
+     * Initiate roll and display item save results
      *
      * @param {Number} againstType index of the type to save against
      *
@@ -783,7 +781,7 @@ export class ARSItem extends Item {
         const listSaved = [];
         const listFailed = [];
 
-        const { success, saveResult, saveTarget, saveType, formula } = await this.itemRollSave(againstType);
+        const { success, saveResult, saveTarget, saveType, formula } = await this.itemRollSave(againstType, true);
 
         if (success) {
             listSaved.push({ item: this, rolled: saveResult, saveTarget, formula });
@@ -793,6 +791,7 @@ export class ARSItem extends Item {
 
         const dice = new ARSDice(this);
         dice._playAudioCheck(success);
+
         const content = await renderTemplate('systems/ars/templates/chat/chatCard-itemSaves.hbs', {
             actor: this.actor,
             listFailed,
