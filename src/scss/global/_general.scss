@@ -284,7 +284,7 @@ ol#combat-tracker .combatant {
 // #region codemirror for effects
 
 .CodeMirror {
-    width: 650px;
+    min-width: 600px;
 }
 
 .cm-toolbar {
@@ -301,4 +301,6 @@ ol#combat-tracker .combatant {
 
 // #endregion
 
-
+.party-inventory-browser-sheet .item-entry {
+    overflow: hidden;
+}

@@ -8,6 +8,7 @@ import * as debug from '../debug.js';
 import * as effectManager from '../effect/effects.js';
 import * as utilitiesManager from '../utilities.js';
 import * as dialogManager from '../dialog.js';
+import { ARSPartyInventoryBrowswer } from '../apps/item-browser.js';
 /**
  *
  * Party Tracker
@@ -306,10 +307,12 @@ export class PartySidebar extends SidebarTab {
         html.find('.time-hour1').click((ev) => this._onTimeAdvance('hour', 1));
         html.find('.time-day1').click((ev) => this._onTimeAdvance('day', 1));
         html.find('.time-custom').click((ev) => this._onTimeAdvanceCustom(ev));
-
         html.find('.member-add').click((ev) => this._addPartyMember(ev));
-    }
 
+        // party inventory app
+        html.find('.btn-launch-party-inventory').click((ev) => this._partyInventoryApp(ev));
+    }
+    
     /** @override */
     _onDragStart(event) {
         // console.log("party.js _onDragStart", { event })
@@ -364,6 +367,7 @@ export class PartySidebar extends SidebarTab {
      * @param {*} event
      */
     async _onApplyAwards(event) {
+               
         event.preventDefault();
         if (await dialogManager.confirm(`Grant all experience awards to party members?`)) {
             // const memberCount = this.getMembers().length;
@@ -953,4 +957,14 @@ export class PartySidebar extends SidebarTab {
         const newMemberId = await this._getCharacter();
         if (newMemberId) this._addMember(game.actors.get(newMemberId));
     }
+
+    /**
+     * Launch the party inventory app - provides a birdseye view of inventory/totals for all characters in the party sheet
+     * @param {*} event 
+     */
+    _partyInventoryApp(event) {
+        const app = new ARSPartyInventoryBrowswer();        
+        app.render(true);
+    }
+
 } // end Sidebar
