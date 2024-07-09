@@ -152,24 +152,32 @@ export class ARSMerchantSheet extends ActorSheet {
         // html.find('.set-sell-markup').change((event) => this._onSetSellMarkup.bind(this)(event));
 
         // item-view, used for pack items in memorization-slots
-        html.find('.item').click(async (event) => {
-            if (game.user.isGM) {
-                const element = event.currentTarget;
-                const li = element.closest('li');
-                const itemId = li.dataset.itemId;
-                const entry = this.sellingList.find((ent) => ent.item.id == itemId);
+        html.find('.merchant-items .item').click((event) => this._onViewItem(event, 'merchant'));
 
-                if (!entry?.item) {
-                    ui.notifications.error(`Item cannot be found in ${this.actor.name} inventory.`);
-                    return;
-                }
-                entry.item.sheet.render(true);
-            }
-        });
+        html.find('.player-items .item').click((event) => this._onViewItem(event, 'customer'));
 
         html.find('.item-quantity-control').click(this.#setItemQuantity.bind(this));
     }
 
+    async _onViewItem(event, type) {
+        if (game.user.isGM) {
+            const element = event.currentTarget;
+            const li = element.closest('li');
+            const itemId = li.dataset.itemId;
+            let actor = this.actor;
+            let entry = this.sellingList.find((ent) => ent.item.id == itemId);
+            if (type == 'customer') {
+                entry = this.playerItems.find((ent) => ent.item.id == itemId);
+                actor = this.customer.actor;
+            }
+
+            if (!entry?.item) {
+                ui.notifications.error(`Item cannot be found in ${actor.name} inventory.`);
+                return;
+            }
+            entry.item.sheet.render(true);
+        }
+    }
     /**
      * Handle buy item button clicks.
      */

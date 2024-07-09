@@ -1778,7 +1778,6 @@ export async function purchaseItem(actor, item, buy, cost, quantity = 10000, cou
                 finalCount = count;
                 const itemData = item.toObject();
                 itemData.system.quantity = count;
-                // const itemAquired = await actor.createEmbeddedDocuments('Item', [itemData]);
                 // have to runAsGM because players can sell to merchant
                 await runAsGM({
                     sourceFunction: 'utilities.js purchaseItem()',

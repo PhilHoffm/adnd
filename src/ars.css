@@ -1985,6 +1985,10 @@ th.npc-data-label {
   padding: 0px;
 }
 
+.merchant label {
+  padding-right: 3px;
+  padding-left: 3px;
+}
 .merchant .rollable:hover, .merchant .rollable:focus {
   cursor: pointer;
   text-shadow: 0 0 8px red;
@@ -1995,6 +1999,9 @@ th.npc-data-label {
   flex-shrink: 0;
   text-align: right;
 }
+.merchant .merchant-information {
+  font-size: 1.5em;
+}
 .merchant .item-quantity-control {
   margin: auto;
   border: 1px inset rgb(184, 184, 184);
@@ -2003,6 +2010,8 @@ th.npc-data-label {
 .merchant .outlined-text {
   color: white;
   text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000, -3px -3px 0 #000, 3px -3px 0 #000, -3px 3px 0 #000, 3px 3px 0 #000;
+  font: bolder;
+  background-size: cover;
 }
 
 .character select,
