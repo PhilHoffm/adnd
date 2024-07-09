@@ -97,6 +97,8 @@ class AbilityTemplate extends MeasuredTemplate {
             if (points[c + 1] > shapeBounds.bottom) shapeBounds.bottom = points[c + 1];
         }
 
+        // canvas.grid.getSnappedPoint({x:300, y:100}, {mode:CONST.GRID_SNAPPING_MODES.TOP_LEFT_CORNER} )
+
         const snappedTopLeft = canvas.grid.getSnappedPosition(shapeBounds.left, shapeBounds.top, 1);
         const snappedBottomRight = canvas.grid.getSnappedPosition(shapeBounds.right, shapeBounds.bottom, 1);
         [shapeBounds.left, shapeBounds.top] = [snappedTopLeft.x, snappedTopLeft.y];
