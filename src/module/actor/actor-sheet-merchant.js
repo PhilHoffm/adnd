@@ -152,9 +152,9 @@ export class ARSMerchantSheet extends ActorSheet {
         // html.find('.set-sell-markup').change((event) => this._onSetSellMarkup.bind(this)(event));
 
         // item-view, used for pack items in memorization-slots
-        html.find('.merchant-items .item').click((event) => this._onViewItem(event, 'merchant'));
+        html.find('.merchant-items .item-sellable').click((event) => this._onViewItem(event, 'merchant'));
 
-        html.find('.player-items .item').click((event) => this._onViewItem(event, 'customer'));
+        html.find('.player-items .item-sellable').click((event) => this._onViewItem(event, 'customer'));
 
         html.find('.item-quantity-control').click(this.#setItemQuantity.bind(this));
     }

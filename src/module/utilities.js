@@ -114,7 +114,7 @@ async function runGMCommand(data) {
 
     const sourceActor = data.sourceActorId ? game.actors.get(data.sourceActorId) : undefined;
     const sourceToken = data.sourceTokenId ? canvas.tokens.get(data.sourceTokenId) : undefined;
-    const targetActor = data.targetActorId ? game.actors.get(data.targetActorId) : undefined;
+    const targetActor = data.targetActorUuid ? await fromUuid(data.targetActorUuid) : game.actors.get(data.targetActorId);
     const targetToken = data.targetTokenId ? canvas.tokens.get(data.targetTokenId) : undefined;
     const targetItemId = data.targetItemId ? data.targetItemId : undefined;
     const targetItemUuid = data.sourceItem ? data.sourceItem : undefined;
@@ -1693,6 +1693,7 @@ export async function giveCurrency(actor, copperBaseGiven) {
                 user: game.user.id,
                 targetTokenId: actor.getToken()?.id,
                 targetActorId: actor.id,
+                targetActorUuid: actor.uuid,
                 itemData,
             });
         }
@@ -1785,6 +1786,7 @@ export async function purchaseItem(actor, item, buy, cost, quantity = 10000, cou
                     user: game.user.id,
                     targetTokenId: actor.getToken()?.id,
                     targetActorId: actor.id,
+                    targetActorUuid: actor.uuid,
                     itemData,
                 });
 
