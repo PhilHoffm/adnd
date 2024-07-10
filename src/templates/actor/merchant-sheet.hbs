@@ -44,6 +44,13 @@
                 <a class="tab-item" data-tab="sell" data-tooltip="{{ localize "ARS.tabs.sell" }}">
                     <i class="fa-solid fa-coins"></i>
                 </a>
+
+                {{#if isGM}}
+                    <a class="tab-item" data-tab="details" data-tooltip="{{ localize "ARS.tabs.details" }}">
+                        <i class="fa fa-gears"></i>
+                    </a>
+
+                {{/if}}
             </div>
         </nav>
 
@@ -124,6 +131,13 @@
                     </div>
                 </div>
             </div>
+
+            <div class="tab details" data-group="primary" data-tab="details">
+                <div class="npc-header-fields">
+                    <input class="actorname" name="name" type="text" value="{{actor.name}}" placeholder="Name" />
+                </div>
+            </div>
+
         </section>
 
     </form>

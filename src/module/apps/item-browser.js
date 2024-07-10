@@ -27,8 +27,7 @@ export class ARSItemBrowserManager {
                 if (game.ars.ui?.itembrowser._getTargetOfItem()) {
                     game.ars.ui.itembrowser.render(true);
                 } else {
-                    if (!game.user.isGM)
-                        ui.notifications.error(`Must control an actor or select token to aquire items.`);
+                    if (!game.user.isGM) ui.notifications.error(`Must control an actor or select token to aquire items.`);
                     else game.ars.ui.itembrowser.render(true);
                 }
             });
@@ -146,8 +145,8 @@ export class ARSItemBrowser extends Application {
             classes: ['ars', 'item-browser'],
             title: 'Item Browser',
             template: 'systems/ars/templates/apps/item-browser.hbs',
-            // width: 700,
-            // height: 830,
+            width: 700,
+            height: 830,
             scrollY: ['.filter-list', '.item-list'],
             dragDrop: [
                 {
@@ -527,15 +526,15 @@ export class ARSItemBrowser extends Application {
 }
 
 /**
- * @summary: Defines the application for the party inventory overview modal. 
+ * @summary: Defines the application for the party inventory overview modal.
  *           This modal exposes a consolidated list of all party inventry, and provides various other workflow related information/task support.
  *           todo: bulk actions such as deleting groups, identify, move or edit
- *           todo: navigate to item by player/owner via hyperlink click on character name            
+ *           todo: navigate to item by player/owner via hyperlink click on character name
  */
 export class ARSPartyInventoryBrowswer extends Application {
     constructor(app) {
         super(app);
-        this.items = [];        
+        this.items = [];
     }
 
     static get defaultOptions() {
@@ -548,7 +547,7 @@ export class ARSPartyInventoryBrowswer extends Application {
             template: 'systems/ars/templates/apps/party-inventory-browser.hbs',
             width: 650,
             height: 500,
-            scrollY: ['.filter-list', '.item-list']             
+            scrollY: ['.filter-list', '.item-list'],
         });
     }
 
@@ -608,7 +607,7 @@ export class ARSPartyInventoryBrowswer extends Application {
                 }
 
                 // Accumulate weight/quantity
-                existingItem.weight += weight;                
+                existingItem.weight += weight;
                 existingItem.total += quantity;
 
                 // Add or update the item count for the current actor
