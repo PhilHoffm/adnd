@@ -2692,6 +2692,7 @@ export class ARSActorSheet extends ActorSheet {
                                 break;
                         }
                     }
+                    newAbilityData.system.sourceUuid = newAbility.uuid;
                     addAbilities.push(newAbilityData);
                     addAbilitiesIds.push(newAbility.id);
                 }
@@ -2876,6 +2877,7 @@ export class ARSActorSheet extends ActorSheet {
                 const newItemData = foundry.utils.deepClone(i.item.toObject());
                 // set the number of items
                 newItemData.system.quantity = parseInt(i.quantity);
+                newItemData.system.sourceUuid = i.item.uuid;
                 if (newItemData) createSubItems.push(newItemData);
             });
 
