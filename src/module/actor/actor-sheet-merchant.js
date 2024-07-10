@@ -23,6 +23,7 @@ export class ARSMerchantSheet extends ActorSheet {
             height: 'auto',
             actor: this.actor,
             secrets: [],
+            scrollY: ['.item-list'],
             tabs: [
                 {
                     navSelector: '.sheet-tabs',

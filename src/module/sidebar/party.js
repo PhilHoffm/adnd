@@ -310,7 +310,7 @@ export class PartySidebar extends SidebarTab {
         html.find('.member-add').click((ev) => this._addPartyMember(ev));
 
         // party inventory app
-        html.find('.btn-launch-party-inventory').click((ev) => this._partyInventoryApp(ev));
+        // html.find('.btn-launch-party-inventory').click((ev) => this._partyInventoryApp(ev));
     }
     
     /** @override */
