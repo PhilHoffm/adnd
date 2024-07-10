@@ -1271,6 +1271,7 @@ export async function cleanStaleSheetLocks(sheet) {
  * @returns
  */
 export async function rollInitiativeWithSpeed(actor, item, manualRoll = false) {
+    const variant = game.ars.config.settings.systemVariant;
     // console.log('utilities.js rollInitiativeWithSpeed', {
     //     actor,
     //     item,
@@ -1290,7 +1291,8 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false) {
         switch (item.type) {
             case 'weapon':
                 //TODO: Apply prof mods to speeds?
-                initSpeed = parseInt(item.system.attack.speed) || 0;
+                // for whatever reason v0/v1 do not use weapon speed
+                if (variant != 0 || variant != 1) initSpeed = parseInt(item.system.attack.speed) || 0;
                 break;
             case 'spell':
                 const spellCastInit = parseInt(item.system.castingTime);
