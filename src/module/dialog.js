@@ -815,14 +815,14 @@ export async function selectTradingActor() {
                         if (selectedActor) {
                             resolve(selectedActor);
                         } else {
-                            reject('No actor found for the selected ID.');
+                            resolve(undefined);
                         }
                     },
                 },
                 {
                     action: 'cancel',
                     label: 'Cancel',
-                    callback: () => reject('User canceled the selection.'),
+                    callback: () => resolve(undefined),
                 },
             ],
         });

@@ -2477,13 +2477,16 @@ export class ARSActor extends Actor {
         return false;
     }
 
-    // give pcs limited view if the npc is lootable
+    // give pcs limited view if the npc is lootable/merchant
     get permission() {
-        // console.log("actor.js permission", super.permission, Math.max(super.permission, 1), this.isLootable)
-        if (game.user.isGM || !this.isLootable) {
+        if (game.user.isGM) {
             return super.permission;
         }
-        if (['lootable', 'npc'].includes(this.type)) return Math.max(super.permission, 1);
+        if (this.isLootable || this.type == 'merchant') {
+            if (['lootable', 'npc', 'merchant'].includes(this.type))
+                return Math.max(super.permission, CONST.DOCUMENT_OWNERSHIP_LEVELS.LIMITED);
+        }
+        return super.permission;
     }
 
     /**
@@ -2496,12 +2499,12 @@ export class ARSActor extends Actor {
      * @returns
      */
     testUserPermission(user, permission, options) {
-        // console.log("actor.js testUserPermission", [user, permission, options])
-        if (game.user.isGM || !this.isLootable) {
+        if (game.user.isGM) {
             return super.testUserPermission(user, permission, options);
-        }
-        if ([1, 'LIMITED'].includes(permission) && !options) {
-            return this.permission >= CONST.DOCUMENT_OWNERSHIP_LEVELS.LIMITED;
+        } else if (this.isLootable || this.type == 'merchant') {
+            if ([CONST.DOCUMENT_OWNERSHIP_LEVELS.LIMITED, 'LIMITED'].includes(permission) && !options) {
+                return this.permission >= CONST.DOCUMENT_OWNERSHIP_LEVELS.LIMITED;
+            }
         }
         return super.testUserPermission(user, permission, options);
     }

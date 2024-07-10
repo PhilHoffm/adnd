@@ -38,14 +38,6 @@ export class ARSMerchantSheet extends ActorSheet {
         });
     }
 
-    // give pcs limited view if lootable
-    get permission() {
-        if (game.user.isGM) {
-            return super.permission;
-        }
-        return Math.max(super.permission, CONST.DOCUMENT_OWNERSHIP_LEVELS.OBSERVER);
-    }
-
     _canDragStart(event) {
         return false;
     }
@@ -59,15 +51,21 @@ export class ARSMerchantSheet extends ActorSheet {
         this.customer.actor = undefined;
         super.close();
     }
+
+    /** override to set customer.actor  */
+    async render(force = false, options = {}) {
+        if (!this.customer.actor) {
+            this.customer.actor = await dialogManager.selectTradingActor();
+            if (!this.customer.actor) return false;
+            this.customer.actor.apps[this.appId] = this;
+        }
+
+        return super.render(force, options);
+    }
     /**
      * Get the data for the Merchant Actor Sheet.
      */
     async getData() {
-        if (!this.customer.actor) {
-            this.customer.actor = await dialogManager.selectTradingActor();
-            if (!this.customer.actor) this.close();
-            this.customer.actor.apps[this.appId] = this;
-        }
         const context = super.getData();
         context.isGM = game.user.isGM;
         context.isDM = game.user.isDM;
