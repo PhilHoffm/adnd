@@ -1373,36 +1373,32 @@ export class ARSRollSkill extends ARSRollCombat {
         }
     }
 
-    // advanced_automation: thief skills: extended automation for dex/armor based modifiers (table 28/29 phb)
+    // advanced_automation: thief skills: extended automation for dex/armor based modifiers (v2 this is outlined in table 28/29 phb) and their 1e/osric counterparts
     _thiefSkillsDexAndArmorAdjustments(bonusFormula, rollData) {
         const actor = this.actor;
         const skill = this.skill;
-        const tblDexMods = ARS.thiefSkillDexAdjustments[this.variant];
-        const tblArmorMods = ARS.thiefNoArmorAdjustments[this.variant];
         const skillName = skill.name.toLowerCase();
-        const skillIndex = tblDexMods[0]?.indexOf(skillName);
+        const tblDexMods = ARS.thiefSkillDexAdjustments[this.variant === 0 ? 0 : 1]; // variant 1 & 2 share the same table          
+        const skillIndexDexMods = tblDexMods[0]?.indexOf(skillName);
 
-        // table 28 - thieving skill dexterity adjustments
+        // thieving skill dexterity adjustments (for v2 this is table 28)
         let dex = actor.system.abilities.dex.value;
-        if (dex > 19) dex = 19;
-        const dexMod = tblDexMods[dex][skillIndex];
+        dex = dex > 19 ? 19 : dex < 1 ? 1 : dex; // out of range saftey net
+        const dexMod = tblDexMods[dex][skillIndexDexMods];
         if (dexMod) {
             const formulaKey = `rogue_dex_mod`;
             const formulaValue = dexMod;
             bonusFormula.push(`@${formulaKey}`);
             rollData[formulaKey] = formulaValue;
         }
-
-        // table 29 - thieving skill armor adjustments - check if 'no amor' is worn and apply bonus to attempt of thief skill
-        // note: penalties for leather/elven chain need to be setup on the armor itself
-        const noArmor = !actor.wearingArmor;
-        const row = tblArmorMods[skillName];
-
-        // no armor
+        
+        // thieving skill - bonus for not wearing armor
+        // note: penalties for leather/elven chain/ect need to be setup on the armor itself        
+        const noArmor = !actor.wearingArmor;                 
         if (noArmor) {
-            const armorMod = row[0];
+            const noArmorModfier = ARS.thiefNoArmorAdjustments[skillName][this.variant];
             const formulaKey = `rogue_armor_mod`;
-            const formulaValue = armorMod;
+            const formulaValue = noArmorModfier;
             bonusFormula.push(`@${formulaKey}`);
             rollData[formulaKey] = formulaValue;
         }

@@ -151,10 +151,12 @@ export class ARSActor extends Actor {
 
         // Filter items to find equipped armors that are not rings, bracers, or cloaks
         const armors = this.armors.filter((item) => {
+            const baseItemType = item?.system?.alias?.toLowerCase() || '';
             const itemType = item.system?.attributes?.type?.toLowerCase();
             const itemSubtype = item.system?.attributes?.subtype?.toLowerCase();
             return (
                 item.system?.location?.state === 'equipped' &&
+                !nonArmorAttributes.includes(baseItemType) && 
                 !nonArmorAttributes.includes(itemType) &&
                 !nonArmorAttributes.includes(itemSubtype)
             );
