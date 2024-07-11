@@ -2329,7 +2329,9 @@ export class ARSActor extends Actor {
                         }
                     }
                     // save the original origin/source item id to the item
-                    if (source.system) source.system.sourceId = source._id;
+                    if (source.system) {
+                        source.system.sourceId = source._id;
+                    }
                 }
             }
 

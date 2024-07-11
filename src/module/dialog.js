@@ -830,3 +830,43 @@ export async function selectTradingActor() {
         dialog.render(true);
     });
 }
+
+export async function promptRollMode() {
+    const rollModes = CONFIG.Dice.rollModes;
+    const selectOptions = Object.entries(rollModes)
+        .map(([key, value]) => `<option value="${key}">${game.i18n.localize(value)}</option>`)
+        .join('');
+
+    return new Promise((resolve, reject) => {
+        new foundry.applications.api.DialogV2({
+            content: `
+                <form>
+                    <div class="form-group">
+                        <label>Select Roll Mode:</label>
+                        <select name="rollMode">${selectOptions}</select>
+                    </div>
+                </form>
+            `,
+            buttons: [
+                {
+                    action: 'save',
+                    label: 'Save',
+                    icon: 'fas fa-check',
+                    callback: (event, button, dialog) => {
+                        const selectedRollMode = dialog.querySelector("[name='rollMode']").value;
+                        resolve(selectedRollMode);
+                    },
+                },
+                {
+                    action: 'cancel',
+                    label: 'Cancel',
+                    icon: 'fas fa-times',
+                    callback: () => resolve(null),
+                },
+            ],
+            defaultButton: 'save',
+            close: () => resolve(null),
+            window: { title: 'Select Roll Mode' },
+        }).render(true);
+    });
+}

@@ -502,6 +502,13 @@ export class ARSRollTable extends RollTable {
         // Return the Roll and the results
         return { roll, results };
     }
+    async draw({ roll, recursive = true, results = [], displayChat = true, rollMode } = {}) {
+        if (!rollMode && displayChat) {
+            rollMode = await dialogManager.promptRollMode();
+        }
+        // console.log('overrides.js ARSRollTable draw', { roll, recursive, results, displayChat, rollMode });
+        return super.draw({ roll, recursive, results, displayChat, rollMode });
+    }
 } // ARSRollTable
 
 /**

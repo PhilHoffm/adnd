@@ -146,7 +146,7 @@ export class ARSItemBrowser extends Application {
             classes: ['ars', 'item-browser'],
             title: 'Item Browser',
             template: 'systems/ars/templates/apps/item-browser.hbs',
-            width: 700,
+            width: 790,
             height: 830,
             scrollY: ['.filter-list', '.item-list'],
             dragDrop: [
@@ -400,101 +400,7 @@ export class ARSItemBrowser extends Application {
         }
         return actor;
     }
-    /**
-     *
-     * Take or purchase a item
-     *
-     * @param {*} item
-     * @param {Boolean} purchase
-     * @returns
-   async _aquireItem(actor, item, buy) {
-        console.log('item-browser.js _aquireItem', { actor, item, buy });
-        if (item) {
-            if (actor) {
-                const count = ['item', 'container', 'potion', 'weapon'].includes(item.type)
-                    ? await dialogManager.getQuantity(
-                          0,
-                          10000,
-                          1,
-                          `${buy ? 'Buy' : 'Take'} how many ${item.name}?`,
-                          `Aquire Item`,
-                          `${buy ? 'Buy' : 'Take'}`,
-                          'Cancel'
-                      )
-                    : 1;
-                if (count && count > 0) {
-                    let purchaseDetails = '';
-                    let changeDetails = '';
-                    if (buy) {
-                        const price = item.retail * count;
-                        const currency = item.system.cost.currency;
-                        const purchase = utilitiesManager.calculateCopperBase(actor.currency, price, currency);
-                        if (!purchase.canBuy) {
-                            // if (!purchase) {
-                            ui.notifications.error(
-                                `${actor.name} cannot afford ${price} ${currency} for ${count} ${item.name}`
-                            );
-                            return;
-                        } else {
-                            const buyIt = await utilitiesManager.payCopperBase(actor, purchase.costBase, currency);
 
-                            purchaseDetails = Object.entries(buyIt.spent)
-                                .filter(([, value]) => value > 0)
-                                .map(([currency, value]) => `${value} ${currency.toUpperCase()}`)
-                                .join(', ');
-
-                            changeDetails = Object.entries(buyIt.change)
-                                .filter(([, value]) => value > 0)
-                                .map(([currency, value]) => `${value} ${currency.toUpperCase()}`)
-                                .join(', ');
-
-                            ui.notifications.notify(
-                                `${actor.name} purchased ${count} ${item.name} and spent ${purchaseDetails}` +
-                                    (changeDetails ? ` and received ${changeDetails} in change` : '')
-                            );
-                            console.log(
-                                'item-browser.js _aquireItem',
-                                `${actor.name} purchased ${count} ${item.name} and ${purchaseDetails}` +
-                                    (changeDetails ? ` and received ${changeDetails} in change` : '')
-                            );
-                        }
-                    }
-                    const itemData = item.toObject();
-                    itemData.system.quantity = count;
-                    const itemAquired = await actor.createEmbeddedDocuments('Item', [itemData]);
-                    console.log('item-browser.js _aquireItem', { itemAquired });
-                    const msg = utilitiesManager.chatMessage(
-                        ChatMessage.getSpeaker({ actor: actor }),
-                        `Aquired Item`,
-                        `${buy ? 'Bought' : 'Took'} ${count} ${itemData.name}` +
-                            (purchaseDetails ? ` and spent ${purchaseDetails}` : ``) +
-                            (changeDetails ? ` and received ${changeDetails} in change` : '') +
-                            '.',
-                        itemData.img,
-                        {
-                            flags: {
-                                world: {
-                                    item: {
-                                        itemAquired,
-                                    },
-                                    details: {
-                                        purchased: buy,
-                                        spent: purchaseDetails,
-                                        change: changeDetails,
-                                    },
-                                },
-                            },
-                            rollMode: game.user.isGM ? 'selfroll' : '',
-                        }
-                    );
-                    console.log('ITEM-BROWSER', `${actor.name} aquired ${count} ${itemData.name}.`);
-                }
-            } else {
-                ui.notifications.error(`ERROR: Must control an actor (GM: or select token) to aquire items.`);
-            }
-        }
-    }
-     */
     /**
      * Create drag data to drop
      *
