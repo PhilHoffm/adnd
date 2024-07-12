@@ -1909,7 +1909,7 @@ export function findSimilarItem(
 
     // if only matching a item, only look at specific attribute types, not everything
     if (
-        (itemToMatch.system.attributes?.type != '' || itemToMatch.system.attributes?.subtype != '') &&
+        (itemToMatch.system?.attributes?.type != '' || itemToMatch.system.attributes?.subtype != '') &&
         !matchToType &&
         !['type', 'subtype'].some((attr) =>
             attributeTypes.includes(itemToMatch?.system?.attributes?.[attr]?.toLowerCase() ?? '')
@@ -3034,10 +3034,8 @@ export async function ConvertOldActionsManually() {
  * @param {$element} container - scope
  */
 export async function initCodeMirror(container) {
-        
     // delegate button launch event to the container
-    container.not('.cm-initialized').on('click', '.cm-launch', function (e) {        
-
+    container.not('.cm-initialized').on('click', '.cm-launch', function (e) {
         const effectContainer = $(this).closest('.effect-change');
         const textarea = effectContainer.find('.effect-editor')[0];
         const toolbar = effectContainer.find('.cm-toolbar');

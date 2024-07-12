@@ -691,6 +691,21 @@ export class ARSActionGroup {
     }
 
     /**
+     *
+     * Copy a action object into targetActionGroup object
+     *
+     * @param {*} targetActionGroup
+     * @param {*} action
+     */
+    static copyAction(targetActionGroup, action) {
+        const actionData = action.serialize();
+        delete actionData.id;
+        delete actionData.parentuuid;
+        delete actionData.sourceUuid;
+        const newAction = new ARSAction(targetActionGroup.source, actionData);
+        targetActionGroup.add(action);
+    }
+    /**
      * Copy source actionGroup to targetObject
      *
      * @param {*} sourceGroup
@@ -996,25 +1011,27 @@ export async function onDropAction(event) {
         console.log('action.js onDropAction Dropped data:', data);
         // get values
         const context = JSON.parse(data);
+
+        const element = event.currentTarget;
+
+        const source = await fromUuid(context.sourceUuid);
+        const actionGroup = source.actionGroups.get(context.actionGroupId);
+        const action = actionGroup.actions.get(context.actionId);
+
+        console.log('action.js onDropAction', { source, actionGroup, action });
+
+        const listItem = element.closest('li');
+        const actionId = listItem.dataset.actionId;
+        const actionGroupId = listItem.dataset.actionGroupId;
+        const sourceUuid = listItem.dataset.sourceitemUuid;
+        const targetSource = await fromUuid(sourceUuid);
+        const targetActionGroup = targetSource.actionGroups.get(actionGroupId);
+        const targetAction = targetActionGroup.actions.get(actionId);
+
         console.log('action.js onDropAction Dropped context:', context);
         if (context.type == droptype) {
-            const source = await fromUuid(context.sourceUuid);
-            const actionGroup = source.actionGroups.get(context.actionGroupId);
-            const action = actionGroup.actions.get(context.actionId);
-            console.log('action.js onDropAction', { source, actionGroup, action });
-
-            const element = event.currentTarget;
-            const listItem = element.closest('li');
-            if (listItem) {
-                const actionId = listItem.dataset.actionId;
-                const actionGroupId = listItem.dataset.actionGroupId;
-                const sourceUuid = listItem.dataset.sourceitemUuid;
-                const targetSource = await fromUuid(sourceUuid);
-                const targetActionGroup = targetSource.actionGroups.get(actionGroupId);
-                const targetAction = targetActionGroup.actions.get(actionId);
-
+            if (actionGroup == targetActionGroup) {
                 console.log('action.js onDropAction', { targetSource, targetActionGroup, targetAction });
-
                 if (context.type == 'Action') {
                     targetActionGroup.moveAction(action, targetAction);
                     await targetActionGroup.save();
@@ -1055,6 +1072,14 @@ export async function onDropAction(event) {
                     }
                 await ARSActionGroup.saveAll(this);
                 this.sheet.render();
+            }
+        } else if (context.type.toLowerCase() == 'action' && droptype == 'ActionGroup') {
+            // copy action into targetActionGroup
+            if (
+                (await dialogManager.confirm(`Copy action ${action.name} into ${targetActionGroup.name} group?`), 'Action Copy')
+            ) {
+                ARSActionGroup.copyAction(targetActionGroup, action);
+                ARSActionGroup.saveAll(targetActionGroup.source);
             }
         } else if (context.type != droptype) {
             ui.notifications.info(`${context.type} cannot be dropped on a ${droptype} area.`);
