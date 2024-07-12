@@ -1,4 +1,5 @@
 import * as utilitiesManager from './utilities.js';
+import { ARSAction, ARSActionGroup } from './action/action.js';
 
 /* -------------------------------------------- */
 /*  Hotbar Macros                               */
