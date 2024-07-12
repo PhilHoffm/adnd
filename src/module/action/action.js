@@ -1014,12 +1014,12 @@ export async function onDropAction(event) {
         console.log('action.js onDropAction', { source, actionGroup, action });
 
         const listItem = element.closest('li');
-        const actionId = listItem.dataset.actionId;
-        const actionGroupId = listItem.dataset.actionGroupId;
-        const sourceUuid = listItem.dataset.sourceitemUuid;
-        const targetSource = await fromUuid(sourceUuid);
-        const targetActionGroup = targetSource.actionGroups.get(actionGroupId);
-        const targetAction = targetActionGroup.actions.get(actionId);
+        const actionId = listItem ? listItem.dataset.actionId : undefined;
+        const actionGroupId = listItem ? listItem.dataset.actionGroupId : undefined;
+        const sourceUuid = listItem ? listItem.dataset.sourceitemUuid : undefined;
+        const targetSource = sourceUuid ? await fromUuid(sourceUuid) : undefined;
+        const targetActionGroup = actionGroupId ? targetSource.actionGroups.get(actionGroupId) : undefined;
+        const targetAction = actionId ? targetActionGroup.actions.get(actionId) : undefined;
 
         console.log('action.js onDropAction Dropped context:', context);
         if (context.type == droptype) {
@@ -1049,7 +1049,7 @@ export async function onDropAction(event) {
                 }
                 this.sheet.render();
                 // this happens when dropping actiongroup on actor/item w/o actions or not on actions
-            } else if (context.type == 'ActionGroup' && actionGroup.source == targetActionGroup.source) {
+            } else if (context.type == 'ActionGroup' && actionGroup.source == targetActionGroup?.source) {
                 // change order of actionGroup within same source
                 targetActionGroup.moveGroup(actionGroup);
                 await ARSActionGroup.saveAll(targetActionGroup.source);
