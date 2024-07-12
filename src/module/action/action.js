@@ -1015,8 +1015,8 @@ export async function onDropAction(event) {
         const element = event.currentTarget;
 
         const source = await fromUuid(context.sourceUuid);
-        const actionGroup = source.actionGroups.get(context.actionGroupId);
-        const action = actionGroup.actions.get(context.actionId);
+        const actionGroup = source ? source.actionGroups.get(context.actionGroupId) : undefined;
+        const action = actionGroup ? actionGroup.actions.get(context.actionId) : undefined;
 
         console.log('action.js onDropAction', { source, actionGroup, action });
 
