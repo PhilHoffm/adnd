@@ -94,6 +94,48 @@ export default function () {
     Handlebars.registerHelper('sum', function () {
         return Array.prototype.slice.call(arguments, 0, -1).reduce((acc, num) => (acc += num));
     });
+     
+    Handlebars.registerHelper('ifGreater', function (v1, v2, options) {
+        if (v1 > v2) {
+            return options.fn(this);
+        }
+        return options.inverse(this);
+    });
+
+    Handlebars.registerHelper('ifLess', function (v1, v2, options) {
+        if (v1 < v2) {
+            return options.fn(this);
+        }
+        return options.inverse(this);
+    });
+
+    /**
+     * A very basic <extendable> helper for rendering a color coded gauge/meter and/or progress bar
+     */
+    Handlebars.registerHelper('progressBar', function (percentage) {
+        
+        // you should write your logic so that this shouldn't happen, but nevertheless, there is your saftey net
+        if (isNaN(percentage))
+            return '';
+               
+        // extend here for more granular colors
+        let backgroundColor = '';
+        if (percentage >= 75) {
+            backgroundColor = '#447544';
+        } 
+        else if (percentage >= 50) {
+            backgroundColor = '#e3c015';
+        } 
+        else if (percentage >= 25) {
+            backgroundColor = 'orange';
+        } 
+        else {
+            backgroundColor = '#8f1a1a';
+        }
+        
+        const progressBarStyle = `width: ${percentage}%; background-color: ${backgroundColor}`
+        return progressBarStyle;
+    });
 
     Handlebars.registerHelper('localizekey', function (data, content, options) {
         // console.log("localizekey", { data, content, options });

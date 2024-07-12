@@ -59,6 +59,9 @@ export class ARSToken extends Token {
         return d;
     }
 
+    /**
+     * Update aura settings
+     */
     updateAuras() {
         // console.log("ARSToken TokenAura _updateAuras 1 ===>", this)
         if (this.document?.flags?.world?.aura) {
@@ -430,65 +433,67 @@ export class ARSTokenDocument extends TokenDocument {
         this.name = this.getName();
     }
 
-    /**@override
-     *
-     * Do this so trim out useless values in the token bar1 and bar2 selection options
-     *
-     */
-    static getTrackedAttributes(data, _path = []) {
-        // console.log('getTrackedAttributes START', { data, _path });
+    // /**@override
+    //  *
+    //  *
+    //  * //BUG: Disabled
+    //  * Do this so trim out useless values in the token bar1 and bar2 selection options
+    //  *
+    //  */
+    // static getTrackedAttributes234(data, _path = []) {
+    //     // console.log('getTrackedAttributes START', { data, _path });
 
-        if (data) {
-            /**
-             * we need to filter the data of getTrackedAttributes()
-             * otherwise it gets in a recursion loop and have stack error
-             *
-             * we NEED to ignore "contains" and "containedIn" but the others are simply
-             * to reduce the spam in the resources drop down for Token config
-             *
-             */
-            // const checkThese = ['attributes', 'abilities', 'details', 'power'];
-            const ignoreThese = [
-                'contains',
-                'containedIn',
-                'config',
-                'matrix',
-                'classes',
-                'inventory',
-                'memorizations',
-                'spellInfo',
-                'actionInventory',
-                'gear',
-                'containers',
-                'skills',
-                'weapons',
-                'spells',
-                'races',
-                'rank',
-                'proficiencies',
-                'activeClasses',
-                'armorClass',
-                'abilityList',
-                'actionList',
-                'actions',
-                'itemActionCount',
-                'mods',
-                'actionCount',
-                'tradeInfo',
-                'power',
-            ];
+    //     if (data) {
+    //         /**
+    //          * we need to filter the data of getTrackedAttributes()
+    //          * otherwise it gets in a recursion loop and have stack error
+    //          *
+    //          * we NEED to ignore "contains" and "containedIn" but the others are simply
+    //          * to reduce the spam in the resources drop down for Token config
+    //          *
+    //          */
+    //         // const checkThese = ['attributes', 'abilities', 'details', 'power'];
+    //         const ignoreThese = [
+    //             'contains',
+    //             'containedIn',
+    //             'config',
+    //             'matrix',
+    //             'classes',
+    //             'inventory',
+    //             'memorizations',
+    //             'spellInfo',
+    //             'actionInventory',
+    //             'gear',
+    //             'containers',
+    //             'skills',
+    //             'weapons',
+    //             'spells',
+    //             'races',
+    //             'rank',
+    //             'proficiencies',
+    //             'activeClasses',
+    //             'armorClass',
+    //             'abilityList',
+    //             'actionList',
+    //             'actions',
+    //             'itemActionCount',
+    //             'mods',
+    //             'actionCount',
+    //             'tradeInfo',
+    //             'power',
+    //         ];
 
-            let reducedData = foundry.utils.deepClone(data);
-            // delete entries we ignore
-            ignoreThese.forEach((entry) => {
-                delete reducedData[entry];
-            });
-            data = reducedData;
-        }
-        // console.log("getTrackedAttributes", { reducedData });
-        // cleaned up data, now send to the super.
-        return super.getTrackedAttributes(data, _path);
-    }
+    //         let reducedData = foundry.utils.deepClone(data);
+    //         // delete entries we ignore
+    //         ignoreThese.forEach((entry) => {
+    //             delete reducedData[entry];
+    //         });
+    //         data = reducedData;
+    //     }
+    //     // console.log("getTrackedAttributes", { reducedData });
+    //     // cleaned up data, now send to the super.
+    //     return super.getTrackedAttributes(data, _path);
+    // }
 
     /**
      * Returns the light settings for a token checking effects
@@ -709,11 +714,11 @@ export class ARSTokenDocument extends TokenDocument {
         // Convert the distance in grid units to the actual game distance
         const actualDistance = distanceInGridUnits * gridDistance;
 
-        console.log(
-            `${tokenA.name} to ${tokenB.name} = ${actualDistance}`,
-            { gridDistance, gridSize, distanceInPixels },
-            Math.round(actualDistance)
-        );
+        // console.log(
+        //     `${tokenA.name} to ${tokenB.name} = ${actualDistance}`,
+        //     { gridDistance, gridSize, distanceInPixels },
+        //     Math.round(actualDistance)
+        // );
         return Math.round(actualDistance);
     }
 

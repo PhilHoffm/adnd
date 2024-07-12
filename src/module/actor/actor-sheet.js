@@ -305,6 +305,7 @@ export class ARSActorSheet extends ActorSheet {
                     user: game.user.id,
                     targetTokenId: sourceActor.getToken()?.id,
                     targetActorId: sourceActor.id,
+                    targetActorUuid: sourceActor.uuid,
                     targetItemId: item.id,
                     update,
                 });
@@ -654,8 +655,8 @@ export class ARSActorSheet extends ActorSheet {
             btnEffectControl = html.find('.effect-control'),
             btnMemorizationControls = html.find('.memorization-controls'),
             btnMemspellSelect = html.find('.memspell-select'),
-            actionSheetBlock = html.find('.action-sheet-block'),
-            btnActionControls = html.find('.action-controls'),
+            // actionSheetBlock = html.find('.action-sheet-block'),
+            // btnActionControls = html.find('.action-controls'),
             btnActionControlsV2 = html.find('.action-controlsV2'),
             btnActionGroupControlsV2 = html.find('.action-group-controlsV2'),
             btnActionToggleView = html.find('.action-toggle-view'),
@@ -676,7 +677,7 @@ export class ARSActorSheet extends ActorSheet {
             btnItemQuantity = html.find('.item-quantity-control'),
             btnCharacterBrowserDirector = html.find('.character-browser-director'),
             btnCreateItem = html.find('.item-create'),
-            btnLearnMagic = html.find('.btn-learn-magic'); 
+            btnLearnMagic = html.find('.btn-learn-magic');
 
         // do this so the search box is default collapsed view
         searchControls.toggle();
@@ -721,6 +722,11 @@ export class ARSActorSheet extends ActorSheet {
             const li = $(event.currentTarget).closest('.item');
             const item = this.actor.items.get(li.data('itemId'));
             this._openItemLocationContextMenu(event, item);
+        });
+
+        // character-item-save-control
+        html.find('.character-item-save-control').click(async () => {
+            this.actor.makeAllItemsSavingsThrow();
         });
 
         // Item Dragging
@@ -955,7 +961,7 @@ export class ARSActorSheet extends ActorSheet {
                 const li = element.closest('li');
                 const itemId = li.dataset.id;
                 const rollFormula = 'd100';
-                const rollType = 'descending';                
+                const rollType = 'descending';
                 const targetValue = actor.system.abilities.int.chance;
                 const item = await actor.getEmbeddedDocument('Item', itemId);
                 const spellName = item.name;
@@ -980,7 +986,7 @@ export class ARSActorSheet extends ActorSheet {
                 const skillCheck = await new ARSDice(actor, tempItem, {
                     event: event,
                 }).makeSkillRoll();
-                 
+
                 if (skillCheck.success) {
                     item.update({
                         'system.learned': true,
@@ -2686,6 +2692,7 @@ export class ARSActorSheet extends ActorSheet {
                                 break;
                         }
                     }
+                    newAbilityData.system.sourceUuid = newAbility.uuid;
                     addAbilities.push(newAbilityData);
                     addAbilitiesIds.push(newAbility.id);
                 }
@@ -2870,6 +2877,7 @@ export class ARSActorSheet extends ActorSheet {
                 const newItemData = foundry.utils.deepClone(i.item.toObject());
                 // set the number of items
                 newItemData.system.quantity = parseInt(i.quantity);
+                newItemData.system.sourceUuid = i.item.uuid;
                 if (newItemData) createSubItems.push(newItemData);
             });
 

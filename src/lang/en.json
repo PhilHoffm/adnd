@@ -1,5 +1,6 @@
 {
     "ARS": {
+        "material": "Material Type",
         "drophere": "<<Drop Action Group Or Object With Actions Here To Copy>>",
         "abilities": "Abilities",
         "ability": "Ability",
@@ -667,6 +668,8 @@
         "rollinit": "Roll Initiative",
         "sa": "SA",
         "save": "Save",
+        "save-item": "Item Save",
+        "save-item-all": "Item Saves",
         "saves": "Saves",
         "saveTypes": {
             "abbr": {
@@ -758,7 +761,9 @@
             "main": "Main",
             "notes": "Notes",
             "proficiencies": "Proficiencies",
-            "spells": "Spells"
+            "spells": "Spells",
+            "buy": "Buy",
+            "sell": "Sell"
         },
         "target": "Target",
         "targeting": {
@@ -978,7 +983,8 @@
         "Actor": {
             "character": "Player Character",
             "lootable": "Lootable",
-            "npc": "Non-Player Character"
+            "npc": "Non-Player Character",
+            "merchant": "NPC Merchant"
         },
         "Item": {
             "ability": "Ability",

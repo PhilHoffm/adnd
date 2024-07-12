@@ -145,8 +145,8 @@ export class ARSItemBrowser extends Application {
             classes: ['ars', 'item-browser'],
             title: 'Item Browser',
             template: 'systems/ars/templates/apps/item-browser.hbs',
-            // width: 700,
-            // height: 830,
+            width: 790,
+            height: 830,
             scrollY: ['.filter-list', '.item-list'],
             dragDrop: [
                 {
@@ -381,7 +381,9 @@ export class ARSItemBrowser extends Application {
 
         console.log('item-browser.js _itemAquire 3', { item, buy });
         if (item) {
-            this._aquireItem(item, buy);
+            const actor = this._getTargetOfItem();
+            // this._aquireItem(actor, item, buy);
+            utilitiesManager.purchaseItem(actor, item, buy, item.retail);
         } else {
             ui.notifications.error(`Unable to find item ${pack ? pack : ''} ${itemId}`);
         }
@@ -397,112 +399,7 @@ export class ARSItemBrowser extends Application {
         }
         return actor;
     }
-    /**
-     *
-     * Take or purchase a item
-     *
-     * @param {*} item
-     * @param {Boolean} purchase
-     * @returns
-     */
-    async _aquireItem(item, buy) {
-        console.log('item-browser.js _aquireItem', { item, buy });
-        if (item) {
-            const actor = this._getTargetOfItem();
-            if (actor) {
-                const count = ['item', 'container', 'potion', 'weapon'].includes(item.type)
-                    ? await dialogManager.getQuantity(
-                          0,
-                          10000,
-                          1,
-                          `${buy ? 'Buy' : 'Take'} how many ${item.name}?`,
-                          `Aquire Item`,
-                          `${buy ? 'Buy' : 'Take'}`,
-                          'Cancel'
-                      )
-                    : 1;
-                if (count && count > 0) {
-                    let purchaseDetails = '';
-                    let changeDetails = '';
-                    if (buy) {
-                        // console.log("item-browser.js _aquireItem", { count })
-                        const price = item.retail * count;
-                        const currency = item.system.cost.currency;
-                        const purchase = utilitiesManager.calculateCopperBase(actor.currency, price, currency);
-                        // const purchase = utilitiesManager.calculateCoins(actor.system.currency, price, currency);
-                        // console.log("item-browser.js _aquireItem", { purchase })
-                        if (!purchase.canBuy) {
-                            // if (!purchase) {
-                            ui.notifications.error(
-                                `${actor.name} cannot afford ${price} ${currency} for ${count} ${item.name}`
-                            );
-                            return;
-                        } else {
-                            const buyIt = await utilitiesManager.payCopperBase(actor, purchase.costBase, currency);
 
-                            purchaseDetails = Object.entries(buyIt.spent)
-                                .filter(([, value]) => value > 0)
-                                .map(([currency, value]) => `${value} ${currency.toUpperCase()}`)
-                                .join(', ');
-
-                            changeDetails = Object.entries(buyIt.change)
-                                .filter(([, value]) => value > 0)
-                                .map(([currency, value]) => `${value} ${currency.toUpperCase()}`)
-                                .join(', ');
-
-                            // let update = {};
-                            // Object.entries(purchase.available)
-                            //     .map(([currency, value]) => update[`system.currency.${currency}`] = value);
-
-                            // console.log("item-browser.js _aquireItem", { update, purchaseDetails, changeDetails })
-
-                            ui.notifications.notify(
-                                `${actor.name} purchased ${count} ${item.name} and spent ${purchaseDetails}` +
-                                    (changeDetails ? ` and received ${changeDetails} in change` : '')
-                            );
-                            console.log(
-                                'item-browser.js _aquireItem',
-                                `${actor.name} purchased ${count} ${item.name} and ${purchaseDetails}` +
-                                    (changeDetails ? ` and received ${changeDetails} in change` : '')
-                            );
-                            // await actor.update(update);
-                        }
-                    }
-                    const itemData = item.toObject();
-                    itemData.system.quantity = count;
-                    const itemAquired = await actor.createEmbeddedDocuments('Item', [itemData]);
-                    console.log('item-browser.js _aquireItem', { itemAquired });
-                    const msg = utilitiesManager.chatMessage(
-                        ChatMessage.getSpeaker({ actor: actor }),
-                        `Aquired Item`,
-                        `${buy ? 'Bought' : 'Took'} ${count} ${itemData.name}` +
-                            (purchaseDetails ? ` and spent ${purchaseDetails}` : ``) +
-                            (changeDetails ? ` and received ${changeDetails} in change` : '') +
-                            '.',
-                        itemData.img,
-                        {
-                            flags: {
-                                world: {
-                                    item: {
-                                        itemAquired,
-                                    },
-                                    details: {
-                                        purchased: buy,
-                                        spent: purchaseDetails,
-                                        change: changeDetails,
-                                    },
-                                },
-                            },
-                            rollMode: game.user.isGM ? 'selfroll' : '',
-                        }
-                    );
-                    console.log('ITEM-BROWSER', `${actor.name} aquired ${count} ${itemData.name}.`);
-                }
-            } else {
-                ui.notifications.error(`ERROR: Must control an actor (GM: or select token) to aquire items.`);
-            }
-        }
-    }
     /**
      * Create drag data to drop
      *
@@ -531,5 +428,245 @@ export class ARSItemBrowser extends Application {
     }
     _canDragDrop(event) {
         return false;
+    }
+}
+
+/**
+ * @summary: Defines the application for the party inventory overview modal.
+ *           This modal exposes a consolidated list of all party inventry, and provides various other workflow related information/task support.
+ *           todo: bulk actions such as deleting groups, identify, move or edit
+ *           todo: navigate to item by player/owner via hyperlink click on character name
+ */
+export class ARSPartyInventoryBrowswer extends Application {
+    constructor(app) {
+        super(app);
+        this.items = [];
+    }
+
+    static get defaultOptions() {
+        return foundry.utils.mergeObject(super.defaultOptions, {
+            resizable: true,
+            minimizable: true,
+            id: 'party-inv-browser-sheet',
+            classes: ['ars', 'party-inv-browser'],
+            title: 'Party Inventory Browser',
+            template: 'systems/ars/templates/apps/party-inventory-browser.hbs',
+            width: 650,
+            height: 500,
+            scrollY: ['.filter-list', '.item-list'],
+        });
+    }
+
+    /** @override */
+    async getData() {
+        const data = await super.getData();
+
+        // data.documentTypes = ['all', ...game.system.documentTypes.Item];
+        const docTypes = ['all', ...Object.keys(game.system.documentTypes.Item)];
+        // Convert the array to an object with keys and values being the same
+        data.documentTypes = docTypes.reduce((acc, type) => {
+            acc[type] = utilitiesManager.capitalize(type);
+            return acc;
+        }, {});
+
+        data.this = this;
+        data.filters = this.filters;
+        data.game = game;
+        data.config = ARS;
+        data.isGM = game.user.isGM;
+
+        // Get all actors in the party sheet
+        const partyMembers = game.settings.get('ars', 'partyMembers');
+
+        // Initialize the inventory dictionary
+        let partyInventory = [];
+
+        // Iterate through each actor's items
+        for (let _actor of partyMembers) {
+            _actor = game.actors.get(_actor.id);
+
+            for (let item of _actor.inventoryItems) {
+                let name = item.name;
+                let type = item.type;
+                let img = item.img;
+                let identified = item.system.attributes.identified;
+                let magic = item.system.attributes.magic;
+                let location = item.system.location.state;
+                let quantity = item.system.quantity;
+                let weight = item.system.weight || 0;
+                let existingItem = partyInventory.find((invItem) => invItem.name === name);
+
+                if (!existingItem) {
+                    // If not, create a new entry for the item
+                    existingItem = {
+                        img: img,
+                        name: name,
+                        type: type,
+                        identified: identified,
+                        magic: magic,
+                        location: location,
+                        weight: 0,
+                        total: 0,
+                        owners: {},
+                    };
+                    partyInventory.push(existingItem);
+                }
+
+                // Accumulate weight/quantity
+                existingItem.weight += weight;
+                existingItem.total += quantity;
+
+                // Add or update the item count for the current actor
+                if (!existingItem.owners[_actor.name]) {
+                    existingItem.owners[_actor.name] = 0;
+                }
+                existingItem.owners[_actor.name] += item.system.quantity;
+            }
+        }
+
+        partyInventory.forEach((item) => {
+            item.strOwnerTotals = Object.entries(item.owners)
+                .map(([owner, quantity]) => `${owner} ${quantity}`)
+                .join(', ');
+        });
+
+        // Log the consolidated inventory to the console (or return it if needed)
+        data.items = partyInventory;
+
+        // console.log("item-browser.js getData", { data })
+        return data;
+    }
+
+    /** @override */
+    activateListeners(html) {
+        super.activateListeners(html);
+
+        let searchControls = html.find('.pnl_search_controls'),
+            selFilter = html.find('.sel_inventory_filter'),
+            txtSearch = html.find('.txt_inventory_search'),
+            btnToggleSearchControls = html.find('.btn_toggle_search');
+
+        // toggle panel
+        btnToggleSearchControls.click(function () {
+            searchControls.toggle();
+            return false;
+        });
+
+        // filter
+        selFilter.change(function () {
+            const filter = this.value;
+            const items = html.find('.item-list.inventory .item-entry');
+
+            // reset
+            if (filter === 'none') {
+                items.css('display', '');
+            } else {
+                // hide all
+                items.hide();
+
+                // foreach item search match
+                items.each(function () {
+                    let row = $(this),
+                        type = (row.attr('data-type') || '').trim().toLowerCase(),
+                        isMagic = (row.attr('data-magic') || '').trim().toLowerCase() === 'true',
+                        location = (row.attr('data-location') || '').trim().toLowerCase(),
+                        identified = (row.attr('data-identified') || '').trim().toLowerCase() === 'true';
+
+                    // filter
+                    switch (filter) {
+                        case 'weapon':
+                        case 'armor':
+                        case 'gear':
+                        case 'container': {
+                            if (type === filter) {
+                                row.parents('.in-container').css('display', '');
+                                row.css('display', '');
+                            }
+                            break;
+                        }
+                        case 'magic': {
+                            if (isMagic) {
+                                row.parents('.in-container').css('display', '');
+                                row.css('display', '');
+                            }
+                            break;
+                        }
+                        case 'indentified':
+                        case 'unidentified': {
+                            if (filter === 'indentified' && identified) {
+                                row.parents('.in-container').css('display', '');
+                                row.css('display', '');
+                            } else if (filter === 'unidentified' && !identified) {
+                                row.parents('.in-container').css('display', '');
+                                row.css('display', '');
+                            }
+                            break;
+                        }
+                        case 'unidentified': {
+                            if (!identified) {
+                                row.parents('.in-container').css('display', '');
+                                row.css('display', '');
+                            }
+                            break;
+                        }
+                        case 'equipped':
+                        case 'carried': {
+                            if (filter === 'equipped' && location === 'equipped') {
+                                row.parents('.in-container').css('display', '');
+                                row.css('display', '');
+                            } else if (filter === 'carried' && location === 'carried') {
+                                row.parents('.in-container').css('display', '');
+                                row.css('display', '');
+                            }
+                            break;
+                        }
+                    }
+                });
+            }
+
+            // always trigger a keyup on search
+            txtSearch.keyup();
+        });
+
+        // search
+        txtSearch.keyup(function () {
+            // search string
+            const searchQuery = this.value;
+            const filter = selFilter.val();
+
+            // get all items - if filter is on, filter list items by type!
+            let items = html.find('.item-list.inventory .item-entry');
+            if (filter !== 'none') {
+                items = items.filter(`[data-type="${filter}"]`);
+            }
+
+            // reset
+            if (searchQuery === '') {
+                items.css('display', '');
+            }
+
+            // search query
+            else {
+                // hide all
+                items.hide();
+
+                // foreach item - search match
+                items.each(function () {
+                    const row = $(this);
+                    const name = (row.attr('data-name') || '').trim().toLowerCase();
+
+                    // name includes query, expose item
+                    if (name.includes(searchQuery)) {
+                        row.parents('.in-container').css('display', '');
+                        row.css('display', '');
+                    }
+                });
+            }
+        });
+    } // end activeListeners
+
+    /** @override to add item population */
+    async _render(force = false, options = {}) {
+        await super._render(force, options);
     }
 }

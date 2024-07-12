@@ -420,7 +420,53 @@
         .content-link {
             background-color: transparent;
         }
+
+        .chatCard-itemSaves {
+            .save-list {
+                .contained {
+                    i {
+                        margin-right: 5px;
+                        font-size: 0.25em;
+                    }
+                }
+                .item-save-quicknav:hover {
+                    background-color: var(--ars_highlight);
+                }
+                div:nth-of-type(odd) {
+                    background-color: $item-background-color;
+                }
+
+                div:nth-of-type(even) {
+                    background-color: $item-background-alt-color;
+                }
+
+                // div.contained:first-of-type::before {
+                //     height: 50%;
+                //     top: 0;
+                // }
+
+                // div.contained:last-of-type::after {
+                //     border: none;
+                // }
+            }
+
+            .failed-saves-title {
+                text-align: center;
+                background-color: red;
+                border-radius: 5px;
+                color: white;
+            }
+            .success-saves-title {
+                text-align: center;
+                background-color: rgb(19, 116, 6);
+                border-radius: 5px;
+                color: white;
+            }
+        }
     }
+}
+.item-save-highlight {
+    background-color: orange !important;
 }
 
 // this is the background on various/chat windows

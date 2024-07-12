@@ -112,9 +112,11 @@ export async function processGMCommand(data = {}) {
 async function runGMCommand(data) {
     console.log('utilitis.js runGMCommand', { data });
 
-    const sourceActor = data.sourceActorId ? game.actors.get(data.sourceActorId) : undefined;
+    // const sourceActor = data.sourceActorId ? game.actors.get(data.sourceActorId) : undefined;
+    const sourceActor = data.sourceActorUuid ? await fromUuid(data.sourceActorUuid) : game.actors.get(data.sourceActorId);
+
     const sourceToken = data.sourceTokenId ? canvas.tokens.get(data.sourceTokenId) : undefined;
-    const targetActor = data.targetActorId ? game.actors.get(data.targetActorId) : undefined;
+    const targetActor = data.targetActorUuid ? await fromUuid(data.targetActorUuid) : game.actors.get(data.targetActorId);
     const targetToken = data.targetTokenId ? canvas.tokens.get(data.targetTokenId) : undefined;
     const targetItemId = data.targetItemId ? data.targetItemId : undefined;
     const targetItemUuid = data.sourceItem ? data.sourceItem : undefined;
@@ -590,6 +592,7 @@ export async function useActionCharge(actor, action, itemSource) {
  * Evaluate a formula to it's total number value, async
  * @param {String} formula
  * @param {*} data
+ * @param {*} options
  * @returns
  */
 export async function evaluateFormulaValue(formula, data = {}, options = {}) {
@@ -988,6 +991,7 @@ export async function deleteSaveCache(targetToken) {
         user: game.user.id,
         targetTokenId: targetToken.id,
         targetActorId: targetToken.actor.id,
+        targetActorUuid: targetToken.actor.uuid,
         // sourceActorId: sourceActor.id,
         flag: {
             tag: 'saveCache',
@@ -1008,7 +1012,9 @@ export async function setSaveCache(sourceActor, targetToken) {
         user: game.user.id,
         targetTokenId: targetToken.id,
         targetActorId: targetToken.actor.id,
+        targetActorUuid: targetToken.actor.uuid,
         sourceActorId: sourceActor.id,
+        sourceActorUuid: sourceActor.uuid,
         flag: {
             tag: 'saveCache',
             data: { save: 'halve', sourceId: sourceActor.id },
@@ -1248,6 +1254,7 @@ export async function cleanStaleSheetLocks(sheet) {
                 user: game.user.id,
                 targetTokenId: sheet.object.token.id,
                 targetActorId: sheet.object?.token?.id ? undefined : sheet.actor.id,
+                targetActorUuid: sheet.object?.token?.uuid ? undefined : sheet.actor.uuid,
                 update: { 'system.opened': null },
             });
         }
@@ -1264,6 +1271,7 @@ export async function cleanStaleSheetLocks(sheet) {
  * @returns
  */
 export async function rollInitiativeWithSpeed(actor, item, manualRoll = false) {
+    const variant = game.ars.config.settings.systemVariant;
     // console.log('utilities.js rollInitiativeWithSpeed', {
     //     actor,
     //     item,
@@ -1283,7 +1291,8 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false) {
         switch (item.type) {
             case 'weapon':
                 //TODO: Apply prof mods to speeds?
-                initSpeed = parseInt(item.system.attack.speed) || 0;
+                // for whatever reason v0/v1 do not use weapon speed
+                if (variant != 0 || variant != 1) initSpeed = parseInt(item.system.attack.speed) || 0;
                 break;
             case 'spell':
                 const spellCastInit = parseInt(item.system.castingTime);
@@ -1578,10 +1587,33 @@ export async function payCopperBase(actor, costInBase, costCurrency) {
 
     // Apply all the queued updates and deletions
     for (const { item, quantity } of updateList) {
-        await item.update({ 'system.quantity': quantity });
+        // await item.update({ 'system.quantity': quantity });
+        await runAsGM({
+            sourceFunction: 'utilities.js payCopperBase',
+            operation: 'itemUpdate',
+            user: game.user.id,
+            targetTokenId: actor.getToken()?.id,
+            targetActorId: actor.id,
+            targetActorUuid: actor.uuid,
+            targetItemId: item.id,
+            update: { 'system.quantity': quantity },
+        });
     }
+
+    // delete coins with 0 count
     if (deleteList.length) {
-        await actor.deleteEmbeddedDocuments('Item', deleteList);
+        // await actor.deleteEmbeddedDocuments('Item', deleteList);
+        for (const itemId of deleteList) {
+            await runAsGM({
+                sourceFunction: 'actor-sheet.js handleSourceActor',
+                operation: 'deleteEmbeddedDocuments',
+                user: game.user.id,
+                targetTokenId: actor.getToken()?.id,
+                targetActorId: actor.id,
+                targetActorUuid: actor.uuid,
+                targetItemId: itemId,
+            });
+        }
     }
 
     // Calculate change if any
@@ -1632,6 +1664,7 @@ export async function giveCurrency(actor, copperBaseGiven) {
             });
             if (coinItem) {
                 // update existing coin item
+                change[currencyOrder] += Math.ceil(count);
                 const quantity = parseInt(coinItem.system.quantity) || 0;
                 const newQuantity = quantity + count;
                 await coinItem.update({ 'system.quantity': newQuantity });
@@ -1660,12 +1693,158 @@ export async function giveCurrency(actor, copperBaseGiven) {
     }
 
     if (currencyItems.length > 0) {
-        await actor.createEmbeddedDocuments('Item', currencyItems, {
-            hideChanges: true,
-        });
+        // await actor.createEmbeddedDocuments('Item', currencyItems, {
+        //     hideChanges: true,
+        // });
+        for (const itemData of currencyItems) {
+            await runAsGM({
+                sourceFunction: 'utilities.js giveCurrency()',
+                operation: 'createEmbeddedDocuments',
+                user: game.user.id,
+                targetTokenId: actor.getToken()?.id,
+                targetActorId: actor.id,
+                targetActorUuid: actor.uuid,
+                itemData,
+            });
+        }
     }
 
     return { ...change };
+}
+
+/**
+ *
+ * Actor purchase item (or take if buy false)
+ *
+ * @param {Object} actor to get item
+ * @param {Object} item to give to actor
+ * @param {Boolean} buy charge if buy, free if false
+ * @param {Number} cost per item cost of item
+ * @param {Number} quantity available
+ * @param {Number} count amount taken/purchased
+ * @param {Object} merchant actor who gets the amount spent (if any)
+ * @returns {Number} total count of items given
+ *
+ */
+export async function purchaseItem(actor, item, buy, cost, quantity = 10000, count = 0, merchant = undefined) {
+    console.log('utilities.js purchaseItem', { actor, item, buy, cost, quantity, count, merchant });
+
+    async function getCount(quantity, item) {
+        return ['item', 'container', 'potion', 'weapon'].includes(item.type)
+            ? await dialogManager.getQuantity(
+                  0,
+                  quantity,
+                  1,
+                  `${buy ? 'Buy' : 'Take'} how many ${item.name}?`,
+                  `Aquire Item`,
+                  `${buy ? 'Buy' : 'Take'}`,
+                  'Cancel'
+              )
+            : 1;
+    }
+    let finalCount = 0;
+    let amountPaid = undefined;
+    if (item) {
+        if (actor) {
+            if (!count) count = await getCount(quantity, item);
+            if (count && count > 0) {
+                let purchaseDetails = '';
+                let changeDetails = '';
+                if (buy) {
+                    const price = cost * count;
+                    const currency = item.system.cost.currency;
+                    const purchase = calculateCopperBase(actor.currency, price, currency);
+                    if (!purchase.canBuy) {
+                        // if (!purchase) {
+                        ui.notifications.error(`${actor.name} cannot afford ${price} ${currency} for ${count} ${item.name}`);
+                        return 0;
+                    } else {
+                        const buyIt = await payCopperBase(actor, purchase.costBase, currency);
+
+                        purchaseDetails = Object.entries(buyIt.spent)
+                            .filter(([, value]) => value > 0)
+                            .map(([currency, value]) => `${value} ${currency.toUpperCase()}`)
+                            .join(', ');
+
+                        changeDetails = Object.entries(buyIt.change)
+                            .filter(([, value]) => value > 0)
+                            .map(([currency, value]) => `${value} ${currency.toUpperCase()}`)
+                            .join(', ');
+
+                        ui.notifications.notify(
+                            `${actor.name} purchased ${count} ${item.name} and spent ${purchaseDetails}` +
+                                (changeDetails ? ` and received ${changeDetails} in change` : '')
+                        );
+                        console.log(
+                            'utilities.js purchaseItem',
+                            `${actor.name} purchased ${count} ${item.name} and ${purchaseDetails}` +
+                                (changeDetails ? ` and received ${changeDetails} in change` : '')
+                        );
+                        if (merchant) {
+                            const changeGiven = calculateCopperBase(buyIt.spent, 0, '');
+                            amountPaid = await giveCurrency(merchant, changeGiven.avaliable);
+                        }
+                    }
+                }
+                finalCount = count;
+                const itemData = item.toObject();
+                itemData.system.quantity = count;
+                itemData.system.sourceUuid = item.uuid;
+                // have to runAsGM because players can sell to merchant
+                await runAsGM({
+                    sourceFunction: 'utilities.js purchaseItem()',
+                    operation: 'createEmbeddedDocuments',
+                    user: game.user.id,
+                    targetTokenId: actor.getToken()?.id,
+                    targetActorId: actor.id,
+                    targetActorUuid: actor.uuid,
+                    itemData,
+                });
+
+                console.log('utilities.js purchaseItem', { itemData });
+                let messageText = `
+                <div>
+                    ${buy ? 'Bought' : 'Took'} ${count} ${itemData.name}
+                    ${purchaseDetails ? ` and spent ${purchaseDetails}` : ''}
+                    ${changeDetails ? ` and received ${changeDetails} in change` : ''}.
+                </div>                
+            `;
+                if (merchant) {
+                    const currencyToString = (currency) => {
+                        return Object.entries(currency)
+                            .filter(([key, value]) => value !== 0)
+                            .map(([key, value]) => `${value} ${key.toUpperCase()}`)
+                            .join(', ');
+                    };
+                    messageText += `
+                <div>
+                ${merchant.name} received ${currencyToString(amountPaid)}.
+                </div>
+                `;
+                }
+
+                const msg = chatMessage(ChatMessage.getSpeaker({ actor: actor }), `Aquired Item`, messageText, itemData.img, {
+                    flags: {
+                        world: {
+                            item: {
+                                itemData,
+                            },
+                            details: {
+                                purchased: buy,
+                                spent: purchaseDetails,
+                                change: changeDetails,
+                            },
+                        },
+                    },
+                    rollMode: game.user.isGM ? 'selfroll' : '',
+                });
+                console.log('ITEM-BROWSER', `${actor.name} aquired ${count} ${itemData.name}.`);
+            }
+        } else {
+            ui.notifications.error(`ERROR: Must control an actor (GM: or select token) to aquire items.`);
+        }
+    }
+    return finalCount;
 }
 
 /**
@@ -1730,7 +1909,7 @@ export function findSimilarItem(
 
     // if only matching a item, only look at specific attribute types, not everything
     if (
-        (itemToMatch.system.attributes.type != '' || itemToMatch.system.attributes.subtype != '') &&
+        (itemToMatch.system.attributes?.type != '' || itemToMatch.system.attributes?.subtype != '') &&
         !matchToType &&
         !['type', 'subtype'].some((attr) =>
             attributeTypes.includes(itemToMatch?.system?.attributes?.[attr]?.toLowerCase() ?? '')
@@ -2848,4 +3027,69 @@ export async function ConvertOldActionsManually() {
         await processObject(item);
     }
     ui.notifications.info(`...DONE`, { permanent: true });
+}
+
+/**
+ * Initialize codeMirror dynamically on (n) textareas within a given scope
+ * @param {$element} container - scope
+ */
+export async function initCodeMirror(container) {
+    // delegate button launch event to the container
+    container.not('.cm-initialized').on('click', '.cm-launch', function (e) {
+        const effectContainer = $(this).closest('.effect-change');
+        const textarea = effectContainer.find('.effect-editor')[0];
+        const toolbar = effectContainer.find('.cm-toolbar');
+        const btnFormat = toolbar.find('#format-code');
+        const btnClose = toolbar.find('#close');
+
+        // if toggling instance - change back to textarea and destroy
+        if (textarea.codemirrorInstance) {
+            textarea.codemirrorInstance.toTextArea();
+            textarea.codemirrorInstance = null;
+            toolbar.hide();
+            return;
+        }
+
+        // expose toolbar
+        toolbar.show();
+
+        // initialization
+        const cmInstance = CodeMirror.fromTextArea(textarea, {
+            mode: 'application/json',
+            lineNumbers: true,
+            theme: 'default',
+        });
+
+        // on change - update source textarea
+        cmInstance.on('change', (cm) => {
+            textarea.value = cm.getValue();
+        });
+
+        // format
+        btnFormat.click((e) => {
+            try {
+                const code = cmInstance.getValue();
+                const formattedCode = js_beautify(JSON.stringify(JSON.parse(code), null, 2));
+                cmInstance.setValue(formattedCode);
+            } catch (e) {
+                console.error('JSON formatting error:', e);
+            }
+            return false;
+        });
+
+        // destroy codemirror instance
+        btnClose.click(() => {
+            textarea.value = cmInstance.getValue();
+            cmInstance.toTextArea();
+            textarea.codemirrorInstance = null;
+            toolbar.hide();
+            return false;
+        });
+
+        // set instance to node
+        textarea.codemirrorInstance = cmInstance;
+    });
+
+    // tag as completed so that it never double initializes
+    container.addClass('cm-initialized');
 }

@@ -118,11 +118,10 @@ export class ARSItem extends Item {
         let removedItems = [];
         let containedNames = [];
         let capacityCarried = 0;
+
         if (this.system?.itemList?.length) {
             for (const carried of this.system.itemList) {
                 try {
-                    // const subItem = this.actor ? this.actor.items.get(carried.id) : game.items.get(carried.id);
-                    // const subItem = this.actor ? this.actor.items.get(carried.id) : await utilitiesManager.getItem(carried.id);
                     if (!this.actor && !carried.uuid) {
                         // ui.notifications.warn(`Item ${this.name} contains ${carried.name} and it does not have actor/owner and is missing uuid.`);
                         console.log(
@@ -137,11 +136,6 @@ export class ARSItem extends Item {
                         ? await fromUuid(carried.uuid)
                         : game.items.get(carried.id);
 
-                    // if (this.name.includes('Armour'))
-                    //     console.log('item.js _prepareContainers', this.name, {
-                    //         carried,
-                    //         subItem,
-                    //     });
                     if (subItem) {
                         contains.push(subItem);
                         containedNames.push(subItem.name);
@@ -149,6 +143,10 @@ export class ARSItem extends Item {
                         const count = parseFloat(subItem.system?.quantity) || 0;
                         const weight = parseFloat(subItem.system?.weight) || 0;
                         capacityCarried += count * weight;
+                        //if subItem is also container...
+                        if (subItem.contains.length && subItem?.capacity?.value) {
+                            capacityCarried += parseFloat(subItem.capacity.value) || 0.0;
+                        }
                     } else {
                         removedItems.push(carried.id);
                     }
@@ -157,9 +155,6 @@ export class ARSItem extends Item {
                     // this.actor.items don't exist during certain phases but eventually do.
                 }
             }
-            // if (this.system.capacity?.weightreduction) {
-            //     capacityCarried = (capacityCarried * this.system.capacity.weightreduction) / 100;
-            // }
             const roundedCarryWeight = parseFloat(capacityCarried).toFixed(2) || 0;
 
             let overloaded = false;
@@ -252,18 +247,16 @@ export class ARSItem extends Item {
         return this.type === 'armor' && this.system?.protection?.type.toLowerCase() === 'armor';
     }
     get isShield() {
-        const fuck = this.type === 'armor';
-        const off = this.system?.protection?.type.toLowerCase() === 'shield';
         return this.type === 'armor' && this.system?.protection?.type.toLowerCase() === 'shield';
     }
     get isWornArmor() {
         return this.isArmor && ['equipped'].includes(this.system?.location?.state);
     }
     get isWornShield() {
-        const fuck = this.isShield;
-        const off = ['equipped'].includes(this.system?.location?.state);
-
         return this.isShield && ['equipped'].includes(this.system?.location?.state);
+    }
+    get isWornArmorOrShield() {
+        return (this.isShield || this.isArmor) && ['equipped'].includes(this.system?.location?.state);
     }
     get isScroll() {
         return this.type === 'spell' && this.system?.attributes?.type?.toLowerCase() === 'scroll';
@@ -732,13 +725,6 @@ export class ARSItem extends Item {
     }
 
     /**
-     * return the material type of this item
-     */
-    getItemMaterialType() {
-        return 'metal';
-    }
-
-    /**
      * Remove a contained item from container
      *
      * @param {*} item
@@ -757,5 +743,73 @@ export class ARSItem extends Item {
     // determine if the item is a rogue skill
     get getIsRogueSkill() {
         return this?.system?.groups?.toLowerCase() === 'thief';
+    }
+
+    /**
+     *
+     * Roll item save... move to ARSRoll?
+     *
+     * @param {*} againstType
+     * @returns
+     */
+    async itemRollSave(againstType, showRoll = false) {
+        const variant = game.ars.config.settings.systemVariant;
+        const saveTarget = ARS.itemSaves[variant][this.system.attributes.material][againstType];
+        const saveType = ARS.itemSaveTypes[variant][againstType];
+
+        let modifier = this.system.attributes.magic ? 1 : 0;
+        if (this.system?.protection?.modifier) modifier = this.system?.protection?.modifier || 0;
+        if (this.type == 'weapon') modifier = this.system?.attack?.magicPotency || 0;
+        if ((variant == 0 || variant == 1) && this.system?.attack?.magicPotency) modifier += 1;
+        const formula = `1d20${modifier ? '+' : ''}${modifier ? modifier : ''}`;
+        const saveResult = await utilitiesManager.evaluateFormulaValue(formula, this.getRollData(), {
+            showRoll,
+        });
+        const success = saveResult >= saveTarget;
+
+        return { success, saveResult, saveTarget, saveType, formula };
+    }
+    /**
+     *
+     * Initiate roll and display item save results
+     *
+     * @param {Number} againstType index of the type to save against
+     *
+     *
+     */
+    async itemSave(againstType) {
+        const listSaved = [];
+        const listFailed = [];
+
+        const { success, saveResult, saveTarget, saveType, formula } = await this.itemRollSave(againstType, true);
+
+        if (success) {
+            listSaved.push({ item: this, rolled: saveResult, saveTarget, formula });
+        } else {
+            listFailed.push({ item: this, rolled: saveResult, saveTarget, formula });
+        }
+
+        const dice = new ARSDice(this);
+        dice._playAudioCheck(success);
+
+        const content = await renderTemplate('systems/ars/templates/chat/chatCard-itemSaves.hbs', {
+            actor: this.actor,
+            listFailed,
+            listSaved,
+            saveType,
+        });
+
+        let chatData = {
+            title: 'Item Saves',
+            content: content,
+            author: game.user.id,
+            // rolls: [roll],
+            rollMode: game.settings.get('core', 'rollMode'),
+            speaker: ChatMessage.getSpeaker({ actor: this.actor }),
+            style: CONST.CHAT_MESSAGE_STYLES.IC,
+        };
+        // use user current setting? game.settings.get("core", "rollMode")
+        ChatMessage.applyRollMode(chatData, game.settings.get('core', 'rollMode'));
+        ChatMessage.create(chatData);
     }
 } // end ARSitem

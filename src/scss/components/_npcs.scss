@@ -93,3 +93,41 @@ th.npc-data-input,
 th.npc-data-label {
     padding: 0px;
 }
+
+.merchant {
+    label {
+        padding-right: 3px;
+        padding-left: 3px;
+    }
+    .rollable {
+        &:hover,
+        &:focus {
+            cursor: pointer;
+            text-shadow: 0 0 8px red;
+        }
+    }
+    .merchant-controls {
+        flex: 0 0 53px;
+        flex-grow: 0;
+        flex-shrink: 0;
+        text-align: right;
+    }
+
+    .merchant-information {
+        font-size: 1.5em;
+    }
+    .item-quantity-control {
+        margin: auto;
+        border: 1px inset rgb(184, 184, 184);
+        border-radius: 5px;
+    }
+
+    .outlined-text {
+        color: white;
+        text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000,
+            -2px 2px 0 #000, 2px 2px 0 #000, -3px -3px 0 #000, 3px -3px 0 #000, -3px 3px 0 #000, 3px 3px 0 #000;
+
+        font: bolder;
+        background-size: cover;
+    }
+}

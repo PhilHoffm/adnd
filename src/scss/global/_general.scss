@@ -84,7 +84,7 @@ fieldset.border-bottom {
 }
 
 fieldset {
-    border: 1px solid #000;
+    border: 1px solid var(--color-text-dark-primary);
     padding-top: 3px;
     margin: 1px;
     margin-top: 2px;
@@ -157,7 +157,8 @@ textarea {
     color: var(--color-text-dark-primary);
 }
 
-input[type='range'], input[name="casting"] {
+input[type='range'],
+input[name='casting'] {
     background: transparent;
 }
 input[disabled]:not([name='formula']) {
@@ -219,20 +220,87 @@ ol#combat-tracker .combatant {
     margin-bottom: 10px;
 }
 
-// effect building view tweaks
-.effect-change {
-    input,
-    select {
-        min-width: 100px;
-    }
-    textarea {
-        min-height: 80px;
-        min-width: 100px;
-        width: 200px;
-        height: 100px;
-        max-width: 85%;
-        max-height: 50%;
-    }
+// #endregion spencer stops here
+
+// #region combat stats revamp - shelve when 100% complete - - pun intended
+
+.armor-damage {
+    margin-top: 3px;
+    padding: 3px;
 }
 
-// #endregion spencer stops here
+#progress-container {
+    display: block;
+    width: 100%;
+    background-color: white;
+    border-radius: 42px;
+    padding: 1px;
+}
+
+#progress-bar {
+    height: 15px;
+    width: 0;
+    min-width: 5%;
+    background-color: #4caf50;
+    color: white;
+    text-shadow: 1px 1px 2px rgb(0, 0, 0);
+    border-radius: 45px;
+    text-align: center;
+    display: flex;
+    align-content: center;
+    justify-content: center;
+    align-items: center;
+}
+
+// #endregion
+
+// #region item/actor browser
+
+#actor-browser-sheet,
+#item-browser-sheet {
+    height: 50%;
+}
+
+#actor-browser-sheet .general-header,
+#actor-browser-sheet .general-subheader,
+#item-browser-sheet .general-header,
+#item-browser-sheet .general-subheader {
+    padding: 6px !important;
+}
+
+#actor-browser-sheet .general-subheader,
+#item-browser-sheet .general-subheader {
+    background-color: transparent;
+    padding: 6px;
+}
+
+.item-browser-sheet .item-list {
+    padding: 6px;
+    border-radius: 6px;
+}
+
+// #endregion
+
+// #region codemirror for effects
+
+.CodeMirror {
+    min-width: 600px;
+}
+
+.cm-toolbar {
+    display: none;
+    margin-bottom: 3px;
+}
+
+.cm-toolbar button {
+    width: 100px;
+    margin-right: 0px;
+    line-height: 20px;
+    border-radius: 6px;
+}
+
+// #endregion
+
+.party-inventory-browser-sheet .item-entry {
+    overflow: hidden;
+}

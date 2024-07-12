@@ -1,6 +1,6 @@
 <form autocomplete="off">
 
-    {{log "active-effect-config.hbs"  this}}
+    {{log "active-effect-config.hbs" this}}
 
     <!-- Effect Header -->
     <header class="sheet-header">
@@ -101,7 +101,7 @@
     <!-- Effects Tab -->
     <section class="tab" data-tab="effects">
         <header class="effect-change effects-header flexrow">
-            <div class="key">{{ localize "EFFECT.ChangeKey" }}</div>
+            <div class="key" style="flex: 1;">{{ localize "EFFECT.ChangeKey" }}</div>
             <div class="mode">{{ localize "EFFECT.ChangeMode" }}</div>
             <div class="value">{{ localize "EFFECT.ChangeValue" }}</div>
             <div class="effect-controls">
@@ -111,9 +111,11 @@
         <ol class="changes-list">
             {{#each data.changes as |change i|}}
                 <li class="effect-change flexrow" data-index="{{i}}">
+
+                    {{!-- effect key/data point --}}
                     <div class="key">
-                        <input class="effect-change-key" list="predefinedOptions_{{@root.effect.uuid}}" type="text"
-                            name="changes.{{i}}.key" value="{{change.key}}" />
+                        <input class="effect-change-key" list="predefinedOptions_{{@root.effect.uuid}}" type="text" name="changes.{{i}}.key"
+                            value="{{change.key}}" />
                         <datalist id="predefinedOptions_{{@root.effect.uuid}}">
                             {{#each @root.selectEffectKeys}}
                                 {{#unless this.actionOnly}}
@@ -122,16 +124,25 @@
                             {{/each}}
                         </datalist>
                     </div>
+
+                    {{!-- effect mode/operation --}}
                     <div class="mode">
                         <select name="changes.{{i}}.mode" data-dtype="Number">
                             {{selectOptions ../modes selected=change.mode}}
                         </select>
                     </div>
-                    <div class="value">
-                        <textarea type="text" name="changes.{{i}}.value">{{change.value}}</textarea>
+
+                    {{!-- effect data - supports codemirror editor --}}
+                    <div class="value">                        
+                        <div class="cm-toolbar">
+                            <button id="format-code">Format Code</button>
+                            <button id="close">Close</button>
+                        </div>
+                        <textarea class="code-editor effect-editor" type="text" name="changes.{{i}}.value">{{change.value}}</textarea>
                     </div>
-                    <div class="effect-controls">
+                    <div class="effect-controls" style="flex: 0 0 40px;">
                         <a class="effect-control" data-action="delete"><i class="fas fa-trash"></i></a>
+                        <a class="effect-control cm-launch" title="Launch Code Editor" style="margin-right: 3px;" data-action="edit"><i class="fas fa-edit"></i></a>
                     </div>
                 </li>
             {{/each}}

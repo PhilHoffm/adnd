@@ -1,0 +1,96 @@
+{{!-- {{log "party-inventory-browser.hbs" this}} --}}
+<div class="party-inventory-browser-sheet">
+
+    {{!-- <div class="general-header" style="display: flex;justify-content: space-between;align-items: center;">
+        {{localize "ARS.party-inventory-browser"}}
+        <div class="refresh-compendiums">
+            <i class="fas fa-sync-alt" data-tooltip="ARS.itembrowser.refreshCompendiums"></i>
+        </div>
+    </div> --}}
+
+
+    {{!-- inventory wrapper --}}
+    <div class="category inventory ars_clps_container">
+
+        {{!-- advanced search and filter --}}
+        <div class="pnl_search_controls">
+
+            <select class="sel_inventory_filter adv_search_control" title="Filter Inventory">
+                {{selectOptions config.gearSearchFilters selected=value localize=true}}
+            </select>
+            <input class="txt_inventory_search adv_search_control" type="text" placeholder="Search" title="Search Inventory" />
+        </div>
+
+        {{!-- inventory list --}}
+        <div class="item-list inventory">
+            <div class="general-subheader flexrow">
+                <div class="short-field"></div>
+                <div class="item-name-details flexrow">
+                    <div>
+                        <div class="item-name">{{localize "ARS.name"}}</div>
+                    </div>                     
+                </div>
+                {{#if isGM}}
+                <div class="item-boolean" data-tooltip="{{localize " ARS.magic"}}">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <div class="item-boolean" data-tooltip="{{localize " ARS.identification"}}">
+                    <i class="fas fa-eye"></i>
+                </div>
+                {{/if}}
+                 
+            </div>
+
+            {{#each items as |item idx|}}
+           
+            <li class="item item-entry flexrow reveal-hidden 
+                {{#if (eq item.type 'currency')}} inventory-currency-item {{/if}}" 
+                data-name="{{item.name}}" 
+                data-type="{{item.type}}" 
+                data-id="{{item.id}}" 
+                data-item-id="{{item.id}}"
+                data-magic="{{item.magic}}" 
+                data-identified="{{item.identified}}"
+                data-location="{{item.location}}"                 
+                data-uuid="{{item.uuid}}">
+
+                <div class="item-image">
+                    <img src="{{item.img}}" data-tooltip="{{item.name}}" />
+                </div>
+                <div class="flexrow">
+
+                    <div class="item-name text-trunc {{item.css}} item-preview">
+                        <h4>
+                            <div class="inventory-item-name">
+                                {{item.name}}
+                            </div>
+                        </h4>
+                    </div>
+                    <div class="item-owner-totals" data-tooltip="{{itemm.strOwnerTotals}}" style="flex: 3; overflow: hidden">                        
+                        {{item.strOwnerTotals}}                        
+                    </div>
+                </div>
+
+                {{#if ../isGM}}                 
+                <div class="item-show-magic item-boolean">
+                    <a class="item-magic">
+                        <i {{#if item.magic}} style="color:rgb(85, 85, 255)" class="fa-solid fa-wand-magic-sparkles" {{else}} class="far fa-circle" {{/if}}></i>
+                    </a>
+                </div>
+                <div class="item-show-identified item-boolean">
+                    <a class="item-identified">
+                        <i {{#if item.identified}} style="color:green" class="fa fa-check-circle" {{else}} class="fa fa-question-circle" {{/if}}></i>
+                    </a>
+                </div>
+                {{/if}}                 
+                <div data-tooltip="Total weight" class="medium-field">
+                    {{item.weight}}
+                </div>                 
+            </li>
+            {{/each}}
+        </div>
+        <div class="general-footer">
+
+        </div>         
+    </div>
+</div>

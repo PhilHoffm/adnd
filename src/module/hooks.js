@@ -570,7 +570,7 @@ export default function () {
 
             const actor = dropTarget?.actor;
             if (actor && actor.isOwner) {
-                if (['character', 'npc', 'lootable'].includes(actor.type) && actor.sheet) {
+                if (['character', 'npc', 'lootable', 'merchant'].includes(actor.type) && actor.sheet) {
                     actor.sheet._handleOnDrop({}, obj);
                 }
             }

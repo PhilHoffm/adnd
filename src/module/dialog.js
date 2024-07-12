@@ -1,3 +1,4 @@
+import { ARS } from './config.js';
 import * as effectManager from './effect/effects.js';
 import * as utilitiesManager from './utilities.js';
 import * as debug from './debug.js';
@@ -708,5 +709,164 @@ export async function getActionGroupDetails(actionGroup, title = 'Edit Action Gr
                 },
             ],
         }).render({ force: true });
+    });
+}
+
+/**
+ * Create a dialog that prompts the user to select an item save type from ARS.itemSaveTypes.
+ * @returns {Promise<number>} The index of the selected choice.
+ */
+export async function promptItemSaveType() {
+    const variant = game.ars.config.settings.systemVariant;
+    const itemSaveTypes = ARS.itemSaveTypes[variant];
+    const selectOptions = itemSaveTypes.map((type, index) => `<option value="${index}">${type}</option>`).join('');
+
+    return new Promise((resolve, reject) => {
+        new foundry.applications.api.DialogV2({
+            content: `
+                <form>
+                    <div class="form-group">
+                        <label>Select Save Type:</label>
+                        <select name="saveType">${selectOptions}</select>
+                    </div>
+                </form>
+            `,
+            buttons: [
+                {
+                    action: 'save',
+                    label: 'Save',
+                    icon: 'fas fa-check',
+                    callback: (event, button, dialog) => {
+                        const selectedIndex = parseInt(dialog.querySelector("[name='saveType']").value, 10);
+                        resolve(selectedIndex);
+                    },
+                },
+                {
+                    action: 'cancel',
+                    label: 'Cancel',
+                    icon: 'fas fa-times',
+                    callback: () => resolve(-1),
+                },
+            ],
+            defaultButton: 'save',
+            close: () => resolve(-1),
+            window: { title: 'Select Item Save Type' },
+        }).render(true);
+    });
+}
+
+/**
+ * Dialog to prompt user for actor to trade as
+ */
+export async function selectTradingActor() {
+    return new Promise((resolve, reject) => {
+        // Get the current user
+        const user = game.user;
+
+        // Get all actors owned by the user
+        const ownedActors = game.user.isGM ? [] : game.actors.filter((actor) => actor.isOwner);
+
+        // If the user is a GM, add tokens on the map and all 'character' actors to the list
+        let additionalOptions = [];
+        if (user.isGM) {
+            // Add all tokens on the map
+            const tokensOnMap = canvas.tokens.placeables.filter((token) => token.actor);
+            additionalOptions = additionalOptions.concat(
+                tokensOnMap.map((token) => ({ id: token.actor.id, name: `Token: ${token.name}` }))
+            );
+
+            // Add all actors of type 'character'
+            const characterActors = game.actors.filter((actor) => actor.type === 'character');
+            additionalOptions = additionalOptions.concat(
+                characterActors.map((actor) => ({ id: actor.id, name: `Actor: ${actor.name}` }))
+            );
+        }
+
+        // Combine owned actors and additional options for GM
+        const actorOptions = ownedActors.map((actor) => ({ id: actor.id, name: actor.name })).concat(additionalOptions);
+
+        // Create the dialog using DialogV2
+        const dialog = new foundry.applications.api.DialogV2({
+            window: {
+                title: 'Select Your Character',
+                modal: true,
+            },
+            content: `
+                    <form>
+                        <div class="form-group">
+                            <label for="actor-select">Choose an Actor:</label>
+                            <select id="actor-select" name="actor-select">
+                                ${actorOptions.map((option) => `<option value="${option.id}">${option.name}</option>`).join('')}
+                            </select>
+                        </div>
+                    </form>
+                `,
+
+            buttons: [
+                {
+                    action: 'select',
+                    label: 'Select',
+                    default: true,
+                    callback: (event, button, dialog) => {
+                        const selectedActorId = dialog.querySelector('[name="actor-select"]').value;
+                        const selectedActor =
+                            game.actors.get(selectedActorId) ||
+                            canvas.tokens.placeables.find((token) => token.actor?.id === selectedActorId)?.actor;
+                        if (selectedActor) {
+                            resolve(selectedActor);
+                        } else {
+                            resolve(undefined);
+                        }
+                    },
+                },
+                {
+                    action: 'cancel',
+                    label: 'Cancel',
+                    callback: () => resolve(undefined),
+                },
+            ],
+        });
+
+        dialog.render(true);
+    });
+}
+
+export async function promptRollMode() {
+    const rollModes = CONFIG.Dice.rollModes;
+    const selectOptions = Object.entries(rollModes)
+        .map(([key, value]) => `<option value="${key}">${game.i18n.localize(value)}</option>`)
+        .join('');
+
+    return new Promise((resolve, reject) => {
+        new foundry.applications.api.DialogV2({
+            content: `
+                <form>
+                    <div class="form-group">
+                        <label>Select Roll Mode:</label>
+                        <select name="rollMode">${selectOptions}</select>
+                    </div>
+                </form>
+            `,
+            buttons: [
+                {
+                    action: 'save',
+                    label: 'Save',
+                    icon: 'fas fa-check',
+                    callback: (event, button, dialog) => {
+                        const selectedRollMode = dialog.querySelector("[name='rollMode']").value;
+                        resolve(selectedRollMode);
+                    },
+                },
+                {
+                    action: 'cancel',
+                    label: 'Cancel',
+                    icon: 'fas fa-times',
+                    callback: () => resolve(null),
+                },
+            ],
+            defaultButton: 'save',
+            close: () => resolve(null),
+            window: { title: 'Select Roll Mode' },
+        }).render(true);
     });
 }

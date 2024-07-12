@@ -73,6 +73,7 @@ export class ARSLootableSheet extends ARSNPCSheet {
                 user: game.user.id,
                 targetTokenId: this.object?.token?.id,
                 targetActorId: this.object?.token?.id ? undefined : this.actor.id,
+                targetActorUuid: this.object?.token?.uuid ? undefined : this.actor.uuid,
                 update: { 'system.opened': game.user.id },
             });
 

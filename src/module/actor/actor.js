@@ -255,6 +255,17 @@ export class ARSActor extends Actor {
     }
 
     get carriedweight() {
+        function getFinalWeightReduction(item) {
+            let currentItem = item.containedIn;
+            while (currentItem) {
+                if (!currentItem.containedIn) {
+                    return currentItem?.system?.capacity?.weightreduction;
+                }
+                currentItem = currentItem?.containedIn || undefined;
+            }
+            return 0;
+        }
+
         // calculate weight carried/encumbrance
         const weightItems = this.items.filter((item) => {
             return ['equipped', 'carried'].includes(item.system?.location?.state);
@@ -264,14 +275,17 @@ export class ARSActor extends Actor {
         weightItems.forEach((item) => {
             const count = parseFloat(item.system?.quantity) || 0;
             const weight = parseFloat(item.system?.weight) || 0;
-            carriedweight += count * weight;
-            if (item.containedIn && item.containedIn.system.capacity?.weightreduction) {
-                const weightreduction = item.containedIn.system.capacity.weightreduction;
-                carriedweight = (carriedweight * (100 - weightreduction)) / 100;
+            const itemWeight = count * weight;
+            const weightReduction = getFinalWeightReduction(item);
+
+            if (weightReduction) {
+                carriedweight += (itemWeight * (100 - weightReduction)) / 100;
+            } else {
+                carriedweight += itemWeight;
             }
         });
 
-        return carriedweight;
+        return Number(carriedweight).toFixed(2);
     }
     /**
      * get the variant 2 style optional natural weapon initiative modifiers for size
@@ -991,29 +1005,33 @@ export class ARSActor extends Actor {
         let ringArmor = 0;
         let cloakArmor = 0;
         let otherArmor = 0;
-
+        let protectionPointsMax = 0;
+        let protectionPoints = 0;
         let wornMagicArmor = false;
         let wornArmor = false;
         let wornLeatherArmor = false;
-
         let wornMagicShield = false;
         let wornShield = false;
-
         let wornWarding = false;
-
         let wornRing = false;
         let bestWornRing = 0;
         let wornCloak = false;
         let bestWornCloak = 0;
 
+        // iterate armor items and accum various statistics
         for (const item of this.armors) {
-            //if using armor damage and the protection points are 0 and max protection points > 0 dont coint it.
-            if (
-                useArmorDamage &&
-                parseInt(item.system.protection.points.value) < 1 &&
-                parseInt(item.system.protection.points.max) > 0
-            )
+            // accum the total armor points/damage if using the armor damage system
+            const protectMax = parseInt(item.system.protection.points.max);
+            const protectPoints = parseInt(item.system.protection.points.value);
+            if (item.isWornArmorOrShield) {
+                protectionPointsMax += parseInt(protectMax);
+                protectionPoints += parseInt(protectPoints);
+            }
+
+            // if using armor damage and the protection points are 0 and max protection points > 0 dont count it.
+            if (useArmorDamage && protectMax > 0 && protectPoints < 1) {
                 continue;
+            }
 
             // console.log("actor.js _prepareArmorClass", item)
             if (item.system.location.state === 'equipped') {
@@ -1282,6 +1300,11 @@ export class ARSActor extends Actor {
                 data.armorClass.dex
         );
 
+        // armor damage - represents the total health of eqquiped armor as a % - rendered at progress bar on combat stats
+        let armorDamage = Math.floor((protectionPoints / protectionPointsMax) * 100);
+        if (isNaN(armorDamage)) armorDamage = null;
+        data.armorClass.armorDamage = armorDamage;
+
         // remove shield
         data.armorClass.shieldless = Math.min(
             10,
@@ -1527,7 +1550,7 @@ export class ARSActor extends Actor {
         });
 
         data.carried = this.items.filter(function (item) {
-            return item.system?.location?.state === 'carried';
+            return item.system?.location?.state === 'carried' || item.system?.location?.state === 'equipped';
         });
 
         // carried items with quantity
@@ -2208,17 +2231,28 @@ export class ARSActor extends Actor {
                 for (let i = 0; i < itemsFound.length; i++) {
                     const itemFound = itemsFound[i];
                     // console.log("actor.js createEmbeddedDocuments create", { itemFound });
-                    const combine = await dialogManager.confirm(
-                        `Combine ${newItem.name} and ${itemFound.name}?`,
-                        `Found Similar Item ${itemFound.type.toUpperCase()}:${itemFound.name}`
-                    );
+                    let combine = false;
+                    if (
+                        this.type == 'merchant' &&
+                        itemFound.system.cost.value == newItem.system.cost.value &&
+                        itemFound.system.cost.currency == newItem.system.cost.currency
+                    ) {
+                        combine = true;
+                    } else {
+                        combine = await dialogManager.confirm(
+                            `Combine ${newItem.name} and ${itemFound.name}?`,
+                            `Found Similar Item ${itemFound.type.toUpperCase()}:${itemFound.name}`
+                        );
+                    }
                     if (combine) {
-                        const addQuantity = parseInt(newItem.system.quantity);
+                        const a = parseInt(newItem.system.quantity);
+                        const b = parseInt(itemFound.system.quantity);
+                        const newQuantity = a + b;
                         // this is a way to avoid double checking encumbrance, we check
                         // at end of creation.
                         itemFound.skipEncumbranceCheck = true;
                         await itemFound.update({
-                            'system.quantity': parseInt(itemFound.system.quantity) + addQuantity,
+                            'system.quantity': newQuantity,
                         });
                         const index = data.findIndex((item) => item.name === newItem.name);
                         if (index !== -1) {
@@ -2293,7 +2327,9 @@ export class ARSActor extends Actor {
                         }
                     }
                     // save the original origin/source item id to the item
-                    if (source.system) source.system.sourceId = source._id;
+                    if (source.system) {
+                        source.system.sourceId = source._id;
+                    }
                 }
             }
 
@@ -2443,13 +2479,16 @@ export class ARSActor extends Actor {
         return false;
     }
 
-    // give pcs limited view if the npc is lootable
+    // give pcs limited view if the npc is lootable/merchant
     get permission() {
-        // console.log("actor.js permission", super.permission, Math.max(super.permission, 1), this.isLootable)
-        if (game.user.isGM || !this.isLootable) {
+        if (game.user.isGM) {
             return super.permission;
         }
-        if (['lootable', 'npc'].includes(this.type)) return Math.max(super.permission, 1);
+        if (this.isLootable || this.type == 'merchant') {
+            if (['lootable', 'npc', 'merchant'].includes(this.type))
+                return Math.max(super.permission, CONST.DOCUMENT_OWNERSHIP_LEVELS.LIMITED);
+        }
+        return super.permission;
     }
 
     /**
@@ -2462,12 +2501,12 @@ export class ARSActor extends Actor {
      * @returns
      */
     testUserPermission(user, permission, options) {
-        // console.log("actor.js testUserPermission", [user, permission, options])
-        if (game.user.isGM || !this.isLootable) {
+        if (game.user.isGM) {
             return super.testUserPermission(user, permission, options);
-        }
-        if ([1, 'LIMITED'].includes(permission) && !options) {
-            return this.permission >= CONST.DOCUMENT_OWNERSHIP_LEVELS.LIMITED;
+        } else if (this.isLootable || this.type == 'merchant') {
+            if ([CONST.DOCUMENT_OWNERSHIP_LEVELS.LIMITED, 'LIMITED'].includes(permission) && !options) {
+                return this.permission >= CONST.DOCUMENT_OWNERSHIP_LEVELS.LIMITED;
+            }
         }
         return super.testUserPermission(user, permission, options);
     }
@@ -4200,20 +4239,99 @@ export class ARSActor extends Actor {
      *
      * Bulk item save for all items in inventory for actor
      *
-     * @param {*} againstType
+     * @param {Number} againstType index of ARS.itemSaveTypes[variant][??]
      */
-    makeAllItemsSavingsThrow(againstType = 'Crush') {
-        for (const item of this.inventoryItems) {
-            const saveTarget = ARS.itemSaves[item.getItemMaterialType()][againstType];
-            const saveResult = utilitiesManager.evaluateFormulaValueSync('1d20', this.getRollData());
-            const success = saveResult >= saveTarget;
-            if (success) {
-            } else {
+    async makeAllItemsSavingsThrow(againstType = undefined) {
+        function getTopContainedParent(item) {
+            let currentItem = item.containedIn;
+            while (currentItem) {
+                if (!currentItem.containedIn) {
+                    return currentItem;
+                }
+                currentItem = currentItem?.containedIn || undefined;
             }
-        } // end for
+            return item;
+        }
 
-        //TODO: create chatMessage and list result of each item in a single chat message.
-        // show icon of item: Name RED on failed, GREEN on success with text "SAVED!" or "FAILED!"
+        async function getAllContained(item, listFailed) {
+            for (const contained of item.contains) {
+                const { success, saveResult, saveTarget, saveType, formula } = await contained.itemRollSave(againstType);
+                listFailed.push({
+                    item: contained,
+                    rolled: saveResult,
+                    formula,
+                    parent: getTopContainedParent(contained),
+                    success,
+                    saveTarget,
+                    saveType,
+                });
+                if (contained.contains) {
+                    await getAllContained(contained, listFailed);
+                }
+            }
+        }
+
+        if (!againstType) againstType = await dialogManager.promptItemSaveType();
+        // const variant = game.ars.config.settings.systemVariant;
+        let saveTypeUsed = ''; //ARS.itemSaveTypes[variant][againstType];
+        if (againstType >= 0) {
+            let listSaved = [];
+            let listFailed = [];
+            for (const item of this.inventoryCarried) {
+                if (!item.containedIn) {
+                    const { success, saveResult, saveTarget, saveType, formula } = await item.itemRollSave(againstType);
+                    saveTypeUsed = saveType;
+
+                    // const saveTarget = ARS.itemSaves[variant][item.system.attributes.material][againstType];
+
+                    // let modifier = item.system.attributes.magic ? 1 : 0;
+                    // if (item.system?.protection?.modifier) modifier = item.system?.protection?.modifier || 0;
+                    // if (item.type == 'weapon') modifier = item.system?.attack?.magicPotency || 0;
+                    // if ((variant == 0 || variant == 1) && item.system?.attack?.magicPotency) modifier += 1;
+                    // const formula = `1d20${modifier ? '+' : ''}${modifier ? modifier : ''}`;
+                    // const saveResult = await utilitiesManager.evaluateFormulaValue(formula, this.getRollData(), {
+                    //     showRoll: false,
+                    // });
+                    // const success = saveResult >= saveTarget;
+
+                    if (success) {
+                        console.log(`${item.name} SAVED!`, { item, saveResult, success });
+                        listSaved.push({ item, rolled: saveResult, saveTarget, formula });
+                    } else {
+                        console.log(`${item.name} FAILED!`, { item, saveResult, success });
+                        listFailed.push({ item, rolled: saveResult, saveTarget, formula });
+                        if (item.contains) {
+                            await getAllContained(item, listFailed);
+                        }
+                    }
+                }
+            } // end for
+
+            console.log('makeAllItemsSavingsThrow', { listSaved, listFailed });
+            const dice = await new ARSDice(this);
+            dice._playAudioCheck(!listFailed.length);
+            // -----------------------
+            const content = await renderTemplate('systems/ars/templates/chat/chatCard-itemSaves.hbs', {
+                actor: this,
+                listFailed,
+                listSaved,
+                saveType: saveTypeUsed,
+            });
+
+            let chatData = {
+                title: 'Item Saves',
+                content: content,
+                author: game.user.id,
+                // rolls: [roll],
+                rollMode: game.settings.get('core', 'rollMode'),
+                speaker: ChatMessage.getSpeaker({ actor: this }),
+                style: CONST.CHAT_MESSAGE_STYLES.IC,
+            };
+            // use user current setting? game.settings.get("core", "rollMode")
+            ChatMessage.applyRollMode(chatData, game.settings.get('core', 'rollMode'));
+            ChatMessage.create(chatData);
+            // -----------------------
+        }
     }
 
     /**

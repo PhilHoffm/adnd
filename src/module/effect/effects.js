@@ -66,7 +66,10 @@ export class ARSActiveEffect extends ActiveEffect {
             if (game.user.isDM) {
                 if (this.target && this.target instanceof ARSActor) {
                     try {
-                        await this?.parent?.getToken()?.checkForAuras();
+                        const token = this.target?.getToken();
+                        await token.checkForAuras();
+                        await token.object.updateAuras();
+                        // await this?.parent?.getToken()?.checkForAuras();
                     } catch (err) {
                         console.warn(`${err}`);
                     }
@@ -277,6 +280,9 @@ export class ARSActiveEffectConfig extends ActiveEffectConfig {
         super.activateListeners(html);
 
         html.find('.changes-list .effect-change .effect-change-key').change((event) => this._updateKeyValue(event));
+
+        // setup codemirror for effects textareas
+        utilitiesManager.initCodeMirror(html);
     }
 
     async _updateKeyValue(event) {
@@ -630,8 +636,10 @@ export async function applyActionEffectHelper(sourceObject, sourceAction) {
                 sourceFunction: 'applyActionEffectHelper',
                 user: game.user.id,
                 targetActorId: target.actor.id,
+                targetActorUuid: target.actor.uuid,
                 targetTokenId: target.id,
                 sourceActorId: sourceActor.id,
+                sourceActorUuid: sourceActor.uuid,
                 sourceTokenId: sourceActor.token ? sourceActor.token.id : null,
                 sourceAction: sourceAction,
             });
@@ -643,6 +651,7 @@ export async function applyActionEffectHelper(sourceObject, sourceAction) {
             sourceFunction: 'applyActionEffectHelper',
             user: game.user.id,
             sourceActorId: sourceActor?.id || sourceItem.actor.id,
+            sourceActorUuid: sourceActor?.uuid || sourceItem.actor.uuid,
             sourceTokenId: sourceActor?.token ? sourceActor.token.id : null,
             sourceAction: sourceAction,
             sourceItem: sourceItem.uuid,
@@ -718,18 +727,11 @@ export async function manageEffectExpirations(worldTime) {
                         const startTime = effect.duration.startTime;
                         const duration = effect.duration.seconds;
                         const timePassed = worldTime - startTime;
-                        // const roundRemainder = timePassed % CONFIG.time.roundTime;
-                        // const timePassedInRounds = ((timePassed - roundRemainder) / CONFIG.time.roundTime);
-                        // console.log("effects.js manageEffectExpirations _expireEffects", { timePassed, roundRemainder, timePassedInRounds });
-                        // expired?
-                        // console.log("effects.js manageEffectExpirations _expireEffects", (worldTime - startTime));
                         if (timePassed >= duration) {
                             // if this is a from a item that the pc owns then we dont delete the effect
                             if (effect.origin.startsWith(`Actor.${actor.id}.Item.`)) {
-                                // console.log("effects.js manageEffectExpirations _expireEffects disabled", { effect });
                                 disableEffects.push(effect.id);
                             } else {
-                                // console.log("effects.js manageEffectExpirations _expireEffects expired", { effect });
                                 expiredEffects.push(effect.id);
                             }
                         }
@@ -749,6 +751,8 @@ export async function manageEffectExpirations(worldTime) {
                 reRender = true;
             }
             if (expiredEffects.length) {
+                //TODO: Feature. capture expired effects and look for follow up
+                // effect that is attached to this one?
                 actor.deleteEmbeddedDocuments('ActiveEffect', expiredEffects, { 'expiry-reason': 'expired duration' });
                 console.log('effects.js manageEffectExpirations _expireEffects expired ------->', { actor });
                 reRender = true;

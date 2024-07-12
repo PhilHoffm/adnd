@@ -3,11 +3,13 @@
         "types": [
             "character",
             "npc",
-            "lootable"
+            "lootable",
+            "merchant"
         ],
         "character": {},
         "npc": {},
-        "lootable": {}
+        "lootable": {},
+        "merchant": {}
     },
     "Item": {
         "types": [

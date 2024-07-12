@@ -189,9 +189,8 @@ export class ARSDice {
             this._playAudioCheck(abilityRollCheck.success, abilityRollCheck.rollMode);
 
             this._sendCheckResultsMessage(abilityRollCheck);
-            
+
             // console.log('dice.js makeAbilityCheckRoll', { abilityRollCheck });
-           
         }
 
         if (!game.user.targets.size) {
@@ -634,13 +633,6 @@ export class ARSDice {
     _playAudioCheck(success = true, rollMode = 'publicroll') {
         const audioPlayTriggers = game.settings.get('ars', 'audioPlayTriggers');
         const audioTriggersVolume = game.settings.get('ars', 'audioTriggersVolume');
-        // console.log('dice.js playAudioCheck', {
-        //     success,
-        //     rollMode,
-        //     audioPlayTriggers,
-        //     audioTriggersVolume,
-        // });
-
         if (audioPlayTriggers) {
             const audioTriggerCheckFail = game.settings.get('ars', 'audioTriggerCheckFail');
             const audioTriggerCheckSuccess = game.settings.get('ars', 'audioTriggerCheckSuccess');
@@ -985,8 +977,10 @@ export class ARSDice {
                 operation: 'deleteActiveEffect',
                 user: game.user.id,
                 targetActorId: target.actor.id,
+                targetActorUuid: target.actor.uuid,
                 targetTokenId: target.id,
                 sourceActorId: this.actor.id,
+                sourceActorUuid: this.actor.uuid,
                 effectIds: depletedEffect,
             });
         return { label, hitSuccess, sound };

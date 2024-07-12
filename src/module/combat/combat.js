@@ -19,7 +19,13 @@ export class CombatManager {
             return; // No damage to process or no armors to apply damage
         }
 
-        damage.target.actor.armors.forEach((armor) => {
+        // get worn armor and apply damage to each if applicable - damage should only ever be applied to equipped armor 
+        const armorWorn = damage.target.actor.armors.filter((armor) => {
+            return armor.isWornArmor || armor.isWornShield;
+        });
+        
+        // iterate and apply damage
+        armorWorn.forEach((armor) => {          
             const currentAP = armor.system.protection.points.value;
             if (currentAP > 0) {
                 const newAP = Math.max(0, currentAP - armorDamageTotal);
