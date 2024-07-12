@@ -402,25 +402,43 @@ export async function chatAction(event) {
 
     console.log('item.js chatAction', { sourceActor, sourceToken, sourceAction, sourceItem, performAction });
 
+    // for programatic triggered events!
+    if (!event.clientX) { 
+        event.clientX = event.currentTarget.getBoundingClientRect().x;
+        event.clientY = event.currentTarget.getBoundingClientRect().y;
+    }
+
     switch (performAction) {
 
         // todo: bulk action experimental
         case 'attack-all':
+        case 'damage-all':
         case 'cast-all':
-        case 'effect-all': {
+        case 'effect-all':
+        case 'bulk-all': {
             const container =  $(element).closest('.flexcol');
-            const btnAttackActions = container.find('[data-action="action-attack-roll"]'); // definitely
-            const btnCastActions = container.find('[data-action="cast-roll"]'); // not very usefull
-            const btnEffectActions = container.find('[data-action="action-effect-roll"]'); // maybe
-            const btnBulkActions = performAction === 'attack-all' ? btnAttackActions : performAction === 'cast-all' ? btnCastActions : btnEffectActions;
+            const btnActions = container.find('[data-action]').not('.bulk'); // all actions
+            const btnAttackActions = btnActions.filter('[data-action="action-attack-roll"]'); // definitely
+            const btnDamageActions = btnActions.filter('[data-action="action-damage-roll"]'); // definitely
+            const btnCastActions = btnActions.filter('[data-action="cast-roll"]'); // not very usefull
+            const btnEffectActions = btnActions.filter('[data-action="action-effect-roll"]'); // maybe            
+            const btnBulkActions =
+                   performAction === 'attack-all' ? btnAttackActions 
+                 : performAction === 'damage-all' ? btnDamageActions 
+                 : performAction === 'cast-all' ? btnCastActions  
+                 : performAction === 'effect-all' ? btnEffectActions  
+                 : btnActions;
+
             btnBulkActions.click();
+  
+       
             break;
         }
 
         case 'action-attack-roll':
             const diceAction = await new ARSDice(sourceToken?.object ?? sourceActor, sourceAction, { event }).makeActionAttack(
                 slotInfo
-            );
+            );            
             break;
 
         case 'action-damage-roll':

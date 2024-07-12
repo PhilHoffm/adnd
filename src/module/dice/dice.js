@@ -406,7 +406,7 @@ export class ARSDice {
                       this.actor.getRollData(),
                       {
                           event: this.options?.event,
-                          skipSitiational: this.options?.event?.ctrlKey,
+                          skipSitiational: this.options?.event?.ctrlKey || event.ctrlKey,
                       }
                   );
             if (!this.roll) {
