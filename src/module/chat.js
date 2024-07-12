@@ -16,6 +16,7 @@ import { ARSRollAttack, ARSRollDamage } from './dice/rolls.js';
  * @param {*} data
  */
 export function renderChatMessages(message, html, data) {
+    
     // console.log("chat.js", "-------------------renderChatMessages-----------------------", { message, html, data });
 
     // hide buttons for non-owners of the chatCard
@@ -41,38 +42,37 @@ export function renderChatMessages(message, html, data) {
 
     // item saving throw quick nav
     const itemSavingThrowEntries = html.find('.item-save-quicknav');
-    itemSavingThrowEntries.click(function (e){
+    itemSavingThrowEntries.click(function (e) {
         const entryRow = $(this);
         const characterId = entryRow.attr('data-id');
         const itemId = entryRow.attr('data-item-id');
         const actor = game.actors.get(characterId);
-        
+
         if (!actor) {
             ui.notifications.error('Actor not found');
             return;
         }
-    
+
         // Open the actor sheet
         actor.sheet.render(true);
-    
+
         // Wait for the sheet to render
         Hooks.once('renderActorSheet', (app, html, data) => {
             // Activate the inventory tab
             app.activateTab('items');
-    
+
             // Scroll to the specific item
             let itemElement = html.find(`[data-item-id="${itemId}"]`);
             if (itemElement.length) {
                 itemElement[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
                 $(itemElement).addClass('item-save-highlight');
-                setTimeout(function (){
+                setTimeout(function () {
                     $('.item-save-highlight').removeClass('item-save-highlight');
                 }, 2000);
             } else {
                 ui.notifications.error('Item not found in inventory');
             }
         });
-
     });
 }
 
@@ -403,6 +403,20 @@ export async function chatAction(event) {
     console.log('item.js chatAction', { sourceActor, sourceToken, sourceAction, sourceItem, performAction });
 
     switch (performAction) {
+
+        // todo: bulk action experimental
+        case 'attack-all':
+        case 'cast-all':
+        case 'effect-all': {
+            const container =  $(element).closest('.flexcol');
+            const btnAttackActions = container.find('[data-action="action-attack-roll"]'); // definitely
+            const btnCastActions = container.find('[data-action="cast-roll"]'); // not very usefull
+            const btnEffectActions = container.find('[data-action="action-effect-roll"]'); // maybe
+            const btnBulkActions = performAction === 'attack-all' ? btnAttackActions : performAction === 'cast-all' ? btnCastActions : btnEffectActions;
+            btnBulkActions.click();
+            break;
+        }
+
         case 'action-attack-roll':
             const diceAction = await new ARSDice(sourceToken?.object ?? sourceActor, sourceAction, { event }).makeActionAttack(
                 slotInfo

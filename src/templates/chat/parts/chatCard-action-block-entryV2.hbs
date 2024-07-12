@@ -34,6 +34,27 @@
 {{/ifnoteq}}
 
 <div class="flexcol">   
+
+    {{!-- todo: bulk action experimental --}}
+    {{!-- bulk action controls --}}
+    {{!-- <div class="bulk-actions-widget" style="{{#if showBulkActionWidget}}display: block;{{/if}}"> --}}
+    <div class="bulk-actions-widget" 
+        data-owner-id="{{@root.owner}}" 
+        data-source-actor-id="{{@root.sourceActor.id}}" 
+        data-source-token-id="{{@root.sourceToken.id}}"
+        data-item-id="{{@root.item.id}}"
+    >
+        <button class="chatCard-button bulk" class="chatCard-button" data-action="attack-all">
+            <img src="icons/weapons/swords/swords-sharp-worn.webp" data-tooltip="Bulk Attack" />            
+        </button>
+        <button class="chatCard-button bulk" class="chatCard-button" data-action="cast-all">
+            <img src="icons/magic/control/energy-stream-link-large-teal.webp" data-tooltip="Bulk Cast" />            
+        </button>
+        <button class="chatCard-button bulk" class="chatCard-button" data-action="effect-all">
+            <img src="icons/magic/control/silhouette-hold-beam-blue.webp" data-tooltip="Bulk Effect" />            
+        </button>
+    </div>
+
     {{#each (mapToArray actionGroup.actions) as |action|}}
     {{!-- {{log "actionV2 action = " action}} --}}
     <div class="actionChat-list" data-owner-id="{{@root.owner}}" data-source-actor-id="{{@root.sourceActor.id}}"

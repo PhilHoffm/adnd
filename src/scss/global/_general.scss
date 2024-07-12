@@ -305,3 +305,15 @@ ol#combat-tracker .combatant {
 .party-inventory-browser-sheet .item-entry {
     overflow: hidden;
 }
+
+.bulk-actions-widget {
+    // display: none;
+}
+
+button.chatCard-button.bulk {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border-radius: 6px;
+    margin-right: -3px;
+}
