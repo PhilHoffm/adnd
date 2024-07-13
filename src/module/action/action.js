@@ -301,6 +301,22 @@ export class ARSAction {
             }
         }
     }
+
+    /**
+     * Create a copy of a existing actionObject in map()
+     *
+     * @param {*} source
+     * @param {*} action
+     * @returns
+     */
+    static copyAction(source, action) {
+        const actionData = action.serialize();
+        delete actionData.id;
+        delete actionData.parentuuid;
+        delete actionData.sourceUuid;
+        const newAction = new ARSAction(source, actionData);
+        return newAction;
+    }
 } // end class ARSAction
 
 /**
@@ -710,14 +726,11 @@ export class ARSActionGroup {
      *
      * @param {*} targetActionGroup
      * @param {*} action
+     * 
      */
-    static copyAction(targetActionGroup, action) {
-        const actionData = action.serialize();
-        delete actionData.id;
-        delete actionData.parentuuid;
-        delete actionData.sourceUuid;
-        const newAction = new ARSAction(targetActionGroup.source, actionData);
-        targetActionGroup.add(action);
+    static copyActionToGroup(targetActionGroup, action) {
+        const newAction = ARSAction.copyAction(targetActionGroup.source, action);
+        targetActionGroup.add(newAction);
     }
     /**
      * Copy source actionGroup to targetObject
@@ -1082,7 +1095,7 @@ export async function onDropAction(event) {
             if (
                 (await dialogManager.confirm(`Copy action ${action.name} into ${targetActionGroup.name} group?`), 'Action Copy')
             ) {
-                ARSActionGroup.copyAction(targetActionGroup, action);
+                ARSActionGroup.copyActionToGroup(targetActionGroup, action);
                 ARSActionGroup.saveAll(targetActionGroup.source);
             }
         } else if (context.type != droptype) {

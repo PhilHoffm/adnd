@@ -191,7 +191,6 @@ export class ActionSheet extends FormApplication {
         console.log('action-sheet.js _onActionDamageOtherControl', { dataset, index });
 
         if (element.classList.contains('add-damage')) {
-            // console.log("_onActionDamageOtherControl", "add-damage otherdmg", otherdmg);
             let newDMG = {};
             newDMG.type = 'slashing';
             newDMG.formula = '1d4';
