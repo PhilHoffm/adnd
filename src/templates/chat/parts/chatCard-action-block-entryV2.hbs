@@ -85,7 +85,9 @@
                         <div class="action-icon">
                             <img src="{{action.img}}" data-tooltip="{{action.name}}" />
                         </div>
-                        <div class="center-text text-trunc">{{localize "ARS.chat.attack"}}</div>
+                        <div class="center-text text-trunc">
+                            {{localize "ARS.chat.attack"}}{{#if action.name}} ({{action.name}}){{/if}}
+                        </div>
                     </div>
                 </button>
             {{/includes}}
@@ -106,8 +108,8 @@
                             <img class="" src="{{action.img}}" data-tooltip="{{action.name}}" />
                         </div>
                         <div class="center-text text-trunc">
-                            {{localize "ARS.chat.damage"}} ({{#if action.misc}}
-                                {{{action.misc}}}
+                            {{localize "ARS.chat.damage"}} ({{#if action.name}}
+                                {{action.name}}
                             {{else}}
                                 {{#if action.formulaEvaluated}}
                                     {{ action.formulaEvaluated }}
