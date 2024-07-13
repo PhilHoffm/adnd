@@ -203,6 +203,7 @@ export class ActionSheet extends FormApplication {
             this.action.otherdmg.splice(index, 1);
         }
         await this.action.save();
+        this.render();
     }
 
     /**
