@@ -305,11 +305,11 @@ export class ARSAction {
     /**
      * Create a copy of a existing actionObject in map()
      *
+     * @param {*} action map object
      * @param {*} source
-     * @param {*} action
      * @returns
      */
-    static copyAction(source, action) {
+    static copyAction(action, source = undefined) {
         const actionData = action.serialize();
         delete actionData.id;
         delete actionData.parentuuid;
@@ -726,10 +726,10 @@ export class ARSActionGroup {
      *
      * @param {*} targetActionGroup
      * @param {*} action
-     * 
+     *
      */
     static copyActionToGroup(targetActionGroup, action) {
-        const newAction = ARSAction.copyAction(targetActionGroup.source, action);
+        const newAction = ARSAction.copyAction(action, targetActionGroup.source);
         targetActionGroup.add(newAction);
     }
     /**
