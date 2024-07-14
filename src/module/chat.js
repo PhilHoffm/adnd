@@ -298,6 +298,7 @@ export async function chatAction(event) {
     event.preventDefault();
     const element = event.currentTarget;
     const dataset = element.dataset;
+    
     // console.log("chat.js chatAction", { element, dataset });
     // const acLocation = element.closest('.card-buttons').querySelector('select[name="ac-location"]')?.value;
 
@@ -430,8 +431,6 @@ export async function chatAction(event) {
                  : btnActions;
 
             btnBulkActions.click();
-  
-       
             break;
         }
 

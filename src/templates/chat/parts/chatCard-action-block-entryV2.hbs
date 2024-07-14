@@ -35,32 +35,7 @@
 
 <div class="flexcol">   
 
-    {{!-- todo: bulk action experimental --}}
-    {{!-- bulk action controls --}}
-    {{!-- <div class="bulk-actions-widget" style="{{#if showBulkActionWidget}}display: block;{{/if}}"> --}}
-    <div class="bulk-actions-widget" 
-        data-owner-id="{{@root.owner}}" 
-        data-source-actor-id="{{@root.sourceActor.id}}" 
-        data-source-token-id="{{@root.sourceToken.id}}"
-        data-item-id="{{@root.item.id}}"
-    >
-        <button class="chatCard-button bulk" class="chatCard-button" data-action="attack-all">
-            <img src="icons/weapons/swords/swords-sharp-worn.webp" data-tooltip="Bulk Attack" />            
-        </button>
-         <button class="chatCard-button bulk" class="chatCard-button" data-action="damage-all">
-            <img src="icons/commodities/bones/skull-hollow-orange.webp" data-tooltip="Bulk Damage" />            
-        </button>
-        <button class="chatCard-button bulk" class="chatCard-button" data-action="cast-all">
-            <img src="icons/magic/control/energy-stream-link-large-teal.webp" data-tooltip="Bulk Cast" />            
-        </button>
-        <button class="chatCard-button bulk" class="chatCard-button" data-action="effect-all">
-            <img src="icons/magic/control/silhouette-hold-beam-blue.webp" data-tooltip="Bulk Effect" />            
-        </button>
-         <button class="chatCard-button bulk" class="chatCard-button" data-action="bulk-all">
-            <img src="icons/magic/time/arrows-circling-pink.webp" data-tooltip="Do All" />            
-        </button>
-    </div>
-
+    
     {{#each (mapToArray actionGroup.actions) as |action|}}
     {{!-- {{log "actionV2 action = " action}} --}}
     <div class="actionChat-list" data-owner-id="{{@root.owner}}" data-source-actor-id="{{@root.sourceActor.id}}"
@@ -68,6 +43,37 @@
         data-item-uuid="{{action.source.uuid}}" data-sourceitem-uuid="{{action.source.uuid}}"
         data-action-group-id="{{action.parentGroup.id}}" data-action-id="{{action.id}}">
 
+        <!-- This block will only be executed once, on the first iteration -->
+        {{#if @first}}
+            {{!-- todo: bulk action experimental --}}    
+
+            {{log "chatCard-action-block-entryV2.hbs actionGroup" actionGroup}}
+
+            {{#if ../actionGroup.hasMelee}}   
+            <button class="chatCard-button bulk" class="chatCard-button" data-action="attack-all">
+                <img src="icons/weapons/swords/swords-sharp-worn.webp" data-tooltip="Bulk Attack" />            
+            </button>
+            {{/if}}
+            {{#if ../actionGroup.hasDamage}}   
+            <button class="chatCard-button bulk" class="chatCard-button" data-action="damage-all">
+                <img src="icons/commodities/bones/skull-hollow-orange.webp" data-tooltip="Bulk Damage" />            
+            </button>
+            {{/if}}
+            {{#if ../actionGroup.hasCast}}   
+            <button class="chatCard-button bulk" class="chatCard-button" data-action="cast-all">
+                <img src="icons/magic/control/energy-stream-link-large-teal.webp" data-tooltip="Bulk Cast" />            
+            </button>
+            {{/if}}
+
+            {{!-- <button class="chatCard-button bulk" class="chatCard-button" data-action="effect-all">
+                <img src="icons/magic/control/silhouette-hold-beam-blue.webp" data-tooltip="Bulk Effect" />            
+            </button>
+            <button class="chatCard-button bulk" class="chatCard-button" data-action="bulk-all">
+                <img src="icons/magic/time/arrows-circling-pink.webp" data-tooltip="Do All" />            
+            </button>             --}}
+        {{/if}}
+
+        {{!-- build the buttons for the various actions ... --}}
         {{#if (eq action.type 'use')}}
         <button class="chatCard-button" class="chatCard-button" data-action="use-roll">
             <div class="flexrow">
