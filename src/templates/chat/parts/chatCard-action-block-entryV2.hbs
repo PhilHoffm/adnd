@@ -105,16 +105,18 @@
         </button>
         {{/if}}
 
-        {{#includes action.type 'melee||ranged||thrown'}}
-        <button class="chatCard-button" data-action="action-attack-roll">
-            <div class="flexrow">
-                <div class="action-icon">
-                    <img src="{{action.img}}" data-tooltip="{{action.name}}" />
-                </div>
-                <div class="center-text text-trunc">{{localize "ARS.chat.attack"}}</div>
-            </div>
-        </button>
-        {{/includes}}
+            {{#includes action.type 'melee||ranged||thrown'}}
+                <button class="chatCard-button" data-action="action-attack-roll">
+                    <div class="flexrow">
+                        <div class="action-icon">
+                            <img src="{{action.img}}" data-tooltip="{{action.name}}" />
+                        </div>
+                        <div class="center-text text-trunc">
+                            {{localize "ARS.chat.attack"}}{{#if action.name}} ({{action.name}}){{/if}}
+                        </div>
+                    </div>
+                </button>
+            {{/includes}}
 
         {{#if (eq action.type 'damage')}}
         <button class="chatCard-button" data-action="action-damage-roll" data-tooltip="
@@ -127,26 +129,26 @@
                                     {{!-- do nothing --}}
                                     {{else}}/{{action.damagetype}}
                                     {{/if}}">
-            <div style="min-width:0;flex-shrink:0;" class="flexrow">
-                <div class="short-field action-icon">
-                    <img class="" src="{{action.img}}" data-tooltip="{{action.name}}" />
-                </div>
-                <div class="center-text text-trunc">
-                    {{localize "ARS.chat.damage"}} ({{#if action.misc}}
-                    {{{action.misc}}}
-                    {{else}}
-                    {{#if action.formulaEvaluated}}
-                    {{ action.formulaEvaluated }}
-                    {{else}}
-                    {{action.formula}}
-                    {{/if}}
-                    {{#if (eq action.damagetype 'none')}}
-                    {{else}}/{{ action.damagetype }}
-                    {{/if}}
-                    {{/if}})
-                </div>
-            </div>
-        </button>
+                    <div style="min-width:0;flex-shrink:0;" class="flexrow">
+                        <div class="short-field action-icon">
+                            <img class="" src="{{action.img}}" data-tooltip="{{action.name}}" />
+                        </div>
+                        <div class="center-text text-trunc">
+                            {{localize "ARS.chat.damage"}} ({{#if action.name}}
+                                {{action.name}}
+                            {{else}}
+                                {{#if action.formulaEvaluated}}
+                                    {{ action.formulaEvaluated }}
+                                {{else}}
+                                    {{action.formula}}
+                                {{/if}}
+                                {{#if (eq action.damagetype 'none')}}
+                                {{else}}/{{ action.damagetype }}
+                                {{/if}}
+                            {{/if}})
+                        </div>
+                    </div>
+                </button>
 
         {{/if}}
 
