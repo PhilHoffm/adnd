@@ -771,6 +771,10 @@
             "self": "Self Only",
             "single": "Single Only"
         },
+        "market": {
+            "canSell": "Can Sell Items",
+            "canBuy": "Can Buy Items"
+        },
         "targetShape": {
             "circle": "Circle",
             "cone": "Cone",
