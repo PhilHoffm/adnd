@@ -281,11 +281,26 @@ export class ARSChatLog extends ChatLog {
             const journal = await JournalEntry.create(
                 {
                     name: name,
-                    content: `${name} ${message.content}`,
-                    folder: '',
+                    // content: `${name} ${message.content}`,
                 },
-                { displaySheet: true, temporary: false }
+                { displaySheet: false }
             );
+
+            let page = await JournalEntryPage.create(
+                {
+                    name: name,
+                    title: {
+                        showTitle: true,
+                        level: 1,
+                    },
+                    text: {
+                        content: `${name} ${message.content}`,
+                    },
+                    parent: journal.id,
+                },
+                { parent: journal }
+            );
+
             journal.sheet.render(true);
         }
 

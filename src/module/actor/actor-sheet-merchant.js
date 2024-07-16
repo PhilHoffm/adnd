@@ -171,23 +171,23 @@ export class ARSMerchantSheet extends ActorSheet {
     }
 
     async _onViewItem(event, type) {
-        if (game.user.isGM) {
-            const element = event.currentTarget;
-            const li = element.closest('li');
-            const itemId = li.dataset.itemId;
-            let actor = this.actor;
-            let entry = this.sellingList.find((ent) => ent.item.id == itemId);
-            if (type == 'customer') {
-                entry = this.playerItems.find((ent) => ent.item.id == itemId);
-                actor = this.customer.actor;
-            }
-
-            if (!entry?.item) {
-                ui.notifications.error(`Item cannot be found in ${actor.name} inventory.`);
-                return;
-            }
-            entry.item.sheet.render(true);
+        // if (game.user.isGM) {
+        const element = event.currentTarget;
+        const li = element.closest('li');
+        const itemId = li.dataset.itemId;
+        let actor = this.actor;
+        let entry = this.sellingList.find((ent) => ent.item.id == itemId);
+        if (type == 'customer') {
+            entry = this.playerItems.find((ent) => ent.item.id == itemId);
+            actor = this.customer.actor;
         }
+
+        if (!entry?.item) {
+            ui.notifications.error(`Item cannot be found in ${actor.name} inventory.`);
+            return;
+        }
+        entry.item.sheet.render(true);
+        // }
     }
     /**
      * Handle buy item button clicks.
