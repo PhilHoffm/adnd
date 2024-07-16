@@ -63,9 +63,18 @@ export function renderChatMessages(message, html, data) {
 
             // Scroll to the specific item
             let itemElement = html.find(`[data-item-id="${itemId}"]`);
+
+            // item found
             if (itemElement.length) {
+
+                // if inside a collapsed container, open it up!
+                itemElement.closest('.container-collapse').css('display', '');
+
+                // scroll into view and highlight
                 itemElement[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
-                $(itemElement).addClass('item-save-highlight');
+                itemElement.addClass('item-save-highlight');
+
+                // self-cleaning
                 setTimeout(function () {
                     $('.item-save-highlight').removeClass('item-save-highlight');
                 }, 2000);
