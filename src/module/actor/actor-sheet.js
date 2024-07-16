@@ -845,19 +845,22 @@ export class ARSActorSheet extends ActorSheet {
             });
 
             // preview an item
-            btnItemPreview.click((event) => {
-                // augmented with ctrl - just return
-                if (event.ctrlKey) return;
+            btnItemPreview.click((event) => {                
 
-                const element = event.currentTarget;
-                console.log('actor-sheet.js item-view', { element });
+                const element = event.currentTarget;                
                 const li = element.closest('li');
                 const item = this.actor.getEmbeddedDocument('Item', li.dataset.id);
+                const editable = event.ctrlKey === true;
+
+                console.log('actor-sheet.js item-view', { element });
+
                 if (!item) {
                     ui.notifications.error(`Item cannot be found in inventory.`);
                     return;
                 }
-                item.sheet.render(true, { editable: false });
+                item.sheet.render(true, { 
+                    editable: editable 
+                });
             });
 
             // item-view, used for pack items in memorization-slots
