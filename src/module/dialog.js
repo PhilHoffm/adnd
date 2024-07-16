@@ -493,8 +493,8 @@ export async function getAttack(
             ],
         });
         if (event) {
-            dialog.position.left = event.clientX;
-            dialog.position.top = event.clientY;
+            dialog.position.left = event.clientX || event.currentTarget.getBoundingClientRect().x;
+            dialog.position.top = event.clientY || event.currentTarget.getBoundingClientRect().y;
         }
         dialog.render(true);
     });

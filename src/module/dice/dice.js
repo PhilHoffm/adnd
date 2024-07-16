@@ -406,7 +406,7 @@ export class ARSDice {
                       this.actor.getRollData(),
                       {
                           event: this.options?.event,
-                          skipSitiational: this.options?.event?.ctrlKey,
+                          skipSitiational: this.options?.event?.ctrlKey || event.ctrlKey,
                       }
                   );
             if (!this.roll) {
@@ -527,7 +527,7 @@ export class ARSDice {
             //         if (!game.user.isGM) return;
             //     }
             // }
-
+ 
             //Create dice roll object
             const attackRoll = new ARSRollAttack(
                 this.token ? this.token : this.actor,
@@ -537,7 +537,7 @@ export class ARSDice {
                 this.actor.getRollData(),
                 {
                     event: this.options?.event,
-                    skipSitiational: this.options?.event?.ctrlKey,
+                    skipSitiational: this.options?.event?.ctrlKey || event.ctrlKey,
                 }
             );
 
