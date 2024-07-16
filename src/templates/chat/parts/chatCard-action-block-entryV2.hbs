@@ -35,27 +35,23 @@
 
 <div class="flexcol">   
 
+    {{!-- bulk action widget -- extendable prototype --}}
     <div class="bulk-actions-widget" 
         data-owner-id="{{@root.owner}}" 
         data-source-actor-id="{{@root.sourceActor.id}}" 
         data-source-token-id="{{@root.sourceToken.id}}"
         data-item-id="{{@root.item.id}}"
     >
-        {{#if actionGroup.hasMelee}}   
+        {{#if actionGroup.hasBulkAttack}}   
         <button class="chatCard-button bulk" class="chatCard-button" data-action="attack-all">
-            <img src="icons/weapons/swords/swords-sharp-worn.webp" data-tooltip="Bulk Attack" />            
+            <img src="icons/weapons/swords/swords-short.webp" data-tooltip="Bulk Attack - Hold CTRL to bypass modifier dialog" />            
         </button>
         {{/if}}
-        {{#if actionGroup.hasDamage}}   
+        {{#if actionGroup.hasBulkDamage}}   
         <button class="chatCard-button bulk" class="chatCard-button" data-action="damage-all">
-            <img src="icons/commodities/bones/skull-hollow-orange.webp" data-tooltip="Bulk Damage" />            
+            <img src="icons/skills/wounds/blood-spurt-spray-red.webp" data-tooltip="Bulk Damage - Hold CTRL to bypass modifier dialog" />            
         </button>
-        {{/if}}
-        {{!-- {{#if (and @root.actionGroup.hasMelee @root.actionGroup.hasDamage)}}
-        <button class="chatCard-button bulk" class="chatCard-button" data-action="attack-sequence-all">
-            <img src="icons/magic/control/energy-stream-link-large-teal.webp" data-tooltip="Bulk Attack AND Damage" />            
-        </button>
-        {{/if}} --}}
+        {{/if}}         
 
     </div>
         

@@ -308,6 +308,13 @@
             background: var(--ars_action_title);
             border-radius: 8px;
             color: white;
+
+            // this should make the text more responsive and prevent overflows
+            overflow: hidden;
+            word-wrap: break-word;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            
         }
         .chatCard-description {
             margin-top: 2px;
