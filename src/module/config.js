@@ -38,7 +38,7 @@ ARS.icons = {
                 defeated: 'systems/ars/icons/general/rip.png',
             },
             heal: 'icons/magic/holy/prayer-hands-glowing-yellow-white.webp',
-            melee: 'icons/weapons/swords/swords-cutlasses-white.webp',
+            melee: 'icons/weapons/swords/sword-guard-steel-green.webp',
             ranged: 'icons/skills/ranged/target-bullseye-arrow-glowing.webp',
             save: 'icons/magic/defensive/illusion-evasion-echo-purple.webp',
             thrown: 'icons/weapons/thrown/bomb-fuse-red-black.webp',

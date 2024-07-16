@@ -347,12 +347,14 @@ export class ARSActionGroup {
         this.actions = new Map(); // Initialize an empty Map to store action details.
 
         // Sort actions based on their sort value to ensure processing order.
-        if (actions.length) actions?.sort((a, b) => a.sort - b.sort);
+        if (actions.length) actions?.sort((a, b) => a.sort - b.sort);        
 
         // Flags to track specific types of actions present in the input.
         let hasMelee = false,
+            hasBulkAttack = false,
             hasCast = false,
             hasDamage = false,
+            hasBulkDamage = false,
             hasResource = false,
             hasUses = 0;
 
@@ -371,6 +373,11 @@ export class ARSActionGroup {
 
         // Iterate over each action to configure and evaluate its properties.
         if (actions.length) {
+
+            // check for bulk attack/damage support
+            hasBulkAttack = actions.filter(obj => obj.type === 'melee').length > 1;
+            hasBulkDamage = actions.filter(obj => obj.type === 'damage').length > 1;
+
             actions.forEach((action) => {
                 // Ensure each action is a valid object with necessary properties.
                 if (typeof action !== 'object' || !('sort' in action)) {
@@ -411,8 +418,10 @@ export class ARSActionGroup {
 
         // Store flags as instance properties.
         this.hasMelee = hasMelee;
+        this.hasBulkAttack = hasBulkAttack;
         this.hasCast = hasCast;
         this.hasDamage = hasDamage;
+        this.hasBulkDamage = hasBulkDamage;
         this.hasResource = hasResource;
         this.hasUses = hasUses;
 
