@@ -43,8 +43,7 @@
             </div>
         </nav>
         <div class="party-members">
-            <nav class="members-header general-header flexrow">
-                <a class="btn-launch-party-inventory" data-tooltip="Launch Party Inventory">Inventory</a>
+            <nav class="members-header general-header flexrow">               
                 <div style="flex-grow:1;">
                     {{localize "ARS.party.members"}}
                 </div>
@@ -82,9 +81,15 @@
                         {{member.system.attributes.movement.value}} {{member.system.attributes.movement.unit}}
                     </div>
                 </div>
-
                 {{/each}}
             </nav>
+
+            {{!-- launch party inventory --}}
+            <div style="margin-top: 10px;">
+                <a class="btn-launch-party-inventory">
+                    <i class="fas fa-suitcase" style="margin-right: 5px;"></i>Party Inventory
+                </a>
+            </div>             
         </div>
         <br>
 

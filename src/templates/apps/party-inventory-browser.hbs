@@ -1,13 +1,11 @@
 {{!-- {{log "party-inventory-browser.hbs" this}} --}}
 <div class="party-inventory-browser-sheet">
 
-    {{!-- <div class="general-header" style="display: flex;justify-content: space-between;align-items: center;">
-        {{localize "ARS.party-inventory-browser"}}
-        <div class="refresh-compendiums">
-            <i class="fas fa-sync-alt" data-tooltip="ARS.itembrowser.refreshCompendiums"></i>
+    <div class="general-header" >       
+        <div class="refresh-list">
+            <i class="fas fa-sync-alt" style="margin-right: 10px; cursor: pointer;" data-tooltip="Refresh List"></i>{{localize "ARS.partyInventory.refresh"}}
         </div>
-    </div> --}}
-
+    </div>
 
     {{!-- inventory wrapper --}}
     <div class="category inventory ars_clps_container">
@@ -67,8 +65,8 @@
                             </div>
                         </h4>
                     </div>
-                    <div class="item-owner-totals" data-tooltip="{{itemm.strOwnerTotals}}" style="flex: 3; overflow: hidden">                        
-                        {{item.strOwnerTotals}}                        
+                    <div class="item-owner-totals" style="flex: 3; overflow: hidden">                        
+                        {{{item.strOwnerTotals}}}                        
                     </div>
                 </div>
 

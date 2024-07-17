@@ -630,6 +630,11 @@
             "nonewmembers": "No Other Characters",
             "party": "Party"
         },
+        "partyInventory": {
+            "title": "Party Inventory",
+            "search": "Search/Filter Party Items",
+            "refresh": "Refresh Party Inventory"
+        },
         "patron": "Patron",
         "placeholder": "Enter field",
         "proficiencies": "Proficiencies",
