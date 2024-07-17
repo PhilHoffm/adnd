@@ -43,46 +43,8 @@ export function renderChatMessages(message, html, data) {
     // item saving throw quick nav
     const itemSavingThrowEntries = html.find('.item-save-quicknav');
     itemSavingThrowEntries.click(function (e) {
-        const entryRow = $(this);
-        const characterId = entryRow.attr('data-id');
-        const itemId = entryRow.attr('data-item-id');
-        const actor = game.actors.get(characterId);
-
-        if (!actor) {
-            ui.notifications.error('Actor not found');
-            return;
-        }
-
-        // Open the actor sheet
-        actor.sheet.render(true);
-
-        // Wait for the sheet to render
-        Hooks.once('renderActorSheet', (app, html, data) => {
-            // Activate the inventory tab
-            app.activateTab('items');
-
-            // Scroll to the specific item
-            let itemElement = html.find(`[data-item-id="${itemId}"]`);
-
-            // item found
-            if (itemElement.length) {
-
-                // if inside a collapsed container, open it up!
-                itemElement.closest('.container-collapse').css('display', '');
-
-                // scroll into view and highlight
-                itemElement[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
-                itemElement.addClass('item-save-highlight');
-
-                // self-cleaning
-                setTimeout(function () {
-                    $('.item-save-highlight').removeClass('item-save-highlight');
-                }, 2000);
-            } else {
-                ui.notifications.error('Item not found in inventory');
-            }
-        });
-    });
+       utilitiesManager.navToItem(this);
+    }); 
 }
 
 /**

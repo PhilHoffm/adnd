@@ -459,16 +459,26 @@
             }
 
             .failed-saves-title {
+                padding: 6px;
                 text-align: center;
                 background-color: red;
                 border-radius: 5px;
                 color: white;
             }
             .success-saves-title {
+                padding: 6px;
                 text-align: center;
                 background-color: rgb(19, 116, 6);
                 border-radius: 5px;
                 color: white;
+            }
+
+            .save.item-save-quicknav {
+                cursor: pointer;
+                padding: 3px;
+            }
+            .save.item-save-quicknav:hover {
+                background-color: #ccc;
             }
         }
     }
