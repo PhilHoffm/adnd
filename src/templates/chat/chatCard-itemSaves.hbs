@@ -31,7 +31,7 @@
             <div class="success-saves-title">Success Save List against {{saveType}}</div>
             <div class="save-list">
                 {{#each listSaved as |entry index|}}
-                    <div class="save">
+                    <div class="save item-save-quicknav" data-id="{{@root.actor.id}}">
                         {{entry.item.name}} rolled <a data-tooltip="{{entry.formula}}">
                             {{entry.rolled}}</a> target {{entry.saveTarget}}
                     </div>

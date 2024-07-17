@@ -433,15 +433,15 @@ export class ARSItemBrowser extends Application {
 }
 
 /**
- * @summary: Defines the application for the party inventory overview modal. 
+ * @summary: Defines the application for the party inventory overview modal.
  *           This modal exposes a consolidated list of all party inventry, and provides various other workflow related information/task support.
  *           todo: bulk actions such as deleting groups, identify, move or edit
- *           todo: navigate to item by player/owner via hyperlink click on character name            
+ *           todo: navigate to item by player/owner via hyperlink click on character name
  */
 export class ARSPartyInventoryBrowswer extends Application {
     constructor(app) {
         super(app);
-        this.items = [];        
+        this.items = [];
     }
 
     static get defaultOptions() {
@@ -452,9 +452,9 @@ export class ARSPartyInventoryBrowswer extends Application {
             classes: ['ars', 'party-inv-browser'],
             title: 'Party Inventory Browser',
             template: 'systems/ars/templates/apps/party-inventory-browser.hbs',
-            width: 650,
-            height: 500,
-            scrollY: ['.filter-list', '.item-list']             
+            width: 1200,
+            height: 950,
+            scrollY: ['.filter-list', '.item-list']
         });
     }
 
@@ -464,6 +464,7 @@ export class ARSPartyInventoryBrowswer extends Application {
 
         // data.documentTypes = ['all', ...game.system.documentTypes.Item];
         const docTypes = ['all', ...Object.keys(game.system.documentTypes.Item)];
+
         // Convert the array to an object with keys and values being the same
         data.documentTypes = docTypes.reduce((acc, type) => {
             acc[type] = utilitiesManager.capitalize(type);
@@ -488,6 +489,7 @@ export class ARSPartyInventoryBrowswer extends Application {
 
             for (let item of _actor.inventoryItems) {
                 let name = item.name;
+                let id = item.id;
                 let type = item.type;
                 let img = item.img;
                 let identified = item.system.attributes.identified;
@@ -514,20 +516,28 @@ export class ARSPartyInventoryBrowswer extends Application {
                 }
 
                 // Accumulate weight/quantity
-                existingItem.weight += weight;                
+                existingItem.weight += weight;
                 existingItem.total += quantity;
 
                 // Add or update the item count for the current actor
-                if (!existingItem.owners[_actor.name]) {
-                    existingItem.owners[_actor.name] = 0;
+                if (!existingItem.owners[_actor.id]) {
+                    existingItem.owners[_actor.id] = {
+                        actorId: _actor.id,
+                        actorName: _actor.name,
+                        itemId: id,
+                        quantity: 0,
+                    };
                 }
-                existingItem.owners[_actor.name] += item.system.quantity;
+                existingItem.owners[_actor.id].quantity += item.system.quantity;
             }
         }
 
         partyInventory.forEach((item) => {
-            item.strOwnerTotals = Object.entries(item.owners)
-                .map(([owner, quantity]) => `${owner} ${quantity}`)
+            item.strOwnerTotals = Object.values(item.owners)
+                .map(
+                    ({ actorId, actorName, itemId, quantity }) =>
+                        `<a class="party-inv-actor-item" data-id="${actorId}" data-item-id="${itemId}">${actorName} ${quantity}</a>`
+                )
                 .join(', ');
         });
 
@@ -545,7 +555,9 @@ export class ARSPartyInventoryBrowswer extends Application {
         let searchControls = html.find('.pnl_search_controls'),
             selFilter = html.find('.sel_inventory_filter'),
             txtSearch = html.find('.txt_inventory_search'),
-            btnToggleSearchControls = html.find('.btn_toggle_search');
+            btnToggleSearchControls = html.find('.btn_toggle_search'),
+            btnRefresh = html.find('.refresh-list'),
+            btnActorItem = html.find('.party-inv-actor-item');
 
         // toggle panel
         btnToggleSearchControls.click(function () {
@@ -663,6 +675,16 @@ export class ARSPartyInventoryBrowswer extends Application {
                     }
                 });
             }
+        });
+
+        // quick navigate to item
+        btnActorItem.click(function () {
+            utilitiesManager.navToItem(this);
+        });
+
+        // rebuild party inventory
+        btnRefresh.click(() => {
+            this.render(true); 
         });
     } // end activeListeners
 
