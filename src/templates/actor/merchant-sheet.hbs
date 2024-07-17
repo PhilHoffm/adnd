@@ -19,15 +19,13 @@
                         <label
                             data-tooltip="When selling to player the percent markup or reduction (negative number)">Sell
                             Markup</label>
-                        <input type="number" name="system.markup.sell" class="set-sell-markup"
-                            value="{{actor.system.markup.sell}}" step="10" />
+                        <div>{{actor.system.markup.sell}}</div>
                     </div>
                     <div class="form-group">
                         <label
                             data-tooltip="When buying from player, the percent markup or reduction (negative number)">Buy
                             Markup</label>
-                        <input type="number" name="system.markup.buy" class="set-buy-markup"
-                            value="{{actor.system.markup.buy}}" step="10" />
+                        <div>{{actor.system.markup.buy}}</div>
                     </div>
 
                 </div>
@@ -132,15 +130,46 @@
                 </div>
             </div>
 
+            {{!-- configuration tab --}}
             <div class="tab details" data-group="primary" data-tab="details">
-                <div class="npc-header-fields">
-                    <input class="actorname" name="name" type="text" value="{{actor.name}}" placeholder="Name" />
+                <div>
+                    <div class="npc-header-fields">
+                        <div class="general-header">{{localize 'ARS.name'}}</div>
+                        <input class="actorname" name="name" type="text" value="{{actor.name}}" placeholder="Name" />
+                    </div>
+                    <div class="flexrow">
+                        <div class="general-header">Merchant Information</div>
+                    </div>
+                    <div class="flexrow">
+                        <div>
+                            <label
+                                data-tooltip="When selling to player the percent markup or reduction (negative number)">Sell
+                                Markup</label>
+                            <input type="number" name="system.markup.sell" class="set-sell-markup"
+                                value="{{actor.system.markup.sell}}" step="10" />
+                        </div>
+                        <div>
+                            <label
+                                data-tooltip="When buying from player, the percent markup or reduction (negative number)">Buy
+                                Markup</label>
+                            <input type="number" name="system.markup.buy" class="set-buy-markup"
+                                value="{{actor.system.markup.buy}}" step="10" />
+                        </div>
+                    </div>
+                    <div class="flexrow">
+                        <div class="market-cansell-label">{{localize "ARS.market.canSell"}}</div>
+                        <div><input type="checkbox" name="system.market.canSell"
+                                {{ checked actor.system.market.canSell }} />
+                        </div>
+                        <div class="market-cansell-label">{{localize "ARS.market.canBuy"}}</div>
+                        <div><input type="checkbox" name="system.market.canBuy"
+                                {{ checked actor.system.market.canBuy }} />
+                        </div>
+                    </div>
                 </div>
             </div>
-
         </section>
 
     </form>
-    <div {{!-- style="padding:5px; background: url('systems/ars/assets/system/shop-footer.webp') no-repeat center center;background-size: cover;"> --}}
-        style="padding: 5px;"> </div>
+    <div style="padding: 5px;"> </div>
 </div>

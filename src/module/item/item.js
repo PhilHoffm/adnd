@@ -55,6 +55,19 @@ export class ARSItem extends Item {
             }
         }
     }
+
+    /**@override to allow view of merchant items */
+    testUserPermission(user, permission, options) {
+        if (game.user.isGM) {
+            return super.testUserPermission(user, permission, options);
+        } else if (this?.actor?.type == 'merchant') {
+            if ([CONST.DOCUMENT_OWNERSHIP_LEVELS.LIMITED, 'LIMITED'].includes(permission) && !options) {
+                return this.permission >= CONST.DOCUMENT_OWNERSHIP_LEVELS.LIMITED;
+            }
+        }
+        return super.testUserPermission(user, permission, options);
+    }
+
     /**
      * Augment the basic Item data model with additional dynamic data.
      */

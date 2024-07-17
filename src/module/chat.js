@@ -16,6 +16,7 @@ import { ARSRollAttack, ARSRollDamage } from './dice/rolls.js';
  * @param {*} data
  */
 export function renderChatMessages(message, html, data) {
+    
     // console.log("chat.js", "-------------------renderChatMessages-----------------------", { message, html, data });
 
     // hide buttons for non-owners of the chatCard
@@ -41,39 +42,9 @@ export function renderChatMessages(message, html, data) {
 
     // item saving throw quick nav
     const itemSavingThrowEntries = html.find('.item-save-quicknav');
-    itemSavingThrowEntries.click(function (e){
-        const entryRow = $(this);
-        const characterId = entryRow.attr('data-id');
-        const itemId = entryRow.attr('data-item-id');
-        const actor = game.actors.get(characterId);
-        
-        if (!actor) {
-            ui.notifications.error('Actor not found');
-            return;
-        }
-    
-        // Open the actor sheet
-        actor.sheet.render(true);
-    
-        // Wait for the sheet to render
-        Hooks.once('renderActorSheet', (app, html, data) => {
-            // Activate the inventory tab
-            app.activateTab('items');
-    
-            // Scroll to the specific item
-            let itemElement = html.find(`[data-item-id="${itemId}"]`);
-            if (itemElement.length) {
-                itemElement[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
-                $(itemElement).addClass('item-save-highlight');
-                setTimeout(function (){
-                    $('.item-save-highlight').removeClass('item-save-highlight');
-                }, 2000);
-            } else {
-                ui.notifications.error('Item not found in inventory');
-            }
-        });
-
-    });
+    itemSavingThrowEntries.click(function (e) {
+       utilitiesManager.navToItem(this);
+    }); 
 }
 
 /**
@@ -274,14 +245,22 @@ export function updateForNPCIdentification(message, html) {
 
 // toggle between long/short spell description
 export function _onToggleCardDescription(event) {
-    const element = event.currentTarget;
-    // toggle FA icon
-    $(element).find('.fas').toggleClass('fa-compress-alt fa-expand-alt');
 
-    const desc = $(element).parents('.chatCard-description');
-    // desc.find(".chatCard-expand-view").toggleClass('fa-compress-alt fa-expand-alt');
+    // target and elements
+    const element = $(event.currentTarget);
+    const parentCard = element.closest('.popoutCard');
+    const desc = $(element).parents('.chatCard-description');    
     const shortDesc = desc.find('.chatCard-description-short');
     const fullDesc = desc.find('.chatCard-description-full');
+    const icon = element.find('.fas');     
+
+    // toggle FA icon
+    icon.toggleClass('fa-compress-alt fa-expand-alt');
+
+    // when expanding details WHACK the height - this will give you a single click 'see all' workflow rather than fighting that dumb scroll/resize issue    
+    parentCard.css('height', '');
+ 
+    // toggle views
     shortDesc.toggle();
     fullDesc.toggle();
 }
@@ -294,10 +273,12 @@ export function _onToggleCardDescription(event) {
  * @param {*} event
  */
 export async function chatAction(event) {
+     
     console.log('chat.js chatAction - START', { event }, this);
     event.preventDefault();
     const element = event.currentTarget;
     const dataset = element.dataset;
+    
     // console.log("chat.js chatAction", { element, dataset });
     // const acLocation = element.closest('.card-buttons').querySelector('select[name="ac-location"]')?.value;
 
@@ -402,11 +383,41 @@ export async function chatAction(event) {
 
     console.log('item.js chatAction', { sourceActor, sourceToken, sourceAction, sourceItem, performAction });
 
+    // for programatic triggered events!
+    if (!event.clientX) { 
+        event.clientX = event.currentTarget.getBoundingClientRect().x;
+        event.clientY = event.currentTarget.getBoundingClientRect().y;
+    }
+
     switch (performAction) {
+
+        // todo: bulk action experimental
+        case 'attack-all':
+        case 'damage-all':
+        case 'cast-all':
+        case 'effect-all':
+        case 'bulk-all': {
+            const container =  $(element).closest('.flexcol');
+            const btnActions = container.find('[data-action]').not('.bulk'); // all actions
+            const btnAttackActions = btnActions.filter('[data-action="action-attack-roll"]'); // definitely
+            const btnDamageActions = btnActions.filter('[data-action="action-damage-roll"]'); // definitely
+            const btnCastActions = btnActions.filter('[data-action="cast-roll"]'); // not very usefull
+            const btnEffectActions = btnActions.filter('[data-action="action-effect-roll"]'); // maybe            
+            const btnBulkActions =
+                   performAction === 'attack-all' ? btnAttackActions 
+                 : performAction === 'damage-all' ? btnDamageActions 
+                 : performAction === 'cast-all' ? btnCastActions  
+                 : performAction === 'effect-all' ? btnEffectActions  
+                 : btnActions;
+
+            btnBulkActions.click();
+            break;
+        }
+
         case 'action-attack-roll':
             const diceAction = await new ARSDice(sourceToken?.object ?? sourceActor, sourceAction, { event }).makeActionAttack(
                 slotInfo
-            );
+            );            
             break;
 
         case 'action-damage-roll':

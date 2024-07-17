@@ -73,22 +73,33 @@ export class ARSMerchantSheet extends ActorSheet {
         context.actor = this.actor;
         context.customer = this.customer.actor;
         //
-        this.sellingList = this.calculateItemCosts(this.actor.items, this.actor.system.markup.sell);
+        this.sellingList = this.calculateItemCosts(
+            this.actor.system.market.canSell,
+            this.actor.items,
+            this.actor.system.markup.sell
+        );
         context.items = this.sellingList;
 
         // customer items
-        this.playerItems = this.calculateItemCosts(this.customer.actor.inventoryCarried, this.actor.system.markup.buy);
+        this.playerItems = this.calculateItemCosts(
+            this.actor.system.market.canBuy,
+            this.customer.actor.inventoryCarried,
+            this.actor.system.markup.buy
+        );
         context.playerItems = this.playerItems;
         return context;
     }
 
     /**
+     *
      * calculate costs of each item using markup and sort
      *
-     * @param {*} markup
+     * @param {Boolean} canProcess - pass market.canSell, market.canBuy
+     * @param {Array} items
+     * @param {Number} markup - percent markup
      * @returns
      */
-    calculateItemCosts(items, markup) {
+    calculateItemCosts(canProcess, items, markup) {
         function sortByItemName(arr) {
             return arr.sort((a, b) => {
                 const nameA = a.item.name.toUpperCase();
@@ -118,7 +129,8 @@ export class ARSMerchantSheet extends ActorSheet {
         for (const item of items) {
             if (item.type == 'currency' && !game.user.isGM) continue;
             const cost = Math.round(calculateMarkupPrice(item.system.cost.value, markup));
-            const canSell = (item.system.quantity > 0 && cost > 0) || game.user.isGM;
+            // let GM always sell/buy but others abide by settings
+            const canSell = canProcess ? (item.system.quantity > 0 && cost > 0) || game.user.isGM : game.user.isGM;
             sellingList.push({ item, cost, canSell });
         }
         const list = sortByItemName(sellingList);
@@ -159,23 +171,23 @@ export class ARSMerchantSheet extends ActorSheet {
     }
 
     async _onViewItem(event, type) {
-        if (game.user.isGM) {
-            const element = event.currentTarget;
-            const li = element.closest('li');
-            const itemId = li.dataset.itemId;
-            let actor = this.actor;
-            let entry = this.sellingList.find((ent) => ent.item.id == itemId);
-            if (type == 'customer') {
-                entry = this.playerItems.find((ent) => ent.item.id == itemId);
-                actor = this.customer.actor;
-            }
-
-            if (!entry?.item) {
-                ui.notifications.error(`Item cannot be found in ${actor.name} inventory.`);
-                return;
-            }
-            entry.item.sheet.render(true);
+        // if (game.user.isGM) {
+        const element = event.currentTarget;
+        const li = element.closest('li');
+        const itemId = li.dataset.itemId;
+        let actor = this.actor;
+        let entry = this.sellingList.find((ent) => ent.item.id == itemId);
+        if (type == 'customer') {
+            entry = this.playerItems.find((ent) => ent.item.id == itemId);
+            actor = this.customer.actor;
         }
+
+        if (!entry?.item) {
+            ui.notifications.error(`Item cannot be found in ${actor.name} inventory.`);
+            return;
+        }
+        entry.item.sheet.render(true);
+        // }
     }
     /**
      * Handle buy item button clicks.

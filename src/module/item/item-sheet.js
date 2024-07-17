@@ -95,6 +95,7 @@ export class ARSItemSheet extends ItemSheet {
 
         return super.isEditable;
     }
+
     /** @override */
     async getData() {
         const variant = parseInt(game.ars.config.settings.systemVariant) ?? 0;
@@ -304,7 +305,7 @@ export class ARSItemSheet extends ItemSheet {
             const againstType = await dialogManager.promptItemSaveType();
             if (againstType >= 0) this.item.itemSave(againstType);
         });
-        
+
         // Update sub-items on items
         html.find('.item-delete').click((event) => this._confirmItemDelete(event));
         // Update sub-items on items
@@ -946,32 +947,6 @@ export class ARSItemSheet extends ItemSheet {
                 break;
         }
     }
-
-    // async _onManage_action(event) {
-    //     // console.log("item-sheet.js _onManage_action", { event });
-
-    //     event.preventDefault();
-    //     const element = event.currentTarget;
-    //     // const item = this.object;
-    //     const dataset = element.dataset;
-    //     const actionToPerform = dataset.action;
-    //     const li = element.closest('li');
-    //     // const index = li.dataset.id;
-    //     // const actionId = li.dataset.actionId;
-    //     // const actionGroup = li.dataset.actionGroup || "";
-
-    //     const actionInfo = {
-    //         index: 0,
-    //         actionGroup: '',
-    //         actionId: '',
-    //     };
-
-    //     actionInfo.actionId = li.dataset.actionId;
-    //     actionInfo.index = li.dataset.id;
-    //     actionInfo.actionGroup = li.dataset.actionGroup || '';
-
-    //     return actionManager.onManage_action(this.item, actionToPerform, actionInfo);
-    // }
 
     /**
      * Confirm a click to delete item

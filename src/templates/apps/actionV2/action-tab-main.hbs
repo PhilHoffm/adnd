@@ -114,6 +114,7 @@
                 </li>
             </div>
         </div>
+    </div>
 {{/includes}}
 
 {{#includes action.type "cast||castmelee||castranged||melee||ranged||thrown||use"}}
@@ -301,7 +302,8 @@
 
             {{/if}}
             {{#if (eq action.castShape.shape.type 'cone')}}
-                <select class="action-coneShape-type" style="flex: 0 0 100px;width: 100px;" name="castShape.coneShape.type">
+                <select class="action-coneShape-type" style="flex: 0 0 100px;width: 100px;"
+                    name="castShape.coneShape.type">
                     {{selectOptions config.targetShapeConeType selected=action.castShape.coneShape.type localize=true}}
                 </select>
                 {{#if (eq action.castShape.coneShape.type 'ratio')}}
@@ -499,16 +501,17 @@
                         </select>
                     </div>
                     <div style="flex-grow: 2;" class="value">
-                         <div class="cm-toolbar">
+                        <div class="cm-toolbar">
                             <button id="format-code">Format Code</button>
                             <button id="close">Close</button>
                         </div>
-                        <textarea class="code-editor effect-editor action-effect-value" type="text" name="effect.changes.{{i}}.value"
-                            value="{{change.value}}">{{change.value}}</textarea>
+                        <textarea class="code-editor effect-editor action-effect-value" type="text"
+                            name="effect.changes.{{i}}.value" value="{{change.value}}">{{change.value}}</textarea>
                     </div>
                     <div class="effect-controls" style="flex: 0 0 40px;">
                         <a class="effect-control" data-action="delete"><i class="fas fa-trash"></i></a>
-                        <a class="effect-control cm-launch" title="Launch Code Editor" style="margin-right: 3px;" data-action="edit"><i class="fas fa-edit"></i></a>
+                        <a class="effect-control cm-launch" title="Launch Code Editor" style="margin-right: 3px;"
+                            data-action="edit"><i class="fas fa-edit"></i></a>
                     </div>
                 </li>
             {{/each}}

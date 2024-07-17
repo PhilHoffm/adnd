@@ -669,7 +669,7 @@
         "sa": "SA",
         "save": "Save",
         "save-item": "Item Save",
-        "save-item-all": "Item Saves",
+        "save-item-all": "Items",
         "saves": "Saves",
         "saveTypes": {
             "abbr": {
@@ -770,6 +770,10 @@
             "any": "Any Targets",
             "self": "Self Only",
             "single": "Single Only"
+        },
+        "market": {
+            "canSell": "Can Sell Items",
+            "canBuy": "Can Buy Items"
         },
         "targetShape": {
             "circle": "Circle",

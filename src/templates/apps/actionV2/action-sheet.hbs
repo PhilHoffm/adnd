@@ -13,7 +13,7 @@
             <a class="item tab-item" data-tab="description" data-tooltip="{{ localize "ARS.tabs.description" }}">
                 <i class="fas fa-feather"></i>
             </a>
-
+        </div>
     </nav>
 
     <section class="sheet-body">
@@ -25,19 +25,17 @@
         {{!-- tab description --}}
         <div class="tab description" data-group="primary" data-tab="description">
 
-            {{#includes action.type 'cast||castmelee||castranged'}}
-                <div class="general-header" data-tooltip="Shown when cast">
-                    {{localize "ARS.details"}}
-                </div>
-                <div class="short-editor" style=" min-width: 400px;">
-                    {{editor enrichedMisc target="misc" button=true editable=isEditable }}
-                </div>
-            {{/includes}}
+            <div class="general-header" data-tooltip="Shown when cast or attack made">
+                {{localize "ARS.details"}}
+            </div>
+            <div class="short-editor" style="min-width: 400px;">
+                {{editor enrichedMisc target="misc" button=true editable=isEditable }}
+            </div>
 
-            <div class="general-header">{{localize "ARS.description"}}</div>
+            {{!-- <div class="general-header">{{localize "ARS.description"}}</div>
             <div class="description-text" style="min-width: 400px;">
                 {{editor enrichedDesc target="description" button=true editable=isEditable }}
-            </div>
+            </div> --}}
         </div>
     </section>
 

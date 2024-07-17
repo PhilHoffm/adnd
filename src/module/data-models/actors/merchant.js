@@ -18,6 +18,10 @@ export default class ARSActorMerchantData extends actorDataSchema {
                 buy: new fields.NumberField({ integer: true, require: true, initial: -20, default: -20 }),
                 sell: new fields.NumberField({ integer: true, require: true, initial: 20, default: 20 }),
             }),
+            market: new fields.SchemaField({
+                canSell: new fields.BooleanField({ initial: true, default: true }),
+                canBuy: new fields.BooleanField({ initial: true, default: true }),
+            }),
         });
     }
 }

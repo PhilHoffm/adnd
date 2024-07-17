@@ -1859,6 +1859,53 @@ export function escapeRegExp(string) {
 }
 
 /**
+ * @summary: Navigate to item by id and scroll the item into view
+ * @param {*} node - dom node containing the required data in order to perform the task
+ * @returns 
+ */
+export async function navToItem(node) {
+    const entry = $(node);
+    const characterId = entry.attr('data-id');
+    const itemId = entry.attr('data-item-id');
+    const actor = game.actors.get(characterId);
+
+    if (!actor) {
+        ui.notifications.error('Actor not found');
+        return;
+    }
+
+    // Open the actor sheet
+    actor.sheet.render(true);
+
+    // Wait for the sheet to render
+    Hooks.once('renderActorSheet', (app, html, data) => {
+        // Activate the inventory tab
+        app.activateTab('items');
+
+        // Scroll to the specific item
+        let itemElement = html.find(`[data-item-id="${itemId}"]`);
+0
+        // item found
+        if (itemElement.length) {
+
+            // if inside a collapsed container, open it up!
+            itemElement.closest('.container-collapse').css('display', '');
+
+            // scroll into view and highlight
+            itemElement[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+            itemElement.addClass('item-save-highlight');
+
+            // self-cleaning
+            setTimeout(function () {
+                $('.item-save-highlight').removeClass('item-save-highlight');
+            }, 2000);
+        } else {
+            ui.notifications.error('Item not found in inventory');
+        }
+    });
+  }
+
+/**
  *
  * Find a item name/type match in current inventory of actor if it exists
  *
@@ -1909,7 +1956,7 @@ export function findSimilarItem(
 
     // if only matching a item, only look at specific attribute types, not everything
     if (
-        (itemToMatch.system.attributes?.type != '' || itemToMatch.system.attributes?.subtype != '') &&
+        (itemToMatch.system?.attributes?.type != '' || itemToMatch.system.attributes?.subtype != '') &&
         !matchToType &&
         !['type', 'subtype'].some((attr) =>
             attributeTypes.includes(itemToMatch?.system?.attributes?.[attr]?.toLowerCase() ?? '')
