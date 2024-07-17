@@ -3566,7 +3566,7 @@ th.npc-data-label {
 .chat-message .message-content .chatCard-itemSaves .save-list .item-save-quicknav:hover,
 .app.window-app.ars .window-content .chatCard-itemSaves .save-list .item-save-quicknav:hover,
 .app.window-app.ars .message-content .chatCard-itemSaves .save-list .item-save-quicknav:hover {
-  background-color: var(--ars_highlight);
+  background-color: #a2a6ad;
 }
 .chat-message .window-content .chatCard-itemSaves .save-list div:nth-of-type(odd),
 .chat-message .message-content .chatCard-itemSaves .save-list div:nth-of-type(odd),
@@ -3584,6 +3584,7 @@ th.npc-data-label {
 .chat-message .message-content .chatCard-itemSaves .failed-saves-title,
 .app.window-app.ars .window-content .chatCard-itemSaves .failed-saves-title,
 .app.window-app.ars .message-content .chatCard-itemSaves .failed-saves-title {
+  padding: 6px;
   text-align: center;
   background-color: red;
   border-radius: 5px;
@@ -3593,10 +3594,18 @@ th.npc-data-label {
 .chat-message .message-content .chatCard-itemSaves .success-saves-title,
 .app.window-app.ars .window-content .chatCard-itemSaves .success-saves-title,
 .app.window-app.ars .message-content .chatCard-itemSaves .success-saves-title {
+  padding: 6px;
   text-align: center;
   background-color: rgb(19, 116, 6);
   border-radius: 5px;
   color: white;
+}
+.chat-message .window-content .chatCard-itemSaves .save.item-save-quicknav,
+.chat-message .message-content .chatCard-itemSaves .save.item-save-quicknav,
+.app.window-app.ars .window-content .chatCard-itemSaves .save.item-save-quicknav,
+.app.window-app.ars .message-content .chatCard-itemSaves .save.item-save-quicknav {
+  cursor: pointer;
+  padding: 3px;
 }
 
 .item-save-highlight {
