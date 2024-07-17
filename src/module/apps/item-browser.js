@@ -452,8 +452,8 @@ export class ARSPartyInventoryBrowswer extends Application {
             classes: ['ars', 'party-inv-browser'],
             title: 'Party Inventory Browser',
             template: 'systems/ars/templates/apps/party-inventory-browser.hbs',
-            width: 650,
-            height: 500,
+            width: 1200,
+            height: 950,
             scrollY: ['.filter-list', '.item-list']
         });
     }
@@ -536,7 +536,7 @@ export class ARSPartyInventoryBrowswer extends Application {
             item.strOwnerTotals = Object.values(item.owners)
                 .map(
                     ({ actorId, actorName, itemId, quantity }) =>
-                        `<a class="party-inv-actor-item" data-actor-id="${actorId}" data-item-id="${itemId}">${actorName} ${quantity}</a>`
+                        `<a class="party-inv-actor-item" data-id="${actorId}" data-item-id="${itemId}">${actorName} ${quantity}</a>`
                 )
                 .join(', ');
         });
@@ -556,6 +556,7 @@ export class ARSPartyInventoryBrowswer extends Application {
             selFilter = html.find('.sel_inventory_filter'),
             txtSearch = html.find('.txt_inventory_search'),
             btnToggleSearchControls = html.find('.btn_toggle_search'),
+            btnRefresh = html.find('.refresh-list'),
             btnActorItem = html.find('.party-inv-actor-item');
 
         // toggle panel
@@ -679,6 +680,11 @@ export class ARSPartyInventoryBrowswer extends Application {
         // quick navigate to item
         btnActorItem.click(function () {
             utilitiesManager.navToItem(this);
+        });
+
+        // rebuild party inventory
+        btnRefresh.click(() => {
+            this.render(true); 
         });
     } // end activeListeners
 
