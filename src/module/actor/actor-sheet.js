@@ -677,7 +677,39 @@ export class ARSActorSheet extends ActorSheet {
             btnItemQuantity = html.find('.item-quantity-control'),
             btnCharacterBrowserDirector = html.find('.character-browser-director'),
             btnCreateItem = html.find('.item-create'),
-            btnLearnMagic = html.find('.btn-learn-magic');
+            btnLearnMagic = html.find('.btn-learn-magic'),
+            itemmImageSelect = html.find('.item-image');
+
+        // todo: move somewhere else - make more general system that can be consumed/setup from anywhere
+        // todo: find way to tighten up the event binding
+        // usage: ctrl+click the item image (it will light up orange) - repeat - when ready to delete, either shift + del key OR use context menu
+        // bulk delete prototype
+        window.bulkSelection = [];
+        itemmImageSelect.click(function () {
+            if (event.ctrlKey) {
+                const itemId = $(this).parent().attr('data-item-id');
+                $(this).parent().addClass('item-save-highlight');
+                window.bulkSelection.push(itemId);
+            } else {
+                $('.item-save-highlight').removeClass('item-save-highlight');
+                window.bulkSelection = [];
+            }
+        });
+        $('body')
+            .off('keyup.bulkDelete')
+            .on('keyup.bulkDelete', function (event) {
+                // shift + delete key - confirm and nuke all actor items using the array of item id's
+                if (event.shiftKey && event.keyCode === 46) {
+                    if (confirm(`Are you sure you want to delete these ${window.bulkSelection.length} Items`)) {
+                        window.bulkSelection.forEach(async (itemId) => {
+                            const item = actor.items.get(itemId);
+                            if (item) {
+                                await item.delete();
+                            }
+                        });
+                    }
+                }
+            });
 
         // do this so the search box is default collapsed view
         searchControls.toggle();
@@ -845,9 +877,8 @@ export class ARSActorSheet extends ActorSheet {
             });
 
             // preview an item
-            btnItemPreview.click((event) => {                
-
-                const element = event.currentTarget;                
+            btnItemPreview.click((event) => {
+                const element = event.currentTarget;
                 const li = element.closest('li');
                 const item = this.actor.getEmbeddedDocument('Item', li.dataset.id);
                 const editable = event.ctrlKey === true;
@@ -858,8 +889,8 @@ export class ARSActorSheet extends ActorSheet {
                     ui.notifications.error(`Item cannot be found in inventory.`);
                     return;
                 }
-                item.sheet.render(true, { 
-                    editable: editable 
+                item.sheet.render(true, {
+                    editable: editable
                 });
             });
 
@@ -1339,8 +1370,13 @@ export class ARSActorSheet extends ActorSheet {
                             'Confirm Delete'
                         )
                     ) {
-                        // item.delete();
-                        this.actor.deleteEmbeddedDocuments('Item', [item.id]);
+                        if (window.bulkSelection.length) {
+                            window.bulkSelection.forEach(async (itemId) => {
+                                await this.actor.deleteEmbeddedDocuments('Item', [itemId]);
+                            });
+                        } else {
+                            this.actor.deleteEmbeddedDocuments('Item', [item.id]);
+                        }
                     }
 
                     break;
