@@ -150,6 +150,7 @@ textarea {
   color: var(--color-text-dark-primary);
 }
 
+.dialog-content input,
 input[type=range],
 input[name=casting] {
   background: transparent;
@@ -279,6 +280,18 @@ ol#combat-tracker .combatant {
 
 .party-inventory-browser-sheet .item-entry {
   overflow: hidden;
+}
+
+button.chatCard-button.bulk {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 6px;
+  margin-right: -3px;
+}
+
+.filepicker .standard-form .form-group > label {
+  color: black !important;
 }
 
 .window-app {
@@ -3374,6 +3387,10 @@ th.npc-data-label {
   background: var(--ars_action_title);
   border-radius: 8px;
   color: white;
+  overflow: hidden;
+  word-wrap: break-word;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .chat-message .window-content .chatCard-description,
 .chat-message .message-content .chatCard-description,
@@ -3451,6 +3468,7 @@ th.npc-data-label {
   background-color: transparent;
   border-radius: 5px;
   margin-right: 2px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 .chat-message .window-content .a25-image img,
 .chat-message .message-content .a25-image img,

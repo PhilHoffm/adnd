@@ -499,13 +499,19 @@ export class ARSRollAttack extends ARSRollCombat {
         let bonusFormula = [];
         switch (this.attackType) {
             case 'melee':
-                if (this.actor.system.abilities.str.hit) bonusFormula.push('@abilities.str.hit');
+                if (this.actor.system.abilities.str.hit) {
+                    if (!this.action || (this.action && this.action.ability == 'str')) bonusFormula.push('@abilities.str.hit');
+                }
                 break;
             case 'thrown':
             case 'ranged':
-                if (this.attackType === 'thrown' && this.actor.system.abilities.str.hit)
-                    bonusFormula.push('@abilities.str.hit');
-                if (this.actor.system.abilities.dex.missile) bonusFormula.push('@abilities.dex.missile');
+                if (this.attackType === 'thrown' && this.actor.system.abilities.str.hit) {
+                    if (!this.action || (this.action && this.action.ability == 'str')) bonusFormula.push('@abilities.str.hit');
+                }
+                if (this.actor.system.abilities.dex.missile) {
+                    if (!this.action || (this.action && this.action.ability == 'dex'))
+                        bonusFormula.push('@abilities.dex.missile');
+                }
                 break;
             default:
                 break;
@@ -1378,7 +1384,7 @@ export class ARSRollSkill extends ARSRollCombat {
         const actor = this.actor;
         const skill = this.skill;
         const skillName = skill.name.toLowerCase();
-        const tblDexMods = ARS.thiefSkillDexAdjustments[this.variant === 0 ? 0 : 1]; // variant 1 & 2 share the same table          
+        const tblDexMods = ARS.thiefSkillDexAdjustments[this.variant === 0 ? 0 : 1]; // variant 1 & 2 share the same table
         const skillIndexDexMods = tblDexMods[0]?.indexOf(skillName);
 
         // thieving skill dexterity adjustments (for v2 this is table 28)
@@ -1391,10 +1397,10 @@ export class ARSRollSkill extends ARSRollCombat {
             bonusFormula.push(`@${formulaKey}`);
             rollData[formulaKey] = formulaValue;
         }
-        
+
         // thieving skill - bonus for not wearing armor
-        // note: penalties for leather/elven chain/ect need to be setup on the armor itself        
-        const noArmor = !actor.wearingArmor;                 
+        // note: penalties for leather/elven chain/ect need to be setup on the armor itself
+        const noArmor = !actor.wearingArmor;
         if (noArmor) {
             const noArmorModfier = ARS.thiefNoArmorAdjustments[skillName][this.variant];
             const formulaKey = `rogue_armor_mod`;
