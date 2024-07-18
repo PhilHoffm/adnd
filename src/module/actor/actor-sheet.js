@@ -166,7 +166,12 @@ export class ARSActorSheet extends ActorSheet {
     _handleOnDrop(event, data) {
         // Handle different data types
         console.log('actor-sheet.js _handleOnDrop', { event, data });
-        switch (data.type) {
+
+        // ! bulk selection support
+        // todo: what I'd really like is for it to always be an array of items, even when a single item ... later
+        const type = data.type || data.items[0].type;
+
+        switch (type) {
             case 'ActiveEffect':
                 return this._onDropActiveEffect(event, data);
             case 'Actor':
@@ -318,64 +323,80 @@ export class ARSActorSheet extends ActorSheet {
          *
          */
 
-        const sourceActor = await getSourceActor(data.actorUuid);
-        const droppedItem = await getItemFromUuid(data.uuid);
-        // const item = await getItemFromUuid(data.uuid);
-        if (
-            data.type === ITEM_TYPE.GENERIC &&
-            this.actor.isOwner &&
-            sourceActor != this.actor &&
-            droppedItem.type !== 'bundle'
-        ) {
-            if (droppedItem) {
-                // await super._onDropItem(event, data);
-                const loot = await handleLootItem.call(this, event, data, sourceActor, droppedItem);
-                delete loot.data.uuid;
-                await super._onDropItem(event, loot.data);
-                await handleSourceActor.call(this, sourceActor, loot.item, loot.count);
-            }
-            return;
-        } else if (data.type === ITEM_TYPE.GENERIC && data.loot && sourceActor != this.actor) {
-            this.actor.isLooting = true;
-            if (droppedItem) {
-                const loot = await handleLootItem.call(this, event, data, sourceActor, droppedItem);
-                delete loot.data.uuid;
-                await super._onDropItem(event, loot.data);
-                await handleSourceActor.call(this, sourceActor, loot.item, loot.count);
-            }
-            this.actor.isLooting = false;
-            return;
-        } else if (data.type === ITEM_TYPE.GENERIC && sourceActor != this.actor) {
-            // const item = await getItemFromUuid(data.uuid);
-            if (droppedItem.type === ITEM_TYPE.BUNDLE) {
-                await this.handleDroppedBundle(droppedItem);
-                return null;
-            } else if (droppedItem && droppedItem.type === ITEM_TYPE.CURRENCY && sourceActor != this.actor) {
-                // Handle currency combining...
-                // allow combining same currency by dropping it on other
-                // Get the drop target
-                const dropTarget = event.target.closest('[data-item-id]');
-                const targetId = dropTarget ? dropTarget.dataset.itemId : null;
-                // get everything but the thing we're dropping
-                const siblings = this.actor.items.filter((i) => {
-                    return i._id !== droppedItem._id;
-                });
-                const target = siblings.find((s) => s._id === targetId);
-                if (target && target.type === 'currency' && target.system.cost.currency === droppedItem.system.cost.currency) {
-                    target.update({
-                        'system.quantity': target.system.quantity + droppedItem.system.quantity,
-                    });
-                    this.actor.deleteEmbeddedDocuments('Item', [droppedItem.id]);
+        // ! bulk selection support
+        // todo: I want this sucker to always be an array, even when 1 item
+        let itemsToProcess = [];
+        if (data.items) {
+            itemsToProcess = data.items;
+        } else {
+            itemsToProcess = [data];
+        }
+
+        // for each item in the collection ... do your drop
+        for (const itemData of itemsToProcess) {
+            const sourceActor = await getSourceActor(itemData.actorUuid);
+            const droppedItem = await getItemFromUuid(itemData.uuid);
+
+            if (
+                data.type === ITEM_TYPE.GENERIC &&
+                this.actor.isOwner &&
+                sourceActor != this.actor &&
+                droppedItem.type !== 'bundle'
+            ) {
+                if (droppedItem) {
+                    // await super._onDropItem(event, data);
+                    const loot = await handleLootItem.call(this, event, data, sourceActor, droppedItem);
+                    delete loot.data.uuid;
+                    await super._onDropItem(event, loot.data);
+                    await handleSourceActor.call(this, sourceActor, loot.item, loot.count);
+                }
+                return;
+            } else if (data.type === ITEM_TYPE.GENERIC && data.loot && sourceActor != this.actor) {
+                this.actor.isLooting = true;
+                if (droppedItem) {
+                    const loot = await handleLootItem.call(this, event, data, sourceActor, droppedItem);
+                    delete loot.data.uuid;
+                    await super._onDropItem(event, loot.data);
+                    await handleSourceActor.call(this, sourceActor, loot.item, loot.count);
+                }
+                this.actor.isLooting = false;
+                return;
+            } else if (data.type === ITEM_TYPE.GENERIC && sourceActor != this.actor) {
+                // const item = await getItemFromUuid(data.uuid);
+                if (droppedItem.type === ITEM_TYPE.BUNDLE) {
+                    await this.handleDroppedBundle(droppedItem);
                     return null;
+                } else if (droppedItem && droppedItem.type === ITEM_TYPE.CURRENCY && sourceActor != this.actor) {
+                    // Handle currency combining...
+                    // allow combining same currency by dropping it on other
+                    // Get the drop target
+                    const dropTarget = event.target.closest('[data-item-id]');
+                    const targetId = dropTarget ? dropTarget.dataset.itemId : null;
+                    // get everything but the thing we're dropping
+                    const siblings = this.actor.items.filter((i) => {
+                        return i._id !== droppedItem._id;
+                    });
+                    const target = siblings.find((s) => s._id === targetId);
+                    if (
+                        target &&
+                        target.type === 'currency' &&
+                        target.system.cost.currency === droppedItem.system.cost.currency
+                    ) {
+                        target.update({
+                            'system.quantity': target.system.quantity + droppedItem.system.quantity,
+                        });
+                        this.actor.deleteEmbeddedDocuments('Item', [droppedItem.id]);
+                        return null;
+                    }
                 }
             }
-        }
 
-        if (data.hasOwnProperty('data') && data.hasOwnProperty('uuid')) {
-            delete data.data;
-        }
+            await super._onDropItem(event, itemData);
 
-        return super._onDropItem(event, data);
+            if (itemData.hasOwnProperty('data') && itemData.hasOwnProperty('uuid')) {
+                delete itemData.data;
+            }
+        }
     }
 
     /**@override */
@@ -678,38 +699,7 @@ export class ARSActorSheet extends ActorSheet {
             btnCharacterBrowserDirector = html.find('.character-browser-director'),
             btnCreateItem = html.find('.item-create'),
             btnLearnMagic = html.find('.btn-learn-magic'),
-            itemmImageSelect = html.find('.item-image');
-
-        // todo: move somewhere else - make more general system that can be consumed/setup from anywhere
-        // todo: find way to tighten up the event binding
-        // usage: ctrl+click the item image (it will light up orange) - repeat - when ready to delete, either shift + del key OR use context menu
-        // bulk delete prototype
-        window.bulkSelection = [];
-        itemmImageSelect.click(function () {
-            if (event.ctrlKey) {
-                const itemId = $(this).parent().attr('data-item-id');
-                $(this).parent().addClass('item-save-highlight');
-                window.bulkSelection.push(itemId);
-            } else {
-                $('.item-save-highlight').removeClass('item-save-highlight');
-                window.bulkSelection = [];
-            }
-        });
-        $('body')
-            .off('keyup.bulkDelete')
-            .on('keyup.bulkDelete', function (event) {
-                // shift + delete key - confirm and nuke all actor items using the array of item id's
-                if (event.shiftKey && event.keyCode === 46) {
-                    if (confirm(`Are you sure you want to delete these ${window.bulkSelection.length} Items`)) {
-                        window.bulkSelection.forEach(async (itemId) => {
-                            const item = actor.items.get(itemId);
-                            if (item) {
-                                await item.delete();
-                            }
-                        });
-                    }
-                }
-            });
+            itemBulkSelect = html.find('.item-image');
 
         // do this so the search box is default collapsed view
         searchControls.toggle();
@@ -791,6 +781,42 @@ export class ARSActorSheet extends ActorSheet {
             // dont bubble
             return false;
         });
+
+        // #region bulk selection - where should I go ... somewhere clean
+
+        // ! bulk selection support
+        window.bulkItemSelection = [];
+        itemBulkSelect.click(function (event) {
+            const itemRow = $(this).parent();
+            const itemId = itemRow.attr('data-item-id');
+            const highlight = `item-save-highlight`;
+            if (event.ctrlKey) {
+                if (window.bulkItemSelection.includes(itemId)) {
+                    window.bulkItemSelection = window.bulkItemSelection.filter((id) => id !== itemId);
+                    itemRow.removeClass(highlight);
+                } else {
+                    window.bulkItemSelection.push(itemId);
+                    itemRow.addClass(highlight);
+                }
+            }
+        });
+        $('body')
+            .off('keyup.bulkDelete')
+            .on('keyup.bulkDelete', function (event) {
+                // shift + delete key - confirm and nuke all actor items using the array of item id's
+                if (event.shiftKey && event.keyCode === 46) {
+                    if (confirm(`Are you sure you want to delete these ${window.bulkItemSelection.length} Item(s)`)) {
+                        window.bulkItemSelection.forEach(async (itemId) => {
+                            const item = actor.items.get(itemId);
+                            if (item) {
+                                await item.delete();
+                            }
+                        });
+                    }
+                }
+            });
+
+        // #endregion
 
         // owner specific listeners
         if (this.actor.isOwner) {
@@ -890,7 +916,7 @@ export class ARSActorSheet extends ActorSheet {
                     return;
                 }
                 item.sheet.render(true, {
-                    editable: editable
+                    editable: editable,
                 });
             });
 
@@ -1370,8 +1396,9 @@ export class ARSActorSheet extends ActorSheet {
                             'Confirm Delete'
                         )
                     ) {
-                        if (window.bulkSelection.length) {
-                            window.bulkSelection.forEach(async (itemId) => {
+                        // ! bulk selection support
+                        if (window.bulkItemSelection.length) {
+                            window.bulkItemSelection.forEach(async (itemId) => {
                                 await this.actor.deleteEmbeddedDocuments('Item', [itemId]);
                             });
                         } else {
@@ -1775,6 +1802,7 @@ export class ARSActorSheet extends ActorSheet {
      */
     async _onDragItemStart(event) {
         console.log('actor-sheet.js _onDragItemStart', [event]);
+
         const rootAttr = event.currentTarget.getAttribute('root');
         const element = event.currentTarget;
         const li = element.closest('li');
@@ -1798,8 +1826,30 @@ export class ARSActorSheet extends ActorSheet {
             owned,
         });
 
-        if (controlType === 'memorization') {
-            // ui.notifications.warn(`Memorization slots are not currently able to be set as macros.`);
+        // ! bulk selection support
+        // Check if multiple items are selected
+        let selectedItems = window.bulkItemSelection;
+        if (selectedItems.length) {
+            const actor = this.actor;
+            const itemsData = await Promise.all(
+                selectedItems.map(async (selectedItemId) => {
+                    const itemSource = this.actor.getEmbeddedDocument('Item', selectedItemId);
+
+                    return {
+                        type: 'Item',
+                        id: itemSource.id,
+                        uuid: itemSource.uuid,
+                        loot: loot,
+                        actorId: itemSource.parent?.id,
+                        actorUuid: itemSource.parent?.uuid,
+                        tokenId: actor?.token?.id,
+                        sceneId: actor?.token?.parent.documentName === 'Scene' ? actor.token.parent.id : '',
+                        root: rootAttr,
+                    };
+                })
+            );
+            event.dataTransfer.setData('text/plain', JSON.stringify({ items: itemsData }));
+        } else if (controlType === 'memorization') {
             const itemSource = owned
                 ? await this.actor.getEmbeddedDocument('Item', itemId)
                 : await utilitiesManager.getItem(itemId);
