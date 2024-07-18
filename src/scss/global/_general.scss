@@ -115,11 +115,11 @@ legend {
 
 .general-subheader {
     text-align: center;
-    font-weight: normal;
-    background: var(--color-border-light-primary);
+    font-weight: bolder;
+    background: #cbcbcb;
     padding: 3px;
-    border-top-left-radius: 5px;
-    border-top-right-radius: 5px;
+    border-radius: 5px;
+    color: var(--color-border-dark-4);
 }
 
 .general-footer {
@@ -305,6 +305,8 @@ ol#combat-tracker .combatant {
 .party-inventory-browser-sheet .item-entry {
     overflow: hidden;
 }
+
+
 
 .bulk-actions-widget {
     // display: none;

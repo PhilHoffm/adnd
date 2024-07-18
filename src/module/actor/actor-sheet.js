@@ -337,12 +337,15 @@ export class ARSActorSheet extends ActorSheet {
             const sourceActor = await getSourceActor(itemData.actorUuid);
             const droppedItem = await getItemFromUuid(itemData.uuid);
 
+            // todo: comment
             if (
                 data.type === ITEM_TYPE.GENERIC &&
                 this.actor.isOwner &&
                 sourceActor != this.actor &&
                 droppedItem.type !== 'bundle'
             ) {
+
+                // todo: comment
                 if (droppedItem) {
                     // await super._onDropItem(event, data);
                     const loot = await handleLootItem.call(this, event, data, sourceActor, droppedItem);
@@ -351,7 +354,10 @@ export class ARSActorSheet extends ActorSheet {
                     await handleSourceActor.call(this, sourceActor, loot.item, loot.count);
                 }
                 return;
-            } else if (data.type === ITEM_TYPE.GENERIC && data.loot && sourceActor != this.actor) {
+            } 
+            
+            // looting
+            else if (data.type === ITEM_TYPE.GENERIC && data.loot && sourceActor != this.actor) {
                 this.actor.isLooting = true;
                 if (droppedItem) {
                     const loot = await handleLootItem.call(this, event, data, sourceActor, droppedItem);
@@ -361,12 +367,20 @@ export class ARSActorSheet extends ActorSheet {
                 }
                 this.actor.isLooting = false;
                 return;
-            } else if (data.type === ITEM_TYPE.GENERIC && sourceActor != this.actor) {
+            } 
+            
+            // bundle or currency drop
+            else if (data.type === ITEM_TYPE.GENERIC && sourceActor != this.actor) {
+
+                // bundle drop
                 // const item = await getItemFromUuid(data.uuid);
                 if (droppedItem.type === ITEM_TYPE.BUNDLE) {
                     await this.handleDroppedBundle(droppedItem);
                     return null;
-                } else if (droppedItem && droppedItem.type === ITEM_TYPE.CURRENCY && sourceActor != this.actor) {
+                } 
+                
+                // currency drop
+                else if (droppedItem && droppedItem.type === ITEM_TYPE.CURRENCY && sourceActor != this.actor) {
                     // Handle currency combining...
                     // allow combining same currency by dropping it on other
                     // Get the drop target
@@ -391,11 +405,13 @@ export class ARSActorSheet extends ActorSheet {
                 }
             }
 
-            await super._onDropItem(event, itemData);
-
+            // todo: what is this ...
             if (itemData.hasOwnProperty('data') && itemData.hasOwnProperty('uuid')) {
                 delete itemData.data;
             }
+
+            // drop
+            await super._onDropItem(event, itemData);
         }
     }
 
