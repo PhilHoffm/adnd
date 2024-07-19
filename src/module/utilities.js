@@ -1707,16 +1707,20 @@ export async function giveCurrency(actor, copperBaseGiven) {
         // await actor.createEmbeddedDocuments('Item', currencyItems, {
         //     hideChanges: true,
         // });
-        for (const itemData of currencyItems) {
-            await runAsGM({
-                sourceFunction: 'utilities.js giveCurrency()',
-                operation: 'createEmbeddedDocuments',
-                user: game.user.id,
-                targetTokenId: actor.getToken()?.id,
-                targetActorId: actor.id,
-                targetActorUuid: actor.uuid,
-                itemData,
-            });
+        if (actor.isOwner) {
+            await actor.createEmbeddedDocuments('Item', currencyItems, { hideChanges: true });
+        } else {
+            for (const itemData of currencyItems) {
+                await runAsGM({
+                    sourceFunction: 'utilities.js giveCurrency()',
+                    operation: 'createEmbeddedDocuments',
+                    user: game.user.id,
+                    targetTokenId: actor.getToken()?.id,
+                    targetActorId: actor.id,
+                    targetActorUuid: actor.uuid,
+                    itemData,
+                });
+            }
         }
     }
 
@@ -1802,15 +1806,19 @@ export async function purchaseItem(actor, item, buy, cost, quantity = 10000, cou
                 itemData.system.quantity = count;
                 itemData.system.sourceUuid = item.uuid;
                 // have to runAsGM because players can sell to merchant
-                await runAsGM({
-                    sourceFunction: 'utilities.js purchaseItem()',
-                    operation: 'createEmbeddedDocuments',
-                    user: game.user.id,
-                    targetTokenId: actor.getToken()?.id,
-                    targetActorId: actor.id,
-                    targetActorUuid: actor.uuid,
-                    itemData,
-                });
+                if (actor.isOwner) {
+                    await actor.createEmbeddedDocuments('Item', [itemData]);
+                } else {
+                    await runAsGM({
+                        sourceFunction: 'utilities.js purchaseItem()',
+                        operation: 'createEmbeddedDocuments',
+                        user: game.user.id,
+                        targetTokenId: actor.getToken()?.id,
+                        targetActorId: actor.id,
+                        targetActorUuid: actor.uuid,
+                        itemData,
+                    });
+                }
 
                 console.log('utilities.js purchaseItem', { itemData });
                 let messageText = `
