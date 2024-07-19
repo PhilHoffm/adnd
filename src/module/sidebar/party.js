@@ -5,10 +5,11 @@
  *
  */
 import * as debug from '../debug.js';
+import { ARS } from '../config.js';
 import * as effectManager from '../effect/effects.js';
 import * as utilitiesManager from '../utilities.js';
 import * as dialogManager from '../dialog.js';
-import { ARSPartyInventoryBrowswer } from '../apps/item-browser.js';
+
 /**
  *
  * Party Tracker
@@ -309,10 +310,18 @@ export class PartySidebar extends SidebarTab {
         html.find('.time-custom').click((ev) => this._onTimeAdvanceCustom(ev));
         html.find('.member-add').click((ev) => this._addPartyMember(ev));
 
-        // party inventory app
-        html.find('.btn-launch-party-inventory').click((ev) => this._partyInventoryApp(ev));
+        // gm tools
+        let btnPartyInventory = html.find('.btn-launch-party-inventory'),
+            btnPartyAward = html.find('.btn-awards'),
+            btnStats = html.find('.btn-stats'),
+            btnParcel = html.find('.btn-parcels');
+
+        btnPartyInventory.click((ev) => this._partyInventoryApp(ev));
+        // btnStats.click((ev) => this._partyStatsApp(ev));
+        // btnParcel.click((ev) => this._partyParcelsApp(ev));
+        // btnPartyAward.click((ev) => this._partyAwardsApp(ev));
     }
-    
+
     /** @override */
     _onDragStart(event) {
         // console.log("party.js _onDragStart", { event })
@@ -367,7 +376,6 @@ export class PartySidebar extends SidebarTab {
      * @param {*} event
      */
     async _onApplyAwards(event) {
-               
         event.preventDefault();
         if (await dialogManager.confirm(`Grant all experience awards to party members?`)) {
             // const memberCount = this.getMembers().length;
@@ -960,11 +968,270 @@ export class PartySidebar extends SidebarTab {
 
     /**
      * Launch the party inventory app - provides a birdseye view of inventory/totals for all characters in the party sheet
-     * @param {*} event 
+     * @param {*} event
      */
     _partyInventoryApp(event) {
-        const app = new ARSPartyInventoryBrowswer();        
+        const app = new ARSPartyInventoryBrowswer();
         app.render(true);
     }
-
 } // end Sidebar
+
+/**
+ * @summary: Defines the application for the party inventory overview modal.
+ *           This modal exposes a consolidated list of all party inventry, and provides various other workflow related information/task support.
+ */
+export class ARSPartyInventoryBrowswer extends Application {
+    constructor(app) {
+        super(app);
+        this.items = [];
+    }
+
+    static get defaultOptions() {
+        return foundry.utils.mergeObject(super.defaultOptions, {
+            resizable: true,
+            minimizable: true,
+            id: 'party-inv-browser-sheet',
+            classes: ['ars', 'party-inv-browser'],
+            title: 'Party Inventory Browser',
+            template: 'systems/ars/templates/apps/party-inventory-browser.hbs',
+            width: 1200,
+            height: 950,
+            scrollY: ['.filter-list', '.item-list'],
+        });
+    }
+
+    /** @override */
+    async getData() {
+        const data = await super.getData();
+
+        // data.documentTypes = ['all', ...game.system.documentTypes.Item];
+        const docTypes = ['all', ...Object.keys(game.system.documentTypes.Item)];
+
+        // Convert the array to an object with keys and values being the same
+        data.documentTypes = docTypes.reduce((acc, type) => {
+            acc[type] = utilitiesManager.capitalize(type);
+            return acc;
+        }, {});
+
+        data.this = this;
+        data.filters = this.filters;
+        data.game = game;
+        data.config = ARS;
+        data.isGM = game.user.isGM;
+
+        // Get all actors in the party sheet
+        const partyMembers = game.settings.get('ars', 'partyMembers');
+
+        // Initialize the inventory dictionary
+        let partyInventory = [];
+
+        // Iterate through each actor's items
+        for (let _actor of partyMembers) {
+            _actor = game.actors.get(_actor.id);
+
+            for (let item of _actor.inventoryItems) {
+                let name = item.name;
+                let id = item.id;
+                let type = item.type;
+                let img = item.img;
+                let identified = item.system.attributes.identified;
+                let magic = item.system.attributes.magic;
+                let location = item.system.location.state;
+                let quantity = item.system.quantity;
+                let weight = item.system.weight || 0;
+                let existingItem = partyInventory.find((invItem) => invItem.name === name);
+
+                if (!existingItem) {
+                    // If not, create a new entry for the item
+                    existingItem = {
+                        img: img,
+                        name: name,
+                        type: type,
+                        identified: identified,
+                        magic: magic,
+                        location: location,
+                        weight: 0,
+                        total: 0,
+                        owners: {},
+                    };
+                    partyInventory.push(existingItem);
+                }
+
+                // Accumulate weight/quantity
+                existingItem.weight += weight;
+                existingItem.total += quantity;
+
+                // Add or update the item count for the current actor
+                if (!existingItem.owners[_actor.id]) {
+                    existingItem.owners[_actor.id] = {
+                        actorId: _actor.id,
+                        actorName: _actor.name,
+                        itemId: id,
+                        quantity: 0,
+                    };
+                }
+                existingItem.owners[_actor.id].quantity += item.system.quantity;
+            }
+        }
+
+        partyInventory.forEach((item) => {
+            item.strOwnerTotals = Object.values(item.owners)
+                .map(
+                    ({ actorId, actorName, itemId, quantity }) =>
+                        `<a class="party-inv-actor-item" data-id="${actorId}" data-item-id="${itemId}">${actorName} ${quantity}</a>`
+                )
+                .join(', ');
+        });
+
+        // Log the consolidated inventory to the console (or return it if needed)
+        data.items = partyInventory;
+
+        // console.log("item-browser.js getData", { data })
+        return data;
+    }
+
+    /** @override */
+    activateListeners(html) {
+        super.activateListeners(html);
+
+        let searchControls = html.find('.pnl_search_controls'),
+            selFilter = html.find('.sel_inventory_filter'),
+            txtSearch = html.find('.txt_inventory_search'),
+            btnToggleSearchControls = html.find('.btn_toggle_search'),
+            btnRefresh = html.find('.refresh-list'),
+            btnActorItem = html.find('.party-inv-actor-item');
+
+        // toggle panel
+        btnToggleSearchControls.click(function () {
+            searchControls.toggle();
+            return false;
+        });
+
+        // filter
+        selFilter.change(function () {
+            const filter = this.value;
+            const items = html.find('.item-list.inventory .item-entry');
+
+            // reset
+            if (filter === 'none') {
+                items.css('display', '');
+            } else {
+                // hide all
+                items.hide();
+
+                // foreach item search match
+                items.each(function () {
+                    let row = $(this),
+                        type = (row.attr('data-type') || '').trim().toLowerCase(),
+                        isMagic = (row.attr('data-magic') || '').trim().toLowerCase() === 'true',
+                        location = (row.attr('data-location') || '').trim().toLowerCase(),
+                        identified = (row.attr('data-identified') || '').trim().toLowerCase() === 'true';
+
+                    // filter
+                    switch (filter) {
+                        case 'weapon':
+                        case 'armor':
+                        case 'gear':
+                        case 'container': {
+                            if (type === filter) {
+                                row.parents('.in-container').css('display', '');
+                                row.css('display', '');
+                            }
+                            break;
+                        }
+                        case 'magic': {
+                            if (isMagic) {
+                                row.parents('.in-container').css('display', '');
+                                row.css('display', '');
+                            }
+                            break;
+                        }
+                        case 'indentified':
+                        case 'unidentified': {
+                            if (filter === 'indentified' && identified) {
+                                row.parents('.in-container').css('display', '');
+                                row.css('display', '');
+                            } else if (filter === 'unidentified' && !identified) {
+                                row.parents('.in-container').css('display', '');
+                                row.css('display', '');
+                            }
+                            break;
+                        }
+                        case 'unidentified': {
+                            if (!identified) {
+                                row.parents('.in-container').css('display', '');
+                                row.css('display', '');
+                            }
+                            break;
+                        }
+                        case 'equipped':
+                        case 'carried': {
+                            if (filter === 'equipped' && location === 'equipped') {
+                                row.parents('.in-container').css('display', '');
+                                row.css('display', '');
+                            } else if (filter === 'carried' && location === 'carried') {
+                                row.parents('.in-container').css('display', '');
+                                row.css('display', '');
+                            }
+                            break;
+                        }
+                    }
+                });
+            }
+
+            // always trigger a keyup on search
+            txtSearch.keyup();
+        });
+
+        // search
+        txtSearch.keyup(function () {
+            // search string
+            const searchQuery = this.value;
+            const filter = selFilter.val();
+
+            // get all items - if filter is on, filter list items by type!
+            let items = html.find('.item-list.inventory .item-entry');
+            if (filter !== 'none') {
+                items = items.filter(`[data-type="${filter}"]`);
+            }
+
+            // reset
+            if (searchQuery === '') {
+                items.css('display', '');
+            }
+
+            // search query
+            else {
+                // hide all
+                items.hide();
+
+                // foreach item - search match
+                items.each(function () {
+                    const row = $(this);
+                    const name = (row.attr('data-name') || '').trim().toLowerCase();
+
+                    // name includes query, expose item
+                    if (name.includes(searchQuery)) {
+                        row.parents('.in-container').css('display', '');
+                        row.css('display', '');
+                    }
+                });
+            }
+        });
+
+        // quick navigate to item
+        btnActorItem.click(function () {
+            utilitiesManager.navToItem(this);
+        });
+
+        // rebuild party inventory
+        btnRefresh.click(() => {
+            this.render(true);
+        });
+    } // end activeListeners
+
+    /** @override to add item population */
+    async _render(force = false, options = {}) {
+        await super._render(force, options);
+    }
+}
