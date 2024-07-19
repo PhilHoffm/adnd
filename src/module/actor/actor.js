@@ -156,7 +156,7 @@ export class ARSActor extends Actor {
             const itemSubtype = item.system?.attributes?.subtype?.toLowerCase();
             return (
                 item.system?.location?.state === 'equipped' &&
-                !nonArmorAttributes.includes(baseItemType) && 
+                !nonArmorAttributes.includes(baseItemType) &&
                 !nonArmorAttributes.includes(itemType) &&
                 !nonArmorAttributes.includes(itemSubtype)
             );
@@ -2228,7 +2228,7 @@ export class ARSActor extends Actor {
 
         // check for existing same name items and ask for stack?
         for (const newItem of data) {
-            const itemsFound = utilitiesManager.findSimilarItem(this, newItem);
+            const itemsFound = contextopt.skipCombine ? undefined : utilitiesManager.findSimilarItem(this, newItem);
             if (itemsFound?.length) {
                 for (let i = 0; i < itemsFound.length; i++) {
                     const itemFound = itemsFound[i];

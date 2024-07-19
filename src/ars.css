@@ -1226,7 +1226,7 @@ div.action-resource-trunc > select {
   position: relative;
   overflow: hidden;
   max-height: 36px;
-  font-size: 0.85em;
+  font-size: 0.98em;
 }
 .ars-combat-hud .action-buttons-menu .hud-actions {
   pointer-events: all;

@@ -142,7 +142,7 @@ async function runGMCommand(data) {
 
         case 'createEmbeddedDocuments':
             if (targetActor && data.itemData) {
-                await targetActor.createEmbeddedDocuments('Item', [data.itemData], { hideChanges: true });
+                await targetActor.createEmbeddedDocuments('Item', [data.itemData], { hideChanges: true, skipCombine: true });
             }
             break;
 
@@ -1667,7 +1667,18 @@ export async function giveCurrency(actor, copperBaseGiven) {
                 change[currencyOrder] += Math.ceil(count);
                 const quantity = parseInt(coinItem.system.quantity) || 0;
                 const newQuantity = quantity + count;
-                await coinItem.update({ 'system.quantity': newQuantity });
+                // await coinItem.update({ 'system.quantity': newQuantity });
+
+                await runAsGM({
+                    sourceFunction: 'utilities.js giveCurrency',
+                    operation: 'itemUpdate',
+                    user: game.user.id,
+                    targetTokenId: actor.getToken()?.id,
+                    targetActorId: actor.id,
+                    targetActorUuid: actor.uuid,
+                    targetItemId: coinItem.id,
+                    update: { 'system.quantity': newQuantity },
+                });
             } else {
                 // create coin item
                 change[currencyOrder] += Math.ceil(count);
@@ -1861,6 +1872,7 @@ export function escapeRegExp(string) {
 /**
  * @summary: Navigate to item by id and scroll the item into view
  * @param {*} node - dom node containing the required data in order to perform the task
+ * @returns
  * @returns
  */
 export async function navToItem(node) {

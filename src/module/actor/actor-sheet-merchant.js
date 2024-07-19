@@ -211,6 +211,7 @@ export class ARSMerchantSheet extends ActorSheet {
                     undefined,
                     this.actor
                 );
+                console.trace('wtf????', { count });
                 if (count) {
                     this.#reduceQuantity(entry.item, count, false);
                 }
@@ -221,9 +222,10 @@ export class ARSMerchantSheet extends ActorSheet {
     }
 
     async #reduceQuantity(item, count, deleteEmpty = false) {
+        console.trace('#reduceQuantity', { item, count, deleteEmpty });
         if (item.system.quantity != -1) {
             let newTotal = item.system.quantity - count;
-            if (newTotal > 0) {
+            if (newTotal > 0 || (newTotal <= 0 && !deleteEmpty)) {
                 // item.update({ 'system.quantity': newTotal });
                 const update = { 'system.quantity': newTotal };
 
@@ -231,9 +233,9 @@ export class ARSMerchantSheet extends ActorSheet {
                     sourceFunction: 'actor-sheet-merchant.js #reduceQuantity',
                     operation: 'itemUpdate',
                     user: game.user.id,
-                    targetTokenId: this.actor.getToken()?.id,
-                    targetActorId: this.actor.id,
-                    targetActorUuid: this.actor.uuid,
+                    targetTokenId: item.actor.getToken()?.id,
+                    targetActorId: item.actor.id,
+                    targetActorUuid: item.actor.uuid,
                     targetItemId: item.id,
                     update,
                 });
