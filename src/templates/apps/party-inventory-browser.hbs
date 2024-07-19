@@ -1,22 +1,19 @@
 {{!-- {{log "party-inventory-browser.hbs" this}} --}}
 <div class="party-inventory-browser-sheet">
-
-    <div class="general-header" >       
-        <div class="refresh-list">
-            <i class="fas fa-sync-alt" style="margin-right: 10px; cursor: pointer;" data-tooltip="Refresh List"></i>{{localize "ARS.partyInventory.refresh"}}
-        </div>
-    </div>
-
+ 
     {{!-- inventory wrapper --}}
     <div class="category inventory ars_clps_container">
 
         {{!-- advanced search and filter --}}
-        <div class="pnl_search_controls">
-
+        <div class="pnl_search_controls" style="display: flex; align-items: center;">
             <select class="sel_inventory_filter adv_search_control" title="Filter Inventory">
                 {{selectOptions config.gearSearchFilters selected=value localize=true}}
             </select>
             <input class="txt_inventory_search adv_search_control" type="text" placeholder="Search" title="Search Inventory" />
+            <div class="refresh-list" style="margin-left: 10px;">
+                <i class="fas fa-sync-alt" style="margin-right: 10px; cursor: pointer;" data-tooltip="Refresh List"></i>{{localize
+                "ARS.partyInventory.refresh"}}
+            </div>
         </div>
 
         {{!-- inventory list --}}
@@ -26,7 +23,7 @@
                 <div class="item-name-details flexrow">
                     <div>
                         <div class="item-name">{{localize "ARS.name"}}</div>
-                    </div>                     
+                    </div>
                 </div>
                 {{#if isGM}}
                 <div class="item-boolean" data-tooltip="{{localize " ARS.magic"}}">
@@ -36,12 +33,12 @@
                     <i class="fas fa-eye"></i>
                 </div>
                 {{/if}}
-                 
+
                 <div class="medium-field"><i class="fas fa-weight-hanging"></i></div>
             </div>
 
             {{#each items as |item idx|}}
-           
+
             <li class="item item-entry flexrow reveal-hidden 
                 {{#if (eq item.type 'currency')}} inventory-currency-item {{/if}}" 
                 data-name="{{item.name}}" 
@@ -65,15 +62,16 @@
                             </div>
                         </h4>
                     </div>
-                    <div class="item-owner-totals" style="flex: 3; overflow: hidden">                        
-                        {{{item.strOwnerTotals}}}                        
+                    <div class="item-owner-totals" style="flex: 3; overflow: hidden">
+                        {{{item.strOwnerTotals}}}
                     </div>
                 </div>
 
-                {{#if ../isGM}}                 
+                {{#if ../isGM}}
                 <div class="item-show-magic item-boolean">
                     <a class="item-magic">
-                        <i {{#if item.magic}} style="color:rgb(85, 85, 255)" class="fa-solid fa-wand-magic-sparkles" {{else}} class="far fa-circle" {{/if}}></i>
+                        <i {{#if item.magic}} style="color:rgb(85, 85, 255)" class="fa-solid fa-wand-magic-sparkles" {{else}} class="far fa-circle"
+                            {{/if}}></i>
                     </a>
                 </div>
                 <div class="item-show-identified item-boolean">
@@ -81,15 +79,15 @@
                         <i {{#if item.identified}} style="color:green" class="fa fa-check-circle" {{else}} class="fa fa-question-circle" {{/if}}></i>
                     </a>
                 </div>
-                {{/if}}                 
+                {{/if}}
                 <div data-tooltip="Total weight" class="medium-field">
                     {{item.weight}}
-                </div>                 
+                </div>
             </li>
             {{/each}}
         </div>
         <div class="general-footer">
 
-        </div>         
+        </div>
     </div>
 </div>

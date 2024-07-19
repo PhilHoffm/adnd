@@ -1861,7 +1861,7 @@ export function escapeRegExp(string) {
 /**
  * @summary: Navigate to item by id and scroll the item into view
  * @param {*} node - dom node containing the required data in order to perform the task
- * @returns 
+ * @returns
  */
 export async function navToItem(node) {
     const entry = $(node);
@@ -1884,10 +1884,9 @@ export async function navToItem(node) {
 
         // Scroll to the specific item
         let itemElement = html.find(`[data-item-id="${itemId}"]`);
-0
+        
         // item found
         if (itemElement.length) {
-
             // if inside a collapsed container, open it up!
             itemElement.closest('.container-collapse').css('display', '');
 
@@ -1903,7 +1902,7 @@ export async function navToItem(node) {
             ui.notifications.error('Item not found in inventory');
         }
     });
-  }
+}
 
 /**
  *
@@ -3081,10 +3080,8 @@ export async function ConvertOldActionsManually() {
  * @param {$element} container - scope
  */
 export async function initCodeMirror(container) {
-        
     // delegate button launch event to the container
-    container.not('.cm-initialized').on('click', '.cm-launch', function (e) {        
-
+    container.not('.cm-initialized').on('click', '.cm-launch', function (e) {
         const effectContainer = $(this).closest('.effect-change');
         const textarea = effectContainer.find('.effect-editor')[0];
         const toolbar = effectContainer.find('.cm-toolbar');

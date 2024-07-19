@@ -52,22 +52,22 @@
                         Inv
                     </div>
                 </a>
-                <a class="boxed btn-stats" data-tooltip="">
-                    <div class="time-type">
-                        <i class="fas fa-th-list"></i>
-                        Stats
-                    </div>
-                </a>
-                <a class="boxed btn-parcels" data-tooltip="">
-                    <div class="time-type">
-                        <i class="fas fa-suitcase"></i>
-                        Parcels
-                    </div>
-                </a>
-                <a class="boxed btn-awards" data-tooltip="">
+                <a class="boxed btn-awards" data-tooltip="View a detailed breakdown of all Awards">
                     <div class="time-type">
                         <i class="fas fa-trophy"></i>
                         Awards
+                    </div>
+                </a>
+                <a class="boxed btn-stats" data-tooltip="">
+                    <div class="time-type">
+                        {{!-- <i class="fas fa-th-list"></i>
+                        Stats --}}
+                    </div>
+                </a>                
+                <a class="boxed btn-parcels" data-tooltip="">
+                    <div class="time-type">
+                        {{!-- <i class="fas fa-suitcase"></i>
+                        Parcels --}}
                     </div>
                 </a>
                 <a class="boxed" data-tooltip="">
@@ -95,14 +95,12 @@
                 </div>
             </nav>
             <nav class="list flexcol">
+                {{!-- todo: make this a sharable component --}}
                 {{#each members as |member| }}
                 <div class="tracker-entry-bar">
-
                     <img class="token-image" src="{{member.img}}" data-tooltip="{{member.name}}" />
-
                     <li class="entry actor flexrow" data-index="{{index}}" data-id="{{member.id}}">
-
-                        <span class="member">{{member.name}}</span>
+                        <a class="member">{{member.name}}</a>
                         {{#if member.flags.world.henchman}} <i data-tooltip="Member is a henchman getting reduced experience awards"
                             class="control henchman fas fa-user-check"></i>{{/if}}
                         <a class="member-configure control" data-tooltip="Adjust henchman status"><i class="fas fa-cog"></i></a>
@@ -118,7 +116,6 @@
                 </div>
                 {{/each}}
             </nav>
-
 
             {{!-- <div style="margin-top: 10px; margin-left: 4px;">
                 <a class="btn-launch-party-inventory">
@@ -172,6 +169,7 @@
             </nav>
         </div>
 
+        {{!-- look: disable this only when the log app is 100% complete - i need instant re-render of logs when things are added/changed in the sidebar --}}
         <div class="party-logs">
             <nav class="general-header flexrow">
                 <div>{{localize "ARS.party.logs"}}</div>
@@ -181,9 +179,11 @@
             </nav>
             <nav class="list flexcol">
                 {{#each logs as |log index|}}
-                <span data-index="{{index}}">                    
-                    <div class="log"><div class="date">[{{log.date}}]</div>{{log.text}}</div>
-                </span>
+                    <span data-index="{{index}}">
+                        <div class="log">
+                            <div class="date">[{{log.date}}]</div>{{log.text}}
+                        </div>
+                    </span>
                 {{/each}}
             </nav>
         </div>

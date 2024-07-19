@@ -317,9 +317,9 @@ export class PartySidebar extends SidebarTab {
             btnParcel = html.find('.btn-parcels');
 
         btnPartyInventory.click((ev) => this._partyInventoryApp(ev));
-        // btnStats.click((ev) => this._partyStatsApp(ev));
+        btnStats.click((ev) => this._partyStatsApp(ev));
+        btnPartyAward.click((ev) => this._partyAwardsApp(ev));
         // btnParcel.click((ev) => this._partyParcelsApp(ev));
-        // btnPartyAward.click((ev) => this._partyAwardsApp(ev));
     }
 
     /** @override */
@@ -399,7 +399,9 @@ export class PartySidebar extends SidebarTab {
                 });
                 let xpTotal = 0;
                 let xpPerMember = 0;
+                let awardDesc = [];
                 for (const awd of partyAwards) {
+                    awardDesc.push(awd.text);
                     xpTotal += awd.xp;
                 }
                 xpPerMember = Math.round(xpTotal / memberCount);
@@ -424,9 +426,17 @@ export class PartySidebar extends SidebarTab {
                     }
                     // }
                 }
+
+                // create final description (awards (n)) text
+                awardDesc = awardDesc.join(', ');
+
                 // flush all awards, we just applied them
                 await this.setAwards([]);
-                await this.addLogEntry(`Group experience dispersed, awards of ${xpPerMember} per member from ${xpTotal}.`);
+
+                // output
+                await this.addLogEntry(
+                    `${awardDesc}: Group experience dispersed, awards of ${xpPerMember} per member from ${xpTotal}.`
+                );
             }
         }
     }
@@ -440,11 +450,18 @@ export class PartySidebar extends SidebarTab {
      */
     async _awardIndividualAward(actor, awards) {
         let xpTotal = 0;
+        let awardDesc = [];
         for (const awd of awards) {
+            awardDesc.push(awd.text);
             xpTotal += awd.xp;
         }
         await this.awardExperienceToActor(actor, xpTotal);
-        await this.addLogEntry(`Granted personal experience award to ${actor.name} for a total of ${xpTotal}.`);
+
+        // create final description (awards (n)) text
+        awardDesc = awardDesc.join(', ');
+
+        // output
+        await this.addLogEntry(`${awardDesc}: Granted personal experience award to ${actor.name} for a total of ${xpTotal}.`);
     }
     /**
      *
@@ -505,6 +522,19 @@ export class PartySidebar extends SidebarTab {
         const value = event.target.value;
         const bundle = foundry.utils.deepClone(this.getAwards() || []);
         bundle[index].xp = parseInt(value) || 0;
+
+        // !look at me
+        // update logs - rewrite the logs based on this text change!
+        const logs = foundry.utils.deepClone(this.getLogs() || []);
+        for (let i in logs) {
+            const text = bundle[i].text;
+            logs[i].text = text;
+        }
+
+        // set the logs
+        this.setLogs(logs);
+
+        // re-render!
         await this.setAwards(bundle);
         this._reRender(true);
     }
@@ -521,6 +551,19 @@ export class PartySidebar extends SidebarTab {
         const value = event.target.value;
         const bundle = foundry.utils.deepClone(this.getAwards() || []);
         bundle[index].text = value;
+
+        // !look at me
+        // update logs - rewrite the logs based on this text change!
+        const logs = foundry.utils.deepClone(this.getLogs() || []);
+        for (let i in logs) {
+            const text = bundle[i].text;
+            logs[i].text = text;
+        }
+
+        // set the logs
+        this.setLogs(logs);
+
+        // re-render!
         await this.setAwards(bundle);
         this._reRender(true);
     }
@@ -974,6 +1017,24 @@ export class PartySidebar extends SidebarTab {
         const app = new ARSPartyInventoryBrowswer();
         app.render(true);
     }
+
+    /**
+     * Launch the party stats app - overview of various stats for party members
+     * @param {*} event
+     */
+    _partyStatsApp(event) {
+        const app = new ARSPartyStats();
+        app.render(true);
+    }
+
+    /**
+     * Launch the party award logs app - overview of all experiencs/ect rewards
+     * @param {*} event
+     */
+    _partyAwardsApp(event) {
+        const app = new ARSPartyAwardLog();
+        app.render(true);
+    }
 } // end Sidebar
 
 /**
@@ -1233,5 +1294,182 @@ export class ARSPartyInventoryBrowswer extends Application {
     /** @override to add item population */
     async _render(force = false, options = {}) {
         await super._render(force, options);
+    }
+}
+
+// todo: implement
+// ! prototype - subject to change constantly
+export class ARSPartyStats extends Application {
+    constructor(app) {
+        super(app);
+        this.items = [];
+        this.filters = [];
+    }
+
+    static get defaultOptions() {
+        return foundry.utils.mergeObject(super.defaultOptions, {
+            resizable: true,
+            minimizable: true,
+            id: 'party-stats-sheet',
+            classes: ['ars', 'party-stats'],
+            title: 'Party Stats',
+            template: 'systems/ars/templates/apps/party-stats.hbs',
+            width: 600,
+            height: 600,
+            scrollY: ['.filter-list', '.item-list'],
+        });
+    }
+
+    /** @override */
+    async getData() {
+        const data = await super.getData();
+
+        // data.documentTypes = ['all', ...game.system.documentTypes.Item];
+        const docTypes = ['all', ...Object.keys(game.system.documentTypes.Item)];
+
+        // Convert the array to an object with keys and values being the same
+        data.documentTypes = docTypes.reduce((acc, type) => {
+            acc[type] = utilitiesManager.capitalize(type);
+            return acc;
+        }, {});
+
+        data.this = this;
+        data.filters = this.filters;
+        data.game = game;
+        data.config = ARS;
+        data.isGM = game.user.isGM;
+
+        let partyMembers = await game.settings.get('ars', 'partyMembers');
+        const membersMap = new Map();
+        partyMembers.forEach((member) => {
+            const actor = game.actors.get(member.id);
+            if (actor) {
+                actor.apps[this.appId] = this;
+                membersMap.set(member.id, actor);
+            }
+        });
+        this.members = membersMap;
+
+        data.members = this.getMemberArray();
+
+        console.log(data.members[0]);
+        return data;
+    }
+
+    /** @override */
+    activateListeners(html) {
+        const btnMember = html.find('.member, .token-image');
+
+        btnMember.click((ev) => {
+            ev.preventDefault();
+            const element = ev.currentTarget;
+            const li = element.closest('li');
+            const actorId = li.dataset.id;
+            const actor = game.party.members.get(actorId);
+            actor.sheet.render(true);
+        });
+    } // end activeListeners
+
+    /** @override to add item population */
+    async _render(force = false, options = {}) {
+        await super._render(force, options);
+    }
+
+    getMemberArray() {
+        // clean up missing actors
+        // they got deleted but not removed from party
+        if (this.members) {
+            for (const [key, actor] of this.members) {
+                if (!actor || !game.actors.get(key)) this.members.delete(key);
+            }
+            return Array.from(this.members, ([key, value]) => {
+                return value;
+            });
+        }
+        return [];
+    }
+}
+
+// todo: implement
+// todo: needs automatic refresh when logs change
+// ! incomplete prototype - subject to change constantly
+export class ARSPartyAwardLog extends Application {
+    constructor(app) {
+        super(app);
+        this.items = [];
+        this.filters = [];
+    }
+
+    static get defaultOptions() {
+        return foundry.utils.mergeObject(super.defaultOptions, {
+            resizable: true,
+            minimizable: true,
+            id: 'party-award-logs-sheet',
+            classes: ['ars', 'party-award-logs'],
+            title: 'Award Logs',
+            template: 'systems/ars/templates/apps/party-award-logs.hbs',
+            width: 600,
+            height: 600,
+            scrollY: ['.filter-list', '.item-list'],
+        });
+    }
+
+    /** @override */
+    async getData() {
+        const data = await super.getData();
+
+        // data.documentTypes = ['all', ...game.system.documentTypes.Item];
+        const docTypes = ['all', ...Object.keys(game.system.documentTypes.Item)];
+
+        // Convert the array to an object with keys and values being the same
+        data.documentTypes = docTypes.reduce((acc, type) => {
+            acc[type] = utilitiesManager.capitalize(type);
+            return acc;
+        }, {});
+
+        data.this = this;
+        data.filters = this.filters;
+        data.game = game;
+        data.config = ARS;
+        data.isGM = game.user.isGM;
+
+        data.logs = this.getLogs();
+        // console.log(data.members[0]);
+        return data;
+    }
+
+    /** @override */
+    activateListeners(html) {
+        // const btnMember = html.find('.member, .token-image');
+    } // end activeListeners
+
+    /** @override to add item population */
+    async _render(force = false, options = {}) {
+        await super._render(force, options);
+    }
+
+    getMemberArray() {
+        // clean up missing actors
+        // they got deleted but not removed from party
+        if (this.members) {
+            for (const [key, actor] of this.members) {
+                if (!actor || !game.actors.get(key)) this.members.delete(key);
+            }
+            return Array.from(this.members, ([key, value]) => {
+                return value;
+            });
+        }
+        return [];
+    }
+
+    getLogs() {
+        let partyLogs = game.settings.get('ars', 'partyLogs') || [];
+        if (Array.isArray(partyLogs)) {
+            partyLogs.sort().reverse();
+        }
+        return partyLogs;
+    }
+    async setLogs(logsList) {
+        await game.settings.set('ars', 'partyLogs', logsList);
     }
 }
