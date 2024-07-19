@@ -142,7 +142,7 @@ async function runGMCommand(data) {
 
         case 'createEmbeddedDocuments':
             if (targetActor && data.itemData) {
-                await targetActor.createEmbeddedDocuments('Item', [data.itemData], { hideChanges: true });
+                await targetActor.createEmbeddedDocuments('Item', [data.itemData], { hideChanges: true, skipCombine: true });
             }
             break;
 
@@ -1667,7 +1667,18 @@ export async function giveCurrency(actor, copperBaseGiven) {
                 change[currencyOrder] += Math.ceil(count);
                 const quantity = parseInt(coinItem.system.quantity) || 0;
                 const newQuantity = quantity + count;
-                await coinItem.update({ 'system.quantity': newQuantity });
+                // await coinItem.update({ 'system.quantity': newQuantity });
+
+                await runAsGM({
+                    sourceFunction: 'utilities.js giveCurrency',
+                    operation: 'itemUpdate',
+                    user: game.user.id,
+                    targetTokenId: actor.getToken()?.id,
+                    targetActorId: actor.id,
+                    targetActorUuid: actor.uuid,
+                    targetItemId: coinItem.id,
+                    update: { 'system.quantity': newQuantity },
+                });
             } else {
                 // create coin item
                 change[currencyOrder] += Math.ceil(count);
@@ -1861,7 +1872,7 @@ export function escapeRegExp(string) {
 /**
  * @summary: Navigate to item by id and scroll the item into view
  * @param {*} node - dom node containing the required data in order to perform the task
- * @returns 
+ * @returns
  */
 export async function navToItem(node) {
     const entry = $(node);
@@ -1884,10 +1895,9 @@ export async function navToItem(node) {
 
         // Scroll to the specific item
         let itemElement = html.find(`[data-item-id="${itemId}"]`);
-0
+        0;
         // item found
         if (itemElement.length) {
-
             // if inside a collapsed container, open it up!
             itemElement.closest('.container-collapse').css('display', '');
 
@@ -1903,7 +1913,7 @@ export async function navToItem(node) {
             ui.notifications.error('Item not found in inventory');
         }
     });
-  }
+}
 
 /**
  *
@@ -3081,10 +3091,8 @@ export async function ConvertOldActionsManually() {
  * @param {$element} container - scope
  */
 export async function initCodeMirror(container) {
-        
     // delegate button launch event to the container
-    container.not('.cm-initialized').on('click', '.cm-launch', function (e) {        
-
+    container.not('.cm-initialized').on('click', '.cm-launch', function (e) {
         const effectContainer = $(this).closest('.effect-change');
         const textarea = effectContainer.find('.effect-editor')[0];
         const toolbar = effectContainer.find('.cm-toolbar');
