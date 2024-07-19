@@ -527,7 +527,7 @@ export class PartySidebar extends SidebarTab {
         // update logs - rewrite the logs based on this text change!
         const logs = foundry.utils.deepClone(this.getLogs() || []);
         for (let i in logs) {
-            const text = bundle[i].text;
+            const text = bundle[i]?.text || logs[i].text;
             logs[i].text = text;
         }
 
@@ -556,7 +556,7 @@ export class PartySidebar extends SidebarTab {
         // update logs - rewrite the logs based on this text change!
         const logs = foundry.utils.deepClone(this.getLogs() || []);
         for (let i in logs) {
-            const text = bundle[i].text;
+            const text = bundle[i]?.text || logs[i].text;
             logs[i].text = text;
         }
 
