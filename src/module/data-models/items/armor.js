@@ -16,18 +16,18 @@ export default class ARSItemArmor extends itemDataSchema {
         return foundry.utils.mergeObject(super.defineSchema(), {
             ...itemCostSchema.defineSchema(),
             protection: new fields.SchemaField({
-                type: new fields.StringField({ default: '' }),
-                ac: new fields.NumberField({ required: true, default: 10 }),
-                modifier: new fields.NumberField({ default: 0 }),
-                bulk: new fields.StringField({ default: '' }),
+                type: new fields.StringField({ initial: '', default: '' }),
+                ac: new fields.NumberField({ initial: 10, required: true, default: 10 }),
+                modifier: new fields.NumberField({ initial: 0, default: 0 }),
+                bulk: new fields.StringField({ initial: '', default: '' }),
                 points: new fields.SchemaField({
-                    min: new fields.NumberField({ default: 0 }),
-                    max: new fields.NumberField({ default: 0 }),
-                    value: new fields.NumberField({ default: 0 }),
+                    min: new fields.NumberField({ initial: 0, default: 0 }),
+                    max: new fields.NumberField({ initial: 0, default: 0 }),
+                    value: new fields.NumberField({ initial: 0, default: 0 }),
                 }),
             }),
 
-            armorstyle: new fields.StringField({ default: '' }),
+            armorstyle: new fields.StringField({ initial: '', default: '' }),
         });
     }
 }
