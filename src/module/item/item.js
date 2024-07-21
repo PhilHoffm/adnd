@@ -257,10 +257,10 @@ export class ARSItem extends Item {
         return this.system?.attributes ? !this.system.attributes.magic : true;
     }
     get isArmor() {
-        return this.type === 'armor' && this.system?.protection?.type?.toLowerCase() === 'armor';
+        return this.type === 'armor' && this.system?.protection?.type.toLowerCase() === 'armor';
     }
     get isShield() {
-        return this.type === 'armor' && this.system?.protection?.type?.toLowerCase() === 'shield';
+        return this.type === 'armor' && this.system?.protection?.type.toLowerCase() === 'shield';
     }
     get isWornArmor() {
         return this.isArmor && ['equipped'].includes(this.system?.location?.state);
