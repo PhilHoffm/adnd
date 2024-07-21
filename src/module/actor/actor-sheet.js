@@ -333,52 +333,77 @@ export class ARSActorSheet extends ActorSheet {
         }
 
         // for each item in the collection ... do your drop
+        // is bulk drag
+        const bBulk = itemsToProcess.length > 1;
         for (const itemData of itemsToProcess) {
             const sourceActor = await getSourceActor(itemData.actorUuid);
             const droppedItem = await getItemFromUuid(itemData.uuid);
 
             // todo: comment
             if (
-                data.type === ITEM_TYPE.GENERIC &&
+                itemData.type === ITEM_TYPE.GENERIC &&
                 this.actor.isOwner &&
                 sourceActor != this.actor &&
                 droppedItem.type !== 'bundle'
             ) {
-
-                // todo: comment
+                // todo: transfer items from one document to another
                 if (droppedItem) {
-                    // await super._onDropItem(event, data);
-                    const loot = await handleLootItem.call(this, event, data, sourceActor, droppedItem);
-                    delete loot.data.uuid;
-                    await super._onDropItem(event, loot.data);
-                    await handleSourceActor.call(this, sourceActor, loot.item, loot.count);
+                    // bulk items
+                    if (bBulk) {
+                        itemsToProcess.forEach(async (_itemData) => {
+                            const arsItem = await getItemFromUuid(_itemData.uuid);
+                            const loot = await handleLootItem.call(this, event, _itemData, sourceActor, arsItem);
+                            await super._onDropItem(event, _itemData);
+                            delete _itemData.uuid;
+                            await handleSourceActor.call(this, sourceActor, loot.item, loot.count);
+                        });
+                    }
+                    // single item
+                    else {
+                        const loot = await handleLootItem.call(this, event, itemData, sourceActor, droppedItem);
+                        delete itemData.uuid;
+                        await super._onDropItem(event, itemData);
+                        await handleSourceActor.call(this, sourceActor, loot.item, loot.count);
+                    }
                 }
                 return;
-            } 
-            
+            }
+
             // looting
-            else if (data.type === ITEM_TYPE.GENERIC && data.loot && sourceActor != this.actor) {
+            else if (itemData.type === ITEM_TYPE.GENERIC && itemData.loot && sourceActor != this.actor) {
                 this.actor.isLooting = true;
                 if (droppedItem) {
-                    const loot = await handleLootItem.call(this, event, data, sourceActor, droppedItem);
-                    delete loot.data.uuid;
-                    await super._onDropItem(event, loot.data);
-                    await handleSourceActor.call(this, sourceActor, loot.item, loot.count);
+                    // bulk items
+                    if (bBulk) {
+                        itemsToProcess.forEach(async (_itemData) => {
+                            const arsItem = await getItemFromUuid(_itemData.uuid);
+                            const loot = await handleLootItem.call(this, event, _itemData, sourceActor, arsItem);
+                            await super._onDropItem(event, _itemData);
+                            delete _itemData.uuid;
+                            await handleSourceActor.call(this, sourceActor, loot.item, loot.count);
+                        });
+                    }
+                    // single item
+                    else {
+                        const loot = await handleLootItem.call(this, event, itemData, sourceActor, droppedItem);
+                        delete loot.data.uuid;
+                        await super._onDropItem(event, loot.data);
+                        await handleSourceActor.call(this, sourceActor, loot.item, loot.count);
+                    }
                 }
                 this.actor.isLooting = false;
                 return;
-            } 
-            
-            // bundle or currency drop
-            else if (data.type === ITEM_TYPE.GENERIC && sourceActor != this.actor) {
+            }
 
+            // bundle or currency drop
+            else if (itemData.type === ITEM_TYPE.GENERIC && sourceActor != this.actor) {
                 // bundle drop
                 // const item = await getItemFromUuid(data.uuid);
                 if (droppedItem.type === ITEM_TYPE.BUNDLE) {
                     await this.handleDroppedBundle(droppedItem);
                     return null;
-                } 
-                
+                }
+
                 // currency drop
                 else if (droppedItem && droppedItem.type === ITEM_TYPE.CURRENCY && sourceActor != this.actor) {
                     // Handle currency combining...
@@ -413,6 +438,8 @@ export class ARSActorSheet extends ActorSheet {
             // drop
             await super._onDropItem(event, itemData);
         }
+
+        window.bulkItemSelection = [];
     }
 
     /**@override */
@@ -803,10 +830,39 @@ export class ARSActorSheet extends ActorSheet {
         // ! bulk selection support
         window.bulkItemSelection = [];
         itemBulkSelect.click(function (event) {
-            const itemRow = $(this).parent();
-            const itemId = itemRow.attr('data-item-id');
-            const highlight = `item-save-highlight`;
             if (event.ctrlKey) {
+
+                // dont bubble to collapse
+                event.stopImmediatePropagation();
+                
+                const itemRow = $(this).parent();
+
+                if (itemRow.hasClass('lockout')) {
+                    console.log('YOU CANNOT DO THIS');
+                    return;
+                }
+
+                const itemId = itemRow.attr('data-item-id');
+                const highlight = `item-save-highlight`;
+                const isContainer = itemRow.is('[data-type="container"]');
+                const allChildrenInContainer = itemRow.next('[data-container-id]').find('.item-entry');
+                const toggleOn = !itemRow.hasClass(highlight);
+
+                // container - selecting a container make sure you unselect all direct children and prevent them from being selected!
+                if (isContainer && toggleOn) {
+                    allChildrenInContainer.addClass('lockout').removeClass(highlight);
+                    allChildrenInContainer.each(function () {
+                        const item = $(this);
+                        const itemId = item.attr('data-item-id');
+                        window.bulkItemSelection = window.bulkItemSelection.filter((id) => id !== itemId);
+                    });
+                } 
+                // container - if unselecting a container, you can no unlock all direct children of the container for selection
+                else if (isContainer && !toggleOn) {
+                    allChildrenInContainer.removeClass('lockout');
+                }
+
+                // finally, push the id to the selection array
                 if (window.bulkItemSelection.includes(itemId)) {
                     window.bulkItemSelection = window.bulkItemSelection.filter((id) => id !== itemId);
                     itemRow.removeClass(highlight);
@@ -814,23 +870,10 @@ export class ARSActorSheet extends ActorSheet {
                     window.bulkItemSelection.push(itemId);
                     itemRow.addClass(highlight);
                 }
+
+                
             }
         });
-        $('body')
-            .off('keyup.bulkDelete')
-            .on('keyup.bulkDelete', function (event) {
-                // shift + delete key - confirm and nuke all actor items using the array of item id's
-                if (event.shiftKey && event.keyCode === 46) {
-                    if (confirm(`Are you sure you want to delete these ${window.bulkItemSelection.length} Item(s)`)) {
-                        window.bulkItemSelection.forEach(async (itemId) => {
-                            const item = actor.items.get(itemId);
-                            if (item) {
-                                await item.delete();
-                            }
-                        });
-                    }
-                }
-            });
 
         // #endregion
 
