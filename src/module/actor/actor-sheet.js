@@ -324,7 +324,8 @@ export class ARSActorSheet extends ActorSheet {
          */
 
         // ! bulk selection support
-        // todo: I want this sucker to always be an array, even when 1 item
+        // todo: Simplify the collection to always be an array by the time it gets here
+        //       Additionally - all processing above/below should be loops, even when single, no split logic for different data structure
         let itemsToProcess = [];
         if (data.items) {
             itemsToProcess = data.items;
@@ -339,16 +340,16 @@ export class ARSActorSheet extends ActorSheet {
             const sourceActor = await getSourceActor(itemData.actorUuid);
             const droppedItem = await getItemFromUuid(itemData.uuid);
 
-            // todo: comment
+            // item drop from one actor to another
             if (
                 itemData.type === ITEM_TYPE.GENERIC &&
                 this.actor.isOwner &&
                 sourceActor != this.actor &&
                 droppedItem.type !== 'bundle'
             ) {
-                // todo: transfer items from one document to another
+                // dropped item logic
                 if (droppedItem) {
-                    // bulk items
+                    // if bulk selection
                     if (bBulk) {
                         itemsToProcess.forEach(async (_itemData) => {
                             const arsItem = await getItemFromUuid(_itemData.uuid);
@@ -369,11 +370,12 @@ export class ARSActorSheet extends ActorSheet {
                 return;
             }
 
+            // todo: the following block could be combined with the above, easily - lets do this later
             // looting
             else if (itemData.type === ITEM_TYPE.GENERIC && itemData.loot && sourceActor != this.actor) {
                 this.actor.isLooting = true;
                 if (droppedItem) {
-                    // bulk items
+                    // if bulk selection
                     if (bBulk) {
                         itemsToProcess.forEach(async (_itemData) => {
                             const arsItem = await getItemFromUuid(_itemData.uuid);
@@ -430,12 +432,12 @@ export class ARSActorSheet extends ActorSheet {
                 }
             }
 
-            // todo: what is this ...
+            // todo: huh ?
             if (itemData.hasOwnProperty('data') && itemData.hasOwnProperty('uuid')) {
                 delete itemData.data;
             }
 
-            // drop
+            // standard drag/drop
             await super._onDropItem(event, itemData);
         }
 
@@ -831,38 +833,39 @@ export class ARSActorSheet extends ActorSheet {
         window.bulkItemSelection = [];
         itemBulkSelect.click(function (event) {
             if (event.ctrlKey) {
-
                 // dont bubble to collapse
                 event.stopImmediatePropagation();
-                
+
                 const itemRow = $(this).parent();
 
-                if (itemRow.hasClass('lockout')) {
-                    console.log('YOU CANNOT DO THIS');
+                if (itemRow.hasClass('lock-selection')) {
+                    //
+                    // todo: throw a notice here - you cannot select individual child elements of a container, when you have the container itself selected! Selecting a container means youre selecting all the children of that container
+                    //       if you want individual selections . . . you select individuals
                     return;
                 }
 
                 const itemId = itemRow.attr('data-item-id');
-                const highlight = `item-save-highlight`;
+                const highlight = `item-row-selection-highlight`;
                 const isContainer = itemRow.is('[data-type="container"]');
                 const allChildrenInContainer = itemRow.next('[data-container-id]').find('.item-entry');
                 const toggleOn = !itemRow.hasClass(highlight);
 
                 // container - selecting a container make sure you unselect all direct children and prevent them from being selected!
                 if (isContainer && toggleOn) {
-                    allChildrenInContainer.addClass('lockout').removeClass(highlight);
+                    allChildrenInContainer.addClass('lock-selection').removeClass(highlight);
                     allChildrenInContainer.each(function () {
                         const item = $(this);
                         const itemId = item.attr('data-item-id');
                         window.bulkItemSelection = window.bulkItemSelection.filter((id) => id !== itemId);
                     });
-                } 
+                }
                 // container - if unselecting a container, you can no unlock all direct children of the container for selection
                 else if (isContainer && !toggleOn) {
-                    allChildrenInContainer.removeClass('lockout');
+                    allChildrenInContainer.removeClass('lock-selection');
                 }
 
-                // finally, push the id to the selection array
+                // finally, push/pop out the id to/from the bulk selection array []
                 if (window.bulkItemSelection.includes(itemId)) {
                     window.bulkItemSelection = window.bulkItemSelection.filter((id) => id !== itemId);
                     itemRow.removeClass(highlight);
@@ -870,8 +873,6 @@ export class ARSActorSheet extends ActorSheet {
                     window.bulkItemSelection.push(itemId);
                     itemRow.addClass(highlight);
                 }
-
-                
             }
         });
 

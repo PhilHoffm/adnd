@@ -1912,11 +1912,11 @@ export async function navToItem(node) {
 
             // scroll into view and highlight
             itemElement[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
-            itemElement.addClass('item-save-highlight');
+            itemElement.addClass('item-row-selection-highlight');
 
             // self-cleaning
             setTimeout(function () {
-                $('.item-save-highlight').removeClass('item-save-highlight');
+                $('.item-row-selection-highlight').removeClass('item-row-selection-highlight');
             }, 2000);
         } else {
             ui.notifications.error('Item not found in inventory');
