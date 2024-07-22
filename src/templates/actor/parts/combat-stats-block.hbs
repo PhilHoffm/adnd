@@ -90,22 +90,24 @@
 
         {{!-- attacks per round --}}
         {{!-- {{log "=========================================================>> COMBAT STATS LOADED WITH ACTOR: " actor}} --}}
-        {{#if actor.system.warriorAttacksPerRoundStat}}
-        <div style="min-width: 120px; max-width: 200px;" class="flexrow">
-            <label class="thaco-icon">
-                <div style="margin-bottom: 20px"></div>
-                <div class="apr-value" style="font-size: 1.1em;">Attacks</div>
-            </label>
+        {{#if (eq @root.config.settings.systemVariant '2')}}
+            {{#if actor.system.warriorAttacksPerRoundStat}}
+            <div style="min-width: 120px; max-width: 200px;" class="flexrow">
+                <label class="thaco-icon">
+                    <div style="margin-bottom: 20px"></div>
+                    <div class="apr-value" style="font-size: 1.1em;">Attacks</div>
+                </label>
 
-            <div class="flexcol combat-stats-breakdown">
-                <div class="flexrow underline" data-tooltip="Warrior Melee Attacks per Round">                     
-                    <div>{{actor.system.warriorAttacksPerRoundStat}}</div>
+                <div class="flexcol combat-stats-breakdown">
+                    <div class="flexrow underline" data-tooltip="Warrior Melee Attacks per Round">                     
+                        <div>{{actor.system.warriorAttacksPerRoundStat}}</div>
+                    </div>
+                    <div class="flexrow" data-tooltip="Specialist Melee Attacks per Round. See Table for further attack details">                     
+                        <div>{{actor.system.specialistAttacksPerRoundStat}}</div>
+                    </div>
                 </div>
-                <div class="flexrow" data-tooltip="Specialist Melee Attacks per Round. See Table for further attack details">                     
-                    <div>{{actor.system.specialistAttacksPerRoundStat}}</div>
-                </div>
-            </div>
-        </div>         
+            </div>         
+            {{/if}}
         {{/if}}
 
     </div>
