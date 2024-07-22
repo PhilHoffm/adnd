@@ -306,7 +306,7 @@ export class ARSCombat extends Combat {
         if (updateTurn && currentId) {
             await this.update({ turn: this.turns.findIndex((t) => t.id === currentId) });
         }
-        // ChatMessage.applyRollMode(chatData, chatData.rollMode);
+        ChatMessage.applyRollMode(chatData, chatData.rollMode);
         ChatMessage.create(chatData);
         return this;
     }

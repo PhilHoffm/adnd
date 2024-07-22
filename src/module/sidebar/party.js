@@ -491,6 +491,7 @@ export class PartySidebar extends SidebarTab {
         };
         //use user current setting? game.settings.get("core", "rollMode")
         // ChatMessage.applyRollMode(chatData, 'selfroll')
+        ChatMessage.applyRollMode(chatData, game.settings.get('core', 'rollMode'));
         ChatMessage.create(chatData);
     }
     /**
