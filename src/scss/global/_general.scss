@@ -180,6 +180,7 @@ ol.subdirectory {
 }
 
 img {
+    border: 1px solid #ccc;
     border-radius: 6px;
 }
 
@@ -320,4 +321,9 @@ button.chatCard-button.bulk {
 
 .filepicker .standard-form .form-group > label {
     color: black !important;
+}
+
+
+.apr-tracking-controls {
+    margin-top: 5px;
 }

@@ -744,7 +744,26 @@ export class ARSActorSheet extends ActorSheet {
             btnCharacterBrowserDirector = html.find('.character-browser-director'),
             btnCreateItem = html.find('.item-create'),
             btnLearnMagic = html.find('.btn-learn-magic'),
-            itemBulkSelect = html.find('.item-image');
+            itemBulkSelect = html.find('.item-image'),
+            attacksPerRoundTrackingWidget = html.find('.apr-tracking-controls a');
+
+        attacksPerRoundTrackingWidget.click(async function () {
+            const btn = $(this);            
+            if (btn.hasClass('start')) {
+                
+                const activeCombat = game.combat?.combatants.some(combatant => combatant.actor?.id === actor.id) && game.combat && game.combat.started && !game.combat.ended;
+                if (!activeCombat) {
+                    ui.notifications.info(`${actor.name} must be active in combat to enable tracking.`);
+                    return;
+                }
+                
+                ui.notifications.info(`${actor.name} start sequence tracking for attacks per round.`);
+                await actor.setFlag('ars', 'attacksPerRoundSequence', 1);
+            } else {
+                await actor.unsetFlag('ars', 'attacksPerRoundSequence');
+                ui.notifications.info(`${actor.name} reset sequence tracking for attacks per round.`);
+            }
+        });
 
         // do this so the search box is default collapsed view
         searchControls.toggle();

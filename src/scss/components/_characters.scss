@@ -201,7 +201,7 @@
     }
     .combat-stats {
         font-size: smaller;
-        // padding: 8px;
+        padding: 8px;
         // margin-bottom: 5px;
         // height: 70px;
         overflow: hidden;
@@ -226,7 +226,8 @@
         .armor-icon,
         .hp-icon,
         .movement-icon,
-        .thaco-icon {
+        .thaco-icon,
+        .attacks-icon {
             margin-right: 3px;
             background-position: center;
             background-repeat: no-repeat;
@@ -249,6 +250,18 @@
         }
         .thaco-icon {
             background-image: url('icons/general/combat.webp');
+        }
+        // .attacks-icon {
+        //     background-image: url('icons/general/attacks.webp');
+        //     background-size: 80%;
+        // }
+        .apr-sequence-label {
+            display: none;
+        }
+
+        [data-sequence='1'],
+        [data-sequence='2'] {
+            display: block;
         }
 
         .hp-value,

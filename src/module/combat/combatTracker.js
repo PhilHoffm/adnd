@@ -478,9 +478,20 @@ export class ARSCombat extends Combat {
      */
     processNewRound() {
         console.log('combatTracker.js newRound', { combat });
-        this.combatants.forEach((entry) => {
+        this.combatants.forEach(async (entry) => {
+            
+            const actor = entry.actor;
+
             // clear saveCache
             this.processOneRoundFlags(entry);
+
+            // attack per round - on new round - get tracking sequence 1 or 2
+            let sequence = await actor.getFlag('ars', 'attacksPerRoundSequence');
+            if (typeof sequence !== 'undefined') {
+                sequence = sequence === 1 ? 2 : 1;
+                await actor.setFlag('ars', 'attacksPerRoundSequence', sequence);
+            }
+
             // clear init.action from last round
             entry.unsetFlag('world', 'init.action');
         });
