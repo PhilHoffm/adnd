@@ -346,7 +346,7 @@ export class PartySidebar extends SidebarTab {
         event.dataTransfer.setData('text/plain', JSON.stringify(dragData));
         // Create the drag preview for the Token
         if (actor && canvas.ready) {
-            const img = li.querySelector('img');
+            const img = $(li).parent().find('img')[0];
             // console.log("party.js _onDragStart", { actor, img })
             const td = actor.prototypeToken;
             const w = td.width * canvas.dimensions.size * td.scale * canvas.stage.scale.x;
