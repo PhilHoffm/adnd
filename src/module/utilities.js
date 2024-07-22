@@ -1121,7 +1121,7 @@ export async function chatMessageForSideVSideInitiative(speaker, title, roll) {
         style: game.ars.const.CHAT_MESSAGE_STYLES.OTHER,
     };
     //use user current setting? game.settings.get("core", "rollMode")
-    // ChatMessage.applyRollMode(chatData, game.settings.get("core", "rollMode"));
+    ChatMessage.applyRollMode(chatData, game.settings.get("core", "rollMode"));
     ChatMessage.create(chatData);
 }
 

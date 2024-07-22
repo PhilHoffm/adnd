@@ -384,7 +384,7 @@ export class ARSDice {
                 },
             },
         };
-        // ChatMessage.applyRollMode(chatData, roll.rollMode ?? game.settings.get('core', 'rollMode'));
+        ChatMessage.applyRollMode(chatData, roll.rollMode ?? game.settings.get('core', 'rollMode'));
         return ChatMessage.create(chatData);
     }
     /**
@@ -527,7 +527,7 @@ export class ARSDice {
             //         if (!game.user.isGM) return;
             //     }
             // }
- 
+
             //Create dice roll object
             const attackRoll = new ARSRollAttack(
                 this.token ? this.token : this.actor,
@@ -832,7 +832,7 @@ export class ARSDice {
                 },
             },
         };
-        // ChatMessage.applyRollMode(chatData, roll.rollMode ?? game.settings.get('core', 'rollMode'));
+        ChatMessage.applyRollMode(chatData, roll.rollMode ?? game.settings.get('core', 'rollMode'));
         return ChatMessage.create(chatData);
     }
 

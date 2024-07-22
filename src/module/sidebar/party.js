@@ -312,7 +312,7 @@ export class PartySidebar extends SidebarTab {
         // party inventory app
         html.find('.btn-launch-party-inventory').click((ev) => this._partyInventoryApp(ev));
     }
-    
+
     /** @override */
     _onDragStart(event) {
         // console.log("party.js _onDragStart", { event })
@@ -337,6 +337,9 @@ export class PartySidebar extends SidebarTab {
         event.dataTransfer.setData('text/plain', JSON.stringify(dragData));
         // Create the drag preview for the Token
         if (actor && canvas.ready) {
+            // const trackerEntryBar = event.currentTarget.closest('.tracker-entry-bar');
+            // Find the img element within the parent .tracker-entry-bar
+            // const img = trackerEntryBar.querySelector('img');
             const img = li.querySelector('img');
             // console.log("party.js _onDragStart", { actor, img })
             const td = actor.prototypeToken;
@@ -367,7 +370,6 @@ export class PartySidebar extends SidebarTab {
      * @param {*} event
      */
     async _onApplyAwards(event) {
-               
         event.preventDefault();
         if (await dialogManager.confirm(`Grant all experience awards to party members?`)) {
             // const memberCount = this.getMembers().length;
@@ -466,6 +468,7 @@ export class PartySidebar extends SidebarTab {
         };
         //use user current setting? game.settings.get("core", "rollMode")
         // ChatMessage.applyRollMode(chatData, 'selfroll')
+        ChatMessage.applyRollMode(chatData, game.settings.get('core', 'rollMode'));
         ChatMessage.create(chatData);
     }
     /**
@@ -960,11 +963,10 @@ export class PartySidebar extends SidebarTab {
 
     /**
      * Launch the party inventory app - provides a birdseye view of inventory/totals for all characters in the party sheet
-     * @param {*} event 
+     * @param {*} event
      */
     _partyInventoryApp(event) {
-        const app = new ARSPartyInventoryBrowswer();        
+        const app = new ARSPartyInventoryBrowswer();
         app.render(true);
     }
-
 } // end Sidebar
