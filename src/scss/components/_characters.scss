@@ -201,9 +201,9 @@
     }
     .combat-stats {
         font-size: smaller;
-        padding: 0px;
+        // padding: 8px;
         // margin-bottom: 5px;
-        height: 70px;
+        // height: 70px;
         overflow: hidden;
 
         .combat-stats-breakdown .flexrow > div {
@@ -254,7 +254,8 @@
         .hp-value,
         .ac-value,
         .movement-value,
-        .thaco-value {
+        .thaco-value,
+        .apr-value {
             align-self: center;
             font-size: 1.75em;
             font-weight: 600;
@@ -263,7 +264,8 @@
         .hp-value,
         .ac-value,
         .movement-value,
-        .thaco-value {
+        .thaco-value,
+        .apr-value {
             flex-basis: 20px;
             flex-grow: 0;
         }
