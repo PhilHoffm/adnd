@@ -1,8 +1,8 @@
 <div class="combat-stats">
-    {{!-- <div class="general-header">{{ localize "ARS.combat" }}</div> --}}
+
     <div class="flexrow combat-box">
         {{!-- armor class --}}
-        <div style="flex-grow:1;border-right: 1px solid black;" class="flexrow">
+        <div style="flex-grow:1; border-right: 1px solid black; min-width: 150px;" class="flexrow">
             <label class="armor-icon" data-tooltip="{{actor.system.armorClass.tooltip}}">
                 <div>{{ localize "ARS.armorclass" }}</div>
                 <div class="ac-value">{{actor.system.armorClass.normal}}</div>
@@ -19,20 +19,22 @@
                 </div>
 
                 {{!-- only show when armor damage is enabled AND the value is defined --}}
-                {{#if (and @root.config.settings.useArmorDamage actor.system.armorClass.armorDamage)}}          
+                {{#if (and @root.config.settings.useArmorDamage actor.system.armorClass.armorDamage)}}
                 <div class="flexrow armor-damage">
                     {{!-- <div>Dmg:</div> --}}
-                    <div id="progress-container" data-tooltip="Armor Damage: Display the total percent of damage for all equipped armor and shields">                        
-                        <div id="progress-bar" style="{{#if actor.system.armorClass.armorDamage}}{{progressBar actor.system.armorClass.armorDamage}}{{/if}}">{{actor.system.armorClass.armorDamage}}%</div>                                               
+                    <div id="progress-container" data-tooltip="Armor Damage: Display the total percent of damage for all equipped armor and shields">
+                        <div id="progress-bar"
+                            style="{{#if actor.system.armorClass.armorDamage}}{{progressBar actor.system.armorClass.armorDamage}}{{/if}}">
+                            {{actor.system.armorClass.armorDamage}}%</div>
                     </div>
-                </div>                             
+                </div>
                 {{/if}}
             </div>
 
         </div>
 
         {{!-- hit points --}}
-        <div style="border-right: 1px solid black;" class="flexrow">
+        <div style="border-right: 1px solid black; min-width: 120px;" class="flexrow">
             <label class="hp-icon">
                 <div>{{ localize "ARS.hitpoints" }}</div>
                 <div class="hp-value">{{actor.system.attributes.hp.value}}</div>
@@ -51,7 +53,7 @@
         </div>
 
         {{!-- movement speeds --}}
-        <div style="border-right: 1px solid black;" class="flexrow">
+        <div style="border-right: 1px solid black; min-width: 100px;" class="flexrow">
             <label style="padding-top:1.01em;" class="movement-icon">
                 <div>{{ localize "ARS.move" }}</div>
                 <div class="movement-value"
@@ -68,12 +70,11 @@
                     </div>
                 </div>
                 <div class="flexrow"></div>
-
             </div>
-
         </div>
+
         {{!-- thaco/attack --}}
-        <div class="flexrow">
+        <div class="flexrow" style="max-width: 70px;{{#if actor.system.warriorAttacksPerRoundStat}} border-right: 1px solid black;{{/if}}">
             {{#if (eq @root.config.settings.systemVariant '2')}}
             <label style="padding-top:1.01em;" class="thaco-icon">
                 <div>{{ localize "ARS.thaco" }}</div>
@@ -86,6 +87,26 @@
             </label>
             {{/if}}
         </div>
+
+        {{!-- attacks per round --}}
+        {{!-- {{log "=========================================================>> COMBAT STATS LOADED WITH ACTOR: " actor}} --}}
+        {{#if actor.system.warriorAttacksPerRoundStat}}
+        <div style="min-width: 120px; max-width: 200px;" class="flexrow">
+            <label class="thaco-icon">
+                <div style="margin-bottom: 20px"></div>
+                <div class="apr-value" style="font-size: 1.1em;">Attacks</div>
+            </label>
+
+            <div class="flexcol combat-stats-breakdown">
+                <div class="flexrow underline" data-tooltip="Warrior Melee Attacks per Round">                     
+                    <div>{{actor.system.warriorAttacksPerRoundStat}}</div>
+                </div>
+                <div class="flexrow" data-tooltip="Specialist Melee Attacks per Round. See Table for further attack details">                     
+                    <div>{{actor.system.specialistAttacksPerRoundStat}}</div>
+                </div>
+            </div>
+        </div>         
+        {{/if}}
 
     </div>
 </div>

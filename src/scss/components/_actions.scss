@@ -81,10 +81,15 @@ div.action-resource-trunc > select {
     border-style: groove hidden hidden hidden;
     font-size: 1.01em;
     justify-content: center;
-    text-align: center;
+    text-align: left;
     align-items: center;
     height: 24px;
     background-color: $action-background-color;
+}
+.actionEntry > div {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .action-dice-visual {

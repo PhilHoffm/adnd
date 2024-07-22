@@ -87,3 +87,14 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
         text-align: center;
     }
 }
+
+.party-stats,
+.party-award-logs {
+    .window-content {
+        background: var(--ars_purple_darker);        
+        color: white;
+    }
+    .tracker-entry-bar .token-image {
+        width: 75px !important;
+    }
+}
