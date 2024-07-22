@@ -88,25 +88,30 @@
             {{/if}}
         </div>
 
-        {{!-- attacks per round --}}
+        {{!-- attacks per round <widget/helper>--}}
         {{!-- {{log "=========================================================>> COMBAT STATS LOADED WITH ACTOR: " actor}} --}}
         {{#if (eq @root.config.settings.systemVariant '2')}}
             {{#if actor.system.warriorAttacksPerRoundStat}}
-            <div style="min-width: 120px; max-width: 200px;" class="flexrow">
-                <label class="thaco-icon">
-                    <div style="margin-bottom: 20px"></div>
-                    <div class="apr-value" style="font-size: 1.1em;">Attacks</div>
-                </label>
-
-                <div class="flexcol combat-stats-breakdown">
-                    <div class="flexrow underline" data-tooltip="Warrior Melee Attacks per Round">                     
-                        <div>{{actor.system.warriorAttacksPerRoundStat}}</div>
-                    </div>
-                    <div class="flexrow" data-tooltip="Specialist Melee Attacks per Round. See Table for further attack details">                     
-                        <div>{{actor.system.specialistAttacksPerRoundStat}}</div>
+                <div class="flexrow attacks-per-round-stats" style="min-width: 120px; max-width: 200px;">
+                    <label class="thaco-icon">
+                        <div></div>
+                        <div class="apr-value" style="font-size: 1.1em;">Attacks</div>
+                        <lable class="apr-sequence-label" data-sequence="{{actor.flags.ars.attacksPerRoundSequence}}">Sequence:
+                            {{actor.flags.ars.attacksPerRoundSequence}}</lable>
+                        <div class="apr-tracking-controls">
+                            {{#if (isfalse actor.flags.ars.attacksPerRoundSequence)}}<a class="start">start</a>{{/if}}&nbsp;{{#if
+                            actor.flags.ars.attacksPerRoundSequence}}<a class="reset">reset</a>{{/if}}
+                        </div>
+                    </label>
+                    <div class="flexcol combat-stats-breakdown">
+                        <div class="flexrow underline" data-tooltip="Warrior Melee Attacks per Round">
+                            <div>{{actor.system.warriorAttacksPerRoundStat}}</div>
+                        </div>
+                        <div class="flexrow" data-tooltip="Specialist Melee Attacks per Round. See Table for further attack details">
+                            <div>{{actor.system.specialistAttacksPerRoundStat}}</div>
+                        </div>
                     </div>
                 </div>
-            </div>         
             {{/if}}
         {{/if}}
 
