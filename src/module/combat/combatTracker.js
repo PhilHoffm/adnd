@@ -673,6 +673,20 @@ export class ARSCombat extends Combat {
             // console.log("combatTracker.js combatTurn");
         }
     }
+
+    /**
+     * Display a dialog querying the GM whether they wish to end the combat encounter and empty the tracker
+     * @returns {Promise<Combat>}
+     */
+    async endCombat() {
+        // do stuff...
+        return super.endCombat();
+        // return Dialog.confirm({
+        //   title: game.i18n.localize("COMBAT.EndTitle"),
+        //   content: `<p>${game.i18n.localize("COMBAT.EndConfirmation")}</p>`,
+        //   yes: () => this.delete()
+        // });
+    }
 } // end Class ARSCombat
 
 /**
