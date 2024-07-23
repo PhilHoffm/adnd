@@ -479,7 +479,6 @@ export class ARSCombat extends Combat {
     processNewRound() {
         console.log('combatTracker.js newRound', { combat });
         this.combatants.forEach(async (entry) => {
-            
             const actor = entry.actor;
 
             // clear saveCache
@@ -686,7 +685,10 @@ export class ARSCombat extends Combat {
      * @returns {Promise<Combat>}
      */
     async endCombat() {
-        // do stuff...
+        
+        // end attack per round <segment> tracking if applicable
+        CombatManager.attacksPerRoundTracker().end(this);
+
         return super.endCombat();
         // return Dialog.confirm({
         //   title: game.i18n.localize("COMBAT.EndTitle"),

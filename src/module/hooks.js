@@ -477,11 +477,10 @@ export default function () {
     // Hooks.on('preDeleteCombat', (combat, updateData, options, userId) => {
     //     // console.log("hooks.js Hook: preDeleteCombat START ", { combat, updateData, options, userId });
     // });
-    Hooks.on('deleteCombat', async (combat, updateData, options, userId) => {
+    // Hooks.on('deleteCombat', async (combat, updateData, options, userId) => {
         
-        // end attack per round <segment> tracking if applicable
-        CombatManager.attacksPerRoundTracker().end(combat);
-    });
+     
+    // });
 
     // //triggers when adding combatant to combat tracker. also preCreateCombatant
     // Hooks.on('createCombatant', (combat, options, id) => {
