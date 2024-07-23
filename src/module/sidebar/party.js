@@ -1165,81 +1165,15 @@ export class ARSPartyInventoryBrowswer extends Application {
 
         // toggle panel
         btnToggleSearchControls.click(function () {
-            searchControls.toggle();
+            searchControls.toggleClass('open');
             return false;
         });
 
         // filter
         selFilter.change(function () {
             const filter = this.value;
-            const items = html.find('.item-list.inventory .item-entry');
 
-            // reset
-            if (filter === 'none') {
-                items.css('display', '');
-            } else {
-                // hide all
-                items.hide();
-
-                // foreach item search match
-                items.each(function () {
-                    let row = $(this),
-                        type = (row.attr('data-type') || '').trim().toLowerCase(),
-                        isMagic = (row.attr('data-magic') || '').trim().toLowerCase() === 'true',
-                        location = (row.attr('data-location') || '').trim().toLowerCase(),
-                        identified = (row.attr('data-identified') || '').trim().toLowerCase() === 'true';
-
-                    // filter
-                    switch (filter) {
-                        case 'weapon':
-                        case 'armor':
-                        case 'gear':
-                        case 'container': {
-                            if (type === filter) {
-                                row.parents('.in-container').css('display', '');
-                                row.css('display', '');
-                            }
-                            break;
-                        }
-                        case 'magic': {
-                            if (isMagic) {
-                                row.parents('.in-container').css('display', '');
-                                row.css('display', '');
-                            }
-                            break;
-                        }
-                        case 'indentified':
-                        case 'unidentified': {
-                            if (filter === 'indentified' && identified) {
-                                row.parents('.in-container').css('display', '');
-                                row.css('display', '');
-                            } else if (filter === 'unidentified' && !identified) {
-                                row.parents('.in-container').css('display', '');
-                                row.css('display', '');
-                            }
-                            break;
-                        }
-                        case 'unidentified': {
-                            if (!identified) {
-                                row.parents('.in-container').css('display', '');
-                                row.css('display', '');
-                            }
-                            break;
-                        }
-                        case 'equipped':
-                        case 'carried': {
-                            if (filter === 'equipped' && location === 'equipped') {
-                                row.parents('.in-container').css('display', '');
-                                row.css('display', '');
-                            } else if (filter === 'carried' && location === 'carried') {
-                                row.parents('.in-container').css('display', '');
-                                row.css('display', '');
-                            }
-                            break;
-                        }
-                    }
-                });
-            }
+            utilitiesManager.filterHelper(html, filter);
 
             // always trigger a keyup on search
             txtSearch.keyup();
@@ -1250,35 +1184,7 @@ export class ARSPartyInventoryBrowswer extends Application {
             // search string
             const searchQuery = this.value;
             const filter = selFilter.val();
-
-            // get all items - if filter is on, filter list items by type!
-            let items = html.find('.item-list.inventory .item-entry');
-            if (filter !== 'none') {
-                items = items.filter(`[data-type="${filter}"]`);
-            }
-
-            // reset
-            if (searchQuery === '') {
-                items.css('display', '');
-            }
-
-            // search query
-            else {
-                // hide all
-                items.hide();
-
-                // foreach item - search match
-                items.each(function () {
-                    const row = $(this);
-                    const name = (row.attr('data-name') || '').trim().toLowerCase();
-
-                    // name includes query, expose item
-                    if (name.includes(searchQuery)) {
-                        row.parents('.in-container').css('display', '');
-                        row.css('display', '');
-                    }
-                });
-            }
+            utilitiesManager.searchHelper(html, searchQuery, filter);
         });
 
         // quick navigate to item

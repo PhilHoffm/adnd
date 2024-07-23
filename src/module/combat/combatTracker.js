@@ -270,7 +270,7 @@ export class ARSCombat extends Combat {
             roll,
             tooltip,
             isInitiative: true,
-            img: messageOptions?.img ?? 'icons/svg/d10-grey.svg',
+            img: messageOptions?.img ?? 'systems/ars/icons/general/d10.webp',
             flavor: messageOptions.flavor
                 ? messageOptions.flavor
                 : game.i18n.format('COMBAT.RollsInitiative', { name: combatant.name }),
@@ -485,12 +485,8 @@ export class ARSCombat extends Combat {
             // clear saveCache
             this.processOneRoundFlags(entry);
 
-            // attack per round - on new round - get tracking sequence 1 or 2
-            let sequence = await actor.getFlag('ars', 'attacksPerRoundSequence');
-            if (typeof sequence !== 'undefined') {
-                sequence = sequence === 1 ? 2 : 1;
-                await actor.setFlag('ars', 'attacksPerRoundSequence', sequence);
-            }
+            // advance attack segment if applicable
+            CombatManager.attacksPerRoundTracker().advance(actor);
 
             // clear init.action from last round
             entry.unsetFlag('world', 'init.action');

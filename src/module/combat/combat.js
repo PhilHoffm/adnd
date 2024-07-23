@@ -46,75 +46,61 @@ export class CombatManager {
      * @returns various functions which drive the system
      */
     static attacksPerRoundTracker() {
-        async function onInitiativeRoll(actor, weapon) {
-            let aprTracker = getAPRTracker(actor);
-            if (!aprTracker || aprTracker.weaponName !== weapon.name) {
-                await resetAPRTracker(actor, weapon);
-            } else {
-                trackAPR(actor);
+        // start tracking
+        async function start(actor) {
+            // actor is in active combat - round has started and they're in the CT
+            const activeCombat =
+                game.combat &&
+                game.combat?.combatants.some((combatant) => combatant.actor?.id === actor.id) &&
+                game.combat.started &&
+                !game.combat.ended;
+
+            // throw message if false
+            if (!activeCombat) {
+                ui.notifications.info(`${actor.name} must be active in combat to enable tracking.`);
+                return;
+            }
+
+            // else, set the flag and rock n' roll
+            ui.notifications.info(`${actor.name} start sequence tracking for attacks per round.`);
+            await actor.setFlag('ars', 'attacksPerRoundPhase', 1);
+        }
+
+        // terminate tracking
+        async function reset(actor) {
+            await actor.unsetFlag('ars', 'attacksPerRoundPhase');
+            ui.notifications.info(`${actor.name} reset sequence tracking for attacks per round.`);
+        }
+
+        // toggle segment
+        async function advance(actor) {
+            // attack per round - on new round - get tracking sequence 1 or 2
+            let sequence = await actor.getFlag('ars', 'attacksPerRoundPhase');
+            if (sequence) {
+                sequence = sequence === 1 ? 2 : 1;
+                await actor.setFlag('ars', 'attacksPerRoundPhase', sequence);
             }
         }
 
-        async function resetAPRTracker(actor, weapon) {
-            let attacksPerRound = getAttacksPerRound(weapon);
-            let aprTracker = {
-                weaponName: weapon.name,
-                attacksPerRound: attacksPerRound,
-                aprIndex: 0,
-                attacksThisRound: attacksPerRound[0],
-                startRound: game.combat.current.round,
-            };
-            await actor.update({ 'system.aprTracker': aprTracker });
-        }
-
-        function trackAPR(actor) {
-            let aprTracker = actor.system.aprTracker;
-            let currentRound = game.combat.current.round;
-            if (currentRound > aprTracker.startRound) {
-                let index = aprTracker.aprIndex;
-                aprTracker.aprIndex = (index + 1) % aprTracker.attacksPerRound.length;
-                aprTracker.attacksThisRound = aprTracker.attacksPerRound[aprTracker.aprIndex];
-                aprTracker.startRound = currentRound;
-                actor.update({ 'system.aprTracker': aprTracker });
-            }
-        }
-
-        async function onAttackRoll(actor) {
-            let aprTracker = actor.system.aprTracker;
-            if (aprTracker.attacksThisRound > 0) {
-                aprTracker.attacksThisRound -= 1;
-                if (aprTracker.attacksThisRound === 0) {
-                    let index = aprTracker.aprIndex;
-                    aprTracker.aprIndex = (index + 1) % aprTracker.attacksPerRound.length;
+        // end combat cleanup
+        async function end(combat) {
+            // foreach combatant that has the tracking flag, remove the data
+            for (let combatant of combat.combatants) {
+                // Get the actor associated with the combatant
+                let actor = combatant.actor;
+                if (actor) {
+                    // Reset a specific flag on the actor
+                    await actor.unsetFlag('ars', 'attacksPerRoundPhase');
+                    console.log(`Reset attacksPerRoundPhase flag for actor: ${actor.name}`);
                 }
-                await actor.update({ 'system.aprTracker': aprTracker });
-            } else {
-                console.log('No attacks left this round!');
             }
-        }
-
-        function getAttacksPerRound(weapon) {
-            // Logic to determine attacks per round based on weapon and proficiency
-            // Placeholder logic: return [1, 2] as an example
-            return [1, 2];
-        }
-
-        async function onCombatEnd(actor) {
-            await actor.update({ 'system.aprTracker': null });
-        }
-
-        function getAPRTracker(actor) {
-            return actor.system.aprTracker;
         }
 
         return {
-            onInitiativeRoll,
-            resetAPRTracker,
-            trackAPR,
-            onAttackRoll,
-            getAttacksPerRound,
-            onCombatEnd,
-            getAPRTracker,
+            start,
+            reset,
+            advance,
+            end
         };
     }
 }

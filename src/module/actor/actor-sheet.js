@@ -5,6 +5,7 @@ import * as utilitiesManager from '../utilities.js';
 import * as dialogManager from '../dialog.js';
 import * as debug from '../debug.js';
 import { ViewState } from '../viewstate.js';
+import { CombatManager } from '../combat/combat.js';
 import { ARSItem } from '../item/item.js';
 import {
     manageActionGroups,
@@ -747,26 +748,8 @@ export class ARSActorSheet extends ActorSheet {
             itemBulkSelect = html.find('.item-image'),
             attacksPerRoundTrackingWidget = html.find('.apr-tracking-controls a');
 
-        attacksPerRoundTrackingWidget.click(async function () {
-            const btn = $(this);            
-            if (btn.hasClass('start')) {
-                
-                const activeCombat = game.combat?.combatants.some(combatant => combatant.actor?.id === actor.id) && game.combat && game.combat.started && !game.combat.ended;
-                if (!activeCombat) {
-                    ui.notifications.info(`${actor.name} must be active in combat to enable tracking.`);
-                    return;
-                }
-                
-                ui.notifications.info(`${actor.name} start sequence tracking for attacks per round.`);
-                await actor.setFlag('ars', 'attacksPerRoundSequence', 1);
-            } else {
-                await actor.unsetFlag('ars', 'attacksPerRoundSequence');
-                ui.notifications.info(`${actor.name} reset sequence tracking for attacks per round.`);
-            }
-        });
-
         // do this so the search box is default collapsed view
-        searchControls.toggle();
+        searchControls.removeClass('open');
 
         // #endregion
 
@@ -916,6 +899,7 @@ export class ARSActorSheet extends ActorSheet {
             // Add Inventory Item
             btnCreateItem.click(this._onItemCreate.bind(this));
 
+            // Sync spells
             btnSyncOwnedSpells.click(this._onSyncSpells.bind(this));
 
             // click add for missing weapon prof in action tab
@@ -1199,11 +1183,12 @@ export class ARSActorSheet extends ActorSheet {
 
             btnCreateSpellLists.click(this._createNPCSpellList.bind(this));
             btnCreateActionLists.click(this._createNPCActionList.bind(this));
-            // #region search and filte
+
+            // #region search and filter
 
             // toggle panel
             btnToggleSearchControls.click(function () {
-                searchControls.toggle();
+                searchControls.toggleClass('open');
                 return false;
             });
 
@@ -1213,77 +1198,12 @@ export class ARSActorSheet extends ActorSheet {
             btnToggleItemIdentified.click(this.#toggleItemIdentification.bind(this));
             // btnItemQuantity = html.find('.item-quantity-control'),
             btnItemQuantity.click(this.#setItemQuantity.bind(this));
+        
             // filter
             selFilter.change(function () {
                 const filter = this.value;
-                const items = html.find('.item-list.inventory .item-entry');
 
-                // reset
-                if (filter === 'none') {
-                    items.css('display', '');
-                } else {
-                    // hide all
-                    items.hide();
-
-                    // foreach item search match
-                    items.each(function () {
-                        let row = $(this),
-                            type = (row.attr('data-type') || '').trim().toLowerCase(),
-                            isMagic = (row.attr('data-magic') || '').trim().toLowerCase() === 'true',
-                            location = (row.attr('data-location') || '').trim().toLowerCase(),
-                            identified = (row.attr('data-identified') || '').trim().toLowerCase() === 'true';
-
-                        // filter
-                        switch (filter) {
-                            case 'weapon':
-                            case 'armor':
-                            case 'gear':
-                            case 'container': {
-                                if (type === filter) {
-                                    row.parents('.in-container').css('display', '');
-                                    row.css('display', '');
-                                }
-                                break;
-                            }
-                            case 'magic': {
-                                if (isMagic) {
-                                    row.parents('.in-container').css('display', '');
-                                    row.css('display', '');
-                                }
-                                break;
-                            }
-                            case 'indentified':
-                            case 'unidentified': {
-                                if (filter === 'indentified' && identified) {
-                                    row.parents('.in-container').css('display', '');
-                                    row.css('display', '');
-                                } else if (filter === 'unidentified' && !identified) {
-                                    row.parents('.in-container').css('display', '');
-                                    row.css('display', '');
-                                }
-                                break;
-                            }
-                            case 'unidentified': {
-                                if (!identified) {
-                                    row.parents('.in-container').css('display', '');
-                                    row.css('display', '');
-                                }
-                                break;
-                            }
-                            case 'equipped':
-                            case 'carried': {
-                                if (filter === 'equipped' && location === 'equipped') {
-                                    row.parents('.in-container').css('display', '');
-                                    row.css('display', '');
-                                } else if (filter === 'carried' && location === 'carried') {
-                                    row.parents('.in-container').css('display', '');
-                                    row.css('display', '');
-                                }
-                                break;
-                            }
-                        }
-                    });
-                }
+                utilitiesManager.filterHelper(html, filter);
 
                 // always trigger a keyup on search
                 txtSearch.keyup();
@@ -1294,40 +1214,22 @@ export class ARSActorSheet extends ActorSheet {
                 // search string
                 const searchQuery = this.value;
                 const filter = selFilter.val();
-
-                // get all items - if filter is on, filter list items by type!
-                let items = html.find('.item-list.inventory .item-entry');
-                if (filter !== 'none') {
-                    items = items.filter(`[data-type="${filter}"]`);
-                }
-
-                // reset
-                if (searchQuery === '') {
-                    items.css('display', '');
-                }
-
-                // search query
-                else {
-                    // hide all
-                    items.hide();
-
-                    // foreach item - search match
-                    items.each(function () {
-                        const row = $(this);
-                        const name = (row.attr('data-name') || '').trim().toLowerCase();
-
-                        // name includes query, expose item
-                        if (name.includes(searchQuery)) {
-                            row.parents('.in-container').css('display', '');
-                            row.css('display', '');
-                        }
-                    });
-                }
+                utilitiesManager.searchHelper(html, searchQuery, filter);
             });
 
             // #endregion
 
-            //open item browser with filter set to specific item type
+            // attacks per round phase tracker - a very simple widget/tool to remember what 'phase/segment' you're in
+            attacksPerRoundTrackingWidget.click(async function () {
+                const btn = $(this);
+                if (btn.hasClass('start')) {
+                    CombatManager.attacksPerRoundTracker().start(actor);
+                } else {
+                    CombatManager.attacksPerRoundTracker().reset(actor);
+                }
+            });
+
+            // open item browser with filter set to specific item type
             btnCharacterBrowserDirector.click(this.#characterBrowserDirector.bind(this));
 
             /**
