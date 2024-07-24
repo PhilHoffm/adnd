@@ -3305,6 +3305,7 @@ ARS.thiefSkillDexAdjustments = {
 ARS.thiefNoArmorAdjustments = {
     'pick pockets': [5, 5, 5],
     'open locks': [0, 0, 0],
+    'find traps': [0, 0, 0],
     'find/remove traps': [0, 0, 0],
     'move quietly': [10, 10, 0],
     'move silently': [0, 0, 10],
