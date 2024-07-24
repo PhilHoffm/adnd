@@ -211,7 +211,6 @@ export class ARSMerchantSheet extends ActorSheet {
                     undefined,
                     this.actor
                 );
-                console.trace('wtf????', { count });
                 if (count) {
                     this.#reduceQuantity(entry.item, count, false);
                 }

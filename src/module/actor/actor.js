@@ -134,6 +134,12 @@ export class ARSActor extends Actor {
         return this.getCombatant()?.combat;
     }
 
+    /** getter to return the current carried currency on actor */
+    get carriedCurrencyItems() {
+        return this.items.filter(function (item) {
+            return item.system?.location?.state === 'carried' && item.type === 'currency' && item.system?.quantity > 0;
+        });
+    }
     /**
      * Is this actor currently the actor with initiative?
      */
@@ -1589,10 +1595,6 @@ export class ARSActor extends Actor {
 
         data.nocarried = this.items.filter(function (item) {
             return item.system?.location?.state !== 'equipped' && item.system?.location?.state !== 'carried';
-        });
-
-        data.carriedCurrencyItems = this.items.filter(function (item) {
-            return item.system?.location?.state === 'carried' && item.type === 'currency' && item.system?.quantity > 0;
         });
 
         data.provisions = data.carried.filter(function (item) {
@@ -3413,7 +3415,7 @@ export class ARSActor extends Actor {
 
         // attacks per round display in combat stats - only visible for warrior type classes
         const tier = this.warriorAttacksPerRoundTier;
-        if (tier) {            
+        if (tier) {
             this.system.warriorAttacksPerRoundStat = ARS.warriorAttacksPerRound[tier];
             this.system.specialistAttacksPerRoundStat = ARS.specialistAttacksPerRound[tier]['Melee Weapon'];
         }

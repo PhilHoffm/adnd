@@ -1560,7 +1560,7 @@ export async function payCopperBase(actor, costInBase, costCurrency) {
             if (itemBaseValue <= costRemaining && itemBaseValue >= currencyBaseExchange[costCurrency]) {
                 spentCurrency[currencyType] += quantity;
                 costRemaining -= itemBaseValue;
-                deleteList.push(coinItem.id);
+                deleteList.push(coinItem);
 
                 // Handle cases where only part of the item's value is needed
             } else if (itemBaseValue > costRemaining) {
@@ -1579,31 +1579,38 @@ export async function payCopperBase(actor, costInBase, costCurrency) {
                         quantity: correctChangeRemaining,
                     });
                 } else {
-                    deleteList.push(coinItem.id);
+                    deleteList.push(coinItem);
                 }
             }
         }
     }
 
     // Apply all the queued updates and deletions
+
     for (const { item, quantity } of updateList) {
-        // await item.update({ 'system.quantity': quantity });
-        await runAsGM({
-            sourceFunction: 'utilities.js payCopperBase',
-            operation: 'itemUpdate',
-            user: game.user.id,
-            targetTokenId: actor.getToken()?.id,
-            targetActorId: actor.id,
-            targetActorUuid: actor.uuid,
-            targetItemId: item.id,
-            update: { 'system.quantity': quantity },
-        });
+        if (actor.isOwner) {
+            // might seem redundant but we need async and can't async a socket/runAsGM
+            await item.update({ 'system.quantity': quantity });
+        } else {
+            await runAsGM({
+                sourceFunction: 'utilities.js payCopperBase',
+                operation: 'itemUpdate',
+                user: game.user.id,
+                targetTokenId: actor.getToken()?.id,
+                targetActorId: actor.id,
+                targetActorUuid: actor.uuid,
+                targetItemId: item.id,
+                update: { 'system.quantity': quantity },
+            });
+        }
     }
 
-    // delete coins with 0 count
-    if (deleteList.length) {
-        // await actor.deleteEmbeddedDocuments('Item', deleteList);
-        for (const itemId of deleteList) {
+    for (const coinItem of deleteList) {
+        if (actor.isOwner) {
+            // might seem redundant but we need async and can't async a socket/runAsGM
+            await actor.deleteEmbeddedDocuments('Item', [coinItem.id]);
+        } else {
+            const itemId = coinItem.id;
             await runAsGM({
                 sourceFunction: 'actor-sheet.js handleSourceActor',
                 operation: 'deleteEmbeddedDocuments',
@@ -1616,6 +1623,7 @@ export async function payCopperBase(actor, costInBase, costCurrency) {
         }
     }
 
+    console.log('actor.carriedCurrencyItems', actor.carriedCurrencyItems);
     // Calculate change if any
     if (changeGiven) change = await giveCurrency(actor, changeGiven);
 
@@ -1769,6 +1777,7 @@ export async function purchaseItem(actor, item, buy, cost, quantity = 10000, cou
                     const price = cost * count;
                     const currency = item.system.cost.currency;
                     const purchase = calculateCopperBase(actor.currency, price, currency);
+                    console.log(`utilties.js pruchaseItem, cost:`, { price, currency, purchase });
                     if (!purchase.canBuy) {
                         // if (!purchase) {
                         ui.notifications.error(`${actor.name} cannot afford ${price} ${currency} for ${count} ${item.name}`);
