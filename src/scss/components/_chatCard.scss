@@ -314,7 +314,6 @@
             word-wrap: break-word;
             text-overflow: ellipsis;
             white-space: nowrap;
-            
         }
         .chatCard-description {
             margin-top: 2px;
@@ -397,7 +396,7 @@
                 text-align: center;
                 font-size: 1.2em;
                 color: white;
-                background: #6787b7;
+                background: var(--color-border-highlight);
             }
         }
 
@@ -438,7 +437,7 @@
                     }
                 }
                 .item-save-quicknav:hover {
-                    background-color: var(--ars_highlight);
+                    background-color: #a2a6ad;
                 }
                 div:nth-of-type(odd) {
                     background-color: $item-background-color;
@@ -477,13 +476,10 @@
                 cursor: pointer;
                 padding: 3px;
             }
-            .save.item-save-quicknav:hover {
-                background-color: #ccc;
-            }
         }
     }
 }
-.item-save-highlight {
+.item-row-selection-highlight {
     background-color: orange !important;
 }
 

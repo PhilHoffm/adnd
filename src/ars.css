@@ -114,11 +114,11 @@ legend {
 
 .general-subheader {
   text-align: center;
-  font-weight: normal;
-  background: var(--color-border-light-primary);
+  font-weight: bolder;
+  background: #cbcbcb;
   padding: 3px;
-  border-top-left-radius: 5px;
-  border-top-right-radius: 5px;
+  border-radius: 5px;
+  color: var(--color-border-dark-4);
 }
 
 .general-footer {
@@ -917,10 +917,16 @@ div.action-resource-trunc > select {
   border-style: groove hidden hidden hidden;
   font-size: 1.01em;
   justify-content: center;
-  text-align: center;
+  text-align: left;
   align-items: center;
   height: 24px;
   background-color: rgb(230, 229, 224);
+}
+
+.actionEntry > div {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .action-dice-visual {
@@ -1226,7 +1232,7 @@ div.action-resource-trunc > select {
   position: relative;
   overflow: hidden;
   max-height: 36px;
-  font-size: 0.85em;
+  font-size: 0.98em;
 }
 .ars-combat-hud .action-buttons-menu .hud-actions {
   pointer-events: all;
@@ -2358,8 +2364,6 @@ th.npc-data-label {
 .npc .combat-stats,
 .lootable .combat-stats {
   font-size: smaller;
-  padding: 0px;
-  height: 70px;
   overflow: hidden;
 }
 .character .combat-stats .combat-stats-breakdown .flexrow > div,
@@ -2424,14 +2428,17 @@ th.npc-data-label {
 .character .combat-stats .ac-value,
 .character .combat-stats .movement-value,
 .character .combat-stats .thaco-value,
+.character .combat-stats .apr-value,
 .npc .combat-stats .hp-value,
 .npc .combat-stats .ac-value,
 .npc .combat-stats .movement-value,
 .npc .combat-stats .thaco-value,
+.npc .combat-stats .apr-value,
 .lootable .combat-stats .hp-value,
 .lootable .combat-stats .ac-value,
 .lootable .combat-stats .movement-value,
-.lootable .combat-stats .thaco-value {
+.lootable .combat-stats .thaco-value,
+.lootable .combat-stats .apr-value {
   align-self: center;
   font-size: 1.75em;
   font-weight: 600;
@@ -2441,16 +2448,19 @@ th.npc-data-label {
 .character .combat-stats .ac-value,
 .character .combat-stats .movement-value,
 .character .combat-stats .thaco-value,
+.character .combat-stats .apr-value,
 .npc .combat-stats .variant,
 .npc .combat-stats .hp-value,
 .npc .combat-stats .ac-value,
 .npc .combat-stats .movement-value,
 .npc .combat-stats .thaco-value,
+.npc .combat-stats .apr-value,
 .lootable .combat-stats .variant,
 .lootable .combat-stats .hp-value,
 .lootable .combat-stats .ac-value,
 .lootable .combat-stats .movement-value,
-.lootable .combat-stats .thaco-value {
+.lootable .combat-stats .thaco-value,
+.lootable .combat-stats .apr-value {
   flex-basis: 20px;
   flex-grow: 0;
 }
@@ -3566,7 +3576,7 @@ th.npc-data-label {
 .chat-message .message-content .chatCard-itemSaves .save-list .item-save-quicknav:hover,
 .app.window-app.ars .window-content .chatCard-itemSaves .save-list .item-save-quicknav:hover,
 .app.window-app.ars .message-content .chatCard-itemSaves .save-list .item-save-quicknav:hover {
-  background-color: var(--ars_highlight);
+  background-color: #a2a6ad;
 }
 .chat-message .window-content .chatCard-itemSaves .save-list div:nth-of-type(odd),
 .chat-message .message-content .chatCard-itemSaves .save-list div:nth-of-type(odd),
@@ -3584,6 +3594,7 @@ th.npc-data-label {
 .chat-message .message-content .chatCard-itemSaves .failed-saves-title,
 .app.window-app.ars .window-content .chatCard-itemSaves .failed-saves-title,
 .app.window-app.ars .message-content .chatCard-itemSaves .failed-saves-title {
+  padding: 6px;
   text-align: center;
   background-color: red;
   border-radius: 5px;
@@ -3593,13 +3604,21 @@ th.npc-data-label {
 .chat-message .message-content .chatCard-itemSaves .success-saves-title,
 .app.window-app.ars .window-content .chatCard-itemSaves .success-saves-title,
 .app.window-app.ars .message-content .chatCard-itemSaves .success-saves-title {
+  padding: 6px;
   text-align: center;
   background-color: rgb(19, 116, 6);
   border-radius: 5px;
   color: white;
 }
+.chat-message .window-content .chatCard-itemSaves .save.item-save-quicknav,
+.chat-message .message-content .chatCard-itemSaves .save.item-save-quicknav,
+.app.window-app.ars .window-content .chatCard-itemSaves .save.item-save-quicknav,
+.app.window-app.ars .message-content .chatCard-itemSaves .save.item-save-quicknav {
+  cursor: pointer;
+  padding: 3px;
+}
 
-.item-save-highlight {
+.item-row-selection-highlight {
   background-color: orange !important;
 }
 
@@ -3734,6 +3753,7 @@ button.chatCard-button {
   text-align: center;
   font-weight: bold;
   padding: 3px;
+  color: white;
   background: none;
 }
 .sidebar-tab .party-tracker .general-footer {
@@ -3761,15 +3781,12 @@ button.chatCard-button {
   align-items: center;
   justify-content: center;
 }
-.sidebar-tab .party-tracker .party-members nav > * {
-  margin-left: 12px;
-}
 .sidebar-tab .party-tracker .party-members nav > div {
   margin-top: 0px;
   margin-bottom: 2px;
 }
 .sidebar-tab .party-tracker .party-members .tracker-entry-bar {
-  background: var(--color-text-selection);
+  background: url(../../ui/parchment.jpg) repeat;
   border-radius: 6px;
   padding: 5px;
   color: var(--color-dark-2);
@@ -3778,12 +3795,16 @@ button.chatCard-button {
   width: 50px;
   margin-right: 10px;
   float: left;
+  box-shadow: 6px 8px 8px rgba(0, 0, 0, 0.2);
+}
+.sidebar-tab .party-tracker .party-members .tracker-entry-bar:hover {
+  transform: scale(1.01);
 }
 .sidebar-tab .party-tracker .party-members .entry {
   align-items: top;
 }
 .sidebar-tab .party-tracker .party-members .entry .member {
-  font-size: 1.2em;
+  font-size: 1em;
   font-family: "Signika";
   color: var(--color-border-dark-4);
   font-weight: bold;
@@ -3797,11 +3818,22 @@ button.chatCard-button {
   margin-top: 3px;
   margin-right: 5px;
 }
+.sidebar-tab .party-tracker .party-logs {
+  padding: 5px;
+  border-radius: 6px;
+}
 .sidebar-tab .party-tracker .party-logs .date {
-  color: gray;
+  color: var(--ars_red);
 }
 .sidebar-tab .party-tracker .party-logs .log {
-  color: greenyellow;
+  padding-bottom: 10px;
+  margin: 5px;
+  box-shadow: 1px -1px 8px 1px rgba(255, 255, 255, 0.2);
+  padding: 5px;
+  border-radius: 8px;
+}
+.sidebar-tab .party-tracker .party-logs .log:hover {
+  transform: scale(1.01);
 }
 .sidebar-tab .party-tracker .control {
   flex-basis: 25px;
@@ -4074,4 +4106,14 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
 .item-browser-sheet .item-entries > div:not(.filter-name),
 .actor-browser-sheet .item-entries > div:not(.filter-name) {
   text-align: center;
+}
+
+.party-stats .window-content,
+.party-award-logs .window-content {
+  background: var(--ars_purple_darker);
+  color: white;
+}
+.party-stats .tracker-entry-bar .token-image,
+.party-award-logs .tracker-entry-bar .token-image {
+  width: 75px !important;
 }

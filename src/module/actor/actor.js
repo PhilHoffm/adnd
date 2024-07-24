@@ -134,6 +134,12 @@ export class ARSActor extends Actor {
         return this.getCombatant()?.combat;
     }
 
+    /** getter to return the current carried currency on actor */
+    get carriedCurrencyItems() {
+        return this.items.filter(function (item) {
+            return item.system?.location?.state === 'carried' && item.type === 'currency' && item.system?.quantity > 0;
+        });
+    }
     /**
      * Is this actor currently the actor with initiative?
      */
@@ -156,7 +162,7 @@ export class ARSActor extends Actor {
             const itemSubtype = item.system?.attributes?.subtype?.toLowerCase();
             return (
                 item.system?.location?.state === 'equipped' &&
-                !nonArmorAttributes.includes(baseItemType) && 
+                !nonArmorAttributes.includes(baseItemType) &&
                 !nonArmorAttributes.includes(itemType) &&
                 !nonArmorAttributes.includes(itemSubtype)
             );
@@ -165,6 +171,7 @@ export class ARSActor extends Actor {
         // Return true if any matching armor is found
         return armors.length > 0;
     }
+
     // Property to get the encumbrance value
     get encumbrance() {
         // const automateEncumbrance = game.settings.get('ars', 'automateEncumbrance');
@@ -341,6 +348,32 @@ export class ARSActor extends Actor {
         // Default strength value for ability.percent < 51
         return 50;
     }
+
+    get warriorAttacksPerRoundTier() {
+        let attackTier = 0;
+        if (!this.isPC) return 0;
+        for (const c of this.classes) {
+            const level = this.getClassLevel(c);
+            if (this.isWarrior) {
+                if (level >= 13) return 3;
+                if (level >= 7 && attackTier < 2) attackTier = 2;
+                if (level >= 1 && attackTier < 1) attackTier = 1;
+            }
+        }
+        return attackTier;
+    }
+
+    // todo: getter for class Group ??? warrior, priest, rogue, mage
+    get isWarrior() {
+        if (this.isPC) {
+            return this.classes.some((c) => {
+                const className = c.name.toLowerCase();
+                return className === 'fighter' || className === 'ranger' || className === 'paladin';
+            });
+        }
+        return false;
+    }
+
     // Helper function to find the highest key in an object
     findMatrixHighestLevel(obj) {
         // Get the highest key by converting keys to numbers and finding the maximum value
@@ -1564,10 +1597,6 @@ export class ARSActor extends Actor {
             return item.system?.location?.state !== 'equipped' && item.system?.location?.state !== 'carried';
         });
 
-        data.carriedCurrencyItems = this.items.filter(function (item) {
-            return item.system?.location?.state === 'carried' && item.type === 'currency' && item.system?.quantity > 0;
-        });
-
         data.provisions = data.carried.filter(function (item) {
             return (
                 item.system?.attributes?.type.toLowerCase() === 'provisions' ||
@@ -2228,7 +2257,7 @@ export class ARSActor extends Actor {
 
         // check for existing same name items and ask for stack?
         for (const newItem of data) {
-            const itemsFound = utilitiesManager.findSimilarItem(this, newItem);
+            const itemsFound = contextopt?.skipCombine ? undefined : utilitiesManager.findSimilarItem(this, newItem);
             if (itemsFound?.length) {
                 for (let i = 0; i < itemsFound.length; i++) {
                     const itemFound = itemsFound[i];
@@ -3374,8 +3403,8 @@ export class ARSActor extends Actor {
 
         const backgroundname = this.backgrounds.length ? this.backgrounds.map((c) => c.name).join('/') : null;
         const racename = this.races.length ? this.races.map((c) => c.name).join('/') : null;
-        // set "class #level" name
 
+        // set "class #level" name
         if (racename) {
             this.racename = racename;
         } else this.racename = '';
@@ -3383,6 +3412,13 @@ export class ARSActor extends Actor {
         if (backgroundname) {
             this.system.backgroundname = backgroundname;
         } else this.system.backgroundname = '';
+
+        // attacks per round display in combat stats - only visible for warrior type classes
+        const tier = this.warriorAttacksPerRoundTier;
+        if (tier) {
+            this.system.warriorAttacksPerRoundStat = ARS.warriorAttacksPerRound[tier];
+            this.system.specialistAttacksPerRoundStat = ARS.specialistAttacksPerRound[tier]['Melee Weapon'];
+        }
     }
 
     /** this is used in _preUpdate() to make sure max hps is correctly set */

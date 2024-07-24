@@ -142,7 +142,7 @@ async function runGMCommand(data) {
 
         case 'createEmbeddedDocuments':
             if (targetActor && data.itemData) {
-                await targetActor.createEmbeddedDocuments('Item', [data.itemData], { hideChanges: true });
+                await targetActor.createEmbeddedDocuments('Item', [data.itemData], { hideChanges: true, skipCombine: true });
             }
             break;
 
@@ -1121,7 +1121,7 @@ export async function chatMessageForSideVSideInitiative(speaker, title, roll) {
         style: game.ars.const.CHAT_MESSAGE_STYLES.OTHER,
     };
     //use user current setting? game.settings.get("core", "rollMode")
-    // ChatMessage.applyRollMode(chatData, game.settings.get("core", "rollMode"));
+    ChatMessage.applyRollMode(chatData, game.settings.get('core', 'rollMode'));
     ChatMessage.create(chatData);
 }
 
@@ -1349,7 +1349,7 @@ export async function rollCombatantInitiative(
         flavor: 'Rolling Initiative',
         formula: undefined,
         action: game.i18n.localize('ARS.dialog.actionDefault'),
-        img: 'icons/svg/d10-grey.svg',
+        img: 'systems/ars/icons/general/d10.webp',
         item: undefined,
     }
 ) {
@@ -1560,7 +1560,7 @@ export async function payCopperBase(actor, costInBase, costCurrency) {
             if (itemBaseValue <= costRemaining && itemBaseValue >= currencyBaseExchange[costCurrency]) {
                 spentCurrency[currencyType] += quantity;
                 costRemaining -= itemBaseValue;
-                deleteList.push(coinItem.id);
+                deleteList.push(coinItem);
 
                 // Handle cases where only part of the item's value is needed
             } else if (itemBaseValue > costRemaining) {
@@ -1579,31 +1579,38 @@ export async function payCopperBase(actor, costInBase, costCurrency) {
                         quantity: correctChangeRemaining,
                     });
                 } else {
-                    deleteList.push(coinItem.id);
+                    deleteList.push(coinItem);
                 }
             }
         }
     }
 
     // Apply all the queued updates and deletions
+
     for (const { item, quantity } of updateList) {
-        // await item.update({ 'system.quantity': quantity });
-        await runAsGM({
-            sourceFunction: 'utilities.js payCopperBase',
-            operation: 'itemUpdate',
-            user: game.user.id,
-            targetTokenId: actor.getToken()?.id,
-            targetActorId: actor.id,
-            targetActorUuid: actor.uuid,
-            targetItemId: item.id,
-            update: { 'system.quantity': quantity },
-        });
+        if (actor.isOwner) {
+            // might seem redundant but we need async and can't async a socket/runAsGM
+            await item.update({ 'system.quantity': quantity });
+        } else {
+            await runAsGM({
+                sourceFunction: 'utilities.js payCopperBase',
+                operation: 'itemUpdate',
+                user: game.user.id,
+                targetTokenId: actor.getToken()?.id,
+                targetActorId: actor.id,
+                targetActorUuid: actor.uuid,
+                targetItemId: item.id,
+                update: { 'system.quantity': quantity },
+            });
+        }
     }
 
-    // delete coins with 0 count
-    if (deleteList.length) {
-        // await actor.deleteEmbeddedDocuments('Item', deleteList);
-        for (const itemId of deleteList) {
+    for (const coinItem of deleteList) {
+        if (actor.isOwner) {
+            // might seem redundant but we need async and can't async a socket/runAsGM
+            await actor.deleteEmbeddedDocuments('Item', [coinItem.id]);
+        } else {
+            const itemId = coinItem.id;
             await runAsGM({
                 sourceFunction: 'actor-sheet.js handleSourceActor',
                 operation: 'deleteEmbeddedDocuments',
@@ -1616,6 +1623,7 @@ export async function payCopperBase(actor, costInBase, costCurrency) {
         }
     }
 
+    console.log('actor.carriedCurrencyItems', actor.carriedCurrencyItems);
     // Calculate change if any
     if (changeGiven) change = await giveCurrency(actor, changeGiven);
 
@@ -1667,7 +1675,18 @@ export async function giveCurrency(actor, copperBaseGiven) {
                 change[currencyOrder] += Math.ceil(count);
                 const quantity = parseInt(coinItem.system.quantity) || 0;
                 const newQuantity = quantity + count;
-                await coinItem.update({ 'system.quantity': newQuantity });
+                // await coinItem.update({ 'system.quantity': newQuantity });
+
+                await runAsGM({
+                    sourceFunction: 'utilities.js giveCurrency',
+                    operation: 'itemUpdate',
+                    user: game.user.id,
+                    targetTokenId: actor.getToken()?.id,
+                    targetActorId: actor.id,
+                    targetActorUuid: actor.uuid,
+                    targetItemId: coinItem.id,
+                    update: { 'system.quantity': newQuantity },
+                });
             } else {
                 // create coin item
                 change[currencyOrder] += Math.ceil(count);
@@ -1696,16 +1715,20 @@ export async function giveCurrency(actor, copperBaseGiven) {
         // await actor.createEmbeddedDocuments('Item', currencyItems, {
         //     hideChanges: true,
         // });
-        for (const itemData of currencyItems) {
-            await runAsGM({
-                sourceFunction: 'utilities.js giveCurrency()',
-                operation: 'createEmbeddedDocuments',
-                user: game.user.id,
-                targetTokenId: actor.getToken()?.id,
-                targetActorId: actor.id,
-                targetActorUuid: actor.uuid,
-                itemData,
-            });
+        if (actor.isOwner) {
+            await actor.createEmbeddedDocuments('Item', currencyItems, { hideChanges: true });
+        } else {
+            for (const itemData of currencyItems) {
+                await runAsGM({
+                    sourceFunction: 'utilities.js giveCurrency()',
+                    operation: 'createEmbeddedDocuments',
+                    user: game.user.id,
+                    targetTokenId: actor.getToken()?.id,
+                    targetActorId: actor.id,
+                    targetActorUuid: actor.uuid,
+                    itemData,
+                });
+            }
         }
     }
 
@@ -1754,6 +1777,7 @@ export async function purchaseItem(actor, item, buy, cost, quantity = 10000, cou
                     const price = cost * count;
                     const currency = item.system.cost.currency;
                     const purchase = calculateCopperBase(actor.currency, price, currency);
+                    console.log(`utilties.js pruchaseItem, cost:`, { price, currency, purchase });
                     if (!purchase.canBuy) {
                         // if (!purchase) {
                         ui.notifications.error(`${actor.name} cannot afford ${price} ${currency} for ${count} ${item.name}`);
@@ -1791,15 +1815,19 @@ export async function purchaseItem(actor, item, buy, cost, quantity = 10000, cou
                 itemData.system.quantity = count;
                 itemData.system.sourceUuid = item.uuid;
                 // have to runAsGM because players can sell to merchant
-                await runAsGM({
-                    sourceFunction: 'utilities.js purchaseItem()',
-                    operation: 'createEmbeddedDocuments',
-                    user: game.user.id,
-                    targetTokenId: actor.getToken()?.id,
-                    targetActorId: actor.id,
-                    targetActorUuid: actor.uuid,
-                    itemData,
-                });
+                if (actor.isOwner) {
+                    await actor.createEmbeddedDocuments('Item', [itemData]);
+                } else {
+                    await runAsGM({
+                        sourceFunction: 'utilities.js purchaseItem()',
+                        operation: 'createEmbeddedDocuments',
+                        user: game.user.id,
+                        targetTokenId: actor.getToken()?.id,
+                        targetActorId: actor.id,
+                        targetActorUuid: actor.uuid,
+                        itemData,
+                    });
+                }
 
                 console.log('utilities.js purchaseItem', { itemData });
                 let messageText = `
@@ -1861,7 +1889,8 @@ export function escapeRegExp(string) {
 /**
  * @summary: Navigate to item by id and scroll the item into view
  * @param {*} node - dom node containing the required data in order to perform the task
- * @returns 
+ * @returns
+ * @returns
  */
 export async function navToItem(node) {
     const entry = $(node);
@@ -1884,26 +1913,25 @@ export async function navToItem(node) {
 
         // Scroll to the specific item
         let itemElement = html.find(`[data-item-id="${itemId}"]`);
-0
+
         // item found
         if (itemElement.length) {
-
             // if inside a collapsed container, open it up!
             itemElement.closest('.container-collapse').css('display', '');
 
             // scroll into view and highlight
             itemElement[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
-            itemElement.addClass('item-save-highlight');
+            itemElement.addClass('item-row-selection-highlight');
 
             // self-cleaning
             setTimeout(function () {
-                $('.item-save-highlight').removeClass('item-save-highlight');
+                $('.item-row-selection-highlight').removeClass('item-row-selection-highlight');
             }, 2000);
         } else {
             ui.notifications.error('Item not found in inventory');
         }
     });
-  }
+}
 
 /**
  *
@@ -2341,6 +2369,7 @@ export function diceFixerOLD(diceString) {
 
     return fixedRoll;
 }
+
 export function diceFixer(rangeStr) {
     const [min, max] = rangeStr.split('-').map(Number);
     if (isNaN(min) || isNaN(max) || min >= max) {
@@ -2899,6 +2928,7 @@ export function playAudioDeath(rollMode = 'publicroll') {
         );
     }
 }
+
 export function playAudioUnconscious(rollMode = 'publicroll') {
     const audioPlayTriggers = game.settings.get('ars', 'audioPlayTriggers');
     const audioTriggersVolume = game.settings.get('ars', 'audioTriggersVolume');
@@ -3077,14 +3107,96 @@ export async function ConvertOldActionsManually() {
 }
 
 /**
+ * @summary Drives inventory filtering
+ * @param {*} html - Container context
+ * @param {*} filter - Filter value
+ */
+export async function filterHelper(html, filter) {
+    const items = html.find('.item-list.inventory .item-entry');
+
+    if (filter === 'none') {
+        items.show();
+    } else {
+        items.hide();
+
+        items.each(function () {
+            const row = $(this);
+            const type = (row.attr('data-type') || '').trim().toLowerCase();
+            const isMagic = row.attr('data-magic') === 'true' || type === 'spell';
+            const location = (row.attr('data-location') || '').trim().toLowerCase();
+            const identified = row.attr('data-identified') === 'true';
+
+            if (
+                (filter === 'magic' && isMagic) ||
+                (filter === 'indentified' && identified) ||
+                (filter === 'unidentified' && !identified) ||
+                (filter === 'equipped' && location === 'equipped') ||
+                (filter === 'carried' && location === 'carried') ||
+                filter === type
+            ) {
+                row.parents('.in-container').show();
+                row.show();
+            }
+        });
+    }
+}
+
+/**
+ * @summary Drives inventory searching
+ * @param {*} html - Container context
+ * @param {*} searchQuery - Search string
+ * @param {*} filter - Filter value
+ */
+export async function searchHelper(html, searchQuery, filter) {
+    let items = html.find('.item-list.inventory .item-entry');
+
+    if (filter !== 'none') {
+        switch (filter) {
+            case 'magic':
+                items = items.filter('[data-magic="true"], [data-type="spell"]');
+                break;
+            case 'indentified':
+                items = items.filter('[data-identified="true"]');
+                break;
+            case 'unidentified':
+                items = items.filter('[data-identified="false"]');
+                break;
+            case 'equipped':
+                items = items.filter('[data-location="equipped"]');
+                break;
+            case 'carried':
+                items = items.filter('[data-location="carried"]');
+                break;
+            default:
+                items = items.filter(`[data-type="${filter}"]`);
+                break;
+        }
+    }
+
+    if (searchQuery === '') {
+        items.show();
+    } else {
+        items.hide();
+
+        items.each(function () {
+            const row = $(this);
+            const name = (row.attr('data-name') || '').trim().toLowerCase();
+
+            if (name.includes(searchQuery)) {
+                row.parents('.in-container').show();
+                row.show();
+            }
+        });
+    }
+}
+
+/**
  * Initialize codeMirror dynamically on (n) textareas within a given scope
  * @param {$element} container - scope
  */
 export async function initCodeMirror(container) {
-        
     // delegate button launch event to the container
-    container.not('.cm-initialized').on('click', '.cm-launch', function (e) {        
-
+    container.not('.cm-initialized').on('click', '.cm-launch', function (e) {
         const effectContainer = $(this).closest('.effect-change');
         const textarea = effectContainer.find('.effect-editor')[0];
         const toolbar = effectContainer.find('.cm-toolbar');

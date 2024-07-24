@@ -3207,7 +3207,51 @@ ARS.defaultStatusEffects = [
 
 // #region advanced_automation: encapsulate all of these extended features behind an 'advanced automation' series of options
 
+//
+// attacks per round automation and helper data
+//
+ARS.warriorAttacksPerRound = {
+    // tier 1
+    1: '1/round',
+    // tier 2
+    2: '3/2 rounds',
+    // tier 3
+    3: '2/round'
+};
+
+ARS.specialistAttacksPerRound = {
+    // tier 1
+    1: { 
+        'Melee Weapon': '3/2',
+        'Light X-bow': '1/1',
+        'Heavy X-bow': '1/2',
+        'Thrown Dagger': '3/1',
+        'Thrown Dart': '4/1',
+        'Other (non bow) Missiles': '3/2'
+    },
+    // tier 2
+    2: {
+        'Melee Weapon': '2/1',
+        'Light X-bow': '3/2',
+        'Heavy X-bow': '1/1',
+        'Thrown Dagger': '4/1',
+        'Thrown Dart': '5/1',
+        'Other (non bow) Missiles': '2/1'
+    },
+    // tier 3
+    3: {
+        'Melee Weapon': '5/2',
+        'Light X-bow': '2/1',
+        'Heavy X-bow': '3/2',
+        'Thrown Dagger': '5/1',
+        'Thrown Dart': '6/1',
+        'Other (non bow) Missiles': '5/2'
+    }
+};
+
+//
 // misc mods for thief skills based on dex
+//
 ARS.thiefSkillDexAdjustments = {
     // osric
     0: {
@@ -3261,6 +3305,7 @@ ARS.thiefSkillDexAdjustments = {
 ARS.thiefNoArmorAdjustments = {
     'pick pockets': [5, 5, 5],
     'open locks': [0, 0, 0],
+    'find traps': [0, 0, 0],
     'find/remove traps': [0, 0, 0],
     'move quietly': [10, 10, 0],
     'move silently': [0, 0, 10],
@@ -3270,7 +3315,9 @@ ARS.thiefNoArmorAdjustments = {
     'read languages': [0, 0, 0],
 };
 
+//
 // punching, wrestling, martial arts, overbear and various other modifiers
+//
 ARS.martialCombat = {
     // ARS
     0: {},
@@ -3376,7 +3423,9 @@ ARS.martialCombat = {
     },
 };
 
+//
 // misc rules implementations
+//
 ARS.optionalRules = {
     // ARS
     0: {},

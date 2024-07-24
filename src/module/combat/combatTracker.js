@@ -270,7 +270,7 @@ export class ARSCombat extends Combat {
             roll,
             tooltip,
             isInitiative: true,
-            img: messageOptions?.img ?? 'icons/svg/d10-grey.svg',
+            img: messageOptions?.img ?? 'systems/ars/icons/general/d10.webp',
             flavor: messageOptions.flavor
                 ? messageOptions.flavor
                 : game.i18n.format('COMBAT.RollsInitiative', { name: combatant.name }),
@@ -306,7 +306,7 @@ export class ARSCombat extends Combat {
         if (updateTurn && currentId) {
             await this.update({ turn: this.turns.findIndex((t) => t.id === currentId) });
         }
-        // ChatMessage.applyRollMode(chatData, chatData.rollMode);
+        ChatMessage.applyRollMode(chatData, chatData.rollMode);
         ChatMessage.create(chatData);
         return this;
     }
@@ -478,9 +478,15 @@ export class ARSCombat extends Combat {
      */
     processNewRound() {
         console.log('combatTracker.js newRound', { combat });
-        this.combatants.forEach((entry) => {
+        this.combatants.forEach(async (entry) => {
+            const actor = entry.actor;
+
             // clear saveCache
             this.processOneRoundFlags(entry);
+
+            // advance attack segment if applicable
+            CombatManager.attacksPerRoundTracker().advance(actor);
+
             // clear init.action from last round
             entry.unsetFlag('world', 'init.action');
         });
@@ -672,6 +678,23 @@ export class ARSCombat extends Combat {
         } else {
             // console.log("combatTracker.js combatTurn");
         }
+    }
+
+    /**
+     * Display a dialog querying the GM whether they wish to end the combat encounter and empty the tracker
+     * @returns {Promise<Combat>}
+     */
+    async endCombat() {
+        
+        // end attack per round <segment> tracking if applicable
+        CombatManager.attacksPerRoundTracker().end(this);
+
+        return super.endCombat();
+        // return Dialog.confirm({
+        //   title: game.i18n.localize("COMBAT.EndTitle"),
+        //   content: `<p>${game.i18n.localize("COMBAT.EndConfirmation")}</p>`,
+        //   yes: () => this.delete()
+        // });
     }
 } // end Class ARSCombat
 

@@ -554,7 +554,7 @@ export class ARSDamage {
         if (whisperTargets) {
             ChatMessage.applyRollMode(chatData, 'whisper');
         }
-        // } else ChatMessage.applyRollMode(chatData, this.roll.rollMode ?? game.settings.get('core', 'rollMode'));
+        ChatMessage.applyRollMode(chatData, this.roll.rollMode ?? game.settings.get('core', 'rollMode'));
         ChatMessage.create(chatData);
 
         //Check is the target his was casting and warn if interrupted

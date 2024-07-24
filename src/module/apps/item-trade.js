@@ -531,8 +531,8 @@ export class ARSItemTrade extends Application {
                 rollMode: game.settings.get('core', 'rollMode'),
             };
             //use user current setting? game.settings.get("core", "rollMode")
-            // const rollMode = game.settings.get('core', 'rollMode');
-            // if (rollMode) ChatMessage.applyRollMode(chatData, rollMode);
+            const rollMode = game.settings.get('core', 'rollMode');
+            if (rollMode) ChatMessage.applyRollMode(chatData, rollMode);
             ChatMessage.create(chatData);
         }
 
