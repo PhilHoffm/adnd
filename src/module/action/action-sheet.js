@@ -19,6 +19,7 @@ export class ActionSheet extends FormApplication {
             resizable: true,
             // submitOnChange: true,
             // submitOnClose: true,
+            closeOnSubmit: false,
             template: 'systems/ars/templates/apps/actionV2/action-sheet.hbs',
             title: 'Action',
             scrollY: ['.sheet-body'],

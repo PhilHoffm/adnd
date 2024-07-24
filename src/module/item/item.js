@@ -755,9 +755,13 @@ export class ARSItem extends Item {
 
     // determine if the item is a rogue skill
     get getIsRogueSkill() {
-        const groupsArray = this.system.groups.split(',').map((group) => group.toLowerCase().trim());
-        // Check if any of the groups match 'rogue' or 'thief'
-        return ['rogue', 'thief'].some((group) => groupsArray.includes(group));
+        if (this.system?.groups) {
+            const groupsArray = this.system.groups.split(',').map((group) => group.toLowerCase().trim());
+            // Check if any of the groups match 'rogue' or 'thief'
+            return ['rogue', 'thief'].some((group) => groupsArray.includes(group));
+        }
+
+        return false;
     }
 
     /**
