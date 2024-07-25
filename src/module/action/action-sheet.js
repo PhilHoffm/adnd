@@ -17,8 +17,8 @@ export class ActionSheet extends FormApplication {
             height: 'auto',
             // id: 'action-sheet',
             resizable: true,
-            // submitOnChange: true,
-            // submitOnClose: true,
+            submitOnChange: true,
+            submitOnClose: true,
             closeOnSubmit: false,
             template: 'systems/ars/templates/apps/actionV2/action-sheet.hbs',
             title: 'Action',
@@ -44,21 +44,21 @@ export class ActionSheet extends FormApplication {
         if (!this.action.source.isOwner) return;
 
         //look for changes here and accept.
-        html.find('.action-type-select').change((event) => {
+        html.find('.action-type-select').change(async (event) => {
             this.action.type = event.target.value;
             this.render();
         });
-        html.find('.action-targetShape-type').change((event) => {
+        html.find('.action-targetShape-type').change(async (event) => {
             this.action.castShape.shape.type = event.target.value;
             this.render();
         });
 
-        html.find('.action-coneShape-type').change((event) => {
+        html.find('.action-coneShape-type').change(async (event) => {
             this.action.castShape.coneShape.type = event.target.value;
             this.render();
         });
 
-        html.find('.action-resource-type').change((event) => {
+        html.find('.action-resource-type').change(async (event) => {
             this.action.resource.type = event.target.value;
             this.render();
         });
@@ -77,6 +77,11 @@ export class ActionSheet extends FormApplication {
         html.find('.changes-list .effect-change .effect-change-key').change((event) =>
             this._updateEffectChangeProperties(event)
         );
+
+        // clicked save so we close, we auto-save on close anyway
+        html.find('button.save-action').click(async (event) => {
+            this.close();
+        });
 
         // setup codemirror for effects textareas
         utilitiesManager.initCodeMirror(html);
@@ -122,10 +127,10 @@ export class ActionSheet extends FormApplication {
     // }
     /** @override */
     async _updateObject(event, formData) {
-        console.log('_updateObject=', { event, formData });
+        // console.log('_updateObject=', { event, formData });
 
         for (const [key, value] of Object.entries(formData)) {
-            console.log('_updateObject=', { key, value });
+            // console.log('_updateObject=', { key, value });
             foundry.utils.setProperty(this.action, key, value);
         }
         /**
