@@ -86,7 +86,8 @@ export class CombatManager {
                     // update the tracking object
                     if (update) {
                         const fullReset = currentRound - lastRound > 1; // its been more than 1 round since last changed, reset to index 0
-                        const currentIndex = fullReset ? 0 : attacksPerRoundTracking.currentIndex ^ 1; // flip the bit
+                        const lastIndex = attacksPerRoundTracking.currentIndex;
+                        const currentIndex = fullReset ? 0 :  arAttacksPerRound[lastIndex + 1] ? lastIndex + 1 : 0;
                         const remainingAttacks = arAttacksPerRound[currentIndex]; // get the new #attacks for this round                        
                         attacksPerRoundTracking.weaponId = weaponId;
                         attacksPerRoundTracking.currentRound = currentRound;
