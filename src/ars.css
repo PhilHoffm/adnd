@@ -883,6 +883,10 @@ button.chatCard-button.bulk {
   margin-right: 5px;
   border-radius: 5px;
 }
+.action-sheet .sheet-footer,
+.actionGroup-sheet .sheet-footer {
+  padding-top: 10px;
+}
 
 .action-block-images {
   align-items: center;

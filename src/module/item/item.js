@@ -761,11 +761,32 @@ export class ARSItem extends Item {
 
     // determine if the item is a rogue skill
     get getIsRogueSkill() {
-        const groupsArray = this.system.groups.split(',').map((group) => group.toLowerCase().trim());
-        // Check if any of the groups match 'rogue' or 'thief'
-        return ['rogue', 'thief'].some((group) => groupsArray.includes(group));
+        if (this.system?.groups) {
+            const groupsArray = this.system.groups.split(',').map((group) => group.toLowerCase().trim());
+            // Check if any of the groups match 'rogue' or 'thief'
+            return ['rogue', 'thief'].some((group) => groupsArray.includes(group));
+        }
+
+        return false;
     }
 
+    /**
+     *
+     * Return list of proficiency objects that are applied to this item
+     *
+     * @returns {Array} proficiencyList
+     */
+    getProficiencyList() {
+        let profList = [];
+        if (this.actor?.proficiencies) {
+            for (const prof of this.actor?.proficiencies) {
+                for (const applied of prof?.system?.appliedto) {
+                    if (applied.id == this.id) profList.push(prof);
+                }
+            }
+        }
+        return profList;
+    }
     /**
      *
      * Roll item save... move to ARSRoll?
