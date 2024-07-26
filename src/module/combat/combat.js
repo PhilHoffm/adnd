@@ -193,46 +193,6 @@ export class CombatManager {
             }
         }
 
-        /**
-         * @summary - This helper function attempts to parse out (attacks per round) formulas into game readible arrays. For use in recreating warrior and specialist multi-attack tables
-         * @param {*} strAttacksPerRound
-         * @returns
-         */
-        const _distributeAttacks = (strAttacksPerRound = '1/1') => {
-
-            // todo: check new method against this
-            const variant = +game.ars.config.settings.systemVariant;
-
-            // Split the input string and convert elements to numbers, ensuring valid values
-            let [attacks, rounds] = strAttacksPerRound.split('/').map((val) => {
-                let num = Number(val);
-                return isNaN(num) || num < 1 ? 1 : num;
-            });
-
-            // Default rounds to 1 if undefined
-            rounds = rounds || 1;
-            rounds = rounds > 2 ? 2 : rounds;                    
-
-            // Calculate the number of attacks per round
-            let attacksInFirstRound = Math.floor(attacks / rounds);
-            let attacksInSecondRound = attacks - attacksInFirstRound;
-
-            // If rounds is 1, both values should be the total attacks
-            if (rounds === 1) {
-                attacksInFirstRound = attacks;
-                attacksInSecondRound = attacks;
-            }
-
-            // Create the array of attacks per round
-            let arAttacksPerRound = [attacksInFirstRound, attacksInSecondRound];
-
-            // Adjust order based on variant
-            if (variant !== 2) arAttacksPerRound.reverse();
-
-            // Return the array with the number of attacks in the first and second rounds
-            return arAttacksPerRound;
-        };
-
         return {
             init,
             makeAttack,
