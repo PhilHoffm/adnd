@@ -766,6 +766,23 @@ export class ARSItem extends Item {
 
     /**
      *
+     * Return list of proficiency objects that are applied to this item
+     *
+     * @returns {Array} proficiencyList
+     */
+    getProficiencyList() {
+        let profList = [];
+        if (this.actor?.proficiencies) {
+            for (const prof of this.actor?.proficiencies) {
+                for (const applied of prof?.system?.appliedto) {
+                    if (applied.id == this.id) profList.push(prof);
+                }
+            }
+        }
+        return profList;
+    }
+    /**
+     *
      * Roll item save... move to ARSRoll?
      *
      * @param {*} againstType

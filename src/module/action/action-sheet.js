@@ -159,7 +159,7 @@ export class ActionSheet extends FormApplication {
         const value = element.value;
         const li = element.closest('li');
         const index = li.dataset.index;
-        console.log('action-sheet.js _updateEffectChangeProperties', { element, value, li, index });
+        // console.log('action-sheet.js _updateEffectChangeProperties', { element, value, li, index });
         if (value) {
             const findObjectByName = (arr, name) => {
                 return arr.find((obj) => obj.name === name);
@@ -169,7 +169,7 @@ export class ActionSheet extends FormApplication {
             // const details = game.ars.config.selectEffectKeys.find((a) => a.name === value);
             const details = findObjectByName(game.ars.config.selectEffectKeys, value);
             if (details) {
-                console.log('action-sheet.js _updateEffectChangeProperties', { details }, this);
+                // console.log('action-sheet.js _updateEffectChangeProperties', { details }, this);
                 this.action.effect.changes[index] = {
                     key: details.name,
                     mode: details.mode,
@@ -194,7 +194,7 @@ export class ActionSheet extends FormApplication {
         const actionId = this.options.actionId;
         const index = Number(dataset.index);
 
-        console.log('action-sheet.js _onActionDamageOtherControl', { dataset, index });
+        // console.log('action-sheet.js _onActionDamageOtherControl', { dataset, index });
 
         if (element.classList.contains('add-damage')) {
             let newDMG = {};
