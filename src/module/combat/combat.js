@@ -52,23 +52,21 @@ export class CombatManager {
          * @param {*} combatant
          */
         async function init(initOptions, combatant) {
-            // todo: make sure to scan for Weapon Profs.
-            // todo: I never want ANY of this logic going off when it shouldn't - therefore, does multiple attacks apply only to prof. weapons??? what about a warrior doing unarmed combat?
-
-            // is single class fither
-            // is init with weapon
+             
+            // rolling init with weapon, start tracking
             const usingWeapon = initOptions?.useWeapon;
             if (usingWeapon) {
                 const weaponId = initOptions?.item.id;
+                // todo: right here we need to get back the best possible weaponAttacksPerRounds from given weapon - that pass that through _distributeAttacks
                 const weaponAttacksPerRounds = initOptions?.item?.system?.attack?.perRound;
                 const arAttacksPerRound = _distributeAttacks(weaponAttacksPerRounds);
                 let attacksPerRoundTracking = await combatant.actor.getFlag('ars', 'attacksPerRoundTracking');
                 let currentCombat = game.combat;
                 let currentRound = 1;
-                if (currentCombat) currentRound = currentCombat.round || 1;
+                if (currentCombat) 
+                    currentRound = currentCombat.round || 1;
 
-                // not object OR weaponid is different that whats on object!
-                // if weapon is different and object exists, whack remaining attacks
+                // object doesnt exist, create it
                 if (!attacksPerRoundTracking) {
                     attacksPerRoundTracking = {
                         weaponId: weaponId,
@@ -81,12 +79,16 @@ export class CombatManager {
 
                 // new round, update properties
                 else {
-                    const round = attacksPerRoundTracking.currentRound;
-                    const update = round < currentRound;
+
+                    // get the last recorded round and compare that against the current round
+                    const lastRound = attacksPerRoundTracking.currentRound;
+                    const update = lastRound < currentRound;
+
+                    // update the tracking object
                     if (update) {
-                        const fullReset = currentRound - round > 1; // its been more than 1 round since last changed
-                        const currentIndex = fullReset ? 0 : attacksPerRoundTracking.currentIndex ^ 1;
-                        const remainingAttacks = arAttacksPerRound[currentIndex];
+                        const fullReset = currentRound - lastRound > 1; // its been more than 1 round since last changed, reset to index 0
+                        const currentIndex = fullReset ? 0 : attacksPerRoundTracking.currentIndex ^ 1; // flip the bit
+                        const remainingAttacks = arAttacksPerRound[currentIndex]; // get the new #attacks for this round                        
                         attacksPerRoundTracking.weaponId = weaponId;
                         attacksPerRoundTracking.currentRound = currentRound;
                         attacksPerRoundTracking.currentIndex = currentIndex;
@@ -94,13 +96,13 @@ export class CombatManager {
                     }
                 }
 
-                // update flag
+                // save object to actor
                 combatant.actor.setFlag('ars', 'attacksPerRoundTracking', attacksPerRoundTracking);
             }
         }
 
         /**
-         * @summary - When making an attack, perform all validation and special logic before comitting the attack, such as checking if they switched targets/weapons, thereby forfeiting their extra attacks
+         * @summary - When making an attack, perform validation and special logic before comitting the attack, such as checking if they switched targets/weapons, thereby forfeiting their extra attacks
          * @param {*} dice
          * @returns
          */
@@ -118,22 +120,7 @@ export class CombatManager {
                 ui.notifications.notify('No attacks per round tracking data found.');
                 return;
             }
-
-            // todo: I feel BOTH target switch detection AND weapon check is extremely overkill - just throw a chat message/warning
-            // todo: with targets i was having hard time getting targets as something simple, like an [targetId] -
-            // todo: for both weapons switch and target switch it should just throw a warning that you loose extra attacks switching targets, dont get crazy on the automation here
-            // Get the current target and last target from the tracking object
-            // const lastTarget = attacksPerRoundTracking.target;
-            // const currentTarget = getCombatantTargetsByActor(actor.id); // // Check if the target has changed
-            // if (!lastTarget) {
-            //     attacksPerRoundTracking.target = currentTarget;
-            // }        // // switched targets when rolling the attack
-            // else if (lastTarget !== currentTarget) {
-            //     attacksPerRoundTracking.remainingAttacks = 0;
-            //     ui.notifications.notify(`YOU SWITCHED TARGETS: ${attacksPerRoundTracking.remainingAttacks}`);
-            // }
-
-            // todo: just debugging
+            
             // notty remaining attacks
             const remainingAttacks = attacksPerRoundTracking.remainingAttacks;
             if (remainingAttacks === 0) {
@@ -161,7 +148,8 @@ export class CombatManager {
         async function updateTracking(actor) {
             // get tracking object if exists and update the remaining attacks
             const attacksPerRoundTracking = await actor.getFlag('ars', 'attacksPerRoundTracking');
-            if (!attacksPerRoundTracking) return;
+            if (!attacksPerRoundTracking) 
+                return;
 
             // update
             attacksPerRoundTracking.remainingAttacks = Math.max(0, attacksPerRoundTracking.remainingAttacks - 1);
@@ -175,7 +163,8 @@ export class CombatManager {
          */
         async function displayRemaining(actor) {
             const attacksPerRoundTracking = await actor.getFlag('ars', 'attacksPerRoundTracking');
-            if (!attacksPerRoundTracking) return '';
+            if (!attacksPerRoundTracking) 
+                return '';
             const remainingAttacksDisplay = `<div><b> Remaining Attacks: ${attacksPerRoundTracking.remainingAttacks}</b></div>`;
             return remainingAttacksDisplay;
         }
