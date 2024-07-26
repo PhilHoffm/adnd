@@ -17,8 +17,9 @@ export class ActionSheet extends FormApplication {
             height: 'auto',
             // id: 'action-sheet',
             resizable: true,
-            // submitOnChange: true,
-            // submitOnClose: true,
+            submitOnChange: true,
+            submitOnClose: true,
+            closeOnSubmit: false,
             template: 'systems/ars/templates/apps/actionV2/action-sheet.hbs',
             title: 'Action',
             scrollY: ['.sheet-body'],
@@ -43,21 +44,21 @@ export class ActionSheet extends FormApplication {
         if (!this.action.source.isOwner) return;
 
         //look for changes here and accept.
-        html.find('.action-type-select').change((event) => {
+        html.find('.action-type-select').change(async (event) => {
             this.action.type = event.target.value;
             this.render();
         });
-        html.find('.action-targetShape-type').change((event) => {
+        html.find('.action-targetShape-type').change(async (event) => {
             this.action.castShape.shape.type = event.target.value;
             this.render();
         });
 
-        html.find('.action-coneShape-type').change((event) => {
+        html.find('.action-coneShape-type').change(async (event) => {
             this.action.castShape.coneShape.type = event.target.value;
             this.render();
         });
 
-        html.find('.action-resource-type').change((event) => {
+        html.find('.action-resource-type').change(async (event) => {
             this.action.resource.type = event.target.value;
             this.render();
         });
@@ -76,6 +77,11 @@ export class ActionSheet extends FormApplication {
         html.find('.changes-list .effect-change .effect-change-key').change((event) =>
             this._updateEffectChangeProperties(event)
         );
+
+        // clicked save so we close, we auto-save on close anyway
+        html.find('button.save-action').click(async (event) => {
+            this.close();
+        });
 
         // setup codemirror for effects textareas
         utilitiesManager.initCodeMirror(html);
@@ -121,10 +127,10 @@ export class ActionSheet extends FormApplication {
     // }
     /** @override */
     async _updateObject(event, formData) {
-        console.log('_updateObject=', { event, formData });
+        // console.log('_updateObject=', { event, formData });
 
         for (const [key, value] of Object.entries(formData)) {
-            console.log('_updateObject=', { key, value });
+            // console.log('_updateObject=', { key, value });
             foundry.utils.setProperty(this.action, key, value);
         }
         /**
@@ -153,7 +159,7 @@ export class ActionSheet extends FormApplication {
         const value = element.value;
         const li = element.closest('li');
         const index = li.dataset.index;
-        console.log('action-sheet.js _updateEffectChangeProperties', { element, value, li, index });
+        // console.log('action-sheet.js _updateEffectChangeProperties', { element, value, li, index });
         if (value) {
             const findObjectByName = (arr, name) => {
                 return arr.find((obj) => obj.name === name);
@@ -163,7 +169,7 @@ export class ActionSheet extends FormApplication {
             // const details = game.ars.config.selectEffectKeys.find((a) => a.name === value);
             const details = findObjectByName(game.ars.config.selectEffectKeys, value);
             if (details) {
-                console.log('action-sheet.js _updateEffectChangeProperties', { details }, this);
+                // console.log('action-sheet.js _updateEffectChangeProperties', { details }, this);
                 this.action.effect.changes[index] = {
                     key: details.name,
                     mode: details.mode,
@@ -188,7 +194,7 @@ export class ActionSheet extends FormApplication {
         const actionId = this.options.actionId;
         const index = Number(dataset.index);
 
-        console.log('action-sheet.js _onActionDamageOtherControl', { dataset, index });
+        // console.log('action-sheet.js _onActionDamageOtherControl', { dataset, index });
 
         if (element.classList.contains('add-damage')) {
             let newDMG = {};

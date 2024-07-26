@@ -363,13 +363,20 @@ export class ARSActor extends Actor {
         return attackTier;
     }
 
-    // todo: getter for class Group ??? warrior, priest, rogue, mage
     get isWarrior() {
         if (this.isPC) {
             return this.classes.some((c) => {
                 const className = c.name.toLowerCase();
                 return className === 'fighter' || className === 'ranger' || className === 'paladin';
             });
+        }
+        return false;
+    }
+
+    get canSpecialize() {
+        if (this.isPC) {
+            const singleClassFighter = this.classes.length === 1 && this.classes[0].name.toLowerCase() === 'fighter';
+            return singleClassFighter;
         }
         return false;
     }
@@ -3416,8 +3423,12 @@ export class ARSActor extends Actor {
         // attacks per round display in combat stats - only visible for warrior type classes
         const tier = this.warriorAttacksPerRoundTier;
         if (tier) {
+            // get warriors attacks per round by tier
             this.system.warriorAttacksPerRoundStat = ARS.warriorAttacksPerRound[tier];
-            this.system.specialistAttacksPerRoundStat = ARS.specialistAttacksPerRound[tier]['Melee Weapon'];
+
+            // only single classed fighters can specialize
+            if (this.canSpecialize)
+                this.system.specialistAttacksPerRoundStat = ARS.specialistAttacksPerRound[tier]['Melee Weapon'];
         }
     }
 
@@ -4320,18 +4331,6 @@ export class ARSActor extends Actor {
                     const { success, saveResult, saveTarget, saveType, formula } = await item.itemRollSave(againstType);
                     saveTypeUsed = saveType;
 
-                    // const saveTarget = ARS.itemSaves[variant][item.system.attributes.material][againstType];
-
-                    // let modifier = item.system.attributes.magic ? 1 : 0;
-                    // if (item.system?.protection?.modifier) modifier = item.system?.protection?.modifier || 0;
-                    // if (item.type == 'weapon') modifier = item.system?.attack?.magicPotency || 0;
-                    // if ((variant == 0 || variant == 1) && item.system?.attack?.magicPotency) modifier += 1;
-                    // const formula = `1d20${modifier ? '+' : ''}${modifier ? modifier : ''}`;
-                    // const saveResult = await utilitiesManager.evaluateFormulaValue(formula, this.getRollData(), {
-                    //     showRoll: false,
-                    // });
-                    // const success = saveResult >= saveTarget;
-
                     if (success) {
                         console.log(`${item.name} SAVED!`, { item, saveResult, success });
                         listSaved.push({ item, rolled: saveResult, saveTarget, formula });
@@ -4392,5 +4391,109 @@ export class ARSActor extends Actor {
             }
         }
         return effect;
+    }
+
+    /**
+     *
+     * Take a weapon and find its best attacks per round
+     *
+     * 1) weapon
+     * 2) Proficiency
+     *
+     * @param {*} weapon
+     * return {String} best attack rating 3/2 or 2/1 etc.
+     *
+     */
+    getBestAttackRate(weapon) {
+        /**
+         * Parses an attacks per round string and returns the best value (max attacks in a single round).
+         * @param {string} attackString - The attacks per round string (e.g., "3/2").
+         * @returns {number} - The maximum attacks in a single round.
+         */
+        function parseAttacksPerRound(attackString) {
+            // Split the string into attacks and rounds
+            const [attacks, rounds] = attackString.split('/').map(Number);
+
+            // Check if inputs are valid numbers
+            if (isNaN(attacks) || isNaN(rounds) || rounds === 0) {
+                return undefined;
+                // throw new Error('Invalid input string');
+            }
+
+            // Calculate the average attacks per round
+            const averageAttacksPerRound = attacks / rounds;
+
+            // Calculate the best value, which is the ceiling of the average attacks per round
+            const bestValue = Math.ceil(averageAttacksPerRound);
+
+            return bestValue;
+        }
+
+        /**
+         * Finds the best (maximum) attacks per round string from an array of attack strings.
+         * @param {string[]} attackStrings - Array of attacks per round strings (e.g., ["1/1", "3/2", "5/2"]).
+         * @returns {string} - The attack string with the maximum attacks in a single round.
+         */
+        function findBestAttacksPerRound(attackList) {
+            let bestAttackString = '';
+            let maxAttacks = 0;
+
+            for (const prof of attackList) {
+                const attackString = prof.system.attacks;
+                const attacks = parseAttacksPerRound(attackString);
+                if (attacks && attacks > maxAttacks) {
+                    maxAttacks = attacks;
+                    bestAttackString = attackString;
+                }
+            }
+
+            return bestAttackString;
+        }
+
+        let attackList = weapon.getProficiencyList();
+        return findBestAttacksPerRound(attackList);
+    }
+
+    /**
+     *
+     * Accepts an attacks per round string and returns an
+     * array representing the number of attacks per round.
+     *
+     * It will handle 6/3 or 1/2 (heaxy xbow/etc)
+     *
+     * @param {string} attackString - The attacks per round string (e.g., "5/2").
+     * @param {boolean} mostAttacksFirst - Whether to distribute the most attacks in the first round (true) or the last round (false).
+     *
+     * @returns {number[]} - An array representing the number of attacks per round.
+     */
+    calculateAttacksPer(attackString, mostAttacksFirst) {
+        // Split the string into attacks and rounds
+        const [attacks, rounds] = attackString.split('/').map(Number);
+
+        // Check if inputs are valid numbers
+        if (isNaN(attacks) || isNaN(rounds) || rounds === 0) {
+            throw new Error('Invalid input string');
+        }
+
+        // Initialize the result array with zeros
+        const attacksPerRound = Array(rounds).fill(0);
+
+        // Distribute the attacks over the rounds
+        let remainingAttacks = attacks;
+        if (mostAttacksFirst) {
+            for (let i = 0; i < rounds; i++) {
+                const attacksThisRound = Math.ceil(remainingAttacks / (rounds - i));
+                attacksPerRound[i] = attacksThisRound;
+                remainingAttacks -= attacksThisRound;
+            }
+        } else {
+            for (let i = rounds - 1; i >= 0; i--) {
+                const attacksThisRound = Math.ceil(remainingAttacks / (i + 1));
+                attacksPerRound[i] = attacksThisRound;
+                remainingAttacks -= attacksThisRound;
+            }
+        }
+
+        return attacksPerRound;
     }
 } // end actor export

@@ -745,8 +745,7 @@ export class ARSActorSheet extends ActorSheet {
             btnCharacterBrowserDirector = html.find('.character-browser-director'),
             btnCreateItem = html.find('.item-create'),
             btnLearnMagic = html.find('.btn-learn-magic'),
-            itemBulkSelect = html.find('.item-image'),
-            attacksPerRoundTrackingWidget = html.find('.apr-tracking-controls a');
+            itemBulkSelect = html.find('.item-image');
 
         // do this so the search box is default collapsed view
         searchControls.removeClass('open');
@@ -1198,7 +1197,7 @@ export class ARSActorSheet extends ActorSheet {
             btnToggleItemIdentified.click(this.#toggleItemIdentification.bind(this));
             // btnItemQuantity = html.find('.item-quantity-control'),
             btnItemQuantity.click(this.#setItemQuantity.bind(this));
-        
+
             // filter
             selFilter.change(function () {
                 const filter = this.value;
@@ -1218,16 +1217,6 @@ export class ARSActorSheet extends ActorSheet {
             });
 
             // #endregion
-
-            // attacks per round phase tracker - a very simple widget/tool to remember what 'phase/segment' you're in
-            attacksPerRoundTrackingWidget.click(async function () {
-                const btn = $(this);
-                if (btn.hasClass('start')) {
-                    CombatManager.attacksPerRoundTracker().start(actor);
-                } else {
-                    CombatManager.attacksPerRoundTracker().reset(actor);
-                }
-            });
 
             // open item browser with filter set to specific item type
             btnCharacterBrowserDirector.click(this.#characterBrowserDirector.bind(this));

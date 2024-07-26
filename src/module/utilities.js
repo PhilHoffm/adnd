@@ -7,6 +7,7 @@ import { ARSCharacterSheet } from './actor/actor-sheet-character.js';
 import { ARSNPCSheet } from './actor/actor-sheet-npc.js';
 
 import * as debug from './debug.js';
+import { CombatManager } from './combat/combat.js';
 
 /**
  *
@@ -1325,6 +1326,8 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false) {
     return false;
 }
 
+
+
 /**
  * Roll initiative. Check turn, check values, check for situation dialog() then roll
  *
@@ -1380,6 +1383,9 @@ export async function rollCombatantInitiative(
               initOptions.casting,
               dialogOptions
           );
+       
+    // #attacks tracking - on rolling init track #attacks per round - create/update the tracking object
+    CombatManager.attacksPerRoundTracker().init(initOptions, combatant);
 
     const currentInitiative = combat._getCurrentTurnInitiative();
     const startingTurnIndex = combat.turn;
