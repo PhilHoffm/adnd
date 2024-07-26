@@ -363,22 +363,20 @@ export class ARSActor extends Actor {
         return attackTier;
     }
 
-    // todo: getter used by new system - I'd like it to also check for a special 'group' so that if someone wanted to unlock it, all they'd need to do is look for a special tag/metadata on the class items....
-    // todo: this final check would allow people to unlock it for any custom class (group = unlockWarriorAttacksPerRound or something like this)
-    get isSingleClassFighter() {
-        if (this.isPC) {
-            const singleClassFighter = this.classes.length === 1 && this.classes[0].name.toLowerCase() === 'fighter';
-            return singleClassFighter;
-        }
-        return false;
-    }
-
     get isWarrior() {
         if (this.isPC) {
             return this.classes.some((c) => {
                 const className = c.name.toLowerCase();
                 return className === 'fighter' || className === 'ranger' || className === 'paladin';
             });
+        }
+        return false;
+    }
+
+    get getCanSpecialize() {
+        if (this.isPC) {
+            const singleClassFighter = this.classes.length === 1 && this.classes[0].name.toLowerCase() === 'fighter';
+            return singleClassFighter;
         }
         return false;
     }
@@ -3429,7 +3427,7 @@ export class ARSActor extends Actor {
             this.system.warriorAttacksPerRoundStat = ARS.warriorAttacksPerRound[tier];
 
             // only single classed fighters can specialize
-            if (this.isSingleClassFighter)
+            if (this.getCanSpecialize)
                 this.system.specialistAttacksPerRoundStat = ARS.specialistAttacksPerRound[tier]['Melee Weapon'];
         }
     }

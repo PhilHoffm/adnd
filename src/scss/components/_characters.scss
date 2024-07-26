@@ -281,14 +281,9 @@
         //     background-image: url('icons/general/attacks.webp');
         //     background-size: 80%;
         // }
-        // .apr-sequence-label {
-        //     display: none;
-        // }
-
-        [data-sequence='1'],
-        [data-sequence='2'] {
-            display: block;
-        }
+        .apr-remaining-label {
+            margin-top: 10px;
+        }         
 
         .hp-value,
         .ac-value,

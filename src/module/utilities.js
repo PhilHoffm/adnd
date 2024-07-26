@@ -1383,8 +1383,8 @@ export async function rollCombatantInitiative(
               initOptions.casting,
               dialogOptions
           );
-
        
+    // on rolling init and tracking #attacks per round - create/update the tracking object
     CombatManager.attacksPerRoundTracker().init(initOptions, combatant);
 
     const currentInitiative = combat._getCurrentTurnInitiative();

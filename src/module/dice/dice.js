@@ -529,7 +529,7 @@ export class ARSDice {
             // }
 
             // attacks per round tracking - on attack validation inside this method
-            CombatManager.attacksPerRoundTracker().makeAttack(this);
+            await CombatManager.attacksPerRoundTracker().makeAttack(this, target);
 
             //Create dice roll object
             const attackRoll = new ARSRollAttack(
