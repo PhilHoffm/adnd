@@ -108,12 +108,12 @@
                 </div>
 
                 {{!-- warrior attacks per round --}}
-                <div class="flexrow{{#if actor.getCanSpecialize}} underline{{/if}}" data-tooltip="Warrior Melee Attacks per Round">
+                <div class="flexrow{{#if actor.canSpecialize}} underline{{/if}}" data-tooltip="Warrior Melee Attacks per Round">
                     <div>{{actor.system.warriorAttacksPerRoundStat}}</div>
                 </div>
 
                 {{!-- specialization attack per round --}}
-                <div class="flexrow specialization" style="{{#if actor.getCanSpecialize}}display: block;{{else}}display: none;{{/if}}"
+                <div class="flexrow specialization" style="{{#if actor.canSpecialize}}display: block;{{else}}display: none;{{/if}}"
                     data-tooltip="Specialist Melee Attacks per Round. See Table for further Specialization attack details">
                     <div>{{actor.system.specialistAttacksPerRoundStat}}</div>
                 </div>

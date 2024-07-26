@@ -86,7 +86,8 @@ export class CombatManager {
                     if (update) {
                         const fullReset = currentRound - round > 1; // its been more than 1 round since last changed
                         const currentIndex = fullReset ? 0 : attacksPerRoundTracking.currentIndex ^ 1;
-                        const remainingAttacks = attacksPerRoundTracking.arAttacksPerRound[currentIndex];
+                        const remainingAttacks = arAttacksPerRound[currentIndex];
+                        attacksPerRoundTracking.weaponId = weaponId;
                         attacksPerRoundTracking.currentRound = currentRound;
                         attacksPerRoundTracking.currentIndex = currentIndex;
                         attacksPerRoundTracking.remainingAttacks = remainingAttacks;

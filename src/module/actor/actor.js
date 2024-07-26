@@ -373,7 +373,7 @@ export class ARSActor extends Actor {
         return false;
     }
 
-    get getCanSpecialize() {
+    get canSpecialize() {
         if (this.isPC) {
             const singleClassFighter = this.classes.length === 1 && this.classes[0].name.toLowerCase() === 'fighter';
             return singleClassFighter;
@@ -3427,7 +3427,7 @@ export class ARSActor extends Actor {
             this.system.warriorAttacksPerRoundStat = ARS.warriorAttacksPerRound[tier];
 
             // only single classed fighters can specialize
-            if (this.getCanSpecialize)
+            if (this.canSpecialize)
                 this.system.specialistAttacksPerRoundStat = ARS.specialistAttacksPerRound[tier]['Melee Weapon'];
         }
     }
