@@ -7,6 +7,7 @@ import { ARSCharacterSheet } from './actor/actor-sheet-character.js';
 import { ARSNPCSheet } from './actor/actor-sheet-npc.js';
 
 import * as debug from './debug.js';
+import { CombatManager } from './combat/combat.js';
 
 /**
  *
@@ -1325,25 +1326,7 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false) {
     return false;
 }
 
-// todo: this will go into a library - very likely here in util but maybe part of the libary i make for this feature as a whole
-// todo: I want all pieces defined in one place, like combat.js - due to the nature of it being across multiple pieces in the stack, dice rolls, init, attacks, ect.
-function distributeAttacks(strAttacksPerRound = '1/1') {
-    // Split the input string into an array and convert elements to numbers
-    let [attacks, rounds] = strAttacksPerRound.split('/').map(Number);
 
-    // If rounds is undefined (i.e., the array only contains attacks), set rounds to 1
-    if (rounds === undefined) {
-        rounds = 1;
-    }
-
-    // Calculate the number of attacks in the first round
-    let attacksInFirstRound = Math.floor(attacks / rounds);
-    // Calculate the number of attacks in the second round
-    let attacksInSecondRound = attacks - attacksInFirstRound;
-
-    // Return a single array with the number of attacks in the first and second rounds
-    return [attacksInFirstRound, attacksInSecondRound];
-}
 
 /**
  * Roll initiative. Check turn, check values, check for situation dialog() then roll
@@ -1401,49 +1384,8 @@ export async function rollCombatantInitiative(
               dialogOptions
           );
 
-    
-    // todo: in init dialog - show #attacks from data below
-    // todo: if last recorded round 2 or more greater than current round - reset
-    // todo: make sure to scan for Weapon Profs. I seriously like just leaving it up to the weapon.attack.perRound property 
-    // todo: what if we just leave it driven by that - its very clean and safer?
-    // todo: I never want ANY of this logic going off when it shouldn't - therefore, does multiple attacks apply only to prof. weapons??? what about a warrior doing unarmed combat?
-    // todo: in other words, identify when it should be ignore
-    // is single class fither
-    // is init with weapon
-    const usingWeapon = initOptions?.useWeapon;
-    if (combatant.actor.isSingleClassFighter && usingWeapon) {
-        const weaponId = initOptions?.item.id;
-        const weaponAttacksPerRounds = initOptions?.item?.system?.attack?.perRound;
-        const arAttacksPerRound = distributeAttacks(initOptions.item.system.attack.perRound);
-        let attacksPerRoundTracking = combatant.actor.getFlag('ars', 'attacksPerRoundTracking');
-        let currentCombat = game.combat;
-        let currentRound = 1;
-        if (currentCombat) currentRound = currentCombat.round || 1;
-
-        // not object OR weaponid is different that whats on object!
-        // if weapon is different and object exists, whack remaining attacks
-        if (!attacksPerRoundTracking) {
-            attacksPerRoundTracking = {
-                weaponId: weaponId,
-                arAttacksPerRound,
-                currentIndex: 0,
-                remainingAttacks: arAttacksPerRound[0],
-                currentRound,
-            };
-
-            combatant.actor.setFlag('ars', 'attacksPerRoundTracking', attacksPerRoundTracking);
-        } else {
-            let round = attacksPerRoundTracking.currentRound;
-            let reset = round < currentRound;
-            if (reset) {
-                let currentIndex = attacksPerRoundTracking.currentIndex  ^ 1;                
-                let remainingAttacks = attacksPerRoundTracking.arAttacksPerRound[currentIndex];
-                attacksPerRoundTracking.currentRound = currentRound;
-                attacksPerRoundTracking.currentIndex = currentIndex;
-                attacksPerRoundTracking.remainingAttacks = remainingAttacks;
-            }
-        }
-    }
+       
+    CombatManager.attacksPerRoundTracker().init(initOptions, combatant);
 
     const currentInitiative = combat._getCurrentTurnInitiative();
     const startingTurnIndex = combat.turn;

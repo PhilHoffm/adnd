@@ -528,24 +528,8 @@ export class ARSDice {
             //     }
             // }
 
-            // todo: this will ALL be a method call to declutter
-            let actor = this.actor;
-            let weapon = this.item;
-            let attacksPerRoundTracking = actor.getFlag('ars', 'attacksPerRoundTracking');
-            let weaponId = weapon.id;
-            let arAttacksPerRound = attacksPerRoundTracking.arAttacksPerRound;
-            let remainingAttacks = attacksPerRoundTracking.remainingAttacks;
-
-            // todo: if weapon is differnt than last attacks - drop all remaining attacks ( 0 ) and notify
-            // todo: if target is different, same thing - when they attack and the dialog opens IF TARGET has changed - WARN THEM with NOTICE
-            // todo: make sure cancel doesnt update the data with decremented remaining attacks
-
-            // some type of notice when they're out of attacks
-            if (remainingAttacks < 1) {
-                ui.notifications.notify(`DEBUG - YOURE OUT OF ATTACKS !!!`);
-            } else {
-                ui.notifications.notify(`DEBUG REMAINING ATTACKS: ${ attacksPerRoundTracking.remainingAttacks}`);
-            }
+            // attacks per round tracking - on attack validation inside this method
+            CombatManager.attacksPerRoundTracker().makeAttack(this);
 
             //Create dice roll object
             const attackRoll = new ARSRollAttack(
@@ -595,10 +579,8 @@ export class ARSDice {
             // roll dice!
             await rollFunction.call(attackRoll);
 
-            attacksPerRoundTracking.remainingAttacks = remainingAttacks - 1;
-            actor.setFlag('ars', 'attacksPerRoundTracking', attacksPerRoundTracking);
-
-            console.log('REMAINING ATTACKS : ', attacksPerRoundTracking.remainingAttacks);
+            // update attacks per round object if applicable
+            CombatManager.attacksPerRoundTracker().updateTracking(this.actor);
 
             // deal with stoneskin/mirror image/displacement
             const { label, hitSuccess, sound } = await this._handleOnHitSpecials(target, attackRoll);

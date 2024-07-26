@@ -354,7 +354,7 @@ export class ARSActor extends Actor {
         if (!this.isPC) return 0;
         for (const c of this.classes) {
             const level = this.getClassLevel(c);
-            if (this.isSingleClassFighter) {
+            if (this.isWarrior) {
                 if (level >= 13) return 3;
                 if (level >= 7 && attackTier < 2) attackTier = 2;
                 if (level >= 1 && attackTier < 1) attackTier = 1;
@@ -369,6 +369,16 @@ export class ARSActor extends Actor {
         if (this.isPC) {
             const singleClassFighter = this.classes.length === 1 && this.classes[0].name.toLowerCase() === 'fighter';
             return singleClassFighter;
+        }
+        return false;
+    }
+
+    get isWarrior() {
+        if (this.isPC) {
+            return this.classes.some((c) => {
+                const className = c.name.toLowerCase();
+                return className === 'fighter' || className === 'ranger' || className === 'paladin';
+            });
         }
         return false;
     }
@@ -3415,8 +3425,12 @@ export class ARSActor extends Actor {
         // attacks per round display in combat stats - only visible for warrior type classes
         const tier = this.warriorAttacksPerRoundTier;
         if (tier) {
+            // get warriors attacks per round by tier
             this.system.warriorAttacksPerRoundStat = ARS.warriorAttacksPerRound[tier];
-            this.system.specialistAttacksPerRoundStat = ARS.specialistAttacksPerRound[tier]['Melee Weapon'];
+
+            // only single classed fighters can specialize
+            if (this.isSingleClassFighter)
+                this.system.specialistAttacksPerRoundStat = ARS.specialistAttacksPerRound[tier]['Melee Weapon'];
         }
     }
 
