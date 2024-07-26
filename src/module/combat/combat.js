@@ -56,10 +56,9 @@ export class CombatManager {
             // rolling init with weapon, start tracking
             const usingWeapon = initOptions?.useWeapon;
             if (usingWeapon) {
-                const weaponId = initOptions?.item.id;
-                // todo: right here we need to get back the best possible weaponAttacksPerRounds from given weapon - that pass that through _distributeAttacks
-                const weaponAttacksPerRounds = initOptions?.item?.system?.attack?.perRound;
-                const arAttacksPerRound = _distributeAttacks(weaponAttacksPerRounds);
+                const weaponId = initOptions?.item.id;                
+                const weaponAttacksPerRounds = combatant.actor.getBestAttackRate(initOptions?.item);
+                const arAttacksPerRound = combatant.actor.calculateAttacksPer(weaponAttacksPerRounds);
                 let attacksPerRoundTracking = await combatant.actor.getFlag('ars', 'attacksPerRoundTracking');
                 let currentCombat = game.combat;
                 let currentRound = 1;
@@ -199,6 +198,8 @@ export class CombatManager {
          * @returns
          */
         const _distributeAttacks = (strAttacksPerRound = '1/1') => {
+
+            // todo: check new method against this
             const variant = +game.ars.config.settings.systemVariant;
 
             // Split the input string and convert elements to numbers, ensuring valid values
