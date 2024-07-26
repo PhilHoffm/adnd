@@ -482,10 +482,7 @@ export class ARSCombat extends Combat {
             const actor = entry.actor;
 
             // clear saveCache
-            this.processOneRoundFlags(entry);
-
-            // advance attack segment if applicable
-            CombatManager.attacksPerRoundTracker().advance(actor);
+            this.processOneRoundFlags(entry);             
 
             // clear init.action from last round
             entry.unsetFlag('world', 'init.action');
@@ -686,7 +683,7 @@ export class ARSCombat extends Combat {
      */
     async endCombat() {
         
-        // end attack per round <segment> tracking if applicable
+        // end attack per round tracking - clean ALL data from combatants <flags>
         CombatManager.attacksPerRoundTracker().end(this);
 
         return super.endCombat();

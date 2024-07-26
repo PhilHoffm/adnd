@@ -41,45 +41,17 @@ export class CombatManager {
         });
     }
 
+    // todo: this entire object, and all methods, I'm going to rewrite to display the #attacks on the little widget I made
+    // todo: ignore all methods below for the most part, its all going to be retooled to work with the new stack
     /**
      * @summary: attacks per round tracker utility
      * @returns various functions which drive the system
      */
     static attacksPerRoundTracker() {
-        // start tracking
-        async function start(actor) {
-            // actor is in active combat - round has started and they're in the CT
-            const activeCombat =
-                game.combat &&
-                game.combat?.combatants.some((combatant) => combatant.actor?.id === actor.id) &&
-                game.combat.started &&
-                !game.combat.ended;
-
-            // throw message if false
-            if (!activeCombat) {
-                ui.notifications.info(`${actor.name} must be active in combat to enable tracking.`);
-                return;
-            }
-
-            // else, set the flag and rock n' roll
-            ui.notifications.info(`${actor.name} start sequence tracking for attacks per round.`);
-            await actor.setFlag('ars', 'attacksPerRoundPhase', 1);
-        }
-
         // terminate tracking
         async function reset(actor) {
-            await actor.unsetFlag('ars', 'attacksPerRoundPhase');
-            ui.notifications.info(`${actor.name} reset sequence tracking for attacks per round.`);
-        }
-
-        // toggle segment
-        async function advance(actor) {
-            // attack per round - on new round - get tracking sequence 1 or 2
-            let sequence = await actor.getFlag('ars', 'attacksPerRoundPhase');
-            if (sequence) {
-                sequence = sequence === 1 ? 2 : 1;
-                await actor.setFlag('ars', 'attacksPerRoundPhase', sequence);
-            }
+            await actor.unsetFlag('ars', 'attacksPerRoundTracking');
+            ui.notifications.info(`${actor.name} stop tracking attacks per round`);
         }
 
         // end combat cleanup
@@ -89,17 +61,13 @@ export class CombatManager {
                 // Get the actor associated with the combatant
                 let actor = combatant.actor;
                 if (actor) {
-                    // Reset a specific flag on the actor
-                    await actor.unsetFlag('ars', 'attacksPerRoundPhase');
-                    console.log(`Reset attacksPerRoundPhase flag for actor: ${actor.name}`);
+                    this.reset(actor);
                 }
             }
         }
 
-        return {
-            start,
-            reset,
-            advance,
+        return {            
+            reset,             
             end
         };
     }

@@ -578,12 +578,19 @@ export class ARSItem extends Item {
      * @returns
      */
     async getStatBlock() {
+
+        // todo: work on this - remmember, they could bypass this dialog
         let statblock = `<div class="lbl_attack_dialog" style="text-align:center;"><b>${this.name}</b>`;
         // ARS.has one range/dmg for ammo so we use weapon otherwise we use ammo for variants
         const ammo = game.ars.config.settings.systemVariant == '0' ? this : await this.getAmmo(true);
         const item = game.ars.config.settings.systemVariant == '0' ? this : ammo ? ammo : this;
         if (item?.system?.attack?.type && item.isIdentified) {
-            statblock += ` #ATK <b>${item.system.attack.perRound}</b> SPD <b>${this.system.attack.speed}</b>`;
+
+            // todo: clean up output a bit - seperate things abit better and maybe an icon or 2
+            // todo: once again, ensure it is NEVER shown when it shouldnt apply
+            const attacksPerRoundTracking = this.actor.getFlag('ars', 'attacksPerRoundTracking');
+            const remainingAttacksDisplay = attacksPerRoundTracking ? `<div><b> Remaining Attacks: ${attacksPerRoundTracking.remainingAttacks}</b></div>` : '';        
+            statblock += ` #ATK <b>${item.system.attack.perRound}</b> SPD <b>${this.system.attack.speed}</b>${remainingAttacksDisplay}`;            
 
             switch (item.system.attack.type) {
                 case 'ranged':

@@ -95,14 +95,10 @@
             {{#if actor.system.warriorAttacksPerRoundStat}}
                 <div class="flexrow attacks-per-round-stats">
                     <label class="thaco-icon"  data-tooltip="Use this tool to track Phases of Multiple Attacks e.g. 3/2 - phase 1 = 1 attack, phase 2 = 2 attacks">                        
-                        <div class="apr-sequence-label" style="font-size: 1.1em;">{{#if (isfalse actor.flags.ars.attacksPerRoundPhase)}}<div>&nbsp;</div>{{else}}Phase{{/if}}</div>
-                        <div class="apr-value" data-sequence="{{actor.flags.ars.attacksPerRoundPhase}}">
-                            {{actor.flags.ars.attacksPerRoundPhase}}
-                        </div>
-                        <div class="apr-tracking-controls">
-                            {{#if (isfalse actor.flags.ars.attacksPerRoundPhase)}}<a class="start">start</a>{{/if}}&nbsp;{{#if
-                            actor.flags.ars.attacksPerRoundPhase}}<a class="reset">reset</a>{{/if}}
-                        </div>
+                        <div class="apr-sequence-label" style="font-size: 1.1em;">{{#if (isfalse actor.flags.ars.attacksPerRoundTracking)}}<div>&nbsp;</div>{{else}}Attacks{{/if}}</div>
+                        <div class="apr-value" data-sequence="{{actor.flags.ars.attacksPerRoundTracking.remainingAttacks}}">
+                            {{actor.flags.ars.attacksPerRoundTracking.remainingAttacks}}
+                        </div>                         
                     </label>
                     <div class="flexcol combat-stats-breakdown">
                          <div class="flexrow apr-header">

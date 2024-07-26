@@ -354,7 +354,7 @@ export class ARSActor extends Actor {
         if (!this.isPC) return 0;
         for (const c of this.classes) {
             const level = this.getClassLevel(c);
-            if (this.isWarrior) {
+            if (this.isSingleClassFighter) {
                 if (level >= 13) return 3;
                 if (level >= 7 && attackTier < 2) attackTier = 2;
                 if (level >= 1 && attackTier < 1) attackTier = 1;
@@ -363,13 +363,12 @@ export class ARSActor extends Actor {
         return attackTier;
     }
 
-    // todo: getter for class Group ??? warrior, priest, rogue, mage
-    get isWarrior() {
+    // todo: getter used by new system - I'd like it to also check for a special 'group' so that if someone wanted to unlock it, all they'd need to do is look for a special tag/metadata on the class items....
+    // todo: this final check would allow people to unlock it for any custom class (group = unlockWarriorAttacksPerRound or something like this)
+    get isSingleClassFighter() {
         if (this.isPC) {
-            return this.classes.some((c) => {
-                const className = c.name.toLowerCase();
-                return className === 'fighter' || className === 'ranger' || className === 'paladin';
-            });
+            const singleClassFighter = this.classes.length === 1 && this.classes[0].name.toLowerCase() === 'fighter';
+            return singleClassFighter;
         }
         return false;
     }
