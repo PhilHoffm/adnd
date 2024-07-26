@@ -209,6 +209,7 @@ export class CombatManager {
 
             // Default rounds to 1 if undefined
             rounds = rounds || 1;
+            rounds = rounds > 2 ? 2 : rounds;                    
 
             // Calculate the number of attacks per round
             let attacksInFirstRound = Math.floor(attacks / rounds);

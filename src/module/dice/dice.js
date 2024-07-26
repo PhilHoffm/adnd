@@ -528,7 +528,7 @@ export class ARSDice {
             //     }
             // }
 
-            // attacks per round tracking - on attack validation inside this method
+            // #attacks tracking - random validation inside this method pre-committing to the attack
             await CombatManager.attacksPerRoundTracker().makeAttack(this, target);
 
             //Create dice roll object
@@ -579,7 +579,7 @@ export class ARSDice {
             // roll dice!
             await rollFunction.call(attackRoll);
 
-            // update attacks per round object if applicable
+            // #attacks tracking - update attacks per round object if applicable
             CombatManager.attacksPerRoundTracker().updateTracking(this.actor);
 
             // deal with stoneskin/mirror image/displacement

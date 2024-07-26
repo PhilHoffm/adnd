@@ -683,7 +683,7 @@ export class ARSCombat extends Combat {
      */
     async endCombat() {
         
-        // end attack per round tracking - clean ALL data from combatants <flags>
+        // #attacks tracking - end attack per round tracking - clean ALL data from combatants <flags>
         CombatManager.attacksPerRoundTracker().end(this);
 
         return super.endCombat();

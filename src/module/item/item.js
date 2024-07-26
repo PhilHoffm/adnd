@@ -585,7 +585,8 @@ export class ARSItem extends Item {
         const ammo = game.ars.config.settings.systemVariant == '0' ? this : await this.getAmmo(true);
         const item = game.ars.config.settings.systemVariant == '0' ? this : ammo ? ammo : this;
         if (item?.system?.attack?.type && item.isIdentified) {
-            // display remaining attacks (warriors) - if applicable
+            
+            // #attacks tracking - diplay #attacks
             const strRemainingAttacks = await CombatManager.attacksPerRoundTracker().displayRemaining(this.actor);
 
             statblock += ` #ATK <b>${item.system.attack.perRound}</b> SPD <b>${this.system.attack.speed}</b>${strRemainingAttacks}`;
