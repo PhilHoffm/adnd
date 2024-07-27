@@ -4434,12 +4434,11 @@ export class ARSActor extends Actor {
          * @param {string[]} attackStrings - Array of attacks per round strings (e.g., ["1/1", "3/2", "5/2"]).
          * @returns {string} - The attack string with the maximum attacks in a single round.
          */
-        function findBestAttacksPerRound(attackList) {
+        function findBestAttacksPerRound(attackStrings) {
             let bestAttackString = '';
             let maxAttacks = 0;
 
-            for (const item of attackList) {
-                const attackString = item.system.attacks || item.system?.attack?.perRound || ''; 
+            for (const attackString of attackStrings) {
                 const attacks = parseAttacksPerRound(attackString);
                 if (attacks && attacks > maxAttacks) {
                     maxAttacks = attacks;
@@ -4452,12 +4451,9 @@ export class ARSActor extends Actor {
 
         // list of profeciencies
         let attackList = weapon.getProficiencyList();
-
-        // add weapon item to list
-        attackList.push(weapon);
-                
-        // find best
-        return findBestAttacksPerRound(attackList);
+        const attackStrings = attackList.filter((prof) => prof.system.attacks);
+        if (weapon.system?.attack?.perRound) attackStrings.push(weapon.system.attack.perRound);
+        return findBestAttacksPerRound(attackStrings);
     }
 
     /**
