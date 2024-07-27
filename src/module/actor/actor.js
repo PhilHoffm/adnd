@@ -4451,9 +4451,10 @@ export class ARSActor extends Actor {
 
         // list of profeciencies
         let attackList = weapon.getProficiencyList();
-
-        // create an array of attack spreads from wp and weapon itself
-        const attackStrings = attackList.map((prof) => prof.system.attacks);
+        const attackStrings = [];
+        for (const prof of attackList) {
+            if (prof.system.attacks) attackStrings.push(prof.system.attacks);
+        }
         if (weapon.system?.attack?.perRound) attackStrings.push(weapon.system.attack.perRound);
 
         // find the best
