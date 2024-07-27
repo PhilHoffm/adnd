@@ -4412,13 +4412,13 @@ export class ARSActor extends Actor {
          */
         function parseAttacksPerRound(attackString) {
             // Split the string into attacks and rounds
-            const [attacks, rounds] = attackString.split('/').map(Number);
+            let [attacks, rounds] = attackString.split('/').map((val) => {
+                let num = Number(val);
+                return isNaN(num) || num < 1 ? 1 : num;
+            });
 
-            // Check if inputs are valid numbers
-            if (isNaN(attacks) || isNaN(rounds) || rounds === 0) {
-                return undefined;
-                // throw new Error('Invalid input string');
-            }
+            // Default rounds to 1 if undefined
+            rounds = rounds || 1;
 
             // Calculate the average attacks per round
             const averageAttacksPerRound = attacks / rounds;
@@ -4451,8 +4451,12 @@ export class ARSActor extends Actor {
 
         // list of profeciencies
         let attackList = weapon.getProficiencyList();
-        const attackStrings = attackList.filter((prof) => prof.system.attacks);
+
+        // create an array of attack spreads from wp and weapon itself
+        const attackStrings = attackList.map((prof) => prof.system.attacks);
         if (weapon.system?.attack?.perRound) attackStrings.push(weapon.system.attack.perRound);
+
+        // find the best
         return findBestAttacksPerRound(attackStrings);
     }
 
