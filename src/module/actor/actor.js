@@ -4438,7 +4438,10 @@ export class ARSActor extends Actor {
         }
 
         let attackList = weapon.getProficiencyList();
-        const attackStrings = attackList.filter((prof) => prof.system.attacks);
+        const attackStrings = [];
+        for (const prof of attackList) {
+            if (prof.system.attacks) attackStrings.push(prof.system.attacks);
+        }
         if (weapon.system?.attack?.perRound) attackStrings.push(weapon.system.attack.perRound);
         return findBestAttacksPerRound(attackStrings);
     }
