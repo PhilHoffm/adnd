@@ -4406,7 +4406,6 @@ export class ARSActor extends Actor {
             // Check if inputs are valid numbers
             if (isNaN(attacks) || isNaN(rounds) || rounds === 0) {
                 return undefined;
-                // throw new Error('Invalid input string');
             }
 
             // Calculate the average attacks per round
