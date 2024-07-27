@@ -4438,8 +4438,8 @@ export class ARSActor extends Actor {
             let bestAttackString = '';
             let maxAttacks = 0;
 
-            for (const prof of attackList) {
-                const attackString = prof.system.attacks;
+            for (const item of attackList) {
+                const attackString = item.system.attacks || item.system?.attack?.perRound || ''; 
                 const attacks = parseAttacksPerRound(attackString);
                 if (attacks && attacks > maxAttacks) {
                     maxAttacks = attacks;
@@ -4450,7 +4450,13 @@ export class ARSActor extends Actor {
             return bestAttackString;
         }
 
+        // list of profeciencies
         let attackList = weapon.getProficiencyList();
+
+        // add weapon item to list
+        attackList.push(weapon);
+                
+        // find best
         return findBestAttacksPerRound(attackList);
     }
 
@@ -4468,12 +4474,18 @@ export class ARSActor extends Actor {
      */
     calculateAttacksPer(attackString, mostAttacksFirst) {
         // Split the string into attacks and rounds
-        const [attacks, rounds] = attackString.split('/').map(Number);
+        let [attacks, rounds] = attackString.split('/').map((val) => {
+            let num = Number(val);
+            return isNaN(num) || num < 1 ? 1 : num;
+        });
+
+        // Default rounds to 1 if undefined
+        rounds = rounds || 1;
 
         // Check if inputs are valid numbers
-        if (isNaN(attacks) || isNaN(rounds) || rounds === 0) {
-            throw new Error('Invalid input string');
-        }
+        // if (isNaN(attacks) || isNaN(rounds) || rounds === 0) {
+        //     throw new Error('Invalid input string');
+        // }
 
         // Initialize the result array with zeros
         const attacksPerRound = Array(rounds).fill(0);

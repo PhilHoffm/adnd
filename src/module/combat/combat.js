@@ -52,53 +52,51 @@ export class CombatManager {
          * @param {*} combatant
          */
         async function init(initOptions, combatant) {
-             
-            // rolling init with weapon, start tracking
+            // weapon attacks
             const usingWeapon = initOptions?.useWeapon;
-            if (usingWeapon) {
-                const weaponId = initOptions?.item.id;                
-                const weaponAttacksPerRounds = combatant.actor.getBestAttackRate(initOptions?.item);
-                const arAttacksPerRound = combatant.actor.calculateAttacksPer(weaponAttacksPerRounds);
-                let attacksPerRoundTracking = await combatant.actor.getFlag('ars', 'attacksPerRoundTracking');
-                let currentCombat = game.combat;
-                let currentRound = 1;
-                if (currentCombat) 
-                    currentRound = currentCombat.round || 1;
+            if (!usingWeapon) return;
 
-                // object doesnt exist, create it
-                if (!attacksPerRoundTracking) {
-                    attacksPerRoundTracking = {
-                        weaponId: weaponId,
-                        arAttacksPerRound,
-                        currentIndex: 0,
-                        remainingAttacks: arAttacksPerRound[0],
-                        currentRound,
-                    };
-                }
+            const mostFirst = +game.ars.config.settings.systemVariant !== 2;
+            const currentRound = game.combat?.round || 1;
+            const weaponId = initOptions?.item.id;
+            const weaponAttacksPerRounds = combatant.actor.getBestAttackRate(initOptions?.item);
+            const arAttacksPerRound = combatant.actor.calculateAttacksPer(weaponAttacksPerRounds, mostFirst);
+            let attacksPerRoundTracking = await combatant.actor.getFlag('ars', 'attacksPerRoundTracking');
 
-                // new round, update properties
-                else {
-
-                    // get the last recorded round and compare that against the current round
-                    const lastRound = attacksPerRoundTracking.currentRound;
-                    const update = lastRound < currentRound;
-
-                    // update the tracking object
-                    if (update) {
-                        const fullReset = currentRound - lastRound > 1 || weaponId !== attacksPerRoundTracking.weaponId; // its been more than 1 round since last changed or weapon has changed
-                        const lastIndex = attacksPerRoundTracking.currentIndex; // last recorded index
-                        const currentIndex = fullReset ? 0 :  arAttacksPerRound[lastIndex + 1] ? lastIndex + 1 : 0; // next index
-                        const remainingAttacks = arAttacksPerRound[currentIndex]; // get the new #attacks for this round                        
-                        attacksPerRoundTracking.weaponId = weaponId;
-                        attacksPerRoundTracking.currentRound = currentRound;
-                        attacksPerRoundTracking.currentIndex = currentIndex;
-                        attacksPerRoundTracking.remainingAttacks = remainingAttacks;
-                    }
-                }
-
-                // save object to actor
-                combatant.actor.setFlag('ars', 'attacksPerRoundTracking', attacksPerRoundTracking);
+            // new tracking object
+            if (!attacksPerRoundTracking) {
+                attacksPerRoundTracking = {
+                    weaponId,
+                    arAttacksPerRound,
+                    index: 0,
+                    remainingAttacks: arAttacksPerRound[0],
+                    currentRound,
+                };
             }
+            // update/reset
+            else {
+                const lastRound = attacksPerRoundTracking.currentRound;
+                const isNewRound = lastRound < currentRound;
+                if (isNewRound) {
+                    // get correct index and #attacks
+                    const fullReset = currentRound - lastRound > 1 || weaponId !== attacksPerRoundTracking.weaponId;
+                    const lastIndex = attacksPerRoundTracking.index;
+                    const nextIndex = lastIndex + 1;
+                    const index = fullReset || arAttacksPerRound[nextIndex] === undefined ? 0 : nextIndex;
+                    const remainingAttacks = arAttacksPerRound[index];
+
+                    // update object
+                    Object.assign(attacksPerRoundTracking, {
+                        weaponId,
+                        currentRound,
+                        index,
+                        remainingAttacks,
+                    });
+                }
+            }
+
+            // save
+            await combatant.actor.setFlag('ars', 'attacksPerRoundTracking', attacksPerRoundTracking);
         }
 
         /**
@@ -120,7 +118,7 @@ export class CombatManager {
                 ui.notifications.notify('No attacks per round tracking data found.');
                 return;
             }
-            
+
             // notty remaining attacks
             const remainingAttacks = attacksPerRoundTracking.remainingAttacks;
             if (remainingAttacks === 0) {
@@ -148,8 +146,7 @@ export class CombatManager {
         async function updateTracking(actor) {
             // get tracking object if exists and update the remaining attacks
             const attacksPerRoundTracking = await actor.getFlag('ars', 'attacksPerRoundTracking');
-            if (!attacksPerRoundTracking) 
-                return;
+            if (!attacksPerRoundTracking) return;
 
             // update
             attacksPerRoundTracking.remainingAttacks = Math.max(0, attacksPerRoundTracking.remainingAttacks - 1);
@@ -163,8 +160,7 @@ export class CombatManager {
          */
         async function displayRemaining(actor) {
             const attacksPerRoundTracking = await actor.getFlag('ars', 'attacksPerRoundTracking');
-            if (!attacksPerRoundTracking) 
-                return '';
+            if (!attacksPerRoundTracking) return '';
             const remainingAttacksDisplay = `<div><b> Remaining Attacks: ${attacksPerRoundTracking.remainingAttacks}</b></div>`;
             return remainingAttacksDisplay;
         }
