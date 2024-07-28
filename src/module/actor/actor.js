@@ -4488,4 +4488,42 @@ export class ARSActor extends Actor {
 
         return attacksPerRound;
     }
+
+    /** lock lootable npc sheet */
+    lockLootable(byUser) {
+        console.log('lockLootable', { byUser }, this);
+        utilitiesManager.runAsGM({
+            sourceFunction: 'lockLootable()',
+            operation: 'actorUpdate',
+            user: game.user.id,
+            targetTokenId: this?.token?.id,
+            targetActorId: this?.token?.id ? undefined : this.id,
+            targetActorUuid: this?.token?.uuid ? undefined : this.uuid,
+            update: { 'system.opened': game.user.id },
+        });
+    }
+    /** unlock lootable npc sheet */
+    unLockLootable() {
+        console.log('unLockLootable', this);
+        utilitiesManager.runAsGM({
+            sourceFunction: 'unLockLootable()',
+            operation: 'actorUpdate',
+            user: game.user.id,
+            targetTokenId: this?.token?.id,
+            targetActorId: this.id,
+            targetActorUuid: this?.uuid ? this.uuid : this?.token?.uuid,
+            update: { 'system.opened': '' },
+        });
+    }
+    /** check if lootable npc has valid lock, return user locked by */
+    isLockedLootable() {
+        console.log('isLockedLootable', this);
+        const userId = this.system.opened;
+        const user = game.users.get(userId);
+        if (!user || !user.active) {
+            this.unLockLootable();
+            return undefined;
+        }
+        return user;
+    }
 } // end actor export
