@@ -115,7 +115,7 @@ export class CombatManager {
 
             // If tracker doesn't exist, return
             if (!attacksPerRoundTracking) {
-                ui.notifications.notify('No attacks per round tracking data found.');
+                // ui.notifications.notify('No attacks per round tracking data found.');
                 return;
             }
 
