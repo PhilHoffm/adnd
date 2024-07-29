@@ -54,7 +54,13 @@ export class CombatManager {
         async function init(initOptions, combatant) {
             // weapon attacks
             const usingWeapon = initOptions?.useWeapon;
-            if (!usingWeapon) return;
+            const useWeaponSpeed = game.ars.config.settings.initiativeUseSpeed;
+
+            // if not using a weapon OR weapon speed is off, reset
+            if (!usingWeapon || !useWeaponSpeed) {
+                this.reset(combatant.actor);
+                return;
+            }
 
             const mostFirst = +game.ars.config.settings.systemVariant !== 2;
             const currentRound = game.combat?.round || 1;
@@ -115,23 +121,26 @@ export class CombatManager {
 
             // If tracker doesn't exist, return
             if (!attacksPerRoundTracking) {
-                // ui.notifications.notify('No attacks per round tracking data found.');
+                console.log(`attack tracking debug - no object found for ${actor.name}`);
                 return;
             }
 
             // notty remaining attacks
             const remainingAttacks = attacksPerRoundTracking.remainingAttacks;
             if (remainingAttacks === 0) {
-                ui.notifications.notify(`YOU'RE OUT OF ATTACKS !!!`);
-                return; // Exit the function if no remaining attacks
-            } else {
-                ui.notifications.notify(`REMAINING ATTACKS: ${attacksPerRoundTracking.remainingAttacks}`);
+                ui.notifications.notify(`You're out of attacks this round!`);
+
+                // Exit the function if no remaining attacks
+                return;
             }
+            // else {
+            //     ui.notifications.notify(`REMAINING ATTACKS: ${attacksPerRoundTracking.remainingAttacks}`);
+            // }
 
             // Check if the weapon has changed
             if (weaponId !== attacksPerRoundTracking.weaponId) {
                 // attacksPerRoundTracking.remainingAttacks = 0;
-                ui.notifications.notify(`ATTACKING WITH DIFFERENT WEAPON - FORFEIT YOUR REMAINING ATTACKS`);
+                ui.notifications.notify(`You're attack with a different weapon - which forfiets your additional attacks.`);
             }
 
             // Update the attacks per round tracking object on the actor
@@ -171,7 +180,7 @@ export class CombatManager {
          */
         async function reset(actor) {
             await actor.unsetFlag('ars', 'attacksPerRoundTracking');
-            ui.notifications.info(`${actor.name} stop tracking attacks per round`);
+            console.log(`attack tracking debug - ${actor.name} - reset and stop tracking`);
         }
 
         /**

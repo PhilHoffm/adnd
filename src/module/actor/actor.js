@@ -4483,29 +4483,20 @@ export class ARSActor extends Actor {
         // Default rounds to 1 if undefined
         rounds = rounds || 1;
 
-        // Check if inputs are valid numbers
-        // if (isNaN(attacks) || isNaN(rounds) || rounds === 0) {
-        //     throw new Error('Invalid input string');
-        // }
-
         // Initialize the result array with zeros
-        const attacksPerRound = Array(rounds).fill(0);
+        let attacksPerRound = Array(rounds).fill(0);
 
         // Distribute the attacks over the rounds
         let remainingAttacks = attacks;
-        if (mostAttacksFirst) {
-            for (let i = 0; i < rounds; i++) {
-                const attacksThisRound = Math.ceil(remainingAttacks / (rounds - i));
-                attacksPerRound[i] = attacksThisRound;
-                remainingAttacks -= attacksThisRound;
-            }
-        } else {
-            for (let i = rounds - 1; i >= 0; i--) {
-                const attacksThisRound = Math.ceil(remainingAttacks / (i + 1));
-                attacksPerRound[i] = attacksThisRound;
-                remainingAttacks -= attacksThisRound;
-            }
+        for (let i = rounds - 1; i >= 0; i--) {
+            const attacksThisRound = Math.ceil(remainingAttacks / (i + 1));
+            attacksPerRound[i] = attacksThisRound;
+            remainingAttacks -= attacksThisRound;
         }
+
+        // 1e - higher is first in spread of attacks/round - simply reverse
+        if (mostAttacksFirst) 
+            attacksPerRound = attacksPerRound.reverse();
 
         return attacksPerRound;
     }
