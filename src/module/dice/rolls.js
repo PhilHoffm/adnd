@@ -1401,8 +1401,10 @@ export class ARSRollSkill extends ARSRollCombat {
         // thieving skill - bonus for not wearing armor
         // note: penalties for leather/elven chain/ect need to be setup on the armor itself
         const noArmor = !actor.wearingArmor;
-        if (noArmor) {
-            const noArmorModfier = ARS.thiefNoArmorAdjustments[skillName][this.variant];
+        const noArmorModfier = ARS.thiefNoArmorAdjustments[skillName]
+            ? ARS.thiefNoArmorAdjustments[skillName][this.variant]
+            : null;
+        if (noArmor && noArmorModfier) {
             const formulaKey = `rogue_armor_mod`;
             const formulaValue = noArmorModfier;
             bonusFormula.push(`@${formulaKey}`);
