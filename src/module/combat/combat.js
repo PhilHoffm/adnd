@@ -156,15 +156,22 @@ export class CombatManager {
         /**
          * @summary - After committing an attack, update the flag with the new remaining attacks
          * @param {*} actor
+         * @param {*} reset - reset remaining attacks on new round
          * @returns
          */
-        async function updateTracking(actor) {
+        async function updateTracking(actor, reset) {
             // get tracking object if exists and update the remaining attacks
             const attacksPerRoundTracking = await actor.getFlag('ars', 'attacksPerRoundTracking');
             if (!attacksPerRoundTracking) return;
 
-            // update
-            attacksPerRoundTracking.remainingAttacks = Math.max(0, attacksPerRoundTracking.remainingAttacks - 1);
+            // reset or decrement
+            if (reset)
+                attacksPerRoundTracking.remainingAttacks = 0;
+            else {
+                attacksPerRoundTracking.remainingAttacks = Math.max(0, attacksPerRoundTracking.remainingAttacks - 1);
+            }
+
+            // update            
             await actor.setFlag('ars', 'attacksPerRoundTracking', attacksPerRoundTracking);
         }
 

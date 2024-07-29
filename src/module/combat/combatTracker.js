@@ -481,6 +481,9 @@ export class ARSCombat extends Combat {
         this.combatants.forEach(async (entry) => {
             const actor = entry.actor;
 
+            // #attacks tracking - reset remaining attacks on new round
+            CombatManager.attacksPerRoundTracker().updateTracking(actor, true);
+
             // clear saveCache
             this.processOneRoundFlags(entry);             
 
