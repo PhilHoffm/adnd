@@ -111,6 +111,12 @@ export class CombatManager {
          * @returns
          */
         async function makeAttack(dice, target) {
+
+            // todo: this method, apart from some notices, is pretty useless at this point. It serves as a mid point between selecting the attack
+            // and actually comitting it. Now, originally, this was where I tried all validtion logic, like detecting target switch ect.. but
+            // frankly, all of that is just a slipery slope and will just wind up creating a complex mess.
+            // im leaving this in for now because it may come in handy later and its not doing any harm.
+
             // Get the actor and weapon
             const actor = dice.actor;
             const weapon = dice.item;
