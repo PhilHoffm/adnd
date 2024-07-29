@@ -140,7 +140,7 @@ export class CombatManager {
             // Check if the weapon has changed
             if (weaponId !== attacksPerRoundTracking.weaponId) {
                 // attacksPerRoundTracking.remainingAttacks = 0;
-                ui.notifications.notify(`You're attack with a different weapon - which forfiets your additional attacks.`);
+                ui.notifications.notify(`You're attacking with a different weapon than what you rolled init with - which forfiets your additional attacks.`);
             }
 
             // Update the attacks per round tracking object on the actor
