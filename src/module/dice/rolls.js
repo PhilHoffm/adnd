@@ -1545,8 +1545,11 @@ export class ARSRollSkill extends ARSRollCombat {
         this.checkTargetFormula = this.checkTarget; // save this incase we want to display in chat card
         // convert the checkTarget to a evaluated number.
         this.checkTarget = await utilitiesManager.evaluateFormulaValue(this.checkTarget, this.actor.getRollData());
-        this.fumble = naturalRoll == 1;
-        this.critical = naturalRoll == 20;
+        // this.fumble = naturalRoll == 1;
+        // this.critical = naturalRoll == 20;
+        this.fumble = false;
+        this.critical = false;
+
         this.success = this.ascending ? roll.total >= this.checkTarget : roll.total <= this.checkTarget;
         this.checkDiff = Math.abs(roll.total - this.checkTarget);
         return roll;
