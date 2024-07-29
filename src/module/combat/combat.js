@@ -46,75 +46,156 @@ export class CombatManager {
      * @returns various functions which drive the system
      */
     static attacksPerRoundTracker() {
-        async function onInitiativeRoll(actor, weapon) {
-            let aprTracker = getAPRTracker(actor);
-            if (!aprTracker || aprTracker.weaponName !== weapon.name) {
-                await resetAPRTracker(actor, weapon);
-            } else {
-                trackAPR(actor);
+        /**
+         * @summary - On rolling initiative with a weapon, this method creates a #attacks tracking object if one does not exist or it updates the properties on an existing one
+         * @param {*} initOptions
+         * @param {*} combatant
+         */
+        async function init(initOptions, combatant) {
+            // weapon attacks
+            const usingWeapon = initOptions?.useWeapon;
+            if (!usingWeapon) return;
+
+            const mostFirst = +game.ars.config.settings.systemVariant !== 2;
+            const currentRound = game.combat?.round || 1;
+            const weaponId = initOptions?.item.id;
+            const weaponAttacksPerRounds = combatant.actor.getBestAttackRate(initOptions?.item);
+            const arAttacksPerRound = combatant.actor.calculateAttacksPer(weaponAttacksPerRounds, mostFirst);
+            let attacksPerRoundTracking = await combatant.actor.getFlag('ars', 'attacksPerRoundTracking');
+
+            // new tracking object
+            if (!attacksPerRoundTracking) {
+                attacksPerRoundTracking = {
+                    weaponId,
+                    arAttacksPerRound,
+                    index: 0,
+                    remainingAttacks: arAttacksPerRound[0],
+                    currentRound,
+                };
             }
-        }
+            // update/reset
+            else {
+                const lastRound = attacksPerRoundTracking.currentRound;
+                const isNewRound = lastRound < currentRound;
+                if (isNewRound) {
+                    // get correct index and #attacks
+                    const fullReset = currentRound - lastRound > 1 || weaponId !== attacksPerRoundTracking.weaponId;
+                    const lastIndex = attacksPerRoundTracking.index;
+                    const nextIndex = lastIndex + 1;
+                    const index = fullReset || arAttacksPerRound[nextIndex] === undefined ? 0 : nextIndex;
+                    const remainingAttacks = arAttacksPerRound[index];
 
-        async function resetAPRTracker(actor, weapon) {
-            let attacksPerRound = getAttacksPerRound(weapon);
-            let aprTracker = {
-                weaponName: weapon.name,
-                attacksPerRound: attacksPerRound,
-                aprIndex: 0,
-                attacksThisRound: attacksPerRound[0],
-                startRound: game.combat.current.round,
-            };
-            await actor.update({ 'system.aprTracker': aprTracker });
-        }
-
-        function trackAPR(actor) {
-            let aprTracker = actor.system.aprTracker;
-            let currentRound = game.combat.current.round;
-            if (currentRound > aprTracker.startRound) {
-                let index = aprTracker.aprIndex;
-                aprTracker.aprIndex = (index + 1) % aprTracker.attacksPerRound.length;
-                aprTracker.attacksThisRound = aprTracker.attacksPerRound[aprTracker.aprIndex];
-                aprTracker.startRound = currentRound;
-                actor.update({ 'system.aprTracker': aprTracker });
-            }
-        }
-
-        async function onAttackRoll(actor) {
-            let aprTracker = actor.system.aprTracker;
-            if (aprTracker.attacksThisRound > 0) {
-                aprTracker.attacksThisRound -= 1;
-                if (aprTracker.attacksThisRound === 0) {
-                    let index = aprTracker.aprIndex;
-                    aprTracker.aprIndex = (index + 1) % aprTracker.attacksPerRound.length;
+                    // update object
+                    Object.assign(attacksPerRoundTracking, {
+                        weaponId,
+                        currentRound,
+                        index,
+                        remainingAttacks,
+                    });
                 }
-                await actor.update({ 'system.aprTracker': aprTracker });
-            } else {
-                console.log('No attacks left this round!');
             }
+
+            // save
+            await combatant.actor.setFlag('ars', 'attacksPerRoundTracking', attacksPerRoundTracking);
         }
 
-        function getAttacksPerRound(weapon) {
-            // Logic to determine attacks per round based on weapon and proficiency
-            // Placeholder logic: return [1, 2] as an example
-            return [1, 2];
+        /**
+         * @summary - When making an attack, perform validation and special logic before comitting the attack, such as checking if they switched targets/weapons, thereby forfeiting their extra attacks
+         * @param {*} dice
+         * @returns
+         */
+        async function makeAttack(dice, target) {
+            // Get the actor and weapon
+            const actor = dice.actor;
+            const weapon = dice.item;
+            const weaponId = weapon.id;
+
+            // Get the attacks per round tracking object
+            let attacksPerRoundTracking = await actor.getFlag('ars', 'attacksPerRoundTracking');
+
+            // If tracker doesn't exist, return
+            if (!attacksPerRoundTracking) {
+                ui.notifications.notify('No attacks per round tracking data found.');
+                return;
+            }
+
+            // notty remaining attacks
+            const remainingAttacks = attacksPerRoundTracking.remainingAttacks;
+            if (remainingAttacks === 0) {
+                ui.notifications.notify(`YOU'RE OUT OF ATTACKS !!!`);
+                return; // Exit the function if no remaining attacks
+            } else {
+                ui.notifications.notify(`REMAINING ATTACKS: ${attacksPerRoundTracking.remainingAttacks}`);
+            }
+
+            // Check if the weapon has changed
+            if (weaponId !== attacksPerRoundTracking.weaponId) {
+                // attacksPerRoundTracking.remainingAttacks = 0;
+                ui.notifications.notify(`ATTACKING WITH DIFFERENT WEAPON - FORFEIT YOUR REMAINING ATTACKS`);
+            }
+
+            // Update the attacks per round tracking object on the actor
+            await actor.setFlag('ars', 'attacksPerRoundTracking', attacksPerRoundTracking);
         }
 
-        async function onCombatEnd(actor) {
-            await actor.update({ 'system.aprTracker': null });
+        /**
+         * @summary - After committing an attack, update the flag with the new remaining attacks
+         * @param {*} actor
+         * @returns
+         */
+        async function updateTracking(actor) {
+            // get tracking object if exists and update the remaining attacks
+            const attacksPerRoundTracking = await actor.getFlag('ars', 'attacksPerRoundTracking');
+            if (!attacksPerRoundTracking) return;
+
+            // update
+            attacksPerRoundTracking.remainingAttacks = Math.max(0, attacksPerRoundTracking.remainingAttacks - 1);
+            await actor.setFlag('ars', 'attacksPerRoundTracking', attacksPerRoundTracking);
         }
 
-        function getAPRTracker(actor) {
-            return actor.system.aprTracker;
+        /**
+         * @summary - Returns display information on remaining attacks, to be consumed by other u.i., such as the modifier dialog
+         * @param {*} actor
+         * @returns
+         */
+        async function displayRemaining(actor) {
+            const attacksPerRoundTracking = await actor.getFlag('ars', 'attacksPerRoundTracking');
+            if (!attacksPerRoundTracking) return '';
+            const remainingAttacksDisplay = `<div><b> Remaining Attacks: ${attacksPerRoundTracking.remainingAttacks}</b></div>`;
+            return remainingAttacksDisplay;
+        }
+
+        /**
+         * @summary - Cleanup data for actor combatant
+         * @param {*} actor
+         */
+        async function reset(actor) {
+            await actor.unsetFlag('ars', 'attacksPerRoundTracking');
+            ui.notifications.info(`${actor.name} stop tracking attacks per round`);
+        }
+
+        /**
+         * @summary - Cleanup all data for combatants
+         * @param {*} combat
+         */
+        async function end(combat) {
+            // foreach combatant that has the tracking flag, remove the data
+            for (let combatant of combat.combatants) {
+                // Get the actor associated with the combatant
+                let actor = combatant.actor;
+                if (actor) {
+                    this.reset(actor);
+                }
+            }
         }
 
         return {
-            onInitiativeRoll,
-            resetAPRTracker,
-            trackAPR,
-            onAttackRoll,
-            getAttacksPerRound,
-            onCombatEnd,
-            getAPRTracker,
+            init,
+            makeAttack,
+            updateTracking,
+            displayRemaining,
+            reset,
+            end,
         };
     }
 }

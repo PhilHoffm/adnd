@@ -5,6 +5,7 @@ import * as utilitiesManager from '../utilities.js';
 import { ARSCardPopout } from '../apps/cardPopout.js';
 import { ARSAction, ARSActionGroup } from '../action/action.js';
 import * as debug from '../debug.js';
+import { CombatManager } from '../combat/combat.js';
 
 /**
  * Extend the basic Item with some very simple modifications.
@@ -578,12 +579,16 @@ export class ARSItem extends Item {
      * @returns
      */
     async getStatBlock() {
+        // todo: work on this - remmember, they could bypass this dialog
         let statblock = `<div class="lbl_attack_dialog" style="text-align:center;"><b>${this.name}</b>`;
         // ARS.has one range/dmg for ammo so we use weapon otherwise we use ammo for variants
         const ammo = game.ars.config.settings.systemVariant == '0' ? this : await this.getAmmo(true);
         const item = game.ars.config.settings.systemVariant == '0' ? this : ammo ? ammo : this;
         if (item?.system?.attack?.type && item.isIdentified) {
-            statblock += ` #ATK <b>${item.system.attack.perRound}</b> SPD <b>${this.system.attack.speed}</b>`;
+            // #attacks tracking - diplay #attacks
+            const strRemainingAttacks = await CombatManager.attacksPerRoundTracker().displayRemaining(this.actor);
+
+            statblock += ` #ATK <b>${item.system.attack.perRound}</b> SPD <b>${this.system.attack.speed}</b>${strRemainingAttacks}`;
 
             switch (item.system.attack.type) {
                 case 'ranged':
@@ -781,6 +786,14 @@ export class ARSItem extends Item {
         }
         return profList;
     }
+
+    /**
+     * Return attack per round property or blank string
+     */
+    async getAttackPerRound() {        
+        return await this.system?.attack?.perRound;         
+    }
+
     /**
      *
      * Roll item save... move to ARSRoll?

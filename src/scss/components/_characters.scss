@@ -201,7 +201,7 @@
     }
     .combat-stats {
         font-size: smaller;
-        // padding: 8px;
+        padding: 8px;
         // margin-bottom: 5px;
         // height: 70px;
         overflow: hidden;
@@ -226,7 +226,8 @@
         .armor-icon,
         .hp-icon,
         .movement-icon,
-        .thaco-icon {
+        .thaco-icon,
+        .attacks-icon {
             margin-right: 3px;
             background-position: center;
             background-repeat: no-repeat;
@@ -250,6 +251,39 @@
         .thaco-icon {
             background-image: url('icons/general/combat.webp');
         }
+        .attacks-icon {
+            // background-image: url('icons/general/combat.webp');
+        }
+
+        .attacks-per-round-stats {
+            min-width: 122px;
+            max-width: 200px;
+        }
+
+        .apr-header {
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+        }
+
+        // todo: get nice icons - maybe 2 of them, and when phase changes, switch icon out - not active, active state
+        .apr-tracking-controls {
+            margin-top: 5px;
+            font-weight: 600;
+        }
+
+        .apr-tracking-controls:hover {
+            transform: scale(1.5);
+            transition: transform 0.25;
+        }
+         
+        // .apr-widget-icon {
+        //     background-image: url('icons/general/attacks.webp');
+        //     background-size: 80%;
+        // }
+        .apr-remaining-label {
+            margin-top: 10px;
+        }         
 
         .hp-value,
         .ac-value,
@@ -622,7 +656,10 @@
 
 /* toggle search panel */
 .btn_toggle_search {
-    margin-left: 10px;
+    padding-left: 10px;
+}
+.ars_clps_on .btn_toggle_search {
+    display: none;
 }
 
 /* search control generic class */
@@ -638,6 +675,13 @@
     overflow: hidden;
     max-height: 30px;
     margin-bottom: 0px;
+    transition: height;
+    height: 0;
+    transition: height 0.2s ease-in-out;
+}
+
+.pnl_search_controls.open {
+    height: 30px;
 }
 
 /*#endregion*/

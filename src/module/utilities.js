@@ -7,6 +7,7 @@ import { ARSCharacterSheet } from './actor/actor-sheet-character.js';
 import { ARSNPCSheet } from './actor/actor-sheet-npc.js';
 
 import * as debug from './debug.js';
+import { CombatManager } from './combat/combat.js';
 
 /**
  *
@@ -1297,6 +1298,8 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false) {
     return false;
 }
 
+
+
 /**
  * Roll initiative. Check turn, check values, check for situation dialog() then roll
  *
@@ -1321,7 +1324,7 @@ export async function rollCombatantInitiative(
         flavor: 'Rolling Initiative',
         formula: undefined,
         action: game.i18n.localize('ARS.dialog.actionDefault'),
-        img: 'icons/svg/d10-grey.svg',
+        img: 'systems/ars/icons/general/d10.webp',
         item: undefined,
     }
 ) {
@@ -1352,6 +1355,9 @@ export async function rollCombatantInitiative(
               initOptions.casting,
               dialogOptions
           );
+       
+    // #attacks tracking - on rolling init track #attacks per round - create/update the tracking object
+    CombatManager.attacksPerRoundTracker().init(initOptions, combatant);
 
     const currentInitiative = combat._getCurrentTurnInitiative();
     const startingTurnIndex = combat.turn;
@@ -2341,6 +2347,7 @@ export function diceFixerOLD(diceString) {
 
     return fixedRoll;
 }
+
 export function diceFixer(rangeStr) {
     const [min, max] = rangeStr.split('-').map(Number);
     if (isNaN(min) || isNaN(max) || min >= max) {
@@ -2899,6 +2906,7 @@ export function playAudioDeath(rollMode = 'publicroll') {
         );
     }
 }
+
 export function playAudioUnconscious(rollMode = 'publicroll') {
     const audioPlayTriggers = game.settings.get('ars', 'audioPlayTriggers');
     const audioTriggersVolume = game.settings.get('ars', 'audioTriggersVolume');
@@ -3074,6 +3082,90 @@ export async function ConvertOldActionsManually() {
         await processObject(item);
     }
     ui.notifications.info(`...DONE`, { permanent: true });
+}
+
+/**
+ * @summary Drives inventory filtering
+ * @param {*} html - Container context
+ * @param {*} filter - Filter value
+ */
+export async function filterHelper(html, filter) {
+    const items = html.find('.item-list.inventory .item-entry');
+
+    if (filter === 'none') {
+        items.show();
+    } else {
+        items.hide();
+
+        items.each(function () {
+            const row = $(this);
+            const type = (row.attr('data-type') || '').trim().toLowerCase();
+            const isMagic = row.attr('data-magic') === 'true' || type === 'spell';
+            const location = (row.attr('data-location') || '').trim().toLowerCase();
+            const identified = row.attr('data-identified') === 'true';
+
+            if (
+                (filter === 'magic' && isMagic) ||
+                (filter === 'indentified' && identified) ||
+                (filter === 'unidentified' && !identified) ||
+                (filter === 'equipped' && location === 'equipped') ||
+                (filter === 'carried' && location === 'carried') ||
+                filter === type
+            ) {
+                row.parents('.in-container').show();
+                row.show();
+            }
+        });
+    }
+}
+
+/**
+ * @summary Drives inventory searching
+ * @param {*} html - Container context
+ * @param {*} searchQuery - Search string
+ * @param {*} filter - Filter value
+ */
+export async function searchHelper(html, searchQuery, filter) {
+    let items = html.find('.item-list.inventory .item-entry');
+
+    if (filter !== 'none') {
+        switch (filter) {
+            case 'magic':
+                items = items.filter('[data-magic="true"], [data-type="spell"]');
+                break;
+            case 'indentified':
+                items = items.filter('[data-identified="true"]');
+                break;
+            case 'unidentified':
+                items = items.filter('[data-identified="false"]');
+                break;
+            case 'equipped':
+                items = items.filter('[data-location="equipped"]');
+                break;
+            case 'carried':
+                items = items.filter('[data-location="carried"]');
+                break;
+            default:
+                items = items.filter(`[data-type="${filter}"]`);
+                break;
+        }
+    }
+
+    if (searchQuery === '') {
+        items.show();
+    } else {
+        items.hide();
+
+        items.each(function () {
+            const row = $(this);
+            const name = (row.attr('data-name') || '').trim().toLowerCase();
+
+            if (name.includes(searchQuery)) {
+                row.parents('.in-container').show();
+                row.show();
+            }
+        });
+    }
 }
 
 /**

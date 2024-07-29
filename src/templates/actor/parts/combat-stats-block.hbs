@@ -91,25 +91,38 @@
             {{/if}}
         </div>
 
-        {{!-- attacks per round --}}
-        {{!-- {{log "=========================================================>> COMBAT STATS LOADED WITH ACTOR: " actor}} --}}
-        {{!-- {{#if actor.system.warriorAttacksPerRoundStat}}
-        <div style="character-attacks-perround min-width: 120px; max-width: 200px;" class="flexrow">
-            <label class="thaco-icon">
-                <div style="margin-bottom: 20px"></div>
-                <div class="apr-value" style="font-size: 1.1em;">Attacks</div>
+        {{!-- attacks per round <widget /helper>--}}
+        {{!-- {{log "Attack per Round Widget ======================================================= Actor: " actor}} --}}
+        {{!-- todo: make this a part/comp --}}
+        {{#if (eq @root.config.settings.systemVariant '2')}}            
+        <div class="flexrow attacks-per-round-stats">
+            <label class="thaco-icon"
+                data-tooltip="Tool used to view Remaining Attacks">
+                <div class="apr-remaining-label" style="font-size: 1.1em;">Attacks</div>
+                <div class="apr-value">
+                    {{actor.flags.ars.attacksPerRoundTracking.remainingAttacks}}
+                </div>
             </label>
 
+            {{#if actor.system.warriorAttacksPerRoundStat}}
             <div class="flexcol combat-stats-breakdown">
-                <div class="flexrow underline" data-tooltip="Warrior Melee Attacks per Round">                     
+                <div class="flexrow apr-header">
+                    atk/rnd:
+                </div>
+
+                {{!-- warrior attacks per round --}}
+                <div class="flexrow{{#if actor.canSpecialize}} underline{{/if}}" data-tooltip="Warrior Melee Attacks per Round">
                     <div>{{actor.system.warriorAttacksPerRoundStat}}</div>
                 </div>
-                <div class="flexrow" data-tooltip="Specialist Melee Attacks per Round. See Table for further attack details">                     
+
+                {{!-- specialization attack per round --}}
+                <div class="flexrow specialization" style="{{#if actor.canSpecialize}}display: block;{{else}}display: none;{{/if}}"
+                    data-tooltip="Specialist Melee Attacks per Round. See Table for further Specialization attack details">
                     <div>{{actor.system.specialistAttacksPerRoundStat}}</div>
                 </div>
             </div>
-        </div>         
-        {{/if}} --}}
-
+            {{/if}}
+        </div>             
+        {{/if}}
     </div>
 </div>

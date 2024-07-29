@@ -363,13 +363,20 @@ export class ARSActor extends Actor {
         return attackTier;
     }
 
-    // todo: getter for class Group ??? warrior, priest, rogue, mage
     get isWarrior() {
         if (this.isPC) {
             return this.classes.some((c) => {
                 const className = c.name.toLowerCase();
                 return className === 'fighter' || className === 'ranger' || className === 'paladin';
             });
+        }
+        return false;
+    }
+
+    get canSpecialize() {
+        if (this.isPC) {
+            const singleClassFighter = this.classes.length === 1 && this.classes[0].name.toLowerCase() === 'fighter';
+            return singleClassFighter;
         }
         return false;
     }
@@ -3416,8 +3423,12 @@ export class ARSActor extends Actor {
         // attacks per round display in combat stats - only visible for warrior type classes
         const tier = this.warriorAttacksPerRoundTier;
         if (tier) {
+            // get warriors attacks per round by tier
             this.system.warriorAttacksPerRoundStat = ARS.warriorAttacksPerRound[tier];
-            this.system.specialistAttacksPerRoundStat = ARS.specialistAttacksPerRound[tier]['Melee Weapon'];
+
+            // only single classed fighters can specialize
+            if (this.canSpecialize)
+                this.system.specialistAttacksPerRoundStat = ARS.specialistAttacksPerRound[tier]['Melee Weapon'];
         }
     }
 
@@ -4401,12 +4412,13 @@ export class ARSActor extends Actor {
          */
         function parseAttacksPerRound(attackString) {
             // Split the string into attacks and rounds
-            const [attacks, rounds] = attackString.split('/').map(Number);
+            let [attacks, rounds] = attackString.split('/').map((val) => {
+                let num = Number(val);
+                return isNaN(num) || num < 1 ? 1 : num;
+            });
 
-            // Check if inputs are valid numbers
-            if (isNaN(attacks) || isNaN(rounds) || rounds === 0) {
-                return undefined;
-            }
+            // Default rounds to 1 if undefined
+            rounds = rounds || 1;
 
             // Calculate the average attacks per round
             const averageAttacksPerRound = attacks / rounds;
@@ -4437,12 +4449,15 @@ export class ARSActor extends Actor {
             return bestAttackString;
         }
 
+        // list of profeciencies
         let attackList = weapon.getProficiencyList();
         const attackStrings = [];
         for (const prof of attackList) {
             if (prof.system.attacks) attackStrings.push(prof.system.attacks);
         }
         if (weapon.system?.attack?.perRound) attackStrings.push(weapon.system.attack.perRound);
+
+        // find the best
         return findBestAttacksPerRound(attackStrings);
     }
 
@@ -4460,12 +4475,18 @@ export class ARSActor extends Actor {
      */
     calculateAttacksPer(attackString, mostAttacksFirst) {
         // Split the string into attacks and rounds
-        const [attacks, rounds] = attackString.split('/').map(Number);
+        let [attacks, rounds] = attackString.split('/').map((val) => {
+            let num = Number(val);
+            return isNaN(num) || num < 1 ? 1 : num;
+        });
+
+        // Default rounds to 1 if undefined
+        rounds = rounds || 1;
 
         // Check if inputs are valid numbers
-        if (isNaN(attacks) || isNaN(rounds) || rounds === 0) {
-            throw new Error('Invalid input string');
-        }
+        // if (isNaN(attacks) || isNaN(rounds) || rounds === 0) {
+        //     throw new Error('Invalid input string');
+        // }
 
         // Initialize the result array with zeros
         const attacksPerRound = Array(rounds).fill(0);
