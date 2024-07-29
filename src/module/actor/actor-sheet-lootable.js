@@ -55,42 +55,33 @@ export class ARSLootableSheet extends ARSNPCSheet {
         return Math.max(super.permission, 1);
     }
 
+    /** @override to clean up lock states */
+    async close() {
+        this.actor.unLockLootable();
+        return super.close();
+    }
+
     /** @override to apply/manage locking lootable npc */
     async render(force, options) {
         console.log('actor-sheet-lootable.js render', { force, options }, this, this.object.system.opened, game.user.id);
         // when pc openes the loot window, set opened flag
 
-        utilitiesManager.cleanStaleSheetLocks(this);
-        if (
-            this.object.type === 'lootable' &&
-            force &&
-            !game.user.isGM &&
-            (!this.object.system.opened || this.object.system.opened === game.user.id)
-        ) {
-            await utilitiesManager.runAsGM({
-                sourceFunction: 'actor-sheet-lootable.js render',
-                operation: 'actorUpdate',
-                user: game.user.id,
-                targetTokenId: this.object?.token?.id,
-                targetActorId: this.object?.token?.id ? undefined : this.actor.id,
-                targetActorUuid: this.object?.token?.uuid ? undefined : this.actor.uuid,
-                update: { 'system.opened': game.user.id },
-            });
-
-            if (this.object.system.opened === game.user.id)
-                utilitiesManager.chatMessage(
-                    ChatMessage.getSpeaker({ actor: game.user?.character }),
-                    'Looting Item',
-                    `${game.user.character?.name ?? game.user.name} is looting ${this.object?.token?.name}`,
-                    this.object?.token?.img
-                );
+        // const validLock = utilitiesManager.cleanStaleSheetLocks(this);
+        const lockedBy = this.actor.isLockedLootable();
+        if (this.object.type === 'lootable' && force && !game.user.isGM && (!lockedBy || lockedBy.id === game.user.id)) {
+            this.actor.lockLootable(game.user);
+            utilitiesManager.chatMessage(
+                ChatMessage.getSpeaker({ actor: game.user?.character }),
+                'Looting Item',
+                `${game.user.character?.name ?? game.user.name} is looting ${this.object?.token?.name}`,
+                this.object?.token?.img
+            );
             return super.render(force, options);
-        } else if ((this.object.type === 'lootable' && this.object.system.opened === game.user.id) || game.user.isGM) {
+        } else if ((this.object.type === 'lootable' && lockedBy && lockedBy.id === game.user.id) || game.user.isGM) {
             return super.render(force, options);
         } else if (this.object.type === 'lootable') {
-            const lootingUser = game.users.get(this.object?.system?.opened);
-            if (lootingUser) {
-                ui.notifications.error(`${lootingUser.name} is already looting ${this.object.name}`);
+            if (lockedBy) {
+                ui.notifications.error(`${lockedBy.name} is already looting ${this.object.name}`);
             }
             return undefined;
         }

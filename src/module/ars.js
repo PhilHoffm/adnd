@@ -82,6 +82,7 @@ Hooks.once('init', async function () {
     game.ars = {
         // Variable we use to make sure we don't run the same request if we have multiple GMs.
         runAsGMRequestIds: [],
+        lootables: new Map(),
         applications: {
             ARSCharacterSheet,
             ARSCombatHUD,

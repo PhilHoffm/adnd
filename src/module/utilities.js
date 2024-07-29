@@ -1235,34 +1235,6 @@ export async function getPackItems(objectType = 'Item', isGM = false) {
     return packItems;
 }
 
-/**getPack
- *
- * Check for sale npc/lootable npc actor locks
- * If the player is no longer active, remove it.
- *
- * @param {*} sheet
- */
-export async function cleanStaleSheetLocks(sheet) {
-    const lockId = sheet.object.system.opened;
-    if (lockId) {
-        // console.log("utilities.js cleanStaleSheetLocks", { lockId });
-        const lockedBy = game.users.get(lockId);
-        // console.log("utilities.js cleanStaleSheetLocks", { lockedBy });
-        if (!lockedBy || !lockedBy?.active) {
-            await runAsGM({
-                sourceFunction: 'cleanSheetLocks',
-                operation: 'actorUpdate',
-                user: game.user.id,
-                targetTokenId: sheet.object.token.id,
-                targetActorId: sheet.object?.token?.id ? undefined : sheet.actor.id,
-                targetActorUuid: sheet.object?.token?.uuid ? undefined : sheet.actor.uuid,
-                update: { 'system.opened': null },
-            });
-        }
-    }
-    console.log('utilities.js cleanStaleSheetLocks end');
-}
-
 /**
  *
  * Check to see if using speed to initiative, if they've already roll, then roll initiative

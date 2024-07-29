@@ -729,39 +729,6 @@ export default function () {
         // initLibrary.buildPackItemList();
     });
 
-    // Hooks.on('renderARSLootableSheet ', async (lootable, html, data) => {
-    //     console.log("hooks.js openARSLootableSheet", { lootable, html })
-    // });
-
-    //hooks for when lootable sheets close for lock flags
-    Hooks.on('closeARSLootableSheet', (lootable, html) => {
-        // console.log("hooks.js closeARSLootableSheet", { lootable, html }, lootable.alreadyBeeingLooted)
-        // when pc closes the loot window, remove opened flag
-        if (!game.user.isDM) {
-            _unlockSheet(lootable);
-        }
-    });
-    Hooks.on('closeARSNPCSheet', (lootable, html) => {
-        // console.log("hooks.js closeARSNPCSheet", { lootable, html }, lootable.alreadyBeeingLooted)
-        // when pc closes the loot window, remove opened flag
-        if (!game.user.isDM) {
-            _unlockSheet(lootable);
-        }
-    });
-    // toggle the lock flag on a lootable npc
-    function _unlockSheet(sheet) {
-        if (!game.user.isDM) {
-            utilitiesManager.runAsGM({
-                sourceFunction: 'hooks.js: _unlockSheet',
-                operation: 'actorUpdate',
-                user: game.user.id,
-                targetTokenId: sheet.object?.token?.id,
-                targetActorId: sheet.object?.token?.id ? undefined : sheet.actor.id,
-                update: { 'system.opened': null },
-            });
-        }
-    }
-
     Hooks.on('postRollAbility', (target, success, type, sourceActor) => {
         // console.log("hooks.js postAbilityRoll", { target, success, type, sourceActor });
     });

@@ -88,21 +88,19 @@ export class ARSNPCSheet extends ARSActorSheet {
         }
     }
 
+    /** @override to clean up lock states */
+    async close() {
+        this.actor.unLockLootable();
+        return super.close();
+    }
     /** @override to apply/manage locking lootable npc */
     async render(force, options) {
-        // console.log("actor-sheet-npc.js render", { force, options }, this)
         // when pc openes the loot window, set opened flag
-        utilitiesManager.cleanStaleSheetLocks(this);
+        const lockedBy = this.actor.isLockedLootable();
         if (game.user.isGM || this.actor.isOwner) {
             return super.render(force, options);
-        } else if (this.actor.isLootable && force && !game.user.isGM && !game.paused && !this.object.system.opened) {
-            utilitiesManager.runAsGM({
-                sourceFunction: 'actor-sheet-npc.js render',
-                operation: 'actorUpdate',
-                user: game.user.id,
-                targetTokenId: this.object?.token?.id,
-                update: { 'system.opened': game.user.id },
-            });
+        } else if (this.actor.isLootable && force && !game.user.isGM && !game.paused && !lockedBy) {
+            this.actor.lockLootable(game.user);
             utilitiesManager.chatMessage(
                 ChatMessage.getSpeaker({ actor: game.user?.character }),
                 `Looting ${this.object.type === 'lootable' ? 'Item' : 'Body'}`,
@@ -110,18 +108,18 @@ export class ARSNPCSheet extends ARSActorSheet {
                 this.object?.token?.img
             );
             return super.render(force, options);
-        } else if (this.actor.isLootable && !game.paused && game.user.id === this.object.system.opened) {
+        } else if (this.actor.isLootable && !game.paused && lockedBy && game.user.id === lockedBy.id) {
             return super.render(force, options);
         } else if (
             this.actor.isLootable &&
             this.object.type === 'npc' &&
             !game.paused &&
-            this.object.system?.opened &&
-            game.user.id !== this.object.system.opened
+            lockedBy &&
+            game.user.id !== lockedBy.id
         ) {
-            const userLooting = game.users.get(this.object.system.opened);
+            // const userLooting = game.users.get(this.object.system.opened);
             ui.notifications.error(
-                `${this.object?.token?.name} is already being looted by ${userLooting ? userLooting.name : '[Disconnected?]'}.`
+                `${this.object?.token?.name} is already being looted by ${lockedBy ? lockedBy.name : '[Disconnected?]'}.`
             );
             return undefined;
         } else if (this.actor.isLootable && game.paused) {

@@ -20,14 +20,16 @@
 
                 {{!-- only show when armor damage is enabled AND the value is defined --}}
                 {{#if (and @root.config.settings.useArmorDamage actor.system.armorClass.armorDamage)}}
-                <div class="flexrow armor-damage">
-                    {{!-- <div>Dmg:</div> --}}
-                    <div id="progress-container" data-tooltip="Armor Damage: Display the total percent of damage for all equipped armor and shields">
-                        <div id="progress-bar"
-                            style="{{#if actor.system.armorClass.armorDamage}}{{progressBar actor.system.armorClass.armorDamage}}{{/if}}">
-                            {{actor.system.armorClass.armorDamage}}%</div>
+                    <div class="flexrow armor-damage">
+                        {{!-- <div>Dmg:</div> --}}
+                        <div id="progress-container"
+                            data-tooltip="Armor Damage: Display the total percent of damage for all equipped armor and shields">
+                            <div id="progress-bar"
+                                style="{{#if actor.system.armorClass.armorDamage}}{{progressBar actor.system.armorClass.armorDamage}}{{/if}}">
+                                {{actor.system.armorClass.armorDamage}}%
+                            </div>
+                        </div>
                     </div>
-                </div>
                 {{/if}}
             </div>
 
@@ -74,17 +76,18 @@
         </div>
 
         {{!-- thaco/attack --}}
-        <div class="flexrow" style="max-width: 70px;{{#if actor.system.warriorAttacksPerRoundStat}} border-right: 1px solid black;{{/if}}">
+        <div class="flexrow"
+            style="max-width: 70px;{{#if actor.system.warriorAttacksPerRoundStat}} border-right: 1px solid black;{{/if}}">
             {{#if (eq @root.config.settings.systemVariant '2')}}
-            <label style="padding-top:1.01em;" class="thaco-icon">
-                <div>{{ localize "ARS.thaco" }}</div>
-                <div class="thaco-value">{{actor.system.attributes.thaco.value}}</div>
-            </label>
+                <label style="padding-top:1.01em;" class="thaco-icon">
+                    <div>{{ localize "ARS.thaco" }}</div>
+                    <div class="thaco-value">{{actor.system.attributes.thaco.value}}</div>
+                </label>
             {{else}}
-            <label style="padding-top:1.01em;" class="thaco-icon">
-                <div>{{ localize "ARS.attackmatrix" }}</div>
-                <div class="matrix-value">{{actor.system.matrixTable}}</div>
-            </label>
+                <label style="padding-top:1.01em;" class="thaco-icon">
+                    <div>{{ localize "ARS.attackmatrix" }}</div>
+                    <div class="matrix-value">{{actor.system.matrixTable}}</div>
+                </label>
             {{/if}}
         </div>
 
