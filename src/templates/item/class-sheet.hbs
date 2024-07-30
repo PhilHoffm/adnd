@@ -4,12 +4,6 @@
     <div class="item item-sheet">
 
         {{> "systems/ars/templates/item/parts/item-header.hbs"}}
-        {{!-- 
-        {{log "class-sheet, actor---->" actor}} 
-        {{log "class-sheet, item---->" item}} 
-        {{log "class-sheet, data---->" data}} 
-        {{log "class-sheet, this---->" this}} 
-        {{log "class-sheet, isGM---->" isGM}}    --}}
 
 
         <nav class="sheet-tabs" data-group="primary">
@@ -170,7 +164,8 @@
 
                 <div class="item-titles">
                     <div class="general-header" data-tooltip="Typically used for priest and/or specialty priests">
-                        {{ localize "ARS.focuses" }}</div>
+                        {{ localize "ARS.focuses" }}
+                    </div>
 
                     <div class="item-subheader flexrow flex-text-center">
                         <div class="class-focus text-trunc">Major</div>
@@ -204,13 +199,6 @@
                             <li class="flexrow ">
                                 <div class="class-attack-matrix-select">
                                     <select name="matrixTable">
-                                        {{!-- {{#select system.matrixTable}} --}}
-                                        {{!-- <option value="">{{ localize "None" }}</option>
-                                            {{#each (lookup @root.config.matrix @root.config.settings.systemVariant) as |value key|}}
-                                                <option value="{{key}}">{{capfirst (localize key)}}</option>
-                                            {{/each}}
-                                        {{/select}}
- --}}
                                         {{selectOptions @root.attackMatrixIds selected=system.matrixTable 
                                             localize=true}}
                                     </select>
@@ -279,13 +267,17 @@
                     <div class="item-subheader class-advancement flexrow text-trunc flex-text-center">
                         <div class="class-level text-trunc">Level</div>
                         <div class="class-thaco text-trunc">THACO</div>
-                        <div class="class-xp text-trunc">XP Needed</div>
+                        <div class="class-numatks text-trunc" data-tooltip="Number of attacks per round, normally 1/1">
+                            ATKS/RND</div>
+                        <div class="class-xp text-trunc" data-tooltip="Experience needed">XP</div>
                         <div class="class-hdformula text-trunc">HD</div>
                         <div class="class-move  text-trunc">Move</div>
                         <div class="class-ac text-trunc">AC</div>
-                        <div class="class-turn text-trunc" data-tooltip="Class specific skill points">Class Points</div>
-                        <div class="class-turn text-trunc" data-tooltip="TBD">Turn Rank</div>
-                        <div class="class-title text-trunc" data-tooltip="TBD">Title</div>
+                        <div class="class-turn text-trunc"
+                            data-tooltip="Class specific skill points - Earned points applied to rogue skills etc...">
+                            Class Points</div>
+                        <div class="class-turn text-trunc" data-tooltip="TBD: Not used">Turn Rank</div>
+                        <div class="class-title text-trunc" data-tooltip="TBD: Not used">Title</div>
                         <div class="class-remove-rank-control short-field"></div>
                     </div>
                 </div>
@@ -299,6 +291,9 @@
                             <div class="class-thaco">
                                 <input name="system.ranks.{{index}}.thaco" type="text" value="{{rank.thaco}}"
                                     data-dtype="Number" />
+                            </div>
+                            <div class="class-numatks">
+                                <input name="system.ranks.{{index}}.numatks" type="text" value="{{rank.numatks}}" />
                             </div>
                             <div class="class-xp">
                                 <input name="system.ranks.{{index}}.xp" type="text" value="{{rank.xp}}"
