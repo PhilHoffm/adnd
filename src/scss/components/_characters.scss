@@ -719,6 +719,8 @@
 // add alittle padding to the profeciency details/breakdown
 .prof-details > div {
     padding: 5px;
+    border-radius: 8px;
+    border: 2px groove var(--color-border-light-highlight);
 }
 
 /* #endregion */
