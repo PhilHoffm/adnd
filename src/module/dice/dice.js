@@ -579,7 +579,7 @@ export class ARSDice {
             // roll dice!
             await rollFunction.call(attackRoll);
 
-            // #attacks tracking - update attacks per round object if applicable
+            // #attacks tracking - the roll has been made - update attacks per round object if applicable
             CombatManager.attacksPerRoundTracker().updateTracking(this.actor);
 
             // deal with stoneskin/mirror image/displacement

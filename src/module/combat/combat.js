@@ -54,7 +54,13 @@ export class CombatManager {
         async function init(initOptions, combatant) {
             // weapon attacks
             const usingWeapon = initOptions?.useWeapon;
-            if (!usingWeapon) return;
+            const useWeaponSpeed = game.ars.config.settings.initiativeUseSpeed;
+
+            // if not using a weapon OR weapon speed is off, reset
+            if (!usingWeapon || !useWeaponSpeed) {
+                this.reset(combatant.actor);
+                return;
+            }
 
             const mostFirst = +game.ars.config.settings.systemVariant !== 2;
             const currentRound = game.combat?.round || 1;
@@ -105,6 +111,12 @@ export class CombatManager {
          * @returns
          */
         async function makeAttack(dice, target) {
+
+            // todo: this method, apart from some notices, is pretty useless at this point. It serves as a mid point between selecting the attack
+            // and actually comitting it. Now, originally, this was where I tried all validtion logic, like detecting target switch ect.. but
+            // frankly, all of that is just a slipery slope and will just wind up creating a complex mess.
+            // im leaving this in for now because it may come in handy later and its not doing any harm.
+
             // Get the actor and weapon
             const actor = dice.actor;
             const weapon = dice.item;
@@ -115,23 +127,26 @@ export class CombatManager {
 
             // If tracker doesn't exist, return
             if (!attacksPerRoundTracking) {
-                ui.notifications.notify('No attacks per round tracking data found.');
+                console.log(`attack tracking debug - no object found for ${actor.name}`);
                 return;
             }
 
             // notty remaining attacks
             const remainingAttacks = attacksPerRoundTracking.remainingAttacks;
             if (remainingAttacks === 0) {
-                ui.notifications.notify(`YOU'RE OUT OF ATTACKS !!!`);
-                return; // Exit the function if no remaining attacks
-            } else {
-                ui.notifications.notify(`REMAINING ATTACKS: ${attacksPerRoundTracking.remainingAttacks}`);
+                ui.notifications.notify(`You're out of attacks this round!`);
+
+                // Exit the function if no remaining attacks
+                return;
             }
+            // else {
+            //     ui.notifications.notify(`REMAINING ATTACKS: ${attacksPerRoundTracking.remainingAttacks}`);
+            // }
 
             // Check if the weapon has changed
             if (weaponId !== attacksPerRoundTracking.weaponId) {
                 // attacksPerRoundTracking.remainingAttacks = 0;
-                ui.notifications.notify(`ATTACKING WITH DIFFERENT WEAPON - FORFEIT YOUR REMAINING ATTACKS`);
+                ui.notifications.notify(`You're attacking with a different weapon than what you rolled init with - which forfiets your additional attacks.`);
             }
 
             // Update the attacks per round tracking object on the actor
@@ -141,15 +156,22 @@ export class CombatManager {
         /**
          * @summary - After committing an attack, update the flag with the new remaining attacks
          * @param {*} actor
+         * @param {*} reset - reset remaining attacks on new round
          * @returns
          */
-        async function updateTracking(actor) {
+        async function updateTracking(actor, reset) {
             // get tracking object if exists and update the remaining attacks
             const attacksPerRoundTracking = await actor.getFlag('ars', 'attacksPerRoundTracking');
             if (!attacksPerRoundTracking) return;
 
-            // update
-            attacksPerRoundTracking.remainingAttacks = Math.max(0, attacksPerRoundTracking.remainingAttacks - 1);
+            // reset or decrement
+            if (reset)
+                attacksPerRoundTracking.remainingAttacks = 0;
+            else {
+                attacksPerRoundTracking.remainingAttacks = Math.max(0, attacksPerRoundTracking.remainingAttacks - 1);
+            }
+
+            // update            
             await actor.setFlag('ars', 'attacksPerRoundTracking', attacksPerRoundTracking);
         }
 
@@ -171,7 +193,7 @@ export class CombatManager {
          */
         async function reset(actor) {
             await actor.unsetFlag('ars', 'attacksPerRoundTracking');
-            ui.notifications.info(`${actor.name} stop tracking attacks per round`);
+            console.log(`attack tracking debug - ${actor.name} - reset and stop tracking`);
         }
 
         /**

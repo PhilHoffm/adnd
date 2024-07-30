@@ -116,7 +116,7 @@ legend {
 .general-subheader {
     text-align: center;
     font-weight: bold;
-    background: #ebebeb;
+    background: var(--color-border-light-primary);
     padding: 3px;
     border-radius: 5px;
     color: var(--color-border-dark-4);
