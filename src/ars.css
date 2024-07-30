@@ -115,7 +115,7 @@ legend {
 .general-subheader {
   text-align: center;
   font-weight: bold;
-  background: #ebebeb;
+  background: var(--color-border-light-primary);
   padding: 3px;
   border-radius: 5px;
   color: var(--color-border-dark-4);
@@ -1126,7 +1126,8 @@ div.action-resource-trunc > select {
 .ars-combat-hud .specials-group .mini-hud-sa {
   padding: 8px 0px 2px 8px;
 }
-.ars-combat-hud .specials-group .mini-hud-sd {
+.ars-combat-hud .specials-group .mini-hud-sd,
+.ars-combat-hud .specials-group .mini-hud-attack-track {
   padding: 8px 0px 2px 8px;
 }
 .ars-combat-hud .mini-hud-sdsa-features .specials-group {
@@ -2969,6 +2970,8 @@ th.npc-data-label {
 /* #region misc */
 .prof-details > div {
   padding: 5px;
+  border-radius: 8px;
+  border: 2px groove var(--color-border-light-highlight);
 }
 
 /* #endregion */
@@ -3579,7 +3582,7 @@ th.npc-data-label {
   text-align: center;
   font-size: 1.2em;
   color: white;
-  background: var(--color-border-highlight);
+  background: #e77724;
 }
 .chat-message .window-content .spell-card .grid-container,
 .chat-message .message-content .spell-card .grid-container,
