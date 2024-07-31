@@ -3092,6 +3092,7 @@ export async function ConvertOldActionsManually() {
  */
 export async function filterHelper(html, filter) {
     const items = html.find('.item-list.inventory .item-entry');
+    const isGM = game.user.isGM;
 
     if (filter === 'none') {
         items.show();
@@ -3104,6 +3105,13 @@ export async function filterHelper(html, filter) {
             const isMagic = row.attr('data-magic') === 'true' || type === 'spell';
             const location = (row.attr('data-location') || '').trim().toLowerCase();
             const identified = row.attr('data-identified') === 'true';
+
+            // dont show unidentified magic or items to players who dont know what they're yet!
+            if (!isGM) {
+                if ((isMagic && row.attr('data-identified') === 'false') || !identified) {
+                    return;
+                }
+            }
 
             if (
                 (filter === 'magic' && isMagic) ||
@@ -3132,13 +3140,21 @@ export async function searchHelper(html, searchQuery, filter) {
     if (filter !== 'none') {
         switch (filter) {
             case 'magic':
-                items = items.filter('[data-magic="true"], [data-type="spell"]');
+                if (game.user.isGM) {
+                    items = items.filter('[data-magic="true"], [data-type="spell"]');
+                } else {
+                    items = items.filter(
+                        '[data-magic="true"][data-identified="true"], [data-type="spell"][data-identified="true"]'
+                    );
+                }
                 break;
             case 'indentified':
                 items = items.filter('[data-identified="true"]');
                 break;
             case 'unidentified':
-                items = items.filter('[data-identified="false"]');
+                if (game.user.isGM) {
+                    items = items.filter('[data-identified="false"]');
+                }
                 break;
             case 'equipped':
                 items = items.filter('[data-location="equipped"]');
