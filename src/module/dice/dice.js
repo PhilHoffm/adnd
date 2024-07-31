@@ -630,7 +630,7 @@ export class ARSDice {
                 else if (attackRoll.success && this.action && isMartial) {
                     console.log('CROSS REFERENCE THE TALBE WITH THE RESULT OF THE ROLL AND OTHER FUN STUFF');
 
-                    const total = attackRoll.total;
+                    const total = Math.min(Math.max(attackRoll.total, 1), 20);
                     const tblWrestling = ARS.martialCombat[+game.ars.config.settings.systemVariant].wrestling[total];
                     const move = tblWrestling.move;
                     const damage = tblWrestling.damage;
@@ -642,15 +642,10 @@ export class ARSDice {
                         damage,
                         KO,
                         breakHold,
-                        hold
+                        hold,
                     };
-                    
-                    this.doWrestle(data);
-                    // const autoAbilityCheckOnAttack = new ARSDice(this.actor, this.action, this.options).makeAbilityCheckRoll(
-                    //     this.action.abilityCheck.type,
-                    //     abilityCheckFormula,
-                    //     true
-                    // );
+
+                    await this.doWrestle(data);
                 }
             }
         }
@@ -672,16 +667,27 @@ export class ARSDice {
      * @returns
      */
     async doWrestle(data) {
-
         const speaker = ChatMessage.getSpeaker({ actor: this.actor });
 
+        // roll for knocked out
+        const roll = await new Roll('1d100').roll({ async: true });
+
+        // 3d dice support - need to protect with is option on
+        if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
+
+        // failed roll, notify unconscious
+        const unconscious = roll._total <= data.KO;
+
+        // send results to chat
         ChatMessage.create({
             speaker: speaker,
-            content:
-                `<div class="flexcol" >
-                <div class="" style="text-align: center;" > <h3>Wrestling: <b>${utilitiesManager.capitalize(data.move)}</b></h3></div> 
+            content: `<div class="flexcol" >
+                <div class="" style="text-align: center;" > <h3>Wrestling: <b>${utilitiesManager.capitalize(
+                    data.move
+                )}</b></h3></div> 
                 <div>Damage: ${data.damage}</div>                
-                <div>KO%: ${data.KO}</div>                
+                <div>KO%: ${data.KO}</div>    
+                ${unconscious ? '<div>You have been knocked Unconscious</div>' : ''}        
                 <div>Damage: ${data.damage}</div>       
                 <div>Can Hold: ${data.hold}</div>                
                 <div>Can Break Hold: ${data.breakHold}</div>                
@@ -697,7 +703,7 @@ export class ARSDice {
                 },
             },
         });
-    };
+    }
 
     /**
      * play success/failure sound with delay so dice have finished rolling
