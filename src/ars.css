@@ -2395,16 +2395,19 @@ th.npc-data-label {
 .character .combat-stats .hp-icon,
 .character .combat-stats .movement-icon,
 .character .combat-stats .thaco-icon,
+.character .combat-stats .sword-icon,
 .character .combat-stats .attacks-icon,
 .npc .combat-stats .armor-icon,
 .npc .combat-stats .hp-icon,
 .npc .combat-stats .movement-icon,
 .npc .combat-stats .thaco-icon,
+.npc .combat-stats .sword-icon,
 .npc .combat-stats .attacks-icon,
 .lootable .combat-stats .armor-icon,
 .lootable .combat-stats .hp-icon,
 .lootable .combat-stats .movement-icon,
 .lootable .combat-stats .thaco-icon,
+.lootable .combat-stats .sword-icon,
 .lootable .combat-stats .attacks-icon {
   margin-right: 3px;
   background-position: center;
@@ -2432,6 +2435,11 @@ th.npc-data-label {
 .npc .combat-stats .thaco-icon,
 .lootable .combat-stats .thaco-icon {
   background-image: url("icons/general/combat.webp");
+}
+.character .combat-stats .sword-icon,
+.npc .combat-stats .sword-icon,
+.lootable .combat-stats .sword-icon {
+  background-image: url("icons/general/attacks.webp");
 }
 .character .combat-stats .attacks-per-round-stats,
 .npc .combat-stats .attacks-per-round-stats,
