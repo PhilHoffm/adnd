@@ -667,7 +667,6 @@ export class ARSRollAttack extends ARSRollCombat {
                             wvAdmgType = this.weapon.system?.damage?.type ?? 'slashing';
                         } else if (this.action) {
                             wvAdmgType = _actionWvADamageTypeHelper.bind(this);
-                            // default is slashing
                         }
                         wvaMod = this._getWVAMod(this.actor, target.actor, this.weapon, wvAdmgType);
                     }
@@ -680,6 +679,42 @@ export class ARSRollAttack extends ARSRollCombat {
         }
         if (wvaMod) return { formula: bonusFormula, rollData: { WvsA: wvaMod } };
         return undefined;
+    }
+
+    /**
+     *
+     * Get penality for attempting to wrestle in armor, if applicable
+     *
+     * @param {*} actor
+     * @returns
+     */
+    _getAttackPenaltyWrestlingArmor(actor) {
+        let wrestlePenalty = 0;
+
+        // system variant
+        const variant = +game.ars.config.settings.systemVariant;
+
+        // get all armor worn
+        const arArmorsWorn = actor.armors.filter((armor) => {
+            return armor.isWornArmor || armor.isWornShield;
+        });
+
+        // get armor penalty table for wrestling
+        const tblAttackPenaltyWrestlingArmor = ARS.martialCombat[variant].wrestleInArmorPenalities;
+
+        // iterate each armor found and cross check with the armor penalty table
+        arArmorsWorn.forEach((armor) => {
+            const equipArmorName = armor.name.toLowerCase();
+            for (const [armorName, penalty] of Object.entries(tblAttackPenaltyWrestlingArmor)) {
+                if (equipArmorName.includes(armorName)) {
+                    wrestlePenalty = penalty;
+                    break;
+                }
+            }
+        });
+
+        if (wrestlePenalty === 0) return undefined;
+        else return { formula: ['@wrestleInArmor'], rollData: { wrestleInArmor: wrestlePenalty } };
     }
 
     /**
@@ -727,6 +762,7 @@ export class ARSRollAttack extends ARSRollCombat {
         const weaponFormula = await this.getWeaponFormulas('attack');
         const wvaFormula = this._getWeaponVersusArmorFormula(this.target);
         const rangedFormula = await this._getRangedAttackFormula(this.target);
+        const wrestleInArmorMod = this.action?.isMartial ? this._getAttackPenaltyWrestlingArmor(this.actor) : undefined;
         const selfStatusFormula = this.actor.getStatusFormula('attack', this.attackType, this.target?.actor);
         const targetStatusFormula = this?.target?.actor
             ? this.target.actor.getStatusFormula('attacked', this.attackType, this.token?.actor)
@@ -775,6 +811,7 @@ export class ARSRollAttack extends ARSRollCombat {
             profFormula,
             wvaFormula,
             rangedFormula,
+            wrestleInArmorMod,
             triggerTargetFormula,
             triggerAttackerFormula,
             selfStatusFormula,

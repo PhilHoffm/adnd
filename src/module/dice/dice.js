@@ -528,10 +528,15 @@ export class ARSDice {
             //     }
             // }
 
+            // #martial combat - if the attack is tagged with data specifying it is a martial based attack - set bit
+            const properties = weaponOrAction.properties;
+            const isMartial = ['wrestle, punching, martial arts'].some((element) => element.includes(properties));
+            weaponOrAction.isMartial = isMartial;
+
             // #attacks tracking - random validation inside this method pre-committing to the attack
             await CombatManager.attacksPerRoundTracker().makeAttack(this, target);
 
-            //Create dice roll object
+            // Create dice roll object
             const attackRoll = new ARSRollAttack(
                 this.token ? this.token : this.actor,
                 weaponOrAction,
@@ -576,7 +581,10 @@ export class ARSDice {
             // if (isSpellSlot) {
             //     utilitiesManager.memslotSetUse(this.actor, slotInfo.slotType, slotInfo.slotLevel, slotInfo.slotIndex, true);
             // }
-            // roll dice!
+
+            //
+            // roll the attack!
+            //
             await rollFunction.call(attackRoll);
 
             // #attacks tracking - the roll has been made - update attacks per round object if applicable
@@ -617,6 +625,33 @@ export class ARSDice {
                         true
                     );
                 }
+
+                // martial combat
+                else if (attackRoll.success && this.action && isMartial) {
+                    console.log('CROSS REFERENCE THE TALBE WITH THE RESULT OF THE ROLL AND OTHER FUN STUFF');
+
+                    const total = attackRoll.total;
+                    const tblWrestling = ARS.martialCombat[+game.ars.config.settings.systemVariant].wrestling[total];
+                    const move = tblWrestling.move;
+                    const damage = tblWrestling.damage;
+                    const KO = tblWrestling.KO;
+                    const breakHold = tblWrestling.effect === 'Break';
+                    const hold = tblWrestling.effect === 'Restrained';
+                    const data = {
+                        move,
+                        damage,
+                        KO,
+                        breakHold,
+                        hold
+                    };
+                    
+                    this.doWrestle(data);
+                    // const autoAbilityCheckOnAttack = new ARSDice(this.actor, this.action, this.options).makeAbilityCheckRoll(
+                    //     this.action.abilityCheck.type,
+                    //     abilityCheckFormula,
+                    //     true
+                    // );
+                }
             }
         }
 
@@ -628,6 +663,41 @@ export class ARSDice {
             }
         }
     }
+
+    /**
+     * Cast a spell from a item/action
+     *
+     * @param {*} isSpell
+     * @param {*} slotInfo
+     * @returns
+     */
+    async doWrestle(data) {
+
+        const speaker = ChatMessage.getSpeaker({ actor: this.actor });
+
+        ChatMessage.create({
+            speaker: speaker,
+            content:
+                `<div class="flexcol" >
+                <div class="" style="text-align: center;" > <h3>Wrestling: <b>${utilitiesManager.capitalize(data.move)}</b></h3></div> 
+                <div>Damage: ${data.damage}</div>                
+                <div>KO%: ${data.KO}</div>                
+                <div>Damage: ${data.damage}</div>       
+                <div>Can Hold: ${data.hold}</div>                
+                <div>Can Break Hold: ${data.breakHold}</div>                
+                <div class="non-owner-only-view" > ${game.i18n.localize('ARS.unknownAction')}</div>
+                </div>`,
+            flags: {
+                world: {
+                    context: {
+                        action: this.action,
+                        actorUuid: this.actor.uuid,
+                        itemUuid: this.item.uuid,
+                    },
+                },
+            },
+        });
+    };
 
     /**
      * play success/failure sound with delay so dice have finished rolling
