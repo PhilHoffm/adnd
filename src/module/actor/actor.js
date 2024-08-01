@@ -1957,7 +1957,7 @@ export class ARSActor extends Actor {
         let lastEntry = game.messages.contents[lastMsg];
         const lastMsgSourceId = lastEntry?.flags?.ars?.chatCard?.sourceId;
         if (lastMsgSourceId === actionKeyTag) {
-            console.warn(`${context.actionGroup} is already in the chat output as last message.`);
+            console.warn(`${context.actionGroup.name} is already in the chat output as last message.`);
             return null;
         }
 

@@ -267,8 +267,7 @@
                     <div class="item-subheader class-advancement flexrow text-trunc flex-text-center">
                         <div class="class-level text-trunc">Level</div>
                         <div class="class-thaco text-trunc">THACO</div>
-                        <div class="class-numatks text-trunc" data-tooltip="Number of attacks per round, normally 1/1">
-                            ATKS/RND</div>
+                        {{!-- <div class="class-numatks text-trunc" data-tooltip="Number of attacks per round, normally 1/1">ATKS/RND</div> --}}
                         <div class="class-xp text-trunc" data-tooltip="Experience needed">XP</div>
                         <div class="class-hdformula text-trunc">HD</div>
                         <div class="class-move  text-trunc">Move</div>
@@ -292,9 +291,9 @@
                                 <input name="system.ranks.{{index}}.thaco" type="text" value="{{rank.thaco}}"
                                     data-dtype="Number" />
                             </div>
-                            <div class="class-numatks">
+                            {{!-- <div class="class-numatks">
                                 <input name="system.ranks.{{index}}.numatks" type="text" value="{{rank.numatks}}" />
-                            </div>
+                            </div> --}}
                             <div class="class-xp">
                                 <input name="system.ranks.{{index}}.xp" type="text" value="{{rank.xp}}"
                                     data-dtype="Number" />
