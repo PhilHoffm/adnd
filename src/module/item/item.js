@@ -275,6 +275,16 @@ export class ARSItem extends Item {
     get isScroll() {
         return this.type === 'spell' && this.system?.attributes?.type?.toLowerCase() === 'scroll';
     }
+
+    /** getter to return best attack rate with weapon */
+    get bestAttackRate() {
+        let bestRate = this.system?.attack?.perRound || '1/1';
+        if (this.actor) {
+            bestRate = this.actor.getBestAttackRate(this);
+        }
+        return bestRate;
+    }
+
     // /** @override */
     // get name() {
     //   if (!game.ars.config.settings.identificationItem)
@@ -585,7 +595,6 @@ export class ARSItem extends Item {
         const ammo = game.ars.config.settings.systemVariant == '0' ? this : await this.getAmmo(true);
         const item = game.ars.config.settings.systemVariant == '0' ? this : ammo ? ammo : this;
         if (item?.system?.attack?.type && item.isIdentified) {
-            
             // #attacks tracking - diplay #attacks if applicable
             const strRemainingAttacks = await CombatManager.attacksPerRoundTracker().displayRemaining(this.actor);
 
@@ -791,8 +800,8 @@ export class ARSItem extends Item {
     /**
      * Return attack per round property or blank string
      */
-    async getAttackPerRound() {        
-        return await this.system?.attack?.perRound;         
+    async getAttackPerRound() {
+        return await this.system?.attack?.perRound;
     }
 
     /**

@@ -4456,8 +4456,6 @@ export class ARSActor extends Actor {
             if (prof.system.attacks) attackStrings.push(prof.system.attacks);
         }
 
-        //TODO: add a check for actor.getBestAttackRate() to look at each class and account for multi/dual class rules
-
         if (weapon.system?.attack?.perRound) attackStrings.push(weapon.system.attack.perRound);
 
         // find the best
