@@ -530,8 +530,11 @@ export class ARSDice {
 
             // #martial combat - if the attack is tagged with data specifying it is a martial based attack - set bit
             const properties = weaponOrAction.properties;
-            const isMartial = ['wrestle, punching, martial arts'].some((element) => element.includes(properties));
-            weaponOrAction.isMartial = isMartial;
+            const sMartialCombat = properties.includes('wrestling') ? 'wrestling' :
+                  properties.includes('punching') ? 'punching' :
+                  properties.includes('martialArts') ? 'martialArts' : false;
+           
+            weaponOrAction.sMartialCombat = sMartialCombat;
 
             // #attacks tracking - random validation inside this method pre-committing to the attack
             await CombatManager.attacksPerRoundTracker().makeAttack(this, target);
@@ -544,8 +547,8 @@ export class ARSDice {
                 'd20',
                 this.actor.getRollData(),
                 {
-                    event: this.options?.event,
                     skipSitiational: this.options?.event?.ctrlKey || event.ctrlKey,
+                    event: this.options?.event,
                 }
             );
 
@@ -627,17 +630,24 @@ export class ARSDice {
                 }
 
                 // martial combat
-                else if (attackRoll.success && this.action && isMartial) {
+                else if (attackRoll.success && this.action && sMartialCombat) {
                     console.log('CROSS REFERENCE THE TALBE WITH THE RESULT OF THE ROLL AND OTHER FUN STUFF');
 
                     const total = Math.min(Math.max(attackRoll.total, 1), 20);
-                    const tblWrestling = ARS.martialCombat[+game.ars.config.settings.systemVariant].wrestling[total];
-                    const move = tblWrestling.move;
-                    const damage = tblWrestling.damage;
-                    const KO = tblWrestling.KO;
-                    const breakHold = tblWrestling.effect === 'Break';
-                    const hold = tblWrestling.effect === 'Restrained';
+                    const tbl =
+                        sMartialCombat === 'wrestling'
+                            ? ARS.martialCombat[+game.ars.config.settings.systemVariant].wrestling[total]
+                            : sMartialCombat === 'punching'
+                            ? ARS.martialCombat[+game.ars.config.settings.systemVariant].punching[total]
+                            : ARS.martialCombat[+game.ars.config.settings.systemVariant].martialArts[total];
+
+                    const move = tbl.move;
+                    const damage = tbl.damage;
+                    const KO = tbl.KO;
+                    const breakHold = tbl.effect === 'Break';
+                    const hold = tbl.effect === 'Restrained';
                     const data = {
+                        sMartialCombat,
                         move,
                         damage,
                         KO,
@@ -645,7 +655,7 @@ export class ARSDice {
                         hold,
                     };
 
-                    await this.doWrestle(data);
+                    await this.doMartial(data);
                 }
             }
         }
@@ -666,33 +676,29 @@ export class ARSDice {
      * @param {*} slotInfo
      * @returns
      */
-    async doWrestle(data) {
-        const speaker = ChatMessage.getSpeaker({ actor: this.actor });
-
-        // roll for knocked out
+    async doMartial(data) {
+        const sMartialCombat = data.sMartialCombat;
+        const title = sMartialCombat === 'wrestling' ? 'Wrestling: ' : sMartialCombat === 'punching' ? 'Punching: ' : 'Martial Arts';
+        const wrestleData = sMartialCombat === 'wrestling' ? `<div>Can Hold: ${data.hold}</div><div>Can Break Hold: ${data.breakHold}</div>` : ``;
+        const actor = this.actor;
+        const speaker = ChatMessage.getSpeaker({ actor: actor });
         const roll = await new Roll('1d100').roll({ async: true });
-
-        // 3d dice support - need to protect with is option on
         if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
-
-        // failed roll, notify unconscious
         const unconscious = roll._total <= data.KO;
 
         // send results to chat
         ChatMessage.create({
             speaker: speaker,
             content: `<div class="flexcol" >
-                <div class="" style="text-align: center;" > <h3>Wrestling: <b>${utilitiesManager.capitalize(
+                <div class="" style="text-align: center;" > <h3>${title}<b>${utilitiesManager.capitalize(
                     data.move
                 )}</b></h3></div> 
                 <div>Damage: ${data.damage}</div>                
                 <div>KO%: ${data.KO}</div>    
                 ${unconscious ? '<div>You have been knocked Unconscious</div>' : ''}        
-                <div>Damage: ${data.damage}</div>       
-                <div>Can Hold: ${data.hold}</div>                
-                <div>Can Break Hold: ${data.breakHold}</div>                
+                ${wrestleData}                
                 <div class="non-owner-only-view" > ${game.i18n.localize('ARS.unknownAction')}</div>
-                </div>`,
+            </div>`,
             flags: {
                 world: {
                     context: {
