@@ -598,7 +598,7 @@ export class ARSItem extends Item {
             // #attacks tracking - diplay #attacks if applicable
             const strRemainingAttacks = await CombatManager.attacksPerRoundTracker().displayRemaining(this.actor);
 
-            statblock += ` #ATK <b>${item.system.attack.perRound}</b> SPD <b>${this.system.attack.speed}</b>${strRemainingAttacks}`;
+            statblock += ` #ATK <b>${item.bestAttackRate}</b> SPD <b>${this.system.attack.speed}</b>${strRemainingAttacks}`;
 
             switch (item.system.attack.type) {
                 case 'ranged':
