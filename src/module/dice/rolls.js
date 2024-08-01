@@ -715,6 +715,24 @@ export class ARSRollAttack extends ARSRollCombat {
         else return undefined;
     }
 
+    /**
+     *
+     * Get formula from action
+     *
+     * @returns { formula, rollData }
+     */
+    _getActionAttackMods() {
+        let rolled = 0;
+        let bonusFormula = [];
+        if (this.action && ['melee', 'thrown', 'ranged'].includes(this.action.type)) {
+            if (this.action.formula) {
+                rolled = utilitiesManager.evaluateFormulaValueSync(this.action.formula, this.actor.getRollData());
+                bonusFormula.push('@actionFormula');
+            }
+        }
+        if (rolled) return { formula: bonusFormula, rollData: { actionFormula: rolled } };
+        else return undefined;
+    }
     async getAttackMods(forceSkip = false) {
         // console.log('rolls.js getAttackMods() this', this);
 
@@ -723,6 +741,7 @@ export class ARSRollAttack extends ARSRollCombat {
 
         const abilityFormula = this._getAbilityScoreFormula();
         const attackModsFormula = this._getAttackModsFormula();
+        const attackActionModsFromula = this._getActionAttackMods();
         const profFormula = this.getWeaponProficiencyFormula('hit');
         const weaponFormula = await this.getWeaponFormulas('attack');
         const wvaFormula = this._getWeaponVersusArmorFormula(this.target);
@@ -772,6 +791,7 @@ export class ARSRollAttack extends ARSRollCombat {
         const formulaTypes = [
             situational,
             weaponFormula,
+            attackActionModsFromula,
             profFormula,
             wvaFormula,
             rangedFormula,

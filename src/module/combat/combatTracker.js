@@ -270,7 +270,7 @@ export class ARSCombat extends Combat {
             roll,
             tooltip,
             isInitiative: true,
-            img: messageOptions?.img ?? 'icons/svg/d10-grey.svg',
+            img: messageOptions?.img ?? 'systems/ars/icons/general/d10.webp',
             flavor: messageOptions.flavor
                 ? messageOptions.flavor
                 : game.i18n.format('COMBAT.RollsInitiative', { name: combatant.name }),
@@ -478,9 +478,15 @@ export class ARSCombat extends Combat {
      */
     processNewRound() {
         console.log('combatTracker.js newRound', { combat });
-        this.combatants.forEach((entry) => {
+        this.combatants.forEach(async (entry) => {
+            const actor = entry.actor;
+
+            // #attacks tracking - reset remaining attacks on new round
+            CombatManager.attacksPerRoundTracker().updateTracking(actor, true);
+
             // clear saveCache
-            this.processOneRoundFlags(entry);
+            this.processOneRoundFlags(entry);             
+
             // clear init.action from last round
             entry.unsetFlag('world', 'init.action');
         });
@@ -679,7 +685,10 @@ export class ARSCombat extends Combat {
      * @returns {Promise<Combat>}
      */
     async endCombat() {
-        // do stuff...
+        
+        // #attacks tracking - end attack per round tracking - clean ALL data from combatants <flags>
+        CombatManager.attacksPerRoundTracker().end(this);
+
         return super.endCombat();
         // return Dialog.confirm({
         //   title: game.i18n.localize("COMBAT.EndTitle"),

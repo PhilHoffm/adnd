@@ -65,11 +65,11 @@
                 color: var(--color-dark-2);
 
                 .token-image {
-                    width: 50px;
+                    width: 65px;
                     margin-right: 10px;
                     float: left;
                     box-shadow: 6px 8px 8px rgba(0, 0, 0, 0.2);
-                }
+                }                
             }
             .tracker-entry-bar:hover {
                 transform: scale(1.01);
@@ -82,6 +82,7 @@
                     font-family: 'Signika';
                     color: var(--color-border-dark-4);
                     font-weight: bold;
+                    margin-bottom: 5px;;
                 }
                 .henchman {
                     color: aqua;
@@ -99,6 +100,7 @@
                 font-size: small;
                 margin-top: 3px;
                 margin-right: 5px;
+                margin-bottom: 5px;
             }
         }
         .party-logs {

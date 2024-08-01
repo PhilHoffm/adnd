@@ -528,6 +528,9 @@ export class ARSDice {
             //     }
             // }
 
+            // #attacks tracking - random validation inside this method pre-committing to the attack
+            await CombatManager.attacksPerRoundTracker().makeAttack(this, target);
+
             //Create dice roll object
             const attackRoll = new ARSRollAttack(
                 this.token ? this.token : this.actor,
@@ -575,6 +578,9 @@ export class ARSDice {
             // }
             // roll dice!
             await rollFunction.call(attackRoll);
+
+            // #attacks tracking - the roll has been made - update attacks per round object if applicable
+            CombatManager.attacksPerRoundTracker().updateTracking(this.actor);
 
             // deal with stoneskin/mirror image/displacement
             const { label, hitSuccess, sound } = await this._handleOnHitSpecials(target, attackRoll);
