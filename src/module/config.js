@@ -3373,7 +3373,7 @@ ARS.martialCombat = {
             8: { move: 'Body-Punch', damage: '1', KO: 2 },
             7: { move: 'Knee-Shot', damage: '1', KO: 3 },
             6: { move: 'Side Kick', damage: '1', KO: 5 },
-            5: { move: 'Head Bash', damage: '1', KO: 10 },
+            5: { move: 'Head Bash', damage: '2', KO: 10 },
             4: { move: 'Vitals-Punch', damage: '2', KO: 10 },
             3: { move: 'Vitals-Kick', damage: '2', KO: 15 },
             2: { move: 'High Kick', damage: '2', KO: 20 },

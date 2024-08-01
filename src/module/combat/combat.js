@@ -242,7 +242,7 @@ export class CombatManager {
             const actor = dice.actor;
             const attackRoll = dice.roll;
             const sMartialCombat = dice.action.sMartialCombat;
-            const total = Math.min(Math.max(attackRoll.total, 1), 20);
+            const total = Math.min(Math.max(attackRoll.total, 0), 20);
             const row = await _martialCombatTableLookup(sMartialCombat, total);
             const move = row.move;
             const damage = row.damage;
@@ -257,7 +257,7 @@ export class CombatManager {
                 hold,
             };
             const title =
-                sMartialCombat === 'wrestling' ? 'Wrestling: ' : sMartialCombat === 'punching' ? 'Punching: ' : 'Martial Arts';
+                sMartialCombat === 'wrestling' ? 'Wrestling: ' : sMartialCombat === 'punching' ? 'Punching: ' : 'Martial Arts ';
             const wrestleData =
                 sMartialCombat === 'wrestling'
                     ? `<div>Can Hold: ${data.hold}</div><div>Can Break Hold: ${data.breakHold}</div>`
