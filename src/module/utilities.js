@@ -3041,8 +3041,9 @@ export async function ConvertOldActionsManually() {
 
     // convert the bundle to actionGroups
     async function processObject(obj) {
-        // console.log(`Processing object ${obj.name}...`);
-        if (obj.system.actions.length && !obj.system.actionGroups?.length) {
+        if (!obj) return;
+        if (obj?.system?.actions?.length && !obj.system.actionGroups?.length) {
+            console.log(`Processing object ${obj.name}...`, { obj });
             // console.log(`Processing ${obj.name}'s actions to actionsV2`, { obj });
 
             obj.actionGroups = game.ars.ARSAction.convertFromActionBundle(obj, obj.system.actions);
@@ -3055,6 +3056,8 @@ export async function ConvertOldActionsManually() {
 
     // convert actor and their contained items actions
     async function processActor(actor) {
+        if (!actor) return;
+
         processObject(actor);
         for (const item of actor.items) {
             await processObject(item);
@@ -3063,7 +3066,7 @@ export async function ConvertOldActionsManually() {
 
     // check all scenes and convert all tokens actions
     for (const scene of game.scenes) {
-        // console.log(`${obj.name}`, { obj });
+        console.log(`Processing scene `, { scene });
         for (const token of scene.tokens) {
             // console.log(`Processing token ${token.name}`, { token });
             await processActor(token.actor);

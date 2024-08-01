@@ -527,15 +527,15 @@
                 <div><input name="magicpotency" value="{{action.magicpotency}}" data-dtype="Number" /></div>
             </div>
         </div>
-        <div class="damage-properties">
+        {{!-- <div class="damage-properties">
             {{> "systems/ars/templates/apps/parts/action-properties-block.hbs"}}
-        </div>
+        </div> --}}
     {{/if}}
 {{/if}}
 
 
-{{#includes action.type 'cast||castmelee||castranged||melee'}}
-    <div class="cast-properties">
-        {{> "systems/ars/templates/apps/parts/action-properties-block.hbs"}}
-    </div>
-{{/includes}}
+{{!-- {{#includes action.type 'cast||castmelee||castranged'}} --}}
+<div class="action-properties">
+    {{> "systems/ars/templates/apps/parts/action-properties-block.hbs"}}
+</div>
+{{!-- {{/includes}} --}}

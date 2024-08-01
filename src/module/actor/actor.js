@@ -4455,6 +4455,9 @@ export class ARSActor extends Actor {
         for (const prof of attackList) {
             if (prof.system.attacks) attackStrings.push(prof.system.attacks);
         }
+
+        //TODO: add a check for actor.getBestAttackRate() to look at each class and account for multi/dual class rules
+
         if (weapon.system?.attack?.perRound) attackStrings.push(weapon.system.attack.perRound);
 
         // find the best
@@ -4495,8 +4498,7 @@ export class ARSActor extends Actor {
         }
 
         // 1e - higher is first in spread of attacks/round - simply reverse
-        if (mostAttacksFirst) 
-            attacksPerRound = attacksPerRound.reverse();
+        if (mostAttacksFirst) attacksPerRound = attacksPerRound.reverse();
 
         return attacksPerRound;
     }

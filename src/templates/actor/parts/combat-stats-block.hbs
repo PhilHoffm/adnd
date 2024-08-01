@@ -91,37 +91,33 @@
             {{/if}}
         </div>
 
-        {{!-- attacks per round <widget /helper>--}}                       
+        {{!-- attacks per round <widget /helper>--}}
         <div class="flexrow attacks-per-round-stats">
 
             {{!-- #attacks readout --}}
-            <label class="thaco-icon"
-                data-tooltip="Current Remaining Attacks">
+            <label class="sword-icon" data-tooltip="Predicted remaining attacks">
                 <div class="apr-remaining-label" style="font-size: 1.1em;"> {{ localize "ARS.attacks.attacks" }}</div>
                 <div class="apr-value">
                     {{actor.flags.ars.attacksPerRoundTracking.remainingAttacks}}
                 </div>
             </label>
 
-            {{!-- warriors section --}}
-            {{#if actor.system.warriorAttacksPerRoundStat}}
+            {{!-- {{#if actor.system.warriorAttacksPerRoundStat}}
             <div class="flexcol combat-stats-breakdown">
                 <div class="flexrow apr-header">
                     {{ localize "ARS.attacks.atkrnd" }}
                 </div>
 
-                {{!-- warrior attacks per round --}}
                 <div class="flexrow{{#if actor.canSpecialize}} underline{{/if}}" data-tooltip="Warrior Melee Attacks per Round">
                     <div>{{actor.system.warriorAttacksPerRoundStat}}</div>
                 </div>
 
-                {{!-- specialization attack per round --}}
                 <div class="flexrow specialization" style="{{#if actor.canSpecialize}}display: block;{{else}}display: none;{{/if}}"
                     data-tooltip="Specialist Melee Attacks per Round. See Table for further Specialization attack details per weapon type.">
                     <div>{{actor.system.specialistAttacksPerRoundStat}}</div>
                 </div>
             </div>
-            {{/if}}
-        </div>                      
+            {{/if}} --}}
+        </div>
     </div>
 </div>

@@ -227,6 +227,7 @@
         .hp-icon,
         .movement-icon,
         .thaco-icon,
+        .sword-icon,
         .attacks-icon {
             margin-right: 3px;
             background-position: center;
@@ -250,6 +251,9 @@
         }
         .thaco-icon {
             background-image: url('icons/general/combat.webp');
+        }
+        .sword-icon {
+            background-image: url('icons/general/attacks.webp');
         }
         .attacks-icon {
             // background-image: url('icons/general/combat.webp');
@@ -276,14 +280,14 @@
             transform: scale(1.5);
             transition: transform 0.25;
         }
-         
+
         // .apr-widget-icon {
         //     background-image: url('icons/general/attacks.webp');
         //     background-size: 80%;
         // }
         .apr-remaining-label {
             margin-top: 10px;
-        }         
+        }
 
         .hp-value,
         .ac-value,
