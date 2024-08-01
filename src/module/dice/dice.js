@@ -533,7 +533,7 @@ export class ARSDice {
             const sMartialCombat = properties.includes('wrestling') ? 'wrestling' :
                   properties.includes('punching') ? 'punching' :
                   properties.includes('martialArts') ? 'martialArts' : false;
-           
+
             weaponOrAction.sMartialCombat = sMartialCombat;
 
             // #attacks tracking - random validation inside this method pre-committing to the attack
@@ -691,8 +691,8 @@ export class ARSDice {
             speaker: speaker,
             content: `<div class="flexcol" >
                 <div class="" style="text-align: center;" > <h3>${title}<b>${utilitiesManager.capitalize(
-                    data.move
-                )}</b></h3></div> 
+                data.move
+            )}</b></h3></div> 
                 <div>Damage: ${data.damage}</div>                
                 <div>KO%: ${data.KO}</div>    
                 ${unconscious ? '<div>You have been knocked Unconscious</div>' : ''}        
@@ -709,6 +709,59 @@ export class ARSDice {
                 },
             },
         });
+    }
+
+    // todo: overbear here size -- all this should be a utility
+    dndSizes = {
+        T: 1, // Tiny
+        tiny: 1,
+        S: 2, // Small
+        small: 2,
+        M: 3, // Medium
+        medium: 3,
+        L: 4, // Large
+        large: 4,
+        H: 5, // Huge
+        huge: 5,
+        G: 6, // Gargantuan
+        gargantuan: 6,
+    };
+
+    // Async function to get an actor's size
+    async getActorSize(actor) {
+        const sizeKey = actor.system.traits.size; // Adjust the path to the size property if needed
+        return dndSizes[sizeKey] || null; // Return the size value or null if not found
+    }
+
+    // Async function to calculate the hit modifier based on size difference
+    async calculateHitModifier(actor, target) {
+        const actorSize = await getActorSize(actor);
+        const targetSize = await getActorSize(target);
+
+        if (actorSize === null || targetSize === null) {
+            console.log('Size not found for actor or target.');
+            return null;
+        }
+
+        const sizeDifference = actorSize - targetSize;
+        const hitModifier = sizeDifference * -4;
+
+        return hitModifier;
+    }
+
+    // Async function to get actor and target, and calculate the hit modifier
+    async getHitModifier(actorName, targetName) {
+        const actor = await game.actors.getName(actorName);
+        const target = await game.actors.getName(targetName);
+
+        if (actor && target) {
+            const hitModifier = await calculateHitModifier(actor, target);
+            if (hitModifier !== null) {
+                console.log(`The hit modifier between ${actor.name} and ${target.name} is: ${hitModifier}`);
+            }
+        } else {
+            console.log('Actor or target not found.');
+        }
     }
 
     /**

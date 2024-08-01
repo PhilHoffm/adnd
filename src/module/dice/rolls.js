@@ -763,6 +763,7 @@ export class ARSRollAttack extends ARSRollCombat {
         const wvaFormula = this._getWeaponVersusArmorFormula(this.target);
         const rangedFormula = await this._getRangedAttackFormula(this.target);
         const wrestleInArmorMod = this.action?.sMartialCombat ? this._getAttackPenaltyWrestlingArmor(this.actor) : undefined;
+        // todo: overbear size diff mod here
         const selfStatusFormula = this.actor.getStatusFormula('attack', this.attackType, this.target?.actor);
         const targetStatusFormula = this?.target?.actor
             ? this.target.actor.getStatusFormula('attacked', this.attackType, this.token?.actor)
