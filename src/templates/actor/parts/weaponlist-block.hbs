@@ -14,6 +14,7 @@
             <div class="item-proficient short-field" data-tooltip="Proficiency with weapon">{{#if isPC}}PR{{/if}}
             </div>
             <div class="item-speed short-field" data-tooltip="Weapon speed">SP</div>
+            <div class="item-numatks" data-tooltip="Number of Attacks">#ATKS</div>
             <div class="item-damage" data-tooltip="Damage (normal/large)">DMG</div>
             <div class="item-type" data-tooltip="Damage type">Type</div>
             <div class="item-controls "></div>
@@ -48,6 +49,11 @@
                                         data-tooltip="*** NOT proficient with weapon. CLICK if you wish to add proficiency">{{/if}}</i>{{/if}}
                         </div>
                         <div class="item-speed short-field">{{item.system.attack.speed}}</div>
+
+                        <div class="item-numatks text-trunc">
+                            {{item.bestAttackRate~}}
+                        </div>
+
                         <div class="item-damage text-trunc">
                             {{item.system.damage.normal~}}
                             {{~#if item.system.damage.large~}}
