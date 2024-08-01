@@ -1,11 +1,11 @@
 import * as utilitiesManager from '../utilities.js';
+import { ARS } from '../config.js';
 import * as dialogManager from '../dialog.js';
 import * as debug from '../debug.js';
 
 export class CombatManager {
     /**
-     * system variant 2 uses armor damage system, 1 armor damage per die of damage
-     *
+     * @summary Armor damage - system variant 2 uses armor damage system, 1 armor damage per die of damage
      * @param {Object} damage damage class object
      * @returns
      */
@@ -42,7 +42,7 @@ export class CombatManager {
     }
 
     /**
-     * @summary: attacks per round tracker utility
+     * @summary: Attacks per round tracking
      * @returns various functions which drive the system
      */
     static attacksPerRoundTracker() {
@@ -111,7 +111,6 @@ export class CombatManager {
          * @returns
          */
         async function makeAttack(dice, target) {
-
             // todo: this method, apart from some notices, is pretty useless at this point. It serves as a mid point between selecting the attack
             // and actually comitting it. Now, originally, this was where I tried all validtion logic, like detecting target switch ect.. but
             // frankly, all of that is just a slipery slope and will just wind up creating a complex mess.
@@ -146,7 +145,9 @@ export class CombatManager {
             // Check if the weapon has changed
             if (weaponId !== attacksPerRoundTracking.weaponId) {
                 // attacksPerRoundTracking.remainingAttacks = 0;
-                ui.notifications.notify(`You're attacking with a different weapon than what you rolled init with - which forfiets your additional attacks.`);
+                ui.notifications.notify(
+                    `You're attacking with a different weapon than what you rolled init with - which forfiets your additional attacks.`
+                );
             }
 
             // Update the attacks per round tracking object on the actor
@@ -165,13 +166,12 @@ export class CombatManager {
             if (!attacksPerRoundTracking) return;
 
             // reset or decrement
-            if (reset)
-                attacksPerRoundTracking.remainingAttacks = 0;
+            if (reset) attacksPerRoundTracking.remainingAttacks = 0;
             else {
                 attacksPerRoundTracking.remainingAttacks = Math.max(0, attacksPerRoundTracking.remainingAttacks - 1);
             }
 
-            // update            
+            // update
             await actor.setFlag('ars', 'attacksPerRoundTracking', attacksPerRoundTracking);
         }
 
@@ -218,6 +218,207 @@ export class CombatManager {
             displayRemaining,
             reset,
             end,
+        };
+    }
+
+    /**
+     * @summary: Martial combat
+     * @returns various functions which drive the system
+     */
+    static martialCombat() {
+        /**
+         * @summary Perform entire martial combat stack if attack is successful.
+         *          This encompasses getting the correct martial combat type/result from table based on total from roll
+         *          Additionally, perform a knockout roll if applicable
+         *          Send all information to chat to be abjudicated manually via other actions, dmg, effect, ect.
+         *
+         * @param {*} dice
+         */
+        async function makeAttack(dice) {
+            // variant 2 only
+            const variant = +game.ars.config.settings.systemVariant;
+            if (variant !== 2) return;
+
+            const actor = dice.actor;
+            const attackRoll = dice.roll;
+            const sMartialCombat = dice.action.sMartialCombat;
+            const total = Math.min(Math.max(attackRoll.total, 1), 20);
+            const row = await _martialCombatTableLookup(sMartialCombat, total);
+            const move = row.move;
+            const damage = row.damage;
+            const KO = row.KO;
+            const breakHold = row.effect === 'Break';
+            const hold = row.effect === 'Restrained';
+            const data = {
+                move,
+                damage,
+                KO,
+                breakHold,
+                hold,
+            };
+            const title =
+                sMartialCombat === 'wrestling' ? 'Wrestling: ' : sMartialCombat === 'punching' ? 'Punching: ' : 'Martial Arts';
+            const wrestleData =
+                sMartialCombat === 'wrestling'
+                    ? `<div>Can Hold: ${data.hold}</div><div>Can Break Hold: ${data.breakHold}</div>`
+                    : ``;
+            const speaker = ChatMessage.getSpeaker({ actor: actor });
+            const roll = await new Roll('1d100').roll({ async: true });
+
+            // 3d dice support
+            if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
+
+            // is target unconscious check
+            const unconscious = roll._total <= data.KO;
+
+            // send results to chat
+            ChatMessage.create({
+                speaker: speaker,
+                content: `<div class="flexcol" >
+                <div class="" style="text-align: center;" > <h3>${title}<b>${utilitiesManager.capitalize(
+                    data.move
+                )}</b></h3></div> 
+                <div>Damage: ${data.damage}</div>                
+                <div>KO%: ${data.KO}</div>    
+                ${unconscious ? '<div>You have been knocked Unconscious</div>' : ''}        
+                ${wrestleData}                
+                <div class="non-owner-only-view" > ${game.i18n.localize('ARS.unknownAction')}</div>
+            </div>`,
+                flags: {
+                    world: {
+                        context: {
+                            action: dice.action,
+                            actorUuid: dice.actor.uuid,
+                            itemUuid: dice.item.uuid,
+                        },
+                    },
+                },
+            });
+        }
+
+        /**
+         * @summary Get penalties for attempting to wrestle in armor
+         * @param {*} actor
+         * @returns
+         */
+        async function getAttackPenaltyWrestlingArmor(actor) {
+            // variant 2 only
+            const variant = +game.ars.config.settings.systemVariant;
+            if (variant !== 2) return undefined;
+
+            let wrestlePenalty = 0;
+
+            // get all armor worn
+            const arArmorsWorn = actor.armors.filter((armor) => {
+                return armor.isWornArmor || armor.isWornShield;
+            });
+
+            // get armor penalty table for wrestling
+            const tblAttackPenaltyWrestlingArmor = ARS.martialCombat[variant].wrestleInArmorPenalities;
+
+            // iterate each armor found and cross check with the armor penalty table
+            arArmorsWorn.forEach((armor) => {
+                const equipArmorName = armor.name.toLowerCase();
+                for (const [armorName, penalty] of Object.entries(tblAttackPenaltyWrestlingArmor)) {
+                    if (equipArmorName.includes(armorName)) {
+                        wrestlePenalty = penalty;
+                        break;
+                    }
+                }
+            });
+
+            if (wrestlePenalty === 0) return undefined;
+            else return { formula: ['@wrestleInArmor'], rollData: { wrestleInArmor: wrestlePenalty } };
+        }
+
+        // todo: incomplete overbear system - later
+        async function doOverbear(actor) {
+            
+            const dndSizes = {
+                T: 1, // Tiny
+                tiny: 1,
+                S: 2, // Small
+                small: 2,
+                M: 3, // Medium
+                medium: 3,
+                L: 4, // Large
+                large: 4,
+                H: 5, // Huge
+                huge: 5,
+                G: 6, // Gargantuan
+                gargantuan: 6,
+            };
+
+            // Async function to get an actor's size
+            function getActorSize(actor) {
+                const sizeKey = actor.system.traits.size; // Adjust the path to the size property if needed
+                return dndSizes[sizeKey] || null; // Return the size value or null if not found
+            }
+
+            // Async function to calculate the hit modifier based on size difference
+            function calculateHitModifier(actor, target) {
+                const actorSize = getActorSize(actor);
+                const targetSize = getActorSize(target);
+
+                if (actorSize === null || targetSize === null) {
+                    console.log('Size not found for actor or target.');
+                    return null;
+                }
+
+                const sizeDifference = actorSize - targetSize;
+                const hitModifier = sizeDifference * -4;
+
+                return hitModifier;
+            }
+        }
+
+        /**
+         * @summary Extrapolate the currect martial type from the actions properties (must be exact name), else return false
+         * @private
+         * @param {*} action
+         * @returns
+         */
+        async function getMartialProperties(action) {
+            // variant 2 only
+            const variant = +game.ars.config.settings.systemVariant;
+            if (variant !== 2) return false;
+
+            const properties = action?.properties || [''];
+            return properties.includes('wrestling')
+                ? 'wrestling'
+                : properties.includes('punching')
+                ? 'punching'
+                : properties.includes('martialArts')
+                ? 'martialArts'
+                : false;
+        }
+
+        /**
+         * @summary Private utility to return correct martial table row
+         * @private
+         * @param {*} sMartialCombat
+         * @param {*} total
+         */
+        async function _martialCombatTableLookup(sMartialCombat, total) {
+            const variant = +game.ars.config.settings.systemVariant;
+            const isWrestling = sMartialCombat === 'wrestling';
+            const isPunching = sMartialCombat === 'punching';
+            const isMartialArts = sMartialCombat === 'martialArts';
+            const row = isWrestling
+                ? ARS.martialCombat[variant].wrestling[total]
+                : isPunching
+                ? ARS.martialCombat[variant].punching[total]
+                : isMartialArts
+                ? ARS.martialCombat[variant].martialArts[total]
+                : {}; // failsafe
+
+            return row;
+        }
+
+        return {
+            makeAttack,
+            getAttackPenaltyWrestlingArmor,
+            getMartialProperties,
         };
     }
 }

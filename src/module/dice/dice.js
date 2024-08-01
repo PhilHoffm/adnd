@@ -528,13 +528,8 @@ export class ARSDice {
             //     }
             // }
 
-            // #martial combat - if the attack is tagged with data specifying it is a martial based attack - set bit
-            const properties = weaponOrAction.properties;
-            const sMartialCombat = properties.includes('wrestling') ? 'wrestling' :
-                  properties.includes('punching') ? 'punching' :
-                  properties.includes('martialArts') ? 'martialArts' : false;
-
-            weaponOrAction.sMartialCombat = sMartialCombat;
+            // #martial combat - v2 only if the attack is tagged with data specifying it is a martial based attack - set bit
+            weaponOrAction.sMartialCombat = await CombatManager.martialCombat().getMartialProperties(weaponOrAction);
 
             // #attacks tracking - random validation inside this method pre-committing to the attack
             await CombatManager.attacksPerRoundTracker().makeAttack(this, target);
@@ -629,33 +624,9 @@ export class ARSDice {
                     );
                 }
 
-                // martial combat
-                else if (attackRoll.success && this.action && sMartialCombat) {
-                    console.log('CROSS REFERENCE THE TALBE WITH THE RESULT OF THE ROLL AND OTHER FUN STUFF');
-
-                    const total = Math.min(Math.max(attackRoll.total, 1), 20);
-                    const tbl =
-                        sMartialCombat === 'wrestling'
-                            ? ARS.martialCombat[+game.ars.config.settings.systemVariant].wrestling[total]
-                            : sMartialCombat === 'punching'
-                            ? ARS.martialCombat[+game.ars.config.settings.systemVariant].punching[total]
-                            : ARS.martialCombat[+game.ars.config.settings.systemVariant].martialArts[total];
-
-                    const move = tbl.move;
-                    const damage = tbl.damage;
-                    const KO = tbl.KO;
-                    const breakHold = tbl.effect === 'Break';
-                    const hold = tbl.effect === 'Restrained';
-                    const data = {
-                        sMartialCombat,
-                        move,
-                        damage,
-                        KO,
-                        breakHold,
-                        hold,
-                    };
-
-                    await this.doMartial(data);
+                // #martial combat - v2 only on successful attack perform operations - see method for details
+                else if (attackRoll.success && this.action && weaponOrAction?.sMartialCombat) {
+                    await CombatManager.martialCombat().makeAttack(this);
                 }
             }
         }
@@ -667,86 +638,6 @@ export class ARSDice {
                 await _makeAttack.bind(this)(target);
             }
         }
-    }
-
-    /**
-     * Cast a spell from a item/action
-     *
-     * @param {*} isSpell
-     * @param {*} slotInfo
-     * @returns
-     */
-    async doMartial(data) {
-        const sMartialCombat = data.sMartialCombat;
-        const title = sMartialCombat === 'wrestling' ? 'Wrestling: ' : sMartialCombat === 'punching' ? 'Punching: ' : 'Martial Arts';
-        const wrestleData = sMartialCombat === 'wrestling' ? `<div>Can Hold: ${data.hold}</div><div>Can Break Hold: ${data.breakHold}</div>` : ``;
-        const actor = this.actor;
-        const speaker = ChatMessage.getSpeaker({ actor: actor });
-        const roll = await new Roll('1d100').roll({ async: true });
-        if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
-        const unconscious = roll._total <= data.KO;
-
-        // send results to chat
-        ChatMessage.create({
-            speaker: speaker,
-            content: `<div class="flexcol" >
-                <div class="" style="text-align: center;" > <h3>${title}<b>${utilitiesManager.capitalize(
-                data.move
-            )}</b></h3></div> 
-                <div>Damage: ${data.damage}</div>                
-                <div>KO%: ${data.KO}</div>    
-                ${unconscious ? '<div>You have been knocked Unconscious</div>' : ''}        
-                ${wrestleData}                
-                <div class="non-owner-only-view" > ${game.i18n.localize('ARS.unknownAction')}</div>
-            </div>`,
-            flags: {
-                world: {
-                    context: {
-                        action: this.action,
-                        actorUuid: this.actor.uuid,
-                        itemUuid: this.item.uuid,
-                    },
-                },
-            },
-        });
-    }
-
-    // todo: overbear here size -- all this should be a utility
-    dndSizes = {
-        T: 1, // Tiny
-        tiny: 1,
-        S: 2, // Small
-        small: 2,
-        M: 3, // Medium
-        medium: 3,
-        L: 4, // Large
-        large: 4,
-        H: 5, // Huge
-        huge: 5,
-        G: 6, // Gargantuan
-        gargantuan: 6,
-    };
-
-    // Async function to get an actor's size
-    async getActorSize(actor) {
-        const sizeKey = actor.system.traits.size; // Adjust the path to the size property if needed
-        return dndSizes[sizeKey] || null; // Return the size value or null if not found
-    }
-
-    // Async function to calculate the hit modifier based on size difference
-    async calculateHitModifier(actor, target) {
-        const actorSize = await getActorSize(actor);
-        const targetSize = await getActorSize(target);
-
-        if (actorSize === null || targetSize === null) {
-            console.log('Size not found for actor or target.');
-            return null;
-        }
-
-        const sizeDifference = actorSize - targetSize;
-        const hitModifier = sizeDifference * -4;
-
-        return hitModifier;
     }
 
     // Async function to get actor and target, and calculate the hit modifier
