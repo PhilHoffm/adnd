@@ -6,6 +6,7 @@ import { PlaceCastShape } from './castshape/castshape.js';
 import * as effectManager from './effect/effects.js';
 import * as utilitiesManager from './utilities.js';
 import { ARSRollAttack, ARSRollDamage } from './dice/rolls.js';
+import { CombatManager } from './combat/combat.js';
 
 /**
  *
@@ -44,6 +45,13 @@ export function renderChatMessages(message, html, data) {
     const itemSavingThrowEntries = html.find('.item-save-quicknav');
     itemSavingThrowEntries.click(function (e) {
        utilitiesManager.navToItem(this);
+    }); 
+
+    // apply damage
+    const martialDamage = html.find('.martial-damage');
+    martialDamage.click(function (e) {
+       const actorId = $(this).attr('data-actorid');
+       CombatManager.martialCombat().applyDamage(actorId);
     }); 
 }
 

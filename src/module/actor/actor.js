@@ -3418,18 +3418,7 @@ export class ARSActor extends Actor {
 
         if (backgroundname) {
             this.system.backgroundname = backgroundname;
-        } else this.system.backgroundname = '';
-
-        // attacks per round display in combat stats - only visible for warrior type classes
-        const tier = this.warriorAttacksPerRoundTier;
-        if (tier) {
-            // get warriors attacks per round by tier
-            this.system.warriorAttacksPerRoundStat = ARS.warriorAttacksPerRound[tier];
-
-            // only single classed fighters can specialize
-            if (this.canSpecialize)
-                this.system.specialistAttacksPerRoundStat = ARS.specialistAttacksPerRound[tier]['Melee Weapon'];
-        }
+        } else this.system.backgroundname = '';        
     }
 
     /** this is used in _preUpdate() to make sure max hps is correctly set */
