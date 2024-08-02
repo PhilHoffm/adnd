@@ -2803,7 +2803,7 @@ export async function updateActorSpellsFromSources(actor) {
         const diff = foundry.utils.diffObject(spell.toObject(), foundSpell.toObject());
 
         // Define an array of properties to exclude from the update
-        const excludeProperties = ['quantity', 'learned', 'xp', 'attributes'];
+        const excludeProperties = ['quantity', 'learned', 'xp', 'attributes', 'weight'];
 
         // Remove the excluded properties from diff.system if present
         if (diff.system) {

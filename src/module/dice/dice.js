@@ -528,10 +528,13 @@ export class ARSDice {
             //     }
             // }
 
+            // #martial combat - v2 only if the attack is tagged with data specifying it is a martial based attack - set bit
+            weaponOrAction.sMartialCombat = await CombatManager.martialCombat().getMartialProperties(weaponOrAction);
+
             // #attacks tracking - random validation inside this method pre-committing to the attack
             await CombatManager.attacksPerRoundTracker().makeAttack(this, target);
 
-            //Create dice roll object
+            // Create dice roll object
             const attackRoll = new ARSRollAttack(
                 this.token ? this.token : this.actor,
                 weaponOrAction,
@@ -539,8 +542,8 @@ export class ARSDice {
                 'd20',
                 this.actor.getRollData(),
                 {
-                    event: this.options?.event,
                     skipSitiational: this.options?.event?.ctrlKey || event.ctrlKey,
+                    event: this.options?.event,
                 }
             );
 
@@ -576,7 +579,10 @@ export class ARSDice {
             // if (isSpellSlot) {
             //     utilitiesManager.memslotSetUse(this.actor, slotInfo.slotType, slotInfo.slotLevel, slotInfo.slotIndex, true);
             // }
-            // roll dice!
+
+            //
+            // roll the attack!
+            //
             await rollFunction.call(attackRoll);
 
             // #attacks tracking - the roll has been made - update attacks per round object if applicable
@@ -617,6 +623,11 @@ export class ARSDice {
                         true
                     );
                 }
+
+                // #martial combat - v2 only on successful attack perform operations - see method for details
+                else if (attackRoll.success && this.action && weaponOrAction?.sMartialCombat) {
+                    await CombatManager.martialCombat().makeAttack(this);
+                }
             }
         }
 
@@ -626,6 +637,21 @@ export class ARSDice {
             for (const target of game.user.targets) {
                 await _makeAttack.bind(this)(target);
             }
+        }
+    }
+
+    // Async function to get actor and target, and calculate the hit modifier
+    async getHitModifier(actorName, targetName) {
+        const actor = await game.actors.getName(actorName);
+        const target = await game.actors.getName(targetName);
+
+        if (actor && target) {
+            const hitModifier = await calculateHitModifier(actor, target);
+            if (hitModifier !== null) {
+                console.log(`The hit modifier between ${actor.name} and ${target.name} is: ${hitModifier}`);
+            }
+        } else {
+            console.log('Actor or target not found.');
         }
     }
 

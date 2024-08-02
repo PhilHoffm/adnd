@@ -102,22 +102,15 @@
                 </div>
             </label>
 
-            {{!-- {{#if actor.system.warriorAttacksPerRoundStat}}
-            <div class="flexcol combat-stats-breakdown">
-                <div class="flexrow apr-header">
+            {{!-- attack rate display :(()) --}}
+            {{!-- <div class="flexcol combat-stats-breakdown">
+                <div class="flexrow apr-header" style="align-items: end;">
                     {{ localize "ARS.attacks.atkrnd" }}
                 </div>
-
-                <div class="flexrow{{#if actor.canSpecialize}} underline{{/if}}" data-tooltip="Warrior Melee Attacks per Round">
-                    <div>{{actor.system.warriorAttacksPerRoundStat}}</div>
-                </div>
-
-                <div class="flexrow specialization" style="{{#if actor.canSpecialize}}display: block;{{else}}display: none;{{/if}}"
-                    data-tooltip="Specialist Melee Attacks per Round. See Table for further Specialization attack details per weapon type.">
-                    <div>{{actor.system.specialistAttacksPerRoundStat}}</div>
-                </div>
-            </div>
-            {{/if}} --}}
+                <div class="flexrow" data-tooltip="Best Attack Rate" style="align-items: start;">
+                    <div>{{actor.flags.ars.attacksPerRoundTracking.attacksPerRoundDisplay}}</div>
+                </div>                
+            </div> --}}
         </div>
     </div>
 </div>
