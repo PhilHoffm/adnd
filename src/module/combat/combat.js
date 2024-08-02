@@ -77,7 +77,7 @@ export class CombatManager {
                     arAttacksPerRound,
                     index: 0,
                     remainingAttacks: arAttacksPerRound[0],
-                    currentRound                    
+                    currentRound,
                 };
             }
             // update/reset
@@ -98,7 +98,7 @@ export class CombatManager {
                         weaponId,
                         currentRound,
                         index,
-                        remainingAttacks                        
+                        remainingAttacks,
                     });
                 }
             }
@@ -244,6 +244,8 @@ export class CombatManager {
             const actor = dice.actor;
             const attackRoll = dice.roll;
             const sMartialCombat = dice.action.sMartialCombat;
+            const isWrestling = sMartialCombat === 'wrestling';
+            const isOverbear = sMartialCombat === 'overbear';
             const total = Math.min(Math.max(attackRoll.total, 0), 20);
             const row = await _martialCombatTableLookup(sMartialCombat, total);
             const move = row.move;
@@ -258,32 +260,30 @@ export class CombatManager {
                 breakHold,
                 hold,
             };
-            const title =
-                sMartialCombat === 'wrestling' ? 'Wrestling: ' : sMartialCombat === 'punching' ? 'Punching: ' : 'Martial Arts ';
-            const wrestleData =
-                sMartialCombat === 'wrestling'
-                    ? `<div><b>Hold:</b> ${data.hold}</div><div><b>Break Hold:</b> ${data.breakHold}</div>`
-                    : ``;
+            const title = utilitiesManager.capitalize(sMartialCombat);
+            const manuever = data.move ? `<b>${utilitiesManager.capitalize(data.move)}</b>` : '';
+            const damageDisplay = data.damage ? `<div><b>Damage: </b><a>${utilitiesManager.capitalize(data.damage)}</a></div>` : '';
+            const knockOut = data.KO ? `<div><b>KO%:</b> ${data.KO}</div>` : '';
+            const wrestleData = isWrestling ? `<div><b>Hold:</b> ${data.hold}</div><div><b>Break Hold:</b> ${data.breakHold}</div>` : '';
+            const overBear = isOverbear ? `<div><b>You were successful in taking down your opponent!</b></div>` : '';
             const speaker = ChatMessage.getSpeaker({ actor: actor });
-            const roll = await new Roll('1d100').roll({ async: true });
 
-            // 3d dice support
-            if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
-
-            // is target unconscious check
-            const unconscious = roll._total <= data.KO;
-
+            // roll for knockout
+            let unconscious = '';
+            if (sMartialCombat !== 'overbear') {
+                const roll = await new Roll('1d100').roll({ async: true });
+                if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
+                unconscious = roll._total <= data.KO ? '<div>You have been knocked Unconscious</div>' : '';
+            }
+                
             // send results to chat
             ChatMessage.create({
                 speaker: speaker,
                 content: `<div class="flexcol" >
-                <div class="" style="text-align: center;"> <h3>${title}<b>${utilitiesManager.capitalize(
-                    data.move
-                )}</b></h3></div> 
-                <div><b>Damage:</b> <a class="martial-damage" data-actorid="${actor.id}">${
-                    data.damage
-                }</a></div>                
-                <div><b>KO%:</b> ${data.KO}</div>    
+                <div class="" style="text-align: center;"> <h3>${title}${manuever}</h3></div> 
+                ${overBear}
+                ${damageDisplay}                              
+                ${knockOut}   
                 ${unconscious ? '<div>You have been knocked Unconscious</div>' : ''}        
                 ${wrestleData}                
                 <div class="non-owner-only-view" > ${game.i18n.localize('ARS.unknownAction')}</div>
@@ -301,6 +301,8 @@ export class CombatManager {
         }
 
         async function applyDamage(actorId) {
+            // todo: I want the chat card data to have clickable damage, since its entirely dependant upon the result of the table
+            // todo: all details that can do something should be clickable liinks
             // const sourceActor = game.actors.get(actorId);
             // const diceWeaponDamage = await new ARSDice(sourceActor, sourceItem, { event: event }).makeDamageRoll(
             //     true
@@ -314,7 +316,7 @@ export class CombatManager {
          * @param {*} actor
          * @returns
          */
-        async function getAttackPenaltyWrestlingArmor(actor) {
+        async function getWrestleInArmorMod(actor) {
             // variant 2 only
             const variant = +game.ars.config.settings.systemVariant;
             if (variant !== 2) return undefined;
@@ -344,44 +346,41 @@ export class CombatManager {
             else return { formula: ['@wrestleInArmor'], rollData: { wrestleInArmor: wrestlePenalty } };
         }
 
-        // todo: incomplete overbear system - later
-        async function doOverbear(actor) {
-            const dndSizes = {
-                T: 1, // Tiny
-                tiny: 1,
-                S: 2, // Small
-                small: 2,
-                M: 3, // Medium
-                medium: 3,
-                L: 4, // Large
-                large: 4,
-                H: 5, // Huge
-                huge: 5,
-                G: 6, // Gargantuan
-                gargantuan: 6,
-            };
+        /**
+         * @summary Get size difference when attempting overbear and return modifiers
+         * @param {*} actor
+         * @returns
+         */
+        async function getSizeModifier(actor, target) {
+            // no target, wtf you doing?
+            if (!target) return;
 
             // Async function to get an actor's size
-            function getActorSize(actor) {
-                const sizeKey = actor.system.traits.size; // Adjust the path to the size property if needed
-                return dndSizes[sizeKey] || null; // Return the size value or null if not found
-            }
-
-            // Async function to calculate the hit modifier based on size difference
-            function calculateHitModifier(actor, target) {
-                const actorSize = getActorSize(actor);
-                const targetSize = getActorSize(target);
-
-                if (actorSize === null || targetSize === null) {
-                    console.log('Size not found for actor or target.');
-                    return null;
+            const getActorSize = (actor) => {
+                const sizes = {
+                    T: { name: 'tiny', value: 1 },
+                    S: { name: 'small', value: 2 },
+                    M: { name: 'medium', value: 3 },
+                    L: { name: 'large', value: 4 },
+                    H: { name: 'huge', value: 5 },
+                    G: { name: 'gargantuan', value: 6 },
+                };
+                const size = actor.system.attributes.size || 'M';
+                let sizeNumber = 3; // Default to Medium if size not found
+                for (const [abbreviation, sizeData] of Object.entries(sizes)) {
+                    if (size.includes(sizeData.name) || size.includes(abbreviation)) {
+                        sizeNumber = sizeData.value;
+                        break; // Exit the loop once the size is found
+                    }
                 }
-
-                const sizeDifference = actorSize - targetSize;
-                const hitModifier = sizeDifference * -4;
-
-                return hitModifier;
-            }
+                return sizeNumber;
+            };
+            const actorSize = getActorSize(actor);
+            const targetSize = getActorSize(target);
+            const sizeDifference = actorSize - targetSize;
+            const sizeModifier = sizeDifference * 4;
+            if (sizeModifier === 0) return undefined;
+            else return { formula: ['@sizeModifier'], rollData: { sizeModifier: sizeModifier } };
         }
 
         /**
@@ -402,6 +401,8 @@ export class CombatManager {
                 ? 'punching'
                 : properties.includes('martialArts')
                 ? 'martialArts'
+                : properties.includes('overbear')
+                ? 'overbear'
                 : false;
         }
 
@@ -430,7 +431,8 @@ export class CombatManager {
         return {
             makeAttack,
             applyDamage,
-            getAttackPenaltyWrestlingArmor,
+            getWrestleInArmorMod,
+            getSizeModifier,
             getMartialProperties,
         };
     }

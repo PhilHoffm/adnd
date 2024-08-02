@@ -47,7 +47,7 @@ export function renderChatMessages(message, html, data) {
        utilitiesManager.navToItem(this);
     }); 
 
-    // apply damage
+    // todo: #martial combat - apply damage on clicking damage number
     const martialDamage = html.find('.martial-damage');
     martialDamage.click(function (e) {
        const actorId = $(this).attr('data-actorid');

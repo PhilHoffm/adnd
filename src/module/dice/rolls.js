@@ -782,11 +782,12 @@ export class ARSRollAttack extends ARSRollCombat {
         const weaponFormula = await this.getWeaponFormulas('attack');
         const wvaFormula = this._getWeaponVersusArmorFormula(this.target);
         const rangedFormula = await this._getRangedAttackFormula(this.target);
-        const isWrestling = this.action?.sMartialCombat === 'wrestling';
+        const martialArmorPenalties = this.action?.sMartialCombat === 'wrestling' || this.action?.sMartialCombat === 'overbear';
+        const sizeModifiers = this.action?.sMartialCombat === 'overbear';
 
         // #martial combat - v2 only - if wrestling get armor penalities for roll
-        const wrestleInArmorMod = isWrestling ? await CombatManager.martialCombat().getAttackPenaltyWrestlingArmor(this.actor) : undefined; 
-        // todo: v2 overbear size diff mod here
+        const wrestleInArmorMod = martialArmorPenalties ? await CombatManager.martialCombat().getWrestleInArmorMod(this.actor) : undefined; 
+        const sizeOverbearMod = sizeModifiers ? await CombatManager.martialCombat().getSizeModifier(this.actor, this.target?.actor) : undefined;       
 
         const selfStatusFormula = this.actor.getStatusFormula('attack', this.attackType, this.target?.actor);
         const targetStatusFormula = this?.target?.actor
@@ -838,6 +839,7 @@ export class ARSRollAttack extends ARSRollCombat {
             wvaFormula,
             rangedFormula,
             wrestleInArmorMod,
+            sizeOverbearMod,
             triggerTargetFormula,
             triggerAttackerFormula,
             selfStatusFormula,
