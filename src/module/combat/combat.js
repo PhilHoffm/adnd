@@ -67,6 +67,7 @@ export class CombatManager {
             const weaponId = initOptions?.item.id;
             const weaponAttacksPerRounds = combatant.actor.getBestAttackRate(initOptions?.item);
             const arAttacksPerRound = combatant.actor.calculateAttacksPer(weaponAttacksPerRounds, mostFirst);
+            // const attacksPerRoundDisplay = initOptions?.item.bestAttackRate;
             let attacksPerRoundTracking = await combatant.actor.getFlag('ars', 'attacksPerRoundTracking');
 
             // new tracking object
@@ -76,14 +77,15 @@ export class CombatManager {
                     arAttacksPerRound,
                     index: 0,
                     remainingAttacks: arAttacksPerRound[0],
-                    currentRound,
+                    currentRound                    
                 };
             }
             // update/reset
             else {
                 const lastRound = attacksPerRoundTracking.currentRound;
                 const isNewRound = lastRound < currentRound;
-                if (isNewRound) {
+                const fullReset = currentRound - lastRound > 1 || weaponId !== attacksPerRoundTracking.weaponId;
+                if (isNewRound || fullReset) {
                     // get correct index and #attacks
                     const fullReset = currentRound - lastRound > 1 || weaponId !== attacksPerRoundTracking.weaponId;
                     const lastIndex = attacksPerRoundTracking.index;
@@ -96,7 +98,7 @@ export class CombatManager {
                         weaponId,
                         currentRound,
                         index,
-                        remainingAttacks,
+                        remainingAttacks                        
                     });
                 }
             }
@@ -260,7 +262,7 @@ export class CombatManager {
                 sMartialCombat === 'wrestling' ? 'Wrestling: ' : sMartialCombat === 'punching' ? 'Punching: ' : 'Martial Arts ';
             const wrestleData =
                 sMartialCombat === 'wrestling'
-                    ? `<div>Can Hold: ${data.hold}</div><div>Can Break Hold: ${data.breakHold}</div>`
+                    ? `<div><b>Hold:</b> ${data.hold}</div><div><b>Break Hold:</b> ${data.breakHold}</div>`
                     : ``;
             const speaker = ChatMessage.getSpeaker({ actor: actor });
             const roll = await new Roll('1d100').roll({ async: true });
@@ -275,11 +277,13 @@ export class CombatManager {
             ChatMessage.create({
                 speaker: speaker,
                 content: `<div class="flexcol" >
-                <div class="" style="text-align: center;" > <h3>${title}<b>${utilitiesManager.capitalize(
+                <div class="" style="text-align: center;"> <h3>${title}<b>${utilitiesManager.capitalize(
                     data.move
                 )}</b></h3></div> 
-                <div>Damage: ${data.damage}</div>                
-                <div>KO%: ${data.KO}</div>    
+                <div><b>Damage:</b> <a class="martial-damage" data-actorid="${actor.id}">${
+                    data.damage
+                }</a></div>                
+                <div><b>KO%:</b> ${data.KO}</div>    
                 ${unconscious ? '<div>You have been knocked Unconscious</div>' : ''}        
                 ${wrestleData}                
                 <div class="non-owner-only-view" > ${game.i18n.localize('ARS.unknownAction')}</div>
@@ -294,6 +298,15 @@ export class CombatManager {
                     },
                 },
             });
+        }
+
+        async function applyDamage(actorId) {
+            // const sourceActor = game.actors.get(actorId);
+            // const diceWeaponDamage = await new ARSDice(sourceActor, sourceItem, { event: event }).makeDamageRoll(
+            //     true
+            // );
+            // console.log('get actor');
+            // console.log(sourceActor);
         }
 
         /**
@@ -333,7 +346,6 @@ export class CombatManager {
 
         // todo: incomplete overbear system - later
         async function doOverbear(actor) {
-            
             const dndSizes = {
                 T: 1, // Tiny
                 tiny: 1,
@@ -417,6 +429,7 @@ export class CombatManager {
 
         return {
             makeAttack,
+            applyDamage,
             getAttackPenaltyWrestlingArmor,
             getMartialProperties,
         };
