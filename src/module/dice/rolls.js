@@ -785,7 +785,7 @@ export class ARSRollAttack extends ARSRollCombat {
         const martialArmorPenalties = this.action?.sMartialCombat === 'wrestling' || this.action?.sMartialCombat === 'overbear';
         const sizeModifiers = this.action?.sMartialCombat === 'overbear';
 
-        // #martial combat - v2 only - if wrestling get armor penalities for roll
+        // #martial combat - various modifiers for attack roll based on martial combat type (armor and size difference)
         const wrestleInArmorMod = martialArmorPenalties ? await CombatManager.martialCombat().getWrestleInArmorMod(this.actor) : undefined; 
         const sizeOverbearMod = sizeModifiers ? await CombatManager.martialCombat().getSizeModifier(this.actor, this.target?.actor) : undefined;       
 

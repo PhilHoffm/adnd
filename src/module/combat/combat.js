@@ -119,12 +119,12 @@ export class CombatManager {
             // im leaving this in for now because it may come in handy later and its not doing any harm.
 
             // Get the actor and weapon
+            // Get the attacks per round tracking object
             const actor = dice.actor;
             const weapon = dice.item;
             const weaponId = weapon.id;
-
-            // Get the attacks per round tracking object
-            let attacksPerRoundTracking = await actor.getFlag('ars', 'attacksPerRoundTracking');
+            const attacksPerRoundTracking = await actor.getFlag('ars', 'attacksPerRoundTracking');           
+            const differentWeapon = weaponId !== attacksPerRoundTracking?.weaponId;
 
             // If tracker doesn't exist, return
             if (!attacksPerRoundTracking) {
@@ -134,9 +134,8 @@ export class CombatManager {
 
             // notty remaining attacks
             const remainingAttacks = attacksPerRoundTracking.remainingAttacks;
-            if (remainingAttacks === 0) {
+            if (weaponId && remainingAttacks === 0) {
                 ui.notifications.notify(`You're out of attacks this round!`);
-
                 // Exit the function if no remaining attacks
                 return;
             }
@@ -145,7 +144,7 @@ export class CombatManager {
             // }
 
             // Check if the weapon has changed
-            if (weaponId !== attacksPerRoundTracking.weaponId) {
+            if (differentWeapon) {
                 // attacksPerRoundTracking.remainingAttacks = 0;
                 ui.notifications.notify(
                     `You're attacking with a different weapon than what you rolled init with - which forfiets your additional attacks.`
@@ -241,30 +240,58 @@ export class CombatManager {
             const variant = +game.ars.config.settings.systemVariant;
             if (variant !== 2) return;
 
+            /**
+             * @summary Utility to return the rows around the row retrieved from total, compensating for clamped 0/20
+             *          These results are used for fighters who specialize in unarmed combat and gain +1 table bonus e.g. they can chose up/down on the results by (n)
+             * @param {*} sMartialCombat 
+             * @param {*} total 
+             * @returns 
+             */
+            async function getRowsAround(sMartialCombat, total) {
+                // Ensure the total is within the valid range of 0 to 20
+                const clampedTotal = Math.min(Math.max(total, 0), 20);
+            
+                // Determine the row indices to retrieve
+                let startRow = Math.max(clampedTotal - 1, 0);
+                let endRow = Math.min(clampedTotal + 1, 20);
+            
+                // Adjust the startRow and endRow if they are out of bounds
+                if (clampedTotal === 0) {
+                    startRow = 0;
+                    endRow = 2;
+                } else if (clampedTotal === 20) {
+                    startRow = 18;
+                    endRow = 20;
+                }
+            
+                // Fetch the rows from the table
+                const rows = [];
+                for (let i = startRow; i <= endRow; i++) {
+                    const row = await _martialCombatTableLookup(sMartialCombat, i);
+                     rows[i] = row;
+                }
+            
+                return rows;
+            }
+            
             const actor = dice.actor;
             const attackRoll = dice.roll;
-            const sMartialCombat = dice.action.sMartialCombat;
+            const sMartialCombat = dice.action?.sMartialCombat || dice.weapon?.sMartialCombat || '';
             const isWrestling = sMartialCombat === 'wrestling';
             const isOverbear = sMartialCombat === 'overbear';
             const total = Math.min(Math.max(attackRoll.total, 0), 20);
-            const row = await _martialCombatTableLookup(sMartialCombat, total);
+            const rows = await getRowsAround(sMartialCombat, total);
+            const row = rows[total];            
             const move = row.move;
             const damage = row.damage;
             const KO = row.KO;
             const breakHold = row.effect === 'Break';
             const hold = row.effect === 'Restrained';
-            const data = {
-                move,
-                damage,
-                KO,
-                breakHold,
-                hold,
-            };
             const title = utilitiesManager.capitalize(sMartialCombat);
-            const manuever = data.move ? `<b>${utilitiesManager.capitalize(data.move)}</b>` : '';
-            const damageDisplay = data.damage ? `<div><b>Damage: </b><a>${utilitiesManager.capitalize(data.damage)}</a></div>` : '';
-            const knockOut = data.KO ? `<div><b>KO%:</b> ${data.KO}</div>` : '';
-            const wrestleData = isWrestling ? `<div><b>Hold:</b> ${data.hold}</div><div><b>Break Hold:</b> ${data.breakHold}</div>` : '';
+            const manuever = move ? `<b> ${utilitiesManager.capitalize(move)}</b>` : '';
+            const damageDisplay = damage ? `<div><b>Damage: </b><a>${utilitiesManager.capitalize(damage)}</a></div>` : '';
+            const knockOut = KO ? `<div><b>KO%:</b> ${KO}</div>` : '';
+            const wrestleData = isWrestling ? `<div><b>Hold:</b> ${hold}</div><div><b>Break Hold:</b> ${breakHold}</div>` : '';
             const overBear = isOverbear ? `<div><b>You were successful in taking down your opponent!</b></div>` : '';
             const speaker = ChatMessage.getSpeaker({ actor: actor });
 
@@ -273,21 +300,21 @@ export class CombatManager {
             if (sMartialCombat !== 'overbear') {
                 const roll = await new Roll('1d100').roll({ async: true });
                 if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
-                unconscious = roll._total <= data.KO ? '<div>You have been knocked Unconscious</div>' : '';
+                unconscious = roll._total <= KO ? '<div>You have been knocked Unconscious</div>' : '';
             }
-                
+
             // send results to chat
             ChatMessage.create({
                 speaker: speaker,
-                content: `<div class="flexcol" >
-                <div class="" style="text-align: center;"> <h3>${title}${manuever}</h3></div> 
-                ${overBear}
-                ${damageDisplay}                              
-                ${knockOut}   
-                ${unconscious ? '<div>You have been knocked Unconscious</div>' : ''}        
-                ${wrestleData}                
-                <div class="non-owner-only-view" > ${game.i18n.localize('ARS.unknownAction')}</div>
-            </div>`,
+                content: `<div class="flexcol">
+                    <div class="" style="text-align: center;"> <h3>${title}${manuever}</h3></div> 
+                        ${overBear}
+                        ${damageDisplay}                              
+                        ${knockOut}   
+                        ${unconscious ? '<div>You have been knocked Unconscious</div>' : ''}        
+                        ${wrestleData}                
+                        <div class="non-owner-only-view" > ${game.i18n.localize('ARS.unknownAction')}</div>
+                    </div>`,
                 flags: {
                     world: {
                         context: {
@@ -386,15 +413,15 @@ export class CombatManager {
         /**
          * @summary Extrapolate the currect martial type from the actions properties (must be exact name), else return false
          * @private
-         * @param {*} action
+         * @param {*} actionOrWeapon
          * @returns
          */
-        async function getMartialProperties(action) {
+        async function getMartialProperties(actionOrWeapon) {
             // variant 2 only
             const variant = +game.ars.config.settings.systemVariant;
             if (variant !== 2) return false;
 
-            const properties = action?.properties || [''];
+            const properties = actionOrWeapon?.properties || actionOrWeapon.system?.attributes?.properties || [''];
             return properties.includes('wrestling')
                 ? 'wrestling'
                 : properties.includes('punching')

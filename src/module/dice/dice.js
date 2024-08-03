@@ -599,8 +599,10 @@ export class ARSDice {
                 // auto checks/saves/damage
                 const autoDamage = game.settings.get('ars', 'autoDamage');
                 const autoCheck = game.settings.get('ars', 'autoCheck');
-
-                if (attackRoll.success && attackRoll.isWeapon && autoDamage) {
+                // #martial combat - v2 only on successful attack perform operations - see method for details
+                if (attackRoll.success && weaponOrAction?.sMartialCombat) {
+                    await CombatManager.martialCombat().makeAttack(this);
+                } else if (attackRoll.success && attackRoll.isWeapon && autoDamage) {
                     const autoWeaponDamage = await new ARSDice(this.token ? this.token : this.actor, this.weapon, {
                         event: this.options.event,
                     }).makeDamageRoll(true);
@@ -622,11 +624,6 @@ export class ARSDice {
                         abilityCheckFormula,
                         true
                     );
-                }
-
-                // #martial combat - v2 only on successful attack perform operations - see method for details
-                else if (attackRoll.success && this.action && weaponOrAction?.sMartialCombat) {
-                    await CombatManager.martialCombat().makeAttack(this);
                 }
             }
         }
