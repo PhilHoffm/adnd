@@ -76,8 +76,7 @@
         </div>
 
         {{!-- thaco/attack --}}
-        <div class="flexrow"
-            style="max-width: 70px;{{#if actor.system.warriorAttacksPerRoundStat}} border-right: 1px solid black;{{/if}}">
+        <div class="flexrow" style="max-width: 70px;{{#if actor.inCombat}} border-right: 1px solid black;{{/if}}">
             {{#if (eq @root.config.settings.systemVariant '2')}}
                 <label style="padding-top:1.01em;" class="thaco-icon">
                     <div>{{ localize "ARS.thaco" }}</div>
@@ -92,18 +91,20 @@
         </div>
 
         {{!-- attacks per round <widget /helper>--}}
-        <div class="flexrow attacks-per-round-stats">
+        {{#if actor.inCombat}}
+            <div class="flexrow attacks-per-round-stats">
 
-            {{!-- #attacks readout --}}
-            <label class="sword-icon" data-tooltip="Predicted remaining attacks">
-                <div class="apr-remaining-label" style="font-size: 1.1em;"> {{ localize "ARS.attacks.attacks" }}</div>
-                <div class="apr-value">
-                    {{actor.flags.ars.attacksPerRoundTracking.remainingAttacks}}
-                </div>
-            </label>
+                {{!-- #attacks readout --}}
+                <label class="sword-icon" data-tooltip="Predicted remaining attacks">
+                    <div class="apr-remaining-label" style="font-size: 1.1em;"> {{ localize "ARS.attacks.attacks" }}
+                    </div>
+                    <div class="apr-value">
+                        {{actor.flags.ars.attacksPerRoundTracking.remainingAttacks}}
+                    </div>
+                </label>
 
-            {{!-- attack rate display :(()) --}}
-            {{!-- <div class="flexcol combat-stats-breakdown">
+                {{!-- attack rate display :(()) --}}
+                {{!-- <div class="flexcol combat-stats-breakdown">
                 <div class="flexrow apr-header" style="align-items: end;">
                     {{ localize "ARS.attacks.atkrnd" }}
                 </div>
@@ -111,6 +112,7 @@
                     <div>{{actor.flags.ars.attacksPerRoundTracking.attacksPerRoundDisplay}}</div>
                 </div>                
             </div> --}}
-        </div>
+            </div>
+        {{/if}}
     </div>
 </div>
