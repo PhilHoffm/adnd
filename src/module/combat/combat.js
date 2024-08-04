@@ -247,7 +247,7 @@ export class CombatManager {
              * @param {number} range
              * @returns {Promise<Object>}
              */
-            async function getRowsAround(mType, total, range = 3) {
+            async function getRowsAround(mType, total, range = 0) {
                 const clampedTotal = Math.min(Math.max(total, 0), 20);
                 let startRow = clampedTotal - range;
                 let endRow = clampedTotal + range;
