@@ -244,13 +244,13 @@ export class CombatManager {
              * Utility to return the rows around the row retrieved from total, compensating for clamped 0/20.
              * @param {string} mType
              * @param {number} total
-             * @param {number} range
+             * @param {number} specializationRange
              * @returns {Promise<Object>}
              */
-            async function getRowsAround(mType, total, range = 0) {
+            async function getRowsAround(mType, total, specializationRange = 0) {
                 const clampedTotal = Math.min(Math.max(total, 0), 20);
-                let startRow = clampedTotal - range;
-                let endRow = clampedTotal + range;
+                let startRow = clampedTotal - specializationRange;
+                let endRow = clampedTotal + specializationRange;
 
                 // Adjust if out of bounds
                 if (startRow < 0) {
@@ -273,10 +273,28 @@ export class CombatManager {
                 return rows;
             }
 
+            /**
+             * Get wp specialization 'rank' for unarmed combat - if any
+             * @param {*} actor
+             * @param {*} martialWeapon
+             * @returns
+             */
+            async function getSpecializedRange(actor, martialWeapon) {
+                if (actor.isNPC) return 0;
+
+                for (const profItem of actor.proficiencies) {
+                    if (Object.values(profItem.system.appliedto).some((weapon) => weapon.id === martialWeapon?.id)) {
+                        return profItem.system.proficiencies?.cost || 1;
+                    }
+                }
+                return 0;
+            }
+
             const { actor, roll: attackRoll, action, weapon } = dice;
-            const mType = action?.sMartialCombat || weapon?.sMartialCombat || '';
+            const mType = action?.sMartialCombat || weapon?.sMartialCombat;
             const total = Math.min(Math.max(attackRoll.total, 0), 20);
-            const rows = await getRowsAround(mType, total);
+            const specializationRange = await getSpecializedRange(actor, weapon);
+            const rows = await getRowsAround(mType, total, specializationRange);
             const primaryRow = rows[total];
             const mainMove = primaryRow.move ? ` - <b>${utilitiesManager.capitalize(primaryRow.move)}</b>` : '';
 
@@ -296,12 +314,12 @@ export class CombatManager {
                 const KO = row.KO ? `<b>KO%:</b> <i>${row.KO}</i>, ` : '';
                 const hold = mType === 'wrestling' && row.effect === 'Restrained' ? '<b>Hold:</b> <i>true</i>, ' : '';
                 const breakHold = mType === 'wrestling' && row.effect === 'Break' ? '<b>Break Hold:</b> <i>true</i>' : '';
-
-                contentParts.push(`<div class="${rowClass}">${name} ${damage} ${KO} ${hold} ${breakHold}</div>`);
+                if (mType !== 'overbear')
+                    contentParts.push(`<div class="${rowClass}">${name} ${damage} ${KO} ${hold} ${breakHold}</div>`);
             }
 
             if (mType === 'overbear') {
-                contentParts.push(`<div class="mc-row"><b>You were successful in taking down your opponent!</b></div>`);
+                contentParts.push(`<div class="mc-primary-row"><b>Successfully took down Opponent!</b></div>`);
             }
 
             if (mType !== 'overbear' && primaryRow.KO) {
@@ -426,15 +444,13 @@ export class CombatManager {
             if (variant !== 2) return false;
 
             const properties = actionOrWeapon?.properties || actionOrWeapon.system?.attributes?.properties || [''];
-            return properties.includes('wrestling')
-                ? 'wrestling'
-                : properties.includes('punching')
-                ? 'punching'
-                : properties.includes('martialArts')
-                ? 'martialArts'
-                : properties.includes('overbear')
-                ? 'overbear'
-                : false;
+            const validProperties = ['wrestling', 'punching', 'martialArts', 'overbear'];
+
+            // Convert properties to lowercase for case-insensitive comparison
+            const lowerCaseProperties = properties.map((prop) => prop.toLowerCase());
+            const result = validProperties.find((prop) => lowerCaseProperties.includes(prop.toLowerCase())) || false;
+
+            return result;
         }
 
         /**
@@ -445,18 +461,13 @@ export class CombatManager {
          */
         async function _martialCombatTableLookup(sMartialCombat, total) {
             const variant = +game.ars.config.settings.systemVariant;
-            const isWrestling = sMartialCombat === 'wrestling';
-            const isPunching = sMartialCombat === 'punching';
-            const isMartialArts = sMartialCombat === 'martialArts';
-            const row = isWrestling
-                ? ARS.martialCombat[variant].wrestling[total]
-                : isPunching
-                ? ARS.martialCombat[variant].punching[total]
-                : isMartialArts
-                ? ARS.martialCombat[variant].martialArts[total]
-                : {}; // failsafe
+            const validCombatTypes = ['wrestling', 'punching', 'martialArts'];
 
-            return row;
+            if (validCombatTypes.includes(sMartialCombat)) {
+                return ARS.martialCombat[variant][sMartialCombat][total];
+            }
+
+            return {}; // failsafe
         }
 
         return {
