@@ -241,8 +241,8 @@ export class CombatManager {
             if (variant !== 2) return;
 
             /**
-             * Utility to return the rows around the row retrieved from total, compensating for clamped 0/20. 
-             * Used when the character is specialized in unarmed combat and has 'chart bonuses' in which they can chose the result, up or down by +N
+             * Utility to return the rows around the row retrieved from total, compensating for clamped 0/20.
+             * Used when the character is specialized in unarmed combat and has 'chart bonuses' in which they can choose the result, up or down by +N
              * @param {string} mType
              * @param {number} total
              * @param {number} specializationRange
@@ -276,11 +276,9 @@ export class CombatManager {
 
             /**
              * Attempt to parse out the rank of prof. (aka specialization) for a particular unarmed combat.
-             * I greatly prefer the Action group approach, the catch being that you cannot bind a WP to an action.
-             * Therefore, if an action is passed in, I attempt to detect if the character is Prof. and extract the number of points dedicated.
              * This is used to drive the chart bonus you get for being prof. in unarmed combat, and to drive the display of your various choices in that context.
              * @param {*} actor
-             * @param {*} martialWeapon
+             * @param {*} actionOrWeapon
              * @returns
              */
             async function getSpecializedRange(actor, actionOrWeapon) {
@@ -288,9 +286,11 @@ export class CombatManager {
 
                 try {
                     for (const profItem of actor.proficiencies) {
-                        if (Object.values(profItem.system.appliedto).some((weapon) => weapon.id === actionOrWeapon?.id)) {
-                            return profItem.system.proficiencies?.cost ?? 1;
-                        } else if (profItem.name.toLowerCase().includes(actionOrWeapon.sMartialCombat)) {
+                        const appliedTo = Object.values(profItem.system.appliedto);
+                        if (
+                            appliedTo.some((weapon) => weapon.id === actionOrWeapon?.id) ||
+                            profItem.name.toLowerCase().includes(actionOrWeapon.sMartialCombat)
+                        ) {
                             return profItem.system.proficiencies?.cost ?? 1;
                         }
                     }
@@ -307,7 +307,7 @@ export class CombatManager {
             const rows = await getRowsAround(mType, total, specializationRange);
             const primaryRow = rows[total];
             const mainMove = primaryRow.move ? ` - <b>${utilitiesManager.capitalize(primaryRow.move)}</b>` : '';
-
+            const showKO = mType !== 'wrestling' && mType !== 'overbear';
             const contentParts = [];
             contentParts.push(`<div class="mc-header"><h3>${utilitiesManager.capitalize(mType)}${mainMove}</h3></div>`);
             contentParts.push(`<div class="mc-row"><b>Total: ${total}</b></div>`);
@@ -321,18 +321,21 @@ export class CombatManager {
                     ? `<b>${utilitiesManager.capitalize(row.move)}:</b> <i>${utilitiesManager.capitalize(row.move)}</i>, `
                     : '';
                 const damage = row.damage ? `<b><a>Damage:</a></b> <i>${utilitiesManager.capitalize(row.damage)}</i>, ` : '';
-                const KO = row.KO ? `<b>KO%:</b> <i>${row.KO}</i>, ` : '';
+                const KO = showKO && row.KO ? ` <b>KO%:</b> <i>${row.KO}</i>, ` : '';
                 const hold = mType === 'wrestling' && row.effect === 'Restrained' ? '<b>Hold:</b> <i>true</i>, ' : '';
                 const breakHold = mType === 'wrestling' && row.effect === 'Break' ? '<b>Break Hold:</b> <i>true</i>' : '';
-                if (mType !== 'overbear')
-                    contentParts.push(`<div class="${rowClass}">${name} ${damage} ${KO} ${hold} ${breakHold}</div>`);
+
+                if (mType !== 'overbear') {
+                    contentParts.push(`<div class="${rowClass}">${name} ${damage}${KO}${hold} ${breakHold}</div>`);
+                }
             }
 
             if (mType === 'overbear') {
                 contentParts.push(`<div class="mc-primary-row"><b>Successfully took down Opponent!</b></div>`);
             }
 
-            if (mType !== 'overbear' && primaryRow.KO) {
+            // roll knockout for punching and martial arts
+            if (showKO && primaryRow.KO) {
                 const roll = await new Roll('1d100').roll({ async: true });
                 if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
                 const knockoutMessage =
@@ -341,7 +344,6 @@ export class CombatManager {
                         : '';
                 contentParts.push(`<div class="mc-row"><b>K.O. Roll Result:</b> <i>${roll._total}</i></div>${knockoutMessage}`);
             }
-
             ChatMessage.create({
                 speaker: ChatMessage.getSpeaker({ actor }),
                 content: `<div class="martial-combat-card flexcol">${contentParts.join(

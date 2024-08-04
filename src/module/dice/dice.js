@@ -593,7 +593,7 @@ export class ARSDice {
 
             // play audio/show message
             this._playAttackSounds(attackRoll);
-            this._sendAttackMessage(attackRoll, label, hitSuccess, sound);
+            await this._sendAttackMessage(attackRoll, label, hitSuccess, sound);
 
             if (target) {
                 // auto checks/saves/damage
