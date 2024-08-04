@@ -241,7 +241,8 @@ export class CombatManager {
             if (variant !== 2) return;
 
             /**
-             * Utility to return the rows around the row retrieved from total, compensating for clamped 0/20.
+             * Utility to return the rows around the row retrieved from total, compensating for clamped 0/20. 
+             * Used when the character is specialized in unarmed combat and has 'chart bonuses' in which they can chose the result, up or down by +N
              * @param {string} mType
              * @param {number} total
              * @param {number} specializationRange
@@ -274,18 +275,27 @@ export class CombatManager {
             }
 
             /**
-             * Get wp specialization 'rank' for unarmed combat - if any
+             * Attempt to parse out the rank of prof. (aka specialization) for a particular unarmed combat.
+             * I greatly prefer the Action group approach, the catch being that you cannot bind a WP to an action.
+             * Therefore, if an action is passed in, I attempt to detect if the character is Prof. and extract the number of points dedicated.
+             * This is used to drive the chart bonus you get for being prof. in unarmed combat, and to drive the display of your various choices in that context.
              * @param {*} actor
              * @param {*} martialWeapon
              * @returns
              */
-            async function getSpecializedRange(actor, martialWeapon) {
+            async function getSpecializedRange(actor, actionOrWeapon) {
                 if (actor.isNPC) return 0;
 
-                for (const profItem of actor.proficiencies) {
-                    if (Object.values(profItem.system.appliedto).some((weapon) => weapon.id === martialWeapon?.id)) {
-                        return profItem.system.proficiencies?.cost || 1;
+                try {
+                    for (const profItem of actor.proficiencies) {
+                        if (Object.values(profItem.system.appliedto).some((weapon) => weapon.id === actionOrWeapon?.id)) {
+                            return profItem.system.proficiencies?.cost ?? 1;
+                        } else if (profItem.name.toLowerCase().includes(actionOrWeapon.sMartialCombat)) {
+                            return profItem.system.proficiencies?.cost ?? 1;
+                        }
                     }
+                } catch (e) {
+                    return 0;
                 }
                 return 0;
             }
@@ -293,7 +303,7 @@ export class CombatManager {
             const { actor, roll: attackRoll, action, weapon } = dice;
             const mType = action?.sMartialCombat || weapon?.sMartialCombat;
             const total = Math.min(Math.max(attackRoll.total, 0), 20);
-            const specializationRange = await getSpecializedRange(actor, weapon);
+            const specializationRange = await getSpecializedRange(actor, action || weapon);
             const rows = await getRowsAround(mType, total, specializationRange);
             const primaryRow = rows[total];
             const mainMove = primaryRow.move ? ` - <b>${utilitiesManager.capitalize(primaryRow.move)}</b>` : '';
