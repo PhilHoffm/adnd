@@ -4,9 +4,8 @@
 {{#if (and item.notLootable looting)}}
     {{!-- hide No-Drop items when looting --}}
 {{else}}
-    <li class="item item-entry flexrow reveal-hidden 
-        {{#if (eq item.type 'currency')}} inventory-currency-item {{/if}}" data-id="{{item.id}}"
-        data-item-id="{{item.id}}" data-magic="{{item.system.attributes.magic}}"
+    <li class="item item-entry flexrow reveal-hidden{{#if (eq item.type 'currency')}} inventory-currency-item {{/if}}{{#if item.system.quantity}} quantityNonZero{{else}} quantityZero{{/if}}"
+        data-id="{{item.id}}" data-item-id="{{item.id}}" data-magic="{{item.system.attributes.magic}}"
         data-identified="{{item.system.attributes.identified}}" data-location="{{item.system.location.state}}"
         data-name="{{item.name}}" data-type="{{item.type}}" data-loot="{{looting}}" data-uuid="{{item.uuid}}">
 
@@ -27,7 +26,7 @@
                                 lb)</a>{{/if}}
                         {{#if (and (eq item.type 'spell') (eq item.system.type "Arcane") )}}
                             {{#unless item.system.learned}}
-                               <a class="btn-learn-magic" style="color:crimson;">
+                                <a class="btn-learn-magic" style="color:crimson;">
                                     (<b>{{localize "ARS.notlearned"}}</b>)
                                 </a>
                             {{/unless}}
