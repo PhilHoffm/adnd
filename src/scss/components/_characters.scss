@@ -641,6 +641,10 @@
             background-color: #f44336;
         }
     }
+
+    .item-entry.quantityZero {
+        opacity: 0.35;
+    }
 }
 
 .carried-weight.actor-titles.flexrow {

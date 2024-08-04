@@ -290,7 +290,7 @@ button.chatCard-button.bulk {
   margin-right: -3px;
 }
 
-.filepicker .standard-form .form-group > label {
+.filepicker input {
   color: black !important;
 }
 
@@ -2469,7 +2469,7 @@ th.npc-data-label {
 .character .combat-stats .apr-remaining-label,
 .npc .combat-stats .apr-remaining-label,
 .lootable .combat-stats .apr-remaining-label {
-  margin-top: 10px;
+  margin-top: 9px;
 }
 .character .combat-stats .hp-value,
 .character .combat-stats .ac-value,
@@ -2901,6 +2901,9 @@ th.npc-data-label {
 }
 .item-list .item-provision .item-quantity-bar[data-quantity="0"] {
   background-color: #f44336;
+}
+.item-list .item-entry.quantityZero {
+  opacity: 0.35;
 }
 
 .carried-weight.actor-titles.flexrow {
