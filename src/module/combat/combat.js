@@ -77,7 +77,7 @@ export class CombatManager {
                     arAttacksPerRound,
                     index: 0,
                     remainingAttacks: arAttacksPerRound[0],
-                    currentRound                    
+                    currentRound,
                 };
             }
             // update/reset
@@ -98,7 +98,7 @@ export class CombatManager {
                         weaponId,
                         currentRound,
                         index,
-                        remainingAttacks                        
+                        remainingAttacks,
                     });
                 }
             }
@@ -119,12 +119,12 @@ export class CombatManager {
             // im leaving this in for now because it may come in handy later and its not doing any harm.
 
             // Get the actor and weapon
+            // Get the attacks per round tracking object
             const actor = dice.actor;
             const weapon = dice.item;
             const weaponId = weapon.id;
-
-            // Get the attacks per round tracking object
-            let attacksPerRoundTracking = await actor.getFlag('ars', 'attacksPerRoundTracking');
+            const attacksPerRoundTracking = await actor.getFlag('ars', 'attacksPerRoundTracking');
+            const differentWeapon = weaponId !== attacksPerRoundTracking?.weaponId;
 
             // If tracker doesn't exist, return
             if (!attacksPerRoundTracking) {
@@ -134,9 +134,8 @@ export class CombatManager {
 
             // notty remaining attacks
             const remainingAttacks = attacksPerRoundTracking.remainingAttacks;
-            if (remainingAttacks === 0) {
+            if (weaponId && remainingAttacks === 0) {
                 ui.notifications.notify(`You're out of attacks this round!`);
-
                 // Exit the function if no remaining attacks
                 return;
             }
@@ -145,7 +144,7 @@ export class CombatManager {
             // }
 
             // Check if the weapon has changed
-            if (weaponId !== attacksPerRoundTracking.weaponId) {
+            if (differentWeapon) {
                 // attacksPerRoundTracking.remainingAttacks = 0;
                 ui.notifications.notify(
                     `You're attacking with a different weapon than what you rolled init with - which forfiets your additional attacks.`
@@ -237,62 +236,94 @@ export class CombatManager {
          * @param {*} dice
          */
         async function makeAttack(dice) {
-            // variant 2 only
+            // Ensure the system variant is 2
             const variant = +game.ars.config.settings.systemVariant;
             if (variant !== 2) return;
 
-            const actor = dice.actor;
-            const attackRoll = dice.roll;
-            const sMartialCombat = dice.action.sMartialCombat;
+            /**
+             * Utility to return the rows around the row retrieved from total, compensating for clamped 0/20.
+             * @param {string} mType
+             * @param {number} total
+             * @param {number} range
+             * @returns {Promise<Object>}
+             */
+            async function getRowsAround(mType, total, range = 0) {
+                const clampedTotal = Math.min(Math.max(total, 0), 20);
+                let startRow = clampedTotal - range;
+                let endRow = clampedTotal + range;
+
+                // Adjust if out of bounds
+                if (startRow < 0) {
+                    endRow += Math.abs(startRow);
+                    startRow = 0;
+                }
+                if (endRow > 20) {
+                    startRow -= endRow - 20;
+                    endRow = 20;
+                }
+
+                // Ensure startRow is not less than 0 after adjustment
+                startRow = Math.max(startRow, 0);
+
+                const rows = {};
+                for (let i = startRow; i <= endRow; i++) {
+                    rows[i] = await _martialCombatTableLookup(mType, i);
+                }
+
+                return rows;
+            }
+
+            const { actor, roll: attackRoll, action, weapon } = dice;
+            const mType = action?.sMartialCombat || weapon?.sMartialCombat || '';
             const total = Math.min(Math.max(attackRoll.total, 0), 20);
-            const row = await _martialCombatTableLookup(sMartialCombat, total);
-            const move = row.move;
-            const damage = row.damage;
-            const KO = row.KO;
-            const breakHold = row.effect === 'Break';
-            const hold = row.effect === 'Restrained';
-            const data = {
-                move,
-                damage,
-                KO,
-                breakHold,
-                hold,
-            };
-            const title =
-                sMartialCombat === 'wrestling' ? 'Wrestling: ' : sMartialCombat === 'punching' ? 'Punching: ' : 'Martial Arts ';
-            const wrestleData =
-                sMartialCombat === 'wrestling'
-                    ? `<div><b>Hold:</b> ${data.hold}</div><div><b>Break Hold:</b> ${data.breakHold}</div>`
-                    : ``;
-            const speaker = ChatMessage.getSpeaker({ actor: actor });
-            const roll = await new Roll('1d100').roll({ async: true });
+            const rows = await getRowsAround(mType, total);
+            const primaryRow = rows[total];
+            const mainMove = primaryRow.move ? ` - <b>${utilitiesManager.capitalize(primaryRow.move)}</b>` : '';
 
-            // 3d dice support
-            if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
+            const contentParts = [];
+            contentParts.push(`<div class="mc-header"><h3>${utilitiesManager.capitalize(mType)}${mainMove}</h3></div>`);
+            contentParts.push(`<div class="mc-row"><b>Total: ${total}</b></div>`);
 
-            // is target unconscious check
-            const unconscious = roll._total <= data.KO;
+            for (const key in rows) {
+                const row = rows[key];
+                const isPrimaryRow = parseInt(key) === total;
+                const rowClass = isPrimaryRow ? 'mc-primary-row' : 'mc-row';
 
-            // send results to chat
+                const name = row.move
+                    ? `<b>${utilitiesManager.capitalize(row.move)}:</b> <i>${utilitiesManager.capitalize(row.move)}</i>, `
+                    : '';
+                const damage = row.damage ? `<b><a>Damage:</a></b> <i>${utilitiesManager.capitalize(row.damage)}</i>, ` : '';
+                const KO = row.KO ? `<b>KO%:</b> <i>${row.KO}</i>, ` : '';
+                const hold = mType === 'wrestling' && row.effect === 'Restrained' ? '<b>Hold:</b> <i>true</i>, ' : '';
+                const breakHold = mType === 'wrestling' && row.effect === 'Break' ? '<b>Break Hold:</b> <i>true</i>' : '';
+
+                contentParts.push(`<div class="${rowClass}">${name} ${damage} ${KO} ${hold} ${breakHold}</div>`);
+            }
+
+            if (mType === 'overbear') {
+                contentParts.push(`<div class="mc-row"><b>You were successful in taking down your opponent!</b></div>`);
+            }
+
+            if (mType !== 'overbear' && primaryRow.KO) {
+                const roll = await new Roll('1d100').roll({ async: true });
+                if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
+                const knockoutMessage =
+                    roll._total <= primaryRow.KO
+                        ? '<div class="mc-knockout-message">Target has been knocked <a>Unconscious</a>!</div>'
+                        : '';
+                contentParts.push(`<div class="mc-row"><b>K.O. Roll Result:</b> <i>${roll._total}</i></div>${knockoutMessage}`);
+            }
+
             ChatMessage.create({
-                speaker: speaker,
-                content: `<div class="flexcol" >
-                <div class="" style="text-align: center;"> <h3>${title}<b>${utilitiesManager.capitalize(
-                    data.move
-                )}</b></h3></div> 
-                <div><b>Damage:</b> <a class="martial-damage" data-actorid="${actor.id}">${
-                    data.damage
-                }</a></div>                
-                <div><b>KO%:</b> ${data.KO}</div>    
-                ${unconscious ? '<div>You have been knocked Unconscious</div>' : ''}        
-                ${wrestleData}                
-                <div class="non-owner-only-view" > ${game.i18n.localize('ARS.unknownAction')}</div>
-            </div>`,
+                speaker: ChatMessage.getSpeaker({ actor }),
+                content: `<div class="martial-combat-card flexcol">${contentParts.join(
+                    ''
+                )}<div class="mc-non-owner-only-view">${game.i18n.localize('ARS.unknownAction')}</div></div>`,
                 flags: {
                     world: {
                         context: {
                             action: dice.action,
-                            actorUuid: dice.actor.uuid,
+                            actorUuid: actor.uuid,
                             itemUuid: dice.item.uuid,
                         },
                     },
@@ -301,6 +332,8 @@ export class CombatManager {
         }
 
         async function applyDamage(actorId) {
+            // todo: I want the chat card data to have clickable damage, since its entirely dependant upon the result of the table
+            // todo: all details that can do something should be clickable liinks
             // const sourceActor = game.actors.get(actorId);
             // const diceWeaponDamage = await new ARSDice(sourceActor, sourceItem, { event: event }).makeDamageRoll(
             //     true
@@ -314,7 +347,7 @@ export class CombatManager {
          * @param {*} actor
          * @returns
          */
-        async function getAttackPenaltyWrestlingArmor(actor) {
+        async function getWrestleInArmorMod(actor) {
             // variant 2 only
             const variant = +game.ars.config.settings.systemVariant;
             if (variant !== 2) return undefined;
@@ -344,64 +377,63 @@ export class CombatManager {
             else return { formula: ['@wrestleInArmor'], rollData: { wrestleInArmor: wrestlePenalty } };
         }
 
-        // todo: incomplete overbear system - later
-        async function doOverbear(actor) {
-            const dndSizes = {
-                T: 1, // Tiny
-                tiny: 1,
-                S: 2, // Small
-                small: 2,
-                M: 3, // Medium
-                medium: 3,
-                L: 4, // Large
-                large: 4,
-                H: 5, // Huge
-                huge: 5,
-                G: 6, // Gargantuan
-                gargantuan: 6,
-            };
+        /**
+         * @summary Get size difference when attempting overbear and return modifiers
+         * @param {*} actor
+         * @returns
+         */
+        async function getSizeModifier(actor, target) {
+            // no target, wtf you doing?
+            if (!target) return;
 
             // Async function to get an actor's size
-            function getActorSize(actor) {
-                const sizeKey = actor.system.traits.size; // Adjust the path to the size property if needed
-                return dndSizes[sizeKey] || null; // Return the size value or null if not found
-            }
-
-            // Async function to calculate the hit modifier based on size difference
-            function calculateHitModifier(actor, target) {
-                const actorSize = getActorSize(actor);
-                const targetSize = getActorSize(target);
-
-                if (actorSize === null || targetSize === null) {
-                    console.log('Size not found for actor or target.');
-                    return null;
+            const getActorSize = (actor) => {
+                const sizes = {
+                    T: { name: 'tiny', value: 1 },
+                    S: { name: 'small', value: 2 },
+                    M: { name: 'medium', value: 3 },
+                    L: { name: 'large', value: 4 },
+                    H: { name: 'huge', value: 5 },
+                    G: { name: 'gargantuan', value: 6 },
+                };
+                const size = actor.system.attributes.size || 'M';
+                let sizeNumber = 3; // Default to Medium if size not found
+                for (const [abbreviation, sizeData] of Object.entries(sizes)) {
+                    if (size.includes(sizeData.name) || size.includes(abbreviation)) {
+                        sizeNumber = sizeData.value;
+                        break; // Exit the loop once the size is found
+                    }
                 }
-
-                const sizeDifference = actorSize - targetSize;
-                const hitModifier = sizeDifference * -4;
-
-                return hitModifier;
-            }
+                return sizeNumber;
+            };
+            const actorSize = getActorSize(actor);
+            const targetSize = getActorSize(target);
+            const sizeDifference = actorSize - targetSize;
+            const sizeModifier = sizeDifference * 4;
+            if (sizeModifier === 0) return undefined;
+            else return { formula: ['@sizeModifier'], rollData: { sizeModifier: sizeModifier } };
         }
 
         /**
          * @summary Extrapolate the currect martial type from the actions properties (must be exact name), else return false
          * @private
-         * @param {*} action
+         * @param {*} actionOrWeapon
          * @returns
          */
-        async function getMartialProperties(action) {
+        async function getMartialProperties(actionOrWeapon) {
             // variant 2 only
             const variant = +game.ars.config.settings.systemVariant;
             if (variant !== 2) return false;
 
-            const properties = action?.properties || [''];
+            const properties = actionOrWeapon?.properties || actionOrWeapon.system?.attributes?.properties || [''];
             return properties.includes('wrestling')
                 ? 'wrestling'
                 : properties.includes('punching')
                 ? 'punching'
                 : properties.includes('martialArts')
                 ? 'martialArts'
+                : properties.includes('overbear')
+                ? 'overbear'
                 : false;
         }
 
@@ -430,7 +462,8 @@ export class CombatManager {
         return {
             makeAttack,
             applyDamage,
-            getAttackPenaltyWrestlingArmor,
+            getWrestleInArmorMod,
+            getSizeModifier,
             getMartialProperties,
         };
     }

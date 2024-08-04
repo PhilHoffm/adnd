@@ -69,6 +69,11 @@
                                 <div class="action-block-images">
                                     <img src="{{action.img}}" width="24" height="24" />
                                 </div>
+
+                                {{!-- action name --}}
+                                <div class="action-type-name">{{ capfirst action.name }}</div>
+
+                                {{!-- action type --}}
                                 <div class="action-type">{{ capfirst action.type }}</div>
 
                                 {{#if (eq action.type 'use') }}

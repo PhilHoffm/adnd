@@ -261,8 +261,7 @@ export class ARSActiveEffectConfig extends ActiveEffectConfig {
             title: 'EFFECT.ConfigTitle',
             template: 'systems/ars/templates/effects/active-effect-config.hbs',
             width: 560,
-            height: 'auto',
-            // height: "340",
+            height: 340,
             resizable: true,
             tabs: [{ navSelector: '.tabs', contentSelector: 'form', initial: 'details' }],
         });

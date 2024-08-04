@@ -577,3 +577,30 @@ li.chat-message.message.flexcol.whisper.blind::before {
 button.chatCard-button {
     margin-bottom: 2px;
 }
+
+.martial-combat-card {
+    .mc-header {
+        text-align: center;
+        padding: 5px;
+    }
+
+    .mc-row,
+    .mc-primary-row,
+    .mc-knockout-message {
+        padding: 5px;
+        border-radius: 8px;
+    }
+
+    .mc-primary-row {
+        background-color: #ffd699;
+    }
+
+    .mc-knockout-message {
+        background-color: #ff6666;
+        font-weight: bold;         
+    }
+
+    .mc-non-owner-only-view {
+        display: none; // or any other styles you want to apply
+    }
+}

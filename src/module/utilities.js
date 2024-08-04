@@ -3244,6 +3244,9 @@ export async function initCodeMirror(container) {
 
         // set instance to node
         textarea.codemirrorInstance = cmInstance;
+
+        // format on open
+        btnFormat.click();
     });
 
     // tag as completed so that it never double initializes
