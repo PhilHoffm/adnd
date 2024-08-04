@@ -290,7 +290,7 @@ button.chatCard-button.bulk {
   margin-right: -3px;
 }
 
-.filepicker .standard-form .form-group > label {
+.filepicker input {
   color: black !important;
 }
 
@@ -2469,7 +2469,7 @@ th.npc-data-label {
 .character .combat-stats .apr-remaining-label,
 .npc .combat-stats .apr-remaining-label,
 .lootable .combat-stats .apr-remaining-label {
-  margin-top: 10px;
+  margin-top: 9px;
 }
 .character .combat-stats .hp-value,
 .character .combat-stats .ac-value,
@@ -2901,6 +2901,9 @@ th.npc-data-label {
 }
 .item-list .item-provision .item-quantity-bar[data-quantity="0"] {
   background-color: #f44336;
+}
+.item-list .item-entry.quantityZero {
+  opacity: 0.35;
 }
 
 .carried-weight.actor-titles.flexrow {
@@ -3771,6 +3774,27 @@ li.chat-message.message.flexcol.whisper.blind::before {
 
 button.chatCard-button {
   margin-bottom: 2px;
+}
+
+.martial-combat-card .mc-header {
+  text-align: center;
+  padding: 5px;
+}
+.martial-combat-card .mc-row,
+.martial-combat-card .mc-primary-row,
+.martial-combat-card .mc-knockout-message {
+  padding: 5px;
+  border-radius: 8px;
+}
+.martial-combat-card .mc-primary-row {
+  background-color: #ffd699;
+}
+.martial-combat-card .mc-knockout-message {
+  background-color: #ff6666;
+  font-weight: bold;
+}
+.martial-combat-card .mc-non-owner-only-view {
+  display: none;
 }
 
 .character table,
