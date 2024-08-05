@@ -306,7 +306,7 @@ export class CombatManager {
                     },
                 },
                 system: {
-                    damageType: 'slashing',
+                    damageType: 'bludgeoning',
                     damage: primaryDamage,
                     targetUuid: target.document.actorId,
                 },
