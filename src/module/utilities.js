@@ -1239,57 +1239,62 @@ export async function getPackItems(objectType = 'Item', isGM = false) {
  *
  * Check to see if using speed to initiative, if they've already roll, then roll initiative
  *
- * @param {*} actor
- * @param {*} item
+ * @param {Object} actor
+ * @param {Object} item
+ * @param {Object} action
  * @returns
  */
-export async function rollInitiativeWithSpeed(actor, item, manualRoll = false) {
+export async function rollInitiativeWithSpeed(actor, item, manualRoll = false, actionGroup = undefined) {
     const variant = game.ars.config.settings.systemVariant;
-    // console.log('utilities.js rollInitiativeWithSpeed', {
-    //     actor,
-    //     item,
-    //     manualRoll,
-    // });
     const initiativeUseSpeed = game.settings.get('ars', 'initiativeUseSpeed');
     if (initiativeUseSpeed && item && actor.getCombatant() && (!actor.initiative || (actor.initiative && manualRoll))) {
         const combatant = actor.getCombatant();
-        // const combat = combatant?.combat;
-        // // console.log(`rollInitiativeWithSpeed=>`, { combat, combatant });
-        // // don't let them roll initiative with speed if round already started.
-        // if (!combat.getFlag('ars', 'beginningOfRound')) {
-        //     ui.notifications.warn('Round has already started, you can only use general initiative roll.');
-        //     return false;
-        // }
         let initSpeed = 0;
-        switch (item.type) {
-            case 'weapon':
-                //TODO: Apply prof mods to speeds?
-                // for whatever reason v0/v1 do not use weapon speed
-                if (variant != 0 || variant != 1) initSpeed = parseInt(item.system.attack.speed) || 0;
-                break;
-            case 'spell':
-                const spellCastInit = parseInt(item.system.castingTime);
-                if (Number(item.system.castingTime) || spellCastInit === 0) initSpeed = spellCastInit;
-                // assume its 1 round, turn/hour/etc so it doesn't really need a speed cept last.
-                else initSpeed = 99;
-                break;
+        if (!actionGroup) {
+            switch (item.type) {
+                case 'weapon':
+                    //TODO: Apply prof mods to speeds?
+                    // for whatever reason v0/v1 do not use weapon speed
+                    if (variant != 0 || variant != 1) initSpeed = parseInt(item.system.attack.speed) || 0;
+                    break;
+                case 'spell':
+                    const spellCastInit = parseInt(item.system.castingTime);
+                    if (Number(item.system.castingTime) || spellCastInit === 0) initSpeed = spellCastInit;
+                    // assume its 1 round, turn/hour/etc so it doesn't really need a speed cept last.
+                    else initSpeed = 99;
+                    break;
 
-            default:
-                return false;
-                break;
+                default:
+                    return false;
+                    break;
+            }
+        } else {
+            initSpeed = actionGroup.speed || 1;
         }
+        let actionText = `${item.type === 'spell' ? 'Casting' : 'Attack with'} ${
+            item.system.attributes.identified ? item.name : item.alias ? item.alias : 'weapon'
+        }`;
+        let actionFlavor = `Initiative for ${
+            item.system.attributes.identified ? item.name : item.alias ? item.alias : 'weapon'
+        }`;
+        if (actionGroup) {
+            actionText = `${actionGroup.name}`;
+            actionFlavor = `Initiative for ${actionGroup.name}`;
+        }
+
         await rollCombatantInitiative(combatant, combatant.combat, event.ctrlKey, {
             initSpeedMod: initSpeed,
             useSpeed: true,
+            useAction: actionGroup != undefined,
             useWeapon: item.type === 'weapon',
             useSpell: item.type === 'spell',
             casting: item.type === 'spell',
             question: 'Modifier',
             title: 'Initiative',
-            flavor: `Initiative for ${item.system.attributes.identified ? item.name : item.alias ? item.alias : 'weapon'}`,
-            action: `${item.type === 'spell' ? 'Casting' : 'Attack with'} ${
-                item.system.attributes.identified ? item.name : item.alias ? item.alias : 'weapon'
-            }`,
+            flavor: actionFlavor,
+            actionText: actionText,
+            // action: action,
+            actionGroup: actionGroup,
             img: item.img,
             item: item,
         });
@@ -1321,7 +1326,7 @@ export async function rollCombatantInitiative(
         title: 'Initiative',
         flavor: 'Rolling Initiative',
         formula: undefined,
-        action: game.i18n.localize('ARS.dialog.actionDefault'),
+        actionText: game.i18n.localize('ARS.dialog.actionDefault'),
         img: 'systems/ars/icons/general/d10.webp',
         item: undefined,
     }
@@ -1340,7 +1345,7 @@ export async function rollCombatantInitiative(
         ui.notifications.warn(`You cannot roll initiative more than once.`);
         return;
     }
-    const dialogOptions = { actionText: initOptions.action };
+    const dialogOptions = { actionText: initOptions.actionText };
     const init = ctrlKey
         ? {
               mod: 0,
@@ -1367,8 +1372,8 @@ export async function rollCombatantInitiative(
     const initFormula = combatant._getInitiativeFormula();
     let formula = initOptions.formula ? initOptions.formula : `${initFormula}`;
     // do this incase they adjusted.
-    if (init.action) {
-        initOptions.action = init.action;
+    if (init.actionText) {
+        initOptions.actionText = init.actionText;
     }
 
     if (initOptions.useSpeed) {
@@ -1378,7 +1383,9 @@ export async function rollCombatantInitiative(
             //store some values and reuse during automated rolls as "default" weapon
             combatant.token.setFlag('world', 'lastInitiativeFormula', formula);
             combatant.token.setFlag('world', 'lastInitiativeMod', initOptions.initSpeedMod);
-            combatant.token.setFlag('world', 'init.action', initOptions.action);
+            combatant.token.setFlag('world', 'init.actionText', initOptions.actionText);
+        } else if (initOptions.useAction) {
+            combatant.token.setFlag('world', 'init.actionText', initOptions.actionText);
         }
     }
 
@@ -1420,7 +1427,7 @@ export async function rollCombatantInitiative(
         messageOptions: { img: initOptions.img, rawformula: formula, flavor: initOptions.flavor, rollMode: init.rollMode },
     });
     if (initOptions.action) {
-        combatant.setFlag('world', 'init.action', initOptions.action);
+        combatant.setFlag('world', 'init.actionText', initOptions.actionText);
     }
     // dont update turn if combat is already progressed past first person
     if (startingTurnIndex && !beginningOfRound) {
