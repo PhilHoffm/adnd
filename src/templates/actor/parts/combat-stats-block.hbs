@@ -23,7 +23,7 @@
                     <div class="flexrow armor-damage">
                         {{!-- <div>Dmg:</div> --}}
                         <div id="progress-container"
-                            data-tooltip="Armor Damage: Display the total percent of damage for all equipped armor and shields">
+                            data-tooltip="{{actor.system.armorClass.armorDamageTooltip}}">
                             <div id="progress-bar"
                                 style="{{#if actor.system.armorClass.armorDamage}}{{progressBar actor.system.armorClass.armorDamage}}{{/if}}">
                                 {{actor.system.armorClass.armorDamage}}%
@@ -90,29 +90,19 @@
             {{/if}}
         </div>
 
-        {{!-- attacks per round <widget /helper>--}}
+        {{!-- attacks per round <widget/helper>--}}
         {{#if actor.inCombat}}
-            <div class="flexrow attacks-per-round-stats">
+        <div class="flexrow attacks-per-round-stats">
 
-                {{!-- #attacks readout --}}
-                <label class="sword-icon" data-tooltip="Predicted remaining attacks">
-                    <div class="apr-remaining-label" style="font-size: 1.1em;"> {{ localize "ARS.attacks.attacks" }}
-                    </div>
-                    <div class="apr-value">
-                        {{actor.flags.ars.attacksPerRoundTracking.remainingAttacks}}
-                    </div>
-                </label>
-
-                {{!-- attack rate display :(()) --}}
-                {{!-- <div class="flexcol combat-stats-breakdown">
-                <div class="flexrow apr-header" style="align-items: end;">
-                    {{ localize "ARS.attacks.atkrnd" }}
+            {{!-- #attacks readout --}}
+            <label class="sword-icon" data-tooltip="Predicted remaining attacks {{actor.flags.ars.attacksPerRoundTracking.atksRndTooltip}}">
+                <div class="apr-remaining-label" style="font-size: 1.1em;"> {{ localize "ARS.attacks.attacks" }}
                 </div>
-                <div class="flexrow" data-tooltip="Best Attack Rate" style="align-items: start;">
-                    <div>{{actor.flags.ars.attacksPerRoundTracking.attacksPerRoundDisplay}}</div>
-                </div>                
-            </div> --}}
-            </div>
+                <div class="apr-value">
+                    {{actor.flags.ars.attacksPerRoundTracking.remainingAttacks}}
+                </div>
+            </label>             
+        </div>
         {{/if}}
     </div>
 </div>

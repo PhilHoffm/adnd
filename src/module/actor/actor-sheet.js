@@ -1008,8 +1008,7 @@ export class ARSActorSheet extends ActorSheet {
 
             // rollable ability based skill checks
             btnAbilitySkillCheck.click((event) => {
-                // todo: open doors has two seperate rolls
-                // I could put target values into an array and just roll both or allow some type of choice
+                // todo: open doors has two seperate rolls                 
                 const element = event.currentTarget;
                 const field = element.getAttribute('data-field');
                 const systemVariant = parseInt(game.ars.config.settings.systemVariant);
@@ -1017,14 +1016,15 @@ export class ARSActorSheet extends ActorSheet {
                 let rollFormula = 'd100';
                 let rollType = 'descending';
                 let name = '';
-
-                // todo: localization of names ?
+                let icon = '';                
                 switch (field) {
                     case 'bendbars':
                         name = 'Bend Bars';
+                        icon = `icons/environment/settlement/city-gate.webp`;
                         break;
                     case 'open':
                         name = 'Open Doors';
+                        icon = `icons/environment/wilderness/tomb-entrance.webp`;
                         const strengthValue = this.actor.computedStrengthValue;
                         const strengthData = ARS.strengthTable[systemVariant][strengthValue];
                         const openDoorData = strengthData[4];
@@ -1043,12 +1043,15 @@ export class ARSActorSheet extends ActorSheet {
                         break;
                     case 'survival':
                         name = 'Resurrection Survival';
+                        icon = `icons/magic/holy/angel-winged-humanoid-blue.webp`;
                         break;
                     case 'shock':
                         name = 'System Shock';
+                        icon = `icons/skills/wounds/injury-pain-body-orange.webp`;
                         break;
                     case 'chance':
                         name = 'Learn Spell';
+                        icon = `icons/skills/trades/academics-book-study-purple.webp`;
                         break;
                 }
 
@@ -1058,6 +1061,7 @@ export class ARSActorSheet extends ActorSheet {
                 const itemData = {
                     name: name,
                     type: 'skill',
+                    img: icon,
                     system: {
                         features: {
                             type: rollType,

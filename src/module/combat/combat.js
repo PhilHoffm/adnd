@@ -61,13 +61,13 @@ export class CombatManager {
                 this.reset(combatant.actor);
                 return;
             }
-
+            
             const mostFirst = +game.ars.config.settings.systemVariant !== 2;
             const currentRound = game.combat?.round || 1;
             const weaponId = initOptions?.item.id;
             const weaponAttacksPerRounds = combatant.actor.getBestAttackRate(initOptions?.item);
             const arAttacksPerRound = combatant.actor.calculateAttacksPer(weaponAttacksPerRounds, mostFirst);
-            // const attacksPerRoundDisplay = initOptions?.item.bestAttackRate;
+            const atksRndTooltip = `: ${initOptions?.item.name} @ ${initOptions?.item.bestAttackRate}`;
             let attacksPerRoundTracking = await combatant.actor.getFlag('ars', 'attacksPerRoundTracking');
 
             // new tracking object
@@ -78,6 +78,7 @@ export class CombatManager {
                     index: 0,
                     remainingAttacks: arAttacksPerRound[0],
                     currentRound,
+                    attacksPerRoundDisplay: atksRndTooltip
                 };
             }
             // update/reset
@@ -99,6 +100,7 @@ export class CombatManager {
                         currentRound,
                         index,
                         remainingAttacks,
+                        atksRndTooltip
                     });
                 }
             }
@@ -227,7 +229,6 @@ export class CombatManager {
      * @returns various functions which drive the system
      */
     static martialCombat() {
-
         // private debug bit
         const _debug = false;
 
@@ -291,7 +292,7 @@ export class CombatManager {
                 contentParts.push(`<div class="mc-row"><b>K.O. Roll Result:</b> <i>${roll._total}</i></div>${knockoutMessage}`);
             }
 
-            ChatMessage.create({
+            return ChatMessage.create({
                 speaker: ChatMessage.getSpeaker({ actor }),
                 content: `<div class="martial-combat-card flexcol">${contentParts.join(
                     ''
