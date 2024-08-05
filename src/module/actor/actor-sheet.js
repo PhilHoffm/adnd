@@ -674,7 +674,7 @@ export class ARSActorSheet extends ActorSheet {
                         const token = this.actor.getToken();
                         if (token) {
                             token.setFlag('world', 'lastInitiativeFormula', `${initFormula} + ${item.system.attack.speed}`);
-                            token.setFlag('world', 'init.action', `Attacking with ${item.name}`);
+                            token.setFlag('world', 'init.actionText', `Attacking with ${item.name}`);
                             ui.notifications.notify('Set default attack for combat rounds.');
                         }
                     } else {
@@ -2284,7 +2284,7 @@ export class ARSActorSheet extends ActorSheet {
     // }
 
     async _actionChatRoll(event) {
-        // console.log('actor-sheet.js _actionChatRoll', { event });
+        console.log('actor-sheet.js _actionChatRoll', { event });
         const li = event.currentTarget.closest('li');
         const actionGroupId = li.dataset.actionGroupId;
         const itemId = li.dataset.sourceitemId;
@@ -2307,9 +2307,12 @@ export class ARSActorSheet extends ActorSheet {
             event,
         };
 
-        // const actionSource = item ? item : this.actor;
+        // if using initiativeUseSpeed and actor has not rolled initiative, will trigger roll with casttime or speed factor
+        if (!(await utilitiesManager.rollInitiativeWithSpeed(this.actor, item, event.ctrlKey, actionGroup))) {
+            // const actionSource = item ? item : this.actor;
 
-        this.actor._chatRoll(context, source);
+            this.actor._chatRoll(context, source);
+        }
     }
 
     /**

@@ -485,10 +485,10 @@ export class ARSCombat extends Combat {
             CombatManager.attacksPerRoundTracker().updateTracking(actor, true);
 
             // clear saveCache
-            this.processOneRoundFlags(entry);             
+            this.processOneRoundFlags(entry);
 
             // clear init.action from last round
-            entry.unsetFlag('world', 'init.action');
+            entry.unsetFlag('world', 'init.actionText');
         });
     }
 
@@ -575,7 +575,7 @@ export class ARSCombat extends Combat {
                     if (c.isOwner && c.isNPC && c.initiative === null) {
                         const lastInitiativeFormula = c.token.getFlag('world', 'lastInitiativeFormula');
                         const lastInitiativeMod = c.token.getFlag('world', 'lastInitiativeMod');
-                        const lastAction = c.token.getFlag('world', 'init.action');
+                        const lastAction = c.token.getFlag('world', 'init.actionText');
                         let formula = lastInitiativeFormula ? lastInitiativeFormula : c._getInitiativeFormula();
                         if (!lastInitiativeFormula && Number(systemVariant) === 2) formula += ' + @initSizeMod';
                         // speedfactor: initOptions.initSpeedMod,
@@ -584,7 +584,7 @@ export class ARSCombat extends Combat {
                             formula: formula,
                             initSpeedMod: lastInitiativeMod,
                             rollMode: 'blindroll',
-                            action: lastAction ? lastAction : 'Automated-Initiative',
+                            actionText: lastAction ? lastAction : 'Automated-Initiative',
                         });
                     }
                 }
@@ -660,9 +660,9 @@ export class ARSCombat extends Combat {
             // next Combatants Turn
             if (game.user.isDM) {
                 const combatant = this.combatant;
-                let actionText = combatant.getFlag('world', 'init.action');
+                let actionText = combatant.getFlag('world', 'init.actionText');
                 // for npc version of this...(we persist theirs for dm benefit)
-                if (!actionText) actionText = combatant.token.getFlag('world', 'init.action');
+                if (!actionText) actionText = combatant.token.getFlag('world', 'init.actionText');
                 const turnDescription = actionText ? actionText : 'General action';
                 const chatOptions = {
                     rollMode: token.actor.type === 'character' ? game.settings.get('core', 'rollMode') : 'gmroll',
@@ -685,7 +685,6 @@ export class ARSCombat extends Combat {
      * @returns {Promise<Combat>}
      */
     async endCombat() {
-        
         // #attacks tracking - end attack per round tracking - clean ALL data from combatants <flags>
         CombatManager.attacksPerRoundTracker().end(this);
 
