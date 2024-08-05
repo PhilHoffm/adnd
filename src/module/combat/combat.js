@@ -227,6 +227,10 @@ export class CombatManager {
      * @returns various functions which drive the system
      */
     static martialCombat() {
+
+        // private debug bit
+        const _debug = false;
+
         /**
          * @summary Perform entire martial combat stack if attack is successful.
          *          This encompasses getting the correct martial combat type/result from table based on total from roll
@@ -235,10 +239,80 @@ export class CombatManager {
          *
          * @param {*} dice
          */
-        async function makeAttack(dice) {
-            // Ensure the system variant is 2
+        async function makeAttack(dice, target) {
+            // variant 2 only
             const variant = +game.ars.config.settings.systemVariant;
             if (variant !== 2) return;
+
+            const { actor, roll: attackRoll, action, weapon } = dice;
+            const mType = action?.sMartialCombat || weapon?.sMartialCombat;
+            const total = Math.min(Math.max(attackRoll.total, 0), 20);
+            const specializationRange = await getSpecializedRange(actor, action || weapon);
+            const rows = await getRowsAround(mType, total, specializationRange);
+            const primaryRow = rows[total];
+            const primaryDamage = -primaryRow.damage;
+            const mainMove = primaryRow.move ? ` - <b>${utilitiesManager.capitalize(primaryRow.move)}</b>` : '';
+            const showKO = mType !== 'wrestling' && mType !== 'overbear';
+            const contentParts = [
+                `<div class="mc-header"><h3>${utilitiesManager.capitalize(mType)}${mainMove}</h3></div>`,
+                `<div class="mc-row"><b>Total: ${total}</b></div>`,
+            ];
+
+            for (const key in rows) {
+                const row = rows[key];
+                const isPrimaryRow = parseInt(key) === total;
+                const rowClass = isPrimaryRow ? 'mc-primary-row' : 'mc-row';
+
+                const name = row.move
+                    ? `<b>${utilitiesManager.capitalize(row.move)}:</b> <i>${utilitiesManager.capitalize(row.move)}</i>, `
+                    : '';
+                const damage = row.damage ? `<b><a>Damage:</a></b> <i>${utilitiesManager.capitalize(row.damage)}</i>, ` : '';
+                const KO = showKO && row.KO ? ` <b>KO%:</b> <i>${row.KO}</i>, ` : '';
+                const hold = mType === 'wrestling' && row.effect === 'Restrained' ? '<b>Hold:</b> <i>true</i>, ' : '';
+                const breakHold = mType === 'wrestling' && row.effect === 'Break' ? '<b>Break Hold:</b> <i>true</i>' : '';
+
+                if (mType !== 'overbear') {
+                    contentParts.push(`<div class="${rowClass}">${name}${damage}${KO}${hold}${breakHold}</div>`);
+                }
+            }
+
+            if (mType === 'overbear') {
+                contentParts.push(`<div class="mc-primary-row"><b>Successfully took down Opponent!</b></div>`);
+            }
+
+            if (showKO && primaryRow.KO) {
+                const roll = await new Roll('1d100').roll({ async: true });
+                if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
+
+                const knockoutMessage =
+                    roll._total <= primaryRow.KO
+                        ? '<div class="mc-knockout-message">Target has been knocked <a>Unconscious</a>!</div>'
+                        : '';
+                contentParts.push(`<div class="mc-row"><b>K.O. Roll Result:</b> <i>${roll._total}</i></div>${knockoutMessage}`);
+            }
+
+            ChatMessage.create({
+                speaker: ChatMessage.getSpeaker({ actor }),
+                content: `<div class="martial-combat-card flexcol">${contentParts.join(
+                    ''
+                )}<div class="mc-non-owner-only-view">${game.i18n.localize('ARS.unknownAction')}</div></div>`,
+                flags: {
+                    world: {
+                        context: {
+                            action: dice.action,
+                            actorUuid: actor.uuid,
+                            itemUuid: dice.item.uuid,
+                        },
+                    },
+                },
+                system: {
+                    damageType: 'slashing',
+                    damage: primaryDamage,
+                    targetUuid: target.document.actorId,
+                },
+            });
+
+            // #region utilities
 
             /**
              * Utility to return the rows around the row retrieved from total, compensating for clamped 0/20.
@@ -263,9 +337,7 @@ export class CombatManager {
                     endRow = 20;
                 }
 
-                // Ensure startRow is not less than 0 after adjustment
                 startRow = Math.max(startRow, 0);
-
                 const rows = {};
                 for (let i = startRow; i <= endRow; i++) {
                     rows[i] = await _martialCombatTableLookup(mType, i);
@@ -300,76 +372,7 @@ export class CombatManager {
                 return 0;
             }
 
-            const { actor, roll: attackRoll, action, weapon } = dice;
-            const mType = action?.sMartialCombat || weapon?.sMartialCombat;
-            const total = Math.min(Math.max(attackRoll.total, 0), 20);
-            const specializationRange = await getSpecializedRange(actor, action || weapon);
-            const rows = await getRowsAround(mType, total, specializationRange);
-            const primaryRow = rows[total];
-            const mainMove = primaryRow.move ? ` - <b>${utilitiesManager.capitalize(primaryRow.move)}</b>` : '';
-            const showKO = mType !== 'wrestling' && mType !== 'overbear';
-            const contentParts = [];
-            contentParts.push(`<div class="mc-header"><h3>${utilitiesManager.capitalize(mType)}${mainMove}</h3></div>`);
-            contentParts.push(`<div class="mc-row"><b>Total: ${total}</b></div>`);
-
-            for (const key in rows) {
-                const row = rows[key];
-                const isPrimaryRow = parseInt(key) === total;
-                const rowClass = isPrimaryRow ? 'mc-primary-row' : 'mc-row';
-
-                const name = row.move
-                    ? `<b>${utilitiesManager.capitalize(row.move)}:</b> <i>${utilitiesManager.capitalize(row.move)}</i>, `
-                    : '';
-                const damage = row.damage ? `<b><a>Damage:</a></b> <i>${utilitiesManager.capitalize(row.damage)}</i>, ` : '';
-                const KO = showKO && row.KO ? ` <b>KO%:</b> <i>${row.KO}</i>, ` : '';
-                const hold = mType === 'wrestling' && row.effect === 'Restrained' ? '<b>Hold:</b> <i>true</i>, ' : '';
-                const breakHold = mType === 'wrestling' && row.effect === 'Break' ? '<b>Break Hold:</b> <i>true</i>' : '';
-
-                if (mType !== 'overbear') {
-                    contentParts.push(`<div class="${rowClass}">${name} ${damage}${KO}${hold} ${breakHold}</div>`);
-                }
-            }
-
-            if (mType === 'overbear') {
-                contentParts.push(`<div class="mc-primary-row"><b>Successfully took down Opponent!</b></div>`);
-            }
-
-            // roll knockout for punching and martial arts
-            if (showKO && primaryRow.KO) {
-                const roll = await new Roll('1d100').roll({ async: true });
-                if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
-                const knockoutMessage =
-                    roll._total <= primaryRow.KO
-                        ? '<div class="mc-knockout-message">Target has been knocked <a>Unconscious</a>!</div>'
-                        : '';
-                contentParts.push(`<div class="mc-row"><b>K.O. Roll Result:</b> <i>${roll._total}</i></div>${knockoutMessage}`);
-            }
-            ChatMessage.create({
-                speaker: ChatMessage.getSpeaker({ actor }),
-                content: `<div class="martial-combat-card flexcol">${contentParts.join(
-                    ''
-                )}<div class="mc-non-owner-only-view">${game.i18n.localize('ARS.unknownAction')}</div></div>`,
-                flags: {
-                    world: {
-                        context: {
-                            action: dice.action,
-                            actorUuid: actor.uuid,
-                            itemUuid: dice.item.uuid,
-                        },
-                    },
-                },
-            });
-        }
-
-        async function applyDamage(actorId) {
-            // todo: I want the chat card data to have clickable damage, since its entirely dependant upon the result of the table
-            // todo: all details that can do something should be clickable liinks
-            // const sourceActor = game.actors.get(actorId);
-            // const diceWeaponDamage = await new ARSDice(sourceActor, sourceItem, { event: event }).makeDamageRoll(
-            //     true
-            // );
-            // console.log('get actor');
-            // console.log(sourceActor);
+            // #endregion
         }
 
         /**
@@ -484,7 +487,6 @@ export class CombatManager {
 
         return {
             makeAttack,
-            applyDamage,
             getWrestleInArmorMod,
             getSizeModifier,
             getMartialProperties,

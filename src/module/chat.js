@@ -45,14 +45,7 @@ export function renderChatMessages(message, html, data) {
     const itemSavingThrowEntries = html.find('.item-save-quicknav');
     itemSavingThrowEntries.click(function (e) {
        utilitiesManager.navToItem(this);
-    }); 
-
-    // todo: #martial combat - apply damage on clicking damage number
-    const martialDamage = html.find('.martial-damage');
-    martialDamage.click(function (e) {
-       const actorId = $(this).attr('data-actorid');
-       CombatManager.martialCombat().applyDamage(actorId);
-    }); 
+    });     
 }
 
 /**
