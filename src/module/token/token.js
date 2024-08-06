@@ -783,7 +783,8 @@ export class ARSTokenDocument extends TokenDocument {
             const tokenDistance = token?.object?.center ? token.getDistance(t.document) : Infinity;
 
             // check that token disposition matches what aura is suppose to effect and they are in the aura
-            const activeTarget = auraInfo.faction === 'all' || t.document.disposition === auraInfo.disposition;
+            // const activeTarget = auraInfo.faction === 'all' || t.document.disposition === auraInfo.disposition;
+            const activeTarget = auraInfo.faction === 'all' || token.isDisposition(t.document, auraInfo.disposition);
 
             const auraEnable = activeTarget && tokenDistance <= auraInfo.distance;
             const auraEffectId = utilitiesManager.createHashFromIds(effect.id, token.actor.id); // `${effect.id}-${token.actor.id}`;
@@ -882,6 +883,37 @@ export class ARSTokenDocument extends TokenDocument {
                 }
             }
         }
+    }
+
+    /**
+     *
+     * Determine if TokenDocument and this token are same faction
+     * and compare that to the aura disposition then return true/false
+     *
+     * @param {TokenDocument} tokenDocument
+     * @param {Number} disposition
+     * @returns {Boolean} if same faction and friendly dispo, return true
+     */
+    isDisposition(tokenDocument, disposition) {
+        let isFriendly = this.disposition === tokenDocument.disposition;
+        console.log(
+            `ARSTokenDocument isDisposition ${this.name} to ${tokenDocument.name}`,
+            { tokenDocument, disposition },
+            this.disposition
+        );
+        switch (disposition) {
+            case game.ars.const.TOKEN_DISPOSITIONS.FRIENDLY:
+            case game.ars.const.TOKEN_DISPOSITIONS.NEUTRAL:
+                if (isFriendly) return true;
+                break;
+            case game.ars.const.TOKEN_DISPOSITIONS.HOSTILE:
+                if (!isFriendly) return true;
+                break;
+            case game.ars.const.TOKEN_DISPOSITIONS.SECRET:
+                return false;
+                break;
+        }
+        return false;
     }
 } // end TokenDocument
 
