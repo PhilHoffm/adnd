@@ -593,7 +593,7 @@ export class ARSDice {
 
             // play audio/show message
             this._playAttackSounds(attackRoll);
-            this._sendAttackMessage(attackRoll, label, hitSuccess, sound);
+            await this._sendAttackMessage(attackRoll, label, hitSuccess, sound);
 
             if (target) {
                 // auto checks/saves/damage
@@ -601,7 +601,7 @@ export class ARSDice {
                 const autoCheck = game.settings.get('ars', 'autoCheck');
                 // #martial combat - v2 only on successful attack perform operations - see method for details
                 if (attackRoll.success && weaponOrAction?.sMartialCombat) {
-                    await CombatManager.martialCombat().makeAttack(this);
+                    await CombatManager.martialCombat().makeAttack(this, target);
                 } else if (attackRoll.success && attackRoll.isWeapon && autoDamage) {
                     const autoWeaponDamage = await new ARSDice(this.token ? this.token : this.actor, this.weapon, {
                         event: this.options.event,

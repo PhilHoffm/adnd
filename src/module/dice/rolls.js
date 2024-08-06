@@ -681,43 +681,7 @@ export class ARSRollAttack extends ARSRollCombat {
         if (wvaMod) return { formula: bonusFormula, rollData: { WvsA: wvaMod } };
         return undefined;
     }
-
-    /**
-     *
-     * Get penality for attempting to wrestle in armor, if applicable
-     *
-     * @param {*} actor
-     * @returns
-     */
-    _getAttackPenaltyWrestlingArmor(actor) {
-        let wrestlePenalty = 0;
-
-        // system variant
-        const variant = +game.ars.config.settings.systemVariant;
-
-        // get all armor worn
-        const arArmorsWorn = actor.armors.filter((armor) => {
-            return armor.isWornArmor || armor.isWornShield;
-        });
-
-        // get armor penalty table for wrestling
-        const tblAttackPenaltyWrestlingArmor = ARS.martialCombat[variant].wrestleInArmorPenalities;
-
-        // iterate each armor found and cross check with the armor penalty table
-        arArmorsWorn.forEach((armor) => {
-            const equipArmorName = armor.name.toLowerCase();
-            for (const [armorName, penalty] of Object.entries(tblAttackPenaltyWrestlingArmor)) {
-                if (equipArmorName.includes(armorName)) {
-                    wrestlePenalty = penalty;
-                    break;
-                }
-            }
-        });
-
-        if (wrestlePenalty === 0) return undefined;
-        else return { formula: ['@wrestleInArmor'], rollData: { wrestleInArmor: wrestlePenalty } };
-    }
-
+     
     /**
      *
      * Get ranged attack modifiers
@@ -775,6 +739,7 @@ export class ARSRollAttack extends ARSRollCombat {
         const situational = this.options.skipSitiational || forceSkip ? undefined : await this._getWeaponAttackSitational();
         if (!this.options.skipSitiational && !forceSkip && situational && situational.cancel) return undefined;
 
+        const mType = this.action?.sMartialCombat || this.weapon?.sMartialCombat;
         const abilityFormula = this._getAbilityScoreFormula();
         const attackModsFormula = this._getAttackModsFormula();
         const attackActionModsFromula = this._getActionAttackMods();
@@ -782,8 +747,8 @@ export class ARSRollAttack extends ARSRollCombat {
         const weaponFormula = await this.getWeaponFormulas('attack');
         const wvaFormula = this._getWeaponVersusArmorFormula(this.target);
         const rangedFormula = await this._getRangedAttackFormula(this.target);
-        const martialArmorPenalties = this.action?.sMartialCombat === 'wrestling' || this.action?.sMartialCombat === 'overbear';
-        const sizeModifiers = this.action?.sMartialCombat === 'overbear';
+        const martialArmorPenalties = mType === 'wrestling';
+        const sizeModifiers = mType === 'overbear';
 
         // #martial combat - various modifiers for attack roll based on martial combat type (armor and size difference)
         const wrestleInArmorMod = martialArmorPenalties ? await CombatManager.martialCombat().getWrestleInArmorMod(this.actor) : undefined; 

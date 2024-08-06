@@ -61,13 +61,13 @@ export class CombatManager {
                 this.reset(combatant.actor);
                 return;
             }
-
+            
             const mostFirst = +game.ars.config.settings.systemVariant !== 2;
             const currentRound = game.combat?.round || 1;
             const weaponId = initOptions?.item.id;
             const weaponAttacksPerRounds = combatant.actor.getBestAttackRate(initOptions?.item);
             const arAttacksPerRound = combatant.actor.calculateAttacksPer(weaponAttacksPerRounds, mostFirst);
-            // const attacksPerRoundDisplay = initOptions?.item.bestAttackRate;
+            const atksRndTooltip = `: ${initOptions?.item.name} @ ${initOptions?.item.bestAttackRate}`;
             let attacksPerRoundTracking = await combatant.actor.getFlag('ars', 'attacksPerRoundTracking');
 
             // new tracking object
@@ -78,6 +78,7 @@ export class CombatManager {
                     index: 0,
                     remainingAttacks: arAttacksPerRound[0],
                     currentRound,
+                    attacksPerRoundDisplay: atksRndTooltip
                 };
             }
             // update/reset
@@ -99,6 +100,7 @@ export class CombatManager {
                         currentRound,
                         index,
                         remainingAttacks,
+                        atksRndTooltip
                     });
                 }
             }
@@ -227,6 +229,9 @@ export class CombatManager {
      * @returns various functions which drive the system
      */
     static martialCombat() {
+        // private debug bit
+        const _debug = false;
+
         /**
          * @summary Perform entire martial combat stack if attack is successful.
          *          This encompasses getting the correct martial combat type/result from table based on total from roll
@@ -235,54 +240,24 @@ export class CombatManager {
          *
          * @param {*} dice
          */
-        async function makeAttack(dice) {
-            // Ensure the system variant is 2
+        async function makeAttack(dice, target) {
+            // variant 2 only
             const variant = +game.ars.config.settings.systemVariant;
             if (variant !== 2) return;
 
-            /**
-             * Utility to return the rows around the row retrieved from total, compensating for clamped 0/20.
-             * @param {string} mType
-             * @param {number} total
-             * @param {number} range
-             * @returns {Promise<Object>}
-             */
-            async function getRowsAround(mType, total, range = 0) {
-                const clampedTotal = Math.min(Math.max(total, 0), 20);
-                let startRow = clampedTotal - range;
-                let endRow = clampedTotal + range;
-
-                // Adjust if out of bounds
-                if (startRow < 0) {
-                    endRow += Math.abs(startRow);
-                    startRow = 0;
-                }
-                if (endRow > 20) {
-                    startRow -= endRow - 20;
-                    endRow = 20;
-                }
-
-                // Ensure startRow is not less than 0 after adjustment
-                startRow = Math.max(startRow, 0);
-
-                const rows = {};
-                for (let i = startRow; i <= endRow; i++) {
-                    rows[i] = await _martialCombatTableLookup(mType, i);
-                }
-
-                return rows;
-            }
-
             const { actor, roll: attackRoll, action, weapon } = dice;
-            const mType = action?.sMartialCombat || weapon?.sMartialCombat || '';
+            const mType = action?.sMartialCombat || weapon?.sMartialCombat;
             const total = Math.min(Math.max(attackRoll.total, 0), 20);
-            const rows = await getRowsAround(mType, total);
+            const specializationRange = await getSpecializedRange(actor, action || weapon);
+            const rows = await getRowsAround(mType, total, specializationRange);
             const primaryRow = rows[total];
+            const primaryDamage = -primaryRow.damage;
             const mainMove = primaryRow.move ? ` - <b>${utilitiesManager.capitalize(primaryRow.move)}</b>` : '';
-
-            const contentParts = [];
-            contentParts.push(`<div class="mc-header"><h3>${utilitiesManager.capitalize(mType)}${mainMove}</h3></div>`);
-            contentParts.push(`<div class="mc-row"><b>Total: ${total}</b></div>`);
+            const showKO = mType !== 'wrestling' && mType !== 'overbear';
+            const contentParts = [
+                `<div class="mc-header"><h3>${utilitiesManager.capitalize(mType)}${mainMove}</h3></div>`,
+                `<div class="mc-row"><b>Total: ${total}</b></div>`,
+            ];
 
             for (const key in rows) {
                 const row = rows[key];
@@ -293,20 +268,23 @@ export class CombatManager {
                     ? `<b>${utilitiesManager.capitalize(row.move)}:</b> <i>${utilitiesManager.capitalize(row.move)}</i>, `
                     : '';
                 const damage = row.damage ? `<b><a>Damage:</a></b> <i>${utilitiesManager.capitalize(row.damage)}</i>, ` : '';
-                const KO = row.KO ? `<b>KO%:</b> <i>${row.KO}</i>, ` : '';
+                const KO = showKO && row.KO ? ` <b>KO%:</b> <i>${row.KO}</i>, ` : '';
                 const hold = mType === 'wrestling' && row.effect === 'Restrained' ? '<b>Hold:</b> <i>true</i>, ' : '';
                 const breakHold = mType === 'wrestling' && row.effect === 'Break' ? '<b>Break Hold:</b> <i>true</i>' : '';
 
-                contentParts.push(`<div class="${rowClass}">${name} ${damage} ${KO} ${hold} ${breakHold}</div>`);
+                if (mType !== 'overbear') {
+                    contentParts.push(`<div class="${rowClass}">${name}${damage}${KO}${hold}${breakHold}</div>`);
+                }
             }
 
             if (mType === 'overbear') {
-                contentParts.push(`<div class="mc-row"><b>You were successful in taking down your opponent!</b></div>`);
+                contentParts.push(`<div class="mc-primary-row"><b>Successfully took down Opponent!</b></div>`);
             }
 
-            if (mType !== 'overbear' && primaryRow.KO) {
+            if (showKO && primaryRow.KO) {
                 const roll = await new Roll('1d100').roll({ async: true });
                 if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
+
                 const knockoutMessage =
                     roll._total <= primaryRow.KO
                         ? '<div class="mc-knockout-message">Target has been knocked <a>Unconscious</a>!</div>'
@@ -314,7 +292,7 @@ export class CombatManager {
                 contentParts.push(`<div class="mc-row"><b>K.O. Roll Result:</b> <i>${roll._total}</i></div>${knockoutMessage}`);
             }
 
-            ChatMessage.create({
+            return ChatMessage.create({
                 speaker: ChatMessage.getSpeaker({ actor }),
                 content: `<div class="martial-combat-card flexcol">${contentParts.join(
                     ''
@@ -328,18 +306,74 @@ export class CombatManager {
                         },
                     },
                 },
+                system: {
+                    damageType: 'bludgeoning',
+                    damage: primaryDamage,
+                    targetUuid: target.document.actorId,
+                },
             });
-        }
 
-        async function applyDamage(actorId) {
-            // todo: I want the chat card data to have clickable damage, since its entirely dependant upon the result of the table
-            // todo: all details that can do something should be clickable liinks
-            // const sourceActor = game.actors.get(actorId);
-            // const diceWeaponDamage = await new ARSDice(sourceActor, sourceItem, { event: event }).makeDamageRoll(
-            //     true
-            // );
-            // console.log('get actor');
-            // console.log(sourceActor);
+            // #region utilities
+
+            /**
+             * Utility to return the rows around the row retrieved from total, compensating for clamped 0/20.
+             * Used when the character is specialized in unarmed combat and has 'chart bonuses' in which they can choose the result, up or down by +N
+             * @param {string} mType
+             * @param {number} total
+             * @param {number} specializationRange
+             * @returns {Promise<Object>}
+             */
+            async function getRowsAround(mType, total, specializationRange = 0) {
+                const clampedTotal = Math.min(Math.max(total, 0), 20);
+                let startRow = clampedTotal - specializationRange;
+                let endRow = clampedTotal + specializationRange;
+
+                // Adjust if out of bounds
+                if (startRow < 0) {
+                    endRow += Math.abs(startRow);
+                    startRow = 0;
+                }
+                if (endRow > 20) {
+                    startRow -= endRow - 20;
+                    endRow = 20;
+                }
+
+                startRow = Math.max(startRow, 0);
+                const rows = {};
+                for (let i = startRow; i <= endRow; i++) {
+                    rows[i] = await _martialCombatTableLookup(mType, i);
+                }
+
+                return rows;
+            }
+
+            /**
+             * Attempt to parse out the rank of prof. (aka specialization) for a particular unarmed combat.
+             * This is used to drive the chart bonus you get for being prof. in unarmed combat, and to drive the display of your various choices in that context.
+             * @param {*} actor
+             * @param {*} actionOrWeapon
+             * @returns
+             */
+            async function getSpecializedRange(actor, actionOrWeapon) {
+                if (actor.isNPC) return 0;
+
+                try {
+                    for (const profItem of actor.proficiencies) {
+                        const appliedTo = Object.values(profItem.system.appliedto);
+                        if (
+                            appliedTo.some((weapon) => weapon.id === actionOrWeapon?.id) ||
+                            profItem.name.toLowerCase().includes(actionOrWeapon.sMartialCombat)
+                        ) {
+                            return profItem.system.proficiencies?.cost ?? 1;
+                        }
+                    }
+                } catch (e) {
+                    return 0;
+                }
+                return 0;
+            }
+
+            // #endregion
         }
 
         /**
@@ -426,15 +460,13 @@ export class CombatManager {
             if (variant !== 2) return false;
 
             const properties = actionOrWeapon?.properties || actionOrWeapon.system?.attributes?.properties || [''];
-            return properties.includes('wrestling')
-                ? 'wrestling'
-                : properties.includes('punching')
-                ? 'punching'
-                : properties.includes('martialArts')
-                ? 'martialArts'
-                : properties.includes('overbear')
-                ? 'overbear'
-                : false;
+            const validProperties = ['wrestling', 'punching', 'martialArts', 'overbear'];
+
+            // Convert properties to lowercase for case-insensitive comparison
+            const lowerCaseProperties = properties.map((prop) => prop.toLowerCase());
+            const result = validProperties.find((prop) => lowerCaseProperties.includes(prop.toLowerCase())) || false;
+
+            return result;
         }
 
         /**
@@ -445,23 +477,17 @@ export class CombatManager {
          */
         async function _martialCombatTableLookup(sMartialCombat, total) {
             const variant = +game.ars.config.settings.systemVariant;
-            const isWrestling = sMartialCombat === 'wrestling';
-            const isPunching = sMartialCombat === 'punching';
-            const isMartialArts = sMartialCombat === 'martialArts';
-            const row = isWrestling
-                ? ARS.martialCombat[variant].wrestling[total]
-                : isPunching
-                ? ARS.martialCombat[variant].punching[total]
-                : isMartialArts
-                ? ARS.martialCombat[variant].martialArts[total]
-                : {}; // failsafe
+            const validCombatTypes = ['wrestling', 'punching', 'martialArts'];
 
-            return row;
+            if (validCombatTypes.includes(sMartialCombat)) {
+                return ARS.martialCombat[variant][sMartialCombat][total];
+            }
+
+            return {}; // failsafe
         }
 
         return {
             makeAttack,
-            applyDamage,
             getWrestleInArmorMod,
             getSizeModifier,
             getMartialProperties,

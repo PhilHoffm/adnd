@@ -1049,6 +1049,7 @@ export class ARSActor extends Actor {
         let otherArmor = 0;
         let protectionPointsMax = 0;
         let protectionPoints = 0;
+        let armorDamageTooltip = [`<p>Armor Damage Breakdown</p>`];
         let wornMagicArmor = false;
         let wornArmor = false;
         let wornLeatherArmor = false;
@@ -1066,6 +1067,8 @@ export class ARSActor extends Actor {
             const protectMax = parseInt(item.system.protection.points.max);
             const protectPoints = parseInt(item.system.protection.points.value);
             if (item.isWornArmorOrShield) {
+                let armorDamage = `<p>${item.name}: ${Math.floor((protectPoints / protectMax) * 100)}%</p>`;
+                armorDamageTooltip.push(armorDamage);
                 protectionPointsMax += parseInt(protectMax);
                 protectionPoints += parseInt(protectPoints);
             }
@@ -1346,6 +1349,7 @@ export class ARSActor extends Actor {
         let armorDamage = Math.floor((protectionPoints / protectionPointsMax) * 100);
         if (isNaN(armorDamage)) armorDamage = null;
         data.armorClass.armorDamage = armorDamage;
+        data.armorClass.armorDamageTooltip = armorDamageTooltip.join(' ');
 
         // remove shield
         data.armorClass.shieldless = Math.min(
@@ -3418,7 +3422,7 @@ export class ARSActor extends Actor {
 
         if (backgroundname) {
             this.system.backgroundname = backgroundname;
-        } else this.system.backgroundname = '';        
+        } else this.system.backgroundname = '';
     }
 
     /** this is used in _preUpdate() to make sure max hps is correctly set */
