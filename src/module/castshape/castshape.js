@@ -373,53 +373,49 @@ class AbilityTemplate extends MeasuredTemplate {
                         }
                         if (!contains) continue;
 
-                        let selTokens = [];
+                        // get tokens within bounds of shape and target based on disposition set to castshape
                         for (const token of canvas.tokens.placeables) {
                             if (this.shape.contains(token.center.x - this.document.x, token.center.y - this.document.y)) {
-                                selTokens.push(token);
-                            }
-                        }
-
-                        for (const token of selTokens) {
-                            switch (this.document.flags.targetShapeSelection) {
-                                // none case handled at beginning of method
-                                case 'hostile': {
-                                    if (token.isHostile) {
+                                switch (this.document.flags.targetShapeSelection) {
+                                    // none case handled at beginning of method
+                                    case 'hostile': {
+                                        if (token.isHostile) {
+                                            token.setTarget(true, {
+                                                user: game.user,
+                                                releaseOthers: false,
+                                                groupSelection: true,
+                                            });
+                                        } else {
+                                        }
+                                        break;
+                                    }
+                                    case 'friendly': {
+                                        if (!token.isHostile) {
+                                            token.setTarget(true, {
+                                                user: game.user,
+                                                releaseOthers: false,
+                                                groupSelection: true,
+                                            });
+                                        } else {
+                                        }
+                                        break;
+                                    }
+                                    case 'all': {
                                         token.setTarget(true, {
                                             user: game.user,
                                             releaseOthers: false,
                                             groupSelection: true,
                                         });
-                                    } else {
+                                        break;
                                     }
-                                    break;
-                                }
-                                case 'friendly': {
-                                    if (!token.isHostile) {
+                                    case 'default': {
                                         token.setTarget(true, {
                                             user: game.user,
                                             releaseOthers: false,
                                             groupSelection: true,
                                         });
-                                    } else {
+                                        break;
                                     }
-                                    break;
-                                }
-                                case 'all': {
-                                    token.setTarget(true, {
-                                        user: game.user,
-                                        releaseOthers: false,
-                                        groupSelection: true,
-                                    });
-                                    break;
-                                }
-                                case 'default': {
-                                    token.setTarget(true, {
-                                        user: game.user,
-                                        releaseOthers: false,
-                                        groupSelection: true,
-                                    });
-                                    break;
                                 }
                             }
                         }
