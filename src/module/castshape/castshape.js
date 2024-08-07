@@ -373,103 +373,57 @@ class AbilityTemplate extends MeasuredTemplate {
                         }
                         if (!contains) continue;
 
-                        for (let token of canvas.tokens.placeables) {
-                            if (this.shape.contains(token.center.x - this.x, token.center.y - this.y)) {
-                                switch (this.document.flags.targetShapeSelection) {
-                                    // none case handled at beginning of method
-                                    case 'hostile': {
-                                        if (token.isHostile) {
-                                            token.setTarget(true, {
-                                                user: game.user,
-                                                releaseOthers: false,
-                                                groupSelection: true,
-                                            });
-                                        } else {
-                                        }
-                                        break;
-                                    }
-                                    case 'friendly': {
-                                        if (!token.isHostile) {
-                                            token.setTarget(true, {
-                                                user: game.user,
-                                                releaseOthers: false,
-                                                groupSelection: true,
-                                            });
-                                        } else {
-                                        }
-                                        break;
-                                    }
-                                    case 'all': {
+                        for (const token of canvas.tokens.placeables) {
+                            const tokenRect = new PIXI.Rectangle(token.x, token.y, token.w, token.h).normalize();
+                            if (
+                                testRect.left >= tokenRect.right ||
+                                testRect.right <= tokenRect.left ||
+                                testRect.top >= tokenRect.bottom ||
+                                testRect.bottom <= tokenRect.top
+                            )
+                                continue;
+                            switch (this.document.flags.targetShapeSelection) {
+                                // none case handled at beginning of method
+                                case 'hostile': {
+                                    if (token.isHostile) {
                                         token.setTarget(true, {
                                             user: game.user,
                                             releaseOthers: false,
                                             groupSelection: true,
                                         });
-                                        break;
+                                    } else {
                                     }
-                                    case 'default': {
+                                    break;
+                                }
+                                case 'friendly': {
+                                    if (!token.isHostile) {
                                         token.setTarget(true, {
                                             user: game.user,
                                             releaseOthers: false,
                                             groupSelection: true,
                                         });
-                                        break;
+                                    } else {
                                     }
+                                    break;
+                                }
+                                case 'all': {
+                                    token.setTarget(true, {
+                                        user: game.user,
+                                        releaseOthers: false,
+                                        groupSelection: true,
+                                    });
+                                    break;
+                                }
+                                case 'default': {
+                                    token.setTarget(true, {
+                                        user: game.user,
+                                        releaseOthers: false,
+                                        groupSelection: true,
+                                    });
+                                    break;
                                 }
                             }
                         }
-
-                        // for (const token of canvas.tokens.placeables) {
-                        //     const tokenRect = new PIXI.Rectangle(token.x, token.y, token.w, token.h).normalize();
-                        //     if (
-                        //         testRect.left >= tokenRect.right ||
-                        //         testRect.right <= tokenRect.left ||
-                        //         testRect.top >= tokenRect.bottom ||
-                        //         testRect.bottom <= tokenRect.top
-                        //     )
-                        //         continue;
-                        //     switch (this.document.flags.targetShapeSelection) {
-                        //         // none case handled at beginning of method
-                        //         case 'hostile': {
-                        //             if (token.isHostile) {
-                        //                 token.setTarget(true, {
-                        //                     user: game.user,
-                        //                     releaseOthers: false,
-                        //                     groupSelection: true,
-                        //                 });
-                        //             } else {
-                        //             }
-                        //             break;
-                        //         }
-                        //         case 'friendly': {
-                        //             if (!token.isHostile) {
-                        //                 token.setTarget(true, {
-                        //                     user: game.user,
-                        //                     releaseOthers: false,
-                        //                     groupSelection: true,
-                        //                 });
-                        //             } else {
-                        //             }
-                        //             break;
-                        //         }
-                        //         case 'all': {
-                        //             token.setTarget(true, {
-                        //                 user: game.user,
-                        //                 releaseOthers: false,
-                        //                 groupSelection: true,
-                        //             });
-                        //             break;
-                        //         }
-                        //         case 'default': {
-                        //             token.setTarget(true, {
-                        //                 user: game.user,
-                        //                 releaseOthers: false,
-                        //                 groupSelection: true,
-                        //             });
-                        //             break;
-                        //         }
-                        //     }
-                        // }
                     }
                 }
             }
