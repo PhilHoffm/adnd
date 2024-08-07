@@ -227,6 +227,7 @@
         .hp-icon,
         .movement-icon,
         .thaco-icon,
+        .sword-icon,
         .attacks-icon {
             margin-right: 3px;
             background-position: center;
@@ -250,6 +251,9 @@
         }
         .thaco-icon {
             background-image: url('icons/general/combat.webp');
+        }
+        .sword-icon {
+            background-image: url('icons/general/attacks.webp');
         }
         .attacks-icon {
             // background-image: url('icons/general/combat.webp');
@@ -276,14 +280,14 @@
             transform: scale(1.5);
             transition: transform 0.25;
         }
-         
+
         // .apr-widget-icon {
         //     background-image: url('icons/general/attacks.webp');
         //     background-size: 80%;
         // }
         .apr-remaining-label {
-            margin-top: 10px;
-        }         
+            margin-top: 9px;
+        }
 
         .hp-value,
         .ac-value,
@@ -533,6 +537,7 @@
 
 // todo: Mike, put these where you think they should go! I'm using best guess
 .item-damage.text-trunc,
+.item-numatks.text-trunc,
 .item-type.text-trunc {
     text-align: center;
 }
@@ -636,6 +641,10 @@
             background-color: #f44336;
         }
     }
+
+    .item-entry.quantityZero {
+        opacity: 0.35;
+    }
 }
 
 .carried-weight.actor-titles.flexrow {
@@ -719,6 +728,8 @@
 // add alittle padding to the profeciency details/breakdown
 .prof-details > div {
     padding: 5px;
+    border-radius: 8px;
+    border: 2px groove var(--color-border-light-highlight);
 }
 
 /* #endregion */

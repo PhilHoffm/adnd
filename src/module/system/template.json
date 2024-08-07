@@ -3,6 +3,7 @@
     "rank": {
         "level": 1,
         "thaco": 20,
+        "numatks": "1/1",
         "turnLevel": 0,
         "xp": 2000,
         "hdformula": "1d6",

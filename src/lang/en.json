@@ -226,7 +226,8 @@
             "atkrnd": "Atks/Rnd",
             "speed": "Speed",
             "speedmod": "Speed/Mod",
-            "type": "Type"
+            "type": "Type",
+            "attacks": "Attacks"
         },
         "audio": {
             "failure": "Audio for Failure",

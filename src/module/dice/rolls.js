@@ -4,6 +4,7 @@ import { ARSActor } from '../actor/actor.js';
 import { ARSToken, ARSTokenDocument } from '../token/token.js';
 import * as utilitiesManager from '../utilities.js';
 import * as dialogManager from '../dialog.js';
+import { CombatManager } from '../combat/combat.js';
 
 /**
  *  Roll extended entries
@@ -667,7 +668,6 @@ export class ARSRollAttack extends ARSRollCombat {
                             wvAdmgType = this.weapon.system?.damage?.type ?? 'slashing';
                         } else if (this.action) {
                             wvAdmgType = _actionWvADamageTypeHelper.bind(this);
-                            // default is slashing
                         }
                         wvaMod = this._getWVAMod(this.actor, target.actor, this.weapon, wvAdmgType);
                     }
@@ -715,18 +715,49 @@ export class ARSRollAttack extends ARSRollCombat {
         else return undefined;
     }
 
+    /**
+     *
+     * Get formula from action
+     *
+     * @returns { formula, rollData }
+     */
+    _getActionAttackMods() {
+        let rolled = 0;
+        let bonusFormula = [];
+        if (this.action && ['melee', 'thrown', 'ranged'].includes(this.action.type)) {
+            if (this.action.formula) {
+                rolled = utilitiesManager.evaluateFormulaValueSync(this.action.formula, this.actor.getRollData());
+                bonusFormula.push('@actionFormula');
+            }
+        }
+        if (rolled) return { formula: bonusFormula, rollData: { actionFormula: rolled } };
+        else return undefined;
+    }
     async getAttackMods(forceSkip = false) {
         // console.log('rolls.js getAttackMods() this', this);
 
         const situational = this.options.skipSitiational || forceSkip ? undefined : await this._getWeaponAttackSitational();
         if (!this.options.skipSitiational && !forceSkip && situational && situational.cancel) return undefined;
 
+        const mType = this.action?.sMartialCombat || this.weapon?.sMartialCombat;
         const abilityFormula = this._getAbilityScoreFormula();
         const attackModsFormula = this._getAttackModsFormula();
+        const attackActionModsFromula = this._getActionAttackMods();
         const profFormula = this.getWeaponProficiencyFormula('hit');
         const weaponFormula = await this.getWeaponFormulas('attack');
         const wvaFormula = this._getWeaponVersusArmorFormula(this.target);
         const rangedFormula = await this._getRangedAttackFormula(this.target);
+        const martialArmorPenalties = mType === 'wrestling';
+        const sizeModifiers = mType === 'overbear';
+
+        // #martial combat - various modifiers for attack roll based on martial combat type (armor and size difference)
+        const wrestleInArmorMod = martialArmorPenalties
+            ? await CombatManager.martialCombat().getWrestleInArmorMod(this.actor)
+            : undefined;
+        const sizeOverbearMod = sizeModifiers
+            ? await CombatManager.martialCombat().getSizeModifier(this.actor, this.target?.actor)
+            : undefined;
+
         const selfStatusFormula = this.actor.getStatusFormula('attack', this.attackType, this.target?.actor);
         const targetStatusFormula = this?.target?.actor
             ? this.target.actor.getStatusFormula('attacked', this.attackType, this.token?.actor)
@@ -772,9 +803,12 @@ export class ARSRollAttack extends ARSRollCombat {
         const formulaTypes = [
             situational,
             weaponFormula,
+            attackActionModsFromula,
             profFormula,
             wvaFormula,
             rangedFormula,
+            wrestleInArmorMod,
+            sizeOverbearMod,
             triggerTargetFormula,
             triggerAttackerFormula,
             selfStatusFormula,
@@ -812,7 +846,6 @@ export class ARSRollAttack extends ARSRollCombat {
      */
     async rollAttack() {
         const roll = await this.evaluate({ rollMode: this.rollMode });
-
         const acHit = this.actor.acHit(this.total);
         const naturalRoll = this.dice[0].total;
 
@@ -1401,8 +1434,10 @@ export class ARSRollSkill extends ARSRollCombat {
         // thieving skill - bonus for not wearing armor
         // note: penalties for leather/elven chain/ect need to be setup on the armor itself
         const noArmor = !actor.wearingArmor;
-        const noArmorModfier = ARS.thiefNoArmorAdjustments[skillName] ?  ARS.thiefNoArmorAdjustments[skillName][this.variant] : null;
-        if (noArmor && noArmorModfier) {            
+        const noArmorModfier = ARS.thiefNoArmorAdjustments[skillName]
+            ? ARS.thiefNoArmorAdjustments[skillName][this.variant]
+            : null;
+        if (noArmor && noArmorModfier) {
             const formulaKey = `rogue_armor_mod`;
             const formulaValue = noArmorModfier;
             bonusFormula.push(`@${formulaKey}`);
@@ -1543,8 +1578,11 @@ export class ARSRollSkill extends ARSRollCombat {
         this.checkTargetFormula = this.checkTarget; // save this incase we want to display in chat card
         // convert the checkTarget to a evaluated number.
         this.checkTarget = await utilitiesManager.evaluateFormulaValue(this.checkTarget, this.actor.getRollData());
-        this.fumble = naturalRoll == 1;
-        this.critical = naturalRoll == 20;
+        // this.fumble = naturalRoll == 1;
+        // this.critical = naturalRoll == 20;
+        this.fumble = false;
+        this.critical = false;
+
         this.success = this.ascending ? roll.total >= this.checkTarget : roll.total <= this.checkTarget;
         this.checkDiff = Math.abs(roll.total - this.checkTarget);
         return roll;

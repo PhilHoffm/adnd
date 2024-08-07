@@ -27,6 +27,13 @@
                         {{ localize "ARS.classname" }} {{actor.system.classname}}
                     </div>
                 {{/if}}
+
+                {{!-- remaining attacks display --}}
+                {{#if actor.flags.ars.attacksPerRoundTracking.remainingAttacks}}
+                    <div class="mini-hud-attack-track">
+                        #Attk: {{actor.flags.ars.attacksPerRoundTracking.remainingAttacks}}
+                    </div>                    
+                {{/if}}
             </div>
         </div>
 

@@ -674,7 +674,7 @@ export class ARSActorSheet extends ActorSheet {
                         const token = this.actor.getToken();
                         if (token) {
                             token.setFlag('world', 'lastInitiativeFormula', `${initFormula} + ${item.system.attack.speed}`);
-                            token.setFlag('world', 'init.action', `Attacking with ${item.name}`);
+                            token.setFlag('world', 'init.actionText', `Attacking with ${item.name}`);
                             ui.notifications.notify('Set default attack for combat rounds.');
                         }
                     } else {
@@ -1009,7 +1009,6 @@ export class ARSActorSheet extends ActorSheet {
             // rollable ability based skill checks
             btnAbilitySkillCheck.click((event) => {
                 // todo: open doors has two seperate rolls
-                // I could put target values into an array and just roll both or allow some type of choice
                 const element = event.currentTarget;
                 const field = element.getAttribute('data-field');
                 const systemVariant = parseInt(game.ars.config.settings.systemVariant);
@@ -1017,14 +1016,15 @@ export class ARSActorSheet extends ActorSheet {
                 let rollFormula = 'd100';
                 let rollType = 'descending';
                 let name = '';
-
-                // todo: localization of names ?
+                let icon = '';
                 switch (field) {
                     case 'bendbars':
                         name = 'Bend Bars';
+                        icon = `icons/environment/settlement/city-gate.webp`;
                         break;
                     case 'open':
                         name = 'Open Doors';
+                        icon = `icons/environment/wilderness/tomb-entrance.webp`;
                         const strengthValue = this.actor.computedStrengthValue;
                         const strengthData = ARS.strengthTable[systemVariant][strengthValue];
                         const openDoorData = strengthData[4];
@@ -1043,12 +1043,15 @@ export class ARSActorSheet extends ActorSheet {
                         break;
                     case 'survival':
                         name = 'Resurrection Survival';
+                        icon = `icons/magic/holy/angel-winged-humanoid-blue.webp`;
                         break;
                     case 'shock':
                         name = 'System Shock';
+                        icon = `icons/skills/wounds/injury-pain-body-orange.webp`;
                         break;
                     case 'chance':
                         name = 'Learn Spell';
+                        icon = `icons/skills/trades/academics-book-study-purple.webp`;
                         break;
                 }
 
@@ -1058,6 +1061,7 @@ export class ARSActorSheet extends ActorSheet {
                 const itemData = {
                     name: name,
                     type: 'skill',
+                    img: icon,
                     system: {
                         features: {
                             type: rollType,
@@ -2284,7 +2288,7 @@ export class ARSActorSheet extends ActorSheet {
     // }
 
     async _actionChatRoll(event) {
-        // console.log('actor-sheet.js _actionChatRoll', { event });
+        console.log('actor-sheet.js _actionChatRoll', { event });
         const li = event.currentTarget.closest('li');
         const actionGroupId = li.dataset.actionGroupId;
         const itemId = li.dataset.sourceitemId;
@@ -2307,9 +2311,12 @@ export class ARSActorSheet extends ActorSheet {
             event,
         };
 
-        // const actionSource = item ? item : this.actor;
+        // if using initiativeUseSpeed and actor has not rolled initiative, will trigger roll with casttime or speed factor
+        if (!(await utilitiesManager.rollInitiativeWithSpeed(this.actor, item, event.ctrlKey, actionGroup))) {
+            // const actionSource = item ? item : this.actor;
 
-        this.actor._chatRoll(context, source);
+            this.actor._chatRoll(context, source);
+        }
     }
 
     /**
@@ -2716,25 +2723,17 @@ export class ARSActorSheet extends ActorSheet {
             const subItemLevel = parseInt(subItem.level) || 0;
             const subItemSkillTarget = parseInt(subItem.skilltarget) || 0;
             const subItemProfCost = parseInt(subItem.cost) || 0;
-            // console.log("actor-sheet.js _reconfigureAcademics", { subItem })
+            if (!subItem.id && subItem.uuid) subItem.id = subItem.uuid.split('.').pop();
             let abilityItem = this.actor.getEmbeddedDocument('Item', subItem.id);
-            // console.log("actor-sheet.js _reconfigureAcademics", { abilityItem })
             // we have ability and yet we're to low for it now
             if (abilityItem && subItemLevel > level) {
                 removeAbilityIds.push(subItem.id);
                 // dont have ability but we can use it
             } else if (!abilityItem && (!subItemLevel || subItemLevel <= level)) {
-                // const newAbility = game.items.get(subItem.id);
-                // let newAbility = await utilitiesManager.getItem(subItem.id);
-                // if (!newAbility) newAbility = await fromUuid(subItem.uuid);
                 // get the source of the item
                 // let newAbility = await fromUuid(subItem.uuid);
                 let newAbility = await utilitiesManager.getItem(subItem.id);
 
-                // class items do not have their sub-items added until proper level.
-                // if (!newAbility && source.type === 'class') newAbility = await utilitiesManager.getItem(subItem.id);
-
-                // console.log("actor-sheet.js _reconfigureAcademics", { newAbility })
                 if (newAbility) {
                     const newAbilityData = foundry.utils.deepClone(newAbility.toObject());
                     if (newAbility.type == 'skill' && subItemSkillTarget) {

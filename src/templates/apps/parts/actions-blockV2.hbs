@@ -10,7 +10,17 @@
                     <li class="action-item flexrow" data-sourceitem-id="{{../item.id}}"
                         data-sourceitem-uuid="{{actionGroup.source.uuid}}" data-source-id="{{actionGroup.source.id}}"
                         data-action-group-id="{{actionGroup.id}}">
+                        {{#if (and @root.actor.needsInitiative @root.game.ars.config.settings.initiativeUseSpeed)}}
+                            {{#if @root.actor.combat.flags.ars.beginningOfRound}}
 
+                                <div class="initiative-roll-speed" data-tooltip="Roll initiative" role="button"
+                                    aria-label="Roll initiative">
+                                    <i class="fas fa-dice"></i>
+                                </div>
+
+
+                            {{/if}}
+                        {{/if}}
                         <div
                             class="flexrow action-groupname rollable actionCard-roll-V2 action-name actionGroup-move-control">
                             <div class="action-image" style="background-image: url('{{actionGroup.img}}')">
@@ -69,6 +79,11 @@
                                 <div class="action-block-images">
                                     <img src="{{action.img}}" width="24" height="24" />
                                 </div>
+
+                                {{!-- action name --}}
+                                <div class="action-type-name">{{ capfirst action.name }}</div>
+
+                                {{!-- action type --}}
                                 <div class="action-type">{{ capfirst action.type }}</div>
 
                                 {{#if (eq action.type 'use') }}

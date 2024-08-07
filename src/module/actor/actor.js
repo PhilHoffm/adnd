@@ -505,8 +505,8 @@ export class ARSActor extends Actor {
         // if (game.user.id !== id) return;
         if (!this.isOwner) return;
         await this.updateEncumbrance();
-        // const hpData = this._getClassHPData();
-        // if (hpData) await this.update(hpData);
+        const hpData = this._getClassHPData();
+        if (hpData) await this.update(hpData);
 
         if (this.type === 'npc' && data?.system?.attributes?.hasOwnProperty('identified')) {
             // refresh the combat-tracker with new display modes
@@ -1049,6 +1049,7 @@ export class ARSActor extends Actor {
         let otherArmor = 0;
         let protectionPointsMax = 0;
         let protectionPoints = 0;
+        let armorDamageTooltip = [`<p>Armor Damage Breakdown</p>`];
         let wornMagicArmor = false;
         let wornArmor = false;
         let wornLeatherArmor = false;
@@ -1066,6 +1067,8 @@ export class ARSActor extends Actor {
             const protectMax = parseInt(item.system.protection.points.max);
             const protectPoints = parseInt(item.system.protection.points.value);
             if (item.isWornArmorOrShield) {
+                let armorDamage = `<p>${item.name}: ${Math.floor((protectPoints / protectMax) * 100)}%</p>`;
+                armorDamageTooltip.push(armorDamage);
                 protectionPointsMax += parseInt(protectMax);
                 protectionPoints += parseInt(protectPoints);
             }
@@ -1346,6 +1349,7 @@ export class ARSActor extends Actor {
         let armorDamage = Math.floor((protectionPoints / protectionPointsMax) * 100);
         if (isNaN(armorDamage)) armorDamage = null;
         data.armorClass.armorDamage = armorDamage;
+        data.armorClass.armorDamageTooltip = armorDamageTooltip.join(' ');
 
         // remove shield
         data.armorClass.shieldless = Math.min(
@@ -1957,7 +1961,7 @@ export class ARSActor extends Actor {
         let lastEntry = game.messages.contents[lastMsg];
         const lastMsgSourceId = lastEntry?.flags?.ars?.chatCard?.sourceId;
         if (lastMsgSourceId === actionKeyTag) {
-            console.warn(`${context.actionGroup} is already in the chat output as last message.`);
+            console.warn(`${context.actionGroup.name} is already in the chat output as last message.`);
             return null;
         }
 
@@ -3419,17 +3423,6 @@ export class ARSActor extends Actor {
         if (backgroundname) {
             this.system.backgroundname = backgroundname;
         } else this.system.backgroundname = '';
-
-        // attacks per round display in combat stats - only visible for warrior type classes
-        const tier = this.warriorAttacksPerRoundTier;
-        if (tier) {
-            // get warriors attacks per round by tier
-            this.system.warriorAttacksPerRoundStat = ARS.warriorAttacksPerRound[tier];
-
-            // only single classed fighters can specialize
-            if (this.canSpecialize)
-                this.system.specialistAttacksPerRoundStat = ARS.specialistAttacksPerRound[tier]['Melee Weapon'];
-        }
     }
 
     /** this is used in _preUpdate() to make sure max hps is correctly set */
@@ -3477,7 +3470,7 @@ export class ARSActor extends Actor {
 
                         // skip levels that are lower than inactive classes (dual class)
                         if (maxInactiveLevel && classEntry.system.active && entry.level <= maxInactiveLevel) continue;
-                        const addHP = activeClassCount > 0 ? Math.ceil(entry.hp / activeClassCount) : entry.hp;
+                        const addHP = activeClassCount > 0 ? Math.round(entry.hp / activeClassCount) : entry.hp;
                         const conBonusMod = classEntry.system.features.bonuscon ? conBonusWarrior : conBonus;
                         if (entry.level <= lastHDLevel)
                             if (usehpConFormula) {
@@ -4412,13 +4405,13 @@ export class ARSActor extends Actor {
          */
         function parseAttacksPerRound(attackString) {
             // Split the string into attacks and rounds
-            const [attacks, rounds] = attackString.split('/').map(Number);
+            let [attacks, rounds] = attackString.split('/').map((val) => {
+                let num = Number(val);
+                return isNaN(num) || num < 1 ? 1 : num;
+            });
 
-            // Check if inputs are valid numbers
-            if (isNaN(attacks) || isNaN(rounds) || rounds === 0) {
-                return undefined;
-                // throw new Error('Invalid input string');
-            }
+            // Default rounds to 1 if undefined
+            rounds = rounds || 1;
 
             // Calculate the average attacks per round
             const averageAttacksPerRound = attacks / rounds;
@@ -4434,12 +4427,11 @@ export class ARSActor extends Actor {
          * @param {string[]} attackStrings - Array of attacks per round strings (e.g., ["1/1", "3/2", "5/2"]).
          * @returns {string} - The attack string with the maximum attacks in a single round.
          */
-        function findBestAttacksPerRound(attackList) {
+        function findBestAttacksPerRound(attackStrings) {
             let bestAttackString = '';
             let maxAttacks = 0;
 
-            for (const prof of attackList) {
-                const attackString = prof.system.attacks;
+            for (const attackString of attackStrings) {
                 const attacks = parseAttacksPerRound(attackString);
                 if (attacks && attacks > maxAttacks) {
                     maxAttacks = attacks;
@@ -4450,8 +4442,17 @@ export class ARSActor extends Actor {
             return bestAttackString;
         }
 
+        // list of profeciencies
         let attackList = weapon.getProficiencyList();
-        return findBestAttacksPerRound(attackList);
+        const attackStrings = [];
+        for (const prof of attackList) {
+            if (prof.system.attacks) attackStrings.push(prof.system.attacks);
+        }
+
+        if (weapon.system?.attack?.perRound) attackStrings.push(weapon.system.attack.perRound);
+
+        // find the best
+        return findBestAttacksPerRound(attackStrings);
     }
 
     /**
@@ -4468,32 +4469,66 @@ export class ARSActor extends Actor {
      */
     calculateAttacksPer(attackString, mostAttacksFirst) {
         // Split the string into attacks and rounds
-        const [attacks, rounds] = attackString.split('/').map(Number);
+        let [attacks, rounds] = attackString.split('/').map((val) => {
+            let num = Number(val);
+            return isNaN(num) || num < 1 ? 1 : num;
+        });
 
-        // Check if inputs are valid numbers
-        if (isNaN(attacks) || isNaN(rounds) || rounds === 0) {
-            throw new Error('Invalid input string');
-        }
+        // Default rounds to 1 if undefined
+        rounds = rounds || 1;
 
         // Initialize the result array with zeros
-        const attacksPerRound = Array(rounds).fill(0);
+        let attacksPerRound = Array(rounds).fill(0);
 
         // Distribute the attacks over the rounds
         let remainingAttacks = attacks;
-        if (mostAttacksFirst) {
-            for (let i = 0; i < rounds; i++) {
-                const attacksThisRound = Math.ceil(remainingAttacks / (rounds - i));
-                attacksPerRound[i] = attacksThisRound;
-                remainingAttacks -= attacksThisRound;
-            }
-        } else {
-            for (let i = rounds - 1; i >= 0; i--) {
-                const attacksThisRound = Math.ceil(remainingAttacks / (i + 1));
-                attacksPerRound[i] = attacksThisRound;
-                remainingAttacks -= attacksThisRound;
-            }
+        for (let i = rounds - 1; i >= 0; i--) {
+            const attacksThisRound = Math.ceil(remainingAttacks / (i + 1));
+            attacksPerRound[i] = attacksThisRound;
+            remainingAttacks -= attacksThisRound;
         }
 
+        // 1e - higher is first in spread of attacks/round - simply reverse
+        if (mostAttacksFirst) attacksPerRound = attacksPerRound.reverse();
+
         return attacksPerRound;
+    }
+
+    /** lock lootable npc sheet */
+    lockLootable(byUser) {
+        console.log('lockLootable', { byUser }, this);
+        utilitiesManager.runAsGM({
+            sourceFunction: 'lockLootable()',
+            operation: 'actorUpdate',
+            user: game.user.id,
+            targetTokenId: this?.token?.id,
+            targetActorId: this?.token?.id ? undefined : this.id,
+            targetActorUuid: this?.token?.uuid ? undefined : this.uuid,
+            update: { 'system.opened': game.user.id },
+        });
+    }
+    /** unlock lootable npc sheet */
+    unLockLootable() {
+        console.log('unLockLootable', this);
+        utilitiesManager.runAsGM({
+            sourceFunction: 'unLockLootable()',
+            operation: 'actorUpdate',
+            user: game.user.id,
+            targetTokenId: this?.token?.id,
+            targetActorId: this.id,
+            targetActorUuid: this?.uuid ? this.uuid : this?.token?.uuid,
+            update: { 'system.opened': '' },
+        });
+    }
+    /** check if lootable npc has valid lock, return user locked by */
+    isLockedLootable() {
+        console.log('isLockedLootable', this);
+        const userId = this.system.opened;
+        const user = game.users.get(userId);
+        if (!user || !user.active) {
+            this.unLockLootable();
+            return undefined;
+        }
+        return user;
     }
 } // end actor export

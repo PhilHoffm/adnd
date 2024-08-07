@@ -20,14 +20,16 @@
 
                 {{!-- only show when armor damage is enabled AND the value is defined --}}
                 {{#if (and @root.config.settings.useArmorDamage actor.system.armorClass.armorDamage)}}
-                <div class="flexrow armor-damage">
-                    {{!-- <div>Dmg:</div> --}}
-                    <div id="progress-container" data-tooltip="Armor Damage: Display the total percent of damage for all equipped armor and shields">
-                        <div id="progress-bar"
-                            style="{{#if actor.system.armorClass.armorDamage}}{{progressBar actor.system.armorClass.armorDamage}}{{/if}}">
-                            {{actor.system.armorClass.armorDamage}}%</div>
+                    <div class="flexrow armor-damage">
+                        {{!-- <div>Dmg:</div> --}}
+                        <div id="progress-container"
+                            data-tooltip="{{actor.system.armorClass.armorDamageTooltip}}">
+                            <div id="progress-bar"
+                                style="{{#if actor.system.armorClass.armorDamage}}{{progressBar actor.system.armorClass.armorDamage}}{{/if}}">
+                                {{actor.system.armorClass.armorDamage}}%
+                            </div>
+                        </div>
                     </div>
-                </div>
                 {{/if}}
             </div>
 
@@ -74,52 +76,33 @@
         </div>
 
         {{!-- thaco/attack --}}
-        <div class="flexrow" style="max-width: 70px;{{#if actor.system.warriorAttacksPerRoundStat}} border-right: 1px solid black;{{/if}}">
+        <div class="flexrow" style="max-width: 70px;{{#if actor.inCombat}} border-right: 1px solid black;{{/if}}">
             {{#if (eq @root.config.settings.systemVariant '2')}}
-            <label style="padding-top:1.01em;" class="thaco-icon">
-                <div>{{ localize "ARS.thaco" }}</div>
-                <div class="thaco-value">{{actor.system.attributes.thaco.value}}</div>
-            </label>
+                <label style="padding-top:1.01em;" class="thaco-icon">
+                    <div>{{ localize "ARS.thaco" }}</div>
+                    <div class="thaco-value">{{actor.system.attributes.thaco.value}}</div>
+                </label>
             {{else}}
-            <label style="padding-top:1.01em;" class="thaco-icon">
-                <div>{{ localize "ARS.attackmatrix" }}</div>
-                <div class="matrix-value">{{actor.system.matrixTable}}</div>
-            </label>
+                <label style="padding-top:1.01em;" class="thaco-icon">
+                    <div>{{ localize "ARS.attackmatrix" }}</div>
+                    <div class="matrix-value">{{actor.system.matrixTable}}</div>
+                </label>
             {{/if}}
         </div>
 
-        {{!-- attacks per round <widget /helper>--}}
-        {{!-- {{log "Attack per Round Widget ======================================================= Actor: " actor}} --}}
-        {{!-- todo: make this a part/comp --}}
-        {{#if (eq @root.config.settings.systemVariant '2')}}            
+        {{!-- attacks per round <widget/helper>--}}
+        {{#if actor.inCombat}}
         <div class="flexrow attacks-per-round-stats">
-            <label class="thaco-icon"
-                data-tooltip="Tool used to view Remaining Attacks">
-                <div class="apr-remaining-label" style="font-size: 1.1em;">Attacks</div>
+
+            {{!-- #attacks readout --}}
+            <label class="sword-icon" data-tooltip="Predicted remaining attacks {{actor.flags.ars.attacksPerRoundTracking.atksRndTooltip}}">
+                <div class="apr-remaining-label" style="font-size: 1.1em;"> {{ localize "ARS.attacks.attacks" }}
+                </div>
                 <div class="apr-value">
                     {{actor.flags.ars.attacksPerRoundTracking.remainingAttacks}}
                 </div>
-            </label>
-
-            {{#if actor.system.warriorAttacksPerRoundStat}}
-            <div class="flexcol combat-stats-breakdown">
-                <div class="flexrow apr-header">
-                    atk/rnd:
-                </div>
-
-                {{!-- warrior attacks per round --}}
-                <div class="flexrow{{#if actor.canSpecialize}} underline{{/if}}" data-tooltip="Warrior Melee Attacks per Round">
-                    <div>{{actor.system.warriorAttacksPerRoundStat}}</div>
-                </div>
-
-                {{!-- specialization attack per round --}}
-                <div class="flexrow specialization" style="{{#if actor.canSpecialize}}display: block;{{else}}display: none;{{/if}}"
-                    data-tooltip="Specialist Melee Attacks per Round. See Table for further Specialization attack details">
-                    <div>{{actor.system.specialistAttacksPerRoundStat}}</div>
-                </div>
-            </div>
-            {{/if}}
-        </div>             
+            </label>             
+        </div>
         {{/if}}
     </div>
 </div>

@@ -1136,7 +1136,7 @@ export async function chatMessageForSideVSideInitiative(speaker, title, roll) {
 export function makeItemListRecord(itm) {
     if (itm) {
         return {
-            id: itm.id,
+            id: itm.id ? itm.id : itm?.uuid?.split('.')?.pop(),
             uuid: itm.uuid,
             img: itm.img,
             name: itm.name,
@@ -1235,89 +1235,66 @@ export async function getPackItems(objectType = 'Item', isGM = false) {
     return packItems;
 }
 
-/**getPack
- *
- * Check for sale npc/lootable npc actor locks
- * If the player is no longer active, remove it.
- *
- * @param {*} sheet
- */
-export async function cleanStaleSheetLocks(sheet) {
-    const lockId = sheet.object.system.opened;
-    if (lockId) {
-        // console.log("utilities.js cleanStaleSheetLocks", { lockId });
-        const lockedBy = game.users.get(lockId);
-        // console.log("utilities.js cleanStaleSheetLocks", { lockedBy });
-        if (!lockedBy || !lockedBy?.active) {
-            await runAsGM({
-                sourceFunction: 'cleanSheetLocks',
-                operation: 'actorUpdate',
-                user: game.user.id,
-                targetTokenId: sheet.object.token.id,
-                targetActorId: sheet.object?.token?.id ? undefined : sheet.actor.id,
-                targetActorUuid: sheet.object?.token?.uuid ? undefined : sheet.actor.uuid,
-                update: { 'system.opened': null },
-            });
-        }
-    }
-    console.log('utilities.js cleanStaleSheetLocks end');
-}
-
 /**
  *
  * Check to see if using speed to initiative, if they've already roll, then roll initiative
  *
- * @param {*} actor
- * @param {*} item
+ * @param {Object} actor
+ * @param {Object} item
+ * @param {Object} action
  * @returns
  */
-export async function rollInitiativeWithSpeed(actor, item, manualRoll = false) {
+export async function rollInitiativeWithSpeed(actor, item, manualRoll = false, actionGroup = undefined) {
     const variant = game.ars.config.settings.systemVariant;
-    // console.log('utilities.js rollInitiativeWithSpeed', {
-    //     actor,
-    //     item,
-    //     manualRoll,
-    // });
     const initiativeUseSpeed = game.settings.get('ars', 'initiativeUseSpeed');
     if (initiativeUseSpeed && item && actor.getCombatant() && (!actor.initiative || (actor.initiative && manualRoll))) {
         const combatant = actor.getCombatant();
-        // const combat = combatant?.combat;
-        // // console.log(`rollInitiativeWithSpeed=>`, { combat, combatant });
-        // // don't let them roll initiative with speed if round already started.
-        // if (!combat.getFlag('ars', 'beginningOfRound')) {
-        //     ui.notifications.warn('Round has already started, you can only use general initiative roll.');
-        //     return false;
-        // }
         let initSpeed = 0;
-        switch (item.type) {
-            case 'weapon':
-                //TODO: Apply prof mods to speeds?
-                // for whatever reason v0/v1 do not use weapon speed
-                if (variant != 0 || variant != 1) initSpeed = parseInt(item.system.attack.speed) || 0;
-                break;
-            case 'spell':
-                const spellCastInit = parseInt(item.system.castingTime);
-                if (Number(item.system.castingTime) || spellCastInit === 0) initSpeed = spellCastInit;
-                // assume its 1 round, turn/hour/etc so it doesn't really need a speed cept last.
-                else initSpeed = 99;
-                break;
+        if (!actionGroup) {
+            switch (item.type) {
+                case 'weapon':
+                    //TODO: Apply prof mods to speeds?
+                    // for whatever reason v0/v1 do not use weapon speed
+                    if (variant != 0 || variant != 1) initSpeed = parseInt(item.system.attack.speed) || 0;
+                    break;
+                case 'spell':
+                    const spellCastInit = parseInt(item.system.castingTime);
+                    if (Number(item.system.castingTime) || spellCastInit === 0) initSpeed = spellCastInit;
+                    // assume its 1 round, turn/hour/etc so it doesn't really need a speed cept last.
+                    else initSpeed = 99;
+                    break;
 
-            default:
-                return false;
-                break;
+                default:
+                    return false;
+                    break;
+            }
+        } else {
+            initSpeed = actionGroup.speed || 1;
         }
+        let actionText = `${item.type === 'spell' ? 'Casting' : 'Attack with'} ${
+            item.system.attributes.identified ? item.name : item.alias ? item.alias : 'weapon'
+        }`;
+        let actionFlavor = `Initiative for ${
+            item.system.attributes.identified ? item.name : item.alias ? item.alias : 'weapon'
+        }`;
+        if (actionGroup) {
+            actionText = `${actionGroup.name}`;
+            actionFlavor = `Initiative for ${actionGroup.name}`;
+        }
+
         await rollCombatantInitiative(combatant, combatant.combat, event.ctrlKey, {
             initSpeedMod: initSpeed,
             useSpeed: true,
+            useAction: actionGroup != undefined,
             useWeapon: item.type === 'weapon',
             useSpell: item.type === 'spell',
             casting: item.type === 'spell',
             question: 'Modifier',
             title: 'Initiative',
-            flavor: `Initiative for ${item.system.attributes.identified ? item.name : item.alias ? item.alias : 'weapon'}`,
-            action: `${item.type === 'spell' ? 'Casting' : 'Attack with'} ${
-                item.system.attributes.identified ? item.name : item.alias ? item.alias : 'weapon'
-            }`,
+            flavor: actionFlavor,
+            actionText: actionText,
+            // action: action,
+            actionGroup: actionGroup,
             img: item.img,
             item: item,
         });
@@ -1325,8 +1302,6 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false) {
     }
     return false;
 }
-
-
 
 /**
  * Roll initiative. Check turn, check values, check for situation dialog() then roll
@@ -1351,7 +1326,7 @@ export async function rollCombatantInitiative(
         title: 'Initiative',
         flavor: 'Rolling Initiative',
         formula: undefined,
-        action: game.i18n.localize('ARS.dialog.actionDefault'),
+        actionText: game.i18n.localize('ARS.dialog.actionDefault'),
         img: 'systems/ars/icons/general/d10.webp',
         item: undefined,
     }
@@ -1370,7 +1345,7 @@ export async function rollCombatantInitiative(
         ui.notifications.warn(`You cannot roll initiative more than once.`);
         return;
     }
-    const dialogOptions = { actionText: initOptions.action };
+    const dialogOptions = { actionText: initOptions.actionText };
     const init = ctrlKey
         ? {
               mod: 0,
@@ -1383,7 +1358,7 @@ export async function rollCombatantInitiative(
               initOptions.casting,
               dialogOptions
           );
-       
+
     // #attacks tracking - on rolling init track #attacks per round - create/update the tracking object
     CombatManager.attacksPerRoundTracker().init(initOptions, combatant);
 
@@ -1397,8 +1372,8 @@ export async function rollCombatantInitiative(
     const initFormula = combatant._getInitiativeFormula();
     let formula = initOptions.formula ? initOptions.formula : `${initFormula}`;
     // do this incase they adjusted.
-    if (init.action) {
-        initOptions.action = init.action;
+    if (init.actionText) {
+        initOptions.actionText = init.actionText;
     }
 
     if (initOptions.useSpeed) {
@@ -1408,7 +1383,9 @@ export async function rollCombatantInitiative(
             //store some values and reuse during automated rolls as "default" weapon
             combatant.token.setFlag('world', 'lastInitiativeFormula', formula);
             combatant.token.setFlag('world', 'lastInitiativeMod', initOptions.initSpeedMod);
-            combatant.token.setFlag('world', 'init.action', initOptions.action);
+            combatant.token.setFlag('world', 'init.actionText', initOptions.actionText);
+        } else if (initOptions.useAction) {
+            combatant.token.setFlag('world', 'init.actionText', initOptions.actionText);
         }
     }
 
@@ -1450,7 +1427,7 @@ export async function rollCombatantInitiative(
         messageOptions: { img: initOptions.img, rawformula: formula, flavor: initOptions.flavor, rollMode: init.rollMode },
     });
     if (initOptions.action) {
-        combatant.setFlag('world', 'init.action', initOptions.action);
+        combatant.setFlag('world', 'init.actionText', initOptions.actionText);
     }
     // dont update turn if combat is already progressed past first person
     if (startingTurnIndex && !beginningOfRound) {
@@ -2833,7 +2810,7 @@ export async function updateActorSpellsFromSources(actor) {
         const diff = foundry.utils.diffObject(spell.toObject(), foundSpell.toObject());
 
         // Define an array of properties to exclude from the update
-        const excludeProperties = ['quantity', 'learned', 'xp', 'attributes'];
+        const excludeProperties = ['quantity', 'learned', 'xp', 'attributes', 'weight'];
 
         // Remove the excluded properties from diff.system if present
         if (diff.system) {
@@ -3071,8 +3048,9 @@ export async function ConvertOldActionsManually() {
 
     // convert the bundle to actionGroups
     async function processObject(obj) {
-        // console.log(`Processing object ${obj.name}...`);
-        if (obj.system.actions.length && !obj.system.actionGroups?.length) {
+        if (!obj) return;
+        if (obj?.system?.actions?.length && !obj.system.actionGroups?.length) {
+            console.log(`Processing object ${obj.name}...`, { obj });
             // console.log(`Processing ${obj.name}'s actions to actionsV2`, { obj });
 
             obj.actionGroups = game.ars.ARSAction.convertFromActionBundle(obj, obj.system.actions);
@@ -3085,6 +3063,8 @@ export async function ConvertOldActionsManually() {
 
     // convert actor and their contained items actions
     async function processActor(actor) {
+        if (!actor) return;
+
         processObject(actor);
         for (const item of actor.items) {
             await processObject(item);
@@ -3093,7 +3073,7 @@ export async function ConvertOldActionsManually() {
 
     // check all scenes and convert all tokens actions
     for (const scene of game.scenes) {
-        // console.log(`${obj.name}`, { obj });
+        console.log(`Processing scene `, { scene });
         for (const token of scene.tokens) {
             // console.log(`Processing token ${token.name}`, { token });
             await processActor(token.actor);
@@ -3119,6 +3099,7 @@ export async function ConvertOldActionsManually() {
  */
 export async function filterHelper(html, filter) {
     const items = html.find('.item-list.inventory .item-entry');
+    const isGM = game.user.isGM;
 
     if (filter === 'none') {
         items.show();
@@ -3131,6 +3112,13 @@ export async function filterHelper(html, filter) {
             const isMagic = row.attr('data-magic') === 'true' || type === 'spell';
             const location = (row.attr('data-location') || '').trim().toLowerCase();
             const identified = row.attr('data-identified') === 'true';
+
+            // dont show unidentified magic or items to players who dont know what they're yet!
+            if (!isGM) {
+                if ((isMagic && row.attr('data-identified') === 'false') || !identified) {
+                    return;
+                }
+            }
 
             if (
                 (filter === 'magic' && isMagic) ||
@@ -3159,13 +3147,21 @@ export async function searchHelper(html, searchQuery, filter) {
     if (filter !== 'none') {
         switch (filter) {
             case 'magic':
-                items = items.filter('[data-magic="true"], [data-type="spell"]');
+                if (game.user.isGM) {
+                    items = items.filter('[data-magic="true"], [data-type="spell"]');
+                } else {
+                    items = items.filter(
+                        '[data-magic="true"][data-identified="true"], [data-type="spell"][data-identified="true"]'
+                    );
+                }
                 break;
             case 'indentified':
                 items = items.filter('[data-identified="true"]');
                 break;
             case 'unidentified':
-                items = items.filter('[data-identified="false"]');
+                if (game.user.isGM) {
+                    items = items.filter('[data-identified="false"]');
+                }
                 break;
             case 'equipped':
                 items = items.filter('[data-location="equipped"]');
@@ -3255,6 +3251,9 @@ export async function initCodeMirror(container) {
 
         // set instance to node
         textarea.codemirrorInstance = cmInstance;
+
+        // format on open
+        btnFormat.click();
     });
 
     // tag as completed so that it never double initializes

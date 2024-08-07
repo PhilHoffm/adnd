@@ -10,15 +10,19 @@
                 <img class="a25-token" src="{{source.img}}" width="50" height="50" />
             {{/if}}
         </div>
-        <div class="a25-image">
-            {{#if roll.actionSource.img}}
-                <img class="a25-token" src="{{roll.actionSource.img}}" width="50" height="50" />
-            {{else}}
-                {{#if roll.skill.img}}
-                    <img src="{{roll.skill.img}}" width="50" height="50" />
+
+        {{#if (or roll.actionSource.img roll.skill.img)}}
+            <div class="a25-image">
+                {{#if roll.actionSource.img}}
+                    <img class="a25-token" src="{{roll.actionSource.img}}" width="50" height="50" />
+                {{else}}
+                    {{#if roll.skill.img}}
+                        <img src="{{roll.skill.img}}" width="50" height="50" />
+                    {{/if}}
                 {{/if}}
-            {{/if}}
-        </div>
+            </div>
+        {{/if}}
+        
     </div>
 
     <div class="testResult">

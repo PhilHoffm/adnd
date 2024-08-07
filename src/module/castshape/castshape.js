@@ -104,7 +104,43 @@ class AbilityTemplate extends MeasuredTemplate {
         [shapeBounds.left, shapeBounds.top] = [snappedTopLeft.x, snappedTopLeft.y];
         [shapeBounds.right, shapeBounds.bottom] = [snappedBottomRight.x, snappedBottomRight.y];
 
+        console.log('shape bounds: ', shapeBounds);
         return shapeBounds;
+    }
+
+    MeasuredTemplate_getRectShape(direction, distance, adjustForRoundingError = false) {
+        // Generate a rotation matrix to apply the rect against. The base rotation must be rotated
+        // CCW by 45° before applying the real direction rotation.
+        const matrix = PIXI.Matrix.IDENTITY.rotate(-45 * (Math.PI / 180) + direction);
+        // If the shape will be used for collision, shrink the rectangle by a fixed EPSILON amount to account for rounding errors
+        const EPSILON = adjustForRoundingError ? 0.0001 : 0;
+        // Use simple Pythagoras to calculate the square's size from the diagonal "distance".
+        const size = Math.sqrt((distance * distance) / 2) - EPSILON;
+        // Create the square's 4 corners with origin being the Top-Left corner and apply the
+        // rotation matrix against each.
+        const topLeft = matrix.apply(new PIXI.Point(EPSILON, EPSILON));
+        const topRight = matrix.apply(new PIXI.Point(size, EPSILON));
+        const botLeft = matrix.apply(new PIXI.Point(EPSILON, size));
+        const botRight = matrix.apply(new PIXI.Point(size, size));
+        // Inject the vector data into a Polygon object to create a closed shape.
+        const shape = new PIXI.Polygon([
+            topLeft.x,
+            topLeft.y,
+            topRight.x,
+            topRight.y,
+            botRight.x,
+            botRight.y,
+            botLeft.x,
+            botLeft.y,
+            topLeft.x,
+            topLeft.y,
+        ]);
+        // Add these fields so that the Sequencer mod doesn't have a stroke lol
+        shape.x = topLeft.x;
+        shape.y = topLeft.y;
+        shape.width = size;
+        shape.height = size;
+        return shape;
     }
 
     updateTargets() {
@@ -195,7 +231,7 @@ class AbilityTemplate extends MeasuredTemplate {
                         let contains = false;
                         switch (this.document.t) {
                             case 'rect': {
-                                const rect = MeasuredTemplate.getRectShape(direction, distance, true);
+                                const rect = this.MeasuredTemplate_getRectShape(direction, distance, true);
                                 if (rect instanceof PIXI.Polygon) {
                                     contains = this.shape.contains(testX - this.document.x, testY - this.document.y);
                                     if (contains) break;
@@ -337,54 +373,49 @@ class AbilityTemplate extends MeasuredTemplate {
                         }
                         if (!contains) continue;
 
+                        // get tokens within bounds of shape and target based on disposition set to castshape
                         for (const token of canvas.tokens.placeables) {
-                            const tokenRect = new PIXI.Rectangle(token.x, token.y, token.w, token.h).normalize();
-                            if (
-                                testRect.left >= tokenRect.right ||
-                                testRect.right <= tokenRect.left ||
-                                testRect.top >= tokenRect.bottom ||
-                                testRect.bottom <= tokenRect.top
-                            )
-                                continue;
-                            switch (this.document.flags.targetShapeSelection) {
-                                // none case handled at beginning of method
-                                case 'hostile': {
-                                    if (token.isHostile) {
+                            if (this.shape.contains(token.center.x - this.document.x, token.center.y - this.document.y)) {
+                                switch (this.document.flags.targetShapeSelection) {
+                                    // none case handled at beginning of method
+                                    case 'hostile': {
+                                        if (token.isHostile) {
+                                            token.setTarget(true, {
+                                                user: game.user,
+                                                releaseOthers: false,
+                                                groupSelection: true,
+                                            });
+                                        } else {
+                                        }
+                                        break;
+                                    }
+                                    case 'friendly': {
+                                        if (!token.isHostile) {
+                                            token.setTarget(true, {
+                                                user: game.user,
+                                                releaseOthers: false,
+                                                groupSelection: true,
+                                            });
+                                        } else {
+                                        }
+                                        break;
+                                    }
+                                    case 'all': {
                                         token.setTarget(true, {
                                             user: game.user,
                                             releaseOthers: false,
                                             groupSelection: true,
                                         });
-                                    } else {
+                                        break;
                                     }
-                                    break;
-                                }
-                                case 'friendly': {
-                                    if (!token.isHostile) {
+                                    case 'default': {
                                         token.setTarget(true, {
                                             user: game.user,
                                             releaseOthers: false,
                                             groupSelection: true,
                                         });
-                                    } else {
+                                        break;
                                     }
-                                    break;
-                                }
-                                case 'all': {
-                                    token.setTarget(true, {
-                                        user: game.user,
-                                        releaseOthers: false,
-                                        groupSelection: true,
-                                    });
-                                    break;
-                                }
-                                case 'default': {
-                                    token.setTarget(true, {
-                                        user: game.user,
-                                        releaseOthers: false,
-                                        groupSelection: true,
-                                    });
-                                    break;
                                 }
                             }
                         }

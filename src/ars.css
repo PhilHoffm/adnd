@@ -114,8 +114,8 @@ legend {
 
 .general-subheader {
   text-align: center;
-  font-weight: bolder;
-  background: #cbcbcb;
+  font-weight: bold;
+  background: var(--color-border-light-primary);
   padding: 3px;
   border-radius: 5px;
   color: var(--color-border-dark-4);
@@ -290,7 +290,7 @@ button.chatCard-button.bulk {
   margin-right: -3px;
 }
 
-.filepicker .standard-form .form-group > label {
+.filepicker input {
   color: black !important;
 }
 
@@ -985,6 +985,11 @@ div.action-resource-trunc > select {
   margin: 0px;
   padding: 0px;
 }
+.action-titles .initiative-roll-speed,
+.action-list .initiative-roll-speed {
+  flex-grow: 0;
+  flex-basis: 25px;
+}
 .action-titles .action-header,
 .action-list .action-header {
   background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, 0.25) 25%, rgba(0, 0, 0, 0.25) 75%, rgba(255, 255, 255, 0) 100%);
@@ -1126,7 +1131,8 @@ div.action-resource-trunc > select {
 .ars-combat-hud .specials-group .mini-hud-sa {
   padding: 8px 0px 2px 8px;
 }
-.ars-combat-hud .specials-group .mini-hud-sd {
+.ars-combat-hud .specials-group .mini-hud-sd,
+.ars-combat-hud .specials-group .mini-hud-attack-track {
   padding: 8px 0px 2px 8px;
 }
 .ars-combat-hud .mini-hud-sdsa-features .specials-group {
@@ -2368,6 +2374,7 @@ th.npc-data-label {
 .npc .combat-stats,
 .lootable .combat-stats {
   font-size: smaller;
+  padding: 8px;
   overflow: hidden;
 }
 .character .combat-stats .combat-stats-breakdown .flexrow > div,
@@ -2393,14 +2400,20 @@ th.npc-data-label {
 .character .combat-stats .hp-icon,
 .character .combat-stats .movement-icon,
 .character .combat-stats .thaco-icon,
+.character .combat-stats .sword-icon,
+.character .combat-stats .attacks-icon,
 .npc .combat-stats .armor-icon,
 .npc .combat-stats .hp-icon,
 .npc .combat-stats .movement-icon,
 .npc .combat-stats .thaco-icon,
+.npc .combat-stats .sword-icon,
+.npc .combat-stats .attacks-icon,
 .lootable .combat-stats .armor-icon,
 .lootable .combat-stats .hp-icon,
 .lootable .combat-stats .movement-icon,
-.lootable .combat-stats .thaco-icon {
+.lootable .combat-stats .thaco-icon,
+.lootable .combat-stats .sword-icon,
+.lootable .combat-stats .attacks-icon {
   margin-right: 3px;
   background-position: center;
   background-repeat: no-repeat;
@@ -2427,6 +2440,41 @@ th.npc-data-label {
 .npc .combat-stats .thaco-icon,
 .lootable .combat-stats .thaco-icon {
   background-image: url("icons/general/combat.webp");
+}
+.character .combat-stats .sword-icon,
+.npc .combat-stats .sword-icon,
+.lootable .combat-stats .sword-icon {
+  background-image: url("icons/general/attacks.webp");
+}
+.character .combat-stats .attacks-per-round-stats,
+.npc .combat-stats .attacks-per-round-stats,
+.lootable .combat-stats .attacks-per-round-stats {
+  min-width: 122px;
+  max-width: 200px;
+}
+.character .combat-stats .apr-header,
+.npc .combat-stats .apr-header,
+.lootable .combat-stats .apr-header {
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+.character .combat-stats .apr-tracking-controls,
+.npc .combat-stats .apr-tracking-controls,
+.lootable .combat-stats .apr-tracking-controls {
+  margin-top: 5px;
+  font-weight: 600;
+}
+.character .combat-stats .apr-tracking-controls:hover,
+.npc .combat-stats .apr-tracking-controls:hover,
+.lootable .combat-stats .apr-tracking-controls:hover {
+  transform: scale(1.5);
+  transition: transform 0.25;
+}
+.character .combat-stats .apr-remaining-label,
+.npc .combat-stats .apr-remaining-label,
+.lootable .combat-stats .apr-remaining-label {
+  margin-top: 9px;
 }
 .character .combat-stats .hp-value,
 .character .combat-stats .ac-value,
@@ -2751,6 +2799,7 @@ th.npc-data-label {
 }
 
 .item-damage.text-trunc,
+.item-numatks.text-trunc,
 .item-type.text-trunc {
   text-align: center;
 }
@@ -2858,6 +2907,9 @@ th.npc-data-label {
 .item-list .item-provision .item-quantity-bar[data-quantity="0"] {
   background-color: #f44336;
 }
+.item-list .item-entry.quantityZero {
+  opacity: 0.35;
+}
 
 .carried-weight.actor-titles.flexrow {
   height: 30px;
@@ -2876,7 +2928,11 @@ th.npc-data-label {
 /* #region advanced search and filtering */
 /* toggle search panel */
 .btn_toggle_search {
-  margin-left: 10px;
+  padding-left: 10px;
+}
+
+.ars_clps_on .btn_toggle_search {
+  display: none;
 }
 
 /* search control generic class */
@@ -2892,6 +2948,13 @@ th.npc-data-label {
   overflow: hidden;
   max-height: 30px;
   margin-bottom: 0px;
+  transition: height;
+  height: 0;
+  transition: height 0.2s ease-in-out;
+}
+
+.pnl_search_controls.open {
+  height: 30px;
 }
 
 /*#endregion*/
@@ -2924,6 +2987,8 @@ th.npc-data-label {
 /* #region misc */
 .prof-details > div {
   padding: 5px;
+  border-radius: 8px;
+  border: 2px groove var(--color-border-light-highlight);
 }
 
 /* #endregion */
@@ -3534,7 +3599,7 @@ th.npc-data-label {
   text-align: center;
   font-size: 1.2em;
   color: white;
-  background: #6787b7;
+  background: #e77724;
 }
 .chat-message .window-content .spell-card .grid-container,
 .chat-message .message-content .spell-card .grid-container,
@@ -3716,6 +3781,27 @@ button.chatCard-button {
   margin-bottom: 2px;
 }
 
+.martial-combat-card .mc-header {
+  text-align: center;
+  padding: 5px;
+}
+.martial-combat-card .mc-row,
+.martial-combat-card .mc-primary-row,
+.martial-combat-card .mc-knockout-message {
+  padding: 5px;
+  border-radius: 8px;
+}
+.martial-combat-card .mc-primary-row {
+  background-color: #ffd699;
+}
+.martial-combat-card .mc-knockout-message {
+  background-color: #ff6666;
+  font-weight: bold;
+}
+.martial-combat-card .mc-non-owner-only-view {
+  display: none;
+}
+
 .character table,
 .character tr,
 .character th,
@@ -3796,7 +3882,7 @@ button.chatCard-button {
   color: var(--color-dark-2);
 }
 .sidebar-tab .party-tracker .party-members .tracker-entry-bar .token-image {
-  width: 50px;
+  width: 65px;
   margin-right: 10px;
   float: left;
   box-shadow: 6px 8px 8px rgba(0, 0, 0, 0.2);
@@ -3812,6 +3898,7 @@ button.chatCard-button {
   font-family: "Signika";
   color: var(--color-border-dark-4);
   font-weight: bold;
+  margin-bottom: 5px;
 }
 .sidebar-tab .party-tracker .party-members .entry .henchman {
   color: aqua;
@@ -3821,6 +3908,7 @@ button.chatCard-button {
   font-size: small;
   margin-top: 3px;
   margin-right: 5px;
+  margin-bottom: 5px;
 }
 .sidebar-tab .party-tracker .party-logs {
   padding: 5px;
