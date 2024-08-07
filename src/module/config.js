@@ -3285,9 +3285,9 @@ ARS.thiefSkillDexAdjustments = {
         18: [0, 10, 0, 10, 10, 15, 5, 0],
         19: [0, 15, 0, 15, 15, 20, 15, 0],
     },
-    // variant 1 and 2 table 28
+    // variant 1 and 2  
     1: {
-        0: ['pick pockets', 'open locks', 'find/remove Traps', 'move silently', 'hide in shadows'],
+        0: ['pick pockets', 'open locks', 'find/remove traps', 'move silently', 'hide in shadows'],
         1: [-15, -10, -10, -20, -10],
         2: [-15, -10, -10, -20, -10],
         3: [-15, -10, -10, -20, -10],
@@ -3310,7 +3310,7 @@ ARS.thiefSkillDexAdjustments = {
     },
 };
 
-// misc mods for thief skills based on armor worn
+// misc mods for thief skills based on armor worn [column 1 = v0, column 2 = v1, column 3 = v2]
 ARS.thiefNoArmorAdjustments = {
     'pick pockets': [5, 5, 5],
     'open locks': [0, 0, 0],
