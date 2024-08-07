@@ -1008,7 +1008,7 @@ export class ARSActorSheet extends ActorSheet {
 
             // rollable ability based skill checks
             btnAbilitySkillCheck.click((event) => {
-                // todo: open doors has two seperate rolls                 
+                // todo: open doors has two seperate rolls
                 const element = event.currentTarget;
                 const field = element.getAttribute('data-field');
                 const systemVariant = parseInt(game.ars.config.settings.systemVariant);
@@ -1016,7 +1016,7 @@ export class ARSActorSheet extends ActorSheet {
                 let rollFormula = 'd100';
                 let rollType = 'descending';
                 let name = '';
-                let icon = '';                
+                let icon = '';
                 switch (field) {
                     case 'bendbars':
                         name = 'Bend Bars';
@@ -2723,25 +2723,17 @@ export class ARSActorSheet extends ActorSheet {
             const subItemLevel = parseInt(subItem.level) || 0;
             const subItemSkillTarget = parseInt(subItem.skilltarget) || 0;
             const subItemProfCost = parseInt(subItem.cost) || 0;
-            // console.log("actor-sheet.js _reconfigureAcademics", { subItem })
+            if (!subItem.id && subItem.uuid) subItem.id = subItem.uuid.split('.').pop();
             let abilityItem = this.actor.getEmbeddedDocument('Item', subItem.id);
-            // console.log("actor-sheet.js _reconfigureAcademics", { abilityItem })
             // we have ability and yet we're to low for it now
             if (abilityItem && subItemLevel > level) {
                 removeAbilityIds.push(subItem.id);
                 // dont have ability but we can use it
             } else if (!abilityItem && (!subItemLevel || subItemLevel <= level)) {
-                // const newAbility = game.items.get(subItem.id);
-                // let newAbility = await utilitiesManager.getItem(subItem.id);
-                // if (!newAbility) newAbility = await fromUuid(subItem.uuid);
                 // get the source of the item
                 // let newAbility = await fromUuid(subItem.uuid);
                 let newAbility = await utilitiesManager.getItem(subItem.id);
 
-                // class items do not have their sub-items added until proper level.
-                // if (!newAbility && source.type === 'class') newAbility = await utilitiesManager.getItem(subItem.id);
-
-                // console.log("actor-sheet.js _reconfigureAcademics", { newAbility })
                 if (newAbility) {
                     const newAbilityData = foundry.utils.deepClone(newAbility.toObject());
                     if (newAbility.type == 'skill' && subItemSkillTarget) {

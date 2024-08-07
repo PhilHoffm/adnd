@@ -1136,7 +1136,7 @@ export async function chatMessageForSideVSideInitiative(speaker, title, roll) {
 export function makeItemListRecord(itm) {
     if (itm) {
         return {
-            id: itm.id,
+            id: itm.id ? itm.id : itm?.uuid?.split('.')?.pop(),
             uuid: itm.uuid,
             img: itm.img,
             name: itm.name,
