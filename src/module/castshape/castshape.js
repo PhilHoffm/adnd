@@ -373,15 +373,14 @@ class AbilityTemplate extends MeasuredTemplate {
                         }
                         if (!contains) continue;
 
+                        let selTokens = [];
                         for (const token of canvas.tokens.placeables) {
-                            const tokenRect = new PIXI.Rectangle(token.x, token.y, token.w, token.h).normalize();
-                            if (
-                                testRect.left >= tokenRect.right ||
-                                testRect.right <= tokenRect.left ||
-                                testRect.top >= tokenRect.bottom ||
-                                testRect.bottom <= tokenRect.top
-                            )
-                                continue;
+                            if (this.shape.contains(token.center.x - this.document.x, token.center.y - this.document.y)) {
+                                selTokens.push(token);
+                            }
+                        }
+
+                        for (const token of selTokens) {
                             switch (this.document.flags.targetShapeSelection) {
                                 // none case handled at beginning of method
                                 case 'hostile': {
