@@ -505,8 +505,8 @@ export class ARSActor extends Actor {
         // if (game.user.id !== id) return;
         if (!this.isOwner) return;
         await this.updateEncumbrance();
-        // const hpData = this._getClassHPData();
-        // if (hpData) await this.update(hpData);
+        const hpData = this._getClassHPData();
+        if (hpData) await this.update(hpData);
 
         if (this.type === 'npc' && data?.system?.attributes?.hasOwnProperty('identified')) {
             // refresh the combat-tracker with new display modes
@@ -3470,7 +3470,7 @@ export class ARSActor extends Actor {
 
                         // skip levels that are lower than inactive classes (dual class)
                         if (maxInactiveLevel && classEntry.system.active && entry.level <= maxInactiveLevel) continue;
-                        const addHP = activeClassCount > 0 ? Math.ceil(entry.hp / activeClassCount) : entry.hp;
+                        const addHP = activeClassCount > 0 ? Math.round(entry.hp / activeClassCount) : entry.hp;
                         const conBonusMod = classEntry.system.features.bonuscon ? conBonusWarrior : conBonus;
                         if (entry.level <= lastHDLevel)
                             if (usehpConFormula) {
