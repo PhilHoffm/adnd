@@ -681,7 +681,7 @@ export class ARSRollAttack extends ARSRollCombat {
         if (wvaMod) return { formula: bonusFormula, rollData: { WvsA: wvaMod } };
         return undefined;
     }
-     
+
     /**
      *
      * Get ranged attack modifiers
@@ -751,8 +751,12 @@ export class ARSRollAttack extends ARSRollCombat {
         const sizeModifiers = mType === 'overbear';
 
         // #martial combat - various modifiers for attack roll based on martial combat type (armor and size difference)
-        const wrestleInArmorMod = martialArmorPenalties ? await CombatManager.martialCombat().getWrestleInArmorMod(this.actor) : undefined; 
-        const sizeOverbearMod = sizeModifiers ? await CombatManager.martialCombat().getSizeModifier(this.actor, this.target?.actor) : undefined;       
+        const wrestleInArmorMod = martialArmorPenalties
+            ? await CombatManager.martialCombat().getWrestleInArmorMod(this.actor)
+            : undefined;
+        const sizeOverbearMod = sizeModifiers
+            ? await CombatManager.martialCombat().getSizeModifier(this.actor, this.target?.actor)
+            : undefined;
 
         const selfStatusFormula = this.actor.getStatusFormula('attack', this.attackType, this.target?.actor);
         const targetStatusFormula = this?.target?.actor
