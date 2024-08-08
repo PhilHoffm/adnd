@@ -99,6 +99,11 @@ th.npc-data-label {
         padding-right: 3px;
         padding-left: 3px;
     }
+
+    .item {
+        overflow: hidden;
+    }
+
     .rollable {
         &:hover,
         &:focus {
