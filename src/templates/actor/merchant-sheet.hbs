@@ -4,6 +4,8 @@
 {{log "merchant-sheet.hbs" this}}
 <div class="merchant">
     <form class="ars-actor-sheet-merchant" autocomplete="off">
+
+        {{!-- awesome :)) --}}
         <div class="outlined-text"
             style="background: url('systems/ars/assets/system/shop-header.webp') no-repeat center center;">
             <header class="sheet-header">
@@ -27,7 +29,6 @@
                             Markup</label>
                         <div>{{actor.system.markup.buy}}</div>
                     </div>
-
                 </div>
             {{/if}}
         </div>
@@ -47,7 +48,6 @@
                     <a class="tab-item" data-tab="details" data-tooltip="{{ localize "ARS.tabs.details" }}">
                         <i class="fa fa-gears"></i>
                     </a>
-
                 {{/if}}
             </div>
         </nav>

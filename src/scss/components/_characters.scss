@@ -255,9 +255,6 @@
         .sword-icon {
             background-image: url('icons/general/attacks.webp');
         }
-        .attacks-icon {
-            // background-image: url('icons/general/combat.webp');
-        }
 
         .attacks-per-round-stats {
             min-width: 122px;
@@ -326,6 +323,34 @@
             border-right: 1px solid black;
             font-size: 0.98em;
             font-weight: 600;
+        }
+
+        .armor-damage {
+            margin-top: 3px;
+            padding: 3px;
+        }
+
+        #progress-container {
+            display: block;
+            width: 100%;
+            background-color: white;
+            border-radius: 42px;
+            padding: 1px;
+        }
+
+        #progress-bar {
+            height: 15px;
+            width: 0;
+            min-width: 5%;
+            background-color: #4caf50;
+            color: white;
+            text-shadow: 1px 1px 2px rgb(0, 0, 0);
+            border-radius: 45px;
+            text-align: center;
+            display: flex;
+            align-content: center;
+            justify-content: center;
+            align-items: center;
         }
     }
     .actions-block-list {

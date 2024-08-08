@@ -1,3 +1,38 @@
+// sidebar, popout and journal - new ars purple darker color
+#sidebar.app,
+.app.tab.sidebar-tab.sidebar-popout,
+.journal-sheet {
+    background: var(--ars_purple_darker);
+}
+
+// remove ugly banner from compendiums
+.directory-item.compendium > img {
+    display: none;
+}
+.compendium.directory .directory-header .header-banner {
+    background-image: none !important;
+}
+
+// compendium sidebar tweaks
+.compendium-sidebar .directory-item.compendium .compendium-name {
+    flex: none;
+    width: auto;
+    max-width: 100% !important;
+    text-align: left;
+    font-size: 0.9em;
+}
+.compendium-sidebar .directory-item.compendium {
+    align-items: flex-start;
+}
+.directory-item.compendium .level1 {
+    background: var(--ars_purple_dark_header);
+}
+
+// combat tracker tweaks
+ol#combat-tracker .combatant {
+    margin-bottom: 10px;
+}
+
 .trade-box {
     .trade-window {
         height: 100%;
@@ -88,13 +123,40 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
     }
 }
 
+#actor-browser-sheet,
+#item-browser-sheet {
+    height: 50%;
+}
+
+#actor-browser-sheet .general-header,
+#actor-browser-sheet .general-subheader,
+#item-browser-sheet .general-header,
+#item-browser-sheet .general-subheader {
+    padding: 6px !important;
+}
+
+#actor-browser-sheet .general-subheader,
+#item-browser-sheet .general-subheader {
+    background-color: transparent;
+    padding: 6px;
+}
+
+.item-browser-sheet .item-list {
+    padding: 6px;
+    border-radius: 6px;
+}
+
 .party-stats,
 .party-award-logs {
     .window-content {
-        background: var(--ars_purple_darker);        
+        background: var(--ars_purple_darker);
         color: white;
     }
     .tracker-entry-bar .token-image {
         width: 75px !important;
     }
+}
+
+.party-inventory-browser-sheet .item-entry {
+    overflow: hidden;
 }

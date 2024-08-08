@@ -3250,78 +3250,37 @@ ARS.specialistAttacksPerRound = {
 };
 
 //
-// misc mods for thief skills based on dex
+// thief skill modifier automation for dexterity and no-armor
 //
-ARS.thiefSkillDexAdjustments = {
-    // osric
-    0: {
-        0: [
-            'climb walls',
-            'find traps',
-            'hear noise',
-            'hide in shadows',
-            'move quietly',
-            'open locks/disarm traps',
-            'pick pockets',
-            'read languages',
-        ],
-        1: [0, -15, 0, -10, -20, -10, -15, 0],
-        2: [0, -15, 0, -10, -20, -10, -15, 0],
-        3: [0, -15, 0, -10, -20, -10, -15, 0],
-        4: [0, -15, 0, -10, -20, -10, -15, 0],
-        5: [0, -15, 0, -10, -20, -10, -15, 0],
-        6: [0, -15, 0, -10, -20, -10, -15, 0],
-        7: [0, -15, 0, -10, -20, -10, -15, 0],
-        8: [0, -15, 0, -10, -20, -10, -15, 0],
-        9: [0, -15, 0, -10, -20, -10, -15, 0],
-        10: [0, -10, 0, -5, -15, -5, -10, 0],
-        11: [0, -5, 0, 0, -10, 0, -5, 0],
-        12: [0, 0, 0, 0, -5, 0, 0, 0],
-        13: [0, 0, 0, 0, 0, 0, 0, 0],
-        14: [0, 0, 0, 0, 0, 0, 0, 0],
-        15: [0, 0, 0, 0, 0, 0, 0, 0],
-        16: [0, 0, 0, 0, 0, 5, 0, 0],
-        17: [0, 5, 0, 5, 5, 10, 0, 0],
-        18: [0, 10, 0, 10, 10, 15, 5, 0],
-        19: [0, 15, 0, 15, 15, 20, 15, 0],
+ARS.thiefSkillMods = {    
+    dexMod: {
+        0: {
+            "find traps": [-15, -15, -15, -15, -15, -15, -15, -15, -15, -10, -5, 0, 0, 0, 0, 0, 5, 10, 15],
+            "hide in shadows": [-10, -10, -10, -10, -10, -10, -10, -10, -10, -5, 0, 0, 0, 0, 0, 0, 5, 10, 15],
+            "move quietly": [-20, -20, -20, -20, -20, -20, -20, -20, -20, -15, -10, -5, 0, 0, 0, 0, 5, 10, 15],
+            "open locks/disarm traps": [-10, -10, -10, -10, -10, -10, -10, -10, -10, -5, 0, 0, 0, 0, 0, 5, 10, 15, 20],
+            "pick pockets": [-15, -15, -15, -15, -15, -15, -15, -15, -15, -10, -5, 0, 0, 0, 0, 0, 0, 5, 15]
+        },
+        1: {
+            "pick pockets": [-15, -15, -15, -15, -15, -15, -15, -15, -15, -10, -5, 0, 0, 0, 0, 0, 5, 10, 15],
+            "open locks": [-10, -10, -10, -10, -10, -10, -10, -10, -10, -5, 0, 0, 0, 0, 0, 5, 10, 15, 20],
+            "find/remove traps": [-10, -10, -10, -10, -10, -10, -10, -10, -10, -10, -5, 0, 0, 0, 0, 0, 0, 5, 10],
+            "move silently": [-20, -20, -20, -20, -20, -20, -20, -20, -20, -15, -10, -5, 0, 0, 0, 0, 5, 10, 15],
+            "hide in shadows": [-10, -10, -10, -10, -10, -10, -10, -10, -10, -5, 0, 0, 0, 0, 0, 0, 5, 10, 15]
+        } 
     },
-    // variant 1 and 2  
-    1: {
-        0: ['pick pockets', 'open locks', 'find/remove traps', 'move silently', 'hide in shadows'],
-        1: [-15, -10, -10, -20, -10],
-        2: [-15, -10, -10, -20, -10],
-        3: [-15, -10, -10, -20, -10],
-        4: [-15, -10, -10, -20, -10],
-        5: [-15, -10, -10, -20, -10],
-        6: [-15, -10, -10, -20, -10],
-        7: [-15, -10, -10, -20, -10],
-        8: [-15, -10, -10, -20, -10],
-        9: [-15, -10, -10, -20, -10],
-        10: [-10, -5, -10, -15, -5],
-        11: [-5, 0, -5, -10, 0],
-        12: [0, 0, 0, -5, 0],
-        13: [0, 0, 0, 0, 0],
-        14: [0, 0, 0, 0, 0],
-        15: [0, 0, 0, 0, 0],
-        16: [0, 5, 0, 0, 0],
-        17: [5, 10, 0, 5, 5],
-        18: [10, 15, 5, 10, 10],
-        19: [15, 20, 10, 15, 15],
-    },
-};
-
-// misc mods for thief skills based on armor worn [column 1 = v0, column 2 = v1, column 3 = v2]
-ARS.thiefNoArmorAdjustments = {
-    'pick pockets': [5, 5, 5],
-    'open locks': [0, 0, 0],
-    'find traps': [0, 0, 0],
-    'find/remove traps': [0, 0, 0],
-    'move quietly': [10, 10, 0],
-    'move silently': [0, 0, 10],
-    'hide in shadows': [5, 5, 5],
-    'detect noise': [0, 0, 0],
-    'climb walls': [10, 10, 10],
-    'read languages': [0, 0, 0],
+    noArmorMod: {
+        'pick pockets': [5, 5, 5],
+        'open locks': [0, 0, 0],
+        'find traps': [0, 0, 0],
+        'find/remove traps': [0, 0, 0],
+        'move quietly': [10, 10, 0],
+        'move silently': [0, 0, 10],
+        'hide in shadows': [5, 5, 5],
+        'detect noise': [0, 0, 0],
+        'climb walls': [10, 10, 10],
+        'read languages': [0, 0, 0],
+    }  // // variant 1 and     
 };
 
 //
@@ -3403,7 +3362,6 @@ ARS.martialCombat = {
             1: { move: 'Leg twist', damage: '0', KO: 2, effect: '' },
             0: { move: 'Bearhug', damage: '2', KO: 25, effect: 'Restrained' },
         },
-
         wrestleInArmorPenalities: {
             ['studded leather']: -1,
             ['ring mail']: -2,
