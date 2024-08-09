@@ -61,7 +61,7 @@ export class CombatManager {
                 this.reset(combatant.actor);
                 return;
             }
-            
+
             const mostFirst = +game.ars.config.settings.systemVariant !== 2;
             const currentRound = game.combat?.round || 1;
             const weaponId = initOptions?.item.id;
@@ -100,7 +100,7 @@ export class CombatManager {
                         currentRound,
                         index,
                         remainingAttacks,
-                        atksRndTooltip
+                        atksRndTooltip,
                     });
                 }
             }
@@ -397,10 +397,11 @@ export class CombatManager {
             const tblAttackPenaltyWrestlingArmor = ARS.martialCombat[variant].wrestleInArmorPenalties;
 
             // iterate each armor found and cross check with the armor penalty table
-            arArmorsWorn.forEach((armor) => {
+            arArmorsWorn.forEach((armor) => {                 
                 const equipArmorName = armor.name.replace(/\s+/g, '').toLowerCase();
-                for (const [armorName, penalty] of Object.entries(tblAttackPenaltyWrestlingArmor)) {                     
-                    if (equipArmorName.includes(armorName)) {
+                const equipArmorStyle = (armor.system.armorstyle || '').replace(/\s+/g, '').toLowerCase();
+                for (const [armorName, penalty] of Object.entries(tblAttackPenaltyWrestlingArmor)) {
+                    if (equipArmorName.includes(armorName) || equipArmorStyle.includes(armorName)) {
                         wrestlePenalty = penalty;
                         break;
                     }
