@@ -207,12 +207,12 @@ img {
     box-shadow: 0 0 10px rgba(255, 165, 0, 0.8);
 }
 
-// .window-app .window-content {
-//    background: url(ui/parchment.webp);
-//    background-repeat: no-repeat; /* Prevents the image from repeating */
-//    background-position: center; /* Centers the image */
-//    background-size: cover; /* Scales the image to cover the entire element */
-// }
+.window-app .window-content {
+   background: url(ui/parchment.webp);
+   background-repeat: no-repeat; /* Prevents the image from repeating */
+   background-position: center; /* Centers the image */
+   background-size: cover; /* Scales the image to cover the entire element */
+}
 
 // #region spencer staging area for rapid css
 
