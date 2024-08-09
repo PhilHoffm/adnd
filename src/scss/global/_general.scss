@@ -101,6 +101,12 @@ legend {
     justify-self: center;
 }
 
+.container-border {
+    border: 2px groove var(--color-border-light-highlight);
+    border-radius: 8px;
+    box-shadow: 6px 8px 8px rgba(0, 0, 0, 0.2);
+}
+
 .general-header {
     text-align: left;
     font-weight: normal;
@@ -204,15 +210,16 @@ img {
 }
 
 .glow-box {
-    box-shadow: 0 0 10px rgba(255, 165, 0, 0.8);
+    box-shadow: 0 0 10px rgb(0 142 255 / 80%);
+    border: 1px dashed black !important;
 }
 
 .window-app .window-content {
-   background: url(ui/parchment.webp);
-   background-repeat: no-repeat; /* Prevents the image from repeating */
-   background-position: center; /* Centers the image */
-   background-size: cover; /* Scales the image to cover the entire element */
-   border-radius: 0 0 8px 8px;
+    background: url(ui/parchment.webp);
+    background-repeat: no-repeat; /* Prevents the image from repeating */
+    background-position: center; /* Centers the image */
+    background-size: cover; /* Scales the image to cover the entire element */
+    border-radius: 0 0 8px 8px;
 }
 
 // #region spencer staging area for rapid css

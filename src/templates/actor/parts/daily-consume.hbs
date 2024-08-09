@@ -1,5 +1,5 @@
-<div class="general-header ars_clps{{#if (getViewState @root.actor.id "dailyfoodwater")}} ars_clps_on{{/if}}"
-    data-vs-control="dailyfoodwater">{{ localize "ARS.dailyfoodwater" }}</div>
+<div class="general-header ars_clps{{#if (getViewState @root.actor.id " dailyfoodwater")}} ars_clps_on{{/if}}" data-vs-control="dailyfoodwater">{{
+    localize "ARS.dailyfoodwater" }}</div>
 
 <div class="ars_clps_container">
     <div style="text-align: center;align-items:center;align-content:center;" class="general-subheader flexrow">
@@ -14,10 +14,10 @@
         </div>
     </div>
     <div class="item-list">
-        <div class="flexrow daily-provisions-rest" style="text-align:center; align-items:center;">
+        <div class="flexrow daily-provisions-rest container-border" style="text-align:center; align-items:center;">
 
             {{!-- long rest --}}
-            <div class="flexcol item-provision" >
+            <div class="flexcol item-provision">
                 <div class="combat-value">
                     <a class="actor-longrest" data-tooltip="Long rest for actor">
                         <i class="fas fa-campground"></i>
@@ -28,23 +28,19 @@
             {{!-- provisions --}}
             {{#if actor.dailyprovisions.food}}
             <div class="flexcol item-provision">
-                <li style="margin-right:3px;" class="flexrow item reveal-hidden" data-type="food"
-                    data-id="{{actor.dailyprovisions.food.id}}" data-uuid="{{actor.dailyprovisions.food.uuid}}"
-                    data-tooltip="Remaining {{actor.dailyprovisions.food.system.quantity}}">
+                <li style="margin-right:3px;" class="flexrow item reveal-hidden" data-type="food" data-id="{{actor.dailyprovisions.food.id}}"
+                    data-uuid="{{actor.dailyprovisions.food.uuid}}" data-tooltip="Remaining {{actor.dailyprovisions.food.system.quantity}}">
                     {{!-- <div class="item-image"><img src="{{actor.dailyprovisions.food.img}}"></div> --}}
                     <div class="text-trunc provision-name">
                         {{actor.dailyprovisions.food.name}}
                     </div>
                     <div class="item-controls">
-                        <a class="item-control item-provisions-edit hidden" data-tooltip="Edit Item"><i
-                                class="fas fa-edit"></i></a>
-                        <a class="item-control item-provisions-delete hidden" data-tooltip="Remove Daily Item"><i
-                                class="fas fa-trash"></i></a>
+                        <a class="item-control item-provisions-edit hidden" data-tooltip="Edit Item"><i class="fas fa-edit"></i></a>
+                        <a class="item-control item-provisions-delete hidden" data-tooltip="Remove Daily Item"><i class="fas fa-trash"></i></a>
                     </div>
                 </li>
                 <div class="item-quantity-bar-container">
-                    <div class="item-quantity-bar"
-                        style="width: calc(100% * ({{actor.dailyprovisions.food.system.quantity}} / 7));"
+                    <div class="item-quantity-bar" style="width: calc(100% * ({{actor.dailyprovisions.food.system.quantity}} / 7));"
                         data-quantity="{{actor.dailyprovisions.food.system.quantity}}">
                         {{actor.dailyprovisions.food.system.quantity}}
                     </div>
@@ -62,23 +58,19 @@
             {{/if}}
             {{#if actor.dailyprovisions.water}}
             <div class="flexcol item-provision">
-                <li style="margin-right:3px;" class="flexrow item reveal-hidden" data-type="water"
-                    data-id="{{actor.dailyprovisions.water.id}}" data-uuid="{{actor.dailyprovisions.water.uuid}}"
-                    data-tooltip="Remaining {{actor.dailyprovisions.water.system.quantity}}">
+                <li style="margin-right:3px;" class="flexrow item reveal-hidden" data-type="water" data-id="{{actor.dailyprovisions.water.id}}"
+                    data-uuid="{{actor.dailyprovisions.water.uuid}}" data-tooltip="Remaining {{actor.dailyprovisions.water.system.quantity}}">
                     {{!-- <div class="item-image"><img src="{{actor.dailyprovisions.water.img}}"></div> --}}
                     <div class="text-trunc provision-name">
                         {{actor.dailyprovisions.water.name}}
                     </div>
                     <div class="item-controls">
-                        <a class="item-control item-provisions-edit hidden" data-tooltip="Edit Item"><i
-                                class="fas fa-edit"></i></a>
-                        <a class="item-control item-provisions-delete hidden" data-tooltip="Remove Daily Item"><i
-                                class="fas fa-trash"></i></a>
+                        <a class="item-control item-provisions-edit hidden" data-tooltip="Edit Item"><i class="fas fa-edit"></i></a>
+                        <a class="item-control item-provisions-delete hidden" data-tooltip="Remove Daily Item"><i class="fas fa-trash"></i></a>
                     </div>
                 </li>
                 <div class="item-quantity-bar-container">
-                    <div class="item-quantity-bar"
-                        style="width: calc(100% * ({{actor.dailyprovisions.water.system.quantity}} / 7));"
+                    <div class="item-quantity-bar" style="width: calc(100% * ({{actor.dailyprovisions.water.system.quantity}} / 7));"
                         data-quantity="{{actor.dailyprovisions.water.system.quantity}}">
                         {{actor.dailyprovisions.water.system.quantity}}
                     </div>

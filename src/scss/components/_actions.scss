@@ -88,9 +88,16 @@ div.action-resource-trunc > select {
     justify-content: center;
     text-align: left;
     align-items: center;
-    height: 24px;
-    // background-color: $action-background-color;
+    height: 24px;     
 }
+
+.action:hover,
+.actionEntry:hover {
+    background-color: var(--ars_yellow);
+    transition: all 0.3s ease;
+    transform: scale(1.01); /* Slightly increases the size */
+}
+
 .actionEntry > div {
     white-space: nowrap;
     overflow: hidden;

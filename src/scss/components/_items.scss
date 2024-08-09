@@ -82,10 +82,13 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
     padding: 0;
     font-weight: normal;
 }
-
-.item-list.combat-memorization-block > * {
+ 
+.item-list.combat-memorization-block > li {
     padding: 4px;
     font-size: 0.85em;
+    border-radius: 6px;     
+    margin-bottom: 2px;
+    box-shadow: 6px 8px 8px rgba(0, 0, 0, 0.2);
 }
 
 .item-titles,
@@ -93,7 +96,7 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
     list-style: none;
     margin: 0px;
     padding: 1px 0;
-   
+
     #context-menu li.context-item {
         background: #23221d;
         background-color: #23221d;
@@ -283,7 +286,7 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
     }
 
     .item-quantity-control {
-        border: 1px solid rgb(184, 184, 184);        
+        border: 1px solid rgb(184, 184, 184);
         border-radius: 5px;
         height: 27px;
     }
