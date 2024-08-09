@@ -1773,7 +1773,8 @@ export class ARSActor extends Actor {
                     // @abilities.str.open.3 target for held open
                     // Skill item Formula input should get parsed so @abilities.str.open.0 should work there.
                     //
-                    if ((systemVariant == 0 || systemVariant == 1) && key === 'str' && index == 4) {
+                    // index for this is reduced by 1 since we ignore index 3 (press) so instead of index == 4 its index ==3
+                    if ((systemVariant == 0 || systemVariant == 1) && key === 'str' && index == 3) {
                         let newValue = `${field.value[0]}(1-${field.value[1]})`;
                         if (parseInt(field.value[3])) {
                             newValue += `/${field.value[2]}(1-${field.value[3]})`;
@@ -1790,8 +1791,9 @@ export class ARSActor extends Actor {
 
             switch (key) {
                 case 'str': {
+                    const ignoreStrIndex = systemVariant == 0 || systemVariant == 1 ? [3] : [];
                     const strValue = getStrengthValue(abl);
-                    abl.fields = buildFields(key, ARS.strengthTable[systemVariant], strValue, [], 6);
+                    abl.fields = buildFields(key, ARS.strengthTable[systemVariant], strValue, ignoreStrIndex, 6);
                     Object.assign(abl, abl.fields);
                     break;
                 }

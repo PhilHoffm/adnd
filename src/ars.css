@@ -177,91 +177,6 @@ img {
   border-radius: 6px;
 }
 
-#sidebar.app,
-.app.tab.sidebar-tab.sidebar-popout,
-.journal-sheet {
-  background: var(--ars_purple_darker);
-}
-
-.directory-item.compendium > img {
-  display: none;
-}
-
-.compendium.directory .directory-header .header-banner {
-  background-image: none !important;
-}
-
-.compendium-sidebar .directory-item.compendium .compendium-name {
-  flex: none;
-  width: auto;
-  max-width: 100% !important;
-  text-align: left;
-  font-size: 0.9em;
-}
-
-.compendium-sidebar .directory-item.compendium {
-  align-items: flex-start;
-}
-
-.directory-item.compendium .level1 {
-  background: var(--ars_purple_dark_header);
-}
-
-ol#combat-tracker .combatant {
-  margin-bottom: 10px;
-}
-
-.armor-damage {
-  margin-top: 3px;
-  padding: 3px;
-}
-
-#progress-container {
-  display: block;
-  width: 100%;
-  background-color: white;
-  border-radius: 42px;
-  padding: 1px;
-}
-
-#progress-bar {
-  height: 15px;
-  width: 0;
-  min-width: 5%;
-  background-color: #4caf50;
-  color: white;
-  text-shadow: 1px 1px 2px rgb(0, 0, 0);
-  border-radius: 45px;
-  text-align: center;
-  display: flex;
-  align-content: center;
-  justify-content: center;
-  align-items: center;
-}
-
-#actor-browser-sheet,
-#item-browser-sheet {
-  height: 50%;
-}
-
-#actor-browser-sheet .general-header,
-#actor-browser-sheet .general-subheader,
-#item-browser-sheet .general-header,
-#item-browser-sheet .general-subheader {
-  padding: 6px !important;
-}
-
-#actor-browser-sheet .general-subheader,
-#item-browser-sheet .general-subheader {
-  background-color: transparent;
-  padding: 6px;
-}
-
-.item-browser-sheet .item-list {
-  padding: 6px;
-  border-radius: 6px;
-}
-
 .CodeMirror {
   min-width: 600px;
 }
@@ -278,20 +193,12 @@ ol#combat-tracker .combatant {
   border-radius: 6px;
 }
 
-.party-inventory-browser-sheet .item-entry {
-  overflow: hidden;
-}
-
-button.chatCard-button.bulk {
-  width: 30px;
-  height: 30px;
-  padding: 0;
-  border-radius: 6px;
-  margin-right: -3px;
-}
-
 .filepicker input {
   color: black !important;
+}
+
+.glow-box {
+  box-shadow: 0 0 10px rgba(255, 165, 0, 0.8);
 }
 
 .window-app {
@@ -2542,6 +2449,37 @@ th.npc-data-label {
   font-size: 0.98em;
   font-weight: 600;
 }
+.character .combat-stats .armor-damage,
+.npc .combat-stats .armor-damage,
+.lootable .combat-stats .armor-damage {
+  margin-top: 3px;
+  padding: 3px;
+}
+.character .combat-stats #progress-container,
+.npc .combat-stats #progress-container,
+.lootable .combat-stats #progress-container {
+  display: block;
+  width: 100%;
+  background-color: white;
+  border-radius: 42px;
+  padding: 1px;
+}
+.character .combat-stats #progress-bar,
+.npc .combat-stats #progress-bar,
+.lootable .combat-stats #progress-bar {
+  height: 15px;
+  width: 0;
+  min-width: 5%;
+  background-color: #4caf50;
+  color: white;
+  text-shadow: 1px 1px 2px rgb(0, 0, 0);
+  border-radius: 45px;
+  text-align: center;
+  display: flex;
+  align-content: center;
+  justify-content: center;
+  align-items: center;
+}
 .character .actions-block-list .actionGroup.action-list.noCharges,
 .npc .actions-block-list .actionGroup.action-list.noCharges,
 .lootable .actions-block-list .actionGroup.action-list.noCharges {
@@ -3686,6 +3624,10 @@ th.npc-data-label {
   cursor: pointer;
   padding: 3px;
 }
+.chat-message .message-content.basic-message .a25-image,
+.app.window-app.ars .message-content.basic-message .a25-image {
+  box-shadow: none;
+}
 
 .item-row-selection-highlight {
   background-color: orange !important;
@@ -3779,6 +3721,14 @@ li.chat-message.message.flexcol.whisper.blind::before {
 
 button.chatCard-button {
   margin-bottom: 2px;
+}
+
+button.chatCard-button.bulk {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 6px;
+  margin-right: -3px;
 }
 
 .martial-combat-card .mc-header {
@@ -4105,6 +4055,40 @@ article.journal-entry-page .editor-content a.loadscene-link i,
   color: var(--ars_cyan);
 }
 
+#sidebar.app,
+.app.tab.sidebar-tab.sidebar-popout,
+.journal-sheet {
+  background: var(--ars_purple_darker);
+}
+
+.directory-item.compendium > img {
+  display: none;
+}
+
+.compendium.directory .directory-header .header-banner {
+  background-image: none !important;
+}
+
+.compendium-sidebar .directory-item.compendium .compendium-name {
+  flex: none;
+  width: auto;
+  max-width: 100% !important;
+  text-align: left;
+  font-size: 0.9em;
+}
+
+.compendium-sidebar .directory-item.compendium {
+  align-items: flex-start;
+}
+
+.directory-item.compendium .level1 {
+  background: var(--ars_purple_dark_header);
+}
+
+ol#combat-tracker .combatant {
+  margin-bottom: 10px;
+}
+
 .trade-box .trade-window {
   height: 100%;
 }
@@ -4200,6 +4184,29 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
   text-align: center;
 }
 
+#actor-browser-sheet,
+#item-browser-sheet {
+  height: 50%;
+}
+
+#actor-browser-sheet .general-header,
+#actor-browser-sheet .general-subheader,
+#item-browser-sheet .general-header,
+#item-browser-sheet .general-subheader {
+  padding: 6px !important;
+}
+
+#actor-browser-sheet .general-subheader,
+#item-browser-sheet .general-subheader {
+  background-color: transparent;
+  padding: 6px;
+}
+
+.item-browser-sheet .item-list {
+  padding: 6px;
+  border-radius: 6px;
+}
+
 .party-stats .window-content,
 .party-award-logs .window-content {
   background: var(--ars_purple_darker);
@@ -4208,4 +4215,8 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
 .party-stats .tracker-entry-bar .token-image,
 .party-award-logs .tracker-entry-bar .token-image {
   width: 75px !important;
+}
+
+.party-inventory-browser-sheet .item-entry {
+  overflow: hidden;
 }
