@@ -1349,6 +1349,8 @@ export class ARSActor extends Actor {
         let armorDamage = Math.floor((protectionPoints / protectionPointsMax) * 100);
         if (isNaN(armorDamage)) armorDamage = null;
         data.armorClass.armorDamage = armorDamage;
+        data.armorClass.protectionPoints = protectionPoints;
+        data.armorClass.protectionPointsMax = protectionPointsMax;        
         data.armorClass.armorDamageTooltip = armorDamageTooltip.join(' ');
 
         // remove shield

@@ -202,9 +202,9 @@
     .combat-stats {
         font-size: smaller;
         padding: 8px;
-        // margin-bottom: 5px;
-        // height: 70px;
         overflow: hidden;
+        border: 2px groove var(--color-border-light-highlight);
+        border-radius: 8px;
 
         .combat-stats-breakdown .flexrow > div {
             display: flex;
@@ -220,7 +220,6 @@
             height: 100%;
             justify-content: flex-start;
             align-items: center;
-            // flex-wrap: wrap;
         }
 
         .armor-icon,
@@ -257,8 +256,7 @@
         }
 
         .attacks-per-round-stats {
-            min-width: 122px;
-            max-width: 200px;
+            justify-content: center;
         }
 
         .apr-header {
@@ -267,7 +265,6 @@
             font-weight: 800;
         }
 
-        // todo: get nice icons - maybe 2 of them, and when phase changes, switch icon out - not active, active state
         .apr-tracking-controls {
             margin-top: 5px;
             font-weight: 600;
@@ -278,12 +275,8 @@
             transition: transform 0.25;
         }
 
-        // .apr-widget-icon {
-        //     background-image: url('icons/general/attacks.webp');
-        //     background-size: 80%;
-        // }
         .apr-remaining-label {
-            margin-top: 9px;
+            margin-top: 10px;
         }
 
         .hp-value,
@@ -292,7 +285,7 @@
         .thaco-value,
         .apr-value {
             align-self: center;
-            font-size: 1.75em;
+            font-size: 2em;
             font-weight: 600;
         }
         .variant,
@@ -333,13 +326,14 @@
         #progress-container {
             display: block;
             width: 100%;
+            height: 15px;
             background-color: white;
             border-radius: 42px;
             padding: 1px;
         }
 
         #progress-bar {
-            height: 15px;
+            height: 13px;
             width: 0;
             min-width: 5%;
             background-color: #4caf50;
@@ -429,6 +423,10 @@
         .hit {
             border: 1px solid black;
         }
+    }
+
+    .matrix-block > .flexcol {
+        background: white;
     }
 
     // nice little interactive matrix
@@ -576,10 +574,11 @@
 
 .item-titles .item,
 .item-list .item {
-    height: 30px;
+    height: 30px !important;
     line-height: 24px;
     padding: 1px 0;
     border-bottom: 1px solid #bbb;
+    border-radius: 6px;
 }
 
 .item-list {

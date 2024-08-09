@@ -599,7 +599,7 @@
         "morale": "Morale",
         "move": "Move",
         "moveabbrv": "MV",
-        "movebase": "Move Base",
+        "movebase": "Base",
         "movement": "Movement",
         "name": "Name",
         "NewItem": "New {itemType}",

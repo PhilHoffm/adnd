@@ -2,7 +2,7 @@
 
     <div class="flexrow combat-box">
         {{!-- armor class --}}
-        <div style="flex-grow:1; border-right: 1px solid black; min-width: 150px;" class="flexrow">
+        <div class="flexrow stat-container" style="border-right: 1px solid black; min-width: 169px;">
             <label class="armor-icon" data-tooltip="{{actor.system.armorClass.tooltip}}">
                 <div>{{ localize "ARS.armorclass" }}</div>
                 <div class="ac-value">{{actor.system.armorClass.normal}}</div>
@@ -20,23 +20,23 @@
 
                 {{!-- only show when armor damage is enabled AND the value is defined --}}
                 {{#if (and @root.config.settings.useArmorDamage actor.system.armorClass.armorDamage)}}
-                    <div class="flexrow armor-damage">
-                        {{!-- <div>Dmg:</div> --}}
-                        <div id="progress-container"
-                            data-tooltip="{{actor.system.armorClass.armorDamageTooltip}}">
-                            <div id="progress-bar"
-                                style="{{#if actor.system.armorClass.armorDamage}}{{progressBar actor.system.armorClass.armorDamage}}{{/if}}">
-                                {{actor.system.armorClass.armorDamage}}%
-                            </div>
+                <div class="flexrow armor-damage">
+                    <div id="progress-container" data-tooltip="{{actor.system.armorClass.armorDamageTooltip}}">
+                        <div id="progress-bar" style="
+                                {{#if actor.system.armorClass.armorDamage}}
+                                    {{progressBar actor.system.armorClass.protectionPoints actor.system.armorClass.protectionPointsMax}}
+                                {{/if}}">
+                            {{actor.system.armorClass.armorDamage}}%
                         </div>
                     </div>
+                </div>
                 {{/if}}
             </div>
 
         </div>
 
         {{!-- hit points --}}
-        <div style="border-right: 1px solid black; min-width: 120px;" class="flexrow">
+        <div class="flexrow stat-container" style="border-right: 1px solid black; min-width: 169px;">
             <label class="hp-icon">
                 <div>{{ localize "ARS.hitpoints" }}</div>
                 <div class="hp-value">{{actor.system.attributes.hp.value}}</div>
@@ -51,11 +51,18 @@
                     <div>{{ localize "ARS.current" }}</div>
                     <div>{{actor.system.attributes.hp.value}}</div>
                 </div>
+                <div class="flexrow health-bar">
+                    <div id="progress-container">
+                        <div id="progress-bar" style="{{progressBar actor.system.attributes.hp.value actor.system.attributes.hp.max}}">
+                            {{percentage actor.system.attributes.hp.value actor.system.attributes.hp.max}}%
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
 
         {{!-- movement speeds --}}
-        <div style="border-right: 1px solid black; min-width: 100px;" class="flexrow">
+        <div class="flexrow stat-container" style="border-right: 1px solid black; min-width: 119px;">
             <label style="padding-top:1.01em;" class="movement-icon">
                 <div>{{ localize "ARS.move" }}</div>
                 <div class="movement-value"
@@ -76,32 +83,32 @@
         </div>
 
         {{!-- thaco/attack --}}
-        <div class="flexrow" style="max-width: 70px;{{#if actor.inCombat}} border-right: 1px solid black;{{/if}}">
+        <div class="flexrow stat-container" style="width: 70px; justify-content: center;{{#if actor.inCombat}} border-right: 1px solid black;{{/if}}">
             {{#if (eq @root.config.settings.systemVariant '2')}}
-                <label style="padding-top:1.01em;" class="thaco-icon">
-                    <div>{{ localize "ARS.thaco" }}</div>
-                    <div class="thaco-value">{{actor.system.attributes.thaco.value}}</div>
-                </label>
+            <label style="padding-top:1.01em;" class="thaco-icon">
+                <div>{{ localize "ARS.thaco" }}</div>
+                <div class="thaco-value">{{actor.system.attributes.thaco.value}}</div>
+            </label>
             {{else}}
-                <label style="padding-top:1.01em;" class="thaco-icon">
-                    <div>{{ localize "ARS.attackmatrix" }}</div>
-                    <div class="matrix-value">{{actor.system.matrixTable}}</div>
-                </label>
+            <label style="padding-top:1.01em;" class="thaco-icon">
+                <div>{{ localize "ARS.attackmatrix" }}</div>
+                <div class="matrix-value">{{actor.system.matrixTable}}</div>
+            </label>
             {{/if}}
         </div>
 
-        {{!-- attacks per round <widget/helper>--}}
+        {{!-- attacks per round <widget /helper>--}}
         {{#if actor.inCombat}}
-        <div class="flexrow attacks-per-round-stats">
+        <div class="flexrow stat-container attacks-per-round-stats" style="width: 70px;">
 
             {{!-- #attacks readout --}}
             <label class="sword-icon" data-tooltip="Predicted remaining attacks {{actor.flags.ars.attacksPerRoundTracking.atksRndTooltip}}">
-                <div class="apr-remaining-label" style="font-size: 1.1em;"> {{ localize "ARS.attacks.attacks" }}
+                <div class="apr-remaining-label"> {{ localize "ARS.attacks.attacks" }}
                 </div>
                 <div class="apr-value">
                     {{actor.flags.ars.attacksPerRoundTracking.remainingAttacks}}
                 </div>
-            </label>             
+            </label>
         </div>
         {{/if}}
     </div>
