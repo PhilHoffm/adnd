@@ -203,6 +203,8 @@
         font-size: smaller;
         padding: 8px;
         overflow: hidden;
+        border: 2px groove var(--color-border-light-highlight);
+        border-radius: 8px;
 
         .combat-stats-breakdown .flexrow > div {
             display: flex;
@@ -274,7 +276,7 @@
         }
 
         .apr-remaining-label {
-            margin-top: 9px;
+            margin-top: 10px;
         }
 
         .hp-value,
@@ -423,6 +425,10 @@
         }
     }
 
+    .matrix-block > .flexcol {
+        background: white;
+    }
+
     // nice little interactive matrix
     .matrix-block.flexrow .flexcol:hover {
         background: rgb(56, 54, 54);
@@ -568,10 +574,11 @@
 
 .item-titles .item,
 .item-list .item {
-    height: 30px;
+    height: 30px !important;
     line-height: 24px;
     padding: 1px 0;
     border-bottom: 1px solid #bbb;
+    border-radius: 6px;
 }
 
 .item-list {
