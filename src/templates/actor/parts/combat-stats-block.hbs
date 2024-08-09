@@ -74,11 +74,14 @@
             <div class="flexcol combat-stats-breakdown">
                 <div class="flexrow underline">
                     <div>{{ localize "ARS.movebase" }}</div>
-                    <div style="max-height: 50px;overflow-y: auto;overflow-x: hidden;" class="">
-                        {{#if (eq actor.type 'npc')}}{{actor.system.movement}}{{else}}{{actor.system.attributes.movement.value}}{{/if}}
-                    </div>
                 </div>
-                <div class="flexrow"></div>
+                <div class="flexrow" style="justify-content: center; margin-top: 5px;">
+                    {{#if (eq actor.type 'npc')}}
+                        {{actor.system.movement}}
+                    {{else}}
+                        {{actor.system.attributes.movement.value}}
+                    {{/if}}
+                </div>
             </div>
         </div>
 
@@ -98,18 +101,18 @@
         </div>
 
         {{!-- attacks per round <widget /helper>--}}
-        {{#if actor.inCombat}}
-        <div class="flexrow stat-container attacks-per-round-stats" style="width: 70px;">
+            {{#if actor.inCombat}}
+            <div class="flexrow stat-container attacks-per-round-stats" style="width: 70px;">
 
-            {{!-- #attacks readout --}}
-            <label class="sword-icon" data-tooltip="Predicted remaining attacks {{actor.flags.ars.attacksPerRoundTracking.atksRndTooltip}}">
-                <div class="apr-remaining-label"> {{ localize "ARS.attacks.attacks" }}
-                </div>
-                <div class="apr-value">
-                    {{actor.flags.ars.attacksPerRoundTracking.remainingAttacks}}
-                </div>
-            </label>
-        </div>
-        {{/if}}
+                {{!-- #attacks readout --}}
+                <label class="sword-icon" data-tooltip="Predicted remaining attacks {{actor.flags.ars.attacksPerRoundTracking.atksRndTooltip}}">
+                    <div class="apr-remaining-label"> {{ localize "ARS.attacks.attacks" }}
+                    </div>
+                    <div class="apr-value">
+                        {{actor.flags.ars.attacksPerRoundTracking.remainingAttacks}}
+                    </div>
+                </label>
+            </div>
+            {{/if}}
     </div>
 </div>
