@@ -394,12 +394,12 @@ export class CombatManager {
             });
 
             // get armor penalty table for wrestling
-            const tblAttackPenaltyWrestlingArmor = ARS.martialCombat[variant].wrestleInArmorPenalities;
+            const tblAttackPenaltyWrestlingArmor = ARS.martialCombat[variant].wrestleInArmorPenalties;
 
             // iterate each armor found and cross check with the armor penalty table
             arArmorsWorn.forEach((armor) => {
-                const equipArmorName = armor.name.toLowerCase();
-                for (const [armorName, penalty] of Object.entries(tblAttackPenaltyWrestlingArmor)) {
+                const equipArmorName = armor.name.replace(/\s+/g, '').toLowerCase();
+                for (const [armorName, penalty] of Object.entries(tblAttackPenaltyWrestlingArmor)) {                     
                     if (equipArmorName.includes(armorName)) {
                         wrestlePenalty = penalty;
                         break;
