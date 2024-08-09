@@ -1,6 +1,5 @@
-$item-background-color: rgb(230, 229, 224);
+$item-background-color: rgb(255 251 233);
 $item-background-alt-color: rgb(212, 212, 211);
-
 $contained-item-background-color: rgb(179, 179, 179);
 $contained-item-background-alt-color: rgb(172, 172, 172);
 
@@ -224,6 +223,7 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
             background-size: 24px;
             border: none;
             margin-right: 5px;
+            margin-top: 1px;
             flex-shrink: 1;
             border-radius: 5px;
         }
@@ -253,6 +253,7 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
     }
     li.item:hover,
     .item-entry:hover {
+        background-color: var(--ars_yellow);
         transition: all 0.3s ease;
         transform: scale(1.01); /* Slightly increases the size */
     }

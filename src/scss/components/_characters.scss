@@ -30,6 +30,13 @@
 
     .tab.main,
     .tab.attributes {
+        .ability-grid-container,
+        .character-main-block {
+            padding: 8px;
+            border: 2px groove var(--color-border-light-highlight);
+            border-radius: 8px;
+        }
+
         .character-main-block {
             padding: 0px;
             margin: 0px;
@@ -199,6 +206,7 @@
             opacity: 0.5;
         }
     }
+
     .combat-stats {
         font-size: smaller;
         padding: 8px;
@@ -426,7 +434,7 @@
     }
 
     .matrix-block > .flexcol {
-        background: white;
+        background: $item-background-color;
     }
 
     // nice little interactive matrix
@@ -558,7 +566,6 @@
     }
 }
 
-// todo: Mike, put these where you think they should go! I'm using best guess
 .item-damage.text-trunc,
 .item-numatks.text-trunc,
 .item-type.text-trunc {
@@ -623,6 +630,12 @@
     }
 
     // visuals for provisions. The bar starts to change color as quantity gets less than 7
+    .daily-provisions-rest {
+        padding: 2px;
+        border: 2px groove var(--color-border-light-highlight);
+        border-radius: 8px;
+    }
+
     .item-provision {
         .item-quantity-bar-container {
             font-size: 0.85em;
@@ -676,6 +689,7 @@
     display: flex;
     align-content: center;
     background: #ebebeb;
+    border-radius: 6px;
 }
 
 .general-header .fas.fa-plus,
@@ -754,6 +768,10 @@
     padding: 5px;
     border-radius: 8px;
     border: 2px groove var(--color-border-light-highlight);
+}
+
+.ars_clps_container .general-config .flexrow:nth-child(even) {
+    background-color: $item-background-color;
 }
 
 /* #endregion */
