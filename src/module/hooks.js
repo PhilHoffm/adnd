@@ -149,6 +149,7 @@ export default function () {
     // });
 
     // Hooks.on('createActiveEffect', async (effect, options, id) => {
+    //     console.log('hooks.js createActiveEffect', { effect, options, id });
     //     if (!game.user.isGM) return;
     //     console.log('hooks.js createActiveEffect', { effect, options, id });
     //     if (['character', 'npc'].includes(effect?.target?.type)) {
@@ -174,6 +175,7 @@ export default function () {
     //         }
     //     }
     // });
+
     // Hooks.on('deleteActiveEffect', async (effect, options, id) => {
     //     if (!game.user.isGM) return;
     //     console.log('hooks.js deleteActiveEffect', { effect, options, id });
@@ -478,8 +480,7 @@ export default function () {
     //     // console.log("hooks.js Hook: preDeleteCombat START ", { combat, updateData, options, userId });
     // });
     // Hooks.on('deleteCombat', async (combat, updateData, options, userId) => {
-        
-     
+
     // });
 
     // //triggers when adding combatant to combat tracker. also preCreateCombatant

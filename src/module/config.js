@@ -23,6 +23,7 @@ ARS.icons = {
     general: {
         actors: {
             lootable: 'icons/containers/chest/chest-reinforced-steel-brown.webp',
+            merchant: 'systems/ars/assets/tokens/merchant_token_default.webp',
             default: 'icons/svg/d20-highlight.svg',
         },
         actions: {

@@ -499,7 +499,7 @@ export class ARSActor extends Actor {
 
     // /**@override */
     async _onUpdate(data, options, id) {
-        // console.log('actor.js _onUpdate', { data, options, id });
+        console.log('actor.js _onUpdate', { data, options, id });
 
         await super._onUpdate(data, options, id);
         // if (game.user.id !== id) return;
@@ -523,6 +523,9 @@ export class ARSActor extends Actor {
             if (!game.user.isDM && this.token?.object) {
                 this.token.object.draw();
             }
+            // if (this.token?.object) {
+            //     this.token.object.draw();
+            // }
         }
 
         //hookData?.system?.attributes?.hp
@@ -608,7 +611,6 @@ export class ARSActor extends Actor {
             // combine new data but use changed as source of truth
             if (updateData) changed = foundry.utils.mergeObject(updateData, changed);
         }
-
         super._preUpdate(changed, options, user);
     }
 
@@ -632,7 +634,6 @@ export class ARSActor extends Actor {
         //     await this.getToken()?.updateLight();
         //     await this.getToken()?.updateSight();
         // });
-
         const hpData = this._getClassHPData();
         if (hpData) await this.update(hpData);
         await this.getToken()?.updateLight();
@@ -1350,7 +1351,7 @@ export class ARSActor extends Actor {
         if (isNaN(armorDamage)) armorDamage = null;
         data.armorClass.armorDamage = armorDamage;
         data.armorClass.protectionPoints = protectionPoints;
-        data.armorClass.protectionPointsMax = protectionPointsMax;        
+        data.armorClass.protectionPointsMax = protectionPointsMax;
         data.armorClass.armorDamageTooltip = armorDamageTooltip.join(' ');
 
         // remove shield
@@ -4500,7 +4501,7 @@ export class ARSActor extends Actor {
 
     /** lock lootable npc sheet */
     lockLootable(byUser) {
-        console.log('lockLootable', { byUser }, this);
+        // console.log('lockLootable', { byUser }, this);
         utilitiesManager.runAsGM({
             sourceFunction: 'lockLootable()',
             operation: 'actorUpdate',
@@ -4513,7 +4514,7 @@ export class ARSActor extends Actor {
     }
     /** unlock lootable npc sheet */
     unLockLootable() {
-        console.log('unLockLootable', this);
+        // console.log('unLockLootable', this);
         utilitiesManager.runAsGM({
             sourceFunction: 'unLockLootable()',
             operation: 'actorUpdate',
@@ -4526,7 +4527,7 @@ export class ARSActor extends Actor {
     }
     /** check if lootable npc has valid lock, return user locked by */
     isLockedLootable() {
-        console.log('isLockedLootable', this);
+        // console.log('isLockedLootable', this);
         const userId = this.system.opened;
         const user = game.users.get(userId);
         if (!user || !user.active) {

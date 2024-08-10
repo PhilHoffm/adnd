@@ -93,16 +93,18 @@ export class ARSActiveEffect extends ActiveEffect {
     get isSuppressed() {
         // const originItem = this?.originItem;
         const originItem = this?.parent instanceof ARSItem ? this.parent : undefined;
+        const isNPC = this.target && ['npc'].includes(this.target?.type);
         // check to see if target npc and if so we dont suppress for un-identified items
-        if (this.target && ['npc'].includes(this.target?.type)) {
-            return super.isSuppressed;
-            // if the effect comes from a item then we check item identification and supress if not id'd
-        } else if (originItem) {
+        // if (this.target && ['npc'].includes(this.target?.type)) {
+        //     return super.isSuppressed;
+        // } else
+        // if the effect comes from a item then we check item identification and supress if not id'd
+        if (originItem) {
             // these types of items dont need to be equipped to work
             if (['ability', 'background', 'class', 'race', 'proficiency', 'skill'].includes(originItem.type)) {
                 return super.isSuppressed;
             } else {
-                const activeEffect = originItem.isEquipped && originItem.isIdentifiedRaw;
+                const activeEffect = originItem.isEquipped && (isNPC || originItem.isIdentifiedRaw);
                 return !activeEffect;
             }
         }
@@ -223,7 +225,8 @@ export class ARSActiveEffect extends ActiveEffect {
         // if deleting a aura effect
         if (game.user.isDM && this.hasAura) {
             if (await this.target?.getToken) {
-                await this.target.getToken()?.checkForAuras();
+                const token = await this.target.getToken();
+                token.checkForAuras();
                 for (const t of canvas.tokens.placeables) {
                     if (t.hasAura) {
                         await t.updateAuras();
@@ -608,7 +611,6 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
     chatData.content = await renderTemplate('systems/ars/templates/chat/parts/chatCard-action-effectApplied.hbs', cardData);
 
     ChatMessage.create(chatData);
-    // });
 }
 
 /**
