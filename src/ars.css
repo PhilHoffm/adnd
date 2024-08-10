@@ -115,7 +115,7 @@ legend {
 .general-subheader {
   text-align: center;
   font-weight: bold;
-  background: var(--color-border-light-primary);
+  background: rgba(157, 155, 142, 0.2784313725);
   padding: 3px;
   border-radius: 5px;
   color: var(--color-border-dark-4);
@@ -198,7 +198,23 @@ img {
 }
 
 .glow-box {
-  box-shadow: 0 0 10px rgba(255, 165, 0, 0.8);
+  box-shadow: 0 0 10px rgba(255, 196, 0, 0.356);
+}
+
+input.glow-box {
+  box-shadow: rgba(255, 178, 35, 0.4) 0px 0px 0px 2px, rgba(212, 178, 84, 0.65) 0px 4px 6px -1px, rgba(255, 153, 0, 0.08) 0px 1px 0px inset;
+  border: 1px dashed black;
+}
+
+.window-app .window-content {
+  background: url(ui/parchment.webp);
+  background-repeat: no-repeat;
+  /* Prevents the image from repeating */
+  background-position: center;
+  /* Centers the image */
+  background-size: cover;
+  /* Scales the image to cover the entire element */
+  border-radius: 0 0 8px 8px;
 }
 
 .window-app {
@@ -1932,6 +1948,9 @@ th.npc-data-label {
   padding-right: 3px;
   padding-left: 3px;
 }
+.merchant .item {
+  overflow: hidden;
+}
 .merchant .rollable:hover, .merchant .rollable:focus {
   cursor: pointer;
   text-shadow: 0 0 8px red;
@@ -2283,6 +2302,8 @@ th.npc-data-label {
   font-size: smaller;
   padding: 8px;
   overflow: hidden;
+  border: 2px groove var(--color-border-light-highlight);
+  border-radius: 8px;
 }
 .character .combat-stats .combat-stats-breakdown .flexrow > div,
 .npc .combat-stats .combat-stats-breakdown .flexrow > div,
@@ -2356,8 +2377,7 @@ th.npc-data-label {
 .character .combat-stats .attacks-per-round-stats,
 .npc .combat-stats .attacks-per-round-stats,
 .lootable .combat-stats .attacks-per-round-stats {
-  min-width: 122px;
-  max-width: 200px;
+  justify-content: center;
 }
 .character .combat-stats .apr-header,
 .npc .combat-stats .apr-header,
@@ -2381,7 +2401,7 @@ th.npc-data-label {
 .character .combat-stats .apr-remaining-label,
 .npc .combat-stats .apr-remaining-label,
 .lootable .combat-stats .apr-remaining-label {
-  margin-top: 9px;
+  margin-top: 10px;
 }
 .character .combat-stats .hp-value,
 .character .combat-stats .ac-value,
@@ -2399,7 +2419,7 @@ th.npc-data-label {
 .lootable .combat-stats .thaco-value,
 .lootable .combat-stats .apr-value {
   align-self: center;
-  font-size: 1.75em;
+  font-size: 2em;
   font-weight: 600;
 }
 .character .combat-stats .variant,
@@ -2460,6 +2480,7 @@ th.npc-data-label {
 .lootable .combat-stats #progress-container {
   display: block;
   width: 100%;
+  height: 15px;
   background-color: white;
   border-radius: 42px;
   padding: 1px;
@@ -2467,7 +2488,7 @@ th.npc-data-label {
 .character .combat-stats #progress-bar,
 .npc .combat-stats #progress-bar,
 .lootable .combat-stats #progress-bar {
-  height: 15px;
+  height: 13px;
   width: 0;
   min-width: 5%;
   background-color: #4caf50;
@@ -2583,6 +2604,11 @@ th.npc-data-label {
 .npc .matrix-block .hit,
 .lootable .matrix-block .hit {
   border: 1px solid black;
+}
+.character .matrix-block > .flexcol,
+.npc .matrix-block > .flexcol,
+.lootable .matrix-block > .flexcol {
+  background: white;
 }
 .character .matrix-block.flexrow .flexcol:hover,
 .npc .matrix-block.flexrow .flexcol:hover,
@@ -2752,10 +2778,11 @@ th.npc-data-label {
 
 .item-titles .item,
 .item-list .item {
-  height: 30px;
+  height: 30px !important;
   line-height: 24px;
   padding: 1px 0;
   border-bottom: 1px solid #bbb;
+  border-radius: 6px;
 }
 
 .item-list .ammo-container {
@@ -3635,7 +3662,6 @@ th.npc-data-label {
 
 .chat-message {
   position: relative;
-  /* background: url(ui/frame_a.png), #fff !important; */
   background-size: 100% 100% !important;
   background-repeat: no-repeat;
   padding: 5px;
