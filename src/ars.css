@@ -1565,11 +1565,11 @@ input.resource-percent {
 }
 .item-titles li:nth-of-type(odd),
 .item-list li:nth-of-type(odd) {
-  background-color: rgb(255, 251, 233);
+  background-color: rgba(223, 223, 223, 0.712);
 }
 .item-titles li:nth-of-type(even),
 .item-list li:nth-of-type(even) {
-  background-color: rgb(212, 212, 211);
+  background-color: rgba(201, 201, 198, 0.76);
 }
 .item-titles .item-container-collapsed,
 .item-list .item-container-collapsed {
@@ -2277,7 +2277,7 @@ th.npc-data-label {
 .npc .tab.attributes .ability-tables .fields tr:nth-of-type(odd),
 .lootable .tab.main .ability-tables .fields tr:nth-of-type(odd),
 .lootable .tab.attributes .ability-tables .fields tr:nth-of-type(odd) {
-  background-color: rgb(255, 251, 233);
+  background-color: rgba(223, 223, 223, 0.712);
 }
 .character .tab.main .ability-tables .fields tr:nth-of-type(even),
 .character .tab.attributes .ability-tables .fields tr:nth-of-type(even),
@@ -2285,7 +2285,7 @@ th.npc-data-label {
 .npc .tab.attributes .ability-tables .fields tr:nth-of-type(even),
 .lootable .tab.main .ability-tables .fields tr:nth-of-type(even),
 .lootable .tab.attributes .ability-tables .fields tr:nth-of-type(even) {
-  background-color: rgb(212, 212, 211);
+  background-color: rgba(201, 201, 198, 0.76);
 }
 .character .tab.main .ability-tables th,
 .character .tab.attributes .ability-tables th,
@@ -2650,7 +2650,7 @@ th.npc-data-label {
 .character .matrix-block > .flexcol,
 .npc .matrix-block > .flexcol,
 .lootable .matrix-block > .flexcol {
-  background: rgb(255, 251, 233);
+  background: rgba(223, 223, 223, 0.712);
 }
 .character .matrix-block.flexrow .flexcol:hover,
 .npc .matrix-block.flexrow .flexcol:hover,
@@ -2699,12 +2699,12 @@ th.npc-data-label {
 .character .tab.details .class-list li:nth-of-type(odd),
 .npc .tab.details .class-list li:nth-of-type(odd),
 .lootable .tab.details .class-list li:nth-of-type(odd) {
-  background-color: rgb(255, 251, 233);
+  background-color: rgba(223, 223, 223, 0.712);
 }
 .character .tab.details .class-list li:nth-of-type(even),
 .npc .tab.details .class-list li:nth-of-type(even),
 .lootable .tab.details .class-list li:nth-of-type(even) {
-  background-color: rgb(212, 212, 211);
+  background-color: rgba(201, 201, 198, 0.76);
 }
 .character .tab.details .class-list .class-active,
 .character .tab.details .class-list .class-level,
@@ -3008,7 +3008,7 @@ th.npc-data-label {
 }
 
 .ars_clps_container .general-config .flexrow:nth-child(even) {
-  background-color: rgb(255, 251, 233);
+  background-color: rgba(223, 223, 223, 0.712);
 }
 
 /* #endregion */
@@ -3142,10 +3142,10 @@ th.npc-data-label {
   border-bottom: 1px solid #bbb;
 }
 .traded-list div:nth-of-type(odd) {
-  background-color: rgb(255, 251, 233);
+  background-color: rgba(223, 223, 223, 0.712);
 }
 .traded-list div:nth-of-type(even) {
-  background-color: rgb(212, 212, 211);
+  background-color: rgba(201, 201, 198, 0.76);
 }
 .traded-list .tradeChat-list {
   padding: 1px;
@@ -3671,13 +3671,13 @@ th.npc-data-label {
 .chat-message .message-content .chatCard-itemSaves .save-list div:nth-of-type(odd),
 .app.window-app.ars .window-content .chatCard-itemSaves .save-list div:nth-of-type(odd),
 .app.window-app.ars .message-content .chatCard-itemSaves .save-list div:nth-of-type(odd) {
-  background-color: rgb(255, 251, 233);
+  background-color: rgba(223, 223, 223, 0.712);
 }
 .chat-message .window-content .chatCard-itemSaves .save-list div:nth-of-type(even),
 .chat-message .message-content .chatCard-itemSaves .save-list div:nth-of-type(even),
 .app.window-app.ars .window-content .chatCard-itemSaves .save-list div:nth-of-type(even),
 .app.window-app.ars .message-content .chatCard-itemSaves .save-list div:nth-of-type(even) {
-  background-color: rgb(212, 212, 211);
+  background-color: rgba(201, 201, 198, 0.76);
 }
 .chat-message .window-content .chatCard-itemSaves .failed-saves-title,
 .chat-message .message-content .chatCard-itemSaves .failed-saves-title,
@@ -4209,12 +4209,12 @@ ol#combat-tracker .combatant {
 .trade-box .trade-window #trader-inventory div:nth-of-type(odd),
 .trade-box .trade-window #trader-trade div:nth-of-type(odd),
 .trade-box .trade-window #customer-trade.list div:nth-of-type(odd) {
-  background-color: rgb(255, 251, 233);
+  background-color: rgba(223, 223, 223, 0.712);
 }
 .trade-box .trade-window #trader-inventory div:nth-of-type(even),
 .trade-box .trade-window #trader-trade div:nth-of-type(even),
 .trade-box .trade-window #customer-trade.list div:nth-of-type(even) {
-  background-color: rgb(212, 212, 211);
+  background-color: rgba(201, 201, 198, 0.76);
 }
 .trade-box .trade-window #trader-inventory .trader-trade-item,
 .trade-box .trade-window #trader-inventory .trader-inventory-item,
