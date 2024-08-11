@@ -23,6 +23,7 @@ ARS.icons = {
     general: {
         actors: {
             lootable: 'icons/containers/chest/chest-reinforced-steel-brown.webp',
+            merchant: 'systems/ars/assets/tokens/merchant_token_default.webp',
             default: 'icons/svg/d20-highlight.svg',
         },
         actions: {
@@ -3207,132 +3208,40 @@ ARS.defaultStatusEffects = [
 
 // #region advanced_automation: encapsulate all of these extended features behind an 'advanced automation' series of options
 
-//
-// attacks per round automation and helper data
-//
-ARS.warriorAttacksPerRound = {
-    // tier 1
-    1: '1/round',
-    // tier 2
-    2: '3/2 rounds',
-    // tier 3
-    3: '2/round',
+// thief skill modifier automation for dexterity and no-armor
+ARS.thiefSkillMods = {
+    dexMod: {
+        0: {
+            'find traps': [-15, -15, -15, -15, -15, -15, -15, -15, -15, -10, -5, 0, 0, 0, 0, 0, 5, 10, 15],
+            'hide in shadows': [-10, -10, -10, -10, -10, -10, -10, -10, -10, -5, 0, 0, 0, 0, 0, 0, 5, 10, 15],
+            'move quietly': [-20, -20, -20, -20, -20, -20, -20, -20, -20, -15, -10, -5, 0, 0, 0, 0, 5, 10, 15],
+            'open locks/disarm traps': [-10, -10, -10, -10, -10, -10, -10, -10, -10, -5, 0, 0, 0, 0, 0, 5, 10, 15, 20],
+            'pick pockets': [-15, -15, -15, -15, -15, -15, -15, -15, -15, -10, -5, 0, 0, 0, 0, 0, 0, 5, 15],
+        },
+        1: {
+            'pick pockets': [-15, -15, -15, -15, -15, -15, -15, -15, -15, -10, -5, 0, 0, 0, 0, 0, 5, 10, 15],
+            'open locks': [-10, -10, -10, -10, -10, -10, -10, -10, -10, -5, 0, 0, 0, 0, 0, 5, 10, 15, 20],
+            'find/remove traps': [-10, -10, -10, -10, -10, -10, -10, -10, -10, -10, -5, 0, 0, 0, 0, 0, 0, 5, 10],
+            'move silently': [-20, -20, -20, -20, -20, -20, -20, -20, -20, -15, -10, -5, 0, 0, 0, 0, 5, 10, 15],
+            'hide in shadows': [-10, -10, -10, -10, -10, -10, -10, -10, -10, -5, 0, 0, 0, 0, 0, 0, 5, 10, 15],
+        },
+    },
+    noArmorMod: {
+        'pick pockets': [5, 5, 5],
+        'open locks': [0, 0, 0],
+        'find traps': [0, 0, 0],
+        'find/remove traps': [0, 0, 0],
+        'move quietly': [10, 10, 0],
+        'move silently': [0, 0, 10],
+        'hide in shadows': [5, 5, 5],
+        'detect noise': [0, 0, 0],
+        'climb walls': [10, 10, 10],
+        'read languages': [0, 0, 0],
+    }, // // variant 1 and
 };
 
-ARS.specialistAttacksPerRound = {
-    // tier 1
-    1: {
-        'Melee Weapon': '3/2',
-        'Light X-bow': '1/1',
-        'Heavy X-bow': '1/2',
-        'Thrown Dagger': '3/1',
-        'Thrown Dart': '4/1',
-        'Other (non bow) Missiles': '3/2',
-    },
-    // tier 2
-    2: {
-        'Melee Weapon': '2/1',
-        'Light X-bow': '3/2',
-        'Heavy X-bow': '1/1',
-        'Thrown Dagger': '4/1',
-        'Thrown Dart': '5/1',
-        'Other (non bow) Missiles': '2/1',
-    },
-    // tier 3
-    3: {
-        'Melee Weapon': '5/2',
-        'Light X-bow': '2/1',
-        'Heavy X-bow': '3/2',
-        'Thrown Dagger': '5/1',
-        'Thrown Dart': '6/1',
-        'Other (non bow) Missiles': '5/2',
-    },
-};
-
-//
-// misc mods for thief skills based on dex
-//
-ARS.thiefSkillDexAdjustments = {
-    // osric
-    0: {
-        0: [
-            'climb walls',
-            'find traps',
-            'hear noise',
-            'hide in shadows',
-            'move quietly',
-            'open locks/disarm traps',
-            'pick pockets',
-            'read languages',
-        ],
-        1: [0, -15, 0, -10, -20, -10, -15, 0],
-        2: [0, -15, 0, -10, -20, -10, -15, 0],
-        3: [0, -15, 0, -10, -20, -10, -15, 0],
-        4: [0, -15, 0, -10, -20, -10, -15, 0],
-        5: [0, -15, 0, -10, -20, -10, -15, 0],
-        6: [0, -15, 0, -10, -20, -10, -15, 0],
-        7: [0, -15, 0, -10, -20, -10, -15, 0],
-        8: [0, -15, 0, -10, -20, -10, -15, 0],
-        9: [0, -15, 0, -10, -20, -10, -15, 0],
-        10: [0, -10, 0, -5, -15, -5, -10, 0],
-        11: [0, -5, 0, 0, -10, 0, -5, 0],
-        12: [0, 0, 0, 0, -5, 0, 0, 0],
-        13: [0, 0, 0, 0, 0, 0, 0, 0],
-        14: [0, 0, 0, 0, 0, 0, 0, 0],
-        15: [0, 0, 0, 0, 0, 0, 0, 0],
-        16: [0, 0, 0, 0, 0, 5, 0, 0],
-        17: [0, 5, 0, 5, 5, 10, 0, 0],
-        18: [0, 10, 0, 10, 10, 15, 5, 0],
-        19: [0, 15, 0, 15, 15, 20, 15, 0],
-    },
-    // variant 1 and 2  
-    1: {
-        0: ['pick pockets', 'open locks', 'find/remove traps', 'move silently', 'hide in shadows'],
-        1: [-15, -10, -10, -20, -10],
-        2: [-15, -10, -10, -20, -10],
-        3: [-15, -10, -10, -20, -10],
-        4: [-15, -10, -10, -20, -10],
-        5: [-15, -10, -10, -20, -10],
-        6: [-15, -10, -10, -20, -10],
-        7: [-15, -10, -10, -20, -10],
-        8: [-15, -10, -10, -20, -10],
-        9: [-15, -10, -10, -20, -10],
-        10: [-10, -5, -10, -15, -5],
-        11: [-5, 0, -5, -10, 0],
-        12: [0, 0, 0, -5, 0],
-        13: [0, 0, 0, 0, 0],
-        14: [0, 0, 0, 0, 0],
-        15: [0, 0, 0, 0, 0],
-        16: [0, 5, 0, 0, 0],
-        17: [5, 10, 0, 5, 5],
-        18: [10, 15, 5, 10, 10],
-        19: [15, 20, 10, 15, 15],
-    },
-};
-
-// misc mods for thief skills based on armor worn [column 1 = v0, column 2 = v1, column 3 = v2]
-ARS.thiefNoArmorAdjustments = {
-    'pick pockets': [5, 5, 5],
-    'open locks': [0, 0, 0],
-    'find traps': [0, 0, 0],
-    'find/remove traps': [0, 0, 0],
-    'move quietly': [10, 10, 0],
-    'move silently': [0, 0, 10],
-    'hide in shadows': [5, 5, 5],
-    'detect noise': [0, 0, 0],
-    'climb walls': [10, 10, 10],
-    'read languages': [0, 0, 0],
-};
-
-//
 // punching, wrestling, martial arts, overbear and various other modifiers
-//
 ARS.martialCombat = {
-    // ARS
-    0: {},
-    // variant 1
-    1: {},
-    // variant 2
     2: {
         punching: {
             20: { move: 'Haymaker', damage: '2', KO: 10 },
@@ -3403,83 +3312,95 @@ ARS.martialCombat = {
             1: { move: 'Leg twist', damage: '0', KO: 2, effect: '' },
             0: { move: 'Bearhug', damage: '2', KO: 25, effect: 'Restrained' },
         },
-
-        wrestleInArmorPenalities: {
-            ['studded leather']: -1,
-            ['ring mail']: -2,
-            ['ringmail']: -2,
-            ['scale mail']: -2,
-            ['scalemail']: -2,
-            ['brigandine']: -2,
-            ['chain mail']: -2,
-            ['chainmail']: -2,
-            ['chain']: -2,
-            ['bronze plate mail']: -5,
-            ['banded mail']: -5,
-            ['bandedmail']: -5,
-            ['splint mail']: -5,
-            ['splintmail']: -5,
-            ['splint']: -5,
-            ['half plate']: -5,
-            ['field plate']: -8,
-            ['full plate']: -10,
-            ['plate mail']: -5,
-            ['platemail']: -5,
-            ['plate']: -5,
+        wrestleInArmorPenalties: {
+            studdedleather: -1,
+            ringmail: -2,
+            scalemail: -2,
+            brigandine: -2,
+            chainmail: -2,
+            bronzeplatemail: -5,
+            bandedmail: -5,
+            splintmail: -5,
+            halfplate: -5,
+            fieldplate: -8,
+            fullplate: -10,
+            platemail: -5,
         },
     },
 };
 
-//
-// misc rules implementations
-//
-// ARS.optionalRules = {
-//     // ARS
-//     0: {},
-//     // variant 1
-//     1: {},
-//     // variant 2
-//     2: {
-//         dexPenalitiesForArmor: {
-//             ['robes']: 0,
-//             ['garments']: 0,
-//             ['studded leather']: -1,
-//             ['leather armor']: 0,
-//             ['padded armor']: 0,
-//             ['ring mail']: -1,
-//             ['ringmail']: -1,
-//             ['scale mail']: -2,
-//             ['scalemail']: -2,
-//             ['hide armor']: -3,
-//             ['brigandine']: -2,
-//             ['chain mail']: -2,
-//             ['chainmail']: -2,
-//             ['chain']: -2,
-//             ['bronze plate mail']: -3,
-//             ['banded mail']: -2,
-//             ['bandedmail']: -2,
-//             ['splint mail']: -2,
-//             ['splintmail']: -2,
-//             ['splint']: -2,
-//             ['half plate']: -2,
-//             ['field plate']: -3,
-//             ['full plate']: -3,
-//             ['plate mail']: -3,
-//             ['platemail']: -3,
-//             ['plate']: -3,
-//             ['buckler']: 0,
-//             ['small shield']: -1,
-//             ['shield, small']: -1,
-//             ['medium shield']: -2,
-//             ['shield, medium']: -2,
-//             ['body shield']: -3,
-//             ['shield, body']: -3,
-//             ['tower shield']: -4,
-//             ['shield, tower']: -4,
-//             ['shield']: -1,
-//         },
-//     },
-// };
+// todo: start by putting these type of things behind a 'advanced automation wall'
+ARS.optionalRules = {
+    2: {
+        // cfh - modifier applied to all DEX based checks, whether skill or check, while wearing armor/gear
+        dexPenalitiesForArmor: {
+            robes: 0,
+            garments: 0,
+            studdedleather: -1,
+            leatherarmor: 0,
+            paddedarmor: 0,
+            ringmail: -1,
+            scalemail: -2,
+            hidearmor: -3,
+            brigandine: -2,
+            chainmail: -2,
+            bronzeplatemail: -3,
+            bandedmail: -2,
+            splintmail: -2,
+            halfplate: -2,
+            fieldplate: -3,
+            fullplate: -3,
+            platemail: -3,
+            buckler: 0,
+            smallshield: -1,
+            mediumshield: -2,
+            bodyshield: -3,
+            towershield: -4,
+            shield: -1,
+        },
+    },
+};
+
+// attacks per round automation and helper data
+ARS.warriorAttacksPerRound = {
+    // tier 1
+    1: '1/round',
+    // tier 2
+    2: '3/2 rounds',
+    // tier 3
+    3: '2/round',
+};
+
+// specialization display
+ARS.specialistAttacksPerRound = {
+    // tier 1
+    1: {
+        'Melee Weapon': '3/2',
+        'Light X-bow': '1/1',
+        'Heavy X-bow': '1/2',
+        'Thrown Dagger': '3/1',
+        'Thrown Dart': '4/1',
+        'Other (non bow) Missiles': '3/2',
+    },
+    // tier 2
+    2: {
+        'Melee Weapon': '2/1',
+        'Light X-bow': '3/2',
+        'Heavy X-bow': '1/1',
+        'Thrown Dagger': '4/1',
+        'Thrown Dart': '5/1',
+        'Other (non bow) Missiles': '2/1',
+    },
+    // tier 3
+    3: {
+        'Melee Weapon': '5/2',
+        'Light X-bow': '2/1',
+        'Heavy X-bow': '3/2',
+        'Thrown Dagger': '5/1',
+        'Thrown Dart': '6/1',
+        'Other (non bow) Missiles': '5/2',
+    },
+};
 
 // #endregion
 

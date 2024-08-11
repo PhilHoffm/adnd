@@ -44,7 +44,7 @@ export class ARSToken extends Token {
 
     /**@override */
     _onUpdate(data, options, id) {
-        // console.log('ARSToken _onUpdate', { data, options, id }, this);
+        console.log('ARSToken _onUpdate', { data, options, id }, this);
         super._onUpdate(data, options, id);
         if (game.user.id !== id) return;
         this.updateAuras();
@@ -100,6 +100,9 @@ export class ARSToken extends Token {
                 }
             } else {
                 // console.log("ARSToken TokenAura _updateAuras NO AURACONFIG", this);
+                // if (this.auraContainer?.removeChildren) {
+                //     this.auraContainer.removeChildren().forEach((a) => a.destroy());
+                // }
             }
         } else {
             // populate defaults some defaults to avoid recreation issues
@@ -896,11 +899,11 @@ export class ARSTokenDocument extends TokenDocument {
      */
     isDisposition(tokenDocument, disposition) {
         let isFriendly = this.disposition === tokenDocument.disposition;
-        console.log(
-            `ARSTokenDocument isDisposition ${this.name} to ${tokenDocument.name}`,
-            { tokenDocument, disposition },
-            this.disposition
-        );
+        // console.log(
+        //     `ARSTokenDocument isDisposition ${this.name} to ${tokenDocument.name}`,
+        //     { tokenDocument, disposition },
+        //     this.disposition
+        // );
         switch (disposition) {
             case game.ars.const.TOKEN_DISPOSITIONS.FRIENDLY:
             case game.ars.const.TOKEN_DISPOSITIONS.NEUTRAL:

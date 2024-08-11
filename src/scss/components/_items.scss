@@ -1,6 +1,5 @@
-$item-background-color: rgb(230, 229, 224);
+$item-background-color: rgb(255 251 233);
 $item-background-alt-color: rgb(212, 212, 211);
-
 $contained-item-background-color: rgb(179, 179, 179);
 $contained-item-background-alt-color: rgb(172, 172, 172);
 
@@ -83,10 +82,13 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
     padding: 0;
     font-weight: normal;
 }
-
-.item-list.combat-memorization-block > * {
+ 
+.item-list.combat-memorization-block > li {
     padding: 4px;
     font-size: 0.85em;
+    border-radius: 6px;     
+    margin-bottom: 2px;
+    box-shadow: 6px 8px 8px rgba(0, 0, 0, 0.2);
 }
 
 .item-titles,
@@ -94,6 +96,7 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
     list-style: none;
     margin: 0px;
     padding: 1px 0;
+
     #context-menu li.context-item {
         background: #23221d;
         background-color: #23221d;
@@ -223,6 +226,7 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
             background-size: 24px;
             border: none;
             margin-right: 5px;
+            margin-top: 1px;
             flex-shrink: 1;
             border-radius: 5px;
         }
@@ -252,6 +256,7 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
     }
     li.item:hover,
     .item-entry:hover {
+        background-color: var(--ars_yellow);
         transition: all 0.3s ease;
         transform: scale(1.01); /* Slightly increases the size */
     }
@@ -281,7 +286,7 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
     }
 
     .item-quantity-control {
-        border: 1px solid rgb(184, 184, 184);        
+        border: 1px solid rgb(184, 184, 184);
         border-radius: 5px;
         height: 27px;
     }

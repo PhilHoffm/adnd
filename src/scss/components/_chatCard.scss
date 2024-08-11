@@ -478,6 +478,9 @@
             }
         }
     }
+    .message-content.basic-message .a25-image {
+        box-shadow: none;
+    }
 }
 .item-row-selection-highlight {
     background-color: orange !important;
@@ -499,8 +502,7 @@
 // }
 
 .chat-message {
-    position: relative;
-    /* background: url(ui/frame_a.png), #fff !important; */
+    position: relative;   
     background-size: 100% 100% !important;
     background-repeat: no-repeat;
     padding: 5px;
@@ -577,6 +579,13 @@ li.chat-message.message.flexcol.whisper.blind::before {
 button.chatCard-button {
     margin-bottom: 2px;
 }
+button.chatCard-button.bulk {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border-radius: 6px;
+    margin-right: -3px;
+}
 
 .martial-combat-card {
     .mc-header {
@@ -597,7 +606,7 @@ button.chatCard-button {
 
     .mc-knockout-message {
         background-color: #ff6666;
-        font-weight: bold;         
+        font-weight: bold;
     }
 
     .mc-non-owner-only-view {

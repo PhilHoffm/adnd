@@ -94,7 +94,7 @@ export default function () {
     Handlebars.registerHelper('sum', function () {
         return Array.prototype.slice.call(arguments, 0, -1).reduce((acc, num) => (acc += num));
     });
-     
+
     Handlebars.registerHelper('ifGreater', function (v1, v2, options) {
         if (v1 > v2) {
             return options.fn(this);
@@ -112,29 +112,34 @@ export default function () {
     /**
      * A very basic <extendable> helper for rendering a color coded gauge/meter and/or progress bar
      */
-    Handlebars.registerHelper('progressBar', function (percentage) {
-        
+    Handlebars.registerHelper('progressBar', function (num1, num2) {
+        const percentage = Math.floor((num1 / num2) * 100);
+
         // you should write your logic so that this shouldn't happen, but nevertheless, there is your saftey net
-        if (isNaN(percentage))
-            return '';
-               
+        if (isNaN(percentage)) return '';
+
         // extend here for more granular colors
         let backgroundColor = '';
         if (percentage >= 75) {
-            backgroundColor = '#447544';
-        } 
-        else if (percentage >= 50) {
-            backgroundColor = '#e3c015';
-        } 
-        else if (percentage >= 25) {
-            backgroundColor = 'orange';
-        } 
-        else {
-            backgroundColor = '#8f1a1a';
+            backgroundColor = '#7e9f86'; // green
+        } else if (percentage >= 50) {
+            backgroundColor = '#daa520'; // yellow
+        } else if (percentage >= 25) {
+            backgroundColor = '#d17b26'; // orange
+        } else {
+            backgroundColor = '#864c4c'; // red
         }
-        
-        const progressBarStyle = `width: ${percentage}%; background-color: ${backgroundColor}`
+
+        const progressBarStyle = `width: ${percentage}%; background-color: ${backgroundColor}`;
         return progressBarStyle;
+    });
+
+    Handlebars.registerHelper('percentage', function (value, total) {
+        if (total > 0) {
+            return Math.floor((value / total) * 100);
+        } else {
+            return 0;
+        }
     });
 
     Handlebars.registerHelper('localizekey', function (data, content, options) {

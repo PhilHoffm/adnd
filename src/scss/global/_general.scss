@@ -101,6 +101,13 @@ legend {
     justify-self: center;
 }
 
+.container-border {
+    border: 2px groove var(--color-border-light-highlight);
+    border-radius: 8px;
+    box-shadow: 6px 8px 8px rgba(0, 0, 0, 0.2);
+    margin-bottom: 10px !important;
+}
+
 .general-header {
     text-align: left;
     font-weight: normal;
@@ -116,7 +123,7 @@ legend {
 .general-subheader {
     text-align: center;
     font-weight: bold;
-    background: var(--color-border-light-primary);
+    background: rgb(177 158 112 / 54%);
     padding: 3px;
     border-radius: 5px;
     color: var(--color-border-dark-4);
@@ -163,7 +170,8 @@ input[name='casting'] {
     background: transparent;
 }
 input[disabled]:not([name='formula']) {
-    background: var(--ars_highlight);
+    background: #ccc;
+    border: 1px solid var(--color-border-light-tertiary);
 }
 input[type='number'] {
     padding-right: 0px !important;
@@ -173,8 +181,8 @@ ol.subdirectory {
     margin-left: 10px;
 }
 
-//TODO: would be awesome to be able to use AD&D here?
 #pause img {
+    // todo: would be awesome to be able to use AD&D here?
     content: url('assets/system/pause.png');
     opacity: 1;
 }
@@ -182,107 +190,6 @@ ol.subdirectory {
 img {
     border-radius: 6px;
 }
-
-// #region spencer staging area for rapid css
-// todo: shelve this css when completely finished -
-
-// sidebar, popout and journal - new ars purple darker color
-#sidebar.app,
-.app.tab.sidebar-tab.sidebar-popout,
-.journal-sheet {
-    background: var(--ars_purple_darker);
-}
-
-// remove ugly banner from compendiums
-.directory-item.compendium > img {
-    display: none;
-}
-.compendium.directory .directory-header .header-banner {
-    background-image: none !important;
-}
-
-// compendium sidebar tweaks
-.compendium-sidebar .directory-item.compendium .compendium-name {
-    flex: none;
-    width: auto;
-    max-width: 100% !important;
-    text-align: left;
-    font-size: 0.9em;
-}
-.compendium-sidebar .directory-item.compendium {
-    align-items: flex-start;
-}
-.directory-item.compendium .level1 {
-    background: var(--ars_purple_dark_header);
-}
-
-// combat tracker tweaks
-ol#combat-tracker .combatant {
-    margin-bottom: 10px;
-}
-
-// #endregion spencer stops here
-
-// #region combat stats revamp - shelve when 100% complete - - pun intended
-
-.armor-damage {
-    margin-top: 3px;
-    padding: 3px;
-}
-
-#progress-container {
-    display: block;
-    width: 100%;
-    background-color: white;
-    border-radius: 42px;
-    padding: 1px;
-}
-
-#progress-bar {
-    height: 15px;
-    width: 0;
-    min-width: 5%;
-    background-color: #4caf50;
-    color: white;
-    text-shadow: 1px 1px 2px rgb(0, 0, 0);
-    border-radius: 45px;
-    text-align: center;
-    display: flex;
-    align-content: center;
-    justify-content: center;
-    align-items: center;
-}
-
-// #endregion
-
-// #region item/actor browser
-
-#actor-browser-sheet,
-#item-browser-sheet {
-    height: 50%;
-}
-
-#actor-browser-sheet .general-header,
-#actor-browser-sheet .general-subheader,
-#item-browser-sheet .general-header,
-#item-browser-sheet .general-subheader {
-    padding: 6px !important;
-}
-
-#actor-browser-sheet .general-subheader,
-#item-browser-sheet .general-subheader {
-    background-color: transparent;
-    padding: 6px;
-}
-
-.item-browser-sheet .item-list {
-    padding: 6px;
-    border-radius: 6px;
-}
-
-// #endregion
-
-// #region codemirror for effects
 
 .CodeMirror {
     min-width: 600px;
@@ -300,24 +207,29 @@ ol#combat-tracker .combatant {
     border-radius: 6px;
 }
 
-// #endregion
-
-.party-inventory-browser-sheet .item-entry {
-    overflow: hidden;
-}
-
-.bulk-actions-widget {
-    // display: none;
-}
-
-button.chatCard-button.bulk {
-    width: 30px;
-    height: 30px;
-    padding: 0;
-    border-radius: 6px;
-    margin-right: -3px;
-}
-
 .filepicker input {
     color: black !important;
 }
+
+.glow-box {
+    box-shadow: 0 0 10px rgba(255, 196, 0, 0.356);
+}
+input.glow-box {
+    box-shadow: rgba(255, 178, 35, 0.4) 0px 0px 0px 2px, rgba(212, 178, 84, 0.65) 0px 4px 6px -1px,
+        rgba(255, 153, 0, 0.08) 0px 1px 0px inset;
+    border: 1px dashed black;
+}
+
+.window-app .window-content {
+    background: url(ui/parchment.webp);
+    background-repeat: no-repeat; /* Prevents the image from repeating */
+    background-position: center; /* Centers the image */
+    background-size: cover; /* Scales the image to cover the entire element */
+    border-radius: 0 0 8px 8px;
+}
+
+// #region spencer staging area for rapid css
+
+// next -->>
+
+// #endregion spencer stops here

@@ -88,6 +88,7 @@ export class ARSActorSheet extends ActorSheet {
         const dataBundle = {
             isDM: game.user.isDM,
             isGM: game.user.isGM,
+            variant,
             isNPC: this.actor.type === 'npc',
             isPC: this.actor.type === 'character',
             cssClass: this.actor.owner ? 'editable' : 'locked',
@@ -2965,11 +2966,11 @@ export class ARSActorSheet extends ActorSheet {
      * @protected
      */
     _disableOverriddenFields(html) {
-        for (const override of Object.keys(foundry.utils.flattenObject(this.actor.overrides))) {
-            html.find(`input[name="${override}"],select[name="${override}"]`).each((i, el) => {
-                el.disabled = true;
-                el.dataset.tooltip = 'ARS.ActiveEffectOverrideWarning';
-            });
+        for (const [key, value] of Object.entries(foundry.utils.flattenObject(this.actor.overrides))) {
+            // todo: lets find a way to record the original unmodified value - pre-effect
+            const negMod = typeof value === 'number' && value < 0;
+            const control = html.find(`input[name="${key}"], select[name="${key}"]`);
+            control.addClass('glow-box').attr({ disabled: true, 'data-tooltip': 'ARS.ActiveEffectOverrideWarning' });
         }
     }
 } // end actor-sheet

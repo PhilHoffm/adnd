@@ -1,29 +1,35 @@
 // $action-background-color: rgb(233, 229, 208);
 
-$action-background-color: rgb(230, 229, 224);
+$action-background-color: rgb(255 251 233);
 $action-background-alt-color: rgb(212, 212, 211);
-
 $hud-background-color: rgba(0, 0, 0, 0.753);
-
 $hud-max-width: 550px;
 
-.action-sheet-block {
-    // list-style: none;
-    // margin: 0px;
-    // padding: 0px;
-
-    .actionGroup:nth-of-type(odd) {
+.action-collapse {
+    .action-header:nth-of-type(odd) {
         background-color: $action-background-color;
     }
 
-    .actionGroup:nth-of-type(even) {
+    .action-header:nth-of-type(even) {
         background-color: $action-background-alt-color;
     }
 }
 
-// .rollable.actionCard-roll {
-//     // background-color: rgb(194, 192, 192);
-//     // flex: 4;
+.actions {
+    .action-sheet-block:nth-of-type(odd) {
+        background-color: $action-background-color;
+    }
+
+    .action-sheet-block:nth-of-type(even) {
+        background-color: $action-background-alt-color;
+    }
+}
+
+.action-sheet-block {
+    border-radius: 6px;
+}
+
+// .rollable.actionCard-roll {//     // background-color: rgb(194, 192, 192)//     // flex: 4;
 // }
 // .action-title {
 //     flex: 1;
@@ -86,9 +92,16 @@ div.action-resource-trunc > select {
     justify-content: center;
     text-align: left;
     align-items: center;
-    height: 24px;
-    background-color: $action-background-color;
+    height: 24px;     
 }
+
+.action:hover,
+.actionEntry:hover {
+    background-color: var(--ars_yellow);
+    transition: all 0.3s ease;
+    transform: scale(1.01); /* Slightly increases the size */
+}
+
 .actionEntry > div {
     white-space: nowrap;
     overflow: hidden;
@@ -154,11 +167,6 @@ div.action-resource-trunc > select {
         flex-basis: 25px;
     }
 
-    .action-header {
-        // background-color: $c-mid;
-        background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, $c-mid 25%, $c-mid 75%, rgba(255, 255, 255, 0) 100%);
-    }
-
     .action {
         height: 25px;
         line-height: 24px;
@@ -196,8 +204,4 @@ div.action-resource-trunc > select {
             border-radius: 5px;
         }
     }
-}
-
-.ars_clps_container .general-config .flexrow:nth-child(even) {
-    background-color: darkgrey;
 }

@@ -30,6 +30,11 @@
 
     .tab.main,
     .tab.attributes {
+        .ability-grid-container,
+        .character-main-block {
+            padding: 8px;
+        }
+
         .character-main-block {
             padding: 0px;
             margin: 0px;
@@ -199,11 +204,10 @@
             opacity: 0.5;
         }
     }
+
     .combat-stats {
         font-size: smaller;
         padding: 8px;
-        // margin-bottom: 5px;
-        // height: 70px;
         overflow: hidden;
 
         .combat-stats-breakdown .flexrow > div {
@@ -220,7 +224,6 @@
             height: 100%;
             justify-content: flex-start;
             align-items: center;
-            // flex-wrap: wrap;
         }
 
         .armor-icon,
@@ -255,13 +258,9 @@
         .sword-icon {
             background-image: url('icons/general/attacks.webp');
         }
-        .attacks-icon {
-            // background-image: url('icons/general/combat.webp');
-        }
 
         .attacks-per-round-stats {
-            min-width: 122px;
-            max-width: 200px;
+            justify-content: center;
         }
 
         .apr-header {
@@ -270,7 +269,6 @@
             font-weight: 800;
         }
 
-        // todo: get nice icons - maybe 2 of them, and when phase changes, switch icon out - not active, active state
         .apr-tracking-controls {
             margin-top: 5px;
             font-weight: 600;
@@ -281,12 +279,8 @@
             transition: transform 0.25;
         }
 
-        // .apr-widget-icon {
-        //     background-image: url('icons/general/attacks.webp');
-        //     background-size: 80%;
-        // }
         .apr-remaining-label {
-            margin-top: 9px;
+            margin-top: 10px;
         }
 
         .hp-value,
@@ -295,7 +289,7 @@
         .thaco-value,
         .apr-value {
             align-self: center;
-            font-size: 1.75em;
+            font-size: 2.5em;
             font-weight: 600;
         }
         .variant,
@@ -326,6 +320,35 @@
             border-right: 1px solid black;
             font-size: 0.98em;
             font-weight: 600;
+        }
+
+        .armor-damage {
+            margin-top: 3px;
+            padding: 3px;
+        }
+
+        #progress-container {
+            display: block;
+            width: 100%;
+            height: 15px;
+            background-color: white;
+            border-radius: 42px;
+            padding: 1px;
+        }
+
+        #progress-bar {
+            height: 13px;
+            width: 0;
+            min-width: 5%;
+            background-color: #4caf50;
+            color: white;
+            text-shadow: 1px 1px 2px rgb(0, 0, 0);
+            border-radius: 45px;
+            text-align: center;
+            display: flex;
+            align-content: center;
+            justify-content: center;
+            align-items: center;
         }
     }
     .actions-block-list {
@@ -406,11 +429,19 @@
         }
     }
 
+    .matrix-block > .flexcol {
+        background: $item-background-color;
+    }
+
     // nice little interactive matrix
     .matrix-block.flexrow .flexcol:hover {
         background: rgb(56, 54, 54);
         color: white;
         scale: 1.3;
+    }
+
+    .special-attacks-defenses {
+        padding: 5px;
     }
 
     .tab.items {
@@ -535,7 +566,6 @@
     }
 }
 
-// todo: Mike, put these where you think they should go! I'm using best guess
 .item-damage.text-trunc,
 .item-numatks.text-trunc,
 .item-type.text-trunc {
@@ -551,10 +581,11 @@
 
 .item-titles .item,
 .item-list .item {
-    height: 30px;
+    height: 30px !important;
     line-height: 24px;
     padding: 1px 0;
     border-bottom: 1px solid #bbb;
+    border-radius: 6px;
 }
 
 .item-list {
@@ -599,6 +630,10 @@
     }
 
     // visuals for provisions. The bar starts to change color as quantity gets less than 7
+    .daily-provisions-rest {
+        padding: 2px;
+    }
+
     .item-provision {
         .item-quantity-bar-container {
             font-size: 0.85em;
@@ -652,6 +687,7 @@
     display: flex;
     align-content: center;
     background: #ebebeb;
+    border-radius: 6px;
 }
 
 .general-header .fas.fa-plus,
@@ -730,6 +766,10 @@
     padding: 5px;
     border-radius: 8px;
     border: 2px groove var(--color-border-light-highlight);
+}
+
+.ars_clps_container .general-config .flexrow:nth-child(even) {
+    background-color: $item-background-color;
 }
 
 /* #endregion */

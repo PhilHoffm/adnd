@@ -1417,14 +1417,10 @@ export class ARSRollSkill extends ARSRollCombat {
         const actor = this.actor;
         const skill = this.skill;
         const skillName = skill.name.toLowerCase();
-        const tblDexMods = ARS.thiefSkillDexAdjustments[this.variant === 0 ? 0 : 1]; // variant 1 & 2 share the same table
-        const skillIndexDexMods = tblDexMods[0]?.indexOf(skillName);
-
-        // thieving skill dexterity adjustments (for v2 this is table 28)
-        let dex = actor.system.abilities.dex.value;
-        dex = dex > 19 ? 19 : dex < 1 ? 1 : dex; // out of range saftey net
-        const dexMod = tblDexMods[dex][skillIndexDexMods];
-        if (dexMod) {
+        const tblDexMods = ARS.thiefSkillMods.dexMod[this.variant === 0 ? 0 : 1]; // variant 1 & 2 share the same table
+        const dex = Math.max(1, Math.min(actor.system.abilities.dex.value, 19));        
+        const dexMod = tblDexMods[skillName]?.[dex - 1] ?? null;  
+        if (dexMod) {            
             const formulaKey = `rogue_dex_mod`;
             const formulaValue = dexMod;
             bonusFormula.push(`@${formulaKey}`);
@@ -1434,12 +1430,10 @@ export class ARSRollSkill extends ARSRollCombat {
         // thieving skill - bonus for not wearing armor
         // note: penalties for leather/elven chain/ect need to be setup on the armor itself
         const noArmor = !actor.wearingArmor;
-        const noArmorModfier = ARS.thiefNoArmorAdjustments[skillName]
-            ? ARS.thiefNoArmorAdjustments[skillName][this.variant]
-            : null;
-        if (noArmor && noArmorModfier) {
+        const noArmorModifier = ARS.thiefSkillMods.noArmorMod[skillName]?.[this.variant] ?? null;
+        if (noArmor && noArmorModifier) {
             const formulaKey = `rogue_armor_mod`;
-            const formulaValue = noArmorModfier;
+            const formulaValue = noArmorModifier;
             bonusFormula.push(`@${formulaKey}`);
             rollData[formulaKey] = formulaValue;
         }
