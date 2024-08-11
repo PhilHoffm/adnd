@@ -1,5 +1,5 @@
-$item-background-color: rgb(255 251 233);
-$item-background-alt-color: rgb(212, 212, 211);
+$item-background-color: rgba(223, 223, 223, 0.712);
+$item-background-alt-color: rgba(201, 201, 198, 0.76);
 $contained-item-background-color: rgb(179, 179, 179);
 $contained-item-background-alt-color: rgb(172, 172, 172);
 
@@ -82,11 +82,11 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
     padding: 0;
     font-weight: normal;
 }
- 
+
 .item-list.combat-memorization-block > li {
     padding: 4px;
     font-size: 0.85em;
-    border-radius: 6px;     
+    border-radius: 6px;
     margin-bottom: 2px;
     box-shadow: 6px 8px 8px rgba(0, 0, 0, 0.2);
 }
