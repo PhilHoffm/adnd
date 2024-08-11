@@ -695,6 +695,24 @@ export class ARSCombat extends Combat {
         //   yes: () => this.delete()
         // });
     }
+
+    /**
+     * Begin the combat encounter, advancing to round 1 and turn 1
+     * @returns {Promise<Combat>}
+     */
+    async startCombat() {
+        const startCombatSound = game.settings.get('ars', 'startCombatSound');
+        const playStartCombatSound = game.settings.get('ars', 'playStartCombatSound');
+        const initVolumeSound = game.settings.get('ars', 'initVolumeSound');
+        if (playStartCombatSound) {
+            foundry.audio.AudioHelper.play({ src: startCombatSound, volume: initVolumeSound });
+        }
+        return super.startCombat();
+        // this._playCombatSound('startEncounter');
+        // const updateData = { round: 1, turn: 0 };
+        // Hooks.callAll('combatStart', this, updateData);
+        // return this.update(updateData);
+    }
 } // end Class ARSCombat
 
 /**

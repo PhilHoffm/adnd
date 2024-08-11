@@ -26,6 +26,10 @@ export class ARSSettingsAudio extends FormApplication {
             initVolumeSound: await game.settings.get('ars', 'initVolumeSound'),
             playRoundSound: await game.settings.get('ars', 'playRoundSound'),
             initRoundSound: await game.settings.get('ars', 'initRoundSound'),
+
+            playStartCombatSound: await game.settings.get('ars', 'playStartCombatSound'),
+            startCombatSound: await game.settings.get('ars', 'startCombatSound'),
+
             initTurnSound: await game.settings.get('ars', 'initTurnSound'),
             playTurnSound: await game.settings.get('ars', 'playTurnSound'),
 

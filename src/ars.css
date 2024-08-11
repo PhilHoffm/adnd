@@ -100,6 +100,13 @@ legend {
   justify-self: center;
 }
 
+.container-border {
+  border: 2px groove var(--color-border-light-highlight);
+  border-radius: 8px;
+  box-shadow: 6px 8px 8px rgba(0, 0, 0, 0.2);
+  margin-bottom: 10px !important;
+}
+
 .general-header {
   text-align: left;
   font-weight: normal;
@@ -115,7 +122,7 @@ legend {
 .general-subheader {
   text-align: center;
   font-weight: bold;
-  background: rgba(157, 155, 142, 0.2784313725);
+  background: rgba(177, 158, 112, 0.54);
   padding: 3px;
   border-radius: 5px;
   color: var(--color-border-dark-4);
@@ -157,7 +164,8 @@ input[name=casting] {
 }
 
 input[disabled]:not([name=formula]) {
-  background: var(--ars_highlight);
+  background: #ccc;
+  border: 1px solid var(--color-border-light-tertiary);
 }
 
 input[type=number] {
@@ -573,8 +581,8 @@ input.glow-box {
   align-items: center;
   border: 1px groove;
   border-radius: 2px;
-  margin-top: 0px;
-  margin-bottom: 0px;
+  margin-top: 1px;
+  margin-bottom: 1px;
   margin-right: 2px;
   margin-left: 2px;
   text-align: center;
@@ -593,6 +601,12 @@ input.glow-box {
   flex-grow: 2;
   margin-right: 3px;
   text-align: center;
+}
+
+/* little tweak to make the row look better when the slot is empty */
+.memorization-slot[data-id=""][data-uuid=""] {
+  background: transparent !important;
+  border: none !important;
 }
 
 .memorization-used {
@@ -731,6 +745,7 @@ input.glow-box {
 .lootable .currency .coin-value {
   flex-grow: 3;
   text-align: center;
+  font-size: 1.5em;
 }
 .character .currency .control,
 .npc .currency .control,
@@ -787,11 +802,22 @@ input.glow-box {
   margin: 1px;
 }
 
-.action-sheet-block .actionGroup:nth-of-type(odd) {
-  background-color: rgb(230, 229, 224);
+.action-collapse .action-header:nth-of-type(odd) {
+  background-color: rgb(255, 251, 233);
 }
-.action-sheet-block .actionGroup:nth-of-type(even) {
+.action-collapse .action-header:nth-of-type(even) {
   background-color: rgb(212, 212, 211);
+}
+
+.actions .action-sheet-block:nth-of-type(odd) {
+  background-color: rgb(255, 251, 233);
+}
+.actions .action-sheet-block:nth-of-type(even) {
+  background-color: rgb(212, 212, 211);
+}
+
+.action-sheet-block {
+  border-radius: 6px;
 }
 
 .action-sheet.action-name {
@@ -847,7 +873,14 @@ div.action-resource-trunc > select {
   text-align: left;
   align-items: center;
   height: 24px;
-  background-color: rgb(230, 229, 224);
+}
+
+.action:hover,
+.actionEntry:hover {
+  background-color: var(--ars_yellow);
+  transition: all 0.3s ease;
+  transform: scale(1.01);
+  /* Slightly increases the size */
 }
 
 .actionEntry > div {
@@ -913,10 +946,6 @@ div.action-resource-trunc > select {
   flex-grow: 0;
   flex-basis: 25px;
 }
-.action-titles .action-header,
-.action-list .action-header {
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, 0.25) 25%, rgba(0, 0, 0, 0.25) 75%, rgba(255, 255, 255, 0) 100%);
-}
 .action-titles .action,
 .action-list .action {
   height: 25px;
@@ -956,10 +985,6 @@ div.action-resource-trunc > select {
   margin-right: 5px;
   flex-shrink: 1;
   border-radius: 5px;
-}
-
-.ars_clps_container .general-config .flexrow:nth-child(even) {
-  background-color: darkgrey;
 }
 
 .ars-combat-hud {
@@ -1519,9 +1544,12 @@ input.resource-percent {
   font-weight: normal;
 }
 
-.item-list.combat-memorization-block > * {
+.item-list.combat-memorization-block > li {
   padding: 4px;
   font-size: 0.85em;
+  border-radius: 6px;
+  margin-bottom: 2px;
+  box-shadow: 6px 8px 8px rgba(0, 0, 0, 0.2);
 }
 
 .item-titles,
@@ -1537,7 +1565,7 @@ input.resource-percent {
 }
 .item-titles li:nth-of-type(odd),
 .item-list li:nth-of-type(odd) {
-  background-color: rgb(230, 229, 224);
+  background-color: rgb(255, 251, 233);
 }
 .item-titles li:nth-of-type(even),
 .item-list li:nth-of-type(even) {
@@ -1659,6 +1687,7 @@ input.resource-percent {
   background-size: 24px;
   border: none;
   margin-right: 5px;
+  margin-top: 1px;
   flex-shrink: 1;
   border-radius: 5px;
 }
@@ -1686,6 +1715,7 @@ input.resource-percent {
 .item-titles .item-entry:hover,
 .item-list li.item:hover,
 .item-list .item-entry:hover {
+  background-color: var(--ars_yellow);
   transition: all 0.3s ease;
   transform: scale(1.01);
   /* Slightly increases the size */
@@ -2013,6 +2043,20 @@ th.npc-data-label {
 .lootable .tab.attributes {
   text-align: left;
 }
+.character .tab.main .ability-grid-container,
+.character .tab.main .character-main-block,
+.character .tab.attributes .ability-grid-container,
+.character .tab.attributes .character-main-block,
+.npc .tab.main .ability-grid-container,
+.npc .tab.main .character-main-block,
+.npc .tab.attributes .ability-grid-container,
+.npc .tab.attributes .character-main-block,
+.lootable .tab.main .ability-grid-container,
+.lootable .tab.main .character-main-block,
+.lootable .tab.attributes .ability-grid-container,
+.lootable .tab.attributes .character-main-block {
+  padding: 8px;
+}
 .character .tab.main .character-main-block,
 .character .tab.attributes .character-main-block,
 .npc .tab.main .character-main-block,
@@ -2233,7 +2277,7 @@ th.npc-data-label {
 .npc .tab.attributes .ability-tables .fields tr:nth-of-type(odd),
 .lootable .tab.main .ability-tables .fields tr:nth-of-type(odd),
 .lootable .tab.attributes .ability-tables .fields tr:nth-of-type(odd) {
-  background-color: rgb(230, 229, 224);
+  background-color: rgb(255, 251, 233);
 }
 .character .tab.main .ability-tables .fields tr:nth-of-type(even),
 .character .tab.attributes .ability-tables .fields tr:nth-of-type(even),
@@ -2302,8 +2346,6 @@ th.npc-data-label {
   font-size: smaller;
   padding: 8px;
   overflow: hidden;
-  border: 2px groove var(--color-border-light-highlight);
-  border-radius: 8px;
 }
 .character .combat-stats .combat-stats-breakdown .flexrow > div,
 .npc .combat-stats .combat-stats-breakdown .flexrow > div,
@@ -2419,7 +2461,7 @@ th.npc-data-label {
 .lootable .combat-stats .thaco-value,
 .lootable .combat-stats .apr-value {
   align-self: center;
-  font-size: 2em;
+  font-size: 2.5em;
   font-weight: 600;
 }
 .character .combat-stats .variant,
@@ -2608,7 +2650,7 @@ th.npc-data-label {
 .character .matrix-block > .flexcol,
 .npc .matrix-block > .flexcol,
 .lootable .matrix-block > .flexcol {
-  background: white;
+  background: rgb(255, 251, 233);
 }
 .character .matrix-block.flexrow .flexcol:hover,
 .npc .matrix-block.flexrow .flexcol:hover,
@@ -2616,6 +2658,11 @@ th.npc-data-label {
   background: rgb(56, 54, 54);
   color: white;
   scale: 1.3;
+}
+.character .special-attacks-defenses,
+.npc .special-attacks-defenses,
+.lootable .special-attacks-defenses {
+  padding: 5px;
 }
 .character .tab.items,
 .npc .tab.items,
@@ -2652,7 +2699,7 @@ th.npc-data-label {
 .character .tab.details .class-list li:nth-of-type(odd),
 .npc .tab.details .class-list li:nth-of-type(odd),
 .lootable .tab.details .class-list li:nth-of-type(odd) {
-  background-color: rgb(230, 229, 224);
+  background-color: rgb(255, 251, 233);
 }
 .character .tab.details .class-list li:nth-of-type(even),
 .npc .tab.details .class-list li:nth-of-type(even),
@@ -2828,6 +2875,9 @@ th.npc-data-label {
   background-color: #444;
   /* Color for filled squares */
 }
+.item-list .daily-provisions-rest {
+  padding: 2px;
+}
 .item-list .item-provision {
   /* Start gradient when quantity is less than 7 */
   /* Solid red for zero quantity */
@@ -2881,6 +2931,7 @@ th.npc-data-label {
   display: flex;
   align-content: center;
   background: #ebebeb;
+  border-radius: 6px;
 }
 
 .general-header .fas.fa-plus,
@@ -2954,6 +3005,10 @@ th.npc-data-label {
   padding: 5px;
   border-radius: 8px;
   border: 2px groove var(--color-border-light-highlight);
+}
+
+.ars_clps_container .general-config .flexrow:nth-child(even) {
+  background-color: rgb(255, 251, 233);
 }
 
 /* #endregion */
@@ -3087,7 +3142,7 @@ th.npc-data-label {
   border-bottom: 1px solid #bbb;
 }
 .traded-list div:nth-of-type(odd) {
-  background-color: rgb(230, 229, 224);
+  background-color: rgb(255, 251, 233);
 }
 .traded-list div:nth-of-type(even) {
   background-color: rgb(212, 212, 211);
@@ -3616,7 +3671,7 @@ th.npc-data-label {
 .chat-message .message-content .chatCard-itemSaves .save-list div:nth-of-type(odd),
 .app.window-app.ars .window-content .chatCard-itemSaves .save-list div:nth-of-type(odd),
 .app.window-app.ars .message-content .chatCard-itemSaves .save-list div:nth-of-type(odd) {
-  background-color: rgb(230, 229, 224);
+  background-color: rgb(255, 251, 233);
 }
 .chat-message .window-content .chatCard-itemSaves .save-list div:nth-of-type(even),
 .chat-message .message-content .chatCard-itemSaves .save-list div:nth-of-type(even),
@@ -3852,7 +3907,7 @@ button.chatCard-button.bulk {
   margin-bottom: 2px;
 }
 .sidebar-tab .party-tracker .party-members .tracker-entry-bar {
-  background: url(../../ui/parchment.jpg) repeat;
+  background: url(ui/parchment.webp) repeat;
   border-radius: 6px;
   padding: 5px;
   color: var(--color-dark-2);
@@ -4154,7 +4209,7 @@ ol#combat-tracker .combatant {
 .trade-box .trade-window #trader-inventory div:nth-of-type(odd),
 .trade-box .trade-window #trader-trade div:nth-of-type(odd),
 .trade-box .trade-window #customer-trade.list div:nth-of-type(odd) {
-  background-color: rgb(230, 229, 224);
+  background-color: rgb(255, 251, 233);
 }
 .trade-box .trade-window #trader-inventory div:nth-of-type(even),
 .trade-box .trade-window #trader-trade div:nth-of-type(even),
