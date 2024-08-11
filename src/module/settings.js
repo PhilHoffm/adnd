@@ -319,6 +319,25 @@ export const registerSystemSettings = function () {
         },
     });
 
+    //const startCombatSound = game.settings.get("ars", "startCombatSound");
+    game.settings.register('ars', 'startCombatSound', {
+        name: 'SETTINGS.startCombatSound',
+        hint: 'SETTINGS.startCombatSoundTT',
+        scope: 'world',
+        config: false,
+        default: ARS.sounds.initiative.startCombatSound,
+        type: String,
+    });
+    //const playStartCombatSound = game.settings.get("ars", "playStartCombatSound");
+    game.settings.register('ars', 'playStartCombatSound', {
+        name: 'SETTINGS.playStartCombatSound',
+        hint: 'SETTINGS.playStartCombatSoundTT',
+        scope: 'world',
+        config: false,
+        default: true,
+        type: Boolean,
+    });
+
     //const initRoundSound = game.settings.get("ars", "initRoundSound");
     game.settings.register('ars', 'initRoundSound', {
         name: 'SETTINGS.initRoundSound',

@@ -329,7 +329,13 @@ export class ARSCombatHUD extends Application {
         }
 
         this.#saveWindowPosition();
-        this.#closepopoutCards();
+
+        // tweak to keep the card OPEN when placing a castshape template
+        if (!window.preventCardClose)
+            this.#closepopoutCards();
+
+        // destroy temp variable from memory if it exists
+        delete window.preventCardClose;
 
         delete this?.token?.actor?.apps?.[this.appId];
         delete this?.token?.combatHud;

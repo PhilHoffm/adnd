@@ -925,6 +925,8 @@
         "initManualRollsTT": "All initiative rolls must be manually triggered.",
         "initRoundSound": "On Round",
         "initRoundSoundTT": "Play sound to all players when a new round starts",
+        "startCombatSound": "On Begin Combat",
+        "startCombatSoundTT": "Play sound to all players when combat begins",
         "initSideVSide": "Side versus Side",
         "initSideVSideTT": "When enabled roll initiative for each side only.",
         "initTurnSound": "On Turn",

@@ -9,6 +9,19 @@
             <fieldset>
                 <legend>Initiative</legend>
                 {{#if isGM}}
+
+                    <div class="form-group">
+                        <label>{{localize "SETTINGS.startCombatSound"}}</label>
+                        <div class="form-fields">
+                            <input type="checkbox" name="playStartCombatSound" data-dtype="Boolean"
+                                {{ checked playStartCombatSound }}><input type="text" name="startCombatSound"
+                                value="{{startCombatSound}}" data-dtype="String"
+                                style="flex-basis: unset; flex-grow: 1;"><i
+                                class="file-picker fas fa-file-import fa-fw"></i>
+                        </div>
+                        <p class="notes">{{localize "SETTINGS.startCombatSoundTT"}}</p>
+                    </div>
+
                     <div class="form-group">
                         <label>{{localize "SETTINGS.initRoundSound"}}</label>
                         <div class="form-fields">

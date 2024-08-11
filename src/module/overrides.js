@@ -569,6 +569,6 @@ export class ARSUser extends User {
     }
     get isGMPrimary() {
         // return this.hasRole(CONST.USER_ROLES.GAMEMASTER);
-        return game.users.activeGM.id === game.user.id;
+        return game.users?.activeGM?.id === game.user.id;
     }
 } // end ARSUser
