@@ -101,6 +101,13 @@ legend {
     justify-self: center;
 }
 
+.container-border {
+    border: 2px groove var(--color-border-light-highlight);
+    border-radius: 8px;
+    box-shadow: 6px 8px 8px rgba(0, 0, 0, 0.2);
+    margin-bottom: 10px !important;
+}
+
 .general-header {
     text-align: left;
     font-weight: normal;
@@ -116,7 +123,7 @@ legend {
 .general-subheader {
     text-align: center;
     font-weight: bold;
-    background: #9d9b8e47;
+    background: rgb(177 158 112 / 54%);
     padding: 3px;
     border-radius: 5px;
     color: var(--color-border-dark-4);
@@ -163,7 +170,8 @@ input[name='casting'] {
     background: transparent;
 }
 input[disabled]:not([name='formula']) {
-    background: var(--ars_highlight);
+    background: #ccc;
+    border: 1px solid var(--color-border-light-tertiary);
 }
 input[type='number'] {
     padding-right: 0px !important;

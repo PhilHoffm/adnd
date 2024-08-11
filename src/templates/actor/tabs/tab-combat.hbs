@@ -36,17 +36,23 @@
 {{#if (eq actor.type 'npc')}}
     {{#if (or actor.system.specialAttacks actor.system.specialDefenses)}}
         <div>
-            <div class="general-subheader">{{localize "ARS.specials" }}</div>
-            {{#if actor.system.specialAttacks}}
-                <div><b>{{localize "ARS.specialAttacks"}}</b> {{actor.system.specialAttacks}}</div>
-            {{/if}}
-            {{#if actor.system.specialDefenses}}
-                <div>
+            <div class="general-subheader">
+                {{localize "ARS.specials" }}
+            </div>
+            <div class="container-border">
+                {{#if actor.system.specialAttacks}}
+                <div class="special-attacks-defenses">
+                    <b>{{localize "ARS.specialAttacks"}}</b> {{actor.system.specialAttacks}}
+                </div>
+                {{/if}}
+                {{#if actor.system.specialDefenses}}
+                <div class="special-attacks-defenses">
                     <b>{{localize "ARS.specialDefenses"}}</b> {{#if actor.system.magicresist}}Magic
                         Resist {{actor.system.magicresist}}{{#if actor.system.specialDefenses}}, {{/if}}{{/if}}
                     {{actor.system.specialDefenses}}
                 </div>
-            {{/if}}
+                {{/if}}
+            </div>            
         </div>
     {{/if}}
 {{/if}}
