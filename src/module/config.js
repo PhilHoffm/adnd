@@ -200,6 +200,7 @@ ARS.sounds = {
     initiative: {
         start: 'systems/ars/sounds/init/alert1.wav',
         turn: 'systems/ars/sounds/init/alert2.wav',
+        startCombatSound: 'systems/ars/sounds/init/alert4.wav',
     },
     save: {
         failure: 'systems/ars/sounds/checks/failure_slide.mp3',
