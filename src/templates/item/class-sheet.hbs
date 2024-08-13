@@ -256,8 +256,7 @@
             </div>
             {{!-- end of main tab --}}
 
-
-            {{!-- Advancement --}}
+            {{!-- Advancement --}}            
             <div class="tab" data-group="primary" data-tab="advancement">
                 <div class="item-titles">
                     <div class="item-header" align="center">Advancement
@@ -329,6 +328,7 @@
                     {{/each}}
                 </div>
 
+                {{!-- saves --}}
                 <div class="class-ranks-header item-titles">
                     <div class="class-rank-header">
                         <div class="item-header " align="center">Saves</div>
@@ -346,7 +346,7 @@
                         <div class="class-breath text-trunc">{{localize "ARS.saveTypes.breath"}}</div>
                         <div class="class-spell text-trunc">{{localize "ARS.saveTypes.spell"}}</div>
                     </div>
-                </div>
+                </div>               
                 <div class="class-rank-header">
                     {{#each item.system.ranks as |rank index| }}
                         <li class="flexrow" data-index={{index}}>
@@ -397,6 +397,7 @@
                     {{/each}}
                 </div>
 
+                {{!-- arcane --}}
                 <div class="class-ranks-header item-titles">
                     <div class="class-rank-header">
                         <div class="item-header" align="center">Arcane Spell Slots</div>
@@ -437,6 +438,7 @@
                     {{/each}}
                 </div>
 
+                {{!-- divine --}}
                 <div class="class-ranks-header item-titles">
                     <div class="class-rank-header">
                         <div class="item-header" align="center">Divine Spell Slots</div>
@@ -474,6 +476,41 @@
                         </li>
                     {{/each}}
                 </div>
+
+                {{!-- psionic progression --}}    
+                <div class="psionics-progression" style="{{#if @root.config.settings.usePsionics}}display: block;{{/if}}">
+                    <div class="class-ranks-header item-titles">
+                        <div class="class-rank-header">
+                            <div class="item-header" align="center">Psionic Power Progression</div>
+                        </div>
+                        <div class="item-subheader flexrow text-trunc flex-text-center">                        
+                            <div class="class-casterlevel  text-trunc">Level</div>
+                            <div class="class-spell-level0">Disciplines</div>
+                            <div class="class-spell-level1">Sciences</div>
+                            <div class="class-spell-level2">Devotions</div>
+                            <div class="class-spell-level3">Defense Modes</div>                         
+                        </div>
+                    </div>
+                    <div class="class-rank-header">
+                        {{#each item.system.ranks as |rank index| }}                         
+                            <li class="flexrow">
+                            
+                                <div class="class-spell-casterlevel-arcane">
+                                    <input name="system.ranks.{{index}}.casterlevel.psionic" type="text"
+                                        value="{{rank.casterlevel.psionic}}" data-dtype="Number" />                                     
+                                </div>
+                                
+                                {{#each rank.psionic as |psionicRank aindex|}}                                
+                                    <div class="class-spell-levelx">                                    
+                                        <input name="system.ranks.{{index}}.psionic.{{aindex}}" type="text"
+                                            value="{{psionicRank}}" data-dtype="Number" />
+                                    </div>
+                                {{/each}}
+                            </li>
+                        {{/each}}
+                    </div>
+                </div>
+                
             </div>
             {{!-- end advancement tab --}}
 

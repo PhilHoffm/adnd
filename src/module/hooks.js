@@ -393,6 +393,13 @@ export default function () {
 
             changeLogChecks();
         }
+
+        // on ready - set important data to body based on settings/configuration
+        const variant = game.settings.get('ars', 'systemVariant');
+        const usePsionics = game.settings.get('ars', 'usePsionics');
+        document.body.setAttribute('data-system-variant', variant);
+        document.body.classList.toggle('psionics-enabled', usePsionics);
+
         // addTradeButton();
     });
 
@@ -724,10 +731,17 @@ export default function () {
         }
     });
 
-    // updateSetting compendium setting
+    // updateSetting
     Hooks.on('updateSetting', (setting, value, diff, id) => {
         // console.log("hooks.js updateSetting", { setting, value, diff, id })
         // initLibrary.buildPackItemList();
+        if (setting.key === 'ars.systemVariant') {
+            const variant = game.settings.get('ars', 'systemVariant');
+            document.body.setAttribute('data-system-variant', variant);
+        } else if (setting.key === 'ars.usePsionics') {
+            const usePsionics = game.settings.get('ars', 'usePsionics');
+            document.body.classList.toggle('psionics-enabled', usePsionics);
+        }
     });
 
     Hooks.on('postRollAbility', (target, success, type, sourceActor) => {
