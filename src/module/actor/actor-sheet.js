@@ -674,7 +674,7 @@ export class ARSActorSheet extends ActorSheet {
                         const initFormula = CONFIG.Combat.initiative.formula;
                         const token = this.actor.getToken();
                         if (token) {
-                            token.setFlag('world', 'lastInitiativeFormula', `${initFormula} + ${item.system.attack.speed}`);
+                            token.setFlag('world', 'lastInitiativeFormula', `${initFormula} + ${item.speed ?? 0}`);
                             token.setFlag('world', 'init.actionText', `Attacking with ${item.name}`);
                             ui.notifications.notify('Set default attack for combat rounds.');
                         }

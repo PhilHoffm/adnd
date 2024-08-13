@@ -218,6 +218,24 @@ export class ARSItem extends Item {
         return profs;
     }
 
+    /**getter to return weapon speed adjusted for profs */
+    get speed() {
+        if (this.type == 'weapon') {
+            const profs = this.appliedProfs;
+            let weaponSpeed = this.system?.attack?.speed || 0;
+            if (profs?.length) {
+                for (const prof of profs) {
+                    const speed = Number(prof.system.speed);
+                    if (!isNaN(speed)) {
+                        weaponSpeed = weaponSpeed + speed;
+                    }
+                }
+                return weaponSpeed;
+            }
+        }
+        return undefined;
+    }
+
     /** Getter of conditionals from item */
     get conditionals() {
         let conditionals = this?.system?.conditionals || [];
@@ -598,7 +616,7 @@ export class ARSItem extends Item {
             // #attacks tracking - diplay #attacks if applicable
             const strRemainingAttacks = await CombatManager.attacksPerRoundTracker().displayRemaining(this.actor);
 
-            statblock += ` #ATK <b>${item.bestAttackRate}</b> SPD <b>${this.system.attack.speed}</b>${strRemainingAttacks}`;
+            statblock += ` #ATK <b>${item.bestAttackRate}</b> SPD <b>${this.speed ?? 0}</b>${strRemainingAttacks}`;
 
             switch (item.system.attack.type) {
                 case 'ranged':
