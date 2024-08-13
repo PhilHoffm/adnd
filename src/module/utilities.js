@@ -2005,6 +2005,9 @@ export function findSimilarItem(
                 .split(/[\s,]+/)
                 .filter((w) => w.length >= MIN_WORD_LENGTH && !ignoreWords.includes(w));
             const matchType = matchToType ? type === matchToType : queryItem.type === type;
+            // dont prompt to combine currency if they dont match currency (gp to gp, etc)
+            if (matchType && queryItem.type == 'currency' && queryItem.system.cost.currency != obj.system.cost.currency)
+                return false;
 
             return matchType && queryWords.some((qWord) => nameWords.some((nWord) => matchWords(nWord, qWord)));
         });
