@@ -496,9 +496,11 @@ export async function chatAction(event) {
             );
             break;
 
-        case 'cast-shape-template':
+        case 'cast-shape-template': {
+            window.preventCardClose = true;
             PlaceCastShape.placeCastShape(sourceActor, sourceAction);
             break;
+        }
 
         case 'save-roll':
             const saveRollDiceCheck = new ARSDice(sourceToken ?? sourceActor, sourceAction, { event: event }).makeSaveRoll(

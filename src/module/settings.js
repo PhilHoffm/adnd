@@ -6,6 +6,7 @@ import { SocketManager } from './sockets.js';
 import * as utilitiesManager from './utilities.js';
 
 export const registerSystemSettings = function () {
+    
     //@override Left-Click Deselection
     game.settings.register('core', 'leftClickRelease', {
         name: 'SETTINGS.LClickReleaseN',
@@ -782,6 +783,17 @@ export const registerSystemSettings = function () {
         onChange: (itemBrowserMargin) => {
             if (game.ars.ui?.itembrowser && game.ars.ui.itembrowser.rendered) game.ars.ui.itembrowser.render(true);
         },
+    });
+
+    game.settings.register('ars', 'usePsionics', {
+        name: 'Psionics',
+        hint: 'Enable experimental Psionics system (variant 2 mechanics)',
+        scope: 'world',
+        config: true,
+        default: false,
+        restricted: true,
+        type: Boolean,
+        onChange: (usePsionics) => (CONFIG.ARS.settings.usePsionics = usePsionics),
     });
 
     //const debugMode = game.settings.get("ars", "debugMode");
