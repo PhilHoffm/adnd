@@ -477,8 +477,10 @@
                     {{/each}}
                 </div>
 
-                {{!-- psionic progression --}}
-                {{#if @root.config.settings.usePsionics}}
+                {{!-- psionic progression --}}                        
+                {{#if @root.config.settings.usePsionics}}                
+                {{#includes item.system.type 'psionicv1'}}
+                {{ log "psionic progression unlocked for class sheet" item }} 
                 <div class="psionics-progression" style="{{#if @root.config.settings.usePsionics}}display: block;{{/if}}">
                     <div class="class-ranks-header item-titles">
                         <div class="class-rank-header">
@@ -497,8 +499,7 @@
                         <li class="flexrow">
 
                             <div class="class-spell-casterlevel-arcane">
-                                <input name="system.ranks.{{index}}.casterlevel.psionic" type="text" value="{{rank.casterlevel.psionic}}"
-                                    data-dtype="Number" />
+                                <input name="system.ranks.{{index}}.casterlevel.psionic" type="text" value="{{rank.casterlevel.psionic}}" data-dtype="Number" />
                             </div>
 
                             {{#each rank.psionic as |psionicRank aindex|}}
@@ -510,6 +511,7 @@
                         {{/each}}
                     </div>
                 </div>
+                {{/includes}}
                 {{/if}}
                 
             </div>
