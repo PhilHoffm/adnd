@@ -228,8 +228,18 @@ input.glow-box {
     border-radius: 0 0 8px 8px;
 }
 
-// #region spencer staging area for rapid css
+// #region psionics - hidden from public - any/all features will be locked behind this for now
 
-// next -->>
+[data-setting-id="ars.usePsionics"],
+.psionics-progression,
+option[value='power'] {
+    display: none !important;
+}
+.psionics-enabled {
+    .psionics-progression,
+    option[value='power'] {
+        display: block !important;
+    }
+}
 
-// #endregion spencer stops here
+// #endregion
