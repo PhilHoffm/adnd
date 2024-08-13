@@ -1255,7 +1255,7 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false, a
                 case 'weapon':
                     //TODO: Apply prof mods to speeds?
                     // for whatever reason v0/v1 do not use weapon speed
-                    if (variant != 0 || variant != 1) initSpeed = parseInt(item.system.attack.speed) || 0;
+                    if (variant != 0 || variant != 1) initSpeed = item.speed || 0;
                     break;
                 case 'spell':
                     const spellCastInit = parseInt(item.system.castingTime);
