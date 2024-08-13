@@ -325,6 +325,7 @@ export const registerSystemSettings = function () {
         hint: 'SETTINGS.startCombatSoundTT',
         scope: 'world',
         config: false,
+        requiresReload: false,
         default: ARS.sounds.initiative.startCombatSound,
         type: String,
     });
@@ -334,7 +335,8 @@ export const registerSystemSettings = function () {
         hint: 'SETTINGS.playStartCombatSoundTT',
         scope: 'world',
         config: false,
-        default: true,
+        requiresReload: false,
+        default: false,
         type: Boolean,
     });
 
@@ -344,6 +346,7 @@ export const registerSystemSettings = function () {
         hint: 'SETTINGS.initRoundSoundTT',
         scope: 'world',
         config: false,
+        requiresReload: false,
         default: ARS.sounds.initiative.start,
         type: String,
     });
@@ -353,6 +356,7 @@ export const registerSystemSettings = function () {
         hint: 'SETTINGS.initRoundSoundTT',
         scope: 'world',
         config: false,
+        requiresReload: false,
         default: true,
         type: Boolean,
     });
@@ -363,6 +367,7 @@ export const registerSystemSettings = function () {
         hint: 'SETTINGS.initTurnSoundTT',
         scope: 'world',
         config: false,
+        requiresReload: false,
         default: ARS.sounds.initiative.turn,
         type: String,
     });
@@ -373,6 +378,7 @@ export const registerSystemSettings = function () {
         scope: 'world',
         config: false,
         default: true,
+        requiresReload: false,
         type: Boolean,
     });
 
@@ -382,6 +388,7 @@ export const registerSystemSettings = function () {
         hint: 'SETTINGS.initVolumeSoundTT',
         scope: 'client',
         config: false,
+        requiresReload: false,
         range: {
             min: 0,
             max: 1,
@@ -397,6 +404,7 @@ export const registerSystemSettings = function () {
         hint: 'SETTINGS.audioPlayTriggersTT',
         scope: 'world',
         config: false,
+        requiresReload: false,
         default: true,
         type: Boolean,
     });
@@ -407,6 +415,7 @@ export const registerSystemSettings = function () {
         hint: 'SETTINGS.audioTriggersVolumeTT',
         scope: 'client',
         config: false,
+        requiresReload: false,
         range: {
             min: 0,
             max: 1,
@@ -422,6 +431,7 @@ export const registerSystemSettings = function () {
         hint: 'SETTINGS.audioTriggerCheckSuccessTT',
         scope: 'world',
         config: false,
+        requiresReload: false,
         default: ARS.sounds.save.success,
         onChange: (audioTriggerCheckSuccess) => {
             CONFIG.ARS.sounds.save.success = audioTriggerCheckSuccess;
@@ -434,6 +444,7 @@ export const registerSystemSettings = function () {
         hint: 'SETTINGS.audioTriggerCheckFailTT',
         scope: 'world',
         config: false,
+        requiresReload: false,
         default: ARS.sounds.save.failure,
         onChange: (audioTriggerCheckFail) => {
             CONFIG.ARS.sounds.save.failure = audioTriggerCheckFail;
@@ -446,6 +457,7 @@ export const registerSystemSettings = function () {
         hint: 'SETTINGS.audioTriggerMeleeHitTT',
         scope: 'world',
         config: false,
+        requiresReload: false,
         default: ARS.sounds.combat['melee-hit'],
         onChange: (audioTriggerMeleeHit) => {
             CONFIG.ARS.sounds.combat['melee-hit'] = audioTriggerMeleeHit;
@@ -458,6 +470,7 @@ export const registerSystemSettings = function () {
         hint: 'SETTINGS.audioTriggerMeleeMissTT',
         scope: 'world',
         config: false,
+        requiresReload: false,
         default: ARS.sounds.combat['melee-miss'],
         onChange: (audioTriggerMeleeMiss) => {
             CONFIG.ARS.sounds.combat['melee-miss'] = audioTriggerMeleeMiss;
@@ -470,6 +483,7 @@ export const registerSystemSettings = function () {
         hint: 'SETTINGS.audioTriggerMeleeCritTT',
         scope: 'world',
         config: false,
+        requiresReload: false,
         default: ARS.sounds.combat['melee-hit-crit'],
         onChange: (audioTriggerMeleeCrit) => {
             CONFIG.ARS.sounds.combat['melee-hit-crit'] = audioTriggerMeleeCrit;
@@ -482,6 +496,7 @@ export const registerSystemSettings = function () {
         hint: 'SETTINGS.audioTriggerRangeHitTT',
         scope: 'world',
         config: false,
+        requiresReload: false,
         default: ARS.sounds.combat['missile-hit'],
         onChange: (audioTriggerRangeHit) => {
             CONFIG.ARS.sounds.combat['missile-hit'] = audioTriggerRangeHit;
@@ -494,6 +509,7 @@ export const registerSystemSettings = function () {
         hint: 'SETTINGS.audioTriggerRangeMissTT',
         scope: 'world',
         config: false,
+        requiresReload: false,
         default: ARS.sounds.combat['missile-miss'],
         onChange: (audioTriggerRangeMiss) => {
             CONFIG.ARS.sounds.combat['missile-miss'] = audioTriggerRangeMiss;
@@ -506,6 +522,7 @@ export const registerSystemSettings = function () {
         hint: 'SETTINGS.audioTriggerRangeCritTT',
         scope: 'world',
         config: false,
+        requiresReload: false,
         default: ARS.sounds.combat['missile-hit-crit'],
         onChange: (audioTriggerRangeCrit) => {
             CONFIG.ARS.sounds.combat['missile-hit-crit'] = audioTriggerRangeCrit;
@@ -519,6 +536,7 @@ export const registerSystemSettings = function () {
         hint: 'SETTINGS.audioTriggerCastInterruptedTT',
         scope: 'world',
         config: false,
+        requiresReload: false,
         default: ARS.sounds.combat['special-cast-interrupt'],
         onChange: (audioTriggerCastInterrupted) => {
             CONFIG.ARS.sounds.combat['special-cast-interrupt'] = audioTriggerCastInterrupted;
@@ -532,6 +550,7 @@ export const registerSystemSettings = function () {
         hint: 'SETTINGS.audioTriggerDisplacementTT',
         scope: 'world',
         config: false,
+        requiresReload: false,
         default: ARS.sounds.combat['special-displacement'],
         onChange: (audioTriggerDisplacement) => {
             CONFIG.ARS.sounds.combat['special-displacement'] = audioTriggerDisplacement;
@@ -545,6 +564,7 @@ export const registerSystemSettings = function () {
         hint: 'SETTINGS.audioTriggerMirrorImageTT',
         scope: 'world',
         config: false,
+        requiresReload: false,
         default: ARS.sounds.combat['special-mirror-image'],
         onChange: (audioTriggerMirrorImage) => {
             CONFIG.ARS.sounds.combat['special-mirror-image'] = audioTriggerMirrorImage;
@@ -558,6 +578,7 @@ export const registerSystemSettings = function () {
         hint: 'SETTINGS.audioTriggerStoneSkinTT',
         scope: 'world',
         config: false,
+        requiresReload: false,
         default: ARS.sounds.combat['special-stone-skin'],
         onChange: (audioTriggerStoneSkin) => {
             CONFIG.ARS.sounds.combat['special-stone-skin'] = audioTriggerStoneSkin;
@@ -571,6 +592,7 @@ export const registerSystemSettings = function () {
         hint: 'SETTINGS.audioTriggerCastTT',
         scope: 'world',
         config: false,
+        requiresReload: false,
         default: ARS.sounds.combat['cast-spell'],
         onChange: (audioTriggerCast) => {
             CONFIG.ARS.sounds.combat['cast-spell'] = audioTriggerCast;
@@ -583,6 +605,7 @@ export const registerSystemSettings = function () {
         hint: 'SETTINGS.audioTriggerDeathTT',
         scope: 'world',
         config: false,
+        requiresReload: false,
         default: ARS.sounds.combat.death,
         onChange: (audioTriggerDeath) => {
             CONFIG.ARS.sounds.combat.death = audioTriggerDeath;
@@ -595,6 +618,7 @@ export const registerSystemSettings = function () {
         hint: 'SETTINGS.audioTriggerUnconsciousTT',
         scope: 'world',
         config: false,
+        requiresReload: false,
         default: ARS.sounds.combat.unconscious,
         onChange: (audioTriggerUnconscious) => {
             CONFIG.ARS.sounds.combat.unconscious = audioTriggerUnconscious;

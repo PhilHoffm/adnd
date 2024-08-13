@@ -87,10 +87,12 @@ export class ARSDice {
             utilitiesManager.isMemslotUsed(this.actor, slotInfo.slotType, slotInfo.slotLevel, slotInfo.slotIndex)
         ) {
             console.log('dice.js makeCast spell slot used already!');
-            ui.notifications.warn(`${this.item.name} has no more uses left.`);
+            ui.notifications.warn(`OUT OF SPELL USES: ${this.item.name} cannot be cast, has no more uses left.`);
             if (!game.user.isGM) return;
-        } else if (
-            !isSpellSlot &&
+        }
+
+        if (
+            // !isSpellSlot &&
             this.action &&
             game.ars.config.chargedActions.includes(this.action.type) &&
             this.action.resource.type != 'none'
@@ -104,7 +106,7 @@ export class ARSDice {
                 }
                 // const resourceUsed = game.i18n.localize(game.ars.config.consumed[this.action.resource.type] ?? 'uses');
                 console.log(`dice.js makeCast ${this.action.name} has no more ${resourceUsed} left.`);
-                ui.notifications.warn(`${this.action.name} has no more ${resourceUsed} left.`);
+                ui.notifications.warn(`OUT OF RESOURCES: ${this.action.name} has no more ${resourceUsed} left.`);
                 if (!game.user.isGM) return;
             }
         }
