@@ -41,6 +41,12 @@
                     </a>
                 {{/if}}
 
+                {{#if actor.isPsionic}}
+                    <a class="item tab-item" data-tab="psionics" data-tooltip="{{ localize "ARS.tabs.psionics" }}">
+                        <i class="fas fa-head-side-brain"></i>
+                    </a>
+                {{/if}}
+
                 <a class="item tab-item" data-tab="effects" data-tooltip="{{ localize "ARS.tabs.effects" }}">
                     <i class="fas fa-bolt"></i>
                 </a>
@@ -83,6 +89,13 @@
             {{#if actor.hasSpellSlots}}
                 <div class="tab spells" data-group="primary" data-tab="spells">
                     {{> "systems/ars/templates/actor/tabs/tab-spells.hbs" tab="spells"}}
+                </div>
+            {{/if}}
+
+            {{!-- psionics tab --}}
+            {{#if actor.isPsionic}}
+                <div class="tab psionics" data-group="primary" data-tab="psionics">
+                     {{> "systems/ars/templates/actor/tabs/tab-psionics.hbs" tab="psionics"}}
                 </div>
             {{/if}}
 

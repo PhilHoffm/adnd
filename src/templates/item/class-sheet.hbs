@@ -480,7 +480,7 @@
                 {{!-- psionic progression --}}                        
                 {{#if @root.config.settings.usePsionics}}                
                 {{#includes item.system.type 'psionicv1'}}
-                {{ log "psionic progression unlocked for class sheet" item }} 
+                {{!-- {{ log "psionic progression unlocked for class sheet" item }}  --}}
                 <div class="psionics-progression" style="{{#if @root.config.settings.usePsionics}}display: block;{{/if}}">
                     <div class="class-ranks-header item-titles">
                         <div class="class-rank-header">
