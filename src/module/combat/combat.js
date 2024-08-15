@@ -241,9 +241,8 @@ export class CombatManager {
          * @param {*} dice
          */
         async function makeAttack(dice, target) {
-            // variant 2 only
-            const variant = +game.ars.config.settings.systemVariant;
-            if (variant !== 2) return;
+            const variant = 2;
+            // if (variant !== 2) return false;
 
             const { actor, roll: attackRoll, action, weapon } = dice;
             const mType = action?.sMartialCombat || weapon?.sMartialCombat;
@@ -382,9 +381,8 @@ export class CombatManager {
          * @returns
          */
         async function getWrestleInArmorMod(actor) {
-            // variant 2 only
-            const variant = +game.ars.config.settings.systemVariant;
-            if (variant !== 2) return undefined;
+            const variant = 2;
+            // if (variant !== 2) return false;
 
             let wrestlePenalty = 0;
 
@@ -397,7 +395,7 @@ export class CombatManager {
             const tblAttackPenaltyWrestlingArmor = ARS.martialCombat[variant].wrestleInArmorPenalties;
 
             // iterate each armor found and cross check with the armor penalty table
-            arArmorsWorn.forEach((armor) => {                 
+            arArmorsWorn.forEach((armor) => {
                 const equipArmorName = armor.name.replace(/\s+/g, '').toLowerCase();
                 const equipArmorStyle = (armor.system.armorstyle || '').replace(/\s+/g, '').toLowerCase();
                 for (const [armorName, penalty] of Object.entries(tblAttackPenaltyWrestlingArmor)) {
@@ -456,9 +454,8 @@ export class CombatManager {
          * @returns
          */
         async function getMartialProperties(actionOrWeapon) {
-            // variant 2 only
-            const variant = +game.ars.config.settings.systemVariant;
-            if (variant !== 2) return false;
+            const variant = 2;
+            // if (variant !== 2) return false;
 
             const properties = actionOrWeapon?.properties || actionOrWeapon.system?.attributes?.properties || [''];
             const validProperties = ['wrestling', 'punching', 'martialArts', 'overbear'];
@@ -477,9 +474,9 @@ export class CombatManager {
          * @param {*} total
          */
         async function _martialCombatTableLookup(sMartialCombat, total) {
-            const variant = +game.ars.config.settings.systemVariant;
+            const variant = 2;
+            // if (variant !== 2) return false;
             const validCombatTypes = ['wrestling', 'punching', 'martialArts'];
-
             if (validCombatTypes.includes(sMartialCombat)) {
                 return ARS.martialCombat[variant][sMartialCombat][total];
             }

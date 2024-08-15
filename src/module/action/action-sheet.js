@@ -12,7 +12,7 @@ export class ActionSheet extends FormApplication {
             classes: ['ars', 'action-sheet'],
             closeOnSubmit: true,
             width: 500,
-            height: 350,    
+            height: 400,    
             // width: 'auto',
             // height: 'auto',        
             // id: 'action-sheet',
@@ -537,7 +537,7 @@ export class ActionGroupSheet extends FormApplication {
         return foundry.utils.mergeObject(super.defaultOptions, {
             classes: ['ars', 'actionGroup-sheet'],
             closeOnSubmit: true,
-            // width: '450',
+            width: '450',
             // height: 'auto',
             resizable: true,
             template: 'systems/ars/templates/apps/actionV2/action-group-editor.hbs',

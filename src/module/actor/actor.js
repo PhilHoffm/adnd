@@ -373,6 +373,17 @@ export class ARSActor extends Actor {
         return false;
     }
 
+    get isPsionic() {
+        if (this.isPC) {
+            return this.classes.some((c) => {
+                const className = c.name.toLowerCase();
+                const classType = c.system.type.toLowerCase();
+                return className === 'psionicist' || classType.includes('psionic');
+            });
+        }
+        return true;
+    }
+
     get canSpecialize() {
         if (this.isPC) {
             const singleClassFighter = this.classes.length === 1 && this.classes[0].name.toLowerCase() === 'fighter';

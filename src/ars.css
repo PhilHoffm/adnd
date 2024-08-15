@@ -225,17 +225,6 @@ img {
   border-radius: 0 0 8px 8px;
 }
 
-[data-setting-id="ars.usePsionics"],
-.psionics-progression,
-option[value=power] {
-  display: none !important;
-}
-
-.psionics-enabled .psionics-progression,
-.psionics-enabled option[value=power] {
-  display: block !important;
-}
-
 .window-app {
   font-family: "Arial", "Sans-serif";
 }
@@ -814,17 +803,17 @@ option[value=power] {
 }
 
 .action-collapse .action-header:nth-of-type(odd) {
-  background-color: rgba(223, 223, 223, 0.712);
+  background-color: rgb(255, 251, 233);
 }
 .action-collapse .action-header:nth-of-type(even) {
-  background-color: rgba(201, 201, 198, 0.76);
+  background-color: rgb(212, 212, 211);
 }
 
 .actions .action-sheet-block:nth-of-type(odd) {
-  background-color: rgba(223, 223, 223, 0.712);
+  background-color: rgb(255, 251, 233);
 }
 .actions .action-sheet-block:nth-of-type(even) {
-  background-color: rgba(201, 201, 198, 0.76);
+  background-color: rgb(212, 212, 211);
 }
 
 .action-sheet-block {
@@ -2528,14 +2517,6 @@ th.npc-data-label {
   margin-top: 3px;
   padding: 3px;
 }
-.character .combat-stats .armor-damage,
-.character .combat-stats .health-bar,
-.npc .combat-stats .armor-damage,
-.npc .combat-stats .health-bar,
-.lootable .combat-stats .armor-damage,
-.lootable .combat-stats .health-bar {
-  padding-right: 5px;
-}
 .character .combat-stats #progress-container,
 .npc .combat-stats #progress-container,
 .lootable .combat-stats #progress-container {
@@ -2545,7 +2526,6 @@ th.npc-data-label {
   background-color: white;
   border-radius: 42px;
   padding: 1px;
-  padding-right: 1px;
 }
 .character .combat-stats #progress-bar,
 .npc .combat-stats #progress-bar,

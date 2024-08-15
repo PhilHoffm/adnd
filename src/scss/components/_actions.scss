@@ -1,7 +1,5 @@
 // $action-background-color: rgb(233, 229, 208);
 
-// $action-background-color: rgb(255 251 233);
-// $action-background-alt-color: rgb(212, 212, 211);
 $action-background-color: rgba(223, 223, 223, 0.712);
 $action-background-alt-color: rgba(201, 201, 198, 0.76);
 $hud-background-color: rgba(0, 0, 0, 0.753);
@@ -45,7 +43,7 @@ $hud-max-width: 550px;
 }
 
 .action-sheet,
-.actionGroup-sheet {
+.actionGroup-sheet {     
     .action-image {
         // flex: auto 1;
         flex: 0 0 24px;

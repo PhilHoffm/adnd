@@ -30,7 +30,7 @@
                             {{effect.parent.name}}
                         </div>
                         {{#if (eq section.type 'temporary')}}
-                            <div class="effect-source text-trunc">{{effect.duration.label}}</div>
+                            <div class="effect-source text-trunc">{{displayDuration effect}}</div>
                         {{/if}}
                         <div class="item-controls effect-controls flexrow">
                             <a class="effect-control" data-action="toggle" data-tooltip='Toggle'>

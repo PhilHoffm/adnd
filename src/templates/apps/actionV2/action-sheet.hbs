@@ -1,21 +1,9 @@
 <form class="flexcol {{cssClasses}}" autocomplete="off">
     {{log "action-sheetV2.hbs THIS===" this}}
-    <header></header>
 
-    {{!-- navigation  --}}
-    <nav class="sheet-tabs" data-group="primary">
-        <div class="tabs flexrow">
-
-            <a class="item tab-item" data-tab="main" data-tooltip="{{ localize "ARS.tabs.main" }}">
-                <i class="fas fa-dice-d20"></i>
-            </a>
-
-            <a class="item tab-item" data-tab="description" data-tooltip="{{ localize "ARS.tabs.description" }}">
-                <i class="fas fa-feather"></i>
-            </a>
-        </div>
-    </nav>
-
+    {{!-- is this needed? --}}
+    <header style="display: none;"></header>
+ 
     <section class="sheet-body">
         {{!-- tab main --}}
         <div class="tab main" data-group="primary" data-tab="main">
@@ -38,6 +26,20 @@
             </div> --}}
         </div>
     </section>
+
+    {{!-- navigation --}}
+    <nav class="sheet-tabs" data-group="primary">
+        <div class="tabs flexrow">
+
+            <a class="item tab-item" data-tab="main" data-tooltip="{{ localize " ARS.tabs.main" }}">
+                <i class="fas fa-dice-d20"></i>
+            </a>
+
+            <a class="item tab-item" data-tab="description" data-tooltip="{{ localize " ARS.tabs.description" }}">
+                <i class="fas fa-feather"></i>
+            </a>
+        </div>
+    </nav>
 
     <footer class="sheet-footer">
         <button type="button" class="save-action"><i class="fas fa-save"></i> {{localize "ARS.save"}}</button>
