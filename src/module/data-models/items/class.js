@@ -17,6 +17,7 @@ export default class ARSItemClass extends itemDataSchema {
                 hpConFormula: new fields.StringField({ initial: '', default: '' }),
                 lasthitdice: new fields.NumberField({ required: true, initial: 9, default: 9 }),
                 bonuscon: new fields.BooleanField({ initial: false, required: true, default: false }),
+                wisSpellBonusDisabled: new fields.BooleanField({ initial: false, required: true, default: false }),
                 // spellFreecast: new fields.BooleanField({ required: true, default: false }),
                 focus: new fields.SchemaField({
                     major: new fields.StringField({ default: '' }),
