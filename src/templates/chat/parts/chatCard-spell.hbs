@@ -85,7 +85,10 @@
                 data-level="{{slotLevel}}">
                 {{#if actionGroups.size}}
                     {{#each (mapToArray actionGroups) as |actionGroup|}}
-                        {{> "systems/ars/templates/chat/parts/chatCard-actions-blockV2.hbs" actionGroup=actionGroup}}
+                        <fieldset>
+                            <legend>{{actionGroup.name}}</legend>
+                            {{> "systems/ars/templates/chat/parts/chatCard-actions-blockV2.hbs" actionGroup=actionGroup}}
+                        </fieldset>
                     {{/each}}
                 {{/if}}
             </div>
