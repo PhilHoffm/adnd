@@ -327,6 +327,10 @@
             padding: 3px;
         }
 
+        .armor-damage,
+        .health-bar {
+            padding-right: 5px;
+        }
         #progress-container {
             display: block;
             width: 100%;
@@ -334,6 +338,7 @@
             background-color: white;
             border-radius: 42px;
             padding: 1px;
+            padding-right: 1px;
         }
 
         #progress-bar {

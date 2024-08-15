@@ -22,7 +22,7 @@ export class ARSCardPopout extends Application {
         this.token = context.sourceToken || this.actor.getToken();
 
         // Additional properties
-        let cardDescription = this.item ? this.item.system.description : context?.actionGroupData?.description || '';
+        let cardDescription = this.item ? this.item.system.description : context?.actionGroup?.description || '';
 
         if (context.actionV2) {
             this.actionV2 = true;
@@ -30,7 +30,7 @@ export class ARSCardPopout extends Application {
             cardDescription = this.actionGroup.description;
         } else {
             this.actionGroup = context.actionGroup || null;
-            this.actionGroupData = context.actionGroupData || null;
+            this.actionGroup = context.actionGroup || null;
             this.actionGroups = context.actionGroups || null;
             this.actions = context.actions || null;
         }
@@ -139,19 +139,12 @@ export class ARSCardPopout extends Application {
         context = foundry.utils.mergeObject(context, this.context);
 
         const descriptionSource =
-            this.item?.system?.description && context.actionGroupData
-                ? this.item.system.description
-                : this.properCard.description;
+            this.item?.system?.description && context.actionGroup ? this.item.system.description : this.properCard.description;
 
         if (descriptionSource) {
             const enrichedDescription = await TextEditor.enrichHTML(descriptionSource, { async: true });
-
-            if (this.item?.system?.description && context.actionGroupData) {
-                context.itemDescription = enrichedDescription;
-                context.actionGroupData.description = enrichedDescription;
-            } else {
-                context.itemDescription = enrichedDescription;
-            }
+            context.itemDescription = enrichedDescription;
+            if (context.actionGroup) context.actionGroup.description = enrichedDescription;
         }
 
         if (this.item && this.item?.pack)
@@ -171,16 +164,16 @@ export class ARSCardPopout extends Application {
     //     };
 
     //     const descriptionSource =
-    //         this.item?.system?.description && context.actionGroupData
+    //         this.item?.system?.description && context.actionGroup
     //             ? this.item.system.description
     //             : this.properCard.description;
 
     //     if (descriptionSource) {
     //         const enrichedDescription = await TextEditor.enrichHTML(descriptionSource, { async: true });
 
-    //         if (this.item?.system?.description && context.actionGroupData) {
+    //         if (this.item?.system?.description && context.actionGroup) {
     //             context.itemDescription = enrichedDescription;
-    //             context.actionGroupData.description = enrichedDescription;
+    //             context.actionGroup.description = enrichedDescription;
     //         } else {
     //             context.itemDescription = enrichedDescription;
     //         }
