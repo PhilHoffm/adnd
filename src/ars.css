@@ -205,13 +205,13 @@ img {
   color: black !important;
 }
 
-.glow-box {
-  box-shadow: 0 0 10px rgba(255, 196, 0, 0.356);
-}
-
-input.glow-box {
+.ability-score input.glow-box {
   box-shadow: rgba(255, 178, 35, 0.4) 0px 0px 0px 2px, rgba(212, 178, 84, 0.65) 0px 4px 6px -1px, rgba(255, 153, 0, 0.08) 0px 1px 0px inset;
   border: 1px dashed black;
+}
+
+.glow-box {
+  box-shadow: 0 0 10px rgba(255, 196, 0, 0.356);
 }
 
 .window-app .window-content {
