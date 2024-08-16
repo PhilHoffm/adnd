@@ -313,6 +313,8 @@ export class actorDataSchema extends arsBaseDataModel {
                     7: new fields.ObjectField({ required: true }),
                 }),
             }),
+
+            // #psionic
             psionics: new fields.SchemaField({
                 // mthaco: new fields.SchemaField({
                 //     value: new fields.NumberField({ require: true, initial: 0, default: 0 }),

@@ -785,6 +785,7 @@ export const registerSystemSettings = function () {
         },
     });
 
+    // #psionic
     game.settings.register('ars', 'usePsionics', {
         name: 'Psionics',
         hint: 'Enable experimental Psionics system (variant 2 mechanics)',

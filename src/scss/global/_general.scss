@@ -232,6 +232,62 @@ img {
 
 // #region psionics - hidden from public - any/all features will be locked behind this for now
 
+.psionic-tab-view {
+    $border-color: #fffbff; // Darker border color
+    $text-color: #252525; // White text color
+    $highlight-color: #7e9f86; // Gold color for highlights
+
+    .psionic-dashboard {         
+        color: $text-color;
+        padding: 10px;
+        border-radius: 5px;
+        margin-bottom: 10px;
+        font-family: 'Arial', sans-serif;
+
+        .dashboard-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;             
+        }
+
+        .psp-meter {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            label {
+                font-size: 16px;
+                font-weight: bold;
+            }
+
+            .psp-bar {
+                width: 100%;
+                background-color: $border-color;
+                border: 2px solid white;
+                height: 20px;
+                border-radius: 10px;
+                overflow: hidden;
+                position: relative;
+                flex-grow: 1;
+
+                .psp-fill {
+                    background-color: $highlight-color;
+                    height: 100%;
+                    transition: width 0.3s ease;
+                }
+            }
+
+            .psp-count {
+                font-size: 16px;
+                font-weight: bold;
+            }
+        }
+    }
+}
+
 [data-setting-id='ars.usePsionics'],
 .psionics-progression,
 option[value='power'] {

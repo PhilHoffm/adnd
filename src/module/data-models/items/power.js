@@ -13,7 +13,7 @@ export default class ARSItemPower extends itemDataSchema {
                 type: new fields.StringField({ required: true, initial: 'descending', default: 'descending' }),
                 ability: new fields.StringField({ required: true, default: 'none' }),
                 target: new fields.StringField({ required: true, default: 20 }),
-                formula: new fields.StringField({ required: true, initial: '1d80', default: '1d20' }),
+                formula: new fields.StringField({ required: true, initial: '1d20', default: '1d20' }),
                 cost: new fields.NumberField({ required: true, default: 1 }),
                 modifiers: new fields.SchemaField({
                     formula: new fields.StringField({ default: '' }),

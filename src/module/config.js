@@ -66,6 +66,7 @@ ARS.icons = {
             race: 'icons/environment/people/group.webp',
             skill: 'icons/tools/hand/hammer-and-nail.webp',
             spell: 'icons/sundries/scrolls/scroll-bound-sealed-red.webp',
+            power: 'icons/magic/perception/third-eye-blue-red.webp',
             weapon: 'icons/weapons/hammers/hammer-war-rounding.webp',
         },
         move: 'systems/ars/icons/general/leather-boot.webp',
@@ -209,6 +210,7 @@ ARS.sounds = {
 };
 
 ARS.chargedActions = ['cast', 'castmelee', 'castranged', 'ranged', 'melee', 'thrown', 'use'];
+
 ARS.ammoAttacks = ['ranged', 'thrown'];
 
 ARS.weaponAttackTypes = ['melee', 'ranged', 'thrown'];
@@ -230,18 +232,22 @@ ARS.inventoryTypes = [
 ];
 
 ARS.tradeableInventoryTypes = ['item', 'armor', 'potion', 'spell', 'weapon', 'container', 'currency'];
+
 ARS.lootableItemTypes = [
     'spell',
     'item',
     // "container",
 ];
+
 ARS.academicTypes = [
     'proficiency',
     'ability',
     // "skill",
 ];
+
 ARS.detailsItemTypes = ['race', 'background'];
-ARS.nonInventoryTypes = ['class', 'race', 'background', 'proficiency', 'ability', 'skill'];
+
+ARS.nonInventoryTypes = ['class', 'race', 'background', 'proficiency', 'ability', 'skill', 'power'];
 
 ARS.classSubItemTypes = ['ability', 'skill', 'proficiency'];
 
@@ -451,7 +457,7 @@ ARS.weaponDamageTypes = {
     lightning: 'ARS.damageTypes.lightning',
     necrotic: 'ARS.damageTypes.necrotic',
     poison: 'ARS.damageTypes.poison',
-    psionic: 'ARS.damageTypes.psionic',
+    psionic: 'ARS.damageTypes.psionic', // #psionic
     radiant: 'ARS.damageTypes.radiant',
     none: 'ARS.damageTypes.none',
 };
@@ -3405,29 +3411,39 @@ ARS.specialistAttacksPerRound = {
 
 // #endregion
 
-// #region psionics system (variant 2 only)
+// #region #psionics system (variant 2 only)
 
-ARS.psionicProgression = {
-    1: { disciplines: 1, sciences: 1, devotions: 3, defenseModes: 1 },
-    2: { disciplines: 2, sciences: 1, devotions: 5, defenseModes: 1 },
-    3: { disciplines: 2, sciences: 2, devotions: 7, defenseModes: 2 },
-    4: { disciplines: 2, sciences: 2, devotions: 9, defenseModes: 2 },
-    5: { disciplines: 2, sciences: 3, devotions: 10, defenseModes: 3 },
-    6: { disciplines: 3, sciences: 3, devotions: 11, defenseModes: 3 },
-    7: { disciplines: 3, sciences: 4, devotions: 12, defenseModes: 4 },
-    8: { disciplines: 3, sciences: 4, devotions: 13, defenseModes: 4 },
-    9: { disciplines: 3, sciences: 5, devotions: 14, defenseModes: 5 },
-    10: { disciplines: 4, sciences: 5, devotions: 15, defenseModes: 5 },
-    11: { disciplines: 4, sciences: 6, devotions: 16, defenseModes: 5 },
-    12: { disciplines: 4, sciences: 6, devotions: 17, defenseModes: 5 },
-    13: { disciplines: 5, sciences: 7, devotions: 18, defenseModes: 5 },
-    14: { disciplines: 5, sciences: 7, devotions: 19, defenseModes: 5 },
-    15: { disciplines: 5, sciences: 8, devotions: 20, defenseModes: 5 },
-    16: { disciplines: 5, sciences: 8, devotions: 21, defenseModes: 5 },
-    17: { disciplines: 5, sciences: 9, devotions: 22, defenseModes: 5 },
-    18: { disciplines: 6, sciences: 9, devotions: 23, defenseModes: 5 },
-    19: { disciplines: 6, sciences: 10, devotions: 24, defenseModes: 5 },
-    20: { disciplines: 6, sciences: 10, devotions: 25, defenseModes: 5 }
-  };
-  
+ARS.psionics = {
+    disciplines: {
+        Clairsentience: 'Clairsentience',
+        Psychokinesis: 'Psychokinesis',
+        Psychometabolism: 'Psychometabolism',
+        Psychoportation: 'Psychoportation',
+        Telepathy: 'Telepathy',
+        Metapsionics: 'Metapsionics'
+    },
+    psionicProgression: {
+        1: { disciplines: 1, sciences: 1, devotions: 3, defenseModes: 1 },
+        2: { disciplines: 2, sciences: 1, devotions: 5, defenseModes: 1 },
+        3: { disciplines: 2, sciences: 2, devotions: 7, defenseModes: 2 },
+        4: { disciplines: 2, sciences: 2, devotions: 9, defenseModes: 2 },
+        5: { disciplines: 2, sciences: 3, devotions: 10, defenseModes: 3 },
+        6: { disciplines: 3, sciences: 3, devotions: 11, defenseModes: 3 },
+        7: { disciplines: 3, sciences: 4, devotions: 12, defenseModes: 4 },
+        8: { disciplines: 3, sciences: 4, devotions: 13, defenseModes: 4 },
+        9: { disciplines: 3, sciences: 5, devotions: 14, defenseModes: 5 },
+        10: { disciplines: 4, sciences: 5, devotions: 15, defenseModes: 5 },
+        11: { disciplines: 4, sciences: 6, devotions: 16, defenseModes: 5 },
+        12: { disciplines: 4, sciences: 6, devotions: 17, defenseModes: 5 },
+        13: { disciplines: 5, sciences: 7, devotions: 18, defenseModes: 5 },
+        14: { disciplines: 5, sciences: 7, devotions: 19, defenseModes: 5 },
+        15: { disciplines: 5, sciences: 8, devotions: 20, defenseModes: 5 },
+        16: { disciplines: 5, sciences: 8, devotions: 21, defenseModes: 5 },
+        17: { disciplines: 5, sciences: 9, devotions: 22, defenseModes: 5 },
+        18: { disciplines: 6, sciences: 9, devotions: 23, defenseModes: 5 },
+        19: { disciplines: 6, sciences: 10, devotions: 24, defenseModes: 5 },
+        20: { disciplines: 6, sciences: 10, devotions: 25, defenseModes: 5 },
+    }
+};
+
 // #endregion

@@ -396,7 +396,7 @@ export default function () {
 
         // on ready - set important data to body based on settings/configuration
         const variant = game.settings.get('ars', 'systemVariant');
-        const usePsionics = game.settings.get('ars', 'usePsionics');
+        const usePsionics = game.settings.get('ars', 'usePsionics'); // #psionic
         document.body.setAttribute('data-system-variant', variant);
         document.body.classList.toggle('psionics-enabled', usePsionics);
 
@@ -739,6 +739,7 @@ export default function () {
             const variant = game.settings.get('ars', 'systemVariant');
             document.body.setAttribute('data-system-variant', variant);
         } else if (setting.key === 'ars.usePsionics') {
+            // #psionic
             const usePsionics = game.settings.get('ars', 'usePsionics');
             document.body.classList.toggle('psionics-enabled', usePsionics);
         }

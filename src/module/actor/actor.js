@@ -373,6 +373,7 @@ export class ARSActor extends Actor {
         return false;
     }
 
+    // #psionic
     get isPsionic() {
         if (this.isPC) {
             return this.classes.some((c) => {
@@ -1547,6 +1548,12 @@ export class ARSActor extends Actor {
                 return item.type === 'spell' && item.system?.attributes?.type.toLowerCase() !== 'scroll';
             })
             .sort(utilitiesManager.sortByRecordName);
+
+        // #psionics - extract/set power items
+        // todo: we need a way to sort by discipline - then by major (science) and minor (devotion)
+        data.powers = this.items.filter(function (item) {
+            return item.type === 'power';
+        });
 
         // spells but type set to scroll
         data.scrolls = this.items.filter(function (item) {

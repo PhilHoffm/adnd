@@ -254,7 +254,7 @@ Hooks.once('init', async function () {
         automateLighting: game.settings.get('ars', 'automateLighting'),
         automateVision: game.settings.get('ars', 'automateVision'),
         npcLootable: game.settings.get('ars', 'npcLootable'),
-        usePsionics: game.settings.get('ars', 'usePsionics'),
+        usePsionics: game.settings.get('ars', 'usePsionics'), // #psionic
         debugMode: game.settings.get('ars', 'debugMode'),
         ctShowOnlyVisible: game.settings.get('ars', 'ctShowOnlyVisible'),
         encumbranceIncludeCoin: game.settings.get('ars', 'encumbranceIncludeCoin'),
