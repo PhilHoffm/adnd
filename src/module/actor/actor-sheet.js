@@ -2504,7 +2504,7 @@ export class ARSActorSheet extends ActorSheet {
 
     async _updateForLevelChange(sourceClass, levelup, processingDrop = false) {
         // console.trace("actor-sheet.js _updateForLevelChange", { sourceClass, levelup, processingDrop });
-        // the advancement records from all level ups
+        // the advancement records from all level ups        
         let advancementBundle = Object.values(foundry.utils.deepClone(sourceClass.system.advancement));
         // console.log("actor-sheet.js _updateForLevelChange 1", { advancementBundle });
         // the record we store on the class item to track what happened in this level

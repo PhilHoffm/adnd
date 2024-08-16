@@ -502,7 +502,7 @@
 // }
 
 .chat-message {
-    position: relative;   
+    position: relative;
     background-size: 100% 100% !important;
     background-repeat: no-repeat;
     padding: 5px;
@@ -612,4 +612,9 @@ button.chatCard-button.bulk {
     .mc-non-owner-only-view {
         display: none; // or any other styles you want to apply
     }
+}
+
+.spell-card-cast fieldset {
+    border-radius: 6px;
+    border-color: var(--color-border-light-tertiary);
 }

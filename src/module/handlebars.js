@@ -150,6 +150,17 @@ export default function () {
         }
     });
 
+    Handlebars.registerHelper('displayMvBreakdown', function (value) {
+        const v2 = game.settings.get('ars', 'systemVariant') === '2';
+        const mv = Number(value);
+        if (!v2)
+            return mv;
+        
+        if (typeof mv === 'number') {
+            return `(${mv * 10}ft / ${mv * 3 * 10}yrds)`;
+        }  
+    });
+
     Handlebars.registerHelper('localizekey', function (data, content, options) {
         // console.log("localizekey", { data, content, options });
         const result = data[content] || '';
