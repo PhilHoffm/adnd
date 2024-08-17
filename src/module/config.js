@@ -664,6 +664,8 @@ ARS.selectEffectKeys = [
     { name: 'system.mods.ac.ranged.rear.base', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '1' },
     { name: 'system.mods.ac.ranged.rear.value', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '1' },
 
+    { name: 'system.mods.acstatus', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: 'nodex noshield' },
+
     { name: 'system.mods.attack.value', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '1' },
     { name: 'system.mods.attack.melee', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '1' },
     { name: 'system.mods.attack.ranged', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '1' },
@@ -3427,7 +3429,7 @@ ARS.psionicProgression = {
     17: { disciplines: 5, sciences: 9, devotions: 22, defenseModes: 5 },
     18: { disciplines: 6, sciences: 9, devotions: 23, defenseModes: 5 },
     19: { disciplines: 6, sciences: 10, devotions: 24, defenseModes: 5 },
-    20: { disciplines: 6, sciences: 10, devotions: 25, defenseModes: 5 }
-  };
-  
+    20: { disciplines: 6, sciences: 10, devotions: 25, defenseModes: 5 },
+};
+
 // #endregion

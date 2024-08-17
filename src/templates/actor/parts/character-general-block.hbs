@@ -75,7 +75,7 @@
                     <input type="number" name="system.details.applyxp" value="{{system.details.applyxp}}"
                         {{#unless isGM}}readonly{{/unless}} />
                     {{#if system.details.applyxp}}
-                        <button style="line-height:normal;" class="apply-experience"
+                        <button type="button" style="line-height:normal;" class="apply-experience"
                             data-tooltip="Apply awarded experience"><i class="fas fa-trophy"></i><label
                                 class="">{{localize "ARS.apply"}}</label></button>
                     {{/if}}
