@@ -1426,8 +1426,8 @@ export async function rollCombatantInitiative(
         rollData: rollData,
         messageOptions: { img: initOptions.img, rawformula: formula, flavor: initOptions.flavor, rollMode: init.rollMode },
     });
-    if (initOptions.action) {
-        combatant.setFlag('world', 'init.actionText', initOptions.actionText);
+    if (initOptions.actionText) {
+        combatant.token.setFlag('world', 'init.actionText', initOptions.actionText);
     }
     // dont update turn if combat is already progressed past first person
     if (startingTurnIndex && !beginningOfRound) {
