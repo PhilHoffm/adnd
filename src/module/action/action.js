@@ -364,6 +364,7 @@ export class ARSActionGroup {
 
         this.isSpell = false;
         this.isScroll = false;
+        this.isPsionic = item?.type === 'power'; // #psionic
 
         if (item && item.type == 'spell') {
             this.isSpell = !item.isScroll;

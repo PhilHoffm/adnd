@@ -638,6 +638,7 @@
         },
         "patron": "Patron",
         "placeholder": "Enter field",
+        "power": "Power",
         "proficiencies": "Proficiencies",
         "proficiency": "Proficiency",
         "properties": "Properties",

@@ -746,7 +746,19 @@ export class ARSActorSheet extends ActorSheet {
             btnCharacterBrowserDirector = html.find('.character-browser-director'),
             btnCreateItem = html.find('.item-create'),
             btnLearnMagic = html.find('.btn-learn-magic'),
-            itemBulkSelect = html.find('.item-image');
+            itemBulkSelect = html.find('.item-image'),
+            inputPsp = html.find('.psp-input');
+
+        // #psionic
+        // Add blur event listeners to the inputs
+        inputPsp.on('blur', (event) => {
+            const element = event.currentTarget;
+            const value = parseFloat(element.value);
+            const path = element.name;
+
+            // Update the actor with the new value
+            this.actor.update({ [path]: value });
+        });
 
         // do this so the search box is default collapsed view
         searchControls.removeClass('open');
@@ -2504,7 +2516,7 @@ export class ARSActorSheet extends ActorSheet {
 
     async _updateForLevelChange(sourceClass, levelup, processingDrop = false) {
         // console.trace("actor-sheet.js _updateForLevelChange", { sourceClass, levelup, processingDrop });
-        // the advancement records from all level ups        
+        // the advancement records from all level ups
         let advancementBundle = Object.values(foundry.utils.deepClone(sourceClass.system.advancement));
         // console.log("actor-sheet.js _updateForLevelChange 1", { advancementBundle });
         // the record we store on the class item to track what happened in this level

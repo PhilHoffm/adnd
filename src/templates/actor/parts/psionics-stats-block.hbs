@@ -1,0 +1,49 @@
+<div class="combat-stats psionic-dash container-border">
+
+    {{!-- #psionic --}}
+    <div class="flexrow combat-box">
+
+        {{!-- psp --}}
+        <div class="flexrow stat-container psp-container">
+            <div class="psp-icon">
+                <i class="fas fa-head-side-brain"></i>
+            </div>
+            <label class="" data-tooltip="psp points">
+                <div>PSP</div>
+                <div class="ac-value">{{actor.system.psionics.psp.value}}</div>
+            </label>
+            <div class="flexrow psp-bar">
+
+                <div id="progress-container">
+                    <div id="progress-bar" style="{{progressBar actor.system.psionics.psp.value actor.system.psionics.psp.base}}">
+                        {{percentage actor.system.psionics.psp.value actor.system.psionics.psp.base}}%
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {{!-- psp entry --}}
+        <div class="flexrow stat-container psp-container">
+            <label data-tooltip="psp points">
+                <b>Base:</b>
+                <input class="psp-points-base psp-input" name="system.psionics.psp.base" type="number" value="{{actor.system.psionics.psp.base}}" />
+            </label>
+            <label data-tooltip="psp points">
+                <b>Current:</b>
+                <input class="psp-points-value psp-input" name="system.psionics.psp.value" type="number" value="{{actor.system.psionics.psp.value}}" />
+            </label>
+        </div>
+
+        {{#each this.actor.system.psionicPowers as |item id|}}
+        {{!-- <div class="flexrow stat-container psp-container">
+            <div class="psp-icon">
+                <i class="fas fa-head-side-brain"></i>
+            </div>
+            <label class="" data-tooltip="disciplines">
+                <div>{{@key}}</div>
+                <div class="ac-value">{{actor.system.psionics.psp.value}}</div>
+            </label>
+        </div> --}}
+        {{/each}}
+    </div>
+</div>

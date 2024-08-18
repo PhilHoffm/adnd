@@ -300,4 +300,13 @@ option[value='power'] {
     }
 }
 
-// #endregion
+// #endregion #psionic
+.psionic-dash {
+    i {
+        font-size: 5em;
+    }
+    .stat-container {
+        align-items: center;
+        max-width: 200px;
+    }
+}

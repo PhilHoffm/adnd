@@ -3,7 +3,8 @@
 
 {{!-- {{log "chatCard-action-block-entryV2.hbs actionGroup" actionGroup}} --}}
 
-{{#ifnoteq actionGroup.source.type 'spell'}}
+{{!-- #psionic --}}
+{{#ifnoteqMulti actionGroup.source.type 'spell' 'power'}}
     <div class="flexrow action-card-image-title">
         <div class="a25-image" style="">
             <img class="a25-token"
@@ -33,7 +34,7 @@
             {{/if}}
         </div>
     {{/if}}
-{{/ifnoteq}}
+{{/ifnoteqMulti}}
 
 <div class="flexcol">
 

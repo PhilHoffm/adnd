@@ -730,6 +730,9 @@ export class ARSActor extends Actor {
         // this._prepareSpellsByLevel(data);
         this._prepareMemorizationSlotData(data);
 
+        // #psionic
+        this._preparePsionicData(data);
+
         // this._prepareMemorization(data); // moved to actor-sheet.js for await
     }
 
@@ -845,6 +848,15 @@ export class ARSActor extends Actor {
         // console.log("actor.js _prepareMemorizationSlotData 2", foundry.utils.duplicate(data), this)
 
         this.hasSpellSlots = hasSpellSlots;
+    }
+
+    // #psionic
+    async _preparePsionicData(data) {
+         
+        const powers = this.powers;
+        if (!powers?.length) return;
+        data.psionicsSorted =  await utilitiesManager.sortByDiscipline(powers);
+
     }
 
     // /**

@@ -1,6 +1,7 @@
 {{log "chatCard-action-block-entry.hbs this" this}}
 
-{{#ifnoteq actionGroupData.source.type 'spell'}}
+{{!-- #psionic - exclude spell and power --}}
+{{#ifnoteqMulti actionGroup.source.type 'spell' 'power'}}
 
     <div class="flexrow action-card-image-title">
 
@@ -20,7 +21,7 @@
             {{/if}}
         </div>
     </div>
-{{/ifnoteq}}
+{{/ifnoteqMulti}}
 {{#if actionGroupData.description}}
     <div class="chatCard-description chatCard-action-block-entry-hbs">
         <div style="display: none" class="chatCard-description-full">

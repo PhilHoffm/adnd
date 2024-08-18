@@ -153,12 +153,11 @@ export default function () {
     Handlebars.registerHelper('displayMvBreakdown', function (value) {
         const v2 = game.settings.get('ars', 'systemVariant') === '2';
         const mv = Number(value);
-        if (!v2)
-            return mv;
-        
+        if (!v2) return mv;
+
         if (typeof mv === 'number') {
             return `(${mv * 10}ft / ${mv * 3 * 10}yrds)`;
-        }  
+        }
     });
 
     Handlebars.registerHelper('localizekey', function (data, content, options) {
@@ -274,6 +273,19 @@ export default function () {
         return options.inverse(this);
     });
 
+    // if not equal (support multiple values)
+    Handlebars.registerHelper('ifnoteqMulti', function (a, b, c, options) {
+        if (
+            typeof a === 'string' &&
+            a.toLowerCase() != b.toLowerCase() &&
+            typeof a === 'string' &&
+            a.toLowerCase() != c.toLowerCase()
+        ) {
+            return options.fn(this);
+        }
+        return options.inverse(this);
+    });
+    
     /** (getproperty item.system. 'protection.ac') */
     Handlebars.registerHelper('getproperty', function (data, varpath) {
         if (data && varpath) {

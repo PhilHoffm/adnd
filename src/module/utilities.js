@@ -3262,3 +3262,18 @@ export async function initCodeMirror(container) {
     // tag as completed so that it never double initializes
     container.addClass('cm-initialized');
 }
+
+// #psionic - shelve when all done
+export async function sortByDiscipline(items) {
+    const disciplinesMapping = ARS.psionics.disciplines;
+    return items.reduce((acc, item) => {
+        let disciplineKey = item.system.discipline.toLowerCase();
+        if (disciplinesMapping.hasOwnProperty(disciplineKey)) {
+            if (!acc[disciplineKey]) {
+                acc[disciplineKey] = [];
+            }
+            acc[disciplineKey].push(item);
+        }
+        return acc;
+    }, {});
+}

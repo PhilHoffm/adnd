@@ -3413,14 +3413,15 @@ ARS.specialistAttacksPerRound = {
 
 // #region #psionics system (variant 2 only)
 
+// #psionic
 ARS.psionics = {
     disciplines: {
-        Clairsentience: 'Clairsentience',
-        Psychokinesis: 'Psychokinesis',
-        Psychometabolism: 'Psychometabolism',
-        Psychoportation: 'Psychoportation',
-        Telepathy: 'Telepathy',
-        Metapsionics: 'Metapsionics'
+        clairsentience: 'Clairsentience',
+        psychokinesis: 'Psychokinesis',
+        psychometabolism: 'Psychometabolism',
+        psychoportation: 'Psychoportation',
+        telepathy: 'Telepathy',
+        metapsionics: 'Metapsionics'
     },
     psionicProgression: {
         1: { disciplines: 1, sciences: 1, devotions: 3, defenseModes: 1 },
