@@ -851,12 +851,10 @@ export class ARSActor extends Actor {
     }
 
     // #psionic
-    async _preparePsionicData(data) {
-         
+    async _preparePsionicData(data) {         
         const powers = this.powers;
         if (!powers?.length) return;
-        data.psionicsSorted =  await utilitiesManager.sortByDiscipline(powers);
-
+        data.psionicsSorted =  await utilitiesManager.ARSPsionics.sortByDiscipline(powers);
     }
 
     // /**

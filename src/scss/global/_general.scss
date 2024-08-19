@@ -237,7 +237,7 @@ img {
     $text-color: #252525; // White text color
     $highlight-color: #7e9f86; // Gold color for highlights
 
-    .psionic-dashboard {         
+    .psionic-dashboard {
         color: $text-color;
         padding: 10px;
         border-radius: 5px;
@@ -250,7 +250,7 @@ img {
             margin-bottom: 10px;
             display: flex;
             align-items: center;
-            gap: 10px;             
+            gap: 10px;
         }
 
         .psp-meter {
@@ -302,11 +302,25 @@ option[value='power'] {
 
 // #endregion #psionic
 .psionic-dash {
-    i {
-        font-size: 5em;
+    .psi {
+        background-image: url('icons/general/psi.webp');
+        background-size: 90%;
+        border-radius: 12px;
     }
+
+    // i {
+    //     font-size: 5em;
+    //     color: rgb(163 156 136);
+    // }
     .stat-container {
         align-items: center;
         max-width: 200px;
+        border-right: 1px solid black;
+    }
+
+    input.psp-input {
+        height: 18px;
+        padding: 7px;
+        margin: 5px !important;
     }
 }

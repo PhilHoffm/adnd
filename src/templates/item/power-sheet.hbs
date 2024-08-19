@@ -18,10 +18,10 @@
         <div class="tab" data-group="primary" data-tab="description">
             <div class="item-titles">
                 <div class="item-header flexrow">
-                    <div class="power-start">PSP cost</div>                     
-                    <div class="power-ability">Maintenance</div>
-                    <div class="power-ability">Power score</div>
-                    <div class="power-ability">Range</div>
+                    <div class="power-start">PSP Cost</div>                     
+                    <div class="power-maintenance">Maintenance</div>
+                    <div class="power-powerscore">Power Score</div>
+                    <div class="power-range">Range</div>
                 </div>
             </div>
             <div class="power-header">
@@ -37,17 +37,17 @@
                         <input name="system.maintenance" type="text" value="{{system.maintenance}}" />
                     </div>
 
-                    {{!-- power score is ability + formula modifier --}}
+                    {{!-- power score is ability + ability modifier --}}
                     <div class="power-ability">
 
                         {{!-- ability score --}}
                         <select class="selector" name="system.ability">
-                            {{selectOptions config.abilityTypes selected=system.ability localize=true}}
+                            {{selectOptions config.abilities selected=system.ability localize=true}}
                         </select>
                     </div>                     
                     <div class="power-formula">
                         {{!-- modifier --}}
-                        <input name="system.modifiers.formula" type="text" value="{{system.modifiers.formula}}" />
+                        <input name="system.abilityMod" type="text" value="{{system.abilityMod}}" />
                     </div>
 
                     {{!-- range --}}

@@ -10,7 +10,7 @@
 
     <div class="general-header ars_clps{{#if (getViewState @root.actor.id (concat 'powers-' tab))}} ars_clps_on{{/if}}"
         data-vs-control="powers-{{tab}}">
-        {{ localize "ARS.psionics" }}
+        {{ localize "ARS.tabs.psionics" }}
 
         <a class="item-control item-create" data-tooltip="Create item" data-type="power">
             <i class="fas fa-plus"></i>
@@ -24,7 +24,7 @@
 
             <div class="general-header ars_clps{{#if (getViewState @root.actor.id (concat 'powers-' tab))}} ars_clps_on{{/if}}"
                 data-vs-control="powers-{{tab}}">
-                {{@key}}
+                {{capfirst (localize @key)}}               
             </div>
             <div class="ars_clps_container">
                 <div class="general-subheader flexrow" style="text-align: left;">
@@ -47,13 +47,9 @@
                     </div>
 
                     {{!-- power score --}}
-                    <div class="text-trunc">
-                        {{#if (eq this.system.ability 'none')}}
-                        {{this.system.target}}
-                        {{else}}
+                    <div class="text-trunc">                                                
                         {{localize (concat "ARS.abilityTypes." this.system.ability "abbr")}}
-                        {{math (lookup (lookup @root.system.abilities this.system.ability) 'value') '+' this.system.modifiers.formula}}
-                        {{/if}}
+                        {{math (lookup (lookup @root.system.abilities this.system.ability) 'value') '+' this.system.abilityMod}}                        
                     </div>
 
                     {{!-- maintenance cost --}}

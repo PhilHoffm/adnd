@@ -41,6 +41,7 @@ import {
     ARSRollInitiative,
     ARSRollSave,
     ARSRollSkill,
+    ARSRollPower,
     ARSRollAbilityCheck,
 } from './dice/rolls.js';
 
@@ -175,6 +176,7 @@ Hooks.once('init', async function () {
         ARSRollDamage,
         ARSRollSave,
         ARSRollSkill,
+        ARSRollPower,
         ARSRollAbilityCheck,
         ARSRollInitiative,
     ];

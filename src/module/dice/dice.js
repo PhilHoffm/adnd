@@ -14,10 +14,11 @@ import {
     ARSRollBase,
     ARSRollCombat,
     ARSRollDamage,
-    ARSRollSave,
+    ARSRollSave,    
     ARSRollInitiative,
     ARSRollSkill,
-    ARSRollAbilityCheck,
+    ARSRollPower,
+    ARSRollAbilityCheck, 
 } from './rolls.js';
 
 /**
@@ -62,11 +63,61 @@ export class ARSDice {
         this.action = attackObject instanceof ARSItem ? undefined : attackObject;
         this.item = attackObject?.parentuuid ? fromUuidSync(attackObject.parentuuid) : this.weapon;
         this.skill = attackObject instanceof ARSItem && attackObject.type === 'skill' ? attackObject : undefined;
+        this.power = attackObject instanceof ARSItem && attackObject.type === 'power' ? attackObject : undefined;
 
         this.roll = undefined;
         this.dmgRoll = undefined;
         this.dmgOther = [];
         // console.log('dice.js ARSDice constructor', this);
+    }
+
+    /**
+     * Make a power check roll and results
+     *
+     * @param {Boolean} skipSituational
+     */
+    async makePowerRoll(skipSituational) {
+        const powerCheck = new ARSRollPower(
+            this.token ? this.token : this.actor,
+            this.power,
+            undefined,
+            '',
+            this.actor.getRollData(),
+            {
+                event: this.options?.event,
+                skipSitiational: this.options?.event?.ctrlKey,
+            }
+        );
+
+        const powerRolled = await powerCheck.getMods(skipSituational);
+        if (!powerRolled) {
+            return;
+        }
+
+        // make power check
+        const result = await powerCheck.rollPower();
+
+        // result psp drain
+        const actor = this.actor;
+        const path = `system.psionics.psp.value`;
+        const currentValue = actor.system.psionics.psp.value;
+        if (result.success) {            
+            const newValue = currentValue - this.power.system.powercost;
+            actor.update({ [path]: newValue });
+        }
+        else {
+            const newValue = currentValue - (this.power.system.powercost / 2);
+            actor.update({ [path]: newValue });
+        }
+
+        this._playAudioCheck(powerCheck.success, powerCheck.rollMode);
+
+        this._sendCheckResultsMessage(powerCheck);
+        
+        // #psionic debug power check
+        console.log('dice.js makePowerRoll', { powerCheck });
+
+        return powerCheck;
     }
 
     /**

@@ -215,6 +215,9 @@
             justify-content: center;
             align-items: center;
         }
+        .combat-stats-breakdown > div > div {
+            padding: 5px;
+        }
 
         .underline {
             border-bottom: 1px solid black;
@@ -284,6 +287,8 @@
         }
 
         .hp-value,
+        .psp-value,
+        .psp-discipline,
         .ac-value,
         .movement-value,
         .thaco-value,

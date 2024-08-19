@@ -400,7 +400,7 @@
             }
         }
 
-        .spell-card {
+        .spell-card, .power-card {
             .grid-container {
                 display: inline-grid;
                 grid-template-columns: auto auto;
@@ -614,7 +614,8 @@ button.chatCard-button.bulk {
     }
 }
 
-.spell-card-cast fieldset {
+.spell-card-cast fieldset,
+.power-card-cast fieldset {
     border-radius: 6px;
     border-color: var(--color-border-light-tertiary);
 }

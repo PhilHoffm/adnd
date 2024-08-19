@@ -3263,17 +3263,43 @@ export async function initCodeMirror(container) {
     container.addClass('cm-initialized');
 }
 
+ 
 // #psionic - shelve when all done
-export async function sortByDiscipline(items) {
-    const disciplinesMapping = ARS.psionics.disciplines;
-    return items.reduce((acc, item) => {
-        let disciplineKey = item.system.discipline.toLowerCase();
-        if (disciplinesMapping.hasOwnProperty(disciplineKey)) {
-            if (!acc[disciplineKey]) {
-                acc[disciplineKey] = [];
+export class ARSPsionics {
+    static sortByDiscipline(items) {
+        const disciplinesMapping = ARS.psionics.disciplines;
+        return items.reduce((acc, item) => {
+            let disciplineKey = item.system.discipline.toLowerCase();
+            if (disciplinesMapping.hasOwnProperty(disciplineKey)) {
+                if (!acc[disciplineKey]) {
+                    acc[disciplineKey] = [];
+                }
+                acc[disciplineKey].push(item);
             }
-            acc[disciplineKey].push(item);
-        }
-        return acc;
-    }, {});
+            return acc;
+        }, {});
+    }
+
+    static getInherentPotential(character) {
+        const { wis, con, int } = character.system.abilities;
+        const baseScores = { 15: 20, 16: 22, 17: 24, 18: 26 };
+        const abilityModifiers = { 15: 0, 16: 1, 17: 2, 18: 3 };
+        const wisdom = Math.max(1, Math.min(18, wis.value));
+        const constitution = Math.max(1, Math.min(18, con.value));
+        const intelligence = Math.max(1, Math.min(18, int.value));
+        const baseScore = baseScores[wisdom] || 0;
+        const inherentPotential = baseScore 
+                                + (abilityModifiers[constitution] || 0) 
+                                + (abilityModifiers[intelligence] || 0);
+
+        return inherentPotential;
+    }
+
+    static gainPSPsOnLevelUp(character) {
+        const { wis } = character.system.abilities;
+        const abilityModifiers = { 15: 0, 16: 1, 17: 2, 18: 3 };
+        const wisdom = Math.max(1, Math.min(18, wis.value));
+        const modifier = abilityModifiers[wisdom] || 0;
+        return 10 + modifier;
+    }
 }

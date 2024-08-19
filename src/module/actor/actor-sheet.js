@@ -2574,6 +2574,7 @@ export class ARSActorSheet extends ActorSheet {
 
         this._reconfigureAttributes();
         this._reconfigureSpellInfo();
+        this._reconfigurePsionics(); // #psionic - progression for psp, disciplines, devotions and sciences
     }
 
     /**
@@ -2910,6 +2911,49 @@ export class ARSActorSheet extends ActorSheet {
         }
 
         await this.actor.update({ 'system.spellInfo': dataBundle });
+    }
+
+    /**
+     *
+     * Reconfigure attributes for class/level change
+     *
+     * @param {*} dataBundle
+     * @param {*} levelIndex
+     * @returns
+     */
+    async _reconfigurePsionics() {
+        let actor = this.actor,
+            psp = this.actor.system.psionics.psp.value || 0,
+            diciplines = 0,
+            sciences = 0,
+            devotions = 0;
+
+        this.actor.classes.forEach((classEntry) => {
+            const currentRanks = Object.values(classEntry.system.ranks);
+            const maxLevelIndex = classEntry.system.advancement.length - 1;
+            const index = maxLevelIndex < 0 ? 0 : maxLevelIndex;
+
+            if (!psp) {
+                psp = utilitiesManager.ARSPsionics.getInherentPotential(actor);
+            } else {
+                psp += utilitiesManager.ARSPsionics.gainPSPsOnLevelUp(actor);
+            }
+
+            diciplines = Number(currentRanks[index]?.psionic?.disciplines ?? 0);
+            sciences = Number(currentRanks[index]?.psionic?.sciences ?? 0);
+            devotions = Number(currentRanks[index]?.psionic?.devotions ?? 0);
+        });
+
+        console.log('actor.js _reconfigurePsionics', { diciplines, sciences, devotions });
+
+        const updates = {
+            'system.psionics.psp.base': psp,
+            'system.psionics.disciplines': diciplines,
+            'system.psionics.sciences': sciences,
+            'system.psionics.devotions': devotions,
+        };
+
+        await this.actor.update(updates);
     }
 
     async handleDroppedBundle(bundle) {

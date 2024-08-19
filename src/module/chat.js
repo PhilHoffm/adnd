@@ -290,7 +290,7 @@ export async function chatAction(event) {
     const message = game.messages.get(cmId);
 
     // what command are we doing?
-    const performAction = dataset.action;
+    let performAction = dataset.action;
     const parentDataset = element.parentNode.dataset;
 
     // console.log("chat.js chatAction", { parentDataset });
@@ -299,6 +299,12 @@ export async function chatAction(event) {
     const closest = event.currentTarget.closest('.card-buttons');
     // const bCastSpell = !closest.classList.contains('chatCard-action');
     const bCastSpell = closest.classList.contains('spell-card-cast');
+
+    // #psionic - I really want to add a new action type but for now .. rolling
+    const bUsePower = closest.classList.contains('power-card-cast');    
+    if (bUsePower) {
+        performAction = 'power-roll';
+    }
 
     // console.log("item.js chatAction bCast", { event, element, dataset, performAction, parentDataset, bCastSpell });
     // an "action" record
@@ -490,7 +496,12 @@ export async function chatAction(event) {
             );
             break;
 
-        case 'cast-roll':
+        case 'power-roll':
+            await new ARSDice(sourceToken ?? sourceActor, sourceItem, {
+                event: event,
+            }).makePowerRoll();
+
+        case 'cast-roll':            
             const diceRollCast = await new ARSDice(sourceToken ?? sourceActor, sourceAction, { event: event }).makeCast(
                 slotInfo
             );

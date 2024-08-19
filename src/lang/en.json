@@ -642,6 +642,12 @@
         "proficiencies": "Proficiencies",
         "proficiency": "Proficiency",
         "properties": "Properties",
+        "psionics": {
+            "psp": "PSP",
+            "disciplines": "Disciplines",
+            "sciences": "Sciences",
+            "devotions": "Devotions"
+        },
         "race": "Race",
         "range": "Range",
         "rarity": "Rarity",
