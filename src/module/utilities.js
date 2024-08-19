@@ -2419,7 +2419,9 @@ export async function getTriggerFormula(
         if (typeof rollData[formulaKey] !== 'number') {
             rollData[formulaKey] = 0;
         }
-        const formulaResult = await evaluateFormulaValue(details.formula, source.getRollData());
+        const formulaResult = await evaluateFormulaValue(details.formula, source.getRollData(), {
+            showRoll: details.type === 'damage',
+        });
         rollData[formulaKey] += parseInt(formulaResult) || 0;
         console.log('_updateFormulas', { rollData });
     }

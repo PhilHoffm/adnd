@@ -404,7 +404,6 @@ export class ARSRollAttack extends ARSRollCombat {
                 const formula = targetStatusFormula.formula.join(' + ');
                 statusAcMod = utilitiesManager.evaluateFormulaValueSync(formula, targetStatusFormula.rollData);
             }
-            //TODO: get system.mods.acstatus
             const acstatus = target?.actor.system?.mods?.acstatus?.toLowerCase() || '';
             if (acstatus && this.targetAcLocation === 'normal') {
                 if (acstatus.includes('nodex') && acstatus.includes('noshield')) {
