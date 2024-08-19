@@ -670,6 +670,8 @@ ARS.selectEffectKeys = [
     { name: 'system.mods.ac.ranged.rear.base', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '1' },
     { name: 'system.mods.ac.ranged.rear.value', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '1' },
 
+    { name: 'system.mods.acstatus', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: 'nodex noshield' },
+
     { name: 'system.mods.attack.value', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '1' },
     { name: 'system.mods.attack.melee', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '1' },
     { name: 'system.mods.attack.ranged', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '1' },

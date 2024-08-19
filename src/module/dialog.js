@@ -641,7 +641,7 @@ export async function getInitiative(
                         const result = {
                             mod: modifier,
                             casting: casting,
-                            action: actionText,
+                            actionText: actionText,
                             rollMode: form.rollMode.value,
                         };
 

@@ -488,7 +488,7 @@ export class ARSCombat extends Combat {
             this.processOneRoundFlags(entry);
 
             // clear init.action from last round
-            entry.unsetFlag('world', 'init.actionText');
+            entry.token.unsetFlag('world', 'init.actionText');
         });
     }
 
@@ -660,9 +660,7 @@ export class ARSCombat extends Combat {
             // next Combatants Turn
             if (game.user.isDM) {
                 const combatant = this.combatant;
-                let actionText = combatant.getFlag('world', 'init.actionText');
-                // for npc version of this...(we persist theirs for dm benefit)
-                if (!actionText) actionText = combatant.token.getFlag('world', 'init.actionText');
+                let actionText = combatant.token.getFlag('world', 'init.actionText');
                 const turnDescription = actionText ? actionText : 'General action';
                 const chatOptions = {
                     rollMode: token.actor.type === 'character' ? game.settings.get('core', 'rollMode') : 'gmroll',
