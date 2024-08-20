@@ -3,6 +3,7 @@ import { ARSItem } from '../item/item.js';
 import { ARSActor } from '../actor/actor.js';
 import { ARSToken, ARSTokenDocument } from '../token/token.js';
 import * as utilitiesManager from '../utilities.js';
+import { isControlActive, isAltActive, isShiftActive } from '../utilities.js';
 import * as effectManager from '../effect/effects.js';
 import { CombatManager } from '../combat/combat.js';
 import * as dialogManager from '../dialog.js';
@@ -181,7 +182,7 @@ export class ARSDice {
                 target ? target.actor.getRollData() : this.actor.getRollData(),
                 {
                     event: this.options?.event,
-                    skipSitiational: this.options?.event?.ctrlKey,
+                    skipSitiational: isControlActive(),
                 }
             );
             const checkRolled = await abilityRollCheck.getMods(automatedCheck);
@@ -227,7 +228,7 @@ export class ARSDice {
             this.actor.getRollData(),
             {
                 event: this.options?.event,
-                skipSitiational: this.options?.event?.ctrlKey,
+                skipSitiational: isControlActive(),
             }
         );
         const skillRolled = await skillCheck.getMods(skipSituational);
@@ -257,7 +258,7 @@ export class ARSDice {
                 target ? target.actor.getRollData() : this.actor.getRollData(),
                 {
                     event: this.options?.event,
-                    skipSitiational: this.options?.event?.ctrlKey,
+                    skipSitiational: isControlActive(),
                 }
             );
             const saveRolled = await saveRollCheck.getMods(automatedSave);
@@ -408,7 +409,7 @@ export class ARSDice {
                       this.actor.getRollData(),
                       {
                           event: this.options?.event,
-                          skipSitiational: this.options?.event?.ctrlKey || event.ctrlKey,
+                          skipSitiational: isControlActive(),
                       }
                   );
             if (!this.roll) {
@@ -544,7 +545,7 @@ export class ARSDice {
                 'd20',
                 this.actor.getRollData(),
                 {
-                    skipSitiational: this.options?.event?.ctrlKey || event.ctrlKey,
+                    skipSitiational: isControlActive(),
                     event: this.options?.event,
                 }
             );

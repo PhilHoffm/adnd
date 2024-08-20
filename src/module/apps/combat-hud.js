@@ -1,6 +1,7 @@
 import * as debug from '../debug.js';
 import { prepareActiveEffectCategories } from '../effect/effects.js';
 import * as utilitiesManager from '../utilities.js';
+import { isControlActive, isAltActive, isShiftActive } from '../utilities.js';
 
 /**
  * Class for Combat Hud
@@ -155,7 +156,7 @@ export class ARSCombatHUD extends Application {
                 // Roll combatant initiative
                 case 'rollInitiative':
                     {
-                        await utilitiesManager.rollCombatantInitiative(c, combat, event.ctrlKey);
+                        await utilitiesManager.rollCombatantInitiative(c, combat, isControlActive());
                         // refresh display to drop roll initiative indicator
                         this.render(true);
                     }
@@ -331,8 +332,7 @@ export class ARSCombatHUD extends Application {
         this.#saveWindowPosition();
 
         // tweak to keep the card OPEN when placing a castshape template
-        if (!window.preventCardClose)
-            this.#closepopoutCards();
+        if (!window.preventCardClose) this.#closepopoutCards();
 
         // destroy temp variable from memory if it exists
         delete window.preventCardClose;

@@ -2,6 +2,7 @@ import { ARS } from '../config.js';
 import { ARSActorSheet } from './actor-sheet.js';
 import { onManageActiveEffect, prepareActiveEffectCategories } from '../effect/effects.js';
 import * as utilitiesManager from '../utilities.js';
+import { isControlActive, isAltActive, isShiftActive } from '../utilities.js';
 import * as dialogManager from '../dialog.js';
 import * as debug from '../debug.js';
 export class ARSNPCSheet extends ARSActorSheet {
@@ -70,7 +71,7 @@ export class ARSNPCSheet extends ARSActorSheet {
         // console.log("actor-sheet-npc.js __recalculateSaves")
         const hdValue = this.actor.effectiveHD;
 
-        if (event.ctrlKey || (await dialogManager.confirm(`Set saves for effective HD${hdValue}?`, 'Recalculate Saves'))) {
+        if (isControlActive() || (await dialogManager.confirm(`Set saves for effective HD${hdValue}?`, 'Recalculate Saves'))) {
             this.actor.recalculateSaves();
         } else {
             console.log('actor-sheet-npc.js _recalculateSaves FALSE CONFIRM');
@@ -81,7 +82,10 @@ export class ARSNPCSheet extends ARSActorSheet {
         // console.log("actor-sheet-npc.js _calculateTHACO")
         const hdValue = this.actor.effectiveHD;
 
-        if (event.ctrlKey || (await dialogManager.confirm(`Set To Hit AC 0 for effective HD${hdValue}?`, 'Calculate Attack'))) {
+        if (
+            isControlActive() ||
+            (await dialogManager.confirm(`Set To Hit AC 0 for effective HD${hdValue}?`, 'Calculate Attack'))
+        ) {
             this.actor.update({ 'system.attributes.thaco.value': Number(ARS.thaco.monster[hdValue]) });
         } else {
             console.log('actor-sheet-npc.js _calculateTHACO FALSE CONFIRM');

@@ -136,7 +136,7 @@ export class ARSCombatTracker extends CombatTracker {
 
             // Roll combatant initiative
             case 'rollInitiative':
-                return await utilitiesManager.rollCombatantInitiative(c, combat, event.ctrlKey);
+                return await utilitiesManager.rollCombatantInitiative(c, combat, isControlActive());
 
             // delay turn to end of turn order +1
             case 'delayTurn':

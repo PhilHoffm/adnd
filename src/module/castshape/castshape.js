@@ -1,6 +1,7 @@
 import { ARS } from '../config.js';
 import * as utilitiesManager from '../utilities.js';
 import { LineToBoxCollision } from '../castshape/linetoboxcollision.js';
+import { isControlActive, isAltActive, isShiftActive } from '../utilities.js';
 
 /**
  * A helper class for building MeasuredTemplates for actions
@@ -484,7 +485,7 @@ class AbilityTemplate extends MeasuredTemplate {
         //const defaultOutOfRangeFillColor = "#696df2";
         //const defaultFillColor = this.document.flags.fillColor;
 
-        if (event.ctrlKey) {
+        if (isControlActive()) {
             this.document.updateSource({ x: center.x, y: center.y });
         } else {
             this.document.updateSource({ x: snapped.x, y: snapped.y });
@@ -579,7 +580,7 @@ class AbilityTemplate extends MeasuredTemplate {
      * @param {Event} event  Triggering mouse event.
      */
     _onRotatePlacement(event) {
-        if (event.ctrlKey) event.preventDefault(); // Avoid zooming the browser window
+        if (isControlActive()) event.preventDefault(); // Avoid zooming the browser window
         event.stopPropagation();
         const delta = canvas.grid.type > CONST.GRID_TYPES.SQUARE ? 30 : 15;
         const snap = event.shiftKey ? delta : 5;

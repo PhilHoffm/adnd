@@ -2,6 +2,7 @@ import { ARS } from '../config.js';
 import { ARSDice } from '../dice/dice.js';
 import { onManageActiveEffect, prepareActiveEffectCategories } from '../effect/effects.js';
 import * as utilitiesManager from '../utilities.js';
+import { isControlActive, isAltActive, isShiftActive } from '../utilities.js';
 import * as dialogManager from '../dialog.js';
 import * as debug from '../debug.js';
 import { ViewState } from '../viewstate.js';
@@ -834,7 +835,7 @@ export class ARSActorSheet extends ActorSheet {
         // ! bulk selection support
         window.bulkItemSelection = [];
         itemBulkSelect.click(function (event) {
-            if (event.ctrlKey) {
+            if (isControlActive()) {
                 // dont bubble to collapse
                 event.stopImmediatePropagation();
 
@@ -970,9 +971,9 @@ export class ARSActorSheet extends ActorSheet {
                 const element = event.currentTarget;
                 const li = element.closest('li');
                 const item = this.actor.getEmbeddedDocument('Item', li.dataset.id);
-                const editable = event.ctrlKey === true;
+                const editable = isControlActive();
 
-                console.log('actor-sheet.js item-view', { element });
+                console.log('actor-sheet.js item-view', { element, editable });
 
                 if (!item) {
                     ui.notifications.error(`Item cannot be found in inventory.`);
@@ -2313,7 +2314,7 @@ export class ARSActorSheet extends ActorSheet {
         };
 
         // if using initiativeUseSpeed and actor has not rolled initiative, will trigger roll with casttime or speed factor
-        if (!(await utilitiesManager.rollInitiativeWithSpeed(this.actor, item, event.ctrlKey, actionGroup))) {
+        if (!(await utilitiesManager.rollInitiativeWithSpeed(this.actor, item, isControlActive(), actionGroup))) {
             // const actionSource = item ? item : this.actor;
 
             this.actor._chatRoll(context, source);

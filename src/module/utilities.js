@@ -1247,15 +1247,19 @@ export async function getPackItems(objectType = 'Item', isGM = false) {
 export async function rollInitiativeWithSpeed(actor, item, manualRoll = false, actionGroup = undefined) {
     const variant = game.ars.config.settings.systemVariant;
     const initiativeUseSpeed = game.settings.get('ars', 'initiativeUseSpeed');
+    let useSpeed = true;
     if (initiativeUseSpeed && item && actor.getCombatant() && (!actor.initiative || (actor.initiative && manualRoll))) {
         const combatant = actor.getCombatant();
         let initSpeed = 0;
         if (!actionGroup) {
             switch (item.type) {
                 case 'weapon':
-                    //TODO: Apply prof mods to speeds?
                     // for whatever reason v0/v1 do not use weapon speed
-                    if (variant != 0 && variant != 1) initSpeed = item.speed || 0;
+                    if (variant != 0 && variant != 1) {
+                        initSpeed = item.speed || 0;
+                    } else {
+                        useSpeed = false;
+                    }
                     break;
                 case 'spell':
                     const spellCastInit = parseInt(item.system.castingTime);
@@ -1284,7 +1288,7 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false, a
 
         await rollCombatantInitiative(combatant, combatant.combat, event.ctrlKey, {
             initSpeedMod: initSpeed,
-            useSpeed: true,
+            useSpeed,
             useAction: actionGroup != undefined,
             useWeapon: item.type === 'weapon',
             useSpell: item.type === 'spell',
@@ -3263,4 +3267,18 @@ export async function initCodeMirror(container) {
 
     // tag as completed so that it never double initializes
     container.addClass('cm-initialized');
+}
+
+// import { isControlActive, isAltActive,isShiftActive } from './utilities.js';
+/** detect if CONTROL key is active */
+export function isControlActive() {
+    return keyboard.isModifierActive(KeyboardManager.MODIFIER_KEYS.CONTROL);
+}
+/** detect if ALT key is active */
+export function isAltActive() {
+    return keyboard.isModifierActive(KeyboardManager.MODIFIER_KEYS.ALT);
+}
+/** detect if SHIFT key is active */
+export function isShiftActive() {
+    return keyboard.isModifierActive(KeyboardManager.MODIFIER_KEYS.SHIFT);
 }
