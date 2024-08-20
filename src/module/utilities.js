@@ -1265,7 +1265,6 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false, a
                     break;
 
                 case 'power': {
-
                     // todo: look into casting time rules for psionics
                     // #psionic
                     const powerInit = parseInt(item.system.castingTime);
@@ -1287,8 +1286,8 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false, a
         const isSpell = item.type === 'spell';
         const isPower = item.type === 'power';
         const itemName = item.system.attributes.identified ? item.name : item.alias ? item.alias : null;
-        const attackingWith = itemName ? itemName : isPower ? 'Power' : isSpell ? 'Spell' : 'Weapon';        
-        let actionText = `${isSpell ? 'Casting' : isPower ? 'Using Power' : 'Attack with'} ${attackingWith}`;         
+        const attackingWith = itemName ? itemName : isPower ? 'Power' : isSpell ? 'Spell' : 'Weapon';
+        let actionText = `${isSpell ? 'Casting' : isPower ? 'Using Power' : 'Attack with'} ${attackingWith}`;
         let actionFlavor = `Initiative for ${attackingWith}`;
         if (actionGroup) {
             actionText = `${actionGroup.name}`;
@@ -1377,7 +1376,7 @@ export async function rollCombatantInitiative(
     CombatManager.attacksPerRoundTracker().init(initOptions, combatant);
 
     // #psionic - maintenance power dragin if we find an active maintenance effect relevant to the power
-    ARSPsionics.maintenancePowerDrain(combatant.actor, initOptions.item);
+    ARSPsionics.maintenancePowerDrain(combatant.actor);
 
     const currentInitiative = combat._getCurrentTurnInitiative();
     const startingTurnIndex = combat.turn;
@@ -3284,7 +3283,6 @@ export async function initCodeMirror(container) {
 
 // #psionic - Psionics utlity class
 export class ARSPsionics {
-
     // sort powers by discipline for display in the psionics tab
     static sortByDiscipline(items) {
         const disciplinesMapping = ARS.psionics.disciplines;
@@ -3325,7 +3323,6 @@ export class ARSPsionics {
 
     // disabled - manual process now - add an effect to the actor when using a power that contains maintenance cost
     static addMaintainEffectForPower(actor, power) {
-         
         const psp = actor.system.psionics.psp.value;
         const powerName = power.name;
         const maintenance = power.system.maintenance ?? 0;
@@ -3362,42 +3359,61 @@ export class ARSPsionics {
 
     // get all effects on the actor relevant to maintaining the power
     static async getMaintenancePowerEffects(actor, powers) {
-        // Return an array of effects that match any of the power names
+        const sanitizeName = (name) => {
+            return name.toLowerCase().replace(/[^a-zA-Z0-9]/g, '');
+        };
+
+        // Return an array of effects that match any of the sanitized power names
         return powers
-            .map(power => actor.effects.find(effect => effect.name === power.name))
-            .filter(effect => effect !== undefined);
+            .map((power) => {
+                const sanitizedPowerName = sanitizeName(power.name);
+                return actor.effects.find((effect) => {
+                    const sanitizedEffectName = sanitizeName(effect.name.replace(/hold/gi, ''));
+                    return sanitizedEffectName === sanitizedPowerName;
+                });
+            })
+            .filter((effect) => effect !== undefined);
     }
 
     // drain maintenance cost if holding a power
-    static async maintenancePowerDrain(actor, power) {
-        // Find the effect that matches the power's name
-        let effect = actor.effects.find((eff) => eff.name === power.name);
+    static async maintenancePowerDrain(actor) {
+        const powers = actor.powers;
 
-        if (effect) {
-            // Retrieve the maintenance cost from the power
-            let maintenance = power.system.maintenance;
+        const sanitizeName = (name) => {
+            return name.toLowerCase().replace(/[^a-zA-Z0-9]/g, '');
+        };
 
-            // Assume the actor has a PSP pool stored in a data attribute
-            let currentPSP = actor.system.psionics.psp.value;
+        // Loop through each power the actor has
+        for (let power of powers) {
+            // attempt to find a matching 'hold' effect for the current power
+            const powerName = sanitizeName(power.name);
+            let effect = actor.effects.find((eff) => sanitizeName(eff.name) === `hold${powerName}`);
 
-            // Check if the actor has enough PSP to cover the maintenance cost
-            if (currentPSP >= maintenance) {
-                // Deduct the maintenance cost from the PSP pool
-                let newPSP = currentPSP - maintenance;
+            // matching effect
+            if (effect) {
+                // Retrieve the maintenance cost from the power
+                let maintenance = power.system.maintenance;
 
-                // Update the actor's PSP value
-                await actor.update({
-                    'system.psionics.psp.value': newPSP,
-                });
+                // Assume the actor has a PSP pool stored in a data attribute
+                let currentPSP = actor.system.psionics.psp.value;
 
-                ui.notifications.notify(`${actor.name} maintains ${effect.name} and spends ${maintenance} PSP.`);
-            } else {
-                // If not enough PSP, remove the effect
-                await effect.delete();
-                ui.notifications.notify(`${actor.name} could not maintain ${effect.name} due to insufficient PSP.`);
-            }
-        } else {
-            ui.notifications.notify(`No matching effect found for power "${power.name}" on actor "${actor.name}".`);
+                // Check if the actor has enough PSP to cover the maintenance cost
+                if (currentPSP >= maintenance) {
+                    // Deduct the maintenance cost from the PSP pool
+                    let newPSP = currentPSP - maintenance;
+
+                    // Update the actor's PSP value
+                    await actor.update({
+                        'system.psionics.psp.value': newPSP,
+                    });
+
+                    ui.notifications.notify(`${actor.name} maintains ${effect.name} and spends ${maintenance} PSP.`);
+                } else {
+                    // If not enough PSP, remove the effect
+                    await effect.delete();
+                    ui.notifications.notify(`${actor.name} could not maintain ${effect.name} due to insufficient PSP.`);
+                }
+            }  
         }
     }
 }

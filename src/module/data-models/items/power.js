@@ -15,10 +15,10 @@ export default class ARSItemPower extends itemDataSchema {
             groups: new fields.StringField({ default: '' }),
             discipline: new fields.StringField({ default: '', initial: 'Clairsentience', default: 'Clairsentience' }),
             powercost: new fields.NumberField({ required: true, initial: 0, default: 0 }),
-            maintenance: new fields.NumberField({ required: true, initial: 0, default: 0 }),
-            range: new fields.NumberField({ required: true, initial: 0, default: 0 }),
-            castingTime: new fields.NumberField({ required: true, initial: 0, default: 0 }),
-            areaOfEffect: new new fields.StringField({ default: '', initial: 'personal', default: 'personal' }),
+            maintenance: new fields.NumberField({ required: true, initial: 0, default: 0 }), // todo: formula support
+            range: new fields.StringField({ default: '' }),
+            castingTime: new fields.StringField({ default: '', initial: '0', default: '0'  }), // todo: change to preptime
+            areaOfEffect: new fields.StringField({ default: '', initial: 'personal', default: 'personal' }),
             prerequisites:  new fields.StringField({ default: '', initial: 'none', default: 'none' }),
             ability: new fields.StringField({ required: true, initial: 'wis', default: 'wis' }),
             abilityMod: new fields.StringField({ default: '' }),
