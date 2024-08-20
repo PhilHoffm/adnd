@@ -16,9 +16,11 @@
 
         {{!-- Description Tab --}}
         <div class="tab" data-group="primary" data-tab="description">
+
+            {{!-- psp, maintenance, power score and range --}}
             <div class="item-titles">
                 <div class="item-header flexrow">
-                    <div class="power-start">PSP Cost</div>                     
+                    <div class="power-start">PSP Cost</div>
                     <div class="power-maintenance">Maintenance</div>
                     <div class="power-powerscore">Power Score</div>
                     <div class="power-range">Range</div>
@@ -44,7 +46,7 @@
                         <select class="selector" name="system.ability">
                             {{selectOptions config.abilities selected=system.ability localize=true}}
                         </select>
-                    </div>                     
+                    </div>
                     <div class="power-formula">
                         {{!-- modifier --}}
                         <input name="system.abilityMod" type="text" value="{{system.abilityMod}}" />
@@ -57,6 +59,36 @@
                 </div>
             </div>
 
+            {{!-- preparation time, area of effect and prerequisite: --}}
+            <div class="item-titles">
+                <div class="item-header flexrow">
+                    <div class="power-start">Preparation Time</div>
+                    <div class="power-maintenance">Area of Effect</div>
+                    <div class="power-powerscore">Prerequisite</div>
+                </div>
+            </div>
+            <div class="power-header">
+                <div class="power-header flexrow">
+
+                    {{!-- prepartion time --}}
+                    <div class="power-castingtime">
+                        <input name="system.castingTime" type="number" value="{{system.castingTime}}" />
+                    </div>
+
+                    {{!-- area of effect --}}
+                    <div class="power-areaofeffect">
+                        <input name="system.areaOfEffect" type="text" value="{{system.areaOfEffect}}" />
+                    </div>
+
+                    {{!-- prerequisite --}}
+                    <div class="power-prerequisites">
+                        <input name="system.prerequisites" type="text" value="{{system.prerequisites}}" />
+                    </div>
+
+                </div>
+            </div>
+
+            {{!-- disciplines --}}
             <div class="powers-header">
                 <div class="item-titles">
                     <div class="item-header" align="center" data-tooltip="Set discipline">
@@ -69,6 +101,8 @@
                     </select>
                 </div>
             </div>
+
+            {{!-- modifiers --}}
             <div class="item-titles">
                 <div class="item-header flexrow">
                     <div class="power-start">Class</div>
@@ -86,8 +120,7 @@
                         <input name="system.modifiers.class" type="number" value="{{system.modifiers.class}}" data-dtype="Number" />
                     </div>
                     <div class="power-ability">
-                        <input name="system.modifiers.ability" type="number" value="{{system.modifiers.ability}}"
-                            data-dtype="Number" />
+                        <input name="system.modifiers.ability" type="number" value="{{system.modifiers.ability}}" data-dtype="Number" />
                     </div>
                     <div class="power-armor">
                         <input name="system.modifiers.armor" type="number" value="{{system.modifiers.armor}}" data-dtype="Number" />
@@ -99,8 +132,7 @@
                         <input name="system.modifiers.item" type="number" value="{{system.modifiers.item}}" data-dtype="Number" />
                     </div>
                     <div class="power-background">
-                        <input name="system.modifiers.background" type="number" value="{{system.modifiers.background}}"
-                            data-dtype="Number" />
+                        <input name="system.modifiers.background" type="number" value="{{system.modifiers.background}}" data-dtype="Number" />
                     </div>
                     <div class="power-other">
                         <input name="system.modifiers.other" type="number" value="{{system.modifiers.other}}" data-dtype="Number" />
@@ -108,8 +140,7 @@
                 </div>
             </div>
 
-            {{!-- TODO Set this to allow adding group and custom properties.
-            These are arrays of strings --}}
+            {{!-- misc, descriptions            --}}
             <div class="powers-header">
                 <div class="power-header">
                     <h4 align="center">Misc</h4>

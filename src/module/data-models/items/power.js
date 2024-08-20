@@ -4,6 +4,11 @@ export default class ARSItemPower extends itemDataSchema {
     static defineSchema() {
         const fields = foundry.data.fields;
         // #psionic - power data model - subject to change/extension
+        // todo: support forumal for maintenance
+        // todo: support formula for cost 
+        // todo: change casting time to prep time and check rules
+        // todo: validation for #disciplines/sciences/devotions on sheet when you drop too many - show it - maybe description tab should be extended for psi details?
+        // todo: chat notice when out of PSP or insuffecient PSP
         const schema = foundry.utils.mergeObject(super.defineSchema(), {
             ...itemSoundSchema.defineSchema(),
 
@@ -11,10 +16,10 @@ export default class ARSItemPower extends itemDataSchema {
             discipline: new fields.StringField({ default: '', initial: 'Clairsentience', default: 'Clairsentience' }),
             powercost: new fields.NumberField({ required: true, initial: 0, default: 0 }),
             maintenance: new fields.NumberField({ required: true, initial: 0, default: 0 }),
-            range: new fields.StringField({ default: '' }),
-            castingTime: new fields.StringField({ default: '' }),
-            areaOfEffect: new fields.StringField({ default: '' }),
-            prerequisites: new fields.StringField({ default: '' }),
+            range: new fields.NumberField({ required: true, initial: 0, default: 0 }),
+            castingTime: new fields.NumberField({ required: true, initial: 0, default: 0 }),
+            areaOfEffect: new new fields.StringField({ default: '', initial: 'personal', default: 'personal' }),
+            prerequisites:  new fields.StringField({ default: '', initial: 'none', default: 'none' }),
             ability: new fields.StringField({ required: true, initial: 'wis', default: 'wis' }),
             abilityMod: new fields.StringField({ default: '' }),
             type: new fields.StringField({ required: true, initial: 'descending', default: 'descending' }),

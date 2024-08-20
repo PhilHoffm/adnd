@@ -1282,12 +1282,14 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false, a
         } else {
             initSpeed = actionGroup.speed || 1;
         }
-        let actionText = `${item.type === 'spell' ? 'Casting' : item.type === 'power' ? 'Using Power' : 'Attack with'} ${
-            item.system.attributes.identified ? item.name : item.alias ? item.alias : 'weapon'
-        }`;
-        let actionFlavor = `Initiative for ${
-            item.system.attributes.identified ? item.name : item.alias ? item.alias : 'weapon'
-        }`;
+
+        // set descriptions for init roll based on what you're rolling with
+        const isSpell = item.type === 'spell';
+        const isPower = item.type === 'power';
+        const itemName = item.system.attributes.identified ? item.name : item.alias ? item.alias : null;
+        const attackingWith = itemName ? itemName : isPower ? 'Power' : isSpell ? 'Spell' : 'Weapon';        
+        let actionText = `${isSpell ? 'Casting' : isPower ? 'Using Power' : 'Attack with'} ${attackingWith}`;         
+        let actionFlavor = `Initiative for ${attackingWith}`;
         if (actionGroup) {
             actionText = `${actionGroup.name}`;
             actionFlavor = `Initiative for ${actionGroup.name}`;
