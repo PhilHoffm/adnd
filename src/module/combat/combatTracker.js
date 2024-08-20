@@ -487,8 +487,8 @@ export class ARSCombat extends Combat {
             // clear saveCache
             this.processOneRoundFlags(entry);
 
-            // clear init.action from last round
-            entry.token.unsetFlag('world', 'init.actionText');
+            // clear init.actionText from last round
+            if (actor.type === 'character') entry.token.unsetFlag('world', 'init.actionText');
         });
     }
 
