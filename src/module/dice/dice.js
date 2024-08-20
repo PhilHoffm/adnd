@@ -104,12 +104,13 @@ export class ARSDice {
         if (result.success) {            
             const newValue = currentValue - this.power.system.powercost;
             actor.update({ [path]: newValue });
+            // await utilitiesManager.ARSPsionics.addMaintainEffectForPower(actor, this.power);
         }
         else {
             const newValue = currentValue - (this.power.system.powercost / 2);
             actor.update({ [path]: newValue });
         }
-
+    
         this._playAudioCheck(powerCheck.success, powerCheck.rollMode);
 
         this._sendCheckResultsMessage(powerCheck);

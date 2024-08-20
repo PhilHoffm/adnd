@@ -1264,6 +1264,17 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false, a
                     else initSpeed = 99;
                     break;
 
+                case 'power': {
+
+                    // todo: look into casting time rules for psionics
+                    // #psionic
+                    const powerInit = parseInt(item.system.castingTime);
+                    if (Number(item.system.castingTime) || powerInit === 0) initSpeed = powerInit;
+                    // assume its 1 round, turn/hour/etc so it doesn't really need a speed cept last.
+                    else initSpeed = 99;
+                    break;
+                }
+
                 default:
                     return false;
                     break;
@@ -1271,7 +1282,7 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false, a
         } else {
             initSpeed = actionGroup.speed || 1;
         }
-        let actionText = `${item.type === 'spell' ? 'Casting' : 'Attack with'} ${
+        let actionText = `${item.type === 'spell' ? 'Casting' : item.type === 'power' ? 'Using Power' : 'Attack with'} ${
             item.system.attributes.identified ? item.name : item.alias ? item.alias : 'weapon'
         }`;
         let actionFlavor = `Initiative for ${
@@ -1289,6 +1300,7 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false, a
             useWeapon: item.type === 'weapon',
             useSpell: item.type === 'spell',
             casting: item.type === 'spell',
+            usePower: item.type === 'power',
             question: 'Modifier',
             title: 'Initiative',
             flavor: actionFlavor,
@@ -1361,6 +1373,9 @@ export async function rollCombatantInitiative(
 
     // #attacks tracking - on rolling init track #attacks per round - create/update the tracking object
     CombatManager.attacksPerRoundTracker().init(initOptions, combatant);
+
+    // #psionic - maintenance power dragin if we find an active maintenance effect relevant to the power
+    ARSPsionics.maintenancePowerDrain(combatant.actor, initOptions.item);
 
     const currentInitiative = combat._getCurrentTurnInitiative();
     const startingTurnIndex = combat.turn;
@@ -3265,9 +3280,10 @@ export async function initCodeMirror(container) {
     container.addClass('cm-initialized');
 }
 
- 
-// #psionic - shelve when all done
+// #psionic - Psionics utlity class
 export class ARSPsionics {
+
+    // sort powers by discipline for display in the psionics tab
     static sortByDiscipline(items) {
         const disciplinesMapping = ARS.psionics.disciplines;
         return items.reduce((acc, item) => {
@@ -3282,26 +3298,104 @@ export class ARSPsionics {
         }, {});
     }
 
-    static getInherentPotential(character) {
-        const { wis, con, int } = character.system.abilities;
+    // get inherent potential - the initial base PSP for a character
+    static getInherentPotential(actor) {
+        const { wis, con, int } = actor.system.abilities;
         const baseScores = { 15: 20, 16: 22, 17: 24, 18: 26 };
         const abilityModifiers = { 15: 0, 16: 1, 17: 2, 18: 3 };
         const wisdom = Math.max(1, Math.min(18, wis.value));
         const constitution = Math.max(1, Math.min(18, con.value));
         const intelligence = Math.max(1, Math.min(18, int.value));
         const baseScore = baseScores[wisdom] || 0;
-        const inherentPotential = baseScore 
-                                + (abilityModifiers[constitution] || 0) 
-                                + (abilityModifiers[intelligence] || 0);
+        const inherentPotential = baseScore + (abilityModifiers[constitution] || 0) + (abilityModifiers[intelligence] || 0);
 
         return inherentPotential;
     }
 
-    static gainPSPsOnLevelUp(character) {
-        const { wis } = character.system.abilities;
+    // compute psp gained on level up
+    static gainPSPsOnLevelUp(actor) {
+        const { wis } = actor.system.abilities;
         const abilityModifiers = { 15: 0, 16: 1, 17: 2, 18: 3 };
         const wisdom = Math.max(1, Math.min(18, wis.value));
         const modifier = abilityModifiers[wisdom] || 0;
         return 10 + modifier;
+    }
+
+    // disabled - manual process now - add an effect to the actor when using a power that contains maintenance cost
+    static addMaintainEffectForPower(actor, power) {
+         
+        const psp = actor.system.psionics.psp.value;
+        const powerName = power.name;
+        const maintenance = power.system.maintenance ?? 0;
+        const icon = power.img;
+
+        // Check if the effect already exists on the actor and if so, return
+        let existingEffect = actor.effects.find((eff) => eff.name === powerName);
+        if (existingEffect) return;
+
+        // Check if the power has a maintenance cost
+        if (maintenance && psp >= maintenance) {
+            let effectData = {
+                label: powerName,
+                icon: icon,
+                origin: actor.uuid,
+                disabled: false,
+                duration: {
+                    rounds: power.duration || undefined,
+                    startRound: game.combat ? game.combat.round : 0,
+                },
+                changes: [],
+                flags: {
+                    psionics: {
+                        maintenance,
+                    },
+                },
+            };
+            actor.createEmbeddedDocuments('ActiveEffect', [effectData]);
+            ui.notifications.notify(`Add Effect to Maintain Power: ${powerName}`);
+        } else {
+            ui.notifications.notify(`Insufficient PSP to Maintain Power: ${powerName}`);
+        }
+    }
+
+    // get all effects on the actor relevant to maintaining the power
+    static async getMaintenancePowerEffects(actor, powers) {
+        // Return an array of effects that match any of the power names
+        return powers
+            .map(power => actor.effects.find(effect => effect.name === power.name))
+            .filter(effect => effect !== undefined);
+    }
+
+    // drain maintenance cost if holding a power
+    static async maintenancePowerDrain(actor, power) {
+        // Find the effect that matches the power's name
+        let effect = actor.effects.find((eff) => eff.name === power.name);
+
+        if (effect) {
+            // Retrieve the maintenance cost from the power
+            let maintenance = power.system.maintenance;
+
+            // Assume the actor has a PSP pool stored in a data attribute
+            let currentPSP = actor.system.psionics.psp.value;
+
+            // Check if the actor has enough PSP to cover the maintenance cost
+            if (currentPSP >= maintenance) {
+                // Deduct the maintenance cost from the PSP pool
+                let newPSP = currentPSP - maintenance;
+
+                // Update the actor's PSP value
+                await actor.update({
+                    'system.psionics.psp.value': newPSP,
+                });
+
+                ui.notifications.notify(`${actor.name} maintains ${effect.name} and spends ${maintenance} PSP.`);
+            } else {
+                // If not enough PSP, remove the effect
+                await effect.delete();
+                ui.notifications.notify(`${actor.name} could not maintain ${effect.name} due to insufficient PSP.`);
+            }
+        } else {
+            ui.notifications.notify(`No matching effect found for power "${power.name}" on actor "${actor.name}".`);
+        }
     }
 }

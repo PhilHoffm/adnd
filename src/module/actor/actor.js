@@ -382,6 +382,9 @@ export class ARSActor extends Actor {
                 return className === 'psionicist' || classType.includes('psionic');
             });
         }
+        else if (this.isNPC) {
+            return this.powers?.length > 0;
+        }
         return true;
     }
 
@@ -855,6 +858,7 @@ export class ARSActor extends Actor {
         const powers = this.powers;
         if (!powers?.length) return;
         data.psionicsSorted =  await utilitiesManager.ARSPsionics.sortByDiscipline(powers);
+        data.maintenancePowerEffects = await utilitiesManager.ARSPsionics.getMaintenancePowerEffects(this, powers);
     }
 
     // /**

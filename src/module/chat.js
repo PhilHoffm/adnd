@@ -300,8 +300,8 @@ export async function chatAction(event) {
     // const bCastSpell = !closest.classList.contains('chatCard-action');
     const bCastSpell = closest.classList.contains('spell-card-cast');
 
-    // #psionic - I really want to add a new action type but for now .. rolling
-    const bUsePower = closest.classList.contains('power-card-cast');    
+    // #psionic - rather than add a new action type - simply piggy back off cast
+    const bUsePower = closest.classList.contains('power-card-cast') && performAction === 'cast-roll';    
     if (bUsePower) {
         performAction = 'power-roll';
     }
