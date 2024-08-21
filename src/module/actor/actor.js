@@ -2981,6 +2981,7 @@ export class ARSActor extends Actor {
             spells.filter(
                 (i) =>
                     i.type === 'spell' &&
+                    i.system?.type &&
                     i.system?.attributes?.type.toLowerCase() !== 'scroll' &&
                     i.system.type.toLowerCase() === spellType
             );
