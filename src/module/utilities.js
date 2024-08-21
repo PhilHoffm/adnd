@@ -1263,17 +1263,10 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false, a
                     // assume its 1 round, turn/hour/etc so it doesn't really need a speed cept last.
                     else initSpeed = 99;
                     break;
-
-                case 'power': {
-                    // todo: look into casting time rules for psionics
-                    // #psionic
-                    const powerInit = parseInt(item.system.castingTime);
-                    if (Number(item.system.castingTime) || powerInit === 0) initSpeed = powerInit;
-                    // assume its 1 round, turn/hour/etc so it doesn't really need a speed cept last.
-                    else initSpeed = 99;
+                case 'power': {                                        
+                    initSpeed = 0; // #psionic
                     break;
                 }
-
                 default:
                     return false;
                     break;
@@ -1300,7 +1293,7 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false, a
             useAction: actionGroup != undefined,
             useWeapon: item.type === 'weapon',
             useSpell: item.type === 'spell',
-            casting: item.type === 'spell',
+            casting: item.type === 'spell' || item.type === 'power',
             usePower: item.type === 'power',
             question: 'Modifier',
             title: 'Initiative',
