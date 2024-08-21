@@ -646,7 +646,8 @@
             "psp": "PSP",
             "disciplines": "Disciplines",
             "sciences": "Sciences",
-            "devotions": "Devotions"
+            "devotions": "Devotions",
+            "defenses": "Defenses"
         },
         "race": "Race",
         "range": "Range",

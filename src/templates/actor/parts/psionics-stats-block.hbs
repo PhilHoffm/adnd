@@ -16,13 +16,13 @@
             <div class="flexcol combat-stats-breakdown">
                 <div class="flexrow underline">
                     <div>{{ localize "Base" }}</div>
-                    <input class="psp-points-base psp-input" name="system.psionics.psp.base" type="number"
-                        value="{{actor.system.psionics.psp.base}}" />
+                    <input class="psp-points-base psp-input" name="system.psionics.psp.base" type="number" value="{{actor.system.psionics.psp.base}}"
+                        min="0" oninput="this.value = this.value.replace(/[^0-9]/g, '');" />
                 </div>
                 <div class="flexrow">
                     <div>{{ localize "Current" }}</div>
                     <input class="psp-points-value psp-input" name="system.psionics.psp.value" type="number"
-                        value="{{actor.system.psionics.psp.value}}" />
+                        value="{{actor.system.psionics.psp.value}}" min="0" oninput="this.value = this.value.replace(/[^0-9]/g, '');" />
                 </div>
 
                 <div class="flexrow psp-bar">
@@ -50,14 +50,18 @@
                     <div>{{ localize "ARS.psionics.sciences" }}</div>
                     <div>{{actor.system.psionics.sciences}}</div>
                 </div>
-                <div class="flexrow">
+                <div class="flexrow underline">
                     <div>{{ localize "ARS.psionics.devotions" }}</div>
                     <div>{{actor.system.psionics.devotions}}</div>
+                </div>
+                <div class="flexrow">
+                    <div>{{ localize "ARS.psionics.defenses" }}</div>
+                    <div>{{actor.system.psionics.defenseModes}}</div>
                 </div>
             </div>
         </div>
 
-         {{!-- disciplines/sciences/devotes --}}
+        {{!-- disciplines/sciences/devotes --}}
         <div class="flexrow stat-container" style="border-right: 1px solid black; min-width: 169px;">
 
             {{!-- discipline total --}}

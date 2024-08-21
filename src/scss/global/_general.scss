@@ -258,12 +258,14 @@ img {
         }
 
         input.psp-input {
-            height: 18px;
+            // height: 18px;
             padding: 7px;
             margin: 5px !important;
         }
     }
-
+    .power-totals.container-border {
+        padding: 5px;
+    }
     .item-list {
         .item.flexrow > div {
             text-align: center;

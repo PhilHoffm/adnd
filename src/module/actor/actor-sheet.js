@@ -2925,10 +2925,11 @@ export class ARSActorSheet extends ActorSheet {
      */
     async _reconfigurePsionics() {
         let actor = this.actor,
-            psp = this.actor.system.psionics.psp.value || 0,
+            psp = this.actor.system.psionics.psp.base || 0,
             diciplines = 0,
             sciences = 0,
-            devotions = 0;
+            devotions = 0,
+            defenseModes = 0;
 
         this.actor.classes.forEach((classEntry) => {
             const currentRanks = Object.values(classEntry.system.ranks);
@@ -2944,15 +2945,17 @@ export class ARSActorSheet extends ActorSheet {
             diciplines = Number(currentRanks[index]?.psionic?.disciplines ?? 0);
             sciences = Number(currentRanks[index]?.psionic?.sciences ?? 0);
             devotions = Number(currentRanks[index]?.psionic?.devotions ?? 0);
+            defenseModes = Number(currentRanks[index]?.psionic?.defenseModes ?? 0);
         });
 
-        console.log('actor.js _reconfigurePsionics', { diciplines, sciences, devotions });
+        console.log('actor.js _reconfigurePsionics', { diciplines, sciences, devotions, defenseModes });
 
         const updates = {
             'system.psionics.psp.base': psp,
             'system.psionics.disciplines': diciplines,
             'system.psionics.sciences': sciences,
             'system.psionics.devotions': devotions,
+            'system.psionics.defenseModes': defenseModes,
         };
 
         await this.actor.update(updates);

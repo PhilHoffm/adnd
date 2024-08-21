@@ -9,10 +9,10 @@
     {{> "systems/ars/templates/actor/parts/psionics-stats-block.hbs"}}
 
     {{!-- power totals w/ validation? --}}
-    <div class="power-totals container-border" style="text-align: right;">                   
+    <div class="power-totals container-border" style="text-align: right;">
         <span class="total-disciplines"><b>Used - Diciplines:</b> <a>{{this.actor.getPowerSummary.totalDisciplines}}</a></span>
         <span class="total-sciences"><b>Sciences:</b> <a>{{this.actor.getPowerSummary.totalSciences}}</a></span>
-        <span class="total-devotions"><b>Devotions:</b> <a>{{this.actor.getPowerSummary.totalDevotions}}</a></span>                  
+        <span class="total-devotions"><b>Devotions:</b> <a>{{this.actor.getPowerSummary.totalDevotions}}</a></span>
     </div>
 
     {{!-- maintained powers dashboard --}}
@@ -20,21 +20,29 @@
 
     <div class="general-header ars_clps{{#if (getViewState @root.actor.id (concat 'powers-' tab))}} ars_clps_on{{/if}}"
         data-vs-control="powers-{{tab}}">
-        {{ localize "Maintenance Power" }}
-
-        <a class="item-control item-create" data-tooltip="Create item" data-type="effect">
-            <i class="fas fa-plus"></i>
-        </a>
+        {{ localize "Maintaining Power" }}
     </div>
-
     <div class="item-list ars_clps_container">
+        {{!-- <li class="general-subheader flexrow ars_clps" data-effect-type="{{section.type}}">
+            <div style="flex-grow:2;" class="effect-name flexrow">Name</div>
+            <div class="effect-source">Source</div>
+            <div class="item-controls effect-controls flexrow">
+                <a class="effect-control" data-action="create" data-tooltip='Create'> <i class="fas fa-plus"></i>Add</a>
+            </div>
+        </li> --}}
         {{#each this.actor.system.maintenancePowerEffects as |effect|}}
         {{#if effect.isVisible}}
-        {{!-- {{log "active-effects.hbs effect" effect}}
-        {{log "active-effects.hbs sourceName" effect.sourceName}} --}}
 
         <li class="item effect flexrow" data-effect-id="{{effect.id}}" data-effect-uuid="{{effect.uuid}}">
             <div class="item-name effect-name flexrow">
+                {{!-- {{#if (and @root.actor.needsInitiative @root.game.ars.config.settings.initiativeUseSpeed)}}
+                {{#if @root.actor.combat.flags.ars.beginningOfRound}}
+                <div class="initiative-roll-speed" data-tooltip="Roll initiative" role="button" aria-label="Roll initiative">
+                    <i class="fas fa-dice"></i>
+                </div>
+                {{/if}}
+                {{/if}} --}}
+
                 <img class="item-image" src="{{effect.img}}" />
                 <div class="text-trunc">{{effect.name}}</div>
             </div>
@@ -60,7 +68,7 @@
         {{/each}}
     </div>
     {{/if}}
- 
+
     {{#each this.actor.system.psionicsSorted as |item id|}}
 
     <div class="general-header ars_clps{{#if (getViewState @root.actor.id (concat 'powers-' tab))}} ars_clps_on{{/if}}"
