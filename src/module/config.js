@@ -3425,6 +3425,10 @@ ARS.psionics = {
         telepathy: 'Telepathy',
         metapsionics: 'Metapsionics'
     },
+    powerCategory: {
+        science: 'Science',
+        devotion: 'Devotion'
+    },
     psionicProgression: {
         1: { disciplines: 1, sciences: 1, devotions: 3, defenseModes: 1 },
         2: { disciplines: 2, sciences: 1, devotions: 5, defenseModes: 1 },

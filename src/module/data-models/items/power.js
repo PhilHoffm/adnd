@@ -14,6 +14,7 @@ export default class ARSItemPower extends itemDataSchema {
 
             groups: new fields.StringField({ default: '' }),
             discipline: new fields.StringField({ default: '', initial: 'Clairsentience', default: 'Clairsentience' }),
+            powerCategory: new fields.StringField({ default: '', initial: 'Science', default: 'Science' }),
             powercost: new fields.NumberField({ required: true, initial: 0, default: 0 }),
             maintenance: new fields.NumberField({ required: true, initial: 0, default: 0 }), // todo: formula support
             range: new fields.StringField({ default: '' }),

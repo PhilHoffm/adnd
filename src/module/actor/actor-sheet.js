@@ -7,6 +7,7 @@ import * as dialogManager from '../dialog.js';
 import * as debug from '../debug.js';
 import { ViewState } from '../viewstate.js';
 import { CombatManager } from '../combat/combat.js';
+import { ARSPsionics } from '../psionics/psionics.js';
 import { ARSItem } from '../item/item.js';
 import {
     manageActionGroups,
@@ -2935,9 +2936,9 @@ export class ARSActorSheet extends ActorSheet {
             const index = maxLevelIndex < 0 ? 0 : maxLevelIndex;
 
             if (!psp) {
-                psp = utilitiesManager.ARSPsionics.getInherentPotential(actor);
+                psp = ARSPsionics.getInherentPotential(actor);
             } else {
-                psp += utilitiesManager.ARSPsionics.gainPSPsOnLevelUp(actor);
+                psp += ARSPsionics.gainPSPsOnLevelUp(actor);
             }
 
             diciplines = Number(currentRanks[index]?.psionic?.disciplines ?? 0);

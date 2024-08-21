@@ -105,7 +105,7 @@ export class ARSDice {
         if (result.success) {            
             const newValue = currentValue - this.power.system.powercost;
             actor.update({ [path]: newValue });
-            // await utilitiesManager.ARSPsionics.addMaintainEffectForPower(actor, this.power);
+            // await ARSPsionics.addMaintainEffectForPower(actor, this.power);
         }
         else {
             const newValue = currentValue - (this.power.system.powercost / 2);

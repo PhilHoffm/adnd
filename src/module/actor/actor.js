@@ -6,6 +6,7 @@ import * as effectManager from '../effect/effects.js';
 import * as dialogManager from '../dialog.js';
 import * as debug from '../debug.js';
 import { ARSAction, ARSActionGroup } from '../action/action.js';
+import { ARSPsionics } from '../psionics/psionics.js';
 // import { ARSRoll, ARSRollAttack, ARSRollBase, ARSRollCombat, ARSRollDamage, ARSRollInitiative } from '../dice/rolls.js';
 
 /**
@@ -372,28 +373,47 @@ export class ARSActor extends Actor {
         }
         return false;
     }
-
-    // #psionic
-    get isPsionic() {
-        if (this.isPC) {
-            return this.classes.some((c) => {
-                const className = c.name.toLowerCase();
-                const classType = c.system.type.toLowerCase();
-                return className === 'psionicist' || classType.includes('psionic');
-            });
-        }
-        else if (this.isNPC) {
-            return this.powers?.length > 0;
-        }
-        return true;
-    }
-
+    
     get canSpecialize() {
         if (this.isPC) {
             const singleClassFighter = this.classes.length === 1 && this.classes[0].name.toLowerCase() === 'fighter';
             return singleClassFighter;
         }
         return false;
+    }
+
+    // #psionic
+    get isPsionic() {
+        return this.powers?.length > 0;       
+    }
+
+    get getPowerSummary() {
+
+        const powers = this.powers;
+        const summary = {
+            totalDisciplines: 0,
+            totalSciences: 0,
+            totalDevotions: 0,
+        };
+
+        const uniqueDisciplines = new Set();
+
+        powers.forEach((power) => {
+            // Count unique disciplines
+            uniqueDisciplines.add(power.system.discipline.toLowerCase());
+
+            // Count sciences and devotions
+            if (power.system.powerCategory === 'science') {
+                summary.totalSciences += 1;
+            } else if (power.system.powerCategory === 'devotion') {
+                summary.totalDevotions += 1;
+            }
+        });
+
+        // Set the total number of unique disciplines
+        summary.totalDisciplines = uniqueDisciplines.size;
+
+        return summary;
     }
 
     // Helper function to find the highest key in an object
@@ -857,8 +877,8 @@ export class ARSActor extends Actor {
     async _preparePsionicData(data) {         
         const powers = this.powers;
         if (!powers?.length) return;
-        data.psionicsSorted =  await utilitiesManager.ARSPsionics.sortByDiscipline(powers);
-        data.maintenancePowerEffects = await utilitiesManager.ARSPsionics.getMaintenancePowerEffects(this, powers);
+        data.psionicsSorted =  await ARSPsionics.sortPowers(powers);
+        data.maintenancePowerEffects = await ARSPsionics.getHeldPowerEffects(this, powers);
     }
 
     // /**

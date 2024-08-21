@@ -8,6 +8,13 @@
     {{!-- psionic details dashbarod --}}
     {{> "systems/ars/templates/actor/parts/psionics-stats-block.hbs"}}
 
+    {{!-- power totals w/ validation? --}}
+    <div class="power-totals container-border" style="text-align: right;">                   
+        <span class="total-disciplines"><b>Used - Diciplines:</b> <a>{{this.actor.getPowerSummary.totalDisciplines}}</a></span>
+        <span class="total-sciences"><b>Sciences:</b> <a>{{this.actor.getPowerSummary.totalSciences}}</a></span>
+        <span class="total-devotions"><b>Devotions:</b> <a>{{this.actor.getPowerSummary.totalDevotions}}</a></span>                  
+    </div>
+
     {{!-- maintained powers dashboard --}}
     {{#if this.actor.system.maintenancePowerEffects}}
 
@@ -66,6 +73,7 @@
     <div class="ars_clps_container item-list">
         <div class="general-subheader flexrow">
             <div class="item-name">Name</div>
+            <div>Category</div>
             <div>Power Score</div>
             <div>Maintenance</div>
             <div>PSP Cost</div>
@@ -91,6 +99,9 @@
                     <h4>{{this.name}}</h4>
                 </div>
             </div>
+
+            {{!-- category --}}
+            <div class="item-details text-trunc">{{this.system.powerCategory}}</div>
 
             {{!-- power score --}}
             <div class="text-trunc">

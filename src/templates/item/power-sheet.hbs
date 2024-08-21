@@ -88,16 +88,20 @@
                 </div>
             </div>
 
-            {{!-- disciplines --}}
-            <div class="powers-header">
-                <div class="item-titles">
-                    <div class="item-header" align="center" data-tooltip="Set discipline">
-                        Disciplines
-                    </div>
+            {{!-- disciplines, category (science or devotion) --}}
+            <div class="item-titles">
+                <div class="item-header flexrow">
+                    <div class="power-discipline">Discipline</div>
+                    <div class="power-powerCategory">Category</div>                                        
                 </div>
+            </div>
+            <div class="powers-header">                
                 <div class="item-header flexrow">
                     <select class="selector" name="system.discipline">
                         {{selectOptions config.psionics.disciplines selected=system.discipline localize=true}}
+                    </select>
+                     <select class="selector" name="system.powerCategory">
+                        {{selectOptions config.psionics.powerCategory selected=system.powerCategory localize=true}}
                     </select>
                 </div>
             </div>

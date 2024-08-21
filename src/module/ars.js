@@ -11,6 +11,7 @@ import * as dataModels from './data-models/_models.js';
 import { ARSAction, ARSActionGroup } from './action/action.js';
 import { ARSCombatTracker, ARSCombat } from './combat/combatTracker.js';
 import { CombatManager } from './combat/combat.js';
+import { ARSPsionics } from './psionics/psionics.js';
 import { PartySidebar } from './sidebar/party.js';
 import { ARSToken, ARSTokenDocument, ARSTokenLayer } from './token/token.js';
 
@@ -123,9 +124,10 @@ Hooks.once('init', async function () {
         chatManager: chatManager,
         effectManager: effectManager,
         actionsManager: actionsManager,
+        ARSPsionics: ARSPsionics,
         utilitiesManager: utilitiesManager,
         dialogManager: dialogManager,
-        combatManager: CombatManager,
+        combatManager: CombatManager,       
         migrationManager: migrationManager,
         importManager: ImportManager,
 
