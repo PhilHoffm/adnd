@@ -61,7 +61,7 @@ export class ARSActor extends Actor {
     get needsInitiative() {
         const combatant = this.getCombatant();
         if (combatant) {
-            return combatant.initiative === null;
+            return combatant.initiative === null || combatant.initiative === undefined;
         }
         return false;
     }
@@ -4134,7 +4134,7 @@ export class ARSActor extends Actor {
     /**getter returns initiative */
     get initiative() {
         const combatant = this.getCombatant();
-        return combatant ? combatant.initiative : null;
+        return combatant ? combatant.initiative : undefined;
     }
 
     /**

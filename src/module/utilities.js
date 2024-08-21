@@ -1248,7 +1248,12 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false, a
     const variant = game.ars.config.settings.systemVariant;
     const initiativeUseSpeed = game.settings.get('ars', 'initiativeUseSpeed');
     let useSpeed = true;
-    if (initiativeUseSpeed && item && actor.getCombatant() && (!actor.initiative || (actor.initiative && manualRoll))) {
+    if (
+        initiativeUseSpeed &&
+        item &&
+        actor.getCombatant() &&
+        (actor.initiative == undefined || (actor.initiative != undefined && manualRoll))
+    ) {
         const combatant = actor.getCombatant();
         let initSpeed = 0;
         if (!actionGroup) {
