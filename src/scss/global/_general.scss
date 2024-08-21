@@ -265,6 +265,9 @@ img {
     }
     .power-totals.container-border {
         padding: 5px;
+        .psi-invalid-total a {
+            color: red;
+        }
     }
     .item-list {
         .item.flexrow > div {

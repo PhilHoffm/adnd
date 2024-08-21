@@ -26,6 +26,7 @@ export default class ARSItemPower extends itemDataSchema {
             type: new fields.StringField({ required: true, initial: 'descending', default: 'descending' }),
             formula: new fields.StringField({ required: true, initial: '1d20', default: '1d20' }),
             isPSP: new fields.BooleanField({ initial: false, default: false }),
+            isDefenseMode: new fields.BooleanField({ required: true, initial: false, default: false }),
             modifiers: new fields.SchemaField({
                 formula: new fields.StringField({ default: '' }),
                 class: new fields.NumberField({ default: 0 }),

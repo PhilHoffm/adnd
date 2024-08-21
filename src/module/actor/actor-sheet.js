@@ -2955,7 +2955,7 @@ export class ARSActorSheet extends ActorSheet {
             'system.psionics.disciplines': diciplines,
             'system.psionics.sciences': sciences,
             'system.psionics.devotions': devotions,
-            'system.psionics.defenseModes': defenseModes,
+            'system.psionics.defenseModes': defenseModes
         };
 
         await this.actor.update(updates);

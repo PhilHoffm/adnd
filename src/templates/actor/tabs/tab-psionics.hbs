@@ -9,10 +9,15 @@
     {{> "systems/ars/templates/actor/parts/psionics-stats-block.hbs"}}
 
     {{!-- power totals w/ validation? --}}
-    <div class="power-totals container-border" style="text-align: right;">
-        <span class="total-disciplines"><b>Used - Diciplines:</b> <a>{{this.actor.getPowerSummary.totalDisciplines}}</a></span>
-        <span class="total-sciences"><b>Sciences:</b> <a>{{this.actor.getPowerSummary.totalSciences}}</a></span>
-        <span class="total-devotions"><b>Devotions:</b> <a>{{this.actor.getPowerSummary.totalDevotions}}</a></span>
+    <div class="power-totals container-border" style="text-align: right;" data-tooltip="{{ localize " ARS.psionics.used" }}">
+        <span class="total-disciplines{{#if this.actor.powerSummary.invalid.disciplines}} psi-invalid-total{{/if}}"><b>Diciplines:</b>
+            <a>{{this.actor.powerSummary.summary.totalDisciplines}}</a></span>
+        <span class="total-sciences{{#if this.actor.powerSummary.invalid.sciences}} psi-invalid-total{{/if}}"><b>Sciences:</b>
+            <a>{{this.actor.powerSummary.summary.totalSciences}}</a></span>
+        <span class="total-devotions{{#if this.actor.powerSummary.invalid.devotions}} psi-invalid-total{{/if}}"><b>Devotions:</b>
+            <a>{{this.actor.powerSummary.summary.totalDevotions}}</a></span>
+        <span class="total-devotions{{#if this.actor.powerSummary.invalid.defenses}} psi-invalid-total{{/if}}"><b>Defenses:</b>
+            <a>{{this.actor.powerSummary.summary.totalDefenseModes}}</a></span>
     </div>
 
     {{!-- maintained powers dashboard --}}
@@ -20,7 +25,7 @@
 
     <div class="general-header ars_clps{{#if (getViewState @root.actor.id (concat 'powers-' tab))}} ars_clps_on{{/if}}"
         data-vs-control="powers-{{tab}}">
-        {{ localize "Maintaining Power" }}
+        {{ localize "ARS.psionics.maintained" }}
     </div>
     <div class="item-list ars_clps_container">
         {{!-- <li class="general-subheader flexrow ars_clps" data-effect-type="{{section.type}}">

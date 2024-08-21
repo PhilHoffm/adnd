@@ -647,7 +647,9 @@
             "disciplines": "Disciplines",
             "sciences": "Sciences",
             "devotions": "Devotions",
-            "defenses": "Defenses"
+            "defenses": "Defenses",
+            "used": "Total psionic powers on character",
+            "maintained": "Maintaining Power"
         },
         "race": "Race",
         "range": "Range",

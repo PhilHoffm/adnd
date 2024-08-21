@@ -5,42 +5,7 @@ import * as debug from '../debug.js';
 
 // #psionic - Psionics utlity class
 export class ARSPsionics {
-    // sort powers by discipline, then alphabetically, then sort powers in each discipline by science and devotions
-    static sortPowers(powers) {
-        const disciplinesMapping = ARS.psionics.disciplines;
-    
-        // First, group the items by their discipline
-        const groupedItems = powers.reduce((acc, power) => {
-            let disciplineKey = power.system.discipline.toLowerCase();
-            if (disciplinesMapping.hasOwnProperty(disciplineKey)) {
-                if (!acc[disciplineKey]) {
-                    acc[disciplineKey] = [];
-                }
-                acc[disciplineKey].push(power);
-            }
-            return acc;
-        }, {});
-    
-        // Then, sort the keys (disciplines) alphabetically
-        const sortedDisciplines = Object.keys(groupedItems).sort();
-    
-        // Return a new object with the disciplines sorted alphabetically and powers sorted by category
-        const sorted = sortedDisciplines.reduce((sortedAcc, discipline) => {
-            // Sort the powers within each discipline by science vs. devotion
-            sortedAcc[discipline] = groupedItems[discipline].sort((a, b) => {
-                if (a.system.powerCategory === b.system.powerCategory) {
-                    return 0; // If both are the same category, maintain original order
-                } else if (a.system.powerCategory === 'science') {
-                    return -1; // Science comes before devotion
-                } else {
-                    return 1; // Devotion comes after science
-                }
-            });
-            return sortedAcc;
-        }, {});
-
-        return sorted;
-    }
+   
          
     // get inherent potential - the initial base PSP for a character
     static getInherentPotential(actor) {

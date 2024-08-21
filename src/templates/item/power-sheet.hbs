@@ -89,11 +89,12 @@
                 </div>
             </div>
 
-            {{!-- disciplines, category (science or devotion) --}}
+            {{!-- disciplines, category (science or devotion), is defense mode? --}}
             <div class="item-titles">
                 <div class="item-header flexrow">
                     <div class="power-discipline">Discipline</div>
-                    <div class="power-powerCategory">Category</div>                                        
+                    <div class="power-powerCategory">Category</div>   
+                    <div class="power-powerCategory">Defense Mode</div>                                            
                 </div>
             </div>
             <div class="powers-header">                
@@ -104,6 +105,7 @@
                      <select class="selector" name="system.powerCategory">
                         {{selectOptions config.psionics.powerCategory selected=system.powerCategory localize=true}}
                     </select>
+                    <input type="checkbox" name="system.isDefenseMode" {{#if system.isDefenseMode}}checked{{/if}} />
                 </div>
             </div>
 
