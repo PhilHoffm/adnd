@@ -32,7 +32,7 @@ export class ARSItem extends Item {
         spell: 'systems/ars/templates/chat/parts/chatCard-spell.hbs',
         action: 'systems/ars/templates/chat/parts/chatCard-actionV2.hbs',
         potion: 'systems/ars/templates/chat/parts/chatCard-actionV2.hbs',
-        power: "systems/ars/templates/chat/parts/chatCard-power.hbs"        
+        power: 'systems/ars/templates/chat/parts/chatCard-power.hbs',
     };
 
     /**@override */
@@ -788,10 +788,12 @@ export class ARSItem extends Item {
 
     // determine if the item is a rogue skill
     get getIsRogueSkill() {
-        if (this.system?.groups) {
+        if (this.type === 'skill' && this.system?.groups) {
             const groupsArray = this.system.groups.split(',').map((group) => group.toLowerCase().trim());
             // Check if any of the groups match 'rogue' or 'thief'
-            return ['rogue', 'thief'].some((group) => groupsArray.includes(group));
+            const hasRogueTag = ['rogue', 'thief'].some((group) => groupsArray.includes(group));
+            const rolls1d100 = this.system.features.formula === '1d100';
+            return hasRogueTag && rolls1d100;
         }
 
         return false;
