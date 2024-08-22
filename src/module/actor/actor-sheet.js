@@ -669,7 +669,7 @@ export class ARSActorSheet extends ActorSheet {
                 const itemUuid = element[0].dataset.uuid;
                 let item = this.actor.items.get(itemId);
                 if (!item && itemUuid) item = await fromUuid(itemUuid);
-                if (this.actor.initiative && !game.user.isGM) {
+                if (this.actor.initiative !== undefined && !game.user.isGM) {
                     ui.notifications.notify('You have already rolled initiative for this round.');
                 } else if (!this.actor.getCombatant()) {
                     if (game.user.isGM && this.actor.type === 'npc' && item && item.type === 'weapon') {
