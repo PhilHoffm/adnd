@@ -1726,53 +1726,48 @@ export class ARSRollPower extends ARSRollCombat {
         // console.log('rolls.js ARSRollCheck constructor', this);
     }
 
-    /**
-     *
-     * Returns all the modifiers from the skill items itself
-     *
-     * @returns
-     */
-    _getSkillModFormula() {
+    _getPowerModFormula() {
         let bonusFormula = [];
         let rollData = {};
-        const skill = this.skill;
+        const power = this.power;
 
         ['class', 'background', 'ability', 'armor', 'item', 'race', 'other'].forEach((modType) => {
-            if (this.skill.system.modifiers[modType]) {
-                const formulaKey = `skill_${modType}`;
-                const formulaValue = parseInt(this.skill.system.modifiers[modType]) || 0;
-
+            if (power.system.modifiers[modType]) {
+                const formulaKey = `power_${modType}`;
+                const formulaValue = parseInt(power.system.modifiers[modType]) || 0;
                 bonusFormula.push(`@${formulaKey}`);
                 rollData[formulaKey] = formulaValue;
             }
         });
 
-        const modFormula = this.skill.system.modifiers.formula ? this.skill.system.modifiers.formula : 0;
+        const modFormula = power.system.modifiers.formula ? power.system.modifiers.formula : 0;
         let modRoll = modFormula ? utilitiesManager.evaluateFormulaValueSync(modFormula, this.actor.getRollData()) : '';
         if (modRoll) {
-            bonusFormula.push('@skillModFormula');
-            rollData['skillModFormula'] = modRoll;
+            bonusFormula.push('@powerModFormula');
+            rollData['powerModFormula'] = modRoll;
         }
 
         if (bonusFormula.length) {
             return { formula: bonusFormula, rollData };
         }
     }
-    _getSkillFormulaFromEquipment() {
-        const eqFormula = this.actor.getEquipmentSkillModsFormula(this.skill.name);
+
+    _getPowerFormulaFromEquipment() {
+        const power = this.power;
+        const eqFormula = this.actor.getEquipmentSkillModsFormula(power.name);
         if (eqFormula?.formula?.length) return { ...eqFormula };
         else return undefined;
     }
 
-    _getSkillEffectFormula() {
+    _getPowerEffectFormula() {
         let bonusFormula = [];
         let rollData = {};
         let checkNameFormulaValue;
         const tokenRollData = this.actor.getRollData();
-        if (this.actor.system.mods.skill?.[this.safekey]) {
+        if (this.actor.system.mods.power?.[this.safekey]) {
             bonusFormula.push(`@${this.safekey}`);
             checkNameFormulaValue = utilitiesManager.evaluateFormulaValueSync(
-                this.actor.system.mods.skill?.[this.safekey],
+                this.actor.system.mods.power?.[this.safekey],
                 tokenRollData
             );
             rollData[this.safekey] = checkNameFormulaValue;
@@ -1787,7 +1782,7 @@ export class ARSRollPower extends ARSRollCombat {
             1000,
             0,
             game.i18n.localize('ARS.modifier'),
-            game.i18n.localize('ARS.dialog.skilldetails'),
+            game.i18n.localize('ARS.dialog.powerdetails'),
             this.label,
             this.event
         );
@@ -1808,47 +1803,49 @@ export class ARSRollPower extends ARSRollCombat {
      * @returns
      */
     async getMods(forceSkip = false) {
-        // const situational = this.options.skipSitiational || forceSkip ? undefined : await this._getSitational();
-        // if (!this.options.skipSitiational && !forceSkip && situational && situational.cancel) return undefined;
+        const situational = this.options.skipSitiational || forceSkip ? undefined : await this._getSitational();
+        if (!this.options.skipSitiational && !forceSkip && situational && situational.cancel) return undefined;
 
-        // const skillEffectFormula = this._getSkillEffectFormula();
+        const powerEffectFormula = this._getPowerEffectFormula();
 
-        // const checkEffectFormula = this._getCheckEffectFormula(this.actor);
+        const checkEffectFormula = this._getCheckEffectFormula(this.actor);
 
-        // const skillFormulaFromEquipment = this._getSkillFormulaFromEquipment();
+        const powerModFormula = this._getPowerModFormula();
 
-        // console.log('rolls.js ARSRollSkill getMods()', {
+        const powerFormulaFromEquipment = this._getPowerFormulaFromEquipment();
+
+        // console.log('rolls.js ARSRollPower getMods()', {
         //     situational,
         //     checkEffectFormula,
-        //     skillEffectFormula,
-        //     skillModFormula,
-        //     skillFormulaFromEquipment,
+        //     powerEffectFormula,
+        //     powerModFormula,
+        //     powerFormulaFromEquipment,
         // });
 
-        // let rollFormula = this.formula;
-        // let formula = '';
-        // const formulaTypes = [situational, checkEffectFormula, skillEffectFormula, skillModFormula, skillFormulaFromEquipment];
-        // let rollData = foundry.utils.deepClone(this.rollData);
+        let rollFormula = this.formula;
+        let formula = '';
+        const formulaTypes = [situational, checkEffectFormula, powerEffectFormula, powerModFormula, powerFormulaFromEquipment];
+        let rollData = foundry.utils.deepClone(this.rollData);
 
-        // // build string formulas for roll
-        // formulaTypes.forEach((ft) => {
-        //     if (ft && ft?.formula?.length) {
-        //         formula += ' + ' + ft.formula.join(' + ');
-        //         rollData = foundry.utils.mergeObject(rollData, ft.rollData);
-        //     }
-        // });
+        // build string formulas for roll
+        formulaTypes.forEach((ft) => {
+            if (ft && ft?.formula?.length) {
+                formula += ' + ' + ft.formula.join(' + ');
+                rollData = foundry.utils.mergeObject(rollData, ft.rollData);
+            }
+        });
 
-        // // final string formula
-        // if (formula) {
-        //     formula = `${rollFormula}${this.descending ? ` -(${formula})` : formula}`;
-        // }
+        // final string formula
+        if (formula) {
+            formula = `${rollFormula}${this.descending ? ` -(${formula})` : formula}`;
+        }
 
-        // // parse the formula/terms for the modifiers
-        // if (formula) {
-        //     this.rawformula = formula;
-        //     this.terms = this.constructor.parse(isRogueSkill ? `1d100` : formula, rollData);
-        //     this._formula = this.resetFormula();
-        // }
+        // parse the formula/terms for the modifiers
+        if (formula) {
+            this.rawformula = formula;
+            this.terms = this.constructor.parse(formula, rollData);
+            this._formula = this.resetFormula();
+        }
 
         // console.log('rolls.js ARSRollSave getMods  this', this, { formula });
         return this;
@@ -1857,21 +1854,13 @@ export class ARSRollPower extends ARSRollCombat {
     async rollPower() {
         let rollOptions = { rollMode: this.rollMode };
         const roll = await this.roll(rollOptions);
-        // if (utilitiesManager.diceRollShowSelf(this.rollMode)) {
-        //     if (game.dice3d)
-        //         await game.dice3d.showForRoll(roll, game.user, utilitiesManager.diceRollModeVisibility(this.rollMode));
-        // }
-
         const naturalRoll = this.dice[0].total;
-
-        this.checkTargetFormula = this.checkTarget; // save this incase we want to display in chat card
-        // convert the checkTarget to a evaluated number.
+        this.checkTargetFormula = this.checkTarget;
         this.checkTarget = await utilitiesManager.evaluateFormulaValue(this.checkTarget, this.actor.getRollData());
-        // this.fumble = naturalRoll == 1;
-        // this.critical = naturalRoll == 20;
-        this.fumble = false;
-        this.critical = false;
-        this.success = this.ascending ? roll.total >= this.checkTarget : roll.total <= this.checkTarget;
+        this.critical = naturalRoll === 1;
+        this.fumble = naturalRoll == 20;
+        this.skillScoreRoll = naturalRoll === this.checkTarget;
+        this.success = roll.total <= this.checkTarget && !this.fumble;
         this.checkDiff = Math.abs(roll.total - this.checkTarget);
         return roll;
     }

@@ -434,7 +434,8 @@
             "healdetails": "Heal Details",
             "modifier": "Modifier",
             "savedetails": "Save Details",
-            "skilldetails": "Skill Details"
+            "skilldetails": "Skill Details",
+            "powerdetails": "Power Details"
         },
         "dicevisibility": "Dice Visibility",
         "diet": "Diet",
@@ -457,6 +458,8 @@
         "frequency": "Frequency",
         "fumble": "Fumble",
         "fumbled": "Fumbled",
+        "skillScoreRoll": "Natural Power Roll",
+        "powerWeakSuccess": "Just Barely",
         "gearSearchFilters": {
             "armor": "Armor",
             "carried": "Carried",

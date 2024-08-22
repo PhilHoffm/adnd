@@ -15,11 +15,11 @@ import {
     ARSRollBase,
     ARSRollCombat,
     ARSRollDamage,
-    ARSRollSave,    
+    ARSRollSave,
     ARSRollInitiative,
     ARSRollSkill,
     ARSRollPower,
-    ARSRollAbilityCheck, 
+    ARSRollAbilityCheck,
 } from './rolls.js';
 
 /**
@@ -70,56 +70,6 @@ export class ARSDice {
         this.dmgRoll = undefined;
         this.dmgOther = [];
         // console.log('dice.js ARSDice constructor', this);
-    }
-
-    /**
-     * Make a power check roll and results
-     *
-     * @param {Boolean} skipSituational
-     */
-    async makePowerRoll(skipSituational) {
-        const powerCheck = new ARSRollPower(
-            this.token ? this.token : this.actor,
-            this.power,
-            undefined,
-            '',
-            this.actor.getRollData(),
-            {
-                event: this.options?.event,
-                skipSitiational: this.options?.event?.ctrlKey,
-            }
-        );
-
-        const powerRolled = await powerCheck.getMods(skipSituational);
-        if (!powerRolled) {
-            return;
-        }
-
-        // make power check
-        const result = await powerCheck.rollPower();
-
-        // result psp drain
-        const actor = this.actor;
-        const path = `system.psionics.psp.value`;
-        const currentValue = actor.system.psionics.psp.value;
-        if (result.success) {            
-            const newValue = currentValue - this.power.system.powercost;
-            actor.update({ [path]: newValue });
-            // await ARSPsionics.addMaintainEffectForPower(actor, this.power);
-        }
-        else {
-            const newValue = currentValue - (this.power.system.powercost / 2);
-            actor.update({ [path]: newValue });
-        }
-    
-        this._playAudioCheck(powerCheck.success, powerCheck.rollMode);
-
-        this._sendCheckResultsMessage(powerCheck);
-        
-        // #psionic debug power check
-        console.log('dice.js makePowerRoll', { powerCheck });
-
-        return powerCheck;
     }
 
     /**
@@ -216,6 +166,56 @@ export class ARSDice {
             this._playAudioCast(true, 'publicroll', false);
         }
     }
+
+    /**
+     * Make a power check roll and results
+     *
+     * @param {Boolean} skipSituational
+     */
+    async makePowerRoll(skipSituational) {
+        const powerCheck = new ARSRollPower(
+            this.token ? this.token : this.actor,
+            this.power,
+            undefined,
+            '',
+            this.actor.getRollData(),
+            {
+                event: this.options?.event,
+                skipSitiational: this.options?.event?.ctrlKey,
+            }
+        );
+
+        const powerRolled = await powerCheck.getMods(skipSituational);
+        if (!powerRolled) {
+            return;
+        }
+
+        // make power check
+        const result = await powerCheck.rollPower();
+
+        // result psp drain
+        const actor = this.actor;
+        const path = `system.psionics.psp.value`;
+        const currentValue = actor.system.psionics.psp.value;
+        if (result.success) {
+            const newValue = currentValue - this.power.system.powercost;
+            actor.update({ [path]: newValue });
+        }
+        else {
+            const newValue = currentValue - (this.power.system.powercost / 2);
+            actor.update({ [path]: newValue });
+        }
+
+        this._playAudioCheck(powerCheck.success, powerCheck.rollMode);
+
+        this._sendCheckResultsMessage(powerCheck);
+
+        // #psionic debug power check
+        console.log('dice.js makePowerRoll', { powerCheck });
+
+        return powerCheck;
+    }
+
     /**
      *
      * @param {*} abilityType
@@ -292,6 +292,7 @@ export class ARSDice {
         // console.log('dice.js makeSkillRoll', { skillCheck });
         return skillCheck;
     }
+
     /**
      * Make a save check
      *
@@ -380,7 +381,7 @@ export class ARSDice {
 
     /**
      *
-     * Send chat card with results of check (ability/save/skill)
+     * Send chat card with results of check (ability/save/skill/power)
      *
      * @param {*} roll
      */
@@ -414,6 +415,7 @@ export class ARSDice {
             difference: roll.checkDiff,
             fumble: roll.fumble,
             critical: roll.critical,
+            skillScoreRoll: roll.skillScoreRoll,
             tooltip: await roll.getTooltip(),
             roll: roll,
             source: roll.actor,

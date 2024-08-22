@@ -7,8 +7,7 @@
     <div class="flexrow">
         <b>{{localize "ARS.dialog.getAction"}}</b>
         <div>
-            <input name="actiontext" type="text" value="{{#if actionText}}{{actionText}}{{else}}{{localize "
-                ARS.dialog.actionDefault"}}{{/if}}" data-dtype="String" />
+            <input name="actiontext" type="text" value="{{#if actionText}}{{actionText}}{{else}}{{localize "ARS.dialog.actionDefault"}}{{/if}}" data-dtype="String" />
         </div>
     </div>
 
@@ -19,7 +18,8 @@
         </div>
     </div>
     <div class="flexrow">
-        <b>Casting Spell</b>
+        {{!-- concentration for spells/power --}}
+        <b>{{#if usePower}}Using Power{{else}}Casting Spell{{/if}}</b>
         <div>
             <input name="casting" type="checkbox" {{ checked casting }} />
         </div>

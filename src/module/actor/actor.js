@@ -386,8 +386,7 @@ export class ARSActor extends Actor {
     get isPsionic() {
         if (this.isNPC) {
             return this.powers?.length > 0;
-        }
-        else if (this.isPC) {
+        } else if (this.isPC) {
             return this.system.psionics.isPsionic;
         }
     }
@@ -451,9 +450,6 @@ export class ARSActor extends Actor {
         let defenseModeDevotions = 0;
 
         powers.forEach((power) => {
-            // Count unique disciplines
-            uniqueDisciplines.add(power.system.discipline.toLowerCase());
-
             // Check if the power is a defense mode
             if (power.system.isDefenseMode) {
                 summary.totalDefenseModes += 1;
@@ -464,6 +460,9 @@ export class ARSActor extends Actor {
                 }
                 return; // Skip adding to sciences or devotions if it's a defense mode
             }
+
+            // Count unique disciplines
+            uniqueDisciplines.add(power.system.discipline.toLowerCase());
 
             // Count sciences and devotions only if not a defense mode
             if (power.system.powerCategory === 'science') {

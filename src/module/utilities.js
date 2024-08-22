@@ -1273,7 +1273,7 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false, a
                     // assume its 1 round, turn/hour/etc so it doesn't really need a speed cept last.
                     else initSpeed = 99;
                     break;
-                case 'power': {                                        
+                case 'power': {
                     initSpeed = 0; // #psionic
                     break;
                 }
@@ -1337,6 +1337,7 @@ export async function rollCombatantInitiative(
         useSpeed: false,
         useWeapon: false,
         useSpell: false,
+        usePower: false,
         casting: false,
         question: 'Modifier',
         title: 'Initiative',
@@ -1361,7 +1362,11 @@ export async function rollCombatantInitiative(
         ui.notifications.warn(`You cannot roll initiative more than once.`);
         return;
     }
-    const dialogOptions = { actionText: initOptions.actionText };
+
+    const dialogOptions = {
+        actionText: initOptions.actionText,
+        usePower: initOptions.usePower
+    };
     const init = ctrlKey
         ? {
               mod: 0,

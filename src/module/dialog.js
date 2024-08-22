@@ -615,6 +615,7 @@ export async function getInitiative(
         casting,
         CONFIG,
         actionText: options?.actionText,
+        usePower: options?.usePower,
         defaultRollMode,
     });
 
