@@ -265,6 +265,14 @@ export class ARSItemSheet extends ItemSheet {
             // const preview = DragDrop.createDragImage(this.img, 10, 10);
             // event.dataTransfer.setDragImage(preview, 10, 10);
         };
+
+        // #psionic
+        const cbIsPsionnic = html.find('#cbIsPsionic');
+        cbIsPsionnic.change((event) => {
+            const isChecked = event.target.checked;
+            this.object.update({ 'system.isPsionic': isChecked });
+        });
+
         html.find('#drag-link').each((i, draglink) => {
             draglink.setAttribute('draggable', game.user.isGM);
             draglink.addEventListener('dragstart', _dragLinkHandler, false);
@@ -915,9 +923,9 @@ export class ARSItemSheet extends ItemSheet {
 
                     // #psionic
                     newRank.casterlevel['psionic'] =
-                    rankBundle[previousRank].casterlevel['psionic'] > 0
-                        ? rankBundle[previousRank].casterlevel['psionic'] + 1
-                        : 0;
+                        rankBundle[previousRank].casterlevel['psionic'] > 0
+                            ? rankBundle[previousRank].casterlevel['psionic'] + 1
+                            : 0;
                     newRank.title = '';
                 } else {
                     newRank = foundry.utils.deepClone(game.ars.templates['rank']);

@@ -5,7 +5,6 @@
 
         {{> "systems/ars/templates/item/parts/item-header.hbs"}}
 
-
         <nav class="sheet-tabs" data-group="primary">
             <div class="tab-items flexrow">
                 <a class="item" data-tab="main" data-tooltip="{{ localize "ARS.tabs.main" }}">
@@ -31,6 +30,8 @@
         <section class="sheet-body">
             {{!-- Main Tab --}}
             <div class="tab grouping-border" data-group="primary" data-tab="main">
+
+                {{!-- advancement --}}
                 {{#if item.isOwned}}
                     <div class="item-titles">
                         <div class="item-subheader flexrow flex-text-center">
@@ -74,9 +75,15 @@
                     </div>
                 {{/if}}
 
+                {{!-- type --}}
                 <div class="general-header">{{ localize "ARS.type" }}</div>
                 <input type="text" name="system.type" value="{{system.type}}" />
 
+                 {{!-- psionic --}}
+                <div class="general-header">{{ localize "Psionic" }}</div>
+                <input type="checkbox" id="cbIsPsionic" name="system.isPsionic" data-edit="system.isPsionic" {{#if system.isPsionic}}checked{{/if}} />
+
+                {{!-- proficiencies --}}
                 <div class="general-header">{{ localize "ARS.proficiencies" }}</div>
                 <div class="item-titles">
                     <div class="item-subheader flexrow flex-text-center">
@@ -100,15 +107,12 @@
                             value="{{system.proficiencies.weapon.earnLevel}}" data-dtype="Number" />
                     </div>
                 </li>
-
-
                 <div class="item-titles">
                     <div class="item-subheader flexrow flex-text-center">
                         <div class="class-weaponprofs-start text-trunc">Starting Non-Weapon</div>
                         <div class="class-weaponprofs-start text-trunc">Gained Non-Weapon</div>
                     </div>
                 </div>
-
                 <li class="flexrow">
                     <div class="class-weaponprofs-start">
                         <input name="system.proficiencies.skill.starting" type="text"
@@ -120,6 +124,7 @@
                     </div>
                 </li>
 
+                {{!-- calculations --}}
                 <div class="item-titles">
                     <div class="general-header">{{ localize "ARS.calculations" }}</div>
                     <div class="item-subheader flexrow flex-text-center">
@@ -162,6 +167,7 @@
                     </li>
                 </div>
 
+                {{!-- focuses --}}
                 <div class="item-titles">
                     <div class="general-header" data-tooltip="Typically used for priest and/or specialty priests">
                         {{ localize "ARS.focuses" }}
@@ -199,7 +205,7 @@
                             <li class="flexrow ">
                                 <div class="class-attack-matrix-select">
                                     <select name="matrixTable">
-                                        {{selectOptions @root.attackMatrixIds selected=system.matrixTable 
+                                        {{selectOptions @root.attackMatrixIds selected=system.matrixTable
                                             localize=true}}
                                     </select>
                                 </div>
@@ -256,7 +262,7 @@
             </div>
             {{!-- end of main tab --}}
 
-            {{!-- Advancement --}}            
+            {{!-- Advancement --}}
             <div class="tab" data-group="primary" data-tab="advancement">
                 <div class="item-titles">
                     <div class="item-header" align="center">Advancement
@@ -346,7 +352,7 @@
                         <div class="class-breath text-trunc">{{localize "ARS.saveTypes.breath"}}</div>
                         <div class="class-spell text-trunc">{{localize "ARS.saveTypes.spell"}}</div>
                     </div>
-                </div>               
+                </div>
                 <div class="class-rank-header">
                     {{#each item.system.ranks as |rank index| }}
                         <li class="flexrow" data-index={{index}}>
@@ -477,33 +483,33 @@
                     {{/each}}
                 </div>
 
-                {{!-- #psionic progression --}}                        
-                {{#if @root.config.settings.usePsionics}}                
-                {{#includes item.system.type 'psionicv1'}}
-                {{!-- {{ log "psionic progression unlocked for class sheet" item }}  --}}
-                <div class="psionics-progression" style="{{#if @root.config.settings.usePsionics}}display: block;{{/if}}">
+                {{!-- #psionic progression --}}
+                <div class="psionics-progression" style="{{#if item.system.isPsionic}}display: block !important;{{/if}}">
                     <div class="class-ranks-header item-titles">
                         <div class="class-rank-header">
                             <div class="item-header" align="center">Psionic Power Progression</div>
                         </div>
                         <div class="item-subheader flexrow text-trunc flex-text-center">
-                            <div class="class-casterlevel  text-trunc">Level</div>
-                            <div class="class-spell-level0">Disciplines</div>
-                            <div class="class-spell-level1">Sciences</div>
-                            <div class="class-spell-level2">Devotions</div>
-                            <div class="class-spell-level3">Defense Modes</div>
+                            <div class="class-casterlevel text-trunc">Level</div>
+                            <div class="class-power-discipline">Disciplines</div>
+                            <div class="class-power-science">Sciences</div>
+                            <div class="class-power-devotion">Devotions</div>
+                            <div class="class-power-defenseMode">Defense Modes</div>
                         </div>
                     </div>
                     <div class="class-rank-header">
+                        {{log "dialog-get-attack.hbs" item.system.ranks}}
                         {{#each item.system.ranks as |rank index| }}
+                        {{log "dialog-get-attack.hbs" rank}}
+
                         <li class="flexrow">
 
-                            <div class="class-spell-casterlevel-arcane">
+                            <div class="class-psionic-level">
                                 <input name="system.ranks.{{index}}.casterlevel.psionic" type="text" value="{{rank.casterlevel.psionic}}" data-dtype="Number" />
                             </div>
 
                             {{#each rank.psionic as |psionicRank aindex|}}
-                            <div class="class-spell-levelx">
+                            <div class="class-psionic-levelx">
                                 <input name="system.ranks.{{index}}.psionic.{{aindex}}" type="text" value="{{psionicRank}}" data-dtype="Number" />
                             </div>
                             {{/each}}
@@ -511,9 +517,6 @@
                         {{/each}}
                     </div>
                 </div>
-                {{/includes}}
-                {{/if}}
-                
             </div>
             {{!-- end advancement tab --}}
 
@@ -531,7 +534,6 @@
                 </div>
             </div>
             {{!-- end description tab --}}
-
 
             {{!-- contents tab --}}
             <div class="tab contents" data-group="primary" data-tab="contents">

@@ -276,13 +276,11 @@ img {
     }
 }
 
-[data-setting-id='ars.usePsionics'],
 .psionics-progression,
 option[value='power'] {
     display: none !important;
 }
 .psionics-enabled {
-    .psionics-progression,
     option[value='power'] {
         display: block !important;
     }

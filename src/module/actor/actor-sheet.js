@@ -2929,12 +2929,18 @@ export class ARSActorSheet extends ActorSheet {
             diciplines = 0,
             sciences = 0,
             devotions = 0,
-            defenseModes = 0;
+            defenseModes = 0,
+            isPsionic;
 
         this.actor.classes.forEach((classEntry) => {
             const currentRanks = Object.values(classEntry.system.ranks);
             const maxLevelIndex = classEntry.system.advancement.length - 1;
             const index = maxLevelIndex < 0 ? 0 : maxLevelIndex;
+            isPsionic = classEntry.system.isPsionic;
+
+            // if the class is not psionic, dont bother
+            if (!isPsionic)
+                return;
 
             if (!psp) {
                 psp = ARSPsionics.getInherentPotential(actor);
@@ -2951,6 +2957,7 @@ export class ARSActorSheet extends ActorSheet {
         console.log('actor.js _reconfigurePsionics', { diciplines, sciences, devotions, defenseModes });
 
         const updates = {
+            'system.psionics.isPsionic': isPsionic,
             'system.psionics.psp.base': psp,
             'system.psionics.disciplines': diciplines,
             'system.psionics.sciences': sciences,

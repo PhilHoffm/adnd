@@ -36,6 +36,7 @@ export default class ARSItemClass extends itemDataSchema {
                 }),
             }),
             type: new fields.StringField({ initial: '', required: true, trim: true, default: '' }),
+            isPsionic: new fields.BooleanField({ required: false, initial: false, default: false }),            
             matrixTable: new fields.StringField({ default: '' }),
             ranks: new fields.ArrayField(new fields.ObjectField()),
         });

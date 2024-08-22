@@ -384,7 +384,12 @@ export class ARSActor extends Actor {
 
     // #psionic
     get isPsionic() {
-        return this.powers?.length > 0;
+        if (this.isNPC) {
+            return this.powers?.length > 0;
+        }
+        else if (this.isPC) {
+            return this.system.psionics.isPsionic;
+        }
     }
 
     // sort powers by discipline, then alphabetically, then sort powers in each discipline by science and devotions
@@ -429,6 +434,7 @@ export class ARSActor extends Actor {
         return sorted;
     }
 
+    // summary of disciplines, sciences and devotions - used to total and validate powers/abilities for psionic characters
     get powerSummary() {
         const powers = this.powers;
         const summary = {
