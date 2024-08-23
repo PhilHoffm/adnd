@@ -94,7 +94,6 @@
                 <div class="item-header flexrow">
                     <div class="power-discipline">Discipline</div>
                     <div class="power-powerCategory">Category</div>
-                    <div class="power-powerCategory">Defense Mode</div>
                 </div>
             </div>
             <div class="powers-header">
@@ -102,11 +101,18 @@
                     <select class="selector" name="system.discipline">
                         {{selectOptions config.psionics.disciplines selected=system.discipline localize=true}}
                     </select>
-                     <select class="selector" name="system.powerCategory">
+                    <select class="selector" name="system.powerCategory">
                         {{selectOptions config.psionics.powerCategory selected=system.powerCategory localize=true}}
                     </select>
-                    <input type="checkbox" name="system.isDefenseMode" {{#if system.isDefenseMode}}checked{{/if}} />
                 </div>
+            </div>
+
+            {{!-- telepathic attack/defense bit --}}
+            <div class="power-telepathic-types" style="margin: 5px 0px 5px 0px;">
+                <div><input type="checkbox" name="system.isDefenseMode" {{#if system.isDefenseMode}}checked{{/if}} /></div>
+                <div class="item-check-label">Defense Mode</div>
+                <div><input type="checkbox" name="system.isAttackMode" {{#if system.isDefenseMode}}checked{{/if}} /></div>
+                <div class="item-check-label">Attack Mode</div>
             </div>
 
             {{!-- modifiers --}}
@@ -147,7 +153,7 @@
                 </div>
             </div>
 
-            {{!-- misc, descriptions            --}}
+            {{!-- misc, descriptions --}}
             <div class="powers-header">
                 <div class="power-header">
                     <h4 align="center">Misc</h4>

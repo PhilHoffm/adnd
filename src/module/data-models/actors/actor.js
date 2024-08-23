@@ -315,7 +315,7 @@ export class actorDataSchema extends arsBaseDataModel {
             }),
 
             // #psionic
-            psionics: new fields.SchemaField({
+        psionics: new fields.SchemaField({
                 disciplines: new fields.NumberField({ require: true, initial: 0, default: 0 }),
                 sciences: new fields.NumberField({ require: true, initial: 0, default: 0 }),
                 devotions: new fields.NumberField({ require: true, initial: 0, default: 0 }),
