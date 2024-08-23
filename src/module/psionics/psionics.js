@@ -5,8 +5,11 @@ import * as debug from '../debug.js';
 
 // #psionic - Psionics utlity class
 export class ARSPsionics {
-   
-         
+
+    constructor(actor = undefined) {
+        this.source = object;
+    }
+
     // get inherent potential - the initial base PSP for a character
     static getInherentPotential(actor) {
         const { wis, con, int } = actor.system.abilities;

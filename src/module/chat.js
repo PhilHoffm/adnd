@@ -17,7 +17,7 @@ import { CombatManager } from './combat/combat.js';
  * @param {*} data
  */
 export function renderChatMessages(message, html, data) {
-    
+
     // console.log("chat.js", "-------------------renderChatMessages-----------------------", { message, html, data });
 
     // hide buttons for non-owners of the chatCard
@@ -45,7 +45,7 @@ export function renderChatMessages(message, html, data) {
     const itemSavingThrowEntries = html.find('.item-save-quicknav');
     itemSavingThrowEntries.click(function (e) {
        utilitiesManager.navToItem(this);
-    });     
+    });
 }
 
 /**
@@ -250,17 +250,17 @@ export function _onToggleCardDescription(event) {
     // target and elements
     const element = $(event.currentTarget);
     const parentCard = element.closest('.popoutCard');
-    const desc = $(element).parents('.chatCard-description');    
+    const desc = $(element).parents('.chatCard-description');
     const shortDesc = desc.find('.chatCard-description-short');
     const fullDesc = desc.find('.chatCard-description-full');
-    const icon = element.find('.fas');     
+    const icon = element.find('.fas');
 
     // toggle FA icon
     icon.toggleClass('fa-compress-alt fa-expand-alt');
 
-    // when expanding details WHACK the height - this will give you a single click 'see all' workflow rather than fighting that dumb scroll/resize issue    
+    // when expanding details WHACK the height - this will give you a single click 'see all' workflow rather than fighting that dumb scroll/resize issue
     parentCard.css('height', '');
- 
+
     // toggle views
     shortDesc.toggle();
     fullDesc.toggle();
@@ -274,12 +274,12 @@ export function _onToggleCardDescription(event) {
  * @param {*} event
  */
 export async function chatAction(event) {
-     
+
     console.log('chat.js chatAction - START', { event }, this);
     event.preventDefault();
     const element = event.currentTarget;
     const dataset = element.dataset;
-    
+
     // console.log("chat.js chatAction", { element, dataset });
     // const acLocation = element.closest('.card-buttons').querySelector('select[name="ac-location"]')?.value;
 
@@ -301,7 +301,7 @@ export async function chatAction(event) {
     const bCastSpell = closest.classList.contains('spell-card-cast');
 
     // #psionic - rather than add a new action type - simply piggy back off cast
-    const bUsePower = closest.classList.contains('power-card-cast') && performAction === 'cast-roll';    
+    const bUsePower = closest.classList.contains('power-card-cast') && performAction === 'cast-roll';
     if (bUsePower) {
         performAction = 'power-roll';
     }
@@ -391,7 +391,7 @@ export async function chatAction(event) {
     console.log('item.js chatAction', { sourceActor, sourceToken, sourceAction, sourceItem, performAction });
 
     // for programatic triggered events!
-    if (!event.clientX) { 
+    if (!event.clientX) {
         event.clientX = event.currentTarget.getBoundingClientRect().x;
         event.clientY = event.currentTarget.getBoundingClientRect().y;
     }
@@ -409,12 +409,12 @@ export async function chatAction(event) {
             const btnAttackActions = btnActions.filter('[data-action="action-attack-roll"]'); // definitely
             const btnDamageActions = btnActions.filter('[data-action="action-damage-roll"]'); // definitely
             const btnCastActions = btnActions.filter('[data-action="cast-roll"]'); // not very usefull
-            const btnEffectActions = btnActions.filter('[data-action="action-effect-roll"]'); // maybe            
+            const btnEffectActions = btnActions.filter('[data-action="action-effect-roll"]'); // maybe
             const btnBulkActions =
-                   performAction === 'attack-all' ? btnAttackActions 
-                 : performAction === 'damage-all' ? btnDamageActions 
-                 : performAction === 'cast-all' ? btnCastActions  
-                 : performAction === 'effect-all' ? btnEffectActions  
+                   performAction === 'attack-all' ? btnAttackActions
+                 : performAction === 'damage-all' ? btnDamageActions
+                 : performAction === 'cast-all' ? btnCastActions
+                 : performAction === 'effect-all' ? btnEffectActions
                  : btnActions;
 
             btnBulkActions.click();
@@ -424,7 +424,7 @@ export async function chatAction(event) {
         case 'action-attack-roll':
             const diceAction = await new ARSDice(sourceToken?.object ?? sourceActor, sourceAction, { event }).makeActionAttack(
                 slotInfo
-            );            
+            );
             break;
 
         case 'action-damage-roll':
@@ -497,11 +497,14 @@ export async function chatAction(event) {
             break;
 
         case 'power-roll':
+
+            // #psionic
             await new ARSDice(sourceToken ?? sourceActor, sourceItem, {
                 event: event,
             }).makePowerRoll();
+            break;
 
-        case 'cast-roll':            
+        case 'cast-roll':
             const diceRollCast = await new ARSDice(sourceToken ?? sourceActor, sourceAction, { event: event }).makeCast(
                 slotInfo
             );

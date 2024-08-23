@@ -591,11 +591,11 @@ ARS.gearSearchFilters = {
 };
 
 /**
- * 
+ *
  * Drop down list of effect keys, sample values and mode included.
- * 
+ *
  * actionOnly is for status, it requires flags to make Foundry work. Can't be applied as effect manually.
- * 
+ *
  * MODES
  * {
     "CUSTOM": 0,
@@ -607,6 +607,7 @@ ARS.gearSearchFilters = {
  * }
  */
 ARS.selectEffectKeys = [
+
     { name: 'system.abilities.cha.value', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '1' },
     { name: 'system.abilities.con.value', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '1' },
     { name: 'system.abilities.dex.value', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '1' },
@@ -620,6 +621,10 @@ ARS.selectEffectKeys = [
     { name: 'system.abilities.int.percent', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '10' },
     { name: 'system.abilities.str.percent', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '10' },
     { name: 'system.abilities.wis.percent', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '10' },
+
+    // #psionic
+    { name: 'system.psionics.psp.base', mode: CONST.ACTIVE_EFFECT_MODES.OVERRIDE, value: '1' },
+    { name: 'system.psionics.psp.value', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '1' },
 
     {
         name: 'special.absorb',

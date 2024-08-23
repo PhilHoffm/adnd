@@ -190,21 +190,58 @@ export class ARSDice {
             return;
         }
 
+        // use power @ cost message and IF you have suffecient to even try to use the power
+        const actor = this.actor;
+        const speaker = ChatMessage.getSpeaker({ actor: this.actor });
+        const isFriendly = this.actor.getToken()?.disposition === game.ars.const.TOKEN_DISPOSITIONS.FRIENDLY;
+        const power = this.power;
+        const powerName = power.name;
+        const powerCost = power.system.powercost;
+        const maintenance = power.system.maintenance || 0;
+        const currentPSP = actor.system.psionics.psp.value;
+        const insuffecientPSP =
+            currentPSP < powerCost ? `<div class="use-pwr-insuffecient"><span>You have insufficient PSP</span></div>` : '';
+        ChatMessage.create({
+            speaker: speaker,
+            content: `<div class="flexcol use-power-summary">
+                    <div class="${isFriendly ? '' : 'gm-only-view'}" style="text-align: center;" > 
+                        <h3>Use <b>${powerName}</b></h3>
+                    </div>
+                    <div class="use-pwr-cost">
+                        <span>PSP Cost: ${powerCost}</span>
+                    </div>
+                     <div class="use-pwr-cost">
+                        <span>Maintenance Cost: ${maintenance}</span>
+                    </div>
+                    ${insuffecientPSP}
+                    <div class="non-owner-only-view" > ${game.i18n.localize('ARS.unknownAction')}</div>
+                </div> `,
+            flags: {
+                world: {
+                    context: {
+                        power: power,
+                        actorUuid: actor.uuid,
+                        itemUuid: power.uuid,
+                    },
+                },
+            },
+        });
+
+        //sound triggered using spell sound if configured
+        if (this?.item?.system?.audio?.file) {
+            this.item.playAudio();
+        } else {
+            this._playAudioCast(true, 'publicroll', false);
+        }
+
         // make power check
         const result = await powerCheck.rollPower();
 
         // result psp drain
-        const actor = this.actor;
         const path = `system.psionics.psp.value`;
-        const currentValue = actor.system.psionics.psp.value;
-        if (result.success) {
-            const newValue = currentValue - this.power.system.powercost;
-            actor.update({ [path]: newValue });
-        }
-        else {
-            const newValue = currentValue - (this.power.system.powercost / 2);
-            actor.update({ [path]: newValue });
-        }
+        const cost = result.success ? this.power.system.powercost : this.power.system.powercost / 2;
+        const newValue = Math.max(0, currentPSP - cost);
+        actor.update({ [path]: newValue });
 
         this._playAudioCheck(powerCheck.success, powerCheck.rollMode);
 

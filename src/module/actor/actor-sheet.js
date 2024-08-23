@@ -2924,48 +2924,58 @@ export class ARSActorSheet extends ActorSheet {
      * @returns
      */
     async _reconfigurePsionics() {
-        let actor = this.actor,
-            psp = this.actor.system.psionics.psp.base || 0,
-            diciplines = 0,
-            sciences = 0,
-            devotions = 0,
-            defenseModes = 0,
-            isPsionic;
 
-        this.actor.classes.forEach((classEntry) => {
-            const currentRanks = Object.values(classEntry.system.ranks);
+        // #psionic
+        let actor = this.actor;
+        let curPSP = actor.system.psionics.psp.base || 0;
+        let newPSP = 0;
+        let disciplines = 0;
+        let sciences = 0;
+        let devotions = 0;
+        let defenseModes = 0;
+        let isPsionic = false;
+
+        // Iterate through the actor's classes
+        for (const classEntry of actor.classes) {
+            const ranks = foundry.utils.deepClone(classEntry.system.ranks);
             const maxLevelIndex = classEntry.system.advancement.length - 1;
-            const index = maxLevelIndex < 0 ? 0 : maxLevelIndex;
+            const index = Math.max(0, maxLevelIndex);
+            const curRank = ranks[index];
             isPsionic = classEntry.system.isPsionic;
 
-            // if the class is not psionic, dont bother
-            if (!isPsionic)
-                return;
+            if (!isPsionic) continue;
 
-            if (!psp) {
-                psp = ARSPsionics.getInherentPotential(actor);
+            const doInherentPotential = ranks[0]?.psionic?.psp === undefined;
+            const resetPSP = curRank?.psionic?.psp !== undefined;
+
+            disciplines += Number(curRank?.psionic?.disciplines || 0);
+            sciences += Number(curRank?.psionic?.sciences || 0);
+            devotions += Number(curRank?.psionic?.devotions || 0);
+            defenseModes += Number(curRank?.psionic?.defenseModes || 0);
+
+            if (resetPSP) {
+                curPSP = curRank?.psionic?.psp || curPSP;
             } else {
-                psp += ARSPsionics.gainPSPsOnLevelUp(actor);
+                newPSP = doInherentPotential ? ARSPsionics.getInherentPotential(actor) : ARSPsionics.gainPSPsOnLevelUp(actor);
+                curPSP += newPSP;
             }
 
-            diciplines = Number(currentRanks[index]?.psionic?.disciplines ?? 0);
-            sciences = Number(currentRanks[index]?.psionic?.sciences ?? 0);
-            devotions = Number(currentRanks[index]?.psionic?.devotions ?? 0);
-            defenseModes = Number(currentRanks[index]?.psionic?.defenseModes ?? 0);
-        });
+            ranks[index].psionic.psp = curPSP;
+            await classEntry.update({ 'system.ranks': ranks });
+        }
 
-        console.log('actor.js _reconfigurePsionics', { diciplines, sciences, devotions, defenseModes });
-
-        const updates = {
+        // Update actor's psionic data
+        await actor.update({
             'system.psionics.isPsionic': isPsionic,
-            'system.psionics.psp.base': psp,
-            'system.psionics.disciplines': diciplines,
+            'system.psionics.psp.base': curPSP,
+            'system.psionics.psp.value': curPSP,
+            'system.psionics.disciplines': disciplines,
             'system.psionics.sciences': sciences,
             'system.psionics.devotions': devotions,
-            'system.psionics.defenseModes': defenseModes
-        };
+            'system.psionics.defenseModes': defenseModes,
+        });
 
-        await this.actor.update(updates);
+        console.log('actor.js _reconfigurePsionics', { disciplines, sciences, devotions, defenseModes });
     }
 
     async handleDroppedBundle(bundle) {

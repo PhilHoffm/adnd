@@ -276,6 +276,13 @@ img {
     }
 }
 
+.use-pwr-insuffecient {
+    padding: 8px;
+    border-radius: 6px;
+    background-color: #ff6666;
+    font-weight: bold;
+}
+
 .psionics-progression,
 option[value='power'] {
     display: none !important;
