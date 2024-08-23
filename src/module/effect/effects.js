@@ -18,6 +18,7 @@ import {
     ARSRollAbilityCheck,
 } from '../dice/rolls.js';
 import { ARSTokenDocument } from '../token/token.js';
+import { ARSPsionics } from '../psionics/psionics.js';
 
 /**
  *
@@ -848,6 +849,7 @@ export async function manageEffectExpirations(worldTime) {
                     const details = JSON.parse(change.value.toLowerCase());
                     const isDamage = details.type === 'damage';
                     // const isHeal = details.type === 'heal';
+                    const isPspDrain = details.type === 'psp';
                     const byRound = details.cycle === 'round';
                     const byTurn = details.cycle === 'turn';
                     const rate = parseInt(details.rate) || 1;
@@ -884,7 +886,18 @@ export async function manageEffectExpirations(worldTime) {
                                 );
                                 count = _MAX_COUNT_TRIGGERS;
                             }
-                            await applyOngoing(actor, _duplicateFormula(formula, count), isDamage, dmgType);
+
+
+                            if (isPspDrain) {
+                                // #psionic
+                                // todo: this feels flimsy, ideally, I'd like a seperate function or to make the entire system flexible and generic, not just dmg/heal based
+                                ARSPsionics.ongoingPSP({ actor, effect, formula });
+                            }
+
+                            // standard ongoing dmg/heal logic
+                            else {
+                                await applyOngoing(actor, _duplicateFormula(formula, count), isDamage, dmgType);
+                            }
 
                             //modify last based on remaining so we dont lose
                             // store any remaining time that wasn't exact

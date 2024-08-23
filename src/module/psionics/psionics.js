@@ -1,11 +1,11 @@
 import * as utilitiesManager from '../utilities.js';
 import { ARS } from '../config.js';
+import { ARSRoll } from '../dice/rolls.js';
 import * as dialogManager from '../dialog.js';
 import * as debug from '../debug.js';
 
 // #psionic - Psionics utlity class
 export class ARSPsionics {
-
     constructor(actor = undefined) {
         this.source = object;
     }
@@ -127,5 +127,45 @@ export class ARSPsionics {
                 }
             }
         }
+    }
+
+    static async ongoingPSP(data) {
+
+        const actor = data.actor;
+        const formula = data.formula;
+        const effect = data.effect;
+        const powerName = effect.name;
+        const roll = new ARSRoll(formula, actor.getRollData());
+        await roll.roll();
+        const powerCost = roll.total;
+        const currentPSP = actor.system.psionics.psp.value;
+        const insuffecientPSP = currentPSP - powerCost < 0 ? `<div class="use-pwr-insuffecient"><span>You have insufficient PSP</span></div>` : '';
+        const newPSP = Math.max(currentPSP - powerCost, 0);
+        actor.update({ 'system.psionics.psp.value': newPSP });
+        const speaker = ChatMessage.getSpeaker({ actor: actor });
+        const isFriendly = actor.getToken()?.disposition === game.ars.const.TOKEN_DISPOSITIONS.FRIENDLY;
+
+        ChatMessage.create({
+            speaker: speaker,
+            content: `<div class="flexcol use-power-summary">
+                     <div class="${isFriendly ? '' : 'gm-only-view'}" style="text-align: center;" > 
+                         <h3>Maintaining <b>${powerName}</b></h3>
+                     </div>
+                     <div class="use-pwr-cost">
+                         <span>PSP Cost: ${powerCost}</span>
+                     </div>                     
+                     ${insuffecientPSP}
+                     <div class="non-owner-only-view" > ${game.i18n.localize('ARS.unknownAction')}</div>
+                 </div> `,
+            flags: {
+                world: {
+                    context: {
+                        effect: effect,
+                        actorUuid: actor.uuid,
+                        itemUuid: effect.uuid,
+                    },
+                },
+            },
+        });
     }
 }
