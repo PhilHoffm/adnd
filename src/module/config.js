@@ -608,10 +608,6 @@ ARS.gearSearchFilters = {
  */
 ARS.selectEffectKeys = [
 
-    // #psionic
-    { name: 'system.psionics.psp.base', mode: CONST.ACTIVE_EFFECT_MODES.OVERRIDE, value: '1' },
-    { name: 'system.psionics.psp.value', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '1' },
-
     { name: 'system.abilities.cha.value', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '1' },
     { name: 'system.abilities.con.value', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '1' },
     { name: 'system.abilities.dex.value', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '1' },
@@ -660,6 +656,10 @@ ARS.selectEffectKeys = [
 
     { name: 'system.attributes.hp.base', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '5' },
     { name: 'system.attributes.movement.value', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '6' },
+
+    // #psionic
+    { name: 'system.psionics.psp.base', mode: CONST.ACTIVE_EFFECT_MODES.OVERRIDE, value: '1' },
+    { name: 'system.psionics.psp.value', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '1' },
 
     { name: 'system.mods.ac.base', mode: CONST.ACTIVE_EFFECT_MODES.DOWNGRADE, value: '8' },
     { name: 'system.mods.ac.value', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '1' },

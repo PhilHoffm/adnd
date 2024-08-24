@@ -69,22 +69,33 @@ export class ARSPsionics {
         }
     }
 
-    // get all effects on the actor relevant to maintaining the power
-    static async getHeldPowerEffects(actor, powers) {
-        const sanitizeName = (name) => {
-            return name.toLowerCase().replace(/[^a-zA-Z0-9]/g, '');
-        };
+    // get all effects on the actor relevant to maintaining a power or recovery
+    static async getMaintainedPowerEffects(actor, powers) {
+        const ongoingEffects = actor.getActiveEffects().filter((effect) => {
+            return effect.changes.some((change) => {
+                return change.key.toLowerCase() === 'special.ongoing';
+            });
+        });
 
-        // Return an array of effects that match any of the sanitized power names
-        return powers
-            .map((power) => {
-                const sanitizedPowerName = sanitizeName(power.name);
-                return actor.effects.find((effect) => {
-                    const sanitizedEffectName = sanitizeName(effect.name.replace(/hold/gi, ''));
-                    return sanitizedEffectName === sanitizedPowerName;
-                });
-            })
-            .filter((effect) => effect !== undefined);
+        const filteredEffects = [];
+        for (const effect of ongoingEffects) {
+            const change = effect.changes.find((c) => c.key.toLowerCase() === 'special.ongoing');
+            if (change && change.mode === CONST.ACTIVE_EFFECT_MODES.CUSTOM) {
+                const details = JSON.parse(change.value);
+                const type = details.type.toLowerCase();
+                const formula = details.formula;
+                const cycle = utilitiesManager.capitalize(details.cycle);
+                const rate = parseInt(details.rate) || 1;
+                const maintainingPower = type === 'pspmaintain' || type === 'psprecover';
+                if (maintainingPower) {
+                    effect.formula = formula;
+                    effect.cycle = cycle;
+                    effect.rate = rate;
+                    filteredEffects.push(effect);
+                }
+            }
+        }
+        return filteredEffects;
     }
 
     // drain maintenance cost if holding a power

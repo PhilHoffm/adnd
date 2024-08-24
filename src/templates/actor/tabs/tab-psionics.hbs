@@ -22,120 +22,126 @@
 
     {{!-- maintained powers dashboard --}}
     {{#if this.actor.system.maintenancePowerEffects}}
-
-    <div class="general-header ars_clps{{#if (getViewState @root.actor.id (concat 'powers-' tab))}} ars_clps_on{{/if}}"
-        data-vs-control="powers-{{tab}}">
-        {{ localize "ARS.psionics.maintained" }}
-    </div>
-    <div class="item-list ars_clps_container">
-        {{!-- <li class="general-subheader flexrow ars_clps" data-effect-type="{{section.type}}">
-            <div style="flex-grow:2;" class="effect-name flexrow">Name</div>
-            <div class="effect-source">Source</div>
-            <div class="item-controls effect-controls flexrow">
-                <a class="effect-control" data-action="create" data-tooltip='Create'> <i class="fas fa-plus"></i>Add</a>
-            </div>
-        </li> --}}
-        {{#each this.actor.system.maintenancePowerEffects as |effect|}}
-        {{#if effect.isVisible}}
-
-        <li class="item effect flexrow" data-effect-id="{{effect.id}}" data-effect-uuid="{{effect.uuid}}">
-            <div class="item-name effect-name flexrow">
-                {{!-- {{#if (and @root.actor.needsInitiative @root.game.ars.config.settings.initiativeUseSpeed)}}
-                {{#if @root.actor.combat.flags.ars.beginningOfRound}}
-                <div class="initiative-roll-speed" data-tooltip="Roll initiative" role="button" aria-label="Roll initiative">
-                    <i class="fas fa-dice"></i>
+    <div class="maintained-effect-list container-border">
+        <div class="general-header ars_clps{{#if (getViewState @root.actor.id (concat 'powers-' tab))}} ars_clps_on{{/if}}"
+            data-vs-control="powers-{{tab}}">
+            {{ localize "ARS.psionics.maintained" }}
+        </div>
+        <div class="item-list ars_clps_container">
+            {{!-- todo: create effect from here --}}
+            {{!-- <li class="general-subheader flexrow ars_clps" data-effect-type="{{section.type}}">
+                <div style="flex-grow:2;" class="effect-name flexrow">Name</div>
+                <div class="effect-source">Source</div>
+                <div class="item-controls effect-controls flexrow">
+                    <a class="effect-control" data-action="create" data-tooltip='Create'> <i class="fas fa-plus"></i>Add</a>
                 </div>
-                {{/if}}
-                {{/if}} --}}
+            </li> --}}
 
-                <img class="item-image" src="{{effect.img}}" />
-                <div class="text-trunc">{{effect.name}}</div>
+            <div class="general-subheader flexrow">
+                <div class="item-name">Name</div>
+                <div>Cost</div>
+                <div>Cycle</div>
+                <div></div>
             </div>
-            <div class="effect-source text-trunc" data-tooltip="{{effect.parent.name}}">
-                {{effect.parent.name}}
-            </div>
-            {{#if (eq section.type 'temporary')}}
-            <div class="effect-source text-trunc">{{displayDuration effect}}</div>
+            {{#each this.actor.system.maintenancePowerEffects as |effect|}}
+            {{#if effect.isVisible}}
+            {{!-- {{log "MAINTAINED EFFECTS FOUND ========================>" effect}} --}}
+            <li class="item effect flexrow" data-effect-id="{{effect.id}}" data-effect-uuid="{{effect.uuid}}">
+                <div class="item-name effect-name flexrow" style="text-align: left;">
+                    <img class="item-image" src="{{effect.img}}" />
+                    <div class="text-trunc">{{effect.name}}</div>
+                </div>
+                <div class="effect-source text-trunc" data-tooltip="{{effect.formula}}" style="text-align: left;">
+                    {{effect.formula}}
+                </div>
+                <div class="effect-source text-trunc" data-tooltip="{{effect.rate}} {{effect.cycle}}">
+                    {{effect.rate}} {{effect.cycle}}
+                </div>
+                <div class="effect-source text-trunc" data-tooltip=" ">
+                </div>
+                {{#if (eq section.type 'temporary')}}
+                <div class="effect-source text-trunc">{{displayDuration effect}}</div>
+                {{/if}}
+                <div class="item-controls effect-controls flexrow">
+                    <a class="effect-control" data-action="toggle" data-tooltip='Toggle'>
+                        <i style="margin-right:5px;" class="fas {{#if effect.disabled}}fa-toggle-off{{else}}fa-toggle-on{{/if}}"></i>
+                    </a>
+                    <a class="effect-control" data-action="edit" data-tooltip='Edit'>
+                        <i class="fas fa-edit"></i>
+                    </a>
+                    <a class="effect-control" data-action="delete" data-tooltip='Delete'>
+                        <i class="fas fa-trash"></i>
+                    </a>
+                </div>
+            </li>
             {{/if}}
-            <div class="item-controls effect-controls flexrow">
-                <a class="effect-control" data-action="toggle" data-tooltip='Toggle'>
-                    <i style="margin-right:5px;" class="fas {{#if effect.disabled}}fa-toggle-off{{else}}fa-toggle-on{{/if}}"></i>
-                </a>
-                <a class="effect-control" data-action="edit" data-tooltip='Edit'>
-                    <i class="fas fa-edit"></i>
-                </a>
-                <a class="effect-control" data-action="delete" data-tooltip='Delete'>
-                    <i class="fas fa-trash"></i>
-                </a>
-            </div>
-        </li>
-        {{/if}}
-        {{/each}}
+            {{/each}}
+        </div>
     </div>
     {{/if}}
 
     {{#each this.actor.system.psionicsSorted as |item id|}}
-
-    <div class="general-header ars_clps{{#if (getViewState @root.actor.id (concat 'powers-' tab))}} ars_clps_on{{/if}}"
-        data-vs-control="powers-{{tab}}">
-        {{capfirst (localize @key)}}
-        <a class="item-control item-create" data-tooltip="Create item" data-type="power">
-            <i class="fas fa-plus"></i>
-        </a>
-    </div>
-    <div class="ars_clps_container item-list">
-        <div class="general-subheader flexrow">
-            <div class="item-name">Name</div>
-            <div>Category</div>
-            <div>Power Score</div>
-            <div>Maintenance</div>
-            <div>PSP Cost</div>
-            <div class="item-controls"></div>
+    <div class="container-border">
+        <div class="general-header ars_clps{{#if (getViewState @root.actor.id (concat 'powers-' tab))}} ars_clps_on{{/if}}"
+            data-vs-control="powers-{{tab}}">
+            {{capfirst (localize @key)}}
+            <a class="item-control item-create" data-tooltip="Create item" data-type="power">
+                <i class="fas fa-plus"></i>
+            </a>
         </div>
-        {{#each this}}
-        <li class="item flexrow reveal-hidden" data-id="{{this.id}}" data-type="{{this.type}}" style="height: 25px;">
-
-            {{!-- name --}}
-            <div class="item-name rollable flexrow chatCard-roll" data-id="{{this.id}}" style="height: 25px; flex: 1;">
-
-                {{#if (and @root.actor.needsInitiative @root.game.ars.config.settings.initiativeUseSpeed)}}
-                {{#if @root.actor.combat.flags.ars.beginningOfRound}}
-                <div class="initiative-roll-speed" data-tooltip="Roll initiative" role="button" aria-label="Roll initiative">
-                    <i class="fas fa-dice"></i>
-                </div>
-                {{/if}}
-                {{/if}}
-
-                <div class="item-image" aria-label="{{this.name}}" style="background-image: url('{{this.img}}')">
-                </div>
-                <div class="item-name text-trunc" style="height: 25px;">
-                    <h4>{{this.name}}</h4>
-                </div>
+        <div class="ars_clps_container item-list">
+            <div class="general-subheader flexrow">
+                <div class="item-name">Name</div>
+                <div>Category</div>
+                <div>Power Score</div>
+                <div>Maintenance</div>
+                <div>PSP Cost</div>
+                <div class="item-controls"></div>
             </div>
+            {{#each this}}
+            <li class="item flexrow reveal-hidden" data-id="{{this.id}}" data-type="{{this.type}}" style="height: 25px;">
 
-            {{!-- category --}}
-            <div class="item-details text-trunc">{{this.system.powerCategory}}</div>
+                {{!-- name --}}
+                <div class="item-name rollable flexrow chatCard-roll" data-id="{{this.id}}" style="height: 25px; flex: 1;">
 
-            {{!-- power score --}}
-            <div class="text-trunc">
-                {{localize (concat "ARS.abilityTypes." this.system.ability "abbr")}}
-                {{math (lookup (lookup @root.system.abilities this.system.ability) 'value') '+' this.system.abilityMod}}
-            </div>
+                    {{#if (and @root.actor.needsInitiative @root.game.ars.config.settings.initiativeUseSpeed)}}
+                    {{#if @root.actor.combat.flags.ars.beginningOfRound}}
+                    <div class="initiative-roll-speed" data-tooltip="Roll initiative" role="button" aria-label="Roll initiative">
+                        <i class="fas fa-dice"></i>
+                    </div>
+                    {{/if}}
+                    {{/if}}
 
-            {{!-- maintenance cost --}}
-            <div class="item-details text-trunc">{{this.system.maintenance}}</div>
+                    <div class="item-image" aria-label="{{this.name}}" style="background-image: url('{{this.img}}')">
+                    </div>
+                    <div class="item-name text-trunc" style="height: 25px;">
+                        <h4>{{this.name}}</h4>
+                    </div>
+                </div>
 
-            {{!-- psp cost --}}
-            <div class="item-details text-trunc">{{this.system.powercost}}</div>
+                {{!-- category --}}
+                <div class="item-details text-trunc">{{this.system.powerCategory}}</div>
 
-            {{!-- controls --}}
-            <div class="item-controls">
-                <a class="item-control item-edit hidden" data-tooltip="Edit Item"><i class="fas fa-edit"></i></a>
-                <a class="item-control item-delete hidden" data-tooltip="Delete Item"><i class="fas fa-trash"></i></a>
-            </div>
-        </li>
-        {{/each}}
+                {{!-- power score --}}
+                <div class="text-trunc">
+                    {{localize (concat "ARS.abilityTypes." this.system.ability "abbr")}}
+                    {{math (lookup (lookup @root.system.abilities this.system.ability) 'value') '+' this.system.abilityMod}}
+                </div>
+
+                {{!-- maintenance cost --}}
+                <div class="item-details text-trunc">{{this.system.maintenance}}</div>
+
+                {{!-- psp cost --}}
+                <div class="item-details text-trunc">{{this.system.powercost}}</div>
+
+                {{!-- controls --}}
+                <div class="item-controls">
+                    <a class="item-control item-edit hidden" data-tooltip="Edit Item"><i class="fas fa-edit"></i></a>
+                    <a class="item-control item-delete hidden" data-tooltip="Delete Item"><i class="fas fa-trash"></i></a>
+                </div>
+            </li>
+            {{/each}}
+        </div>
     </div>
     {{/each}}
-
 </div>

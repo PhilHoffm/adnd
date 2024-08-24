@@ -274,6 +274,15 @@ img {
             text-align: center;
         }
     }
+
+    .maintained-effect-list > .general-header {
+        text-align: center;
+        font-weight: bold;
+        background: rgb(109 136 171 / 54%);
+        padding: 3px;
+        border-radius: 5px;
+        color: var(--color-border-dark-4);
+    }
 }
 
 .use-pwr-insuffecient {
