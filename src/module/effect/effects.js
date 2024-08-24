@@ -889,7 +889,7 @@ export async function manageEffectExpirations(worldTime) {
 
                             if (ongoingPSP) {
                                 // #psionic
-                                ARSPsionics.ongoingPSP({ actor, effect, formula, type: ongoingPSP, cycle: details.cycle });
+                                await ARSPsionics.ongoingPSP({ actor, effect, formula, type: ongoingPSP, cycle: details.cycle });
                             }
 
                             // standard ongoing dmg/heal logic

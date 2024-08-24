@@ -161,7 +161,7 @@ export class ARSPsionics {
         const newPSP = Math.max(currentPSP + powerCost, 0);
 
         // Update the actor's PSP value
-        actor.update({ 'system.psionics.psp.value': newPSP });
+        await actor.update({ 'system.psionics.psp.value': newPSP });
 
         const speaker = ChatMessage.getSpeaker({ actor: actor });
         const isFriendly = actor.getToken()?.disposition === game.ars.const.TOKEN_DISPOSITIONS.FRIENDLY;
