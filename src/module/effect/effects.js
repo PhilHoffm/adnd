@@ -265,7 +265,7 @@ export class ARSActiveEffectConfig extends ActiveEffectConfig {
             title: 'EFFECT.ConfigTitle',
             template: 'systems/ars/templates/effects/active-effect-config.hbs',
             width: 560,
-            height: 340,
+            // height: 560,
             resizable: true,
             tabs: [{ navSelector: '.tabs', contentSelector: 'form', initial: 'details' }],
         });
@@ -849,7 +849,7 @@ export async function manageEffectExpirations(worldTime) {
                     const details = JSON.parse(change.value.toLowerCase());
                     const isDamage = details.type === 'damage';
                     // const isHeal = details.type === 'heal';
-                    const isPspDrain = details.type === 'psp';
+                    const ongoingPSP = details.type === 'pspmaintain' ? 'maintain' :  details.type == 'psprecover' ? 'recover' : null;
                     const byRound = details.cycle === 'round';
                     const byTurn = details.cycle === 'turn';
                     const rate = parseInt(details.rate) || 1;
@@ -887,11 +887,9 @@ export async function manageEffectExpirations(worldTime) {
                                 count = _MAX_COUNT_TRIGGERS;
                             }
 
-
-                            if (isPspDrain) {
+                            if (ongoingPSP) {
                                 // #psionic
-                                // todo: this feels flimsy, ideally, I'd like a seperate function or to make the entire system flexible and generic, not just dmg/heal based
-                                ARSPsionics.ongoingPSP({ actor, effect, formula });
+                                ARSPsionics.ongoingPSP({ actor, effect, formula, type: ongoingPSP, cycle: details.cycle });
                             }
 
                             // standard ongoing dmg/heal logic

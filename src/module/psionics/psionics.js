@@ -99,7 +99,7 @@ export class ARSPsionics {
         for (let power of powers) {
             // attempt to find a matching 'hold' effect for the current power
             const powerName = sanitizeName(power.name);
-            let effect = actor.effects.find((eff) => sanitizeName(eff.name) === `hold${powerName}`);
+            let effect = actor.effects.find((eff) => sanitizeName(eff.name) === `${powerName}`);
 
             // matching effect
             if (effect) {
@@ -130,33 +130,55 @@ export class ARSPsionics {
     }
 
     static async ongoingPSP(data) {
-
-        const actor = data.actor;
-        const formula = data.formula;
-        const effect = data.effect;
+        const { actor, formula, effect, type, cycle } = data;
         const powerName = effect.name;
+        const isMaintain = type === 'maintain';
+        const isRecover = type === 'recover';
+        const time = `per ${cycle}`;
+        const title = `<h3>${isMaintain ? `Maintaining <b>${powerName}</b>` : `Recovering PSP`}</h3>`;
         const roll = new ARSRoll(formula, actor.getRollData());
+
         await roll.roll();
         const powerCost = roll.total;
+
+        if (isNaN(powerCost)) {
+            throw new Error('Invalid PSP Cost - Not a Valid Number');
+        }
+
+        // psp on actor and output
         const currentPSP = actor.system.psionics.psp.value;
-        const insuffecientPSP = currentPSP - powerCost < 0 ? `<div class="use-pwr-insuffecient"><span>You have insufficient PSP</span></div>` : '';
-        const newPSP = Math.max(currentPSP - powerCost, 0);
+        const newPSP = Math.max(currentPSP + powerCost, 0);
+
+        // Update the actor's PSP value
         actor.update({ 'system.psionics.psp.value': newPSP });
+
         const speaker = ChatMessage.getSpeaker({ actor: actor });
         const isFriendly = actor.getToken()?.disposition === game.ars.const.TOKEN_DISPOSITIONS.FRIENDLY;
 
+        // Generate chat message content
+        const details = isMaintain ? `Maintenance Cost ${roll.total} ${time}` : `Recovering ${roll.total} ${time}`;
+        const insuffecientPSP =
+            isMaintain && currentPSP - powerCost < 0
+                ? `<div class="use-pwr-insuffecient"><span>You have insufficient PSP</span></div>`
+                : '';
+
+        const content = `
+            <div class="flexcol use-power-summary">
+                <div class="${isFriendly ? '' : 'gm-only-view'}" style="text-align: center;">
+                    ${title}
+                </div>
+                <div class="use-pwr-cost">
+                    <span>${details}</span>
+                </div>                     
+                ${insuffecientPSP}
+                <div class="non-owner-only-view">${game.i18n.localize('ARS.unknownAction')}</div>
+            </div>
+        `;
+
+        // Create the chat message
         ChatMessage.create({
             speaker: speaker,
-            content: `<div class="flexcol use-power-summary">
-                     <div class="${isFriendly ? '' : 'gm-only-view'}" style="text-align: center;" > 
-                         <h3>Maintaining <b>${powerName}</b></h3>
-                     </div>
-                     <div class="use-pwr-cost">
-                         <span>PSP Cost: ${powerCost}</span>
-                     </div>                     
-                     ${insuffecientPSP}
-                     <div class="non-owner-only-view" > ${game.i18n.localize('ARS.unknownAction')}</div>
-                 </div> `,
+            content: content,
             flags: {
                 world: {
                     context: {
