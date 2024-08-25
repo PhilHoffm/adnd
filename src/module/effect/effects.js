@@ -349,7 +349,15 @@ export async function onManageActiveEffect(event, owner) {
             break;
         case 'delete':
             if (await dialogManager.confirm(`Delete <b>${effect.name}</b> effect?`, 'Delete Effect')) {
-                return effect.delete();
+                // ! bulk selection support
+                if (window.bulkItemSelection.length) {
+                    for (const itemId of window.bulkItemSelection) {
+                        let effect = owner.effects.get(itemId) ?? null;
+                        if (effect) effect.delete();
+                    };
+                } else {
+                    return effect.delete();
+                }
             }
             break;
         case 'toggle':
@@ -847,13 +855,14 @@ export async function manageEffectExpirations(worldTime) {
 
                     // {type:"heal", rate:"1", cycle: "round", formula: "1d4"}
                     const details = JSON.parse(change.value.toLowerCase());
+                    const type = details.type.toLowerCase();
                     const isDamage = details.type === 'damage';
                     // const isHeal = details.type === 'heal';
-                    const ongoingPSP = details.type === 'pspmaintain' ? 'maintain' :  details.type == 'psprecover' ? 'recover' : null;
+                    const ongoingPSP = type === 'pspmaintain' ? 'maintain' : type == 'psprecover' ? 'recover' : null;
                     const byRound = details.cycle === 'round';
                     const byTurn = details.cycle === 'turn';
                     const rate = parseInt(details.rate) || 1;
-
+                    const cycle = details.cycle;
                     const formula = details.formula;
                     const dmgType = details.dmgtype;
 
@@ -889,7 +898,13 @@ export async function manageEffectExpirations(worldTime) {
 
                             if (ongoingPSP) {
                                 // #psionic
-                                await ARSPsionics.ongoingPSP({ actor, effect, formula, type: ongoingPSP, cycle: details.cycle });
+                                await ARSPsionics.ongoingPSP({
+                                    actor,
+                                    effect,
+                                    formula,
+                                    type: ongoingPSP,
+                                    cycle
+                                });
                             }
 
                             // standard ongoing dmg/heal logic

@@ -71,7 +71,6 @@ class AbilityTemplate extends MeasuredTemplate {
     }
 
     calculateGridTestArea() {
-        // todo: dropped a template - this.shape was undefined
         const points = this.shape?.points
             ? this.shape.points
             : this.shape.radius
@@ -105,7 +104,7 @@ class AbilityTemplate extends MeasuredTemplate {
         [shapeBounds.left, shapeBounds.top] = [snappedTopLeft.x, snappedTopLeft.y];
         [shapeBounds.right, shapeBounds.bottom] = [snappedBottomRight.x, snappedBottomRight.y];
 
-        console.log('shape bounds: ', shapeBounds);
+        // console.log('shape bounds: ', shapeBounds);
         return shapeBounds;
     }
 

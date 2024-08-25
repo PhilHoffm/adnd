@@ -46,9 +46,9 @@
             {{#each this.actor.system.maintenancePowerEffects as |effect|}}
             {{#if effect.isVisible}}
             {{!-- {{log "MAINTAINED EFFECTS FOUND ========================>" effect}} --}}
-            <li class="item effect flexrow" data-effect-id="{{effect.id}}" data-effect-uuid="{{effect.uuid}}">
+            <li class="item effect flexrow" data-effect-id="{{effect.id}}" data-id="{{effect.id}}" data-effect-uuid="{{effect.uuid}}">
+                <img class="item-image" src="{{effect.img}}" />
                 <div class="item-name effect-name flexrow" style="text-align: left;">
-                    <img class="item-image" src="{{effect.img}}" />
                     <div class="text-trunc">{{effect.name}}</div>
                 </div>
                 <div class="effect-source text-trunc" data-tooltip="{{effect.formula}}" style="text-align: left;">
@@ -101,19 +101,19 @@
             {{#each this}}
             <li class="item flexrow reveal-hidden" data-id="{{this.id}}" data-type="{{this.type}}" style="height: 25px;">
 
+                {{!-- init/image --}}
+                {{#if (and @root.actor.needsInitiative @root.game.ars.config.settings.initiativeUseSpeed)}}
+                {{#if @root.actor.combat.flags.ars.beginningOfRound}}
+                <div class="initiative-roll-speed" data-tooltip="Roll initiative" role="button" aria-label="Roll initiative">
+                    <i class="fas fa-dice"></i>
+                </div>
+                {{/if}}
+                {{/if}}
+                <div class="item-image" aria-label="{{this.name}}" style="background-image: url('{{this.img}}')">
+                </div>
+
                 {{!-- name --}}
                 <div class="item-name rollable flexrow chatCard-roll" data-id="{{this.id}}" style="height: 25px; flex: 1;">
-
-                    {{#if (and @root.actor.needsInitiative @root.game.ars.config.settings.initiativeUseSpeed)}}
-                    {{#if @root.actor.combat.flags.ars.beginningOfRound}}
-                    <div class="initiative-roll-speed" data-tooltip="Roll initiative" role="button" aria-label="Roll initiative">
-                        <i class="fas fa-dice"></i>
-                    </div>
-                    {{/if}}
-                    {{/if}}
-
-                    <div class="item-image" aria-label="{{this.name}}" style="background-image: url('{{this.img}}')">
-                    </div>
                     <div class="item-name text-trunc" style="height: 25px;">
                         <h4>{{this.name}}</h4>
                     </div>

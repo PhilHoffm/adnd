@@ -33,42 +33,6 @@ export class ARSPsionics {
         return 10 + modifier;
     }
 
-    // disabled - manual process now - add an effect to the actor when using a power that contains maintenance cost
-    static addMaintainEffectForPower(actor, power) {
-        const psp = actor.system.psionics.psp.value;
-        const powerName = power.name;
-        const maintenance = power.system.maintenance ?? 0;
-        const icon = power.img;
-
-        // Check if the effect already exists on the actor and if so, return
-        let existingEffect = actor.effects.find((eff) => eff.name === powerName);
-        if (existingEffect) return;
-
-        // Check if the power has a maintenance cost
-        if (maintenance && psp >= maintenance) {
-            let effectData = {
-                label: powerName,
-                icon: icon,
-                origin: actor.uuid,
-                disabled: false,
-                duration: {
-                    rounds: power.duration || undefined,
-                    startRound: game.combat ? game.combat.round : 0,
-                },
-                changes: [],
-                flags: {
-                    psionics: {
-                        maintenance,
-                    },
-                },
-            };
-            actor.createEmbeddedDocuments('ActiveEffect', [effectData]);
-            ui.notifications.notify(`Add Effect to Maintain Power: ${powerName}`);
-        } else {
-            ui.notifications.notify(`Insufficient PSP to Maintain Power: ${powerName}`);
-        }
-    }
-
     // get all effects on the actor relevant to maintaining a power or recovery
     static async getMaintainedPowerEffects(actor, powers) {
         const ongoingEffects = actor.getActiveEffects().filter((effect) => {
@@ -76,7 +40,6 @@ export class ARSPsionics {
                 return change.key.toLowerCase() === 'special.ongoing';
             });
         });
-
         const filteredEffects = [];
         for (const effect of ongoingEffects) {
             const change = effect.changes.find((c) => c.key.toLowerCase() === 'special.ongoing');
@@ -98,48 +61,7 @@ export class ARSPsionics {
         return filteredEffects;
     }
 
-    // drain maintenance cost if holding a power
-    static async performMaintenancePspDrain(actor) {
-        const powers = actor.powers;
-
-        const sanitizeName = (name) => {
-            return name.toLowerCase().replace(/[^a-zA-Z0-9]/g, '');
-        };
-
-        // Loop through each power the actor has
-        for (let power of powers) {
-            // attempt to find a matching 'hold' effect for the current power
-            const powerName = sanitizeName(power.name);
-            let effect = actor.effects.find((eff) => sanitizeName(eff.name) === `${powerName}`);
-
-            // matching effect
-            if (effect) {
-                // Retrieve the maintenance cost from the power
-                let maintenance = power.system.maintenance;
-
-                // Assume the actor has a PSP pool stored in a data attribute
-                let currentPSP = actor.system.psionics.psp.value;
-
-                // Check if the actor has enough PSP to cover the maintenance cost
-                if (currentPSP >= maintenance) {
-                    // Deduct the maintenance cost from the PSP pool
-                    let newPSP = currentPSP - maintenance;
-
-                    // Update the actor's PSP value
-                    await actor.update({
-                        'system.psionics.psp.value': newPSP,
-                    });
-
-                    ui.notifications.notify(`${actor.name} maintains ${effect.name} and spends ${maintenance} PSP.`);
-                } else {
-                    // If not enough PSP, remove the effect
-                    await effect.delete();
-                    ui.notifications.notify(`${actor.name} could not maintain ${effect.name} due to insufficient PSP.`);
-                }
-            }
-        }
-    }
-
+    // effect driven psp, maintain a power, recovery and more to come
     static async ongoingPSP(data) {
         const { actor, formula, effect, type, cycle } = data;
         const powerName = effect.name;
@@ -201,4 +123,82 @@ export class ARSPsionics {
             },
         });
     }
+
+    // disabled - manual process now - add an effect to the actor when using a power that contains maintenance cost
+    // static addMaintainEffectForPower(actor, power) {
+    //     const psp = actor.system.psionics.psp.value;
+    //     const powerName = power.name;
+    //     const maintenance = power.system.maintenance ?? 0;
+    //     const icon = power.img;
+
+    //     // Check if the effect already exists on the actor and if so, return
+    //     let existingEffect = actor.effects.find((eff) => eff.name === powerName);
+    //     if (existingEffect) return;
+
+    //     // Check if the power has a maintenance cost
+    //     if (maintenance && psp >= maintenance) {
+    //         let effectData = {
+    //             label: powerName,
+    //             icon: icon,
+    //             origin: actor.uuid,
+    //             disabled: false,
+    //             duration: {
+    //                 rounds: power.duration || undefined,
+    //                 startRound: game.combat ? game.combat.round : 0,
+    //             },
+    //             changes: [],
+    //             flags: {
+    //                 psionics: {
+    //                     maintenance,
+    //                 },
+    //             },
+    //         };
+    //         actor.createEmbeddedDocuments('ActiveEffect', [effectData]);
+    //         ui.notifications.notify(`Add Effect to Maintain Power: ${powerName}`);
+    //     } else {
+    //         ui.notifications.notify(`Insufficient PSP to Maintain Power: ${powerName}`);
+    //     }
+    // }
+
+    // disabled - drain maintenance cost if holding a power
+    // static async performMaintenancePspDrain(actor) {
+    //     const powers = actor.powers;
+
+    //     const sanitizeName = (name) => {
+    //         return name.toLowerCase().replace(/[^a-zA-Z0-9]/g, '');
+    //     };
+
+    //     // Loop through each power the actor has
+    //     for (let power of powers) {
+    //         // attempt to find a matching 'hold' effect for the current power
+    //         const powerName = sanitizeName(power.name);
+    //         let effect = actor.effects.find((eff) => sanitizeName(eff.name) === `${powerName}`);
+
+    //         // matching effect
+    //         if (effect) {
+    //             // Retrieve the maintenance cost from the power
+    //             let maintenance = power.system.maintenance;
+
+    //             // Assume the actor has a PSP pool stored in a data attribute
+    //             let currentPSP = actor.system.psionics.psp.value;
+
+    //             // Check if the actor has enough PSP to cover the maintenance cost
+    //             if (currentPSP >= maintenance) {
+    //                 // Deduct the maintenance cost from the PSP pool
+    //                 let newPSP = currentPSP - maintenance;
+
+    //                 // Update the actor's PSP value
+    //                 await actor.update({
+    //                     'system.psionics.psp.value': newPSP,
+    //                 });
+
+    //                 ui.notifications.notify(`${actor.name} maintains ${effect.name} and spends ${maintenance} PSP.`);
+    //             } else {
+    //                 // If not enough PSP, remove the effect
+    //                 await effect.delete();
+    //                 ui.notifications.notify(`${actor.name} could not maintain ${effect.name} due to insufficient PSP.`);
+    //             }
+    //         }
+    //     }
+    // }
 }

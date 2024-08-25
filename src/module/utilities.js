@@ -1383,9 +1383,6 @@ export async function rollCombatantInitiative(
     // #attacks tracking - on rolling init track #attacks per round - create/update the tracking object
     CombatManager.attacksPerRoundTracker().init(initOptions, combatant);
 
-    // #psionic - maintenance power dragin if we find an active maintenance effect relevant to the power
-    ARSPsionics.performMaintenancePspDrain(combatant.actor);
-
     const currentInitiative = combat._getCurrentTurnInitiative();
     const startingTurnIndex = combat.turn;
 

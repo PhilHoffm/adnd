@@ -861,7 +861,7 @@ export class ARSActorSheet extends ActorSheet {
                     return;
                 }
 
-                const itemId = itemRow.attr('data-item-id');
+                const itemId = itemRow.attr('data-item-id') || itemRow.attr('data-id');
                 const highlight = `item-row-selection-highlight`;
                 const isContainer = itemRow.is('[data-type="container"]');
                 const allChildrenInContainer = itemRow.next('[data-container-id]').find('.item-entry');
@@ -872,7 +872,7 @@ export class ARSActorSheet extends ActorSheet {
                     allChildrenInContainer.addClass('lock-selection').removeClass(highlight);
                     allChildrenInContainer.each(function () {
                         const item = $(this);
-                        const itemId = item.attr('data-item-id');
+                        const itemId = item.attr('data-item-id') || item.attr('data-id');
                         window.bulkItemSelection = window.bulkItemSelection.filter((id) => id !== itemId);
                     });
                 }
@@ -1387,9 +1387,9 @@ export class ARSActorSheet extends ActorSheet {
                     ) {
                         // ! bulk selection support
                         if (window.bulkItemSelection.length) {
-                            window.bulkItemSelection.forEach(async (itemId) => {
+                            for (const itemId of window.bulkItemSelection) {
                                 await this.actor.deleteEmbeddedDocuments('Item', [itemId]);
-                            });
+                            }
                         } else {
                             this.actor.deleteEmbeddedDocuments('Item', [item.id]);
                         }
@@ -2146,7 +2146,14 @@ export class ARSActorSheet extends ActorSheet {
                 'Confirm Delete'
             )
         ) {
-            this.actor.deleteEmbeddedDocuments('Item', [li.data('id')]);
+            // ! bulk selection support
+            if (window.bulkItemSelection.length) {
+                for (const itemId of window.bulkItemSelection) {
+                    await this.actor.deleteEmbeddedDocuments('Item', [itemId]);
+                }
+            } else {
+                this.actor.deleteEmbeddedDocuments('Item', [li.data('id')]);
+            }
         }
     }
 
@@ -2924,7 +2931,6 @@ export class ARSActorSheet extends ActorSheet {
      * @returns
      */
     async _reconfigurePsionics() {
-
         // #psionic
         let actor = this.actor;
         let curPSP = actor.system.psionics.psp.base || 0;

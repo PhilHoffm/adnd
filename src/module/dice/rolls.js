@@ -1715,11 +1715,10 @@ export class ARSRollPower extends ARSRollCombat {
 
             // get the power score by adding the target ability to the modifier for the power
             const abilityScore = this.actor.system.abilities[this.power.system.ability].value || 0;
-            const powerScore = abilityScore + (+this.power.system.abilityMod);
-
+            const powerScore = abilityScore + +this.power.system.abilityMod;
             this.checkTarget = powerScore;
-            this.ascending = power.system.type === 'ascending';
-            this.descending = power.system.type !== 'ascending';
+            this.ascending = false;
+            this.descending = true;
         }
         this.isPower = true;
 
@@ -1863,5 +1862,132 @@ export class ARSRollPower extends ARSRollCombat {
         this.success = roll.total <= this.checkTarget && !this.fumble;
         this.checkDiff = Math.abs(roll.total - this.checkTarget);
         return roll;
+    }
+
+    async resolvePsychicContest() {
+        const attackDefenseModifiers = {
+            'Mind Thrust': {
+                'Mind Blank': 5,
+                'Thought Shield': -2,
+                'Mental Barrier': -4,
+                'Intellect Fortress': -4,
+                'Tower of Iron Will': -5,
+            },
+            'Ego Whip': {
+                'Mind Blank': 5,
+                'Thought Shield': 0,
+                'Mental Barrier': -3,
+                'Intellect Fortress': -4,
+                'Tower of Iron Will': -3,
+            },
+            'Id Insinuation': {
+                'Mind Blank': -3,
+                'Thought Shield': 2,
+                'Mental Barrier': 4,
+                'Intellect Fortress': 1,
+                'Tower of Iron Will': -3,
+            },
+            'Psychic Crush': {
+                'Mind Blank': 1,
+                'Thought Shield': -3,
+                'Mental Barrier': -1,
+                'Intellect Fortress': -3,
+                'Tower of Iron Will': -4,
+            },
+            'Psionic Blast': {
+                'Mind Blank': 2,
+                'Thought Shield': 3,
+                'Mental Barrier': 0,
+                'Intellect Fortress': -1,
+                'Tower of Iron Will': -2,
+            },
+        };
+
+        const targets = Array.from(game.user.targets);
+        if (targets.length === 0) {
+            console.warn('No targets selected.');
+            return [];
+        }
+
+        const results = [];
+        let chatContent = `<h2>Psychic Contest Results</h2>`;
+
+        for (let targetToken of targets) {
+            const defenderActor = targetToken.actor;
+            const activeDefenseModes = [
+                'Mind Blank',
+                'Thought Shield',
+                'Mental Barrier',
+                'Intellect Fortress',
+                'Tower of Iron Will',
+            ];
+
+            let bestDefenseType = null;
+            let bestModifier = -Infinity;
+            let power = null;
+
+            for (let effect of defenderActor.effects) {
+                const defenseType = effect.label; // Updated to use the `label` directly
+                if (activeDefenseModes.includes(defenseType)) {
+                    const modifier = attackDefenseModifiers[this.power.name]?.[defenseType] || 0;
+
+                    // Try to find a matching power item with the same name
+                    let matchingPowerItem = defenderActor.items.find((item) => item.name === defenseType);
+
+                    if (matchingPowerItem) {
+                        console.log(`Found matching power item: ${matchingPowerItem.name}`);
+                        // You can use properties from the matching power item as needed
+                        // let additionalBonus = matchingPowerItem.system.someProperty || 0;
+                        // bestModifier += additionalBonus;
+                    }
+
+                    if (modifier > bestModifier) {
+                        power = matchingPowerItem;
+                        bestModifier = modifier;
+                        bestDefenseType = defenseType;
+                    }
+                }
+            }
+
+            if (bestModifier === -Infinity) {
+                console.warn('No active defense mode found for defender, assuming no modifier.');
+                bestModifier = 0;
+            }
+
+            // Attacker roll
+            this.checkTarget + bestModifier;
+            const attackerRoll = await this.rollPower();
+            const attackerSuccessCheck = attackerRoll.success ? attackerRoll.checkDiff : false;
+
+            // Defender roll
+            const powerCheck = new ARSRollPower(defenderActor, power, undefined, '', this.actor.getRollData(), {
+                event: this.options?.event,
+                skipSitiational: this.options?.event?.ctrlKey,
+            });
+            const defenderRoll = await powerCheck.rollPower();
+            const defenderSuccessCheck = defenderRoll.success ? defenderRoll.checkDiff : false;
+
+            let result;
+            if (attackerSuccessCheck && defenderSuccessCheck) {
+                result = attackerSuccessCheck > defenderSuccessCheck ? 'attacker-wins' : 'defender-wins';
+            } else if (attackerSuccessCheck && !defenderSuccessCheck) {
+                result = 'attacker-wins';
+            } else {
+                result = 'defender-wins';
+            }
+
+            results.push(result);
+
+            // Add this contest's result to the chat content
+            chatContent += `<p><strong>${this.actor.name}</strong> (attacker) vs <strong>${defenderActor.name}</strong> (defender): ${result}</p>`;
+        }
+
+        // Send all results to chat
+        ChatMessage.create({
+            content: chatContent,
+            speaker: ChatMessage.getSpeaker({ actor: this.actor }),
+        });
+
+        return results;
     }
 }
