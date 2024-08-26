@@ -123,6 +123,40 @@ export class ARSActiveEffect extends ActiveEffect {
         return this.changes.find((c) => c.key.toLowerCase() === 'special.aura');
     }
 
+    get calculateEffectDuration() {
+        const startTime = this.duration.startTime;
+        const currentTime = game.time.worldTime;
+
+        // Calculate elapsed time in seconds
+        const elapsedTime = currentTime - startTime;
+
+        // Constants for time conversions
+        const secondsInMinute = 60;
+        const secondsInHour = 3600;
+        const secondsInDay = 86400;
+        const secondsInRound = 60;
+        const secondsInTurn = 600;
+
+        // Calculate the number of days, hours, turns, and rounds
+        const days = Math.floor(elapsedTime / secondsInDay);
+        const hours = Math.floor(elapsedTime / secondsInHour);
+        const turns = Math.floor(elapsedTime / secondsInTurn);
+        const rounds = Math.floor(elapsedTime / secondsInRound);
+
+        // Determine the most concise time format to display
+        if (days > 0) {
+            return `${days} day${days > 1 ? 's' : ''}`;
+        } else if (hours > 0) {
+            return `${hours} hour${hours > 1 ? 's' : ''}`;
+        } else if (turns > 0) {
+            return `${turns} turn${turns > 1 ? 's' : ''}`;
+        } else if (rounds > 0) {
+            return `${rounds} round${rounds > 1 ? 's' : ''}`;
+        } else {
+            return `${elapsedTime} second${elapsedTime > 1 ? 's' : ''}`;
+        }
+    }
+
     /**override */
     /**
      * @override
@@ -858,7 +892,7 @@ export async function manageEffectExpirations(worldTime) {
                     const type = details.type.toLowerCase();
                     const isDamage = details.type === 'damage';
                     // const isHeal = details.type === 'heal';
-                    const ongoingPSP = type === 'pspmaintain' ? 'maintain' : type == 'psprecover' ? 'recover' : null;
+                    const ongoingPspEffect = type === 'pspmaintain' ? 'maintain' : type == 'psprecover' ? 'recover' : null;
                     const byRound = details.cycle === 'round';
                     const byTurn = details.cycle === 'turn';
                     const rate = parseInt(details.rate) || 1;
@@ -896,13 +930,13 @@ export async function manageEffectExpirations(worldTime) {
                                 count = _MAX_COUNT_TRIGGERS;
                             }
 
-                            if (ongoingPSP) {
+                            if (ongoingPspEffect) {
                                 // #psionic
-                                await ARSPsionics.ongoingPSP({
+                                await ARSPsionics.ongoingPspEffect({
                                     actor,
                                     effect,
                                     formula,
-                                    type: ongoingPSP,
+                                    type: ongoingPspEffect,
                                     cycle
                                 });
                             }

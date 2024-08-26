@@ -21,6 +21,7 @@ import {
     ARSRollPower,
     ARSRollAbilityCheck,
 } from './rolls.js';
+import { ARSPsionics } from '../psionics/psionics.js';
 
 /**
  *
@@ -173,6 +174,62 @@ export class ARSDice {
      * @param {Boolean} skipSituational
      */
     async makePowerRoll(skipSituational) {
+        const actor = this.actor;
+        const power = this.power;
+        const powerCost = power.system.powercost;
+        const currentPSP = actor.system.psionics.psp.value;
+        const powerCheck = new ARSRollPower(this.token ? this.token : actor, power, undefined, '', this.actor.getRollData(), {
+            event: this.options?.event,
+            skipSitiational: this.options?.event?.ctrlKey,
+        });
+
+        const powerRolled = await powerCheck.getMods(skipSituational);
+        if (!powerRolled) {
+            return;
+        }
+
+        // use power @ cost message and IF you have suffecient to even try to use the power
+        ARSPsionics.broadcastUsePower(actor, power);
+
+        // sound triggered using spell sound if configured
+        if (this?.item?.system?.audio?.file) {
+            this.item.playAudio();
+        } else {
+            this._playAudioCast(true, 'publicroll', false);
+        }
+
+        // make power check
+        const result = await powerCheck.rollPower();
+
+        // result psp drain
+        const path = `system.psionics.psp.value`;
+        const cost = result.success ? powerCost : powerCost / 2;
+        const newValue = Math.max(0, currentPSP - cost);
+        actor.update({ [path]: newValue });
+
+        // add defense mode power automatically on success of a defense power check
+        const addDefense = power.system.isDefenseMode && result.success;
+        if (addDefense) {
+            ARSPsionics.addDefensePowerEffect(actor, power);
+        }
+
+        this._playAudioCheck(powerCheck.success, powerCheck.rollMode);
+
+        this._sendCheckResultsMessage(powerCheck);
+
+        // #psionic debug power check
+        console.log('dice.js makePowerRoll', { powerCheck });
+
+        return powerCheck;
+    }
+
+    /**
+     * Make a psychic content roll and results
+     *
+     * @param {Boolean} skipSituational
+     */
+    async makePsychicContentRoll(skipSituational) {
+        // instance of roll power
         const powerCheck = new ARSRollPower(
             this.token ? this.token : this.actor,
             this.power,
@@ -190,67 +247,7 @@ export class ARSDice {
             return;
         }
 
-        // use power @ cost message and IF you have suffecient to even try to use the power
-        const actor = this.actor;
-        const speaker = ChatMessage.getSpeaker({ actor: this.actor });
-        const isFriendly = this.actor.getToken()?.disposition === game.ars.const.TOKEN_DISPOSITIONS.FRIENDLY;
-        const power = this.power;
-        const powerName = power.name;
-        const powerCost = power.system.powercost;
-        const maintenance = power.system.maintenance || 0;
-        const currentPSP = actor.system.psionics.psp.value;
-        const insuffecientPSP =
-            currentPSP < powerCost ? `<div class="use-pwr-insuffecient"><span>You have insufficient PSP</span></div>` : '';
-        ChatMessage.create({
-            speaker: speaker,
-            content: `<div class="flexcol use-power-summary">
-                    <div class="${isFriendly ? '' : 'gm-only-view'}" style="text-align: center;" > 
-                        <h3>Use <b>${powerName}</b></h3>
-                    </div>
-                    <div class="use-pwr-cost">
-                        <span>PSP Cost: ${powerCost}</span>
-                    </div>
-                     <div class="use-pwr-cost">
-                        <span>Maintenance Cost: ${maintenance}</span>
-                    </div>
-                    ${insuffecientPSP}
-                    <div class="non-owner-only-view" > ${game.i18n.localize('ARS.unknownAction')}</div>
-                </div> `,
-            flags: {
-                world: {
-                    context: {
-                        power: power,
-                        actorUuid: actor.uuid,
-                        itemUuid: power.uuid,
-                    },
-                },
-            },
-        });
-
-        //sound triggered using spell sound if configured
-        if (this?.item?.system?.audio?.file) {
-            this.item.playAudio();
-        } else {
-            this._playAudioCast(true, 'publicroll', false);
-        }
-
-        // make power check
-        const result = await powerCheck.rollPower();
-
-        // result psp drain
-        const path = `system.psionics.psp.value`;
-        const cost = result.success ? this.power.system.powercost : this.power.system.powercost / 2;
-        const newValue = Math.max(0, currentPSP - cost);
-        actor.update({ [path]: newValue });
-
-        this._playAudioCheck(powerCheck.success, powerCheck.rollMode);
-
-        this._sendCheckResultsMessage(powerCheck);
-
-        // #psionic debug power check
-        console.log('dice.js makePowerRoll', { powerCheck });
-
-        return powerCheck;
+        return powerCheck.resolvePsychicContest();
     }
 
     /**

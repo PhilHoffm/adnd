@@ -1850,20 +1850,6 @@ export class ARSRollPower extends ARSRollCombat {
         return this;
     }
 
-    async rollPower() {
-        let rollOptions = { rollMode: this.rollMode };
-        const roll = await this.roll(rollOptions);
-        const naturalRoll = this.dice[0].total;
-        this.checkTargetFormula = this.checkTarget;
-        this.checkTarget = await utilitiesManager.evaluateFormulaValue(this.checkTarget, this.actor.getRollData());
-        this.critical = naturalRoll === 1;
-        this.fumble = naturalRoll == 20;
-        this.skillScoreRoll = naturalRoll === this.checkTarget;
-        this.success = roll.total <= this.checkTarget && !this.fumble;
-        this.checkDiff = Math.abs(roll.total - this.checkTarget);
-        return roll;
-    }
-
     async resolvePsychicContest() {
         const attackDefenseModifiers = {
             'Mind Thrust': {
@@ -1989,5 +1975,19 @@ export class ARSRollPower extends ARSRollCombat {
         });
 
         return results;
+    }
+
+    async rollPower() {
+        let rollOptions = { rollMode: this.rollMode };
+        const roll = await this.roll(rollOptions);
+        const naturalRoll = this.dice[0].total;
+        this.checkTargetFormula = this.checkTarget;
+        this.checkTarget = await utilitiesManager.evaluateFormulaValue(this.checkTarget, this.actor.getRollData());
+        this.critical = naturalRoll === 1;
+        this.fumble = naturalRoll == 20;
+        this.skillScoreRoll = naturalRoll === this.checkTarget;
+        this.success = roll.total <= this.checkTarget && !this.fumble;
+        this.checkDiff = Math.abs(roll.total - this.checkTarget);
+        return roll;
     }
 }

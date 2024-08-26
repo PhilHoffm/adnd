@@ -38,50 +38,97 @@
             </li> --}}
 
             <div class="general-subheader flexrow">
-                <div class="item-name">Name</div>
-                <div>Cost</div>
-                <div>Cycle</div>
-                <div></div>
+                <div class="item-name" style="flex: 1;">Name</div>
+                <div style="flex: 1;">Cost</div>
+                <div style="flex: 1;">Elapsed Time</div>
+                <div style="flex: 1;"></div>
             </div>
-            {{#each this.actor.system.maintenancePowerEffects as |effect|}}
-            {{#if effect.isVisible}}
-            {{!-- {{log "MAINTAINED EFFECTS FOUND ========================>" effect}} --}}
-            <li class="item effect flexrow" data-effect-id="{{effect.id}}" data-id="{{effect.id}}" data-effect-uuid="{{effect.uuid}}">
-                <img class="item-image" src="{{effect.img}}" />
-                <div class="item-name effect-name flexrow" style="text-align: left;">
-                    <div class="text-trunc">{{effect.name}}</div>
-                </div>
-                <div class="effect-source text-trunc" data-tooltip="{{effect.formula}}" style="text-align: left;">
-                    {{effect.formula}}
-                </div>
-                <div class="effect-source text-trunc" data-tooltip="{{effect.rate}} {{effect.cycle}}">
-                    {{effect.rate}} {{effect.cycle}}
-                </div>
-                <div class="effect-source text-trunc" data-tooltip=" ">
-                </div>
-                {{#if (eq section.type 'temporary')}}
-                <div class="effect-source text-trunc">{{displayDuration effect}}</div>
+
+            <ul class="maintained-list">
+                {{#each this.actor.system.maintenancePowerEffects as |effect|}}
+                {{#if effect.isVisible}}
+                <li class="item effect flexrow" data-effect-id="{{effect.id}}" data-id="{{effect.id}}" data-effect-uuid="{{effect.uuid}}">
+                    <img class="item-image" src="{{effect.img}}" />
+                    <div class="item-name effect-name flexrow" style="flex: 2; text-align: left;">
+                        <div class="text-trunc">{{effect.name}}</div>
+                    </div>
+                    <div class="effect-source text-trunc" data-tooltip="{{effect.formula}}" style="flex: 1; text-align: left;">
+                        {{effect.formula}} / {{effect.rate}} {{effect.cycle}}
+                    </div>
+                    <div class="effect-source text-trunc" data-tooltip="{{effect.rate}} {{effect.cycle}}" style="flex: 1;">
+                        {{effect.calculateEffectDuration}}
+                    </div>
+                    <div class="effect-source text-trunc" style="flex: 1;">
+                    </div>
+                    {{#if (eq section.type 'temporary')}}
+                    <div class="effect-source text-trunc">{{displayDuration effect}}</div>
+                    {{/if}}
+                    <div class="item-controls effect-controls flexrow" style="flex: 1;">
+                        <a class="effect-control" data-action="toggle" data-tooltip='Toggle'>
+                            <i style="margin-right:5px;" class="fas {{#if effect.disabled}}fa-toggle-off{{else}}fa-toggle-on{{/if}}"></i>
+                        </a>
+                        <a class="effect-control" data-action="edit" data-tooltip='Edit'>
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <a class="effect-control" data-action="delete" data-tooltip='Delete'>
+                            <i class="fas fa-trash"></i>
+                        </a>
+                    </div>
+                </li>
                 {{/if}}
-                <div class="item-controls effect-controls flexrow">
-                    <a class="effect-control" data-action="toggle" data-tooltip='Toggle'>
-                        <i style="margin-right:5px;" class="fas {{#if effect.disabled}}fa-toggle-off{{else}}fa-toggle-on{{/if}}"></i>
-                    </a>
-                    <a class="effect-control" data-action="edit" data-tooltip='Edit'>
-                        <i class="fas fa-edit"></i>
-                    </a>
-                    <a class="effect-control" data-action="delete" data-tooltip='Delete'>
-                        <i class="fas fa-trash"></i>
-                    </a>
-                </div>
-            </li>
-            {{/if}}
-            {{/each}}
+                {{/each}}
+            </ul>
+
+        </div>
+    </div>
+    {{/if}}
+
+    {{!-- defense modes active --}}
+    {{#if this.actor.system.defensePowers}}
+    <div class="maintained-effect-list container-border">
+        <div class="general-header ars_clps{{#if (getViewState @root.actor.id (concat 'powers-' tab))}} ars_clps_on{{/if}}"
+            data-vs-control="powers-{{tab}}">
+            {{ localize "ARS.psionics.activedefenses" }}
+        </div>
+        <div class="item-list ars_clps_container">
+            <div class="general-subheader flexrow">
+                <div class="item-name" style="flex: 1;">Name</div>
+                <div style="flex: 1;">Elapsed Time</div>
+                <div style="flex: 1;"></div>
+                <div style="flex: 1;"></div>
+            </div>
+            <ul class="maintained-list">
+                {{#each this.actor.system.defensePowers as |effect|}}
+                {{#if effect.isVisible}}
+                <li class="item effect flexrow" data-effect-id="{{effect.id}}" data-id="{{effect.id}}" data-effect-uuid="{{effect.uuid}}">
+                    <img class="item-image" src="{{effect.img}}" />
+                    <div class="item-name effect-name flexrow" style="flex: 1; text-align: left;">
+                        <div class="text-trunc">{{effect.name}}</div>
+                    </div>
+                    <div class="item-name effect-name flexrow" style="flex: 1; text-align: left;">
+                        <div class="text-trunc">{{effect.calculateEffectDuration}}</div>
+                    </div>
+                    <div class="item-controls effect-controls flexrow" style="flex: 1;">
+                        <a class="effect-control" data-action="toggle" data-tooltip='Toggle'>
+                            <i style="margin-right:5px;" class="fas {{#if effect.disabled}}fa-toggle-off{{else}}fa-toggle-on{{/if}}"></i>
+                        </a>
+                        <a class="effect-control" data-action="edit" data-tooltip='Edit'>
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <a class="effect-control" data-action="delete" data-tooltip='Delete'>
+                            <i class="fas fa-trash"></i>
+                        </a>
+                    </div>
+                </li>
+                {{/if}}
+                {{/each}}
+            </ul>
         </div>
     </div>
     {{/if}}
 
     {{#each this.actor.system.psionicsSorted as |item id|}}
-    <div class="container-border">
+    <div class="">
         <div class="general-header ars_clps{{#if (getViewState @root.actor.id (concat 'powers-' tab))}} ars_clps_on{{/if}}"
             data-vs-control="powers-{{tab}}">
             {{capfirst (localize @key)}}

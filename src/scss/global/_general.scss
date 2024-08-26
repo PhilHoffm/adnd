@@ -276,12 +276,18 @@ img {
     }
 
     .maintained-effect-list > .general-header {
+        background-color: var(--ars_failure_header_red) !important;
         text-align: center;
         font-weight: bold;
-        background: rgb(225 225 225 / 54%);
         padding: 3px;
         border-radius: 5px;
-        color: var(--color-border-dark-4);
+        padding: 8px;
+    }
+    .maintained-effect-list {
+        ul {
+            padding: 0;
+            margin: 0;
+        }
     }
 }
 
@@ -300,6 +306,15 @@ option[value='power'] {
     option[value='power'] {
         display: block !important;
     }
+}
+
+// chat card for psionic
+.pwr-chat-output-header {
+    text-align: center;
+}
+.pwr-details {
+    margin-top: 5px;
+    margin-bottom: 5px;
 }
 
 // #endregion #psionic

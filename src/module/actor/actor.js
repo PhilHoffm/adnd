@@ -970,7 +970,9 @@ export class ARSActor extends Actor {
         const powers = this.powers;
         if (!powers?.length) return;
         data.psionicsSorted = await this.sortPowers;
-        data.maintenancePowerEffects = await ARSPsionics.getMaintainedPowerEffects(this, powers);
+        const psiPowerEffects = await ARSPsionics.getMaintainedPowerEffects(this);
+        data.maintenancePowerEffects = psiPowerEffects.maintainedPowers;
+        data.defensePowers = psiPowerEffects.defensePowers;
     }
 
     // /**

@@ -7,6 +7,7 @@ import * as effectManager from './effect/effects.js';
 import * as utilitiesManager from './utilities.js';
 import { ARSRollAttack, ARSRollDamage } from './dice/rolls.js';
 import { CombatManager } from './combat/combat.js';
+import { ARSPsionics } from './psionics/psionics.js';
 
 /**
  *
@@ -17,7 +18,6 @@ import { CombatManager } from './combat/combat.js';
  * @param {*} data
  */
 export function renderChatMessages(message, html, data) {
-
     // console.log("chat.js", "-------------------renderChatMessages-----------------------", { message, html, data });
 
     // hide buttons for non-owners of the chatCard
@@ -44,7 +44,7 @@ export function renderChatMessages(message, html, data) {
     // item saving throw quick nav
     const itemSavingThrowEntries = html.find('.item-save-quicknav');
     itemSavingThrowEntries.click(function (e) {
-       utilitiesManager.navToItem(this);
+        utilitiesManager.navToItem(this);
     });
 }
 
@@ -246,7 +246,6 @@ export function updateForNPCIdentification(message, html) {
 
 // toggle between long/short spell description
 export function _onToggleCardDescription(event) {
-
     // target and elements
     const element = $(event.currentTarget);
     const parentCard = element.closest('.popoutCard');
@@ -274,7 +273,6 @@ export function _onToggleCardDescription(event) {
  * @param {*} event
  */
 export async function chatAction(event) {
-
     console.log('chat.js chatAction - START', { event }, this);
     event.preventDefault();
     const element = event.currentTarget;
@@ -397,25 +395,28 @@ export async function chatAction(event) {
     }
 
     switch (performAction) {
-
         // todo: bulk action experimental
         case 'attack-all':
         case 'damage-all':
         case 'cast-all':
         case 'effect-all':
         case 'bulk-all': {
-            const container =  $(element).closest('.flexcol');
+            const container = $(element).closest('.flexcol');
             const btnActions = container.find('[data-action]').not('.bulk'); // all actions
             const btnAttackActions = btnActions.filter('[data-action="action-attack-roll"]'); // definitely
             const btnDamageActions = btnActions.filter('[data-action="action-damage-roll"]'); // definitely
             const btnCastActions = btnActions.filter('[data-action="cast-roll"]'); // not very usefull
             const btnEffectActions = btnActions.filter('[data-action="action-effect-roll"]'); // maybe
             const btnBulkActions =
-                   performAction === 'attack-all' ? btnAttackActions
-                 : performAction === 'damage-all' ? btnDamageActions
-                 : performAction === 'cast-all' ? btnCastActions
-                 : performAction === 'effect-all' ? btnEffectActions
-                 : btnActions;
+                performAction === 'attack-all'
+                    ? btnAttackActions
+                    : performAction === 'damage-all'
+                    ? btnDamageActions
+                    : performAction === 'cast-all'
+                    ? btnCastActions
+                    : performAction === 'effect-all'
+                    ? btnEffectActions
+                    : btnActions;
 
             btnBulkActions.click();
             break;
@@ -497,11 +498,19 @@ export async function chatAction(event) {
             break;
 
         case 'power-roll':
-
+            // const oPsionics = new ARSPsionics(sourceActor, sourceItem);
+            // if (oPsionics.isPsychicContent) {
+            //     // #psionic
+            //     await new ARSDice(sourceToken ?? sourceActor, sourceItem, {
+            //         event: event,
+            //     }).makePsychicContentRoll();
+            // }
+            // else {
             // #psionic
             await new ARSDice(sourceToken ?? sourceActor, sourceItem, {
                 event: event,
             }).makePowerRoll();
+            // }
             break;
 
         case 'cast-roll':

@@ -37,7 +37,7 @@
         </div>
 
         {{!-- disciplines/sciences/devotes --}}
-        <div class="flexrow stat-container" style="border-right: 1px solid black; min-width: 169px;">
+        <div class="flexrow stat-container" style="border-right: none; min-width: 169px;">
 
             {{!-- discipline total --}}
             <label class="">
@@ -60,28 +60,10 @@
                     <div>{{actor.system.psionics.defenseModes}}</div>
                 </div>
             </div>
-        </div>
 
-        {{!-- psychic combat unfinished --}}
-        <div class="flexrow stat-container" style="border-right: 1px solid black; min-width: 169px;">
-
-            {{!-- discipline total --}}
+            {{!-- head --}}
             <label class="psi">
-                {{!-- <div>{{ localize "ARS.psionics.disciplines" }}</div>
-                <div class="psp-discipline">{{actor.system.psionics.disciplines}}</div> --}}
             </label>
-
-            {{!-- sciences and devotions total --}}
-            <div class="flexcol combat-stats-breakdown">
-                <div class="flexrow underline">
-                    <div>{{ localize "Psychic Combat" }}</div>
-                    {{!-- <div>{{actor.system.psionics.sciences}}</div> --}}
-                </div>
-                <div class="flexrow">
-                    <div>{{ localize "Active Powers" }}</div>
-                    {{!-- <div>{{actor.system.psionics.devotions}}</div> --}}
-                </div>
-            </div>
         </div>
 
         {{#each this.actor.system.psionicPowers as |item id|}}

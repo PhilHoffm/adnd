@@ -652,7 +652,8 @@
             "devotions": "Devotions",
             "defenses": "Defenses",
             "used": "Total psionic powers on character",
-            "maintained": "Maintaining Power or PSP Recovery"
+            "maintained": "Maintaining Power or PSP Recovery",
+            "activedefenses": "Active Defenses"
         },
         "race": "Race",
         "range": "Range",
