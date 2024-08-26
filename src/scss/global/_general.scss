@@ -213,8 +213,7 @@ img {
 
 .ability-score {
     input.glow-box {
-        box-shadow: rgba(255, 178, 35, 0.4) 0px 0px 0px 2px, rgba(212, 178, 84, 0.65) 0px 4px 6px -1px,
-            rgba(255, 153, 0, 0.08) 0px 1px 0px inset;
+        box-shadow: rgba(255, 178, 35, 0.4) 0px 0px 0px 2px, rgba(212, 178, 84, 0.65) 0px 4px 6px -1px, rgba(255, 153, 0, 0.08) 0px 1px 0px inset;
         border: 1px dashed black;
     }
 }
@@ -237,6 +236,7 @@ img {
     $text-color: #252525; // White text color
     $highlight-color: #7e9f86; // Gold color for highlights
 
+    // stats dash
     .psionic-dash {
         .psi {
             background-image: url('icons/general/psi.webp');
@@ -246,35 +246,33 @@ img {
             min-width: 75px;
             background-repeat: no-repeat;
         }
-
-        // i {
-        //     font-size: 5em;
-        //     color: rgb(163 156 136);
-        // }
+        .psi:hover {
+            transform: scale(1.1);
+        }
         .stat-container {
             align-items: center;
-            // max-width: 200px;
             border-right: 1px solid black;
         }
-
         input.psp-input {
-            // height: 18px;
             padding: 7px;
             margin: 5px !important;
         }
     }
+
+    // validator/totals
     .power-totals.container-border {
         padding: 5px;
         .psi-invalid-total a {
             color: red;
         }
     }
+
+    // list grid overrides
     .item-list {
         .item.flexrow > div {
             text-align: center;
         }
     }
-
     .maintained-effect-list > .general-header {
         background-color: var(--ars_failure_header_red) !important;
         text-align: center;
@@ -291,13 +289,22 @@ img {
     }
 }
 
+// chat card overrides
 .use-pwr-insuffecient {
     padding: 8px;
     border-radius: 6px;
     background-color: #ff6666;
     font-weight: bold;
 }
+.pwr-chat-output-header {
+    text-align: center;
+}
+.pwr-details {
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
 
+// global setting/visibility
 .psionics-progression,
 option[value='power'] {
     display: none !important;
@@ -306,15 +313,6 @@ option[value='power'] {
     option[value='power'] {
         display: block !important;
     }
-}
-
-// chat card for psionic
-.pwr-chat-output-header {
-    text-align: center;
-}
-.pwr-details {
-    margin-top: 5px;
-    margin-bottom: 5px;
 }
 
 // #endregion #psionic

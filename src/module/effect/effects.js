@@ -932,10 +932,11 @@ export async function manageEffectExpirations(worldTime) {
 
                             if (ongoingPspEffect) {
                                 // #psionic
+                                const _formula = _duplicateFormula(formula, count);
                                 await ARSPsionics.ongoingPspEffect({
                                     actor,
                                     effect,
-                                    formula,
+                                    _formula,
                                     type: ongoingPspEffect,
                                     cycle
                                 });

@@ -80,12 +80,12 @@ export class ARSPsionics {
 
     // effect driven psp, maintain a power, recovery and more to come
     static async ongoingPspEffect(data) {
-        const { actor, formula, effect, type, cycle } = data;
+        const { actor, _formula, effect, type, cycle } = data;
         const powerName = effect.name;
         const isMaintain = type === 'maintain';
         const time = `per ${cycle}`;
         const title = `<h3>${isMaintain ? `Maintaining <b>${powerName}</b>` : 'Recovering PSP'}</h3>`;
-        const roll = new ARSRoll(formula, actor.getRollData());
+        const roll = new ARSRoll(_formula, actor.getRollData());
         await roll.roll();
         const powerCost = roll.total;
 
