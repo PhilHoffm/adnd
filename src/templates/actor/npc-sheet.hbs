@@ -30,7 +30,7 @@
                 <div class="flexrow" style="flex-grow: 2;">
                     <!-- Smaller flex-grow for label -->
                     <label data-tooltip="Alias used when Actor not identified"
-                        style="flex-grow: 0; margin-top: auto; margin-bottom: auto; margin-right: 5px;">{{localize "ARS.alias"}}</label>
+                        style="flex-grow: 0; margin-top: auto; margin-bottom: auto; margin-right: 5px;">{{localize 'ARS.alias'}}</label>
                     {{#if game.user.isGM}}
                         <input name="system.alias" type="text" value="{{system.alias}}" placeholder="Alias Name" />
                     {{/if}}
@@ -43,14 +43,14 @@
                             class="npc-identification" type="checkbox" name="system.attributes.identified"
                             {{ checked system.attributes.identified }} />
                         <label
-                            style="flex-grow: 0; margin-top: auto; margin-bottom: auto; margin-right: 5px;">{{localize "ARS.identified"}}</label>
+                            style="flex-grow: 0; margin-top: auto; margin-bottom: auto; margin-right: 5px;">{{localize 'ARS.identified'}}</label>
                     {{/if}}
                 </div>
                 <div style="font-size:0.75em; justify-content: start;align-items: center;">
                     <input style="width:12px;height:10px" data-tooltip="Disable looting on this specific NPC"
                         type="checkbox" name="system.disablelooting" {{ checked system.disablelooting }} />
                     <label
-                        style="flex-grow: 0; margin-top: auto; margin-bottom: auto; margin-right: 5px;">{{localize "ARS.disablelooting"}}</label>
+                        style="flex-grow: 0; margin-top: auto; margin-bottom: auto; margin-right: 5px;">{{localize 'ARS.disablelooting'}}</label>
                 </div>
             </div>
         </div>
@@ -59,55 +59,55 @@
         <nav class="sheet-tabs" data-group="primary">
             <div class="tab-items flexrow">
 
-                <a class="item tab-item" data-tab="main" data-tooltip="{{ localize "ARS.tabs.main" }}">
+                <a class="item tab-item" data-tab="main" data-tooltip="{{ localize 'ARS.tabs.main' }}">
                     <i class="fas fa-dice-d20"></i>
                 </a>
 
-                <a class="item tab-item" data-tab="attributes" data-tooltip="{{ localize "ARS.tabs.attributes" }}">
+                <a class="item tab-item" data-tab="attributes" data-tooltip="{{ localize 'ARS.tabs.attributes' }}">
                     <i class="fas fa-dumbbell"></i>
                 </a>
 
-                <a class="item tab-item" data-tab="combat" data-tooltip="{{ localize "ARS.tabs.combat" }}">
+                <a class="item tab-item" data-tab="combat" data-tooltip="{{ localize 'ARS.tabs.combat' }}">
                     <i class="fas fa-swords"></i>
                 </a>
 
                 {{#if actor.hasSpellSlots}}
-                <a class="item tab-item" data-tab="spells" data-tooltip="{{ localize "ARS.tabs.spells" }}">
+                <a class="item tab-item" data-tab="spells" data-tooltip="{{ localize 'ARS.tabs.spells' }}">
                     <i class="fas fa-book-reader"></i>
                 </a>
                 {{/if}}
 
                 {{!-- #psionic --}}
                 {{#if actor.isPsionic}}
-                <a class="item tab-item" data-tab="psionics" data-tooltip="{{ localize "ARS.tabs.psionics" }}">
+                <a class="item tab-item" data-tab="psionics" data-tooltip="{{ localize 'ARS.tabs.psionics' }}">
                     <i class="fas fa-head-side-brain"></i>
                 </a>
                 {{/if}}
 
-                <a class="item tab-item" data-tab="effects" data-tooltip="{{ localize "ARS.tabs.effects" }}">
+                <a class="item tab-item" data-tab="effects" data-tooltip="{{ localize 'ARS.tabs.effects' }}">
                     <i class="fas fa-bolt"></i>
                 </a>
 
-                <a class="item tab-item" data-tab="items" data-tooltip="{{ localize "ARS.tabs.items" }}">
+                <a class="item tab-item" data-tab="items" data-tooltip="{{ localize 'ARS.tabs.items' }}">
                     <i class="fas fa-treasure-chest"></i>
                 </a>
 
                 <a class="item tab-item" data-tab="proficiencies"
-                    data-tooltip="{{ localize "ARS.tabs.proficiencies" }}">
+                    data-tooltip="{{ localize 'ARS.tabs.proficiencies' }}">
                     <i class="fas fa-fist-raised"></i>
                 </a>
 
-                <a class="item tab-item" data-tab="details" data-tooltip="{{ localize "ARS.tabs.details" }}">
+                <a class="item tab-item" data-tab="details" data-tooltip="{{ localize 'ARS.tabs.details' }}">
                     <i class="fas fa-cog"></i>
                 </a>
 
 
-                <a class="item tab-item" data-tab="description" data-tooltip="{{ localize "ARS.tabs.description" }}">
+                <a class="item tab-item" data-tab="description" data-tooltip="{{ localize 'ARS.tabs.description' }}">
                     <i class="fas fa-feather"></i>
                 </a>
 
                 {{#if game.user.isGM}}
-                    <a class="item tab-item" data-tab="buildtools" data-tooltip="{{ localize "ARS.tabs.buildtools" }}">
+                    <a class="item tab-item" data-tab="buildtools" data-tooltip="{{ localize 'ARS.tabs.buildtools' }}">
                         <i class="fas fa-hammer"></i>
                     </a>
                 {{/if}}
@@ -144,7 +144,7 @@
 
             {{!-- Combat --}}
             <div class="tab combat" data-group="primary" data-tab="combat">
-                <div class="general-header">{{ localize "ARS.combat" }}</div>
+                <div class="general-header">{{ localize 'ARS.combat' }}</div>
                 {{> "systems/ars/templates/actor/parts/combat-stats-block.hbs"}}
 
                 {{> "systems/ars/templates/actor/tabs/tab-combat.hbs" tab="combat"}}
@@ -163,7 +163,7 @@
 
             <div class="tab effects" data-group="primary" data-tab="effects">
                 <div class="general-header ars_clps{{#if (getViewState @root.actor.id "effects")}} ars_clps_on{{/if}}"
-                    data-vs-control="effects">{{ localize "ARS.effects" }}</div>
+                    data-vs-control="effects">{{ localize 'ARS.effects' }}</div>
                 <div class="ars_clps_container" style="margin-bottom: 5px;">
                     {{> "systems/ars/templates/effects/parts/active-effects.hbs"}}
                 </div>

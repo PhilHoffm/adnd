@@ -8,7 +8,7 @@
 
             {{!-- psp main output --}}
             <label class="icon" data-tooltip="Total PSP">
-                <div>{{ localize "ARS.psionics.psp" }}</div>
+                <div>{{ localize 'ARS.psionics.psp' }}</div>
                 <div class="psp-value">{{actor.system.psionics.psp.value}}</div>
             </label>
 
@@ -16,12 +16,12 @@
             {{!-- {{#unless game.user.isGM}}readonly{{/unless}} lockout for later --}}
             <div class="flexcol combat-stats-breakdown">
                 <div class="flexrow underline">
-                    <div>{{ localize "Base" }}</div>
+                    <div>{{ localize 'Base' }}</div>
                     <input class="psp-points-base psp-input" name="system.psionics.psp.base" type="number" value="{{actor.system.psionics.psp.base}}"
                         min="0" oninput="this.value = this.value.replace(/[^0-9]/g, '');" />
                 </div>
                 <div class="flexrow">
-                    <div>{{ localize "Current" }}</div>
+                    <div>{{ localize 'Current' }}</div>
                     <input class="psp-points-value psp-input" name="system.psionics.psp.value" type="number"
                         value="{{actor.system.psionics.psp.value}}" min="0" oninput="this.value = this.value.replace(/[^0-9]/g, '');" />
                 </div>
@@ -41,22 +41,22 @@
 
             {{!-- discipline total --}}
             <label class="">
-                <div>{{ localize "ARS.psionics.disciplines" }}</div>
+                <div>{{ localize 'ARS.psionics.disciplines' }}</div>
                 <div class="psp-discipline">{{actor.system.psionics.disciplines}}</div>
             </label>
 
             {{!-- sciences and devotions total --}}
             <div class="flexcol combat-stats-breakdown">
                 <div class="flexrow underline">
-                    <div>{{ localize "ARS.psionics.sciences" }}</div>
+                    <div>{{ localize 'ARS.psionics.sciences' }}</div>
                     <div>{{actor.system.psionics.sciences}}</div>
                 </div>
                 <div class="flexrow underline">
-                    <div>{{ localize "ARS.psionics.devotions" }}</div>
+                    <div>{{ localize 'ARS.psionics.devotions' }}</div>
                     <div>{{actor.system.psionics.devotions}}</div>
                 </div>
                 <div class="flexrow">
-                    <div>{{ localize "ARS.psionics.defenses" }}</div>
+                    <div>{{ localize 'ARS.psionics.defenses' }}</div>
                     <div>{{actor.system.psionics.defenseModes}}</div>
                 </div>
             </div>

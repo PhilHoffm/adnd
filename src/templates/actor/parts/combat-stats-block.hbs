@@ -4,17 +4,17 @@
         {{!-- armor class --}}
         <div class="flexrow stat-container" style="border-right: 1px solid black; min-width: 169px;">
             <label class="armor-icon" data-tooltip="{{actor.system.armorClass.tooltip}}">
-                <div>{{ localize "ARS.armorclass" }}</div>
+                <div>{{ localize 'ARS.armorclass' }}</div>
                 <div class="ac-value">{{actor.system.armorClass.normal}}</div>
             </label>
 
             <div class="flexcol combat-stats-breakdown">
                 <div class="flexrow underline">
-                    <div>{{ localize "ARS.defensestyle.shieldless" }}</div>
+                    <div>{{ localize 'ARS.defensestyle.shieldless' }}</div>
                     <div>{{actor.system.armorClass.shieldless}}</div>
                 </div>
                 <div class="flexrow">
-                    <div>{{ localize "ARS.rear" }}</div>
+                    <div>{{ localize 'ARS.rear' }}</div>
                     <div>{{actor.system.armorClass.rear}}</div>
                 </div>
 
@@ -38,17 +38,17 @@
         {{!-- hit points --}}
         <div class="flexrow stat-container" style="border-right: 1px solid black; min-width: 169px;">
             <label class="hp-icon">
-                <div>{{ localize "ARS.hitpoints" }}</div>
+                <div>{{ localize 'ARS.hitpoints' }}</div>
                 <div class="hp-value">{{actor.system.attributes.hp.value}}</div>
             </label>
 
             <div class="flexcol combat-stats-breakdown">
                 <div class="flexrow underline">
-                    <div>{{ localize "ARS.max" }}</div>
+                    <div>{{ localize 'ARS.max' }}</div>
                     <div>{{actor.system.attributes.hp.max}}</div>
                 </div>
                 <div class="flexrow">
-                    <div>{{ localize "ARS.current" }}</div>
+                    <div>{{ localize 'ARS.current' }}</div>
                     <div>{{actor.system.attributes.hp.value}}</div>
                 </div>
                 <div class="flexrow health-bar">
@@ -64,7 +64,7 @@
         {{!-- movement speeds --}}
         <div class="flexrow stat-container" style="border-right: 1px solid black; min-width: 119px;">
             <label style="padding-top:1.01em;" class="movement-icon">
-                <div>{{ localize "ARS.move" }}</div>
+                <div>{{ localize 'ARS.move' }}</div>
                 <div class="movement-value"
                     data-tooltip="Unencumbered move {{#if (eq actor.type 'npc')}}{{displayMvBreakdown actor.system.movement}}{{else}}{{displayMvBreakdown actor.system.attributes.movement.value}}{{/if}}">
                     {{actor.movement}}
@@ -73,7 +73,7 @@
 
             <div class="flexcol combat-stats-breakdown">
                 <div class="flexrow underline">
-                    <div>{{ localize "ARS.movebase" }}</div>
+                    <div>{{ localize 'ARS.movebase' }}</div>
                 </div>
                 <div class="flexrow" style="justify-content: center; margin-top: 5px;">
                     {{#if (eq actor.type 'npc')}}
@@ -89,12 +89,12 @@
         <div class="flexrow stat-container" style="width: 70px; justify-content: center;{{#if actor.inCombat}} border-right: 1px solid black;{{/if}}">
             {{#if (eq @root.config.settings.systemVariant '2')}}
             <label style="padding-top:1.01em;" class="thaco-icon">
-                <div>{{ localize "ARS.thaco" }}</div>
+                <div>{{ localize 'ARS.thaco' }}</div>
                 <div class="thaco-value">{{actor.system.attributes.thaco.value}}</div>
             </label>
             {{else}}
             <label style="padding-top:1.01em;" class="thaco-icon">
-                <div>{{ localize "ARS.attackmatrix" }}</div>
+                <div>{{ localize 'ARS.attackmatrix' }}</div>
                 <div class="matrix-value">{{actor.system.matrixTable}}</div>
             </label>
             {{/if}}
@@ -106,7 +106,7 @@
 
                 {{!-- #attacks readout --}}
                 <label class="sword-icon" data-tooltip="Predicted remaining attacks {{actor.flags.ars.attacksPerRoundTracking.atksRndTooltip}}">
-                    <div class="apr-remaining-label"> {{ localize "ARS.attacks.attacks" }}
+                    <div class="apr-remaining-label"> {{ localize 'ARS.attacks.attacks' }}
                     </div>
                     <div class="apr-value">
                         {{actor.flags.ars.attacksPerRoundTracking.remainingAttacks}}
