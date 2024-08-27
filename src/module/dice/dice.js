@@ -176,6 +176,7 @@ export class ARSDice {
     async makePowerRoll(skipSituational) {
         const actor = this.actor;
         const power = this.power;
+        const usePsionics1e = game.settings.get('ars', 'usePsionics1e');
         const powerCost = power.system.powercost;
         const currentPSP = actor.system.psionics.psp.value;
         const powerCheck = new ARSRollPower(this.token ? this.token : actor, power, undefined, '', this.actor.getRollData(), {
@@ -196,6 +197,16 @@ export class ARSDice {
             this.item.playAudio();
         } else {
             this._playAudioCast(true, 'publicroll', false);
+        }
+
+        // first edition psionics, there is no roll
+        if (usePsionics1e) {
+            // result psp drain
+            const path = `system.psionics.psp.value`;
+            const cost = powerCost;
+            const newValue = Math.max(0, currentPSP - cost);
+            actor.update({ [path]: newValue });
+            return;
         }
 
         // make power check

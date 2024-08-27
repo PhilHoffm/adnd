@@ -797,6 +797,28 @@ export const registerSystemSettings = function () {
         onChange: (usePsionics) => (CONFIG.ARS.settings.usePsionics = usePsionics),
     });
 
+    game.settings.register('ars', 'usePsionicsContest', {
+        name: 'Psychic Contest Automation',
+        hint: 'Attempts to automate psychic combat',
+        scope: 'world',
+        config: true,
+        default: false,
+        restricted: true,
+        type: Boolean,
+        onChange: (usePsionicsContest) => (CONFIG.ARS.settings.usePsionicsContest = usePsionicsContest),
+    });
+
+    game.settings.register('ars', 'usePsionics1e', {
+        name: 'Psionics 1e',
+        hint: 'Enable 1e style psionics',
+        scope: 'world',
+        config: true,
+        default: false,
+        restricted: true,
+        type: Boolean,
+        onChange: (usePsionics1e) => (CONFIG.ARS.settings.usePsionics1e = usePsionics1e),
+    });
+
     //const debugMode = game.settings.get("ars", "debugMode");
     game.settings.register('ars', 'debugMode', {
         name: 'SETTINGS.debugMode',

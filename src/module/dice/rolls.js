@@ -1902,7 +1902,7 @@ export class ARSRollPower extends ARSRollCombat {
             }
 
             // Resolve psychic contest
-            await ARSPsionics.addPsychicCombatEffect(defenderActor, attackerRoll, defenderRoll);
+            await ARSPsionics.broadcastPsionicContestResults(defenderActor, attackerRoll, defenderRoll);
         }
 
         return this;

@@ -3423,6 +3423,9 @@ ARS.specialistAttacksPerRound = {
 // #psionic
 ARS.psionics = {
     disciplines: {
+        generic: 'Generic',
+        attack: 'Attack',
+        defense: 'Defense',
         clairsentience: 'Clairsentience',
         psychokinesis: 'Psychokinesis',
         psychometabolism: 'Psychometabolism',

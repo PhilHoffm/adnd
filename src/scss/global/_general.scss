@@ -299,6 +299,18 @@ img {
     }
 }
 
+// 1e psionic tweaks
+[data-system-variant='0'],
+[data-system-variant='1'] {
+    .total-disciplines,
+    .total-defenses {
+        display: none;
+    }
+    .psi-invalid-total a {
+        color: rgb(25, 24, 19) !important;
+    }
+}
+
 // chat card overrides
 .use-pwr-insuffecient {
     padding: 8px;

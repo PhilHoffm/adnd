@@ -549,8 +549,8 @@ export default function () {
 
     /**
      * Hook to capture the drop item on actor sheet
-     * 
-     
+     *
+
      */
     // Hooks.on("dropActorSheetData", async function (targetActor, targetSheet, itemData) {
     // console.log("Hooks:dropActorSheetData", { targetActor, targetSheet, itemData });
@@ -735,13 +735,25 @@ export default function () {
     Hooks.on('updateSetting', (setting, value, diff, id) => {
         // console.log("hooks.js updateSetting", { setting, value, diff, id })
         // initLibrary.buildPackItemList();
+        const usePsionics = game.settings.get('ars', 'usePsionics');
+        const psionicsMiscOptions = setting.key === 'ars.usePsionics1e' || setting.key === 'ars.usePsionicsContest';
+
         if (setting.key === 'ars.systemVariant') {
             const variant = game.settings.get('ars', 'systemVariant');
             document.body.setAttribute('data-system-variant', variant);
-        } else if (setting.key === 'ars.usePsionics') {
-            // #psionic
-            const usePsionics = game.settings.get('ars', 'usePsionics');
+        }
+
+        // psionic options
+        else if (setting.key === 'ars.usePsionics') {
             document.body.classList.toggle('psionics-enabled', usePsionics);
+        }
+
+        // psionic misc
+        else if (psionicsMiscOptions) {
+            if (!usePsionics) {
+                game.settings.set('ars', 'usePsionics', true);
+                document.body.classList.toggle('psionics-enabled', true);
+            }
         }
     });
 
