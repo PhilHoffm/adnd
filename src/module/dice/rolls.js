@@ -5,6 +5,7 @@ import { ARSToken, ARSTokenDocument } from '../token/token.js';
 import * as utilitiesManager from '../utilities.js';
 import * as dialogManager from '../dialog.js';
 import { CombatManager } from '../combat/combat.js';
+import { ARSPsionics } from '../psionics/psionics.js';
 
 /**
  *  Roll extended entries
@@ -1851,130 +1852,60 @@ export class ARSRollPower extends ARSRollCombat {
     }
 
     async resolvePsychicContest() {
-        const attackDefenseModifiers = {
-            'Mind Thrust': {
-                'Mind Blank': 5,
-                'Thought Shield': -2,
-                'Mental Barrier': -4,
-                'Intellect Fortress': -4,
-                'Tower of Iron Will': -5,
-            },
-            'Ego Whip': {
-                'Mind Blank': 5,
-                'Thought Shield': 0,
-                'Mental Barrier': -3,
-                'Intellect Fortress': -4,
-                'Tower of Iron Will': -3,
-            },
-            'Id Insinuation': {
-                'Mind Blank': -3,
-                'Thought Shield': 2,
-                'Mental Barrier': 4,
-                'Intellect Fortress': 1,
-                'Tower of Iron Will': -3,
-            },
-            'Psychic Crush': {
-                'Mind Blank': 1,
-                'Thought Shield': -3,
-                'Mental Barrier': -1,
-                'Intellect Fortress': -3,
-                'Tower of Iron Will': -4,
-            },
-            'Psionic Blast': {
-                'Mind Blank': 2,
-                'Thought Shield': 3,
-                'Mental Barrier': 0,
-                'Intellect Fortress': -1,
-                'Tower of Iron Will': -2,
-            },
-        };
+        const normalizeString = (str) => str.toLowerCase().replace(/[\s\W_]+/g, '');
 
+        // Get the psychic attack/defense modifier table
+        const attackDefenseModifiers = ARSPsionics.attackDefenseModifiers;
+
+        // Get targets
         const targets = Array.from(game.user.targets);
-        if (targets.length === 0) {
-            console.warn('No targets selected.');
-            return [];
-        }
+        if (targets.length === 0) return;
 
-        const results = [];
-        let chatContent = `<h2>Psychic Contest Results</h2>`;
+        const usedDefenderPowers = new Set();
 
-        for (let targetToken of targets) {
+        for (const targetToken of targets) {
             const defenderActor = targetToken.actor;
-            const activeDefenseModes = [
-                'Mind Blank',
-                'Thought Shield',
-                'Mental Barrier',
-                'Intellect Fortress',
-                'Tower of Iron Will',
-            ];
+            const isPsionic = defenderActor.system.psionics.isPsionic;
+            let bestDefenseModifier = 0;
+            let bestDefensePower = null;
 
-            let bestDefenseType = null;
-            let bestModifier = -Infinity;
-            let power = null;
+            // Identify the best defense power and modifier if the target is psionic
+            if (isPsionic) {
+                const normalizedAttackPower = normalizeString(this.power.name);
+                defenderActor.effects.forEach((effect) => {
+                    const normalizedDefenseType = normalizeString(effect.label);
+                    const modifier = attackDefenseModifiers[normalizedAttackPower]?.[normalizedDefenseType] || 0;
 
-            for (let effect of defenderActor.effects) {
-                const defenseType = effect.label; // Updated to use the `label` directly
-                if (activeDefenseModes.includes(defenseType)) {
-                    const modifier = attackDefenseModifiers[this.power.name]?.[defenseType] || 0;
-
-                    // Try to find a matching power item with the same name
-                    let matchingPowerItem = defenderActor.items.find((item) => item.name === defenseType);
-
-                    if (matchingPowerItem) {
-                        console.log(`Found matching power item: ${matchingPowerItem.name}`);
-                        // You can use properties from the matching power item as needed
-                        // let additionalBonus = matchingPowerItem.system.someProperty || 0;
-                        // bestModifier += additionalBonus;
+                    // low modifier === bad for the attacker as its applied to the power score value - e.g. 15 -3 = 12
+                    if (modifier < bestDefenseModifier) {
+                        const powers = defenderActor.items.filter((item) => { return item.type === 'power' });
+                        bestDefenseModifier = modifier;
+                        bestDefensePower = powers.find((power) => normalizeString(power.name) === normalizedDefenseType) || null;
                     }
-
-                    if (modifier > bestModifier) {
-                        power = matchingPowerItem;
-                        bestModifier = modifier;
-                        bestDefenseType = defenseType;
-                    }
-                }
-            }
-
-            if (bestModifier === -Infinity) {
-                console.warn('No active defense mode found for defender, assuming no modifier.');
-                bestModifier = 0;
+                });
             }
 
             // Attacker roll
-            this.checkTarget + bestModifier;
             const attackerRoll = await this.rollPower();
-            const attackerSuccessCheck = attackerRoll.success ? attackerRoll.checkDiff : false;
 
-            // Defender roll
-            const powerCheck = new ARSRollPower(defenderActor, power, undefined, '', this.actor.getRollData(), {
-                event: this.options?.event,
-                skipSitiational: this.options?.event?.ctrlKey,
-            });
-            const defenderRoll = await powerCheck.rollPower();
-            const defenderSuccessCheck = defenderRoll.success ? defenderRoll.checkDiff : false;
+            // Initialize defender roll
+            let defenderRoll;
 
-            let result;
-            if (attackerSuccessCheck && defenderSuccessCheck) {
-                result = attackerSuccessCheck > defenderSuccessCheck ? 'attacker-wins' : 'defender-wins';
-            } else if (attackerSuccessCheck && !defenderSuccessCheck) {
-                result = 'attacker-wins';
-            } else {
-                result = 'defender-wins';
+            // If psionic, perform the defender's roll and manage PSP
+            if (isPsionic && bestDefensePower) {
+                defenderRoll = await new ARSRollPower(defenderActor, bestDefensePower).rollPower();
+
+                // Subtract PSP for the defender's power use if it hasn't been subtracted yet this round
+                // const cost = bestDefensePower.system.powercost || 0;
+                // const defenderPSP = Math.max(0, defenderActor.system.psionics.psp.value - cost);
+                // await defenderActor.update({ 'system.psionics.psp.value': defenderPSP });
             }
 
-            results.push(result);
-
-            // Add this contest's result to the chat content
-            chatContent += `<p><strong>${this.actor.name}</strong> (attacker) vs <strong>${defenderActor.name}</strong> (defender): ${result}</p>`;
+            // Resolve psychic contest
+            await ARSPsionics.addPsychicCombatEffect(defenderActor, attackerRoll, defenderRoll);
         }
 
-        // Send all results to chat
-        ChatMessage.create({
-            content: chatContent,
-            speaker: ChatMessage.getSpeaker({ actor: this.actor }),
-        });
-
-        return results;
+        return this;
     }
 
     async rollPower() {

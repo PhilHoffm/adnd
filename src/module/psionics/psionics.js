@@ -16,6 +16,44 @@ export class ARSPsionics {
         return this.actor && this.targets > 0 && this.power?.system.isAttackMode;
     }
 
+    static attackDefenseModifiers = {
+        mindthrust: {
+            mindblank: 5,
+            thoughtshield: -2,
+            mentalbarrier: -4,
+            intellectfortress: -4,
+            towerofironwill: -5,
+        },
+        egowhip: {
+            mindblank: 5,
+            thoughtshield: 0,
+            mentalbarrier: -3,
+            intellectfortress: -4,
+            towerofironwill: -3,
+        },
+        idinsinuation: {
+            mindblank: -3,
+            thoughtshield: 2,
+            mentalbarrier: 4,
+            intellectfortress: 1,
+            towerofironwill: -3,
+        },
+        psychiccrush: {
+            mindblank: 1,
+            thoughtshield: -3,
+            mentalbarrier: -1,
+            intellectfortress: -3,
+            towerofironwill: -4,
+        },
+        psionicblast: {
+            mindblank: 2,
+            thoughtshield: 3,
+            mentalbarrier: 0,
+            intellectfortress: -1,
+            towerofironwill: -2,
+        },
+    };
+
     // get inherent potential - the initial base PSP for a character
     static getInherentPotential(actor) {
         const { wis, con, int } = actor.system.abilities;
@@ -72,9 +110,16 @@ export class ARSPsionics {
             return defenseEffect;
         });
 
+        const contactPowers = actor.getActiveEffects().filter((effect) => {
+            const psionicsFlag = effect.flags?.psionics;
+            const contactPower = psionicsFlag && psionicsFlag.contactPower === true;
+            return contactPower;
+        });
+
         return {
             maintainedPowers,
             defensePowers,
+            contactPowers,
         };
     }
 
@@ -102,9 +147,13 @@ export class ARSPsionics {
 
         // Generate chat message content
         const speaker = ChatMessage.getSpeaker({ actor: actor });
-        const details = `<div class="pwr-details">${isMaintain ? `Maintenance Cost ${powerCost} ${time}` : `Recovering ${powerCost} ${time}`}</div>`;
+        const details = `<div class="pwr-details">${
+            isMaintain ? `Maintenance Cost ${powerCost} ${time}` : `Recovering ${powerCost} ${time}`
+        }</div>`;
         const insuffecientPSP =
-            isMaintain && currentPSP - powerCost < 0 ? `<div class="use-pwr-insuffecient"><span>You have insufficient PSP</span></div>` : '';
+            isMaintain && currentPSP - powerCost < 0
+                ? `<div class="use-pwr-insuffecient"><span>You have insufficient PSP</span></div>`
+                : '';
 
         const msg = `${details}${insuffecientPSP}`;
 
@@ -125,8 +174,8 @@ export class ARSPsionics {
         const hasSufficientPSP = psp >= cost;
         const title = `<h3 class="pwr-chat-output-header">Activate <b>${powerName}</b></h3>`;
         const msg = hasSufficientPSP
-            ? `<b>${actor.name}</b> has activated <b>${powerName}</b> psionic defense.`
-            : `<b>${actor.name}</b> has insufficient PSP to activate <b>${powerName}</b>.`;
+            ? `<div class="pwr-details"><b>${actor.name}</b> has activated <b>${powerName}</b> psionic defense.</div>`
+            : `<div class="pwr-details"><b>${actor.name}</b> has insufficient PSP to activate <b>${powerName}</b>.</div>`;
 
         // If sufficient PSP, create the effect
         if (hasSufficientPSP) {
@@ -154,6 +203,94 @@ export class ARSPsionics {
         utilitiesManager.chatMessage(speaker, title, msg, icon);
     }
 
+    // psychic contest automation
+    static async addPsychicCombatEffect(defendingActor, attackerRoll = {}, defenderRoll = {}) {
+        const { isPsionic, closedMind } = defendingActor.system.psionics;
+        const {
+            success: attackerSuccess,
+            checkDiff: attackerCheckDiff,
+            checkTarget: attackerCheckTarget,
+            result: attackerResult,
+            actor: attackerActor,
+            power: attackerPower,
+        } = attackerRoll;
+
+        const {
+            success: defenderSuccess = false,
+            checkDiff: defenderCheckDiff = 0,
+            checkTarget: defenderCheckTarget = 0,
+            result: defenderResult = 0,
+            actor: defenderActor = defendingActor,
+            power: defenderPower = { name: 'No Defense' },
+        } = defenderRoll || {};
+
+        let contactMessage = 'Psychic Attack Failed';
+        let effectLabel = '';
+        let tangentLabel = '';
+        let currentClosedMind = closedMind;
+        const speaker = ChatMessage.getSpeaker({ actor: defendingActor });
+
+        // Helper function to create or update the effect
+        const applyEffect = async (label, tangent) => {
+            await defendingActor.deleteEmbeddedDocuments(
+                'ActiveEffect',
+                defendingActor.effects.filter(effect => effect.label === 'Telepathic Tangent').map(e => e.id)
+            );
+
+            const existingEffect = defendingActor.effects.find(effect => effect.label === label);
+            if (existingEffect) {
+                await existingEffect.update({
+                    icon: 'icons/magic/perception/third-eye-blue-red.webp',
+                    origin: defendingActor.uuid,
+                    disabled: false,
+                    flags: { psionics: { contactPower: true, tangentLabel: tangent } },
+                });
+            } else {
+                await defendingActor.createEmbeddedDocuments('ActiveEffect', [{
+                    label,
+                    icon: 'icons/magic/perception/third-eye-blue-red.webp',
+                    origin: defendingActor.uuid,
+                    disabled: false,
+                    changes: [],
+                    flags: { psionics: { contactPower: true, tangentLabel: tangent } },
+                }]);
+            }
+        };
+
+        // Directly apply contact effect if non-psionic and attack successful
+        if (!isPsionic && attackerSuccess) {
+            await applyEffect('Telepathic Contact', 'Full Contact');
+            contactMessage = 'Telepathic Contact Automatically Established';
+        } else if (isPsionic) {
+            if (attackerSuccess && (!defenderSuccess || attackerCheckDiff < defenderCheckDiff)) {
+                currentClosedMind = Math.max(0, currentClosedMind - 1);
+                await defendingActor.update({ 'system.psionics.closedMind': currentClosedMind });
+                effectLabel = currentClosedMind === 0 ? 'Telepathic Contact' : 'Telepathic Tangent';
+                tangentLabel = currentClosedMind === 2 ? '1 Finger' : currentClosedMind === 1 ? '2 Fingers' : 'Full Contact';
+                contactMessage = currentClosedMind === 0 ? 'Telepathic Contact Established' : 'Telepathic Tangent Established';
+                await applyEffect(effectLabel, tangentLabel);
+            }
+        }
+
+        // Prepare the chat message
+        const msg = `
+            <div class="pwr-details">${attackerActor.name} <b>attacks</b> ${defenderActor.name}</div>
+            <div class="pwr-details">${attackerPower.name} <b>vs</b> ${defenderPower.name}</div>
+            ${defenderRoll && isPsionic ? `
+            <div class="pwr-details">${attackerActor.name} - Target: ${attackerCheckTarget}, Roll: ${attackerResult}, Check Diff: ${attackerCheckDiff}</div>
+            <div class="pwr-details">${defenderActor.name} - Target: ${defenderCheckTarget}, Roll: ${defenderResult}, Check Diff: ${defenderCheckDiff !== false ? defenderCheckDiff : 'N/A'}</div>` : ''}
+            <div class="pwr-details">${contactMessage}</div>
+        `;
+
+        // Send the chat message
+        utilitiesManager.chatMessage(
+            speaker,
+            `<h3 class="pwr-chat-output-header"><b>${contactMessage}</b></h3>`,
+            msg,
+            'icons/magic/perception/third-eye-blue-red.webp'
+        );
+    }
+
     // use power message
     static async broadcastUsePower(actor, power) {
         const speaker = ChatMessage.getSpeaker({ actor });
@@ -164,7 +301,8 @@ export class ARSPsionics {
         } = power;
         const currentPSP = actor.system.psionics.psp.value;
         const title = `<h3 class="pwr-chat-output-header">Use <b>${powerName}</b></h3>`;
-        const insufficientPSPMessage = currentPSP < powerCost ? `<div class="use-pwr-insuffecient"><span>You have insufficient PSP</span></div>` : '';
+        const insufficientPSPMessage =
+            currentPSP < powerCost ? `<div class="use-pwr-insuffecient"><span>You have insufficient PSP</span></div>` : '';
         const msg = `
             <div class="pwr-details"><span>PSP Cost: ${powerCost}</span></div>
             <div class="pwr-details"><span>Maintenance Cost: ${maintenance}</span></div>

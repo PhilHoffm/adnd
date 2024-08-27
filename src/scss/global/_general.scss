@@ -213,7 +213,8 @@ img {
 
 .ability-score {
     input.glow-box {
-        box-shadow: rgba(255, 178, 35, 0.4) 0px 0px 0px 2px, rgba(212, 178, 84, 0.65) 0px 4px 6px -1px, rgba(255, 153, 0, 0.08) 0px 1px 0px inset;
+        box-shadow: rgba(255, 178, 35, 0.4) 0px 0px 0px 2px, rgba(212, 178, 84, 0.65) 0px 4px 6px -1px,
+            rgba(255, 153, 0, 0.08) 0px 1px 0px inset;
         border: 1px dashed black;
     }
 }
@@ -274,18 +275,27 @@ img {
         }
     }
     .maintained-effect-list > .general-header {
-        background-color: var(--ars_failure_header_red) !important;
+        background-color: var(--ars_action_title) !important;
         text-align: center;
         font-weight: bold;
         padding: 3px;
         border-radius: 5px;
-        padding: 8px;
+    }
+    .maintained-effect-list > .general-header.psionic-defenses {
+        background-color: var(--ars_action_title) !important;
+    }
+    .maintained-effect-list > .general-header.telepathic-contact {
+        background-color: var(--ars_action_title) !important;
     }
     .maintained-effect-list {
         ul {
             padding: 0;
             margin: 0;
         }
+    }
+
+    .general-header.telepathic-contact {
+        // background: var(--ars_gray) !important;
     }
 }
 

@@ -653,7 +653,8 @@
             "defenses": "Defenses",
             "used": "Total psionic powers on character",
             "maintained": "Maintaining Power or PSP Recovery",
-            "activedefenses": "Active Defenses"
+            "activedefenses": "Active Defenses",
+            "contact": "Telepathic Contact"
         },
         "race": "Race",
         "range": "Range",

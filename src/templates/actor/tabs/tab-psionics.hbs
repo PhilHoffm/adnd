@@ -86,7 +86,7 @@
     {{!-- defense modes active --}}
     {{#if this.actor.system.defensePowers}}
     <div class="maintained-effect-list container-border">
-        <div class="general-header ars_clps{{#if (getViewState @root.actor.id (concat 'powers-' tab))}} ars_clps_on{{/if}}"
+        <div class="general-header psionic-defenses ars_clps{{#if (getViewState @root.actor.id (concat 'powers-' tab))}} ars_clps_on{{/if}}"
             data-vs-control="powers-{{tab}}">
             {{ localize 'ARS.psionics.activedefenses' }}
         </div>
@@ -95,7 +95,7 @@
                 <div class="item-name" style="flex: 1;">Name</div>
                 <div style="flex: 1;">Elapsed Time</div>
                 <div style="flex: 1;"></div>
-                <div style="flex: 1;"></div>
+                <div style="flex: .4;"></div>
             </div>
             <ul class="maintained-list">
                 {{#each this.actor.system.defensePowers as |effect|}}
@@ -127,49 +127,35 @@
     </div>
     {{/if}}
 
-     {{!-- maintained powers dashboard --}}
-    {{#if this.actor.system.maintenancePowerEffects}}
+    {{!-- telepathic dashboard --}}
+    {{#if this.actor.system.contactPowers}}
     <div class="maintained-effect-list container-border">
-        <div class="general-header ars_clps{{#if (getViewState @root.actor.id (concat 'powers-' tab))}} ars_clps_on{{/if}}"
+        <div class="general-header telepathic-contact ars_clps{{#if (getViewState @root.actor.id (concat 'powers-' tab))}} ars_clps_on{{/if}}"
             data-vs-control="powers-{{tab}}">
-            {{ localize 'ARS.psionics.maintained' }}
+            {{ localize 'ARS.psionics.contact' }}
         </div>
         <div class="item-list ars_clps_container">
-            {{!-- todo: create effect from here --}}
-            {{!-- <li class="general-subheader flexrow ars_clps" data-effect-type="{{section.type}}">
-                <div style="flex-grow:2;" class="effect-name flexrow">Name</div>
-                <div class="effect-source">Source</div>
-                <div class="item-controls effect-controls flexrow">
-                    <a class="effect-control" data-action="create" data-tooltip='Create'> <i class="fas fa-plus"></i>Add</a>
-                </div>
-            </li> --}}
-
             <div class="general-subheader flexrow">
                 <div class="item-name" style="flex: 1;">Name</div>
-                <div style="flex: 1;">Cost</div>
+                <div style="flex: 1;">Tangent(s)</div>
                 <div style="flex: 1;">Elapsed Time</div>
                 <div style="flex: 1;"></div>
             </div>
-
             <ul class="maintained-list">
-                {{#each this.actor.system.maintenancePowerEffects as |effect|}}
-                {{#if effect.isVisible}}
+                {{#each this.actor.system.contactPowers as |effect|}}
                 <li class="item effect flexrow" data-effect-id="{{effect.id}}" data-id="{{effect.id}}" data-effect-uuid="{{effect.uuid}}">
                     <img class="item-image" src="{{effect.img}}" />
                     <div class="item-name effect-name flexrow" style="flex: 2; text-align: left;">
                         <div class="text-trunc">{{effect.name}}</div>
                     </div>
                     <div class="effect-source text-trunc" data-tooltip="{{effect.formula}}" style="flex: 1; text-align: left;">
-                        {{effect.formula}} / {{effect.rate}} {{effect.cycle}}
+                        {{effect.flags.psionics.tangentLabel}}
                     </div>
                     <div class="effect-source text-trunc" data-tooltip="{{effect.rate}} {{effect.cycle}}" style="flex: 1;">
                         {{effect.calculateEffectDuration}}
                     </div>
                     <div class="effect-source text-trunc" style="flex: 1;">
                     </div>
-                    {{#if (eq section.type 'temporary')}}
-                    <div class="effect-source text-trunc">{{displayDuration effect}}</div>
-                    {{/if}}
                     <div class="item-controls effect-controls flexrow" style="flex: 1;">
                         <a class="effect-control" data-action="toggle" data-tooltip='Toggle'>
                             <i style="margin-right:5px;" class="fas {{#if effect.disabled}}fa-toggle-off{{else}}fa-toggle-on{{/if}}"></i>
@@ -182,7 +168,6 @@
                         </a>
                     </div>
                 </li>
-                {{/if}}
                 {{/each}}
             </ul>
 
@@ -190,6 +175,7 @@
     </div>
     {{/if}}
 
+    {{!-- psionic powers --}}
     {{#each this.actor.system.psionicsSorted as |item id|}}
     <div class="">
         <div class="general-header ars_clps{{#if (getViewState @root.actor.id (concat 'powers-' tab))}} ars_clps_on{{/if}}"

@@ -498,19 +498,17 @@ export async function chatAction(event) {
             break;
 
         case 'power-roll':
-            // const oPsionics = new ARSPsionics(sourceActor, sourceItem);
-            // if (oPsionics.isPsychicContent) {
-            //     // #psionic
-            //     await new ARSDice(sourceToken ?? sourceActor, sourceItem, {
-            //         event: event,
-            //     }).makePsychicContentRoll();
-            // }
-            // else {
             // #psionic
-            await new ARSDice(sourceToken ?? sourceActor, sourceItem, {
-                event: event,
-            }).makePowerRoll();
-            // }
+            const oPsionics = new ARSPsionics(sourceActor, sourceItem);
+            if (oPsionics.isPsychicContent) {
+                await new ARSDice(sourceToken ?? sourceActor, sourceItem, {
+                    event: event,
+                }).makePsychicContentRoll();
+            } else {
+                await new ARSDice(sourceToken ?? sourceActor, sourceItem, {
+                    event: event,
+                }).makePowerRoll();
+            }
             break;
 
         case 'cast-roll':

@@ -749,7 +749,8 @@ export class ARSActorSheet extends ActorSheet {
             btnCreateItem = html.find('.item-create'),
             btnLearnMagic = html.find('.btn-learn-magic'),
             itemBulkSelect = html.find('.item-image'),
-            inputPsp = html.find('.psp-input');
+            inputPsp = html.find('.psp-input'),
+            btnPsi = html.find('.psi.button');
 
         // #psionic
         // Add blur event listeners to the inputs
@@ -760,6 +761,12 @@ export class ARSActorSheet extends ActorSheet {
 
             // Update the actor with the new value
             this.actor.update({ [path]: value });
+        });
+
+        // reset the mind!
+        btnPsi.click((event) => {
+            ui.notifications.info('Closed Mind is not reset');
+            this.actor.update({ 'system.psionics.closedMind': 3 });
         });
 
         // do this so the search box is default collapsed view
