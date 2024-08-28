@@ -176,12 +176,13 @@ export class ARSDice {
     async makePowerRoll(skipSituational) {
         const actor = this.actor;
         const power = this.power;
-        const usePsionics1e = game.settings.get('ars', 'usePsionics1e');
+        const usePsionics1e = game.settings.get('ars', 'systemVariant') !== '2';
         const powerCost = power.system.powercost;
         const currentPSP = actor.system.psionics.psp.value;
+        const skipSitiational = usePsionics1e || this.options?.event?.ctrlKey;
         const powerCheck = new ARSRollPower(this.token ? this.token : actor, power, undefined, '', this.actor.getRollData(), {
             event: this.options?.event,
-            skipSitiational: this.options?.event?.ctrlKey,
+            skipSitiational: skipSitiational,
         });
 
         const powerRolled = await powerCheck.getMods(skipSituational);
@@ -201,11 +202,16 @@ export class ARSDice {
 
         // first edition psionics, there is no roll
         if (usePsionics1e) {
-            // result psp drain
-            const path = `system.psionics.psp.value`;
-            const cost = powerCost;
-            const newValue = Math.max(0, currentPSP - cost);
-            actor.update({ [path]: newValue });
+            const currentPSPAttack = actor.system.psionics.pspattack.value;
+            const powerCostAttack = power.system.powerCostAttack;
+            const newValueAttack = Math.max(0, currentPSPAttack - powerCostAttack);
+            const currentPSPDefense = actor.system.psionics.pspdefense.value;
+            const powerCostDefense = power.system.powerCostDefense;
+            const newDefenseAttack = Math.max(0, currentPSPDefense - powerCostDefense);
+            await actor.update({
+                'system.psionics.pspattack.value': newValueAttack,
+                'system.psionics.pspdefense.value': newDefenseAttack,
+            });
             return;
         }
 

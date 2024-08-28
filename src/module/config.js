@@ -660,6 +660,10 @@ ARS.selectEffectKeys = [
     // #psionic
     { name: 'system.psionics.psp.base', mode: CONST.ACTIVE_EFFECT_MODES.OVERRIDE, value: '1' },
     { name: 'system.psionics.psp.value', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '1' },
+    { name: 'system.psionics.pspattack.base', mode: CONST.ACTIVE_EFFECT_MODES.OVERRIDE, value: '1' },
+    { name: 'system.psionics.pspattack.value', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '1' },
+    { name: 'system.psionics.pspdefense.base', mode: CONST.ACTIVE_EFFECT_MODES.OVERRIDE, value: '1' },
+    { name: 'system.psionics.pspdefense.value', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '1' },
 
     { name: 'system.mods.ac.base', mode: CONST.ACTIVE_EFFECT_MODES.DOWNGRADE, value: '8' },
     { name: 'system.mods.ac.value', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '1' },
@@ -3424,6 +3428,7 @@ ARS.specialistAttacksPerRound = {
 ARS.psionics = {
     disciplines: {
         generic: 'Generic',
+        discipline: 'Discipline',
         attack: 'Attack',
         defense: 'Defense',
         clairsentience: 'Clairsentience',

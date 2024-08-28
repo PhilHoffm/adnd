@@ -38,13 +38,21 @@
             <div class="grid-container spell-details">
 
                 {{!-- power score --}}
-                <div class="grid-item" data-tooltip="Power score"><strong>Score:</strong>
+                <div class="grid-item hide-1e" data-tooltip="Power score"><strong>Score:</strong>
                     {{localize (concat "ARS.abilityTypes." item.system.ability "abbr")}}
                     {{math (lookup (lookup this.sourceActor.system.abilities item.system.ability) 'value') '+' item.system.abilityMod}}
                 </div>
 
                 {{!-- power cost --}}
-                <div class="grid-item" data-tooltip="{{item.system.powercost}}"><strong>Cost:</strong> {{item.system.powercost}}
+                <div class="grid-item hide-1e" data-tooltip="{{item.system.powercost}}"><strong>Cost:</strong> {{item.system.powercost}}
+                </div>
+
+                {{!-- power cost attack --}}
+                <div class="grid-item hide-2e" data-tooltip="{{item.system.powerCostAttack}}"><strong>Atk Cost:</strong> {{item.system.powerCostAttack}}
+                </div>
+
+                {{!-- power cost defense --}}
+                <div class="grid-item hide-2e" data-tooltip="{{item.system.powerCostDefense}}"><strong>Def Cost:</strong> {{item.system.powerCostDefense}}
                 </div>
 
                 {{!-- prep --}}

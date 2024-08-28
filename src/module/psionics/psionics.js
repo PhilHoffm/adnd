@@ -35,6 +35,14 @@ export class ARSPsionics {
         return 10 + modifier;
     }
 
+    // get starting psp for psionics in 1e
+    static getStartingPsp1e(actor) {
+        return {
+            pspAttack: 50,
+            pspDefense: 50,
+        };
+    }
+
     // get all effects on the actor relevant to maintaining a power or recovery
     static async getMaintainedPowerEffects(actor) {
         const ongoingEffects = actor.getActiveEffects().filter((effect) => {
@@ -88,32 +96,46 @@ export class ARSPsionics {
         const isMaintain = type === 'maintain';
         const time = `per ${cycle}`;
         const title = `<h3>${isMaintain ? `Maintaining <b>${powerName}</b>` : 'Recovering PSP'}</h3>`;
+
         const roll = new ARSRoll(_formula, actor.getRollData());
         await roll.roll();
         const powerCost = roll.total;
 
-        if (isNaN(powerCost)) {
-            throw new Error('Invalid PSP Cost - Not a Valid Number');
+        if (isNaN(powerCost)) throw new Error('Invalid PSP Cost - Not a Valid Number');
+
+        const usePsionics1e = game.settings.get('ars', 'systemVariant') !== '2';
+        let insuffecientPSPMessage = '';
+
+        if (usePsionics1e) {
+            const dividedCost = powerCost / 2;
+            const currentPSPAttack = actor.system.psionics.pspattack.value;
+            const currentPSPDefense = actor.system.psionics.pspdefense.value;
+
+            const newPSPAttack = isMaintain ? Math.max(0, currentPSPAttack - dividedCost) : Math.min(actor.system.psionics.pspattack.base, currentPSPAttack + dividedCost);
+            const newPSPDefense = isMaintain ? Math.max(0, currentPSPDefense - dividedCost) : Math.min(actor.system.psionics.pspdefense.base, currentPSPDefense + dividedCost);
+
+            await actor.update({
+                'system.psionics.pspattack.value': newPSPAttack,
+                'system.psionics.pspdefense.value': newPSPDefense,
+            });
+
+            if (isMaintain && (currentPSPAttack < dividedCost || currentPSPDefense < dividedCost)) {
+                insuffecientPSPMessage = `<div class="use-pwr-insuffecient"><span>You have insufficient PSP</span></div>`;
+            }
+        } else {
+            const currentPSP = actor.system.psionics.psp.value;
+            const newPSP = isMaintain ? Math.max(0, currentPSP - powerCost) : Math.min(currentPSP + powerCost, actor.system.psionics.psp.base);
+
+            await actor.update({ 'system.psionics.psp.value': newPSP });
+
+            if (isMaintain && currentPSP < powerCost) {
+                insuffecientPSPMessage = `<div class="use-pwr-insuffecient"><span>You have insufficient PSP</span></div>`;
+            }
         }
 
-        // Current and new PSP calculations
-        const currentPSP = actor.system.psionics.psp.value;
-        const newPSP = Math.max(currentPSP + powerCost, 0);
-
-        // Update the actor's PSP value
-        await actor.update({ 'system.psionics.psp.value': newPSP });
-
-        // Generate chat message content
-        const speaker = ChatMessage.getSpeaker({ actor: actor });
-        const details = `<div class="pwr-details">${
-            isMaintain ? `Maintenance Cost ${powerCost} ${time}` : `Recovering ${powerCost} ${time}`
-        }</div>`;
-        const insuffecientPSP =
-            isMaintain && currentPSP - powerCost < 0
-                ? `<div class="use-pwr-insuffecient"><span>You have insufficient PSP</span></div>`
-                : '';
-
-        const msg = `${details}${insuffecientPSP}`;
+        const speaker = ChatMessage.getSpeaker({ actor });
+        const details = `<div class="pwr-details">${isMaintain ? `Maintenance Cost ${powerCost} ${time}` : `Recovering ${powerCost} ${time}`}</div>`;
+        const msg = `${details}${insuffecientPSPMessage}`;
 
         utilitiesManager.chatMessage(speaker, title, msg, '');
     }
@@ -163,23 +185,33 @@ export class ARSPsionics {
 
     // use power message
     static async broadcastUsePower(actor, power) {
+        const usePsionics1e = game.settings.get('ars', 'systemVariant') !== '2';
         const speaker = ChatMessage.getSpeaker({ actor });
-        const {
-            name: powerName,
-            img: icon,
-            system: { powercost: powerCost, maintenance = 0 },
-        } = power;
-        const currentPSP = actor.system.psionics.psp.value;
-        const title = `<h3 class="pwr-chat-output-header">Use <b>${powerName}</b></h3>`;
-        const insufficientPSPMessage =
-            currentPSP < powerCost ? `<div class="use-pwr-insuffecient"><span>You have insufficient PSP</span></div>` : '';
-        const msg = `
-            <div class="pwr-details"><span>PSP Cost: ${powerCost}</span></div>
-            <div class="pwr-details"><span>Maintenance Cost: ${maintenance}</span></div>
-            ${insufficientPSPMessage}
-            <div class="non-owner-only-view">${game.i18n.localize('ARS.unknownAction')}</div>
-        `.trim();
+        const { name: powerName, img: icon, system: { powercost, powerCostAttack, powerCostDefense, maintenance = 0 } } = power;
 
+        const { value: currentPSP } = actor.system.psionics.psp;
+        const { value: currentPSPAttack } = actor.system.psionics.pspattack;
+        const { value: currentPSPDefense } = actor.system.psionics.pspdefense;
+
+        const title = `<h3 class="pwr-chat-output-header">Use <b>${powerName}</b></h3>`;
+        const maintain = `<div class="pwr-details"><span>Maintenance Cost: ${maintenance}</span></div>`;
+
+        let msg = '';
+        let insufficientMessage = '';
+        if (usePsionics1e) {
+            msg = `<div class="pwr-details hide-2e"><span>PSP Atk Cost: ${powerCostAttack}</span></div>
+                   <div class="pwr-details hide-2e"><span>PSP Def Cost: ${powerCostDefense}</span></div>`;
+
+            insufficientMessage = [
+                currentPSPAttack < powerCostAttack ? `<div class="use-pwr-insuffecient hide-2e"><span>You have insufficient Attack PSP</span></div>` : '',
+                currentPSPDefense < powerCostDefense ? `<div class="use-pwr-insuffecient hide-2e"><span>You have insufficient Defense PSP</span></div>` : ''
+            ].join('');
+        } else {
+            msg = `<div class="pwr-details"><span>PSP Cost: ${powercost}</span></div>`;
+            insufficientMessage = currentPSP < powercost ? `<div class="use-pwr-insuffecient hide-1e"><span>You have insufficient PSP</span></div>` : '';
+        }
+
+        msg = `${msg}${insufficientMessage}${maintain}<div class="non-owner-only-view">${game.i18n.localize('ARS.unknownAction')}</div>`.trim();
         utilitiesManager.chatMessage(speaker, title, msg, icon);
     }
 
@@ -272,9 +304,19 @@ export class ARSPsionics {
         const msg = `
             <div class="pwr-details">${attackerActor.name} <b>attacks</b> ${defenderActor.name}</div>
             <div class="pwr-details">${attackerPower.name} <b>vs</b> ${defenderPower.name}</div>
-            ${defenderRoll && isPsionic ? `
-            <div class="pwr-details">${attackerActor.name} - Target: ${attackerCheckTarget}, Roll: ${attackerResult}, Check Diff: ${attackerCheckDiff}</div>
-            <div class="pwr-details">${defenderActor.name} - Target: ${defenderCheckTarget}, Roll: ${defenderResult}, Check Diff: ${defenderCheckDiff !== false ? defenderCheckDiff : 'N/A'}</div>` : ''}
+            ${
+                defenderRoll && isPsionic
+                    ? `
+            <div class="pwr-details">${
+                attackerActor.name
+            } - Target: ${attackerCheckTarget}, Roll: ${attackerResult}, Check Diff: ${attackerCheckDiff}</div>
+            <div class="pwr-details">${
+                defenderActor.name
+            } - Target: ${defenderCheckTarget}, Roll: ${defenderResult}, Check Diff: ${
+                          defenderCheckDiff !== false ? defenderCheckDiff : 'N/A'
+                      }</div>`
+                    : ''
+            }
             <div class="pwr-details">${contactMessage}</div>
         `;
 

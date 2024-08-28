@@ -327,6 +327,18 @@ export class actorDataSchema extends arsBaseDataModel {
                     min: new fields.NumberField({ require: true, initial: 0, default: 0 }),
                     max: new fields.NumberField({ require: true, initial: 0, default: 0 }),
                 }),
+                pspattack: new fields.SchemaField({
+                    base: new fields.NumberField({ require: true, initial: 0, default: 0 }),
+                    value: new fields.NumberField({ require: true, initial: 0, default: 0 }),
+                    min: new fields.NumberField({ require: true, initial: 0, default: 0 }),
+                    max: new fields.NumberField({ require: true, initial: 0, default: 0 }),
+                }),
+                pspdefense: new fields.SchemaField({
+                    base: new fields.NumberField({ require: true, initial: 0, default: 0 }),
+                    value: new fields.NumberField({ require: true, initial: 0, default: 0 }),
+                    min: new fields.NumberField({ require: true, initial: 0, default: 0 }),
+                    max: new fields.NumberField({ require: true, initial: 0, default: 0 }),
+                }),
                 isPsionic: new fields.BooleanField({ require: true, initial: false, default: false }),
                 isWildTalent: new fields.BooleanField({ require: true, initial: false, default: false }),
             }),

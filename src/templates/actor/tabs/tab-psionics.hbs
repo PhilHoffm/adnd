@@ -10,13 +10,13 @@
 
     {{!-- power totals w/ validation? --}}
     <div class="power-totals container-border" style="text-align: right;" data-tooltip="{{ localize 'ARS.psionics.used' }}">
-        <span class="total-disciplines{{#if this.actor.powerSummary.invalid.disciplines}} psi-invalid-total{{/if}}"><b>Diciplines:</b>
+        <span class="total-disciplines hide-1e{{#if this.actor.powerSummary.invalid.disciplines}} psi-invalid-total{{/if}}"><b>Diciplines:</b>
             <a>{{this.actor.powerSummary.summary.totalDisciplines}}</a></span>
         <span class="total-sciences{{#if this.actor.powerSummary.invalid.sciences}} psi-invalid-total{{/if}}"><b>Sciences:</b>
             <a>{{this.actor.powerSummary.summary.totalSciences}}</a></span>
         <span class="total-devotions{{#if this.actor.powerSummary.invalid.devotions}} psi-invalid-total{{/if}}"><b>Devotions:</b>
             <a>{{this.actor.powerSummary.summary.totalDevotions}}</a></span>
-        <span class="total-defenses{{#if this.actor.powerSummary.invalid.defenses}} psi-invalid-total{{/if}}"><b>Defenses:</b>
+        <span class="total-defenses hide-1e{{#if this.actor.powerSummary.invalid.defenses}} psi-invalid-total{{/if}}"><b>Defenses:</b>
             <a>{{this.actor.powerSummary.summary.totalDefenseModes}}</a></span>
     </div>
 
@@ -189,9 +189,11 @@
             <div class="general-subheader flexrow">
                 <div class="item-name">Name</div>
                 <div>Category</div>
-                <div>Power Score</div>
+                <div class="hide-1e">Power Score</div>
                 <div>Maintenance</div>
-                <div>PSP Cost</div>
+                <div class="hide-1e">PSP Cost</div>
+                <div class="hide-2e">PSP Atk</div>
+                <div class="hide-2e">PSP Def</div>
                 <div class="item-controls"></div>
             </div>
             {{#each this}}
@@ -219,7 +221,7 @@
                 <div class="item-details text-trunc">{{this.system.powerCategory}}</div>
 
                 {{!-- power score --}}
-                <div class="text-trunc">
+                <div class="text-trunc hide-1e">
                     {{localize (concat "ARS.abilityTypes." this.system.ability "abbr")}}
                     {{math (lookup (lookup @root.system.abilities this.system.ability) 'value') '+' this.system.abilityMod}}
                 </div>
@@ -228,7 +230,9 @@
                 <div class="item-details text-trunc">{{this.system.maintenance}}</div>
 
                 {{!-- psp cost --}}
-                <div class="item-details text-trunc">{{this.system.powercost}}</div>
+                <div class="item-details text-trunc hide-1e">{{this.system.powercost}}</div>
+                <div class="item-details text-trunc hide-2e">{{this.system.powerCostAttack}}</div>
+                <div class="item-details text-trunc hide-2e">{{this.system.powerCostDefense}}</div>
 
                 {{!-- controls --}}
                 <div class="item-controls">

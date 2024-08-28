@@ -736,7 +736,7 @@ export default function () {
         // console.log("hooks.js updateSetting", { setting, value, diff, id })
         // initLibrary.buildPackItemList();
         const usePsionics = game.settings.get('ars', 'usePsionics');
-        const psionicsMiscOptions = setting.key === 'ars.usePsionics1e' || setting.key === 'ars.usePsionicsContest';
+        const psionicsMiscOptions = setting.key === 'ars.usePsionicsContest';
 
         if (setting.key === 'ars.systemVariant') {
             const variant = game.settings.get('ars', 'systemVariant');

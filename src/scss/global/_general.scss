@@ -302,12 +302,16 @@ img {
 // 1e psionic tweaks
 [data-system-variant='0'],
 [data-system-variant='1'] {
-    .total-disciplines,
-    .total-defenses {
-        display: none;
+    .hide-1e {
+        display: none !important;
     }
     .psi-invalid-total a {
         color: rgb(25, 24, 19) !important;
+    }
+}
+[data-system-variant='2'] {
+    .hide-2e {
+        display: none !important;
     }
 }
 

@@ -4,7 +4,7 @@
     <div class="flexrow combat-box">
 
         {{!-- psp --}}
-        <div class="flexrow stat-container psp-container">
+        <div class="flexrow stat-container psp-container hide-1e">
 
             {{!-- psp main output --}}
             <label class="icon" data-tooltip="Total PSP">
@@ -36,11 +36,77 @@
             </div>
         </div>
 
+        {{!-- psp attack --}}
+        <div class="flexrow stat-container psp-container hide-2e">
+
+            {{!-- psp main output --}}
+            <label class="icon" data-tooltip="Total PSP">
+                <div>{{ localize 'ARS.psionics.pspattack' }}</div>
+                <div class="psp-value">{{actor.system.psionics.pspattack.value}}</div>
+            </label>
+
+            {{!-- psp inputs and progress bar --}}
+            {{!-- {{#unless game.user.isGM}}readonly{{/unless}} lockout for later --}}
+            <div class="flexcol combat-stats-breakdown">
+                <div class="flexrow underline">
+                    <div>{{ localize 'Base' }}</div>
+                    <input class="psp-points-base psp-input" name="system.psionics.pspattack.base" type="number" value="{{actor.system.psionics.pspattack.base}}"
+                        min="0" oninput="this.value = this.value.replace(/[^0-9]/g, '');" />
+                </div>
+                <div class="flexrow">
+                    <div>{{ localize 'Current' }}</div>
+                    <input class="psp-points-value psp-input" name="system.psionics.pspattack.value" type="number"
+                        value="{{actor.system.psionics.pspattack.value}}" min="0" oninput="this.value = this.value.replace(/[^0-9]/g, '');" />
+                </div>
+
+                <div class="flexrow psp-bar">
+                    <div id="progress-container">
+                        <div id="progress-bar" style="{{progressBar actor.system.psionics.pspattack.value actor.system.psionics.pspattack.base}}">
+                            {{percentage actor.system.psionics.pspattack.value actor.system.psionics.pspattack.base}}%
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+         {{!-- psp defense --}}
+        <div class="flexrow stat-container psp-container hide-2e">
+
+            {{!-- psp main output --}}
+            <label class="icon" data-tooltip="Total PSP">
+                <div>{{ localize 'ARS.psionics.pspdefense' }}</div>
+                <div class="psp-value">{{actor.system.psionics.pspdefense.value}}</div>
+            </label>
+
+            {{!-- psp inputs and progress bar --}}
+            {{!-- {{#unless game.user.isGM}}readonly{{/unless}} lockout for later --}}
+            <div class="flexcol combat-stats-breakdown">
+                <div class="flexrow underline">
+                    <div>{{ localize 'Base' }}</div>
+                    <input class="psp-points-base psp-input" name="system.psionics.pspdefense.base" type="number" value="{{actor.system.psionics.pspdefense.base}}"
+                        min="0" oninput="this.value = this.value.replace(/[^0-9]/g, '');" />
+                </div>
+                <div class="flexrow">
+                    <div>{{ localize 'Current' }}</div>
+                    <input class="psp-points-value psp-input" name="system.psionics.pspdefense.value" type="number"
+                        value="{{actor.system.psionics.pspdefense.value}}" min="0" oninput="this.value = this.value.replace(/[^0-9]/g, '');" />
+                </div>
+
+                <div class="flexrow psp-bar">
+                    <div id="progress-container">
+                        <div id="progress-bar" style="{{progressBar actor.system.psionics.pspdefense.value actor.system.psionics.pspdefense.base}}">
+                            {{percentage actor.system.psionics.pspdefense.value actor.system.psionics.pspdefense.base}}%
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         {{!-- disciplines/sciences/devotes --}}
         <div class="flexrow stat-container" style="border-right: none; min-width: 169px;">
 
             {{!-- discipline total --}}
-            <label class="total-disciplines">
+            <label class="total-disciplines hide-1e">
                 <div>{{ localize 'ARS.psionics.disciplines' }}</div>
                 <div class="psp-discipline">{{actor.system.psionics.disciplines}}</div>
             </label>
@@ -55,7 +121,7 @@
                     <div>{{ localize 'ARS.psionics.devotions' }}</div>
                     <div>{{actor.system.psionics.devotions}}</div>
                 </div>
-                <div class="flexrow total-defenses">
+                <div class="flexrow total-defenses hide-1e">
                     <div>{{ localize 'ARS.psionics.defenses' }}</div>
                     <div>{{actor.system.psionics.defenseModes}}</div>
                 </div>

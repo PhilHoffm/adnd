@@ -2941,6 +2941,8 @@ export class ARSActorSheet extends ActorSheet {
         // #psionic
         let actor = this.actor;
         let curPSP = actor.system.psionics.psp.base || 0;
+        let curPSP_Atk = actor.system.psionics.pspattack.base || 0;
+        let curPSP_Def = actor.system.psionics.pspdefense.base || 0;
         let newPSP = 0;
         let disciplines = 0;
         let sciences = 0;
@@ -2982,6 +2984,10 @@ export class ARSActorSheet extends ActorSheet {
             'system.psionics.isPsionic': isPsionic,
             'system.psionics.psp.base': curPSP,
             'system.psionics.psp.value': curPSP,
+            'system.psionics.pspattack.base': curPSP_Atk,
+            'system.psionics.pspattack.value': curPSP_Atk,
+            'system.psionics.pspdefense.base': curPSP_Def,
+            'system.psionics.pspdefense.value': curPSP_Def,
             'system.psionics.disciplines': disciplines,
             'system.psionics.sciences': sciences,
             'system.psionics.devotions': devotions,

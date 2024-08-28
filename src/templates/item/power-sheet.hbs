@@ -1,10 +1,10 @@
 <form class="{{cssClass}}" autocomplete="off">
 
     {{!-- #psionic --}}
-    {{log "power-sheet, actor---->" actor}}
+    {{!-- {{log "power-sheet, actor---->" actor}}
     {{log "power-sheet, item---->" item}}
     {{log "power-sheet, data---->" data}}
-    {{log "power-sheet, this---->" this}}
+    {{log "power-sheet, this---->" this}} --}}
 
     {{> "systems/ars/templates/item/parts/item-header.hbs"}}
 
@@ -20,10 +20,12 @@
             {{!-- psp, maintenance, power score and range --}}
             <div class="item-titles">
                 <div class="item-header flexrow">
-                    <div class="power-start">PSP Cost</div>
+                    <div class="power-psp hide-1e">PSP Cost</div>
+                    <div class="power-psp hide-2e">PSP Attack Cost</div>
+                    <div class="power-psp hide-2e">PSP Defense Cost</div>
                     <div class="power-maintenance">Maintenance</div>
-                    <div class="power-powerscore">Power Score</div>
-                    <div class="power-powerscore" style="flex: .75;"></div>
+                    <div class="power-powerscore hide-1e">Power Score</div>
+                    <div class="power-powerscore hide-1e" style="flex: .75;"></div>
                     <div class="power-range">Range</div>
                 </div>
             </div>
@@ -31,8 +33,18 @@
                 <div class="power-header flexrow">
 
                     {{!-- initial psp cost --}}
-                    <div class="power-cost">
+                    <div class="power-cost hide-1e">
                         <input name="system.powercost" type="number" value="{{system.powercost}}" />
+                    </div>
+
+                    {{!-- initial attack psp cost --}}
+                    <div class="power-cost hide-2e">
+                        <input name="system.powerCostAttack" type="number" value="{{system.powerCostAttack}}" />
+                    </div>
+
+                    {{!-- initial defense psp cost --}}
+                    <div class="power-cost hide-2e">
+                        <input name="system.powerCostDefense" type="number" value="{{system.powerCostDefense}}" />
                     </div>
 
                     {{!-- maintenance --}}
@@ -41,14 +53,14 @@
                     </div>
 
                     {{!-- power score is ability + ability modifier --}}
-                    <div class="power-ability">
+                    <div class="power-ability hide-1e">
 
                         {{!-- ability score --}}
                         <select class="selector" name="system.ability">
                             {{selectOptions config.abilities selected=system.ability localize=true}}
                         </select>
                     </div>
-                    <div class="power-formula">
+                    <div class="power-formula hide-1e">
                         {{!-- modifier --}}
                         <input name="system.abilityMod" type="text" value="{{system.abilityMod}}" />
                     </div>
@@ -92,7 +104,8 @@
             {{!-- disciplines, category (science or devotion), is defense mode? --}}
             <div class="item-titles">
                 <div class="item-header flexrow">
-                    <div class="power-discipline">Discipline</div>
+                    <div class="power-discipline hide-1e">Discipline</div>
+                    <div class="power-discipline hide-2e">Power Group</div>
                     <div class="power-powerCategory">Category</div>
                 </div>
             </div>
@@ -108,7 +121,7 @@
             </div>
 
             {{!-- telepathic attack/defense bit --}}
-            <div class="power-telepathic-types" style="margin: 5px 0px 5px 0px;">
+            <div class="power-telepathic-types hide-1e" style="margin: 5px 0px 5px 0px;">
                 <div><input type="checkbox" name="system.isDefenseMode" {{#if system.isDefenseMode}}checked{{/if}} /></div>
                 <div class="item-check-label">Defense Mode</div>
                 <div><input type="checkbox" name="system.isAttackMode" {{#if system.isAttackMode}}checked{{/if}} /></div>
