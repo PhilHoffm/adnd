@@ -735,11 +735,16 @@ export default function () {
     Hooks.on('updateSetting', (setting, value, diff, id) => {
         // console.log("hooks.js updateSetting", { setting, value, diff, id })
         // initLibrary.buildPackItemList();
+        const variant = game.settings.get('ars', 'systemVariant');
         const usePsionics = game.settings.get('ars', 'usePsionics');
         const psionicsMiscOptions = setting.key === 'ars.usePsionicsContest';
 
         if (setting.key === 'ars.systemVariant') {
-            const variant = game.settings.get('ars', 'systemVariant');
+
+            // if switching variants, and not compatable with certain settings, handle here
+            if (variant !== '2')
+                game.settings.set('ars', 'usePsionicsContest', false);
+
             document.body.setAttribute('data-system-variant', variant);
         }
 
@@ -750,6 +755,8 @@ export default function () {
 
         // psionic misc
         else if (psionicsMiscOptions) {
+
+            // if using psionics misc...it requires psionics be on!
             if (!usePsionics) {
                 game.settings.set('ars', 'usePsionics', true);
                 document.body.classList.toggle('psionics-enabled', true);

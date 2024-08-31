@@ -1,7 +1,6 @@
 import { itemDataSchema, itemSoundSchema } from './item.js';
 
 // #psionic - power data model - subject to change/extension
-// todo: maintaing powers - add a how long its been going, cost, total spent
 // todo: support forumal for maintenance
 // todo: support formula for cost
 

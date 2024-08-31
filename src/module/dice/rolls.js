@@ -1861,8 +1861,6 @@ export class ARSRollPower extends ARSRollCombat {
         const targets = Array.from(game.user.targets);
         if (targets.length === 0) return;
 
-        const usedDefenderPowers = new Set();
-
         for (const targetToken of targets) {
             const defenderActor = targetToken.actor;
             const isPsionic = defenderActor.system.psionics.isPsionic;
@@ -1894,11 +1892,6 @@ export class ARSRollPower extends ARSRollCombat {
             // If psionic, perform the defender's roll and manage PSP
             if (isPsionic && bestDefensePower) {
                 defenderRoll = await new ARSRollPower(defenderActor, bestDefensePower).rollPower();
-
-                // Subtract PSP for the defender's power use if it hasn't been subtracted yet this round
-                // const cost = bestDefensePower.system.powercost || 0;
-                // const defenderPSP = Math.max(0, defenderActor.system.psionics.psp.value - cost);
-                // await defenderActor.update({ 'system.psionics.psp.value': defenderPSP });
             }
 
             // Resolve psychic contest

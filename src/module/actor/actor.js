@@ -391,6 +391,10 @@ export class ARSActor extends Actor {
         }
     }
 
+    set isPsionic(val) {
+        this.update({ 'system.psionics.isPsionic': val });
+    }
+
     // sort powers by discipline, then alphabetically, then sort powers in each discipline by science and devotions
     get sortPowers() {
         const powers = this.powers;
@@ -1679,7 +1683,6 @@ export class ARSActor extends Actor {
             .sort(utilitiesManager.sortByRecordName);
 
         // #psionics - extract/set power items
-        // todo: we need a way to sort by discipline - then by major (science) and minor (devotion)
         data.powers = this.items.filter(function (item) {
             return item.type === 'power';
         });

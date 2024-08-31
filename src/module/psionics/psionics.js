@@ -217,10 +217,12 @@ export class ARSPsionics {
 
     // #region telepathic combat
 
+    // actor, targets and power is attack mode
     get isPsychicContent() {
         return this.actor && this.targets > 0 && this.power?.system.isAttackMode;
     }
 
+    // attack vs. defense modifiers
     static attackDefenseModifiers = {
         mindthrust: { mindblank: 5, thoughtshield: -2, mentalbarrier: -4, intellectfortress: -4, towerofironwill: -5 },
         egowhip: { mindblank: 5, thoughtshield: 0, mentalbarrier: -3, intellectfortress: -4, towerofironwill: -3 },
@@ -230,7 +232,7 @@ export class ARSPsionics {
     };
 
     // psychic contest automation
-    static async broadcastPsionicContestResults(defendingActor, attackerRoll = {}, defenderRoll = {}) {
+    static async broadcastPsionicContestResults(defendingActor, attackerRoll = {}, defenderRoll) {
         const { isPsionic, closedMind } = defendingActor.system.psionics;
         const {
             success: attackerSuccess,
@@ -285,6 +287,11 @@ export class ARSPsionics {
             }
         };
 
+        if (game.dice3d) game.dice3d.showForRoll(attackerRoll, game.user, true);
+        if (defenderRoll) {
+            if (game.dice3d) game.dice3d.showForRoll(defenderRoll, game.user, true);
+        }
+
         // Directly apply contact effect if non-psionic and attack successful
         if (!isPsionic && attackerSuccess) {
             await applyEffect('Telepathic Contact', 'Full Contact');
@@ -301,22 +308,17 @@ export class ARSPsionics {
         }
 
         // Prepare the chat message
+        const attackerDetails = `<div class="pwr-details"><b>${attackerActor.name}</b> - Roll: ${attackerResult}, Target: ${attackerCheckTarget}, Check Diff: ${attackerCheckDiff}</div>`;
+        const defenderDetails = defenderRoll && isPsionic
+            ? `<hr><div class="pwr-details"><b>${defenderActor.name}</b> - Roll: ${defenderResult}, Target: ${defenderCheckTarget}, Check Diff: ${defenderCheckDiff !== false ? defenderCheckDiff : 'N/A'}</div>`
+            : '';
+
         const msg = `
             <div class="pwr-details">${attackerActor.name} <b>attacks</b> ${defenderActor.name}</div>
-            <div class="pwr-details">${attackerPower.name} <b>vs</b> ${defenderPower.name}</div>
-            ${
-                defenderRoll && isPsionic
-                    ? `
-            <div class="pwr-details">${
-                attackerActor.name
-            } - Target: ${attackerCheckTarget}, Roll: ${attackerResult}, Check Diff: ${attackerCheckDiff}</div>
-            <div class="pwr-details">${
-                defenderActor.name
-            } - Target: ${defenderCheckTarget}, Roll: ${defenderResult}, Check Diff: ${
-                          defenderCheckDiff !== false ? defenderCheckDiff : 'N/A'
-                      }</div>`
-                    : ''
-            }
+            <div class="pwr-details psi-opponent-results" style="margin-bottom: 10px;">${attackerPower.name} <b>vs</b> ${defenderPower.name}</div>
+            <hr>
+            ${attackerDetails}
+            ${defenderDetails}
             <div class="pwr-details">${contactMessage}</div>
         `;
 

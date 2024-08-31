@@ -246,9 +246,19 @@ img {
             min-height: 75px;
             min-width: 75px;
             background-repeat: no-repeat;
+            cursor: pointer;
         }
         .psi:hover {
-            transform: scale(1.1);
+            transform: scale(1.2);
+            filter: brightness(1.8);
+        }
+        .psi:hover::before {
+            content: ''!important;
+        }
+        label.psi.button::before {
+            content: 'Reset Mind';
+            position: relative;
+            top: 75px;
         }
         .stat-container {
             align-items: center;
@@ -302,6 +312,7 @@ img {
 // 1e psionic tweaks
 [data-system-variant='0'],
 [data-system-variant='1'] {
+    [data-setting-id="ars.usePsionicsContest"],
     .hide-1e {
         display: none !important;
     }
@@ -326,8 +337,8 @@ img {
     text-align: center;
 }
 .pwr-details {
-    margin-top: 5px;
-    margin-bottom: 5px;
+    margin-top: 10px;
+    margin-bottom: 10px;
 }
 
 // global setting/visibility

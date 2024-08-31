@@ -765,7 +765,7 @@ export class ARSActorSheet extends ActorSheet {
 
         // reset the mind!
         btnPsi.click((event) => {
-            ui.notifications.info('Closed Mind is not reset');
+            ui.notifications.info('Closed Mind is now reset');
             this.actor.update({ 'system.psionics.closedMind': 3 });
         });
 
