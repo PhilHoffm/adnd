@@ -230,7 +230,7 @@ img {
     border-radius: 0 0 8px 8px;
 }
 
-// #region psionics - hidden from public - any/all features will be locked behind this for now
+// #region psionics
 
 .psionic-tab-view {
     $border-color: #fffbff; // Darker border color
@@ -253,7 +253,7 @@ img {
             filter: brightness(1.8);
         }
         .psi:hover::before {
-            content: ''!important;
+            content: '' !important;
         }
         label.psi.button::before {
             content: 'Reset Mind';
@@ -309,23 +309,6 @@ img {
     }
 }
 
-// 1e psionic tweaks
-[data-system-variant='0'],
-[data-system-variant='1'] {
-    [data-setting-id="ars.usePsionicsContest"],
-    .hide-1e {
-        display: none !important;
-    }
-    .psi-invalid-total a {
-        color: rgb(25, 24, 19) !important;
-    }
-}
-[data-system-variant='2'] {
-    .hide-2e {
-        display: none !important;
-    }
-}
-
 // chat card overrides
 .use-pwr-insuffecient {
     padding: 8px;
@@ -341,7 +324,7 @@ img {
     margin-bottom: 10px;
 }
 
-// global setting/visibility
+// global setting/visibility - hide various options when psionics not enabled
 .psionics-progression,
 option[value='power'] {
     display: none !important;
@@ -352,4 +335,20 @@ option[value='power'] {
     }
 }
 
-// #endregion #psionic
+[data-system-variant='0'],
+[data-system-variant='1'] {
+    .hide-1e,
+    [data-setting-id='ars.usePsionicsContest'] {
+        display: none !important;
+    }
+    .psi-invalid-total a {
+        color: rgb(25, 24, 19) !important;
+    }
+}
+[data-system-variant='2'] {
+    .hide-2e {
+        display: none !important;
+    }
+}
+
+// #endregion
