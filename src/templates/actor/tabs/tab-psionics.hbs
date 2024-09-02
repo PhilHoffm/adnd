@@ -95,7 +95,7 @@
                 <div class="item-name" style="flex: 1;">Name</div>
                 <div style="flex: 1;">Elapsed Time</div>
                 <div style="flex: 1;"></div>
-                <div style="flex: .4;"></div>
+                <div style="flex: 1;"></div>
             </div>
             <ul class="maintained-list">
                 {{#each this.actor.system.defensePowers as |effect|}}
@@ -105,9 +105,10 @@
                     <div class="item-name effect-name flexrow" style="flex: 1; text-align: left;">
                         <div class="text-trunc">{{effect.name}}</div>
                     </div>
-                    <div class="item-name effect-name flexrow" style="flex: 1; text-align: left;">
+                    <div class="item-name effect-name flexrow" style="flex: 1;">
                         <div class="text-trunc">{{effect.calculateEffectDuration}}</div>
                     </div>
+                    <div class="item-name effect-name flexrow" style="flex: 1;"></div>
                     <div class="item-controls effect-controls flexrow" style="flex: 1;">
                         <a class="effect-control" data-action="toggle" data-tooltip='Toggle'>
                             <i style="margin-right:5px;" class="fas {{#if effect.disabled}}fa-toggle-off{{else}}fa-toggle-on{{/if}}"></i>
@@ -139,22 +140,24 @@
                 <div class="item-name" style="flex: 1;">Name</div>
                 <div style="flex: 1;">Tangent(s)</div>
                 <div style="flex: 1;">Elapsed Time</div>
+                <div style="flex: 1;">Target</div>
                 <div style="flex: 1;"></div>
             </div>
             <ul class="maintained-list">
                 {{#each this.actor.system.contactPowers as |effect|}}
                 <li class="item effect flexrow" data-effect-id="{{effect.id}}" data-id="{{effect.id}}" data-effect-uuid="{{effect.uuid}}">
                     <img class="item-image" src="{{effect.img}}" />
-                    <div class="item-name effect-name flexrow" style="flex: 2; text-align: left;">
+                    <div class="item-name effect-name flexrow" style="flex: 1; text-align: left;">
                         <div class="text-trunc">{{effect.name}}</div>
                     </div>
-                    <div class="effect-source text-trunc" data-tooltip="{{effect.formula}}" style="flex: 1; text-align: left;">
+                    <div class="effect-source text-trunc" style="flex: 1;">
                         {{effect.flags.psionics.tangentLabel}}
                     </div>
                     <div class="effect-source text-trunc" data-tooltip="{{effect.rate}} {{effect.cycle}}" style="flex: 1;">
                         {{effect.calculateEffectDuration}}
                     </div>
-                    <div class="effect-source text-trunc" style="flex: 1;">
+                    <div class="effect-source text-trunc" data-tooltip="{{effect.flags.psionics.tangentTarget}}">
+                        {{effect.flags.psionics.tangentTarget}}
                     </div>
                     <div class="item-controls effect-controls flexrow" style="flex: 1;">
                         <a class="effect-control" data-action="toggle" data-tooltip='Toggle'>

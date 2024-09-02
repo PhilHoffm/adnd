@@ -260,30 +260,82 @@ export class ARSPsionics {
 
         // Helper function to create or update the effect
         const applyEffect = async (label, tangent) => {
-            await defendingActor.deleteEmbeddedDocuments(
+            // Remove any "Telepathic Tangent" effects from the attacker that are targeting the current defender
+            await attackerActor.deleteEmbeddedDocuments(
                 'ActiveEffect',
-                defendingActor.effects.filter((effect) => effect.label === 'Telepathic Tangent').map((e) => e.id)
+                attackerActor.effects
+                    .filter(
+                        (effect) =>
+                            effect.label === 'Telepathic Tangent' &&
+                            effect.flags?.psionics?.tangentTarget === defenderActor.name
+                    )
+                    .map((e) => e.id)
             );
 
-            const existingEffect = defendingActor.effects.find((effect) => effect.label === label);
+            // Check if there's an existing effect with the specified label targeting the current defender
+            const existingEffect = attackerActor.effects.find(
+                (effect) => effect.label === label && effect.flags?.psionics?.tangentTarget === defenderActor.name
+            );
+
             if (existingEffect) {
+                // Update the existing effect
                 await existingEffect.update({
                     icon: 'icons/magic/perception/third-eye-blue-red.webp',
-                    origin: defendingActor.uuid,
+                    origin: attackerActor.uuid,
                     disabled: false,
-                    flags: { psionics: { contactPower: true, tangentLabel: tangent } },
+                    flags: {
+                        psionics: {
+                            contactPower: true,
+                            tangentLabel: tangent,
+                            tangentTarget: defenderActor.name,
+                        },
+                    },
                 });
             } else {
-                await defendingActor.createEmbeddedDocuments('ActiveEffect', [
+                // Create a new effect
+                await attackerActor.createEmbeddedDocuments('ActiveEffect', [
                     {
                         label,
                         icon: 'icons/magic/perception/third-eye-blue-red.webp',
-                        origin: defendingActor.uuid,
+                        origin: attackerActor.uuid,
                         disabled: false,
                         changes: [],
-                        flags: { psionics: { contactPower: true, tangentLabel: tangent } },
+                        flags: {
+                            psionics: {
+                                contactPower: true,
+                                tangentLabel: tangent,
+                                tangentTarget: defenderActor.name,
+                            },
+                        },
                     },
                 ]);
+            }
+
+            // If full contact is established, add a 'Mind Breached' effect to the defender
+            const fullContact = tangent === 'Full Contact';
+            if (fullContact) {
+                const mindBreachedEffect = defenderActor.effects.find(
+                    (effect) => effect.label === 'Mind Breached' && effect.origin === attackerActor.uuid
+                );
+
+                if (!mindBreachedEffect) {
+                    await defenderActor.createEmbeddedDocuments('ActiveEffect', [
+                        {
+                            label: 'Mind Breached',
+                            icon: 'icons/magic/perception/third-eye-blue-red.webp',
+                            origin: attackerActor.uuid,
+                            disabled: false,
+                            changes: [],
+                            flags: {
+                                psionics: {
+                                    contactPower: true,
+                                    tangentLabel: 't',
+                                    breachedBy: attackerActor.name,
+                                },
+                            },
+                        },
+                    ]);
+                }
             }
         };
 
