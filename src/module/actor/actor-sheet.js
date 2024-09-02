@@ -2996,7 +2996,7 @@ export class ARSActorSheet extends ActorSheet {
             'system.psionics.defenseModes': defenseModes,
         });
 
-        console.log('actor.js _reconfigurePsionics', { disciplines, sciences, devotions, defenseModes });
+        // console.log('actor.js _reconfigurePsionics', { disciplines, sciences, devotions, defenseModes });
     }
 
     async handleDroppedBundle(bundle) {
