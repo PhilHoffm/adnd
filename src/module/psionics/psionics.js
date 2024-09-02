@@ -233,7 +233,10 @@ export class ARSPsionics {
 
     // psychic contest automation
     static async broadcastPsionicContestResults(defendingActor, attackerRoll = {}, defenderRoll) {
-        const { isPsionic, closedMind } = defendingActor.system.psionics;
+        const {
+            isPsionic,
+            closedMind
+        } = defendingActor.system.psionics;
         const {
             success: attackerSuccess,
             checkDiff: attackerCheckDiff,

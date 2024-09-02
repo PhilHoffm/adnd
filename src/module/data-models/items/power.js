@@ -1,15 +1,11 @@
 import { itemDataSchema, itemSoundSchema } from './item.js';
 
 // #psionic - power data model - subject to change/extension
-// todo: support forumal for maintenance
-// todo: support formula for cost
 
 export default class ARSItemPower extends itemDataSchema {
     /** @inheritDoc */
     static defineSchema() {
         const fields = foundry.data.fields;
-
-         // todo: chat notice when out of PSP or insuffecient PSP
         const schema = foundry.utils.mergeObject(super.defineSchema(), {
             ...itemSoundSchema.defineSchema(),
 
@@ -39,16 +35,10 @@ export default class ARSItemPower extends itemDataSchema {
                 item: new fields.NumberField({ default: 0 }),
                 race: new fields.NumberField({ default: 0 }),
                 other: new fields.NumberField({ default: 0 }),
-            }),
-
-            // todo:
-            // special data property - isPSP - by allowing a power to behave like a PSP item, you solve 1e's issue of multiple PSP -
-            // using this approach, you leave psp up to the content
-            // when creating the powers, you select which PSP pool
-            // secondly, the dashboard, will iterate, display all PSP items - PSP items will only show in abilities and psionics tab (special grid)
+            })
         });
 
-        console.log(`==================== ARSItemPower Schema ======================: ${schema}`);
+        // console.log(`==================== ARSItemPower Schema ======================: ${schema}`);
 
         return schema;
     }

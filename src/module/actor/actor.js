@@ -769,6 +769,7 @@ export class ARSActor extends Actor {
         if (hpData) await this.update(hpData);
         await this.getToken()?.updateLight();
         await this.getToken()?.updateSight();
+        await this._resetIsPsionic();
     }
 
     /** @inheritDoc */
@@ -797,6 +798,9 @@ export class ARSActor extends Actor {
             if (hpData) await this.update(hpData);
             await this.getToken()?.updateLight();
             await this.getToken()?.updateSight();
+
+            // toggling isPsionic state
+            await this._resetIsPsionic();
         }
     }
 
@@ -978,6 +982,12 @@ export class ARSActor extends Actor {
         data.maintenancePowerEffects = psiPowerEffects.maintainedPowers;
         data.defensePowers = psiPowerEffects.defensePowers;
         data.contactPowers = psiPowerEffects.contactPowers;
+    }
+
+    async _resetIsPsionic() {
+        // reset actors psionic state when class data changes
+        const isPsionic = this.activeClasses?.some(classEntry => classEntry.system.isPsionic) ?? false;
+        await this.update({ 'system.psionics.isPsionic': isPsionic });
     }
 
     // /**
@@ -2723,6 +2733,7 @@ export class ARSActor extends Actor {
      *
      */
     async longRest(consumeDaily = true) {
+        // todo: psionic regen
         console.log('actor.js longRest:', this.name);
         let updates = [];
         // reset all spell memorizations

@@ -2960,8 +2960,8 @@ export class ARSActorSheet extends ActorSheet {
 
             if (!isPsionic) continue;
 
-            const doInherentPotential = ranks[0]?.psionic?.psp === undefined;
-            const resetPSP = curRank?.psionic?.psp !== undefined;
+            const doInherentPotential = ranks[0]?.psionic?.psp === 0;
+            const resetPSP = curRank?.psionic?.psp !== 0;
 
             disciplines += Number(curRank?.psionic?.disciplines || 0);
             sciences += Number(curRank?.psionic?.sciences || 0);

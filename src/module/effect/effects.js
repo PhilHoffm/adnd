@@ -930,8 +930,8 @@ export async function manageEffectExpirations(worldTime) {
                                 count = _MAX_COUNT_TRIGGERS;
                             }
 
+                            // #psionic - ongoing effects for psionics
                             if (ongoingPspEffect) {
-                                // #psionic
                                 const _formula = _duplicateFormula(formula, count);
                                 await ARSPsionics.ongoingPspEffect({
                                     actor,
