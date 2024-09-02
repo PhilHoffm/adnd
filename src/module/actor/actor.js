@@ -798,8 +798,6 @@ export class ARSActor extends Actor {
             if (hpData) await this.update(hpData);
             await this.getToken()?.updateLight();
             await this.getToken()?.updateSight();
-
-            // toggling isPsionic state
             await this._resetIsPsionic();
         }
     }
@@ -984,10 +982,12 @@ export class ARSActor extends Actor {
         data.contactPowers = psiPowerEffects.contactPowers;
     }
 
+    // #psionic
     async _resetIsPsionic() {
-        // reset actors psionic state when class data changes
-        const isPsionic = this.activeClasses?.some(classEntry => classEntry.system.isPsionic) ?? false;
-        await this.update({ 'system.psionics.isPsionic': isPsionic });
+        // reset when actors psionic state changes
+        const curIsPsionic = this.system.psionics.isPsionic;
+        const isPsionic = this.activeClasses?.some((classEntry) => classEntry.system.isPsionic) ?? false;
+        if (curIsPsionic !== isPsionic) await this.update({ 'system.psionics.isPsionic': isPsionic });
     }
 
     // /**
