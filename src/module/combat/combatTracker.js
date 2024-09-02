@@ -4,7 +4,7 @@ import * as dialogManager from '../dialog.js';
 import * as debug from '../debug.js';
 import { CombatManager } from './combat.js';
 import { SocketManager } from '../sockets.js';
-import { isControlActive } from '../utilities.js';
+import { isControlActive, isAltActive, isShiftActive } from '../utilities.js';
 
 export class ARSCombatTracker extends CombatTracker {
     async _preCreate(data, options, id) {
