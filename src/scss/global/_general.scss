@@ -264,9 +264,12 @@ img {
             align-items: center;
             border-right: 1px solid black;
         }
-        input.psp-input {
+        input.psi-inputs {
             padding: 7px;
             margin: 5px !important;
+        }
+        .psp-value-base {
+            justify-content: left !important;
         }
     }
 
@@ -284,12 +287,17 @@ img {
             text-align: center;
         }
     }
+
+    .general-header {
+        cursor: pointer;
+    }
     .maintained-effect-list > .general-header {
         background-color: var(--ars_action_title) !important;
         text-align: center;
         font-weight: bold;
-        padding: 3px;
+        padding: 5px;
         border-radius: 5px;
+
     }
     .maintained-effect-list > .general-header.psionic-defenses {
         background-color: var(--ars_action_title) !important;
@@ -326,11 +334,13 @@ img {
 
 // global setting/visibility - hide various options when psionics not enabled
 .psionics-progression,
-option[value='power'] {
+option[value='power'],
+.psi-details {
     display: none !important;
 }
 .psionics-enabled {
-    option[value='power'] {
+    option[value='power'],
+    .psi-details {
         display: block !important;
     }
 }

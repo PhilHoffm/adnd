@@ -749,7 +749,7 @@ export class ARSActorSheet extends ActorSheet {
             btnCreateItem = html.find('.item-create'),
             btnLearnMagic = html.find('.btn-learn-magic'),
             itemBulkSelect = html.find('.item-image'),
-            psiInputs = html.find('.psp-input'),
+            psiInputs = html.find('.psi-inputs'),
             btnPsiResetMind = html.find('.psi.button');
 
         // #psionic

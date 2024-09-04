@@ -656,7 +656,8 @@
             "used": "Total psionic powers on character",
             "maintained": "Maintaining / Ongoing",
             "activedefenses": "Active Defenses",
-            "contact": "Telepathic Contact"
+            "contact": "Telepathic Contact",
+            "psidetails": "Psionic Power Totals"
         },
         "race": "Race",
         "range": "Range",

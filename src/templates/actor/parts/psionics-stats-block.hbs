@@ -17,8 +17,9 @@
             <div class="flexcol combat-stats-breakdown">
                 <div class="flexrow underline">
                     <div>{{ localize 'Base' }}</div>
-                    <input class="psp-points-base psp-input" name="system.psionics.psp.base" type="number" value="{{actor.system.psionics.psp.base}}"
-                        min="0" oninput="this.value = this.value.replace(/[^0-9]/g, '');" />
+                    <div class="psp-value-base">{{actor.system.psionics.psp.base}}</div>
+                    {{!-- <input class="psp-points-base psp-input" name="system.psionics.psp.base" type="number" value="{{actor.system.psionics.psp.base}}"
+                        min="0" oninput="this.value = this.value.replace(/[^0-9]/g, '');" /> --}}
                 </div>
                 <div class="flexrow">
                     <div>{{ localize 'Current' }}</div>
@@ -50,8 +51,9 @@
             <div class="flexcol combat-stats-breakdown">
                 <div class="flexrow underline">
                     <div>{{ localize 'Base' }}</div>
-                    <input class="psp-points-base psp-input" name="system.psionics.pspattack.base" type="number" value="{{actor.system.psionics.pspattack.base}}"
-                        min="0" oninput="this.value = this.value.replace(/[^0-9]/g, '');" />
+                    <div class="psp-value-base">{{actor.system.psionics.pspattack.base}}</div>
+                    {{!-- <input class="psp-points-base psp-input" name="system.psionics.pspattack.base" type="number" value="{{actor.system.psionics.pspattack.base}}"
+                        min="0" oninput="this.value = this.value.replace(/[^0-9]/g, '');" /> --}}
                 </div>
                 <div class="flexrow">
                     <div>{{ localize 'Current' }}</div>
@@ -83,8 +85,9 @@
             <div class="flexcol combat-stats-breakdown">
                 <div class="flexrow underline">
                     <div>{{ localize 'Base' }}</div>
-                    <input class="psp-points-base psp-input" name="system.psionics.pspdefense.base" type="number" value="{{actor.system.psionics.pspdefense.base}}"
-                        min="0" oninput="this.value = this.value.replace(/[^0-9]/g, '');" />
+                    <div class="psp-value-base">{{actor.system.psionics.pspdefense.base}}</div>
+                    {{!-- <input class="psp-points-base psp-input" name="system.psionics.pspdefense.base" type="number" value="{{actor.system.psionics.pspdefense.base}}"
+                        min="0" oninput="this.value = this.value.replace(/[^0-9]/g, '');" /> --}}
                 </div>
                 <div class="flexrow">
                     <div>{{ localize 'Current' }}</div>
