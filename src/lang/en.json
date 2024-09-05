@@ -657,7 +657,8 @@
             "maintained": "Maintaining / Ongoing",
             "activedefenses": "Active Defenses",
             "contact": "Telepathic Contact",
-            "psidetails": "Psionic Power Totals"
+            "psidetails": "Psionic Power Totals",
+            "closedMind": "Closed Mind"
         },
         "race": "Race",
         "range": "Range",

@@ -288,7 +288,8 @@
 
         .hp-value,
         .psp-value,
-        .psp-discipline,
+        .psi-discipline,
+        .psi-closed,
         .ac-value,
         .movement-value,
         .thaco-value,
@@ -344,6 +345,8 @@
             border-radius: 42px;
             padding: 1px;
             padding-right: 1px;
+            box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.2);
+            margin: 7px;
         }
 
         #progress-bar {
