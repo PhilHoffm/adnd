@@ -35,7 +35,7 @@ export class ARSPsionics {
         return 10 + modifier;
     }
 
-    // get starting psp for psionics in 1e
+    // !implement: get starting psp for psionics in 1e
     static getStartingPsp1e(actor) {
         return {
             pspAttack: 50,
@@ -140,7 +140,7 @@ export class ARSPsionics {
         utilitiesManager.chatMessage(speaker, title, msg, '');
     }
 
-    // when succeeding a defense power check - add an effect
+    // 2E only - when succeeding a defense power check - add an effect
     static async addDefensePowerEffect(actor, power) {
         const psp = actor.system.psionics.psp.value;
         const powerName = power.name;
@@ -184,16 +184,15 @@ export class ARSPsionics {
     }
 
     // use power message
-    static async broadcastUsePower(actor, power) {
+    static async broadcastUsePower(actor, data) {
         const usePsionics1e = game.settings.get('ars', 'systemVariant') !== '2';
         const speaker = ChatMessage.getSpeaker({ actor });
-        const { name: powerName, img: icon, system: { powercost, powerCostAttack, powerCostDefense, maintenance = 0 } } = power;
-
+        const { name, img, powerCost, powerCostAttack, powerCostDefense, maintenance } = data;
         const { value: currentPSP } = actor.system.psionics.psp;
         const { value: currentPSPAttack } = actor.system.psionics.pspattack;
         const { value: currentPSPDefense } = actor.system.psionics.pspdefense;
 
-        const title = `<h3 class="pwr-chat-output-header">Use <b>${powerName}</b></h3>`;
+        const title = `<h3 class="pwr-chat-output-header">Use <b>${name}</b></h3>`;
         const maintain = `<div class="pwr-details"><span>Maintenance Cost: ${maintenance}</span></div>`;
 
         let msg = '';
@@ -207,12 +206,12 @@ export class ARSPsionics {
                 currentPSPDefense < powerCostDefense ? `<div class="use-pwr-insuffecient hide-2e"><span>You have insufficient Defense PSP</span></div>` : ''
             ].join('');
         } else {
-            msg = `<div class="pwr-details"><span>PSP Cost: ${powercost}</span></div>`;
-            insufficientMessage = currentPSP < powercost ? `<div class="use-pwr-insuffecient hide-1e"><span>You have insufficient PSP</span></div>` : '';
+            msg = `<div class="pwr-details"><span>PSP Cost: ${powerCost}</span></div>`;
+            insufficientMessage = currentPSP < powerCost ? `<div class="use-pwr-insuffecient hide-1e"><span>You have insufficient PSP</span></div>` : '';
         }
 
         msg = `${msg}${insufficientMessage}${maintain}<div class="non-owner-only-view">${game.i18n.localize('ARS.unknownAction')}</div>`.trim();
-        utilitiesManager.chatMessage(speaker, title, msg, icon);
+        utilitiesManager.chatMessage(speaker, title, msg, img);
     }
 
     // #region telepathic combat
