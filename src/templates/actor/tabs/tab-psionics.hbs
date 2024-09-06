@@ -23,7 +23,7 @@
     {{!-- maintained powers dashboard --}}
     {{#if this.actor.system.maintenancePowerEffects}}
     <div class="maintained-effect-list container-border">
-        <div class="general-header ars_clps{{#if (getViewState @root.actor.id (concat 'powers-' tab))}} ars_clps_on{{/if}}"
+        <div class="general-header maintained-power-header ars_clps{{#if (getViewState @root.actor.id (concat 'powers-' tab))}} ars_clps_on{{/if}}"
             data-vs-control="powers-{{tab}}">
             {{ localize 'ARS.psionics.maintained' }}
         </div>
@@ -86,7 +86,7 @@
     {{!-- defense modes active --}}
     {{#if this.actor.system.defensePowers}}
     <div class="maintained-effect-list container-border">
-        <div class="general-header psionic-defenses ars_clps{{#if (getViewState @root.actor.id (concat 'powers-' tab))}} ars_clps_on{{/if}}"
+        <div class="general-header psionic-defenses-header ars_clps{{#if (getViewState @root.actor.id (concat 'powers-' tab))}} ars_clps_on{{/if}}"
             data-vs-control="powers-{{tab}}">
             {{ localize 'ARS.psionics.activedefenses' }}
         </div>
@@ -131,7 +131,7 @@
     {{!-- telepathic dashboard --}}
     {{#if this.actor.system.contactPowers}}
     <div class="maintained-effect-list container-border">
-        <div class="general-header telepathic-contact ars_clps{{#if (getViewState @root.actor.id (concat 'powers-' tab))}} ars_clps_on{{/if}}"
+        <div class="general-header telepathic-contact-header ars_clps{{#if (getViewState @root.actor.id (concat 'powers-' tab))}} ars_clps_on{{/if}}"
             data-vs-control="powers-{{tab}}">
             {{ localize 'ARS.psionics.contact' }}
         </div>
@@ -180,7 +180,7 @@
 
     {{!-- psionic powers --}}
     {{#each this.actor.system.psionicsSorted as |item id|}}
-    <div class="">
+    <div>
         <div class="general-header ars_clps{{#if (getViewState @root.actor.id (concat 'powers-' tab))}} ars_clps_on{{/if}}"
             data-vs-control="powers-{{tab}}">
             {{capfirst (localize @key)}}

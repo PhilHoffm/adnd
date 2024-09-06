@@ -113,12 +113,17 @@ export default function () {
      * A very basic <extendable> helper for rendering a color coded gauge/meter and/or progress bar
      */
     Handlebars.registerHelper('progressBar', function (num1, num2) {
-        const percentage = Math.floor((num1 / num2) * 100);
+        let percentage = Math.floor((num1 / num2) * 100);
 
-        // you should write your logic so that this shouldn't happen, but nevertheless, there is your saftey net
+        // Ensure percentage doesn't exceed 100%
+        if (percentage > 100) {
+            percentage = 100;
+        }
+
+        // Safety net if percentage is NaN
         if (isNaN(percentage)) return '';
 
-        // extend here for more granular colors
+        // Extend here for more granular colors
         let backgroundColor = '';
         if (percentage >= 75) {
             backgroundColor = '#7e9f86'; // green
@@ -136,7 +141,14 @@ export default function () {
 
     Handlebars.registerHelper('percentage', function (value, total) {
         if (total > 0) {
-            return Math.floor((value / total) * 100);
+            let percentage = Math.floor((value / total) * 100);
+
+            // Ensure percentage doesn't exceed 100%
+            if (percentage > 100) {
+                percentage = 100;
+            }
+
+            return percentage;
         } else {
             return 0;
         }
@@ -285,7 +297,7 @@ export default function () {
         }
         return options.inverse(this);
     });
-    
+
     /** (getproperty item.system. 'protection.ac') */
     Handlebars.registerHelper('getproperty', function (data, varpath) {
         if (data && varpath) {

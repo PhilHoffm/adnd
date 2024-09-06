@@ -242,23 +242,27 @@ img {
         .psi {
             background-image: url('icons/general/psi.webp');
             background-size: 100%;
-            border-radius: 24px;
-            min-height: 75px;
-            min-width: 75px;
+            border-radius: 16px;
+            min-height: 62px;
+            min-width: 62px;
             background-repeat: no-repeat;
             cursor: pointer;
         }
-        .psi:hover {
-            transform: scale(1.2);
-            filter: brightness(1.8);
-        }
-        .psi:hover::before {
-            content: '' !important;
-        }
-        label.psi.button::before {
-            content: 'Reset Mind';
+
+        .psi.button a {
             position: relative;
-            top: 75px;
+        }
+
+        a.closed-mind-state {
+            top: 16px;
+            left: 16px;
+            font-size: 2.6em;
+            color: white;
+        }
+
+        a.reset-closed-mind {
+            top: 50px;
+            left: -10px;
         }
         .stat-container {
             align-items: center;
@@ -291,28 +295,31 @@ img {
     .general-header {
         cursor: pointer;
     }
+    // .maintained-power-header {
+    //     background-color: var(--ars_action_title);
+    // }
+    // .psionic-defenses-header {
+    //     background-color: var(--ars_purple_dark_header);
+    // }
+    // .telepathic-contact-header {
+    //     background-color: var(--ars_failure_header_red);
+    // }
+
+    .maintained-effect-list.container-border {
+        margin-bottom: 0px !important;
+    }
     .maintained-effect-list > .general-header {
         background-color: var(--ars_action_title) !important;
         text-align: center;
         font-weight: bold;
-        padding: 5px;
         border-radius: 5px;
     }
-    .maintained-effect-list > .general-header.psionic-defenses {
-        background-color: var(--ars_action_title) !important;
-    }
-    .maintained-effect-list > .general-header.telepathic-contact {
-        background-color: var(--ars_action_title) !important;
-    }
+
     .maintained-effect-list {
         ul {
             padding: 0;
             margin: 0;
         }
-    }
-
-    .general-header.telepathic-contact {
-        // background: var(--ars_gray) !important;
     }
 }
 

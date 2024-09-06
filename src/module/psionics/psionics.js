@@ -317,22 +317,22 @@ export class ARSPsionics {
             const fullContact = tangent === 'Full Contact';
             if (fullContact) {
                 const mindBreachedEffect = defenderActor.effects.find(
-                    (effect) => effect.label === 'Mind Breached' && effect.origin === attackerActor.uuid
+                    (effect) => effect.label === 'Telepathic Contact' && effect.origin === attackerActor.uuid
                 );
 
                 if (!mindBreachedEffect) {
                     await defenderActor.createEmbeddedDocuments('ActiveEffect', [
                         {
-                            label: 'Mind Breached',
-                            icon: 'icons/magic/perception/third-eye-blue-red.webp',
+                            label: 'Telepathically Contacted',
+                            icon: 'icons/magic/control/hypnosis-mesmerism-eye.webp',
                             origin: attackerActor.uuid,
                             disabled: false,
                             changes: [],
                             flags: {
                                 psionics: {
                                     contactPower: true,
-                                    tangentLabel: 't',
-                                    breachedBy: attackerActor.name,
+                                    tangentLabel: 'Mind Breached',
+                                    tangentTarget: attackerActor.name,
                                 },
                             },
                         },
