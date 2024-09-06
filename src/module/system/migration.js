@@ -1047,3 +1047,60 @@ export function changeLogChecks() {
         changeLogLoadView();
     }
 }
+
+/**
+ * @summary: because psionics modified the class data with psionic ranks - we need to backfill the existing classes so that something exists for the u.i.
+ */
+async function _backfillPsionicRankData() {
+    // Define the psionic data to be added
+    const psionicData = {
+        disciplines: 0,
+        sciences: 0,
+        devotions: 0,
+        defenseModes: 0,
+        psp: 0,
+    };
+
+    // Helper function to update ranks for a given item
+    const updateRanksWithPsionics = async (classItem) => {
+        let ranks = classItem.system.ranks;
+        let psionicLevel = 1;
+
+        let updatedRanks = ranks.map(rank => {
+            let newRank = { ...rank };
+
+            // Add psionic data if missing
+            if (!newRank.psionic) {
+                newRank.psionic = psionicData;
+            }
+
+            // Check if casterlevel.psionic is missing or null, and if so, assign and increment
+            if (newRank.casterlevel && newRank.casterlevel.psionic == null) {
+                newRank.casterlevel.psionic = psionicLevel;
+                psionicLevel++;
+            }
+
+            return newRank;
+        });
+
+        // Update the class item with the new ranks
+        await classItem.update({ 'system.ranks': updatedRanks });
+    };
+
+    // Get all class items from actors and global items
+    const allActors = game.actors;
+    const allItems = game.items.filter(item => item.type === 'class');
+
+    // Update class items for all actors
+    for (let actor of allActors) {
+        let classItems = actor.items.filter(item => item.type === 'class');
+        for (let classItem of classItems) {
+            await updateRanksWithPsionics(classItem);
+        }
+    }
+
+    // Update global class items
+    for (let classItem of allItems) {
+        await updateRanksWithPsionics(classItem);
+    }
+}

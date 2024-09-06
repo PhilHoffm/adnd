@@ -383,6 +383,8 @@ export class ARSActor extends Actor {
     }
 
     // #psionic
+
+    // get psionic state
     get isPsionic() {
         if (this.isNPC) {
             return this.system.psionics.isPsionic || this.powers?.length > 0;
@@ -391,11 +393,12 @@ export class ARSActor extends Actor {
         }
     }
 
+    // set psionic state
     set isPsionic(val) {
         this.update({ 'system.psionics.isPsionic': val });
     }
 
-    // sort powers by discipline, then alphabetically, then sort powers in each discipline by science and devotions
+    // sort psionics powers by discipline, then alphabetically, then sort powers in each discipline by science and devotions
     get sortPowers() {
         const powers = this.powers;
 
