@@ -664,6 +664,7 @@ ARS.selectEffectKeys = [
     { name: 'system.psionics.pspattack.value', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '1' },
     { name: 'system.psionics.pspdefense.base', mode: CONST.ACTIVE_EFFECT_MODES.OVERRIDE, value: '1' },
     { name: 'system.psionics.pspdefense.value', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '1' },
+    { name: 'system.psionics.closedMind', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '3' },
 
     { name: 'system.mods.ac.base', mode: CONST.ACTIVE_EFFECT_MODES.DOWNGRADE, value: '8' },
     { name: 'system.mods.ac.value', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '1' },
