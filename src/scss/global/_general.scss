@@ -338,15 +338,15 @@ img {
     margin-bottom: 10px;
 }
 
-// global setting/visibility - hide various options when psionics not enabled
-.psionics-progression,
+// global visibility - hide various options when psionics enabled/disabled/1e/2e
+.psi-ui,
 option[value='power'],
 .psi-details {
     display: none !important;
 }
 .psionics-enabled {
     option[value='power'],
-    .psi-details {
+    .psi-ui {
         display: block !important;
     }
 }

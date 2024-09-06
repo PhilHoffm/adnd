@@ -7,22 +7,22 @@
 
         <nav class="sheet-tabs" data-group="primary">
             <div class="tab-items flexrow">
-                <a class="item" data-tab="main" data-tooltip="{{ localize "ARS.tabs.main" }}">
+                <a class="item" data-tab="main" data-tooltip="{{ localize 'ARS.tabs.main' }}">
                     <i class="fas fa-dice-d20"></i>
                 </a>
-                <a class="item" data-tab="advancement" data-tooltip="{{ localize "ARS.tabs.advancement" }}">
+                <a class="item" data-tab="advancement" data-tooltip="{{ localize 'ARS.tabs.advancement' }}">
                     <i class="fas fa-dice-d6"></i>
                 </a>
-                <a class="item" data-tab="abilities" data-tooltip="{{ localize "ARS.tabs.abilities" }}">
+                <a class="item" data-tab="abilities" data-tooltip="{{ localize 'ARS.tabs.abilities' }}">
                     <i class="fas fa-cogs"></i>
                 </a>
-                <a class="item" data-tab="description" data-tooltip="{{ localize "ARS.tabs.description" }}">
+                <a class="item" data-tab="description" data-tooltip="{{ localize 'ARS.tabs.description' }}">
                     <i class="fas fa-file-alt"></i>
                 </a>
                 {{#if item.system.itemList.length}}
-                    <a class="item" data-tab="contents" data-tooltip="{{ localize "ARS.contents" }}">
-                        <i class="fas fa-treasure-chest"></i>
-                    </a>
+                <a class="item" data-tab="contents" data-tooltip="{{ localize 'ARS.contents' }}">
+                    <i class="fas fa-treasure-chest"></i>
+                </a>
                 {{/if}}
             </div>
         </nav>
@@ -33,58 +33,63 @@
 
                 {{!-- advancement --}}
                 {{#if item.isOwned}}
-                    <div class="item-titles">
-                        <div class="item-subheader flexrow flex-text-center">
-                            <div style="flex: 0 0 50px;" class="class-active checkbox">Active</div>
-                            <div style="flex: 0 0 100px;" class="class-bonus-xp">XP Bonus</div>
-                            <div style="flex-grow: 2;" class="class-earned-xp">XP Earned</div>
-                        </div>
+                <div class="item-titles">
+                    <div class="item-subheader flexrow flex-text-center">
+                        <div style="flex: 0 0 50px;" class="class-active checkbox">Active</div>
+                        <div style="flex: 0 0 100px;" class="class-bonus-xp">XP Bonus</div>
+                        <div style="flex-grow: 2;" class="class-earned-xp">XP Earned</div>
                     </div>
-                    <div class="flexrow">
-                        <input style="flex: 0 0 50px;margin:3px 0px;" type="checkbox" name="system.active"
-                            data-tooltip="{{ localize "ARS.class.toggleactive" }}" {{ checked system.active }} />
-                        <div style="flex: 0 0 100px;" class="flex-text-center"
-                            data-tooltip="Bonus percent XP earned when experience applied"><input name="system.xpbonus"
-                                type="number" value="{{system.xpbonus}}" {{#if isGM}}{{else}}readonly{{/if}} /></div>
-                        <div style="flex-grow: 2;" class="flex-text-center"><input name="system.xp" type="number"
-                                value="{{system.xp}}" {{#if isGM}}{{else}}readonly{{/if}} /></div>
-                    </div>
+                </div>
+                <div class="flexrow">
+                    <input style="flex: 0 0 50px;margin:3px 0px;" type="checkbox" name="system.active"
+                        data-tooltip="{{ localize 'ARS.class.toggleactive' }}" {{ checked system.active }} />
+                    <div style="flex: 0 0 100px;" class="flex-text-center" data-tooltip="Bonus percent XP earned when experience applied"><input
+                            name="system.xpbonus" type="number" value="{{system.xpbonus}}" {{#if isGM}}{{else}}readonly{{/if}} /></div>
+                    <div style="flex-grow: 2;" class="flex-text-center"><input name="system.xp" type="number" value="{{system.xp}}" {{#if
+                            isGM}}{{else}}readonly{{/if}} /></div>
+                </div>
 
-                    <div class="item-titles">
-                        <div class="item-header" align="center">Advancement</div>
+                <div class="item-titles">
+                    <div class="item-header" align="center">Advancement</div>
+                </div>
+                <div class="item-titles">
+                    <div class="item-subheader flexrow text-trunc flex-text-center">
+                        <div class="class-level">Level</div>
+                        <div class="class-hprolled">HP</div>
                     </div>
-                    <div class="item-titles">
-                        <div class="item-subheader flexrow text-trunc flex-text-center">
-                            <div class="class-level">Level</div>
-                            <div class="class-hprolled">HP</div>
+                </div>
+                <div class="class-advancement-header">
+                    {{#each item.system.advancement as |advance index| }}
+                    <li class="flexrow" data-index={{index}}>
+                        <div class="class-level flex-text-center">
+                            <input name="system.advancement.{{index}}.level" type="number" value="{{advance.level}}" {{#unless
+                                ../isGM}}readonly{{/unless}} />
                         </div>
-                    </div>
-                    <div class="class-advancement-header">
-                        {{#each item.system.advancement as |advance index| }}
-                            <li class="flexrow" data-index={{index}}>
-                                <div class="class-level flex-text-center">
-                                    <input name="system.advancement.{{index}}.level" type="number"
-                                        value="{{advance.level}}" {{#unless ../isGM}}readonly{{/unless}} />
-                                </div>
-                                <div class="class-hprolled flex-text-center">
-                                    <input name="system.advancement.{{index}}.hp" type="number" value="{{advance.hp}}"
-                                        {{#unless ../isGM}}readonly{{/unless}} />
-                                </div>
-                            </li>
-                        {{/each}}
-                    </div>
+                        <div class="class-hprolled flex-text-center">
+                            <input name="system.advancement.{{index}}.hp" type="number" value="{{advance.hp}}" {{#unless
+                                ../isGM}}readonly{{/unless}} />
+                        </div>
+                    </li>
+                    {{/each}}
+                </div>
                 {{/if}}
 
                 {{!-- type --}}
-                <div class="general-header">{{ localize "ARS.type" }}</div>
+                <div class="general-header">{{ localize 'ARS.type' }}</div>
                 <input type="text" name="system.type" value="{{system.type}}" />
 
-                 {{!-- psionic --}}
-                <div class="general-header">{{ localize "Psionic" }}</div>
-                <input type="checkbox" id="cbIsPsionic" name="system.isPsionic" data-edit="system.isPsionic" {{#if system.isPsionic}}checked{{/if}} />
+                {{!-- psionic --}}
+                <div class="general-header psi-ui">{{ localize 'Psionic' }}</div>
+                <div class="psi-ui">
+                    <input class="psi-ui" type="checkbox" id="cbIsPsionic" name="system.isPsionic" data-edit="system.isPsionic" {{#if
+                        system.isPsionic}}checked{{/if}} />
+                    {{!-- <select class="selector" name="system.discipline">
+                        {{selectOptions config.psionics.disciplines selected=system.discipline localize=true}}
+                    </select> --}}
+                </div>
 
                 {{!-- proficiencies --}}
-                <div class="general-header">{{ localize "ARS.proficiencies" }}</div>
+                <div class="general-header">{{ localize 'ARS.proficiencies' }}</div>
                 <div class="item-titles">
                     <div class="item-subheader flexrow flex-text-center">
                         <div class="class-weaponprofs-start text-trunc" data-tooltip="Non-proficiency penalty">Penalty
@@ -95,16 +100,15 @@
                 </div>
                 <li class="flexrow">
                     <div class="class-weaponprofs-start">
-                        <input name="system.proficiencies.penalty" type="text" value="{{system.proficiencies.penalty}}"
+                        <input name="system.proficiencies.penalty" type="text" value="{{system.proficiencies.penalty}}" data-dtype="Number" />
+                    </div>
+                    <div class="class-weaponprofs-start">
+                        <input name="system.proficiencies.weapon.starting" type="text" value="{{system.proficiencies.weapon.starting}}"
                             data-dtype="Number" />
                     </div>
                     <div class="class-weaponprofs-start">
-                        <input name="system.proficiencies.weapon.starting" type="text"
-                            value="{{system.proficiencies.weapon.starting}}" data-dtype="Number" />
-                    </div>
-                    <div class="class-weaponprofs-start">
-                        <input name="system.proficiencies.weapon.earnLevel" type="text"
-                            value="{{system.proficiencies.weapon.earnLevel}}" data-dtype="Number" />
+                        <input name="system.proficiencies.weapon.earnLevel" type="text" value="{{system.proficiencies.weapon.earnLevel}}"
+                            data-dtype="Number" />
                     </div>
                 </li>
                 <div class="item-titles">
@@ -115,54 +119,49 @@
                 </div>
                 <li class="flexrow">
                     <div class="class-weaponprofs-start">
-                        <input name="system.proficiencies.skill.starting" type="text"
-                            value="{{system.proficiencies.skill.starting}}" data-dtype="Number" />
+                        <input name="system.proficiencies.skill.starting" type="text" value="{{system.proficiencies.skill.starting}}"
+                            data-dtype="Number" />
                     </div>
                     <div class="class-weaponprofs-start">
-                        <input name="system.proficiencies.skill.earnLevel" type="text"
-                            value="{{system.proficiencies.skill.earnLevel}}" data-dtype="Number" />
+                        <input name="system.proficiencies.skill.earnLevel" type="text" value="{{system.proficiencies.skill.earnLevel}}"
+                            data-dtype="Number" />
                     </div>
                 </li>
 
                 {{!-- calculations --}}
                 <div class="item-titles">
-                    <div class="general-header">{{ localize "ARS.calculations" }}</div>
+                    <div class="general-header">{{ localize 'ARS.calculations' }}</div>
                     <div class="item-subheader flexrow flex-text-center">
                         <div class="flex2 class-weaponprofs-start text-trunc">AC</div>
                         <div class="flex2 class-weaponprofs-start text-trunc">HP</div>
                         <div class="flexshrink1 class-weaponprofs-start text-trunc"
                             data-tooltip="Last level to apply constitution bonuses in hitpoint calculations">Last HD
                         </div>
-                        <div class="flexshrink1 class-weaponprofs-start text-trunc"
-                            data-tooltip="Use warrior style constitution bonuses">Bonus HP</div>
-                        <div class="flexshrink1 class-weaponprofs-start text-trunc"
-                            data-tooltip="Disable wisdom bonus spell slots for higher wisdom">No Wisdom</div>
+                        <div class="flexshrink1 class-weaponprofs-start text-trunc" data-tooltip="Use warrior style constitution bonuses">Bonus HP
+                        </div>
+                        <div class="flexshrink1 class-weaponprofs-start text-trunc" data-tooltip="Disable wisdom bonus spell slots for higher wisdom">
+                            No Wisdom</div>
                     </div>
                 </div>
 
                 <div class="class-rank-header">
                     <li class="flexrow ">
                         <div class="flex2 class-features-dex">
-                            <input name="system.features.acDexFormula"
-                                data-tooltip="Formula for dexterity defensive application" type="text"
+                            <input name="system.features.acDexFormula" data-tooltip="Formula for dexterity defensive application" type="text"
                                 value="{{system.features.acDexFormula}}" />
                         </div>
                         <div class="flex2 class-features-con">
-                            <input name="system.features.hpConFormula"
-                                data-tooltip="Formula used instead of standard bonus rule" type="text"
+                            <input name="system.features.hpConFormula" data-tooltip="Formula used instead of standard bonus rule" type="text"
                                 value="{{system.features.hpConFormula}}" />
                         </div>
                         <div class="flexshrink1 class-features-lasthd">
-                            <input name="system.features.lasthitdice" type="text"
-                                value="{{system.features.lasthitdice}}" data-dtype="Number" />
+                            <input name="system.features.lasthitdice" type="text" value="{{system.features.lasthitdice}}" data-dtype="Number" />
                         </div>
                         <div class="flexshrink1 class-features-bonuscon" style="text-align: center;">
-                            <input type="checkbox" name="system.features.bonuscon"
-                                {{ checked system.features.bonuscon }} />
+                            <input type="checkbox" name="system.features.bonuscon" {{ checked system.features.bonuscon }} />
                         </div>
                         <div class="flexshrink1 class-features-bonuswis" style="text-align: center;">
-                            <input type="checkbox" name="system.features.wisSpellBonusDisabled"
-                                {{ checked system.features.wisSpellBonusDisabled }} />
+                            <input type="checkbox" name="system.features.wisSpellBonusDisabled" {{ checked system.features.wisSpellBonusDisabled }} />
                         </div>
                     </li>
                 </div>
@@ -170,7 +169,7 @@
                 {{!-- focuses --}}
                 <div class="item-titles">
                     <div class="general-header" data-tooltip="Typically used for priest and/or specialty priests">
-                        {{ localize "ARS.focuses" }}
+                        {{ localize 'ARS.focuses' }}
                     </div>
 
                     <div class="item-subheader flexrow flex-text-center">
@@ -181,83 +180,81 @@
                 <div class="class-rank-header">
                     <li class="flexrow ">
                         <div class="class-features-major">
-                            <input name="system.features.focus.major" type="text"
-                                value="{{system.features.focus.major}}" />
+                            <input name="system.features.focus.major" type="text" value="{{system.features.focus.major}}" />
                         </div>
                         <div class="class-features-minor">
-                            <input name="system.features.focus.minor" type="text"
-                                value="{{system.features.focus.minor}}" />
+                            <input name="system.features.focus.minor" type="text" value="{{system.features.focus.minor}}" />
                         </div>
                     </li>
                 </div>
 
                 {{#if (or (eq @root.config.settings.systemVariant '1') (eq @root.config.settings.systemVariant '0'))}}
-                    <div class="class-attack-matrix">
-                        <div class="item-titles">
-                            <div class="class-rank-header">
-                                <div class="item-header" data-tooltip="Matrix Tables" align="center">Attack Matrix</div>
-                            </div>
-                            <div class="item-subheader flexrow flex-text-center">
-                                <div class="class-focus text-trunc">Table Selection</div>
-                            </div>
-                        </div>
+                <div class="class-attack-matrix">
+                    <div class="item-titles">
                         <div class="class-rank-header">
-                            <li class="flexrow ">
-                                <div class="class-attack-matrix-select">
-                                    <select name="matrixTable">
-                                        {{selectOptions @root.attackMatrixIds selected=system.matrixTable
-                                            localize=true}}
-                                    </select>
-                                </div>
-                            </li>
-
-                            {{#if item.system.matrixTable}}
-                                <div class="flexcol">
-                                    <div class="flexcol">
-                                        <span align="center"><b>AC</b></span>
-                                        <div style="font-weight:bolder" class="flexrow">
-                                            <div></div>
-                                            <div>-10</div>
-                                            <div>-9</div>
-                                            <div>-8</div>
-                                            <div>-7</div>
-                                            <div>-6</div>
-                                            <div>-5</div>
-                                            <div>-4</div>
-                                            <div>-3</div>
-                                            <div>-2</div>
-                                            <div>-1</div>
-                                            <div>0</div>
-                                            <div>1</div>
-                                            <div>2</div>
-                                            <div>3</div>
-                                            <div>4</div>
-                                            <div>5</div>
-                                            <div>6</div>
-                                            <div>7</div>
-                                            <div>8</div>
-                                            <div>9</div>
-                                            <div>10</div>
-                                        </div>
-                                        <div class="flexrow">
-                                            <div style="flex-grow:0;font-size:0.75em"><b>LVL</b></div>
-                                        </div>
-                                        {{#each (lookup (lookup @root.config.matrix @root.config.settings.systemVariant) @root.item.system.matrixTable)}}
-                                            <div class="flexrow">
-                                                <div><b>{{@key}}</b></div>
-                                                {{#each this }}
-                                                    <div>{{this}}</div>
-                                                {{/each}}
-                                            </div>
-                                        {{/each}}
-                                        <div class="flexrow">
-                                            <span align="center"><b>Roll</b></span>
-                                        </div>
-                                    </div>
-                                </div>
-                            {{/if}}
+                            <div class="item-header" data-tooltip="Matrix Tables" align="center">Attack Matrix</div>
+                        </div>
+                        <div class="item-subheader flexrow flex-text-center">
+                            <div class="class-focus text-trunc">Table Selection</div>
                         </div>
                     </div>
+                    <div class="class-rank-header">
+                        <li class="flexrow ">
+                            <div class="class-attack-matrix-select">
+                                <select name="matrixTable">
+                                    {{selectOptions @root.attackMatrixIds selected=system.matrixTable
+                                    localize=true}}
+                                </select>
+                            </div>
+                        </li>
+
+                        {{#if item.system.matrixTable}}
+                        <div class="flexcol">
+                            <div class="flexcol">
+                                <span align="center"><b>AC</b></span>
+                                <div style="font-weight:bolder" class="flexrow">
+                                    <div></div>
+                                    <div>-10</div>
+                                    <div>-9</div>
+                                    <div>-8</div>
+                                    <div>-7</div>
+                                    <div>-6</div>
+                                    <div>-5</div>
+                                    <div>-4</div>
+                                    <div>-3</div>
+                                    <div>-2</div>
+                                    <div>-1</div>
+                                    <div>0</div>
+                                    <div>1</div>
+                                    <div>2</div>
+                                    <div>3</div>
+                                    <div>4</div>
+                                    <div>5</div>
+                                    <div>6</div>
+                                    <div>7</div>
+                                    <div>8</div>
+                                    <div>9</div>
+                                    <div>10</div>
+                                </div>
+                                <div class="flexrow">
+                                    <div style="flex-grow:0;font-size:0.75em"><b>LVL</b></div>
+                                </div>
+                                {{#each (lookup (lookup @root.config.matrix @root.config.settings.systemVariant) @root.item.system.matrixTable)}}
+                                <div class="flexrow">
+                                    <div><b>{{@key}}</b></div>
+                                    {{#each this }}
+                                    <div>{{this}}</div>
+                                    {{/each}}
+                                </div>
+                                {{/each}}
+                                <div class="flexrow">
+                                    <span align="center"><b>Roll</b></span>
+                                </div>
+                            </div>
+                        </div>
+                        {{/if}}
+                    </div>
+                </div>
                 {{/if}}
             </div>
             {{!-- end of main tab --}}
@@ -266,8 +263,8 @@
             <div class="tab" data-group="primary" data-tab="advancement">
                 <div class="item-titles">
                     <div class="item-header" align="center">Advancement
-                        <a class="rank-controls create-rank" data-tooltip="{{ localize "ARS.class.addrank" }}"
-                            data-action="create"><i class="fas fa-plus"></i></a>
+                        <a class="rank-controls create-rank" data-tooltip="{{ localize 'ARS.class.addrank' }}" data-action="create"><i
+                                class="fas fa-plus"></i></a>
                     </div>
                     <div class="item-subheader class-advancement flexrow text-trunc flex-text-center">
                         <div class="class-level text-trunc">Level</div>
@@ -277,8 +274,7 @@
                         <div class="class-hdformula text-trunc">HD</div>
                         <div class="class-move  text-trunc">Move</div>
                         <div class="class-ac text-trunc">AC</div>
-                        <div class="class-turn text-trunc"
-                            data-tooltip="Class specific skill points - Earned points applied to rogue skills etc...">
+                        <div class="class-turn text-trunc" data-tooltip="Class specific skill points - Earned points applied to rogue skills etc...">
                             Class Points</div>
                         <div class="class-turn text-trunc" data-tooltip="TBD: Not used">Turn Rank</div>
                         <div class="class-title text-trunc" data-tooltip="TBD: Not used">Title</div>
@@ -287,50 +283,42 @@
                 </div>
                 <div class="class-rank-header">
                     {{#each item.system.ranks as |rank index| }}
-                        <li class="flexrow" data-index={{index}}>
-                            <div class="class-level">
-                                <input name="system.ranks.{{index}}.level" type="text" value="{{rank.level}}"
-                                    data-dtype="Number" />
-                            </div>
-                            <div class="class-thaco">
-                                <input name="system.ranks.{{index}}.thaco" type="text" value="{{rank.thaco}}"
-                                    data-dtype="Number" />
-                            </div>
-                            {{!-- <div class="class-numatks">
-                                <input name="system.ranks.{{index}}.numatks" type="text" value="{{rank.numatks}}" />
-                            </div> --}}
-                            <div class="class-xp">
-                                <input name="system.ranks.{{index}}.xp" type="text" value="{{rank.xp}}"
-                                    data-dtype="Number" />
-                            </div>
-                            <div class="class-hdformula">
-                                <input name="system.ranks.{{index}}.hdformula" type="text" value="{{rank.hdformula}}" />
-                            </div>
-                            <div class="class-move">
-                                <input name="system.ranks.{{index}}.move" type="text" value="{{rank.move}}"
-                                    data-dtype="Number" />
-                            </div>
-                            <div class="class-ac">
-                                <input name="system.ranks.{{index}}.ac" type="text" value="{{rank.ac}}"
-                                    data-dtype="Number" />
-                            </div>
-                            <div class="class-points">
-                                <input name="system.ranks.{{index}}.classpoints" type="text"
-                                    value="{{rank.classpoints}}" data-dtype="Number" />
-                            </div>
-                            <div class="class-turn">
-                                <input name="system.ranks.{{index}}.turnLevel" type="text" value="{{rank.turnLevel}}"
-                                    data-dtype="Number" />
-                            </div>
-                            <div class="class-title">
-                                <input name="system.ranks.{{index}}.title" type="text" value="{{rank.title}}" />
-                            </div>
-                            <div class="class-rank-remove short-field">
-                                <a class="rank-controls remove-rank"
-                                    data-tooltip="{{ localize "ARS.class.removerank" }}" data-action="remove"><i
-                                        class="fas fa-times"></i></a>
-                            </div>
-                        </li>
+                    <li class="flexrow" data-index={{index}}>
+                        <div class="class-level">
+                            <input name="system.ranks.{{index}}.level" type="text" value="{{rank.level}}" data-dtype="Number" />
+                        </div>
+                        <div class="class-thaco">
+                            <input name="system.ranks.{{index}}.thaco" type="text" value="{{rank.thaco}}" data-dtype="Number" />
+                        </div>
+                        {{!-- <div class="class-numatks">
+                            <input name="system.ranks.{{index}}.numatks" type="text" value="{{rank.numatks}}" />
+                        </div> --}}
+                        <div class="class-xp">
+                            <input name="system.ranks.{{index}}.xp" type="text" value="{{rank.xp}}" data-dtype="Number" />
+                        </div>
+                        <div class="class-hdformula">
+                            <input name="system.ranks.{{index}}.hdformula" type="text" value="{{rank.hdformula}}" />
+                        </div>
+                        <div class="class-move">
+                            <input name="system.ranks.{{index}}.move" type="text" value="{{rank.move}}" data-dtype="Number" />
+                        </div>
+                        <div class="class-ac">
+                            <input name="system.ranks.{{index}}.ac" type="text" value="{{rank.ac}}" data-dtype="Number" />
+                        </div>
+                        <div class="class-points">
+                            <input name="system.ranks.{{index}}.classpoints" type="text" value="{{rank.classpoints}}" data-dtype="Number" />
+                        </div>
+                        <div class="class-turn">
+                            <input name="system.ranks.{{index}}.turnLevel" type="text" value="{{rank.turnLevel}}" data-dtype="Number" />
+                        </div>
+                        <div class="class-title">
+                            <input name="system.ranks.{{index}}.title" type="text" value="{{rank.title}}" />
+                        </div>
+                        <div class="class-rank-remove short-field">
+                            <a class="rank-controls remove-rank" data-tooltip="{{ localize 'ARS.class.removerank' }}" data-action="remove"><i
+                                    class="fas fa-times"></i></a>
+                        </div>
+                    </li>
                     {{/each}}
                 </div>
 
@@ -341,65 +329,55 @@
                     </div>
                     <div class="item-subheader flexrow text-trunc flex-text-center">
                         <div class="class-level">Level</div>
-                        <div class="class-paralyzation text-trunc">{{localize "ARS.saveTypes.paralyzation"}}</div>
-                        <div class="class-poison text-trunc">{{localize "ARS.saveTypes.poison"}}</div>
-                        <div class="class-death text-trunc">{{localize "ARS.saveTypes.death"}}</div>
-                        <div class="class-rod text-trunc">{{localize "ARS.saveTypes.rod"}}</div>
-                        <div class="class-staff text-trunc">{{localize "ARS.saveTypes.staff"}}</div>
-                        <div class="class-wand text-trunc">{{localize "ARS.saveTypes.wand"}}</div>
-                        <div class="class-petrification text-trunc">{{localize "ARS.saveTypes.petrification"}}</div>
-                        <div class="class-polymorph text-trunc">{{localize "ARS.saveTypes.polymorph"}}</div>
-                        <div class="class-breath text-trunc">{{localize "ARS.saveTypes.breath"}}</div>
-                        <div class="class-spell text-trunc">{{localize "ARS.saveTypes.spell"}}</div>
+                        <div class="class-paralyzation text-trunc">{{localize 'ARS.saveTypes.paralyzation'}}</div>
+                        <div class="class-poison text-trunc">{{localize 'ARS.saveTypes.poison'}}</div>
+                        <div class="class-death text-trunc">{{localize 'ARS.saveTypes.death'}}</div>
+                        <div class="class-rod text-trunc">{{localize 'ARS.saveTypes.rod'}}</div>
+                        <div class="class-staff text-trunc">{{localize 'ARS.saveTypes.staff'}}</div>
+                        <div class="class-wand text-trunc">{{localize 'ARS.saveTypes.wand'}}</div>
+                        <div class="class-petrification text-trunc">{{localize 'ARS.saveTypes.petrification'}}</div>
+                        <div class="class-polymorph text-trunc">{{localize 'ARS.saveTypes.polymorph'}}</div>
+                        <div class="class-breath text-trunc">{{localize 'ARS.saveTypes.breath'}}</div>
+                        <div class="class-spell text-trunc">{{localize 'ARS.saveTypes.spell'}}</div>
                     </div>
                 </div>
                 <div class="class-rank-header">
                     {{#each item.system.ranks as |rank index| }}
-                        <li class="flexrow" data-index={{index}}>
-                            <div class="class-level">
-                                <label>{{rank.level}}</label>
-                            </div>
-                            <div class="class-paralyzation">
-                                <input name="system.ranks.{{index}}.paralyzation" type="text"
-                                    value="{{rank.paralyzation}}" data-dtype="Number" />
-                            </div>
-                            <div class="class-poison">
-                                <input name="system.ranks.{{index}}.poison" type="text" value="{{rank.poison}}"
-                                    data-dtype="Number" />
-                            </div>
-                            <div class="class-death">
-                                <input name="system.ranks.{{index}}.death" type="text" value="{{rank.death}}"
-                                    data-dtype="Number" />
-                            </div>
-                            <div class="class-rod">
-                                <input name="system.ranks.{{index}}.rod" type="text" value="{{rank.rod}}"
-                                    data-dtype="Number" />
-                            </div>
-                            <div class="class-staff">
-                                <input name="system.ranks.{{index}}.staff" type="text" value="{{rank.staff}}"
-                                    data-dtype="Number" />
-                            </div>
-                            <div class="class-wand">
-                                <input name="system.ranks.{{index}}.wand" type="text" value="{{rank.wand}}"
-                                    data-dtype="Number" />
-                            </div>
-                            <div class="class-petrification">
-                                <input name="system.ranks.{{index}}.petrification" type="text"
-                                    value="{{rank.petrification}}" data-dtype="Number" />
-                            </div>
-                            <div class="class-polymorph">
-                                <input name="system.ranks.{{index}}.polymorph" type="text" value="{{rank.polymorph}}"
-                                    data-dtype="Number" />
-                            </div>
-                            <div class="class-breath">
-                                <input name="system.ranks.{{index}}.breath" type="text" value="{{rank.breath}}"
-                                    data-dtype="Number" />
-                            </div>
-                            <div class="class-spell">
-                                <input name="system.ranks.{{index}}.spell" type="text" value="{{rank.spell}}"
-                                    data-dtype="Number" />
-                            </div>
-                        </li>
+                    <li class="flexrow" data-index={{index}}>
+                        <div class="class-level">
+                            <label>{{rank.level}}</label>
+                        </div>
+                        <div class="class-paralyzation">
+                            <input name="system.ranks.{{index}}.paralyzation" type="text" value="{{rank.paralyzation}}" data-dtype="Number" />
+                        </div>
+                        <div class="class-poison">
+                            <input name="system.ranks.{{index}}.poison" type="text" value="{{rank.poison}}" data-dtype="Number" />
+                        </div>
+                        <div class="class-death">
+                            <input name="system.ranks.{{index}}.death" type="text" value="{{rank.death}}" data-dtype="Number" />
+                        </div>
+                        <div class="class-rod">
+                            <input name="system.ranks.{{index}}.rod" type="text" value="{{rank.rod}}" data-dtype="Number" />
+                        </div>
+                        <div class="class-staff">
+                            <input name="system.ranks.{{index}}.staff" type="text" value="{{rank.staff}}" data-dtype="Number" />
+                        </div>
+                        <div class="class-wand">
+                            <input name="system.ranks.{{index}}.wand" type="text" value="{{rank.wand}}" data-dtype="Number" />
+                        </div>
+                        <div class="class-petrification">
+                            <input name="system.ranks.{{index}}.petrification" type="text" value="{{rank.petrification}}" data-dtype="Number" />
+                        </div>
+                        <div class="class-polymorph">
+                            <input name="system.ranks.{{index}}.polymorph" type="text" value="{{rank.polymorph}}" data-dtype="Number" />
+                        </div>
+                        <div class="class-breath">
+                            <input name="system.ranks.{{index}}.breath" type="text" value="{{rank.breath}}" data-dtype="Number" />
+                        </div>
+                        <div class="class-spell">
+                            <input name="system.ranks.{{index}}.spell" type="text" value="{{rank.spell}}" data-dtype="Number" />
+                        </div>
+                    </li>
                     {{/each}}
                 </div>
 
@@ -425,22 +403,21 @@
                 </div>
                 <div class="class-rank-header">
                     {{#each item.system.ranks as |rank index| }}
-                        <li class="flexrow">
-                            <div class="class-level">
-                                <label>{{rank.level}}</label>
-                            </div>
+                    <li class="flexrow">
+                        <div class="class-level">
+                            <label>{{rank.level}}</label>
+                        </div>
 
-                            <div class="class-spell-casterlevel-arcane">
-                                <input name="system.ranks.{{index}}.casterlevel.arcane" type="text"
-                                    value="{{rank.casterlevel.arcane}}" data-dtype="Number" />
-                            </div>
-                            {{#each rank.arcane as |arcaneRank aindex|}}
-                                <div class="class-spell-levelx">
-                                    <input name="system.ranks.{{index}}.arcane.{{aindex}}" type="text"
-                                        value="{{arcaneRank}}" data-dtype="Number" />
-                                </div>
-                            {{/each}}
-                        </li>
+                        <div class="class-spell-casterlevel-arcane">
+                            <input name="system.ranks.{{index}}.casterlevel.arcane" type="text" value="{{rank.casterlevel.arcane}}"
+                                data-dtype="Number" />
+                        </div>
+                        {{#each rank.arcane as |arcaneRank aindex|}}
+                        <div class="class-spell-levelx">
+                            <input name="system.ranks.{{index}}.arcane.{{aindex}}" type="text" value="{{arcaneRank}}" data-dtype="Number" />
+                        </div>
+                        {{/each}}
+                    </li>
                     {{/each}}
                 </div>
 
@@ -464,27 +441,26 @@
                 </div>
                 <div class="class-rank-header">
                     {{#each item.system.ranks as |rank index| }}
-                        <li class="flexrow">
-                            <div class="class-level">
-                                <label>{{rank.level}}</label>
-                            </div>
-                            <div class="class-spell-casterlevel-divine">
-                                <input name="system.ranks.{{index}}.casterlevel.divine" type="text"
-                                    value="{{rank.casterlevel.divine}}" data-dtype="Number" />
-                            </div>
-                            {{#each rank.divine as |divineRank aindex|}}
-                                <div class="class-spell-levelx">
-                                    <input name="system.ranks.{{index}}.divine.{{aindex}}" type="text"
-                                        value="{{divineRank}}" data-dtype="Number" />
-                                </div>
-                            {{/each}}
+                    <li class="flexrow">
+                        <div class="class-level">
+                            <label>{{rank.level}}</label>
+                        </div>
+                        <div class="class-spell-casterlevel-divine">
+                            <input name="system.ranks.{{index}}.casterlevel.divine" type="text" value="{{rank.casterlevel.divine}}"
+                                data-dtype="Number" />
+                        </div>
+                        {{#each rank.divine as |divineRank aindex|}}
+                        <div class="class-spell-levelx">
+                            <input name="system.ranks.{{index}}.divine.{{aindex}}" type="text" value="{{divineRank}}" data-dtype="Number" />
+                        </div>
+                        {{/each}}
 
-                        </li>
+                    </li>
                     {{/each}}
                 </div>
 
                 {{!-- #psionic progression --}}
-                <div class="psionics-progression" style="{{#if item.system.isPsionic}}display: block !important;{{/if}}">
+                <div class="psi-ui psionics-progression" style="{{#if item.system.isPsionic}}display: block !important;{{/if}}">
                     <div class="class-ranks-header item-titles">
                         <div class="class-rank-header">
                             <div class="item-header" align="center">Psionic Power Progression</div>
@@ -506,7 +482,8 @@
                         <li class="flexrow">
 
                             <div class="class-psionic-level">
-                                <input name="system.ranks.{{index}}.casterlevel.psionic" type="text" value="{{rank.casterlevel.psionic}}" data-dtype="Number" />
+                                <input name="system.ranks.{{index}}.casterlevel.psionic" type="text" value="{{rank.casterlevel.psionic}}"
+                                    data-dtype="Number" />
                             </div>
 
                             {{#each rank.psionic as |psionicRank aindex|}}
