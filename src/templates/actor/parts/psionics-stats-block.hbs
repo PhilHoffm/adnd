@@ -113,6 +113,10 @@
 
             {{!-- sciences and devotions total --}}
             <div class="flexcol combat-stats-breakdown">
+                <div class="flexrow underline hide-2e">
+                    <div>{{ localize 'ARS.psionics.psiAbility' }}</div>
+                    <div>{{math actor.system.psionics.pspattack.base "+" actor.system.psionics.pspdefense.base}}</div>
+                </div>
                 <div class="flexrow underline">
                     <div>{{ localize 'ARS.psionics.sciences' }}</div>
                     <div>{{actor.system.psionics.sciences}}</div>

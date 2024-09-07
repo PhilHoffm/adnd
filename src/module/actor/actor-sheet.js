@@ -2950,6 +2950,7 @@ export class ARSActorSheet extends ActorSheet {
         let devotions = 0;
         let defenseModes = 0;
         let isPsionic = false;
+        const usePsionics1e = game.settings.get('ars', 'systemVariant') !== '2';
 
         // Iterate through the actor's classes
         for (const classEntry of actor.classes) {
@@ -2972,11 +2973,24 @@ export class ARSActorSheet extends ActorSheet {
             if (resetPSP) {
                 curPSP = curRank?.psionic?.psp || curPSP;
             } else {
-                newPSP = doInherentPotential ? ARSPsionics.getInherentPotential(actor) : ARSPsionics.gainPSPsOnLevelUp(actor);
-                curPSP += newPSP;
+                // 1e
+                if (usePsionics1e) {
+                    const psiStrength = doInherentPotential
+                        ? (await ARSPsionics.generatePsionicStrength(actor)).psionicStrength
+                        : curPSP_Atk;
+                    curPSP_Atk = psiStrength;
+                    curPSP_Def = psiStrength;
+                }
+                // 2e
+                else {
+                    newPSP = doInherentPotential
+                        ? ARSPsionics.getInherentPotential(actor)
+                        : ARSPsionics.gainPSPsOnLevelUp(actor);
+                    curPSP += newPSP;
+                }
             }
 
-            ranks[index].psionic.psp = curPSP;
+            ranks[index].psionic.psp = usePsionics1e ? curPSP_Atk : curPSP;
             await classEntry.update({ 'system.ranks': ranks });
         }
 

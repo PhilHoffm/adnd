@@ -24,9 +24,8 @@ export default class ARSItemPower extends itemDataSchema {
             abilityMod: new fields.StringField({ default: '' }),
             type: new fields.StringField({ required: true, initial: 'descending', default: 'descending' }),
             formula: new fields.StringField({ required: true, initial: '1d20', default: '1d20' }),
-            isPSP: new fields.BooleanField({ initial: false, default: false }),
-            isDefenseMode: new fields.BooleanField({ required: true, initial: false, default: false }),
-            isAttackMode: new fields.BooleanField({ required: true, initial: false, default: false }),
+            isDefenseMode: new fields.BooleanField({ initial: false }),
+            isAttackMode: new fields.BooleanField({ initial: false }),
             modifiers: new fields.SchemaField({
                 class: new fields.NumberField({ default: 0 }),
                 background: new fields.NumberField({ default: 0 }),
@@ -35,7 +34,7 @@ export default class ARSItemPower extends itemDataSchema {
                 item: new fields.NumberField({ default: 0 }),
                 race: new fields.NumberField({ default: 0 }),
                 other: new fields.NumberField({ default: 0 }),
-            })
+            }),
         });
 
         // console.log(`==================== ARSItemPower Schema ======================: ${schema}`);

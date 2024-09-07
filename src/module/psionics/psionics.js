@@ -15,14 +15,39 @@ export class ARSPsionics {
     // get inherent potential - the initial base PSP for a character
     static getInherentPotential(actor) {
         const { wis, con, int } = actor.system.abilities;
+
+        // Base scores and ability modifiers
         const baseScores = { 15: 20, 16: 22, 17: 24, 18: 26 };
         const abilityModifiers = { 15: 0, 16: 1, 17: 2, 18: 3 };
-        const wisdom = Math.max(1, Math.min(18, wis.value));
-        const constitution = Math.max(1, Math.min(18, con.value));
-        const intelligence = Math.max(1, Math.min(18, int.value));
-        const baseScore = baseScores[wisdom] || 0;
-        const inherentPotential = baseScore + (abilityModifiers[constitution] || 0) + (abilityModifiers[intelligence] || 0);
 
+        // Normalize ability scores between 1 and 18
+        const wisdom = Math.min(18, Math.max(1, wis.value));
+        const constitution = Math.min(18, Math.max(1, con.value));
+        const intelligence = Math.min(18, Math.max(1, int.value));
+
+        // Calculate the base score and inherent potential
+        const baseScore = baseScores[wisdom] || 0;
+        const conMod = abilityModifiers[constitution] || 0;
+        const intMod = abilityModifiers[intelligence] || 0;
+        const inherentPotential = baseScore + conMod + intMod;
+
+        // Create chat message content
+        const chatContent = `
+        <h2>${actor.name}'s Inherent Potential</h2>
+        <p><strong>Wisdom:</strong> ${wisdom}</p>
+        <p><strong>Base Score (from Wisdom):</strong> ${baseScore}</p>
+        <p><strong>Constitution:</strong> ${constitution} (Modifier: ${conMod})</p>
+        <p><strong>Intelligence:</strong> ${intelligence} (Modifier: ${intMod})</p>        
+        <p><strong>Inherent Potential:</strong> ${inherentPotential} PSP</p>
+        `;
+
+        // Send the chat message
+        ChatMessage.create({
+            content: chatContent,
+            speaker: ChatMessage.getSpeaker({ actor }),
+        });
+
+        // Return the inherent potential
         return inherentPotential;
     }
 
@@ -30,18 +55,146 @@ export class ARSPsionics {
     static gainPSPsOnLevelUp(actor) {
         const { wis } = actor.system.abilities;
         const abilityModifiers = { 15: 0, 16: 1, 17: 2, 18: 3 };
-        const wisdom = Math.max(1, Math.min(18, wis.value));
+
+        // Normalize wisdom score between 1 and 18
+        const wisdom = Math.min(18, Math.max(1, wis.value));
+
+        // Get the modifier based on Wisdom
         const modifier = abilityModifiers[wisdom] || 0;
-        return 10 + modifier;
+
+        // Calculate PSP gain
+        const pspsGained = 10 + modifier;
+
+        // Create a chat card to display the results
+        const chatContent = `
+            <h2>${actor.name}'s PSP Gain on Level Up</h2>
+            <p><strong>Wisdom:</strong> ${wisdom}</p>
+            <p><strong>Wisdom Modifier:</strong> ${modifier}</p>
+            <p><strong>PSPs Gained:</strong> ${pspsGained}</p>
+        `;
+
+        // Send the chat message
+        ChatMessage.create({
+            content: chatContent,
+            speaker: ChatMessage.getSpeaker({ actor }),
+        });
+
+        // Return PSPs gained
+        return pspsGained;
     }
 
-    // !implement: get starting psp for psionics in 1e
-    static getStartingPsp1e(actor) {
-        return {
-            pspAttack: 50,
-            pspDefense: 50,
-        };
+    // #region ie psionics
+
+    // Function to determine if an actor is psionic and, if so, generate Psionic Strength
+    static async checkIfPsionic(actor) {
+        // Get the relevant mental abilities: Intelligence, Wisdom, Charisma
+        const intScore = actor.system.abilities.int.value;
+        const wisScore = actor.system.abilities.wis.value;
+        const chaScore = actor.system.abilities.cha.value;
+
+        // Psionics require at least one mental ability at 16 or above
+        if (intScore < 16 && wisScore < 16 && chaScore < 16) {
+            return ChatMessage.create({
+                speaker: ChatMessage.getSpeaker({ actor }),
+                content: `${actor.name} has no chance to be psionic because none of their mental abilities are 16 or above.`,
+            });
+        }
+
+        // Calculate the chance to be psionic
+        let psionicChance = 1; // Base chance
+        if (intScore > 16) {
+            psionicChance += Math.floor((intScore - 16) * 2.5); // +2.5% per point of Int over 16
+        }
+        if (wisScore > 16) {
+            psionicChance += Math.floor((wisScore - 16) * 1.5); // +1.5% per point of Wis over 16
+        }
+        if (chaScore > 16) {
+            psionicChance += Math.floor((chaScore - 16) * 1.5); // +1.5% per point of Cha over 16
+        }
+
+        // Roll percentage to determine if the actor is psionic (with 3D dice animation)
+        let roll = await new Roll('1d100').roll({ async: true });
+        game.dice3d?.showForRoll(roll); // Show 3D dice roll if Dice So Nice is enabled
+        const isPsionic = roll.total <= psionicChance;
+
+        // Prepare message content
+        let resultMessage;
+        if (isPsionic) {
+            // If the actor is psionic, generate Psionic Strength
+            const { psionicStrength, psionicAbility } = await generatePsionicStrength(actor);
+            resultMessage =
+                `${actor.name} is psionic! Rolled ${roll.total} against a ${psionicChance}% chance.\n` +
+                `**Psionic Strength:** ${psionicStrength}\n**Psionic Ability:** ${psionicAbility}`;
+        } else {
+            resultMessage = `${actor.name} is not psionic. Rolled ${roll.total} against a ${psionicChance}% chance.`;
+        }
+
+        // Display the result in a chat message
+        await roll.toMessage({
+            flavor: `${actor.name} is checking if they are psionic!`,
+            content: resultMessage,
+            speaker: ChatMessage.getSpeaker({ actor }),
+        });
+
+        return isPsionic;
     }
+
+    // Function to generate Psionic Strength for a psionic character
+    static async generatePsionicStrength(actor) {
+        // Get the relevant mental abilities: Intelligence, Wisdom, Charisma
+        const intScore = actor.system.abilities.int.value;
+        const wisScore = actor.system.abilities.wis.value;
+        const chaScore = actor.system.abilities.cha.value;
+
+        // Calculate the base psionic strength by subtracting 12 from each score
+        let intBase = Math.max(0, intScore - 12);
+        let wisBase = Math.max(0, wisScore - 12);
+        let chaBase = Math.max(0, chaScore - 12);
+
+        // Total of the mental attributes adjustments
+        let psionicBase = intBase + wisBase + chaBase;
+
+        // Check if two or three scores are above 16 to apply the multiplier
+        const highMentalScores = [intScore, wisScore, chaScore].filter((score) => score > 16).length;
+        if (highMentalScores >= 2) {
+            psionicBase *= highMentalScores === 3 ? 4 : 2;
+        }
+
+        // Roll 1d100 to add to the base psionic strength
+        const roll = await new Roll('1d100').roll({ async: true });
+        if (game.dice3d) {
+            // Await the display of the 3D dice roll
+            await game.dice3d.showForRoll(roll);
+        }
+
+        const psionicStrength = psionicBase + roll.total;
+
+        // Calculate Psionic Ability (Psionic Strength * 2)
+        const psionicAbility = psionicStrength * 2;
+
+        // Create a chat card to display the results
+        const chatContent = `
+        <h2>${actor.name}'s Psionic Strength</h2>
+        <p><strong>Intelligence:</strong> ${intScore}</p>
+        <p><strong>Wisdom:</strong> ${wisScore}</p>
+        <p><strong>Charisma:</strong> ${chaScore}</p>
+        <p><strong>Base Psionic Strength:</strong> ${psionicBase}</p>
+        <p><strong>1d100 Roll:</strong> ${roll.total}</p>
+        <p><strong>Total Psionic Strength:</strong> ${psionicStrength}</p>
+        <p><strong>Psionic Ability (Strength x2):</strong> ${psionicAbility}</p>
+        `;
+
+        // Send the chat message
+        ChatMessage.create({
+            content: chatContent,
+            speaker: ChatMessage.getSpeaker({ actor }),
+        });
+
+        // Return the psionic strength and psionic ability
+        return { psionicStrength, psionicAbility };
+    }
+
+    // #endregion
 
     // get all effects on the actor relevant to maintaining a power or recovery
     static async getMaintainedPowerEffects(actor) {
@@ -111,8 +264,12 @@ export class ARSPsionics {
             const currentPSPAttack = actor.system.psionics.pspattack.value;
             const currentPSPDefense = actor.system.psionics.pspdefense.value;
 
-            const newPSPAttack = isMaintain ? Math.max(0, currentPSPAttack - dividedCost) : Math.min(actor.system.psionics.pspattack.base, currentPSPAttack + dividedCost);
-            const newPSPDefense = isMaintain ? Math.max(0, currentPSPDefense - dividedCost) : Math.min(actor.system.psionics.pspdefense.base, currentPSPDefense + dividedCost);
+            const newPSPAttack = isMaintain
+                ? Math.max(0, currentPSPAttack - dividedCost)
+                : Math.min(actor.system.psionics.pspattack.base, currentPSPAttack + dividedCost);
+            const newPSPDefense = isMaintain
+                ? Math.max(0, currentPSPDefense - dividedCost)
+                : Math.min(actor.system.psionics.pspdefense.base, currentPSPDefense + dividedCost);
 
             await actor.update({
                 'system.psionics.pspattack.value': newPSPAttack,
@@ -124,7 +281,9 @@ export class ARSPsionics {
             }
         } else {
             const currentPSP = actor.system.psionics.psp.value;
-            const newPSP = isMaintain ? Math.max(0, currentPSP - powerCost) : Math.min(currentPSP + powerCost, actor.system.psionics.psp.base);
+            const newPSP = isMaintain
+                ? Math.max(0, currentPSP - powerCost)
+                : Math.min(currentPSP + powerCost, actor.system.psionics.psp.base);
 
             await actor.update({ 'system.psionics.psp.value': newPSP });
 
@@ -134,7 +293,9 @@ export class ARSPsionics {
         }
 
         const speaker = ChatMessage.getSpeaker({ actor });
-        const details = `<div class="pwr-details">${isMaintain ? `Maintenance Cost ${powerCost} ${time}` : `Recovering ${powerCost} ${time}`}</div>`;
+        const details = `<div class="pwr-details">${
+            isMaintain ? `Maintenance Cost ${powerCost} ${time}` : `Recovering ${powerCost} ${time}`
+        }</div>`;
         const msg = `${details}${insuffecientPSPMessage}`;
 
         utilitiesManager.chatMessage(speaker, title, msg, '');
@@ -188,9 +349,9 @@ export class ARSPsionics {
         const usePsionics1e = game.settings.get('ars', 'systemVariant') !== '2';
         const speaker = ChatMessage.getSpeaker({ actor });
         const { name, img, powerCost, powerCostAttack, powerCostDefense, maintenance } = data;
-        const { value: currentPSP } = actor.system.psionics.psp;
-        const { value: currentPSPAttack } = actor.system.psionics.pspattack;
-        const { value: currentPSPDefense } = actor.system.psionics.pspdefense;
+        const currentPSP = actor.system.psionics.psp.value;
+        const currentPSPAttack = actor.system.psionics.pspattack.value;
+        const currentPSPDefense = actor.system.psionics.pspdefense.value;
 
         const title = `<h3 class="pwr-chat-output-header">Use <b>${name}</b></h3>`;
         const maintain = `<div class="pwr-details"><span>Maintenance Cost: ${maintenance}</span></div>`;
@@ -202,15 +363,24 @@ export class ARSPsionics {
                    <div class="pwr-details hide-2e"><span>PSP Def Cost: ${powerCostDefense}</span></div>`;
 
             insufficientMessage = [
-                currentPSPAttack < powerCostAttack ? `<div class="use-pwr-insuffecient hide-2e"><span>You have insufficient Attack PSP</span></div>` : '',
-                currentPSPDefense < powerCostDefense ? `<div class="use-pwr-insuffecient hide-2e"><span>You have insufficient Defense PSP</span></div>` : ''
+                currentPSPAttack < powerCostAttack
+                    ? `<div class="use-pwr-insuffecient hide-2e"><span>You have insufficient Attack PSP</span></div>`
+                    : '',
+                currentPSPDefense < powerCostDefense
+                    ? `<div class="use-pwr-insuffecient hide-2e"><span>You have insufficient Defense PSP</span></div>`
+                    : '',
             ].join('');
         } else {
             msg = `<div class="pwr-details"><span>PSP Cost: ${powerCost}</span></div>`;
-            insufficientMessage = currentPSP < powerCost ? `<div class="use-pwr-insuffecient hide-1e"><span>You have insufficient PSP</span></div>` : '';
+            insufficientMessage =
+                currentPSP < powerCost
+                    ? `<div class="use-pwr-insuffecient hide-1e"><span>You have insufficient PSP</span></div>`
+                    : '';
         }
 
-        msg = `${msg}${insufficientMessage}${maintain}<div class="non-owner-only-view">${game.i18n.localize('ARS.unknownAction')}</div>`.trim();
+        msg = `${msg}${insufficientMessage}${maintain}<div class="non-owner-only-view">${game.i18n.localize(
+            'ARS.unknownAction'
+        )}</div>`.trim();
         utilitiesManager.chatMessage(speaker, title, msg, img);
     }
 
@@ -232,10 +402,7 @@ export class ARSPsionics {
 
     // psychic contest automation
     static async broadcastPsionicContestResults(defendingActor, attackerRoll = {}, defenderRoll) {
-        const {
-            isPsionic,
-            closedMind
-        } = defendingActor.system.psionics;
+        const { isPsionic, closedMind } = defendingActor.system.psionics;
         const {
             success: attackerSuccess,
             checkDiff: attackerCheckDiff,
@@ -363,9 +530,14 @@ export class ARSPsionics {
 
         // Prepare the chat message
         const attackerDetails = `<div class="pwr-details"><b>${attackerActor.name}</b> - Roll: ${attackerResult}, Target: ${attackerCheckTarget}, Check Diff: ${attackerCheckDiff}</div>`;
-        const defenderDetails = defenderRoll && isPsionic
-            ? `<hr><div class="pwr-details"><b>${defenderActor.name}</b> - Roll: ${defenderResult}, Target: ${defenderCheckTarget}, Check Diff: ${defenderCheckDiff !== false ? defenderCheckDiff : 'N/A'}</div>`
-            : '';
+        const defenderDetails =
+            defenderRoll && isPsionic
+                ? `<hr><div class="pwr-details"><b>${
+                      defenderActor.name
+                  }</b> - Roll: ${defenderResult}, Target: ${defenderCheckTarget}, Check Diff: ${
+                      defenderCheckDiff !== false ? defenderCheckDiff : 'N/A'
+                  }</div>`
+                : '';
 
         const msg = `
             <div class="pwr-details">${attackerActor.name} <b>attacks</b> ${defenderActor.name}</div>
