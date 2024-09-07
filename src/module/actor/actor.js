@@ -637,12 +637,7 @@ export class ARSActor extends Actor {
 
         await super._onUpdate(data, options, id);
         // if (game.user.id !== id) return;
-        if (!this.isOwner) return;
-        await this.updateEncumbrance();
-        const hpData = this._getClassHPData();
-        if (hpData) await this.update(hpData);
-
-        if (this.type === 'npc' && data?.system?.attributes?.hasOwnProperty('identified')) {
+        if (this?.type !== 'character' && data?.system?.attributes?.hasOwnProperty('identified')) {
             // refresh the combat-tracker with new display modes
             ui.combat.render();
             // flip through messages and update the relevant ones
@@ -657,10 +652,14 @@ export class ARSActor extends Actor {
             if (!game.user.isDM && this.token?.object) {
                 this.token.object.draw();
             }
-            // if (this.token?.object) {
-            //     this.token.object.draw();
-            // }
         }
+
+        if (!this.isOwner) {
+            return;
+        }
+        await this.updateEncumbrance();
+        const hpData = this._getClassHPData();
+        if (hpData) await this.update(hpData);
 
         //hookData?.system?.attributes?.hp
         if (data?.system?.attributes?.hasOwnProperty('hp') && this.system.attributes.hp.max) {
@@ -1328,7 +1327,8 @@ export class ARSActor extends Actor {
             data.armorClass.dex = acDexMod;
         }
 
-        if (data.mods?.formula?.ac?.dex) {
+        //BUG: this doesnt work if the mods formula is looking at dex.defensive because effects (mods) are triggered before abilities are calculated
+        if (data.mods?.formula?.ac?.dex !== undefined) {
             const dexACOverride = data.mods.formula.ac.dex
                 ? utilitiesManager.evaluateFormulaValueSync(data.mods.formula.ac.dex, rollData)
                 : 0;
