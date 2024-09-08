@@ -131,30 +131,42 @@ export class ARSActiveEffect extends ActiveEffect {
         const elapsedTime = currentTime - startTime;
 
         // Constants for time conversions
-        const secondsInMinute = 60;
         const secondsInHour = 3600;
         const secondsInDay = 86400;
-        const secondsInRound = 60;
         const secondsInTurn = 600;
+        const secondsInRound = 60;
 
-        // Calculate the number of days, hours, turns, and rounds
-        const days = Math.floor(elapsedTime / secondsInDay);
-        const hours = Math.floor(elapsedTime / secondsInHour);
-        const turns = Math.floor(elapsedTime / secondsInTurn);
-        const rounds = Math.floor(elapsedTime / secondsInRound);
+        // Remaining time variables
+        let remainingTime = elapsedTime;
 
-        // Determine the most concise time format to display
-        if (days > 0) {
-            return `${days} day${days > 1 ? 's' : ''}`;
-        } else if (hours > 0) {
-            return `${hours} hour${hours > 1 ? 's' : ''}`;
-        } else if (turns > 0) {
-            return `${turns} turn${turns > 1 ? 's' : ''}`;
-        } else if (rounds > 0) {
-            return `${rounds} round${rounds > 1 ? 's' : ''}`;
-        } else {
-            return `${elapsedTime} second${elapsedTime > 1 ? 's' : ''}`;
-        }
+        // Calculate days
+        const days = Math.floor(remainingTime / secondsInDay);
+        remainingTime -= days * secondsInDay;
+
+        // Calculate hours
+        const hours = Math.floor(remainingTime / secondsInHour);
+        remainingTime -= hours * secondsInHour;
+
+        // Calculate turns
+        const turns = Math.floor(remainingTime / secondsInTurn);
+        remainingTime -= turns * secondsInTurn;
+
+        // Calculate rounds
+        const rounds = Math.floor(remainingTime / secondsInRound);
+        remainingTime -= rounds * secondsInRound;
+
+        // Remaining seconds
+        const seconds = Math.floor(remainingTime);
+
+        // Build the formatted string from the largest to smallest component
+        const parts = [];
+        if (days > 0) parts.push(`${days} day${days > 1 ? 's' : ''}`);
+        if (hours > 0) parts.push(`${hours} hr${hours > 1 ? 's' : ''}`);
+        if (turns > 0) parts.push(`${turns} trn${turns > 1 ? 's' : ''}`);
+        if (rounds > 0) parts.push(`${rounds} rnd${rounds > 1 ? 's' : ''}`);
+        if (seconds > 0 || parts.length === 0) parts.push(`${seconds} sec${seconds > 1 ? 's' : ''}`);
+
+        return parts.join('/');
     }
 
     /**override */
@@ -388,7 +400,7 @@ export async function onManageActiveEffect(event, owner) {
                     for (const itemId of window.bulkItemSelection) {
                         let effect = owner.effects.get(itemId) ?? null;
                         if (effect) effect.delete();
-                    };
+                    }
                 } else {
                     return effect.delete();
                 }
