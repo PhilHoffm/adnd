@@ -1852,9 +1852,6 @@ export class ARSRollPower extends ARSRollCombat {
     }
 
     async resolvePsychicContest() {
-
-        const normalizeString = (str) => str.toLowerCase().replace(/[\s\W_]+/g, '');
-
         // Get the psychic attack/defense modifier table
         const attackDefenseModifiers = ARSPsionics.attackDefenseModifiers;
 
@@ -1865,19 +1862,28 @@ export class ARSRollPower extends ARSRollCombat {
         for (const targetToken of targets) {
             const defenderActor = targetToken.actor;
             const isPsionic = defenderActor.system.psionics.isPsionic;
+            let modifiers = [];
             let bestDefenseModifier = 0;
             let bestDefensePower = null;
 
             // Identify the best defense power and modifier if the target is psionic
             if (isPsionic) {
-
                 // get psionic attack type
                 const attackPower = this.power.system.atkDefType;
 
                 // find defenses on the opponent
-                defenderActor.effects.forEach((effect) => {
+                const defenseEffects = defenderActor.effects.filter((effect) => effect.flags?.psionics?.defName);
+
+                // get first defense effect in array - will cycle through all effects and find the best power to roll with for the defender, below
+                bestDefensePower = defenseEffects[0]?.flags?.psionics?.defName;
+
+                // for each defense, cross reference modifiers from the table
+                defenseEffects.forEach((effect) => {
                     const defensePower = effect.flags.psionics.defName;
-                    const modifier = attackDefenseModifiers[attackPower]?.[defensePower] || 0;
+                    const modifier = attackDefenseModifiers[attackPower]?.[defensePower] || null;
+
+                    // build an array of all modifiers - sum them up when making an attack and apply to the 'power attack roll'
+                    if (modifier) modifiers.push(modifier);
 
                     // low modifier === bad for the attacker as its applied to the power score value - e.g. 15 -3 = 12
                     if (modifier < bestDefenseModifier) {
@@ -1887,13 +1893,14 @@ export class ARSRollPower extends ARSRollCombat {
                 });
             }
 
-            // Attacker roll
+            // Attacker roll - sum all modifiers and roll the attack
+            let totalMods = 0;
+            if (modifiers.length) totalMods = modifiers.reduce((accumulator, currentValue) => accumulator + currentValue, 0);
+            this.checkTarget = this.checkTarget + totalMods;
             const attackerRoll = await this.rollPower();
 
-            // Initialize defender roll
+            // if opponent is psionic and has a defense up, roll defense roll with best defense power, else, they're undefended
             let defenderRoll;
-
-            // If psionic, perform the defender's roll and manage PSP
             if (isPsionic && bestDefensePower) {
                 defenderRoll = await new ARSRollPower(defenderActor, bestDefensePower).rollPower();
             }
