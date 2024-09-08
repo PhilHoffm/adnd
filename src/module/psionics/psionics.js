@@ -194,6 +194,111 @@ export class ARSPsionics {
         return { psionicStrength, psionicAbility };
     }
 
+    // Utility function to find the correct key based on a number
+    static async findPsionicPercentileRange(number, rangeType = 1) {
+        const rPsionicCombatTable = {
+            '01-25': [1, 25],
+            '26-50': [26, 50],
+            '51-75': [51, 75],
+            '76-100': [76, 100],
+            '101-125': [101, 125],
+            '126+': [126, Infinity], // For '126+', we use Infinity as the upper bound
+        };
+        const rPsionicCombatDefenselessTable = {
+            '10-59': [10, 59],
+            '60-109': [60, 109],
+            '110-159': [110, 159],
+            '160-209': [160, 209],
+            '210-259': [210, 259],
+            '260-309': [260, 309],
+            '310+': [310, Infinity], // For '310+', we use Infinity as the upper bound
+        };
+        const rPsionicBlastNonPsionicTable = {
+            '0-5': [0, 5],
+            '6-9': [6, 9],
+            '10-13': [10, 13],
+            '14-17': [14, 17],
+            '18-21': [18, 21],
+            '22-25': [22, 25],
+            '26-29': [26, 29],
+            '30-33': [30, 33],
+            '34-35': [34, 35],
+            '36-37': [36, 37],
+            '38+': [38, Infinity], // For '38+', we use Infinity as the upper bound
+        };
+        const rPsionicBlastNonPsionicResultTable = {
+            '0-5': [0, 5],
+            '6-9': [6, 9],
+            '10-13': [10, 13],
+            '14-17': [14, 17],
+            '18-21': [18, 21],
+            '22-25': [22, 25],
+            '26-29': [26, 29],
+            '30-33': [30, 33],
+            '34-35': [34, 35],
+            '36-37': [36, 37],
+            '38+': [38, Infinity], // For '38+', we use Infinity as the upper bound
+        };
+
+        // Determine which range set to use
+        let ranges;
+        switch (rangeType) {
+            case 1:
+                ranges = rPsionicCombatTable;
+                break;
+            case 2:
+                ranges = rPsionicCombatDefenselessTable;
+                break;
+            case 3:
+                ranges = rPsionicBlastNonPsionicTable;
+                break;
+            case 4:
+                ranges = rPsionicBlastNonPsionicResultTable;
+                break;
+        }
+
+        if (!ranges) return null;
+
+        // Iterate through the ranges to find the correct one
+        for (let key in ranges) {
+            const [min, max] = ranges[key];
+            if (number >= min && number <= max) {
+                return key;
+            }
+        }
+
+        // If the number doesn't fit in any range, return null
+        return null;
+    }
+
+    // Utility function to find the correct key in a row of keys
+    static async findBestMatchingCondition(intellect, rangeNumber) {
+        const parseRange = (rangeStr) => {
+            const [min, max] = rangeStr.split('-').map(Number);
+            return { min, max };
+        };
+
+        // Find the correct intelligence range
+        const intelligenceRangeKey = findPsionicPercentileRange(intellect, 4);
+        if (!intelligenceRangeKey) {
+            return 'No matching intelligence range found.';
+        }
+
+        // Get the relevant row from the psionicAttackPercentageTable
+        const row = psionicAttackPercentageTable[intelligenceRangeKey];
+
+        // Iterate through the properties of the row to find the best matching range
+        for (let rangeKey in row) {
+            const { min, max } = parseRange(rangeKey);
+            if (rangeNumber >= min && rangeNumber <= max) {
+                return row[rangeKey]; // Return the condition (death, coma, etc.)
+            }
+        }
+
+        // If no matching range is found, return null
+        return 'No matching condition found for the given range.';
+    }
+
     // #endregion
 
     // get all effects on the actor relevant to maintaining a power or recovery
@@ -558,46 +663,4 @@ export class ARSPsionics {
     }
 
     // #endregion
-
-    // disabled - drain maintenance cost if holding a power
-    // static async performMaintenancePspDrain(actor) {
-    //     const powers = actor.powers;
-
-    //     const sanitizeName = (name) => {
-    //         return name.toLowerCase().replace(/[^a-zA-Z0-9]/g, '');
-    //     };
-
-    //     // Loop through each power the actor has
-    //     for (let power of powers) {
-    //         // attempt to find a matching 'hold' effect for the current power
-    //         const powerName = sanitizeName(power.name);
-    //         let effect = actor.effects.find((eff) => sanitizeName(eff.name) === `${powerName}`);
-
-    //         // matching effect
-    //         if (effect) {
-    //             // Retrieve the maintenance cost from the power
-    //             let maintenance = power.system.maintenance;
-
-    //             // Assume the actor has a PSP pool stored in a data attribute
-    //             let currentPSP = actor.system.psionics.psp.value;
-
-    //             // Check if the actor has enough PSP to cover the maintenance cost
-    //             if (currentPSP >= maintenance) {
-    //                 // Deduct the maintenance cost from the PSP pool
-    //                 let newPSP = currentPSP - maintenance;
-
-    //                 // Update the actor's PSP value
-    //                 await actor.update({
-    //                     'system.psionics.psp.value': newPSP,
-    //                 });
-
-    //                 ui.notifications.notify(`${actor.name} maintains ${effect.name} and spends ${maintenance} PSP.`);
-    //             } else {
-    //                 // If not enough PSP, remove the effect
-    //                 await effect.delete();
-    //                 ui.notifications.notify(`${actor.name} could not maintain ${effect.name} due to insufficient PSP.`);
-    //             }
-    //         }
-    //     }
-    // }
 }
