@@ -1876,14 +1876,13 @@ export class ARSRollPower extends ARSRollCombat {
 
                 // find defenses on the opponent
                 defenderActor.effects.forEach((effect) => {
-                    const normalizedDefenseType = normalizeString(effect.label);
-                    const modifier = attackDefenseModifiers[attackPower]?.[normalizedDefenseType] || 0;
+                    const defensePower = effect.flags.psionics.defName;
+                    const modifier = attackDefenseModifiers[attackPower]?.[defensePower] || 0;
 
                     // low modifier === bad for the attacker as its applied to the power score value - e.g. 15 -3 = 12
                     if (modifier < bestDefenseModifier) {
-                        const powers = defenderActor.items.filter((item) => { return item.type === 'power' });
                         bestDefenseModifier = modifier;
-                        bestDefensePower = powers.find((power) => normalizeString(power.name) === normalizedDefenseType) || null;
+                        bestDefensePower = effect.flags.psionics.power;
                     }
                 });
             }
