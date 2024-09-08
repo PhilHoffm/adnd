@@ -350,49 +350,6 @@ export class ARSPsionics {
         utilitiesManager.chatMessage(speaker, title, msg, '');
     }
 
-    // 2E only - when succeeding a defense power check - add an effect
-    static async addDefensePowerEffect(actor, power) {
-        const psp = actor.system.psionics.psp.value;
-        const powerName = power.name;
-        const cost = power.system.powercost;
-        const icon = power.img;
-
-        // Check if the effect already exists on the actor and if so, return
-        if (actor.effects.some((eff) => eff.name === powerName)) return;
-
-        const speaker = ChatMessage.getSpeaker({ actor });
-        const hasSufficientPSP = psp >= cost;
-        const title = `<h3 class="pwr-chat-output-header">Activate <b>${powerName}</b></h3>`;
-        const msg = hasSufficientPSP
-            ? `<div class="pwr-details"><b>${actor.name}</b> has activated <b>${powerName}</b> psionic defense.</div>`
-            : `<div class="pwr-details"><b>${actor.name}</b> has insufficient PSP to activate <b>${powerName}</b>.</div>`;
-
-        // If sufficient PSP, create the effect
-        if (hasSufficientPSP) {
-            const effectData = {
-                label: powerName,
-                icon,
-                origin: actor.uuid,
-                disabled: false,
-                duration: {
-                    rounds: power.duration || undefined,
-                    startRound: game.combat ? game.combat.round : 0,
-                },
-                changes: [],
-                flags: {
-                    psionics: {
-                        power,
-                        defensePower: true,
-                    },
-                },
-            };
-
-            await actor.createEmbeddedDocuments('ActiveEffect', [effectData]);
-        }
-
-        utilitiesManager.chatMessage(speaker, title, msg, icon);
-    }
-
     // use power message
     static async broadcastUsePower(actor, data) {
         const usePsionics1e = game.settings.get('ars', 'systemVariant') !== '2';
@@ -436,7 +393,7 @@ export class ARSPsionics {
     // #region telepathic combat
 
     // actor, targets and power is attack mode
-    get isPsychicContent() {
+    get isPsychicAttack() {
         return this.actor && this.targets > 0 && this.power?.system.isAttackMode;
     }
 
@@ -448,6 +405,51 @@ export class ARSPsionics {
         psychiccrush: { mindblank: 1, thoughtshield: -3, mentalbarrier: -1, intellectfortress: -3, towerofironwill: -4 },
         psionicblast: { mindblank: 2, thoughtshield: 3, mentalbarrier: 0, intellectfortress: -1, towerofironwill: -2 },
     };
+
+    // 2E only - when succeeding a defense power check - add an effect
+    static async addDefensePowerEffect(actor, power) {
+        const psp = actor.system.psionics.psp.value;
+        const powerName = power.name;
+        const defName = power.system.atkDefType;
+        const cost = power.system.powercost;
+        const icon = power.img;
+
+        // Check if the effect already exists on the actor and if so, return
+        if (actor.effects.some((eff) => eff.name === powerName)) return;
+
+        const speaker = ChatMessage.getSpeaker({ actor });
+        const hasSufficientPSP = psp >= cost;
+        const title = `<h3 class="pwr-chat-output-header">Activate <b>${powerName}</b></h3>`;
+        const msg = hasSufficientPSP
+            ? `<div class="pwr-details"><b>${actor.name}</b> has activated <b>${powerName}</b> psionic defense.</div>`
+            : `<div class="pwr-details"><b>${actor.name}</b> has insufficient PSP to activate <b>${powerName}</b>.</div>`;
+
+        // If sufficient PSP, create the effect
+        if (hasSufficientPSP) {
+            const effectData = {
+                label: powerName,
+                icon,
+                origin: actor.uuid,
+                disabled: false,
+                duration: {
+                    rounds: power.duration || undefined,
+                    startRound: game.combat ? game.combat.round : 0,
+                },
+                changes: [],
+                flags: {
+                    psionics: {
+                        power,
+                        defensePower: true,
+                        defName
+                    },
+                },
+            };
+
+            await actor.createEmbeddedDocuments('ActiveEffect', [effectData]);
+        }
+
+        utilitiesManager.chatMessage(speaker, title, msg, icon);
+    }
 
     // psychic contest automation
     static async broadcastPsionicContestResults(defendingActor, attackerRoll = {}, defenderRoll) {

@@ -129,10 +129,10 @@
             <div class="powers-header">
                 <div class="item-header flexrow">
                     <div class="atk-def-label">
-                        <span>Attack: </span><input type="checkbox" name="system.isDefenseMode" {{#if system.isDefenseMode}}checked{{/if}} />
+                        <span>Defense: </span><input type="checkbox" name="system.isDefenseMode" {{#if system.isDefenseMode}}checked{{/if}} />
                     </div>
                     <div class="atk-def-label">
-                        <span>Defense:</span> <input type="checkbox" name="system.isAttackMode" {{#if system.isAttackMode}}checked{{/if}} />
+                        <span>Attack:</span> <input type="checkbox" name="system.isAttackMode" {{#if system.isAttackMode}}checked{{/if}} />
                     </div>
                     <select class="selector" name="system.atkDefType">
                         {{selectOptions config.psionics.atkDefType selected=system.atkDefType localize=true}}

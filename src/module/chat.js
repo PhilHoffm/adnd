@@ -501,7 +501,7 @@ export async function chatAction(event) {
             // #psionic
             const oPsionics = new ARSPsionics(sourceActor, sourceItem);
             const usePsionicsContest = game.settings.get('ars', 'usePsionicsContest');
-            if (oPsionics.isPsychicContent && usePsionicsContest) {
+            if (oPsionics.isPsychicAttack && usePsionicsContest) {
                 await new ARSDice(sourceToken ?? sourceActor, sourceItem, {
                     event: event,
                 }).makePsychicContentRoll();

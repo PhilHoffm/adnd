@@ -1852,6 +1852,7 @@ export class ARSRollPower extends ARSRollCombat {
     }
 
     async resolvePsychicContest() {
+
         const normalizeString = (str) => str.toLowerCase().replace(/[\s\W_]+/g, '');
 
         // Get the psychic attack/defense modifier table
@@ -1869,10 +1870,14 @@ export class ARSRollPower extends ARSRollCombat {
 
             // Identify the best defense power and modifier if the target is psionic
             if (isPsionic) {
-                const normalizedAttackPower = normalizeString(this.power.name);
+
+                // get psionic attack type
+                const attackPower = this.power.system.atkDefType;
+
+                // find defenses on the opponent
                 defenderActor.effects.forEach((effect) => {
                     const normalizedDefenseType = normalizeString(effect.label);
-                    const modifier = attackDefenseModifiers[normalizedAttackPower]?.[normalizedDefenseType] || 0;
+                    const modifier = attackDefenseModifiers[attackPower]?.[normalizedDefenseType] || 0;
 
                     // low modifier === bad for the attacker as its applied to the power score value - e.g. 15 -3 = 12
                     if (modifier < bestDefenseModifier) {
