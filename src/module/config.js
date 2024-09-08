@@ -3426,6 +3426,8 @@ ARS.specialistAttacksPerRound = {
 
 // #psionic
 ARS.psionics = {
+
+    // discipline category
     disciplines: {
         generic: 'Generic',
         discipline: 'Discipline',
@@ -3438,10 +3440,29 @@ ARS.psionics = {
         telepathy: 'Telepathy',
         metapsionics: 'Metapsionics',
     },
+
+    // power category
     powerCategory: {
         science: 'Science',
         devotion: 'Devotion',
     },
+
+    // psionic attack/defense types - used in automation of the more complex mechanics of psionics, like psi vs. psi
+    atkDefType: {
+        none: 'None',
+        mindthrust: 'Mind Thrust',
+        egowhip: 'Ego Whip',
+        idinsinuation: 'Id Insinuation',
+        psychiccrush: 'Psychic Crush',
+        psionicblast: 'Psionic Blast',
+        mindblank: 'Mind Blank',
+        thoughtshield: 'Thought Shield',
+        mentalbarrier: 'Mental Barriers',
+        intellectfortress: 'Intellect Fortress',
+        towerofironwill: 'Tower of Iron Will'
+    },
+
+    // 2e progression table - unused currently
     psionicProgression: {
         1: { disciplines: 1, sciences: 1, devotions: 3, defenseModes: 1 },
         2: { disciplines: 2, sciences: 1, devotions: 5, defenseModes: 1 },
@@ -4038,7 +4059,7 @@ ARS.psionics = {
                 { range: [16, 100], result: 'mildInsanity' },
             ],
         },
-    ],
+    ]
 };
 
 // #endregion
