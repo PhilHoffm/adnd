@@ -338,6 +338,16 @@ img {
     margin-bottom: 10px;
 }
 
+// power sheet css
+.atk-def-label {
+    flex: 0 !important;
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    margin-right: 5px;
+}
+
+
 // global visibility - hide various options when psionics enabled/disabled/1e/2e
 .psi-ui,
 option[value='power'],

@@ -120,12 +120,24 @@
                 </div>
             </div>
 
-            {{!-- telepathic attack/defense bit --}}
-            <div class="power-telepathic-types" style="margin: 5px 0px 5px 0px;">
-                <div><input type="checkbox" name="system.isDefenseMode" {{#if system.isDefenseMode}}checked{{/if}} /></div>
-                <div class="item-check-label">Defense Mode</div>
-                <div><input type="checkbox" name="system.isAttackMode" {{#if system.isAttackMode}}checked{{/if}} /></div>
-                <div class="item-check-label">Attack Mode</div>
+            {{!-- telepathic attack/defense bit and type --}}
+            <div class="item-titles">
+                <div class="item-header flexrow">
+                    <div class="power-atkdef">Attack/Defense</div>
+                </div>
+            </div>
+            <div class="powers-header">
+                <div class="item-header flexrow">
+                    <div class="atk-def-label">
+                        <span>Attack: </span><input type="checkbox" name="system.isDefenseMode" {{#if system.isDefenseMode}}checked{{/if}} />
+                    </div>
+                    <div class="atk-def-label">
+                        <span>Defense:</span> <input type="checkbox" name="system.isAttackMode" {{#if system.isAttackMode}}checked{{/if}} />
+                    </div>
+                    <select class="selector" name="system.atkDefType">
+                        {{selectOptions config.psionics.atkDefType selected=system.atkDefType localize=true}}
+                    </select>
+                </div>
             </div>
 
             {{!-- modifiers --}}
