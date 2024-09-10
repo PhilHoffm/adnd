@@ -5,6 +5,7 @@ import { ARSToken, ARSTokenDocument } from '../token/token.js';
 import * as utilitiesManager from '../utilities.js';
 import * as dialogManager from '../dialog.js';
 import { CombatManager } from '../combat/combat.js';
+import { ARSPsionics } from '../psionics/psionics.js';
 
 /**
  *  Roll extended entries
@@ -1417,9 +1418,9 @@ export class ARSRollSkill extends ARSRollCombat {
         const skill = this.skill;
         const skillName = skill.name.toLowerCase();
         const tblDexMods = ARS.thiefSkillMods.dexMod[this.variant === 0 ? 0 : 1]; // variant 1 & 2 share the same table
-        const dex = Math.max(1, Math.min(actor.system.abilities.dex.value, 19));        
-        const dexMod = tblDexMods[skillName]?.[dex - 1] ?? null;  
-        if (dexMod) {            
+        const dex = Math.max(1, Math.min(actor.system.abilities.dex.value, 19));
+        const dexMod = tblDexMods[skillName]?.[dex - 1] ?? null;
+        if (dexMod) {
             const formulaKey = `rogue_dex_mod`;
             const formulaValue = dexMod;
             bonusFormula.push(`@${formulaKey}`);
@@ -1689,3 +1690,239 @@ export class ARSRollAbilityCheck extends ARSRollCombat {
 }
 
 export class ARSRollInitiative extends ARSRollBase {}
+
+export class ARSRollPower extends ARSRollCombat {
+    /**
+     *
+     * Resolve power
+     *
+     * @param {*} token
+     * @param {*} power
+     * @param {*} target
+     * @param {*} formula
+     * @param {*} rollData
+     * @param {*} options
+     *
+     */
+    constructor(actorOrToken, power, target, formula, rollData = {}, options = {}) {
+        // console.log('rolls.js ARSRollCheck constructor', { actorOrToken, power, target, formula, rollData, options });
+        formula = power ? power.system.formula : '';
+        super(actorOrToken, undefined, target, formula, rollData, options);
+        this.label = `Power: ${power?.name}`;
+        this.power = power;
+        if (power) {
+            this.abilityCheck = power.system.ability !== 'none';
+            this.safekey = utilitiesManager.safeKey(power.name);
+
+            // get the power score by adding the target ability to the modifier for the power
+            const abilityScore = this.actor.system.abilities[this.power.system.ability].value || 0;
+            const powerScore = abilityScore + +this.power.system.abilityMod;
+            this.checkTarget = powerScore;
+            this.ascending = false;
+            this.descending = true;
+        }
+        this.isPower = true;
+
+        // console.log('rolls.js ARSRollCheck constructor', this);
+    }
+
+    _getPowerModFormula() {
+        let bonusFormula = [];
+        let rollData = {};
+        const power = this.power;
+
+        ['class', 'background', 'ability', 'armor', 'item', 'race', 'other'].forEach((modType) => {
+            if (power.system.modifiers[modType]) {
+                const formulaKey = `power_${modType}`;
+                const formulaValue = parseInt(power.system.modifiers[modType]) || 0;
+                bonusFormula.push(`@${formulaKey}`);
+                rollData[formulaKey] = formulaValue;
+            }
+        });
+
+        const modFormula = power.system.modifiers.formula ? power.system.modifiers.formula : 0;
+        let modRoll = modFormula ? utilitiesManager.evaluateFormulaValueSync(modFormula, this.actor.getRollData()) : '';
+        if (modRoll) {
+            bonusFormula.push('@powerModFormula');
+            rollData['powerModFormula'] = modRoll;
+        }
+
+        if (bonusFormula.length) {
+            return { formula: bonusFormula, rollData };
+        }
+    }
+
+    _getPowerFormulaFromEquipment() {
+        const power = this.power;
+        const eqFormula = this.actor.getEquipmentSkillModsFormula(power.name);
+        if (eqFormula?.formula?.length) return { ...eqFormula };
+        else return undefined;
+    }
+
+    _getPowerEffectFormula() {
+        let bonusFormula = [];
+        let rollData = {};
+        let checkNameFormulaValue;
+        const tokenRollData = this.actor.getRollData();
+        if (this.actor.system.mods.power?.[this.safekey]) {
+            bonusFormula.push(`@${this.safekey}`);
+            checkNameFormulaValue = utilitiesManager.evaluateFormulaValueSync(
+                this.actor.system.mods.power?.[this.safekey],
+                tokenRollData
+            );
+            rollData[this.safekey] = checkNameFormulaValue;
+        }
+        if (bonusFormula.length) return { formula: bonusFormula, rollData };
+        else return undefined;
+    }
+
+    async _getSitational() {
+        const situational = await dialogManager.getSituational(
+            -1000,
+            1000,
+            0,
+            game.i18n.localize('ARS.modifier'),
+            game.i18n.localize('ARS.dialog.powerdetails'),
+            this.label,
+            this.event
+        );
+        if (situational) {
+            this.situationalMod = situational.mod;
+            this.rollMode = situational.rollMode;
+        }
+
+        if (situational && situational.mod) return { formula: ['@situational'], rollData: { situational: situational.mod } };
+        else return situational;
+    }
+
+    /**
+     *
+     * Get mods for ARSRollPower
+     *
+     * @param {*} forceSkip
+     * @returns
+     */
+    async getMods(forceSkip = false) {
+        const situational = this.options.skipSitiational || forceSkip ? undefined : await this._getSitational();
+        if (!this.options.skipSitiational && !forceSkip && situational && situational.cancel) return undefined;
+
+        const powerEffectFormula = this._getPowerEffectFormula();
+
+        const checkEffectFormula = this._getCheckEffectFormula(this.actor);
+
+        const powerModFormula = this._getPowerModFormula();
+
+        const powerFormulaFromEquipment = this._getPowerFormulaFromEquipment();
+
+        // console.log('rolls.js ARSRollPower getMods()', {
+        //     situational,
+        //     checkEffectFormula,
+        //     powerEffectFormula,
+        //     powerModFormula,
+        //     powerFormulaFromEquipment,
+        // });
+
+        let rollFormula = this.formula;
+        let formula = '';
+        const formulaTypes = [situational, checkEffectFormula, powerEffectFormula, powerModFormula, powerFormulaFromEquipment];
+        let rollData = foundry.utils.deepClone(this.rollData);
+
+        // build string formulas for roll
+        formulaTypes.forEach((ft) => {
+            if (ft && ft?.formula?.length) {
+                formula += ' + ' + ft.formula.join(' + ');
+                rollData = foundry.utils.mergeObject(rollData, ft.rollData);
+            }
+        });
+
+        // final string formula
+        if (formula) {
+            formula = `${rollFormula}${this.descending ? ` -(${formula})` : formula}`;
+        }
+
+        // parse the formula/terms for the modifiers
+        if (formula) {
+            this.rawformula = formula;
+            this.terms = this.constructor.parse(formula, rollData);
+            this._formula = this.resetFormula();
+        }
+
+        // console.log('rolls.js ARSRollSave getMods  this', this, { formula });
+        return this;
+    }
+
+    async resolvePsychicContest() {
+        // Get the psychic attack/defense modifier table
+        const attackDefenseModifiers = ARSPsionics.attackDefenseModifiers;
+
+        // Get targets
+        const targets = Array.from(game.user.targets);
+        if (targets.length === 0) return;
+
+        for (const targetToken of targets) {
+            const defenderActor = targetToken.actor;
+            const isPsionic = defenderActor.system.psionics.isPsionic;
+            let modifiers = [];
+            let bestDefenseModifier = 0;
+            let bestDefensePower = null;
+
+            // Identify the best defense power and modifier if the target is psionic
+            if (isPsionic) {
+                // get psionic attack type
+                const attackPower = this.power.system.atkDefType;
+
+                // find defenses on the opponent
+                const defenseEffects = defenderActor.effects.filter((effect) => effect.flags?.psionics?.defName);
+
+                // get first defense effect in array - will cycle through all effects and find the best power to roll with for the defender, below
+                bestDefensePower = defenseEffects[0]?.flags?.psionics?.defName;
+
+                // for each defense, cross reference modifiers from the table
+                defenseEffects.forEach((effect) => {
+                    const defensePower = effect.flags.psionics.defName;
+                    const modifier = attackDefenseModifiers[attackPower]?.[defensePower] || null;
+
+                    // build an array of all modifiers - sum them up when making an attack and apply to the 'power attack roll'
+                    if (modifier) modifiers.push(modifier);
+
+                    // low modifier === bad for the attacker as its applied to the power score value - e.g. 15 -3 = 12
+                    if (modifier < bestDefenseModifier) {
+                        bestDefenseModifier = modifier;
+                        bestDefensePower = effect.flags.psionics.power;
+                    }
+                });
+            }
+
+            // Attacker roll - sum all modifiers and roll the attack
+            let totalMods = 0;
+            if (modifiers.length) totalMods = modifiers.reduce((accumulator, currentValue) => accumulator + currentValue, 0);
+            this.checkTarget = this.checkTarget + totalMods;
+            const attackerRoll = await this.rollPower();
+
+            // if opponent is psionic and has a defense up, roll defense roll with best defense power, else, they're undefended
+            let defenderRoll;
+            if (isPsionic && bestDefensePower) {
+                defenderRoll = await new ARSRollPower(defenderActor, bestDefensePower).rollPower();
+            }
+
+            // Resolve psychic contest
+            await ARSPsionics.broadcastPsionicContestResults(defenderActor, attackerRoll, defenderRoll);
+        }
+
+        return this;
+    }
+
+    async rollPower() {
+        let rollOptions = { rollMode: this.rollMode };
+        const roll = await this.roll(rollOptions);
+        const naturalRoll = this.dice[0].total;
+        this.checkTargetFormula = this.checkTarget;
+        this.checkTarget = await utilitiesManager.evaluateFormulaValue(this.checkTarget, this.actor.getRollData());
+        this.critical = naturalRoll === 1;
+        this.fumble = naturalRoll == 20;
+        this.skillScoreRoll = naturalRoll === this.checkTarget;
+        this.success = roll.total <= this.checkTarget && !this.fumble;
+        this.checkDiff = Math.abs(roll.total - this.checkTarget);
+        return roll;
+    }
+}

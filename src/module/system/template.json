@@ -48,7 +48,8 @@
             "disciplines": 0,
             "sciences": 0,
             "devotions": 0,
-            "defenceModes": 0
+            "defenseModes": 0,
+            "psp": 0
         },
         "casterlevel": {
             "arcane": 0,

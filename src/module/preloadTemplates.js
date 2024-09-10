@@ -21,6 +21,7 @@ export const preloadTemplates = async function () {
         'systems/ars/templates/actor/parts/skills-block-mini.hbs',
         'systems/ars/templates/actor/parts/classlist-block.hbs',
         'systems/ars/templates/actor/parts/combat-stats-block.hbs',
+        'systems/ars/templates/actor/parts/psionics-stats-block.hbs', // #psionic
         'systems/ars/templates/actor/parts/daily-consume.hbs',
         // NPC
         'systems/ars/templates/actor/parts/npc-stat-block.hbs',
@@ -30,7 +31,7 @@ export const preloadTemplates = async function () {
         // general Actor
         'systems/ars/templates/actor/tabs/tab-combat.hbs',
         'systems/ars/templates/actor/tabs/tab-spells.hbs',
-        'systems/ars/templates/actor/tabs/tab-psionics.hbs',
+        'systems/ars/templates/actor/tabs/tab-psionics.hbs', // #psionic
         'systems/ars/templates/actor/tabs/tab-buildtools.hbs',
 
         'systems/ars/templates/actor/parts/actions-block-list.hbs',

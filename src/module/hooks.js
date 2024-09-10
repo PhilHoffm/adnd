@@ -396,7 +396,7 @@ export default function () {
 
         // on ready - set important data to body based on settings/configuration
         const variant = game.settings.get('ars', 'systemVariant');
-        const usePsionics = game.settings.get('ars', 'usePsionics');
+        const usePsionics = game.settings.get('ars', 'usePsionics'); // #psionic
         document.body.setAttribute('data-system-variant', variant);
         document.body.classList.toggle('psionics-enabled', usePsionics);
 
@@ -549,8 +549,8 @@ export default function () {
 
     /**
      * Hook to capture the drop item on actor sheet
-     * 
-     
+     *
+
      */
     // Hooks.on("dropActorSheetData", async function (targetActor, targetSheet, itemData) {
     // console.log("Hooks:dropActorSheetData", { targetActor, targetSheet, itemData });
@@ -735,12 +735,13 @@ export default function () {
     Hooks.on('updateSetting', (setting, value, diff, id) => {
         // console.log("hooks.js updateSetting", { setting, value, diff, id })
         // initLibrary.buildPackItemList();
+        const variant = game.settings.get('ars', 'systemVariant');
+
         if (setting.key === 'ars.systemVariant') {
-            const variant = game.settings.get('ars', 'systemVariant');
+            // if switching variants, and not compatable with certain settings, handle here
+            if (variant !== '2') game.settings.set('ars', 'usePsionicsContest', false);
+
             document.body.setAttribute('data-system-variant', variant);
-        } else if (setting.key === 'ars.usePsionics') {
-            const usePsionics = game.settings.get('ars', 'usePsionics');
-            document.body.classList.toggle('psionics-enabled', usePsionics);
         }
     });
 

@@ -1,113 +1,223 @@
 <form class="{{cssClass}}" autocomplete="off">
+
+    {{!-- #psionic --}}
+    {{!-- {{log "power-sheet, actor---->" actor}}
+    {{log "power-sheet, item---->" item}}
+    {{log "power-sheet, data---->" data}}
+    {{log "power-sheet, this---->" this}} --}}
+
     {{> "systems/ars/templates/item/parts/item-header.hbs"}}
 
-    <div class="item-titles">
-        <div class="item-header flexrow">
-            <div class="skill-start">Initial Cost (PSP)</div>
-            <div class="skill-start">Target Type</div>
-            <div class="skill-ability">Power Score</div>
-        </div>
-    </div>
-    <div class="skill-header">
-        <div class="skill-header flexrow">
+    {{!-- Sheet Tab Navigation --}}
+    {{> "systems/ars/templates/item/parts/item-nav.hbs"}}
 
-            {{!-- initial psp cost --}}
-            <div class="skill-cost">               
-                <input name="system.features.powercost" type="number" value="{{system.features.powercost}}" />
+    {{!-- Sheet Body --}}
+    <section class="sheet-body">
+
+        {{!-- Description Tab --}}
+        <div class="tab" data-group="primary" data-tab="description">
+
+            {{!-- psp, maintenance, power score and range --}}
+            <div class="item-titles">
+                <div class="item-header flexrow">
+                    <div class="power-psp hide-1e">PSP Cost</div>
+                    <div class="power-psp hide-2e">PSP Attack Cost</div>
+                    <div class="power-psp hide-2e">PSP Defense Cost</div>
+                    <div class="power-maintenance">Maintenance</div>
+                    <div class="power-powerscore hide-1e">Power Score</div>
+                    <div class="power-powerscore hide-1e" style="flex: .75;"></div>
+                    <div class="power-range">Range</div>
+                </div>
+            </div>
+            <div class="power-header">
+                <div class="power-header flexrow">
+
+                    {{!-- initial psp cost --}}
+                    <div class="power-cost hide-1e">
+                        <input name="system.powercost" type="text" value="{{system.powercost}}" />
+                    </div>
+
+                    {{!-- initial attack psp cost --}}
+                    <div class="power-cost hide-2e">
+                        <input name="system.powerCostAttack" type="text" value="{{system.powerCostAttack}}" />
+                    </div>
+
+                    {{!-- initial defense psp cost --}}
+                    <div class="power-cost hide-2e">
+                        <input name="system.powerCostDefense" type="text" value="{{system.powerCostDefense}}" />
+                    </div>
+
+                    {{!-- maintenance --}}
+                    <div class="power-maintenance">
+                        <input name="system.maintenance" type="text" value="{{system.maintenance}}" />
+                    </div>
+
+                    {{!-- power score is ability + ability modifier --}}
+                    <div class="power-ability hide-1e">
+
+                        {{!-- ability score --}}
+                        <select class="selector" name="system.ability">
+                            {{selectOptions config.abilities selected=system.ability localize=true}}
+                        </select>
+                    </div>
+                    <div class="power-formula hide-1e">
+                        {{!-- modifier --}}
+                        <input name="system.abilityMod" type="text" value="{{system.abilityMod}}" />
+                    </div>
+
+                    {{!-- range --}}
+                    <div class="power-range">
+                        <input name="system.range" type="text" value="{{system.range}}" />
+                    </div>
+                </div>
             </div>
 
-            <div class="skill-type">
-                <select class="selector" name="system.features.type">
-                    {{selectOptions config.skillTypes selected=system.features.type localize=true}}
-                </select>
+            {{!-- preparation time, area of effect and prerequisite: --}}
+            <div class="item-titles">
+                <div class="item-header flexrow">
+                    <div class="power-start">Preparation Time</div>
+                    <div class="power-maintenance">Area of Effect</div>
+                    <div class="power-powerscore">Prerequisite</div>
+                </div>
             </div>
-            <div class="skill-ability">
-                <select class="selector" name="system.features.ability">
-                    {{selectOptions config.abilityTypes selected=system.features.ability localize=true}}
-                </select>
-            </div>
-            <div class="skill-formula">
-                <input name="system.features.formula" type="text" value="{{system.features.formula}}" />
-            </div>
-        </div>
-    </div>
+            <div class="power-header">
+                <div class="power-header flexrow">
 
-    <div class="skills-header">
-        <div class="item-titles">
-            <div class="item-header" align="center" data-tooltip="Customized modifiers applied during skill check">
-                Modifiers
-            </div>
-        </div>
-        <div class="item-header flexrow">
-            <div class="skill-start">Formula</div>
-            <div class="skill-type">
-                <input name="system.features.modifiers.formula" type="text" value="{{system.features.modifiers.formula}}" />
-            </div>
-        </div>
-    </div>
-    <div class="item-titles">
-        <div class="item-header flexrow">
-            <div class="skill-start">Class</div>
-            <div class="skill-start">Ability</div>
-            <div class="skill-start">Armor</div>
-            <div class="skill-start">Race</div>
-            <div class="skill-start">Item</div>
-            <div class="skill-start" data-tooltip="Background or secondary skill set">BG</div>
-            <div class="skill-start">Other</div>
-        </div>
-    </div>
-    <div class="skill-header">
-        <div class="skill-header flexrow">
-            <div class="skill-class">
-                <input name="system.features.modifiers.class" type="number" value="{{system.features.modifiers.class}}" data-dtype="Number" />
-            </div>
-            <div class="skill-ability">
-                <input name="system.features.modifiers.ability" type="number" value="{{system.features.modifiers.ability}}" data-dtype="Number" />
-            </div>
-            <div class="skill-armor">
-                <input name="system.features.modifiers.armor" type="number" value="{{system.features.modifiers.armor}}" data-dtype="Number" />
-            </div>
-            <div class="skill-race">
-                <input name="system.features.modifiers.race" type="number" value="{{system.features.modifiers.race}}" data-dtype="Number" />
-            </div>
-            <div class="skill-item">
-                <input name="system.features.modifiers.item" type="number" value="{{system.features.modifiers.item}}" data-dtype="Number" />
-            </div>
-            <div class="skill-background">
-                <input name="system.features.modifiers.background" type="number" value="{{system.features.modifiers.background}}"
-                    data-dtype="Number" />
-            </div>
-            <div class="skill-other">
-                <input name="system.features.modifiers.other" type="number" value="{{system.features.modifiers.other}}" data-dtype="Number" />
-            </div>
-        </div>
-    </div>
+                    {{!-- prepartion time --}}
+                    <div class="power-prepTime">
+                        <input name="system.prepTime" type="number" value="{{system.prepTime}}" />
+                    </div>
 
-    {{!-- TODO Set this to allow adding group and custom properties.
-    These are arrays of strings --}}
-    <div class="skills-header">
-        <div class="skill-header">
-            <h4 align="center">Misc</h4>
-        </div>
-    </div>
-    <div class="skill-header">
-        <div class="skill-header flexrow">
-            <div class="skill-groups" data-tooltip="Group names separated by comma">Groups</div>
-        </div>
-    </div>
-    <div class="skill-header flexrow">
-        <input name="system.groups" type="text" value="{{system.groups}}" />
-    </div>
+                    {{!-- area of effect --}}
+                    <div class="power-areaofeffect">
+                        <input name="system.areaOfEffect" type="text" value="{{system.areaOfEffect}}" />
+                    </div>
 
-    {{!-- <div class="skills-header">
-        <div class="skill-header">
-            <h4 align="center">Description</h4>
-        </div>
-    </div> --}}
-    <div>
-        <div>
+                    {{!-- prerequisite --}}
+                    <div class="power-prerequisites">
+                        <input name="system.prerequisites" type="text" value="{{system.prerequisites}}" />
+                    </div>
+
+                </div>
+            </div>
+
+            {{!-- disciplines, category (science or devotion), is defense mode? --}}
+            <div class="item-titles">
+                <div class="item-header flexrow">
+                    <div class="power-discipline hide-1e">Discipline</div>
+                    <div class="power-discipline hide-2e">Power Group</div>
+                    <div class="power-powerCategory">Category</div>
+                </div>
+            </div>
+            <div class="powers-header">
+                <div class="item-header flexrow">
+                    <select class="selector" name="system.discipline">
+                        {{selectOptions config.psionics.disciplines selected=system.discipline localize=true}}
+                    </select>
+                    <select class="selector" name="system.powerCategory">
+                        {{selectOptions config.psionics.powerCategory selected=system.powerCategory localize=true}}
+                    </select>
+                </div>
+            </div>
+
+            {{!-- telepathic attack/defense bit and type --}}
+            <div class="item-titles">
+                <div class="item-header flexrow">
+                    <div class="power-atkdef">Attack/Defense</div>
+                </div>
+            </div>
+            <div class="powers-header">
+                <div class="item-header flexrow">
+                    <div class="atk-def-label">
+                        <span>Defense: </span><input type="checkbox" name="system.isDefenseMode" {{#if system.isDefenseMode}}checked{{/if}} />
+                    </div>
+                    <div class="atk-def-label">
+                        <span>Attack:</span> <input type="checkbox" name="system.isAttackMode" {{#if system.isAttackMode}}checked{{/if}} />
+                    </div>
+                    <select class="selector" name="system.atkDefType">
+                        {{selectOptions config.psionics.atkDefType selected=system.atkDefType localize=true}}
+                    </select>
+                </div>
+            </div>
+
+            {{!-- modifiers --}}
+            <div class="item-titles">
+                <div class="item-header flexrow">
+                    <div class="power-start">Class</div>
+                    <div class="power-start">Ability</div>
+                    <div class="power-start">Armor</div>
+                    <div class="power-start">Race</div>
+                    <div class="power-start">Item</div>
+                    <div class="power-start" data-tooltip="Background or secondary skill set">BG</div>
+                    <div class="power-start">Other</div>
+                </div>
+            </div>
+            <div class="power-header">
+                <div class="power-header flexrow">
+                    <div class="power-class">
+                        <input name="system.modifiers.class" type="number" value="{{system.modifiers.class}}" data-dtype="Number" />
+                    </div>
+                    <div class="power-ability">
+                        <input name="system.modifiers.ability" type="number" value="{{system.modifiers.ability}}" data-dtype="Number" />
+                    </div>
+                    <div class="power-armor">
+                        <input name="system.modifiers.armor" type="number" value="{{system.modifiers.armor}}" data-dtype="Number" />
+                    </div>
+                    <div class="power-race">
+                        <input name="system.modifiers.race" type="number" value="{{system.modifiers.race}}" data-dtype="Number" />
+                    </div>
+                    <div class="power-item">
+                        <input name="system.modifiers.item" type="number" value="{{system.modifiers.item}}" data-dtype="Number" />
+                    </div>
+                    <div class="power-background">
+                        <input name="system.modifiers.background" type="number" value="{{system.modifiers.background}}" data-dtype="Number" />
+                    </div>
+                    <div class="power-other">
+                        <input name="system.modifiers.other" type="number" value="{{system.modifiers.other}}" data-dtype="Number" />
+                    </div>
+                </div>
+            </div>
+
+            {{!-- misc, descriptions --}}
+            <div class="powers-header">
+                <div class="power-header">
+                    <h4 align="center">Misc</h4>
+                </div>
+            </div>
+            <div class="power-header">
+                <div class="power-header flexrow">
+                    <div class="power-groups" data-tooltip="Group names separated by comma">Groups</div>
+                </div>
+            </div>
+            <div class="power-header flexrow">
+                <input name="system.groups" type="text" value="{{system.groups}}" />
+            </div>
+
             {{> "systems/ars/templates/item/parts/item-description-block.hbs"}}
         </div>
-    </div>
 
+        {{!-- attributes Tab --}}
+        <div class="tab attributes" data-group="primary" data-tab="attributes">
+            {{> "systems/ars/templates/item/parts/item-attributes.hbs"}}
+        </div>
+
+        {{!-- Effects Tab --}}
+        <div class="tab effects flexcol" data-group="primary" data-tab="effects">
+            <div class="grouping-border">
+                {{> "systems/ars/templates/effects/parts/active-effects.hbs"}}
+            </div>
+        </div>
+
+        {{!-- Actions Tab --}}
+        <div class="tab actions" data-group="primary" data-tab="actions">
+            {{> "systems/ars/templates/item/parts/actions-block-list.hbs" }}
+        </div>
+
+        {{!-- contents tab --}}
+        <div class="tab contents" data-group="primary" data-tab="contents">
+            <div class="contents-block">
+                {{> "systems/ars/templates/item/parts/contents-block.hbs"}}
+            </div>
+        </div>
+    </section>
 </form>

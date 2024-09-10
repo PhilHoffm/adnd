@@ -21,50 +21,51 @@
 
             </div>
         </header>
-        <div class="general-header">{{ localize "ARS.combat" }}</div>
+        <div class="general-header">{{ localize 'ARS.combat' }}</div>
         {{> "systems/ars/templates/actor/parts/combat-stats-block.hbs"}}
 
         <nav class="sheet-tabs" data-group="primary">
             <div class="tabs flexrow">
 
-                <a class="item tab-item" data-tab="main" data-tooltip="{{ localize "ARS.tabs.main" }}">
+                <a class="item tab-item" data-tab="main" data-tooltip="{{ localize 'ARS.tabs.main' }}">
                     <i class="fas fa-dice-d20"></i>
                 </a>
 
-                <a class="item tab-item" data-tab="combat" data-tooltip="{{ localize "ARS.tabs.combat" }}">
+                <a class="item tab-item" data-tab="combat" data-tooltip="{{ localize 'ARS.tabs.combat' }}">
                     <i class="fas fa-swords"></i>
                 </a>
 
                 {{#if actor.hasSpellSlots}}
-                    <a class="item tab-item" data-tab="spells" data-tooltip="{{ localize "ARS.tabs.spells" }}">
+                    <a class="item tab-item" data-tab="spells" data-tooltip="{{ localize 'ARS.tabs.spells' }}">
                         <i class="fas fa-book-reader"></i>
                     </a>
                 {{/if}}
 
+                {{!-- #psionic --}}
                 {{#if actor.isPsionic}}
-                    <a class="item tab-item" data-tab="psionics" data-tooltip="{{ localize "ARS.tabs.psionics" }}">
+                    <a class="item tab-item" data-tab="psionics" data-tooltip="{{ localize 'ARS.tabs.psionics' }}">
                         <i class="fas fa-head-side-brain"></i>
                     </a>
                 {{/if}}
 
-                <a class="item tab-item" data-tab="effects" data-tooltip="{{ localize "ARS.tabs.effects" }}">
+                <a class="item tab-item" data-tab="effects" data-tooltip="{{ localize 'ARS.tabs.effects' }}">
                     <i class="fas fa-bolt"></i>
                 </a>
 
-                <a class="item tab-item" data-tab="items" data-tooltip="{{ localize "ARS.tabs.items" }}">
+                <a class="item tab-item" data-tab="items" data-tooltip="{{ localize 'ARS.tabs.items' }}">
                     <i class="fas fa-treasure-chest"></i>
                 </a>
 
                 <a class="item tab-item" data-tab="proficiencies"
-                    data-tooltip="{{ localize "ARS.tabs.proficiencies" }}">
+                    data-tooltip="{{ localize 'ARS.tabs.proficiencies' }}">
                     <i class="fas fa-fist-raised"></i>
                 </a>
 
-                <a class="item tab-item" data-tab="details" data-tooltip="{{ localize "ARS.tabs.details" }}">
+                <a class="item tab-item" data-tab="details" data-tooltip="{{ localize 'ARS.tabs.details' }}">
                     <i class="fas fa-cog"></i>
                 </a>
 
-                <a class="item tab-item" data-tab="description" data-tooltip="{{ localize "ARS.tabs.description" }}">
+                <a class="item tab-item" data-tab="description" data-tooltip="{{ localize 'ARS.tabs.description' }}">
                     <i class="fas fa-feather"></i>
                 </a>
             </div>
@@ -102,7 +103,7 @@
             {{!-- effects --}}
             <div class="tab effects" data-group="primary" data-tab="effects">
                 <div class="general-header ars_clps{{#if (getViewState @root.actor.id "effects")}} ars_clps_on{{/if}}"
-                    data-vs-control="effects">{{ localize "ARS.effects" }}</div>
+                    data-vs-control="effects">{{ localize 'ARS.effects' }}</div>
                 <div class="ars_clps_container" style="margin-bottom: 5px;">
                     {{> "systems/ars/templates/effects/parts/active-effects.hbs"}}
                 </div>
@@ -145,32 +146,32 @@
 
             {{!-- Description/Notes Tab--}}
             <div class="tab description" data-group="primary" data-tab="description">
-                <div class="general-header">{{ localize "ARS.characterdescription" }}</div>
+                <div class="general-header">{{ localize 'ARS.characterdescription' }}</div>
                 <div class="desc-block flexrow">
-                    <label class="desc-label">{{ localize "ARS.age" }}</label>
+                    <label class="desc-label">{{ localize 'ARS.age' }}</label>
                     <input class="desc-value" type="text" name="system.details.age" value="{{system.details.age}}" />
-                    <label class="desc-label">{{ localize "ARS.sex" }}</label>
+                    <label class="desc-label">{{ localize 'ARS.sex' }}</label>
                     <input class="desc-value" type="text" name="system.details.sex" value="{{system.details.sex}}" />
-                    <label class="desc-label">{{ localize "ARS.deity" }}</label>
+                    <label class="desc-label">{{ localize 'ARS.deity' }}</label>
                     <input class="desc-value" name="system.details.deity" type="text"
                         value="{{system.details.deity}}" />
                 </div>
 
                 <div class="desc-block flexrow">
-                    <label class="desc-label">{{ localize "ARS.height" }}</label>
+                    <label class="desc-label">{{ localize 'ARS.height' }}</label>
                     <input class="desc-value" type="text" name="system.details.height"
                         value="{{system.details.height}}" />
-                    <label class="desc-label">{{ localize "ARS.weight" }}</label>
+                    <label class="desc-label">{{ localize 'ARS.weight' }}</label>
                     <input class="desc-value" type="text" name="system.details.weight"
                         value="{{system.details.weight}}" />
-                    <label class="desc-label">{{ localize "ARS.patron" }}</label>
+                    <label class="desc-label">{{ localize 'ARS.patron' }}</label>
                     <input class="desc-value" name="system.details.patron" type="text"
                         value="{{system.details.patron}}" />
                 </div>
 
                 {{!-- <fieldset>
-                        <legend>{{ localize "ARS.notes" }}</legend> --}}
-                <div class="general-header">{{ localize "ARS.notes" }}</div>
+                        <legend>{{ localize 'ARS.notes' }}</legend> --}}
+                <div class="general-header">{{ localize 'ARS.notes' }}</div>
                 {{> "systems/ars/templates/actor/parts/description.hbs"}}
 
                 {{!-- </fieldset> --}}

@@ -8,6 +8,7 @@ import { ARSNPCSheet } from './actor/actor-sheet-npc.js';
 
 import * as debug from './debug.js';
 import { CombatManager } from './combat/combat.js';
+import { ARSPsionics } from './psionics/psionics.js';
 
 /**
  *
@@ -1272,7 +1273,10 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false, a
                     // assume its 1 round, turn/hour/etc so it doesn't really need a speed cept last.
                     else initSpeed = 99;
                     break;
-
+                case 'power': {
+                    initSpeed = 0; // #psionic
+                    break;
+                }
                 default:
                     return false;
                     break;
@@ -1280,12 +1284,14 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false, a
         } else {
             initSpeed = actionGroup.speed || 1;
         }
-        let actionText = `${item.type === 'spell' ? 'Casting' : 'Attack with'} ${
-            item.system.attributes.identified ? item.name : item.alias ? item.alias : 'weapon'
-        }`;
-        let actionFlavor = `Initiative for ${
-            item.system.attributes.identified ? item.name : item.alias ? item.alias : 'weapon'
-        }`;
+
+        // set descriptions for init roll based on what you're rolling with
+        const isSpell = item.type === 'spell';
+        const isPower = item.type === 'power';
+        const itemName = item.system.attributes.identified ? item.name : item.alias ? item.alias : null;
+        const attackingWith = itemName ? itemName : isPower ? 'Power' : isSpell ? 'Spell' : 'Weapon';
+        let actionText = `${isSpell ? 'Casting' : isPower ? 'Using Power' : 'Attack with'} ${attackingWith}`;
+        let actionFlavor = `Initiative for ${attackingWith}`;
         if (actionGroup) {
             actionText = `${actionGroup.name}`;
             actionFlavor = `Initiative for ${actionGroup.name}`;
@@ -1297,7 +1303,8 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false, a
             useAction: actionGroup != undefined,
             useWeapon: item.type === 'weapon',
             useSpell: item.type === 'spell',
-            casting: item.type === 'spell',
+            casting: item.type === 'spell' || item.type === 'power',
+            usePower: item.type === 'power',
             question: 'Modifier',
             title: 'Initiative',
             flavor: actionFlavor,
@@ -1330,6 +1337,7 @@ export async function rollCombatantInitiative(
         useSpeed: false,
         useWeapon: false,
         useSpell: false,
+        usePower: false,
         casting: false,
         question: 'Modifier',
         title: 'Initiative',
@@ -1354,7 +1362,11 @@ export async function rollCombatantInitiative(
         ui.notifications.warn(`You cannot roll initiative more than once.`);
         return;
     }
-    const dialogOptions = { actionText: initOptions.actionText };
+
+    const dialogOptions = {
+        actionText: initOptions.actionText,
+        usePower: initOptions.usePower
+    };
     const init = ctrlKey
         ? {
               mod: 0,

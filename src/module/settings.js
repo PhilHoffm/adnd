@@ -6,7 +6,6 @@ import { SocketManager } from './sockets.js';
 import * as utilitiesManager from './utilities.js';
 
 export const registerSystemSettings = function () {
-    
     //@override Left-Click Deselection
     game.settings.register('core', 'leftClickRelease', {
         name: 'SETTINGS.LClickReleaseN',
@@ -785,15 +784,43 @@ export const registerSystemSettings = function () {
         },
     });
 
+    // #psionic
     game.settings.register('ars', 'usePsionics', {
         name: 'Psionics',
-        hint: 'Enable experimental Psionics system (variant 2 mechanics)',
+        hint: 'Enable BETA Psionics system (use at your own risk while in active development)',
         scope: 'world',
         config: true,
         default: false,
         restricted: true,
+        requiresReload: true,
         type: Boolean,
-        onChange: (usePsionics) => (CONFIG.ARS.settings.usePsionics = usePsionics),
+        onChange: (usePsionics) => {
+            CONFIG.ARS.settings.usePsionics = usePsionics;
+            // If usePsionics is turned off, also turn off usePsionicsContest
+            if (!usePsionics) {
+                game.settings.set('ars', 'usePsionicsContest', false);
+            }
+
+            document.body.classList.toggle('psionics-enabled', usePsionics);
+        },
+    });
+
+    game.settings.register('ars', 'usePsionicsContest', {
+        name: 'Psychic Contest Automation',
+        hint: 'Attempts to automate psychic combat',
+        scope: 'world',
+        config: true,
+        default: false,
+        restricted: true,
+        requiresReload: true,
+        type: Boolean,
+        onChange: (usePsionicsContest) => {
+            CONFIG.ARS.settings.usePsionicsContest = usePsionicsContest;
+            // If usePsionicsContest is turned on, ensure usePsionics is enabled
+            if (usePsionicsContest && !game.settings.get('ars', 'usePsionics')) {
+                game.settings.set('ars', 'usePsionics', true);
+            }
+        },
     });
 
     //const debugMode = game.settings.get("ars", "debugMode");

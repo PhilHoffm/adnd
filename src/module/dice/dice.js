@@ -18,8 +18,10 @@ import {
     ARSRollSave,
     ARSRollInitiative,
     ARSRollSkill,
+    ARSRollPower,
     ARSRollAbilityCheck,
 } from './rolls.js';
+import { ARSPsionics } from '../psionics/psionics.js';
 
 /**
  *
@@ -63,6 +65,7 @@ export class ARSDice {
         this.action = attackObject instanceof ARSItem ? undefined : attackObject;
         this.item = attackObject?.parentuuid ? fromUuidSync(attackObject.parentuuid) : this.weapon;
         this.skill = attackObject instanceof ARSItem && attackObject.type === 'skill' ? attackObject : undefined;
+        this.power = attackObject instanceof ARSItem && attackObject.type === 'power' ? attackObject : undefined;
 
         this.roll = undefined;
         this.dmgRoll = undefined;
@@ -164,6 +167,120 @@ export class ARSDice {
             this._playAudioCast(true, 'publicroll', false);
         }
     }
+
+    /**
+     * Make a power check roll and results
+     *
+     * @param {Boolean} skipSituational
+     */
+    async makePowerRoll(skipSituational) {
+        const actor = this.actor;
+        const power = this.power;
+        const name = power.name;
+        const img = power.img;
+        const usePsionics1e = game.settings.get('ars', 'systemVariant') !== '2';
+        const powerCost = await utilitiesManager.evaluateFormulaValue(power.system.powercost, actor.getRollData());
+        const powerCostAttack = usePsionics1e ? await utilitiesManager.evaluateFormulaValue(power.system.powerCostAttack, actor.getRollData()) : 0;
+        const powerCostDefense = usePsionics1e ? await utilitiesManager.evaluateFormulaValue(power.system.powerCostDefense, actor.getRollData()) : 0;
+        const maintenance = await utilitiesManager.evaluateFormulaValue(power.system.maintenance, actor.getRollData());
+        const currentPSP = actor.system.psionics.psp.value;
+        const skipSitiational = usePsionics1e || this.options?.event?.ctrlKey;
+        const powerCheck = new ARSRollPower(this.token ? this.token : actor, power, undefined, '', this.actor.getRollData(), {
+            event: this.options?.event,
+            skipSitiational: skipSitiational,
+        });
+
+        const powerRolled = await powerCheck.getMods(skipSituational);
+        if (!powerRolled) {
+            return;
+        }
+
+        // use power @ cost message and IF you have suffecient to even try to use the power
+        ARSPsionics.broadcastUsePower(actor, {
+            name,
+            img,
+            powerCost,
+            powerCostAttack,
+            powerCostDefense,
+            maintenance,
+        });
+
+        // sound triggered using spell sound if configured
+        if (this?.item?.system?.audio?.file) {
+            this.item.playAudio();
+        } else {
+            this._playAudioCast(true, 'publicroll', false);
+        }
+
+        // first edition psionics, there is no roll
+        if (usePsionics1e) {
+            // attack psp cost
+            const currentPSPAttack = actor.system.psionics.pspattack.value;
+            const newValueAttack = Math.max(0, currentPSPAttack - powerCostAttack);
+
+            // defense psp cost
+            const currentPSPDefense = actor.system.psionics.pspdefense.value;
+            const newDefenseAttack = Math.max(0, currentPSPDefense - powerCostDefense);
+
+            await actor.update({
+                'system.psionics.pspattack.value': newValueAttack,
+                'system.psionics.pspdefense.value': newDefenseAttack,
+            });
+            return;
+        }
+
+        // make power check
+        const result = await powerCheck.rollPower();
+
+        // result psp drain
+        const path = `system.psionics.psp.value`;
+        const cost = result.success ? powerCost : powerCost / 2;
+        const newValue = Math.max(0, currentPSP - cost);
+        actor.update({ [path]: newValue });
+
+        // add defense mode power automatically on success of a defense power check
+        const addDefense = power.system.isDefenseMode && result.success;
+        if (addDefense) {
+            ARSPsionics.addDefensePowerEffect(actor, power);
+        }
+
+        this._playAudioCheck(powerCheck.success, powerCheck.rollMode);
+
+        this._sendCheckResultsMessage(powerCheck);
+
+        // #psionic debug power check
+        console.log('dice.js makePowerRoll', { powerCheck });
+
+        return powerCheck;
+    }
+
+    /**
+     * Make a psychic content roll and results
+     *
+     * @param {Boolean} skipSituational
+     */
+    async makePsychicContentRoll(skipSituational) {
+        // instance of roll power
+        const powerCheck = new ARSRollPower(
+            this.token ? this.token : this.actor,
+            this.power,
+            undefined,
+            '',
+            this.actor.getRollData(),
+            {
+                event: this.options?.event,
+                skipSitiational: this.options?.event?.ctrlKey,
+            }
+        );
+
+        const powerRolled = await powerCheck.getMods(skipSituational);
+        if (!powerRolled) {
+            return;
+        }
+
+        return powerCheck.resolvePsychicContest();
+    }
+
     /**
      *
      * @param {*} abilityType
@@ -240,6 +357,7 @@ export class ARSDice {
         // console.log('dice.js makeSkillRoll', { skillCheck });
         return skillCheck;
     }
+
     /**
      * Make a save check
      *
@@ -328,7 +446,7 @@ export class ARSDice {
 
     /**
      *
-     * Send chat card with results of check (ability/save/skill)
+     * Send chat card with results of check (ability/save/skill/power)
      *
      * @param {*} roll
      */
@@ -362,6 +480,7 @@ export class ARSDice {
             difference: roll.checkDiff,
             fumble: roll.fumble,
             critical: roll.critical,
+            skillScoreRoll: roll.skillScoreRoll,
             tooltip: await roll.getTooltip(),
             roll: roll,
             source: roll.actor,

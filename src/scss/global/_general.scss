@@ -123,7 +123,7 @@ legend {
 .general-subheader {
     text-align: center;
     font-weight: bold;
-    background: rgb(177 158 112 / 54%);
+    background: rgb(161 155 140 / 54%);
     padding: 3px;
     border-radius: 5px;
     color: var(--color-border-dark-4);
@@ -230,17 +230,150 @@ img {
     border-radius: 0 0 8px 8px;
 }
 
-// #region psionics - hidden from public - any/all features will be locked behind this for now
+// #region psionics
 
-[data-setting-id='ars.usePsionics'],
-.psionics-progression,
-option[value='power'] {
+.psionic-tab-view {
+    $border-color: #fffbff; // Darker border color
+    $text-color: #252525; // White text color
+    $highlight-color: #7e9f86; // Gold color for highlights
+
+    // stats dash
+    .psionic-dash {
+        .psi {
+            background-image: url('icons/general/psi.webp');
+            background-size: 100%;
+            border-radius: 16px;
+            min-height: 62px;
+            min-width: 62px;
+            background-repeat: no-repeat;
+            cursor: pointer;
+        }
+
+        .psi.button a {
+            position: relative;
+        }
+
+        a.closed-mind-state {
+            top: 16px;
+            left: 16px;
+            font-size: 2.6em;
+            color: white;
+        }
+
+        a.reset-closed-mind {
+            top: 50px;
+            left: -10px;
+        }
+        .stat-container {
+            align-items: center;
+            border-right: 1px solid black;
+        }
+        input.psi-inputs {
+            padding: 7px;
+            margin: 5px !important;
+        }
+        .psp-value-base {
+            justify-content: left !important;
+        }
+    }
+
+    // validator/totals
+    .power-totals.container-border {
+        padding: 5px;
+        .psi-invalid-total a {
+            color: red;
+        }
+    }
+
+    // list grid overrides
+    .item-list {
+        .item.flexrow > div {
+            text-align: center;
+        }
+    }
+
+    .general-header {
+        cursor: pointer;
+    }
+    // .maintained-power-header {
+    //     background-color: var(--ars_action_title);
+    // }
+    // .psionic-defenses-header {
+    //     background-color: var(--ars_purple_dark_header);
+    // }
+    // .telepathic-contact-header {
+    //     background-color: var(--ars_failure_header_red);
+    // }
+
+    .maintained-effect-list.container-border {
+        margin-bottom: 0px !important;
+    }
+    .maintained-effect-list > .general-header {
+        background-color: var(--ars_action_title) !important;
+        text-align: center;
+        font-weight: bold;
+        border-radius: 5px;
+    }
+
+    .maintained-effect-list {
+        ul {
+            padding: 0;
+            margin: 0;
+        }
+    }
+}
+
+// chat card overrides
+.use-pwr-insuffecient {
+    padding: 8px;
+    border-radius: 6px;
+    background-color: #ff6666;
+    font-weight: bold;
+}
+.pwr-chat-output-header {
+    text-align: center;
+}
+.pwr-details {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+// power sheet css
+.atk-def-label {
+    flex: 0 !important;
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    margin-right: 5px;
+}
+
+
+// global visibility - hide various options when psionics enabled/disabled/1e/2e
+.psi-ui,
+option[value='power'],
+.psi-details {
     display: none !important;
 }
 .psionics-enabled {
-    .psionics-progression,
-    option[value='power'] {
+    option[value='power'],
+    .psi-ui {
         display: block !important;
+    }
+}
+
+[data-system-variant='0'],
+[data-system-variant='1'] {
+    .hide-1e,
+    [data-setting-id='ars.usePsionicsContest'] {
+        display: none !important;
+    }
+    .psi-invalid-total a {
+        color: rgb(25, 24, 19) !important;
+    }
+}
+[data-system-variant='2'] {
+    .hide-2e {
+        display: none !important;
     }
 }
 

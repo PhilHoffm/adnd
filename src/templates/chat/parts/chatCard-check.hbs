@@ -22,11 +22,13 @@
                 {{/if}}
             </div>
         {{/if}}
-        
+
     </div>
 
     <div class="testResult">
         <div class="{{#if passedcheck}}succeedCheck{{else}}failedCheck{{/if}}">
+
+
 
             <div class="check-result">
                 {{#if passedcheck}}
@@ -42,6 +44,26 @@
                     {{#if fumble}}
                         <b>{{localize "ARS.critical"}}</b>
                     {{/if}}
+                {{/if}}
+
+                {{!-- power checks --}}
+                {{#if roll.isPower}}
+                    {{!-- crit is 1, a weak success --}}
+                    {{#if critical}}
+                        <b>{{ localize "ARS.powerWeakSuccess" }}</b>
+                    {{/if}}
+
+                    {{!-- fumble is 20 --}}
+                    {{#if fumble}}
+                        <b>{{localize "ARS.fumble"}}</b>
+                    {{/if}}
+
+                    {{!-- natural roll of the power score itself = special happenings --}}
+                    {{#if skillScoreRoll}}
+                        <b>{{localize "ARS.skillScoreRoll"}}</b>
+                    {{/if}}
+
+                {{!-- abilities, saves --}}
                 {{else}}
                     {{!-- ability/save check 1 is fumble, 20 is crit --}}
                     {{#if critical}}

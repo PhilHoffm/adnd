@@ -313,21 +313,34 @@ export class actorDataSchema extends arsBaseDataModel {
                     7: new fields.ObjectField({ required: true }),
                 }),
             }),
+
+            // #psionic
             psionics: new fields.SchemaField({
-                // mthaco: new fields.SchemaField({
-                //     value: new fields.NumberField({ require: true, initial: 0, default: 0 }),
-                //     base: new fields.NumberField({ require: true, initial: 0, default: 0 }),
-                // }),
-                // mac: new fields.SchemaField({
-                //     base: new fields.NumberField({ require: true, initial: 0, default: 0 }),
-                //     value: new fields.NumberField({ require: true, initial: 0, default: 0 }),
-                // }),
+                disciplines: new fields.NumberField({ require: true, initial: 0, default: 0 }),
+                sciences: new fields.NumberField({ require: true, initial: 0, default: 0 }),
+                devotions: new fields.NumberField({ require: true, initial: 0, default: 0 }),
+                defenseModes: new fields.NumberField({ require: true, initial: 0, default: 0 }),
+                closedMind: new fields.NumberField({ require: true, initial: 3, default: 3 }),
                 psp: new fields.SchemaField({
                     base: new fields.NumberField({ require: true, initial: 0, default: 0 }),
                     value: new fields.NumberField({ require: true, initial: 0, default: 0 }),
                     min: new fields.NumberField({ require: true, initial: 0, default: 0 }),
                     max: new fields.NumberField({ require: true, initial: 0, default: 0 }),
                 }),
+                pspattack: new fields.SchemaField({
+                    base: new fields.NumberField({ require: true, initial: 0, default: 0 }),
+                    value: new fields.NumberField({ require: true, initial: 0, default: 0 }),
+                    min: new fields.NumberField({ require: true, initial: 0, default: 0 }),
+                    max: new fields.NumberField({ require: true, initial: 0, default: 0 }),
+                }),
+                pspdefense: new fields.SchemaField({
+                    base: new fields.NumberField({ require: true, initial: 0, default: 0 }),
+                    value: new fields.NumberField({ require: true, initial: 0, default: 0 }),
+                    min: new fields.NumberField({ require: true, initial: 0, default: 0 }),
+                    max: new fields.NumberField({ require: true, initial: 0, default: 0 }),
+                }),
+                isPsionic: new fields.BooleanField({ require: true, initial: false, default: false }),
+                isWildTalent: new fields.BooleanField({ require: true, initial: false, default: false }),
             }),
 
             // generic properties used for various things.

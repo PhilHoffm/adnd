@@ -18,6 +18,7 @@ import {
     ARSRollAbilityCheck,
 } from '../dice/rolls.js';
 import { ARSTokenDocument } from '../token/token.js';
+import { ARSPsionics } from '../psionics/psionics.js';
 
 /**
  *
@@ -120,6 +121,52 @@ export class ARSActiveEffect extends ActiveEffect {
     /** getter to return if the effect object has a aura effect change entry*/
     get hasAura() {
         return this.changes.find((c) => c.key.toLowerCase() === 'special.aura');
+    }
+
+    get calculateEffectDuration() {
+        const startTime = this.duration.startTime;
+        const currentTime = game.time.worldTime;
+
+        // Calculate elapsed time in seconds
+        const elapsedTime = currentTime - startTime;
+
+        // Constants for time conversions
+        const secondsInHour = 3600;
+        const secondsInDay = 86400;
+        const secondsInTurn = 600;
+        const secondsInRound = 60;
+
+        // Remaining time variables
+        let remainingTime = elapsedTime;
+
+        // Calculate days
+        const days = Math.floor(remainingTime / secondsInDay);
+        remainingTime -= days * secondsInDay;
+
+        // Calculate hours
+        const hours = Math.floor(remainingTime / secondsInHour);
+        remainingTime -= hours * secondsInHour;
+
+        // Calculate turns
+        const turns = Math.floor(remainingTime / secondsInTurn);
+        remainingTime -= turns * secondsInTurn;
+
+        // Calculate rounds
+        const rounds = Math.floor(remainingTime / secondsInRound);
+        remainingTime -= rounds * secondsInRound;
+
+        // Remaining seconds
+        const seconds = Math.floor(remainingTime);
+
+        // Build the formatted string from the largest to smallest component
+        const parts = [];
+        if (days > 0) parts.push(`${days} day${days > 1 ? 's' : ''}`);
+        if (hours > 0) parts.push(`${hours} hr${hours > 1 ? 's' : ''}`);
+        if (turns > 0) parts.push(`${turns} trn${turns > 1 ? 's' : ''}`);
+        if (rounds > 0) parts.push(`${rounds} rnd${rounds > 1 ? 's' : ''}`);
+        if (seconds > 0 || parts.length === 0) parts.push(`${seconds} sec${seconds > 1 ? 's' : ''}`);
+
+        return parts.join('/');
     }
 
     /**override */
@@ -264,7 +311,7 @@ export class ARSActiveEffectConfig extends ActiveEffectConfig {
             title: 'EFFECT.ConfigTitle',
             template: 'systems/ars/templates/effects/active-effect-config.hbs',
             width: 560,
-            height: 340,
+            // height: 560,
             resizable: true,
             tabs: [{ navSelector: '.tabs', contentSelector: 'form', initial: 'details' }],
         });
@@ -348,7 +395,15 @@ export async function onManageActiveEffect(event, owner) {
             break;
         case 'delete':
             if (await dialogManager.confirm(`Delete <b>${effect.name}</b> effect?`, 'Delete Effect')) {
-                return effect.delete();
+                // ! bulk selection support
+                if (window.bulkItemSelection.length) {
+                    for (const itemId of window.bulkItemSelection) {
+                        let effect = owner.effects.get(itemId) ?? null;
+                        if (effect) effect.delete();
+                    }
+                } else {
+                    return effect.delete();
+                }
             }
             break;
         case 'toggle':
@@ -846,12 +901,14 @@ export async function manageEffectExpirations(worldTime) {
 
                     // {type:"heal", rate:"1", cycle: "round", formula: "1d4"}
                     const details = JSON.parse(change.value.toLowerCase());
+                    const type = details.type.toLowerCase();
                     const isDamage = details.type === 'damage';
                     // const isHeal = details.type === 'heal';
+                    const ongoingPspEffect = type === 'pspmaintain' ? 'maintain' : type == 'psprecover' ? 'recover' : null;
                     const byRound = details.cycle === 'round';
                     const byTurn = details.cycle === 'turn';
                     const rate = parseInt(details.rate) || 1;
-
+                    const cycle = details.cycle;
                     const formula = details.formula;
                     const dmgType = details.dmgtype;
 
@@ -884,7 +941,23 @@ export async function manageEffectExpirations(worldTime) {
                                 );
                                 count = _MAX_COUNT_TRIGGERS;
                             }
-                            await applyOngoing(actor, _duplicateFormula(formula, count), isDamage, dmgType);
+
+                            // #psionic - ongoing effects for psionics
+                            if (ongoingPspEffect) {
+                                const _formula = _duplicateFormula(formula, count);
+                                await ARSPsionics.ongoingPspEffect({
+                                    actor,
+                                    effect,
+                                    _formula,
+                                    type: ongoingPspEffect,
+                                    cycle
+                                });
+                            }
+
+                            // standard ongoing dmg/heal logic
+                            else {
+                                await applyOngoing(actor, _duplicateFormula(formula, count), isDamage, dmgType);
+                            }
 
                             //modify last based on remaining so we dont lose
                             // store any remaining time that wasn't exact

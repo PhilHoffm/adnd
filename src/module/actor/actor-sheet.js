@@ -7,6 +7,7 @@ import * as dialogManager from '../dialog.js';
 import * as debug from '../debug.js';
 import { ViewState } from '../viewstate.js';
 import { CombatManager } from '../combat/combat.js';
+import { ARSPsionics } from '../psionics/psionics.js';
 import { ARSItem } from '../item/item.js';
 import {
     manageActionGroups,
@@ -747,7 +748,27 @@ export class ARSActorSheet extends ActorSheet {
             btnCharacterBrowserDirector = html.find('.character-browser-director'),
             btnCreateItem = html.find('.item-create'),
             btnLearnMagic = html.find('.btn-learn-magic'),
-            itemBulkSelect = html.find('.item-image');
+            itemBulkSelect = html.find('.item-image'),
+            psiInputs = html.find('.psi-inputs'),
+            btnResetClosedMind = html.find('.reset-closed-mind');
+
+        // #psionic
+        // Add blur event listeners to the inputs
+        psiInputs.on('blur', (event) => {
+            const element = event.currentTarget;
+            const value = parseFloat(element.value);
+            const path = element.name;
+
+            // Update the actor with the new value
+            this.actor.update({ [path]: value });
+        });
+        if (!game.user.isGM) psiInputs.attr('readonly', true);
+
+        // reset the mind!
+        btnResetClosedMind.click((event) => {
+            ui.notifications.info('Closed Mind State is now reset');
+            this.actor.update({ 'system.psionics.closedMind': 3 });
+        });
 
         // do this so the search box is default collapsed view
         searchControls.removeClass('open');
@@ -848,7 +869,7 @@ export class ARSActorSheet extends ActorSheet {
                     return;
                 }
 
-                const itemId = itemRow.attr('data-item-id');
+                const itemId = itemRow.attr('data-item-id') || itemRow.attr('data-id');
                 const highlight = `item-row-selection-highlight`;
                 const isContainer = itemRow.is('[data-type="container"]');
                 const allChildrenInContainer = itemRow.next('[data-container-id]').find('.item-entry');
@@ -859,7 +880,7 @@ export class ARSActorSheet extends ActorSheet {
                     allChildrenInContainer.addClass('lock-selection').removeClass(highlight);
                     allChildrenInContainer.each(function () {
                         const item = $(this);
-                        const itemId = item.attr('data-item-id');
+                        const itemId = item.attr('data-item-id') || item.attr('data-id');
                         window.bulkItemSelection = window.bulkItemSelection.filter((id) => id !== itemId);
                     });
                 }
@@ -1374,9 +1395,9 @@ export class ARSActorSheet extends ActorSheet {
                     ) {
                         // ! bulk selection support
                         if (window.bulkItemSelection.length) {
-                            window.bulkItemSelection.forEach(async (itemId) => {
+                            for (const itemId of window.bulkItemSelection) {
                                 await this.actor.deleteEmbeddedDocuments('Item', [itemId]);
-                            });
+                            }
                         } else {
                             this.actor.deleteEmbeddedDocuments('Item', [item.id]);
                         }
@@ -2133,7 +2154,14 @@ export class ARSActorSheet extends ActorSheet {
                 'Confirm Delete'
             )
         ) {
-            this.actor.deleteEmbeddedDocuments('Item', [li.data('id')]);
+            // ! bulk selection support
+            if (window.bulkItemSelection.length) {
+                for (const itemId of window.bulkItemSelection) {
+                    await this.actor.deleteEmbeddedDocuments('Item', [itemId]);
+                }
+            } else {
+                this.actor.deleteEmbeddedDocuments('Item', [li.data('id')]);
+            }
         }
     }
 
@@ -2563,6 +2591,7 @@ export class ARSActorSheet extends ActorSheet {
 
         this._reconfigureAttributes();
         this._reconfigureSpellInfo();
+        this._reconfigurePsionics(); // #psionic - progression for psp, disciplines, devotions and sciences
     }
 
     /**
@@ -2899,6 +2928,88 @@ export class ARSActorSheet extends ActorSheet {
         }
 
         await this.actor.update({ 'system.spellInfo': dataBundle });
+    }
+
+    /**
+     *
+     * Reconfigure attributes for class/level change
+     *
+     * @param {*} dataBundle
+     * @param {*} levelIndex
+     * @returns
+     */
+    async _reconfigurePsionics() {
+        // #psionic
+        let actor = this.actor;
+        let curPSP = actor.system.psionics.psp.base || 0;
+        let curPSP_Atk = actor.system.psionics.pspattack.base || 0;
+        let curPSP_Def = actor.system.psionics.pspdefense.base || 0;
+        let newPSP = 0;
+        let disciplines = 0;
+        let sciences = 0;
+        let devotions = 0;
+        let defenseModes = 0;
+        let isPsionic = false;
+        const usePsionics1e = game.settings.get('ars', 'systemVariant') !== '2';
+
+        // Iterate through the actor's classes
+        for (const classEntry of actor.classes) {
+            const ranks = foundry.utils.deepClone(classEntry.system.ranks);
+            const maxLevelIndex = classEntry.system.advancement.length - 1;
+            const index = Math.max(0, maxLevelIndex);
+            const curRank = ranks[index];
+            isPsionic = classEntry.system.isPsionic;
+
+            if (!isPsionic) continue;
+
+            const doInherentPotential = ranks[0]?.psionic?.psp === 0;
+            const resetPSP = curRank?.psionic?.psp !== 0;
+
+            disciplines += Number(curRank?.psionic?.disciplines || 0);
+            sciences += Number(curRank?.psionic?.sciences || 0);
+            devotions += Number(curRank?.psionic?.devotions || 0);
+            defenseModes += Number(curRank?.psionic?.defenseModes || 0);
+
+            if (resetPSP) {
+                curPSP = curRank?.psionic?.psp || curPSP;
+            } else {
+                // 1e
+                if (usePsionics1e) {
+                    const psiStrength = doInherentPotential
+                        ? (await ARSPsionics.generatePsionicStrength(actor)).psionicStrength
+                        : curPSP_Atk;
+                    curPSP_Atk = psiStrength;
+                    curPSP_Def = psiStrength;
+                }
+                // 2e
+                else {
+                    newPSP = doInherentPotential
+                        ? ARSPsionics.getInherentPotential(actor)
+                        : ARSPsionics.gainPSPsOnLevelUp(actor);
+                    curPSP += newPSP;
+                }
+            }
+
+            ranks[index].psionic.psp = usePsionics1e ? curPSP_Atk : curPSP;
+            await classEntry.update({ 'system.ranks': ranks });
+        }
+
+        // Update actor's psionic data
+        await actor.update({
+            'system.psionics.isPsionic': isPsionic,
+            'system.psionics.psp.base': curPSP,
+            'system.psionics.psp.value': curPSP,
+            'system.psionics.pspattack.base': curPSP_Atk,
+            'system.psionics.pspattack.value': curPSP_Atk,
+            'system.psionics.pspdefense.base': curPSP_Def,
+            'system.psionics.pspdefense.value': curPSP_Def,
+            'system.psionics.disciplines': disciplines,
+            'system.psionics.sciences': sciences,
+            'system.psionics.devotions': devotions,
+            'system.psionics.defenseModes': defenseModes,
+        });
+
+        // console.log('actor.js _reconfigurePsionics', { disciplines, sciences, devotions, defenseModes });
     }
 
     async handleDroppedBundle(bundle) {

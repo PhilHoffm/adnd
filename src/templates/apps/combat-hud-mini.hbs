@@ -163,18 +163,22 @@
                             {{#each actor.items as |item id|}}
                                 {{#if item.actionGroups.size}}
                                     {{#each (mapToArray item.actionGroups) as |actionGroup|}}
-                                        {{#if (isfalse actionGroup.isSpell)}}
-                                            <li class="actionCard-rollV2 {{#if actionGroup.hasResource}}{{#if actionGroup.hasUses}}hasCharges {{else}}noCharges {{/if}}{{/if}} mini-action action-header with-background-image flexrow"
-                                                data-sourceitem-uuid="{{actionGroup.source.uuid}}"
-                                                data-action-group-id="{{actionGroup.id}}"
-                                                data-tooltip="{{actionGroup.name}}"
-                                                data-action-group-id="actionGroup.id"
-                                                style="background-image: url('{{actionGroup.img}}')">
-                                                <div class="mini-action-button action-name rollable"
-                                                    data-type="action-name">
-                                                    <div class="item-name">{{actionGroup.name}}</div>
-                                                </div>
-                                            </li>
+                                       {{#if (isfalse actionGroup.isSpell)}}
+
+                                            {{!-- #psionic --}}
+                                            {{#if (isfalse actionGroup.isPsionic)}}
+                                                <li class="actionCard-rollV2 {{#if actionGroup.hasResource}}{{#if actionGroup.hasUses}}hasCharges {{else}}noCharges {{/if}}{{/if}} mini-action action-header with-background-image flexrow"
+                                                    data-sourceitem-uuid="{{actionGroup.source.uuid}}"
+                                                    data-action-group-id="{{actionGroup.id}}"
+                                                    data-tooltip="{{actionGroup.name}}"
+                                                    data-action-group-id="actionGroup.id"
+                                                    style="background-image: url('{{actionGroup.img}}')">
+                                                    <div class="mini-action-button action-name rollable"
+                                                        data-type="action-name">
+                                                        <div class="item-name">{{actionGroup.name}}</div>
+                                                    </div>
+                                                </li>
+                                            {{/if}}
                                         {{/if}}
                                     {{/each}}
                                 {{/if}}
@@ -201,6 +205,19 @@
                         {{#if actor.skills.length}}
                             <div class="vertical-bar">{{localize "ARS.skills"}}</div>
                             {{#each actor.skills as |item id|}}
+                                <li class="mini-action item with-background-image" data-id="{{item.id}}"
+                                    data-type="{{item.type}}" data-tooltip="{{item.name}}"
+                                    style="background-image: url('{{item.img}}')">
+                                    <div class="mini-action-button action-name rollable chatCard-roll">{{item.name}}
+                                    </div>
+                                </li>
+                            {{/each}}
+                        {{/if}}
+
+                         {{!-- powers --}}
+                        {{#if actor.powers.length}}
+                            <div class="vertical-bar">{{localize "ARS.power"}}</div>
+                            {{#each actor.powers as |item id|}}
                                 <li class="mini-action item with-background-image" data-id="{{item.id}}"
                                     data-type="{{item.type}}" data-tooltip="{{item.name}}"
                                     style="background-image: url('{{item.img}}')">

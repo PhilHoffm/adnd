@@ -66,6 +66,7 @@ ARS.icons = {
             race: 'icons/environment/people/group.webp',
             skill: 'icons/tools/hand/hammer-and-nail.webp',
             spell: 'icons/sundries/scrolls/scroll-bound-sealed-red.webp',
+            power: 'icons/magic/perception/third-eye-blue-red.webp',
             weapon: 'icons/weapons/hammers/hammer-war-rounding.webp',
         },
         move: 'systems/ars/icons/general/leather-boot.webp',
@@ -209,6 +210,7 @@ ARS.sounds = {
 };
 
 ARS.chargedActions = ['cast', 'castmelee', 'castranged', 'ranged', 'melee', 'thrown', 'use'];
+
 ARS.ammoAttacks = ['ranged', 'thrown'];
 
 ARS.weaponAttackTypes = ['melee', 'ranged', 'thrown'];
@@ -230,18 +232,22 @@ ARS.inventoryTypes = [
 ];
 
 ARS.tradeableInventoryTypes = ['item', 'armor', 'potion', 'spell', 'weapon', 'container', 'currency'];
+
 ARS.lootableItemTypes = [
     'spell',
     'item',
     // "container",
 ];
+
 ARS.academicTypes = [
     'proficiency',
     'ability',
     // "skill",
 ];
+
 ARS.detailsItemTypes = ['race', 'background'];
-ARS.nonInventoryTypes = ['class', 'race', 'background', 'proficiency', 'ability', 'skill'];
+
+ARS.nonInventoryTypes = ['class', 'race', 'background', 'proficiency', 'ability', 'skill', 'power'];
 
 ARS.classSubItemTypes = ['ability', 'skill', 'proficiency'];
 
@@ -451,7 +457,7 @@ ARS.weaponDamageTypes = {
     lightning: 'ARS.damageTypes.lightning',
     necrotic: 'ARS.damageTypes.necrotic',
     poison: 'ARS.damageTypes.poison',
-    psionic: 'ARS.damageTypes.psionic',
+    psionic: 'ARS.damageTypes.psionic', // #psionic
     radiant: 'ARS.damageTypes.radiant',
     none: 'ARS.damageTypes.none',
 };
@@ -585,11 +591,11 @@ ARS.gearSearchFilters = {
 };
 
 /**
- * 
+ *
  * Drop down list of effect keys, sample values and mode included.
- * 
+ *
  * actionOnly is for status, it requires flags to make Foundry work. Can't be applied as effect manually.
- * 
+ *
  * MODES
  * {
     "CUSTOM": 0,
@@ -649,6 +655,15 @@ ARS.selectEffectKeys = [
 
     { name: 'system.attributes.hp.base', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '5' },
     { name: 'system.attributes.movement.value', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '6' },
+
+    // #psionic
+    { name: 'system.psionics.psp.base', mode: CONST.ACTIVE_EFFECT_MODES.OVERRIDE, value: '1' },
+    { name: 'system.psionics.psp.value', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '1' },
+    { name: 'system.psionics.pspattack.base', mode: CONST.ACTIVE_EFFECT_MODES.OVERRIDE, value: '1' },
+    { name: 'system.psionics.pspattack.value', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '1' },
+    { name: 'system.psionics.pspdefense.base', mode: CONST.ACTIVE_EFFECT_MODES.OVERRIDE, value: '1' },
+    { name: 'system.psionics.pspdefense.value', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '1' },
+    { name: 'system.psionics.closedMind', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '3' },
 
     { name: 'system.mods.ac.base', mode: CONST.ACTIVE_EFFECT_MODES.DOWNGRADE, value: '8' },
     { name: 'system.mods.ac.value', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '1' },
@@ -3407,29 +3422,644 @@ ARS.specialistAttacksPerRound = {
 
 // #endregion
 
-// #region psionics system (variant 2 only)
+// #region #psionics system
 
-ARS.psionicProgression = {
-    1: { disciplines: 1, sciences: 1, devotions: 3, defenseModes: 1 },
-    2: { disciplines: 2, sciences: 1, devotions: 5, defenseModes: 1 },
-    3: { disciplines: 2, sciences: 2, devotions: 7, defenseModes: 2 },
-    4: { disciplines: 2, sciences: 2, devotions: 9, defenseModes: 2 },
-    5: { disciplines: 2, sciences: 3, devotions: 10, defenseModes: 3 },
-    6: { disciplines: 3, sciences: 3, devotions: 11, defenseModes: 3 },
-    7: { disciplines: 3, sciences: 4, devotions: 12, defenseModes: 4 },
-    8: { disciplines: 3, sciences: 4, devotions: 13, defenseModes: 4 },
-    9: { disciplines: 3, sciences: 5, devotions: 14, defenseModes: 5 },
-    10: { disciplines: 4, sciences: 5, devotions: 15, defenseModes: 5 },
-    11: { disciplines: 4, sciences: 6, devotions: 16, defenseModes: 5 },
-    12: { disciplines: 4, sciences: 6, devotions: 17, defenseModes: 5 },
-    13: { disciplines: 5, sciences: 7, devotions: 18, defenseModes: 5 },
-    14: { disciplines: 5, sciences: 7, devotions: 19, defenseModes: 5 },
-    15: { disciplines: 5, sciences: 8, devotions: 20, defenseModes: 5 },
-    16: { disciplines: 5, sciences: 8, devotions: 21, defenseModes: 5 },
-    17: { disciplines: 5, sciences: 9, devotions: 22, defenseModes: 5 },
-    18: { disciplines: 6, sciences: 9, devotions: 23, defenseModes: 5 },
-    19: { disciplines: 6, sciences: 10, devotions: 24, defenseModes: 5 },
-    20: { disciplines: 6, sciences: 10, devotions: 25, defenseModes: 5 },
+// #psionic
+ARS.psionics = {
+
+    // discipline category
+    disciplines: {
+        generic: 'Generic',
+        discipline: 'Discipline',
+        attack: 'Attack',
+        defense: 'Defense',
+        clairsentience: 'Clairsentience',
+        psychokinesis: 'Psychokinesis',
+        psychometabolism: 'Psychometabolism',
+        psychoportation: 'Psychoportation',
+        telepathy: 'Telepathy',
+        metapsionics: 'Metapsionics',
+    },
+
+    // power category
+    powerCategory: {
+        science: 'Science',
+        devotion: 'Devotion',
+    },
+
+    // psionic attack/defense types - used in automation of the more complex mechanics of psionics, like psi vs. psi
+    atkDefType: {
+        none: 'None',
+        mindthrust: 'Mind Thrust',
+        egowhip: 'Ego Whip',
+        idinsinuation: 'Id Insinuation',
+        psychiccrush: 'Psychic Crush',
+        psionicblast: 'Psionic Blast',
+        mindblank: 'Mind Blank',
+        thoughtshield: 'Thought Shield',
+        mentalbarrier: 'Mental Barriers',
+        intellectfortress: 'Intellect Fortress',
+        towerofironwill: 'Tower of Iron Will'
+    },
+
+    // 2e progression table - unused currently
+    psionicProgression: {
+        1: { disciplines: 1, sciences: 1, devotions: 3, defenseModes: 1 },
+        2: { disciplines: 2, sciences: 1, devotions: 5, defenseModes: 1 },
+        3: { disciplines: 2, sciences: 2, devotions: 7, defenseModes: 2 },
+        4: { disciplines: 2, sciences: 2, devotions: 9, defenseModes: 2 },
+        5: { disciplines: 2, sciences: 3, devotions: 10, defenseModes: 3 },
+        6: { disciplines: 3, sciences: 3, devotions: 11, defenseModes: 3 },
+        7: { disciplines: 3, sciences: 4, devotions: 12, defenseModes: 4 },
+        8: { disciplines: 3, sciences: 4, devotions: 13, defenseModes: 4 },
+        9: { disciplines: 3, sciences: 5, devotions: 14, defenseModes: 5 },
+        10: { disciplines: 4, sciences: 5, devotions: 15, defenseModes: 5 },
+        11: { disciplines: 4, sciences: 6, devotions: 16, defenseModes: 5 },
+        12: { disciplines: 4, sciences: 6, devotions: 17, defenseModes: 5 },
+        13: { disciplines: 5, sciences: 7, devotions: 18, defenseModes: 5 },
+        14: { disciplines: 5, sciences: 7, devotions: 19, defenseModes: 5 },
+        15: { disciplines: 5, sciences: 8, devotions: 20, defenseModes: 5 },
+        16: { disciplines: 5, sciences: 8, devotions: 21, defenseModes: 5 },
+        17: { disciplines: 5, sciences: 9, devotions: 22, defenseModes: 5 },
+        18: { disciplines: 6, sciences: 9, devotions: 23, defenseModes: 5 },
+        19: { disciplines: 6, sciences: 10, devotions: 24, defenseModes: 5 },
+        20: { disciplines: 6, sciences: 10, devotions: 25, defenseModes: 5 },
+    },
+
+    // IV.A. PSIONIC VS. PSIONIC IN MENTAL COMBAT, dmg pg. 76
+    psionicCombatTable: [
+        {
+            range: [1, 25],
+            result: {
+                psionicblast: { mindblank: 3, thoughtshield: 7, mentalbarriers: 4, intellectfortress: 1, towerofironwill: 0 },
+                mindthrust: { mindblank: 2, thoughtshield: 3, mentalbarriers: 0, intellectfortress: 1, towerofironwill: 1 },
+                egowhip: { mindblank: 2, thoughtshield: 6, mentalbarriers: 8, intellectfortress: 1, towerofironwill: 1 },
+                idinsinuation: { mindblank: 1, thoughtshield: 6, mentalbarriers: 8, intellectfortress: 1, towerofironwill: 1 },
+                psychiccrush: {
+                    mindblank: '2%',
+                    thoughtshield: '5%',
+                    mentalbarriers: '2%',
+                    intellectfortress: '1%',
+                    towerofironwill: '---',
+                },
+            },
+        },
+        {
+            range: [26, 50],
+            result: {
+                psionicblast: { mindblank: 6, thoughtshield: 9, mentalbarriers: 6, intellectfortress: 2, towerofironwill: 0 },
+                mindthrust: { mindblank: 4, thoughtshield: 6, mentalbarriers: 2, intellectfortress: 0, towerofironwill: 0 },
+                egowhip: { mindblank: 6, thoughtshield: 8, mentalbarriers: 10, intellectfortress: 3, towerofironwill: 3 },
+                idinsinuation: { mindblank: 2, thoughtshield: 8, mentalbarriers: 10, intellectfortress: 3, towerofironwill: 3 },
+                psychiccrush: {
+                    mindblank: '5%',
+                    thoughtshield: '8%',
+                    mentalbarriers: '2%',
+                    intellectfortress: '---',
+                    towerofironwill: '---',
+                },
+            },
+        },
+        {
+            range: [51, 75],
+            result: {
+                psionicblast: { mindblank: 10, thoughtshield: 12, mentalbarriers: 9, intellectfortress: 4, towerofironwill: 1 },
+                mindthrust: { mindblank: 7, thoughtshield: 9, mentalbarriers: 2, intellectfortress: 2, towerofironwill: 2 },
+                egowhip: { mindblank: 12, thoughtshield: 17, mentalbarriers: 13, intellectfortress: 7, towerofironwill: 6 },
+                idinsinuation: {
+                    mindblank: 4,
+                    thoughtshield: 11,
+                    mentalbarriers: 13,
+                    intellectfortress: 7,
+                    towerofironwill: 6,
+                },
+                psychiccrush: {
+                    mindblank: '9%',
+                    thoughtshield: '13%',
+                    mentalbarriers: '4%',
+                    intellectfortress: '2%',
+                    towerofironwill: '---',
+                },
+            },
+        },
+        {
+            range: [76, 100],
+            result: {
+                psionicblast: {
+                    mindblank: 15,
+                    thoughtshield: 16,
+                    mentalbarriers: 13,
+                    intellectfortress: 7,
+                    towerofironwill: 2,
+                },
+                mindthrust: { mindblank: 13, thoughtshield: 15, mentalbarriers: 4, intellectfortress: 4, towerofironwill: 5 },
+                egowhip: { mindblank: 13, thoughtshield: 15, mentalbarriers: 17, intellectfortress: 5, towerofironwill: 5 },
+                idinsinuation: {
+                    mindblank: 7,
+                    thoughtshield: 15,
+                    mentalbarriers: 17,
+                    intellectfortress: 12,
+                    towerofironwill: 12,
+                },
+                psychiccrush: {
+                    mindblank: '14%',
+                    thoughtshield: '7%',
+                    mentalbarriers: '5%',
+                    intellectfortress: '3%',
+                    towerofironwill: '2%',
+                },
+            },
+        },
+        {
+            range: [101, 125],
+            result: {
+                psionicblast: {
+                    mindblank: 21,
+                    thoughtshield: 21,
+                    mentalbarriers: 18,
+                    intellectfortress: 11,
+                    towerofironwill: 4,
+                },
+                mindthrust: { mindblank: 18, thoughtshield: 18, mentalbarriers: 7, intellectfortress: 4, towerofironwill: 4 },
+                egowhip: { mindblank: 18, thoughtshield: 20, mentalbarriers: 22, intellectfortress: 8, towerofironwill: 7 },
+                idinsinuation: {
+                    mindblank: 11,
+                    thoughtshield: 20,
+                    mentalbarriers: 22,
+                    intellectfortress: 18,
+                    towerofironwill: 15,
+                },
+                psychiccrush: {
+                    mindblank: '20%',
+                    thoughtshield: '11%',
+                    mentalbarriers: '9%',
+                    intellectfortress: '6%',
+                    towerofironwill: '4%',
+                },
+            },
+        },
+        {
+            range: [126, Infinity],
+            result: {
+                psionicblast: {
+                    mindblank: 28,
+                    thoughtshield: 27,
+                    mentalbarriers: 24,
+                    intellectfortress: 16,
+                    towerofironwill: 7,
+                },
+                mindthrust: {
+                    mindblank: 24,
+                    thoughtshield: 26,
+                    mentalbarriers: 11,
+                    intellectfortress: 10,
+                    towerofironwill: 12,
+                },
+                egowhip: { mindblank: 30, thoughtshield: 38, mentalbarriers: 18, intellectfortress: 7, towerofironwill: 10 },
+                idinsinuation: {
+                    mindblank: 16,
+                    thoughtshield: 28,
+                    mentalbarriers: 28,
+                    intellectfortress: 25,
+                    towerofironwill: 21,
+                },
+                psychiccrush: {
+                    mindblank: '27%',
+                    thoughtshield: '16%',
+                    mentalbarriers: '14%',
+                    intellectfortress: '10%',
+                    towerofironwill: '7%',
+                },
+            },
+        },
+    ],
+
+    // IV.B. PSIONIC ATTACK UPON DEFENSELESS PSIONIC, dmg pg. 77
+    psionicDefenselessTable: [
+        {
+            range: [1, 25],
+            result: {
+                psionicblast: [
+                    { range: [10, 59], result: 'D' },
+                    { range: [60, 109], result: 'C' },
+                    { range: [110, 159], result: 'C' },
+                    { range: [160, 209], result: 15 },
+                    { range: [210, 259], result: 10 },
+                    { range: [260, 309], result: 5 },
+                    { range: [310, Infinity], result: 5 },
+                ],
+                mindthrust: [
+                    { range: [10, 59], result: 'W' },
+                    { range: [60, 109], result: 'W' },
+                    { range: [110, 159], result: 'D' },
+                    { range: [160, 209], result: 35 },
+                    { range: [210, 259], result: 30 },
+                    { range: [260, 309], result: 25 },
+                    { range: [310, Infinity], result: 20 },
+                ],
+                egowhip: [
+                    { range: [10, 59], result: 40 },
+                    { range: [60, 109], result: 35 },
+                    { range: [110, 159], result: 20 },
+                    { range: [160, 209], result: 15 },
+                    { range: [210, 259], result: 10 },
+                    { range: [260, 309], result: 5 },
+                    { range: [310, Infinity], result: 5 },
+                ],
+                idinsinuation: [
+                    { range: [10, 59], result: 40 },
+                    { range: [60, 109], result: 35 },
+                    { range: [110, 159], result: 30 },
+                    { range: [160, 209], result: 25 },
+                    { range: [210, 259], result: 20 },
+                    { range: [260, 309], result: 15 },
+                    { range: [310, Infinity], result: 10 },
+                ],
+                psychiccrush: [
+                    { range: [10, 59], result: '72%' },
+                    { range: [60, 109], result: '60%' },
+                    { range: [110, 159], result: '50%' },
+                    { range: [160, 209], result: '40%' },
+                    { range: [210, 259], result: '30%' },
+                    { range: [260, 309], result: '20%' },
+                    { range: [310, Infinity], result: '10%' },
+                ],
+            },
+        },
+        {
+            range: [26, 50],
+            result: {
+                psionicblast: [
+                    { range: [10, 59], result: 'S' },
+                    { range: [60, 109], result: 'D' },
+                    { range: [110, 159], result: 'C' },
+                    { range: [160, 209], result: 15 },
+                    { range: [210, 259], result: 10 },
+                    { range: [260, 309], result: 5 },
+                    { range: [310, Infinity], result: 5 },
+                ],
+                mindthrust: [
+                    { range: [10, 59], result: 'W' },
+                    { range: [60, 109], result: 'W' },
+                    { range: [110, 159], result: 'D' },
+                    { range: [160, 209], result: 40 },
+                    { range: [210, 259], result: 35 },
+                    { range: [260, 309], result: 30 },
+                    { range: [310, Infinity], result: 25 },
+                ],
+                egowhip: [
+                    { range: [10, 59], result: 30 },
+                    { range: [60, 109], result: 30 },
+                    { range: [110, 159], result: 25 },
+                    { range: [160, 209], result: 20 },
+                    { range: [210, 259], result: 15 },
+                    { range: [260, 309], result: 10 },
+                    { range: [310, Infinity], result: 5 },
+                ],
+                idinsinuation: [
+                    { range: [10, 59], result: 'R' },
+                    { range: [60, 109], result: 40 },
+                    { range: [110, 159], result: 35 },
+                    { range: [160, 209], result: 30 },
+                    { range: [210, 259], result: 25 },
+                    { range: [260, 309], result: 20 },
+                    { range: [310, Infinity], result: 15 },
+                ],
+                psychiccrush: [
+                    { range: [10, 59], result: '75%' },
+                    { range: [60, 109], result: '62%' },
+                    { range: [110, 159], result: '52%' },
+                    { range: [160, 209], result: '42%' },
+                    { range: [210, 259], result: '32%' },
+                    { range: [260, 309], result: '22%' },
+                    { range: [310, Infinity], result: '12%' },
+                ],
+            },
+        },
+        {
+            range: [51, 75],
+            result: {
+                psionicblast: [
+                    { range: [10, 59], result: 'W' },
+                    { range: [60, 109], result: 'S' },
+                    { range: [110, 159], result: 'D' },
+                    { range: [160, 209], result: 'C' },
+                    { range: [210, 259], result: 15 },
+                    { range: [260, 309], result: 10 },
+                    { range: [310, Infinity], result: 5 },
+                ],
+                mindthrust: [
+                    { range: [10, 59], result: 'P' },
+                    { range: [60, 109], result: 'W' },
+                    { range: [110, 159], result: 'W' },
+                    { range: [160, 209], result: 40 },
+                    { range: [210, 259], result: 35 },
+                    { range: [260, 309], result: 30 },
+                    { range: [310, Infinity], result: 25 },
+                ],
+                egowhip: [
+                    { range: [10, 59], result: 40 },
+                    { range: [60, 109], result: 35 },
+                    { range: [110, 159], result: 30 },
+                    { range: [160, 209], result: 25 },
+                    { range: [210, 259], result: 20 },
+                    { range: [260, 309], result: 15 },
+                    { range: [310, Infinity], result: 10 },
+                ],
+                idinsinuation: [
+                    { range: [10, 59], result: 'R' },
+                    { range: [60, 109], result: 40 },
+                    { range: [110, 159], result: 35 },
+                    { range: [160, 209], result: 30 },
+                    { range: [210, 259], result: 25 },
+                    { range: [260, 309], result: 20 },
+                    { range: [310, Infinity], result: 15 },
+                ],
+                psychiccrush: [
+                    { range: [10, 59], result: '79%' },
+                    { range: [60, 109], result2: '65%' },
+                    { range: [110, 159], result2: '55%' },
+                    { range: [160, 209], result2: '45%' },
+                    { range: [210, 259], result2: '35%' },
+                    { range: [260, 309], result2: '25%' },
+                    { range: [310, Infinity], result2: '15%' },
+                ],
+            },
+        },
+        {
+            range: [76, 100],
+            result: {
+                psionicblast: [
+                    { range: [10, 59], result: 'P' },
+                    { range: [60, 109], result: 'S' },
+                    { range: [110, 159], result: 'D' },
+                    { range: [160, 209], result: 'C' },
+                    { range: [210, 259], result: 15 },
+                    { range: [260, 309], result: 10 },
+                    { range: [310, Infinity], result: 5 },
+                ],
+                mindthrust: [
+                    { range: [10, 59], result: 'P' },
+                    { range: [60, 109], result: 'P' },
+                    { range: [110, 159], result: 'W' },
+                    { range: [160, 209], result: 40 },
+                    { range: [210, 259], result: 35 },
+                    { range: [260, 309], result: 30 },
+                    { range: [310, Infinity], result: 25 },
+                ],
+                egowhip: [
+                    { range: [10, 59], result: 40 },
+                    { range: [60, 109], result: 35 },
+                    { range: [110, 159], result: 30 },
+                    { range: [160, 209], result: 25 },
+                    { range: [210, 259], result: 20 },
+                    { range: [260, 309], result: 15 },
+                    { range: [310, Infinity], result: 10 },
+                ],
+                idinsinuation: [
+                    { range: [10, 59], result: 'R' },
+                    { range: [60, 109], result: 40 },
+                    { range: [110, 159], result: 35 },
+                    { range: [160, 209], result: 30 },
+                    { range: [210, 259], result: 25 },
+                    { range: [260, 309], result: 20 },
+                    { range: [310, Infinity], result: 25 },
+                ],
+                psychiccrush: [
+                    { range: [10, 59], result: '84%' },
+                    { range: [60, 109], result: '69%' },
+                    { range: [110, 159], result: '59%' },
+                    { range: [160, 209], result: '49%' },
+                    { range: [210, 259], result: '39%' },
+                    { range: [260, 309], result: '29%' },
+                    { range: [310, Infinity], result: '19%' },
+                ],
+            },
+        },
+        {
+            range: [101, 125],
+            result: {
+                psionicblast: [
+                    { range: [10, 59], result: 'K' },
+                    { range: [60, 109], result: 'P' },
+                    { range: [110, 159], result: 'W' },
+                    { range: [160, 209], result: 'D' },
+                    { range: [210, 259], result: 'C' },
+                    { range: [260, 309], result: 15 },
+                    { range: [310, Infinity], result: 10 },
+                ],
+                mindthrust: [
+                    { range: [10, 59], result: 'P' },
+                    { range: [60, 109], result: 'P' },
+                    { range: [110, 159], result: 'W' },
+                    { range: [160, 209], result: 'W' },
+                    { range: [210, 259], result: 40 },
+                    { range: [260, 309], result: 35 },
+                    { range: [310, Infinity], result: 30 },
+                ],
+                egowhip: [
+                    { range: [10, 59], result: 40 },
+                    { range: [60, 109], result: 40 },
+                    { range: [110, 159], result: 35 },
+                    { range: [160, 209], result: 30 },
+                    { range: [210, 259], result: 25 },
+                    { range: [260, 309], result: 20 },
+                    { range: [310, Infinity], result: 20 },
+                ],
+                idinsinuation: [
+                    { range: [10, 59], result: 'R' },
+                    { range: [60, 109], result: 'R' },
+                    { range: [110, 159], result: 40 },
+                    { range: [160, 209], result: 35 },
+                    { range: [210, 259], result: 30 },
+                    { range: [260, 309], result: 25 },
+                    { range: [310, Infinity], result: 25 },
+                ],
+                psychiccrush: [
+                    { range: [10, 59], result: '90%' },
+                    { range: [60, 109], result: '74%' },
+                    { range: [110, 159], result: '64%' },
+                    { range: [160, 209], result: '54%' },
+                    { range: [210, 259], result: '44%' },
+                    { range: [260, 309], result: '34%' },
+                    { range: [310, Infinity], result: '24%' },
+                ],
+            },
+        },
+        {
+            range: [126, Infinity],
+            result: {
+                psionicblast: [
+                    { range: [10, 59], result: 'K' },
+                    { range: [60, 109], result: 'P' },
+                    { range: [110, 159], result: 'W' },
+                    { range: [160, 209], result: 'S' },
+                    { range: [210, 259], result: 'D' },
+                    { range: [260, 309], result: 'C' },
+                    { range: [310, Infinity], result: 15 },
+                ],
+                mindthrust: [
+                    { range: [10, 59], result: 'P' },
+                    { range: [60, 109], result: 'P' },
+                    { range: [110, 159], result: 'W' },
+                    { range: [160, 209], result: 'W' },
+                    { range: [210, 259], result: 40 },
+                    { range: [260, 309], result: 35 },
+                    { range: [310, Infinity], result: 30 },
+                ],
+                egowhip: [
+                    { range: [10, 59], result: 40 },
+                    { range: [60, 109], result: 40 },
+                    { range: [110, 159], result: 35 },
+                    { range: [160, 209], result: 30 },
+                    { range: [210, 259], result: 25 },
+                    { range: [260, 309], result: 20 },
+                    { range: [310, Infinity], result: 20 },
+                ],
+                idinsinuation: [
+                    { range: [10, 59], result: 'R' },
+                    { range: [60, 109], result: 'R' },
+                    { range: [110, 159], result: 40 },
+                    { range: [160, 209], result: 35 },
+                    { range: [210, 259], result: 30 },
+                    { range: [260, 309], result: 25 },
+                    { range: [310, Infinity], result: 25 },
+                ],
+                psychiccrush: [
+                    { range: [10, 59], result: '97%' },
+                    { range: [60, 109], result: '80%' },
+                    { range: [110, 159], result: '70%' },
+                    { range: [160, 209], result: '60%' },
+                    { range: [210, 259], result: '50%' },
+                    { range: [260, 309], result: '40%' },
+                    { range: [310, Infinity], result: '30%' },
+                ],
+            },
+        },
+    ],
+
+    // IV.C. SAVES - PSIONIC BLAST ATTACK UPON NON-PSIONIC CREATURE, dmg pg. 78
+    psionicBlastNonPsionicTable: [
+        { range: [0, 5], result: { short: 20, medium: 19, long: 18 } },
+        { range: [6, 9], result: { short: 18, medium: 17, long: 16 } },
+        { range: [10, 13], result: { short: 16, medium: 15, long: 14 } },
+        { range: [14, 17], result: { short: 14, medium: 13, long: 12 } },
+        { range: [18, 21], result: { short: 12, medium: 11, long: 10 } },
+        { range: [22, 25], result: { short: 10, medium: 9, long: 8 } },
+        { range: [26, 29], result: { short: 8, medium: 7, long: 6 } },
+        { range: [30, 33], result: { short: 6, medium: 5, long: 4 } },
+        { range: [34, 35], result: { short: 4, medium: 3, long: 2 } },
+        { range: [36, 37], result: { short: 2, medium: 1, long: 0 } },
+        { range: [38, Infinity], result: { short: 0, medium: -1, long: -2 } },
+    ],
+
+    // IV.C. RESULTS - PSIONIC BLAST ATTACK UPON NON-PSIONIC CREATURE, dmg pg. 78 - horrible organization as per usual
+    psionicAttackPercentageTable: [
+        {
+            range: [0, 5],
+            result: [
+                { range: [1, 85], result: 'death' },
+                { range: [86, 99], result: 'coma' },
+                { range: [100, 100], result: 'sleep' },
+            ],
+        },
+        {
+            range: [6, 9],
+            result: [
+                { range: [1, 10], result: 'death' },
+                { range: [11, 90], result: 'coma' },
+                { range: [91, 99], result: 'sleep' },
+                { range: [100, 100], result: 'stun' },
+            ],
+        },
+        {
+            range: [10, 13],
+            result: [
+                { range: [1, 1], result: 'death' },
+                { range: [2, 15], result: 'coma' },
+                { range: [16, 90], result: 'sleep' },
+                { range: [91, 99], result: 'stun' },
+                { range: [100, 100], result: 'confuse' },
+            ],
+        },
+        {
+            range: [14, 17],
+            result: [
+                { range: [1, 1], result: 'coma' },
+                { range: [2, 10], result: 'sleep' },
+                { range: [11, 90], result: 'stun' },
+                { range: [91, 99], result: 'confuse' },
+                { range: [100, 100], result: 'enrage' },
+            ],
+        },
+        {
+            range: [18, 21],
+            result: [
+                { range: [1, 1], result: 'sleep' },
+                { range: [2, 15], result: 'stun' },
+                { range: [16, 90], result: 'confuse' },
+                { range: [91, 99], result: 'enrage' },
+                { range: [100, 100], result: 'panic' },
+            ],
+        },
+        {
+            range: [22, 25],
+            result: [
+                { range: [1, 1], result: 'stun' },
+                { range: [2, 15], result: 'confuse' },
+                { range: [16, 90], result: 'enrage' },
+                { range: [91, 99], result: 'panic' },
+                { range: [100, 100], result: 'feeblemind' },
+            ],
+        },
+        {
+            range: [26, 29],
+            result: [
+                { range: [1, 1], result: 'confuse' },
+                { range: [2, 15], result: 'enrage' },
+                { range: [16, 90], result: 'panic' },
+                { range: [91, 99], result: 'feeblemind' },
+                { range: [100, 100], result: 'permanentInsanity' },
+            ],
+        },
+        {
+            range: [30, 33],
+            result: [
+                { range: [1, 1], result: 'enrage' },
+                { range: [2, 15], result: 'panic' },
+                { range: [16, 90], result: 'feeblemind' },
+                { range: [91, 99], result: 'permanentInsanity' },
+                { range: [100, 100], result: 'temporaryInsanity' },
+            ],
+        },
+        {
+            range: [34, 35],
+            result: [
+                { range: [1, 1], result: 'panic' },
+                { range: [2, 20], result: 'feeblemind' },
+                { range: [21, 85], result: 'permanentInsanity' },
+                { range: [86, 99], result: 'temporaryInsanity' },
+                { range: [100, 100], result: 'mildInsanity' },
+            ],
+        },
+        {
+            range: [36, 37],
+            result: [
+                { range: [1, 1], result: 'feeblemind' },
+                { range: [2, 15], result: 'permanentInsanity' },
+                { range: [16, 90], result: 'temporaryInsanity' },
+                { range: [91, 100], result: 'mildInsanity' },
+            ],
+        },
+        {
+            range: [38, Infinity],
+            result: [
+                { range: [1, 1], result: 'permanentInsanity' },
+                { range: [2, 15], result: 'temporaryInsanity' },
+                { range: [16, 100], result: 'mildInsanity' },
+            ],
+        },
+    ]
 };
 
 // #endregion

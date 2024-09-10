@@ -6,6 +6,7 @@ import * as effectManager from '../effect/effects.js';
 import * as dialogManager from '../dialog.js';
 import * as debug from '../debug.js';
 import { ARSAction, ARSActionGroup } from '../action/action.js';
+import { ARSPsionics } from '../psionics/psionics.js';
 // import { ARSRoll, ARSRollAttack, ARSRollBase, ARSRollCombat, ARSRollDamage, ARSRollInitiative } from '../dice/rolls.js';
 
 /**
@@ -373,23 +374,145 @@ export class ARSActor extends Actor {
         return false;
     }
 
-    get isPsionic() {
-        if (this.isPC) {
-            return this.classes.some((c) => {
-                const className = c.name.toLowerCase();
-                const classType = c.system.type.toLowerCase();
-                return className === 'psionicist' || classType.includes('psionic');
-            });
-        }
-        return true;
-    }
-
     get canSpecialize() {
         if (this.isPC) {
             const singleClassFighter = this.classes.length === 1 && this.classes[0].name.toLowerCase() === 'fighter';
             return singleClassFighter;
         }
         return false;
+    }
+
+    // #psionic
+
+    // get psionic state
+    get isPsionic() {
+        if (this.isNPC) {
+            return this.system.psionics.isPsionic || this.powers?.length > 0;
+        } else if (this.isPC) {
+            return this.system.psionics.isPsionic;
+        }
+    }
+
+    // set psionic state
+    set isPsionic(val) {
+        this.update({ 'system.psionics.isPsionic': val });
+    }
+
+    // sort psionics powers by discipline, then alphabetically, then sort powers in each discipline by science and devotions
+    get sortPowers() {
+        const powers = this.powers;
+
+        // dont even bother with no powers in inventory
+        if (!powers?.length) return;
+
+        const disciplinesMapping = ARS.psionics.disciplines;
+
+        // First, group the items by their discipline
+        const groupedItems = powers.reduce((acc, power) => {
+            let disciplineKey = power.system.discipline.toLowerCase();
+            if (disciplinesMapping.hasOwnProperty(disciplineKey)) {
+                if (!acc[disciplineKey]) {
+                    acc[disciplineKey] = [];
+                }
+                acc[disciplineKey].push(power);
+            }
+            return acc;
+        }, {});
+
+        // Then, sort the keys (disciplines) alphabetically
+        const sortedDisciplines = Object.keys(groupedItems).sort();
+
+        // Return a new object with the disciplines sorted alphabetically and powers sorted by category
+        const sorted = sortedDisciplines.reduce((sortedAcc, discipline) => {
+            // Sort the powers within each discipline by science vs. devotion
+            sortedAcc[discipline] = groupedItems[discipline].sort((a, b) => {
+                if (a.system.powerCategory === b.system.powerCategory) {
+                    return 0; // If both are the same category, maintain original order
+                } else if (a.system.powerCategory === 'science') {
+                    return -1; // Science comes before devotion
+                } else {
+                    return 1; // Devotion comes after science
+                }
+            });
+            return sortedAcc;
+        }, {});
+
+        return sorted;
+    }
+
+    // summary of disciplines, sciences and devotions - used to total and validate powers/abilities for psionic characters
+    get powerSummary() {
+        const powers = this.powers;
+        const summary = {
+            totalDisciplines: 0,
+            totalSciences: 0,
+            totalDevotions: 0,
+            totalDefenseModes: 0, // Track the number of defense modes
+        };
+
+        const uniqueDisciplines = new Set();
+
+        // Track counts of defense modes in each category
+        let defenseModeSciences = 0;
+        let defenseModeDevotions = 0;
+
+        powers.forEach((power) => {
+            // Check if the power is a defense mode
+            if (power.system.isDefenseMode) {
+                summary.totalDefenseModes += 1;
+                if (power.system.powerCategory === 'science') {
+                    defenseModeSciences += 1;
+                } else if (power.system.powerCategory === 'devotion') {
+                    defenseModeDevotions += 1;
+                }
+                return; // Skip adding to sciences or devotions if it's a defense mode
+            }
+
+            // Count unique disciplines
+            uniqueDisciplines.add(power.system.discipline.toLowerCase());
+
+            // Count sciences and devotions only if not a defense mode
+            if (power.system.powerCategory === 'science') {
+                summary.totalSciences += 1;
+            } else if (power.system.powerCategory === 'devotion') {
+                summary.totalDevotions += 1;
+            }
+        });
+
+        // Set the total number of unique disciplines
+        summary.totalDisciplines = uniqueDisciplines.size;
+
+        // Get the actor's current level values for disciplines, sciences, devotions, and defense modes
+        const actorLimits = {
+            disciplines: this.system.psionics.disciplines,
+            sciences: this.system.psionics.sciences,
+            devotions: this.system.psionics.devotions,
+            defenses: this.system.psionics.defenseModes,
+        };
+
+        // Adjust the count of sciences and devotions based on defense modes
+        if (summary.totalDefenseModes > actorLimits.defenses) {
+            // Calculate the excess defense modes over the allowed limit
+            const excessDefenseModes = summary.totalDefenseModes - actorLimits.defenses;
+
+            // Adjust sciences and devotions, ensuring they don't go below zero
+            summary.totalSciences = Math.max(0, summary.totalSciences + defenseModeSciences - excessDefenseModes);
+            summary.totalDevotions = Math.max(0, summary.totalDevotions + defenseModeDevotions - excessDefenseModes);
+        }
+
+        // Compare the summary totals with the actor's level limits
+        const invalid = {
+            disciplines: summary.totalDisciplines > actorLimits.disciplines,
+            sciences: summary.totalSciences > actorLimits.sciences,
+            devotions: summary.totalDevotions > actorLimits.devotions,
+            defenses: summary.totalDefenseModes > actorLimits.defenses,
+        };
+
+        // Return both the summary and the comparison result
+        return {
+            summary: summary,
+            invalid: invalid,
+        };
     }
 
     // Helper function to find the highest key in an object
@@ -648,6 +771,7 @@ export class ARSActor extends Actor {
         if (hpData) await this.update(hpData);
         await this.getToken()?.updateLight();
         await this.getToken()?.updateSight();
+        await this._resetIsPsionic();
     }
 
     /** @inheritDoc */
@@ -676,6 +800,7 @@ export class ARSActor extends Actor {
             if (hpData) await this.update(hpData);
             await this.getToken()?.updateLight();
             await this.getToken()?.updateSight();
+            await this._resetIsPsionic();
         }
     }
 
@@ -727,6 +852,9 @@ export class ARSActor extends Actor {
 
         // this._prepareSpellsByLevel(data);
         this._prepareMemorizationSlotData(data);
+
+        // #psionic
+        this._preparePsionicData(data);
 
         // this._prepareMemorization(data); // moved to actor-sheet.js for await
     }
@@ -843,6 +971,25 @@ export class ARSActor extends Actor {
         // console.log("actor.js _prepareMemorizationSlotData 2", foundry.utils.duplicate(data), this)
 
         this.hasSpellSlots = hasSpellSlots;
+    }
+
+    // #psionic
+    async _preparePsionicData(data) {
+        const powers = this.powers;
+        if (!powers?.length) return;
+        data.psionicsSorted = await this.sortPowers;
+        const psiPowerEffects = await ARSPsionics.getMaintainedPowerEffects(this);
+        data.maintenancePowerEffects = psiPowerEffects.maintainedPowers;
+        data.defensePowers = psiPowerEffects.defensePowers;
+        data.contactPowers = psiPowerEffects.contactPowers;
+    }
+
+    // #psionic
+    async _resetIsPsionic() {
+        // reset when actors psionic state changes
+        const curIsPsionic = this.system.psionics.isPsionic;
+        const isPsionic = this.activeClasses?.some((classEntry) => classEntry.system.isPsionic) ?? false;
+        if (curIsPsionic !== isPsionic) await this.update({ 'system.psionics.isPsionic': isPsionic });
     }
 
     // /**
@@ -1547,6 +1694,11 @@ export class ARSActor extends Actor {
                 return item.type === 'spell' && item.system?.attributes?.type.toLowerCase() !== 'scroll';
             })
             .sort(utilitiesManager.sortByRecordName);
+
+        // #psionics - extract/set power items
+        data.powers = this.items.filter(function (item) {
+            return item.type === 'power';
+        });
 
         // spells but type set to scroll
         data.scrolls = this.items.filter(function (item) {
@@ -2584,6 +2736,7 @@ export class ARSActor extends Actor {
      *
      */
     async longRest(consumeDaily = true) {
+        // todo: psionic regen
         console.log('actor.js longRest:', this.name);
         let updates = [];
         // reset all spell memorizations
