@@ -281,7 +281,7 @@ export class CombatManager {
             }
 
             if (showKO && primaryRow.KO) {
-                const roll = await new Roll('1d100').roll({ async: true });
+                const roll = await new Roll('1d100').roll();
                 if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
 
                 const knockoutMessage =

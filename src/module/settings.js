@@ -796,30 +796,7 @@ export const registerSystemSettings = function () {
         type: Boolean,
         onChange: (usePsionics) => {
             CONFIG.ARS.settings.usePsionics = usePsionics;
-            // If usePsionics is turned off, also turn off usePsionicsContest
-            if (!usePsionics) {
-                game.settings.set('ars', 'usePsionicsContest', false);
-            }
-
             document.body.classList.toggle('psionics-enabled', usePsionics);
-        },
-    });
-
-    game.settings.register('ars', 'usePsionicsContest', {
-        name: 'Psychic Contest Automation',
-        hint: 'Attempts to automate psychic combat',
-        scope: 'world',
-        config: true,
-        default: false,
-        restricted: true,
-        requiresReload: true,
-        type: Boolean,
-        onChange: (usePsionicsContest) => {
-            CONFIG.ARS.settings.usePsionicsContest = usePsionicsContest;
-            // If usePsionicsContest is turned on, ensure usePsionics is enabled
-            if (usePsionicsContest && !game.settings.get('ars', 'usePsionics')) {
-                game.settings.set('ars', 'usePsionics', true);
-            }
         },
     });
 
