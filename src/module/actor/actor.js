@@ -398,6 +398,19 @@ export class ARSActor extends Actor {
         this.update({ 'system.psionics.isPsionic': val });
     }
 
+    // total psionic strench points
+    get totalPsionicStrength() {
+        const usePsionics1e = game.settings.get('ars', 'systemVariant') !== '2';
+        const psp = this.system.psionics.psp.base;
+        const pspattack = this.system.psionics.pspattack.base;
+        const pspdefense = this.system.psionics.pspdefense.base;
+
+        if (usePsionics1e)
+            return pspattack + pspdefense;
+        else
+            return psp;
+    }
+
     // sort psionics powers by discipline, then alphabetically, then sort powers in each discipline by science and devotions
     get sortPowers() {
         const powers = this.powers;

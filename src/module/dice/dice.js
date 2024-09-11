@@ -176,6 +176,7 @@ export class ARSDice {
     async makePowerRoll(skipSituational) {
         const actor = this.actor;
         const power = this.power;
+        const isDefenseMode = power.system.isDefenseMode;
         const name = power.name;
         const img = power.img;
         const usePsionics1e = game.settings.get('ars', 'systemVariant') !== '2';
@@ -226,6 +227,11 @@ export class ARSDice {
                 'system.psionics.pspattack.value': newValueAttack,
                 'system.psionics.pspdefense.value': newDefenseAttack,
             });
+
+            // add defense mode power if applicable
+            if (isDefenseMode)
+                ARSPsionics.addDefensePowerEffect(actor, power);
+
             return;
         }
 
@@ -239,7 +245,7 @@ export class ARSDice {
         actor.update({ [path]: newValue });
 
         // add defense mode power automatically on success of a defense power check
-        const addDefense = power.system.isDefenseMode && result.success;
+        const addDefense = isDefenseMode && result.success;
         if (addDefense) {
             ARSPsionics.addDefensePowerEffect(actor, power);
         }

@@ -736,11 +736,7 @@ export default function () {
         // console.log("hooks.js updateSetting", { setting, value, diff, id })
         // initLibrary.buildPackItemList();
         const variant = game.settings.get('ars', 'systemVariant');
-
         if (setting.key === 'ars.systemVariant') {
-            // if switching variants, and not compatable with certain settings, handle here
-            if (variant !== '2') game.settings.set('ars', 'usePsionicsContest', false);
-
             document.body.setAttribute('data-system-variant', variant);
         }
     });

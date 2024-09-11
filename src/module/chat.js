@@ -501,10 +501,15 @@ export async function chatAction(event) {
             // #psionic
             const oPsionics = new ARSPsionics(sourceActor, sourceItem);
             const usePsionicsContest = game.settings.get('ars', 'usePsionicsContest');
+            const usePsionics1e = game.settings.get('ars', 'systemVariant') !== '2';
             if (oPsionics.isPsychicAttack && usePsionicsContest) {
-                await new ARSDice(sourceToken ?? sourceActor, sourceItem, {
-                    event: event,
-                }).makePsychicContentRoll();
+                if (usePsionics1e) {
+                    ARSPsionics.makePsionicAttack(sourceActor, sourceItem);
+                } else {
+                    await new ARSDice(sourceToken ?? sourceActor, sourceItem, {
+                        event: event,
+                    }).makePsychicContentRoll();
+                }
             } else {
                 await new ARSDice(sourceToken ?? sourceActor, sourceItem, {
                     event: event,

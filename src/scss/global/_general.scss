@@ -363,8 +363,7 @@ option[value='power'],
 
 [data-system-variant='0'],
 [data-system-variant='1'] {
-    .hide-1e,
-    [data-setting-id='ars.usePsionicsContest'] {
+    .hide-1e {
         display: none !important;
     }
     .psi-invalid-total a {

@@ -83,9 +83,7 @@ export class ARSPsionics {
         return pspsGained;
     }
 
-    // #region ie psionics
-
-    // Function to determine if an actor is psionic and, if so, generate Psionic Strength
+    // 1e function to determine if an actor is psionic and, if so, generate Psionic Strength
     static async checkIfPsionic(actor) {
         // Get the relevant mental abilities: Intelligence, Wisdom, Charisma
         const intScore = actor.system.abilities.int.value;
@@ -139,7 +137,7 @@ export class ARSPsionics {
         return isPsionic;
     }
 
-    // Function to generate Psionic Strength for a psionic character
+    // 1e function to generate Psionic Strength for a psionic character
     static async generatePsionicStrength(actor) {
         // Get the relevant mental abilities: Intelligence, Wisdom, Charisma
         const intScore = actor.system.abilities.int.value;
@@ -193,57 +191,6 @@ export class ARSPsionics {
         // Return the psionic strength and psionic ability
         return { psionicStrength, psionicAbility };
     }
-
-    static async lookupPsionicCombat(value) {
-        for (let entry of psionicCombatTable) {
-            const [min, max] = entry.range;
-            if (value >= min && value <= max) {
-                return entry.result;
-            }
-        }
-        return null; // If no match is found
-    }
-
-    static async lookupPsionicDefenseless(value, subValue) {
-        for (let entry of psionicDefenselessTable) {
-            const [min, max] = entry.range;
-            if (value >= min && value <= max) {
-                for (let key in entry.result) {
-                    const attackResult = entry.result[key];
-                    if (subValue >= attackResult.range[0] && subValue <= attackResult.range[1]) {
-                        return attackResult.result;
-                    }
-                }
-            }
-        }
-        return null; // If no match is found
-    }
-
-    static async lookupPsionicBlastNonPsionic(value) {
-        for (let entry of psionicBlastNonPsionicTable) {
-            const [min, max] = entry.range;
-            if (value >= min && value <= max) {
-                return entry.result;
-            }
-        }
-        return null; // If no match is found
-    }
-
-    static async lookupPsionicAttackPercentage(intelligenceWisdom, roll) {
-        for (let entry of psionicAttackPercentageTable) {
-            const [min, max] = entry.range;
-            if (intelligenceWisdom >= min && intelligenceWisdom <= max) {
-                for (let subEntry of entry.result) {
-                    const [subMin, subMax] = subEntry.range;
-                    if (roll >= subMin && roll <= subMax) {
-                        return subEntry.result;
-                    }
-                }
-            }
-        }
-        return null; // No match found
-    }
-    // #endregion
 
     // get all effects on the actor relevant to maintaining a power or recovery
     static async getMaintainedPowerEffects(actor) {
@@ -390,23 +337,12 @@ export class ARSPsionics {
         utilitiesManager.chatMessage(speaker, title, msg, img);
     }
 
-    // #region telepathic combat
-
     // actor, targets and power is attack mode
     get isPsychicAttack() {
         return this.actor && this.targets > 0 && this.power?.system.isAttackMode;
     }
 
-    // attack vs. defense modifiers
-    static attackDefenseModifiers = {
-        mindthrust: { mindblank: 5, thoughtshield: -2, mentalbarrier: -4, intellectfortress: -4, towerofironwill: -5 },
-        egowhip: { mindblank: 5, thoughtshield: 0, mentalbarrier: -3, intellectfortress: -4, towerofironwill: -3 },
-        idinsinuation: { mindblank: -3, thoughtshield: 2, mentalbarrier: 4, intellectfortress: -1, towerofironwill: -3 },
-        psychiccrush: { mindblank: 1, thoughtshield: -3, mentalbarrier: -1, intellectfortress: -3, towerofironwill: -4 },
-        psionicblast: { mindblank: 2, thoughtshield: 3, mentalbarrier: 0, intellectfortress: -1, towerofironwill: -2 },
-    };
-
-    // 2E only - when succeeding a defense power check - add an effect
+    // add a defense mode effect for psionic defense powers
     static async addDefensePowerEffect(actor, power) {
         const psp = actor.system.psionics.psp.value;
         const powerName = power.name;
@@ -440,7 +376,7 @@ export class ARSPsionics {
                     psionics: {
                         power,
                         defensePower: true,
-                        defName
+                        defName,
                     },
                 },
             };
@@ -450,6 +386,17 @@ export class ARSPsionics {
 
         utilitiesManager.chatMessage(speaker, title, msg, icon);
     }
+
+    // #region telepathic combat 2e
+
+    // attack vs. defense modifiers
+    static attackDefenseModifiers = {
+        mindthrust: { mindblank: 5, thoughtshield: -2, mentalbarrier: -4, intellectfortress: -4, towerofironwill: -5 },
+        egowhip: { mindblank: 5, thoughtshield: 0, mentalbarrier: -3, intellectfortress: -4, towerofironwill: -3 },
+        idinsinuation: { mindblank: -3, thoughtshield: 2, mentalbarrier: 4, intellectfortress: -1, towerofironwill: -3 },
+        psychiccrush: { mindblank: 1, thoughtshield: -3, mentalbarrier: -1, intellectfortress: -3, towerofironwill: -4 },
+        psionicblast: { mindblank: 2, thoughtshield: 3, mentalbarrier: 0, intellectfortress: -1, towerofironwill: -2 },
+    };
 
     // psychic contest automation
     static async broadcastPsionicContestResults(defendingActor, attackerRoll = {}, defenderRoll) {
@@ -606,6 +553,203 @@ export class ARSPsionics {
             msg,
             'icons/magic/perception/third-eye-blue-red.webp'
         );
+    }
+
+    // #endregion
+
+    // #region telepathic combat 1e
+
+    static async lookupPsionicCombat(value) {
+        for (let entry of ARS.psionics.psionicCombatTable) {
+            const [min, max] = entry.range;
+            if (value >= min && value <= max) {
+                return entry.result;
+            }
+        }
+        return null; // If no match is found
+    }
+
+    static async lookupPsionicDefenseless(value, subValue) {
+        for (let entry of ARS.psionics.psionicDefenselessTable) {
+            const [min, max] = entry.range;
+            if (value >= min && value <= max) {
+                for (let key in entry.result) {
+                    const attackResult = entry.result[key];
+                    if (subValue >= attackResult.range[0] && subValue <= attackResult.range[1]) {
+                        return attackResult.result;
+                    }
+                }
+            }
+        }
+        return null; // If no match is found
+    }
+
+    static async lookupPsionicBlastNonPsionic(value) {
+        for (let entry of ARS.psionics.psionicBlastNonPsionicTable) {
+            const [min, max] = entry.range;
+            if (value >= min && value <= max) {
+                return entry.result;
+            }
+        }
+        return null; // If no match is found
+    }
+
+    static async lookupPsionicAttackPercentage(intelligenceWisdom, roll) {
+        for (let entry of ARS.psionics.psionicAttackPercentageTable) {
+            const [min, max] = entry.range;
+            if (intelligenceWisdom >= min && intelligenceWisdom <= max) {
+                for (let subEntry of entry.result) {
+                    const [subMin, subMax] = subEntry.range;
+                    if (roll >= subMin && roll <= subMax) {
+                        return subEntry.result;
+                    }
+                }
+            }
+        }
+        return null; // No match found
+    }
+
+    static async makePsionicAttack(actor, power) {
+        // total psionic strength of the attacker
+        const totalPsionicStrength = actor.totalPsionicStrength;
+
+        // get correct row from IV.A. - Psionic vs. Psionic in mental combat
+        const psionicCombatTable = await this.lookupPsionicCombat(totalPsionicStrength);
+
+        // get psionic attack type
+        const attackPower = power.system.atkDefType;
+
+        // psychic crush attack
+        const isPsychicCrush = power.system.atkDefType === 'psychiccrush';
+
+        // Get targets
+        const targets = Array.from(game.user.targets);
+        if (targets.length === 0) return;
+
+        for (const targetToken of targets) {
+            const defenderActor = targetToken.actor;
+            const isPsionic = defenderActor.system.psionics.isPsionic;
+            let modifier;
+            let bestDefensePower = null;
+
+            // Identify the best defense power and modifier if the target is psionic
+            if (isPsionic) {
+                // find defenses on the opponent
+                const defenseEffects = defenderActor.effects.filter((effect) => effect.flags?.psionics?.defName);
+
+                // get first defense effect in array - will cycle through all effects and find the best power to roll with for the defender, below
+                bestDefensePower = defenseEffects[0]?.flags?.psionics?.defName;
+
+                // for each defense, cross reference modifiers from the table
+                defenseEffects.forEach((effect) => {
+                    const defensePower = effect.flags.psionics.defName;
+                    const value = psionicCombatTable[attackPower]?.[defensePower] || null;
+
+                    // low modifier === bad for the attacker as its less 'damage' to the opponents defense or less chance to kill (psychic crush)
+                    if (!modifier) {
+                        bestDefensePower = effect.flags.psionics.power;
+                        modifier = value;
+                    } else if (modifier && value < modifier) {
+                        bestDefensePower = effect.flags.psionics.power;
+                        modifier = value;
+                    }
+                });
+            }
+
+            // Attacker roll - sum all modifiers and roll the attack
+            const totalAttackCost = +power.system.powerCostAttack;
+            const totalDefenseCost = modifier || 0;
+            let psychiCrushRoll;
+            if (isPsychicCrush) {
+                psychiCrushRoll = await new Roll('1d100').roll();
+                if (game.dice3d) {
+                    await game.dice3d.showForRoll(psychiCrushRoll);
+                }
+            }
+
+            // if opponent is psionic and has a defense up, roll defense roll with best defense power, else, they're undefended
+            if (isPsionic && bestDefensePower) {
+                // todo: IV.B. PSIONIC ATTACK UPON DEFENSELESS PSIONIC - get table and cross ref
+            }
+
+            // update psp values
+            const newAttackValue = actor.system.psionics.pspattack.value - totalAttackCost;
+            const newDefenseValue = actor.system.psionics.pspdefense.value - totalDefenseCost;
+            actor.update({ 'system.psionics.pspattack.value': newAttackValue });
+            defenderActor.update({ 'system.psionics.pspdefense.value': newDefenseValue });
+
+            // gather all result data for chat and send to broadcast
+            const results = {
+                actorName: actor.name,
+                defenderName: defenderActor.name,
+                attackType: power.name,
+                totalAttackCost,
+                defenseType: bestDefensePower.name,
+                totalDefenseCost,
+                isPsychicCrush,
+                psychiCrushRoll,
+            };
+
+            // Resolve psychic contest
+            await ARSPsionics.broadcastPsionicCombatResults1e(results);
+        }
+    }
+
+    static async broadcastPsionicCombatResults1e(results) {
+        const {
+            actor,
+            defenderActor,
+            actorName,
+            defenderName,
+            attackType,
+            totalAttackCost,
+            defenseType,
+            totalDefenseCost,
+            isPsychicCrush,
+            psychiCrushRoll,
+        } = results;
+
+        // console.log(actor, defenderActor, results);
+        const speaker = ChatMessage.getSpeaker({ actor: actor });
+
+        // Prepare the chat message
+        const attackerDetails = `<div class="pwr-details"><b>Total Attack Cost: </b>${totalAttackCost}</div>`;
+        const defenderDetails = `<div class="pwr-details"><b>Total Defense Lost: </b>${totalDefenseCost}</div>`;
+        let psychicCrushDetails = '';
+
+        if (isPsychicCrush) {
+            const total = psychiCrushRoll._total;
+            const percentDeath = totalDefenseCost;
+            if (total <= percentDeath)
+                psychicCrushDetails = `<h4>Opponent has been Killed!</h4><div>%${percentDeath} of Instant Death - Roll Total: ${total}%</div>`;
+            else
+                psychicCrushDetails = `<div>%${percentDeath} Chance of Instant Death - Roll Total: ${total}%</div>`;
+        }
+
+        const msg = `
+            <div class="pwr-details">${actorName} <b>attacks</b> ${defenderName}</div>
+            <div class="pwr-details psi-opponent-results" style="margin-bottom: 10px;">${attackType} <b>vs</b> ${defenseType}</div>
+            <hr>
+            ${attackerDetails}
+            ${defenderDetails}
+            ${psychicCrushDetails}
+        `;
+
+        // Send the chat message
+        utilitiesManager.chatMessage(
+            speaker,
+            `<h3 class="pwr-chat-output-header"><b>Mental Combat</b></h3>`,
+            msg,
+            'icons/magic/perception/third-eye-blue-red.webp'
+        );
+    }
+
+    static async makePsionicBlastAttack() {
+        console.log('makePsionicBlastAttack...');
+    }
+
+    static async broadcastPsionicAttackResults() {
+        console.log('broadcastPsionicAttackResults...');
     }
 
     // #endregion
