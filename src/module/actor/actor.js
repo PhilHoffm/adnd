@@ -2416,6 +2416,7 @@ export class ARSActor extends Actor {
                 if (source && source.system?.itemList && source.system.itemList.length) {
                     let itemIdList = [];
                     for (const entry of source.system.itemList) {
+                        if (!entry.id && entry.uuid) entry.id = entry.uuid.split('.').pop();
                         const deleteItem = this.getEmbeddedDocument('Item', entry.id);
                         if (deleteItem) itemIdList.push(entry.id);
                     }

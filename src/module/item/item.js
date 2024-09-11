@@ -144,7 +144,7 @@ export class ARSItem extends Item {
                         );
                     }
 
-                    const subItem = this.actor
+                    let subItem = this.actor
                         ? this.actor.items.get(carried.id)
                         : carried.uuid
                         ? await fromUuid(carried.uuid)
@@ -162,6 +162,7 @@ export class ARSItem extends Item {
                             capacityCarried += parseFloat(subItem.capacity.value) || 0.0;
                         }
                     } else {
+                        // console.warn(`Dropped ${carried.name} from ${this.actor.name}, could not find it.`);
                         removedItems.push(carried.id);
                     }
                 } catch (err) {

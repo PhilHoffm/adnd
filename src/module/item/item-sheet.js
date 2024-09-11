@@ -167,6 +167,7 @@ export class ARSItemSheet extends ItemSheet {
 
         if (data.system.itemList) {
             for (const entry of data.system.itemList) {
+                console.warn(`data.system.itemList=`, { entry, data });
                 if (!data.item.actor && !entry.uuid) {
                     console.log(
                         'item-sheet.js _prepareSubItems',
@@ -188,6 +189,10 @@ export class ARSItemSheet extends ItemSheet {
                 if (!item && !data.item.actor && !entry.id) {
                     // console.log("item.js _prepareSubItems fromUuid", { entry });
                     item = await fromUuid(entry.uuid);
+                    if (!item && !entry.id && entry.uuid) {
+                        const id = entry.uuid.split('.').pop();
+                        item = await utilitiesManager.getItem(id);
+                    }
                 }
 
                 // const item = data.item.actor ? data.item.actor.items.get(entry.id) : await fromUuid(entry.uuid)
@@ -219,7 +224,7 @@ export class ARSItemSheet extends ItemSheet {
                         entry.count = 1;
                     }
                 } else {
-                    // console.log("item.js _prepareSubItems===>", { item });
+                    console.log('item.js _prepareSubItems===>', { item, entry });
                     const spliceIndex = data.system.itemList.findIndex((itm) => {
                         return itm.id === entry.id;
                     });
@@ -545,8 +550,9 @@ export class ARSItemSheet extends ItemSheet {
                         })
                     ) {
                         const bundle = foundry.utils.deepClone(this.object.system.itemList || []);
+                        const id = data?.id ? data.id : data.uuid.split('.').pop();
                         bundle.push({
-                            id: data.id,
+                            id,
                             uuid: data.uuid,
                             sourceuuid: this.object.uuid,
                         });

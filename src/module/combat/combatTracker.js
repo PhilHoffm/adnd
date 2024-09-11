@@ -231,7 +231,7 @@ export class ARSCombat extends Combat {
     /**@override so we can reset the current initiative indicator to 0 on rollAll*/
     async rollAll(options) {
         const ids = this.combatants.reduce((ids, c) => {
-            if (c.isOwner && c.initiative === undefined) ids.push(c.id);
+            if (c.isOwner && (c.initiative === undefined || c.initiative === null)) ids.push(c.id);
             return ids;
         }, []);
         const result = await this.rollInitiative(ids, options);
@@ -535,7 +535,7 @@ export class ARSCombat extends Combat {
                 const npcRoll = await _roll(initiativeFormula);
                 const pcRoll = await _roll(initiativeFormula);
                 for (const c of this.combatants) {
-                    if (c.isOwner && c.initiative === undefined) {
+                    if (c.isOwner && (c.initiative === undefined || c.initiative === null)) {
                         // console.log("combatTracker.js reRollInitiative", { c }, c.token.disposition);
                         switch (c.token.disposition) {
                             case game.ars.const.TOKEN_DISPOSITIONS.FRIENDLY:
@@ -573,7 +573,7 @@ export class ARSCombat extends Combat {
             } else {
                 // roll all npcs
                 for (const c of this.combatants) {
-                    if (c.isOwner && c.isNPC && c.initiative === undefined) {
+                    if (c.isOwner && c.isNPC && (c.initiative === undefined || c.initiative === null)) {
                         const lastInitiativeFormula = c.token.getFlag('world', 'lastInitiativeFormula');
                         const lastInitiativeMod = c.token.getFlag('world', 'lastInitiativeMod');
                         const lastAction = c.token.getFlag('world', 'init.actionText');
