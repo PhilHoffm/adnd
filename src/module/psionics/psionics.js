@@ -611,7 +611,7 @@ export class ARSPsionics {
 
     static async makePsionicAttack(actor, power) {
         // total psionic strength of the attacker
-        const totalPsionicStrength = Math.max(1, actor.system.psionics.pspattack.value);
+        const totalPsionicStrength = Math.max(1, actor.system.psionics.pspattack.value + actor.system.psionics.pspdefense.value);
 
         // get psionic attack type
         const attackPower = power.system.atkDefType;
