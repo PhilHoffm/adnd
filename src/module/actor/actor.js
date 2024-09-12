@@ -400,12 +400,12 @@ export class ARSActor extends Actor {
 
     // total psionic strench points
     get totalPsionicStrength() {
-        const usePsionics1e = game.settings.get('ars', 'systemVariant') !== '2';
+        const usePsionicsV1 = game.settings.get('ars', 'usePsionicsV1');
         const psp = this.system.psionics.psp.base;
         const pspattack = this.system.psionics.pspattack.base;
         const pspdefense = this.system.psionics.pspdefense.base;
 
-        if (usePsionics1e)
+        if (usePsionicsV1)
             return pspattack + pspdefense;
         else
             return psp;

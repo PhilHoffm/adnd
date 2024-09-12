@@ -361,8 +361,7 @@ option[value='power'],
     }
 }
 
-[data-system-variant='0'],
-[data-system-variant='1'] {
+.psionics-enabled-v1 {
     .hide-1e {
         display: none !important;
     }
@@ -370,7 +369,7 @@ option[value='power'],
         color: rgb(25, 24, 19) !important;
     }
 }
-[data-system-variant='2'] {
+.psionics-enabled:not(.psionics-enabled-v1) {
     .hide-2e {
         display: none !important;
     }

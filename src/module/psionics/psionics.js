@@ -252,10 +252,10 @@ export class ARSPsionics {
 
         if (isNaN(powerCost)) throw new Error('Invalid PSP Cost - Not a Valid Number');
 
-        const usePsionics1e = game.settings.get('ars', 'systemVariant') !== '2';
+        const usePsionicsV1 = game.settings.get('ars', 'usePsionicsV1');
         let insuffecientPSPMessage = '';
 
-        if (usePsionics1e) {
+        if (usePsionicsV1) {
             const dividedCost = powerCost / 2;
             const currentPSPAttack = actor.system.psionics.pspattack.value;
             const currentPSPDefense = actor.system.psionics.pspdefense.value;
@@ -299,7 +299,7 @@ export class ARSPsionics {
 
     // use power message
     static async broadcastUsePower(actor, data) {
-        const usePsionics1e = game.settings.get('ars', 'systemVariant') !== '2';
+        const usePsionicsV1 = game.settings.get('ars', 'usePsionicsV1');
         const speaker = ChatMessage.getSpeaker({ actor });
         const { name, img, powerCost, powerCostAttack, powerCostDefense, maintenance } = data;
         const currentPSP = actor.system.psionics.psp.value;
@@ -311,7 +311,7 @@ export class ARSPsionics {
 
         let msg = '';
         let insufficientMessage = '';
-        if (usePsionics1e) {
+        if (usePsionicsV1) {
             msg = `<div class="pwr-details hide-2e"><span>PSP Atk Cost: ${powerCostAttack}</span></div>
                    <div class="pwr-details hide-2e"><span>PSP Def Cost: ${powerCostDefense}</span></div>`;
 
@@ -400,7 +400,10 @@ export class ARSPsionics {
 
     // psychic contest automation
     static async broadcastPsionicContestResults(defendingActor, attackerRoll = {}, defenderRoll) {
-        const { isPsionic, closedMind } = defendingActor.system.psionics;
+        const {
+            isPsionic,
+            closedMind
+        } = defendingActor.system.psionics;
         const {
             success: attackerSuccess,
             checkDiff: attackerCheckDiff,
@@ -419,11 +422,12 @@ export class ARSPsionics {
             power: defenderPower = { name: 'No Defense' },
         } = defenderRoll || {};
 
+        const isGM = game.user.isGM;
         let contactMessage = 'Psychic Attack Failed';
         let effectLabel = '';
         let tangentLabel = '';
         let currentClosedMind = closedMind;
-        const speaker = ChatMessage.getSpeaker({ actor: defendingActor });
+        const speaker = ChatMessage.getSpeaker({ actor: attackerActor });
 
         // Helper function to create or update the effect
         const applyEffect = async (label, tangent) => {
@@ -433,7 +437,7 @@ export class ARSPsionics {
                 attackerActor.effects
                     .filter(
                         (effect) =>
-                            effect.label === 'Telepathic Tangent' &&
+                            effect.name === 'Telepathic Tangent' &&
                             effect.flags?.psionics?.tangentTarget === defenderActor.name
                     )
                     .map((e) => e.id)
@@ -441,7 +445,7 @@ export class ARSPsionics {
 
             // Check if there's an existing effect with the specified label targeting the current defender
             const existingEffect = attackerActor.effects.find(
-                (effect) => effect.label === label && effect.flags?.psionics?.tangentTarget === defenderActor.name
+                (effect) => effect.name === label && effect.flags?.psionics?.tangentTarget === defenderActor.name
             );
 
             if (existingEffect) {
@@ -482,7 +486,7 @@ export class ARSPsionics {
             const fullContact = tangent === 'Full Contact';
             if (fullContact) {
                 const mindBreachedEffect = defenderActor.effects.find(
-                    (effect) => effect.label === 'Telepathic Contact' && effect.origin === attackerActor.uuid
+                    (effect) => effect.name === 'Telepathic Contact' && effect.origin === attackerActor.uuid
                 );
 
                 if (!mindBreachedEffect) {
@@ -527,23 +531,13 @@ export class ARSPsionics {
         }
 
         // Prepare the chat message
-        const attackerDetails = `<div class="pwr-details"><b>${attackerActor.name}</b> - Roll: ${attackerResult}, Target: ${attackerCheckTarget}, Check Diff: ${attackerCheckDiff}</div>`;
-        const defenderDetails =
-            defenderRoll && isPsionic
-                ? `<hr><div class="pwr-details"><b>${
-                      defenderActor.name
-                  }</b> - Roll: ${defenderResult}, Target: ${defenderCheckTarget}, Check Diff: ${
-                      defenderCheckDiff !== false ? defenderCheckDiff : 'N/A'
-                  }</div>`
-                : '';
-
+        const attackerDetails = `<div class="pwr-details owner-only-view"><hr><b>${attackerActor.name}</b> - Roll: ${attackerResult}, Target: ${attackerCheckTarget}, Check Diff: ${attackerCheckDiff}</div>`;
+        const defenderDetails = defenderRoll && isPsionic ? `<div class="pwr-details gm-only-view"><hr><b>${defenderActor.name}</b> - Roll: ${defenderResult}, Target: ${defenderCheckTarget}, Check Diff: ${defenderCheckDiff !== false ? defenderCheckDiff : 'N/A' }</div>`: '';
         const msg = `
-            <div class="pwr-details">${attackerActor.name} <b>attacks</b> ${defenderActor.name}</div>
-            <div class="pwr-details psi-opponent-results" style="margin-bottom: 10px;">${attackerPower.name} <b>vs</b> ${defenderPower.name}</div>
-            <hr>
-            ${attackerDetails}
-            ${defenderDetails}
-            <div class="pwr-details">${contactMessage}</div>
+        <div class="pwr-details">${attackerActor.name} <b>attacks</b> ${defenderActor.name}</div>
+        <div class="pwr-details" style="margin-bottom: 10px;"><hr><b class="owner-only-view">${attackerPower.name}</b> <span class="gm-only-view">vs <b>${defenderPower.name}</b><span></div>        
+        ${attackerDetails}
+        ${defenderDetails}            
         `;
 
         // Send the chat message
@@ -551,7 +545,7 @@ export class ARSPsionics {
             speaker,
             `<h3 class="pwr-chat-output-header"><b>${contactMessage}</b></h3>`,
             msg,
-            'icons/magic/perception/third-eye-blue-red.webp'
+            attackerPower.img
         );
     }
 
@@ -773,7 +767,7 @@ export class ARSPsionics {
 
         const msg = `
             <div class="pwr-details">${actorName} <b>attacks</b> ${defenderName}</div>
-            <div class="pwr-details psi-opponent-results" style="margin-bottom: 10px;">${attackType} <b>vs</b> ${defenseType}</div>
+            <div class="pwr-details" style="margin-bottom: 10px;">${attackType} <b>vs</b> ${defenseType}</div>
             <hr>
             ${attackerDetails}
             ${defenderDetails}
@@ -881,7 +875,7 @@ export class ARSPsionics {
         // Prepare the chat message
         const msg = `
             <div class="pwr-details">${actorName} <b>attacks</b> ${defenderName}</div>
-            <div class="pwr-details psi-opponent-results" style="margin-bottom: 10px;"><b>${attackType}</b></div>
+            <div class="pwr-details" style="margin-bottom: 10px;"><b>${attackType}</b></div>
             <hr>
             ${details}            
         `;

@@ -787,7 +787,7 @@ export const registerSystemSettings = function () {
     // #psionic
     game.settings.register('ars', 'usePsionics', {
         name: 'Psionics',
-        hint: 'Enable BETA Psionics system (use at your own risk while in active development)',
+        hint: 'Enable Psionics system',
         scope: 'world',
         config: true,
         default: false,
@@ -797,6 +797,24 @@ export const registerSystemSettings = function () {
         onChange: (usePsionics) => {
             CONFIG.ARS.settings.usePsionics = usePsionics;
             document.body.classList.toggle('psionics-enabled', usePsionics);
+            if (!usePsionics) game.settings.set('ars', 'usePsionicsV1', false);
+        },
+    });
+
+    game.settings.register('ars', 'usePsionicsV1', {
+        name: 'Psionics v1 Behavior',
+        hint: 'Enable v1 style mechanics',
+        scope: 'world',
+        config: true,
+        default: false,
+        restricted: true,
+        requiresReload: true,
+        type: Boolean,
+        onChange: (usePsionicsV1) => {
+            CONFIG.ARS.settings.usePsionicsV1 = usePsionicsV1;
+            document.body.classList.toggle('psionics-enabled-v1', usePsionicsV1);
+            const usePsionics = game.settings.get('ars', 'usePsionics');
+            if (!usePsionics) game.settings.set('ars', 'usePsionics', true);
         },
     });
 
