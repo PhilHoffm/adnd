@@ -707,7 +707,7 @@ export class ARSPsionics {
             const newAttackValue = actor.system.psionics.pspattack.value - totalAttackCost;
             actor.update({ 'system.psionics.pspattack.value': newAttackValue });
             if (!isPsychicCrush) {
-                const newDefenseValue = actor.system.psionics.pspdefense.value - totalDefenseLost;
+                const newDefenseValue = defenderActor.system.psionics.pspdefense.value - totalDefenseLost;
                 defenderActor.update({ 'system.psionics.pspdefense.value': newDefenseValue });
             }
 
