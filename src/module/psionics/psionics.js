@@ -645,7 +645,7 @@ export class ARSPsionics {
                     const totalPsionicAttackStrength = actor.system.psionics.pspattack.value;
 
                     // defenders total psionic strength
-                    const defenderTotalPsionicStrength = defenderActor.totalPsionicStrength;
+                    const defenderTotalPsionicStrength = defenderActor.system.psionics.pspattack.value + defenderActor.system.psionics.pspdefense.value;
 
                     // get result
                     defenselessResult = await this.lookupPsionicDefenseless(
