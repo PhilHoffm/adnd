@@ -3580,7 +3580,7 @@ ARS.psionics = {
                     towerofironwill: 4,
                 },
                 mindthrust: { mindblank: 26, thoughtshield: 18, mentalbarrier: 9, intellectfortress: 7, towerofironwill: 8 },
-                egowhip: { mindblank: 18, thoughtshield: 20, mentalbarrier: 22, intellectfortress: 8, towerofironwill: 7 },
+                egowhip: { mindblank: 30, thoughtshield: 13, mentalbarrier: 6, intellectfortress: 4, towerofironwill: 6 },
                 idinsinuation: {
                     mindblank: 11,
                     thoughtshield: 20,
