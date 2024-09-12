@@ -405,10 +405,15 @@ export class ARSActor extends Actor {
         const pspattack = this.system.psionics.pspattack.base;
         const pspdefense = this.system.psionics.pspdefense.base;
 
-        if (usePsionicsV1)
-            return pspattack + pspdefense;
-        else
-            return psp;
+        let totalPsionicStrength;
+        if (usePsionicsV1) {
+            totalPsionicStrength = pspattack + pspdefense;
+        } else {
+            totalPsionicStrength = psp;
+        }
+
+        // Ensure the minimum value is 1
+        return totalPsionicStrength;
     }
 
     // sort psionics powers by discipline, then alphabetically, then sort powers in each discipline by science and devotions

@@ -400,10 +400,7 @@ export class ARSPsionics {
 
     // psychic contest automation
     static async broadcastPsionicContestResults(defendingActor, attackerRoll = {}, defenderRoll) {
-        const {
-            isPsionic,
-            closedMind
-        } = defendingActor.system.psionics;
+        const { isPsionic, closedMind } = defendingActor.system.psionics;
         const {
             success: attackerSuccess,
             checkDiff: attackerCheckDiff,
@@ -437,8 +434,7 @@ export class ARSPsionics {
                 attackerActor.effects
                     .filter(
                         (effect) =>
-                            effect.name === 'Telepathic Tangent' &&
-                            effect.flags?.psionics?.tangentTarget === defenderActor.name
+                            effect.name === 'Telepathic Tangent' && effect.flags?.psionics?.tangentTarget === defenderActor.name
                     )
                     .map((e) => e.id)
             );
@@ -532,7 +528,14 @@ export class ARSPsionics {
 
         // Prepare the chat message
         const attackerDetails = `<div class="pwr-details owner-only-view"><hr><b>${attackerActor.name}</b> - Roll: ${attackerResult}, Target: ${attackerCheckTarget}, Check Diff: ${attackerCheckDiff}</div>`;
-        const defenderDetails = defenderRoll && isPsionic ? `<div class="pwr-details gm-only-view"><hr><b>${defenderActor.name}</b> - Roll: ${defenderResult}, Target: ${defenderCheckTarget}, Check Diff: ${defenderCheckDiff !== false ? defenderCheckDiff : 'N/A' }</div>`: '';
+        const defenderDetails =
+            defenderRoll && isPsionic
+                ? `<div class="pwr-details gm-only-view"><hr><b>${
+                      defenderActor.name
+                  }</b> - Roll: ${defenderResult}, Target: ${defenderCheckTarget}, Check Diff: ${
+                      defenderCheckDiff !== false ? defenderCheckDiff : 'N/A'
+                  }</div>`
+                : '';
         const msg = `
         <div class="pwr-details">${attackerActor.name} <b>attacks</b> ${defenderActor.name}</div>
         <div class="pwr-details" style="margin-bottom: 10px;"><hr><b class="owner-only-view">${attackerPower.name}</b> <span class="gm-only-view">vs <b>${defenderPower.name}</b><span></div>        
@@ -608,7 +611,7 @@ export class ARSPsionics {
 
     static async makePsionicAttack(actor, power) {
         // total psionic strength of the attacker
-        const totalPsionicStrength = actor.totalPsionicStrength;
+        const totalPsionicStrength = Math.max(1, actor.system.psionics.pspattack.value);
 
         // get psionic attack type
         const attackPower = power.system.atkDefType;
@@ -637,15 +640,18 @@ export class ARSPsionics {
                 const defenseEffects = defenderActor.effects.filter((effect) => effect.flags?.psionics?.defName);
 
                 // psionic with no defense up
-                defenseless = defenseEffects.length === 0;
+                defenseless = defenderActor.system.psionics.pspdefense.value <= 0 || defenseEffects.length === 0;
 
                 // table IV.B
                 if (defenseless) {
                     // total psionic attack strength
-                    const totalPsionicAttackStrength = actor.system.psionics.pspattack.value;
+                    const totalPsionicAttackStrength = Math.max(1, actor.system.psionics.pspattack.value);
 
                     // defenders total psionic strength
-                    const defenderTotalPsionicStrength = defenderActor.system.psionics.pspattack.value + defenderActor.system.psionics.pspdefense.value;
+                    const defenderTotalPsionicStrength = Math.max(
+                        1,
+                        defenderActor.system.psionics.pspattack.value + defenderActor.system.psionics.pspdefense.value
+                    );
 
                     // get result
                     defenselessResult = await this.lookupPsionicDefenseless(
@@ -694,7 +700,7 @@ export class ARSPsionics {
 
             // Attacker roll - sum all modifiers and roll the attack
             const totalAttackCost = +power.system.powerCostAttack;
-            const totalDefenseLost = modifier || 0;
+            const totalLoss = modifier || 0;
             let psychiCrushRoll;
             if (isPsychicCrush) {
                 psychiCrushRoll = await new Roll('1d100').roll();
@@ -707,8 +713,13 @@ export class ARSPsionics {
             const newAttackValue = actor.system.psionics.pspattack.value - totalAttackCost;
             actor.update({ 'system.psionics.pspattack.value': newAttackValue });
             if (!isPsychicCrush) {
-                const newDefenseValue = defenderActor.system.psionics.pspdefense.value - totalDefenseLost;
-                defenderActor.update({ 'system.psionics.pspdefense.value': newDefenseValue });
+                if (defenseless) {
+                    const newAttackValue = Math.max(0, defenderActor.system.psionics.pspattack.value - totalLoss);
+                    defenderActor.update({ 'system.psionics.pspattack.value': newAttackValue });
+                } else {
+                    const newDefenseValue = Math.max(0, defenderActor.system.psionics.pspdefense.value - totalLoss);
+                    defenderActor.update({ 'system.psionics.pspdefense.value': newDefenseValue });
+                }
             }
 
             // gather all result data for chat and send to broadcast
@@ -719,7 +730,7 @@ export class ARSPsionics {
                 powerImage: power.img,
                 totalAttackCost,
                 defenseType: bestDefensePower?.name,
-                totalDefenseLost,
+                totalDefenseLost: totalLoss,
                 defenseless,
                 defenselessResultDescription,
                 isPsychicCrush,
@@ -780,7 +791,7 @@ export class ARSPsionics {
     }
 
     static async makePsionicBlastAttack(actor, defenderActor, power) {
-        const validAttackStrength = actor.system.psionics.pspattack.value > 100;
+        const validAttackStrength = actor.system.psionics.pspattack.value >= 100;
         const totalAttackCost = +power.system.powerCostAttack;
         const defenderIntellect = defenderActor.system.abilities.int.value + defenderActor.system.abilities.wis.value;
         const tblPsiBlast = await this.lookupPsionicBlastNonPsionic(defenderIntellect);
