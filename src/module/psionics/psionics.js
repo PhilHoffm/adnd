@@ -722,6 +722,7 @@ export class ARSPsionics {
                 actorName: actor.name,
                 defenderName: defenderActor.name,
                 attackType: power.name,
+                powerImage: power.img,
                 totalAttackCost,
                 defenseType: bestDefensePower?.name,
                 totalDefenseLost,
@@ -742,6 +743,7 @@ export class ARSPsionics {
             actorName,
             defenderName,
             attackType,
+            powerImage,
             totalAttackCost,
             defenseType = 'Defenseless',
             totalDefenseLost,
@@ -752,7 +754,6 @@ export class ARSPsionics {
         } = results;
 
         const speaker = ChatMessage.getSpeaker({ actor: actor });
-        const icon = 'icons/magic/perception/third-eye-blue-red.webp';
 
         let title = `Psionic vs. Psionic in Mental Combat`;
         if (defenseless) title = `Psionic Attack vs. Defenseless Psionic`;
@@ -781,24 +782,17 @@ export class ARSPsionics {
         `;
 
         // Send the chat message
-        utilitiesManager.chatMessage(speaker, title, msg, icon);
+        utilitiesManager.chatMessage(speaker, title, msg, powerImage);
     }
 
     static async makePsionicBlastAttack(actor, defenderActor, power) {
         const validAttackStrength = actor.system.psionics.pspattack.value > 100;
-
         const totalAttackCost = +power.system.powerCostAttack;
-
         const defenderIntellect = defenderActor.system.abilities.int.value + defenderActor.system.abilities.wis.value;
-
-        const row = await this.lookupPsionicBlastNonPsionic(defenderIntellect);
-
-        const saveTarget = row.medium;
-
+        const tblPsiBlast = await this.lookupPsionicBlastNonPsionic(defenderIntellect);
         const savingThrow = await new Roll('1d20').roll();
 
-        let saved = true;
-
+        let saveResultsAtRange = [];
         let effect;
 
         if (game.dice3d) {
@@ -806,23 +800,27 @@ export class ARSPsionics {
         }
 
         if (validAttackStrength) {
-            saved = savingThrow._total >= saveTarget;
-            if (!saved) {
-
-                const rollPercentile = await new Roll('1d100').roll();
-
-                if (game.dice3d) {
-                    await game.dice3d.showForRoll(rollPercentile);
+            const saveTotal = savingThrow._total;
+            for (let key in tblPsiBlast) {
+                if (tblPsiBlast.hasOwnProperty(key)) {
+                    const value = tblPsiBlast[key];
+                    const saved = saveTotal >= value;
+                    saveResultsAtRange.push({ key, value, saved, saveTotal });
                 }
-
-                const total = rollPercentile._total;
-
-                effect = await this.lookupPsionicAttackPercentage(defenderIntellect, total);
-                effect = {
-                    result: effect,
-                    total,
-                };
             }
+            const rollPercentile = await new Roll('1d100').roll();
+
+            if (game.dice3d) {
+                await game.dice3d.showForRoll(rollPercentile);
+            }
+
+            const total = rollPercentile._total;
+
+            effect = await this.lookupPsionicAttackPercentage(defenderIntellect, total);
+            effect = {
+                result: effect,
+                total,
+            };
 
             // update psp values
             const newAttackValue = actor.system.psionics.pspattack.value - totalAttackCost;
@@ -831,14 +829,13 @@ export class ARSPsionics {
 
         const results = {
             actor,
+            powerImage: power.img,
             validAttackStrength,
             actorName: actor.name,
             defenderName: defenderActor.name,
             attackType: power.name,
             defenderIntellect,
-            savingThrow,
-            saveTarget,
-            saved,
+            saveResultsAtRange,
             effect,
         };
 
@@ -848,32 +845,34 @@ export class ARSPsionics {
     static async broadcastPsionicAttackResults(results) {
         const {
             actor,
+            powerImage,
             validAttackStrength,
             actorName,
             defenderName,
             attackType,
             defenderIntellect,
-            savingThrow,
-            saveTarget,
-            saved,
+            saveResultsAtRange,
             effect,
         } = results;
 
         // console.log(actor, defenderActor, results);
         const speaker = ChatMessage.getSpeaker({ actor: actor });
-        const icon = 'icons/magic/perception/third-eye-blue-red.webp';
         const title = `<h3 class="pwr-chat-output-header"><b>Psionic Blast vs. Non-Psionic</b></h3>`;
 
         let details = '';
         if (validAttackStrength) {
             details += `<div class="pwr-details">Opponents Intellect: ${defenderIntellect}</div>`;
-            details += `<div class="pwr-details">Saving Throw: <span style="text-transform: uppercase;">${saved ? 'Success' : 'Failure'}</span> ${
-                savingThrow._total
-            } vs. ${saveTarget}</div>`;
+
+            // Get all keys and values
+            for (const obj of saveResultsAtRange) {
+                details += `<div class="pwr-details">Save: <span style="text-transform: uppercase;">${
+                    obj.saved ? '<b>Success</b>' : '<b>Fail</b>'
+                }</span> ${obj.saveTotal} vs. ${obj.key} range: ${obj.value}</div>`;
+            }
 
             if (effect) {
                 details += `<div class="pwr-details">Roll: ${effect.total}%</div>`;
-                details += `<div class="pwr-details" style="text-transform: uppercase;">${effect.result}</div>`;
+                details += `<div class="pwr-details" style="text-transform: uppercase;">On Failure: <b>${effect.result}</b></div>`;
             }
         } else {
             details = `<div class="pwr-details">Insuffecient Attack Strength: ${actor.system.psionics.pspattack.value}</div>`;
@@ -882,13 +881,13 @@ export class ARSPsionics {
         // Prepare the chat message
         const msg = `
             <div class="pwr-details">${actorName} <b>attacks</b> ${defenderName}</div>
-            <div class="pwr-details psi-opponent-results" style="margin-bottom: 10px;">${attackType}<b></div>
+            <div class="pwr-details psi-opponent-results" style="margin-bottom: 10px;"><b>${attackType}</b></div>
             <hr>
             ${details}            
         `;
 
         // Send the chat message
-        utilitiesManager.chatMessage(speaker, title, msg, icon);
+        utilitiesManager.chatMessage(speaker, title, msg, powerImage);
     }
 
     // #endregion
