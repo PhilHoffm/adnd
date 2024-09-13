@@ -711,15 +711,19 @@ export class ARSPsionics {
 
             // update psp values
             const newAttackValue = actor.system.psionics.pspattack.value - totalAttackCost;
-            actor.update({ 'system.psionics.pspattack.value': newAttackValue });
+            const insuffecientAttack = newAttackValue < 0;
+            let completelyDrained;
+            actor.update({ 'system.psionics.pspattack.value': Math.max(0, newAttackValue) });
             if (!isPsychicCrush) {
                 if (defenseless) {
                     const newAttackValue = Math.max(0, defenderActor.system.psionics.pspattack.value - totalLoss);
-                    defenderActor.update({ 'system.psionics.pspattack.value': newAttackValue });
+                    await defenderActor.update({ 'system.psionics.pspattack.value': newAttackValue });
                 } else {
                     const newDefenseValue = Math.max(0, defenderActor.system.psionics.pspdefense.value - totalLoss);
-                    defenderActor.update({ 'system.psionics.pspdefense.value': newDefenseValue });
+                    await defenderActor.update({ 'system.psionics.pspdefense.value': newDefenseValue });
                 }
+
+                completelyDrained = defenderActor.system.psionics.pspattack.value === 0 && defenderActor.system.psionics.pspdefense.value === 0;
             }
 
             // gather all result data for chat and send to broadcast
@@ -729,8 +733,10 @@ export class ARSPsionics {
                 attackType: power.name,
                 powerImage: power.img,
                 totalAttackCost,
+                insuffecientAttack,
                 defenseType: bestDefensePower?.name,
                 totalDefenseLost: totalLoss,
+                completelyDrained,
                 defenseless,
                 defenselessResultDescription,
                 isPsychicCrush,
@@ -750,8 +756,10 @@ export class ARSPsionics {
             attackType,
             powerImage,
             totalAttackCost,
+            insuffecientAttack,
             defenseType = 'Defenseless',
             totalDefenseLost,
+            completelyDrained,
             defenseless,
             defenselessResultDescription,
             isPsychicCrush,
@@ -765,8 +773,10 @@ export class ARSPsionics {
         title = `<h3 class="pwr-chat-output-header"><b>${title}</b></h3>`;
 
         // Prepare the chat message
+        const insuffecientAttackPool = insuffecientAttack ? `<div class="pwr-details use-pwr-insuffecient">You have insuffecient Attack PSP</div>` : '';
+        const completelyDrainedPool = completelyDrained ? `<div class="pwr-details use-pwr-insuffecient">Target is completely spent of PSP</div>` : '';
         const attackerDetails = `<div class="pwr-details"><b>Total Attack Cost: </b>${totalAttackCost}</div>`;
-        const defenderDetails = `<div class="pwr-details"><b>Total Defense Lost: </b>${totalDefenseLost}</div>`;
+        const defenderDetails = `<div class="pwr-details"><b>Total Defense Lost: </b>${!isPsychicCrush ? totalDefenseLost : 'N/A'}</div>`;
         const defenselessResults = defenselessResultDescription ? `<div>${defenselessResultDescription}</div>` : '';
         let psychicCrushDetails = '';
         if (isPsychicCrush) {
@@ -780,6 +790,8 @@ export class ARSPsionics {
             <div class="pwr-details">${actorName} <b>attacks</b> ${defenderName}</div>
             <div class="pwr-details" style="margin-bottom: 10px;">${attackType} <b>vs</b> ${defenseType}</div>
             <hr>
+            ${insuffecientAttackPool}
+            ${completelyDrainedPool}
             ${attackerDetails}
             ${defenderDetails}
             ${psychicCrushDetails}
