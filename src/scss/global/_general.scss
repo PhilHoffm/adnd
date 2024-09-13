@@ -275,6 +275,10 @@ img {
         .psp-value-base {
             justify-content: left !important;
         }
+
+        .psi-misc-breakdowns .flexrow {
+            text-align: left;
+        }
     }
 
     // validator/totals
@@ -346,7 +350,6 @@ img {
     font-weight: 600;
     margin-right: 5px;
 }
-
 
 // global visibility - hide various options when psionics enabled/disabled/1e/2e
 .psi-ui,

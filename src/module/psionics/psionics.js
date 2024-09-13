@@ -640,7 +640,12 @@ export class ARSPsionics {
                 const defenseEffects = defenderActor.effects.filter((effect) => effect.flags?.psionics?.defName);
 
                 // psionic with no defense up
-                defenseless = defenderActor.system.psionics.pspdefense.value <= 0 || defenseEffects.length === 0;
+                // defenseless = defenderActor.system.psionics.pspdefense.value <= 0 || defenseEffects.length === 0;
+                defenseless = defenderActor.system.psionics.pspdefense.value <= 0;
+
+                // if (!defenseless && defenseEffects.length == 0) {
+                //     this.addDefensePowerEffect(defenderActor, defensePowerOnDefender);
+                // }
 
                 // table IV.B
                 if (defenseless) {
@@ -649,7 +654,7 @@ export class ARSPsionics {
 
                     // defenders total psionic strength
                     const defenderTotalPsionicStrength = Math.max(
-                        1,
+                        10,
                         defenderActor.system.psionics.pspattack.value + defenderActor.system.psionics.pspdefense.value
                     );
 
@@ -671,7 +676,10 @@ export class ARSPsionics {
                     const psionicCombatTable = await this.lookupPsionicCombat(totalPsionicStrength);
 
                     // get first defense effect in array - will cycle through all effects and find the best power to roll with for the defender, below
-                    bestDefensePower = defenseEffects[0]?.flags?.psionics?.defName;
+                    bestDefensePower = defenseEffects[0] || { name: 'Mind Blank' };
+
+                    // no defense effect up, a psionic character will automatically activate one if he has defense psp
+                    if (!defenseEffects.length) modifier = psionicCombatTable[attackPower]?.['mindblank'];
 
                     // for each defense, cross reference modifiers from the table
                     defenseEffects.forEach((effect) => {
@@ -712,18 +720,39 @@ export class ARSPsionics {
             // update psp values
             const newAttackValue = actor.system.psionics.pspattack.value - totalAttackCost;
             const insuffecientAttack = newAttackValue < 0;
-            let completelyDrained;
-            actor.update({ 'system.psionics.pspattack.value': Math.max(0, newAttackValue) });
+            let hpDrain;
+            let completelyDrained =
+                defenderActor.system.psionics.pspattack.value === 0 && defenderActor.system.psionics.pspdefense.value === 0;
+            await actor.update({ 'system.psionics.pspattack.value': Math.max(0, newAttackValue) });
             if (!isPsychicCrush) {
-                if (defenseless) {
-                    const newAttackValue = Math.max(0, defenderActor.system.psionics.pspattack.value - totalLoss);
-                    await defenderActor.update({ 'system.psionics.pspattack.value': newAttackValue });
-                } else {
-                    const newDefenseValue = Math.max(0, defenderActor.system.psionics.pspdefense.value - totalLoss);
-                    await defenderActor.update({ 'system.psionics.pspdefense.value': newDefenseValue });
+                if (!completelyDrained) {
+                    if (defenseless) {
+                        const attackValue = defenderActor.system.psionics.pspattack.value - totalLoss;
+                        const newAttackValue = Math.max(0, attackValue);
+                        await defenderActor.update({ 'system.psionics.pspattack.value': newAttackValue });
+                        if (attackValue < 0) hpDrain = attackValue;
+                    } else {
+                        const defenseValue = defenderActor.system.psionics.pspdefense.value - totalLoss;
+                        const newDefenseValue = Math.max(0, defenseValue);
+                        await defenderActor.update({ 'system.psionics.pspdefense.value': newDefenseValue });
+
+                        // if fully depleted defense, start eating into the attack psp
+                        if (defenseValue < 0) {
+                            const attackValue = defenderActor.system.psionics.pspattack.value - Math.abs(defenseValue);
+                            const newAttackValue = Math.max(0, attackValue);
+                            await defenderActor.update({ 'system.psionics.pspattack.value': newAttackValue });
+                            if (attackValue < 0) hpDrain = attackValue;
+                        }
+                    }
                 }
 
-                completelyDrained = defenderActor.system.psionics.pspattack.value === 0 && defenderActor.system.psionics.pspdefense.value === 0;
+                // you're in big trouble
+                completelyDrained =
+                    defenderActor.system.psionics.pspattack.value === 0 && defenderActor.system.psionics.pspdefense.value === 0;
+                if (completelyDrained) {
+                    const newHp = defenderActor.system.attributes.hp.value - Math.abs(hpDrain || totalLoss);
+                    await defenderActor.update({ 'system.attributes.hp.value': newHp });
+                }
             }
 
             // gather all result data for chat and send to broadcast

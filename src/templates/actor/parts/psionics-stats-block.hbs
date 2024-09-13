@@ -112,16 +112,20 @@
             </label>
 
             {{!-- sciences and devotions total --}}
-            <div class="flexcol combat-stats-breakdown">
+            <div class="flexcol combat-stats-breakdown psi-misc-breakdowns">
                 <div class="flexrow underline hide-2e">
                     <div>{{ localize 'ARS.psionics.psiAbility' }}</div>
                     <div>{{math actor.system.psionics.pspattack.base "+" actor.system.psionics.pspdefense.base}}</div>
+                </div>
+                <div class="flexrow underline hide-2e">
+                    <div>{{ localize 'ARS.psionics.psiAbilityCurrent' }}</div>
+                    <div>{{math actor.system.psionics.pspattack.value "+" actor.system.psionics.pspdefense.value}}</div>
                 </div>
                 <div class="flexrow underline">
                     <div>{{ localize 'ARS.psionics.sciences' }}</div>
                     <div>{{actor.system.psionics.sciences}}</div>
                 </div>
-                <div class="flexrow underline">
+                <div class="flexrow" style="{{#if (eq settings.systemVariant '2')}}text-decoration: underline;{{/if}}">
                     <div>{{ localize 'ARS.psionics.devotions' }}</div>
                     <div>{{actor.system.psionics.devotions}}</div>
                 </div>
@@ -132,7 +136,7 @@
             </div>
 
             {{!-- head --}}
-            <label class="psi button">
+            <label class="psi button hide-1e">
                 <a class="closed-mind-state">{{actor.system.psionics.closedMind}}</a>
                 <a class="reset-closed-mind" data-tooltip="Click to fully reset your Minds closed state to normal (3)">Reset</a>
             </label>
