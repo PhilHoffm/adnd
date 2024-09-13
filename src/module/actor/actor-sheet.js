@@ -749,19 +749,27 @@ export class ARSActorSheet extends ActorSheet {
             btnCreateItem = html.find('.item-create'),
             btnLearnMagic = html.find('.btn-learn-magic'),
             itemBulkSelect = html.find('.item-image'),
-            psiInputs = html.find('.psi-inputs'),
+            psiInputs = html.find('.psi-inputs, .psp-points-value'),
             btnResetClosedMind = html.find('.reset-closed-mind');
 
         // #psionic
-        // Add blur event listeners to the inputs
-        psiInputs.on('blur', (event) => {
+        psiInputs.on('blur keypress', async (event) => {
             const element = event.currentTarget;
             const value = parseFloat(element.value);
             const path = element.name;
+            const propDisplayName = $(element).attr('data-prop-display');
+            const originalValue = foundry.utils.getProperty(actor, path);
 
-            // Update the actor with the new value
-            this.actor.update({ [path]: value });
+            // Check if the event is keypress and if the key pressed is not Enter, return early
+            if (event.type === 'keypress' && event.key !== 'Enter') return;
+
+            if (originalValue === value) return;
+
+            const finalMessage = `${propDisplayName} changed from ${originalValue} to ${value}`;
+            utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: actor }), 'Psionic Adjustment', finalMessage);
+            // await this.actor.update({ [path]: value });
         });
+
         if (!game.user.isGM) psiInputs.attr('readonly', true);
 
         // reset the mind!

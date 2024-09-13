@@ -701,9 +701,9 @@ export class ARSPsionics {
             // psionic blast upon non-psionic creature - different stack
             else {
                 if (isPsychicBlast) {
-                    this.makePsionicBlastAttack(actor, defenderActor, power);
+                    await this.makePsionicBlastAttack(actor, defenderActor, power);
                 }
-                return;
+                continue;
             }
 
             // Attacker roll - sum all modifiers and roll the attack
@@ -869,8 +869,8 @@ export class ARSPsionics {
             };
 
             // update psp values
-            const newAttackValue = actor.system.psionics.pspattack.value - totalAttackCost;
-            actor.update({ 'system.psionics.pspattack.value': newAttackValue });
+            const newAttackValue = Math.max(0, actor.system.psionics.pspattack.value - totalAttackCost);
+            await actor.update({ 'system.psionics.pspattack.value': newAttackValue });
         }
 
         const results = {

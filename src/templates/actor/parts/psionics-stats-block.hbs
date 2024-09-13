@@ -22,7 +22,7 @@
                 </div>
                 <div class="flexrow">
                     <div>{{ localize 'Current' }}</div>
-                    <input class="psp-points-value psp-input" name="system.psionics.psp.value" type="number"
+                    <input class="psp-points-value psp-input" name="system.psionics.psp.value" data-prop-display="PSP current" type="number"
                         value="{{actor.system.psionics.psp.value}}" min="0" oninput="this.value = this.value.replace(/[^0-9]/g, '');" />
                 </div>
 
@@ -55,7 +55,7 @@
                 </div>
                 <div class="flexrow">
                     <div>{{ localize 'Current' }}</div>
-                    <input class="psp-points-value psp-input" name="system.psionics.pspattack.value" type="number"
+                    <input class="psp-points-value psp-input" name="system.psionics.pspattack.value" data-prop-display="PSP Attack current" type="number"
                         value="{{actor.system.psionics.pspattack.value}}" min="0" oninput="this.value = this.value.replace(/[^0-9]/g, '');" />
                 </div>
 
@@ -88,7 +88,7 @@
                 </div>
                 <div class="flexrow">
                     <div>{{ localize 'Current' }}</div>
-                    <input class="psp-points-value psp-input" name="system.psionics.pspdefense.value" type="number"
+                    <input class="psp-points-value psp-input" name="system.psionics.pspdefense.value" data-prop-display="PSP Defense current" type="number"
                         value="{{actor.system.psionics.pspdefense.value}}" min="0" oninput="this.value = this.value.replace(/[^0-9]/g, '');" />
                 </div>
 
