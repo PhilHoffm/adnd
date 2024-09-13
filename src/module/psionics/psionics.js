@@ -622,6 +622,10 @@ export class ARSPsionics {
         // psionic blast
         const isPsychicBlast = power.system.atkDefType === 'psionicblast';
 
+        // is AoE
+        const isAoE = power.system.atkDefType === 'psionicblast' || power.system.atkDefType === 'idinsinuation';
+        let skipDeplete = false;
+
         // for each target
         const targets = Array.from(game.user.targets);
         if (targets.length === 0) return;
@@ -701,7 +705,7 @@ export class ARSPsionics {
             // psionic blast upon non-psionic creature - different stack
             else {
                 if (isPsychicBlast) {
-                    await this.makePsionicBlastAttack(actor, defenderActor, power);
+                    skipDeplete = await this.makePsionicBlastAttack(actor, defenderActor, power, skipDeplete);
                 }
                 continue;
             }
@@ -723,7 +727,13 @@ export class ARSPsionics {
             let hpDrain;
             let completelyDrained =
                 defenderActor.system.psionics.pspattack.value === 0 && defenderActor.system.psionics.pspdefense.value === 0;
-            await actor.update({ 'system.psionics.pspattack.value': Math.max(0, newAttackValue) });
+
+            if (!isAoE || (isAoE && !skipDeplete))
+                await actor.update({ 'system.psionics.pspattack.value': Math.max(0, newAttackValue) });
+
+            if (isAoE)
+                skipDeplete = true;
+
             if (!isPsychicCrush) {
                 if (!completelyDrained) {
                     if (defenseless) {
@@ -831,7 +841,7 @@ export class ARSPsionics {
         utilitiesManager.chatMessage(speaker, title, msg, powerImage);
     }
 
-    static async makePsionicBlastAttack(actor, defenderActor, power) {
+    static async makePsionicBlastAttack(actor, defenderActor, power, skipDeplete) {
         const validAttackStrength = actor.system.psionics.pspattack.value >= 100;
         const totalAttackCost = +power.system.powerCostAttack;
         const defenderIntellect = defenderActor.system.abilities.int.value + defenderActor.system.abilities.wis.value;
@@ -842,7 +852,7 @@ export class ARSPsionics {
         let effect;
 
         if (game.dice3d) {
-            await game.dice3d.showForRoll(savingThrow);
+            game.dice3d.showForRoll(savingThrow);
         }
 
         if (validAttackStrength) {
@@ -857,7 +867,7 @@ export class ARSPsionics {
             const rollPercentile = await new Roll('1d100').roll();
 
             if (game.dice3d) {
-                await game.dice3d.showForRoll(rollPercentile);
+                game.dice3d.showForRoll(rollPercentile);
             }
 
             const total = rollPercentile._total;
@@ -868,14 +878,17 @@ export class ARSPsionics {
                 total,
             };
 
-            // update psp values
-            const newAttackValue = Math.max(0, actor.system.psionics.pspattack.value - totalAttackCost);
-            await actor.update({ 'system.psionics.pspattack.value': newAttackValue });
+            // do only once, its an AoE
+            if (!skipDeplete) {
+                const newAttackValue = Math.max(0, actor.system.psionics.pspattack.value - totalAttackCost);
+                await actor.update({ 'system.psionics.pspattack.value': newAttackValue });
+            }
         }
 
         const results = {
             actor,
             powerImage: power.img,
+            totalAttackCost,
             validAttackStrength,
             actorName: actor.name,
             defenderName: defenderActor.name,
@@ -885,13 +898,16 @@ export class ARSPsionics {
             effect,
         };
 
-        this.broadcastPsionicAttackResults(results);
+        this.broadcastPsionicBlastResults(results);
+
+        return true;
     }
 
-    static async broadcastPsionicAttackResults(results) {
+    static async broadcastPsionicBlastResults(results) {
         const {
             actor,
             powerImage,
+            totalAttackCost,
             validAttackStrength,
             actorName,
             defenderName,
