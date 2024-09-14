@@ -540,66 +540,13 @@ export class ARSPsionics {
 
     // #region telepathic combat 1e
 
-    static async lookupPsionicCombat(value) {
-        for (let entry of ARS.psionics.psionicCombatTable) {
-            const [min, max] = entry.range;
-            if (value >= min && value <= max) {
-                return entry.result;
-            }
-        }
-        return null; // If no match is found
-    }
-
-    static async lookupPsionicDefenseless(value, attack, subValue) {
-        for (let entry of ARS.psionics.psionicDefenselessTable) {
-            const [min, max] = entry.range;
-            if (value >= min && value <= max) {
-                const attackResult = entry.result[attack];
-                for (let result of attackResult) {
-                    if (subValue >= result.range[0] && subValue <= result.range[1]) {
-                        return {
-                            result: result.result,
-                            description: result.description,
-                        };
-                    }
-                }
-            }
-        }
-        return null; // If no match is found
-    }
-
-    static async lookupPsionicBlastNonPsionic(intellect) {
-        for (let entry of ARS.psionics.psionicBlastNonPsionicTable) {
-            const [min, max] = entry.range;
-            if (intellect >= min && intellect <= max) {
-                return entry.result;
-            }
-        }
-        return null; // If no match is found
-    }
-
-    static async lookupPsionicAttackPercentage(intelligenceWisdom, roll) {
-        for (let entry of ARS.psionics.psionicAttackPercentageTable) {
-            const [min, max] = entry.range;
-            if (intelligenceWisdom >= min && intelligenceWisdom <= max) {
-                for (let subEntry of entry.result) {
-                    const [subMin, subMax] = subEntry.range;
-                    if (roll >= subMin && roll <= subMax) {
-                        return subEntry.result;
-                    }
-                }
-            }
-        }
-        return null; // No match found
-    }
-
     static async makePsionicAttack(actor, power) {
         // psionic combat segment data
         const attackerPsionicCombatSegmentData = actor.flags.ars.psionicCombatSegmentData;
 
         // not prepped
         if (!attackerPsionicCombatSegmentData) {
-            ui.notifications.notify('You are not in Psionic Combat!');
+            ui.notifications.notify('You must be in the combat tracker for Psychic combat automation to work!');
             return;
         }
 
@@ -637,8 +584,8 @@ export class ARSPsionics {
                 const defenderPsionicCombatSegmentData = defenderActor.flags.ars.psionicCombatSegmentData;
 
                 // not prepped
-                if (!attackerPsionicCombatSegmentData) {
-                    ui.notifications.notify('Opponent not in Psionic Combat!');
+                if (!defenderPsionicCombatSegmentData) {
+                    ui.notifications.notify('Opponent must be in the combat tracker for Psychic combat automation to work!');
                     continue;
                 }
 
@@ -717,7 +664,10 @@ export class ARSPsionics {
 
             // update psp values
             const newAttackValue = actor.system.psionics.pspattack.value - totalAttackCost;
-            const insuffecientAttack = newAttackValue < 0;
+            let insuffecientAttack = false;
+            if (!isAoE || (isAoE && !skipDeplete))
+                insuffecientAttack = newAttackValue < 0;
+
             let hpDrain;
             let completelyDrained = defenderActor.system.psionics.pspattack.value === 0 && defenderActor.system.psionics.pspdefense.value === 0;
 
@@ -836,8 +786,8 @@ export class ARSPsionics {
     }
 
     static async makePsionicBlastAttack(actor, defenderActor, power, skipDeplete) {
-        const attackerTotalPsionicStrength = actor.flags.ars.psionicCombatSegmentData.totalPsionicStrength;
-        const validAttackStrength = attackerTotalPsionicStrength >= 100;
+        const attackerTotalPsionicAttackStrength = actor.flags.ars.psionicCombatSegmentData.totalPsionicAttackStrength;
+        const validAttackStrength = attackerTotalPsionicAttackStrength >= 100;
         const totalAttackCost = +power.system.powerCostAttack;
         const defenderIntellect = defenderActor.system.abilities.int.value + defenderActor.system.abilities.wis.value;
         const tblPsiBlast = await this.lookupPsionicBlastNonPsionic(defenderIntellect);
@@ -961,11 +911,10 @@ export class ARSPsionics {
             const psionicCombatSegmentData = {
                 totalPsionicStrength,
                 totalPsionicAttackStrength,
-                totalPsionicDefenseStrength
-            }
+                totalPsionicDefenseStrength,
+            };
             await actor.setFlag('ars', 'psionicCombatSegmentData', psionicCombatSegmentData);
         }
-
     }
 
     static async endPsionicCombatTracking(combat) {
@@ -975,6 +924,59 @@ export class ARSPsionics {
                 await actor.unsetFlag('ars', 'psionicCombatSegmentData');
             }
         }
+    }
+
+    static async lookupPsionicCombat(value) {
+        for (let entry of ARS.psionics.psionicCombatTable) {
+            const [min, max] = entry.range;
+            if (value >= min && value <= max) {
+                return entry.result;
+            }
+        }
+        return null; // If no match is found
+    }
+
+    static async lookupPsionicDefenseless(value, attack, subValue) {
+        for (let entry of ARS.psionics.psionicDefenselessTable) {
+            const [min, max] = entry.range;
+            if (value >= min && value <= max) {
+                const attackResult = entry.result[attack];
+                for (let result of attackResult) {
+                    if (subValue >= result.range[0] && subValue <= result.range[1]) {
+                        return {
+                            result: result.result,
+                            description: result.description,
+                        };
+                    }
+                }
+            }
+        }
+        return null; // If no match is found
+    }
+
+    static async lookupPsionicBlastNonPsionic(intellect) {
+        for (let entry of ARS.psionics.psionicBlastNonPsionicTable) {
+            const [min, max] = entry.range;
+            if (intellect >= min && intellect <= max) {
+                return entry.result;
+            }
+        }
+        return null; // If no match is found
+    }
+
+    static async lookupPsionicAttackPercentage(intelligenceWisdom, roll) {
+        for (let entry of ARS.psionics.psionicAttackPercentageTable) {
+            const [min, max] = entry.range;
+            if (intelligenceWisdom >= min && intelligenceWisdom <= max) {
+                for (let subEntry of entry.result) {
+                    const [subMin, subMax] = subEntry.range;
+                    if (roll >= subMin && roll <= subMax) {
+                        return subEntry.result;
+                    }
+                }
+            }
+        }
+        return null; // No match found
     }
 
     // #endregion
