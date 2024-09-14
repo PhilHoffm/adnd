@@ -458,6 +458,9 @@ ARS.weaponDamageTypes = {
     necrotic: 'ARS.damageTypes.necrotic',
     poison: 'ARS.damageTypes.poison',
     psionic: 'ARS.damageTypes.psionic', // #psionic
+    psp: 'ARS.damageTypes.psp',
+    pspattack: 'ARS.damageTypes.pspattack',
+    pspdefense: 'ARS.damageTypes.pspdefense',
     radiant: 'ARS.damageTypes.radiant',
     none: 'ARS.damageTypes.none',
 };

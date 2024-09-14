@@ -125,7 +125,7 @@
                     <div>{{ localize 'ARS.psionics.sciences' }}</div>
                     <div>{{actor.system.psionics.sciences}}</div>
                 </div>
-                <div class="flexrow" style="{{#if (eq settings.systemVariant '2')}}text-decoration: underline;{{/if}}">
+                <div class="flexrow{{#if (eq @root.config.settings.systemVariant '2')}} underline{{/if}}">
                     <div>{{ localize 'ARS.psionics.devotions' }}</div>
                     <div>{{actor.system.psionics.devotions}}</div>
                 </div>

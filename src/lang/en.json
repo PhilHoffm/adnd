@@ -408,7 +408,10 @@
             "poison": "Poison",
             "psionic": "Psionic",
             "radiant": "Radiant",
-            "slashing": "Slashing"
+            "slashing": "Slashing",
+            "psp": "PSP",
+            "pspattack": "PSP Attack",
+            "pspdefense": "PSP Defense"
         },
         "defensestyle": {
             "nodex": "NO-Dexterity",

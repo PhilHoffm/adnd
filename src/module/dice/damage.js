@@ -426,30 +426,35 @@ export class ARSDamage {
     applyDamageToActor() {
         if (!this.target && !this.isSelf) return 0;
         const target = this.isSelf ? this.actor : this.target?.actor;
-
-        let hpAdjustment = Math.max(this.totalDamage, 0);
+        const dmgType = this.damagetype;
+        const pspDamge = dmgType.includes('psp');
+        const sourceFunction = pspDamge ? 'adjustTargetPSP' : 'adjustTargetHealth';
+        let dmgAdjustment = Math.max(this.totalDamage, 0);
         let hpDifference = 0,
             updatedHP;
-        if (target) {
+
+        if (target && !pspDamge) {
             const hpAttributes = target.system.attributes.hp;
             const originalHP = hpAttributes.value;
 
             // Apply damage or healing, ensuring HP stays within defined bounds
             updatedHP = this.isDamage
-                ? Math.clamp(originalHP - hpAdjustment, hpAttributes.min, hpAttributes.max)
-                : Math.clamp(originalHP + hpAdjustment, hpAttributes.min, hpAttributes.max);
+                ? Math.clamp(originalHP - dmgAdjustment, hpAttributes.min, hpAttributes.max)
+                : Math.clamp(originalHP + dmgAdjustment, hpAttributes.min, hpAttributes.max);
 
             hpDifference = Math.abs(originalHP - updatedHP);
         }
 
         utilitiesManager.runAsGM({
             sourceFunction: 'damage.js applyDamageToActor',
-            operation: 'adjustTargetHealth',
+            operation: sourceFunction,
             user: game.user.id,
             targetTokenId: this?.target?.id,
             targetActorId: this?.target?.id,
             targetActorUuid: this?.target?.uuid,
             targetHPresult: updatedHP,
+            dmgAdjustment,
+            dmgType
         });
 
         if (this.isDamage) CombatManager.armorDamage(this);
@@ -493,11 +498,15 @@ export class ARSDamage {
         //this is so we get all a per dice roll result break down in chat card
         this.roll.diceToolTip = await this.roll?.getTooltip();
 
+        // psp damage
+        const pspDamage = this.damagetype?.includes('psp');
+
         let cardData = {
             speaker: speaker,
             flavor: context,
             tooltip: this.roll.resultt,
             isDamage: this.isDamage,
+            pspDamage: pspDamage,
             adjustment: hpDifference,
             roll: this.roll,
             sourceActorId: this.token?.actor?.id,

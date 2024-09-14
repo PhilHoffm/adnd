@@ -175,6 +175,11 @@ async function runGMCommand(data) {
             if (targetToken?.hasActiveHUD) canvas.tokens.hud.render();
             break;
 
+        case 'adjustTargetPSP':
+            await setActorPSP(targetActor ? targetActor : targetToken.actor, data.dmgType, data.dmgAdjustment);
+            if (targetToken?.hasActiveHUD) canvas.tokens.hud.render();
+        break;
+
         case 'unsetFlag':
             await targetToken.document.unsetFlag('world', data.flag.tag);
             break;
@@ -256,6 +261,45 @@ export async function setActorHealth(targetActor, value) {
     // set status markers for health values
     // setHealthStatusMarkers(targetActor);
     // moved to _update() in actor.js
+}
+
+/**
+ *
+ * Set psp value on token.
+ *
+ * @param {*} targetActor  targetActor's health to adjust
+ * @param {*} value  The new value of target tokens health
+ */
+export async function setActorPSP(targetActor, dmgType, pspAdjustment) {
+    console.log('utilities.js setActorPSP', { targetActor, dmgType, pspAdjustment });
+
+    if (isNaN(pspAdjustment)) {
+        console.log('not a valid number');
+        return;
+    }
+
+    const usePsionicsV1 = game.settings.get('ars', 'usePsionicsV1');
+    const newPsp = Math.max(0, targetActor.system.psionics.psp.value - pspAdjustment);
+    const pspPspAttack = Math.max(0, targetActor.totalPsionicAttackStrength - pspAdjustment);
+    const newPspDefense = Math.max(0, targetActor.totalPsionicDefenseStrength - pspAdjustment);
+    const pathPsp = 'system.psionics.psp.value';
+    const pathPspAttack = 'system.psionics.pspattack.value';
+    const pathPspDefense = 'system.psionics.pspdefense.value';
+
+
+    // intBase = Math.max(0, intScore - 12);
+    if (usePsionicsV1) {
+        const bothPspPools = dmgType === 'psp';
+        if (bothPspPools)
+            targetActor.update({ [pathPspAttack]: pspPspAttack, [pathPspDefense]: newPspDefense });
+        else if (dmgType == 'pspattack')
+            targetActor.update({ [pathPspAttack]: pspPspAttack });
+        else if (dmgType == 'pspdefense')
+            targetActor.update({ [pathPspDefense]: newPspDefense });
+    }
+    else {
+        targetActor.update({ [pathPsp]: newPsp });
+    }
 }
 
 /**
