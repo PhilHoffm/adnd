@@ -952,5 +952,30 @@ export class ARSPsionics {
         utilitiesManager.chatMessage(speaker, title, msg, powerImage);
     }
 
+    static async startPsionicCombatTracking(actor) {
+        // #psionics 1e - record base psp for all psionic combatants
+        if (game.settings.get('ars', 'usePsionicsV1')) {
+            const totalPsionicStrength = actor.totalPsionicStrength;
+            const totalPsionicAttackStrength = actor.totalPsionicAttackStrength;
+            const totalPsionicDefenseStrength = actor.totalPsionicDefenseStrength;
+            const psionicCombatSegmentData = {
+                totalPsionicStrength,
+                totalPsionicAttackStrength,
+                totalPsionicDefenseStrength
+            }
+            await actor.setFlag('ars', 'psionicCombatSegmentData', psionicCombatSegmentData);
+        }
+
+    }
+
+    static async endPsionicCombatTracking(combat) {
+        for (let combatant of combat.combatants) {
+            let actor = combatant.actor;
+            if (actor) {
+                await actor.unsetFlag('ars', 'psionicCombatSegmentData');
+            }
+        }
+    }
+
     // #endregion
 }

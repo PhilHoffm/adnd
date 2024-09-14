@@ -460,7 +460,7 @@
                 </div>
 
                 {{!-- #psionic progression --}}
-                <div class="psi-ui psionics-progression" style="{{#if item.system.isPsionic}}display: block !important;{{/if}}">
+                <div class="psionics-progression" style="{{#if item.system.isPsionic}}display: block;{{else}}display: none;{{/if}}">
                     <div class="class-ranks-header item-titles">
                         <div class="class-rank-header">
                             <div class="item-header" align="center">Psionic Power Progression</div>
