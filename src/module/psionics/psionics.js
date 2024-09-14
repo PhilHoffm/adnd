@@ -600,8 +600,8 @@ export class ARSPsionics {
                     // total psionic attack strength for attacker
                     const attackersTotalPsionicAttackStrength = Math.max(1, attackerPsionicCombatSegmentData.totalPsionicAttackStrength);
 
-                    // defenders total psionic strength
-                    const defenderTotalPsionicStrength = Math.max(10, defenderPsionicCombatSegmentData.totalPsionicStrength);
+                    // defenders total psionic strength BASE (for fuck sake)
+                    const defenderTotalPsionicStrength = Math.max(10, defenderActor.system.psionics.pspattack.base + defenderActor.system.psionics.pspdefense.base);
 
                     // get result
                     defenselessResult = await this.lookupPsionicDefenseless(
