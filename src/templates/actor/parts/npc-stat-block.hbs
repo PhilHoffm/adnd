@@ -311,8 +311,9 @@
                     <input type="text" name="system.details.source" value="{{system.details.source}}" />
                 </td>
             </tr>
-            <tr>
 
+            {{#if @root.config.settings.usePsionics}}
+            <tr>
                 <td class="npc-data-label">
                     <label class="resource-label">{{ localize 'Psionic' }}</label>
                 </td>
@@ -320,8 +321,8 @@
                     <input type="checkbox" id="cbIsPsionic" name="system.psionics.isPsionic" data-edit="system.psionics.isPsionic" {{#if
                         system.psionics.isPsionic}}checked{{/if}} />
                 </td>
-
             </tr>
+            {{/if}}
 
         </table>
 

@@ -254,6 +254,15 @@ img {
 .psionic-tab-view .psionic-dash .psp-value-base {
   justify-content: left !important;
 }
+.psionic-tab-view .psionic-dash .psi-misc-breakdowns .flexrow {
+  text-align: left;
+}
+.psionic-tab-view .lbl-psi-segment-totals {
+  margin-right: 15px;
+  font-size: 11px;
+  float: left;
+  margin-left: 5px;
+}
 .psionic-tab-view .power-totals.container-border {
   padding: 5px;
 }
@@ -306,11 +315,17 @@ img {
 
 .psi-ui,
 option[value=power],
+option[value=psp],
+option[value=pspdefense],
+option[value=pspattack],
 .psi-details {
   display: none !important;
 }
 
 .psionics-enabled option[value=power],
+.psionics-enabled option[value=psp],
+.psionics-enabled option[value=pspdefense],
+.psionics-enabled option[value=pspattack],
 .psionics-enabled .psi-ui {
   display: block !important;
 }
