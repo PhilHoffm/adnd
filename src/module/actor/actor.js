@@ -401,9 +401,9 @@ export class ARSActor extends Actor {
     // total psionic strench points
     get totalPsionicStrength() {
         const usePsionicsV1 = game.settings.get('ars', 'usePsionicsV1');
-        const psp = this.system.psionics.psp.base;
-        const pspattack = this.system.psionics.pspattack.base;
-        const pspdefense = this.system.psionics.pspdefense.base;
+        const psp = this.system.psionics.psp.value;
+        const pspattack = this.system.psionics.pspattack.value;
+        const pspdefense = this.system.psionics.pspdefense.value;
 
         let totalPsionicStrength;
         if (usePsionicsV1) {
@@ -414,6 +414,14 @@ export class ARSActor extends Actor {
 
         // Ensure the minimum value is 1
         return totalPsionicStrength;
+    }
+
+    get totalPsionicAttackStrength() {
+        return this.system.psionics.pspattack.value;
+    }
+
+    get totalPsionicDefenseStrength() {
+        return this.system.psionics.pspdefense.value;
     }
 
     // sort psionics powers by discipline, then alphabetically, then sort powers in each discipline by science and devotions

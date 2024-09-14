@@ -277,9 +277,7 @@ export class ARSPsionics {
             }
         } else {
             const currentPSP = actor.system.psionics.psp.value;
-            const newPSP = isMaintain
-                ? Math.max(0, currentPSP - powerCost)
-                : Math.min(currentPSP + powerCost, actor.system.psionics.psp.base);
+            const newPSP = isMaintain ? Math.max(0, currentPSP - powerCost) : Math.min(currentPSP + powerCost, actor.system.psionics.psp.base);
 
             await actor.update({ 'system.psionics.psp.value': newPSP });
 
@@ -289,9 +287,7 @@ export class ARSPsionics {
         }
 
         const speaker = ChatMessage.getSpeaker({ actor });
-        const details = `<div class="pwr-details">${
-            isMaintain ? `Maintenance Cost ${powerCost} ${time}` : `Recovering ${powerCost} ${time}`
-        }</div>`;
+        const details = `<div class="pwr-details">${isMaintain ? `Maintenance Cost ${powerCost} ${time}` : `Recovering ${powerCost} ${time}`}</div>`;
         const msg = `${details}${insuffecientPSPMessage}`;
 
         utilitiesManager.chatMessage(speaker, title, msg, '');
@@ -326,14 +322,10 @@ export class ARSPsionics {
         } else {
             msg = `<div class="pwr-details"><span>PSP Cost: ${powerCost}</span></div>`;
             insufficientMessage =
-                currentPSP < powerCost
-                    ? `<div class="use-pwr-insuffecient hide-1e"><span>You have insufficient PSP</span></div>`
-                    : '';
+                currentPSP < powerCost ? `<div class="use-pwr-insuffecient hide-1e"><span>You have insufficient PSP</span></div>` : '';
         }
 
-        msg = `${msg}${insufficientMessage}${maintain}<div class="non-owner-only-view">${game.i18n.localize(
-            'ARS.unknownAction'
-        )}</div>`.trim();
+        msg = `${msg}${insufficientMessage}${maintain}<div class="non-owner-only-view">${game.i18n.localize('ARS.unknownAction')}</div>`.trim();
         utilitiesManager.chatMessage(speaker, title, msg, img);
     }
 
@@ -432,10 +424,7 @@ export class ARSPsionics {
             await attackerActor.deleteEmbeddedDocuments(
                 'ActiveEffect',
                 attackerActor.effects
-                    .filter(
-                        (effect) =>
-                            effect.name === 'Telepathic Tangent' && effect.flags?.psionics?.tangentTarget === defenderActor.name
-                    )
+                    .filter((effect) => effect.name === 'Telepathic Tangent' && effect.flags?.psionics?.tangentTarget === defenderActor.name)
                     .map((e) => e.id)
             );
 
@@ -544,12 +533,7 @@ export class ARSPsionics {
         `;
 
         // Send the chat message
-        utilitiesManager.chatMessage(
-            speaker,
-            `<h3 class="pwr-chat-output-header"><b>${contactMessage}</b></h3>`,
-            msg,
-            attackerPower.img
-        );
+        utilitiesManager.chatMessage(speaker, `<h3 class="pwr-chat-output-header"><b>${contactMessage}</b></h3>`, msg, attackerPower.img);
     }
 
     // #endregion
@@ -610,8 +594,17 @@ export class ARSPsionics {
     }
 
     static async makePsionicAttack(actor, power) {
+        // psionic combat segment data
+        const attackerPsionicCombatSegmentData = actor.flags.ars.psionicCombatSegmentData;
+
+        // not prepped
+        if (!attackerPsionicCombatSegmentData) {
+            ui.notifications.notify('You are not in Psionic Combat!');
+            return;
+        }
+
         // total psionic strength of the attacker
-        const totalPsionicStrength = Math.max(1, actor.system.psionics.pspattack.value + actor.system.psionics.pspdefense.value);
+        const attackerTotalPsionicStrength = Math.max(1, attackerPsionicCombatSegmentData.totalPsionicStrength);
 
         // get psionic attack type
         const attackPower = power.system.atkDefType;
@@ -640,31 +633,32 @@ export class ARSPsionics {
 
             // Identify the best defense power and modifier if the target is psionic
             if (isPsionic) {
+                // psionic combat segment data for defender
+                const defenderPsionicCombatSegmentData = defenderActor.flags.ars.psionicCombatSegmentData;
+
+                // not prepped
+                if (!attackerPsionicCombatSegmentData) {
+                    ui.notifications.notify('Opponent not in Psionic Combat!');
+                    continue;
+                }
+
                 // find defenses on the opponent
                 const defenseEffects = defenderActor.effects.filter((effect) => effect.flags?.psionics?.defName);
 
                 // psionic with no defense up
-                // defenseless = defenderActor.system.psionics.pspdefense.value <= 0 || defenseEffects.length === 0;
-                defenseless = defenderActor.system.psionics.pspdefense.value <= 0;
-
-                // if (!defenseless && defenseEffects.length == 0) {
-                //     this.addDefensePowerEffect(defenderActor, defensePowerOnDefender);
-                // }
+                defenseless = defenderPsionicCombatSegmentData.totalPsionicDefenseStrength <= 0;
 
                 // table IV.B
                 if (defenseless) {
-                    // total psionic attack strength
-                    const totalPsionicAttackStrength = Math.max(1, actor.system.psionics.pspattack.value);
+                    // total psionic attack strength for attacker
+                    const attackersTotalPsionicAttackStrength = Math.max(1, attackerPsionicCombatSegmentData.totalPsionicAttackStrength);
 
                     // defenders total psionic strength
-                    const defenderTotalPsionicStrength = Math.max(
-                        10,
-                        defenderActor.system.psionics.pspattack.value + defenderActor.system.psionics.pspdefense.value
-                    );
+                    const defenderTotalPsionicStrength = Math.max(10, defenderPsionicCombatSegmentData.totalPsionicStrength);
 
                     // get result
                     defenselessResult = await this.lookupPsionicDefenseless(
-                        totalPsionicAttackStrength,
+                        attackersTotalPsionicAttackStrength,
                         attackPower,
                         defenderTotalPsionicStrength
                     );
@@ -677,7 +671,7 @@ export class ARSPsionics {
                 // table IV.A
                 else {
                     // get correct row from IV.A. - Psionic vs. Psionic in mental combat
-                    const psionicCombatTable = await this.lookupPsionicCombat(totalPsionicStrength);
+                    const psionicCombatTable = await this.lookupPsionicCombat(attackerTotalPsionicStrength);
 
                     // get first defense effect in array - will cycle through all effects and find the best power to roll with for the defender, below
                     bestDefensePower = defenseEffects[0] || { name: 'Mind Blank' };
@@ -717,7 +711,7 @@ export class ARSPsionics {
             if (isPsychicCrush) {
                 psychiCrushRoll = await new Roll('1d100').roll();
                 if (game.dice3d) {
-                    await game.dice3d.showForRoll(psychiCrushRoll);
+                    game.dice3d.showForRoll(psychiCrushRoll);
                 }
             }
 
@@ -725,14 +719,11 @@ export class ARSPsionics {
             const newAttackValue = actor.system.psionics.pspattack.value - totalAttackCost;
             const insuffecientAttack = newAttackValue < 0;
             let hpDrain;
-            let completelyDrained =
-                defenderActor.system.psionics.pspattack.value === 0 && defenderActor.system.psionics.pspdefense.value === 0;
+            let completelyDrained = defenderActor.system.psionics.pspattack.value === 0 && defenderActor.system.psionics.pspdefense.value === 0;
 
-            if (!isAoE || (isAoE && !skipDeplete))
-                await actor.update({ 'system.psionics.pspattack.value': Math.max(0, newAttackValue) });
+            if (!isAoE || (isAoE && !skipDeplete)) await actor.update({ 'system.psionics.pspattack.value': Math.max(0, newAttackValue) });
 
-            if (isAoE)
-                skipDeplete = true;
+            if (isAoE) skipDeplete = true;
 
             if (!isPsychicCrush) {
                 if (!completelyDrained) {
@@ -757,8 +748,7 @@ export class ARSPsionics {
                 }
 
                 // you're in big trouble
-                completelyDrained =
-                    defenderActor.system.psionics.pspattack.value === 0 && defenderActor.system.psionics.pspdefense.value === 0;
+                completelyDrained = defenderActor.system.psionics.pspattack.value === 0 && defenderActor.system.psionics.pspdefense.value === 0;
                 if (completelyDrained) {
                     const newHp = defenderActor.system.attributes.hp.value - Math.abs(hpDrain || totalLoss);
                     await defenderActor.update({ 'system.attributes.hp.value': newHp });
@@ -812,8 +802,12 @@ export class ARSPsionics {
         title = `<h3 class="pwr-chat-output-header"><b>${title}</b></h3>`;
 
         // Prepare the chat message
-        const insuffecientAttackPool = insuffecientAttack ? `<div class="pwr-details use-pwr-insuffecient">You have insuffecient Attack PSP</div>` : '';
-        const completelyDrainedPool = completelyDrained ? `<div class="pwr-details use-pwr-insuffecient">Target is completely spent of PSP</div>` : '';
+        const insuffecientAttackPool = insuffecientAttack
+            ? `<div class="pwr-details use-pwr-insuffecient">You have insuffecient Attack PSP</div>`
+            : '';
+        const completelyDrainedPool = completelyDrained
+            ? `<div class="pwr-details use-pwr-insuffecient">Target is completely spent of PSP</div>`
+            : '';
         const attackerDetails = `<div class="pwr-details"><b>Total Attack Cost: </b>${totalAttackCost}</div>`;
         const defenderDetails = `<div class="pwr-details"><b>Total Defense Lost: </b>${!isPsychicCrush ? totalDefenseLost : 'N/A'}</div>`;
         const defenselessResults = defenselessResultDescription ? `<div>${defenselessResultDescription}</div>` : '';
@@ -842,7 +836,8 @@ export class ARSPsionics {
     }
 
     static async makePsionicBlastAttack(actor, defenderActor, power, skipDeplete) {
-        const validAttackStrength = actor.system.psionics.pspattack.value >= 100;
+        const attackerTotalPsionicStrength = actor.flags.ars.psionicCombatSegmentData.totalPsionicStrength;
+        const validAttackStrength = attackerTotalPsionicStrength >= 100;
         const totalAttackCost = +power.system.powerCostAttack;
         const defenderIntellect = defenderActor.system.abilities.int.value + defenderActor.system.abilities.wis.value;
         const tblPsiBlast = await this.lookupPsionicBlastNonPsionic(defenderIntellect);
@@ -861,7 +856,12 @@ export class ARSPsionics {
                 if (tblPsiBlast.hasOwnProperty(key)) {
                     const value = tblPsiBlast[key];
                     const saved = saveTotal >= value;
-                    saveResultsAtRange.push({ key, value, saved, saveTotal });
+                    saveResultsAtRange.push({
+                        key,
+                        value,
+                        saved,
+                        saveTotal,
+                    });
                 }
             }
             const rollPercentile = await new Roll('1d100').roll();

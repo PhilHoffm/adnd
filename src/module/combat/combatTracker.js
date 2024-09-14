@@ -485,6 +485,19 @@ export class ARSCombat extends Combat {
             // #attacks tracking - reset remaining attacks on new round
             CombatManager.attacksPerRoundTracker().updateTracking(actor, true);
 
+            // #psionics 1e - record base psp for all psionic combatants
+            if (game.settings.get('ars', 'usePsionicsV1')) {
+                const totalPsionicStrength = actor.totalPsionicStrength;
+                const totalPsionicAttackStrength = actor.totalPsionicAttackStrength;
+                const totalPsionicDefenseStrength = actor.totalPsionicDefenseStrength;
+                const psionicCombatSegmentData = {
+                    totalPsionicStrength,
+                    totalPsionicAttackStrength,
+                    totalPsionicDefenseStrength
+                }
+                await actor.setFlag('ars', 'psionicCombatSegmentData', psionicCombatSegmentData);
+            }
+
             // clear saveCache
             this.processOneRoundFlags(entry);
 
