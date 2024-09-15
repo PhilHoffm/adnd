@@ -258,6 +258,15 @@ img {
 .psionic-tab-view .psionic-dash .psp-value-base {
   justify-content: left !important;
 }
+.psionic-tab-view .psionic-dash .psi-misc-breakdowns .flexrow {
+  text-align: left;
+}
+.psionic-tab-view .lbl-psi-segment-totals {
+  margin-right: 15px;
+  font-size: 11px;
+  float: left;
+  margin-left: 5px;
+}
 .psionic-tab-view .power-totals.container-border {
   padding: 5px;
 }
@@ -310,27 +319,29 @@ img {
 
 .psi-ui,
 option[value=power],
+option[value=psp],
+option[value=pspdefense],
+option[value=pspattack],
 .psi-details {
   display: none !important;
 }
 
 .psionics-enabled option[value=power],
+.psionics-enabled option[value=psp],
+.psionics-enabled option[value=pspdefense],
+.psionics-enabled option[value=pspattack],
 .psionics-enabled .psi-ui {
   display: block !important;
 }
 
-[data-system-variant="0"] .hide-1e,
-[data-system-variant="0"] [data-setting-id="ars.usePsionicsContest"],
-[data-system-variant="1"] .hide-1e,
-[data-system-variant="1"] [data-setting-id="ars.usePsionicsContest"] {
+.psionics-enabled-v1 .hide-1e {
   display: none !important;
 }
-[data-system-variant="0"] .psi-invalid-total a,
-[data-system-variant="1"] .psi-invalid-total a {
+.psionics-enabled-v1 .psi-invalid-total a {
   color: rgb(25, 24, 19) !important;
 }
 
-[data-system-variant="2"] .hide-2e {
+.psionics-enabled:not(.psionics-enabled-v1) .hide-2e {
   display: none !important;
 }
 
@@ -3081,7 +3092,9 @@ th.npc-data-label {
   padding-left: 10px;
 }
 
-.ars_clps_on .btn_toggle_search {
+.ars_clps_on .btn_toggle_search,
+.ars_clps_on .btn_select_all,
+.ars_clps_on .btn_expand_all {
   display: none;
 }
 
