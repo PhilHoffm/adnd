@@ -60,9 +60,13 @@
                     <div class="item-header">
                         <div class="flexrow">
                             <div class="" data-tooltip="Select weapons this proficiency applies to">Applied To
-                                <a class="proficiency-controls create-proficiency"
-                                    data-tooltip="{{ localize "ARS.add" }}" data-action="create"><i
-                                        class="fas fa-plus"></i></a>
+                                {{#if item.actor}}
+                                    <a class="proficiency-controls create-proficiency"
+                                        data-tooltip="{{ localize "ARS.add" }}" data-action="create"><i
+                                            class="fas fa-plus"></i></a>
+                                {{else}}
+                                    <div></div>
+                                {{/if}}
                             </div>
                         </div>
                     </div>
