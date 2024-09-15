@@ -767,7 +767,10 @@ export class ARSActorSheet extends ActorSheet {
 
             const finalMessage = `${propDisplayName} changed from ${originalValue} to ${value}`;
             utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: actor }), 'Psionic Adjustment', finalMessage);
-            // await this.actor.update({ [path]: value });
+
+            // #psionics 1e - re-callibrate / record base psp for all psionic combatants
+            ARSPsionics.initPsionicCombatTracking(actor);
+
         });
 
         if (!game.user.isGM) psiInputs.attr('readonly', true);

@@ -487,7 +487,7 @@ export class ARSCombat extends Combat {
             CombatManager.attacksPerRoundTracker().updateTracking(actor, true);
 
             // #psionics 1e - record base psp for all psionic combatants
-            ARSPsionics.startPsionicCombatTracking(actor);
+            ARSPsionics.initPsionicCombatTracking(actor);
 
             // clear saveCache
             this.processOneRoundFlags(entry);

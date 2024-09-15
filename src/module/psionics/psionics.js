@@ -601,7 +601,10 @@ export class ARSPsionics {
                     const attackersTotalPsionicAttackStrength = Math.max(1, attackerPsionicCombatSegmentData.totalPsionicAttackStrength);
 
                     // defenders total psionic strength BASE (for fuck sake)
-                    const defenderTotalPsionicStrength = Math.max(10, defenderActor.system.psionics.pspattack.base + defenderActor.system.psionics.pspdefense.base);
+                    const defenderTotalPsionicStrength = Math.max(
+                        10,
+                        defenderActor.system.psionics.pspattack.base + defenderActor.system.psionics.pspdefense.base
+                    );
 
                     // get result
                     defenselessResult = await this.lookupPsionicDefenseless(
@@ -665,8 +668,7 @@ export class ARSPsionics {
             // update psp values
             const newAttackValue = actor.system.psionics.pspattack.value - totalAttackCost;
             let insuffecientAttack = false;
-            if (!isAoE || (isAoE && !skipDeplete))
-                insuffecientAttack = newAttackValue < 0;
+            if (!isAoE || (isAoE && !skipDeplete)) insuffecientAttack = newAttackValue < 0;
 
             let hpDrain;
             let completelyDrained = defenderActor.system.psionics.pspattack.value === 0 && defenderActor.system.psionics.pspdefense.value === 0;
@@ -902,18 +904,22 @@ export class ARSPsionics {
         utilitiesManager.chatMessage(speaker, title, msg, powerImage);
     }
 
-    static async startPsionicCombatTracking(actor) {
-        // #psionics 1e - record base psp for all psionic combatants
+    static async initPsionicCombatTracking(actor) {
         if (game.settings.get('ars', 'usePsionicsV1')) {
-            const totalPsionicStrength = actor.totalPsionicStrength;
-            const totalPsionicAttackStrength = actor.totalPsionicAttackStrength;
-            const totalPsionicDefenseStrength = actor.totalPsionicDefenseStrength;
-            const psionicCombatSegmentData = {
-                totalPsionicStrength,
-                totalPsionicAttackStrength,
-                totalPsionicDefenseStrength,
-            };
-            await actor.setFlag('ars', 'psionicCombatSegmentData', psionicCombatSegmentData);
+            const combat = game.combat;
+            if (combat) {
+                const combatant = combat.combatants.find((c) => c.actorId === actor.id);
+                if (!combatant) return;
+                const totalPsionicStrength = actor.totalPsionicStrength;
+                const totalPsionicAttackStrength = actor.totalPsionicAttackStrength;
+                const totalPsionicDefenseStrength = actor.totalPsionicDefenseStrength;
+                const psionicCombatSegmentData = {
+                    totalPsionicStrength,
+                    totalPsionicAttackStrength,
+                    totalPsionicDefenseStrength,
+                };
+                await actor.setFlag('ars', 'psionicCombatSegmentData', psionicCombatSegmentData);
+            }
         }
     }
 
