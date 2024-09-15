@@ -1,0 +1,4452 @@
+.fa-times,
+.fa-minus,
+.fa-asterisk,
+.fa-exclamation-triangle {
+  color: red;
+}
+
+.fa-plus,
+.fa-check-circle,
+.fa-scroll,
+.fa-thumbs-up {
+  color: #21e121;
+}
+
+/* Global styles */
+:root {
+  --ars_navy: #2a2e75;
+  --ars_action_title: #39526c;
+  --ars_cyan: #22c0fc;
+  --ars_purple_dark: #25163f;
+  --ars_purple_darker: #1f1c22;
+  --ars_purple_dark_header: #342f3a;
+  --ars_purple_light: #2e2631;
+  --ars_purple_light2: #7c6378;
+  --ars_red: #e22522;
+  --ars_red_dark: #6e1513;
+  --ars_yellow: #e8dbae;
+  --ars_highlight: #e3dadc;
+  --ars_goldenrod: #daa520;
+  --ars_grey: grey;
+  --ars_dice_background: rgb(196, 196, 196);
+  --ars_success_header_green: #7e9f86;
+  --ars_success_green: #e1e9de;
+  --ars_failure_red: #d3b4b4;
+  --ars_failure_header_red: #864c4c;
+}
+
+.fa-plus,
+.fa-minus {
+  transition: transform 0.3s ease;
+}
+
+.fa-plus:hover,
+.fa-minus:hover {
+  transform: scale(1.5);
+  /* Slightly increases the size */
+}
+
+/* This affects the width of the entire scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+/* This affects the width of the draggable scrolling element (the "thumb") */
+::-webkit-scrollbar-thumb {
+  background: darkgrey;
+  border-radius: 6px;
+}
+
+.hidden {
+  display: none;
+}
+
+.grouping-border {
+  border: 2px groove;
+  padding: 1px;
+  margin: 6px;
+}
+
+fieldset.border-top {
+  border: none;
+  border-top: 1px solid #000;
+}
+
+fieldset.no-border,
+fieldset.border-none {
+  border: none;
+}
+
+fieldset.border-bottom {
+  border: none;
+  border-bottom: 1px solid #000;
+}
+
+fieldset {
+  border: 1px solid var(--color-text-dark-primary);
+  padding-top: 3px;
+  margin: 1px;
+  margin-top: 2px;
+}
+
+legend {
+  font-weight: 600;
+  text-align: center;
+  align-items: center;
+  align-content: center;
+  align-self: center;
+  justify-content: center;
+  justify-items: center;
+  justify-self: center;
+}
+
+.container-border {
+  border: 2px groove var(--color-border-light-highlight);
+  border-radius: 8px;
+  box-shadow: 6px 8px 8px rgba(0, 0, 0, 0.2);
+  margin-bottom: 10px !important;
+}
+
+.general-header {
+  text-align: left;
+  font-weight: normal;
+  background: var(--ars_purple_dark);
+  padding: 3px 0px;
+  font-size: var(--font-size-13);
+  color: #fff;
+  margin: 3px 0 3px 0;
+  padding-left: 6px;
+  border-radius: 5px;
+}
+
+.general-subheader {
+  text-align: center;
+  font-weight: bold;
+  background: rgba(161, 155, 140, 0.54);
+  padding: 3px;
+  border-radius: 5px;
+  color: var(--color-border-dark-4);
+}
+
+.general-footer {
+  min-height: 3px;
+  width: 100%;
+}
+
+.button-box {
+  background-color: rgba(206, 162, 67, 0.514);
+  border: 3px outset grey;
+}
+
+.playerlist-trade-button {
+  line-height: inherit;
+  font-size: 0.85rem;
+  width: calc(100% - 0.5rem);
+  margin: 0.25rem;
+  background: rgba(60, 60, 60, 0.6);
+  border: 1px solid black;
+  color: white;
+}
+
+select,
+input[type],
+textarea {
+  background: white;
+  margin: 2px 2px 2px 0px !important;
+  border-radius: 5px;
+  color: var(--color-text-dark-primary);
+}
+
+.dialog-content input,
+input[type=range],
+input[name=casting] {
+  background: transparent;
+}
+
+input[disabled]:not([name=formula]) {
+  background: #ccc;
+  border: 1px solid var(--color-border-light-tertiary);
+}
+
+input[type=number] {
+  padding-right: 0px !important;
+}
+
+ol.subdirectory {
+  margin-left: 10px;
+}
+
+#pause img {
+  content: url("assets/system/pause.png");
+  opacity: 1;
+}
+
+img {
+  border-radius: 6px;
+}
+
+.CodeMirror {
+  min-width: 600px;
+}
+
+.cm-toolbar {
+  display: none;
+  margin-bottom: 3px;
+}
+
+.cm-toolbar button {
+  width: 100px;
+  margin-right: 0px;
+  line-height: 20px;
+  border-radius: 6px;
+}
+
+.filepicker input {
+  color: black !important;
+}
+
+.ability-score input.glow-box {
+  box-shadow: rgba(255, 178, 35, 0.4) 0px 0px 0px 2px, rgba(212, 178, 84, 0.65) 0px 4px 6px -1px, rgba(255, 153, 0, 0.08) 0px 1px 0px inset;
+  border: 1px dashed black;
+}
+
+.glow-box {
+  box-shadow: 0 0 10px rgba(255, 196, 0, 0.356);
+}
+
+.window-app .window-content {
+  background: url(ui/parchment.webp);
+  background-repeat: no-repeat;
+  /* Prevents the image from repeating */
+  background-position: center;
+  /* Centers the image */
+  background-size: cover;
+  /* Scales the image to cover the entire element */
+  border-radius: 0 0 8px 8px;
+}
+
+.psionic-tab-view .psionic-dash .psi {
+  background-image: url("icons/general/psi.webp");
+  background-size: 100%;
+  border-radius: 16px;
+  min-height: 62px;
+  min-width: 62px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+.psionic-tab-view .psionic-dash .psi.button a {
+  position: relative;
+}
+.psionic-tab-view .psionic-dash a.closed-mind-state {
+  top: 16px;
+  left: 16px;
+  font-size: 2.6em;
+  color: white;
+}
+.psionic-tab-view .psionic-dash a.reset-closed-mind {
+  top: 50px;
+  left: -10px;
+}
+.psionic-tab-view .psionic-dash .stat-container {
+  align-items: center;
+  border-right: 1px solid black;
+}
+.psionic-tab-view .psionic-dash input.psi-inputs {
+  padding: 7px;
+  margin: 5px !important;
+}
+.psionic-tab-view .psionic-dash .psp-value-base {
+  justify-content: left !important;
+}
+.psionic-tab-view .power-totals.container-border {
+  padding: 5px;
+}
+.psionic-tab-view .power-totals.container-border .psi-invalid-total a {
+  color: red;
+}
+.psionic-tab-view .item-list .item.flexrow > div {
+  text-align: center;
+}
+.psionic-tab-view .general-header {
+  cursor: pointer;
+}
+.psionic-tab-view .maintained-effect-list.container-border {
+  margin-bottom: 0px !important;
+}
+.psionic-tab-view .maintained-effect-list > .general-header {
+  background-color: var(--ars_action_title) !important;
+  text-align: center;
+  font-weight: bold;
+  border-radius: 5px;
+}
+.psionic-tab-view .maintained-effect-list ul {
+  padding: 0;
+  margin: 0;
+}
+
+.use-pwr-insuffecient {
+  padding: 8px;
+  border-radius: 6px;
+  background-color: #ff6666;
+  font-weight: bold;
+}
+
+.pwr-chat-output-header {
+  text-align: center;
+}
+
+.pwr-details {
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+.atk-def-label {
+  flex: 0 !important;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  margin-right: 5px;
+}
+
+.psi-ui,
+option[value=power],
+.psi-details {
+  display: none !important;
+}
+
+.psionics-enabled option[value=power],
+.psionics-enabled .psi-ui {
+  display: block !important;
+}
+
+[data-system-variant="0"] .hide-1e,
+[data-system-variant="0"] [data-setting-id="ars.usePsionicsContest"],
+[data-system-variant="1"] .hide-1e,
+[data-system-variant="1"] [data-setting-id="ars.usePsionicsContest"] {
+  display: none !important;
+}
+[data-system-variant="0"] .psi-invalid-total a,
+[data-system-variant="1"] .psi-invalid-total a {
+  color: rgb(25, 24, 19) !important;
+}
+
+[data-system-variant="2"] .hide-2e {
+  display: none !important;
+}
+
+.window-app {
+  font-family: "Arial", "Sans-serif";
+}
+
+.sheet.item nav.sheet-tabs,
+.character nav.sheet-tabs,
+.action-sheet nav.sheet-tabs,
+.merchant nav.sheet-tabs,
+.npc nav.sheet-tabs {
+  border: none;
+  --ars-sheet-header-height: 100px;
+  color: white;
+}
+.sheet.item nav.sheet-tabs .tab-items,
+.sheet.item nav.sheet-tabs .tabs,
+.character nav.sheet-tabs .tab-items,
+.character nav.sheet-tabs .tabs,
+.action-sheet nav.sheet-tabs .tab-items,
+.action-sheet nav.sheet-tabs .tabs,
+.merchant nav.sheet-tabs .tab-items,
+.merchant nav.sheet-tabs .tabs,
+.npc nav.sheet-tabs .tab-items,
+.npc nav.sheet-tabs .tabs {
+  --tab-full-width: 56px;
+  --tab-hover-width: 50px;
+  --tab-inactive-width: 45px;
+  --sheet-tab-color-background: #000000;
+  --sheet-tab-color: #75869f;
+  --sheet-tab-color-active: #ffffff;
+  position: absolute;
+  left: 100%;
+  top: calc(var(--ars-sheet-header-height) + 1rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  z-index: -1;
+}
+.sheet.item nav.sheet-tabs .tab-items .active,
+.sheet.item nav.sheet-tabs .tabs .active,
+.character nav.sheet-tabs .tab-items .active,
+.character nav.sheet-tabs .tabs .active,
+.action-sheet nav.sheet-tabs .tab-items .active,
+.action-sheet nav.sheet-tabs .tabs .active,
+.merchant nav.sheet-tabs .tab-items .active,
+.merchant nav.sheet-tabs .tabs .active,
+.npc nav.sheet-tabs .tab-items .active,
+.npc nav.sheet-tabs .tabs .active {
+  margin: 0;
+  z-index: 1;
+  /* Ensure the scaled element is above the others in the stack */
+  transition: all 250ms ease, transform 250ms ease;
+  /* Include transform in the transition */
+  color: var(--sheet-tab-color-active);
+  --icon-fill: var(--sheet-tab-color-active);
+}
+.sheet.item nav.sheet-tabs .tab-items :hover,
+.sheet.item nav.sheet-tabs .tabs :hover,
+.character nav.sheet-tabs .tab-items :hover,
+.character nav.sheet-tabs .tabs :hover,
+.action-sheet nav.sheet-tabs .tab-items :hover,
+.action-sheet nav.sheet-tabs .tabs :hover,
+.merchant nav.sheet-tabs .tab-items :hover,
+.merchant nav.sheet-tabs .tabs :hover,
+.npc nav.sheet-tabs .tab-items :hover,
+.npc nav.sheet-tabs .tabs :hover {
+  margin-left: calc((var(--tab-full-width) - var(--tab-hover-width)) * -1);
+  /* Adjust this value so hover sticks out less than active */
+  z-index: 1;
+  /* Ensure the scaled element is above the others in the stack */
+  transition: all 250ms ease, transform 250ms ease;
+  /* Include transform in the transition */
+}
+.sheet.item nav.sheet-tabs .item,
+.sheet.item nav.sheet-tabs .tab-item,
+.character nav.sheet-tabs .item,
+.character nav.sheet-tabs .tab-item,
+.action-sheet nav.sheet-tabs .item,
+.action-sheet nav.sheet-tabs .tab-item,
+.merchant nav.sheet-tabs .item,
+.merchant nav.sheet-tabs .tab-item,
+.npc nav.sheet-tabs .item,
+.npc nav.sheet-tabs .tab-item {
+  width: var(--tab-full-width);
+  height: 60px;
+  position: relative;
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  padding-right: 0.75rem;
+  background: var(--sheet-tab-color-background);
+  color: var(--sheet-tab-color);
+  --icon-fill: var(--sheet-tab-color);
+  border: 1px solid transparent;
+  border-radius: 0 8px 8px 0;
+  font-size: var(--font-size-24);
+  margin-left: calc((var(--tab-full-width) - var(--tab-inactive-width)) * -1);
+  transition: all 250ms ease;
+}
+.sheet.item nav.sheet-tabs .item .active,
+.sheet.item nav.sheet-tabs .item :hover,
+.sheet.item nav.sheet-tabs .tab-item .active,
+.sheet.item nav.sheet-tabs .tab-item :hover,
+.character nav.sheet-tabs .item .active,
+.character nav.sheet-tabs .item :hover,
+.character nav.sheet-tabs .tab-item .active,
+.character nav.sheet-tabs .tab-item :hover,
+.action-sheet nav.sheet-tabs .item .active,
+.action-sheet nav.sheet-tabs .item :hover,
+.action-sheet nav.sheet-tabs .tab-item .active,
+.action-sheet nav.sheet-tabs .tab-item :hover,
+.merchant nav.sheet-tabs .item .active,
+.merchant nav.sheet-tabs .item :hover,
+.merchant nav.sheet-tabs .tab-item .active,
+.merchant nav.sheet-tabs .tab-item :hover,
+.npc nav.sheet-tabs .item .active,
+.npc nav.sheet-tabs .item :hover,
+.npc nav.sheet-tabs .tab-item .active,
+.npc nav.sheet-tabs .tab-item :hover {
+  text-shadow: none;
+  margin: 0;
+  box-shadow: 0 0 6px var(--sheet-tab-color);
+  color: var(--sheet-tab-color-active);
+  --icon-fill: var(--sheet-tab-color-active);
+}
+.sheet.item nav.sheet-tabs .item ::after,
+.sheet.item nav.sheet-tabs .tab-item ::after,
+.character nav.sheet-tabs .item ::after,
+.character nav.sheet-tabs .tab-item ::after,
+.action-sheet nav.sheet-tabs .item ::after,
+.action-sheet nav.sheet-tabs .tab-item ::after,
+.merchant nav.sheet-tabs .item ::after,
+.merchant nav.sheet-tabs .tab-item ::after,
+.npc nav.sheet-tabs .item ::after,
+.npc nav.sheet-tabs .tab-item ::after {
+  content: "";
+  position: absolute;
+  inset: 0.25rem 0.25rem 0.25rem 0;
+  pointer-events: none;
+}
+
+.sheet.item {
+  --sheet-item-color-background: #2fcc0c;
+  --sheet-item-tab-color-background: #092b01;
+  background-color: var(--sheet-item-color-background);
+}
+.sheet.item nav.sheet-tabs .item {
+  background: var(--sheet-item-tab-color-background);
+}
+
+.grid,
+.grid-2col {
+  display: grid;
+  grid-column: span 2/span 2;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin: 2px 0;
+  padding: 0;
+}
+
+.grid-3col {
+  grid-column: span 3/span 3;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid-4col {
+  grid-column: span 4/span 4;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.grid-5col {
+  grid-column: span 5/span 5;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.grid-6col {
+  grid-column: span 6/span 6;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.grid-7col {
+  grid-column: span 7/span 7;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.grid-8col {
+  grid-column: span 8/span 8;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+
+.grid-9col {
+  grid-column: span 9/span 9;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+}
+
+.grid-10col {
+  grid-column: span 10/span 10;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+}
+
+.grid-11col {
+  grid-column: span 11/span 11;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+}
+
+.grid-12col {
+  grid-column: span 12/span 12;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.flex-group-center,
+.flex-group-left,
+.flex-group-right {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2px;
+  border: 1px solid #999;
+}
+
+.flex-group-left {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.flex-group-right {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.flex-text-center {
+  text-align: center;
+  padding: 0;
+  font-weight: normal;
+}
+
+.flexrowtrunc {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.flexrowtrunc > * {
+  flex: 1;
+}
+
+.flex-center {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.flex-between {
+  justify-content: space-between;
+}
+
+/* ----------------------------------------- */
+/*  Flexbox                                  */
+/* ----------------------------------------- */
+.flexrow {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+.flexrow > * {
+  flex: 1;
+}
+.flexrow .flex1 {
+  flex: 1;
+}
+.flexrow .flex2 {
+  flex: 2;
+}
+.flexrow .flex3 {
+  flex: 3;
+}
+.flexrow .flex4 {
+  flex: 4;
+}
+.flexrow .flex5 {
+  flex: 5;
+}
+.flexrow .flex6 {
+  flex: 6;
+}
+.flexrow .flexshrink0 {
+  flex-shrink: 0;
+}
+.flexrow .flexshrink1 {
+  flex-shrink: 1;
+}
+.flexrow .flexshrink2 {
+  flex-shrink: 2;
+}
+.flexrow .flexshrink3 {
+  flex-shrink: 3;
+}
+.flexrow .flexshrink4 {
+  flex-shrink: 4;
+}
+.flexrow .flexshrink5 {
+  flex-shrink: 5;
+}
+.flexrow .text-trunc {
+  flex-shrink: 0;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.flexcol {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+}
+.flexcol > * {
+  flex: 1;
+}
+.flexcol .flex1 {
+  flex: 1;
+}
+.flexcol .flex2 {
+  flex: 2;
+}
+.flexcol .flex3 {
+  flex: 3;
+}
+.flexcol .flex4 {
+  flex: 4;
+}
+.flexcol .flex5 {
+  flex: 5;
+}
+.flexcol .flex6 {
+  flex: 6;
+}
+.flexcol .text-trunc {
+  flex-shrink: 0;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Styles limited to ars sheets */
+.memorization-slot {
+  font-size: 1em;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px groove;
+  border-radius: 2px;
+  margin-top: 1px;
+  margin-bottom: 1px;
+  margin-right: 2px;
+  margin-left: 2px;
+  text-align: center;
+}
+.memorization-slot .memorization-slot-empty select {
+  background-color: rgba(43, 255, 0, 0.25);
+}
+.memorization-slot .short-spell-field {
+  flex-grow: 0;
+  text-align: center;
+  flex-basis: 40px;
+  flex-grow: 0;
+  text-align: left;
+}
+.memorization-slot .long-spell-field {
+  flex-grow: 2;
+  margin-right: 3px;
+  text-align: center;
+}
+
+/* little tweak to make the row look better when the slot is empty */
+.memorization-slot[data-id=""][data-uuid=""] {
+  background: transparent !important;
+  border: none !important;
+}
+
+.memorization-used {
+  opacity: 0.5;
+}
+
+.memorization-titles {
+  align-content: center;
+  margin: 0px;
+  padding: 0px;
+  font-weight: bold;
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.memorization-controls {
+  flex: 0 0 80px;
+  text-align: right;
+  margin-right: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.effect-controls {
+  flex: 0 0 10px;
+  text-align: right;
+  margin-right: 5px;
+}
+
+.biography {
+  border: 1px groove;
+  border-radius: 5px;
+  height: 100%;
+  width: 100%;
+  max-height: 100%;
+  max-width: 100%;
+}
+
+.details-header .resource-save {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.character .tab-item,
+.npc .tab-item,
+.lootable .tab-item {
+  display: inline-block;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+}
+.character .tab-item .icon-text-container,
+.npc .tab-item .icon-text-container,
+.lootable .tab-item .icon-text-container {
+  display: inline-block;
+  text-align: center;
+}
+.character .tab-item .fas,
+.npc .tab-item .fas,
+.lootable .tab-item .fas {
+  display: block;
+}
+.character .actorname,
+.npc .actorname,
+.lootable .actorname {
+  font-size: 2em;
+}
+.character .race-background-block .itemsbytype-align-title,
+.npc .race-background-block .itemsbytype-align-title,
+.lootable .race-background-block .itemsbytype-align-title {
+  text-align: center;
+}
+.character .actor-titles.center,
+.npc .actor-titles.center,
+.lootable .actor-titles.center {
+  text-align: center;
+}
+.character .actor-titles,
+.npc .actor-titles,
+.lootable .actor-titles {
+  list-style: none;
+  margin: 0px;
+  padding: 3px;
+  background: var(--color-border-light-primary);
+  font-weight: 600;
+}
+.character .actor-titles .actor-header,
+.npc .actor-titles .actor-header,
+.lootable .actor-titles .actor-header {
+  font-weight: bold;
+  background-color: rgba(0, 0, 0, 0.25);
+}
+.character .actor-titles .actor-image,
+.npc .actor-titles .actor-image,
+.lootable .actor-titles .actor-image {
+  flex: 0 0 24px;
+  height: 24px;
+  background-size: 24px;
+  border: none;
+  margin-right: 5px;
+  flex-shrink: 1;
+}
+.character .actor-titles .actor,
+.npc .actor-titles .actor,
+.lootable .actor-titles .actor {
+  height: 25px;
+  line-height: 24px;
+  padding: 1px 0;
+  border-bottom: 1px solid #bbb;
+}
+.character .actor-titles .actor .actor-name,
+.npc .actor-titles .actor .actor-name,
+.lootable .actor-titles .actor .actor-name {
+  flex: 2;
+  margin: 0;
+  overflow: hidden;
+  font-size: 1.01em;
+  text-align: left;
+  align-items: center;
+  font-weight: 600;
+}
+.character .share-looted-coins,
+.npc .share-looted-coins,
+.lootable .share-looted-coins {
+  text-align: center;
+  font-size: 1.02em;
+}
+.character .actor-lootable-portrait,
+.npc .actor-lootable-portrait,
+.lootable .actor-lootable-portrait {
+  flex: 0 0 64px;
+}
+.character .currency .coin-value,
+.npc .currency .coin-value,
+.lootable .currency .coin-value {
+  flex-grow: 3;
+  text-align: center;
+  font-size: 1.5em;
+}
+.character .currency .control,
+.npc .currency .control,
+.lootable .currency .control {
+  flex-shrink: 2;
+}
+.character .currency .coin-type,
+.npc .currency .coin-type,
+.lootable .currency .coin-type {
+  flex-shrink: 1;
+}
+
+.item-sheet .general-properties-column,
+.action-sheet .general-properties-column,
+.npc-sheet .general-properties-column,
+.character-sheet .general-properties-column {
+  display: flex;
+  flex-direction: row;
+  /* Align items horizontally */
+  flex-wrap: wrap;
+  /* Allow items to wrap to the next line */
+  margin: 5px;
+  text-align: center;
+}
+.item-sheet .general-properties-column .flexrow,
+.action-sheet .general-properties-column .flexrow,
+.npc-sheet .general-properties-column .flexrow,
+.character-sheet .general-properties-column .flexrow {
+  flex: 1 1 100px;
+  /* Adjust this value based on desired number of columns / item width */
+  margin: 5px;
+  /* Adjust spacing between items */
+  box-sizing: border-box;
+  align-items: center;
+  background: white;
+  /* Additional styling as needed */
+  border: 1px solid black;
+}
+.item-sheet .general-properties-column .flexrow input,
+.action-sheet .general-properties-column .flexrow input,
+.npc-sheet .general-properties-column .flexrow input,
+.character-sheet .general-properties-column .flexrow input {
+  border: none;
+}
+.item-sheet .general-properties-column .flexrow .general-properties-controls,
+.action-sheet .general-properties-column .flexrow .general-properties-controls,
+.npc-sheet .general-properties-column .flexrow .general-properties-controls,
+.character-sheet .general-properties-column .flexrow .general-properties-controls {
+  font-size: 1.5em;
+}
+
+.hud-mini-popup {
+  padding: 1px;
+  margin: 1px;
+}
+
+.action-collapse .action-header:nth-of-type(odd) {
+  background-color: rgba(223, 223, 223, 0.712);
+}
+.action-collapse .action-header:nth-of-type(even) {
+  background-color: rgba(201, 201, 198, 0.76);
+}
+
+.actions .action-sheet-block:nth-of-type(odd) {
+  background-color: rgba(223, 223, 223, 0.712);
+}
+.actions .action-sheet-block:nth-of-type(even) {
+  background-color: rgba(201, 201, 198, 0.76);
+}
+
+.action-sheet-block {
+  border-radius: 6px;
+}
+
+.action-sheet.action-name {
+  flex: auto 1;
+}
+
+.action-sheet .action-image,
+.actionGroup-sheet .action-image {
+  flex: 0 0 24px;
+  height: 24px;
+  width: 24px;
+  margin-right: 5px;
+  border-radius: 5px;
+}
+.action-sheet .sheet-footer,
+.actionGroup-sheet .sheet-footer {
+  padding-top: 10px;
+}
+
+.action-block-images {
+  align-items: center;
+  align-content: center;
+  text-align: left;
+}
+
+.actionImage {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+div.action-resource-trunc > select {
+  width: 100px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.actionGroup {
+  border: 1px groove;
+  border-radius: 5px;
+  margin-top: 1px;
+  margin-bottom: 1px;
+  margin-right: 2px;
+  margin-left: 2px;
+}
+
+.actionEntry {
+  border-width: 0.5px;
+  border-style: groove hidden hidden hidden;
+  font-size: 1.01em;
+  justify-content: center;
+  text-align: left;
+  align-items: center;
+  height: 24px;
+}
+
+.action:hover,
+.actionEntry:hover {
+  background-color: var(--ars_yellow);
+  transition: all 0.3s ease;
+  transform: scale(1.01);
+  /* Slightly increases the size */
+}
+
+.actionEntry > div {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.action-dice-visual {
+  flex: 0 0 24px;
+  height: 24px;
+  background-size: 24px;
+  border: none;
+  margin-right: 5px;
+  flex-shrink: 1;
+}
+
+.action-control-buttons {
+  flex-basis: 55px;
+  flex-grow: 0;
+  text-align: center;
+  font-size: 0.99em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  align-content: center;
+  text-align: center;
+}
+.action-control-buttons .green {
+  color: rgb(90, 163, 18);
+}
+.action-control-buttons .red {
+  color: rgb(255, 0, 0);
+}
+.action-control-buttons .action-group-edit {
+  font-size: 0.85em;
+}
+
+.action-control {
+  padding-right: 5px;
+  text-align: right;
+}
+
+.action-header {
+  margin-bottom: 0;
+  margin-top: 0;
+}
+
+.delete-damage {
+  align-items: center;
+  align-content: center;
+  text-align: center;
+}
+
+.action-titles,
+.action-list {
+  list-style: none;
+  margin: 0px;
+  padding: 0px;
+}
+.action-titles .initiative-roll-speed,
+.action-list .initiative-roll-speed {
+  flex-grow: 0;
+  flex-basis: 25px;
+}
+.action-titles .action,
+.action-list .action {
+  height: 25px;
+  line-height: 24px;
+  padding: 1px 0;
+  border-bottom: 1px solid #bbb;
+}
+.action-titles .action .action-name,
+.action-list .action .action-name {
+  flex: 2;
+  margin: 0;
+  overflow: hidden;
+  font-size: 1.01em;
+  text-align: left;
+  align-items: center;
+}
+.action-titles .action .action-name,
+.action-list .action .action-name {
+  cursor: pointer;
+}
+.action-titles .action .action-name.rollable:hover .item-image, .action-titles .action .action-name.rollable:hover .action-image,
+.action-list .action .action-name.rollable:hover .item-image,
+.action-list .action .action-name.rollable:hover .action-image {
+  background-image: url("../../icons/svg/d20-grey.svg") !important;
+}
+.action-titles .action .action-name.rollable .item-image:hover, .action-titles .action .action-name.rollable .action-image:hover,
+.action-list .action .action-name.rollable .item-image:hover,
+.action-list .action .action-name.rollable .action-image:hover {
+  background-image: url("../../icons/svg/d20-black.svg") !important;
+}
+.action-titles .action .action-image,
+.action-list .action .action-image {
+  flex: 0 0 24px;
+  height: 24px;
+  background-size: 24px;
+  border: none;
+  margin-right: 5px;
+  flex-shrink: 1;
+  border-radius: 5px;
+}
+
+.ars-combat-hud {
+  background: transparent;
+  box-shadow: none;
+  border-radius: 5px;
+  /* Specific styling for elements under 'mini-hud-sa' and 'mini-hud-sd' classes */
+}
+.ars-combat-hud header {
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
+}
+@keyframes pulseAnimation {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes combinedPulseFlashEffect {
+  0%, 100% {
+    transform: scale(1);
+    /* Original size */
+    opacity: 1;
+    /* Fully visible */
+    color: var(--ars_highlight);
+    /* Starting and ending highlight color */
+  }
+  25% {
+    transform: scale(1.1);
+    /* Pulse effect */
+    opacity: 0.75;
+    /* Slight flash effect */
+    color: var(--ars_red);
+    /* Changing to red */
+  }
+  50% {
+    opacity: 0.65;
+    /* Flash effect */
+    color: var(--ars_yellow);
+    /* Mid-cycle */
+  }
+  75% {
+    transform: scale(1.1);
+    /* Pulse effect again */
+    opacity: 0.75;
+    /* Returning from flash */
+    color: var(--ars_red);
+    /* Starting to transition back to white */
+  }
+}
+.ars-combat-hud .window-resizable-handle {
+  display: none;
+}
+.ars-combat-hud:hover {
+  background-color: rgba(0, 0, 0, 0.37);
+}
+.ars-combat-hud:hover .window-resizable-handle {
+  display: block;
+}
+.ars-combat-hud .window-header {
+  background: var(--ars_purple_dark_header);
+  border-bottom: none;
+}
+.ars-combat-hud .window-content {
+  background: transparent;
+}
+.ars-combat-hud .main-mini-combat-hud {
+  margin: -8px;
+  margin-bottom: 10px;
+}
+.ars-combat-hud .mini-weapon-list .noAmmoLeft {
+  opacity: 0.5;
+}
+.ars-combat-hud .mini-combat-hud-subheader {
+  display: flex;
+  background-color: var(--ars_purple_darker);
+  font-size: 0.85em;
+}
+.ars-combat-hud .specials-group {
+  color: white;
+  overflow-wrap: break-word;
+  /* Allows the text to wrap onto the next line */
+}
+.ars-combat-hud .specials-group .mini-hud-sa {
+  padding: 8px 0px 2px 8px;
+}
+.ars-combat-hud .specials-group .mini-hud-sd,
+.ars-combat-hud .specials-group .mini-hud-attack-track {
+  padding: 8px 0px 2px 8px;
+}
+.ars-combat-hud .mini-hud-sdsa-features .specials-group {
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  padding: 5px;
+}
+.ars-combat-hud .mini-hud-effect {
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  padding: 3px;
+}
+.ars-combat-hud .mini-hud-effect .effect {
+  margin-left: 8px;
+}
+.ars-combat-hud .mini-hud-effect .effect-content {
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ars-combat-hud .mini-hud-effect .effect-content:hover img {
+  transform: scale(1.3);
+  /* Scale the icon to 130% of its size */
+  transition: transform 0.3s ease;
+  /* Smooth transition for the transform */
+}
+.ars-combat-hud .mini-hud-effect .effect-image {
+  flex: 0 0 24px;
+  height: 24px;
+  background-size: 24px;
+  border: none;
+  flex-shrink: 1;
+  margin-right: 6px;
+}
+.ars-combat-hud .action-buttons-menu {
+  display: flex;
+  flex-direction: row;
+  flex-flow: wrap;
+}
+.ars-combat-hud .action-buttons-menu .vertical-bar {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  overflow: hidden;
+  width: 20px;
+  /* Width of the bar */
+  background-color: var(--ars_navy);
+  font-size: var(--font-size-12);
+  color: white;
+  /* Text color */
+  height: 50px;
+  writing-mode: vertical-lr;
+  /* Make text vertical */
+  transform: rotate(180deg);
+  /* Flip text to be readable bottom to top */
+}
+.ars-combat-hud .action-buttons-menu legend {
+  color: white;
+  background-color: var(--ars_red_dark);
+  font-size: var(--font-size-12);
+  margin-bottom: 5px;
+}
+.ars-combat-hud .action-buttons-menu .item-titles {
+  padding: 0;
+}
+.ars-combat-hud .action-buttons-menu .mini-action-button {
+  padding: 1px;
+  margin: 1px;
+  height: 50px;
+  width: 100%;
+  word-wrap: break-word;
+  border: 0.5px solid #fff;
+  overflow: hidden;
+  border-radius: 5px;
+}
+.ars-combat-hud .action-buttons-menu .mini-action-button .memorization-slot {
+  border: none;
+}
+.ars-combat-hud .action-buttons-menu li.mini-action {
+  height: 50px;
+  width: 50px;
+  border-radius: 5px;
+}
+.ars-combat-hud .action-buttons-menu li.mini-action:hover, .ars-combat-hud .action-buttons-menu li.mini-action:focus {
+  transform: scale(1.2);
+  cursor: pointer;
+}
+.ars-combat-hud .action-buttons-menu .hud-mini-popup {
+  background-color: black;
+  padding: 1px;
+  margin: 2px;
+}
+.ars-combat-hud .action-buttons-menu .memorization-slot {
+  border: none;
+  margin: 0px;
+}
+.ars-combat-hud .action-buttons-menu .mini-actions-list .mini-action .action-name,
+.ars-combat-hud .action-buttons-menu .item-name {
+  color: #fff;
+  background: var(--color-border-dark-1);
+  background-color: rgba(0, 0, 0, 0.5);
+  /* Grey background with 50% transparency */
+  position: relative;
+  overflow: hidden;
+  max-height: 36px;
+  font-size: 0.98em;
+}
+.ars-combat-hud .action-buttons-menu .hud-actions {
+  pointer-events: all;
+}
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons {
+  margin-bottom: 4px;
+  color: white;
+  border: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: left;
+  align-items: center;
+  gap: 1px;
+  margin: auto;
+  list-style: none;
+}
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .with-background-image {
+  background-size: 100%;
+}
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .with-background-image .item-name {
+  text-shadow: 0 0 3px #ffffff;
+}
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .no-image {
+  color: black;
+  background-color: rgb(194, 192, 192);
+  -webkit-text-stroke: 0.25px white;
+}
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .no-image .item-name {
+  text-shadow: 0 0 3px #918c8c;
+}
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .action-name {
+  border: 0.5px solid #666;
+  background-color: rgba(0, 0, 0, 0.25);
+  /* black background with 25% transparency */
+  text-align: center;
+  font-size: 0.7em;
+}
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .mini-action-init,
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .mini-action-delayturn,
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .mini-action-endturn {
+  position: relative;
+  background-color: var(--ars_purple_darker);
+}
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .mini-action-init i,
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .mini-action-delayturn i,
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .mini-action-endturn i {
+  position: absolute;
+  font-size: 32px;
+  top: 2px;
+}
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .initiative-control.roll {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: pulseAnimation 2s;
+  animation-iteration-count: 3;
+}
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .initiative-control.end-turn {
+  animation: combinedPulseFlashEffect 4s;
+  animation-iteration-count: 3;
+}
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .initiative-control:hover i {
+  transform: scale(1.5);
+  /* Scale the icon to 130% of its size */
+  transition: transform 0.3s ease;
+  /* Smooth transition for the transform */
+}
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .mini-action-init i {
+  color: rgb(2, 155, 65);
+  font-size: 32px;
+  left: 7px;
+}
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .mini-action-delayturn i {
+  color: rgb(233, 165, 38);
+  font-size: 32px;
+  position: absolute;
+  left: 10px;
+}
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .mini-action-endturn i {
+  color: rgb(250, 0, 0);
+  font-size: 32px;
+  position: absolute;
+  left: 10px;
+}
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .mini-action-init .item-name,
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .mini-action-endturn .item-name {
+  top: 22px;
+  height: auto;
+}
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .mini-action-delayturn .item-name {
+  top: 34px;
+  height: auto;
+}
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .noCharges {
+  opacity: 0.5;
+}
+
+.dialog .dialog-content .flexrow {
+  align-items: center;
+}
+.dialog .dialog-content select {
+  width: 98%;
+  padding-top: 1px;
+  padding-bottom: 1px;
+  margin-left: 2px;
+  margin-right: 2px;
+}
+.dialog .dialog-content .dialog-icon {
+  flex-basis: 25px;
+  flex-grow: 0;
+  font-size: 0.99em;
+  margin-right: 5px;
+}
+.dialog .dialog-content .dialog-icon img {
+  vertical-align: middle;
+}
+.dialog input[type=number]::-webkit-inner-spin-button {
+  -webkit-appearance: auto;
+  opacity: 1;
+}
+.dialog input[name=modifier] {
+  margin-left: 2px;
+  width: 35%;
+}
+
+.attack_dialog .lbl_attack_dialog {
+  background: #fff;
+  border: 1px solid var(--ars_navy);
+  margin-bottom: 4px;
+}
+
+.item-form {
+  font-family: "Arial", "Sans-serif";
+}
+
+.action-sheet > section > form > section > div.short-editor > div > div {
+  min-height: 150px;
+}
+
+form .form-group.stacked > div {
+  flex-shrink: 1;
+}
+
+.editor {
+  height: 100%;
+  margin: 5px;
+}
+.editor .editor-content {
+  min-height: 300px;
+}
+
+.tox .tox-editor-container {
+  background: #fff;
+}
+.tox .tox-edit-area {
+  padding: 0 4px;
+}
+
+#item-browser-sheet .search-filters-box {
+  border-radius: 6px;
+}
+#item-browser-sheet .item-header,
+#item-browser-sheet .filter-titles {
+  text-transform: uppercase;
+}
+#item-browser-sheet .item-browser-sheet {
+  padding: 6px;
+}
+#item-browser-sheet .filter-item-type,
+#item-browser-sheet .filter-source {
+  flex-shrink: 1;
+}
+#item-browser-sheet .item-filter-value,
+#item-browser-sheet .item-filter-header,
+#item-browser-sheet .filter-name,
+#item-browser-sheet .item-weapon,
+#item-browser-sheet .item-item,
+#item-browser-sheet .item-wt,
+#item-browser-sheet .item-level,
+#item-browser-sheet .item-ac,
+#item-browser-sheet .item-skill,
+#item-browser-sheet .item-weapon-type {
+  margin-right: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#item-browser-sheet .filter-name {
+  flex-grow: 3;
+}
+#item-browser-sheet .item-filter-header {
+  text-transform: uppercase;
+}
+#item-browser-sheet .item-filter-level,
+#item-browser-sheet .item-filter-header-level,
+#item-browser-sheet .item-wt,
+#item-browser-sheet .item-cost {
+  text-align: center;
+}
+#item-browser-sheet .item-list-controls {
+  flex: 0 0 53px;
+  flex-grow: 0;
+  flex-shrink: 0;
+  text-align: right;
+}
+#item-browser-sheet .rollable:hover, #item-browser-sheet .rollable:focus {
+  cursor: pointer;
+  text-shadow: 0 0 8px red;
+}
+#item-browser-sheet .filter-search {
+  flex-basis: 25px;
+  flex-grow: 0;
+  text-align: center;
+}
+#item-browser-sheet .filter-search:hover, #item-browser-sheet .filter-search:focus {
+  cursor: pointer;
+  text-shadow: 0 0 8px red;
+}
+
+.effect-change input,
+.effect-change select {
+  min-width: 100px;
+}
+.effect-change textarea {
+  min-width: 150px;
+  width: 150px;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.changes-list .effect-change {
+  align-items: flex-start !important;
+}
+
+.effect-change.effects-header {
+  overflow: hidden;
+}
+
+.resource-label {
+  font-weight: normal;
+}
+
+.resource-label-ability {
+  font-weight: normal;
+  text-transform: uppercase;
+  font-size: 1.5em;
+}
+
+.resource-numberfield {
+  font-size: 1.4em;
+  width: 38px;
+  padding: 0px;
+  text-align: center;
+  background-color: #fafafa;
+}
+
+input.resource-percent {
+  font-size: 0.5em;
+  width: 25px;
+  padding: 3px;
+  text-align: right;
+}
+
+.resource-number {
+  font-size: 1.4em;
+  width: 30px;
+  padding: 0px;
+  text-align: center;
+}
+
+.resource-title {
+  font-weight: normal;
+  text-align: center;
+}
+
+.resource-number-field {
+  flex-basis: 50px;
+  flex-grow: 0;
+  text-align: center;
+  font-size: 0.99em;
+}
+.resource-number-field input {
+  margin: 0px 0;
+  border-bottom: none;
+}
+
+.selected_item {
+  background-color: #82ab82 !important;
+}
+
+.item-magic-checks,
+.power-telepathic-types {
+  flex: 0 0 24px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.sheet.item {
+  min-width: 500px;
+  min-height: 470px;
+}
+.sheet.item select {
+  width: 97%;
+  padding-top: 1px;
+  padding-bottom: 1px;
+  margin-left: 2px;
+  margin-right: 2px;
+}
+.sheet.item .item-skill-modifier-column.li {
+  border: 1px groove black;
+}
+.sheet.item .item-check-label {
+  margin-top: auto;
+  margin-bottom: auto;
+  margin-right: 5px;
+}
+.sheet.item .skill-mod-field {
+  flex-basis: 60px;
+  flex-grow: 0;
+  text-align: center;
+  font-size: 0.99em;
+}
+.sheet.item .skill-mod-field input {
+  margin: 3px 0;
+  border-bottom: none;
+}
+.sheet.item .weapon-ammo-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* Ensuring the label spans the full width of its container */
+  width: 100%;
+}
+.sheet.item .weapon-ammo-label input.weapon-ammo-infinite {
+  width: 12px;
+  height: 10px;
+  margin-left: auto;
+  /* This pushes the checkbox to the far right */
+}
+
+.icon-row .icon {
+  border: 0px;
+  filter: brightness(0);
+}
+
+.sheet-body .item-header-weapon {
+  text-align: center;
+  padding: 0;
+  font-weight: normal;
+}
+
+.item-list.combat-memorization-block > li {
+  padding: 4px;
+  font-size: 0.85em;
+  border-radius: 6px;
+  margin-bottom: 2px;
+  box-shadow: 6px 8px 8px rgba(0, 0, 0, 0.2);
+}
+
+.item-titles,
+.item-list {
+  list-style: none;
+  margin: 0px;
+  padding: 1px 0;
+}
+.item-titles #context-menu li.context-item,
+.item-list #context-menu li.context-item {
+  background: #23221d;
+  background-color: #23221d;
+}
+.item-titles li:nth-of-type(odd),
+.item-list li:nth-of-type(odd) {
+  background-color: rgba(223, 223, 223, 0.712);
+}
+.item-titles li:nth-of-type(even),
+.item-list li:nth-of-type(even) {
+  background-color: rgba(201, 201, 198, 0.76);
+}
+.item-titles .item-container-collapsed,
+.item-list .item-container-collapsed {
+  flex: 0 0 8px;
+  height: 8px;
+  background-size: 8px;
+  border: none;
+  margin-right: 1px;
+  flex-shrink: 1;
+}
+.item-titles .memslot-collapse,
+.item-list .memslot-collapse {
+  margin: auto;
+}
+.item-titles .memslot-expanded,
+.item-list .memslot-expanded {
+  margin-bottom: 10px;
+}
+.item-titles .initiative-roll-speed,
+.item-list .initiative-roll-speed {
+  flex-grow: 0;
+  flex-basis: 25px;
+}
+.item-titles .in-container,
+.item-list .in-container {
+  margin-left: 10px;
+}
+.item-titles .in-container li:nth-of-type(odd),
+.item-list .in-container li:nth-of-type(odd) {
+  background-color: rgb(179, 179, 179);
+}
+.item-titles .in-container li:nth-of-type(even),
+.item-list .in-container li:nth-of-type(even) {
+  background-color: rgb(172, 172, 172);
+}
+.item-titles .in-container li:first-of-type::before,
+.item-list .in-container li:first-of-type::before {
+  height: 50%;
+  top: 0;
+}
+.item-titles .in-container li:last-of-type::after,
+.item-list .in-container li:last-of-type::after {
+  border: none;
+}
+.item-titles .in-container .item,
+.item-list .in-container .item {
+  position: relative;
+}
+.item-titles .in-container .item::before, .item-titles .in-container .item::after,
+.item-list .in-container .item::before,
+.item-list .in-container .item::after {
+  position: absolute;
+  border-left: 1px solid black;
+  top: 0;
+  height: 50%;
+  left: -5px;
+  width: 5px;
+  content: "";
+}
+.item-titles .in-container .item::before,
+.item-list .in-container .item::before {
+  border-bottom: 1px solid black;
+  top: 0;
+}
+.item-titles .in-container .item::after,
+.item-list .in-container .item::after {
+  top: 50%;
+}
+.item-titles .item-header,
+.item-list .item-header {
+  font-weight: normal;
+  font-size: var(--font-size-13);
+  background: var(--ars_purple_dark);
+  padding: 3px 0px 3px 6px;
+  color: white;
+}
+.item-titles .item-subheader,
+.item-list .item-subheader {
+  font-weight: bold;
+  font-size: var(--font-size-12);
+  margin-top: 5px;
+}
+.item-titles .item,
+.item-list .item {
+  height: 25px;
+  line-height: 24px;
+  padding: 1px 0;
+  border-bottom: 1px solid #bbb;
+}
+.item-titles .item .item-name,
+.item-list .item .item-name {
+  flex: 2;
+  margin: 0;
+  overflow: hidden;
+  font-size: 1.01em;
+  text-align: left;
+  align-items: center;
+}
+.item-titles .item .item-check-label .item-name,
+.item-list .item .item-check-label .item-name {
+  cursor: pointer;
+}
+.item-titles .item .item-check-label .item-name.rollable:hover .item-image,
+.item-list .item .item-check-label .item-name.rollable:hover .item-image {
+  background-image: url("../../icons/svg/d20-grey.svg") !important;
+}
+.item-titles .item .item-check-label .item-name.rollable .item-image:hover,
+.item-list .item .item-check-label .item-name.rollable .item-image:hover {
+  background-image: url("../../icons/svg/d20-black.svg") !important;
+}
+.item-titles .item .item-image,
+.item-list .item .item-image {
+  flex: 0 0 24px;
+  height: 24px;
+  background-size: 24px;
+  border: none;
+  margin-right: 5px;
+  margin-top: 1px;
+  flex-shrink: 1;
+  border-radius: 5px;
+}
+.item-titles .item .icon-row .tooltip,
+.item-list .item .icon-row .tooltip {
+  position: relative;
+  display: inline-block;
+}
+.item-titles .item .icon-row .tooltip .tooltip-text,
+.item-list .item .icon-row .tooltip .tooltip-text {
+  visibility: hidden;
+  background-color: black;
+  color: white;
+  text-align: center;
+  border-radius: 3px;
+  padding: 2px 2px;
+  position: absolute;
+  z-index: 1;
+}
+.item-titles .item .icon-row .tooltip:hover .tooltip-text,
+.item-list .item .icon-row .tooltip:hover .tooltip-text {
+  visibility: visible;
+}
+.item-titles li.item:hover,
+.item-titles .item-entry:hover,
+.item-list li.item:hover,
+.item-list .item-entry:hover {
+  background-color: var(--ars_yellow);
+  transition: all 0.3s ease;
+  transform: scale(1.01);
+  /* Slightly increases the size */
+}
+
+.item .item-header-input .short-number,
+.item .item-header-titles .short-number {
+  flex-shrink: 1;
+}
+.item .item-header-input .short-text,
+.item .item-header-titles .short-text {
+  flex-shrink: 2;
+}
+.item .item-header-input .longer-number,
+.item .item-header-titles .longer-number {
+  flex-grow: 2;
+}
+
+.inventory .item-location {
+  flex-basis: 25px;
+  flex-grow: 0;
+  text-align: center;
+  align-items: center;
+}
+.inventory .item-quantity-control {
+  border: 1px solid rgb(184, 184, 184);
+  border-radius: 5px;
+  height: 27px;
+}
+.inventory .item-boolean {
+  flex-basis: 15px;
+  flex-grow: 0;
+  text-align: center;
+  align-items: center;
+}
+.inventory .item-boolean .item-magic,
+.inventory .item-boolean .item-identified {
+  font-size: 0.85em;
+}
+.inventory .item-name {
+  flex: 2;
+  margin: 0;
+  overflow: hidden;
+  font-size: 1.01em;
+  text-align: left;
+  align-items: center;
+}
+.inventory .magic {
+  color: darkblue;
+}
+.inventory .gm-unidentified {
+  color: red;
+}
+
+.short-field {
+  flex-basis: 25px;
+  flex-grow: 0;
+  text-align: center;
+  font-size: 0.99em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.short-field.quantity {
+  display: flex;
+}
+.short-field.quantity input {
+  margin: 3px 0;
+  border-bottom: none;
+}
+
+.medium-field {
+  flex-basis: 55px;
+  flex-grow: 0;
+  text-align: center;
+  font-size: 0.99em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.medium-field.quantity {
+  display: flex;
+}
+.medium-field.quantity input {
+  margin: 3px 0;
+  border-bottom: none;
+}
+
+a.item-control.item-create {
+  margin-left: 5px;
+}
+
+.item-context-controls {
+  flex: 0 0 50px;
+  font-size: 1.5em;
+  text-align: center;
+  cursor: pointer;
+}
+
+.modify-context-menu {
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  /* Rounded borders */
+  background-color: white;
+  position: absolute;
+  z-index: 1000;
+}
+.modify-context-menu .action {
+  border-radius: 10px;
+  /* Rounded borders */
+  padding: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.modify-context-menu .action:hover {
+  transform: scale(1.1);
+  /* Slightly increases the size */
+  background-color: #f0f0f0;
+}
+
+.item-controls {
+  flex: 0 0 50px;
+  text-align: right;
+}
+
+.item-controls.effect-controls {
+  flex: 0 0 60px;
+}
+
+.item-spell {
+  font-size: 1.01em;
+}
+.item-spell .spell-details-input {
+  flex-grow: 2;
+}
+.item-spell .spell-details-block {
+  padding: 3px;
+}
+.item-spell .spell-component-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  grid-auto-rows: minmax(10px, auto);
+  width: 50px;
+}
+.item-spell .spell-component {
+  font-size: 0.99em;
+  margin: auto;
+  width: 15px;
+  height: 15px;
+  text-align: center;
+  align-content: center;
+}
+
+.item-spell {
+  border: 1px groove;
+  border-radius: 5px;
+  margin-top: 1px;
+  margin-bottom: 1px;
+  margin-right: 2px;
+  margin-left: 2px;
+}
+
+.trade-item .item-image {
+  flex-basis: 25px;
+  flex-grow: 0;
+  font-size: 0.99em;
+  padding-right: 3px;
+}
+.trade-item .item-image img {
+  vertical-align: middle;
+  border: none;
+}
+
+.npc .npc-sheet-header {
+  flex: 0 0 64px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  margin-bottom: 2px;
+}
+.npc .npc-sheet-header img.npc-profile-img {
+  flex: 0 0 64px;
+  height: 64px;
+  width: 64px;
+  margin-right: 10px;
+}
+.npc .npc-label {
+  font-weight: bold;
+  text-transform: uppercase;
+}
+.npc .npc-sheet {
+  padding: 0px;
+  margin: 0px;
+}
+.npc .npc-th {
+  text-align: left;
+  font-weight: bold;
+}
+.npc .npc-data-label {
+  border: 0.5px groove;
+  font-weight: bold;
+  margin-top: 0.5px;
+  margin-bottom: 0px;
+  margin-right: 1px;
+  margin-left: 1px;
+  padding-left: 2px;
+}
+.npc .createspelllist-control .flexrow,
+.npc .createactionlist-control .flexrow {
+  display: flex;
+  align-items: center;
+  margin-bottom: 5px;
+}
+.npc .createspelllist-control .label-control,
+.npc .createactionlist-control .label-control {
+  flex: 0 0 50px;
+  /* Fixed width for label */
+  padding-right: 5px;
+  text-align: right;
+  white-space: nowrap;
+  /* Prevents the label from wrapping */
+}
+.npc .createspelllist-control .label-control-custom,
+.npc .createactionlist-control .label-control-custom {
+  flex: 0 0 80px;
+  /* Fixed width for label */
+  padding-right: 5px;
+  text-align: left;
+  white-space: nowrap;
+  /* Prevents the label from wrapping */
+}
+.npc .createspelllist-control .input-control,
+.npc .createactionlist-control .input-control {
+  flex: 1;
+  /* Takes up the remaining space */
+  margin-left: 5px;
+}
+.npc .createspelllist-control .createspelllist-button,
+.npc .createspelllist-control .createactions-button,
+.npc .createactionlist-control .createspelllist-button,
+.npc .createactionlist-control .createactions-button {
+  cursor: pointer;
+  margin-top: 10px;
+  width: 100%;
+  /* Optional: Makes the button extend full width */
+}
+
+td.npc-data-input,
+td.npc-data-label,
+th.npc-data-input,
+th.npc-data-label {
+  padding: 0px;
+}
+
+.merchant label {
+  padding-right: 3px;
+  padding-left: 3px;
+}
+.merchant .item {
+  overflow: hidden;
+}
+.merchant .rollable:hover, .merchant .rollable:focus {
+  cursor: pointer;
+  text-shadow: 0 0 8px red;
+}
+.merchant .merchant-controls {
+  flex: 0 0 53px;
+  flex-grow: 0;
+  flex-shrink: 0;
+  text-align: right;
+}
+.merchant .merchant-information {
+  font-size: 1.5em;
+}
+.merchant .item-quantity-control {
+  margin: auto;
+  border: 1px inset rgb(184, 184, 184);
+  border-radius: 5px;
+}
+.merchant .outlined-text {
+  color: white;
+  text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000, -3px -3px 0 #000, 3px -3px 0 #000, -3px 3px 0 #000, 3px 3px 0 #000;
+  font: bolder;
+  background-size: cover;
+}
+
+.character select,
+.npc select,
+.lootable select {
+  width: 100%;
+  padding-top: 1px;
+  padding-bottom: 1px;
+  margin-left: 2px;
+  margin-right: 2px;
+}
+.character .rollable:hover, .character .rollable:focus,
+.npc .rollable:hover,
+.npc .rollable:focus,
+.lootable .rollable:hover,
+.lootable .rollable:focus {
+  cursor: pointer;
+  text-shadow: 0 0 8px red;
+}
+.character .sheet-header h1.character-name,
+.npc .sheet-header h1.character-name,
+.lootable .sheet-header h1.character-name {
+  width: 100%;
+  height: 100%;
+}
+.character .sheet-header h1.character-name input,
+.npc .sheet-header h1.character-name input,
+.lootable .sheet-header h1.character-name input {
+  width: 95%;
+  height: 100%;
+}
+.character .tab.main,
+.character .tab.attributes,
+.npc .tab.main,
+.npc .tab.attributes,
+.lootable .tab.main,
+.lootable .tab.attributes {
+  text-align: left;
+}
+.character .tab.main .ability-grid-container,
+.character .tab.main .character-main-block,
+.character .tab.attributes .ability-grid-container,
+.character .tab.attributes .character-main-block,
+.npc .tab.main .ability-grid-container,
+.npc .tab.main .character-main-block,
+.npc .tab.attributes .ability-grid-container,
+.npc .tab.attributes .character-main-block,
+.lootable .tab.main .ability-grid-container,
+.lootable .tab.main .character-main-block,
+.lootable .tab.attributes .ability-grid-container,
+.lootable .tab.attributes .character-main-block {
+  padding: 8px;
+}
+.character .tab.main .character-main-block,
+.character .tab.attributes .character-main-block,
+.npc .tab.main .character-main-block,
+.npc .tab.attributes .character-main-block,
+.lootable .tab.main .character-main-block,
+.lootable .tab.attributes .character-main-block {
+  padding: 0px;
+  margin: 0px;
+}
+.character .tab.main .ability-save-grid,
+.character .tab.attributes .ability-save-grid,
+.npc .tab.main .ability-save-grid,
+.npc .tab.attributes .ability-save-grid,
+.lootable .tab.main .ability-save-grid,
+.lootable .tab.attributes .ability-save-grid {
+  display: grid;
+  grid-template-rows: 1fr;
+  grid-template-columns: 1fr 21%;
+  gap: 0px;
+  height: 100%;
+}
+.character .tab.main .ability-tables,
+.character .tab.attributes .ability-tables,
+.npc .tab.main .ability-tables,
+.npc .tab.attributes .ability-tables,
+.lootable .tab.main .ability-tables,
+.lootable .tab.attributes .ability-tables {
+  grid-row-start: 1;
+  grid-column-start: 1;
+  grid-row-end: 2;
+  grid-column-end: 2;
+  margin: 1px;
+  padding: 1px;
+}
+.character .tab.main .save-stats,
+.character .tab.attributes .save-stats,
+.npc .tab.main .save-stats,
+.npc .tab.attributes .save-stats,
+.lootable .tab.main .save-stats,
+.lootable .tab.attributes .save-stats {
+  grid-row-start: 1;
+  grid-column-start: 2;
+  grid-row-end: 2;
+  grid-column-end: 3;
+  margin: 1px;
+  padding: 1px;
+}
+.character .tab.main .save-stats .save-label,
+.character .tab.attributes .save-stats .save-label,
+.npc .tab.main .save-stats .save-label,
+.npc .tab.attributes .save-stats .save-label,
+.lootable .tab.main .save-stats .save-label,
+.lootable .tab.attributes .save-stats .save-label {
+  text-align: center;
+  font-weight: 700;
+  flex-grow: 0;
+  grid-row-start: 1;
+  grid-column-start: 1;
+  grid-row-end: 2;
+  grid-column-end: 2;
+  margin: 1px;
+  padding: 1px;
+}
+.character .tab.main .save-stats .save-value,
+.character .tab.attributes .save-stats .save-value,
+.npc .tab.main .save-stats .save-value,
+.npc .tab.attributes .save-stats .save-value,
+.lootable .tab.main .save-stats .save-value,
+.lootable .tab.attributes .save-stats .save-value {
+  font-weight: normal;
+  text-align: center;
+  border: 2px solid black;
+  border-radius: 12px;
+  padding: 2px;
+  grid-row-start: 1;
+  grid-column-start: 2;
+  grid-row-end: 2;
+  grid-column-end: 3;
+  margin: 1px;
+  padding: 1px;
+}
+.character .tab.main .save-box,
+.character .tab.attributes .save-box,
+.npc .tab.main .save-box,
+.npc .tab.attributes .save-box,
+.lootable .tab.main .save-box,
+.lootable .tab.attributes .save-box {
+  display: grid;
+  grid-template-rows: 1fr;
+  grid-template-columns: 1fr 1fr;
+  gap: 0px;
+}
+.character .tab.main .save-box .saves-recalculate,
+.character .tab.attributes .save-box .saves-recalculate,
+.npc .tab.main .save-box .saves-recalculate,
+.npc .tab.attributes .save-box .saves-recalculate,
+.lootable .tab.main .save-box .saves-recalculate,
+.lootable .tab.attributes .save-box .saves-recalculate {
+  text-align: right;
+}
+.character .tab.main .flexcol,
+.character .tab.attributes .flexcol,
+.npc .tab.main .flexcol,
+.npc .tab.attributes .flexcol,
+.lootable .tab.main .flexcol,
+.lootable .tab.attributes .flexcol {
+  padding: 1px;
+}
+.character .tab.main .flexrow,
+.character .tab.attributes .flexrow,
+.npc .tab.main .flexrow,
+.npc .tab.attributes .flexrow,
+.lootable .tab.main .flexrow,
+.lootable .tab.attributes .flexrow {
+  padding: 1px;
+}
+.character .tab.main .resource,
+.character .tab.attributes .resource,
+.npc .tab.main .resource,
+.npc .tab.attributes .resource,
+.lootable .tab.main .resource,
+.lootable .tab.attributes .resource {
+  flex-grow: 2;
+  border-bottom: 1px solid;
+}
+.character .tab.main .resource-input,
+.character .tab.attributes .resource-input,
+.npc .tab.main .resource-input,
+.npc .tab.attributes .resource-input,
+.lootable .tab.main .resource-input,
+.lootable .tab.attributes .resource-input {
+  height: 18px;
+  border: none;
+  border-bottom: 1px solid;
+}
+.character .tab.main label.ability-score,
+.character .tab.attributes label.ability-score,
+.npc .tab.main label.ability-score,
+.npc .tab.attributes label.ability-score,
+.lootable .tab.main label.ability-score,
+.lootable .tab.attributes label.ability-score {
+  font-size: 1.01em;
+}
+.character .tab.main label,
+.character .tab.attributes label,
+.npc .tab.main label,
+.npc .tab.attributes label,
+.lootable .tab.main label,
+.lootable .tab.attributes label {
+  font-size: 0.99em;
+  font-weight: 600;
+}
+.character .tab.main select,
+.character .tab.attributes select,
+.npc .tab.main select,
+.npc .tab.attributes select,
+.lootable .tab.main select,
+.lootable .tab.attributes select {
+  height: 100%;
+}
+.character .tab.main .ability-tables,
+.character .tab.attributes .ability-tables,
+.npc .tab.main .ability-tables,
+.npc .tab.attributes .ability-tables,
+.lootable .tab.main .ability-tables,
+.lootable .tab.attributes .ability-tables {
+  text-align: center;
+}
+.character .tab.main .ability-tables .ability-label,
+.character .tab.attributes .ability-tables .ability-label,
+.npc .tab.main .ability-tables .ability-label,
+.npc .tab.attributes .ability-tables .ability-label,
+.lootable .tab.main .ability-tables .ability-label,
+.lootable .tab.attributes .ability-tables .ability-label {
+  text-transform: uppercase;
+}
+.character .tab.main .ability-tables .ability-score input,
+.character .tab.attributes .ability-tables .ability-score input,
+.npc .tab.main .ability-tables .ability-score input,
+.npc .tab.attributes .ability-tables .ability-score input,
+.lootable .tab.main .ability-tables .ability-score input,
+.lootable .tab.attributes .ability-tables .ability-score input {
+  align-items: center;
+  font-size: 1.4em;
+  width: 38px;
+  padding: 0px;
+  background-color: #fafafa;
+}
+.character .tab.main .ability-tables table,
+.character .tab.attributes .ability-tables table,
+.npc .tab.main .ability-tables table,
+.npc .tab.attributes .ability-tables table,
+.lootable .tab.main .ability-tables table,
+.lootable .tab.attributes .ability-tables table {
+  padding: 0px;
+  margin: 0px;
+}
+.character .tab.main .ability-tables tr,
+.character .tab.attributes .ability-tables tr,
+.npc .tab.main .ability-tables tr,
+.npc .tab.attributes .ability-tables tr,
+.lootable .tab.main .ability-tables tr,
+.lootable .tab.attributes .ability-tables tr {
+  border-top: none;
+}
+.character .tab.main .ability-tables .fields,
+.character .tab.attributes .ability-tables .fields,
+.npc .tab.main .ability-tables .fields,
+.npc .tab.attributes .ability-tables .fields,
+.lootable .tab.main .ability-tables .fields,
+.lootable .tab.attributes .ability-tables .fields {
+  padding: 4px;
+  font-size: smaller;
+}
+.character .tab.main .ability-tables .fields tr:nth-of-type(odd),
+.character .tab.attributes .ability-tables .fields tr:nth-of-type(odd),
+.npc .tab.main .ability-tables .fields tr:nth-of-type(odd),
+.npc .tab.attributes .ability-tables .fields tr:nth-of-type(odd),
+.lootable .tab.main .ability-tables .fields tr:nth-of-type(odd),
+.lootable .tab.attributes .ability-tables .fields tr:nth-of-type(odd) {
+  background-color: rgba(223, 223, 223, 0.712);
+}
+.character .tab.main .ability-tables .fields tr:nth-of-type(even),
+.character .tab.attributes .ability-tables .fields tr:nth-of-type(even),
+.npc .tab.main .ability-tables .fields tr:nth-of-type(even),
+.npc .tab.attributes .ability-tables .fields tr:nth-of-type(even),
+.lootable .tab.main .ability-tables .fields tr:nth-of-type(even),
+.lootable .tab.attributes .ability-tables .fields tr:nth-of-type(even) {
+  background-color: rgba(201, 201, 198, 0.76);
+}
+.character .tab.main .ability-tables th,
+.character .tab.attributes .ability-tables th,
+.npc .tab.main .ability-tables th,
+.npc .tab.attributes .ability-tables th,
+.lootable .tab.main .ability-tables th,
+.lootable .tab.attributes .ability-tables th {
+  padding: 0px;
+  margin: 0px;
+}
+.character .tab.main .ability-tables th .percent,
+.character .tab.attributes .ability-tables th .percent,
+.npc .tab.main .ability-tables th .percent,
+.npc .tab.attributes .ability-tables th .percent,
+.lootable .tab.main .ability-tables th .percent,
+.lootable .tab.attributes .ability-tables th .percent {
+  width: 10%;
+}
+.character .tab.main .ability-tables td,
+.character .tab.attributes .ability-tables td,
+.npc .tab.main .ability-tables td,
+.npc .tab.attributes .ability-tables td,
+.lootable .tab.main .ability-tables td,
+.lootable .tab.attributes .ability-tables td {
+  border: 1px groove black;
+  border-bottom: none;
+  padding: 0px;
+  margin: 0px;
+}
+.character .tab.main .ability-tables td input.percent,
+.character .tab.attributes .ability-tables td input.percent,
+.npc .tab.main .ability-tables td input.percent,
+.npc .tab.attributes .ability-tables td input.percent,
+.lootable .tab.main .ability-tables td input.percent,
+.lootable .tab.attributes .ability-tables td input.percent {
+  border: none;
+  border-bottom: 1px solid;
+  font-weight: 200;
+  width: 40px;
+  padding: 1px;
+}
+.character .tab.main .ability-tables td .percent,
+.character .tab.attributes .ability-tables td .percent,
+.npc .tab.main .ability-tables td .percent,
+.npc .tab.attributes .ability-tables td .percent,
+.lootable .tab.main .ability-tables td .percent,
+.lootable .tab.attributes .ability-tables td .percent {
+  width: 10%;
+}
+.character .weapon-block .noAmmoLeft,
+.npc .weapon-block .noAmmoLeft,
+.lootable .weapon-block .noAmmoLeft {
+  opacity: 0.5;
+}
+.character .combat-stats,
+.npc .combat-stats,
+.lootable .combat-stats {
+  font-size: smaller;
+  padding: 8px;
+  overflow: hidden;
+}
+.character .combat-stats .combat-stats-breakdown .flexrow > div,
+.npc .combat-stats .combat-stats-breakdown .flexrow > div,
+.lootable .combat-stats .combat-stats-breakdown .flexrow > div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.character .combat-stats .combat-stats-breakdown > div > div,
+.npc .combat-stats .combat-stats-breakdown > div > div,
+.lootable .combat-stats .combat-stats-breakdown > div > div {
+  padding: 5px;
+}
+.character .combat-stats .underline,
+.npc .combat-stats .underline,
+.lootable .combat-stats .underline {
+  border-bottom: 1px solid black;
+}
+.character .combat-stats .combat-box,
+.npc .combat-stats .combat-box,
+.lootable .combat-stats .combat-box {
+  height: 100%;
+  justify-content: flex-start;
+  align-items: center;
+}
+.character .combat-stats .armor-icon,
+.character .combat-stats .hp-icon,
+.character .combat-stats .movement-icon,
+.character .combat-stats .thaco-icon,
+.character .combat-stats .sword-icon,
+.character .combat-stats .attacks-icon,
+.npc .combat-stats .armor-icon,
+.npc .combat-stats .hp-icon,
+.npc .combat-stats .movement-icon,
+.npc .combat-stats .thaco-icon,
+.npc .combat-stats .sword-icon,
+.npc .combat-stats .attacks-icon,
+.lootable .combat-stats .armor-icon,
+.lootable .combat-stats .hp-icon,
+.lootable .combat-stats .movement-icon,
+.lootable .combat-stats .thaco-icon,
+.lootable .combat-stats .sword-icon,
+.lootable .combat-stats .attacks-icon {
+  margin-right: 3px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100%;
+}
+.character .combat-stats .armor-icon,
+.npc .combat-stats .armor-icon,
+.lootable .combat-stats .armor-icon {
+  background-image: url("icons/general/shield.webp");
+  background-size: 90%;
+}
+.character .combat-stats .hp-icon,
+.npc .combat-stats .hp-icon,
+.lootable .combat-stats .hp-icon {
+  background-image: url("icons/general/heart2.webp");
+  background-size: 100%;
+}
+.character .combat-stats .movement-icon,
+.npc .combat-stats .movement-icon,
+.lootable .combat-stats .movement-icon {
+  background-image: url("icons/general/leather-boot.webp");
+}
+.character .combat-stats .thaco-icon,
+.npc .combat-stats .thaco-icon,
+.lootable .combat-stats .thaco-icon {
+  background-image: url("icons/general/combat.webp");
+}
+.character .combat-stats .sword-icon,
+.npc .combat-stats .sword-icon,
+.lootable .combat-stats .sword-icon {
+  background-image: url("icons/general/attacks.webp");
+}
+.character .combat-stats .attacks-per-round-stats,
+.npc .combat-stats .attacks-per-round-stats,
+.lootable .combat-stats .attacks-per-round-stats {
+  justify-content: center;
+}
+.character .combat-stats .apr-header,
+.npc .combat-stats .apr-header,
+.lootable .combat-stats .apr-header {
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+.character .combat-stats .apr-tracking-controls,
+.npc .combat-stats .apr-tracking-controls,
+.lootable .combat-stats .apr-tracking-controls {
+  margin-top: 5px;
+  font-weight: 600;
+}
+.character .combat-stats .apr-tracking-controls:hover,
+.npc .combat-stats .apr-tracking-controls:hover,
+.lootable .combat-stats .apr-tracking-controls:hover {
+  transform: scale(1.5);
+  transition: transform 0.25;
+}
+.character .combat-stats .apr-remaining-label,
+.npc .combat-stats .apr-remaining-label,
+.lootable .combat-stats .apr-remaining-label {
+  margin-top: 10px;
+}
+.character .combat-stats .hp-value,
+.character .combat-stats .psp-value,
+.character .combat-stats .psi-discipline,
+.character .combat-stats .psi-closed,
+.character .combat-stats .ac-value,
+.character .combat-stats .movement-value,
+.character .combat-stats .thaco-value,
+.character .combat-stats .apr-value,
+.npc .combat-stats .hp-value,
+.npc .combat-stats .psp-value,
+.npc .combat-stats .psi-discipline,
+.npc .combat-stats .psi-closed,
+.npc .combat-stats .ac-value,
+.npc .combat-stats .movement-value,
+.npc .combat-stats .thaco-value,
+.npc .combat-stats .apr-value,
+.lootable .combat-stats .hp-value,
+.lootable .combat-stats .psp-value,
+.lootable .combat-stats .psi-discipline,
+.lootable .combat-stats .psi-closed,
+.lootable .combat-stats .ac-value,
+.lootable .combat-stats .movement-value,
+.lootable .combat-stats .thaco-value,
+.lootable .combat-stats .apr-value {
+  align-self: center;
+  font-size: 2.5em;
+  font-weight: 600;
+}
+.character .combat-stats .variant,
+.character .combat-stats .hp-value,
+.character .combat-stats .ac-value,
+.character .combat-stats .movement-value,
+.character .combat-stats .thaco-value,
+.character .combat-stats .apr-value,
+.npc .combat-stats .variant,
+.npc .combat-stats .hp-value,
+.npc .combat-stats .ac-value,
+.npc .combat-stats .movement-value,
+.npc .combat-stats .thaco-value,
+.npc .combat-stats .apr-value,
+.lootable .combat-stats .variant,
+.lootable .combat-stats .hp-value,
+.lootable .combat-stats .ac-value,
+.lootable .combat-stats .movement-value,
+.lootable .combat-stats .thaco-value,
+.lootable .combat-stats .apr-value {
+  flex-basis: 20px;
+  flex-grow: 0;
+}
+.character .combat-stats label,
+.npc .combat-stats label,
+.lootable .combat-stats label {
+  text-align: center;
+  margin: 4px;
+  height: 50px;
+  flex-basis: 50px;
+  flex-grow: 0;
+  font-weight: normal;
+}
+.character .combat-stats .combat-value,
+.npc .combat-stats .combat-value,
+.lootable .combat-stats .combat-value {
+  text-align: center;
+  border-bottom: 1px solid black;
+  border-right: 1px solid black;
+  font-weight: normal;
+}
+.character .combat-stats .combat-label,
+.npc .combat-stats .combat-label,
+.lootable .combat-stats .combat-label {
+  padding: 4px;
+  border-right: 1px solid black;
+  font-size: 0.98em;
+  font-weight: 600;
+}
+.character .combat-stats .armor-damage,
+.npc .combat-stats .armor-damage,
+.lootable .combat-stats .armor-damage {
+  margin-top: 3px;
+  padding: 3px;
+}
+.character .combat-stats .armor-damage,
+.character .combat-stats .health-bar,
+.npc .combat-stats .armor-damage,
+.npc .combat-stats .health-bar,
+.lootable .combat-stats .armor-damage,
+.lootable .combat-stats .health-bar {
+  padding-right: 5px;
+}
+.character .combat-stats #progress-container,
+.npc .combat-stats #progress-container,
+.lootable .combat-stats #progress-container {
+  display: block;
+  width: 100%;
+  height: 15px;
+  background-color: white;
+  border-radius: 42px;
+  padding: 1px;
+  padding-right: 1px;
+  box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.2);
+}
+.character .combat-stats #progress-bar,
+.npc .combat-stats #progress-bar,
+.lootable .combat-stats #progress-bar {
+  height: 13px;
+  width: 0;
+  min-width: 5%;
+  background-color: #4caf50;
+  color: white;
+  text-shadow: 1px 1px 2px rgb(0, 0, 0);
+  border-radius: 45px;
+  text-align: center;
+  display: flex;
+  align-content: center;
+  justify-content: center;
+  align-items: center;
+}
+.character .actions-block-list .actionGroup.action-list.noCharges,
+.npc .actions-block-list .actionGroup.action-list.noCharges,
+.lootable .actions-block-list .actionGroup.action-list.noCharges {
+  opacity: 0.5;
+}
+.character .combat-bar,
+.npc .combat-bar,
+.lootable .combat-bar {
+  margin-left: auto;
+  font-size: 0.99em;
+}
+.character .combat-bar .combat-value,
+.npc .combat-bar .combat-value,
+.lootable .combat-bar .combat-value {
+  text-align: center;
+  border-bottom: 1px solid black;
+  border-right: 1px solid black;
+}
+.character .combat-bar .combat-label,
+.npc .combat-bar .combat-label,
+.lootable .combat-bar .combat-label {
+  font-weight: 700;
+}
+.character .combat-bar .bar,
+.npc .combat-bar .bar,
+.lootable .combat-bar .bar {
+  margin: 2px;
+  flex-basis: 20px;
+  flex-grow: 0;
+}
+.character .combat-bar .bar-right,
+.npc .combat-bar .bar-right,
+.lootable .combat-bar .bar-right {
+  margin: 2px;
+  margin-left: auto;
+  flex-basis: 20px;
+  flex-grow: 0;
+}
+.character .combat-bar .initiative-block,
+.npc .combat-bar .initiative-block,
+.lootable .combat-bar .initiative-block {
+  margin-left: 5px;
+  flex-basis: 30px;
+  flex-grow: 0;
+}
+.character .combat-bar .initiative-block .roll-initiative,
+.npc .combat-bar .initiative-block .roll-initiative,
+.lootable .combat-bar .initiative-block .roll-initiative {
+  flex-basis: 30px;
+  flex-grow: 0;
+  font-size: 1.09em;
+}
+.character .combat-bar .initiative-block .roll-initiative:hover, .character .combat-bar .initiative-block .roll-initiative:focus,
+.npc .combat-bar .initiative-block .roll-initiative:hover,
+.npc .combat-bar .initiative-block .roll-initiative:focus,
+.lootable .combat-bar .initiative-block .roll-initiative:hover,
+.lootable .combat-bar .initiative-block .roll-initiative:focus {
+  text-shadow: 0 0 8px red;
+  cursor: pointer;
+}
+.character .matrix-block,
+.npc .matrix-block,
+.lootable .matrix-block {
+  text-align: center;
+  font-size: smaller;
+}
+.character .matrix-block .matrix-label,
+.npc .matrix-block .matrix-label,
+.lootable .matrix-block .matrix-label {
+  font-weight: 700;
+}
+.character .matrix-block .matrix-label .ac-label,
+.npc .matrix-block .matrix-label .ac-label,
+.lootable .matrix-block .matrix-label .ac-label {
+  border-bottom: 1px solid black;
+  border-top: 1px solid black;
+  border-right: 1px solid black;
+}
+.character .matrix-block .matrix-label .roll-label,
+.npc .matrix-block .matrix-label .roll-label,
+.lootable .matrix-block .matrix-label .roll-label {
+  border-bottom: 1px solid black;
+  border-right: 1px solid black;
+}
+.character .matrix-block .ac,
+.character .matrix-block .hit,
+.npc .matrix-block .ac,
+.npc .matrix-block .hit,
+.lootable .matrix-block .ac,
+.lootable .matrix-block .hit {
+  padding: 1px;
+}
+.character .matrix-block .ac,
+.npc .matrix-block .ac,
+.lootable .matrix-block .ac {
+  border-top: 1px solid black;
+  border-left: 1px solid black;
+  border-right: 1px solid black;
+}
+.character .matrix-block .hit,
+.npc .matrix-block .hit,
+.lootable .matrix-block .hit {
+  border: 1px solid black;
+}
+.character .matrix-block > .flexcol,
+.npc .matrix-block > .flexcol,
+.lootable .matrix-block > .flexcol {
+  background: rgba(223, 223, 223, 0.712);
+}
+.character .matrix-block.flexrow .flexcol:hover,
+.npc .matrix-block.flexrow .flexcol:hover,
+.lootable .matrix-block.flexrow .flexcol:hover {
+  background: rgb(56, 54, 54);
+  color: white;
+  scale: 1.3;
+}
+.character .special-attacks-defenses,
+.npc .special-attacks-defenses,
+.lootable .special-attacks-defenses {
+  padding: 5px;
+}
+.character .tab.items,
+.npc .tab.items,
+.lootable .tab.items {
+  font-size: smaller;
+}
+.character .tab.items .currency .coin-value input.coins,
+.npc .tab.items .currency .coin-value input.coins,
+.lootable .tab.items .currency .coin-value input.coins {
+  border: none;
+  border-bottom: 1px solid black;
+}
+.character .tab.proficiencies,
+.npc .tab.proficiencies,
+.lootable .tab.proficiencies {
+  font-size: smaller;
+}
+.character .tab.details,
+.npc .tab.details,
+.lootable .tab.details {
+  font-size: smaller;
+  text-align: center;
+}
+.character .tab.details .effect-list-types,
+.npc .tab.details .effect-list-types,
+.lootable .tab.details .effect-list-types {
+  border-bottom: 1px groove black;
+}
+.character .tab.details .class-list .inactive,
+.npc .tab.details .class-list .inactive,
+.lootable .tab.details .class-list .inactive {
+  opacity: 0.5;
+}
+.character .tab.details .class-list li:nth-of-type(odd),
+.npc .tab.details .class-list li:nth-of-type(odd),
+.lootable .tab.details .class-list li:nth-of-type(odd) {
+  background-color: rgba(223, 223, 223, 0.712);
+}
+.character .tab.details .class-list li:nth-of-type(even),
+.npc .tab.details .class-list li:nth-of-type(even),
+.lootable .tab.details .class-list li:nth-of-type(even) {
+  background-color: rgba(201, 201, 198, 0.76);
+}
+.character .tab.details .class-list .class-active,
+.character .tab.details .class-list .class-level,
+.npc .tab.details .class-list .class-active,
+.npc .tab.details .class-list .class-level,
+.lootable .tab.details .class-list .class-active,
+.lootable .tab.details .class-list .class-level {
+  flex: 0 0 40px;
+  flex-grow: 0;
+}
+.character .tab.details .class-list .class-control,
+.npc .tab.details .class-list .class-control,
+.lootable .tab.details .class-list .class-control {
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 8px;
+  padding-right: 8px;
+  margin-right: 2px;
+  font-weight: bold;
+  color: #ffffff;
+  border: none;
+  border-radius: 30px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+.character .tab.details .class-list .class-control.class-removelevel,
+.npc .tab.details .class-list .class-control.class-removelevel,
+.lootable .tab.details .class-list .class-control.class-removelevel {
+  background-image: linear-gradient(to right, #8a0404 0%, #9e7575 100%);
+}
+.character .tab.details .class-list .class-control.class-addlevel,
+.npc .tab.details .class-list .class-control.class-addlevel,
+.lootable .tab.details .class-list .class-control.class-addlevel {
+  background-image: linear-gradient(to right, #1f8a04 0%, #7d9e75 100%);
+}
+.character .tab.details .class-list .class-control.not-enough-xp,
+.npc .tab.details .class-list .class-control.not-enough-xp,
+.lootable .tab.details .class-list .class-control.not-enough-xp {
+  background-image: linear-gradient(to right, #575757 0%, #bebebe 100%);
+}
+.character .tab.details .class-list .class-addlevel:hover,
+.npc .tab.details .class-list .class-addlevel:hover,
+.lootable .tab.details .class-list .class-addlevel:hover {
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transform: scale(1.1);
+  /* Slightly increases the size */
+  background-image: linear-gradient(to left, #1f8a04 0%, #7d9e75 100%);
+}
+.character .tab.details .class-list .class-removelevel:hover,
+.npc .tab.details .class-list .class-removelevel:hover,
+.lootable .tab.details .class-list .class-removelevel:hover {
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transform: scale(1.1);
+  /* Slightly increases the size */
+}
+.character .tab.details .class-list .class-control.not-enough-xp:hover,
+.npc .tab.details .class-list .class-control.not-enough-xp:hover,
+.lootable .tab.details .class-list .class-control.not-enough-xp:hover {
+  background-image: linear-gradient(to left, #575757 0%, #bebebe 100%);
+}
+.character .tab.description .desc-label,
+.character .tab.description .desc-value,
+.npc .tab.description .desc-label,
+.npc .tab.description .desc-value,
+.lootable .tab.description .desc-label,
+.lootable .tab.description .desc-value {
+  margin-left: 5px;
+  margin-bottom: 5px;
+}
+.character .tab.description .desc-label,
+.npc .tab.description .desc-label,
+.lootable .tab.description .desc-label {
+  flex-basis: 50px;
+  flex-grow: 0;
+  font-weight: 700;
+}
+.character .tab.description .desc-value,
+.npc .tab.description .desc-value,
+.lootable .tab.description .desc-value {
+  flex-grow: 1;
+}
+.character .inventory,
+.npc .inventory,
+.lootable .inventory {
+  min-height: 24px;
+}
+.character .item-location-controls,
+.npc .item-location-controls,
+.lootable .item-location-controls {
+  color: #000;
+  /* Initial color of the icon */
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+.character .item-location-controls:hover,
+.npc .item-location-controls:hover,
+.lootable .item-location-controls:hover {
+  transform: scale(1.5);
+  /* Grow the icon */
+  color: var(--ars_red);
+  /* Change the color of the icon */
+}
+
+.item-damage.text-trunc,
+.item-numatks.text-trunc,
+.item-type.text-trunc {
+  text-align: center;
+}
+
+.items-list.effects-list {
+  text-align: left;
+}
+
+.effect-source {
+  text-align: left;
+}
+
+.item-titles .item,
+.item-list .item {
+  height: 30px !important;
+  line-height: 24px;
+  padding: 1px 0;
+  border-bottom: 1px solid #bbb;
+  border-radius: 6px;
+}
+
+.item-list .ammo-container {
+  margin-left: 10px;
+  margin-bottom: 5px;
+  padding-right: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  overflow: hidden;
+  gap: 1px;
+  /* Spacing between squares */
+  width: 100%;
+}
+.item-list .ammo-label {
+  margin-right: 2px;
+  max-width: 30px;
+  min-width: 30px;
+}
+.item-list .ammo-infinite {
+  font-size: 1.3em;
+}
+.item-list .ammo-square {
+  width: 10px;
+  /* Width of each square */
+  height: 10px;
+  /* Height of each square */
+  background-color: #ddd;
+  /* Color for empty squares */
+  border: 1px solid #aaa;
+  /* Border for squares */
+}
+.item-list .ammo-icon {
+  font-size: 10px;
+  /* Small icon size */
+  color: #444;
+  /* Color for available ammo */
+}
+.item-list .ammo-icon.far {
+  color: #ddd;
+  /* Color for empty ammo slots */
+}
+.item-list .ammo-square.filled {
+  background-color: #444;
+  /* Color for filled squares */
+}
+.item-list .daily-provisions-rest {
+  padding: 2px;
+}
+.item-list .item-provision {
+  /* Start gradient when quantity is less than 7 */
+  /* Solid red for zero quantity */
+}
+.item-list .item-provision .item-quantity-bar-container {
+  font-size: 0.85em;
+  background-color: #b1b1b1;
+  /* Fallback color */
+  border-radius: 3px;
+  width: 100%;
+  overflow: hidden;
+  /* Ensure the gradient doesn't spill out */
+}
+.item-list .item-provision .item-quantity-bar {
+  height: 10px;
+  border-radius: 3px;
+  transition: width 0.3s ease, background 0.3s ease;
+  max-width: 100%;
+  /* Solid green for high quantity */
+  background-color: #4caf50;
+  display: flex;
+  /* Make this a flex container too */
+  justify-content: center;
+  /* Center content horizontally */
+  align-items: center;
+  /* Center content vertically */
+  font-weight: bold;
+}
+.item-list .item-provision .item-quantity-bar[data-quantity="6"],
+.item-list .item-provision .item-quantity-bar[data-quantity="5"] {
+  background: linear-gradient(to right, #f44336, #ffeb3b, #4caf50);
+}
+.item-list .item-provision .item-quantity-bar[data-quantity="4"],
+.item-list .item-provision .item-quantity-bar[data-quantity="3"],
+.item-list .item-provision .item-quantity-bar[data-quantity="2"] {
+  background: linear-gradient(to right, #f44336, #ffeb3b);
+}
+.item-list .item-provision .item-quantity-bar[data-quantity="1"],
+.item-list .item-provision .item-quantity-bar[data-quantity="0"] {
+  background: #f44336;
+}
+.item-list .item-provision .item-quantity-bar[data-quantity="0"] {
+  background-color: #f44336;
+}
+.item-list .item-entry.quantityZero {
+  opacity: 0.35;
+}
+
+.carried-weight.actor-titles.flexrow {
+  height: 30px;
+  display: flex;
+  align-content: center;
+  background: #ebebeb;
+  border-radius: 6px;
+}
+
+.general-header .fas.fa-plus,
+.general-header .sync-owned-spells {
+  float: right;
+  margin-right: 10px;
+  margin-top: 1px;
+}
+
+/* #region advanced search and filtering */
+/* toggle search panel */
+.btn_toggle_search {
+  padding-left: 10px;
+}
+
+.ars_clps_on .btn_toggle_search {
+  display: none;
+}
+
+/* search control generic class */
+.adv_search_control {
+  float: left !important;
+  width: 170px !important;
+  background: white !important;
+  border-radius: 6px !important;
+}
+
+/* advanced search/filtering panel */
+.pnl_search_controls {
+  overflow: hidden;
+  max-height: 30px;
+  margin-bottom: 0px;
+  transition: height;
+  height: 0;
+  transition: height 0.2s ease-in-out;
+}
+
+.pnl_search_controls.open {
+  height: 30px;
+}
+
+/*#endregion*/
+/* #region generic collapsible system */
+.ars_clps {
+  padding-left: 5px;
+}
+
+.ars_clps:before {
+  font-family: "Font Awesome 6 Pro";
+  content: "\f0d7";
+  font-weight: 900;
+  font-size: 1.1em;
+  margin-right: 5px;
+}
+
+.ars_clps.ars_clps_on:before {
+  content: "\f0da";
+}
+
+.ars_clps_container {
+  display: block;
+}
+
+.ars_clps.ars_clps_on + .ars_clps_container {
+  display: none !important;
+}
+
+/* #endregion */
+/* #region misc */
+.prof-details > div {
+  padding: 5px;
+  border-radius: 8px;
+  border: 2px groove var(--color-border-light-highlight);
+}
+
+.ars_clps_container .general-config .flexrow:nth-child(even) {
+  background-color: rgba(223, 223, 223, 0.712);
+}
+
+/* #endregion */
+.check-flavor.dice-flavor {
+  margin-top: 5px;
+  margin-bottom: 5px;
+  padding: 2px;
+}
+
+.check-test,
+.check-roll-label {
+  margin-bottom: 10px;
+}
+
+.sheet-card .spell-details,
+.sheet-card .chat-description {
+  padding: 10px !important;
+}
+
+.sheet-card .spell-details {
+  background: #fff;
+  border-radius: 5px;
+}
+
+.chatCard-expand-view {
+  height: 15px;
+}
+
+.sheet-card .fa-expand-alt::after {
+  content: "Expand Details:";
+  font-size: var(--font-size-13);
+  font-family: var(--font-primary);
+  margin-left: 5px;
+  font-weight: 100;
+}
+
+.sheet-card .fa-compress-alt::after {
+  content: "";
+}
+
+.sheet-card .fa-expand-alt:before,
+.sheet-card .fa-compress-alt::before {
+  content: "\f424";
+  padding: 5px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin-left: -5px;
+  background: #bfbfbf;
+}
+
+.combat-situationals {
+  margin: 1px;
+}
+.combat-situationals input {
+  text-align: center;
+  width: 24px;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+}
+.combat-situationals .situation {
+  font-weight: 700;
+}
+.combat-situationals .flexcol {
+  flex: 0 0 30px;
+}
+.combat-situationals .attack-left {
+  text-align: left;
+}
+.combat-situationals .damage-right {
+  text-align: right;
+  justify-content: right;
+}
+
+.chatCard-hpadjustment .hpadjustment.hpdamage {
+  background-color: var(--ars_failure_red);
+  color: black;
+}
+.chatCard-hpadjustment .hpadjustment.hpheal {
+  background-color: var(--ars_success_header_green);
+  color: white;
+}
+
+.attackResult,
+.rolledText,
+.testResult,
+.hpadjustment,
+.undoButton,
+.spellCard-name,
+.weaponCard-name {
+  justify-content: center;
+  text-align: center;
+  align-items: center;
+  margin-top: 1px;
+  margin-bottom: 1px;
+}
+
+.center-text {
+  text-align: center;
+}
+
+.rolledTotal {
+  font-weight: bold;
+  font-size: larger;
+}
+
+.rolledTotal.dice-total {
+  background: transparent;
+  padding: 2px;
+}
+
+.dice-total.rolledTotal::before {
+  content: "\f424";
+  font-family: "Font Awesome 6 Pro";
+  position: absolute;
+  font-size: 14px;
+  left: 1px;
+  width: 23px;
+  height: 23px;
+  border: 1px solid #fff;
+  border-radius: 6px;
+  background: #bfbfbf;
+}
+
+.chatCard-button .flexrow .action-icon {
+  flex-basis: 32px;
+}
+
+.traded-list {
+  padding: 1px 0;
+  border-bottom: 1px solid #bbb;
+}
+.traded-list div:nth-of-type(odd) {
+  background-color: rgba(223, 223, 223, 0.712);
+}
+.traded-list div:nth-of-type(even) {
+  background-color: rgba(201, 201, 198, 0.76);
+}
+.traded-list .tradeChat-list {
+  padding: 1px;
+}
+
+.action-card .short-field img,
+.attack-card .short-field img,
+.weapon-card .short-field img,
+.actionChat-list .short-field img,
+.skill-card .short-field img,
+.dice-roll .short-field img,
+.spell-title .short-field img,
+.tradeChat-list .short-field img {
+  border: none;
+}
+.action-card .action-icon,
+.attack-card .action-icon,
+.weapon-card .action-icon,
+.actionChat-list .action-icon,
+.skill-card .action-icon,
+.dice-roll .action-icon,
+.spell-title .action-icon,
+.tradeChat-list .action-icon {
+  display: none;
+  flex-basis: 25px;
+  flex-grow: 0;
+  font-size: 0.99em;
+  padding-right: 3px;
+}
+.action-card .action-icon img,
+.attack-card .action-icon img,
+.weapon-card .action-icon img,
+.actionChat-list .action-icon img,
+.skill-card .action-icon img,
+.dice-roll .action-icon img,
+.spell-title .action-icon img,
+.tradeChat-list .action-icon img {
+  vertical-align: middle;
+  border: none;
+}
+
+.chat-message.img.chat-profile-img {
+  flex: 0 0 64px;
+  height: 64px;
+  width: 64px;
+  margin-right: 10px;
+}
+
+.chat-message .window-content .attack-result-block,
+.chat-message .window-content .hpadjustment,
+.chat-message .window-content .dice-flavor,
+.chat-message .window-content .sheet-card,
+.chat-message .window-content .testResult,
+.chat-message .message-content .attack-result-block,
+.chat-message .message-content .hpadjustment,
+.chat-message .message-content .dice-flavor,
+.chat-message .message-content .sheet-card,
+.chat-message .message-content .testResult,
+.app.window-app.ars .window-content .attack-result-block,
+.app.window-app.ars .window-content .hpadjustment,
+.app.window-app.ars .window-content .dice-flavor,
+.app.window-app.ars .window-content .sheet-card,
+.app.window-app.ars .window-content .testResult,
+.app.window-app.ars .message-content .attack-result-block,
+.app.window-app.ars .message-content .hpadjustment,
+.app.window-app.ars .message-content .dice-flavor,
+.app.window-app.ars .message-content .sheet-card,
+.app.window-app.ars .message-content .testResult {
+  border-radius: 5px;
+}
+.chat-message .window-content .attack-result-block .check-result,
+.chat-message .window-content .hpadjustment .check-result,
+.chat-message .window-content .dice-flavor .check-result,
+.chat-message .window-content .sheet-card .check-result,
+.chat-message .window-content .testResult .check-result,
+.chat-message .message-content .attack-result-block .check-result,
+.chat-message .message-content .hpadjustment .check-result,
+.chat-message .message-content .dice-flavor .check-result,
+.chat-message .message-content .sheet-card .check-result,
+.chat-message .message-content .testResult .check-result,
+.app.window-app.ars .window-content .attack-result-block .check-result,
+.app.window-app.ars .window-content .hpadjustment .check-result,
+.app.window-app.ars .window-content .dice-flavor .check-result,
+.app.window-app.ars .window-content .sheet-card .check-result,
+.app.window-app.ars .window-content .testResult .check-result,
+.app.window-app.ars .message-content .attack-result-block .check-result,
+.app.window-app.ars .message-content .hpadjustment .check-result,
+.app.window-app.ars .message-content .dice-flavor .check-result,
+.app.window-app.ars .message-content .sheet-card .check-result,
+.app.window-app.ars .message-content .testResult .check-result {
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
+}
+.chat-message .window-content .attack-result-block .succeedCheck .check-result,
+.chat-message .window-content .hpadjustment .succeedCheck .check-result,
+.chat-message .window-content .dice-flavor .succeedCheck .check-result,
+.chat-message .window-content .sheet-card .succeedCheck .check-result,
+.chat-message .window-content .testResult .succeedCheck .check-result,
+.chat-message .message-content .attack-result-block .succeedCheck .check-result,
+.chat-message .message-content .hpadjustment .succeedCheck .check-result,
+.chat-message .message-content .dice-flavor .succeedCheck .check-result,
+.chat-message .message-content .sheet-card .succeedCheck .check-result,
+.chat-message .message-content .testResult .succeedCheck .check-result,
+.app.window-app.ars .window-content .attack-result-block .succeedCheck .check-result,
+.app.window-app.ars .window-content .hpadjustment .succeedCheck .check-result,
+.app.window-app.ars .window-content .dice-flavor .succeedCheck .check-result,
+.app.window-app.ars .window-content .sheet-card .succeedCheck .check-result,
+.app.window-app.ars .window-content .testResult .succeedCheck .check-result,
+.app.window-app.ars .message-content .attack-result-block .succeedCheck .check-result,
+.app.window-app.ars .message-content .hpadjustment .succeedCheck .check-result,
+.app.window-app.ars .message-content .dice-flavor .succeedCheck .check-result,
+.app.window-app.ars .message-content .sheet-card .succeedCheck .check-result,
+.app.window-app.ars .message-content .testResult .succeedCheck .check-result {
+  background-color: var(--ars_success_header_green);
+  color: white;
+}
+.chat-message .window-content .attack-result-block .failedCheck .check-result,
+.chat-message .window-content .hpadjustment .failedCheck .check-result,
+.chat-message .window-content .dice-flavor .failedCheck .check-result,
+.chat-message .window-content .sheet-card .failedCheck .check-result,
+.chat-message .window-content .testResult .failedCheck .check-result,
+.chat-message .message-content .attack-result-block .failedCheck .check-result,
+.chat-message .message-content .hpadjustment .failedCheck .check-result,
+.chat-message .message-content .dice-flavor .failedCheck .check-result,
+.chat-message .message-content .sheet-card .failedCheck .check-result,
+.chat-message .message-content .testResult .failedCheck .check-result,
+.app.window-app.ars .window-content .attack-result-block .failedCheck .check-result,
+.app.window-app.ars .window-content .hpadjustment .failedCheck .check-result,
+.app.window-app.ars .window-content .dice-flavor .failedCheck .check-result,
+.app.window-app.ars .window-content .sheet-card .failedCheck .check-result,
+.app.window-app.ars .window-content .testResult .failedCheck .check-result,
+.app.window-app.ars .message-content .attack-result-block .failedCheck .check-result,
+.app.window-app.ars .message-content .hpadjustment .failedCheck .check-result,
+.app.window-app.ars .message-content .dice-flavor .failedCheck .check-result,
+.app.window-app.ars .message-content .sheet-card .failedCheck .check-result,
+.app.window-app.ars .message-content .testResult .failedCheck .check-result {
+  color: white;
+  background-color: var(--ars_failure_header_red);
+}
+.chat-message .window-content .attack-result-block .check-details-block .check-status-block .left-side,
+.chat-message .window-content .hpadjustment .check-details-block .check-status-block .left-side,
+.chat-message .window-content .dice-flavor .check-details-block .check-status-block .left-side,
+.chat-message .window-content .sheet-card .check-details-block .check-status-block .left-side,
+.chat-message .window-content .testResult .check-details-block .check-status-block .left-side,
+.chat-message .message-content .attack-result-block .check-details-block .check-status-block .left-side,
+.chat-message .message-content .hpadjustment .check-details-block .check-status-block .left-side,
+.chat-message .message-content .dice-flavor .check-details-block .check-status-block .left-side,
+.chat-message .message-content .sheet-card .check-details-block .check-status-block .left-side,
+.chat-message .message-content .testResult .check-details-block .check-status-block .left-side,
+.app.window-app.ars .window-content .attack-result-block .check-details-block .check-status-block .left-side,
+.app.window-app.ars .window-content .hpadjustment .check-details-block .check-status-block .left-side,
+.app.window-app.ars .window-content .dice-flavor .check-details-block .check-status-block .left-side,
+.app.window-app.ars .window-content .sheet-card .check-details-block .check-status-block .left-side,
+.app.window-app.ars .window-content .testResult .check-details-block .check-status-block .left-side,
+.app.window-app.ars .message-content .attack-result-block .check-details-block .check-status-block .left-side,
+.app.window-app.ars .message-content .hpadjustment .check-details-block .check-status-block .left-side,
+.app.window-app.ars .message-content .dice-flavor .check-details-block .check-status-block .left-side,
+.app.window-app.ars .message-content .sheet-card .check-details-block .check-status-block .left-side,
+.app.window-app.ars .message-content .testResult .check-details-block .check-status-block .left-side {
+  width: 50%;
+  border-right: 1px groove black;
+  padding: 0px 5px 5px 5px;
+}
+.chat-message .window-content .attack-result-block .check-details-block .check-status-block .right-side,
+.chat-message .window-content .hpadjustment .check-details-block .check-status-block .right-side,
+.chat-message .window-content .dice-flavor .check-details-block .check-status-block .right-side,
+.chat-message .window-content .sheet-card .check-details-block .check-status-block .right-side,
+.chat-message .window-content .testResult .check-details-block .check-status-block .right-side,
+.chat-message .message-content .attack-result-block .check-details-block .check-status-block .right-side,
+.chat-message .message-content .hpadjustment .check-details-block .check-status-block .right-side,
+.chat-message .message-content .dice-flavor .check-details-block .check-status-block .right-side,
+.chat-message .message-content .sheet-card .check-details-block .check-status-block .right-side,
+.chat-message .message-content .testResult .check-details-block .check-status-block .right-side,
+.app.window-app.ars .window-content .attack-result-block .check-details-block .check-status-block .right-side,
+.app.window-app.ars .window-content .hpadjustment .check-details-block .check-status-block .right-side,
+.app.window-app.ars .window-content .dice-flavor .check-details-block .check-status-block .right-side,
+.app.window-app.ars .window-content .sheet-card .check-details-block .check-status-block .right-side,
+.app.window-app.ars .window-content .testResult .check-details-block .check-status-block .right-side,
+.app.window-app.ars .message-content .attack-result-block .check-details-block .check-status-block .right-side,
+.app.window-app.ars .message-content .hpadjustment .check-details-block .check-status-block .right-side,
+.app.window-app.ars .message-content .dice-flavor .check-details-block .check-status-block .right-side,
+.app.window-app.ars .message-content .sheet-card .check-details-block .check-status-block .right-side,
+.app.window-app.ars .message-content .testResult .check-details-block .check-status-block .right-side {
+  width: 50%;
+  padding: 0px 5px 5px 5px;
+}
+.chat-message .window-content .attack-result-block .check-details-block .succeedCheck,
+.chat-message .window-content .hpadjustment .check-details-block .succeedCheck,
+.chat-message .window-content .dice-flavor .check-details-block .succeedCheck,
+.chat-message .window-content .sheet-card .check-details-block .succeedCheck,
+.chat-message .window-content .testResult .check-details-block .succeedCheck,
+.chat-message .message-content .attack-result-block .check-details-block .succeedCheck,
+.chat-message .message-content .hpadjustment .check-details-block .succeedCheck,
+.chat-message .message-content .dice-flavor .check-details-block .succeedCheck,
+.chat-message .message-content .sheet-card .check-details-block .succeedCheck,
+.chat-message .message-content .testResult .check-details-block .succeedCheck,
+.app.window-app.ars .window-content .attack-result-block .check-details-block .succeedCheck,
+.app.window-app.ars .window-content .hpadjustment .check-details-block .succeedCheck,
+.app.window-app.ars .window-content .dice-flavor .check-details-block .succeedCheck,
+.app.window-app.ars .window-content .sheet-card .check-details-block .succeedCheck,
+.app.window-app.ars .window-content .testResult .check-details-block .succeedCheck,
+.app.window-app.ars .message-content .attack-result-block .check-details-block .succeedCheck,
+.app.window-app.ars .message-content .hpadjustment .check-details-block .succeedCheck,
+.app.window-app.ars .message-content .dice-flavor .check-details-block .succeedCheck,
+.app.window-app.ars .message-content .sheet-card .check-details-block .succeedCheck,
+.app.window-app.ars .message-content .testResult .check-details-block .succeedCheck {
+  background-color: var(--ars_success_green);
+  border-bottom-left-radius: 5px;
+  border-bottom-right-radius: 5px;
+}
+.chat-message .window-content .attack-result-block .check-details-block .failedCheck,
+.chat-message .window-content .hpadjustment .check-details-block .failedCheck,
+.chat-message .window-content .dice-flavor .check-details-block .failedCheck,
+.chat-message .window-content .sheet-card .check-details-block .failedCheck,
+.chat-message .window-content .testResult .check-details-block .failedCheck,
+.chat-message .message-content .attack-result-block .check-details-block .failedCheck,
+.chat-message .message-content .hpadjustment .check-details-block .failedCheck,
+.chat-message .message-content .dice-flavor .check-details-block .failedCheck,
+.chat-message .message-content .sheet-card .check-details-block .failedCheck,
+.chat-message .message-content .testResult .check-details-block .failedCheck,
+.app.window-app.ars .window-content .attack-result-block .check-details-block .failedCheck,
+.app.window-app.ars .window-content .hpadjustment .check-details-block .failedCheck,
+.app.window-app.ars .window-content .dice-flavor .check-details-block .failedCheck,
+.app.window-app.ars .window-content .sheet-card .check-details-block .failedCheck,
+.app.window-app.ars .window-content .testResult .check-details-block .failedCheck,
+.app.window-app.ars .message-content .attack-result-block .check-details-block .failedCheck,
+.app.window-app.ars .message-content .hpadjustment .check-details-block .failedCheck,
+.app.window-app.ars .message-content .dice-flavor .check-details-block .failedCheck,
+.app.window-app.ars .message-content .sheet-card .check-details-block .failedCheck,
+.app.window-app.ars .message-content .testResult .check-details-block .failedCheck {
+  background-color: var(--ars_failure_red);
+  border-bottom-left-radius: 5px;
+  border-bottom-right-radius: 5px;
+}
+.chat-message .window-content .attack-result-block .check-details-block .check-name,
+.chat-message .window-content .hpadjustment .check-details-block .check-name,
+.chat-message .window-content .dice-flavor .check-details-block .check-name,
+.chat-message .window-content .sheet-card .check-details-block .check-name,
+.chat-message .window-content .testResult .check-details-block .check-name,
+.chat-message .message-content .attack-result-block .check-details-block .check-name,
+.chat-message .message-content .hpadjustment .check-details-block .check-name,
+.chat-message .message-content .dice-flavor .check-details-block .check-name,
+.chat-message .message-content .sheet-card .check-details-block .check-name,
+.chat-message .message-content .testResult .check-details-block .check-name,
+.app.window-app.ars .window-content .attack-result-block .check-details-block .check-name,
+.app.window-app.ars .window-content .hpadjustment .check-details-block .check-name,
+.app.window-app.ars .window-content .dice-flavor .check-details-block .check-name,
+.app.window-app.ars .window-content .sheet-card .check-details-block .check-name,
+.app.window-app.ars .window-content .testResult .check-details-block .check-name,
+.app.window-app.ars .message-content .attack-result-block .check-details-block .check-name,
+.app.window-app.ars .message-content .hpadjustment .check-details-block .check-name,
+.app.window-app.ars .message-content .dice-flavor .check-details-block .check-name,
+.app.window-app.ars .message-content .sheet-card .check-details-block .check-name,
+.app.window-app.ars .message-content .testResult .check-details-block .check-name {
+  font-weight: bold;
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+.chat-message .window-content .attack-result-block .action-card,
+.chat-message .window-content .hpadjustment .action-card,
+.chat-message .window-content .dice-flavor .action-card,
+.chat-message .window-content .sheet-card .action-card,
+.chat-message .window-content .testResult .action-card,
+.chat-message .message-content .attack-result-block .action-card,
+.chat-message .message-content .hpadjustment .action-card,
+.chat-message .message-content .dice-flavor .action-card,
+.chat-message .message-content .sheet-card .action-card,
+.chat-message .message-content .testResult .action-card,
+.app.window-app.ars .window-content .attack-result-block .action-card,
+.app.window-app.ars .window-content .hpadjustment .action-card,
+.app.window-app.ars .window-content .dice-flavor .action-card,
+.app.window-app.ars .window-content .sheet-card .action-card,
+.app.window-app.ars .window-content .testResult .action-card,
+.app.window-app.ars .message-content .attack-result-block .action-card,
+.app.window-app.ars .message-content .hpadjustment .action-card,
+.app.window-app.ars .message-content .dice-flavor .action-card,
+.app.window-app.ars .message-content .sheet-card .action-card,
+.app.window-app.ars .message-content .testResult .action-card {
+  border-radius: 5px;
+}
+.chat-message .window-content .attack-result-block .action-card .chatCard-action .action-card-image-title,
+.chat-message .window-content .hpadjustment .action-card .chatCard-action .action-card-image-title,
+.chat-message .window-content .dice-flavor .action-card .chatCard-action .action-card-image-title,
+.chat-message .window-content .sheet-card .action-card .chatCard-action .action-card-image-title,
+.chat-message .window-content .testResult .action-card .chatCard-action .action-card-image-title,
+.chat-message .message-content .attack-result-block .action-card .chatCard-action .action-card-image-title,
+.chat-message .message-content .hpadjustment .action-card .chatCard-action .action-card-image-title,
+.chat-message .message-content .dice-flavor .action-card .chatCard-action .action-card-image-title,
+.chat-message .message-content .sheet-card .action-card .chatCard-action .action-card-image-title,
+.chat-message .message-content .testResult .action-card .chatCard-action .action-card-image-title,
+.app.window-app.ars .window-content .attack-result-block .action-card .chatCard-action .action-card-image-title,
+.app.window-app.ars .window-content .hpadjustment .action-card .chatCard-action .action-card-image-title,
+.app.window-app.ars .window-content .dice-flavor .action-card .chatCard-action .action-card-image-title,
+.app.window-app.ars .window-content .sheet-card .action-card .chatCard-action .action-card-image-title,
+.app.window-app.ars .window-content .testResult .action-card .chatCard-action .action-card-image-title,
+.app.window-app.ars .message-content .attack-result-block .action-card .chatCard-action .action-card-image-title,
+.app.window-app.ars .message-content .hpadjustment .action-card .chatCard-action .action-card-image-title,
+.app.window-app.ars .message-content .dice-flavor .action-card .chatCard-action .action-card-image-title,
+.app.window-app.ars .message-content .sheet-card .action-card .chatCard-action .action-card-image-title,
+.app.window-app.ars .message-content .testResult .action-card .chatCard-action .action-card-image-title {
+  margin-bottom: 5px;
+}
+.chat-message .window-content .attack-result-block .action-card .chatCard-action .action-card-image-title .action-title,
+.chat-message .window-content .hpadjustment .action-card .chatCard-action .action-card-image-title .action-title,
+.chat-message .window-content .dice-flavor .action-card .chatCard-action .action-card-image-title .action-title,
+.chat-message .window-content .sheet-card .action-card .chatCard-action .action-card-image-title .action-title,
+.chat-message .window-content .testResult .action-card .chatCard-action .action-card-image-title .action-title,
+.chat-message .message-content .attack-result-block .action-card .chatCard-action .action-card-image-title .action-title,
+.chat-message .message-content .hpadjustment .action-card .chatCard-action .action-card-image-title .action-title,
+.chat-message .message-content .dice-flavor .action-card .chatCard-action .action-card-image-title .action-title,
+.chat-message .message-content .sheet-card .action-card .chatCard-action .action-card-image-title .action-title,
+.chat-message .message-content .testResult .action-card .chatCard-action .action-card-image-title .action-title,
+.app.window-app.ars .window-content .attack-result-block .action-card .chatCard-action .action-card-image-title .action-title,
+.app.window-app.ars .window-content .hpadjustment .action-card .chatCard-action .action-card-image-title .action-title,
+.app.window-app.ars .window-content .dice-flavor .action-card .chatCard-action .action-card-image-title .action-title,
+.app.window-app.ars .window-content .sheet-card .action-card .chatCard-action .action-card-image-title .action-title,
+.app.window-app.ars .window-content .testResult .action-card .chatCard-action .action-card-image-title .action-title,
+.app.window-app.ars .message-content .attack-result-block .action-card .chatCard-action .action-card-image-title .action-title,
+.app.window-app.ars .message-content .hpadjustment .action-card .chatCard-action .action-card-image-title .action-title,
+.app.window-app.ars .message-content .dice-flavor .action-card .chatCard-action .action-card-image-title .action-title,
+.app.window-app.ars .message-content .sheet-card .action-card .chatCard-action .action-card-image-title .action-title,
+.app.window-app.ars .message-content .testResult .action-card .chatCard-action .action-card-image-title .action-title {
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
+}
+.chat-message .window-content .action-title,
+.chat-message .message-content .action-title,
+.app.window-app.ars .window-content .action-title,
+.app.window-app.ars .message-content .action-title {
+  display: flex;
+  flex-wrap: nowrap;
+  align-content: center;
+  justify-content: center;
+  align-items: center;
+  width: auto;
+  text-align: center;
+  font-size: 1.1em;
+  background: var(--ars_action_title);
+  border-radius: 8px;
+  color: white;
+  overflow: hidden;
+  word-wrap: break-word;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chat-message .window-content .chatCard-description,
+.chat-message .message-content .chatCard-description,
+.app.window-app.ars .window-content .chatCard-description,
+.app.window-app.ars .message-content .chatCard-description {
+  margin-top: 2px;
+  margin-bottom: 2px;
+  padding: 8px;
+  background-color: #f9f4e0;
+  border-radius: 8px;
+}
+.chat-message .window-content .chatCard-description-short,
+.chat-message .message-content .chatCard-description-short,
+.app.window-app.ars .window-content .chatCard-description-short,
+.app.window-app.ars .message-content .chatCard-description-short {
+  min-height: 5px;
+  max-height: 90px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chat-message .window-content .chatCard-description-full,
+.chat-message .message-content .chatCard-description-full,
+.app.window-app.ars .window-content .chatCard-description-full,
+.app.window-app.ars .message-content .chatCard-description-full {
+  white-space: wrap;
+}
+.chat-message .window-content .dice-flavor,
+.chat-message .window-content .check-result,
+.chat-message .window-content .attack-results,
+.chat-message .message-content .dice-flavor,
+.chat-message .message-content .check-result,
+.chat-message .message-content .attack-results,
+.app.window-app.ars .window-content .dice-flavor,
+.app.window-app.ars .window-content .check-result,
+.app.window-app.ars .window-content .attack-results,
+.app.window-app.ars .message-content .dice-flavor,
+.app.window-app.ars .message-content .check-result,
+.app.window-app.ars .message-content .attack-results {
+  padding: 5px;
+  width: auto;
+  text-align: center;
+  font-size: 1.1em;
+  line-height: 1.2;
+}
+.chat-message .window-content .attack-results,
+.chat-message .message-content .attack-results,
+.app.window-app.ars .window-content .attack-results,
+.app.window-app.ars .message-content .attack-results {
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
+  color: white;
+}
+.chat-message .window-content .attack-result-container,
+.chat-message .message-content .attack-result-container,
+.app.window-app.ars .window-content .attack-result-container,
+.app.window-app.ars .message-content .attack-result-container {
+  text-align: center;
+  border-bottom-left-radius: 5px;
+  border-bottom-right-radius: 5px;
+}
+.chat-message .window-content .gm-only-view,
+.chat-message .message-content .gm-only-view,
+.app.window-app.ars .window-content .gm-only-view,
+.app.window-app.ars .message-content .gm-only-view {
+  border-bottom-left-radius: 5px;
+  border-bottom-right-radius: 5px;
+}
+.chat-message .window-content .a25-image,
+.chat-message .message-content .a25-image,
+.app.window-app.ars .window-content .a25-image,
+.app.window-app.ars .message-content .a25-image {
+  overflow: hidden;
+  flex-basis: 40px;
+  flex-grow: 0;
+  background-color: transparent;
+  border-radius: 5px;
+  margin-right: 2px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+.chat-message .window-content .a25-image img,
+.chat-message .message-content .a25-image img,
+.app.window-app.ars .window-content .a25-image img,
+.app.window-app.ars .message-content .a25-image img {
+  vertical-align: middle;
+  width: 40px;
+  height: 40px;
+}
+.chat-message .window-content .a25-image .a25-token,
+.chat-message .message-content .a25-image .a25-token,
+.app.window-app.ars .window-content .a25-image .a25-token,
+.app.window-app.ars .message-content .a25-image .a25-token {
+  transform: scale(1.8);
+}
+.chat-message .window-content .a25-image + span,
+.chat-message .message-content .a25-image + span,
+.app.window-app.ars .window-content .a25-image + span,
+.app.window-app.ars .message-content .a25-image + span {
+  margin-left: 10px;
+}
+.chat-message .window-content .actor-save-img,
+.chat-message .window-content .actor-damage-img,
+.chat-message .message-content .actor-save-img,
+.chat-message .message-content .actor-damage-img,
+.app.window-app.ars .window-content .actor-save-img,
+.app.window-app.ars .window-content .actor-damage-img,
+.app.window-app.ars .message-content .actor-save-img,
+.app.window-app.ars .message-content .actor-damage-img {
+  flex-basis: 50px;
+  flex-grow: 0;
+}
+.chat-message .window-content .actor-save-img img,
+.chat-message .window-content .actor-damage-img img,
+.chat-message .message-content .actor-save-img img,
+.chat-message .message-content .actor-damage-img img,
+.app.window-app.ars .window-content .actor-save-img img,
+.app.window-app.ars .window-content .actor-damage-img img,
+.app.window-app.ars .message-content .actor-save-img img,
+.app.window-app.ars .message-content .actor-damage-img img {
+  vertical-align: middle;
+}
+.chat-message .window-content .dice-roll .initiative-flavor,
+.chat-message .message-content .dice-roll .initiative-flavor,
+.app.window-app.ars .window-content .dice-roll .initiative-flavor,
+.app.window-app.ars .message-content .dice-roll .initiative-flavor {
+  padding: 10px;
+  width: auto;
+  text-align: center;
+  font-size: 1.2em;
+  color: white;
+  background: #5e758d;
+}
+.chat-message .window-content .spell-card .grid-container, .chat-message .window-content .power-card .grid-container,
+.chat-message .message-content .spell-card .grid-container,
+.chat-message .message-content .power-card .grid-container,
+.app.window-app.ars .window-content .spell-card .grid-container,
+.app.window-app.ars .window-content .power-card .grid-container,
+.app.window-app.ars .message-content .spell-card .grid-container,
+.app.window-app.ars .message-content .power-card .grid-container {
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  margin-top: 2px;
+  padding: 1px;
+  width: 100%;
+}
+.chat-message .window-content .spell-card .grid-item, .chat-message .window-content .power-card .grid-item,
+.chat-message .message-content .spell-card .grid-item,
+.chat-message .message-content .power-card .grid-item,
+.app.window-app.ars .window-content .spell-card .grid-item,
+.app.window-app.ars .window-content .power-card .grid-item,
+.app.window-app.ars .message-content .spell-card .grid-item,
+.app.window-app.ars .message-content .power-card .grid-item {
+  padding: 1px;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chat-message .window-content .spell-card .spell-title, .chat-message .window-content .power-card .spell-title,
+.chat-message .message-content .spell-card .spell-title,
+.chat-message .message-content .power-card .spell-title,
+.app.window-app.ars .window-content .spell-card .spell-title,
+.app.window-app.ars .window-content .power-card .spell-title,
+.app.window-app.ars .message-content .spell-card .spell-title,
+.app.window-app.ars .message-content .power-card .spell-title {
+  font-size: 1.2em;
+  text-align: center;
+}
+.chat-message .window-content .content-link,
+.chat-message .message-content .content-link,
+.app.window-app.ars .window-content .content-link,
+.app.window-app.ars .message-content .content-link {
+  background-color: transparent;
+}
+.chat-message .window-content .chatCard-itemSaves .save-list .contained i,
+.chat-message .message-content .chatCard-itemSaves .save-list .contained i,
+.app.window-app.ars .window-content .chatCard-itemSaves .save-list .contained i,
+.app.window-app.ars .message-content .chatCard-itemSaves .save-list .contained i {
+  margin-right: 5px;
+  font-size: 0.25em;
+}
+.chat-message .window-content .chatCard-itemSaves .save-list .item-save-quicknav:hover,
+.chat-message .message-content .chatCard-itemSaves .save-list .item-save-quicknav:hover,
+.app.window-app.ars .window-content .chatCard-itemSaves .save-list .item-save-quicknav:hover,
+.app.window-app.ars .message-content .chatCard-itemSaves .save-list .item-save-quicknav:hover {
+  background-color: #a2a6ad;
+}
+.chat-message .window-content .chatCard-itemSaves .save-list div:nth-of-type(odd),
+.chat-message .message-content .chatCard-itemSaves .save-list div:nth-of-type(odd),
+.app.window-app.ars .window-content .chatCard-itemSaves .save-list div:nth-of-type(odd),
+.app.window-app.ars .message-content .chatCard-itemSaves .save-list div:nth-of-type(odd) {
+  background-color: rgba(223, 223, 223, 0.712);
+}
+.chat-message .window-content .chatCard-itemSaves .save-list div:nth-of-type(even),
+.chat-message .message-content .chatCard-itemSaves .save-list div:nth-of-type(even),
+.app.window-app.ars .window-content .chatCard-itemSaves .save-list div:nth-of-type(even),
+.app.window-app.ars .message-content .chatCard-itemSaves .save-list div:nth-of-type(even) {
+  background-color: rgba(201, 201, 198, 0.76);
+}
+.chat-message .window-content .chatCard-itemSaves .failed-saves-title,
+.chat-message .message-content .chatCard-itemSaves .failed-saves-title,
+.app.window-app.ars .window-content .chatCard-itemSaves .failed-saves-title,
+.app.window-app.ars .message-content .chatCard-itemSaves .failed-saves-title {
+  padding: 6px;
+  text-align: center;
+  background-color: red;
+  border-radius: 5px;
+  color: white;
+}
+.chat-message .window-content .chatCard-itemSaves .success-saves-title,
+.chat-message .message-content .chatCard-itemSaves .success-saves-title,
+.app.window-app.ars .window-content .chatCard-itemSaves .success-saves-title,
+.app.window-app.ars .message-content .chatCard-itemSaves .success-saves-title {
+  padding: 6px;
+  text-align: center;
+  background-color: rgb(19, 116, 6);
+  border-radius: 5px;
+  color: white;
+}
+.chat-message .window-content .chatCard-itemSaves .save.item-save-quicknav,
+.chat-message .message-content .chatCard-itemSaves .save.item-save-quicknav,
+.app.window-app.ars .window-content .chatCard-itemSaves .save.item-save-quicknav,
+.app.window-app.ars .message-content .chatCard-itemSaves .save.item-save-quicknav {
+  cursor: pointer;
+  padding: 3px;
+}
+.chat-message .message-content.basic-message .a25-image,
+.app.window-app.ars .message-content.basic-message .a25-image {
+  box-shadow: none;
+}
+
+.item-row-selection-highlight {
+  background-color: orange !important;
+}
+
+.chat-message {
+  position: relative;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat;
+  padding: 5px;
+  background: white;
+}
+
+.message-sender > .flexrow .secure-name {
+  text-align: left !important;
+}
+
+li.chat-message.message.flexcol.whisper::before,
+li.chat-message.message.flexcol.whisper.blind::before {
+  top: 6px;
+  margin-left: 4px;
+  font-family: "Font Awesome 6 Pro";
+  font-weight: 900;
+}
+
+li.chat-message.message.flexcol.whisper::before {
+  content: "\f21b";
+}
+
+li.chat-message.message.flexcol.whisper.blind::before {
+  content: "\f070";
+}
+
+.chat-message .action-name {
+  padding: 5px;
+}
+
+.grid-attack-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-gap: 5px;
+  overflow: hidden;
+  padding: 5px;
+}
+
+.grid-attack-details .grid-item-attack-details {
+  height: 20px;
+  position: relative;
+}
+
+.grid-attack-details .grid-item-attack-details::after {
+  content: "";
+  position: absolute;
+  height: calc(100% + 16px);
+  width: 2px;
+  background: grey;
+  right: -9px;
+}
+
+.sheet-card.attack-card .hitSuccess .attack-results {
+  background-color: var(--ars_success_header_green);
+}
+
+.sheet-card.attack-card .hitFailed .attack-results {
+  background-color: var(--ars_failure_header_red);
+}
+
+.sheet-card.attack-card .hitSuccess .attack-result-container {
+  background-color: #e1e9de;
+}
+
+.sheet-card.attack-card .hitFailed .attack-result-container {
+  background-color: #d3b4b4;
+}
+
+.attack-text-weapon-name {
+  text-align: center;
+  font-size: 1.2em;
+}
+
+.action-description-applied {
+  padding: 5px;
+}
+
+.attack-text {
+  line-height: 1.7;
+  font-size: 1.2em;
+  font-weight: 500;
+}
+
+button.chatCard-button {
+  margin-bottom: 2px;
+}
+
+button.chatCard-button.bulk {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 6px;
+  margin-right: -3px;
+}
+
+.martial-combat-card .mc-header {
+  text-align: center;
+  padding: 5px;
+}
+.martial-combat-card .mc-row,
+.martial-combat-card .mc-primary-row,
+.martial-combat-card .mc-knockout-message {
+  padding: 5px;
+  border-radius: 8px;
+}
+.martial-combat-card .mc-primary-row {
+  background-color: #ffd699;
+}
+.martial-combat-card .mc-knockout-message {
+  background-color: #ff6666;
+  font-weight: bold;
+}
+.martial-combat-card .mc-non-owner-only-view {
+  display: none;
+}
+
+.spell-card-cast fieldset,
+.power-card-cast fieldset {
+  border-radius: 6px;
+  border-color: var(--color-border-light-tertiary);
+}
+
+.character table,
+.character tr,
+.character th,
+.character td,
+.npc table,
+.npc tr,
+.npc th,
+.npc td {
+  padding: 1px;
+}
+.character table .table-headers,
+.character tr .table-headers,
+.character th .table-headers,
+.character td .table-headers,
+.npc table .table-headers,
+.npc tr .table-headers,
+.npc th .table-headers,
+.npc td .table-headers {
+  background: transparent;
+}
+
+.sidebar-tab .party-tracker {
+  padding: 1px;
+  margin: 1px;
+}
+.sidebar-tab .party-tracker .members-header {
+  padding-right: 10px;
+}
+.sidebar-tab .party-tracker .general-header {
+  text-align: left;
+  padding-left: 5px;
+  font-size: 1rem;
+  font-weight: normal;
+  background: transparent;
+  color: #fff;
+  margin: 3px 0 3px 0;
+}
+.sidebar-tab .party-tracker .general-subheader {
+  text-align: center;
+  font-weight: bold;
+  padding: 3px;
+  color: white;
+  background: none;
+}
+.sidebar-tab .party-tracker .general-footer {
+  min-height: 3px;
+  width: 100%;
+}
+.sidebar-tab .party-tracker input,
+.sidebar-tab .party-tracker select {
+  color: black;
+}
+.sidebar-tab .party-tracker .party-commands .boxed {
+  text-align: center;
+  font-size: 0.75rem;
+  border-radius: 6px;
+  margin-right: 2px;
+  padding: 5px;
+}
+.sidebar-tab .party-tracker .party-commands .boxed:hover, .sidebar-tab .party-tracker .party-commands .boxed:focus {
+  background-color: grey;
+  cursor: pointer;
+}
+.sidebar-tab .party-tracker .party-commands .boxed .time-type {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.sidebar-tab .party-tracker .party-members nav > div {
+  margin-top: 0px;
+  margin-bottom: 2px;
+}
+.sidebar-tab .party-tracker .party-members .tracker-entry-bar {
+  background: url(ui/parchment.webp) repeat;
+  border-radius: 6px;
+  padding: 5px;
+  color: var(--color-dark-2);
+}
+.sidebar-tab .party-tracker .party-members .tracker-entry-bar .token-image {
+  width: 65px;
+  margin-right: 10px;
+  float: left;
+  box-shadow: 6px 8px 8px rgba(0, 0, 0, 0.2);
+}
+.sidebar-tab .party-tracker .party-members .tracker-entry-bar:hover {
+  transform: scale(1.01);
+}
+.sidebar-tab .party-tracker .party-members .entry {
+  align-items: top;
+}
+.sidebar-tab .party-tracker .party-members .entry .member {
+  font-size: 1em;
+  font-family: "Signika";
+  color: var(--color-border-dark-4);
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+.sidebar-tab .party-tracker .party-members .entry .henchman {
+  color: aqua;
+}
+.sidebar-tab .party-tracker .party-members .member-stats {
+  font-family: "Signika";
+  font-size: small;
+  margin-top: 3px;
+  margin-right: 5px;
+  margin-bottom: 5px;
+}
+.sidebar-tab .party-tracker .party-logs {
+  padding: 5px;
+  border-radius: 6px;
+}
+.sidebar-tab .party-tracker .party-logs .date {
+  color: var(--ars_red);
+}
+.sidebar-tab .party-tracker .party-logs .log {
+  padding-bottom: 10px;
+  margin: 5px;
+  box-shadow: 1px -1px 8px 1px rgba(255, 255, 255, 0.2);
+  padding: 5px;
+  border-radius: 8px;
+}
+.sidebar-tab .party-tracker .party-logs .log:hover {
+  transform: scale(1.01);
+}
+.sidebar-tab .party-tracker .control {
+  flex-basis: 25px;
+  flex-grow: 0;
+  text-align: center;
+  font-size: 0.99em;
+}
+.sidebar-tab .party-tracker .party-awards .award-xp {
+  flex-shrink: 1;
+}
+.sidebar-tab .party-tracker select.award-destination {
+  width: 100px;
+}
+
+article.journal-entry-page,
+.editor {
+  background: white;
+  box-sizing: content-box;
+  border-width: 3px;
+  border-style: inset;
+  border-image: linear-gradient(to right, rgba(173, 30, 30, 0.82), rgba(173, 30, 30, 0.82));
+  border-image-slice: 1;
+  padding: 5px;
+  margin-left: 115px;
+  margin-right: 15px;
+  margin: 20px;
+}
+article.journal-entry-page section > table > tbody > tr > td > p,
+.editor section > table > tbody > tr > td > p {
+  padding: 0.1em 0;
+  margin: 0.1em 0;
+}
+article.journal-entry-page section.journal-page-content,
+article.journal-entry-page .editor-content,
+.editor section.journal-page-content,
+.editor .editor-content {
+  margin: 20px;
+}
+article.journal-entry-page section.journal-page-content img,
+article.journal-entry-page .editor-content img,
+.editor section.journal-page-content img,
+.editor .editor-content img {
+  border: 1px groove;
+}
+article.journal-entry-page section.journal-page-content h1,
+article.journal-entry-page .editor-content h1,
+.editor section.journal-page-content h1,
+.editor .editor-content h1 {
+  border-bottom: 3px double black;
+  color: rgb(204, 3, 3);
+}
+article.journal-entry-page section.journal-page-content h2,
+article.journal-entry-page .editor-content h2,
+.editor section.journal-page-content h2,
+.editor .editor-content h2 {
+  border-bottom: 3px double black;
+  color: rgb(146, 3, 3);
+}
+article.journal-entry-page section.journal-page-content h3,
+article.journal-entry-page .editor-content h3,
+.editor section.journal-page-content h3,
+.editor .editor-content h3 {
+  color: rgb(7, 118, 245);
+}
+article.journal-entry-page section.journal-page-content h4,
+article.journal-entry-page .editor-content h4,
+.editor section.journal-page-content h4,
+.editor .editor-content h4 {
+  color: rgb(7, 118, 245);
+}
+article.journal-entry-page section.journal-page-content .container-sidebar-image,
+article.journal-entry-page .editor-content .container-sidebar-image,
+.editor section.journal-page-content .container-sidebar-image,
+.editor .editor-content .container-sidebar-image {
+  display: flex;
+}
+article.journal-entry-page section.journal-page-content .container-sidebar-image img,
+article.journal-entry-page .editor-content .container-sidebar-image img,
+.editor section.journal-page-content .container-sidebar-image img,
+.editor .editor-content .container-sidebar-image img {
+  border: none;
+}
+article.journal-entry-page section.journal-page-content .container-sidebar-image .image-sidebar-left,
+article.journal-entry-page .editor-content .container-sidebar-image .image-sidebar-left,
+.editor section.journal-page-content .container-sidebar-image .image-sidebar-left,
+.editor .editor-content .container-sidebar-image .image-sidebar-left {
+  margin-right: 5px;
+  /* Space between text and image */
+}
+article.journal-entry-page section.journal-page-content .container-sidebar-image .image-sidebar-right,
+article.journal-entry-page .editor-content .container-sidebar-image .image-sidebar-right,
+.editor section.journal-page-content .container-sidebar-image .image-sidebar-right,
+.editor .editor-content .container-sidebar-image .image-sidebar-right {
+  margin-left: 5px;
+  /* Space between text and image */
+}
+article.journal-entry-page section.journal-page-content .container-sidebar-image .text-block-right,
+article.journal-entry-page section.journal-page-content .container-sidebar-image .text-block-left,
+article.journal-entry-page .editor-content .container-sidebar-image .text-block-right,
+article.journal-entry-page .editor-content .container-sidebar-image .text-block-left,
+.editor section.journal-page-content .container-sidebar-image .text-block-right,
+.editor section.journal-page-content .container-sidebar-image .text-block-left,
+.editor .editor-content .container-sidebar-image .text-block-right,
+.editor .editor-content .container-sidebar-image .text-block-left {
+  margin-left: 5px;
+  /* Space between image and text */
+}
+article.journal-entry-page section.journal-page-content .container-sidebar-image .block-right,
+article.journal-entry-page section.journal-page-content .container-sidebar-image .block-left,
+article.journal-entry-page .editor-content .container-sidebar-image .block-right,
+article.journal-entry-page .editor-content .container-sidebar-image .block-left,
+.editor section.journal-page-content .container-sidebar-image .block-right,
+.editor section.journal-page-content .container-sidebar-image .block-left,
+.editor .editor-content .container-sidebar-image .block-right,
+.editor .editor-content .container-sidebar-image .block-left {
+  margin-left: 5px;
+  /* Space between image and text */
+}
+article.journal-entry-page section.journal-page-content .container-center-image,
+article.journal-entry-page .editor-content .container-center-image,
+.editor section.journal-page-content .container-center-image,
+.editor .editor-content .container-center-image {
+  display: flex;
+  /* Enables flexbox layout */
+  align-items: center;
+  /* Vertically centers the flex items */
+  justify-content: space-between;
+  /* Positions items at the start, center, and end */
+}
+article.journal-entry-page section.journal-page-content .container-center-image .text,
+article.journal-entry-page .editor-content .container-center-image .text,
+.editor section.journal-page-content .container-center-image .text,
+.editor .editor-content .container-center-image .text {
+  padding: 10px;
+  /* Adds some space around the text */
+}
+article.journal-entry-page section.journal-page-content .container-center-image .image img,
+article.journal-entry-page .editor-content .container-center-image .image img,
+.editor section.journal-page-content .container-center-image .image img,
+.editor .editor-content .container-center-image .image img {
+  border: none;
+  width: 100px;
+  /* Adjust the width as needed */
+  height: auto;
+  /* Keeps the image aspect ratio */
+}
+article.journal-entry-page section.journal-page-content .content-link,
+article.journal-entry-page section.journal-page-content .inline-roll,
+article.journal-entry-page section.journal-page-content .loadscene-link,
+article.journal-entry-page .editor-content .content-link,
+article.journal-entry-page .editor-content .inline-roll,
+article.journal-entry-page .editor-content .loadscene-link,
+.editor section.journal-page-content .content-link,
+.editor section.journal-page-content .inline-roll,
+.editor section.journal-page-content .loadscene-link,
+.editor .editor-content .content-link,
+.editor .editor-content .inline-roll,
+.editor .editor-content .loadscene-link {
+  background-color: transparent;
+  border: none;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: var(--ars_navy);
+}
+article.journal-entry-page section.journal-page-content a.content-link i,
+article.journal-entry-page section.journal-page-content a.inline-roll i,
+article.journal-entry-page section.journal-page-content a.loadscene-link i,
+article.journal-entry-page .editor-content a.content-link i,
+article.journal-entry-page .editor-content a.inline-roll i,
+article.journal-entry-page .editor-content a.loadscene-link i,
+.editor section.journal-page-content a.content-link i,
+.editor section.journal-page-content a.inline-roll i,
+.editor section.journal-page-content a.loadscene-link i,
+.editor .editor-content a.content-link i,
+.editor .editor-content a.inline-roll i,
+.editor .editor-content a.loadscene-link i {
+  color: var(--ars_cyan);
+}
+
+#sidebar.app,
+.app.tab.sidebar-tab.sidebar-popout,
+.journal-sheet {
+  background: var(--ars_purple_darker);
+}
+
+.directory-item.compendium > img {
+  display: none;
+}
+
+.compendium.directory .directory-header .header-banner {
+  background-image: none !important;
+}
+
+.compendium-sidebar .directory-item.compendium .compendium-name {
+  flex: none;
+  width: auto;
+  max-width: 100% !important;
+  text-align: left;
+  font-size: 0.9em;
+}
+
+.compendium-sidebar .directory-item.compendium {
+  align-items: flex-start;
+}
+
+.directory-item.compendium .level1 {
+  background: var(--ars_purple_dark_header);
+}
+
+ol#combat-tracker .combatant {
+  margin-bottom: 10px;
+}
+
+.trade-box .trade-window {
+  height: 100%;
+}
+.trade-box .trade-window .trade-icon {
+  flex-basis: 25px;
+  flex-grow: 0;
+  font-size: 0.99em;
+  padding-right: 3px;
+}
+.trade-box .trade-window .trade-icon img {
+  vertical-align: middle;
+}
+.trade-box .trade-window .currency {
+  border: 1px solid #bbb;
+}
+.trade-box .trade-window .trade-panel {
+  border: 1px solid black;
+  margin: 2px;
+  padding: 2px;
+  height: 100%;
+  width: 100%;
+  overflow: scroll;
+}
+.trade-box .trade-window .accept-trade-button {
+  padding: 10px 20px;
+  background-color: lightblue;
+  cursor: pointer;
+  margin-top: 20px;
+  text-align: center;
+}
+.trade-box .trade-window #trader-inventory,
+.trade-box .trade-window #trader-trade,
+.trade-box .trade-window #customer-trade.list {
+  padding: 1px 0;
+  border-bottom: 1px solid #bbb;
+}
+.trade-box .trade-window #trader-inventory div:nth-of-type(odd),
+.trade-box .trade-window #trader-trade div:nth-of-type(odd),
+.trade-box .trade-window #customer-trade.list div:nth-of-type(odd) {
+  background-color: rgba(223, 223, 223, 0.712);
+}
+.trade-box .trade-window #trader-inventory div:nth-of-type(even),
+.trade-box .trade-window #trader-trade div:nth-of-type(even),
+.trade-box .trade-window #customer-trade.list div:nth-of-type(even) {
+  background-color: rgba(201, 201, 198, 0.76);
+}
+.trade-box .trade-window #trader-inventory .trader-trade-item,
+.trade-box .trade-window #trader-inventory .trader-inventory-item,
+.trade-box .trade-window #trader-inventory .customer-trade-item,
+.trade-box .trade-window #trader-trade .trader-trade-item,
+.trade-box .trade-window #trader-trade .trader-inventory-item,
+.trade-box .trade-window #trader-trade .customer-trade-item,
+.trade-box .trade-window #customer-trade.list .trader-trade-item,
+.trade-box .trade-window #customer-trade.list .trader-inventory-item,
+.trade-box .trade-window #customer-trade.list .customer-trade-item {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-grow: 3;
+  flex-shrink: 0;
+}
+.trade-box .trade-window #trader-inventory .trader-inventory-item-quantity,
+.trade-box .trade-window #trader-inventory .trader-trade-item-quantity,
+.trade-box .trade-window #trader-inventory .customer-trade-item-quantity,
+.trade-box .trade-window #trader-trade .trader-inventory-item-quantity,
+.trade-box .trade-window #trader-trade .trader-trade-item-quantity,
+.trade-box .trade-window #trader-trade .customer-trade-item-quantity,
+.trade-box .trade-window #customer-trade.list .trader-inventory-item-quantity,
+.trade-box .trade-window #customer-trade.list .trader-trade-item-quantity,
+.trade-box .trade-window #customer-trade.list .customer-trade-item-quantity {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  max-width: 40px;
+}
+
+div.gm-screen-grid-cell-content-wrapper > div > div > aside {
+  color: black !important;
+}
+
+.item-browser-sheet .flexrow > div:not(:last-child),
+.actor-browser-sheet .flexrow > div:not(:last-child) {
+  padding-right: 4px;
+  padding-left: 2px;
+  padding-top: 3px;
+  padding-bottom: 3px;
+}
+.item-browser-sheet .with-borders.item-entries > div,
+.actor-browser-sheet .with-borders.item-entries > div {
+  border-right: 1px solid #000;
+}
+.item-browser-sheet .item-entries > div:not(.filter-name),
+.actor-browser-sheet .item-entries > div:not(.filter-name) {
+  text-align: center;
+}
+
+#actor-browser-sheet,
+#item-browser-sheet {
+  height: 50%;
+}
+
+#actor-browser-sheet .general-header,
+#actor-browser-sheet .general-subheader,
+#item-browser-sheet .general-header,
+#item-browser-sheet .general-subheader {
+  padding: 6px !important;
+}
+
+#actor-browser-sheet .general-subheader,
+#item-browser-sheet .general-subheader {
+  background-color: transparent;
+  padding: 6px;
+}
+
+.item-browser-sheet .item-list {
+  padding: 6px;
+  border-radius: 6px;
+}
+
+.party-stats .window-content,
+.party-award-logs .window-content {
+  background: var(--ars_purple_darker);
+  color: white;
+}
+.party-stats .tracker-entry-bar .token-image,
+.party-award-logs .tracker-entry-bar .token-image {
+  width: 75px !important;
+}
+
+.party-inventory-browser-sheet .item-entry {
+  overflow: hidden;
+}

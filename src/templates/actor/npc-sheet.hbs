@@ -78,7 +78,7 @@
                 {{/if}}
 
                 {{!-- #psionic --}}
-                {{#if actor.isPsionic}}
+                {{#if (and @root.actor.isPsionic @root.game.ars.config.settings.usePsionics)}}
                 <a class="item tab-item" data-tab="psionics" data-tooltip="{{ localize 'ARS.tabs.psionics' }}">
                     <i class="fas fa-head-side-brain"></i>
                 </a>

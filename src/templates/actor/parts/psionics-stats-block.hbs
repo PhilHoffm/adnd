@@ -22,7 +22,7 @@
                 </div>
                 <div class="flexrow">
                     <div>{{ localize 'Current' }}</div>
-                    <input class="psp-points-value psp-input" name="system.psionics.psp.value" type="number"
+                    <input class="psp-points-value psp-input" name="system.psionics.psp.value" data-prop-display="PSP current" type="number"
                         value="{{actor.system.psionics.psp.value}}" min="0" oninput="this.value = this.value.replace(/[^0-9]/g, '');" />
                 </div>
 
@@ -55,7 +55,7 @@
                 </div>
                 <div class="flexrow">
                     <div>{{ localize 'Current' }}</div>
-                    <input class="psp-points-value psp-input" name="system.psionics.pspattack.value" type="number"
+                    <input class="psp-points-value psp-input" name="system.psionics.pspattack.value" data-prop-display="PSP Attack current" type="number"
                         value="{{actor.system.psionics.pspattack.value}}" min="0" oninput="this.value = this.value.replace(/[^0-9]/g, '');" />
                 </div>
 
@@ -88,7 +88,7 @@
                 </div>
                 <div class="flexrow">
                     <div>{{ localize 'Current' }}</div>
-                    <input class="psp-points-value psp-input" name="system.psionics.pspdefense.value" type="number"
+                    <input class="psp-points-value psp-input" name="system.psionics.pspdefense.value" data-prop-display="PSP Defense current" type="number"
                         value="{{actor.system.psionics.pspdefense.value}}" min="0" oninput="this.value = this.value.replace(/[^0-9]/g, '');" />
                 </div>
 
@@ -112,10 +112,14 @@
             </label>
 
             {{!-- sciences and devotions total --}}
-            <div class="flexcol combat-stats-breakdown">
+            <div class="flexcol combat-stats-breakdown psi-misc-breakdowns">
                 <div class="flexrow underline hide-2e">
                     <div>{{ localize 'ARS.psionics.psiAbility' }}</div>
                     <div>{{math actor.system.psionics.pspattack.base "+" actor.system.psionics.pspdefense.base}}</div>
+                </div>
+                <div class="flexrow underline hide-2e">
+                    <div>{{ localize 'ARS.psionics.psiAbilityCurrent' }}</div>
+                    <div>{{math actor.system.psionics.pspattack.value "+" actor.system.psionics.pspdefense.value}}</div>
                 </div>
                 <div class="flexrow underline">
                     <div>{{ localize 'ARS.psionics.sciences' }}</div>
@@ -132,7 +136,7 @@
             </div>
 
             {{!-- head --}}
-            <label class="psi button">
+            <label class="psi button hide-1e">
                 <a class="closed-mind-state">{{actor.system.psionics.closedMind}}</a>
                 <a class="reset-closed-mind" data-tooltip="Click to fully reset your Minds closed state to normal (3)">Reset</a>
             </label>

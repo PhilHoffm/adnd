@@ -176,15 +176,16 @@ export class ARSDice {
     async makePowerRoll(skipSituational) {
         const actor = this.actor;
         const power = this.power;
+        const isDefenseMode = power.system.isDefenseMode;
         const name = power.name;
         const img = power.img;
-        const usePsionics1e = game.settings.get('ars', 'systemVariant') !== '2';
+        const usePsionicsV1 = game.settings.get('ars', 'usePsionicsV1');
         const powerCost = await utilitiesManager.evaluateFormulaValue(power.system.powercost, actor.getRollData());
-        const powerCostAttack = usePsionics1e ? await utilitiesManager.evaluateFormulaValue(power.system.powerCostAttack, actor.getRollData()) : 0;
-        const powerCostDefense = usePsionics1e ? await utilitiesManager.evaluateFormulaValue(power.system.powerCostDefense, actor.getRollData()) : 0;
+        const powerCostAttack = usePsionicsV1 ? await utilitiesManager.evaluateFormulaValue(power.system.powerCostAttack, actor.getRollData()) : 0;
+        const powerCostDefense = usePsionicsV1 ? await utilitiesManager.evaluateFormulaValue(power.system.powerCostDefense, actor.getRollData()) : 0;
         const maintenance = await utilitiesManager.evaluateFormulaValue(power.system.maintenance, actor.getRollData());
         const currentPSP = actor.system.psionics.psp.value;
-        const skipSitiational = usePsionics1e || this.options?.event?.ctrlKey;
+        const skipSitiational = usePsionicsV1 || this.options?.event?.ctrlKey;
         const powerCheck = new ARSRollPower(this.token ? this.token : actor, power, undefined, '', this.actor.getRollData(), {
             event: this.options?.event,
             skipSitiational: skipSitiational,
@@ -213,7 +214,7 @@ export class ARSDice {
         }
 
         // first edition psionics, there is no roll
-        if (usePsionics1e) {
+        if (usePsionicsV1) {
             // attack psp cost
             const currentPSPAttack = actor.system.psionics.pspattack.value;
             const newValueAttack = Math.max(0, currentPSPAttack - powerCostAttack);
@@ -226,6 +227,11 @@ export class ARSDice {
                 'system.psionics.pspattack.value': newValueAttack,
                 'system.psionics.pspdefense.value': newDefenseAttack,
             });
+
+            // add defense mode power if applicable
+            if (isDefenseMode)
+                ARSPsionics.addDefensePowerEffect(actor, power);
+
             return;
         }
 
@@ -239,7 +245,7 @@ export class ARSDice {
         actor.update({ [path]: newValue });
 
         // add defense mode power automatically on success of a defense power check
-        const addDefense = power.system.isDefenseMode && result.success;
+        const addDefense = isDefenseMode && result.success;
         if (addDefense) {
             ARSPsionics.addDefensePowerEffect(actor, power);
         }

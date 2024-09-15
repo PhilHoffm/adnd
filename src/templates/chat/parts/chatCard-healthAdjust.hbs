@@ -25,7 +25,7 @@
     {{> "systems/ars/templates/chat/parts/chatCard-dice-roll.hbs" roll=roll}}
 
     {{#if targetToken}}
-        <div class="card-buttons undoButton" data-source-actor-id="{{sourceActorId}}"
+        <div class="card-buttons undoButton" style="{{#if pspDamage}}display: none;{{/if}}" data-source-actor-id="{{sourceActorId}}"
             data-target-token-id="{{targetToken.id}}" data-hp-adjustment="{{adjustment}}" data-is-damage={{isDamage}}>
             <button class="undo-healthadjust" data-action="undo-healthadjust">{{localize "ARS.chat.undo"}}</button>
         </div>

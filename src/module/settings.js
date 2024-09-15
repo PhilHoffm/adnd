@@ -786,8 +786,8 @@ export const registerSystemSettings = function () {
 
     // #psionic
     game.settings.register('ars', 'usePsionics', {
-        name: 'Psionics',
-        hint: 'Enable BETA Psionics system (use at your own risk while in active development)',
+        name: 'Psionics (BETA)',
+        hint: 'Enable Psionics system core - subject to change in active development',
         scope: 'world',
         config: true,
         default: false,
@@ -796,30 +796,25 @@ export const registerSystemSettings = function () {
         type: Boolean,
         onChange: (usePsionics) => {
             CONFIG.ARS.settings.usePsionics = usePsionics;
-            // If usePsionics is turned off, also turn off usePsionicsContest
-            if (!usePsionics) {
-                game.settings.set('ars', 'usePsionicsContest', false);
-            }
-
             document.body.classList.toggle('psionics-enabled', usePsionics);
+            if (!usePsionics) game.settings.set('ars', 'usePsionicsV1', false);
         },
     });
 
-    game.settings.register('ars', 'usePsionicsContest', {
-        name: 'Psychic Contest Automation',
-        hint: 'Attempts to automate psychic combat',
+    game.settings.register('ars', 'usePsionicsV1', {
+        name: 'Psionics v1 Behavior',
+        hint: 'Enable v1/0 style mechanics/automation',
         scope: 'world',
         config: true,
         default: false,
         restricted: true,
         requiresReload: true,
         type: Boolean,
-        onChange: (usePsionicsContest) => {
-            CONFIG.ARS.settings.usePsionicsContest = usePsionicsContest;
-            // If usePsionicsContest is turned on, ensure usePsionics is enabled
-            if (usePsionicsContest && !game.settings.get('ars', 'usePsionics')) {
-                game.settings.set('ars', 'usePsionics', true);
-            }
+        onChange: (usePsionicsV1) => {
+            CONFIG.ARS.settings.usePsionicsV1 = usePsionicsV1;
+            document.body.classList.toggle('psionics-enabled-v1', usePsionicsV1);
+            const usePsionics = game.settings.get('ars', 'usePsionics');
+            if (!usePsionics) game.settings.set('ars', 'usePsionics', true);
         },
     });
 

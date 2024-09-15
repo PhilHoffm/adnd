@@ -5,6 +5,7 @@ import * as debug from '../debug.js';
 import { CombatManager } from './combat.js';
 import { SocketManager } from '../sockets.js';
 import { isControlActive, isAltActive, isShiftActive } from '../utilities.js';
+import { ARSPsionics } from '../psionics/psionics.js';
 
 export class ARSCombatTracker extends CombatTracker {
     async _preCreate(data, options, id) {
@@ -485,6 +486,9 @@ export class ARSCombat extends Combat {
             // #attacks tracking - reset remaining attacks on new round
             CombatManager.attacksPerRoundTracker().updateTracking(actor, true);
 
+            // #psionics 1e - record base psp for all psionic combatants
+            ARSPsionics.initPsionicCombatTracking(actor);
+
             // clear saveCache
             this.processOneRoundFlags(entry);
 
@@ -686,6 +690,9 @@ export class ARSCombat extends Combat {
     async endCombat() {
         // #attacks tracking - end attack per round tracking - clean ALL data from combatants <flags>
         CombatManager.attacksPerRoundTracker().end(this);
+
+        // #psionic - end tracking segment data on combat end
+        ARSPsionics.endPsionicCombatTracking(this);
 
         return super.endCombat();
         // return Dialog.confirm({

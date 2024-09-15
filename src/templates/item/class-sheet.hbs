@@ -79,6 +79,7 @@
                 <input type="text" name="system.type" value="{{system.type}}" />
 
                 {{!-- psionic --}}
+                {{#if @root.config.settings.usePsionics}}
                 <div class="general-header psi-ui">{{ localize 'Psionic' }}</div>
                 <div class="psi-ui">
                     <input class="psi-ui" type="checkbox" id="cbIsPsionic" name="system.isPsionic" data-edit="system.isPsionic" {{#if
@@ -87,6 +88,7 @@
                         {{selectOptions config.psionics.disciplines selected=system.discipline localize=true}}
                     </select> --}}
                 </div>
+                {{/if}}
 
                 {{!-- proficiencies --}}
                 <div class="general-header">{{ localize 'ARS.proficiencies' }}</div>
@@ -460,7 +462,7 @@
                 </div>
 
                 {{!-- #psionic progression --}}
-                <div class="psi-ui psionics-progression" style="{{#if item.system.isPsionic}}display: block !important;{{/if}}">
+                <div class="psionics-progression" style="{{#if item.system.isPsionic}}display: block;{{else}}display: none;{{/if}}">
                     <div class="class-ranks-header item-titles">
                         <div class="class-rank-header">
                             <div class="item-header" align="center">Psionic Power Progression</div>

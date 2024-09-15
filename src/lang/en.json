@@ -408,7 +408,10 @@
             "poison": "Poison",
             "psionic": "Psionic",
             "radiant": "Radiant",
-            "slashing": "Slashing"
+            "slashing": "Slashing",
+            "psp": "PSP",
+            "pspattack": "PSP Attack",
+            "pspdefense": "PSP Defense"
         },
         "defensestyle": {
             "nodex": "NO-Dexterity",
@@ -649,7 +652,8 @@
             "psp": "PSP",
             "pspattack": "PSP Attack",
             "pspdefense": "PSP Defense",
-            "psiAbility": "Psionic Ability",
+            "psiAbility": "Psionic Total",
+            "psiAbilityCurrent": "Psionic Current",
             "disciplines": "Disciplines",
             "sciences": "Sciences",
             "devotions": "Devotions",

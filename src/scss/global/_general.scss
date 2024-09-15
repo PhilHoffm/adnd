@@ -213,8 +213,7 @@ img {
 
 .ability-score {
     input.glow-box {
-        box-shadow: rgba(255, 178, 35, 0.4) 0px 0px 0px 2px, rgba(212, 178, 84, 0.65) 0px 4px 6px -1px,
-            rgba(255, 153, 0, 0.08) 0px 1px 0px inset;
+        box-shadow: rgba(255, 178, 35, 0.4) 0px 0px 0px 2px, rgba(212, 178, 84, 0.65) 0px 4px 6px -1px, rgba(255, 153, 0, 0.08) 0px 1px 0px inset;
         border: 1px dashed black;
     }
 }
@@ -275,6 +274,17 @@ img {
         .psp-value-base {
             justify-content: left !important;
         }
+
+        .psi-misc-breakdowns .flexrow {
+            text-align: left;
+        }
+    }
+
+    .lbl-psi-segment-totals {
+        margin-right: 15px;
+        font-size: 11px;
+        float: left;
+        margin-left: 5px;
     }
 
     // validator/totals
@@ -347,31 +357,34 @@ img {
     margin-right: 5px;
 }
 
-
 // global visibility - hide various options when psionics enabled/disabled/1e/2e
 .psi-ui,
 option[value='power'],
+option[value='psp'],
+option[value='pspdefense'],
+option[value='pspattack'],
 .psi-details {
     display: none !important;
 }
 .psionics-enabled {
     option[value='power'],
+    option[value='psp'],
+    option[value='pspdefense'],
+    option[value='pspattack'],
     .psi-ui {
         display: block !important;
     }
 }
 
-[data-system-variant='0'],
-[data-system-variant='1'] {
-    .hide-1e,
-    [data-setting-id='ars.usePsionicsContest'] {
+.psionics-enabled-v1 {
+    .hide-1e {
         display: none !important;
     }
     .psi-invalid-total a {
         color: rgb(25, 24, 19) !important;
     }
 }
-[data-system-variant='2'] {
+.psionics-enabled:not(.psionics-enabled-v1) {
     .hide-2e {
         display: none !important;
     }

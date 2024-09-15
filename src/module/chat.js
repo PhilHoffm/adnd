@@ -500,11 +500,15 @@ export async function chatAction(event) {
         case 'power-roll':
             // #psionic
             const oPsionics = new ARSPsionics(sourceActor, sourceItem);
-            const usePsionicsContest = game.settings.get('ars', 'usePsionicsContest');
-            if (oPsionics.isPsychicAttack && usePsionicsContest) {
-                await new ARSDice(sourceToken ?? sourceActor, sourceItem, {
-                    event: event,
-                }).makePsychicContentRoll();
+            const usePsionicsV1 = game.settings.get('ars', 'usePsionicsV1');
+            if (oPsionics.isPsychicAttack) {
+                if (usePsionicsV1) {
+                    ARSPsionics.makePsionicAttack(sourceActor, sourceItem);
+                } else {
+                    await new ARSDice(sourceToken ?? sourceActor, sourceItem, {
+                        event: event,
+                    }).makePsychicContentRoll();
+                }
             } else {
                 await new ARSDice(sourceToken ?? sourceActor, sourceItem, {
                     event: event,
