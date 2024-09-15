@@ -379,7 +379,7 @@ export class ARSPsionics {
         utilitiesManager.chatMessage(speaker, title, msg, icon);
     }
 
-    // #region telepathic combat 2e
+    // #region psychic combat 2e
 
     // attack vs. defense modifiers
     static attackDefenseModifiers = {
@@ -538,7 +538,7 @@ export class ARSPsionics {
 
     // #endregion
 
-    // #region telepathic combat 1e
+    // #region psychic combat 1e
 
     static async makePsionicAttack(actor, power) {
         // psionic combat segment data

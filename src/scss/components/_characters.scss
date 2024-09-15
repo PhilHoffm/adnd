@@ -715,7 +715,9 @@
 .btn_toggle_search {
     padding-left: 10px;
 }
-.ars_clps_on .btn_toggle_search {
+.ars_clps_on .btn_toggle_search,
+.ars_clps_on .btn_select_all,
+.ars_clps_on .btn_expand_all {
     display: none;
 }
 

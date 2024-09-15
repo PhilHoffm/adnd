@@ -749,6 +749,8 @@ export class ARSActorSheet extends ActorSheet {
             btnCreateItem = html.find('.item-create'),
             btnLearnMagic = html.find('.btn-learn-magic'),
             itemBulkSelect = html.find('.item-image'),
+            btnSelectAll = html.find('.btn_select_all'),
+            btnToggleExpand = html.find('.btn_expand_all'),
             psiInputs = html.find('.psi-inputs, .psp-points-value'),
             btnResetClosedMind = html.find('.reset-closed-mind');
 
@@ -770,7 +772,6 @@ export class ARSActorSheet extends ActorSheet {
 
             // #psionics 1e - re-callibrate / record base psp for all psionic combatants
             ARSPsionics.initPsionicCombatTracking(actor);
-
         });
 
         if (!game.user.isGM) psiInputs.attr('readonly', true);
@@ -864,7 +865,6 @@ export class ARSActorSheet extends ActorSheet {
 
         // #region bulk selection - where should I go ... somewhere clean
 
-        // ! bulk selection support
         window.bulkItemSelection = [];
         itemBulkSelect.click(function (event) {
             if (isControlActive()) {
@@ -909,6 +909,32 @@ export class ARSActorSheet extends ActorSheet {
                     itemRow.addClass(highlight);
                 }
             }
+        });
+
+        // toggle select all
+        btnSelectAll.click((event) => {
+            const items = html.find('.item-list.inventory .item.item-entry');
+            const unselect = items.eq(0).hasClass('item-row-selection-highlight');
+            window.bulkItemSelection = [];
+            if (unselect) items.removeClass('item-row-selection-highlight');
+            else {
+                items.addClass('item-row-selection-highlight');
+                items.each(function () {
+                    const item = $(this);
+                    const itemId = item.attr('data-item-id') || item.attr('data-id');
+                    window.bulkItemSelection.push(itemId);
+                });
+            }
+            event.stopPropagation();
+        });
+
+        // toggle all containers
+        btnToggleExpand.click((event) => {
+            const containers = html.find('.item-list.inventory .container-collapse');
+            const open = containers.eq(0).css('display') === 'none';
+            if (open) containers.show();
+            else containers.hide();
+            event.stopPropagation();
         });
 
         // #endregion
@@ -1350,10 +1376,9 @@ export class ARSActorSheet extends ActorSheet {
         );
         if (newValue == undefined) return;
         item.update({ 'system.quantity': newValue });
-        console.warn(
-            `${game.user.name} changed quantity of ${item.name} from ${oldValue} to ${newValue} on ${item.actor.name}`,
-            { item }
-        );
+        console.warn(`${game.user.name} changed quantity of ${item.name} from ${oldValue} to ${newValue} on ${item.actor.name}`, {
+            item,
+        });
     }
     /**
      *
@@ -1407,7 +1432,9 @@ export class ARSActorSheet extends ActorSheet {
                         // ! bulk selection support
                         if (window.bulkItemSelection.length) {
                             for (const itemId of window.bulkItemSelection) {
-                                await this.actor.deleteEmbeddedDocuments('Item', [itemId]);
+                                try {
+                                    await this.actor.deleteEmbeddedDocuments('Item', [itemId]);
+                                } catch (e) {}
                             }
                         } else {
                             this.actor.deleteEmbeddedDocuments('Item', [item.id]);
@@ -2165,10 +2192,11 @@ export class ARSActorSheet extends ActorSheet {
                 'Confirm Delete'
             )
         ) {
-            // ! bulk selection support
             if (window.bulkItemSelection.length) {
                 for (const itemId of window.bulkItemSelection) {
-                    await this.actor.deleteEmbeddedDocuments('Item', [itemId]);
+                    try {
+                        await this.actor.deleteEmbeddedDocuments('Item', [itemId]);
+                    } catch (e) {}
                 }
             } else {
                 this.actor.deleteEmbeddedDocuments('Item', [li.data('id')]);
@@ -2810,12 +2838,7 @@ export class ARSActorSheet extends ActorSheet {
                 keepId: true,
             });
             if (showitems)
-                await dialogManager.showItems(
-                    actor,
-                    addAbilitiesIds,
-                    `Added the following`,
-                    `Items Added (Advancement Change)`
-                );
+                await dialogManager.showItems(actor, addAbilitiesIds, `Added the following`, `Items Added (Advancement Change)`);
         }
         // remove any abilities we dont have
         if (removeAbilityIds.length) {
@@ -2867,11 +2890,7 @@ export class ARSActorSheet extends ActorSheet {
                 currentRanks[index].thaco < thaco
             )
                 thaco = currentRanks[index].thaco;
-            if (
-                currentRanks[index]?.move !== undefined &&
-                currentRanks[index]?.move !== null &&
-                currentRanks[index].move > move
-            )
+            if (currentRanks[index]?.move !== undefined && currentRanks[index]?.move !== null && currentRanks[index].move > move)
                 move = currentRanks[index].move;
         });
 
@@ -2920,11 +2939,7 @@ export class ARSActorSheet extends ActorSheet {
                     }
 
                     // iterate over each level of spell and add slots in total
-                    for (
-                        let spellLevel = 0;
-                        spellLevel < Object.values(dataBundle.slots[spellType].value).length;
-                        spellLevel++
-                    ) {
+                    for (let spellLevel = 0; spellLevel < Object.values(dataBundle.slots[spellType].value).length; spellLevel++) {
                         // // spell slots will change for this
                         // if (dataBundle.slots[spellType].value[spellLevel] &&
                         //   dataBundle.slots[spellType].value[spellLevel] != currentRanks[maxLevelIndex][spellType][spellLevel]) {
@@ -2994,9 +3009,7 @@ export class ARSActorSheet extends ActorSheet {
                 }
                 // 2e
                 else {
-                    newPSP = generateStartingPSP
-                        ? ARSPsionics.getInherentPotential(actor)
-                        : ARSPsionics.gainPSPsOnLevelUp(actor);
+                    newPSP = generateStartingPSP ? ARSPsionics.getInherentPotential(actor) : ARSPsionics.gainPSPsOnLevelUp(actor);
                     curPSP += newPSP;
                 }
             }
