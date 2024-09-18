@@ -231,8 +231,8 @@ export class ARSItem extends Item {
                         weaponSpeed = weaponSpeed + speed;
                     }
                 }
-                return weaponSpeed;
             }
+            return weaponSpeed;
         }
         return undefined;
     }
