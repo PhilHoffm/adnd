@@ -351,16 +351,13 @@ export class ARSPsionics {
         const defName = power.system.atkDefType;
         const cost = +power.system.powercost;
         const icon = power.img;
-
-        // Check if the effect already exists on the actor and if so, return
-        if (actor.effects.some((eff) => eff.name === powerName)) return;
-
         const speaker = ChatMessage.getSpeaker({ actor });
         const hasSufficientPSP = usePsionicsV1 ? pspdefense >= cost : psp >= cost;
         const title = `<h3 class="pwr-chat-output-header">Activate <b>${powerName}</b></h3>`;
         const msg = hasSufficientPSP
             ? `<div class="pwr-details"><b>${actor.name}</b> has activated <b>${powerName}</b> psionic defense.</div>`
             : `<div class="pwr-details"><b>${actor.name}</b> has insufficient PSP to activate <b>${powerName}</b>.</div>`;
+
 
         // If sufficient PSP, create the effect
         const effectData = {
@@ -382,7 +379,19 @@ export class ARSPsionics {
             },
         };
 
-        await actor.createEmbeddedDocuments('ActiveEffect', [effectData]);
+        // Check if the effect already exists on the actor and if so, dont apply it
+        let alreadyApplied = actor.effects.some((eff) => eff.name === powerName);
+        if (!alreadyApplied)
+            await actor.createEmbeddedDocuments('ActiveEffect', [effectData]);
+
+        const targets = Array.from(game.user.targets);
+        for (const targetToken of targets) {
+            const defenderActor = targetToken.actor;
+            const isPsionic = defenderActor.system.psionics.isPsionic;
+            alreadyApplied = defenderActor.effects.some((eff) => eff.name === powerName);
+            if (!alreadyApplied)
+                await defenderActor.createEmbeddedDocuments('ActiveEffect', [effectData]);
+        }
 
         utilitiesManager.chatMessage(speaker, title, msg, icon);
     }
