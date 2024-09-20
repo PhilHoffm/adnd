@@ -75,6 +75,14 @@
                 transform: scale(1.01);
             }
 
+            .member-base-controls {
+                position: absolute;
+                right: -3px;
+                top: -5px;
+                background: url(ui/parchment.webp) repeat;
+                padding: 5px;
+            }
+
             .member-stats-wrapper {
                 border: 2px groove var(--color-border-light-highlight);
                 border-radius: 8px;
@@ -87,7 +95,7 @@
                 align-items: center;
                 justify-content: space-between;
                 gap: 5px;
-                margin-top: 5px;
+                margin-top: 2px;
             }
 
             .member-stats-container .flexrow {
