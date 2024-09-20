@@ -35,7 +35,7 @@
         .party-commands {
             .boxed {
                 text-align: center;
-                font-size: 0.75rem;                
+                font-size: 0.75rem;
                 border-radius: 6px;
                 margin-right: 2px;
                 padding: 5px;
@@ -65,14 +65,31 @@
                 color: var(--color-dark-2);
 
                 .token-image {
-                    width: 65px;
+                    width: 35px;
                     margin-right: 10px;
                     float: left;
                     box-shadow: 6px 8px 8px rgba(0, 0, 0, 0.2);
-                }                
+                }
             }
             .tracker-entry-bar:hover {
                 transform: scale(1.01);
+            }
+
+            .member-stats-container {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+            }
+
+            #progress-bar {
+                font-size: 0 !important;
+            }
+
+            .health-bar-container,
+            .armor-damage-container {
+                flex: 1; /* Ensures both elements take equal space */
             }
 
             .entry {
@@ -82,7 +99,7 @@
                     font-family: 'Signika';
                     color: var(--color-border-dark-4);
                     font-weight: bold;
-                    margin-bottom: 5px;;
+                    margin-bottom: 5px;
                 }
                 .henchman {
                     color: aqua;
@@ -104,7 +121,6 @@
             }
         }
         .party-logs {
-            
             // color: black;
             padding: 5px;
             border-radius: 6px;

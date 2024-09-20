@@ -160,6 +160,7 @@ export class PartySidebar extends SidebarTab {
                 awards: this.getAwards(),
                 logs: this.getLogs(),
                 game: game,
+                armorDamage: game.settings.get('ars', 'useArmorDamage')
             };
             this.data = data;
         }
@@ -350,7 +351,7 @@ export class PartySidebar extends SidebarTab {
             // console.log("party.js _onDragStart", { actor, img })
             const td = actor.prototypeToken;
             const w = td.width * canvas.dimensions.size * td.scale * canvas.stage.scale.x;
-            const h = td.height * canvas.dimensions.size * td.scale * canvas.stage.scale.y;           
+            const h = td.height * canvas.dimensions.size * td.scale * canvas.stage.scale.y;
             const preview = DragDrop.createDragImage(img, w, h);
             event.dataTransfer.setDragImage(preview, w / 2, h / 2);
         }
