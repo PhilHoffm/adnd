@@ -22,17 +22,12 @@
                 {{#if (and @root.config.settings.useArmorDamage actor.system.armorClass.armorDamage)}}
                 <div class="flexrow armor-damage">
                     <div id="progress-container" data-tooltip="{{actor.system.armorClass.armorDamageTooltip}}">
-                        <div id="progress-bar" style="
-                                {{#if actor.system.armorClass.armorDamage}}
-                                    {{progressBar actor.system.armorClass.protectionPoints actor.system.armorClass.protectionPointsMax}}
-                                {{/if}}">
-                            {{actor.system.armorClass.armorDamage}}%
+                        <div id="progress-bar" style="{{#if actor.system.armorClass.armorDamage}}{{progressBar actor.system.armorClass.protectionPoints actor.system.armorClass.protectionPointsMax}}{{/if}}">
                         </div>
                     </div>
                 </div>
                 {{/if}}
             </div>
-
         </div>
 
         {{!-- hit points --}}
@@ -52,9 +47,8 @@
                     <div>{{actor.system.attributes.hp.value}}</div>
                 </div>
                 <div class="flexrow health-bar">
-                    <div id="progress-container">
+                    <div id="progress-container" data-tooltip="{{percentage actor.system.attributes.hp.value actor.system.attributes.hp.max}}%">
                         <div id="progress-bar" style="{{progressBar actor.system.attributes.hp.value actor.system.attributes.hp.max}}">
-                            {{percentage actor.system.attributes.hp.value actor.system.attributes.hp.max}}%
                         </div>
                     </div>
                 </div>
@@ -62,7 +56,7 @@
         </div>
 
         {{!-- movement speeds --}}
-        <div class="flexrow stat-container" style="border-right: 1px solid black; min-width: 119px;">
+        <div class="flexrow stat-container" style="border-right: 1px solid black; min-width: 128px;">
             <label style="padding-top:1.01em;" class="movement-icon">
                 <div>{{ localize 'ARS.move' }}</div>
                 <div class="movement-value"
@@ -77,10 +71,16 @@
                 </div>
                 <div class="flexrow" style="justify-content: center; margin-top: 5px;">
                     {{#if (eq actor.type 'npc')}}
-                        {{actor.system.movement}}
+                    {{actor.system.movement}}
                     {{else}}
-                        {{actor.system.attributes.movement.value}}
+                    {{actor.system.attributes.movement.value}}
                     {{/if}}
+                </div>
+                <div class="flexrow move-bar" style="{{#if (eq actor.type 'npc')}}display: none;{{/if}}">
+                    <div id="progress-container" data-tooltip="Movement at {{percentage actor.movement actor.system.attributes.movement.value}}% - Encumbrance Level: {{capfirst actor.encumbrance}}">
+                        <div id="progress-bar" style="{{progressBar actor.movement actor.system.attributes.movement.value}}">
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -101,18 +101,18 @@
         </div>
 
         {{!-- attacks per round <widget /helper>--}}
-            {{#if actor.inCombat}}
-            <div class="flexrow stat-container attacks-per-round-stats" style="width: 70px;">
+        {{#if actor.inCombat}}
+        <div class="flexrow stat-container attacks-per-round-stats" style="width: 70px;">
 
-                {{!-- #attacks readout --}}
-                <label class="sword-icon" data-tooltip="Predicted remaining attacks {{actor.flags.ars.attacksPerRoundTracking.atksRndTooltip}}">
-                    <div class="apr-remaining-label"> {{ localize 'ARS.attacks.attacks' }}
-                    </div>
-                    <div class="apr-value">
-                        {{actor.flags.ars.attacksPerRoundTracking.remainingAttacks}}
-                    </div>
-                </label>
-            </div>
-            {{/if}}
+            {{!-- #attacks readout --}}
+            <label class="sword-icon" data-tooltip="Predicted remaining attacks {{actor.flags.ars.attacksPerRoundTracking.atksRndTooltip}}">
+                <div class="apr-remaining-label"> {{ localize 'ARS.attacks.attacks' }}
+                </div>
+                <div class="apr-value">
+                    {{actor.flags.ars.attacksPerRoundTracking.remainingAttacks}}
+                </div>
+            </label>
+        </div>
+        {{/if}}
     </div>
 </div>

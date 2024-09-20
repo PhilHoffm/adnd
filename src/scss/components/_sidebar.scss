@@ -81,10 +81,20 @@
                 align-items: center;
                 justify-content: space-between;
                 gap: 10px;
+                padding: 5px;
             }
 
-            #progress-bar {
-                font-size: 0 !important;
+            .member-stats-container .flexrow {
+                margin-left: 5px;
+                align-items: center;
+            }
+
+            div#progress-container {
+                height: 10px;
+            }
+
+            div#progress-bar {
+                height: 8px;
             }
 
             .health-bar-container,

@@ -393,7 +393,7 @@ option[value='pspattack'],
 #progress-container {
     display: block;
     width: 100%;
-    height: 15px;
+    height: 12px;
     background-color: white;
     border-radius: 42px;
     padding: 1px;
@@ -402,7 +402,7 @@ option[value='pspattack'],
 }
 
 #progress-bar {
-    height: 13px;
+    height: 10px;
     width: 0;
     min-width: 5%;
     background-color: #4caf50;
@@ -414,6 +414,7 @@ option[value='pspattack'],
     align-content: center;
     justify-content: center;
     align-items: center;
+    font-size: 0;
 }
 
 // #endregion
