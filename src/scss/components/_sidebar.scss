@@ -75,16 +75,22 @@
                 transform: scale(1.01);
             }
 
+            .member-stats-wrapper {
+                border: 2px groove var(--color-border-light-highlight);
+                border-radius: 8px;
+                padding: 2px;
+            }
+
             .member-stats-container {
                 display: flex;
                 flex-direction: row;
                 align-items: center;
                 justify-content: space-between;
                 gap: 5px;
+                margin-top: 5px;
             }
 
             .member-stats-container .flexrow {
-                margin-left: 5px;
                 align-items: center;
             }
 
