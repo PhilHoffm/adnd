@@ -113,10 +113,22 @@
                                 <div class="health-bar-container">
                                     <div class="flexrow health-bar">
                                         HP:
-                                        <div id="progress-container">
+                                        <div id="progress-container"
+                                            data-tooltip="{{percentage member.system.attributes.hp.value member.system.attributes.hp.max}}%">
                                             <div id="progress-bar"
                                                 style="{{progressBar member.system.attributes.hp.value member.system.attributes.hp.max}}">
-                                                {{percentage member.system.attributes.hp.value member.system.attributes.hp.max}}%
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Move Bar -->
+                                <div class="health-bar-container">
+                                    <div class="flexrow health-bar">
+                                        MV:
+                                        <div id="progress-container"
+                                            data-tooltip="Movement at {{percentage member.movement member.system.attributes.movement.value}}% - Encumbrance Level: {{capfirst member.encumbrance}}">
+                                            <div id="progress-bar" style="{{progressBar member.movement member.system.attributes.movement.value}}">
                                             </div>
                                         </div>
                                     </div>
@@ -129,8 +141,7 @@
                                         AC:
                                         <div id="progress-container" data-tooltip="{{member.system.armorClass.armorDamageTooltip}}">
                                             <div id="progress-bar"
-                                                style="{{progressBar member.system.armorClass.protectionPoints member.system.armorClass.protectionPointsMax}}">
-                                                {{member.system.armorClass.armorDamage}}%
+                                                style="{{#if member.system.armorClass.armorDamage}}{{progressBar member.system.armorClass.protectionPoints member.system.armorClass.protectionPointsMax}}{{/if}}">
                                             </div>
                                         </div>
                                     </div>
