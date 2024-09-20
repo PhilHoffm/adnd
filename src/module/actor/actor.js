@@ -1012,9 +1012,13 @@ export class ARSActor extends Actor {
 
     // #psionic
     async _resetIsPsionic() {
+
         // reset when actors psionic state changes
         const curIsPsionic = this.system.psionics.isPsionic;
-        const isPsionic = this.activeClasses?.some((classEntry) => classEntry.system.isPsionic) ?? false;
+        let isPsionic = this.activeClasses?.some((classEntry) => classEntry.system.isPsionic) ?? false;
+        if (this.isNPC && this.system.psionics.isPsionic)
+            isPsionic = true;
+
         if (curIsPsionic !== isPsionic) await this.update({ 'system.psionics.isPsionic': isPsionic });
     }
 
