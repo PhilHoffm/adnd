@@ -386,11 +386,7 @@ export class ARSActor extends Actor {
 
     // get psionic state
     get isPsionic() {
-        if (this.isNPC) {
-            return this.system.psionics.isPsionic || this.powers?.length > 0;
-        } else if (this.isPC) {
-            return this.system.psionics.isPsionic;
-        }
+        return this.system.psionics.isPsionic ;
     }
 
     // set psionic state
