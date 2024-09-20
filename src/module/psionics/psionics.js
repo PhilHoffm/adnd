@@ -277,7 +277,9 @@ export class ARSPsionics {
             }
         } else {
             const currentPSP = actor.system.psionics.psp.value;
-            const newPSP = isMaintain ? Math.max(0, currentPSP - powerCost) : Math.min(currentPSP + powerCost, actor.system.psionics.psp.base);
+            const newPSP = isMaintain
+                ? Math.max(0, currentPSP - powerCost)
+                : Math.min(currentPSP + powerCost, actor.system.psionics.psp.base);
 
             await actor.update({ 'system.psionics.psp.value': newPSP });
 
@@ -287,7 +289,9 @@ export class ARSPsionics {
         }
 
         const speaker = ChatMessage.getSpeaker({ actor });
-        const details = `<div class="pwr-details">${isMaintain ? `Maintenance Cost ${powerCost} ${time}` : `Recovering ${powerCost} ${time}`}</div>`;
+        const details = `<div class="pwr-details">${
+            isMaintain ? `Maintenance Cost ${powerCost} ${time}` : `Recovering ${powerCost} ${time}`
+        }</div>`;
         const msg = `${details}${insuffecientPSPMessage}`;
 
         utilitiesManager.chatMessage(speaker, title, msg, '');
@@ -322,10 +326,14 @@ export class ARSPsionics {
         } else {
             msg = `<div class="pwr-details"><span>PSP Cost: ${powerCost}</span></div>`;
             insufficientMessage =
-                currentPSP < powerCost ? `<div class="use-pwr-insuffecient hide-1e"><span>You have insufficient PSP</span></div>` : '';
+                currentPSP < powerCost
+                    ? `<div class="use-pwr-insuffecient hide-1e"><span>You have insufficient PSP</span></div>`
+                    : '';
         }
 
-        msg = `${msg}${insufficientMessage}${maintain}<div class="non-owner-only-view">${game.i18n.localize('ARS.unknownAction')}</div>`.trim();
+        msg = `${msg}${insufficientMessage}${maintain}<div class="non-owner-only-view">${game.i18n.localize(
+            'ARS.unknownAction'
+        )}</div>`.trim();
         utilitiesManager.chatMessage(speaker, title, msg, img);
     }
 
@@ -336,44 +344,53 @@ export class ARSPsionics {
 
     // add a defense mode effect for psionic defense powers
     static async addDefensePowerEffect(actor, power) {
+        const usePsionicsV1 = game.settings.get('ars', 'usePsionicsV1');
         const psp = actor.system.psionics.psp.value;
+        const pspdefense = actor.system.psionics.pspdefense.value;
         const powerName = power.name;
         const defName = power.system.atkDefType;
-        const cost = power.system.powercost;
+        const cost = +power.system.powercost;
         const icon = power.img;
-
-        // Check if the effect already exists on the actor and if so, return
-        if (actor.effects.some((eff) => eff.name === powerName)) return;
-
         const speaker = ChatMessage.getSpeaker({ actor });
-        const hasSufficientPSP = psp >= cost;
+        const hasSufficientPSP = usePsionicsV1 ? pspdefense >= cost : psp >= cost;
         const title = `<h3 class="pwr-chat-output-header">Activate <b>${powerName}</b></h3>`;
         const msg = hasSufficientPSP
             ? `<div class="pwr-details"><b>${actor.name}</b> has activated <b>${powerName}</b> psionic defense.</div>`
             : `<div class="pwr-details"><b>${actor.name}</b> has insufficient PSP to activate <b>${powerName}</b>.</div>`;
 
-        // If sufficient PSP, create the effect
-        if (hasSufficientPSP) {
-            const effectData = {
-                label: powerName,
-                icon,
-                origin: actor.uuid,
-                disabled: false,
-                duration: {
-                    rounds: power.duration || undefined,
-                    startRound: game.combat ? game.combat.round : 0,
-                },
-                changes: [],
-                flags: {
-                    psionics: {
-                        power,
-                        defensePower: true,
-                        defName,
-                    },
-                },
-            };
 
+        // If sufficient PSP, create the effect
+        const effectData = {
+            label: powerName,
+            icon,
+            origin: actor.uuid,
+            disabled: false,
+            duration: {
+                rounds: power.duration || undefined,
+                startRound: game.combat ? game.combat.round : 0,
+            },
+            changes: [],
+            flags: {
+                psionics: {
+                    power,
+                    defensePower: true,
+                    defName,
+                },
+            },
+        };
+
+        // Check if the effect already exists on the actor and if so, dont apply it
+        let alreadyApplied = actor.effects.some((eff) => eff.name === powerName);
+        if (!alreadyApplied)
             await actor.createEmbeddedDocuments('ActiveEffect', [effectData]);
+
+        const targets = Array.from(game.user.targets);
+        for (const targetToken of targets) {
+            const defenderActor = targetToken.actor;
+            const isPsionic = defenderActor.system.psionics.isPsionic;
+            alreadyApplied = defenderActor.effects.some((eff) => eff.name === powerName);
+            if (!alreadyApplied)
+                await defenderActor.createEmbeddedDocuments('ActiveEffect', [effectData]);
         }
 
         utilitiesManager.chatMessage(speaker, title, msg, icon);
@@ -424,7 +441,10 @@ export class ARSPsionics {
             await attackerActor.deleteEmbeddedDocuments(
                 'ActiveEffect',
                 attackerActor.effects
-                    .filter((effect) => effect.name === 'Telepathic Tangent' && effect.flags?.psionics?.tangentTarget === defenderActor.name)
+                    .filter(
+                        (effect) =>
+                            effect.name === 'Telepathic Tangent' && effect.flags?.psionics?.tangentTarget === defenderActor.name
+                    )
                     .map((e) => e.id)
             );
 
@@ -533,7 +553,12 @@ export class ARSPsionics {
         `;
 
         // Send the chat message
-        utilitiesManager.chatMessage(speaker, `<h3 class="pwr-chat-output-header"><b>${contactMessage}</b></h3>`, msg, attackerPower.img);
+        utilitiesManager.chatMessage(
+            speaker,
+            `<h3 class="pwr-chat-output-header"><b>${contactMessage}</b></h3>`,
+            msg,
+            attackerPower.img
+        );
     }
 
     // #endregion
@@ -598,7 +623,10 @@ export class ARSPsionics {
                 // table IV.B
                 if (defenseless) {
                     // total psionic attack strength for attacker
-                    const attackersTotalPsionicAttackStrength = Math.max(1, attackerPsionicCombatSegmentData.totalPsionicAttackStrength);
+                    const attackersTotalPsionicAttackStrength = Math.max(
+                        1,
+                        attackerPsionicCombatSegmentData.totalPsionicAttackStrength
+                    );
 
                     // defenders total psionic strength BASE (for fuck sake)
                     const defenderTotalPsionicStrength = Math.max(
@@ -671,9 +699,11 @@ export class ARSPsionics {
             if (!isAoE || (isAoE && !skipDeplete)) insuffecientAttack = newAttackValue < 0;
 
             let hpDrain;
-            let completelyDrained = defenderActor.system.psionics.pspattack.value === 0 && defenderActor.system.psionics.pspdefense.value === 0;
+            let completelyDrained =
+                defenderActor.system.psionics.pspattack.value === 0 && defenderActor.system.psionics.pspdefense.value === 0;
 
-            if (!isAoE || (isAoE && !skipDeplete)) await actor.update({ 'system.psionics.pspattack.value': Math.max(0, newAttackValue) });
+            if (!isAoE || (isAoE && !skipDeplete))
+                await actor.update({ 'system.psionics.pspattack.value': Math.max(0, newAttackValue) });
 
             if (isAoE) skipDeplete = true;
 
@@ -700,7 +730,8 @@ export class ARSPsionics {
                 }
 
                 // you're in big trouble
-                completelyDrained = defenderActor.system.psionics.pspattack.value === 0 && defenderActor.system.psionics.pspdefense.value === 0;
+                completelyDrained =
+                    defenderActor.system.psionics.pspattack.value === 0 && defenderActor.system.psionics.pspdefense.value === 0;
                 if (completelyDrained) {
                     const newHp = defenderActor.system.attributes.hp.value - Math.abs(hpDrain || totalLoss);
                     await defenderActor.update({ 'system.attributes.hp.value': newHp });
@@ -761,7 +792,9 @@ export class ARSPsionics {
             ? `<div class="pwr-details use-pwr-insuffecient">Target is completely spent of PSP</div>`
             : '';
         const attackerDetails = `<div class="pwr-details"><b>Total Attack Cost: </b>${totalAttackCost}</div>`;
-        const defenderDetails = `<div class="pwr-details"><b>Total Defense Lost: </b>${!isPsychicCrush ? totalDefenseLost : 'N/A'}</div>`;
+        const defenderDetails = `<div class="pwr-details"><b>Total Defense Lost: </b>${
+            !isPsychicCrush ? totalDefenseLost : 'N/A'
+        }</div>`;
         const defenselessResults = defenselessResultDescription ? `<div>${defenselessResultDescription}</div>` : '';
         let psychicCrushDetails = '';
         if (isPsychicCrush) {
