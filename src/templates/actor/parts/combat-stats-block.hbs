@@ -47,7 +47,7 @@
                     <div>{{actor.system.attributes.hp.value}}</div>
                 </div>
                 <div class="flexrow health-bar">
-                    <div id="progress-container" data-tooltip="{{percentage actor.system.attributes.hp.value actor.system.attributes.hp.max}}%">
+                    <div id="progress-container" data-tooltip="Health {{percentage actor.system.attributes.hp.value actor.system.attributes.hp.max}}%">
                         <div id="progress-bar" style="{{progressBar actor.system.attributes.hp.value actor.system.attributes.hp.max}}">
                         </div>
                     </div>
@@ -77,7 +77,7 @@
                     {{/if}}
                 </div>
                 <div class="flexrow move-bar" style="{{#if (eq actor.type 'npc')}}display: none;{{/if}}">
-                    <div id="progress-container" data-tooltip="Movement at {{percentage actor.movement actor.system.attributes.movement.value}}% - Encumbrance Level: {{capfirst actor.encumbrance}}">
+                    <div id="progress-container" data-tooltip="Movement at {{percentage actor.movement actor.system.attributes.movement.value}}% Encumbrance Level: {{capfirst actor.encumbrance}}">
                         <div id="progress-bar" style="{{progressBar actor.movement actor.system.attributes.movement.value}}">
                         </div>
                     </div>
