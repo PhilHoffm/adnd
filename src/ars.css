@@ -345,6 +345,33 @@ option[value=pspattack],
   display: none !important;
 }
 
+#progress-container {
+  display: block;
+  width: 100%;
+  height: 12px;
+  background-color: white;
+  border-radius: 42px;
+  padding: 1px;
+  padding-right: 1px;
+  box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+#progress-bar {
+  height: 10px;
+  width: 0;
+  min-width: 5%;
+  background-color: #4caf50;
+  color: white;
+  text-shadow: 1px 1px 2px rgb(0, 0, 0);
+  border-radius: 45px;
+  text-align: center;
+  display: flex;
+  align-content: center;
+  justify-content: center;
+  align-items: center;
+  font-size: 0;
+}
+
 .window-app {
   font-family: "Arial", "Sans-serif";
 }
@@ -2660,34 +2687,6 @@ th.npc-data-label {
 .lootable .combat-stats .health-bar {
   padding-right: 5px;
 }
-.character .combat-stats #progress-container,
-.npc .combat-stats #progress-container,
-.lootable .combat-stats #progress-container {
-  display: block;
-  width: 100%;
-  height: 15px;
-  background-color: white;
-  border-radius: 42px;
-  padding: 1px;
-  padding-right: 1px;
-  box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.2);
-}
-.character .combat-stats #progress-bar,
-.npc .combat-stats #progress-bar,
-.lootable .combat-stats #progress-bar {
-  height: 13px;
-  width: 0;
-  min-width: 5%;
-  background-color: #4caf50;
-  color: white;
-  text-shadow: 1px 1px 2px rgb(0, 0, 0);
-  border-radius: 45px;
-  text-align: center;
-  display: flex;
-  align-content: center;
-  justify-content: center;
-  align-items: center;
-}
 .character .actions-block-list .actionGroup.action-list.noCharges,
 .npc .actions-block-list .actionGroup.action-list.noCharges,
 .lootable .actions-block-list .actionGroup.action-list.noCharges {
@@ -4075,13 +4074,47 @@ button.chatCard-button.bulk {
   color: var(--color-dark-2);
 }
 .sidebar-tab .party-tracker .party-members .tracker-entry-bar .token-image {
-  width: 65px;
+  width: 35px;
   margin-right: 10px;
   float: left;
   box-shadow: 6px 8px 8px rgba(0, 0, 0, 0.2);
 }
 .sidebar-tab .party-tracker .party-members .tracker-entry-bar:hover {
   transform: scale(1.01);
+}
+.sidebar-tab .party-tracker .party-members .member-base-controls {
+  position: absolute;
+  right: -3px;
+  top: -5px;
+  background: url(ui/parchment.webp) repeat;
+  padding: 5px;
+}
+.sidebar-tab .party-tracker .party-members .member-stats-wrapper {
+  border: 2px groove var(--color-border-light-highlight);
+  border-radius: 8px;
+  padding: 2px;
+}
+.sidebar-tab .party-tracker .party-members .member-stats-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  margin-top: 2px;
+}
+.sidebar-tab .party-tracker .party-members .member-stats-container .flexrow {
+  align-items: center;
+}
+.sidebar-tab .party-tracker .party-members div#progress-container {
+  height: 10px;
+}
+.sidebar-tab .party-tracker .party-members div#progress-bar {
+  height: 8px;
+}
+.sidebar-tab .party-tracker .party-members .health-bar-container,
+.sidebar-tab .party-tracker .party-members .armor-damage-container {
+  flex: 1;
+  /* Ensures both elements take equal space */
 }
 .sidebar-tab .party-tracker .party-members .entry {
   align-items: top;
@@ -4310,6 +4343,10 @@ article.journal-entry-page .editor-content a.loadscene-link i,
 
 .compendium.directory .directory-header .header-banner {
   background-image: none !important;
+}
+
+.compendium-sidebar .dropdown-menu {
+  background: rgb(0, 0, 0);
 }
 
 .compendium-sidebar .directory-item.compendium .compendium-name {
