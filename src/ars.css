@@ -4082,6 +4082,13 @@ button.chatCard-button.bulk {
 .sidebar-tab .party-tracker .party-members .tracker-entry-bar:hover {
   transform: scale(1.01);
 }
+.sidebar-tab .party-tracker .party-members .member-base-controls {
+  position: absolute;
+  right: -3px;
+  top: -5px;
+  background: url(ui/parchment.webp) repeat;
+  padding: 5px;
+}
 .sidebar-tab .party-tracker .party-members .member-stats-wrapper {
   border: 2px groove var(--color-border-light-highlight);
   border-radius: 8px;
@@ -4093,7 +4100,7 @@ button.chatCard-button.bulk {
   align-items: center;
   justify-content: space-between;
   gap: 5px;
-  margin-top: 5px;
+  margin-top: 2px;
 }
 .sidebar-tab .party-tracker .party-members .member-stats-container .flexrow {
   align-items: center;
