@@ -17,7 +17,6 @@
                 </a>
                 <a class="boxed time-turn1" data-tooltip="Advance time by turn">
                     <div class="time-type">
-
                         <i class="fas fa-hourglass-start"></i>
                         {{localize "ARS.time.turn"}}
                     </div>
@@ -123,10 +122,10 @@
                                 <div class="flexrow member-stats-container">
                                     <div class="exp-bar-container">
                                         <div class="flexrow exp-bar">
-                                            <div class="short-field"><img src="{{item.img}}" data-tooltip="{{item.name}}" width="16" height="16" />
+                                            <div class="short-field"><img src="{{item.img}}" data-tooltip="{{item.name}}" width="19" height="19" />
                                             </div>
                                             <div id="progress-container"
-                                                data-tooltip="{{item.name}} (level {{item.classDetails.level}}) - Next level: {{percentage item.system.xp item.classDetails.neededxp}}%">
+                                                data-tooltip="{{item.name}} ({{item.classDetails.level}}) - Exp: {{item.system.xp}} / {{item.classDetails.neededxp}} - Next: {{percentage item.system.xp item.classDetails.neededxp}}%">
                                                 <div id="progress-bar" style="{{progressBar item.system.xp item.classDetails.neededxp}}">
                                                 </div>
                                             </div>
@@ -145,7 +144,7 @@
                                         <div class="flexrow health-bar">
                                             HP:
                                             <div id="progress-container"
-                                                data-tooltip="{{percentage member.system.attributes.hp.value member.system.attributes.hp.max}}%">
+                                                data-tooltip="Health {{percentage member.system.attributes.hp.value member.system.attributes.hp.max}}%">
                                                 <div id="progress-bar"
                                                     style="{{progressBar member.system.attributes.hp.value member.system.attributes.hp.max}}">
                                                 </div>

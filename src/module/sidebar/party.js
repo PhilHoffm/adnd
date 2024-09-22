@@ -301,9 +301,7 @@ export class PartySidebar extends SidebarTab {
         html.find('.award-destination').change(this._awardDestinationChange.bind(this));
         html.find('.award-delete').click((ev) => this._onRemoveAward(ev));
         html.find('.award-apply').click((ev) => this._onApplyAwards(ev));
-
         html.find('.logs-purge').click((ev) => this._onPurgeLogs(ev));
-
         html.find('.time-round1').click((ev) => this._onTimeAdvance('round', 1));
         html.find('.time-turn1').click((ev) => this._onTimeAdvance('turn', 1));
         html.find('.time-hour1').click((ev) => this._onTimeAdvance('hour', 1));
