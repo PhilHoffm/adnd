@@ -398,10 +398,11 @@ export default function () {
         const variant = game.settings.get('ars', 'systemVariant');
         const usePsionics = game.settings.get('ars', 'usePsionics'); // #psionic
         const usePsionicsV1 = game.settings.get('ars', 'usePsionicsV1');
+        const useExperimental = game.settings.get('ars', 'useExperimental');
         document.body.setAttribute('data-system-variant', variant);
         document.body.classList.toggle('psionics-enabled', usePsionics);
         document.body.classList.toggle('psionics-enabled-v1', usePsionicsV1);
-
+        document.body.classList.toggle('experimental-enabled', useExperimental);
         // addTradeButton();
     });
 

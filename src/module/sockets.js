@@ -1,4 +1,5 @@
 import { TradeManager, ARSItemTrade } from './apps/item-trade.js';
+import { RequestedRolls } from './sidebar/party.js';
 import * as utilitiesManager from './utilities.js';
 
 export class SocketManager {
@@ -118,11 +119,23 @@ export class SocketManager {
                 utilitiesManager.refreshAllActorSheetsOpened();
                 break;
 
+            // #region requested rolls system
+            case 'requestRoll': {
+                RequestedRolls.handlePlayerRollRequest(context);
+                break;
+            }
+            case 'sendRequestRollResult': {
+                RequestedRolls.handleGMReceivedRollResult(context);
+                break;
+            }
+            // #endregion
+
             default:
                 console.log('sockets.js socketedCommunication Unknown context.type', { context });
                 break;
         }
     }
+
 
     /**
      *

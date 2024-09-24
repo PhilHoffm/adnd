@@ -8,6 +8,7 @@ import * as utilitiesManager from './utilities.js';
 import { ARSRollAttack, ARSRollDamage } from './dice/rolls.js';
 import { CombatManager } from './combat/combat.js';
 import { ARSPsionics } from './psionics/psionics.js';
+import { RequestedRolls } from './sidebar/party.js';
 
 /**
  *
@@ -42,10 +43,10 @@ export function renderChatMessages(message, html, data) {
     updateForSecureValues(message, html);
 
     // item saving throw quick nav
-    const itemSavingThrowEntries = html.find('.item-save-quicknav');
-    itemSavingThrowEntries.click(function (e) {
-        utilitiesManager.navToItem(this);
-    });
+    initItemSavingThrowQuickNav(html);
+
+    // requested actions
+    initRequestRollControls(html);
 }
 
 /**
@@ -197,6 +198,7 @@ function updateForGMOnlyViews(message, html) {
         if (!game.user.isGM) onlyGM.setAttribute('style', 'display:none;');
     });
 }
+
 // hide blind roll chat (even tho they can't see the roll) from players to remove
 // the ability to see that a npc rolled initiative
 function updateForBlindRolls(message, html) {
@@ -207,6 +209,29 @@ function updateForBlindRolls(message, html) {
         html.css('display', 'none');
     }
 }
+
+/**
+ * helper which navigates directly to the item in the inventory
+ * @param {*} html
+ */
+function initItemSavingThrowQuickNav(html) {
+    const itemSavingThrowEntries = html.find('.item-save-quicknav');
+    itemSavingThrowEntries.click(function (e) {
+        utilitiesManager.navToItem(this);
+    });
+}
+
+/**
+ * !implement - backbone of new 'request' app - request a roll privately, or other actions
+ * @param {*} html
+ */
+function initRequestRollControls(html) {
+    const openRequestedRollDialog = html.find('.roll-confirm');
+    openRequestedRollDialog.click(async (e) => {
+        RequestedRolls.confirmRoll(e);
+    });
+}
+
 /**
  *
  * show safe names to pcs or real names if identified
@@ -517,9 +542,7 @@ export async function chatAction(event) {
             break;
 
         case 'cast-roll':
-            const diceRollCast = await new ARSDice(sourceToken ?? sourceActor, sourceAction, { event: event }).makeCast(
-                slotInfo
-            );
+            const diceRollCast = await new ARSDice(sourceToken ?? sourceActor, sourceAction, { event: event }).makeCast(slotInfo);
             break;
 
         case 'cast-shape-template': {
@@ -529,9 +552,7 @@ export async function chatAction(event) {
         }
 
         case 'save-roll':
-            const saveRollDiceCheck = new ARSDice(sourceToken ?? sourceActor, sourceAction, { event: event }).makeSaveRoll(
-                true
-            );
+            const saveRollDiceCheck = new ARSDice(sourceToken ?? sourceActor, sourceAction, { event: event }).makeSaveRoll(true);
 
             break;
 
@@ -561,9 +582,7 @@ export async function chatAction(event) {
                         sourceItem.img
                     );
                 } else {
-                    ui.notifications.error(
-                        `${sourceActor.name} tried to use <b>${sourceItem.name}</b> but no more uses remain.`
-                    );
+                    ui.notifications.error(`${sourceActor.name} tried to use <b>${sourceItem.name}</b> but no more uses remain.`);
                     utilitiesManager.chatMessage(
                         ChatMessage.getSpeaker({ actor: sourceActor }),
                         `${sourceItem.name}`,

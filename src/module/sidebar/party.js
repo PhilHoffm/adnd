@@ -9,6 +9,8 @@ import { ARS } from '../config.js';
 import * as effectManager from '../effect/effects.js';
 import * as utilitiesManager from '../utilities.js';
 import * as dialogManager from '../dialog.js';
+import { SocketManager } from '../sockets.js';
+import { ARSDice } from '../dice/dice.js';
 
 /**
  *
@@ -160,7 +162,7 @@ export class PartySidebar extends SidebarTab {
                 awards: this.getAwards(),
                 logs: this.getLogs(),
                 game: game,
-                armorDamage: game.settings.get('ars', 'useArmorDamage')
+                armorDamage: game.settings.get('ars', 'useArmorDamage'),
             };
             this.data = data;
         }
@@ -313,12 +315,12 @@ export class PartySidebar extends SidebarTab {
         let btnPartyInventory = html.find('.btn-launch-party-inventory'),
             btnPartyAward = html.find('.btn-awards'),
             btnStats = html.find('.btn-stats'),
-            btnParcel = html.find('.btn-parcels');
+            btnRolls = html.find('.btn-rolls');
 
         btnPartyInventory.click((ev) => this._partyInventoryApp(ev));
-        btnStats.click((ev) => this._partyStatsApp(ev));
         btnPartyAward.click((ev) => this._partyAwardsApp(ev));
-        // btnParcel.click((ev) => this._partyParcelsApp(ev));
+        btnRolls.click((ev) => this._partyRollsApp(ev));
+        // btnStats.click((ev) => this._partyStatsApp(ev));
     }
 
     /** @override */
@@ -462,6 +464,7 @@ export class PartySidebar extends SidebarTab {
         // output
         await this.addLogEntry(`${awardDesc}: Granted personal experience award to ${actor.name} for a total of ${xpTotal}.`);
     }
+
     /**
      *
      * Apply experience to single actor
@@ -493,6 +496,7 @@ export class PartySidebar extends SidebarTab {
         ChatMessage.applyRollMode(chatData, game.settings.get('core', 'rollMode'));
         ChatMessage.create(chatData);
     }
+
     /**
      *
      * Delete a select award
@@ -1019,6 +1023,15 @@ export class PartySidebar extends SidebarTab {
     }
 
     /**
+     * Launch the party rolls app - requested rolls ect.
+     * @param {*} event
+     */
+    _partyRollsApp(event) {
+        const app = new ARSPartyRolls();
+        app.render(true);
+    }
+
+    /**
      * Launch the party stats app - overview of various stats for party members
      * @param {*} event
      */
@@ -1035,6 +1048,7 @@ export class PartySidebar extends SidebarTab {
         const app = new ARSPartyAwardLog();
         app.render(true);
     }
+
 } // end Sidebar
 
 /**
@@ -1203,8 +1217,6 @@ export class ARSPartyInventoryBrowswer extends Application {
     }
 }
 
-// todo: implement
-// ! prototype - subject to change constantly
 export class ARSPartyStats extends Application {
     constructor(app) {
         super(app);
@@ -1296,9 +1308,6 @@ export class ARSPartyStats extends Application {
     }
 }
 
-// todo: implement
-// todo: needs automatic refresh when logs change
-// ! incomplete prototype - subject to change constantly
 export class ARSPartyAwardLog extends Application {
     constructor(app) {
         super(app);
@@ -1377,5 +1386,282 @@ export class ARSPartyAwardLog extends Application {
     }
     async setLogs(logsList) {
         await game.settings.set('ars', 'partyLogs', logsList);
+    }
+}
+
+export class ARSPartyRolls extends Application {
+    constructor(app) {
+        super(app);
+        this.items = [];
+        this.filters = [];
+        this.selectedActors = [];
+    }
+
+    static get defaultOptions() {
+        return foundry.utils.mergeObject(super.defaultOptions, {
+            resizable: true,
+            minimizable: true,
+            id: 'party-rolls-sheet',
+            classes: ['ars', 'party-rolls'],
+            title: 'Party Rolls',
+            template: 'systems/ars/templates/apps/party-rolls.hbs',
+            width: 600,
+            height: 600,
+            scrollY: ['.filter-list', '.item-list'],
+        });
+    }
+
+    /** @override */
+    async getData() {
+        const data = await super.getData();
+        const rrData = await game.user.getFlag('ars', 'rrData');
+        data.selectedActors = [];
+        data.rrData = rrData;
+        data.grid = rrData?.grid || '';
+
+        // data.documentTypes = ['all', ...game.system.documentTypes.Item];
+        const docTypes = ['all', ...Object.keys(game.system.documentTypes.Item)];
+
+        // Convert the array to an object with keys and values being the same
+        data.documentTypes = docTypes.reduce((acc, type) => {
+            acc[type] = utilitiesManager.capitalize(type);
+            return acc;
+        }, {});
+
+        data.this = this;
+        data.filters = this.filters;
+        data.game = game;
+        data.config = ARS;
+        data.isGM = game.user.isGM;
+
+        let partyMembers = await game.settings.get('ars', 'partyMembers');
+        const membersMap = new Map();
+        partyMembers.forEach((member) => {
+            const actor = game.actors.get(member.id);
+            if (actor) {
+                actor.apps[this.appId] = this;
+                membersMap.set(member.id, actor);
+            }
+        });
+        this.members = membersMap;
+        data.members = this.getMemberArray();
+
+        return data;
+    }
+
+    /** @override */
+    async activateListeners(html) {
+        const selectActors = html.find('#actor-request-roll-select');
+        const selectAbility = html.find('#member-ability-select');
+        const selectSaves = html.find('#member-saves-select');
+        const btnRequestRolls = html.find('#btn-request-roll');
+        const btnRequestRollsClear = html.find('#btn-request-roll-clear');
+
+        // Clear the previously selected actors
+        const rrData = await game.user.getFlag('ars', 'rrData');
+        let grid = [];
+        if (rrData) {
+            selectActors.val(rrData.actorIds);
+            selectAbility.val(rrData.ability);
+            selectSaves.val(rrData.save);
+            grid = rrData.grid;
+            rrData.actorIds.forEach((actorId) => {
+                const actor = game.actors.get(actorId);
+                this.selectedActors.push(actor);
+            });
+        }
+
+        btnRequestRolls.click(async (e) => {
+            const actorIds = selectActors.val();
+            const ability = selectAbility.val();
+            const save = selectSaves.val();
+            const rrData = {
+                actorIds,
+                ability: ability !== '' && ability !== 'none' ? ability : null,
+                save: save !== '' && save !== 'none' ? save : null,
+                grid,
+            };
+
+            this.selectedActors = [];
+
+            actorIds.forEach((actorId) => {
+                const actor = game.actors.get(actorId);
+                this.selectedActors.push(actor);
+            });
+
+            rrData.selectedActors = this.selectedActors;
+
+            await game.user.setFlag('ars', 'rrData', rrData);
+
+            await this._requestRollsFromPlayers(rrData);
+        });
+
+        btnRequestRollsClear.click(async (e) => {
+            await game.user.unsetFlag('ars', 'rrData');
+            this.render();
+        });
+    } // end activeListeners
+
+    async _requestRollsFromPlayers(rollData) {
+        const selectedActors = this.selectedActors;
+
+        // Loop through each selected actor
+        for (let actor of selectedActors) {
+            // Get the owner(s) of the actor
+            const owners = game.users.filter((user) => actor.testUserPermission(user, 'OWNER') && !user.isGM);
+
+            if (owners.length) {
+                // Send a socket message to each owner
+                for (let owner of owners) {
+                    console.log(`Sending roll request to ${owner.name} for ${actor.name}`);
+                    SocketManager.notify(owner.id, actor.id, 'requestRoll', {
+                        ownerId: owner.id,
+                        actorId: actor.id,
+                        rollData,
+                    });
+                }
+            }
+        }
+    }
+
+    /** @override to add item population */
+    async _render(force = false, options = {}) {
+        await super._render(force, options);
+    }
+
+    getMemberArray() {
+        // clean up missing actors
+        // they got deleted but not removed from party
+        if (this.members) {
+            for (const [key, actor] of this.members) {
+                if (!actor || !game.actors.get(key)) this.members.delete(key);
+            }
+            return Array.from(this.members, ([key, value]) => {
+                return value;
+            });
+        }
+        return [];
+    }
+}
+
+export class RequestedRolls {
+    static async handlePlayerRollRequest(data) {
+        const rollData = data.rollData;
+        const ability = game.i18n.localize(ARS.abilityTypes[rollData.ability] || '');
+        const save = game.i18n.localize(ARS.saveTypes[rollData.save] || '');
+        const sAbility = ability ? `<p>${ability} Check</p>` : '';
+        const sSave = save ? `<p>${save} Save</p>` : '';
+
+        if (game.user.id !== data.ownerId) return;
+
+        const actor = game.actors.get(data.actorId);
+
+        if (!actor) return ui.notifications.error('Actor not found!');
+
+        // Create a chat card for the player with a button to confirm the roll
+        const chatContent = `
+              <div>
+                <p>${actor.name} has been requested to roll dice. Would you like to proceed?</p>
+                ${sAbility}${sSave}
+                <button class="roll-confirm" data-actor-id="${actor.id}" data-ability-type="${rollData.ability}" data-save-type="${rollData.save}">Roll Now</button>
+              </div>
+            `;
+
+        ChatMessage.create({
+            content: chatContent,
+            speaker: { alias: actor.name },
+        });
+    }
+
+    static async handleGMReceivedRollResult(data) {
+        const rrData = await game.user.getFlag('ars', 'rrData');
+        if (rrData) {
+            rrData.grid.push(data.rowItem);
+            await game.user.setFlag('ars', 'rrData', rrData);
+            for (let key in ui.windows) {
+                let app = ui.windows[key];
+                if (app instanceof ARSPartyRolls) {
+                    app.render(true, { focus: true });
+                }
+            }
+        }
+    }
+
+    static async confirmRoll(e) {
+        const actorId = e.currentTarget.dataset.actorId;
+        const abilityType = e.currentTarget.dataset.abilityType;
+        const saveType = e.currentTarget.dataset.saveType;
+        const rollData = {
+            abilityType,
+            saveType,
+        };
+        const actor = game.actors.get(actorId);
+
+        if (!actor) return ui.notifications.error('Actor not found!');
+
+        // Show a confirmation dialog before proceeding with the roll
+        new Dialog({
+            title: `Confirm Roll`,
+            content: `<p>Are you sure you want to roll ?</p>`,
+            buttons: {
+                yes: {
+                    label: 'Yes',
+                    callback: () => this.performRoll(actor, rollData),
+                },
+                no: {
+                    label: 'No',
+                },
+            },
+        }).render(true);
+    }
+
+    static async performRoll(actor, rollData) {
+        const abilityType = rollData.abilityType;
+        const saveType = rollData.saveType;
+        let rollAbilityCheckOnAttack = null;
+        let rollSaveCheck = null;
+
+        if (abilityType !== 'null') {
+            rollAbilityCheckOnAttack = await new ARSDice(actor, undefined, {
+                event: event,
+            }).makeAbilityCheckRoll(abilityType, 'd20', false, true);
+        }
+
+        if (saveType !== 'null') {
+            rollSaveCheck = await new ARSDice(actor, undefined, {
+                event: event,
+            }).makeSaveRoll(false, saveType, true);
+        }
+
+        const gmUser = game.users.find((user) => user.isGM);
+        const gmUserId = gmUser ? gmUser.id : null;
+
+        let abilityResult = '';
+        if (rollAbilityCheckOnAttack) {
+            abilityResult = ` ${rollAbilityCheckOnAttack.label} ${rollAbilityCheckOnAttack.success}`;
+        }
+        let saveResult = '';
+        if (rollSaveCheck) {
+            saveResult = ` ${rollSaveCheck.label} ${rollSaveCheck.success}`;
+        }
+
+        const rowItem = {
+            name: actor.name,
+            img: actor.img,
+            abilityCheck: {
+                label: rollAbilityCheckOnAttack?.label,
+                success: rollAbilityCheckOnAttack?.success,
+            },
+            saveCheck: {
+                label: rollSaveCheck?.label,
+                success: rollSaveCheck?.success,
+            }
+        };
+
+        SocketManager.notify(game.user.id, gmUserId, 'sendRequestRollResult', {
+            actorId: actor.id,
+            ownerId: gmUserId,
+            rowItem,
+        });
     }
 }

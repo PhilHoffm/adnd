@@ -213,7 +213,8 @@ img {
 
 .ability-score {
     input.glow-box {
-        box-shadow: rgba(255, 178, 35, 0.4) 0px 0px 0px 2px, rgba(212, 178, 84, 0.65) 0px 4px 6px -1px, rgba(255, 153, 0, 0.08) 0px 1px 0px inset;
+        box-shadow: rgba(255, 178, 35, 0.4) 0px 0px 0px 2px, rgba(212, 178, 84, 0.65) 0px 4px 6px -1px,
+            rgba(255, 153, 0, 0.08) 0px 1px 0px inset;
         border: 1px dashed black;
     }
 }
@@ -418,3 +419,22 @@ option[value='pspattack'],
 }
 
 // #endregion
+
+.experimental {
+    display: none;
+    pointer-events: none;
+}
+.experimental.boxed {
+    visibility: hidden;
+}
+
+.experimental-enabled {
+    .experimental {
+        display: block;
+        pointer-events: all !important;
+    }
+    .experimental.boxed {
+        visibility: visible;
+        display: block;
+    }
+}

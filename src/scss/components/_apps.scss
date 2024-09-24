@@ -163,3 +163,31 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
 .party-inventory-browser-sheet .item-entry {
     overflow: hidden;
 }
+
+// requested rolls app
+.party-controls-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.control-group label {
+    margin-top: 0.5rem;
+}
+
+.rr-entry {
+}
+
+.rr-success {
+    color: white;
+    background-color: var(--ars_success_hadeer_red) !important;
+}
+.rr-failure {
+    color: white;
+    background-color: var(--ars_failure_header_red) !important;
+}
