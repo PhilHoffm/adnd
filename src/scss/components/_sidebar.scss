@@ -32,6 +32,17 @@
             color: black;
         }
 
+        .member-top-controls {
+            font-size: 0.75rem;
+            flex-grow: 0;
+            text-align: center;
+            margin-right: 10px;
+        }
+
+        .more-stats {
+            display: none;
+        }
+
         .party-commands {
             .boxed {
                 display: block;

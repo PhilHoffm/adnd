@@ -17,7 +17,7 @@
                 {{localize "ARS.hp"}}: {{member.system.attributes.hp.value}},
                 {{localize "ARS.moveabbrv"}}: {{member.system.attributes.movement.value}} {{member.system.attributes.movement.unit}}
             </div>
-            <div class="member-stats abilities text-trunc member-stats-wrapper experimental">
+            <div class="member-stats abilities text-trunc member-stats-wrapper more-stats">
                 {{localize "ARS.abilityTypes.strabbr"}}: <a>{{member.system.abilities.str.value}}</a>,
                 {{localize "ARS.abilityTypes.dexabbr"}}: <a>{{member.system.abilities.dex.value}}</a>,
                 {{localize "ARS.abilityTypes.conabbr"}}: <a>{{member.system.abilities.con.value}}</a>,
@@ -27,7 +27,7 @@
             </div>
 
             {{!-- classes and experience until level --}}
-            <div class="member-stats-wrapper experimental">
+            <div class="member-stats-wrapper more-stats">
                 {{#each member.classes as |item id|}}
                 {{#if item.system.active}}
                 <div class="flexrow member-stats-container">
@@ -95,6 +95,32 @@
                 </div>
                 {{/if}}
 
+                {{!-- provisions --}}
+                <div class="more-stats">
+                    <div class="flexrow member-stats-container">
+                        <!-- rations -->
+                        <div class="health-bar-container">
+                            <div class="flexrow health-bar">
+                                RA:
+                                <div id="progress-container" data-tooltip="Rations {{percentage member.dailyprovisions.food.system.quantity 7}}%">
+                                    <div id="progress-bar" style="{{progressBar member.dailyprovisions.food.system.quantity 7}}">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- water -->
+                        <div class="health-bar-container">
+                            <div class="flexrow health-bar">
+                                WT:
+                                <div id="progress-container" data-tooltip="Water {{percentage member.dailyprovisions.water.system.quantity 7}}%">
+                                    <div id="progress-bar" style="{{progressBar member.dailyprovisions.water.system.quantity 7}}">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </li>
