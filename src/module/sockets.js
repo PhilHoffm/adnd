@@ -1,5 +1,5 @@
 import { TradeManager, ARSItemTrade } from './apps/item-trade.js';
-import { RequestedRolls } from './sidebar/party.js';
+import { ARSRequestedRolls } from './sidebar/party.js';
 import * as utilitiesManager from './utilities.js';
 
 export class SocketManager {
@@ -121,11 +121,11 @@ export class SocketManager {
 
             // #region requested rolls system
             case 'requestRoll': {
-                RequestedRolls.handlePlayerRollRequest(context);
+                ARSRequestedRolls.handlePlayerRollRequest(context);
                 break;
             }
             case 'sendRequestRollResult': {
-                RequestedRolls.handleGMReceivedRollResult(context);
+                ARSRequestedRolls.handleGMReceivedRollResult(context);
                 break;
             }
             // #endregion

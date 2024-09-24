@@ -312,11 +312,15 @@ export class PartySidebar extends SidebarTab {
         html.find('.member-add').click((ev) => this._addPartyMember(ev));
 
         // gm tools
-        let btnPartyInventory = html.find('.btn-launch-party-inventory'),
+        let btnStatsToggle = html.find('.member-stats-toggle'),
+            btnPartyInventory = html.find('.btn-launch-party-inventory'),
             btnPartyAward = html.find('.btn-awards'),
             btnStats = html.find('.btn-stats'),
             btnRolls = html.find('.btn-rolls');
 
+        btnStatsToggle.click((e)=> {
+            html.find('.more-stats').toggle();
+        });
         btnPartyInventory.click((ev) => this._partyInventoryApp(ev));
         btnPartyAward.click((ev) => this._partyAwardsApp(ev));
         btnRolls.click((ev) => this._partyRollsApp(ev));
@@ -1027,7 +1031,7 @@ export class PartySidebar extends SidebarTab {
      * @param {*} event
      */
     _partyRollsApp(event) {
-        const app = new ARSPartyRolls();
+        const app = new ARSRequestedRolls();
         app.render(true);
     }
 
@@ -1389,7 +1393,7 @@ export class ARSPartyAwardLog extends Application {
     }
 }
 
-export class ARSPartyRolls extends Application {
+export class ARSRequestedRolls extends Application {
     constructor(app) {
         super(app);
         this.items = [];
@@ -1542,9 +1546,7 @@ export class ARSPartyRolls extends Application {
         }
         return [];
     }
-}
 
-export class RequestedRolls {
     static async handlePlayerRollRequest(data) {
         const rollData = data.rollData;
         const ability = game.i18n.localize(ARS.abilityTypes[rollData.ability] || '');
@@ -1580,7 +1582,7 @@ export class RequestedRolls {
             await game.user.setFlag('ars', 'rrData', rrData);
             for (let key in ui.windows) {
                 let app = ui.windows[key];
-                if (app instanceof ARSPartyRolls) {
+                if (app instanceof ARSRequestedRolls) {
                     app.render(true, { focus: true });
                 }
             }

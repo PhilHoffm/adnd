@@ -766,6 +766,7 @@
             "arcane": "Arcane",
             "divine": "Divine"
         },
+        "stats": "Stats",
         "status": "Status",
         "submit": "Submit",
         "subtype": "Subtype",

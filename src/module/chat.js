@@ -8,7 +8,7 @@ import * as utilitiesManager from './utilities.js';
 import { ARSRollAttack, ARSRollDamage } from './dice/rolls.js';
 import { CombatManager } from './combat/combat.js';
 import { ARSPsionics } from './psionics/psionics.js';
-import { RequestedRolls } from './sidebar/party.js';
+import { ARSRequestedRolls } from './sidebar/party.js';
 
 /**
  *
@@ -228,7 +228,7 @@ function initItemSavingThrowQuickNav(html) {
 function initRequestRollControls(html) {
     const openRequestedRollDialog = html.find('.roll-confirm');
     openRequestedRollDialog.click(async (e) => {
-        RequestedRolls.confirmRoll(e);
+        ARSRequestedRolls.confirmRoll(e);
     });
 }
 
