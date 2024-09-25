@@ -11,6 +11,7 @@ import * as utilitiesManager from '../utilities.js';
 import * as dialogManager from '../dialog.js';
 import { SocketManager } from '../sockets.js';
 import { ARSDice } from '../dice/dice.js';
+import { ViewState } from '../viewstate.js';
 
 /**
  *
@@ -318,7 +319,7 @@ export class PartySidebar extends SidebarTab {
             btnStats = html.find('.btn-stats'),
             btnRolls = html.find('.btn-rolls');
 
-        btnStatsToggle.click((e)=> {
+        btnStatsToggle.click((e) => {
             html.find('.more-stats').toggle();
         });
         btnPartyInventory.click((ev) => this._partyInventoryApp(ev));
@@ -1052,7 +1053,6 @@ export class PartySidebar extends SidebarTab {
         const app = new ARSPartyAwardLog();
         app.render(true);
     }
-
 } // end Sidebar
 
 /**
@@ -1421,7 +1421,26 @@ export class ARSRequestedRolls extends Application {
         const rrData = await game.user.getFlag('ars', 'rrData');
         data.selectedActors = [];
         data.rrData = rrData;
-        data.grid = rrData?.grid || '';
+        data.items = rrData?.items || [];
+
+        if (data.items.length) {
+            let groupedByType = data.items.reduce((acc, item) => {
+                // If the type doesn't exist in the accumulator, create a new array for it
+                if (!acc[item.type]) {
+                    acc[item.type] = [];
+                }
+                // Push the item into the appropriate group
+                acc[item.type].push(item);
+                return acc;
+            }, {});
+
+            // Step 2: Sort each group's array by 'name'
+            Object.keys(groupedByType).forEach((type) => {
+                groupedByType[type].sort((a, b) => a.name.localeCompare(b.name));
+            });
+
+            data.items = groupedByType;
+        }
 
         // data.documentTypes = ['all', ...game.system.documentTypes.Item];
         const docTypes = ['all', ...Object.keys(game.system.documentTypes.Item)];
@@ -1449,7 +1468,6 @@ export class ARSRequestedRolls extends Application {
         });
         this.members = membersMap;
         data.members = this.getMemberArray();
-
         return data;
     }
 
@@ -1460,15 +1478,15 @@ export class ARSRequestedRolls extends Application {
         const selectSaves = html.find('#member-saves-select');
         const btnRequestRolls = html.find('#btn-request-roll');
         const btnRequestRollsClear = html.find('#btn-request-roll-clear');
+        const btnCollapsible = html.find('.ars_clps');
 
         // Clear the previously selected actors
         const rrData = await game.user.getFlag('ars', 'rrData');
-        let grid = [];
+        let items = rrData?.items || [];
         if (rrData) {
             selectActors.val(rrData.actorIds);
             selectAbility.val(rrData.ability);
             selectSaves.val(rrData.save);
-            grid = rrData.grid;
             rrData.actorIds.forEach((actorId) => {
                 const actor = game.actors.get(actorId);
                 this.selectedActors.push(actor);
@@ -1476,14 +1494,27 @@ export class ARSRequestedRolls extends Application {
         }
 
         btnRequestRolls.click(async (e) => {
-            const actorIds = selectActors.val();
+            let actorIds = selectActors.val();
             const ability = selectAbility.val();
             const save = selectSaves.val();
+
+            if (actorIds.includes('all')) {
+                actorIds = selectActors
+                    .find('select option')
+                    .not('[value="all"]')
+                    .map(function () {
+                        return $(this).val();
+                    })
+                    .get();
+
+                actorIds = actorIds.filter((item) => item !== '');
+            }
+
             const rrData = {
                 actorIds,
                 ability: ability !== '' && ability !== 'none' ? ability : null,
                 save: save !== '' && save !== 'none' ? save : null,
-                grid,
+                items: items,
             };
 
             this.selectedActors = [];
@@ -1503,6 +1534,24 @@ export class ARSRequestedRolls extends Application {
         btnRequestRollsClear.click(async (e) => {
             await game.user.unsetFlag('ars', 'rrData');
             this.render();
+        });
+
+        // collapsible containers
+        btnCollapsible.click(function () {
+            let header = $(this),
+                container = header.next('.ars_clps_container'),
+                open = container.is(':visible'),
+                control = header.attr('data-vs-control'); // pull the correct property from the attribute on the node, should be object (parse with json.parse) to support multiple types of state!
+
+            // collapsed toggle
+            if (open) header.addClass('ars_clps_on');
+            else header.removeClass('ars_clps_on');
+
+            // update viewState data
+            // ViewState.updateViewState(actor, 'collapsed', control, open);
+
+            // dont bubble
+            return false;
         });
     } // end activeListeners
 
@@ -1578,7 +1627,8 @@ export class ARSRequestedRolls extends Application {
     static async handleGMReceivedRollResult(data) {
         const rrData = await game.user.getFlag('ars', 'rrData');
         if (rrData) {
-            rrData.grid.push(data.rowItem);
+            rrData.items = rrData.items.concat(data.items);
+
             await game.user.setFlag('ars', 'rrData', rrData);
             for (let key in ui.windows) {
                 let app = ui.windows[key];
@@ -1638,32 +1688,32 @@ export class ARSRequestedRolls extends Application {
         const gmUser = game.users.find((user) => user.isGM);
         const gmUserId = gmUser ? gmUser.id : null;
 
-        let abilityResult = '';
-        if (rollAbilityCheckOnAttack) {
-            abilityResult = ` ${rollAbilityCheckOnAttack.label} ${rollAbilityCheckOnAttack.success}`;
-        }
-        let saveResult = '';
-        if (rollSaveCheck) {
-            saveResult = ` ${rollSaveCheck.label} ${rollSaveCheck.success}`;
-        }
+        let items = [];
 
-        const rowItem = {
-            name: actor.name,
-            img: actor.img,
-            abilityCheck: {
+        if (rollAbilityCheckOnAttack) {
+            items.push({
+                name: actor.name,
+                img: actor.img,
+                type: 'ability',
                 label: rollAbilityCheckOnAttack?.label,
                 success: rollAbilityCheckOnAttack?.success,
-            },
-            saveCheck: {
+            });
+        }
+
+        if (rollSaveCheck) {
+            items.push({
+                name: actor.name,
+                img: actor.img,
+                type: 'save',
                 label: rollSaveCheck?.label,
                 success: rollSaveCheck?.success,
-            }
-        };
+            });
+        }
 
         SocketManager.notify(game.user.id, gmUserId, 'sendRequestRollResult', {
             actorId: actor.id,
             ownerId: gmUserId,
-            rowItem,
+            items,
         });
     }
 }

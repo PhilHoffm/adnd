@@ -688,6 +688,11 @@
             "reuse": "Reuse",
             "used": "Used"
         },
+        "requestedRolls": {
+            "all": "All",
+            "none": "None",
+            "surprise": "Surprise"
+        },
         "reusetime": {
             "daily": "Daily",
             "monthly": "Monthly",
