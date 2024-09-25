@@ -181,8 +181,12 @@ export class ARSDice {
         const img = power.img;
         const usePsionicsV1 = game.settings.get('ars', 'usePsionicsV1');
         const powerCost = await utilitiesManager.evaluateFormulaValue(power.system.powercost, actor.getRollData());
-        const powerCostAttack = usePsionicsV1 ? await utilitiesManager.evaluateFormulaValue(power.system.powerCostAttack, actor.getRollData()) : 0;
-        const powerCostDefense = usePsionicsV1 ? await utilitiesManager.evaluateFormulaValue(power.system.powerCostDefense, actor.getRollData()) : 0;
+        const powerCostAttack = usePsionicsV1
+            ? await utilitiesManager.evaluateFormulaValue(power.system.powerCostAttack, actor.getRollData())
+            : 0;
+        const powerCostDefense = usePsionicsV1
+            ? await utilitiesManager.evaluateFormulaValue(power.system.powerCostDefense, actor.getRollData())
+            : 0;
         const maintenance = await utilitiesManager.evaluateFormulaValue(power.system.maintenance, actor.getRollData());
         const currentPSP = actor.system.psionics.psp.value;
         const skipSitiational = usePsionicsV1 || this.options?.event?.ctrlKey;
@@ -229,8 +233,7 @@ export class ARSDice {
             });
 
             // add defense mode power if applicable
-            if (isDefenseMode)
-                ARSPsionics.addDefensePowerEffect(actor, power);
+            if (isDefenseMode) ARSPsionics.addDefensePowerEffect(actor, power);
 
             return;
         }
@@ -310,13 +313,15 @@ export class ARSDice {
             );
             const checkRolled = await abilityRollCheck.getMods(automatedCheck);
             if (!checkRolled) return;
-            await abilityRollCheck.rollAbilityCheck();
+            const result = await abilityRollCheck.rollAbilityCheck();
 
             this._playAudioCheck(abilityRollCheck.success, abilityRollCheck.rollMode);
 
             this._sendCheckResultsMessage(abilityRollCheck);
 
             // console.log('dice.js makeAbilityCheckRoll', { abilityRollCheck });
+
+            return result;
         }
 
         if (!game.user.targets.size) {
@@ -324,17 +329,16 @@ export class ARSDice {
                 ui.notifications.error(`A target is required to force a ability check.`);
                 return;
             }
-            _makeAbilityCheck.bind(this)(undefined);
+            return _makeAbilityCheck.bind(this)(undefined);
         } else {
             if (selfCheck) {
-                _makeAbilityCheck.bind(this)(undefined);
+                return _makeAbilityCheck.bind(this)(undefined);
             } else {
                 for (const target of game.user.targets) {
-                    _makeAbilityCheck.bind(this)(target);
+                    return _makeAbilityCheck.bind(this)(target);
                 }
             }
         }
-        return this;
     }
 
     /**
@@ -387,7 +391,8 @@ export class ARSDice {
             );
             const saveRolled = await saveRollCheck.getMods(automatedSave);
             if (!saveRolled) return;
-            await saveRollCheck.rollSave();
+
+            const result = await saveRollCheck.rollSave();
 
             this._playAudioCheck(saveRollCheck.success, saveRollCheck.rollMode);
 
@@ -429,6 +434,8 @@ export class ARSDice {
             }
 
             this._sendCheckResultsMessage(saveRollCheck);
+
+            return result;
             // console.log('dice.js makeSaveRoll', { saveRollCheck });
         }
 
@@ -437,17 +444,17 @@ export class ARSDice {
                 ui.notifications.error(`A target is required to force a save check.`);
                 return;
             }
-            _makeSave.bind(this)(undefined);
+            return _makeSave.bind(this)(undefined);
         } else {
             if (selfSave) {
-                _makeSave.bind(this)(undefined);
+                return _makeSave.bind(this)(undefined);
             } else {
                 for (const target of game.user.targets) {
-                    _makeSave.bind(this)(target);
+                    return _makeSave.bind(this)(target);
                 }
             }
         }
-        return this;
+        // return this;
     }
 
     /**

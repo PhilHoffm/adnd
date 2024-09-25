@@ -32,13 +32,25 @@
             color: black;
         }
 
+        .member-top-controls {
+            font-size: 0.75rem;
+            flex-grow: 0;
+            text-align: center;
+            margin-right: 10px;
+        }
+
+        .more-stats {
+            display: none;
+        }
+
         .party-commands {
             .boxed {
+                display: block;
                 text-align: center;
                 font-size: 0.75rem;
                 border-radius: 6px;
                 margin-right: 2px;
-                padding: 5px;
+                padding: 3px;
                 &:hover,
                 &:focus {
                     background-color: grey;
@@ -85,8 +97,8 @@
 
             .member-stats-wrapper {
                 border: 2px groove var(--color-border-light-highlight);
-                border-radius: 8px;
-                padding: 2px;
+                border-radius: 6px;
+                padding: 1px;
             }
 
             .member-stats-container {
@@ -116,7 +128,7 @@
             }
 
             .entry {
-                align-items: top;
+                // align-items: top;
                 .member {
                     font-size: 1em;
                     font-family: 'Signika';

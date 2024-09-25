@@ -12,7 +12,7 @@ export class ARSNPCSheet extends ARSActorSheet {
             classes: ['ars', 'sheet', 'actor', 'npc', 'npc-sheet'],
             template: 'systems/ars/templates/actor/npc-sheet.hbs',
             actor: this.actor, // for actor access in character-sheet.hbs
-            width: 510,
+            width: 625,
             height: 975,
             // height: "auto",
             tabs: [{ navSelector: '.sheet-tabs', contentSelector: '.sheet-body', initial: 'main' }],

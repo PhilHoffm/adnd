@@ -818,6 +818,21 @@ export const registerSystemSettings = function () {
         },
     });
 
+    game.settings.register('ars', 'useExperimental', {
+        name: 'Enable Experimental',
+        hint: 'Enable experimental features (various)',
+        scope: 'world',
+        config: true,
+        default: false,
+        restricted: true,
+        requiresReload: true,
+        type: Boolean,
+        onChange: (useExperimental) => {
+            CONFIG.ARS.settings.useExperimental = useExperimental;
+            document.body.classList.toggle('experimental-enabled', useExperimental);
+        },
+    });
+
     //const debugMode = game.settings.get("ars", "debugMode");
     game.settings.register('ars', 'debugMode', {
         name: 'SETTINGS.debugMode',

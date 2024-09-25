@@ -27,9 +27,8 @@
                 </div>
 
                 <div class="flexrow psp-bar">
-                    <div id="progress-container">
+                    <div id="progress-container" data-tooltip="{{percentage actor.system.psionics.psp.value actor.system.psionics.psp.base}}%">
                         <div id="progress-bar" style="{{progressBar actor.system.psionics.psp.value actor.system.psionics.psp.base}}">
-                            {{percentage actor.system.psionics.psp.value actor.system.psionics.psp.base}}%
                         </div>
                     </div>
                 </div>
@@ -55,14 +54,15 @@
                 </div>
                 <div class="flexrow">
                     <div>{{ localize 'Current' }}</div>
-                    <input class="psp-points-value psp-input" name="system.psionics.pspattack.value" data-prop-display="PSP Attack current" type="number"
-                        value="{{actor.system.psionics.pspattack.value}}" min="0" oninput="this.value = this.value.replace(/[^0-9]/g, '');" />
+                    <input class="psp-points-value psp-input" name="system.psionics.pspattack.value" data-prop-display="PSP Attack current"
+                        type="number" value="{{actor.system.psionics.pspattack.value}}" min="0"
+                        oninput="this.value = this.value.replace(/[^0-9]/g, '');" />
                 </div>
 
                 <div class="flexrow psp-bar">
-                    <div id="progress-container">
+                    <div id="progress-container"
+                        data-tooltip="{{percentage actor.system.psionics.pspattack.value actor.system.psionics.pspattack.base}}%">
                         <div id="progress-bar" style="{{progressBar actor.system.psionics.pspattack.value actor.system.psionics.pspattack.base}}">
-                            {{percentage actor.system.psionics.pspattack.value actor.system.psionics.pspattack.base}}%
                         </div>
                     </div>
                 </div>
@@ -88,14 +88,15 @@
                 </div>
                 <div class="flexrow">
                     <div>{{ localize 'Current' }}</div>
-                    <input class="psp-points-value psp-input" name="system.psionics.pspdefense.value" data-prop-display="PSP Defense current" type="number"
-                        value="{{actor.system.psionics.pspdefense.value}}" min="0" oninput="this.value = this.value.replace(/[^0-9]/g, '');" />
+                    <input class="psp-points-value psp-input" name="system.psionics.pspdefense.value" data-prop-display="PSP Defense current"
+                        type="number" value="{{actor.system.psionics.pspdefense.value}}" min="0"
+                        oninput="this.value = this.value.replace(/[^0-9]/g, '');" />
                 </div>
 
                 <div class="flexrow psp-bar">
-                    <div id="progress-container">
+                    <div id="progress-container"
+                        data-tooltip="{{percentage actor.system.psionics.pspdefense.value actor.system.psionics.pspdefense.base}}%">
                         <div id="progress-bar" style="{{progressBar actor.system.psionics.pspdefense.value actor.system.psionics.pspdefense.base}}">
-                            {{percentage actor.system.psionics.pspdefense.value actor.system.psionics.pspdefense.base}}%
                         </div>
                     </div>
                 </div>
