@@ -372,6 +372,24 @@ option[value=pspattack],
   font-size: 0;
 }
 
+.experimental {
+  display: none;
+  pointer-events: none;
+}
+
+.experimental.boxed {
+  visibility: hidden;
+}
+
+.experimental-enabled .experimental {
+  display: block;
+  pointer-events: all !important;
+}
+.experimental-enabled .experimental.boxed {
+  visibility: visible;
+  display: block;
+}
+
 .window-app {
   font-family: "Arial", "Sans-serif";
 }
@@ -4046,12 +4064,22 @@ button.chatCard-button.bulk {
 .sidebar-tab .party-tracker select {
   color: black;
 }
+.sidebar-tab .party-tracker .member-top-controls {
+  font-size: 0.75rem;
+  flex-grow: 0;
+  text-align: center;
+  margin-right: 10px;
+}
+.sidebar-tab .party-tracker .more-stats {
+  display: none;
+}
 .sidebar-tab .party-tracker .party-commands .boxed {
+  display: block;
   text-align: center;
   font-size: 0.75rem;
   border-radius: 6px;
   margin-right: 2px;
-  padding: 5px;
+  padding: 3px;
 }
 .sidebar-tab .party-tracker .party-commands .boxed:hover, .sidebar-tab .party-tracker .party-commands .boxed:focus {
   background-color: grey;
@@ -4091,8 +4119,8 @@ button.chatCard-button.bulk {
 }
 .sidebar-tab .party-tracker .party-members .member-stats-wrapper {
   border: 2px groove var(--color-border-light-highlight);
-  border-radius: 8px;
-  padding: 2px;
+  border-radius: 6px;
+  padding: 1px;
 }
 .sidebar-tab .party-tracker .party-members .member-stats-container {
   display: flex;
@@ -4115,9 +4143,6 @@ button.chatCard-button.bulk {
 .sidebar-tab .party-tracker .party-members .armor-damage-container {
   flex: 1;
   /* Ensures both elements take equal space */
-}
-.sidebar-tab .party-tracker .party-members .entry {
-  align-items: top;
 }
 .sidebar-tab .party-tracker .party-members .entry .member {
   font-size: 1em;
@@ -4499,4 +4524,29 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
 
 .party-inventory-browser-sheet .item-entry {
   overflow: hidden;
+}
+
+.party-controls-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.control-group label {
+  margin-top: 0.5rem;
+}
+
+.rr-success {
+  color: white;
+  background-color: var(--ars_success_hadeer_red) !important;
+}
+
+.rr-failure {
+  color: white;
+  background-color: var(--ars_failure_header_red) !important;
 }

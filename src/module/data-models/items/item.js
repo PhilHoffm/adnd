@@ -82,7 +82,7 @@ export class itemDetailsSchema {
                         value: new fields.StringField({ required: true }),
                     })
                 ),
-                identified: new fields.BooleanField({ default: true }),
+                identified: new fields.BooleanField({ initial: true, default: true }),
                 infiniteammo: new fields.BooleanField({ required: true, default: false }),
                 size: new fields.StringField({ initial: 'medium', required: true, default: 'medium' }),
             }),
