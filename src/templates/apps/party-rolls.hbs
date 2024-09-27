@@ -34,6 +34,12 @@
                     </select>
                 </div>
 
+                {{!-- dice formula --}}
+                <div class="control-group">
+                    <label for="member-dice-formula">Dice</label>
+                    <input id="member-dice-formula" type="text" />
+                </div>
+
                 {{!-- misc --}}
                 <div class="control-group">
                     <label for="member-misc-select">Misc</label>
@@ -75,7 +81,7 @@
                         <div class="item-details text-trunc">{{this.label}}</div>
 
                         {{!-- results --}}
-                        <div class="item-details text-trunc">{{#if this.success}}Success{{else}}Failure{{/if}}</div>
+                        <div class="item-details text-trunc">{{this.result}}</div>
                     </li>
                     {{/each}}
                 </div>
