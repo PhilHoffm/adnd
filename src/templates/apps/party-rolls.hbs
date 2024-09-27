@@ -43,47 +43,45 @@
                     </select>
                 </div>
             </div>
-            {{!-- rolls --}}
+
+            {{!-- requested rolls --}}
+            {{#each this.items as |item id|}}
             <div class="item-list inventory container-border">
-
-                {{!-- requested rolls --}}
-                {{#each this.items as |item id|}}
-                <div>
-                    <div class="general-header ars_clps{{#if (getViewState @root.actor.id (concat 'rr-' @key))}} ars_clps_on{{/if}}"
-                        data-vs-control="{{concat 'rr-' @key}}">
-                        {{capfirst (localize @key)}}
-                    </div>
-                    <div class="ars_clps_container item-list">
-                        <div class="general-subheader flexrow" style="text-align: left;">
-                            <div>Name</div>
-                            <div>Type</div>
-                            <div>Result</div>
-                        </div>
-                        {{#each this}}
-                        <li class="item flexrow reveal-hidden" style="height: 25px;">
-
-                            {{!-- character image --}}
-                            <div class="item-image" aria-label="{{this.name}}" style="background-image: url('{{this.img}}')">
-                            </div>
-
-                            {{!-- name --}}
-                            <div class="item-name rollable flexrow chatCard-roll" style="height: 25px; flex: 1;">
-                                <div class="item-name text-trunc" style="height: 25px;">
-                                    <h4>{{this.name}}</h4>
-                                </div>
-                            </div>
-
-                            {{!-- type --}}
-                            <div class="item-details text-trunc">{{this.label}}</div>
-
-                            {{!-- results --}}
-                            <div class="item-details text-trunc">{{#if this.success}}Success{{else}}Failure{{/if}}</div>
-                        </li>
-                        {{/each}}
-                    </div>
+                <div class="general-header ars_clps{{#if (getViewState @root.actor.id (concat 'rr-' @key))}} ars_clps_on{{/if}}"
+                    data-vs-control="{{concat 'rr-' @key}}">
+                    {{capfirst (localize @key)}}
                 </div>
-                {{/each}}
+                <div class="ars_clps_container item-list">
+                    <div class="general-subheader flexrow" style="text-align: left;">
+                        <div>Name</div>
+                        <div>Type</div>
+                        <div>Result</div>
+                    </div>
+                    {{#each this}}
+                    <li class="item flexrow reveal-hidden {{#if this.pending}}rr-pending{{/if}}" style="height: 25px;">
+
+                        {{!-- character image --}}
+                        <div class="item-image" aria-label="{{this.name}}" style="background-image: url('{{this.img}}')">
+                        </div>
+
+                        {{!-- name --}}
+                        <div class="item-name rollable flexrow chatCard-roll" style="height: 25px; flex: .85;">
+                            <div class="item-name text-trunc" style="height: 25px;">
+                                <h4>{{this.name}}</h4>
+                            </div>
+                        </div>
+
+                        {{!-- type --}}
+                        <div class="item-details text-trunc">{{this.label}}</div>
+
+                        {{!-- results --}}
+                        <div class="item-details text-trunc">{{#if this.success}}Success{{else}}Failure{{/if}}</div>
+                    </li>
+                    {{/each}}
+                </div>
             </div>
+            {{/each}}
+
         </div>
         <br>
     </div>

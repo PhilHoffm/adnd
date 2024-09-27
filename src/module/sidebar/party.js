@@ -1496,6 +1496,10 @@ export class ARSRequestedRolls extends Application {
         }
 
         btnRequestRolls.click(async (e) => {
+            const shortUniqueId = () => {
+                return Math.random().toString(36).substr(2, 9);
+            };
+
             let actorIds = selectActors.val(),
                 ability = selectAbility.val(),
                 save = selectSaves.val(),
@@ -1517,26 +1521,63 @@ export class ARSRequestedRolls extends Application {
             save = save !== 'none' ? save : null;
             misc = misc !== 'none' ? misc : null;
 
+            const invalid = (!ability && !save && !misc) || actorIds.length === 0;
+            if (invalid) {
+                ui.notifications.error(
+                    'Invalid selection - Make sure you have at least one Actor selected and at least one roll type'
+                );
+                return;
+            }
+
+            this.selectedActors = [];
+
+            const createPendingEntry = (actor, type, id, value) => {
+                const ability = game.i18n.localize(ARS.abilityTypes[value]);
+                const save = game.i18n.localize(ARS.saveTypes[value]);
+                const misc = utilitiesManager.capitalize(value);
+                let strLabel = '';
+                if (type === 'ability') strLabel = ability + ' Check';
+                else if (type === 'save') strLabel = save;
+                else strLabel = misc === 'surprise' ? 'Surprise' : 'Misc';
+
+                strLabel = `${strLabel} Pending ...`;
+                items.push({
+                    name: actor.name,
+                    img: actor.img,
+                    type: type,
+                    label: strLabel,
+                    success: '',
+                    id: id,
+                    pending: true,
+                });
+            };
+
+            actorIds.forEach((actorId) => {
+                const actor = game.actors.get(actorId);
+                if (actor) {
+                    const id = shortUniqueId();
+                    if (ability) createPendingEntry(actor, 'ability', id, ability);
+                    if (save) createPendingEntry(actor, 'save', id, save);
+                    if (misc) createPendingEntry(actor, 'surprise', id, misc);
+                    this.selectedActors.push(actor);
+                    actor.setFlag('ars', 'rrPendingId', id);
+                }
+            });
+
             const rrData = {
                 actorIds,
                 ability,
                 save,
                 misc,
                 items,
+                selectedActors: this.selectedActors,
             };
-
-            this.selectedActors = [];
-
-            actorIds.forEach((actorId) => {
-                const actor = game.actors.get(actorId);
-                if (actor) this.selectedActors.push(actor);
-            });
-
-            rrData.selectedActors = this.selectedActors;
 
             await game.user.setFlag('ars', 'rrData', rrData);
 
             await this._requestRollsFromPlayers(rrData);
+
+            this.render(true);
         });
 
         btnRequestRollsClear.click(async (e) => {
@@ -1619,12 +1660,16 @@ export class ARSRequestedRolls extends Application {
 
         if (!actor) return ui.notifications.error('Actor not found!');
 
+        // retrieve the roll pending id from this actor, then remove the flag from the actor - the value is stored in the html card :)
+        const pendingId = actor.getFlag('ars', 'rrPendingId');
+        actor.unsetFlag('ars', 'rrPendingId');
+
         // Create a chat card for the player with a button to confirm the roll
         const chatContent = `
               <div>
                 <p>${actor.name} has been requested to roll dice</p>
                 ${sAbility}${sSave}${sSurprise}
-                <button class="roll-confirm" data-actor-id="${actor.id}" data-ability-type="${rollData.ability}" data-save-type="${rollData.save}"  data-misc-type="${rollData.misc}">Roll Now</button>
+                <button class="roll-confirm" data-actor-id="${actor.id}" data-ability-type="${rollData.ability}" data-save-type="${rollData.save}"  data-misc-type="${rollData.misc}" data-pending-type="${pendingId}">Roll Now</button>
               </div>
             `;
 
@@ -1637,7 +1682,12 @@ export class ARSRequestedRolls extends Application {
     static async handleGMReceivedRollResult(data) {
         const rrData = await game.user.getFlag('ars', 'rrData');
         if (rrData) {
-            rrData.items = rrData.items.concat(data.items);
+            // pending id you need to look for and remove any item with matching id
+            let pendingId = data.pending;
+            let filteredItems = rrData.items.filter((item) => item.id !== pendingId);
+
+            // set items with new entries - minus any pending items that should have been removed with this roll set
+            rrData.items = filteredItems.concat(data.items);
 
             await game.user.setFlag('ars', 'rrData', rrData);
             for (let key in ui.windows) {
@@ -1654,7 +1704,8 @@ export class ARSRequestedRolls extends Application {
         let actorId = e.currentTarget.dataset.actorId,
             abilityType = e.currentTarget.dataset.abilityType,
             saveType = e.currentTarget.dataset.saveType,
-            miscType = e.currentTarget.dataset.miscType;
+            miscType = e.currentTarget.dataset.miscType,
+            pendingIds = e.currentTarget.dataset.pendingType;
 
         abilityType = abilityType === 'null' ? null : abilityType;
         saveType = saveType === 'null' ? null : saveType;
@@ -1664,6 +1715,7 @@ export class ARSRequestedRolls extends Application {
             abilityType,
             saveType,
             miscType,
+            pendingIds,
         };
 
         // get actor
@@ -1678,6 +1730,7 @@ export class ARSRequestedRolls extends Application {
         const abilityType = rollData.abilityType;
         const saveType = rollData.saveType;
         const miscType = rollData.miscType;
+        const pendingIds = rollData.pendingIds;
 
         let rollAbilityCheckOnAttack = null,
             rollSaveCheck = null,
@@ -1702,7 +1755,6 @@ export class ARSRequestedRolls extends Application {
             }).makeSkillRoll(false, saveType, true);
 
             if (!rollSurprise.success) {
-
                 const icon = surpriseItem.img;
                 const effectData = {
                     label: 'Surprised',
@@ -1711,14 +1763,20 @@ export class ARSRequestedRolls extends Application {
                     disabled: false,
                     duration: {
                         rounds: 1,
+                        seconds: 60,
+                        turns: 0,
                         startRound: game.combat ? game.combat.round : 0,
+                        startTime: game.time.worldTime,
+                        combat: game.combat ? game.combat.id : null,
                     },
-                    changes: []
+                    changes: [],
                 };
 
-                // Check if the effect already exists on the actor and if so, dont apply it
+                // check if the effect already exists on the actor
                 let alreadyApplied = actor.effects.some((eff) => eff.name === 'Surprised');
-                if (!alreadyApplied) await actor.createEmbeddedDocuments('ActiveEffect', [effectData]);
+                if (!alreadyApplied) {
+                    await actor.createEmbeddedDocuments('ActiveEffect', [effectData]);
+                }
             }
         }
 
@@ -1761,6 +1819,7 @@ export class ARSRequestedRolls extends Application {
             actorId: actor.id,
             ownerId: gmUserId,
             items,
+            pending: pendingIds,
         });
     }
 }
