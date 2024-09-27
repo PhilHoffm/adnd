@@ -1476,6 +1476,7 @@ export class ARSRequestedRolls extends Application {
         const selectActors = html.find('#actor-request-roll-select');
         const selectAbility = html.find('#member-ability-select');
         const selectSaves = html.find('#member-saves-select');
+        const selectMisc = html.find('#member-misc-select');
         const btnRequestRolls = html.find('#btn-request-roll');
         const btnRequestRollsClear = html.find('#btn-request-roll-clear');
         const btnCollapsible = html.find('.ars_clps');
@@ -1485,8 +1486,9 @@ export class ARSRequestedRolls extends Application {
         let items = rrData?.items || [];
         if (rrData) {
             selectActors.val(rrData.actorIds);
-            selectAbility.val(rrData.ability);
-            selectSaves.val(rrData.save);
+            selectAbility.val(rrData.ability || 'none');
+            selectSaves.val(rrData.save || 'none');
+            selectMisc.val(rrData.misc || 'none');
             rrData.actorIds.forEach((actorId) => {
                 const actor = game.actors.get(actorId);
                 this.selectedActors.push(actor);
@@ -1494,9 +1496,10 @@ export class ARSRequestedRolls extends Application {
         }
 
         btnRequestRolls.click(async (e) => {
-            let actorIds = selectActors.val();
-            const ability = selectAbility.val();
-            const save = selectSaves.val();
+            let actorIds = selectActors.val(),
+                ability = selectAbility.val(),
+                save = selectSaves.val(),
+                misc = selectMisc.val();
 
             if (actorIds.includes('all')) {
                 actorIds = selectActors
@@ -1510,18 +1513,23 @@ export class ARSRequestedRolls extends Application {
                 actorIds = actorIds.filter((item) => item !== '');
             }
 
+            ability = ability !== 'none' ? ability : null;
+            save = save !== 'none' ? save : null;
+            misc = misc !== 'none' ? misc : null;
+
             const rrData = {
                 actorIds,
-                ability: ability !== '' && ability !== 'none' ? ability : null,
-                save: save !== '' && save !== 'none' ? save : null,
-                items: items,
+                ability,
+                save,
+                misc,
+                items,
             };
 
             this.selectedActors = [];
 
             actorIds.forEach((actorId) => {
                 const actor = game.actors.get(actorId);
-                this.selectedActors.push(actor);
+                if (actor) this.selectedActors.push(actor);
             });
 
             rrData.selectedActors = this.selectedActors;
@@ -1598,10 +1606,12 @@ export class ARSRequestedRolls extends Application {
 
     static async handlePlayerRollRequest(data) {
         const rollData = data.rollData;
-        const ability = game.i18n.localize(ARS.abilityTypes[rollData.ability] || '');
-        const save = game.i18n.localize(ARS.saveTypes[rollData.save] || '');
+        const ability = game.i18n.localize(ARS.abilityTypes[rollData.ability]);
+        const save = game.i18n.localize(ARS.saveTypes[rollData.save]);
+        const misc = rollData.misc !== 'none' ? utilitiesManager.capitalize(rollData.misc) : null;
         const sAbility = ability ? `<p>${ability} Check</p>` : '';
         const sSave = save ? `<p>${save} Save</p>` : '';
+        const sSurprise = misc ? `<p>${misc}</p>` : '';
 
         if (game.user.id !== data.ownerId) return;
 
@@ -1612,9 +1622,9 @@ export class ARSRequestedRolls extends Application {
         // Create a chat card for the player with a button to confirm the roll
         const chatContent = `
               <div>
-                <p>${actor.name} has been requested to roll dice. Would you like to proceed?</p>
-                ${sAbility}${sSave}
-                <button class="roll-confirm" data-actor-id="${actor.id}" data-ability-type="${rollData.ability}" data-save-type="${rollData.save}">Roll Now</button>
+                <p>${actor.name} has been requested to roll dice</p>
+                ${sAbility}${sSave}${sSurprise}
+                <button class="roll-confirm" data-actor-id="${actor.id}" data-ability-type="${rollData.ability}" data-save-type="${rollData.save}"  data-misc-type="${rollData.misc}">Roll Now</button>
               </div>
             `;
 
@@ -1640,49 +1650,76 @@ export class ARSRequestedRolls extends Application {
     }
 
     static async confirmRoll(e) {
-        const actorId = e.currentTarget.dataset.actorId;
-        const abilityType = e.currentTarget.dataset.abilityType;
-        const saveType = e.currentTarget.dataset.saveType;
+        // extract roll data
+        let actorId = e.currentTarget.dataset.actorId,
+            abilityType = e.currentTarget.dataset.abilityType,
+            saveType = e.currentTarget.dataset.saveType,
+            miscType = e.currentTarget.dataset.miscType;
+
+        abilityType = abilityType === 'null' ? null : abilityType;
+        saveType = saveType === 'null' ? null : saveType;
+        miscType = miscType === 'null' ? null : miscType;
+
         const rollData = {
             abilityType,
             saveType,
+            miscType,
         };
+
+        // get actor
         const actor = game.actors.get(actorId);
 
         if (!actor) return ui.notifications.error('Actor not found!');
 
-        // Show a confirmation dialog before proceeding with the roll
-        new Dialog({
-            title: `Confirm Roll`,
-            content: `<p>Are you sure you want to roll ?</p>`,
-            buttons: {
-                yes: {
-                    label: 'Yes',
-                    callback: () => this.performRoll(actor, rollData),
-                },
-                no: {
-                    label: 'No',
-                },
-            },
-        }).render(true);
+        this.performRoll(actor, rollData);
     }
 
     static async performRoll(actor, rollData) {
         const abilityType = rollData.abilityType;
         const saveType = rollData.saveType;
-        let rollAbilityCheckOnAttack = null;
-        let rollSaveCheck = null;
+        const miscType = rollData.miscType;
 
-        if (abilityType !== 'null') {
+        let rollAbilityCheckOnAttack = null,
+            rollSaveCheck = null,
+            rollSurprise = null;
+
+        if (abilityType) {
             rollAbilityCheckOnAttack = await new ARSDice(actor, undefined, {
                 event: event,
             }).makeAbilityCheckRoll(abilityType, 'd20', false, true);
         }
 
-        if (saveType !== 'null') {
+        if (saveType) {
             rollSaveCheck = await new ARSDice(actor, undefined, {
                 event: event,
             }).makeSaveRoll(false, saveType, true);
+        }
+
+        if (miscType) {
+            const surpriseItem = await actor.skills.find((item) => item.name?.toLowerCase().includes('surprise'));
+            rollSurprise = await new ARSDice(actor, surpriseItem, {
+                event: event,
+            }).makeSkillRoll(false, saveType, true);
+
+            if (!rollSurprise.success) {
+
+                const icon = surpriseItem.img;
+                const effectData = {
+                    label: 'Surprised',
+                    icon,
+                    origin: actor.uuid,
+                    disabled: false,
+                    duration: {
+                        rounds: 1,
+                        startRound: game.combat ? game.combat.round : 0,
+                    },
+                    changes: []
+                };
+
+                // Check if the effect already exists on the actor and if so, dont apply it
+                let alreadyApplied = actor.effects.some((eff) => eff.name === 'Surprised');
+                if (!alreadyApplied) await actor.createEmbeddedDocuments('ActiveEffect', [effectData]);
+            }
         }
 
         const gmUser = game.users.find((user) => user.isGM);
@@ -1707,6 +1744,16 @@ export class ARSRequestedRolls extends Application {
                 type: 'save',
                 label: rollSaveCheck?.label,
                 success: rollSaveCheck?.success,
+            });
+        }
+
+        if (rollSurprise) {
+            items.push({
+                name: actor.name,
+                img: actor.img,
+                type: 'surprise',
+                label: rollSurprise?.label,
+                success: rollSurprise?.success,
             });
         }
 

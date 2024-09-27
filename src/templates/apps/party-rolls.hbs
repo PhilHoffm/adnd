@@ -20,7 +20,7 @@
                 <div class="control-group">
                     <label for="member-ability-select">Select Ability</label>
                     <select id="member-ability-select">
-                        <option value="none">{{localize "ARS.none"}}</option>
+                        <option value="none" selected>{{localize "ARS.none"}}</option>
                         {{selectOptions config.abilities selected=system.ability localize=true}}
                     </select>
                 </div>
@@ -29,22 +29,21 @@
                 <div class="control-group">
                     <label for="member-saves-select">Select Save</label>
                     <select id="member-saves-select">
-                        <option value="none">{{localize "ARS.none"}}</option>
+                        <option value="none" selected>{{localize "ARS.none"}}</option>
                         {{selectOptions config.saves selected=system.save localize=true}}
                     </select>
                 </div>
 
                 {{!-- misc --}}
-                {{!-- <div class="control-group">
-                    <label for="member-saves-select">Misc</label>
-                    <select id="member-saves-select">
-                        <option value="none">{{localize "ARS.none"}}</option>
-                        <option value="surprise">{{localize "ARS.none"}}</option>
-                        {{selectOptions config.saves selected=system.save localize=true}}
+                <div class="control-group">
+                    <label for="member-misc-select">Misc</label>
+                    <select id="member-misc-select">
+                        <option value="none" selected>{{localize "ARS.none"}}</option>
+                        <option value="surprise">{{localize "ARS.requestedRolls.surprise"}}</option>
                     </select>
-                </div> --}}
+                </div>
             </div>
-            {{!-- inventory list --}}
+            {{!-- rolls --}}
             <div class="item-list inventory container-border">
 
                 {{!-- requested rolls --}}
