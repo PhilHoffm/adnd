@@ -20,7 +20,7 @@ import {
     ARSRollSkill,
     ARSRollPower,
     ARSRollAbilityCheck,
-    ARSRollGeneric
+    ARSRollGeneric,
 } from './rolls.js';
 import { ARSPsionics } from '../psionics/psionics.js';
 
@@ -463,22 +463,27 @@ export class ARSDice {
             this.token ? this.token : this.actor,
             formula,
             checkTarget,
-            '',
             this.actor.getRollData(),
             {
                 event: this.options?.event,
                 skipSitiational: isControlActive(),
             }
         );
-        const skillRolled = await genericCheck.getMods(skipSituational);
-        if (!skillRolled)
-            return;
 
-        await genericCheck.rollGenericCheck();
+        await genericCheck.getMods(skipSituational);
+
+        await genericCheck.rollGenericCheck(skipSituational);
+
+        genericCheck.genericRoll = true;
+
+        if (!checkTarget) {
+            genericCheck.success = true;
+            genericCheck.checkTarget = 'N/A';
+        }
 
         this._playAudioCheck(genericCheck.success, genericCheck.rollMode);
 
-        // this._sendCheckResultsMessage(genericCheck);
+        this._sendCheckResultsMessage(genericCheck);
 
         return genericCheck;
     }
@@ -850,10 +855,7 @@ export class ARSDice {
             const audioTriggerCast = game.settings.get('ars', 'audioTriggerCast');
 
             if (['publicroll', 'selfroll', 'gmroll'].includes(rollMode)) {
-                foundry.audio.AudioHelper.play(
-                    { src: audioTriggerCast, volume: audioTriggersVolume },
-                    rollMode === 'publicroll'
-                );
+                foundry.audio.AudioHelper.play({ src: audioTriggerCast, volume: audioTriggersVolume }, rollMode === 'publicroll');
             }
         }
     }

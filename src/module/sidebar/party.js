@@ -1477,6 +1477,7 @@ export class ARSRequestedRolls extends Application {
         const selectSaves = html.find('#member-saves-select');
         const selectMisc = html.find('#member-misc-select');
         const inputDice = html.find('#member-dice-formula');
+        const inputCheckTarget = html.find('#member-dice-checktarget');
         const btnRequestRolls = html.find('#btn-request-roll');
         const btnRequestRollsClear = html.find('#btn-request-roll-clear');
         const btnCollapsible = html.find('.ars_clps');
@@ -1490,6 +1491,7 @@ export class ARSRequestedRolls extends Application {
             selectSaves.val(rrData.save || 'none');
             selectMisc.val(rrData.misc || 'none');
             inputDice.val(rrData.dice || '');
+            inputCheckTarget.val(rrData.checkTarget || '');
             rrData.actorIds.forEach((actorId) => {
                 const actor = game.actors.get(actorId);
                 this.selectedActors.push(actor);
@@ -1505,7 +1507,8 @@ export class ARSRequestedRolls extends Application {
                 ability = selectAbility.val(),
                 save = selectSaves.val(),
                 misc = selectMisc.val(),
-                dice = inputDice.val();
+                dice = inputDice.val(),
+                checkTarget = inputCheckTarget.val();
 
             if (actorIds.includes('all')) {
                 actorIds = selectActors
@@ -1523,8 +1526,9 @@ export class ARSRequestedRolls extends Application {
             save = save !== 'none' ? save : null;
             misc = misc !== 'none' ? misc : null;
             dice = dice !== '' ? dice : null;
+            checkTarget = checkTarget !== '' ? +checkTarget : null;
 
-            const invalid = (!ability && !save && !misc && !dice) || actorIds.length === 0;
+            const invalid = (!ability && !save && !misc && !dice && !checkTarget) || actorIds.length === 0;
             if (invalid) {
                 ui.notifications.error(
                     'Invalid selection - Make sure you have at least one Actor selected and at least one roll type'
@@ -1544,7 +1548,8 @@ export class ARSRequestedRolls extends Application {
                     strLabel = 'Surprise';
                 }
                 if (type === 'dice') {
-                    strLabel = `Dice Roll ${value}`;
+                    const vs = checkTarget ? ` vs ${checkTarget}` : '';
+                    strLabel = `Dice Roll ${value}${vs}`;
                 }
 
                 items.push({
@@ -1577,6 +1582,7 @@ export class ARSRequestedRolls extends Application {
                 ability,
                 save,
                 dice,
+                checkTarget,
                 misc,
                 items,
                 selectedActors,
@@ -1671,10 +1677,12 @@ export class ARSRequestedRolls extends Application {
         const save = game.i18n.localize(ARS.saveTypes[rollData.save]);
         const misc = rollData.misc !== 'none' ? utilitiesManager.capitalize(rollData.misc) : null;
         const dice = rollData.dice;
+        const checkTarget = rollData.checkTarget;
         const sAbility = ability ? `<p>${ability} Check</p>` : '';
         const sSave = save ? `<p>${save} Save</p>` : '';
         const sSurprise = misc ? `<p>${misc}</p>` : '';
-        const sDice = dice ? `<p>Dice Roll: ${dice}</p>` : '';
+        const sCheckTarget = checkTarget ? ` vs. ${checkTarget}`: '';
+        const sDice = dice ? `<p>Dice Roll: ${dice}${sCheckTarget}</p>` : '';
 
         if (game.user.id !== data.ownerId) return;
 
@@ -1696,7 +1704,8 @@ export class ARSRequestedRolls extends Application {
                     data-ability-type="${rollData.ability}" 
                     data-save-type="${rollData.save}"  
                     data-misc-type="${rollData.misc}" 
-                    data-dice-type="${rollData.dice}" 
+                    data-dice-formula="${rollData.dice}" 
+                    data-check-target="${rollData.checkTarget}" 
                     data-pending-type="${pendingId}"
                 >Roll Now</button>
               </div>
@@ -1734,19 +1743,22 @@ export class ARSRequestedRolls extends Application {
             abilityType = e.currentTarget.dataset.abilityType,
             saveType = e.currentTarget.dataset.saveType,
             miscType = e.currentTarget.dataset.miscType,
-            diceType = e.currentTarget.dataset.diceType,
+            diceFormula = e.currentTarget.dataset.diceFormula,
+            checkTarget = e.currentTarget.dataset.checkTarget,
             pendingIds = e.currentTarget.dataset.pendingType;
 
         abilityType = abilityType === 'null' ? null : abilityType;
         saveType = saveType === 'null' ? null : saveType;
         miscType = miscType === 'null' ? null : miscType;
-        diceType = diceType === 'null' ? null : diceType;
+        diceFormula = diceFormula === 'null' ? null : diceFormula;
+        checkTarget = checkTarget === 'null' ? null : checkTarget;
 
         const rollData = {
             abilityType,
             saveType,
             miscType,
-            diceType,
+            diceFormula,
+            checkTarget,
             pendingIds,
         };
 
@@ -1760,7 +1772,7 @@ export class ARSRequestedRolls extends Application {
 
     static async performRoll(actor, rollData) {
         // unpack all data from the request
-        const { abilityType, saveType, miscType, diceType, pendingIds } = rollData;
+        const { abilityType, saveType, miscType, diceFormula, checkTarget, pendingIds } = rollData;
 
         // utility for building out the final results object
         const buildRollResult = (actor, rollData, rollType) => {
@@ -1769,7 +1781,8 @@ export class ARSRequestedRolls extends Application {
             let result = rollData.success ? 'Success' : 'Failure';
             let label = rollData.label;
             if (rollType === 'dice') {
-                label = `Dice Roll: ${diceType}`;
+                const vs = checkTarget ? ` vs. ${checkTarget}` : '';
+                label = `Dice Roll: ${diceFormula}${vs}`;
                 result = rollData._total;
             }
 
@@ -1799,8 +1812,8 @@ export class ARSRequestedRolls extends Application {
         }
 
         // dice roll
-        if (diceType) {
-            rollSaveCheck = await new ARSDice(actor).makeGenericRoll(diceType, null);
+        if (diceFormula) {
+            rollDice = await new ARSDice(actor).makeGenericRoll(diceFormula, checkTarget, false);
         }
 
         // surprise
