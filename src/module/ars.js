@@ -44,6 +44,7 @@ import {
     ARSRollSkill,
     ARSRollPower,
     ARSRollAbilityCheck,
+    ARSRollGeneric
 } from './dice/rolls.js';
 
 import { ARSDamage } from './dice/damage.js';
@@ -181,6 +182,7 @@ Hooks.once('init', async function () {
         ARSRollPower,
         ARSRollAbilityCheck,
         ARSRollInitiative,
+        ARSRollGeneric
     ];
     CONFIG.Actor.documentClass = ARSActor;
     CONFIG.Actor.dataModels = {

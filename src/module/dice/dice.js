@@ -20,6 +20,7 @@ import {
     ARSRollSkill,
     ARSRollPower,
     ARSRollAbilityCheck,
+    ARSRollGeneric
 } from './rolls.js';
 import { ARSPsionics } from '../psionics/psionics.js';
 
@@ -455,6 +456,31 @@ export class ARSDice {
             }
         }
         // return this;
+    }
+
+    async makeGenericRoll(formula, checkTarget, skipSituational) {
+        const genericCheck = new ARSRollGeneric(
+            this.token ? this.token : this.actor,
+            formula,
+            checkTarget,
+            '',
+            this.actor.getRollData(),
+            {
+                event: this.options?.event,
+                skipSitiational: isControlActive(),
+            }
+        );
+        const skillRolled = await genericCheck.getMods(skipSituational);
+        if (!skillRolled)
+            return;
+
+        await genericCheck.rollGenericCheck();
+
+        this._playAudioCheck(genericCheck.success, genericCheck.rollMode);
+
+        this._sendCheckResultsMessage(genericCheck);
+
+        return genericCheck;
     }
 
     /**

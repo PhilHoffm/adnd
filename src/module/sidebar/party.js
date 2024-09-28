@@ -1419,7 +1419,6 @@ export class ARSRequestedRolls extends Application {
     async getData() {
         const data = await super.getData();
         const rrData = await game.user.getFlag('ars', 'rrData');
-        data.selectedActors = [];
         data.rrData = rrData;
         data.items = rrData?.items || [];
 
@@ -1533,8 +1532,6 @@ export class ARSRequestedRolls extends Application {
                 return;
             }
 
-            this.selectedActors = [];
-
             const createPendingEntry = (actor, type, id, value) => {
                 const ability = game.i18n.localize(ARS.abilityTypes[value]);
                 const save = game.i18n.localize(ARS.saveTypes[value]);
@@ -1561,18 +1558,19 @@ export class ARSRequestedRolls extends Application {
                 });
             };
 
-            actorIds.forEach((actorId) => {
-                const actor = game.actors.get(actorId);
+            let selectedActors = [];
+            for (const actorId of actorIds) {
+                const actor = await game.actors.get(actorId);
                 if (actor) {
                     const id = shortUniqueId();
                     if (ability) createPendingEntry(actor, 'ability', id, ability);
                     if (save) createPendingEntry(actor, 'save', id, save);
                     if (misc) createPendingEntry(actor, 'surprise', id, misc);
                     if (dice) createPendingEntry(actor, 'dice', id, dice);
-                    this.selectedActors.push(actor);
+                    selectedActors.push(actor);
                     actor.setFlag('ars', 'rrPendingId', id);
                 }
-            });
+            }
 
             const rrData = {
                 actorIds,
@@ -1581,7 +1579,7 @@ export class ARSRequestedRolls extends Application {
                 dice,
                 misc,
                 items,
-                selectedActors: this.selectedActors,
+                selectedActors,
             };
 
             await game.user.setFlag('ars', 'rrData', rrData);
@@ -1615,28 +1613,6 @@ export class ARSRequestedRolls extends Application {
         });
     } // end activeListeners
 
-    async _requestRollsFromPlayers(rollData) {
-        const selectedActors = this.selectedActors;
-
-        // Loop through each selected actor
-        for (let actor of selectedActors) {
-            // Get the owner(s) of the actor
-            const owners = game.users.filter((user) => actor.testUserPermission(user, 'OWNER') && !user.isGM);
-
-            if (owners.length) {
-                // Send a socket message to each owner
-                for (let owner of owners) {
-                    console.log(`Sending roll request to ${owner.name} for ${actor.name}`);
-                    SocketManager.notify(owner.id, actor.id, 'requestRoll', {
-                        ownerId: owner.id,
-                        actorId: actor.id,
-                        rollData,
-                    });
-                }
-            }
-        }
-    }
-
     /** @override to add item population */
     async _render(force = false, options = {}) {
         await super._render(force, options);
@@ -1654,6 +1630,39 @@ export class ARSRequestedRolls extends Application {
             });
         }
         return [];
+    }
+
+    async _requestRollsFromPlayers(rollData) {
+        const selectedActors = rollData.selectedActors;
+        const gms = game.users.filter((user) => user.isGM); // gm
+
+        // for every actor selected in the rr set ..
+        for (let actor of selectedActors) {
+            // get all the owners of this actor
+            const owners = game.users.filter((user) => actor.testUserPermission(user, 'OWNER') && !user.isGM);
+
+            // for each owner, if active, spam them with a socket request
+            for (let owner of owners) {
+                if (owner.active) {
+                    console.log(`Sending roll request to active owner ${owner.name} for ${actor.name}`);
+                    SocketManager.notify(owner.id, actor.id, 'requestRoll', {
+                        ownerId: owner.id,
+                        actorId: actor.id,
+                        rollData,
+                    });
+                }
+                // if the owner is not active, directly call the method for roll request, to the GM
+                else if (gms.length) {
+                    const gm = gms[0];
+                    console.log(`Owner ${owner.name} is not active. Sending roll request to GM ${gm.name} for ${actor.name}`);
+                    await ARSRequestedRolls.handlePlayerRollRequest({
+                        ownerId: gm.id,
+                        actorId: actor.id,
+                        rollData,
+                    });
+                }
+            }
+        }
     }
 
     static async handlePlayerRollRequest(data) {
@@ -1750,7 +1759,6 @@ export class ARSRequestedRolls extends Application {
     }
 
     static async performRoll(actor, rollData) {
-
         // unpack all data from the request
         const { abilityType, saveType, miscType, diceType, pendingIds } = rollData;
 
@@ -1792,11 +1800,7 @@ export class ARSRequestedRolls extends Application {
 
         // dice roll
         if (diceType) {
-            // roll the dice using the specified diceType
-            rollDice = await new Roll(diceType).roll();
-            if (game.dice3d) {
-                await game.dice3d.showForRoll(rollDice, game.user, true);
-            }
+            rollSaveCheck = await new ARSDice(actor).makeGenericRoll(diceType, null);
         }
 
         // surprise
@@ -1832,15 +1836,32 @@ export class ARSRequestedRolls extends Application {
             buildRollResult(actor, rollSaveCheck, 'save'),
             buildRollResult(actor, rollSurprise, 'surprise'),
             buildRollResult(actor, rollDice, 'dice'),
-        ].filter(Boolean); // Remove null/undefined entries
+        ].filter(Boolean);
 
-        // send results to GM
+        // get owners and GM
+        const owners = game.users.filter((user) => actor.testUserPermission(user, 'OWNER') && !user.isGM);
         const gmUserId = game.users.find((user) => user.isGM)?.id;
-        SocketManager.notify(game.user.id, gmUserId, 'sendRequestRollResult', {
-            actorId: actor.id,
-            ownerId: gmUserId,
-            items: results,
-            pending: pendingIds,
-        });
+
+        if (owners.length) {
+            // send back the results!
+            for (let owner of owners) {
+                const data = {
+                    actorId: actor.id,
+                    ownerId: gmUserId,
+                    items: results,
+                    pending: pendingIds,
+                };
+
+                if (owner.active) {
+                    // socket request back to GM if owner is active
+                    console.log(`Sending roll results from ${owner.name} to GM`);
+                    SocketManager.notify(game.user.id, gmUserId, 'sendRequestRollResult', data);
+                } else {
+                    // direct call to GM if owner not active
+                    console.log(`Owner ${owner.name} is inactive. Sending roll results to GM`);
+                    await ARSRequestedRolls.handleGMReceivedRollResult(data);
+                }
+            }
+        }
     }
 }

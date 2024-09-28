@@ -1926,3 +1926,72 @@ export class ARSRollPower extends ARSRollCombat {
         return roll;
     }
 }
+
+export class ARSRollGeneric extends ARSRollCombat {
+
+    constructor(actorOrToken, formula, checkTarget, rollData = {}, options = {}) {
+        super(actorOrToken, undefined, undefined, formula, rollData, options);
+        this.checkTarget = checkTarget;
+        let lblCheckTarget = checkTarget ? ` vs ${checkTarget}` : '';
+        this.label = `Generic Check: ${formula}${lblCheckTarget}`;
+    }
+
+    async _getSitational() {
+        const situational = await dialogManager.getSituational(
+            -1000,
+            1000,
+            0,
+            game.i18n.localize('ARS.modifier'),
+            game.i18n.localize('ARS.dialog.genericcheckdetails'),
+            this.label,
+            this.event
+        );
+        if (situational) {
+            this.situationalMod = situational.mod;
+            this.rollMode = situational.rollMode;
+        }
+
+        if (situational && situational.mod) return { formula: ['@situational'], rollData: { situational: situational.mod } };
+        else return situational;
+    }
+
+    async getMods(forceSkip = false) {
+        const situational = this.options.skipSitiational || forceSkip ? undefined : await this._getSitational();
+        if (!this.options.skipSitiational && !forceSkip && situational && situational.cancel) return undefined;
+
+        const checkEffectFormula = this._getCheckEffectFormula(this.target ? this.target.actor : this.actor);
+
+        // console.log('rolls.js ARSRollAbilityCheck getMods()', { situational, checkEffectFormula });
+        let formula = '';
+        const rollFormula = this.formula;
+        const formulaTypes = [situational, checkEffectFormula];
+        let rollData = foundry.utils.deepClone(this.rollData);
+        formulaTypes.forEach((ft) => {
+            if (ft && ft?.formula?.length) {
+                formula += ' + ' + ft.formula.join(' + ');
+                rollData = foundry.utils.mergeObject(rollData, ft.rollData);
+            }
+        });
+        if (formula) {
+            formula = `${rollFormula} -(${formula})`;
+        }
+
+        // rework the formula/terms for the modifiers.
+        if (formula) {
+            this.rawformula = formula;
+            this.terms = this.constructor.parse(this.rawformula, rollData);
+            this._formula = this.resetFormula();
+        }
+
+        // console.log('rolls.js ARSRollAbilityCheck getMods  this', this, { formula });
+        return this;
+    }
+
+    async rollGenericCheck() {
+        let rollOptions = { rollMode: this.rollMode };
+        const roll = await this.roll(rollOptions);
+        this.success = this.checkTarget ? roll.total <= this.checkTarget : null;
+        this.checkDiff = this.checkTarget ? Math.abs(roll.total - this.checkTarget) : null;
+        return roll;
+    }
+}
