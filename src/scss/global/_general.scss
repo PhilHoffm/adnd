@@ -421,7 +421,7 @@ option[value='pspattack'],
 // #endregion
 
 .experimental {
-    display: none;
+    display: none !important;
     pointer-events: none;
 }
 .experimental.boxed {
@@ -430,11 +430,10 @@ option[value='pspattack'],
 
 .experimental-enabled {
     .experimental {
-        display: block;
+        display: block !important;
         pointer-events: all !important;
     }
-    .experimental.boxed {
-        visibility: visible;
-        display: block;
+    .party-controls-grid.experimental {
+        display: grid !important;
     }
 }

@@ -1403,14 +1403,14 @@ export class ARSRequestedRolls extends Application {
 
     static get defaultOptions() {
         return foundry.utils.mergeObject(super.defaultOptions, {
-            // resizable: true,
+            resizable: true,
             minimizable: true,
             id: 'party-rolls-sheet',
             classes: ['ars', 'party-rolls'],
             title: 'Party Rolls',
             template: 'systems/ars/templates/apps/party-rolls.hbs',
-            // width: 600,
-            // height: 600,
+            width: 600,
+            height: 800,
             scrollY: ['.filter-list', '.item-list'],
         });
     }
