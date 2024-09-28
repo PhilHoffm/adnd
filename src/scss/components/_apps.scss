@@ -165,6 +165,11 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
 }
 
 // requested rolls app
+.party-rolls {
+    min-width: 600px;
+    height: auto !important;
+}
+
 .party-controls-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
