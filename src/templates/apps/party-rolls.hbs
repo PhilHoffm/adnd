@@ -41,19 +41,19 @@
 
                 {{!-- dice formula --}}
                 <div class="control-group">
-                    <label for="member-dice-formula">Dice</label>
+                    <label for="member-dice-formula" data-tooltip="Enter a valid dice formula (e.g. 1d20, 1d3, 3d8)">Dice</label>
                     <input id="member-dice-formula" type="text" />
                 </div>
 
                 {{!-- dice formula target --}}
                 <div class="control-group">
-                    <label for="member-dice-checktarget">Check Target</label>
+                    <label for="member-dice-checktarget" data-tooltip="Set an optional target number to beat">Check Target</label>
                     <input id="member-dice-checktarget" type="text" />
                 </div>
 
                 {{!-- type --}}
                 <div class="control-group">
-                    <label for="member-dice-type">Type</label>
+                    <label for="member-dice-type" data-tooltip="Set a roll type if check target">Type</label>
                     <select id="member-dice-type">
                         <option value="descending" selected>{{localize "ARS.skillTypes.decending"}}</option>
                         <option value="ascending">{{localize "ARS.skillTypes.ascending"}}</option>
@@ -64,7 +64,7 @@
             {{!-- misc --}}
             <div class="party-controls-grid experimental">
                 <div class="control-group">
-                    <label for="member-misc-select">Misc</label>
+                    <label for="member-misc-select" data-tooltip="Experimental misc">Misc</label>
                     <select id="member-misc-select">
                         <option value="none" selected>{{localize "ARS.none"}}</option>
                         <option value="surprise">{{localize "ARS.requestedRolls.surprise"}}</option>
@@ -121,7 +121,7 @@
             <i class="fas fa-dice-d20"></i> {{localize "ARS.roll"}}
         </button>
         <button type="button" id="btn-request-roll-clear" style="margin-top: 3px;">
-            <i class="fas fa-dice-d20"></i> Clear
+            <i class="fas fa-trash"></i> Clear
         </button>
     </footer>
 </div>
