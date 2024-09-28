@@ -21,7 +21,9 @@
     </div>
 
     {{!-- psionic combat --}}
-    <div class="psionic-combat-totals container-border hide-2e" style="text-align: right; {{#if this.actor.flags.ars.psionicCombatSegmentData}}display: block;{{else}}display: none;{{/if}}" data-tooltip="A characters total Psionic power for the begining of round">
+    <div class="psionic-combat-totals container-border hide-2e"
+        style="text-align: right; {{#if this.actor.flags.ars.psionicCombatSegmentData}}display: block;{{else}}display: none;{{/if}}"
+        data-tooltip="A characters total Psionic power for the begining of round">
         <span class="lbl-psi-segment-totals" style="margin-right: 15px;">Psychic Combat Segment Totals:</span>
         <span class="psi-combat-current-attack" style="margin-right: 10px;"><b>Total Psionic Strength:</b>
             <a>{{this.actor.flags.ars.psionicCombatSegmentData.totalPsionicStrength}}</a></span>
@@ -32,8 +34,8 @@
     {{!-- maintained powers dashboard --}}
     {{#if this.actor.system.maintenancePowerEffects}}
     <div class="maintained-effect-list container-border">
-        <div class="general-header maintained-power-header ars_clps{{#if (getViewState @root.actor.id (concat 'powers-' tab))}} ars_clps_on{{/if}}"
-            data-vs-control="powers-{{tab}}">
+        <div class="general-header maintained-power-header ars_clps{{#if (getViewState @root.actor.id (concat 'powers-maintained-' tab))}} ars_clps_on{{/if}}"
+            data-vs-control="powers-maintained-{{tab}}">
             {{ localize 'ARS.psionics.maintained' }}
         </div>
         <div class="item-list ars_clps_container">
@@ -93,8 +95,8 @@
     {{!-- defense modes active --}}
     {{#if this.actor.system.defensePowers}}
     <div class="maintained-effect-list container-border">
-        <div class="general-header psionic-defenses-header ars_clps{{#if (getViewState @root.actor.id (concat 'powers-' tab))}} ars_clps_on{{/if}}"
-            data-vs-control="powers-{{tab}}">
+        <div class="general-header psionic-defenses-header ars_clps{{#if (getViewState @root.actor.id (concat 'powers-defenses-' tab))}} ars_clps_on{{/if}}"
+            data-vs-control="powers-defenses-{{tab}}">
             {{ localize 'ARS.psionics.activedefenses' }}
         </div>
         <div class="item-list ars_clps_container">
@@ -138,8 +140,8 @@
     {{!-- telepathic dashboard --}}
     {{#if this.actor.system.contactPowers}}
     <div class="maintained-effect-list container-border">
-        <div class="general-header telepathic-contact-header ars_clps{{#if (getViewState @root.actor.id (concat 'powers-' tab))}} ars_clps_on{{/if}}"
-            data-vs-control="powers-{{tab}}">
+        <div class="general-header telepathic-contact-header ars_clps{{#if (getViewState @root.actor.id (concat 'powers-telepathic-contact-' tab))}} ars_clps_on{{/if}}"
+            data-vs-control="powers-telepathic-contact-{{tab}}">
             {{ localize 'ARS.psionics.contact' }}
         </div>
         <div class="item-list ars_clps_container">
@@ -188,8 +190,8 @@
     {{!-- psionic powers --}}
     {{#each this.actor.system.psionicsSorted as |item id|}}
     <div>
-        <div class="general-header ars_clps{{#if (getViewState @root.actor.id (concat 'powers-' tab))}} ars_clps_on{{/if}}"
-            data-vs-control="powers-{{tab}}">
+        <div class="general-header ars_clps{{#if (getViewState @root.actor.id (concat 'powers-' @key))}} ars_clps_on{{/if}}"
+            data-vs-control="{{concat 'powers-' @key}}">
             {{capfirst (localize @key)}}
             <a class="item-control item-create" data-tooltip="Create item" data-type="power">
                 <i class="fas fa-plus"></i>

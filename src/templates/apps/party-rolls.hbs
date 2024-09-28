@@ -3,78 +3,91 @@
     <div class="party-rolls">
         <div class="party-members">
             <div class="control-group">
+
+                {{!-- actors --}}
                 <multi-select name="actor-request-roll-select" id="actor-request-roll-select" data-placeholder="Select characters...">
                     <optgroup label="Characters">
-                        <option value="none">{{localize "ARS.none"}}</option>
+                        <option value="all">{{localize "ARS.requestedRolls.all"}}</option>
                         {{selectOptions members selected="none" valueAttr="id" labelAttr="name" localize=true}}
                     </optgroup>
                 </multi-select>
             </div>
 
+            {{!-- roll types --}}
             <div class="party-controls-grid">
+
+                {{!-- ability check --}}
                 <div class="control-group">
                     <label for="member-ability-select">Select Ability</label>
                     <select id="member-ability-select">
-                        <option value="none">{{localize "ARS.none"}}</option>
+                        <option value="none" selected>{{localize "ARS.none"}}</option>
                         {{selectOptions config.abilities selected=system.ability localize=true}}
                     </select>
                 </div>
+
+                {{!-- saving throw --}}
                 <div class="control-group">
                     <label for="member-saves-select">Select Save</label>
                     <select id="member-saves-select">
-                        <option value="none">{{localize "ARS.none"}}</option>
+                        <option value="none" selected>{{localize "ARS.none"}}</option>
                         {{selectOptions config.saves selected=system.save localize=true}}
                     </select>
                 </div>
-            </div>
-            {{!-- inventory list --}}
-            <div class="item-list inventory">
-                <div class="general-header flexrow" style="align-items: center;">
-                    <div class="item-name-details flexrow">
-                        <div>
-                            <div class="item-name">Requested Rolls</div>
-                        </div>
-                    </div>
+
+                {{!-- dice formula --}}
+                <div class="control-group">
+                    <label for="member-dice-formula">Dice</label>
+                    <input id="member-dice-formula" type="text" />
                 </div>
 
-                {{#each grid as |item idx|}}
-                <li class="item item-entry rr-entry flexrow" style="height: auto !important;">
-                    <div class="item-image">
-                        <img src="{{item.img}}" data-tooltip="{{item.name}}" />
-                    </div>
-                    <div class="flexrow">
-                        <div class="item-name text-trunc">
-                            <div class="inventory-item-name">
-                                <h4>
-                                    <b>{{item.name}}</b>
-                                </h4>
-                            </div>
-                            {{#if item.abilityCheck.label}}
-                            <div class="item-name text-trunc">
-                                <h4>
-                                    <div class="rr-check">
-                                        <b>{{item.abilityCheck.label}}:</b> <span class="rr-result">{{#if item.abilityCheck.success}} Sucess {{else}}
-                                            Failure </span>{{/if}}
-                                    </div>
-                                </h4>
-                            </div>
-                            {{/if}}
-                            {{#if item.saveCheck.label}}
-                            <div class="item-name text-trunc">
-                                <h4>
-                                    <div class="inventory-item-name">
-                                        <b>{{item.saveCheck.label}}:</b> <span class="rr-result">{{#if item.saveCheck.success}} Sucess {{else}}
-                                            Failure
-                                        </span>{{/if}}
-                                    </div>
-                                </h4>
-                            </div>
-                            {{/if}}
-                        </div>
-                    </div>
-                </li>
-                {{/each}}
+                {{!-- misc --}}
+                <div class="control-group">
+                    <label for="member-misc-select">Misc</label>
+                    <select id="member-misc-select">
+                        <option value="none" selected>{{localize "ARS.none"}}</option>
+                        <option value="surprise">{{localize "ARS.requestedRolls.surprise"}}</option>
+                    </select>
+                </div>
             </div>
+
+            {{!-- requested rolls --}}
+            {{#each this.items as |item id|}}
+            <div class="item-list inventory container-border">
+                <div class="general-header ars_clps{{#if (getViewState @root.actor.id (concat 'rr-' @key))}} ars_clps_on{{/if}}"
+                    data-vs-control="{{concat 'rr-' @key}}">
+                    {{capfirst (localize @key)}}
+                </div>
+                <div class="ars_clps_container item-list">
+                    <div class="general-subheader flexrow" style="text-align: left;">
+                        <div>Name</div>
+                        <div>Type</div>
+                        <div>Result</div>
+                    </div>
+                    {{#each this}}
+                    <li class="item flexrow reveal-hidden {{#if this.pending}}rr-pending{{/if}}" style="height: 25px;">
+
+                        {{!-- character image --}}
+                        <div class="item-image" aria-label="{{this.name}}" style="background-image: url('{{this.img}}')">
+                        </div>
+
+                        {{!-- name --}}
+                        <div class="item-name rollable flexrow chatCard-roll" style="height: 25px; flex: .85;">
+                            <div class="item-name text-trunc" style="height: 25px;">
+                                <h4>{{this.name}}</h4>
+                            </div>
+                        </div>
+
+                        {{!-- type --}}
+                        <div class="item-details text-trunc">{{this.label}}</div>
+
+                        {{!-- results --}}
+                        <div class="item-details text-trunc">{{this.result}}</div>
+                    </li>
+                    {{/each}}
+                </div>
+            </div>
+            {{/each}}
+
         </div>
         <br>
     </div>
@@ -82,7 +95,7 @@
         <button type="button" id="btn-request-roll">
             <i class="fas fa-dice-d20"></i> {{localize "ARS.roll"}}
         </button>
-        <button type="button" id="btn-request-roll-clear">
+        <button type="button" id="btn-request-roll-clear" style="margin-top: 3px;">
             <i class="fas fa-dice-d20"></i> Clear
         </button>
     </footer>

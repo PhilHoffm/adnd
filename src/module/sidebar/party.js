@@ -11,6 +11,7 @@ import * as utilitiesManager from '../utilities.js';
 import * as dialogManager from '../dialog.js';
 import { SocketManager } from '../sockets.js';
 import { ARSDice } from '../dice/dice.js';
+import { ViewState } from '../viewstate.js';
 
 /**
  *
@@ -318,7 +319,7 @@ export class PartySidebar extends SidebarTab {
             btnStats = html.find('.btn-stats'),
             btnRolls = html.find('.btn-rolls');
 
-        btnStatsToggle.click((e)=> {
+        btnStatsToggle.click((e) => {
             html.find('.more-stats').toggle();
         });
         btnPartyInventory.click((ev) => this._partyInventoryApp(ev));
@@ -1052,7 +1053,6 @@ export class PartySidebar extends SidebarTab {
         const app = new ARSPartyAwardLog();
         app.render(true);
     }
-
 } // end Sidebar
 
 /**
@@ -1421,7 +1421,26 @@ export class ARSRequestedRolls extends Application {
         const rrData = await game.user.getFlag('ars', 'rrData');
         data.selectedActors = [];
         data.rrData = rrData;
-        data.grid = rrData?.grid || '';
+        data.items = rrData?.items || [];
+
+        if (data.items.length) {
+            let groupedByType = data.items.reduce((acc, item) => {
+                // If the type doesn't exist in the accumulator, create a new array for it
+                if (!acc[item.type]) {
+                    acc[item.type] = [];
+                }
+                // Push the item into the appropriate group
+                acc[item.type].push(item);
+                return acc;
+            }, {});
+
+            // Step 2: Sort each group's array by 'name'
+            Object.keys(groupedByType).forEach((type) => {
+                groupedByType[type].sort((a, b) => a.name.localeCompare(b.name));
+            });
+
+            data.items = groupedByType;
+        }
 
         // data.documentTypes = ['all', ...game.system.documentTypes.Item];
         const docTypes = ['all', ...Object.keys(game.system.documentTypes.Item)];
@@ -1449,7 +1468,6 @@ export class ARSRequestedRolls extends Application {
         });
         this.members = membersMap;
         data.members = this.getMemberArray();
-
         return data;
     }
 
@@ -1458,17 +1476,21 @@ export class ARSRequestedRolls extends Application {
         const selectActors = html.find('#actor-request-roll-select');
         const selectAbility = html.find('#member-ability-select');
         const selectSaves = html.find('#member-saves-select');
+        const selectMisc = html.find('#member-misc-select');
+        const inputDice = html.find('#member-dice-formula');
         const btnRequestRolls = html.find('#btn-request-roll');
         const btnRequestRollsClear = html.find('#btn-request-roll-clear');
+        const btnCollapsible = html.find('.ars_clps');
 
         // Clear the previously selected actors
         const rrData = await game.user.getFlag('ars', 'rrData');
-        let grid = [];
+        let items = rrData?.items || [];
         if (rrData) {
             selectActors.val(rrData.actorIds);
-            selectAbility.val(rrData.ability);
-            selectSaves.val(rrData.save);
-            grid = rrData.grid;
+            selectAbility.val(rrData.ability || 'none');
+            selectSaves.val(rrData.save || 'none');
+            selectMisc.val(rrData.misc || 'none');
+            inputDice.val(rrData.dice || '');
             rrData.actorIds.forEach((actorId) => {
                 const actor = game.actors.get(actorId);
                 this.selectedActors.push(actor);
@@ -1476,33 +1498,120 @@ export class ARSRequestedRolls extends Application {
         }
 
         btnRequestRolls.click(async (e) => {
-            const actorIds = selectActors.val();
-            const ability = selectAbility.val();
-            const save = selectSaves.val();
-            const rrData = {
-                actorIds,
-                ability: ability !== '' && ability !== 'none' ? ability : null,
-                save: save !== '' && save !== 'none' ? save : null,
-                grid,
+            const shortUniqueId = () => {
+                return Math.random().toString(36).substr(2, 9);
             };
+
+            let actorIds = selectActors.val(),
+                ability = selectAbility.val(),
+                save = selectSaves.val(),
+                misc = selectMisc.val(),
+                dice = inputDice.val();
+
+            if (actorIds.includes('all')) {
+                actorIds = selectActors
+                    .find('select option')
+                    .not('[value="all"]')
+                    .map(function () {
+                        return $(this).val();
+                    })
+                    .get();
+
+                actorIds = actorIds.filter((item) => item !== '');
+            }
+
+            ability = ability !== 'none' ? ability : null;
+            save = save !== 'none' ? save : null;
+            misc = misc !== 'none' ? misc : null;
+            dice = dice !== '' ? dice : null;
+
+            const invalid = (!ability && !save && !misc && !dice) || actorIds.length === 0;
+            if (invalid) {
+                ui.notifications.error(
+                    'Invalid selection - Make sure you have at least one Actor selected and at least one roll type'
+                );
+                return;
+            }
 
             this.selectedActors = [];
 
+            const createPendingEntry = (actor, type, id, value) => {
+                const ability = game.i18n.localize(ARS.abilityTypes[value]);
+                const save = game.i18n.localize(ARS.saveTypes[value]);
+                let strLabel = '';
+                if (type === 'ability') strLabel = ability + ' Check';
+                else if (type === 'save') strLabel = save;
+
+                if (value === 'surprise') {
+                    type = 'surprise';
+                    strLabel = 'Surprise';
+                }
+                if (type === 'dice') {
+                    strLabel = `Dice Roll ${value}`;
+                }
+
+                items.push({
+                    name: actor.name,
+                    img: actor.img,
+                    type: type,
+                    label: strLabel,
+                    result: 'Pending',
+                    id: id,
+                    pending: true,
+                });
+            };
+
             actorIds.forEach((actorId) => {
                 const actor = game.actors.get(actorId);
-                this.selectedActors.push(actor);
+                if (actor) {
+                    const id = shortUniqueId();
+                    if (ability) createPendingEntry(actor, 'ability', id, ability);
+                    if (save) createPendingEntry(actor, 'save', id, save);
+                    if (misc) createPendingEntry(actor, 'surprise', id, misc);
+                    if (dice) createPendingEntry(actor, 'dice', id, dice);
+                    this.selectedActors.push(actor);
+                    actor.setFlag('ars', 'rrPendingId', id);
+                }
             });
 
-            rrData.selectedActors = this.selectedActors;
+            const rrData = {
+                actorIds,
+                ability,
+                save,
+                dice,
+                misc,
+                items,
+                selectedActors: this.selectedActors,
+            };
 
             await game.user.setFlag('ars', 'rrData', rrData);
 
             await this._requestRollsFromPlayers(rrData);
+
+            this.render(true);
         });
 
         btnRequestRollsClear.click(async (e) => {
             await game.user.unsetFlag('ars', 'rrData');
             this.render();
+        });
+
+        // collapsible containers
+        btnCollapsible.click(function () {
+            let header = $(this),
+                container = header.next('.ars_clps_container'),
+                open = container.is(':visible'),
+                control = header.attr('data-vs-control'); // pull the correct property from the attribute on the node, should be object (parse with json.parse) to support multiple types of state!
+
+            // collapsed toggle
+            if (open) header.addClass('ars_clps_on');
+            else header.removeClass('ars_clps_on');
+
+            // update viewState data
+            // ViewState.updateViewState(actor, 'collapsed', control, open);
+
+            // dont bubble
+            return false;
         });
     } // end activeListeners
 
@@ -1549,10 +1658,14 @@ export class ARSRequestedRolls extends Application {
 
     static async handlePlayerRollRequest(data) {
         const rollData = data.rollData;
-        const ability = game.i18n.localize(ARS.abilityTypes[rollData.ability] || '');
-        const save = game.i18n.localize(ARS.saveTypes[rollData.save] || '');
+        const ability = game.i18n.localize(ARS.abilityTypes[rollData.ability]);
+        const save = game.i18n.localize(ARS.saveTypes[rollData.save]);
+        const misc = rollData.misc !== 'none' ? utilitiesManager.capitalize(rollData.misc) : null;
+        const dice = rollData.dice;
         const sAbility = ability ? `<p>${ability} Check</p>` : '';
         const sSave = save ? `<p>${save} Save</p>` : '';
+        const sSurprise = misc ? `<p>${misc}</p>` : '';
+        const sDice = dice ? `<p>Dice Roll: ${dice}</p>` : '';
 
         if (game.user.id !== data.ownerId) return;
 
@@ -1560,12 +1673,23 @@ export class ARSRequestedRolls extends Application {
 
         if (!actor) return ui.notifications.error('Actor not found!');
 
+        // retrieve the roll pending id from this actor, then remove the flag from the actor - the value is stored in the html card :)
+        const pendingId = actor.getFlag('ars', 'rrPendingId');
+        actor.unsetFlag('ars', 'rrPendingId');
+
         // Create a chat card for the player with a button to confirm the roll
         const chatContent = `
               <div>
-                <p>${actor.name} has been requested to roll dice. Would you like to proceed?</p>
-                ${sAbility}${sSave}
-                <button class="roll-confirm" data-actor-id="${actor.id}" data-ability-type="${rollData.ability}" data-save-type="${rollData.save}">Roll Now</button>
+                <p>${actor.name} has been requested to roll dice</p>
+                ${sAbility}${sSave}${sSurprise}${sDice}
+                <button class="roll-confirm" 
+                    data-actor-id="${actor.id}" 
+                    data-ability-type="${rollData.ability}" 
+                    data-save-type="${rollData.save}"  
+                    data-misc-type="${rollData.misc}" 
+                    data-dice-type="${rollData.dice}" 
+                    data-pending-type="${pendingId}"
+                >Roll Now</button>
               </div>
             `;
 
@@ -1578,7 +1702,13 @@ export class ARSRequestedRolls extends Application {
     static async handleGMReceivedRollResult(data) {
         const rrData = await game.user.getFlag('ars', 'rrData');
         if (rrData) {
-            rrData.grid.push(data.rowItem);
+            // pending id you need to look for and remove any item with matching id
+            let pendingId = data.pending;
+            let filteredItems = rrData.items.filter((item) => item.id !== pendingId);
+
+            // set items with new entries - minus any pending items that should have been removed with this roll set
+            rrData.items = filteredItems.concat(data.items);
+
             await game.user.setFlag('ars', 'rrData', rrData);
             for (let key in ui.windows) {
                 let app = ui.windows[key];
@@ -1590,80 +1720,127 @@ export class ARSRequestedRolls extends Application {
     }
 
     static async confirmRoll(e) {
-        const actorId = e.currentTarget.dataset.actorId;
-        const abilityType = e.currentTarget.dataset.abilityType;
-        const saveType = e.currentTarget.dataset.saveType;
+        // extract roll data
+        let actorId = e.currentTarget.dataset.actorId,
+            abilityType = e.currentTarget.dataset.abilityType,
+            saveType = e.currentTarget.dataset.saveType,
+            miscType = e.currentTarget.dataset.miscType,
+            diceType = e.currentTarget.dataset.diceType,
+            pendingIds = e.currentTarget.dataset.pendingType;
+
+        abilityType = abilityType === 'null' ? null : abilityType;
+        saveType = saveType === 'null' ? null : saveType;
+        miscType = miscType === 'null' ? null : miscType;
+        diceType = diceType === 'null' ? null : diceType;
+
         const rollData = {
             abilityType,
             saveType,
+            miscType,
+            diceType,
+            pendingIds,
         };
+
+        // get actor
         const actor = game.actors.get(actorId);
 
         if (!actor) return ui.notifications.error('Actor not found!');
 
-        // Show a confirmation dialog before proceeding with the roll
-        new Dialog({
-            title: `Confirm Roll`,
-            content: `<p>Are you sure you want to roll ?</p>`,
-            buttons: {
-                yes: {
-                    label: 'Yes',
-                    callback: () => this.performRoll(actor, rollData),
-                },
-                no: {
-                    label: 'No',
-                },
-            },
-        }).render(true);
+        this.performRoll(actor, rollData);
     }
 
     static async performRoll(actor, rollData) {
-        const abilityType = rollData.abilityType;
-        const saveType = rollData.saveType;
-        let rollAbilityCheckOnAttack = null;
-        let rollSaveCheck = null;
 
-        if (abilityType !== 'null') {
-            rollAbilityCheckOnAttack = await new ARSDice(actor, undefined, {
-                event: event,
-            }).makeAbilityCheckRoll(abilityType, 'd20', false, true);
-        }
+        // unpack all data from the request
+        const { abilityType, saveType, miscType, diceType, pendingIds } = rollData;
 
-        if (saveType !== 'null') {
-            rollSaveCheck = await new ARSDice(actor, undefined, {
-                event: event,
-            }).makeSaveRoll(false, saveType, true);
-        }
+        // utility for building out the final results object
+        const buildRollResult = (actor, rollData, rollType) => {
+            if (!rollData) return null;
 
-        const gmUser = game.users.find((user) => user.isGM);
-        const gmUserId = gmUser ? gmUser.id : null;
-
-        let abilityResult = '';
-        if (rollAbilityCheckOnAttack) {
-            abilityResult = ` ${rollAbilityCheckOnAttack.label} ${rollAbilityCheckOnAttack.success}`;
-        }
-        let saveResult = '';
-        if (rollSaveCheck) {
-            saveResult = ` ${rollSaveCheck.label} ${rollSaveCheck.success}`;
-        }
-
-        const rowItem = {
-            name: actor.name,
-            img: actor.img,
-            abilityCheck: {
-                label: rollAbilityCheckOnAttack?.label,
-                success: rollAbilityCheckOnAttack?.success,
-            },
-            saveCheck: {
-                label: rollSaveCheck?.label,
-                success: rollSaveCheck?.success,
+            let result = rollData.success ? 'Success' : 'Failure';
+            let label = rollData.label;
+            if (rollType === 'dice') {
+                label = `Dice Roll: ${diceType}`;
+                result = rollData._total;
             }
+
+            return {
+                name: actor.name,
+                img: actor.img,
+                type: rollType,
+                label: label,
+                result: result,
+            };
         };
 
+        // roll objects
+        let rollAbilityCheckOnAttack = null,
+            rollSaveCheck = null,
+            rollSurprise = null,
+            rollDice = null;
+
+        // ability check
+        if (abilityType) {
+            rollAbilityCheckOnAttack = await new ARSDice(actor).makeAbilityCheckRoll(abilityType, 'd20', false, true);
+        }
+
+        // saving throw
+        if (saveType) {
+            rollSaveCheck = await new ARSDice(actor).makeSaveRoll(false, saveType, true);
+        }
+
+        // dice roll
+        if (diceType) {
+            // roll the dice using the specified diceType
+            rollDice = await new Roll(diceType).roll();
+            if (game.dice3d) {
+                await game.dice3d.showForRoll(rollDice, game.user, true);
+            }
+        }
+
+        // surprise
+        if (miscType) {
+            const surpriseItem = actor.skills.find((item) => item.name?.toLowerCase().includes('surprise'));
+            rollSurprise = await new ARSDice(actor, surpriseItem).makeSkillRoll(false, saveType, true);
+
+            if (!rollSurprise.success) {
+                const effectData = {
+                    label: 'Surprised',
+                    icon: surpriseItem.img,
+                    origin: actor.uuid,
+                    disabled: false,
+                    duration: {
+                        seconds: 60,
+                        startRound: game.combat?.round ?? 0,
+                        startTime: game.time.worldTime,
+                        combat: game.combat?.id || null,
+                    },
+                    changes: [],
+                };
+
+                // Apply effect if not already present
+                if (!actor.effects.some((eff) => eff.name === 'Surprised')) {
+                    await actor.createEmbeddedDocuments('ActiveEffect', [effectData]);
+                }
+            }
+        }
+
+        // build results using the helper function
+        const results = [
+            buildRollResult(actor, rollAbilityCheckOnAttack, 'ability'),
+            buildRollResult(actor, rollSaveCheck, 'save'),
+            buildRollResult(actor, rollSurprise, 'surprise'),
+            buildRollResult(actor, rollDice, 'dice'),
+        ].filter(Boolean); // Remove null/undefined entries
+
+        // send results to GM
+        const gmUserId = game.users.find((user) => user.isGM)?.id;
         SocketManager.notify(game.user.id, gmUserId, 'sendRequestRollResult', {
             actorId: actor.id,
             ownerId: gmUserId,
-            rowItem,
+            items: results,
+            pending: pendingIds,
         });
     }
 }
