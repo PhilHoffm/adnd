@@ -478,7 +478,7 @@ export class ARSDice {
 
         this._playAudioCheck(genericCheck.success, genericCheck.rollMode);
 
-        this._sendCheckResultsMessage(genericCheck);
+        // this._sendCheckResultsMessage(genericCheck);
 
         return genericCheck;
     }
