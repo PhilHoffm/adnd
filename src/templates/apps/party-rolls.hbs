@@ -5,6 +5,7 @@
             <div class="control-group">
 
                 {{!-- actors --}}
+                Select Actors:
                 <multi-select name="actor-request-roll-select" id="actor-request-roll-select" data-placeholder="Select characters...">
                     <optgroup label="Characters">
                         <option value="all">{{localize "ARS.requestedRolls.all"}}</option>
@@ -33,6 +34,10 @@
                         {{selectOptions config.saves selected=system.save localize=true}}
                     </select>
                 </div>
+            </div>
+
+            {{!-- dice --}}
+            <div class="party-controls-grid col-3">
 
                 {{!-- dice formula --}}
                 <div class="control-group">
@@ -46,7 +51,18 @@
                     <input id="member-dice-checktarget" type="text" />
                 </div>
 
-                {{!-- misc --}}
+                {{!-- type --}}
+                <div class="control-group">
+                    <label for="member-dice-type">Type</label>
+                    <select id="member-dice-type">
+                        <option value="descending" selected>{{localize "ARS.skillTypes.decending"}}</option>
+                        <option value="ascending">{{localize "ARS.skillTypes.ascending"}}</option>
+                    </select>
+                </div>
+            </div>
+
+            {{!-- misc --}}
+            <div class="party-controls-grid">
                 <div class="control-group">
                     <label for="member-misc-select">Misc</label>
                     <select id="member-misc-select">

@@ -1928,11 +1928,12 @@ export class ARSRollPower extends ARSRollCombat {
 }
 
 export class ARSRollGeneric extends ARSRollCombat {
-
-    constructor(actorOrToken, formula, checkTarget, rollData = {}, options = {}) {
+    constructor(actorOrToken, formula, checkTarget, diceType = 'descending', rollData = {}, options = {}) {
         super(actorOrToken, undefined, undefined, formula, rollData, options);
         this.checkTarget = checkTarget;
-        let lblCheckTarget = checkTarget ? ` vs ${checkTarget}` : '';
+        this.ascending = diceType === 'ascending';
+        this.descending = diceType === 'descending';
+        let lblCheckTarget = checkTarget ? ` vs ${checkTarget} (${diceType})` : '';
         this.label = `Generic Check: ${formula}${lblCheckTarget}`;
     }
 
@@ -1990,7 +1991,7 @@ export class ARSRollGeneric extends ARSRollCombat {
     async rollGenericCheck() {
         let rollOptions = { rollMode: this.rollMode };
         const roll = await this.roll(rollOptions);
-        this.success = this.checkTarget ? roll.total <= this.checkTarget : null;
+        this.success = this.checkTarget ? (this.ascending ? roll.total >= this.checkTarget : roll.total <= this.checkTarget) : null;
         this.checkDiff = this.checkTarget ? Math.abs(roll.total - this.checkTarget) : null;
         return roll;
     }

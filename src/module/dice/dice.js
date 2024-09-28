@@ -458,11 +458,12 @@ export class ARSDice {
         // return this;
     }
 
-    async makeGenericRoll(formula, checkTarget, skipSituational) {
+    async makeGenericRoll(formula, checkTarget, diceType, skipSituational) {
         const genericCheck = new ARSRollGeneric(
             this.token ? this.token : this.actor,
             formula,
             checkTarget,
+            diceType,
             this.actor.getRollData(),
             {
                 event: this.options?.event,
@@ -470,11 +471,11 @@ export class ARSDice {
             }
         );
 
+        genericCheck.genericRoll = true;
+
         await genericCheck.getMods(skipSituational);
 
         await genericCheck.rollGenericCheck(skipSituational);
-
-        genericCheck.genericRoll = true;
 
         if (!checkTarget) {
             genericCheck.success = true;
