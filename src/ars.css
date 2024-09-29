@@ -4541,6 +4541,10 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
   margin-top: 0.5rem;
 }
 
+.rr-pending {
+  background-color: orange !important;
+}
+
 .rr-success {
   color: white;
   background-color: var(--ars_success_hadeer_red) !important;
