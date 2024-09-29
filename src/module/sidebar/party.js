@@ -316,11 +316,15 @@ export class PartySidebar extends SidebarTab {
         let btnStatsToggle = html.find('.member-stats-toggle'),
             btnPartyInventory = html.find('.btn-launch-party-inventory'),
             btnPartyAward = html.find('.btn-awards'),
-            btnStats = html.find('.btn-stats'),
             btnRolls = html.find('.btn-rolls');
 
+        // annoying ass, full page re-render foundry bullshit, stop whacking state
+        const moreStatsState = localStorage.getItem('moreStats') === 'true';
+        if (moreStatsState) html.find('.more-stats').show();
         btnStatsToggle.click((e) => {
             html.find('.more-stats').toggle();
+            const on = html.find('.more-stats').is(':visible');
+            localStorage.setItem('moreStats', on);
         });
         btnPartyInventory.click((ev) => this._partyInventoryApp(ev));
         btnPartyAward.click((ev) => this._partyAwardsApp(ev));
@@ -1514,7 +1518,9 @@ export class ARSRequestedRolls extends Application {
                 diceType = selectDiceRollType.val();
 
             if (actorIds.includes('all'))
-                actorIds = [...selectActors[0].querySelectorAll('select option:not([value="all"])')].map(option => option.value).filter(Boolean);
+                actorIds = [...selectActors[0].querySelectorAll('select option:not([value="all"])')]
+                    .map((option) => option.value)
+                    .filter(Boolean);
 
             ability = ability !== 'none' ? ability : null;
             save = save !== 'none' ? save : null;
@@ -1792,12 +1798,12 @@ export class ARSRequestedRolls extends Application {
 
         // ability check
         if (abilityType) {
-            rollAbilityCheckOnAttack = await new ARSDice(actor).makeAbilityCheckRollAsync(abilityType, 'd20', false, true);
+            rollAbilityCheckOnAttack = await new ARSDice(actor).makeAbilityCheckRollAsync(abilityType, 'd20');
         }
 
         // saving throw
         if (saveType) {
-            rollSaveCheck = await new ARSDice(actor).makeSaveRollAsync(false, saveType, true);
+            rollSaveCheck = await new ARSDice(actor).makeSaveRollAsync(saveType);
         }
 
         // dice roll

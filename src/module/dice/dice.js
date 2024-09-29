@@ -342,10 +342,10 @@ export class ARSDice {
     }
 
     /**
-     * make async, promise based ability check for self
-     * @returns
+     * make an async, promise based ability check for self ... meaning you're waiting for a real result from the roll
+     * @returns promise
      */
-    async makeAbilityCheckRollAsync(abilityType, formula, automatedCheck = false, selfCheck = false) {
+    async makeAbilityCheckRollAsync(abilityType, formula) {
         async function _makeAbilityCheck(target) {
             const abilityRollCheck = new ARSRollAbilityCheck(
                 this.token ? this.token : this.actor,
@@ -358,8 +358,10 @@ export class ARSDice {
                     skipSitiational: isControlActive(),
                 }
             );
-            const checkRolled = await abilityRollCheck.getMods(automatedCheck);
+            const checkRolled = await abilityRollCheck.getMods();
+
             if (!checkRolled) return;
+
             const result = await abilityRollCheck.rollAbilityCheck();
 
             this._playAudioCheck(abilityRollCheck.success, abilityRollCheck.rollMode);
@@ -485,10 +487,10 @@ export class ARSDice {
     }
 
     /**
-     * make async, promise based save for self
-     * @returns
+     * make an async, promise based save for self ... meaning you're waiting for a real result from the roll
+     * @returns promise
      */
-    async makeSaveRollAsync(automatedSave = false, saveType = undefined, selfSave = false) {
+    async makeSaveRollAsync(saveType = undefined) {
         async function _makeSave(target) {
             const saveRollCheck = new ARSRollSave(
                 this.token ? this.token : this.actor,
@@ -501,7 +503,7 @@ export class ARSDice {
                     skipSitiational: isControlActive(),
                 }
             );
-            const saveRolled = await saveRollCheck.getMods(automatedSave);
+            const saveRolled = await saveRollCheck.getMods();
             if (!saveRolled) return;
 
             const result = await saveRollCheck.rollSave();
