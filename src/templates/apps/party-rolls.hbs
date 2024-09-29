@@ -5,6 +5,7 @@
             <div class="control-group">
 
                 {{!-- actors --}}
+                Select Actors:
                 <multi-select name="actor-request-roll-select" id="actor-request-roll-select" data-placeholder="Select characters...">
                     <optgroup label="Characters">
                         <option value="all">{{localize "ARS.requestedRolls.all"}}</option>
@@ -33,20 +34,44 @@
                         {{selectOptions config.saves selected=system.save localize=true}}
                     </select>
                 </div>
+            </div>
+
+            {{!-- dice --}}
+            <div class="party-controls-grid col-3">
 
                 {{!-- dice formula --}}
                 <div class="control-group">
-                    <label for="member-dice-formula">Dice</label>
+                    <label for="member-dice-formula" data-tooltip="Enter a valid dice formula (e.g. 1d20, 1d3, 3d8)">Dice</label>
                     <input id="member-dice-formula" type="text" />
                 </div>
 
-                {{!-- misc --}}
+                {{!-- dice formula target --}}
                 <div class="control-group">
-                    <label for="member-misc-select">Misc</label>
+                    <label for="member-dice-checktarget" data-tooltip="Set an optional target number to beat">Check Target</label>
+                    <input id="member-dice-checktarget" type="text" />
+                </div>
+
+                {{!-- type --}}
+                <div class="control-group">
+                    <label for="member-dice-type" data-tooltip="Set a roll type if check target">Type</label>
+                    <select id="member-dice-type">
+                        <option value="descending" selected>{{localize "ARS.skillTypes.decending"}}</option>
+                        <option value="ascending">{{localize "ARS.skillTypes.ascending"}}</option>
+                    </select>
+                </div>
+            </div>
+
+            {{!-- misc --}}
+            <div class="party-controls-grid experimental">
+                <div class="control-group">
+                    <label for="member-misc-select" data-tooltip="Experimental misc">Misc</label>
                     <select id="member-misc-select">
                         <option value="none" selected>{{localize "ARS.none"}}</option>
                         <option value="surprise">{{localize "ARS.requestedRolls.surprise"}}</option>
                     </select>
+                </div>
+                <div class="control-group">
+
                 </div>
             </div>
 
@@ -96,7 +121,7 @@
             <i class="fas fa-dice-d20"></i> {{localize "ARS.roll"}}
         </button>
         <button type="button" id="btn-request-roll-clear" style="margin-top: 3px;">
-            <i class="fas fa-dice-d20"></i> Clear
+            <i class="fas fa-trash"></i> Clear
         </button>
     </footer>
 </div>

@@ -438,7 +438,8 @@
             "modifier": "Modifier",
             "savedetails": "Save Details",
             "skilldetails": "Skill Details",
-            "powerdetails": "Power Details"
+            "powerdetails": "Power Details",
+            "genericcheckdetails": "Generic Check Details"
         },
         "dicevisibility": "Dice Visibility",
         "diet": "Diet",

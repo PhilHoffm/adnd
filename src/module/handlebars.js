@@ -113,6 +113,13 @@ export default function () {
      * A very basic <extendable> helper for rendering a color coded gauge/meter and/or progress bar
      */
     Handlebars.registerHelper('progressBar', function (num1, num2) {
+        if (isNaN(num1)) {
+            num1 = 0;
+        }
+        if (isNaN(num2)) {
+            num2 = 0;
+        }
+
         let percentage = Math.floor((num1 / num2) * 100);
 
         // Ensure percentage doesn't exceed 100%
@@ -140,6 +147,13 @@ export default function () {
     });
 
     Handlebars.registerHelper('percentage', function (value, total) {
+        if (isNaN(value)) {
+            value = 0;
+        }
+        if (isNaN(total)) {
+            total = 0;
+        }
+
         if (total > 0) {
             let percentage = Math.floor((value / total) * 100);
 
