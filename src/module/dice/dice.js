@@ -314,15 +314,13 @@ export class ARSDice {
             );
             const checkRolled = await abilityRollCheck.getMods(automatedCheck);
             if (!checkRolled) return;
-            const result = await abilityRollCheck.rollAbilityCheck();
+            await abilityRollCheck.rollAbilityCheck();
 
             this._playAudioCheck(abilityRollCheck.success, abilityRollCheck.rollMode);
 
             this._sendCheckResultsMessage(abilityRollCheck);
 
             // console.log('dice.js makeAbilityCheckRoll', { abilityRollCheck });
-
-            return result;
         }
 
         if (!game.user.targets.size) {
@@ -330,16 +328,47 @@ export class ARSDice {
                 ui.notifications.error(`A target is required to force a ability check.`);
                 return;
             }
-            return _makeAbilityCheck.bind(this)(undefined);
+            _makeAbilityCheck.bind(this)(undefined);
         } else {
             if (selfCheck) {
-                return _makeAbilityCheck.bind(this)(undefined);
+                _makeAbilityCheck.bind(this)(undefined);
             } else {
                 for (const target of game.user.targets) {
-                    return _makeAbilityCheck.bind(this)(target);
+                    _makeAbilityCheck.bind(this)(target);
                 }
             }
         }
+        return this;
+    }
+
+    /**
+     * make async, promise based ability check for self
+     * @returns
+     */
+    async makeAbilityCheckRollAsync(abilityType, formula, automatedCheck = false, selfCheck = false) {
+        async function _makeAbilityCheck(target) {
+            const abilityRollCheck = new ARSRollAbilityCheck(
+                this.token ? this.token : this.actor,
+                abilityType,
+                target,
+                formula || 'd20',
+                target ? target.actor.getRollData() : this.actor.getRollData(),
+                {
+                    event: this.options?.event,
+                    skipSitiational: isControlActive(),
+                }
+            );
+            const checkRolled = await abilityRollCheck.getMods(automatedCheck);
+            if (!checkRolled) return;
+            const result = await abilityRollCheck.rollAbilityCheck();
+
+            this._playAudioCheck(abilityRollCheck.success, abilityRollCheck.rollMode);
+
+            this._sendCheckResultsMessage(abilityRollCheck);
+
+            return result;
+        }
+        return _makeAbilityCheck.bind(this)(undefined);
     }
 
     /**
@@ -392,8 +421,7 @@ export class ARSDice {
             );
             const saveRolled = await saveRollCheck.getMods(automatedSave);
             if (!saveRolled) return;
-
-            const result = await saveRollCheck.rollSave();
+            await saveRollCheck.rollSave();
 
             this._playAudioCheck(saveRollCheck.success, saveRollCheck.rollMode);
 
@@ -435,8 +463,6 @@ export class ARSDice {
             }
 
             this._sendCheckResultsMessage(saveRollCheck);
-
-            return result;
             // console.log('dice.js makeSaveRoll', { saveRollCheck });
         }
 
@@ -445,17 +471,49 @@ export class ARSDice {
                 ui.notifications.error(`A target is required to force a save check.`);
                 return;
             }
-            return _makeSave.bind(this)(undefined);
+            _makeSave.bind(this)(undefined);
         } else {
             if (selfSave) {
-                return _makeSave.bind(this)(undefined);
+                _makeSave.bind(this)(undefined);
             } else {
                 for (const target of game.user.targets) {
-                    return _makeSave.bind(this)(target);
+                    _makeSave.bind(this)(target);
                 }
             }
         }
-        // return this;
+        return this;
+    }
+
+    /**
+     * make async, promise based save for self
+     * @returns
+     */
+    async makeSaveRollAsync(automatedSave = false, saveType = undefined, selfSave = false) {
+        async function _makeSave(target) {
+            const saveRollCheck = new ARSRollSave(
+                this.token ? this.token : this.actor,
+                saveType ? saveType : this.action,
+                target,
+                'd20',
+                target ? target.actor.getRollData() : this.actor.getRollData(),
+                {
+                    event: this.options?.event,
+                    skipSitiational: isControlActive(),
+                }
+            );
+            const saveRolled = await saveRollCheck.getMods(automatedSave);
+            if (!saveRolled) return;
+
+            const result = await saveRollCheck.rollSave();
+
+            this._playAudioCheck(saveRollCheck.success, saveRollCheck.rollMode);
+
+            this._sendCheckResultsMessage(saveRollCheck);
+
+            return result;
+        }
+
+        return _makeSave.bind(this)(undefined);
     }
 
     async makeGenericRoll(formula, checkTarget, diceType, skipSituational) {

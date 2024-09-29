@@ -1792,12 +1792,12 @@ export class ARSRequestedRolls extends Application {
 
         // ability check
         if (abilityType) {
-            rollAbilityCheckOnAttack = await new ARSDice(actor).makeAbilityCheckRoll(abilityType, 'd20', false, true);
+            rollAbilityCheckOnAttack = await new ARSDice(actor).makeAbilityCheckRollAsync(abilityType, 'd20', false, true);
         }
 
         // saving throw
         if (saveType) {
-            rollSaveCheck = await new ARSDice(actor).makeSaveRoll(false, saveType, true);
+            rollSaveCheck = await new ARSDice(actor).makeSaveRollAsync(false, saveType, true);
         }
 
         // dice roll
