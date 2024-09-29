@@ -373,7 +373,7 @@ option[value=pspattack],
 }
 
 .experimental {
-  display: none;
+  display: none !important;
   pointer-events: none;
 }
 
@@ -382,12 +382,11 @@ option[value=pspattack],
 }
 
 .experimental-enabled .experimental {
-  display: block;
+  display: block !important;
   pointer-events: all !important;
 }
-.experimental-enabled .experimental.boxed {
-  visibility: visible;
-  display: block;
+.experimental-enabled .party-controls-grid.experimental {
+  display: grid !important;
 }
 
 .window-app {
@@ -4530,6 +4529,10 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
+}
+
+.party-controls-grid.col-3 {
+  grid-template-columns: 1fr 1fr 1fr;
 }
 
 .control-group {
