@@ -1477,6 +1477,12 @@ export class ARSRequestedRolls extends Application {
     /** @override */
     async activateListeners(html) {
         const selectActors = html.find('#actor-request-roll-select');
+        const chkUseSelected = html.find('#useSelected');
+        const getSelected = () => {
+            let selectedTokens = canvas.tokens.controlled;
+            let actorIds = selectedTokens.map((token) => token.actor.id);
+            return actorIds;
+        };
         const selectAbility = html.find('#member-ability-select');
         const selectSaves = html.find('#member-saves-select');
         const selectMisc = html.find('#member-misc-select');
@@ -1487,11 +1493,23 @@ export class ARSRequestedRolls extends Application {
         const btnRequestRollsClear = html.find('#btn-request-roll-clear');
         const btnCollapsible = html.find('.ars_clps');
 
-        // Clear the previously selected actors
+        // get data
         const rrData = await game.user.getFlag('ars', 'rrData');
         let items = rrData?.items || [];
         if (rrData) {
-            selectActors.val(rrData.actorIds);
+            // preselection of actor ids - will failsafe
+            const useSelected = localStorage.getItem('rrUseSelected');
+            if (useSelected !== 'true') {
+                try {
+                    selectActors.val(rrData.actorIds);
+                } catch (e) {
+                    rrData.actorIds = [];
+                    selectActors.val(rrData.actorIds);
+                }
+            } else {
+                chkUseSelected.prop('checked', true);
+            }
+
             selectAbility.val(rrData.ability || 'none');
             selectSaves.val(rrData.save || 'none');
             selectMisc.val(rrData.misc || 'none');
@@ -1504,12 +1522,19 @@ export class ARSRequestedRolls extends Application {
             });
         }
 
+        // record preference for using selected (lasso) vs. just selected from party check (dropdown)
+        chkUseSelected.click(function (e) {
+            const checked = $(this).prop('checked');
+            localStorage.setItem('rrUseSelected', checked);
+        });
+
+        // roll them dice
         btnRequestRolls.click(async (e) => {
             const shortUniqueId = () => {
                 return Math.random().toString(36).substr(2, 9);
             };
 
-            let actorIds = selectActors.val(),
+            let actorIds = chkUseSelected.is(':checked') ? getSelected() : selectActors.val(),
                 ability = selectAbility.val(),
                 save = selectSaves.val(),
                 misc = selectMisc.val(),
@@ -1598,6 +1623,7 @@ export class ARSRequestedRolls extends Application {
             this.render(true);
         });
 
+        // clear
         btnRequestRollsClear.click(async (e) => {
             await game.user.unsetFlag('ars', 'rrData');
             this.render();
@@ -1648,24 +1674,22 @@ export class ARSRequestedRolls extends Application {
         // for every actor selected in the rr set ..
         for (let actor of selectedActors) {
             // get all the owners of this actor
-            const owners = game.users.filter((user) => actor.testUserPermission(user, 'OWNER') && !user.isGM);
+            const owners = game.users.filter((user) => actor.testUserPermission(user, 'OWNER'));
 
             // for each owner, if active, spam them with a socket request
             for (let owner of owners) {
-                if (owner.active) {
-                    console.log(`Sending roll request to active owner ${owner.name} for ${actor.name}`);
-                    SocketManager.notify(owner.id, actor.id, 'requestRoll', {
-                        ownerId: owner.id,
-                        actorId: actor.id,
-                        rollData,
-                    });
-                }
-                // if the owner is not active, directly call the method for roll request, to the GM
-                else if (gms.length) {
+                if (actor.isNPC || !owner.active) {
                     const gm = gms[0];
                     console.log(`Owner ${owner.name} is not active. Sending roll request to GM ${gm.name} for ${actor.name}`);
                     await ARSRequestedRolls.handlePlayerRollRequest({
                         ownerId: gm.id,
+                        actorId: actor.id,
+                        rollData,
+                    });
+                } else if (owner.active) {
+                    console.log(`Sending roll request to active owner ${owner.name} for ${actor.name}`);
+                    SocketManager.notify(owner.id, actor.id, 'requestRoll', {
+                        ownerId: owner.id,
                         actorId: actor.id,
                         rollData,
                     });
@@ -1847,7 +1871,7 @@ export class ARSRequestedRolls extends Application {
         ].filter(Boolean);
 
         // get owners and GM
-        const owners = game.users.filter((user) => actor.testUserPermission(user, 'OWNER') && !user.isGM);
+        const owners = game.users.filter((user) => actor.testUserPermission(user, 'OWNER'));
         const gmUserId = game.users.find((user) => user.isGM)?.id;
 
         if (owners.length) {
@@ -1860,14 +1884,14 @@ export class ARSRequestedRolls extends Application {
                     pending: pendingIds,
                 };
 
-                if (owner.active) {
-                    // socket request back to GM if owner is active
-                    console.log(`Sending roll results from ${owner.name} to GM`);
-                    SocketManager.notify(game.user.id, gmUserId, 'sendRequestRollResult', data);
-                } else {
+                if (actor.isNPC || !owner.active) {
                     // direct call to GM if owner not active
                     console.log(`Owner ${owner.name} is inactive. Sending roll results to GM`);
                     await ARSRequestedRolls.handleGMReceivedRollResult(data);
+                } else if (owner.active) {
+                    // socket request back to GM if owner is active
+                    console.log(`Sending roll results from ${owner.name} to GM`);
+                    SocketManager.notify(game.user.id, gmUserId, 'sendRequestRollResult', data);
                 }
             }
         }
