@@ -376,10 +376,21 @@ class AbilityTemplate extends MeasuredTemplate {
                         // get tokens within bounds of shape and target based on disposition set to castshape
                         for (const token of canvas.tokens.placeables) {
                             if (this.shape.contains(token.center.x - this.document.x, token.center.y - this.document.y)) {
+                                // set a default
+                                let isHostile = token.isHostile;
+                                // sanity checks to ensure data points exist
+                                if (this.item.actor && token.actor)
+                                    isHostile =
+                                        (this.item.actor.type === 'character' && token.isHostile) ||
+                                        (this.item.actor.type !== 'character' && !this.item.isHostile && token.isHostile) ||
+                                        (this.item.actor.type !== 'character' &&
+                                            this.item.isHostile &&
+                                            token.actor.type === 'character');
                                 switch (this.document.flags.targetShapeSelection) {
                                     // none case handled at beginning of method
                                     case 'hostile': {
-                                        if (token.isHostile) {
+                                        // if (token.isHostile) {
+                                        if (isHostile) {
                                             token.setTarget(true, {
                                                 user: game.user,
                                                 releaseOthers: false,
@@ -390,7 +401,8 @@ class AbilityTemplate extends MeasuredTemplate {
                                         break;
                                     }
                                     case 'friendly': {
-                                        if (!token.isHostile) {
+                                        // if (!token.isHostile) {
+                                        if (!isHostile) {
                                             token.setTarget(true, {
                                                 user: game.user,
                                                 releaseOthers: false,
