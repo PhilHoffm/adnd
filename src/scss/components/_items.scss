@@ -187,7 +187,8 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
         font-weight: normal;
         font-size: var(--font-size-13);
         background: var(--ars_purple_dark);
-        padding: 3px 0px 3px 6px;
+        padding: 3px 0px;
+        border-radius: 5px;
         color: white;
     }
 
@@ -363,7 +364,7 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
 }
 
 a.item-control.item-create {
-    margin-left: 5px;
+    margin-right: 7px;
 }
 
 .item-context-controls {

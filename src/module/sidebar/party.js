@@ -1626,6 +1626,7 @@ export class ARSRequestedRolls extends Application {
         // clear
         btnRequestRollsClear.click(async (e) => {
             await game.user.unsetFlag('ars', 'rrData');
+            localStorage.removeItem('rrUseSelected');
             this.render();
         });
 
@@ -1838,26 +1839,28 @@ export class ARSRequestedRolls extends Application {
         // surprise
         if (miscType) {
             const surpriseItem = actor.skills.find((item) => item.name?.toLowerCase().includes('surprise'));
-            rollSurprise = await new ARSDice(actor, surpriseItem).makeSkillRoll(false, saveType, true);
+            if (surpriseItem) {
+                rollSurprise = await new ARSDice(actor, surpriseItem).makeSkillRoll(false, saveType, true);
 
-            if (!rollSurprise.success) {
-                const effectData = {
-                    label: 'Surprised',
-                    icon: surpriseItem.img,
-                    origin: actor.uuid,
-                    disabled: false,
-                    duration: {
-                        seconds: 60,
-                        startRound: game.combat?.round ?? 0,
-                        startTime: game.time.worldTime,
-                        combat: game.combat?.id || null,
-                    },
-                    changes: [],
-                };
+                if (!rollSurprise.success) {
+                    const effectData = {
+                        label: 'Surprised',
+                        icon: surpriseItem.img,
+                        origin: actor.uuid,
+                        disabled: false,
+                        duration: {
+                            seconds: 60,
+                            startRound: game.combat?.round ?? 0,
+                            startTime: game.time.worldTime,
+                            combat: game.combat?.id || null,
+                        },
+                        changes: [],
+                    };
 
-                // Apply effect if not already present
-                if (!actor.effects.some((eff) => eff.name === 'Surprised')) {
-                    await actor.createEmbeddedDocuments('ActiveEffect', [effectData]);
+                    // Apply effect if not already present
+                    if (!actor.effects.some((eff) => eff.name === 'Surprised')) {
+                        await actor.createEmbeddedDocuments('ActiveEffect', [effectData]);
+                    }
                 }
             }
         }
