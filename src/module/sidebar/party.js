@@ -1191,6 +1191,9 @@ export class ARSPartyInventoryBrowswer extends Application {
             btnQuickNav = html.find('.party-inv-actor-item'),
             itemBulkSelect = html.find('.item-image');
 
+        const strFilter =  window.partyInvFilter || 'none';
+        const strSearch = window.partyInvSearchQuery || '';
+
         // toggle panel
         btnToggleSearchControls.click(function () {
             searchControls.toggleClass('open');
@@ -1203,17 +1206,25 @@ export class ARSPartyInventoryBrowswer extends Application {
 
             utilitiesManager.filterHelper(html, filter);
 
+            window.partyInvFilter = filter;
+
             // always trigger a keyup on search
             txtSearch.keyup();
-        });
+        }).val(strFilter);
 
         // search
         txtSearch.keyup(function () {
             // search string
             const searchQuery = this.value;
             const filter = selFilter.val();
+            window.partyInvSearchQuery = searchQuery;
             utilitiesManager.searchHelper(html, searchQuery, filter);
-        });
+        }).val(strSearch);
+        txtSearch.val(strSearch);
+
+        // on load - if data from previous session, use it and trigger a filter/search
+        utilitiesManager.filterHelper(html, strFilter);
+        utilitiesManager.searchHelper(html, strSearch, strFilter);
 
         // quick navigate to item
         btnQuickNav.click(function () {
