@@ -16,12 +16,12 @@
             {{> "systems/ars/templates/item/parts/item-description-block.hbs"}}
         </div>
 
-        {{!-- attributes Tab --}}
+        {{!-- Attributes Tab --}}
         <div class="tab attributes" data-group="primary" data-tab="attributes">
             {{> "systems/ars/templates/item/parts/item-attributes.hbs"}}
         </div>
 
-        {{!-- ACtions Tab --}}
+        {{!-- Action Tab --}}
         {{#if item.isIdentified}}
             <div class="tab actions" data-group="primary" data-tab="actions">
                 {{> "systems/ars/templates/item/parts/actions-block-list.hbs"}}
@@ -43,7 +43,5 @@
                 {{> "systems/ars/templates/item/parts/contents-block.hbs"}}
             </div>
         </div>
-
-
     </section>
 </form>

@@ -187,9 +187,14 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
         font-weight: normal;
         font-size: var(--font-size-13);
         background: var(--ars_purple_dark);
-        padding: 3px 0px;
+        padding: 3px;
+        margin-bottom: 10px;
         border-radius: 5px;
         color: white;
+    }
+
+    .class-rank-header {
+        margin-bottom: 10px;
     }
 
     .item-subheader {
@@ -262,6 +267,10 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
         transition: all 0.3s ease;
         transform: scale(1.01); /* Slightly increases the size */
     }
+}
+
+.rank-grid {
+    padding-bottom: 10px;
 }
 
 .item {
