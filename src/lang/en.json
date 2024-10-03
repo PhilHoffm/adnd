@@ -641,7 +641,9 @@
         "partyInventory": {
             "title": "Party Inventory",
             "search": "Search/Filter Party Items",
-            "refresh": "Refresh Party Inventory"
+            "id": "Identify",
+            "delete": "Delete",
+            "refresh": "Refresh"
         },
         "patron": "Patron",
         "placeholder": "Enter field",
