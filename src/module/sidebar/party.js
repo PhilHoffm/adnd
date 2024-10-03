@@ -1476,7 +1476,9 @@ export class ARSRequestedRolls extends Application {
 
     /** @override */
     async activateListeners(html) {
+
         const selectActors = html.find('#actor-request-roll-select');
+        const multiSelectControlGroup = html.find('#multi-select-control-group');
         const chkUseSelected = html.find('#useSelected');
         const getSelected = () => {
             let selectedTokens = canvas.tokens.controlled;
@@ -1507,6 +1509,7 @@ export class ARSRequestedRolls extends Application {
                     selectActors.val(rrData.actorIds);
                 }
             } else {
+                multiSelectControlGroup.hide();
                 chkUseSelected.prop('checked', true);
             }
 
@@ -1525,6 +1528,11 @@ export class ARSRequestedRolls extends Application {
         // record preference for using selected (lasso) vs. just selected from party check (dropdown)
         chkUseSelected.click(function (e) {
             const checked = $(this).prop('checked');
+            if (checked)
+                multiSelectControlGroup.hide();
+            else
+                multiSelectControlGroup.show();
+
             localStorage.setItem('rrUseSelected', checked);
         });
 
@@ -1584,7 +1592,7 @@ export class ARSRequestedRolls extends Application {
                     img: actor.img,
                     type: type,
                     label: strLabel,
-                    result: 'Pending',
+                    result: 'Pending Roll...',
                     id: id,
                     pending: true,
                 });

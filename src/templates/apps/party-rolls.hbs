@@ -2,22 +2,25 @@
 <div class="party-rolls-sheet">
     <div class="party-rolls">
         <div class="party-members">
-            <div class="control-group">
-
-                {{!-- actors --}}
-                Select Actors:
-                <multi-select name="actor-request-roll-select" id="actor-request-roll-select" data-placeholder="Select characters...">
-                    <optgroup label="Characters">
-                        <option value="all">{{localize "ARS.requestedRolls.all"}}</option>
-                        {{selectOptions members selected="none" valueAttr="id" labelAttr="name" localize=true}}
-                    </optgroup>
-                </multi-select>
-            </div>
-
             <div class="party-controls-grid">
                 <div class="control-group">
-                    <label for="useSelected">Use Selected:</label>
-                    <input type="checkbox" id="useSelected" name="useSelected">
+                    <label for="useSelected">Use Selected Tokens:</label>
+                    <!-- Switch style button -->
+                    <label class="switch">
+                        <input type="checkbox" id="useSelected" name="useSelected">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                {{!-- actors --}}
+                <div id="multi-select-control-group" class="control-group">
+                    <label for="Characters">Select Party Members:</label>
+                    <multi-select name="actor-request-roll-select" id="actor-request-roll-select" data-placeholder="Select characters...">
+                        <optgroup label="Characters">
+                            <option value="all">{{localize "ARS.requestedRolls.all"}}</option>
+                            {{selectOptions members selected="none" valueAttr="id" labelAttr="name" localize=true}}
+                        </optgroup>
+                    </multi-select>
                 </div>
             </div>
 
