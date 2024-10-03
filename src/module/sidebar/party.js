@@ -1187,7 +1187,8 @@ export class ARSPartyInventoryBrowswer extends Application {
             btnRefresh = html.find('.refresh-list'),
             btnIdenfifyAll = html.find('.id-all'),
             btnDeleteAll = html.find('.delete-all'),
-            btnActorItem = html.find('.party-inv-actor-item'),
+            buttonsBulkActions = html.find('.btn-bulk-actions'),
+            btnQuickNav = html.find('.party-inv-actor-item'),
             itemBulkSelect = html.find('.item-image');
 
         // toggle panel
@@ -1215,7 +1216,7 @@ export class ARSPartyInventoryBrowswer extends Application {
         });
 
         // quick navigate to item
-        btnActorItem.click(function () {
+        btnQuickNav.click(function () {
             utilitiesManager.navToItem(this);
         });
 
@@ -1248,6 +1249,8 @@ export class ARSPartyInventoryBrowswer extends Application {
                     window.bulkItemSelection.push(itemIds);
                     itemRow.addClass(highlight);
                 }
+
+                buttonsBulkActions.toggleClass('enabled', window.bulkItemSelection.length > 0);
             }
         });
 

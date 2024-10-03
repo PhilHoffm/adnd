@@ -160,8 +160,28 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
     }
 }
 
-.party-inventory-browser-sheet .item-entry {
-    overflow: hidden;
+// party inventory app
+.party-inventory-browser-sheet {
+    .pnl_search_controls {
+        input {
+            min-width: 200px;
+        }
+        button {
+            border-radius: 6px;
+            max-width: 200px;
+        }
+        .btn-bulk-actions {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        .btn-bulk-actions.enabled {
+            opacity: 1;
+            pointer-events: all;
+        }
+    }
+    .item-entry {
+        overflow: hidden;
+    }
 }
 
 // requested rolls app
@@ -171,6 +191,10 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
 // }
 
 .party-rolls-sheet {
+    .container-border {
+        padding: 5px;
+    }
+
     .party-controls-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -194,8 +218,13 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
         margin-top: 0.5rem;
     }
 
+    .ars_clps_container.item-list {
+        max-height: 800px;
+        overflow-y: auto;
+    }
+
     .rr-pending {
-        background-color: #efd095 !important;
+        background-color: #f1a90f !important;
     }
 
     .rr-success {
@@ -205,5 +234,10 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
     .rr-failure {
         color: white;
         background-color: var(--ars_failure_header_red) !important;
+    }
+
+    button {
+        padding: 10px;
+        border-radius: 6px;
     }
 }
