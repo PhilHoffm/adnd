@@ -1,6 +1,6 @@
 {{!-- {{log "party-inventory-browser.hbs" this}} --}}
 <div class="party-inventory-browser-sheet">
- 
+
     {{!-- inventory wrapper --}}
     <div class="category inventory ars_clps_container">
 
@@ -13,6 +13,12 @@
             <div class="refresh-list" style="margin-left: 10px;">
                 <i class="fas fa-sync-alt" style="margin-right: 10px; cursor: pointer;" data-tooltip="Refresh List"></i>{{localize
                 "ARS.partyInventory.refresh"}}
+            </div>
+            <div class="id-all" style="margin-left: 10px;">
+                <i class="fas fa-question-circle" style="margin-right: 10px; cursor: pointer;" data-tooltip="Idenfify All Selected Items (Warning - this will Indentify ALL instances)"></i>Indentify
+            </div>
+             <div class="delete-all" style="margin-left: 10px;">
+                <i class="fas fa-trash" style="margin-right: 10px; cursor: pointer;" data-tooltip="Delete All Selected Items (Warning - this will Delete ALL instances)"></i>Delete
             </div>
         </div>
 
@@ -40,15 +46,13 @@
             {{#each items as |item idx|}}
 
             <li class="item item-entry flexrow reveal-hidden 
-                {{#if (eq item.type 'currency')}} inventory-currency-item {{/if}}" 
-                data-name="{{item.name}}" 
-                data-type="{{item.type}}" 
-                data-id="{{item.id}}" 
-                data-item-id="{{item.id}}"
-                data-magic="{{item.magic}}" 
+                {{#if (eq item.type 'currency')}} inventory-currency-item {{/if}}"
+                data-name="{{item.name}}"
+                data-type="{{item.type}}"
+                data-item-ids="{{item.ids}}"
+                data-magic="{{item.magic}}"
                 data-identified="{{item.identified}}"
-                data-location="{{item.location}}"                 
-                data-uuid="{{item.uuid}}">
+                data-location="{{item.location}}">
 
                 <div class="item-image">
                     <img src="{{item.img}}" data-tooltip="{{item.name}}" />

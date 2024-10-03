@@ -12,6 +12,7 @@ import * as dialogManager from '../dialog.js';
 import { SocketManager } from '../sockets.js';
 import { ARSDice } from '../dice/dice.js';
 import { ViewState } from '../viewstate.js';
+import { isControlActive } from '../utilities.js';
 
 /**
  *
@@ -1057,7 +1058,7 @@ export class PartySidebar extends SidebarTab {
         const app = new ARSPartyAwardLog();
         app.render(true);
     }
-} // end Sidebar
+}
 
 /**
  * @summary: Defines the application for the party inventory overview modal.
@@ -1128,6 +1129,7 @@ export class ARSPartyInventoryBrowswer extends Application {
                     // If not, create a new entry for the item
                     existingItem = {
                         img: img,
+                        ids: [],
                         name: name,
                         type: type,
                         identified: identified,
@@ -1141,6 +1143,7 @@ export class ARSPartyInventoryBrowswer extends Application {
                 }
 
                 // Accumulate weight/quantity
+                existingItem.ids.push(id);
                 existingItem.weight += weight;
                 existingItem.total += quantity;
 
@@ -1182,7 +1185,10 @@ export class ARSPartyInventoryBrowswer extends Application {
             txtSearch = html.find('.txt_inventory_search'),
             btnToggleSearchControls = html.find('.btn_toggle_search'),
             btnRefresh = html.find('.refresh-list'),
-            btnActorItem = html.find('.party-inv-actor-item');
+            btnIdenfifyAll = html.find('.id-all'),
+            btnDeleteAll = html.find('.delete-all'),
+            btnActorItem = html.find('.party-inv-actor-item'),
+            itemBulkSelect = html.find('.item-image');
 
         // toggle panel
         btnToggleSearchControls.click(function () {
@@ -1217,7 +1223,98 @@ export class ARSPartyInventoryBrowswer extends Application {
         btnRefresh.click(() => {
             this.render(true);
         });
-    } // end activeListeners
+
+        // bulk select
+        window.bulkItemSelection = [];
+        itemBulkSelect.click(function (event) {
+            if (isControlActive()) {
+                // dont bubble to collapse
+                event.stopImmediatePropagation();
+
+                const itemRow = $(this).parent();
+
+                if (itemRow.hasClass('lock-selection')) {
+                    return;
+                }
+
+                const itemIds = itemRow.attr('data-item-ids');
+                const highlight = `item-row-selection-highlight`;
+
+                // finally, push/pop out the id to/from the bulk selection array []
+                if (window.bulkItemSelection.includes(itemIds)) {
+                    window.bulkItemSelection = window.bulkItemSelection.filter((id) => id !== itemIds);
+                    itemRow.removeClass(highlight);
+                } else {
+                    window.bulkItemSelection.push(itemIds);
+                    itemRow.addClass(highlight);
+                }
+            }
+        });
+
+        // bulk id
+        btnIdenfifyAll.click(async () => {
+            if (
+                confirm(
+                    'Are you sure you want to ID the following Items ? All Instances of the selected Items will be Indentified !'
+                )
+            ) {
+                // Loop through each string in the bulkItemSelection array
+                for (const itemList of window.bulkItemSelection) {
+                    // Split the string of item IDs into an array of individual IDs
+                    const deleteItems = itemList.split(',');
+
+                    // Loop through each item ID in the deleteItems array
+                    for (const itemId of deleteItems) {
+                        // Loop through all actors to find and delete the item
+                        for (const actor of game.actors) {
+                            const item = actor.items.get(itemId);
+                            if (item) {
+                                try {
+                                    // Delete the item from the actor's items collection
+                                    await item.update({ 'system.attributes.identified': true });
+                                    console.log(`Item ${item.name} Indentified from actor ${actor.name}.`);
+                                } catch (e) {}
+                            }
+                        }
+                    }
+                }
+
+                this.render(true);
+            }
+        });
+
+        // bulk delete
+        btnDeleteAll.click(async () => {
+            if (
+                confirm(
+                    'Are you sure you want to delete these Items ? All Instances of the selected Items will be Removed from every Actor !'
+                )
+            ) {
+                // Loop through each string in the bulkItemSelection array
+                for (const itemList of window.bulkItemSelection) {
+                    // Split the string of item IDs into an array of individual IDs
+                    const deleteItems = itemList.split(',');
+
+                    // Loop through each item ID in the deleteItems array
+                    for (const itemId of deleteItems) {
+                        // Loop through all actors to find and delete the item
+                        for (const actor of game.actors) {
+                            const item = actor.items.get(itemId);
+                            if (item) {
+                                try {
+                                    // Delete the item from the actor's items collection
+                                    await actor.deleteEmbeddedDocuments('Item', [itemId]);
+                                    console.log(`Item ${item.name} deleted from actor ${actor.name}.`);
+                                } catch (e) {}
+                            }
+                        }
+                    }
+                }
+
+                this.render(true);
+            }
+        });
+    }
 
     /** @override to add item population */
     async _render(force = false, options = {}) {
@@ -1225,6 +1322,11 @@ export class ARSPartyInventoryBrowswer extends Application {
     }
 }
 
+/**
+ * @summary: Party stats
+ * todo: implement - it will basically be a fun little app where you can see various statics, like who's killed what, most kills, most spells, most exp for single award, most loot aquired
+ * all types of neat shit - a score card or analytics. It will require some very light tracking in several places. I'm thinking world level but will see.
+ */
 export class ARSPartyStats extends Application {
     constructor(app) {
         super(app);
@@ -1316,6 +1418,10 @@ export class ARSPartyStats extends Application {
     }
 }
 
+/**
+ * @summary: Party award log
+ * todo: extend with more robust features for given out rewards, add support for distributing currency and items
+ */
 export class ARSPartyAwardLog extends Application {
     constructor(app) {
         super(app);
@@ -1397,6 +1503,9 @@ export class ARSPartyAwardLog extends Application {
     }
 }
 
+/**
+ * @summary: Requested rolls app is a powerful multi-purpose tool for GM's to request/track rolls from actors
+ */
 export class ARSRequestedRolls extends Application {
     constructor(app) {
         super(app);
@@ -1476,7 +1585,6 @@ export class ARSRequestedRolls extends Application {
 
     /** @override */
     async activateListeners(html) {
-
         const selectActors = html.find('#actor-request-roll-select');
         const multiSelectControlGroup = html.find('#multi-select-control-group');
         const chkUseSelected = html.find('#useSelected');
@@ -1528,10 +1636,8 @@ export class ARSRequestedRolls extends Application {
         // record preference for using selected (lasso) vs. just selected from party check (dropdown)
         chkUseSelected.click(function (e) {
             const checked = $(this).prop('checked');
-            if (checked)
-                multiSelectControlGroup.hide();
-            else
-                multiSelectControlGroup.show();
+            if (checked) multiSelectControlGroup.hide();
+            else multiSelectControlGroup.show();
 
             localStorage.setItem('rrUseSelected', checked);
         });
