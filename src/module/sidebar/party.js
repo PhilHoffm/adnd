@@ -12,6 +12,7 @@ import * as dialogManager from '../dialog.js';
 import { SocketManager } from '../sockets.js';
 import { ARSDice } from '../dice/dice.js';
 import { ViewState } from '../viewstate.js';
+import { isControlActive } from '../utilities.js';
 
 /**
  *
@@ -1057,7 +1058,7 @@ export class PartySidebar extends SidebarTab {
         const app = new ARSPartyAwardLog();
         app.render(true);
     }
-} // end Sidebar
+}
 
 /**
  * @summary: Defines the application for the party inventory overview modal.
@@ -1128,6 +1129,7 @@ export class ARSPartyInventoryBrowswer extends Application {
                     // If not, create a new entry for the item
                     existingItem = {
                         img: img,
+                        ids: [],
                         name: name,
                         type: type,
                         identified: identified,
@@ -1141,6 +1143,7 @@ export class ARSPartyInventoryBrowswer extends Application {
                 }
 
                 // Accumulate weight/quantity
+                existingItem.ids.push(id);
                 existingItem.weight += weight;
                 existingItem.total += quantity;
 
@@ -1182,7 +1185,14 @@ export class ARSPartyInventoryBrowswer extends Application {
             txtSearch = html.find('.txt_inventory_search'),
             btnToggleSearchControls = html.find('.btn_toggle_search'),
             btnRefresh = html.find('.refresh-list'),
-            btnActorItem = html.find('.party-inv-actor-item');
+            btnIdenfifyAll = html.find('.id-all'),
+            btnDeleteAll = html.find('.delete-all'),
+            buttonsBulkActions = html.find('.btn-bulk-actions'),
+            btnQuickNav = html.find('.party-inv-actor-item'),
+            itemBulkSelect = html.find('.item-image');
+
+        const strFilter =  window.partyInvFilter || 'none';
+        const strSearch = window.partyInvSearchQuery || '';
 
         // toggle panel
         btnToggleSearchControls.click(function () {
@@ -1196,20 +1206,28 @@ export class ARSPartyInventoryBrowswer extends Application {
 
             utilitiesManager.filterHelper(html, filter);
 
+            window.partyInvFilter = filter;
+
             // always trigger a keyup on search
             txtSearch.keyup();
-        });
+        }).val(strFilter);
 
         // search
         txtSearch.keyup(function () {
             // search string
             const searchQuery = this.value;
             const filter = selFilter.val();
+            window.partyInvSearchQuery = searchQuery;
             utilitiesManager.searchHelper(html, searchQuery, filter);
-        });
+        }).val(strSearch);
+        txtSearch.val(strSearch);
+
+        // on load - if data from previous session, use it and trigger a filter/search
+        utilitiesManager.filterHelper(html, strFilter);
+        utilitiesManager.searchHelper(html, strSearch, strFilter);
 
         // quick navigate to item
-        btnActorItem.click(function () {
+        btnQuickNav.click(function () {
             utilitiesManager.navToItem(this);
         });
 
@@ -1217,7 +1235,100 @@ export class ARSPartyInventoryBrowswer extends Application {
         btnRefresh.click(() => {
             this.render(true);
         });
-    } // end activeListeners
+
+        // bulk select
+        window.bulkItemSelection = [];
+        itemBulkSelect.click(function (event) {
+            if (isControlActive()) {
+                // dont bubble to collapse
+                event.stopImmediatePropagation();
+
+                const itemRow = $(this).parent();
+
+                if (itemRow.hasClass('lock-selection')) {
+                    return;
+                }
+
+                const itemIds = itemRow.attr('data-item-ids');
+                const highlight = `item-row-selection-highlight`;
+
+                // finally, push/pop out the id to/from the bulk selection array []
+                if (window.bulkItemSelection.includes(itemIds)) {
+                    window.bulkItemSelection = window.bulkItemSelection.filter((id) => id !== itemIds);
+                    itemRow.removeClass(highlight);
+                } else {
+                    window.bulkItemSelection.push(itemIds);
+                    itemRow.addClass(highlight);
+                }
+
+                buttonsBulkActions.toggleClass('enabled', window.bulkItemSelection.length > 0);
+            }
+        });
+
+        // bulk id
+        btnIdenfifyAll.click(async () => {
+            if (
+                confirm(
+                    'Are you sure you want to ID the following Items ? All Instances of the selected Items will be Indentified !'
+                )
+            ) {
+                // Loop through each string in the bulkItemSelection array
+                for (const itemList of window.bulkItemSelection) {
+                    // Split the string of item IDs into an array of individual IDs
+                    const deleteItems = itemList.split(',');
+
+                    // Loop through each item ID in the deleteItems array
+                    for (const itemId of deleteItems) {
+                        // Loop through all actors to find and delete the item
+                        for (const actor of game.actors) {
+                            const item = actor.items.get(itemId);
+                            if (item) {
+                                try {
+                                    // Delete the item from the actor's items collection
+                                    await item.update({ 'system.attributes.identified': true });
+                                    console.log(`Item ${item.name} Indentified from actor ${actor.name}.`);
+                                } catch (e) {}
+                            }
+                        }
+                    }
+                }
+
+                this.render(true);
+            }
+        });
+
+        // bulk delete
+        btnDeleteAll.click(async () => {
+            if (
+                confirm(
+                    'Are you sure you want to delete these Items ? All Instances of the selected Items will be Removed from every Actor !'
+                )
+            ) {
+                // Loop through each string in the bulkItemSelection array
+                for (const itemList of window.bulkItemSelection) {
+                    // Split the string of item IDs into an array of individual IDs
+                    const deleteItems = itemList.split(',');
+
+                    // Loop through each item ID in the deleteItems array
+                    for (const itemId of deleteItems) {
+                        // Loop through all actors to find and delete the item
+                        for (const actor of game.actors) {
+                            const item = actor.items.get(itemId);
+                            if (item) {
+                                try {
+                                    // Delete the item from the actor's items collection
+                                    await actor.deleteEmbeddedDocuments('Item', [itemId]);
+                                    console.log(`Item ${item.name} deleted from actor ${actor.name}.`);
+                                } catch (e) {}
+                            }
+                        }
+                    }
+                }
+
+                this.render(true);
+            }
+        });
+    }
 
     /** @override to add item population */
     async _render(force = false, options = {}) {
@@ -1225,6 +1336,11 @@ export class ARSPartyInventoryBrowswer extends Application {
     }
 }
 
+/**
+ * @summary: Party stats
+ * todo: implement - it will basically be a fun little app where you can see various statics, like who's killed what, most kills, most spells, most exp for single award, most loot aquired
+ * all types of neat shit - a score card or analytics. It will require some very light tracking in several places. I'm thinking world level but will see.
+ */
 export class ARSPartyStats extends Application {
     constructor(app) {
         super(app);
@@ -1316,6 +1432,10 @@ export class ARSPartyStats extends Application {
     }
 }
 
+/**
+ * @summary: Party award log
+ * todo: extend with more robust features for given out rewards, add support for distributing currency and items
+ */
 export class ARSPartyAwardLog extends Application {
     constructor(app) {
         super(app);
@@ -1397,6 +1517,9 @@ export class ARSPartyAwardLog extends Application {
     }
 }
 
+/**
+ * @summary: Requested rolls app is a powerful multi-purpose tool for GM's to request/track rolls from actors
+ */
 export class ARSRequestedRolls extends Application {
     constructor(app) {
         super(app);
@@ -1477,6 +1600,13 @@ export class ARSRequestedRolls extends Application {
     /** @override */
     async activateListeners(html) {
         const selectActors = html.find('#actor-request-roll-select');
+        const multiSelectControlGroup = html.find('#multi-select-control-group');
+        const chkUseSelected = html.find('#useSelected');
+        const getSelected = () => {
+            let selectedTokens = canvas.tokens.controlled;
+            let actorIds = selectedTokens.map((token) => token.actor.id);
+            return actorIds;
+        };
         const selectAbility = html.find('#member-ability-select');
         const selectSaves = html.find('#member-saves-select');
         const selectMisc = html.find('#member-misc-select');
@@ -1487,11 +1617,24 @@ export class ARSRequestedRolls extends Application {
         const btnRequestRollsClear = html.find('#btn-request-roll-clear');
         const btnCollapsible = html.find('.ars_clps');
 
-        // Clear the previously selected actors
+        // get data
         const rrData = await game.user.getFlag('ars', 'rrData');
         let items = rrData?.items || [];
         if (rrData) {
-            selectActors.val(rrData.actorIds);
+            // preselection of actor ids - will failsafe
+            const useSelected = localStorage.getItem('rrUseSelected');
+            if (useSelected !== 'true') {
+                try {
+                    selectActors.val(rrData.actorIds);
+                } catch (e) {
+                    rrData.actorIds = [];
+                    selectActors.val(rrData.actorIds);
+                }
+            } else {
+                multiSelectControlGroup.hide();
+                chkUseSelected.prop('checked', true);
+            }
+
             selectAbility.val(rrData.ability || 'none');
             selectSaves.val(rrData.save || 'none');
             selectMisc.val(rrData.misc || 'none');
@@ -1504,12 +1647,22 @@ export class ARSRequestedRolls extends Application {
             });
         }
 
+        // record preference for using selected (lasso) vs. just selected from party check (dropdown)
+        chkUseSelected.click(function (e) {
+            const checked = $(this).prop('checked');
+            if (checked) multiSelectControlGroup.hide();
+            else multiSelectControlGroup.show();
+
+            localStorage.setItem('rrUseSelected', checked);
+        });
+
+        // roll them dice
         btnRequestRolls.click(async (e) => {
             const shortUniqueId = () => {
                 return Math.random().toString(36).substr(2, 9);
             };
 
-            let actorIds = selectActors.val(),
+            let actorIds = chkUseSelected.is(':checked') ? getSelected() : selectActors.val(),
                 ability = selectAbility.val(),
                 save = selectSaves.val(),
                 misc = selectMisc.val(),
@@ -1559,7 +1712,7 @@ export class ARSRequestedRolls extends Application {
                     img: actor.img,
                     type: type,
                     label: strLabel,
-                    result: 'Pending',
+                    result: 'Pending Roll...',
                     id: id,
                     pending: true,
                 });
@@ -1598,8 +1751,10 @@ export class ARSRequestedRolls extends Application {
             this.render(true);
         });
 
+        // clear
         btnRequestRollsClear.click(async (e) => {
             await game.user.unsetFlag('ars', 'rrData');
+            localStorage.removeItem('rrUseSelected');
             this.render();
         });
 
@@ -1648,24 +1803,22 @@ export class ARSRequestedRolls extends Application {
         // for every actor selected in the rr set ..
         for (let actor of selectedActors) {
             // get all the owners of this actor
-            const owners = game.users.filter((user) => actor.testUserPermission(user, 'OWNER') && !user.isGM);
+            const owners = game.users.filter((user) => actor.testUserPermission(user, 'OWNER'));
 
             // for each owner, if active, spam them with a socket request
             for (let owner of owners) {
-                if (owner.active) {
-                    console.log(`Sending roll request to active owner ${owner.name} for ${actor.name}`);
-                    SocketManager.notify(owner.id, actor.id, 'requestRoll', {
-                        ownerId: owner.id,
-                        actorId: actor.id,
-                        rollData,
-                    });
-                }
-                // if the owner is not active, directly call the method for roll request, to the GM
-                else if (gms.length) {
+                if (actor.isNPC || !owner.active) {
                     const gm = gms[0];
                     console.log(`Owner ${owner.name} is not active. Sending roll request to GM ${gm.name} for ${actor.name}`);
                     await ARSRequestedRolls.handlePlayerRollRequest({
                         ownerId: gm.id,
+                        actorId: actor.id,
+                        rollData,
+                    });
+                } else if (owner.active) {
+                    console.log(`Sending roll request to active owner ${owner.name} for ${actor.name}`);
+                    SocketManager.notify(owner.id, actor.id, 'requestRoll', {
+                        ownerId: owner.id,
                         actorId: actor.id,
                         rollData,
                     });
@@ -1814,26 +1967,28 @@ export class ARSRequestedRolls extends Application {
         // surprise
         if (miscType) {
             const surpriseItem = actor.skills.find((item) => item.name?.toLowerCase().includes('surprise'));
-            rollSurprise = await new ARSDice(actor, surpriseItem).makeSkillRoll(false, saveType, true);
+            if (surpriseItem) {
+                rollSurprise = await new ARSDice(actor, surpriseItem).makeSkillRoll(false, saveType, true);
 
-            if (!rollSurprise.success) {
-                const effectData = {
-                    label: 'Surprised',
-                    icon: surpriseItem.img,
-                    origin: actor.uuid,
-                    disabled: false,
-                    duration: {
-                        seconds: 60,
-                        startRound: game.combat?.round ?? 0,
-                        startTime: game.time.worldTime,
-                        combat: game.combat?.id || null,
-                    },
-                    changes: [],
-                };
+                if (!rollSurprise.success) {
+                    const effectData = {
+                        label: 'Surprised',
+                        icon: surpriseItem.img,
+                        origin: actor.uuid,
+                        disabled: false,
+                        duration: {
+                            seconds: 60,
+                            startRound: game.combat?.round ?? 0,
+                            startTime: game.time.worldTime,
+                            combat: game.combat?.id || null,
+                        },
+                        changes: [],
+                    };
 
-                // Apply effect if not already present
-                if (!actor.effects.some((eff) => eff.name === 'Surprised')) {
-                    await actor.createEmbeddedDocuments('ActiveEffect', [effectData]);
+                    // Apply effect if not already present
+                    if (!actor.effects.some((eff) => eff.name === 'Surprised')) {
+                        await actor.createEmbeddedDocuments('ActiveEffect', [effectData]);
+                    }
                 }
             }
         }
@@ -1847,7 +2002,7 @@ export class ARSRequestedRolls extends Application {
         ].filter(Boolean);
 
         // get owners and GM
-        const owners = game.users.filter((user) => actor.testUserPermission(user, 'OWNER') && !user.isGM);
+        const owners = game.users.filter((user) => actor.testUserPermission(user, 'OWNER'));
         const gmUserId = game.users.find((user) => user.isGM)?.id;
 
         if (owners.length) {
@@ -1860,14 +2015,14 @@ export class ARSRequestedRolls extends Application {
                     pending: pendingIds,
                 };
 
-                if (owner.active) {
-                    // socket request back to GM if owner is active
-                    console.log(`Sending roll results from ${owner.name} to GM`);
-                    SocketManager.notify(game.user.id, gmUserId, 'sendRequestRollResult', data);
-                } else {
+                if (actor.isNPC || !owner.active) {
                     // direct call to GM if owner not active
                     console.log(`Owner ${owner.name} is inactive. Sending roll results to GM`);
                     await ARSRequestedRolls.handleGMReceivedRollResult(data);
+                } else if (owner.active) {
+                    // socket request back to GM if owner is active
+                    console.log(`Sending roll results from ${owner.name} to GM`);
+                    SocketManager.notify(game.user.id, gmUserId, 'sendRequestRollResult', data);
                 }
             }
         }

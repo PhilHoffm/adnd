@@ -160,8 +160,29 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
     }
 }
 
-.party-inventory-browser-sheet .item-entry {
-    overflow: hidden;
+// party inventory app
+.party-inventory-browser-sheet {
+    .pnl_search_controls {
+        input {
+            min-width: 200px;
+        }
+        button {
+            border-radius: 6px;
+            max-width: 200px;
+            min-width: 100px;
+        }
+        .btn-bulk-actions {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        .btn-bulk-actions.enabled {
+            opacity: 1;
+            pointer-events: all;
+        }
+    }
+    .item-entry {
+        overflow: hidden;
+    }
 }
 
 // requested rolls app
@@ -170,34 +191,54 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
 //     height: auto !important;
 // }
 
-.party-controls-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-}
+.party-rolls-sheet {
+    .container-border {
+        padding: 5px;
+    }
 
-.party-controls-grid.col-3 {
-    grid-template-columns: 1fr 1fr 1fr;
-}
+    .party-controls-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        // label {
+        //     font-weight: bold;
+        //     color: var(--color-border-dark-1);
+        // }
+    }
 
-.control-group {
-    display: flex;
-    flex-direction: column;
-}
+    .party-controls-grid.col-3 {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
 
-.control-group label {
-    margin-top: 0.5rem;
-}
+    .control-group {
+        display: flex;
+        flex-direction: column;
+    }
 
-.rr-pending {
-    background-color: orange !important;
-}
+    .control-group label {
+        margin-top: 0.5rem;
+    }
 
-.rr-success {
-    color: white;
-    background-color: var(--ars_success_hadeer_red) !important;
-}
-.rr-failure {
-    color: white;
-    background-color: var(--ars_failure_header_red) !important;
+    .ars_clps_container.item-list {
+        max-height: 800px;
+        overflow-y: auto;
+    }
+
+    .rr-pending {
+        background-color: #f1a90f !important;
+    }
+
+    .rr-success {
+        color: white;
+        background-color: var(--ars_success_hadeer_red) !important;
+    }
+    .rr-failure {
+        color: white;
+        background-color: var(--ars_failure_header_red) !important;
+    }
+
+    button {
+        padding: 10px;
+        border-radius: 6px;
+    }
 }
