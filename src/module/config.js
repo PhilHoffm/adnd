@@ -705,11 +705,12 @@ ARS.selectEffectKeys = [
     { name: 'system.mods.damage.multiplier.ranged', mode: CONST.ACTIVE_EFFECT_MODES.UPGRADE, value: '2' },
     { name: 'system.mods.damage.multiplier.thrown', mode: CONST.ACTIVE_EFFECT_MODES.UPGRADE, value: '2' },
 
-    {
-        name: 'system.mods.formula.ac.dex',
-        mode: CONST.ACTIVE_EFFECT_MODES.OVERRIDE,
-        value: '@abilities.dex.defensive*2',
-    },
+    // this doesnt work because derived values do not exist during this stage
+    // {
+    //     name: 'system.mods.formula.ac.dex',
+    //     mode: CONST.ACTIVE_EFFECT_MODES.OVERRIDE,
+    //     value: '@abilities.dex.defensive*2',
+    // },
     {
         name: 'system.mods.formula.ac.value',
         mode: CONST.ACTIVE_EFFECT_MODES.OVERRIDE,
@@ -3651,8 +3652,18 @@ ARS.psionics = {
                     { range: [310, Infinity], result: 5 },
                 ],
                 mindthrust: [
-                    { range: [10, 59], result: 'W', description: 'Wounded psionically, one attack or defense mode or psionic discipline unusable for 2-8 weeks' },
-                    { range: [60, 109], result: 'W', description: 'Wounded psionically, one attack or defense mode or psionic discipline unusable for 2-8 weeks' },
+                    {
+                        range: [10, 59],
+                        result: 'W',
+                        description:
+                            'Wounded psionically, one attack or defense mode or psionic discipline unusable for 2-8 weeks',
+                    },
+                    {
+                        range: [60, 109],
+                        result: 'W',
+                        description:
+                            'Wounded psionically, one attack or defense mode or psionic discipline unusable for 2-8 weeks',
+                    },
                     { range: [110, 159], result: 40 },
                     { range: [160, 209], result: 35 },
                     { range: [210, 259], result: 30 },
@@ -3701,9 +3712,24 @@ ARS.psionics = {
                     { range: [310, Infinity], result: 5 },
                 ],
                 mindthrust: [
-                    { range: [10, 59], result: 'W', description: 'Wounded psionically, one attack or defense mode or psionic discipline unusable for 2-8 weeks' },
-                    { range: [60, 109], result: 'W', description: 'Wounded psionically, one attack or defense mode or psionic discipline unusable for 2-8 weeks' },
-                    { range: [110, 159], result: 'W', description: 'Wounded psionically, one attack or defense mode or psionic discipline unusable for 2-8 weeks' },
+                    {
+                        range: [10, 59],
+                        result: 'W',
+                        description:
+                            'Wounded psionically, one attack or defense mode or psionic discipline unusable for 2-8 weeks',
+                    },
+                    {
+                        range: [60, 109],
+                        result: 'W',
+                        description:
+                            'Wounded psionically, one attack or defense mode or psionic discipline unusable for 2-8 weeks',
+                    },
+                    {
+                        range: [110, 159],
+                        result: 'W',
+                        description:
+                            'Wounded psionically, one attack or defense mode or psionic discipline unusable for 2-8 weeks',
+                    },
                     { range: [160, 209], result: 40 },
                     { range: [210, 259], result: 35 },
                     { range: [260, 309], result: 30 },
@@ -3719,7 +3745,11 @@ ARS.psionics = {
                     { range: [310, Infinity], result: 5 },
                 ],
                 idinsinuation: [
-                    { range: [10, 59], result: 'R', description: 'Robot, meaning mind is under control of the victor until released or 2-8 weeks pass' },
+                    {
+                        range: [10, 59],
+                        result: 'R',
+                        description: 'Robot, meaning mind is under control of the victor until released or 2-8 weeks pass',
+                    },
                     { range: [60, 109], result: 40 },
                     { range: [110, 159], result: 35 },
                     { range: [160, 209], result: 30 },
@@ -3742,7 +3772,12 @@ ARS.psionics = {
             range: [51, 75],
             result: {
                 psionicblast: [
-                    { range: [10, 59], result: 'W', description: 'Wounded psionically, one attack or defense mode or psionic discipline unusable for 2-8 weeks' },
+                    {
+                        range: [10, 59],
+                        result: 'W',
+                        description:
+                            'Wounded psionically, one attack or defense mode or psionic discipline unusable for 2-8 weeks',
+                    },
                     { range: [60, 109], result: 'S', description: 'Sleeping in a coma for 1-4 weeks, catatonic state' },
                     { range: [110, 159], result: 'D', description: 'Dazed for 1-4 turns, no psionic or other activity' },
                     { range: [160, 209], result: 'C', description: 'Confused for 2-8 rounds, no psionic activity possible' },
@@ -3751,10 +3786,30 @@ ARS.psionics = {
                     { range: [310, Infinity], result: 10 },
                 ],
                 mindthrust: [
-                    { range: [10, 59], result: 'P', description: 'Permanent loss of one attack or defense mode or psionic discipline, and dazed for 1-4 turns' },
-                    { range: [60, 109], result: 'W', description: 'Wounded psionically, one attack or defense mode or psionic discipline unusable for 2-8 weeks' },
-                    { range: [110, 159], result: 'W', description: 'Wounded psionically, one attack or defense mode or psionic discipline unusable for 2-8 weeks' },
-                    { range: [160, 209], result: 'W', description: 'Wounded psionically, one attack or defense mode or psionic discipline unusable for 2-8 weeks' },
+                    {
+                        range: [10, 59],
+                        result: 'P',
+                        description:
+                            'Permanent loss of one attack or defense mode or psionic discipline, and dazed for 1-4 turns',
+                    },
+                    {
+                        range: [60, 109],
+                        result: 'W',
+                        description:
+                            'Wounded psionically, one attack or defense mode or psionic discipline unusable for 2-8 weeks',
+                    },
+                    {
+                        range: [110, 159],
+                        result: 'W',
+                        description:
+                            'Wounded psionically, one attack or defense mode or psionic discipline unusable for 2-8 weeks',
+                    },
+                    {
+                        range: [160, 209],
+                        result: 'W',
+                        description:
+                            'Wounded psionically, one attack or defense mode or psionic discipline unusable for 2-8 weeks',
+                    },
                     { range: [210, 259], result: 40 },
                     { range: [260, 309], result: 35 },
                     { range: [310, Infinity], result: 30 },
@@ -3769,8 +3824,16 @@ ARS.psionics = {
                     { range: [310, Infinity], result: 10 },
                 ],
                 idinsinuation: [
-                    { range: [10, 59], result: 'R', description: 'Robot, meaning mind is under control of the victor until released or 2-8 weeks pass' },
-                    { range: [60, 109], result: 'R', description: 'Robot, meaning mind is under control of the victor until released or 2-8 weeks pass' },
+                    {
+                        range: [10, 59],
+                        result: 'R',
+                        description: 'Robot, meaning mind is under control of the victor until released or 2-8 weeks pass',
+                    },
+                    {
+                        range: [60, 109],
+                        result: 'R',
+                        description: 'Robot, meaning mind is under control of the victor until released or 2-8 weeks pass',
+                    },
                     { range: [110, 159], result: 40 },
                     { range: [160, 209], result: 35 },
                     { range: [210, 259], result: 30 },
@@ -3792,8 +3855,18 @@ ARS.psionics = {
             range: [76, 100],
             result: {
                 psionicblast: [
-                    { range: [10, 59], result: 'P', description: 'Permanent loss of one attack or defense mode or psionic discipline, and dazed for 1-4 turns' },
-                    { range: [60, 109], result: 'W', description: 'Wounded psionically, one attack or defense mode or psionic discipline unusable for 2-8 weeks' },
+                    {
+                        range: [10, 59],
+                        result: 'P',
+                        description:
+                            'Permanent loss of one attack or defense mode or psionic discipline, and dazed for 1-4 turns',
+                    },
+                    {
+                        range: [60, 109],
+                        result: 'W',
+                        description:
+                            'Wounded psionically, one attack or defense mode or psionic discipline unusable for 2-8 weeks',
+                    },
                     { range: [110, 159], result: 'S', description: 'Sleeping in a coma for 1-4 weeks, catatonic state' },
                     { range: [160, 209], result: 'D', description: 'Dazed for 1-4 turns, no psionic or other activity' },
                     { range: [210, 259], result: 'C', description: 'Confused for 2-8 rounds, no psionic activity possible' },
@@ -3801,16 +3874,46 @@ ARS.psionics = {
                     { range: [310, Infinity], result: 15 },
                 ],
                 mindthrust: [
-                    { range: [10, 59], result: 'P', description: 'Permanent loss of one attack or defense mode or psionic discipline, and dazed for 1-4 turns' },
-                    { range: [60, 109], result: 'P', description: 'Permanent loss of one attack or defense mode or psionic discipline, and dazed for 1-4 turns' },
-                    { range: [110, 159], result: 'W', description: 'Wounded psionically, one attack or defense mode or psionic discipline unusable for 2-8 weeks' },
-                    { range: [160, 209], result: 'W', description: 'Wounded psionically, one attack or defense mode or psionic discipline unusable for 2-8 weeks' },
-                    { range: [210, 259], result: 'W', description: 'Wounded psionically, one attack or defense mode or psionic discipline unusable for 2-8 weeks' },
+                    {
+                        range: [10, 59],
+                        result: 'P',
+                        description:
+                            'Permanent loss of one attack or defense mode or psionic discipline, and dazed for 1-4 turns',
+                    },
+                    {
+                        range: [60, 109],
+                        result: 'P',
+                        description:
+                            'Permanent loss of one attack or defense mode or psionic discipline, and dazed for 1-4 turns',
+                    },
+                    {
+                        range: [110, 159],
+                        result: 'W',
+                        description:
+                            'Wounded psionically, one attack or defense mode or psionic discipline unusable for 2-8 weeks',
+                    },
+                    {
+                        range: [160, 209],
+                        result: 'W',
+                        description:
+                            'Wounded psionically, one attack or defense mode or psionic discipline unusable for 2-8 weeks',
+                    },
+                    {
+                        range: [210, 259],
+                        result: 'W',
+                        description:
+                            'Wounded psionically, one attack or defense mode or psionic discipline unusable for 2-8 weeks',
+                    },
                     { range: [260, 309], result: 40 },
                     { range: [310, Infinity], result: 35 },
                 ],
                 egowhip: [
-                    { range: [10, 59], result: 'P', description: 'Permanent loss of one attack or defense mode or psionic discipline, and dazed for 1-4 turns' },
+                    {
+                        range: [10, 59],
+                        result: 'P',
+                        description:
+                            'Permanent loss of one attack or defense mode or psionic discipline, and dazed for 1-4 turns',
+                    },
                     { range: [60, 109], result: 40 },
                     { range: [110, 159], result: 35 },
                     { range: [160, 209], result: 30 },
@@ -3819,9 +3922,21 @@ ARS.psionics = {
                     { range: [310, Infinity], result: 15 },
                 ],
                 idinsinuation: [
-                    { range: [10, 59], result: 'R', description: 'Robot, meaning mind is under control of the victor until released or 2-8 weeks pass' },
-                    { range: [60, 109], result: 'R', description: 'Robot, meaning mind is under control of the victor until released or 2-8 weeks pass' },
-                    { range: [110, 159], result: 'R', description: 'Robot, meaning mind is under control of the victor until released or 2-8 weeks pass' },
+                    {
+                        range: [10, 59],
+                        result: 'R',
+                        description: 'Robot, meaning mind is under control of the victor until released or 2-8 weeks pass',
+                    },
+                    {
+                        range: [60, 109],
+                        result: 'R',
+                        description: 'Robot, meaning mind is under control of the victor until released or 2-8 weeks pass',
+                    },
+                    {
+                        range: [110, 159],
+                        result: 'R',
+                        description: 'Robot, meaning mind is under control of the victor until released or 2-8 weeks pass',
+                    },
                     { range: [160, 209], result: 40 },
                     { range: [210, 259], result: 35 },
                     { range: [260, 309], result: 30 },
@@ -3842,26 +3957,83 @@ ARS.psionics = {
             range: [101, 125],
             result: {
                 psionicblast: [
-                    { range: [10, 59], result: 'K', description: 'Killed, raising/resurrection is possible, but psionic ability is lost' },
-                    { range: [60, 109], result: 'P', description: 'Permanent loss of one attack or defense mode or psionic discipline, and dazed for 1-4 turns' },
-                    { range: [110, 159], result: 'W', description: 'Wounded psionically, one attack or defense mode or psionic discipline unusable for 2-8 weeks' },
+                    {
+                        range: [10, 59],
+                        result: 'K',
+                        description: 'Killed, raising/resurrection is possible, but psionic ability is lost',
+                    },
+                    {
+                        range: [60, 109],
+                        result: 'P',
+                        description:
+                            'Permanent loss of one attack or defense mode or psionic discipline, and dazed for 1-4 turns',
+                    },
+                    {
+                        range: [110, 159],
+                        result: 'W',
+                        description:
+                            'Wounded psionically, one attack or defense mode or psionic discipline unusable for 2-8 weeks',
+                    },
                     { range: [160, 209], result: 'S', description: 'Sleeping in a coma for 1-4 weeks, catatonic state' },
                     { range: [210, 259], result: 'D', description: 'Dazed for 1-4 turns, no psionic or other activity' },
                     { range: [260, 309], result: 'C', description: 'Confused for 2-8 rounds, no psionic activity possible' },
-                    { range: [310, Infinity], result: 'C', description: 'Confused for 2-8 rounds, no psionic activity possible' },
+                    {
+                        range: [310, Infinity],
+                        result: 'C',
+                        description: 'Confused for 2-8 rounds, no psionic activity possible',
+                    },
                 ],
                 mindthrust: [
-                    { range: [10, 59], result: 'P', description: 'Permanent loss of one attack or defense mode or psionic discipline, and dazed for 1-4 turns' },
-                    { range: [60, 109], result: 'P', description: 'Permanent loss of one attack or defense mode or psionic discipline, and dazed for 1-4 turns' },
-                    { range: [110, 159], result: 'P', description: 'Permanent loss of one attack or defense mode or psionic discipline, and dazed for 1-4 turns' },
-                    { range: [160, 209], result: 'W', description: 'Wounded psionically, one attack or defense mode or psionic discipline unusable for 2-8 weeks' },
-                    { range: [210, 259], result: 'W', description: 'Wounded psionically, one attack or defense mode or psionic discipline unusable for 2-8 weeks' },
-                    { range: [260, 309], result: 'W', description: 'Wounded psionically, one attack or defense mode or psionic discipline unusable for 2-8 weeks' },
+                    {
+                        range: [10, 59],
+                        result: 'P',
+                        description:
+                            'Permanent loss of one attack or defense mode or psionic discipline, and dazed for 1-4 turns',
+                    },
+                    {
+                        range: [60, 109],
+                        result: 'P',
+                        description:
+                            'Permanent loss of one attack or defense mode or psionic discipline, and dazed for 1-4 turns',
+                    },
+                    {
+                        range: [110, 159],
+                        result: 'P',
+                        description:
+                            'Permanent loss of one attack or defense mode or psionic discipline, and dazed for 1-4 turns',
+                    },
+                    {
+                        range: [160, 209],
+                        result: 'W',
+                        description:
+                            'Wounded psionically, one attack or defense mode or psionic discipline unusable for 2-8 weeks',
+                    },
+                    {
+                        range: [210, 259],
+                        result: 'W',
+                        description:
+                            'Wounded psionically, one attack or defense mode or psionic discipline unusable for 2-8 weeks',
+                    },
+                    {
+                        range: [260, 309],
+                        result: 'W',
+                        description:
+                            'Wounded psionically, one attack or defense mode or psionic discipline unusable for 2-8 weeks',
+                    },
                     { range: [310, Infinity], result: 40 },
                 ],
                 egowhip: [
-                    { range: [10, 59], result: 'I', description: 'Idiocy, psionic ability lost forever, though idiocy is curable by a heal spell' },
-                    { range: [60, 109], result: 'P', description: 'Permanent loss of one attack or defense mode or psionic discipline, and dazed for 1-4 turns' },
+                    {
+                        range: [10, 59],
+                        result: 'I',
+                        description: 'Idiocy, psionic ability lost forever, though idiocy is curable by a heal spell',
+                    },
+                    {
+                        range: [60, 109],
+                        result: 'P',
+                        description:
+                            'Permanent loss of one attack or defense mode or psionic discipline, and dazed for 1-4 turns',
+                    },
                     { range: [110, 159], result: 40 },
                     { range: [160, 209], result: 35 },
                     { range: [210, 259], result: 30 },
@@ -3869,10 +4041,26 @@ ARS.psionics = {
                     { range: [310, Infinity], result: 20 },
                 ],
                 idinsinuation: [
-                    { range: [10, 59], result: 'R', description: 'Robot, meaning mind is under control of the victor until released or 2-8 weeks pass' },
-                    { range: [60, 109], result: 'R', description: 'Robot, meaning mind is under control of the victor until released or 2-8 weeks pass' },
-                    { range: [110, 159], result: 'R', description: 'Robot, meaning mind is under control of the victor until released or 2-8 weeks pass' },
-                    { range: [160, 209], result: 'R', description: 'Robot, meaning mind is under control of the victor until released or 2-8 weeks pass' },
+                    {
+                        range: [10, 59],
+                        result: 'R',
+                        description: 'Robot, meaning mind is under control of the victor until released or 2-8 weeks pass',
+                    },
+                    {
+                        range: [60, 109],
+                        result: 'R',
+                        description: 'Robot, meaning mind is under control of the victor until released or 2-8 weeks pass',
+                    },
+                    {
+                        range: [110, 159],
+                        result: 'R',
+                        description: 'Robot, meaning mind is under control of the victor until released or 2-8 weeks pass',
+                    },
+                    {
+                        range: [160, 209],
+                        result: 'R',
+                        description: 'Robot, meaning mind is under control of the victor until released or 2-8 weeks pass',
+                    },
                     { range: [210, 259], result: 40 },
                     { range: [260, 309], result: 35 },
                     { range: [310, Infinity], result: 30 },
@@ -3892,38 +4080,128 @@ ARS.psionics = {
             range: [126, Infinity],
             result: {
                 psionicblast: [
-                    { range: [10, 59], result: 'K', description: 'Killed, raising/resurrection is possible, but psionic ability is lost' },
-                    { range: [60, 109], result: 'K', description: 'Killed, raising/resurrection is possible, but psionic ability is lost' },
-                    { range: [110, 159], result: 'P', description: 'Permanent loss of one attack or defense mode or psionic discipline, and dazed for 1-4 turns' },
-                    { range: [160, 209], result: 'W', description: 'Wounded psionically, one attack or defense mode or psionic discipline unusable for 2-8 weeks' },
+                    {
+                        range: [10, 59],
+                        result: 'K',
+                        description: 'Killed, raising/resurrection is possible, but psionic ability is lost',
+                    },
+                    {
+                        range: [60, 109],
+                        result: 'K',
+                        description: 'Killed, raising/resurrection is possible, but psionic ability is lost',
+                    },
+                    {
+                        range: [110, 159],
+                        result: 'P',
+                        description:
+                            'Permanent loss of one attack or defense mode or psionic discipline, and dazed for 1-4 turns',
+                    },
+                    {
+                        range: [160, 209],
+                        result: 'W',
+                        description:
+                            'Wounded psionically, one attack or defense mode or psionic discipline unusable for 2-8 weeks',
+                    },
                     { range: [210, 259], result: 'S', description: 'Sleeping in a coma for 1-4 weeks, catatonic state' },
                     { range: [260, 309], result: 'D', description: 'Dazed for 1-4 turns, no psionic or other activity' },
-                    { range: [310, Infinity], result: 'C', description: 'Confused for 2-8 rounds, no psionic activity possible' },
+                    {
+                        range: [310, Infinity],
+                        result: 'C',
+                        description: 'Confused for 2-8 rounds, no psionic activity possible',
+                    },
                 ],
                 mindthrust: [
-                    { range: [10, 59], result: 'P', description: 'Permanent loss of one attack or defense mode or psionic discipline, and dazed for 1-4 turns' },
-                    { range: [60, 109], result: 'P', description: 'Permanent loss of one attack or defense mode or psionic discipline, and dazed for 1-4 turns' },
-                    { range: [110, 159], result: 'P', description: 'Permanent loss of one attack or defense mode or psionic discipline, and dazed for 1-4 turns' },
-                    { range: [160, 209], result: 'P', description: 'Permanent loss of one attack or defense mode or psionic discipline, and dazed for 1-4 turns' },
-                    { range: [210, 259], result: 'W', description: 'Wounded psionically, one attack or defense mode or psionic discipline unusable for 2-8 weeks' },
-                    { range: [260, 309], result: 'W', description: 'Wounded psionically, one attack or defense mode or psionic discipline unusable for 2-8 weeks' },
-                    { range: [310, Infinity], result: 'W', description: 'Wounded psionically, one attack or defense mode or psionic discipline unusable for 2-8 weeks' },
+                    {
+                        range: [10, 59],
+                        result: 'P',
+                        description:
+                            'Permanent loss of one attack or defense mode or psionic discipline, and dazed for 1-4 turns',
+                    },
+                    {
+                        range: [60, 109],
+                        result: 'P',
+                        description:
+                            'Permanent loss of one attack or defense mode or psionic discipline, and dazed for 1-4 turns',
+                    },
+                    {
+                        range: [110, 159],
+                        result: 'P',
+                        description:
+                            'Permanent loss of one attack or defense mode or psionic discipline, and dazed for 1-4 turns',
+                    },
+                    {
+                        range: [160, 209],
+                        result: 'P',
+                        description:
+                            'Permanent loss of one attack or defense mode or psionic discipline, and dazed for 1-4 turns',
+                    },
+                    {
+                        range: [210, 259],
+                        result: 'W',
+                        description:
+                            'Wounded psionically, one attack or defense mode or psionic discipline unusable for 2-8 weeks',
+                    },
+                    {
+                        range: [260, 309],
+                        result: 'W',
+                        description:
+                            'Wounded psionically, one attack or defense mode or psionic discipline unusable for 2-8 weeks',
+                    },
+                    {
+                        range: [310, Infinity],
+                        result: 'W',
+                        description:
+                            'Wounded psionically, one attack or defense mode or psionic discipline unusable for 2-8 weeks',
+                    },
                 ],
                 egowhip: [
-                    { range: [10, 59], result: 'I', description: 'Idiocy, psionic ability lost forever, though idiocy is curable by a heal spell' },
-                    { range: [60, 109], result: 'I', description: 'Idiocy, psionic ability lost forever, though idiocy is curable by a heal spell' },
-                    { range: [110, 159], result: 'P', description: 'Permanent loss of one attack or defense mode or psionic discipline, and dazed for 1-4 turns' },
+                    {
+                        range: [10, 59],
+                        result: 'I',
+                        description: 'Idiocy, psionic ability lost forever, though idiocy is curable by a heal spell',
+                    },
+                    {
+                        range: [60, 109],
+                        result: 'I',
+                        description: 'Idiocy, psionic ability lost forever, though idiocy is curable by a heal spell',
+                    },
+                    {
+                        range: [110, 159],
+                        result: 'P',
+                        description:
+                            'Permanent loss of one attack or defense mode or psionic discipline, and dazed for 1-4 turns',
+                    },
                     { range: [160, 209], result: 40 },
                     { range: [210, 259], result: 35 },
                     { range: [260, 309], result: 30 },
                     { range: [310, Infinity], result: 25 },
                 ],
                 idinsinuation: [
-                    { range: [10, 59], result: 'R', description: 'Robot, meaning mind is under control of the victor until released or 2-8 weeks pass' },
-                    { range: [60, 109], result: 'R', description: 'Robot, meaning mind is under control of the victor until released or 2-8 weeks pass' },
-                    { range: [110, 159], result: 'R', description: 'Robot, meaning mind is under control of the victor until released or 2-8 weeks pass' },
-                    { range: [160, 209], result: 'R', description: 'Robot, meaning mind is under control of the victor until released or 2-8 weeks pass' },
-                    { range: [210, 259], result: 'R', description: 'Robot, meaning mind is under control of the victor until released or 2-8 weeks pass' },
+                    {
+                        range: [10, 59],
+                        result: 'R',
+                        description: 'Robot, meaning mind is under control of the victor until released or 2-8 weeks pass',
+                    },
+                    {
+                        range: [60, 109],
+                        result: 'R',
+                        description: 'Robot, meaning mind is under control of the victor until released or 2-8 weeks pass',
+                    },
+                    {
+                        range: [110, 159],
+                        result: 'R',
+                        description: 'Robot, meaning mind is under control of the victor until released or 2-8 weeks pass',
+                    },
+                    {
+                        range: [160, 209],
+                        result: 'R',
+                        description: 'Robot, meaning mind is under control of the victor until released or 2-8 weeks pass',
+                    },
+                    {
+                        range: [210, 259],
+                        result: 'R',
+                        description: 'Robot, meaning mind is under control of the victor until released or 2-8 weeks pass',
+                    },
                     { range: [260, 309], result: 40 },
                     { range: [310, Infinity], result: 35 },
                 ],
