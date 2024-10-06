@@ -178,7 +178,7 @@ async function runGMCommand(data) {
         case 'adjustTargetPSP':
             await setActorPSP(targetActor ? targetActor : targetToken.actor, data.dmgType, data.dmgAdjustment);
             if (targetToken?.hasActiveHUD) canvas.tokens.hud.render();
-        break;
+            break;
 
         case 'unsetFlag':
             await targetToken.document.unsetFlag('world', data.flag.tag);
@@ -286,18 +286,13 @@ export async function setActorPSP(targetActor, dmgType, pspAdjustment) {
     const pathPspAttack = 'system.psionics.pspattack.value';
     const pathPspDefense = 'system.psionics.pspdefense.value';
 
-
     // intBase = Math.max(0, intScore - 12);
     if (usePsionicsV1) {
         const bothPspPools = dmgType === 'psp';
-        if (bothPspPools)
-            targetActor.update({ [pathPspAttack]: pspPspAttack, [pathPspDefense]: newPspDefense });
-        else if (dmgType == 'pspattack')
-            targetActor.update({ [pathPspAttack]: pspPspAttack });
-        else if (dmgType == 'pspdefense')
-            targetActor.update({ [pathPspDefense]: newPspDefense });
-    }
-    else {
+        if (bothPspPools) targetActor.update({ [pathPspAttack]: pspPspAttack, [pathPspDefense]: newPspDefense });
+        else if (dmgType == 'pspattack') targetActor.update({ [pathPspAttack]: pspPspAttack });
+        else if (dmgType == 'pspdefense') targetActor.update({ [pathPspDefense]: newPspDefense });
+    } else {
         targetActor.update({ [pathPsp]: newPsp });
     }
 }
@@ -1341,7 +1336,7 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false, a
             actionFlavor = `Initiative for ${actionGroup.name}`;
         }
 
-        await rollCombatantInitiative(combatant, combatant.combat, event.ctrlKey, {
+        await rollCombatantInitiative(combatant, combatant.combat, isControlActive, {
             initSpeedMod: initSpeed,
             useSpeed,
             useAction: actionGroup != undefined,
@@ -1375,7 +1370,7 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false, a
 export async function rollCombatantInitiative(
     combatant,
     combat,
-    ctrlKey = false,
+    ctrlKey = isControlActive,
     initOptions = {
         initSpeedMod: 0,
         useSpeed: false,
@@ -1409,7 +1404,7 @@ export async function rollCombatantInitiative(
 
     const dialogOptions = {
         actionText: initOptions.actionText,
-        usePower: initOptions.usePower
+        usePower: initOptions.usePower,
     };
     const init = ctrlKey
         ? {

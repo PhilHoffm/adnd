@@ -190,7 +190,7 @@ export class ARSDice {
             : 0;
         const maintenance = await utilitiesManager.evaluateFormulaValue(power.system.maintenance, actor.getRollData());
         const currentPSP = actor.system.psionics.psp.value;
-        const skipSitiational = usePsionicsV1 || this.options?.event?.ctrlKey;
+        const skipSitiational = usePsionicsV1 || isControlActive;
         const powerCheck = new ARSRollPower(this.token ? this.token : actor, power, undefined, '', this.actor.getRollData(), {
             event: this.options?.event,
             skipSitiational: skipSitiational,
@@ -279,7 +279,7 @@ export class ARSDice {
             this.actor.getRollData(),
             {
                 event: this.options?.event,
-                skipSitiational: this.options?.event?.ctrlKey,
+                skipSitiational: isControlActive,
             }
         );
 
@@ -916,7 +916,10 @@ export class ARSDice {
             const audioTriggerCast = game.settings.get('ars', 'audioTriggerCast');
 
             if (['publicroll', 'selfroll', 'gmroll'].includes(rollMode)) {
-                foundry.audio.AudioHelper.play({ src: audioTriggerCast, volume: audioTriggersVolume }, rollMode === 'publicroll');
+                foundry.audio.AudioHelper.play(
+                    { src: audioTriggerCast, volume: audioTriggersVolume },
+                    rollMode === 'publicroll'
+                );
             }
         }
     }
