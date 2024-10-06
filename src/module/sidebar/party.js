@@ -313,24 +313,40 @@ export class PartySidebar extends SidebarTab {
         html.find('.time-custom').click((ev) => this._onTimeAdvanceCustom(ev));
         html.find('.member-add').click((ev) => this._addPartyMember(ev));
 
-        // gm tools
+        // gm tools - s.g.
         let btnStatsToggle = html.find('.member-stats-toggle'),
             btnPartyInventory = html.find('.btn-launch-party-inventory'),
             btnPartyAward = html.find('.btn-awards'),
-            btnRolls = html.find('.btn-rolls');
+            btnRolls = html.find('.btn-rolls'),
+            cardAbilityLinks = html.find('.member-stats.abilities a'),
+            moreStatsState = localStorage.getItem('moreStats') === 'true';
 
         // annoying ass, full page re-render foundry bullshit, stop whacking state
-        const moreStatsState = localStorage.getItem('moreStats') === 'true';
         if (moreStatsState) html.find('.more-stats').show();
         btnStatsToggle.click((e) => {
             html.find('.more-stats').toggle();
             const on = html.find('.more-stats').is(':visible');
             localStorage.setItem('moreStats', on);
         });
+
+        // roll an ability check right off their party tracker card (expanded stats ability details) - this is for the GM to speed shit up
+        cardAbilityLinks.click(async function () {
+            let link = $(this),
+                actorId = link.closest('.entry.actor').attr('data-id'),
+                actor = game.party.members.get(actorId),
+                abilityType = link.data('ability');
+
+            await new ARSDice(actor).makeAbilityCheckRollAsync(abilityType, 'd20');
+        });
+
+        // party inventory app
         btnPartyInventory.click((ev) => this._partyInventoryApp(ev));
+
+        // party awards app
         btnPartyAward.click((ev) => this._partyAwardsApp(ev));
+
+        // party rolls (aka requested rolls) app
         btnRolls.click((ev) => this._partyRollsApp(ev));
-        // btnStats.click((ev) => this._partyStatsApp(ev));
     }
 
     /** @override */
@@ -1189,9 +1205,10 @@ export class ARSPartyInventoryBrowswer extends Application {
             btnDeleteAll = html.find('.delete-all'),
             buttonsBulkActions = html.find('.btn-bulk-actions'),
             btnQuickNav = html.find('.party-inv-actor-item'),
-            itemBulkSelect = html.find('.item-image');
+            itemBulkSelect = html.find('.item-image'),
+            btnItemPreview = html.find('.item-preview');
 
-        const strFilter =  window.partyInvFilter || 'none';
+        const strFilter = window.partyInvFilter || 'none';
         const strSearch = window.partyInvSearchQuery || '';
 
         // toggle panel
@@ -1326,6 +1343,33 @@ export class ARSPartyInventoryBrowswer extends Application {
                 }
 
                 this.render(true);
+            }
+        });
+
+        // the following will only work when the row represents a SINGLE ITEM - you cannot edit a collection of items,
+        // To Navigate to and edit a particular item, click the link(s), built out on the row e.g. Damian 14, Tommy 3
+        // you could make it ridiculous and open every instance for edit, but i opted not to do that when i wrote this
+        btnItemPreview.click((event) => {
+
+            let element = event.currentTarget,
+                li = $(element.closest('li')),
+                ids = (li.attr('data-item-ids') || '').split(',');
+
+            if (ids.length === 1) {
+                let link = li.find('a.party-inv-actor-item'),
+                    actorId = link.attr('data-id'),
+                    actor = game.party.members.get(actorId),
+                    itemId = link.attr('data-item-id'),
+                    item = actor.getEmbeddedDocument('Item', itemId),
+                    editable = isControlActive();
+
+                if (!item) {
+                    ui.notifications.error(`Item cannot be found in inventory.`);
+                    return;
+                }
+                item.sheet.render(true, {
+                    editable: editable,
+                });
             }
         });
     }
