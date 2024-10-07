@@ -1196,10 +1196,8 @@ export class ARSPartyInventoryBrowswer extends Application {
     activateListeners(html) {
         super.activateListeners(html);
 
-        let searchControls = html.find('.pnl_search_controls'),
-            selFilter = html.find('.sel_inventory_filter'),
-            txtSearch = html.find('.txt_inventory_search'),
-            btnToggleSearchControls = html.find('.btn_toggle_search'),
+        let selFilter = html.find('.sel_inventory_filter'),
+            txtSearch = html.find('#txt_inventory_search_party'),
             btnRefresh = html.find('.refresh-list'),
             btnIdenfifyAll = html.find('.id-all'),
             btnDeleteAll = html.find('.delete-all'),
@@ -1211,33 +1209,30 @@ export class ARSPartyInventoryBrowswer extends Application {
         const strFilter = window.partyInvFilter || 'none';
         const strSearch = window.partyInvSearchQuery || '';
 
-        // toggle panel
-        btnToggleSearchControls.click(function () {
-            searchControls.toggleClass('open');
-            return false;
-        });
-
         // filter
-        selFilter.change(function () {
-            const filter = this.value;
+        selFilter
+            .change(function () {
+                const filter = this.value;
 
-            utilitiesManager.filterHelper(html, filter);
+                utilitiesManager.filterHelper(html, filter);
 
-            window.partyInvFilter = filter;
+                window.partyInvFilter = filter;
 
-            // always trigger a keyup on search
-            txtSearch.keyup();
-        }).val(strFilter);
+                // always trigger a keyup on search
+                txtSearch.keyup();
+            })
+            .val(strFilter);
 
         // search
-        txtSearch.keyup(function () {
-            // search string
-            const searchQuery = this.value;
-            const filter = selFilter.val();
-            window.partyInvSearchQuery = searchQuery;
-            utilitiesManager.searchHelper(html, searchQuery, filter);
-        }).val(strSearch);
-        txtSearch.val(strSearch);
+        txtSearch
+            .keyup(function () {
+                // search string
+                const searchQuery = this.value;
+                const filter = selFilter.val();
+                window.partyInvSearchQuery = searchQuery;
+                utilitiesManager.searchHelper(html, searchQuery, filter);
+            })
+            .val(strSearch);
 
         // on load - if data from previous session, use it and trigger a filter/search
         utilitiesManager.filterHelper(html, strFilter);
@@ -1250,6 +1245,8 @@ export class ARSPartyInventoryBrowswer extends Application {
 
         // rebuild party inventory
         btnRefresh.click(() => {
+            delete window.partyInvFilter;
+            delete window.partyInvSearchQuery;
             this.render(true);
         });
 
@@ -1284,73 +1281,60 @@ export class ARSPartyInventoryBrowswer extends Application {
 
         // bulk id
         btnIdenfifyAll.click(async () => {
-            if (
-                confirm(
-                    'Are you sure you want to ID the following Items ? All Instances of the selected Items will be Indentified !'
-                )
-            ) {
-                // Loop through each string in the bulkItemSelection array
-                for (const itemList of window.bulkItemSelection) {
-                    // Split the string of item IDs into an array of individual IDs
-                    const deleteItems = itemList.split(',');
+            // Loop through each string in the bulkItemSelection array
+            for (const itemList of window.bulkItemSelection) {
+                // Split the string of item IDs into an array of individual IDs
+                const deleteItems = itemList.split(',');
 
-                    // Loop through each item ID in the deleteItems array
-                    for (const itemId of deleteItems) {
-                        // Loop through all actors to find and delete the item
-                        for (const actor of game.actors) {
-                            const item = actor.items.get(itemId);
-                            if (item) {
-                                try {
-                                    // Delete the item from the actor's items collection
-                                    await item.update({ 'system.attributes.identified': true });
-                                    console.log(`Item ${item.name} Indentified from actor ${actor.name}.`);
-                                } catch (e) {}
-                            }
+                // Loop through each item ID in the deleteItems array
+                for (const itemId of deleteItems) {
+                    // Loop through all actors to find and delete the item
+                    const partyMembers = game.settings.get('ars', 'partyMembers');
+                    for (let actor of partyMembers) {
+                        actor = game.actors.get(actor.id);
+
+                        const item = await actor.items.get(itemId);
+                        if (item) {
+                            // Delete the item from the actor's items collection
+                            await item.update({ 'system.attributes.identified': true });
+                            console.log(`Item ${item.name} Indentified from actor ${actor.name}.`);
                         }
                     }
                 }
-
-                this.render(true);
             }
+
+            this.render(true);
         });
 
         // bulk delete
         btnDeleteAll.click(async () => {
-            if (
-                confirm(
-                    'Are you sure you want to delete these Items ? All Instances of the selected Items will be Removed from every Actor !'
-                )
-            ) {
-                // Loop through each string in the bulkItemSelection array
-                for (const itemList of window.bulkItemSelection) {
-                    // Split the string of item IDs into an array of individual IDs
-                    const deleteItems = itemList.split(',');
+            // Loop through each string in the bulkItemSelection array
+            for (const itemList of window.bulkItemSelection) {
+                // Split the string of item IDs into an array of individual IDs
+                const deleteItems = itemList.split(',');
 
-                    // Loop through each item ID in the deleteItems array
-                    for (const itemId of deleteItems) {
-                        // Loop through all actors to find and delete the item
-                        for (const actor of game.actors) {
-                            const item = actor.items.get(itemId);
-                            if (item) {
-                                try {
-                                    // Delete the item from the actor's items collection
-                                    await actor.deleteEmbeddedDocuments('Item', [itemId]);
-                                    console.log(`Item ${item.name} deleted from actor ${actor.name}.`);
-                                } catch (e) {}
-                            }
+                // Loop through each item ID in the deleteItems array
+                for (const itemId of deleteItems) {
+                    // Loop through all actors to find and delete the item
+                    const partyMembers = game.settings.get('ars', 'partyMembers');
+                    for (let actor of partyMembers) {
+                        actor = game.actors.get(actor.id);
+                        const item = actor.items.get(itemId);
+
+                        if (item) {
+                            // Delete the item from the actor's items collection
+                            await actor.deleteEmbeddedDocuments('Item', [itemId]);
+                            console.log(`Item ${item.name} deleted from actor ${actor.name}.`);
                         }
                     }
                 }
-
-                this.render(true);
             }
+
+            this.render(true);
         });
 
         // the following will only work when the row represents a SINGLE ITEM - you cannot edit a collection of items,
-        // To Navigate to and edit a particular item, click the link(s), built out on the row e.g. Damian 14, Tommy 3
-        // you could make it ridiculous and open every instance for edit, but i opted not to do that when i wrote this
         btnItemPreview.click((event) => {
-
             let element = event.currentTarget,
                 li = $(element.closest('li')),
                 ids = (li.attr('data-item-ids') || '').split(',');
