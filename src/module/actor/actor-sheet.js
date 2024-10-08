@@ -863,7 +863,7 @@ export class ARSActorSheet extends ActorSheet {
             return false;
         });
 
-        // #region bulk selection - where should I go ... somewhere clean
+        // #region bulk selection
 
         window.bulkItemSelection = [];
         itemBulkSelect.click(function (event) {

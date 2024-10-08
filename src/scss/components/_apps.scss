@@ -180,8 +180,13 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
             pointer-events: all;
         }
     }
-    .item-entry {
-        overflow: hidden;
+    .inventory {
+        .item-boolean {
+            flex-basis: 35px;
+        }
+        .item-entry {
+            overflow: hidden;
+        }
     }
 }
 

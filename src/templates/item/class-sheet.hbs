@@ -291,7 +291,7 @@
                     {{#each item.system.ranks as |rank index| }}
                     <li class="flexrow" data-index={{index}}>
                         <div class="class-level">
-                            <input name="system.ranks.{{index}}.level" type="text" value="{{rank.level}}" data-dtype="Number" />
+                            <input readonly name="system.ranks.{{index}}.level" type="text" value="{{rank.level}}" data-dtype="Number" />
                         </div>
                         <div class="class-thaco">
                             <input name="system.ranks.{{index}}.thaco" type="text" value="{{rank.thaco}}" data-dtype="Number" />
@@ -352,7 +352,7 @@
                     <li class="flexrow" data-index={{index}}>
 
                         <div class="class-level">
-                            <input type="text" value="{{rank.level}}" data-dtype="Number" />
+                            <input readonly type="text" value="{{rank.level}}" data-dtype="Number" />
                         </div>
                         {{!-- <div class="class-level">
                             <label>{{rank.level}}</label>
@@ -415,7 +415,7 @@
                     {{#each item.system.ranks as |rank index| }}
                     <li class="flexrow">
                         <div class="class-level">
-                            <input type="text" value="{{rank.level}}" data-dtype="Number" />
+                            <input readonly type="text" value="{{rank.level}}" data-dtype="Number" />
                         </div>
                         {{!-- <div class="class-level">
                             <label>{{rank.level}}</label>
@@ -456,7 +456,7 @@
                     {{#each item.system.ranks as |rank index| }}
                     <li class="flexrow">
                         <div class="class-level">
-                            <input type="text" value="{{rank.level}}" data-dtype="Number" />
+                            <input readonly type="text" value="{{rank.level}}" data-dtype="Number" />
                         </div>
                         {{!-- <div class="class-level">
                             <label>{{rank.level}}</label>
@@ -498,7 +498,7 @@
                         <li class="flexrow">
 
                             <div class="class-psionic-level">
-                                <input name="system.ranks.{{index}}.casterlevel.psionic" type="text" value="{{rank.casterlevel.psionic}}"
+                                <input readonly name="system.ranks.{{index}}.casterlevel.psionic" type="text" value="{{rank.casterlevel.psionic}}"
                                     data-dtype="Number" />
                             </div>
 

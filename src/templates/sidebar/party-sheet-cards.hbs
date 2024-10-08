@@ -18,12 +18,12 @@
                 {{localize "ARS.moveabbrv"}}: {{member.system.attributes.movement.value}} {{member.system.attributes.movement.unit}}
             </div>
             <div class="member-stats abilities text-trunc member-stats-wrapper more-stats">
-                {{localize "ARS.abilityTypes.strabbr"}}: <a>{{member.system.abilities.str.value}}</a>,
-                {{localize "ARS.abilityTypes.dexabbr"}}: <a>{{member.system.abilities.dex.value}}</a>,
-                {{localize "ARS.abilityTypes.conabbr"}}: <a>{{member.system.abilities.con.value}}</a>,
-                {{localize "ARS.abilityTypes.intabbr"}}: <a>{{member.system.abilities.int.value}}</a>,
-                {{localize "ARS.abilityTypes.wisabbr"}}: <a>{{member.system.abilities.wis.value}}</a>,
-                {{localize "ARS.abilityTypes.chaabbr"}}: <a>{{member.system.abilities.cha.value}}</a>
+                {{localize "ARS.abilityTypes.strabbr"}}: <a data-ability="str">{{member.system.abilities.str.value}}</a>,
+                {{localize "ARS.abilityTypes.dexabbr"}}: <a data-ability="dex">{{member.system.abilities.dex.value}}</a>,
+                {{localize "ARS.abilityTypes.conabbr"}}: <a data-ability="con">{{member.system.abilities.con.value}}</a>,
+                {{localize "ARS.abilityTypes.intabbr"}}: <a data-ability="int">{{member.system.abilities.int.value}}</a>,
+                {{localize "ARS.abilityTypes.wisabbr"}}: <a data-ability="wis">{{member.system.abilities.wis.value}}</a>,
+                {{localize "ARS.abilityTypes.chaabbr"}}: <a data-ability="cha">{{member.system.abilities.cha.value}}</a>
             </div>
 
             {{!-- classes and experience until level --}}
@@ -47,7 +47,7 @@
                 {{/each}}
             </div>
 
-            {{!-- hp, ac, armor damage and more if needed - here --}}
+            {{!-- hp, ac, armor damage, provisions and more if needed - here --}}
             <div class="member-stats-wrapper">
                 <div class="flexrow member-stats-container">
                     <!-- Health Bar -->
@@ -62,7 +62,7 @@
                         </div>
                     </div>
 
-                    <!-- Move Bar -->
+                    <!-- Movement/encumbrance Bar -->
                     <div class="move-bar-container">
                         <div class="flexrow move-bar">
                             MV:

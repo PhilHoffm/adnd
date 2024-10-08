@@ -462,8 +462,9 @@ export class ARSActor extends Actor {
         return sorted;
     }
 
-    // summary of disciplines, sciences and devotions - used to total and validate powers/abilities for psionic characters
+    // summary of disciplines, sciences and devotions - used to total and validate (v2) powers/abilities for psionic characters
     get powerSummary() {
+        const usePsionicsV2 = game.settings.get('ars', 'usePsionicsV1') === false;
         const powers = this.powers;
         const summary = {
             totalDisciplines: 0,
@@ -480,7 +481,7 @@ export class ARSActor extends Actor {
 
         powers.forEach((power) => {
             // Check if the power is a defense mode
-            if (power.system.isDefenseMode) {
+            if (power.system.isDefenseMode && usePsionicsV2) {
                 summary.totalDefenseModes += 1;
                 if (power.system.powerCategory === 'science') {
                     defenseModeSciences += 1;
@@ -513,7 +514,7 @@ export class ARSActor extends Actor {
         };
 
         // Adjust the count of sciences and devotions based on defense modes
-        if (summary.totalDefenseModes > actorLimits.defenses) {
+        if ((summary.totalDefenseModes > actorLimits.defenses) && usePsionicsV2) {
             // Calculate the excess defense modes over the allowed limit
             const excessDefenseModes = summary.totalDefenseModes - actorLimits.defenses;
 
