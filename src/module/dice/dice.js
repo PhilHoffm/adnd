@@ -409,6 +409,11 @@ export class ARSDice {
      * @returns
      */
     async makeSaveRoll(automatedSave = false, saveType = undefined, selfSave = false) {
+        // Create a debounced to rate limit saving throw alerts
+        const debouncedPlayAudioCheck = foundry.utils.debounce((success, rollMode) => {
+            this._playAudioCheck(success, rollMode);
+        }, 50);
+
         async function _makeSave(target) {
             const saveRollCheck = new ARSRollSave(
                 this.token ? this.token : this.actor,
@@ -425,7 +430,8 @@ export class ARSDice {
             if (!saveRolled) return;
             await saveRollCheck.rollSave();
 
-            this._playAudioCheck(saveRollCheck.success, saveRollCheck.rollMode);
+            // this._playAudioCheck(saveRollCheck.success, saveRollCheck.rollMode);
+            debouncedPlayAudioCheck(saveRollCheck.success, saveRollCheck.rollMode);
 
             if (target && automatedSave) {
                 if (saveRollCheck.success) {
@@ -473,13 +479,13 @@ export class ARSDice {
                 ui.notifications.error(`A target is required to force a save check.`);
                 return;
             }
-            _makeSave.bind(this)(undefined);
+            await _makeSave.bind(this)(undefined);
         } else {
             if (selfSave) {
-                _makeSave.bind(this)(undefined);
+                await _makeSave.bind(this)(undefined);
             } else {
                 for (const target of game.user.targets) {
-                    _makeSave.bind(this)(target);
+                    await _makeSave.bind(this)(target);
                 }
             }
         }
