@@ -1826,38 +1826,25 @@ export class ARSRequestedRolls extends Application {
 
     async _requestRollsFromPlayers(rollData) {
         const selectedActors = rollData.selectedActors;
-        const gms = game.users.filter((user) => user.isGM); // gm
+        const gms = game.users.filter((user) => user.isGM)[0]; // Get the first GM
 
-        // for every actor selected in the rr set ..
+        // for each selected actor
         for (let actor of selectedActors) {
-            // get all the owners of this actor
-            const owners = game.users.filter((user) => actor.testUserPermission(user, 'OWNER') && !user.isGM);
-
-            // for each owner, if active, spam them with a socket request
+            // get all active, non-gm owners
+            const owners = game.users.filter((user) => actor.testUserPermission(user, 'OWNER') && !user.isGM && user.active);
             if (owners.length) {
                 for (let owner of owners) {
-                    if (!owner.active) {
-                        const gm = gms[0];
-                        console.log(`Owner ${owner.name} is not active. Sending roll request to GM ${gm.name} for ${actor.name}`);
-                        await ARSRequestedRolls.handlePlayerRollRequest({
-                            ownerId: gm.id,
-                            actorId: actor.id,
-                            rollData,
-                        });
-                    } else if (owner.active) {
-                        console.log(`Sending roll request to active owner ${owner.name} for ${actor.name}`);
-                        SocketManager.notify(owner.id, actor.id, 'requestRoll', {
-                            ownerId: owner.id,
-                            actorId: actor.id,
-                            rollData,
-                        });
-                    }
+                    console.log(`Sending roll request to active owner ${owner.name} for ${actor.name}`);
+                    SocketManager.notify(owner.id, actor.id, 'requestRoll', {
+                        ownerId: owner.id,
+                        actorId: actor.id,
+                        rollData,
+                    });
                 }
             } else {
-                const gm = gms[0];
-                console.log(`Owner ${owner.name} is not active. Sending roll request to GM ${gm.name} for ${actor.name}`);
+                console.log(`No active owners for ${actor.name}. Sending request to GM ${gms.name}`);
                 await ARSRequestedRolls.handlePlayerRollRequest({
-                    ownerId: gm.id,
+                    ownerId: gms.id,
                     actorId: actor.id,
                     rollData,
                 });
@@ -2040,31 +2027,21 @@ export class ARSRequestedRolls extends Application {
         ].filter(Boolean);
 
         // get owners and GM
-        const owners = game.users.filter((user) => actor.testUserPermission(user, 'OWNER') && !user.isGM);
+        const owners = game.users.filter((user) => actor.testUserPermission(user, 'OWNER') && !user.isGM && user.active);
         const gmUserId = game.users.find((user) => user.isGM)?.id;
-
+        const data = {
+            actorId: actor.id,
+            ownerId: gmUserId,
+            items: results,
+            pending: pendingIds,
+        };
         if (owners.length) {
-            // send back the results!
             for (let owner of owners) {
-                const data = {
-                    actorId: actor.id,
-                    ownerId: gmUserId,
-                    items: results,
-                    pending: pendingIds,
-                };
-
-                if (!owner.active) {
-                    // direct call to GM if owner not active
-                    console.log(`Owner ${owner.name} is inactive. Sending roll results to GM`);
-                    await ARSRequestedRolls.handleGMReceivedRollResult(data);
-                } else if (owner.active) {
-                    // socket request back to GM if owner is active
-                    console.log(`Sending roll results from ${owner.name} to GM`);
-                    SocketManager.notify(game.user.id, gmUserId, 'sendRequestRollResult', data);
-                }
+                console.log(`Sending roll results from ${owner.name} to GM`);
+                SocketManager.notify(game.user.id, gmUserId, 'sendRequestRollResult', data);
             }
         } else {
-            console.log(`Owner ${owner.name} is inactive. Sending roll results to GM`);
+            console.log(`Owner is inactive. Sending roll results to GM`);
             await ARSRequestedRolls.handleGMReceivedRollResult(data);
         }
     }
