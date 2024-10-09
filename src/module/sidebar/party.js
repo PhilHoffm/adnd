@@ -1831,26 +1831,36 @@ export class ARSRequestedRolls extends Application {
         // for every actor selected in the rr set ..
         for (let actor of selectedActors) {
             // get all the owners of this actor
-            const owners = game.users.filter((user) => actor.testUserPermission(user, 'OWNER'));
+            const owners = game.users.filter((user) => actor.testUserPermission(user, 'OWNER') && !user.isGM);
 
             // for each owner, if active, spam them with a socket request
-            for (let owner of owners) {
-                if (actor.isNPC || !owner.active) {
-                    const gm = gms[0];
-                    console.log(`Owner ${owner.name} is not active. Sending roll request to GM ${gm.name} for ${actor.name}`);
-                    await ARSRequestedRolls.handlePlayerRollRequest({
-                        ownerId: gm.id,
-                        actorId: actor.id,
-                        rollData,
-                    });
-                } else if (owner.active) {
-                    console.log(`Sending roll request to active owner ${owner.name} for ${actor.name}`);
-                    SocketManager.notify(owner.id, actor.id, 'requestRoll', {
-                        ownerId: owner.id,
-                        actorId: actor.id,
-                        rollData,
-                    });
+            if (owners.length) {
+                for (let owner of owners) {
+                    if (!owner.active) {
+                        const gm = gms[0];
+                        console.log(`Owner ${owner.name} is not active. Sending roll request to GM ${gm.name} for ${actor.name}`);
+                        await ARSRequestedRolls.handlePlayerRollRequest({
+                            ownerId: gm.id,
+                            actorId: actor.id,
+                            rollData,
+                        });
+                    } else if (owner.active) {
+                        console.log(`Sending roll request to active owner ${owner.name} for ${actor.name}`);
+                        SocketManager.notify(owner.id, actor.id, 'requestRoll', {
+                            ownerId: owner.id,
+                            actorId: actor.id,
+                            rollData,
+                        });
+                    }
                 }
+            } else {
+                const gm = gms[0];
+                console.log(`Owner ${owner.name} is not active. Sending roll request to GM ${gm.name} for ${actor.name}`);
+                await ARSRequestedRolls.handlePlayerRollRequest({
+                    ownerId: gm.id,
+                    actorId: actor.id,
+                    rollData,
+                });
             }
         }
     }
@@ -2030,7 +2040,7 @@ export class ARSRequestedRolls extends Application {
         ].filter(Boolean);
 
         // get owners and GM
-        const owners = game.users.filter((user) => actor.testUserPermission(user, 'OWNER'));
+        const owners = game.users.filter((user) => actor.testUserPermission(user, 'OWNER') && !user.isGM);
         const gmUserId = game.users.find((user) => user.isGM)?.id;
 
         if (owners.length) {
@@ -2043,7 +2053,7 @@ export class ARSRequestedRolls extends Application {
                     pending: pendingIds,
                 };
 
-                if (actor.isNPC || !owner.active) {
+                if (!owner.active) {
                     // direct call to GM if owner not active
                     console.log(`Owner ${owner.name} is inactive. Sending roll results to GM`);
                     await ARSRequestedRolls.handleGMReceivedRollResult(data);
@@ -2053,6 +2063,9 @@ export class ARSRequestedRolls extends Application {
                     SocketManager.notify(game.user.id, gmUserId, 'sendRequestRollResult', data);
                 }
             }
+        } else {
+            console.log(`Owner ${owner.name} is inactive. Sending roll results to GM`);
+            await ARSRequestedRolls.handleGMReceivedRollResult(data);
         }
     }
 }
