@@ -3,54 +3,49 @@
     <legend>{{ localize "ARS.abilities" }}</legend>
     <table>
         {{#each system.abilities as |ability key|}}
-            <tr>
-                <td>
-                    <div class="ability-label">
-                        <label for="system.abilities.{{key}}.value" class="ability-score rollable ability-check"
-                            data-roll="d20" data-ability-type="{{ability.label}}" data-target="{{ability.value}}"
-                            data-label="{{ability.labelExtended}}">{{ability.label}}</label>
-                    </div>
+        <tr>
+            <td>
+                <div class="ability-label">
+                    <label for="system.abilities.{{key}}.value" class="ability-score rollable ability-check" data-roll="d20"
+                        data-ability-type="{{ability.label}}" data-target="{{ability.value}}"
+                        data-label="{{ability.labelExtended}}">{{ability.label}}</label>
+                </div>
 
-                    <div class="ability-score">
-                        <input type="number" name="system.abilities.{{key}}.value" value="{{ability.value}}"
-                            data-dtype="Number" />
-                    </div>
-                </td>
+                <div class="ability-score">
+                    <input type="number" name="system.abilities.{{key}}.value" value="{{ability.value}}" data-dtype="Number" />
+                </div>
+            </td>
 
-                <td>
-                    <table class="fields">
-                        <tr class="table-headers">
-                            <th class="percent">
-                                <label>{{localize "ARS.abilityFields.all.percent.label"}}</label>
-                            </th>
+            <td>
+                <table class="fields">
+                    <tr class="table-headers">
+                        <th class="percent">
+                            <label>{{localize "ARS.abilityFields.all.percent.label"}}</label>
+                        </th>
 
-                            {{#each ability.fields as | field fkey|}}
-                                <th>
-                                    <label
-                                        class="{{fkey}}{{#includes fkey 'bendbars||open||survival||shock||chance'}} ability-skill-check rollable{{/includes}}"
-                                        data-field="{{fkey}}"
-                                        data-value={{field.value}}>{{localize field.label}}</label>
-                                </th>
-                            {{/each}}
-                        </tr>
-                        <tr>
-                            <td class="percent">
-                                <input class="percent" type="number" name="system.abilities.{{key}}.percent"
-                                    value="{{ability.percent}}" data-dtype="Number" />
-                            </td>
+                        {{#each ability.fields as | field fkey|}}
+                        <th class="{{fkey}}{{#includes fkey 'bendbars||open||survival||shock||chance'}} ability-skill-check rollable{{/includes}}"
+                            data-field="{{fkey}}" data-value={{field.value}}>
+                            <label>{{localize field.label}}</label>
+                        </th>
+                        {{/each}}
+                    </tr>
+                    <tr>
+                        <td class="percent">
+                            <input class="percent" type="number" name="system.abilities.{{key}}.percent" value="{{ability.percent}}"
+                                data-dtype="Number" />
+                        </td>
 
-                            {{#each ability.fields as | field fkey|}}
-                                <td>
-                                    <label
-                                        class="{{fkey}}{{#includes fkey 'bendbars||open||survival||shock||chance'}} ability-skill-check rollable{{/includes}}"
-                                        data-field="{{fkey}}" data-tooltip="{{field.tip}}" data-value="{{field.value}}"
-                                        data-label="{{localize field.label}}">{{field.value}}</label>
-                                </td>
-                            {{/each}}
-                        </tr>
-                    </table>
-                </td>
-            </tr>
+                        {{#each ability.fields as | field fkey|}}
+                        <td class="{{fkey}}{{#includes fkey 'bendbars||open||survival||shock||chance'}} ability-skill-check rollable{{/includes}}"
+                            data-field="{{fkey}}" data-value={{field.value}}>
+                            <label>{{field.value}}</label>
+                        </td>
+                        {{/each}}
+                    </tr>
+                </table>
+            </td>
+        </tr>
         {{/each}}
     </table>
 </fieldset>
