@@ -1,10 +1,10 @@
 {{!-- {{log "item-trade.hbs" this}} --}}
 {{!-- <div style="height: 100%;" class="item-trade-sheet"> --}}
 
-{{log "item-trade.hbs this" this}}
+    {{log "item-trade.hbs this" this}}
 
-{{!-- <fieldset style="height:100%;" class="trade-box"> --}}
-<div style="height:100%;" class="trade-box">
+    {{!-- <fieldset style="height:100%;" class="trade-box"> --}}
+        <div style="height:100%;" class="trade-box">
     </fieldset>
 
     <div class="trade-window flexrow">
@@ -15,11 +15,11 @@
             <div id="trader-inventory" class="list">
                 <!-- Add list items here -->
                 {{#each trader.inventory as |item index| }}
-                    <div class="trade-item flexrow">
-                        <div class="item-image"><img src="{{item.img}}" data-tooltip="{{item.name}}" /></div>
-                        <a class="trader-inventory-item text-trunc" data-uuid="{{item.uuid}}">{{item.name}}</a>
-                        <a class="trader-inventory-item-quantity" data-tooltip="Quantity">{{item.system.quantity}}</a>
-                    </div>
+                <div class="trade-item flexrow">
+                    <div class="item-image"><img src="{{item.img}}" data-tooltip="{{item.name}}" /></div>
+                    <a class="trader-inventory-item text-trunc" data-uuid="{{item.uuid}}">{{item.name}}</a>
+                    <a class="trader-inventory-item-quantity" data-tooltip="Quantity">{{item.system.quantity}}</a>
+                </div>
                 {{/each}}
             </div>
         </div>
@@ -33,12 +33,11 @@
                     <div id="trader-trade" class="list">
                         <!-- Add list items here -->
                         {{#each trader.offer as |item index| }}
-                            <div class="trade-item flexrow">
-                                <div class="item-image"><img src="{{item.img}}" data-tooltip="{{item.name}}" /></div>
-                                <a class="trader-trade-item text-trunc" data-uuid="{{item.uuid}}">{{item.name}}</a>
-                                <a class="trader-trade-item-quantity"
-                                    data-tooltip="Quantity offered in trade">{{item.quantity}}</a>
-                            </div>
+                        <div class="trade-item flexrow">
+                            <div class="item-image"><img src="{{item.img}}" data-tooltip="{{item.name}}" /></div>
+                            <a class="trader-trade-item text-trunc" data-uuid="{{item.uuid}}">{{item.name}}</a>
+                            <a class="trader-trade-item-quantity" data-tooltip="Quantity offered in trade">{{item.quantity}}</a>
+                        </div>
                         {{/each}}
                     </div>
                 </div>
@@ -46,10 +45,8 @@
                 <div style="flex-basis:50px;flex-grow: 0;">
                     <hr />
                     <h3 align="center">Barter Status</h3>
-                    <div
-                        style="text-align:center;border: 3px groove;border-radius: 5px; background-color:{{#if customer.accepted}}green{{else}}red{{/if}};color:white">
-                        <b>{{#if customer.accepted}}Trade Accepted!
-                            {{else}}Considering Trade...{{/if}}</b>
+                    <div class="trade-status-banner {{#if customer.accepted}}green{{else}}red{{/if}}">
+                        {{#if customer.accepted}}Trade Accepted!{{else}}Considering Trade...{{/if}}
                     </div>
                 </div>
             </div>
@@ -63,12 +60,11 @@
                     <div id="customer-trade" class="list">
                         <!-- Add list items here -->
                         {{#each customer.offer as |item index| }}
-                            <div class="trade-item flexrow">
-                                <div class="item-image"><img src="{{item.img}}" data-tooltip="{{item.name}}" /></div>
-                                <a class="customer-trade-item" data-uuid="{{item.uuid}}">{{item.name}}</a>
-                                <a class="customer-trade-item-quantity"
-                                    data-tooltip="Quantity up as offer">{{item.quantity}}</a>
-                            </div>
+                        <div class="trade-item flexrow">
+                            <div class="item-image"><img src="{{item.img}}" data-tooltip="{{item.name}}" /></div>
+                            <a class="customer-trade-item" data-uuid="{{item.uuid}}">{{item.name}}</a>
+                            <a class="customer-trade-item-quantity" data-tooltip="Quantity up as offer">{{item.quantity}}</a>
+                        </div>
                         {{/each}}
 
                     </div>
@@ -76,7 +72,7 @@
 
                 <div style="flex-basis:50px;flex-grow: 0;margin-top: 5px;">
                     <button class="trader-accept-button">{{#if trader.accepted}}Accepted{{else}}Accept
-                            Trade?{{/if}}</button>
+                        Trade?{{/if}}</button>
                     <button class="trade-cancel-button">Cancel Trade</button>
                 </div>
 

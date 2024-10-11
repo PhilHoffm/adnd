@@ -12,8 +12,11 @@
     .rollable {
         &:hover,
         &:focus {
-            cursor: pointer;
+            cursor: pointer !important;
             text-shadow: 0 0 8px red;
+        }
+        * {
+            cursor: pointer;
         }
     }
 

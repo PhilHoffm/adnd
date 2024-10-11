@@ -487,3 +487,11 @@ option[value='pspattack'],
         display: grid !important;
     }
 }
+
+// hide max press from 1d - rolls eyes
+[data-system-variant='0'],
+[data-system-variant='1'] {
+    [data-field='press'] {
+        display: none !important;
+    }
+}
