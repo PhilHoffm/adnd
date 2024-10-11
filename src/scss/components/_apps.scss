@@ -59,8 +59,21 @@ ol#combat-tracker .combatant {
             padding: 2px;
             height: 100%;
             width: 100%;
-            overflow: scroll;
+            overflow-y: auto;
+            overflow-x: hidden;
         }
+
+        .trade-status-banner {
+            padding: 9px;
+            text-align: center;
+            background: var(--ars_red);
+            color: white;
+            border-radius: 6px;
+        }
+        .trade-status-banner.green {
+            background: var(--ars_success_header_green);
+        }
+
         .accept-trade-button {
             padding: 10px 20px;
             background-color: lightblue;
