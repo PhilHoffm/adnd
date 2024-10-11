@@ -377,9 +377,6 @@ option[value=pspattack],
 .psionics-enabled-v1 .hide-1e {
   display: none !important;
 }
-.psionics-enabled-v1 .psi-invalid-total a {
-  color: rgb(25, 24, 19) !important;
-}
 
 .psionics-enabled:not(.psionics-enabled-v1) .hide-2e {
   display: none !important;
@@ -1848,7 +1845,7 @@ input.resource-percent {
   font-weight: normal;
   font-size: var(--font-size-13);
   background: var(--ars_purple_dark);
-  padding: 3px 0px;
+  padding: 3px 5px;
   border-radius: 5px;
   color: white;
 }
@@ -4587,7 +4584,10 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
   opacity: 1;
   pointer-events: all;
 }
-.party-inventory-browser-sheet .item-entry {
+.party-inventory-browser-sheet .inventory .item-boolean {
+  flex-basis: 35px;
+}
+.party-inventory-browser-sheet .inventory .item-entry {
   overflow: hidden;
 }
 

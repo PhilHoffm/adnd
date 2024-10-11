@@ -8,9 +8,9 @@ import { isControlActive, isAltActive, isShiftActive } from '../utilities.js';
 import { ARSPsionics } from '../psionics/psionics.js';
 
 export class ARSCombatTracker extends CombatTracker {
-    async _preCreate(data, options, id) {
-        console.log('combatTracker.js ARSCombatTracker _preCreate', { data, options, id });
-    }
+    // async _preCreate(data, options, id) {
+    //     console.log('combatTracker.js ARSCombatTracker _preCreate', { data, options, id });
+    // }
     // async _onUpdate(data, options, id) {
     //     console.log('combatTracker.js ARSCombatTracker _onUpdate', { data, options, id });
     // }
@@ -28,6 +28,7 @@ export class ARSCombatTracker extends CombatTracker {
     /** @override */
     createPopout() {
         const pop = super.createPopout();
+        pop.initialize({ combat: this.viewed, render: true });
         pop.options.resizable = true;
         pop.options.height = 650;
         return pop;
@@ -47,7 +48,7 @@ export class ARSCombatTracker extends CombatTracker {
         // data.turn.css = `${data.turn.css}`
         // console.log('combatTracker.js getData', { data }, this);
 
-        if (data.combat?.turns)
+        if (data.combat?.turns) {
             for (let [i, combatant] of data.combat.turns.entries()) {
                 data.combat.turns[i].index = i;
                 const turnsIndex = data.turns.findIndex((entry) => {
@@ -68,7 +69,7 @@ export class ARSCombatTracker extends CombatTracker {
                     }
                 }
             }
-
+        }
         // data.turns.for(turn => { console.log("combatTracker.js getData", { turn }) })
 
         return data;
@@ -191,6 +192,11 @@ export class ARSCombatTracker extends CombatTracker {
                 break;
         }
     }
+
+    // async _onCombatCycle(event) {
+    //     console.log(`ARSCombatTracker _onCombatCycle`, { event });
+    //     super._onCombatCycle(event);
+    // }
 }
 
 /**
