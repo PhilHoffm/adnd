@@ -73,6 +73,7 @@
             "wisabbr": "Wis"
         },
         "actions": {
+            "visibility": "Visibility",
             "abilityTypes": {
                 "dex": "Dexterity",
                 "none": "None",
@@ -100,6 +101,11 @@
                     "round": "Round",
                     "turn": "Turn"
                 }
+            },
+            "effect_visibility": {
+                "default": "Default",
+                "owner": "Owner",
+                "gmonly": "GM Only"
             },
             "effect_modes": {
                 "0": "Custom",

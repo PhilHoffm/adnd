@@ -118,6 +118,34 @@ export class ARSActiveEffect extends ActiveEffect {
         return !this.isSuppressed;
     }
 
+    /**
+     * Can the viewer see this effect?
+     *
+     */
+    get canSee() {
+        let canSee = true;
+        if (this?.system?.visibility) {
+            switch (this.system.visibility) {
+                case 'owner':
+                    if (this.system?.source) {
+                        const origin = fromUuidSync(this.system.source);
+                        if (origin) {
+                            canSee = origin?.isOwner;
+                        }
+                    }
+                    break;
+                case 'gmonly':
+                    canSee = game.user.isGM;
+                    break;
+                default:
+                    canSee = true;
+                    break;
+            }
+        }
+
+        return canSee;
+    }
+
     /** getter to return if the effect object has a aura effect change entry*/
     get hasAura() {
         return this.changes.find((c) => c.key.toLowerCase() === 'special.aura');
@@ -320,7 +348,6 @@ export class ARSActiveEffectConfig extends ActiveEffectConfig {
     async getData() {
         const context = await super.getData();
         context.selectEffectKeys = game.ars.config.selectEffectKeys;
-
         return context;
     }
 
@@ -622,6 +649,7 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
                 //     permissions: 'all',
 
                 // },
+                system: foundry.utils.mergeObject(action.effect.system ?? {}, { source: sourceObject?.uuid }),
                 statuses: statusIds, // status is a Set now
                 label: action.name,
                 img: action.img,
@@ -950,7 +978,7 @@ export async function manageEffectExpirations(worldTime) {
                                     effect,
                                     _formula,
                                     type: ongoingPspEffect,
-                                    cycle
+                                    cycle,
                                 });
                             }
 

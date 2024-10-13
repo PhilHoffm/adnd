@@ -563,6 +563,11 @@ ARS.actions.effect_modes = {
     5: 'ARS.actions.effect_modes.override',
 };
 
+ARS.actions.effect_visibility = {
+    default: 'ARS.actions.effect_visibility.default',
+    owner: 'ARS.actions.effect_visibility.owner',
+    gmonly: 'ARS.actions.effect_visibility.gmonly',
+};
 ARS.locationStates = {
     carried: 'ARS.locationStates.carried',
     nocarried: 'ARS.locationStates.nocarried',

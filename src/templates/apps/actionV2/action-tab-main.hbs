@@ -458,6 +458,7 @@
             <div class="action-effect-title-duration">Duration</div>
             <div class="action-effect-durationformula">Formula</div>
             <div class="action-effect-durationtype">Type</div>
+            <div class="action-effect-visibility">{{localize 'ARS.actions.visibility'}}</div>
         </div>
     </div>
     <div>
@@ -471,6 +472,9 @@
                     {{selectOptions config.actions.durationTypes selected=action.effect.duration.type localize=true}}
                 </select>
             </div>
+            <select class="action-effect-visibility" name="effect.system.visibility">
+                {{selectOptions config.actions.effect_visibility selected=action.effect.system.visibility localize=true}}
+            </select>
         </li>
     </div>
     <div class="action-titles action-changes-list">
