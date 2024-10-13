@@ -426,6 +426,14 @@ option[value=pspattack],
   display: grid !important;
 }
 
+[data-user=player] .player-hide {
+  display: none !important;
+}
+
+[data-user=player]:not(.experimental-enabled) [data-tab=party] {
+  display: none !important;
+}
+
 [data-system-variant="0"] [data-field=press],
 [data-system-variant="1"] [data-field=press] {
   display: none !important;
