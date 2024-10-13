@@ -21,7 +21,7 @@ export default class ARSItemPower extends itemDataSchema {
             areaOfEffect: new fields.StringField({ initial: 'personal', default: 'personal' }),
             prerequisites: new fields.StringField({ initial: 'none', default: 'none' }),
             ability: new fields.StringField({ required: true, initial: 'wis', default: 'wis' }),
-            abilityMod: new fields.StringField({ default: '' }),
+            abilityMod: new fields.StringField({ required: true, initial: '0', default: '0' }),
             type: new fields.StringField({ required: true, initial: 'descending', default: 'descending' }),
             formula: new fields.StringField({ required: true, initial: '1d20', default: '1d20' }),
             isDefenseMode: new fields.BooleanField({ initial: false }),
