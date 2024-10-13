@@ -426,6 +426,11 @@ option[value=pspattack],
   display: grid !important;
 }
 
+[data-system-variant="0"] [data-field=press],
+[data-system-variant="1"] [data-field=press] {
+  display: none !important;
+}
+
 .window-app {
   font-family: "Arial", "Sans-serif";
 }
@@ -2231,8 +2236,13 @@ th.npc-data-label {
 .npc .rollable:focus,
 .lootable .rollable:hover,
 .lootable .rollable:focus {
-  cursor: pointer;
+  cursor: pointer !important;
   text-shadow: 0 0 8px red;
+}
+.character .rollable *,
+.npc .rollable *,
+.lootable .rollable * {
+  cursor: pointer;
 }
 .character .sheet-header h1.character-name,
 .npc .sheet-header h1.character-name,
@@ -4461,7 +4471,18 @@ ol#combat-tracker .combatant {
   padding: 2px;
   height: 100%;
   width: 100%;
-  overflow: scroll;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.trade-box .trade-window .trade-status-banner {
+  padding: 9px;
+  text-align: center;
+  background: var(--ars_red);
+  color: white;
+  border-radius: 6px;
+}
+.trade-box .trade-window .trade-status-banner.green {
+  background: var(--ars_success_header_green);
 }
 .trade-box .trade-window .accept-trade-button {
   padding: 10px 20px;

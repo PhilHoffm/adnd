@@ -1336,7 +1336,7 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false, a
             actionFlavor = `Initiative for ${actionGroup.name}`;
         }
 
-        await rollCombatantInitiative(combatant, combatant.combat, isControlActive, {
+        await rollCombatantInitiative(combatant, combatant.combat, isControlActive(), {
             initSpeedMod: initSpeed,
             useSpeed,
             useAction: actionGroup != undefined,
@@ -1370,7 +1370,7 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false, a
 export async function rollCombatantInitiative(
     combatant,
     combat,
-    ctrlKey = isControlActive,
+    ctrlKey = isControlActive(),
     initOptions = {
         initSpeedMod: 0,
         useSpeed: false,
