@@ -591,7 +591,7 @@ export class ARSDice {
             difference: roll.checkDiff,
             fumble: roll.fumble,
             critical: roll.critical,
-            skillScoreRoll: roll.skillScoreRoll,
+            powerScoreRoll: roll.powerScoreRoll,
             tooltip: await roll.getTooltip(),
             roll: roll,
             source: roll.actor,

@@ -470,6 +470,8 @@ option[value='pspattack'],
 
 // #endregion
 
+// #region experimental
+
 .experimental {
     display: none !important;
     pointer-events: none;
@@ -488,10 +490,27 @@ option[value='pspattack'],
     }
 }
 
-// hide max press from 1d - rolls eyes
+// #endregion
+
+// #region view rules by variant or other misc
+
+[data-user='player'] {
+    .player-hide {
+        display: none !important;
+    }
+}
+[data-user='player']:not(.experimental-enabled) {
+    [data-tab='party'] {
+        display: none !important;
+    }
+}
+
+// hide max press from 1e - rolls eyes
 [data-system-variant='0'],
 [data-system-variant='1'] {
     [data-field='press'] {
         display: none !important;
     }
 }
+
+// #endregion
