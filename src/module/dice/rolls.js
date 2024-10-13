@@ -1922,7 +1922,7 @@ export class ARSRollPower extends ARSRollCombat {
         this.checkTarget = await utilitiesManager.evaluateFormulaValue(this.checkTarget, this.actor.getRollData());
         this.critical = naturalRoll === 1;
         this.fumble = naturalRoll == 20;
-        this.skillScoreRoll = naturalRoll === this.checkTarget;
+        this.powerScoreRoll = naturalRoll === this.checkTarget;
         this.success = roll.total <= this.checkTarget && !this.fumble;
         this.checkDiff = Math.abs(roll.total - this.checkTarget);
         return roll;

@@ -386,6 +386,7 @@ export default function () {
         });
 
         // last thing we do is initiallize the party-tracker bits
+
         if (game.user.isDM) {
             migrationChecks();
 
@@ -394,11 +395,14 @@ export default function () {
             changeLogChecks();
         }
 
+
         // on ready - set important data to body based on settings/configuration
         const variant = game.settings.get('ars', 'systemVariant');
         const usePsionics = game.settings.get('ars', 'usePsionics'); // #psionic
         const usePsionicsV1 = game.settings.get('ars', 'usePsionicsV1');
         const useExperimental = game.settings.get('ars', 'useExperimental');
+        const isGM = game.user.isGM;
+        document.body.setAttribute('data-user', isGM ? 'gm' : 'player');
         document.body.setAttribute('data-system-variant', variant);
         document.body.classList.toggle('psionics-enabled', usePsionics);
         document.body.classList.toggle('psionics-enabled-v1', usePsionicsV1);
