@@ -1059,12 +1059,14 @@ export class ARSRollDamage extends ARSRollCombat {
             ? this.target.actor.getStatusFormula('damage', '', this.token?.actor)
             : undefined;
 
+        // damage or damage.melee, damage.ranged/etc
+        const attackType = this.attackType == 'damage' ? 'damage' : `damage.${this.attackType}`;
         const triggerTargetFormula = await utilitiesManager.getTriggerFormula(
             this.actor,
             this.targetActor,
             'target',
             '',
-            'damage',
+            attackType,
             this.actionSource ? this.actionSource : this.weapon
         );
         const triggerAttackerFormula = await utilitiesManager.getTriggerFormula(
@@ -1072,7 +1074,7 @@ export class ARSRollDamage extends ARSRollCombat {
             this.actor,
             'attacker',
             '',
-            'damage',
+            attackType,
             this.actionSource
         );
 
@@ -1991,7 +1993,11 @@ export class ARSRollGeneric extends ARSRollCombat {
     async rollGenericCheck() {
         let rollOptions = { rollMode: this.rollMode };
         const roll = await this.roll(rollOptions);
-        this.success = this.checkTarget ? (this.ascending ? roll.total >= this.checkTarget : roll.total <= this.checkTarget) : null;
+        this.success = this.checkTarget
+            ? this.ascending
+                ? roll.total >= this.checkTarget
+                : roll.total <= this.checkTarget
+            : null;
         this.checkDiff = this.checkTarget ? Math.abs(roll.total - this.checkTarget) : null;
         return roll;
     }

@@ -2493,7 +2493,8 @@ export async function getTriggerFormula(
      */
     async function _setFormula(effect, triggerType, details) {
         //attack and damage details.type
-        if (details.type.startsWith('damage') && details.type.startsWith(type)) {
+        // if (details.type.startsWith('damage') && details.type.startsWith(type)) {
+        if (details.type == type) {
             await _updateFormulas(effect, triggerType, details);
         } else if (combatType && details.type.startsWith('attack') && details.type.startsWith(type)) {
             const checkType = `${type}.${combatType}`;

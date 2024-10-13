@@ -124,14 +124,6 @@ export class ARSDamage {
                 'magicpotency',
                 this.weapon
             );
-            // const attackerEffectFormula = await utilitiesManager.getTriggerFormula(
-            //     this?.target?.actor,
-            //     this.token.actor,
-            //     'target',
-            //     '',
-            //     'magicpotency',
-            //     this.weapon
-            // );
             let magicPotencyFormula = targetEffectFormula;
 
             // I dont think there is a situation where attacker should affect potency. It's always the target of the attacker.
