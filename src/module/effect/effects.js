@@ -423,7 +423,7 @@ export async function onManageActiveEffect(event, owner) {
         case 'delete':
             if (await dialogManager.confirm(`Delete <b>${effect.name}</b> effect?`, 'Delete Effect')) {
                 // ! bulk selection support
-                if (window.bulkItemSelection.length) {
+                if (window.bulkItemSelection?.length) {
                     for (const itemId of window.bulkItemSelection) {
                         let effect = owner.effects.get(itemId) ?? null;
                         if (effect) effect.delete();

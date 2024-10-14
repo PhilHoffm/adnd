@@ -1267,15 +1267,15 @@ export class ARSPartyInventoryBrowswer extends Application {
                 const highlight = `item-row-selection-highlight`;
 
                 // finally, push/pop out the id to/from the bulk selection array []
-                if (window.bulkItemSelection.includes(itemIds)) {
-                    window.bulkItemSelection = window.bulkItemSelection.filter((id) => id !== itemIds);
+                if (window.bulkItemSelection?.includes(itemIds)) {
+                    window.bulkItemSelection = window.bulkItemSelection?.filter((id) => id !== itemIds);
                     itemRow.removeClass(highlight);
                 } else {
-                    window.bulkItemSelection.push(itemIds);
+                    window.bulkItemSelection?.push(itemIds);
                     itemRow.addClass(highlight);
                 }
 
-                buttonsBulkActions.toggleClass('enabled', window.bulkItemSelection.length > 0);
+                buttonsBulkActions.toggleClass('enabled', window.bulkItemSelection?.length > 0);
             }
         });
 
