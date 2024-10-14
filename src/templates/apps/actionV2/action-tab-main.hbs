@@ -455,15 +455,15 @@
 {{#includes action.type 'effect||item-effect'}}
     <div class="action-titles">
         <div class="action-header flexrow">
-            <div class="action-effect-title-duration">Duration</div>
-            <div class="action-effect-durationformula">Formula</div>
+            <div class="action-effect-durationformula">Duration Formula</div>
             <div class="action-effect-durationtype">Type</div>
+            <div class="action-effect-application">{{localize 'ARS.actions.apply.self'}}</div>
             <div class="action-effect-visibility">{{localize 'ARS.actions.visibility'}}</div>
         </div>
     </div>
     <div>
         <li class="action-effect-duration flexrow">
-            <div class="action-effect-title-duration"></div>
+
             <div class="action-effect-durationformula">
                 <input type="text" name="effect.duration.formula" value="{{action.effect.duration.formula}}" />
             </div>
@@ -472,6 +472,16 @@
                     {{selectOptions config.actions.durationTypes selected=action.effect.duration.type localize=true}}
                 </select>
             </div>
+
+            {{!-- apply to self --}}
+            <div class="action-effect-durationtype">
+                <label class="ars-switch">
+                    <input type="checkbox" id="applyself" name="effect.system.applyself" checked="{{action.effect.system.applyself}}">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            {{!-- visibility of effect --}}
             <select class="action-effect-visibility" name="effect.system.visibility">
                 {{selectOptions config.actions.effect_visibility selected=action.effect.system.visibility localize=true}}
             </select>

@@ -705,10 +705,17 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
 export async function applyActionEffectHelper(sourceObject, sourceAction) {
     const sourceActor = sourceObject instanceof ARSActor ? sourceObject : undefined;
     const sourceItem = sourceObject instanceof ARSItem ? sourceObject : undefined;
-    // console.log("effects.js applyActionEffectHelper", { sourceActor, sourceAction });
-    const targets = game.user.targets || undefined; // these are "targeted"
-    //const aTargets =canvas.tokens.controlled;      // these are "selected"
+    let targets = game.user.targets || undefined; // these are "targeted"
+    // const aTargets =canvas.tokens.controlled;  // these are "selected"
     // game.actors.tokens[]
+
+    // todo: remove this commend upon confirmation this is good - essentially we have a new bit at the action.effect level that specifies whether to apply to self when no targets - a convienant shortcut
+    const applySelf = sourceAction.effect.system.applyself;
+    if (applySelf && !targets.size) {
+        const selfToken = canvas.tokens.placeables.find((token) => token.actor?.id === sourceActor.id);
+        if (selfToken) game.user.targets.set(selfToken);
+    }
+
     if (sourceActor && targets.size) {
         targets.forEach((target) => {
             // console.log("effects.js applyActionEffectHelper", { target });
