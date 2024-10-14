@@ -3301,7 +3301,8 @@ export async function initCodeMirror(container) {
                 const formattedCode = js_beautify(JSON.stringify(JSON.parse(code), null, 2));
                 cmInstance.setValue(formattedCode);
             } catch (e) {
-                console.error('JSON formatting error:', e);
+                // console.error('JSON formatting error:', e);
+                return false;
             }
             return false;
         });

@@ -82,11 +82,14 @@
                             <option value="surprise">{{localize "ARS.requestedRolls.surprise"}}</option>
                         </select>
                     </div>
+
+                    {{!-- desc --}}
                     <div class="control-group">
+                        <label for="member-dice-desc" data-tooltip="Add a Description Label to the Request">Description</label>
+                        <input id="member-dice-desc" type="text" />
                     </div>
                 </div>
             </div>
-
 
             {{!-- requested rolls --}}
             {{#each this.items as |item id|}}

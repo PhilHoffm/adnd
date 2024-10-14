@@ -1641,6 +1641,7 @@ export class ARSRequestedRolls extends Application {
         const inputDice = html.find('#member-dice-formula');
         const inputCheckTarget = html.find('#member-dice-checktarget');
         const selectDiceRollType = html.find('#member-dice-type');
+        const inputDesc = html.find('#member-dice-desc');
         const btnRequestRolls = html.find('#btn-request-roll');
         const btnRequestRollsClear = html.find('#btn-request-roll-clear');
         const btnCollapsible = html.find('.ars_clps');
@@ -1669,6 +1670,7 @@ export class ARSRequestedRolls extends Application {
             inputDice.val(rrData.dice || '');
             inputCheckTarget.val(rrData.checkTarget || '');
             selectDiceRollType.val(rrData.diceType || '');
+            inputDesc.val(rrData.desc || '');
             rrData.actorIds.forEach((actorId) => {
                 const actor = game.actors.get(actorId);
                 this.selectedActors.push(actor);
@@ -1696,7 +1698,8 @@ export class ARSRequestedRolls extends Application {
                 misc = selectMisc.val(),
                 dice = inputDice.val(),
                 checkTarget = inputCheckTarget.val(),
-                diceType = selectDiceRollType.val();
+                diceType = selectDiceRollType.val(),
+                desc = inputDesc.val();
 
             if (actorIds.includes('all'))
                 actorIds = [...selectActors[0].querySelectorAll('select option:not([value="all"])')]
@@ -1767,6 +1770,7 @@ export class ARSRequestedRolls extends Application {
                 dice,
                 checkTarget,
                 diceType,
+                desc,
                 misc,
                 items,
                 selectedActors,
@@ -1853,16 +1857,17 @@ export class ARSRequestedRolls extends Application {
     }
 
     static async handlePlayerRollRequest(data) {
-        const { ability, save, misc, dice, checkTarget, diceType } = data.rollData;
+        const { ability, save, misc, dice, checkTarget, diceType, desc } = data.rollData;
         const abilityText = game.i18n.localize(ARS.abilityTypes[ability]);
         const saveText = game.i18n.localize(ARS.saveTypes[save]);
         const miscText = misc !== 'none' ? utilitiesManager.capitalize(misc) : null;
-        const sAbility = abilityText ? `<p>${abilityText} Check</p>` : '';
-        const sSave = saveText ? `<p>${saveText} Save</p>` : '';
-        const sSurprise = miscText ? `<p>${miscText}</p>` : '';
+        const sAbility = abilityText ? `<li>${abilityText} Check</li>` : '';
+        const sSave = saveText ? `<li>${saveText} Save</li>` : '';
+        const sSurprise = miscText ? `<li>${miscText}</li>` : '';
         const sCheckTarget = checkTarget ? ` vs. ${checkTarget}` : '';
         const sDicetype = checkTarget ? ` (${diceType})` : '';
-        const sDice = dice ? `<p>Dice Roll: ${dice}${sCheckTarget}${sDicetype}</p>` : '';
+        const sDiceDesc = desc !== '' ? `<h3 style="text-align: center;">${desc}</h3>` : '';
+        const sDice = dice ? `<li>Dice Roll: ${dice}${sCheckTarget}${sDicetype}</li>` : '';
 
         if (game.user.id !== data.ownerId) return;
 
@@ -1874,8 +1879,11 @@ export class ARSRequestedRolls extends Application {
 
         const chatContent = `
             <div>
-                <p>${actor.name} has been requested to roll dice</p>
+                ${sDiceDesc}
+                <p><b>${actor.name}</b> has been requested to <b>roll dice for:</b></p>  
+                <ul>             
                 ${sAbility}${sSave}${sSurprise}${sDice}
+                </ul>
                 <button class="roll-confirm" 
                     data-actor-id="${actor.id}" 
                     data-ability-type="${ability}" 
@@ -1885,6 +1893,7 @@ export class ARSRequestedRolls extends Application {
                     data-check-target="${checkTarget}" 
                     data-dice-type="${diceType}"
                     data-pending-type="${pendingId}"
+                    data-desc="${desc}"
                 >Roll Now</button>
             </div>
         `;
@@ -1921,7 +1930,7 @@ export class ARSRequestedRolls extends Application {
 
     static async confirmRoll(e) {
         // unpack all data
-        const { actorId, abilityType, saveType, miscType, diceFormula, checkTarget, diceType, pendingType } =
+        const { actorId, abilityType, saveType, miscType, diceFormula, checkTarget, diceType, desc, pendingType } =
             e.currentTarget.dataset;
 
         // serialize
@@ -1932,6 +1941,7 @@ export class ARSRequestedRolls extends Application {
             diceFormula: diceFormula !== 'null' ? diceFormula : null,
             checkTarget: checkTarget !== 'null' ? checkTarget : null,
             diceType: diceType !== 'null' ? diceType : null,
+            desc,
             pendingIds: pendingType,
         };
 
@@ -2033,7 +2043,7 @@ export class ARSRequestedRolls extends Application {
             actorId: actor.id,
             ownerId: gmUserId,
             items: results,
-            pending: pendingIds,
+            pending: pendingIds
         };
         if (owners.length) {
             for (let owner of owners) {
