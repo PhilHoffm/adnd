@@ -316,17 +316,17 @@ export async function setHealthStatusMarkers(targetActor) {
                 : targetActor.system.attributes.hp.value <= 0;
         const isUnconscious = !isDead && optionNegativeHP ? targetActor.system.attributes.hp.value <= 0 : false;
         const hasDeathStatus = token.actor.hasStatusEffect('dead');
-        const hasUnconsciousStatus = token.actor.hasStatusEffect('unconscious');
+        const hasUnconsciousStatus = token.actor.hasStatusEffect('dying');
         // find dead status
         const statusDead = CONFIG.statusEffects.find((e) => e.id === 'dead');
-        const effectDead = token.actor && statusDead ? statusDead : CONFIG.controlIcons.defeated;
-        const statusUnconscious = CONFIG.statusEffects.find((e) => e.id === 'unconscious');
-        const effectUnconscious = token.actor && statusUnconscious ? statusUnconscious : undefined;
+        // const effectDead = token.actor && statusDead ? statusDead : CONFIG.controlIcons.defeated;
+        const statusUnconscious = CONFIG.statusEffects.find((e) => e.id === 'dying');
+        // const effectUnconscious = token.actor && statusUnconscious ? statusUnconscious : undefined;
 
         // check to see if they need dead mark or remove dead mark
         // if ((!dead && alreadyDown) || (dead && !alreadyDown)) {
         if ((!hasUnconsciousStatus && isUnconscious) || (hasUnconsciousStatus && !isUnconscious)) {
-            await token.actor.toggleStatusEffect('unconscious', {
+            await token.actor.toggleStatusEffect('dying', {
                 overlay: isUnconscious,
                 active: isUnconscious,
             });
@@ -2493,8 +2493,7 @@ export async function getTriggerFormula(
      */
     async function _setFormula(effect, triggerType, details) {
         //attack and damage details.type
-        // if (details.type.startsWith('damage') && details.type.startsWith(type)) {
-        if (details.type == type) {
+        if (details.type == type || (details.type == 'damage' && type.startsWith('damage.'))) {
             await _updateFormulas(effect, triggerType, details);
         } else if (combatType && details.type.startsWith('attack') && details.type.startsWith(type)) {
             const checkType = `${type}.${combatType}`;
