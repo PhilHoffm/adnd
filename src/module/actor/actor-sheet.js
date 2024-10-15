@@ -1430,7 +1430,7 @@ export class ARSActorSheet extends ActorSheet {
                         )
                     ) {
                         // ! bulk selection support
-                        if (window.bulkItemSelection.length) {
+                        if (window.bulkItemSelection?.length) {
                             for (const itemId of window.bulkItemSelection) {
                                 try {
                                     await this.actor.deleteEmbeddedDocuments('Item', [itemId]);
@@ -2192,7 +2192,7 @@ export class ARSActorSheet extends ActorSheet {
                 'Confirm Delete'
             )
         ) {
-            if (window.bulkItemSelection.length) {
+            if (window.bulkItemSelection?.length) {
                 for (const itemId of window.bulkItemSelection) {
                     try {
                         await this.actor.deleteEmbeddedDocuments('Item', [itemId]);

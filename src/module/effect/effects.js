@@ -423,7 +423,7 @@ export async function onManageActiveEffect(event, owner) {
         case 'delete':
             if (await dialogManager.confirm(`Delete <b>${effect.name}</b> effect?`, 'Delete Effect')) {
                 // ! bulk selection support
-                if (window.bulkItemSelection.length) {
+                if (window.bulkItemSelection?.length) {
                     for (const itemId of window.bulkItemSelection) {
                         let effect = owner.effects.get(itemId) ?? null;
                         if (effect) effect.delete();
@@ -705,10 +705,17 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
 export async function applyActionEffectHelper(sourceObject, sourceAction) {
     const sourceActor = sourceObject instanceof ARSActor ? sourceObject : undefined;
     const sourceItem = sourceObject instanceof ARSItem ? sourceObject : undefined;
-    // console.log("effects.js applyActionEffectHelper", { sourceActor, sourceAction });
-    const targets = game.user.targets || undefined; // these are "targeted"
-    //const aTargets =canvas.tokens.controlled;      // these are "selected"
+    let targets = game.user.targets || undefined; // these are "targeted"
+    // const aTargets =canvas.tokens.controlled;  // these are "selected"
     // game.actors.tokens[]
+
+    // set self at effect level - granular
+    const applySelf = sourceAction.effect.system.applyself;
+    if (applySelf) {
+        const selfToken = canvas.tokens.placeables.find((token) => token.actor?.id === sourceActor.id);
+        if (selfToken) game.user.targets.add(selfToken);
+    }
+
     if (sourceActor && targets.size) {
         targets.forEach((target) => {
             // console.log("effects.js applyActionEffectHelper", { target });

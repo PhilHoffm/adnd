@@ -81,6 +81,9 @@
             },
             "actionItems": "Items",
             "actionsTitle": "Actions",
+            "apply": {
+                "self": "Apply Self"
+            },
             "castshape": {
                 "conetype": "Type",
                 "fillColor": "Color",
