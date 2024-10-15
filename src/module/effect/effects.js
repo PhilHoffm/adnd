@@ -709,9 +709,9 @@ export async function applyActionEffectHelper(sourceObject, sourceAction) {
     // const aTargets =canvas.tokens.controlled;  // these are "selected"
     // game.actors.tokens[]
 
-    // todo: remove this commend upon confirmation this is good - essentially we have a new bit at the action.effect level that specifies whether to apply to self when no targets - a convienant shortcut
+    // set self at effect level - granular
     const applySelf = sourceAction.effect.system.applyself;
-    if (applySelf && !targets.size) {
+    if (applySelf) {
         const selfToken = canvas.tokens.placeables.find((token) => token.actor?.id === sourceActor.id);
         if (selfToken) game.user.targets.add(selfToken);
     }
