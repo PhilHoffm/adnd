@@ -713,7 +713,7 @@ export async function applyActionEffectHelper(sourceObject, sourceAction) {
     const applySelf = sourceAction.effect.system.applyself;
     if (applySelf && !targets.size) {
         const selfToken = canvas.tokens.placeables.find((token) => token.actor?.id === sourceActor.id);
-        if (selfToken) game.user.targets.set(selfToken);
+        if (selfToken) game.user.targets.add(selfToken);
     }
 
     if (sourceActor && targets.size) {
