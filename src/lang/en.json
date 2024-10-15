@@ -791,7 +791,8 @@
         "successAction": {
             "halve": "Half-Damage",
             "none": "Nothing",
-            "remove": "Remove Target"
+            "remove": "Remove Target",
+            "self": "Self Only"
         },
         "tabs": {
             "abilities": "Abilities",

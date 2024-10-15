@@ -128,6 +128,17 @@ export class ARSDice {
                 abilityCheckFormula,
                 true
             );
+        } else if (this.action.successAction == 'self') {
+            // Remove all current targets for the user
+            game.user.targets.forEach((target) => {
+                target.setTarget(false, {
+                    user: game.user,
+                    releaseOthers: false,
+                    groupSelection: true,
+                });
+            });
+            // Set the new target to the actor's token
+            if (this.token) await this.token.setTarget(true, { user: game.user });
         }
 
         if (isSpellSlot) {

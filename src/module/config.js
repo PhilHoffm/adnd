@@ -364,6 +364,7 @@ ARS.successAction = {
     none: 'ARS.successAction.none',
     halve: 'ARS.successAction.halve',
     remove: 'ARS.successAction.remove',
+    self: 'ARS.successAction.self',
 };
 ARS.targetShapeSelection = {
     all: 'ARS.targetShapeSelection.all',
