@@ -547,6 +547,7 @@ ARS.actions.types = {
     melee: 'ARS.actions.type.melee',
     thrown: 'ARS.actions.type.thrown',
     ranged: 'ARS.actions.type.ranged',
+    macro: 'ARS.actions.type.macro'
 };
 ARS.actions.durationTypes = {
     round: 'ARS.actions.duration.type.round',
@@ -650,9 +651,14 @@ ARS.selectEffectKeys = [
         mode: CONST.ACTIVE_EFFECT_MODES.CUSTOM,
         value: '{"type":"heal", "rate":"1", "cycle": "round", "dmgType": "", "formula": "1d4"}',
     },
+    // {
+    //     name: 'special.ongoingproperty',
+    //     mode: CONST.ACTIVE_EFFECT_MODES.CUSTOM,
+    //     value: '{"type":"heal", "rate":"1", "cycle": "round", "dmgType": "", "formula": "1d4", "property": "", "mode": "", "effectLabel": "", "itemId": "", "actorId": ""}',
+    // },
     // { name: "special.status", actionOnly: true, mode: CONST.ACTIVE_EFFECT_MODES.CUSTOM, value: 'blind' },
     { name: 'special.status', mode: CONST.ACTIVE_EFFECT_MODES.CUSTOM, value: 'blind' },
-    { name: 'special.statusimmune', mode: CONST.ACTIVE_EFFECT_MODES.CUSTOM, value: 'sleep,charm, hold' },
+    { name: 'special.statusimmune', mode: CONST.ACTIVE_EFFECT_MODES.CUSTOM, value: 'sleep,charm,hold' },
     { name: 'special.stoneskin', mode: CONST.ACTIVE_EFFECT_MODES.CUSTOM, value: 5 },
     { name: 'special.displacement', mode: CONST.ACTIVE_EFFECT_MODES.CUSTOM, value: '' },
     {

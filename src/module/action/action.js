@@ -114,6 +114,12 @@ export class ARSAction {
         }
         this.id = data.id || foundry.utils.randomID(16);
 
+        // macro and/or script execution as action
+        this.macro = data.macro || {
+            macroId: '',
+            rawScript: ''
+        };
+
         this.#populateFormulaEvals();
     }
 
@@ -347,7 +353,7 @@ export class ARSActionGroup {
         this.actions = new Map(); // Initialize an empty Map to store action details.
 
         // Sort actions based on their sort value to ensure processing order.
-        if (actions.length) actions?.sort((a, b) => a.sort - b.sort);        
+        if (actions.length) actions?.sort((a, b) => a.sort - b.sort);
 
         // Flags to track specific types of actions present in the input.
         let hasMelee = false,
