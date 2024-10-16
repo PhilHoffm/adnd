@@ -1,3 +1,5 @@
-2024/10/13-14:01:42.705 13cac Recovering log #3688
-2024/10/13-14:01:42.765 13cac Delete type=0 #3688
-2024/10/13-14:01:42.765 13cac Delete type=3 #3687
+2024/10/14-08:31:34.459 bac Recovering log #3698
+2024/10/14-08:31:34.459 bac Level-0 table #3700: started
+2024/10/14-08:31:34.480 bac Level-0 table #3700: 5975 bytes OK
+2024/10/14-08:31:34.574 bac Delete type=0 #3698
+2024/10/14-08:31:34.574 bac Delete type=3 #3697

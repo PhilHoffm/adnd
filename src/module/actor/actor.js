@@ -697,7 +697,7 @@ export class ARSActor extends Actor {
                 if (this.type === 'npc' && game.party?.getMembers().length) {
                     game.party.addDefeatedAward(this.getToken());
                 }
-            } else if (!this.hasStatusEffect('unconscious') && unconscious) {
+            } else if (!this.hasStatusEffect('dying') && unconscious) {
                 utilitiesManager.playAudioUnconscious();
             }
             if (game.user.isDM) utilitiesManager.setHealthStatusMarkers(this);
@@ -1142,8 +1142,10 @@ export class ARSActor extends Actor {
         this.backgrounds.forEach((backgroundEntry) => {
             if (backgroundEntry.system.proficiencies.weapon)
                 weaponProfs +=
-                    utilitiesManager.evaluateFormulaValueSync(backgroundEntry.system.proficiencies.weapon, this.getRollData()) ||
-                    0;
+                    utilitiesManager.evaluateFormulaValueSync(
+                        backgroundEntry.system.proficiencies.weapon,
+                        this.getRollData()
+                    ) || 0;
             if (backgroundEntry.system.proficiencies.skill)
                 skillProfs +=
                     utilitiesManager.evaluateFormulaValueSync(backgroundEntry.system.proficiencies.skill, this.getRollData()) ||
@@ -3428,10 +3430,13 @@ export class ARSActor extends Actor {
                         if (details.properties) {
                             if (
                                 (action && typeof action === 'object' && action.properties.length) ||
-                                (sourceItem && (sourceItem?.type === 'spell' || sourceItem.system.attributes?.properties?.length))
+                                (sourceItem &&
+                                    (sourceItem?.type === 'spell' || sourceItem.system.attributes?.properties?.length))
                             ) {
                                 const actionProperties = action?.properties?.map((text) => text.toLowerCase().trim()) || [];
-                                const effectProperties = details.properties?.split(',').map((text) => text.toLowerCase().trim());
+                                const effectProperties = details.properties
+                                    ?.split(',')
+                                    .map((text) => text.toLowerCase().trim());
                                 let itemProperties = [];
                                 // is the sourceItem an actor?
                                 if (sourceItem && sourceItem instanceof ARSActor) {
@@ -3647,7 +3652,10 @@ export class ARSActor extends Actor {
                     const usehpConFormula = classEntry.system.features.hpConFormula ? true : false;
                     const hpBonusConResult =
                         parseInt(
-                            utilitiesManager.evaluateFormulaValueSync(classEntry.system.features.hpConFormula, this.getRollData())
+                            utilitiesManager.evaluateFormulaValueSync(
+                                classEntry.system.features.hpConFormula,
+                                this.getRollData()
+                            )
                         ) || 0;
                     const lastHDLevel = parseInt(classEntry.system.features.lasthitdice) ?? 999;
                     let advancementArray = Object.values(classEntry.system.advancement);
@@ -3818,7 +3826,10 @@ export class ARSActor extends Actor {
                         switch (type) {
                             case 'attack':
                                 // if person is invis and target doesnt see invis then actor gets +2 to hit them
-                                if (this.hasStatusEffect('invisible') && !isSeeInvisibilityEnabled(targetToken.detectionModes)) {
+                                if (
+                                    this.hasStatusEffect('invisible') &&
+                                    !isSeeInvisibilityEnabled(targetToken.detectionModes)
+                                ) {
                                     _updateFormulas(statusName, 2);
                                 }
                                 break;
@@ -4407,7 +4418,8 @@ export class ARSActor extends Actor {
             } else {
                 // create coin item
                 const currencyName =
-                    game.i18n.localize(`ARS.currency.short.${currencyType}`) + ` ${game.i18n.localize('ARS.coins')}` || 'Change';
+                    game.i18n.localize(`ARS.currency.short.${currencyType}`) + ` ${game.i18n.localize('ARS.coins')}` ||
+                    'Change';
                 // currencyWeight is how many to a pound so we divide by 1 (so how much per pound)
                 const currencyWeight = 1 / ARS.currencyWeight[variant];
                 const currencyData = {

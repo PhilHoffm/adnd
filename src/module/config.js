@@ -364,6 +364,7 @@ ARS.successAction = {
     none: 'ARS.successAction.none',
     halve: 'ARS.successAction.halve',
     remove: 'ARS.successAction.remove',
+    self: 'ARS.successAction.self',
 };
 ARS.targetShapeSelection = {
     all: 'ARS.targetShapeSelection.all',
@@ -449,6 +450,7 @@ ARS.weaponDamageTypes = {
     slashing: 'ARS.damageTypes.slashing',
     piercing: 'ARS.damageTypes.piercing',
     bludgeoning: 'ARS.damageTypes.bludgeoning',
+    bleeding: 'ARS.damageTypes.bleeding',
     acid: 'ARS.damageTypes.acid',
     cold: 'ARS.damageTypes.cold',
     fire: 'ARS.damageTypes.fire',
@@ -3007,67 +3009,67 @@ ARS.statusEncumbranceEffects = {
     0: [
         {
             id: 'encumbrance-light',
-            label: 'STATUSEFFECT.encumbrance-light',
-            icon: 'systems/ars/icons/general/encumbrance-light.png',
+            name: 'STATUSEFFECT.encumbrance-light',
+            img: 'systems/ars/icons/general/encumbrance-light.png',
         },
         {
             id: 'encumbrance-moderate',
-            label: 'STATUSEFFECT.encumbrance-moderate',
-            icon: 'systems/ars/icons/general/encumbrance-moderate.png',
+            name: 'STATUSEFFECT.encumbrance-moderate',
+            img: 'systems/ars/icons/general/encumbrance-moderate.png',
         },
         {
             id: 'encumbrance-heavy',
-            label: 'STATUSEFFECT.encumbrance-heavy',
-            icon: 'systems/ars/icons/general/encumbrance-heavy.png',
+            name: 'STATUSEFFECT.encumbrance-heavy',
+            img: 'systems/ars/icons/general/encumbrance-heavy.png',
         },
         {
             id: 'encumbrance-severe',
-            label: 'STATUSEFFECT.encumbrance-severe',
-            icon: 'systems/ars/icons/general/encumbrance-severe.png',
+            name: 'STATUSEFFECT.encumbrance-severe',
+            img: 'systems/ars/icons/general/encumbrance-severe.png',
         },
         {
             id: 'encumbrance-max',
-            label: 'STATUSEFFECT.encumbrance-severe',
-            icon: 'systems/ars/icons/general/encumbrance-severe.png',
+            name: 'STATUSEFFECT.encumbrance-severe',
+            img: 'systems/ars/icons/general/encumbrance-severe.png',
         },
     ],
     1: [
         {
             id: 'encumbrance-light',
-            label: 'STATUSEFFECT.encumbrance-light',
-            icon: 'systems/ars/icons/general/encumbrance-light.png',
+            name: 'STATUSEFFECT.encumbrance-light',
+            img: 'systems/ars/icons/general/encumbrance-light.png',
         },
         {
             id: 'encumbrance-moderate',
-            label: 'STATUSEFFECT.encumbrance-moderate',
-            icon: 'systems/ars/icons/general/encumbrance-moderate.png',
+            name: 'STATUSEFFECT.encumbrance-moderate',
+            img: 'systems/ars/icons/general/encumbrance-moderate.png',
         },
         {
             id: 'encumbrance-heavy',
-            label: 'STATUSEFFECT.encumbrance-heavy',
-            icon: 'systems/ars/icons/general/encumbrance-heavy.png',
+            name: 'STATUSEFFECT.encumbrance-heavy',
+            img: 'systems/ars/icons/general/encumbrance-heavy.png',
         },
         {
             id: 'encumbrance-severe',
-            label: 'STATUSEFFECT.encumbrance-severe',
-            icon: 'systems/ars/icons/general/encumbrance-severe.png',
+            name: 'STATUSEFFECT.encumbrance-severe',
+            img: 'systems/ars/icons/general/encumbrance-severe.png',
         },
         {
             id: 'encumbrance-max',
-            label: 'STATUSEFFECT.encumbrance-severe',
-            icon: 'systems/ars/icons/general/encumbrance-severe.png',
+            name: 'STATUSEFFECT.encumbrance-severe',
+            img: 'systems/ars/icons/general/encumbrance-severe.png',
         },
     ],
     2: [
         {
             id: 'encumbrance-light',
-            label: 'STATUSEFFECT.encumbrance-light',
-            icon: 'systems/ars/icons/general/encumbrance-light.png',
+            name: 'STATUSEFFECT.encumbrance-light',
+            img: 'systems/ars/icons/general/encumbrance-light.png',
         },
         {
             id: 'encumbrance-moderate',
-            label: 'STATUSEFFECT.encumbrance-moderate',
-            icon: 'systems/ars/icons/general/encumbrance-moderate.png',
+            name: 'STATUSEFFECT.encumbrance-moderate',
+            img: 'systems/ars/icons/general/encumbrance-moderate.png',
             changes: [
                 {
                     key: 'system.mods.attack.value',
@@ -3080,8 +3082,8 @@ ARS.statusEncumbranceEffects = {
         },
         {
             id: 'encumbrance-heavy',
-            label: 'STATUSEFFECT.encumbrance-heavy',
-            icon: 'systems/ars/icons/general/encumbrance-heavy.png',
+            name: 'STATUSEFFECT.encumbrance-heavy',
+            img: 'systems/ars/icons/general/encumbrance-heavy.png',
             changes: [
                 {
                     key: 'system.mods.attack.value',
@@ -3097,8 +3099,8 @@ ARS.statusEncumbranceEffects = {
         },
         {
             id: 'encumbrance-severe',
-            label: 'STATUSEFFECT.encumbrance-severe',
-            icon: 'systems/ars/icons/general/encumbrance-severe.png',
+            name: 'STATUSEFFECT.encumbrance-severe',
+            img: 'systems/ars/icons/general/encumbrance-severe.png',
             changes: [
                 {
                     key: 'system.mods.attack.value',
@@ -3114,8 +3116,8 @@ ARS.statusEncumbranceEffects = {
         },
         {
             id: 'encumbrance-max',
-            label: 'STATUSEFFECT.encumbrance-severe',
-            icon: 'systems/ars/icons/general/encumbrance-severe.png',
+            name: 'STATUSEFFECT.encumbrance-severe',
+            img: 'systems/ars/icons/general/encumbrance-severe.png',
             changes: [
                 {
                     key: 'system.mods.attack.value',
@@ -3136,52 +3138,52 @@ ARS.statusEncumbranceEffects = {
 ARS.defaultStatusEffects = [
     {
         id: 'cover-25%',
-        label: 'STATUSEFFECT.cover25',
-        icon: 'systems/ars/icons/svg/shield25.svg',
+        name: 'STATUSEFFECT.cover25',
+        img: 'systems/ars/icons/svg/shield25.svg',
     },
     {
         id: 'cover-50%',
-        label: 'STATUSEFFECT.cover50',
-        icon: 'systems/ars/icons/svg/shield50.svg',
+        name: 'STATUSEFFECT.cover50',
+        img: 'systems/ars/icons/svg/shield50.svg',
     },
     {
         id: 'cover-75%',
-        label: 'STATUSEFFECT.cover75',
-        icon: 'systems/ars/icons/svg/shield75.svg',
+        name: 'STATUSEFFECT.cover75',
+        img: 'systems/ars/icons/svg/shield75.svg',
     },
     {
         id: 'cover-90%',
-        label: 'STATUSEFFECT.cover90',
-        icon: 'systems/ars/icons/svg/shield90.svg',
+        name: 'STATUSEFFECT.cover90',
+        img: 'systems/ars/icons/svg/shield90.svg',
     },
     {
         id: 'concealed-25%',
-        label: 'STATUSEFFECT.concealed25',
+        name: 'STATUSEFFECT.concealed25',
         tint: '#67F13F',
-        icon: 'icons/consumables/plants/dried-leaf-stem-herb-brown.webp',
+        img: 'icons/consumables/plants/dried-leaf-stem-herb-brown.webp',
     },
     {
         id: 'concealed-50%',
-        label: 'STATUSEFFECT.concealed50',
+        name: 'STATUSEFFECT.concealed50',
         tint: '#E59EEC',
-        icon: 'icons/consumables/plants/dried-pointy-stems-brown.webp',
+        img: 'icons/consumables/plants/dried-pointy-stems-brown.webp',
     },
     {
         id: 'concealed-75%',
-        label: 'STATUSEFFECT.concealed75',
+        name: 'STATUSEFFECT.concealed75',
         tint: '#3F72F1',
-        icon: 'icons/consumables/plants/grass-dried-bundle-brown.webp',
+        img: 'icons/consumables/plants/grass-dried-bundle-brown.webp',
     },
     {
         id: 'concealed-90%',
-        label: 'STATUSEFFECT.concealed90',
+        name: 'STATUSEFFECT.concealed90',
         tint: '#F1523F',
-        icon: 'icons/magic/nature/root-vine-barrier-wall-brown.webp',
+        img: 'icons/magic/nature/root-vine-barrier-wall-brown.webp',
     },
     {
         id: 'charge',
-        label: 'STATUSEFFECT.charge',
-        icon: 'icons/creatures/mammals/ox-bull-horned-glowing-orange.webp',
+        name: 'STATUSEFFECT.charge',
+        img: 'icons/creatures/mammals/ox-bull-horned-glowing-orange.webp',
         /**
          * we manage this ourselves in actor.js getStatusFormula()
          * so that the value consistantly works using just the status id
@@ -3207,13 +3209,13 @@ ARS.defaultStatusEffects = [
     },
     {
         id: 'charm',
-        label: 'STATUSEFFECT.charm',
-        icon: 'icons/magic/control/hypnosis-mesmerism-swirl.webp',
+        name: 'STATUSEFFECT.charm',
+        img: 'icons/magic/control/hypnosis-mesmerism-swirl.webp',
     },
     {
         id: 'hold',
-        label: 'STATUSEFFECT.hold',
-        icon: 'icons/magic/control/debuff-energy-hold-pink.webp',
+        name: 'STATUSEFFECT.hold',
+        img: 'icons/magic/control/debuff-energy-hold-pink.webp',
         /**
          * we manage this ourselves in actor.js getStatusFormula()
          * so that the value consistantly works using just the status id
@@ -3234,8 +3236,20 @@ ARS.defaultStatusEffects = [
     },
     {
         id: 'mind',
-        label: 'STATUSEFFECT.mind',
-        icon: 'icons/magic/perception/third-eye-blue-red.webp',
+        name: 'STATUSEFFECT.mind',
+        img: 'icons/magic/perception/third-eye-blue-red.webp',
+    },
+    {
+        id: 'dying',
+        name: 'STATUSEFFECT.dying',
+        img: 'icons/svg/unconscious.svg',
+        changes: [
+            {
+                key: 'special.ongoing',
+                mode: CONST.ACTIVE_EFFECT_MODES.CUSTOM,
+                value: '{"type": "damage","rate": "1","cycle": "round","dmgType": "bleeding",  "formula": "1"}',
+            },
+        ],
     },
 ];
 

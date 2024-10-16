@@ -407,6 +407,7 @@
         "damageTypes": {
             "acid": "Acid",
             "bludgeoning": "Bludgeoning",
+            "bleeding": "bleeding",
             "cold": "Cold",
             "fire": "Fire",
             "force": "Force",
@@ -794,7 +795,8 @@
         "successAction": {
             "halve": "Half-Damage",
             "none": "Nothing",
-            "remove": "Remove Target"
+            "remove": "Remove Target",
+            "self": "Self Only"
         },
         "tabs": {
             "abilities": "Abilities",
@@ -1021,7 +1023,8 @@
         "encumbrance-moderate": "Moderate Encumbrance",
         "encumbrance-severe": "Severe Encumbrance",
         "hold": "Hold",
-        "mind": "Mind"
+        "mind": "Mind",
+        "dying": "Dying"
     },
     "TOKEN.AuraColor": "Color",
     "TOKEN.AuraColorTT": "Color of aura.",
