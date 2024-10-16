@@ -144,7 +144,7 @@
                 "ranged": "Ranged",
                 "thrown": "Thrown",
                 "use": "Use",
-                "macro": "Script"
+                "macro": "Macro"
             },
             "viewsource": "View source of action"
         },
