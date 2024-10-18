@@ -1376,9 +1376,12 @@ export class ARSActorSheet extends ActorSheet {
         );
         if (newValue == undefined) return;
         item.update({ 'system.quantity': newValue });
-        console.warn(`${game.user.name} changed quantity of ${item.name} from ${oldValue} to ${newValue} on ${item.actor.name}`, {
-            item,
-        });
+        console.warn(
+            `${game.user.name} changed quantity of ${item.name} from ${oldValue} to ${newValue} on ${item.actor.name}`,
+            {
+                item,
+            }
+        );
     }
     /**
      *
@@ -1443,7 +1446,9 @@ export class ARSActorSheet extends ActorSheet {
 
                     break;
                 case 'duplicate':
-                    if (
+                    if (item.contains) {
+                        ui.notifications.error(`${item.name} contains items and cannot be duplicated.`);
+                    } else if (
                         await dialogManager.confirm(
                             `<b>Duplicate ${item?.name} ${
                                 item?.system?.itemList?.length ? ' (and its contents)' : ''
@@ -2838,7 +2843,12 @@ export class ARSActorSheet extends ActorSheet {
                 keepId: true,
             });
             if (showitems)
-                await dialogManager.showItems(actor, addAbilitiesIds, `Added the following`, `Items Added (Advancement Change)`);
+                await dialogManager.showItems(
+                    actor,
+                    addAbilitiesIds,
+                    `Added the following`,
+                    `Items Added (Advancement Change)`
+                );
         }
         // remove any abilities we dont have
         if (removeAbilityIds.length) {
@@ -2890,7 +2900,11 @@ export class ARSActorSheet extends ActorSheet {
                 currentRanks[index].thaco < thaco
             )
                 thaco = currentRanks[index].thaco;
-            if (currentRanks[index]?.move !== undefined && currentRanks[index]?.move !== null && currentRanks[index].move > move)
+            if (
+                currentRanks[index]?.move !== undefined &&
+                currentRanks[index]?.move !== null &&
+                currentRanks[index].move > move
+            )
                 move = currentRanks[index].move;
         });
 
@@ -2939,7 +2953,11 @@ export class ARSActorSheet extends ActorSheet {
                     }
 
                     // iterate over each level of spell and add slots in total
-                    for (let spellLevel = 0; spellLevel < Object.values(dataBundle.slots[spellType].value).length; spellLevel++) {
+                    for (
+                        let spellLevel = 0;
+                        spellLevel < Object.values(dataBundle.slots[spellType].value).length;
+                        spellLevel++
+                    ) {
                         // // spell slots will change for this
                         // if (dataBundle.slots[spellType].value[spellLevel] &&
                         //   dataBundle.slots[spellType].value[spellLevel] != currentRanks[maxLevelIndex][spellType][spellLevel]) {
@@ -3009,7 +3027,9 @@ export class ARSActorSheet extends ActorSheet {
                 }
                 // 2e
                 else {
-                    newPSP = generateStartingPSP ? ARSPsionics.getInherentPotential(actor) : ARSPsionics.gainPSPsOnLevelUp(actor);
+                    newPSP = generateStartingPSP
+                        ? ARSPsionics.getInherentPotential(actor)
+                        : ARSPsionics.gainPSPsOnLevelUp(actor);
                     curPSP += newPSP;
                 }
             }
