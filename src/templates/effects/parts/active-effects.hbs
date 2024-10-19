@@ -25,10 +25,10 @@
                             data-effect-uuid="{{effect.uuid}}">
                             <img class="item-image" src="{{effect.img}}" />
                             <div class="item-name effect-name flexrow">
-                                <div class="text-trunc">{{effect.name}}</div>
+                                <div class="text-trunc">{{localize effect.name}}</div>
                             </div>
                             <div class="effect-source text-trunc" data-tooltip="{{effect.parent.name}}">
-                                {{effect.parent.name}}
+                                {{localize effect.parent.name}}
                             </div>
                             {{#if (eq section.type 'temporary')}}
                                 <div class="effect-source text-trunc">{{displayDuration effect}}</div>
