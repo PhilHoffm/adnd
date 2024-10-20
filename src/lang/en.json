@@ -1,5 +1,8 @@
 {
     "ARS": {
+        "EFFECT": {
+            "lastTime": "Last Time"
+        },
         "material": "Material Type",
         "drophere": "<<Drop Action Group Or Object With Actions Here To Copy>>",
         "abilities": "Abilities",
