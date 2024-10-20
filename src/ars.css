@@ -205,6 +205,7 @@ input[name=casting] {
 
 input[disabled]:not([name=formula]) {
   background: #ccc;
+  color: black;
   border: 1px solid var(--color-border-light-tertiary);
 }
 
