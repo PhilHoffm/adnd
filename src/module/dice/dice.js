@@ -223,8 +223,8 @@ export class ARSDice {
         });
 
         // sound triggered using spell sound if configured
-        if (this?.item?.system?.audio?.file) {
-            this.item.playAudio();
+        if (this?.power?.system?.audio?.file) {
+            this.power.playAudio();
         } else {
             this._playAudioCast(true, 'publicroll', false);
         }
@@ -297,6 +297,13 @@ export class ARSDice {
         const powerRolled = await powerCheck.getMods(skipSituational);
         if (!powerRolled) {
             return;
+        }
+
+        // audio
+        if (this?.power?.system?.audio?.file) {
+            this.power.playAudio();
+        } else {
+            this._playAudioCast(true, 'publicroll', false);
         }
 
         return powerCheck.resolvePsychicContest();

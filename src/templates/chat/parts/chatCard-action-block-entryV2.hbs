@@ -197,6 +197,18 @@
                 </button>
             {{/if}}
 
+            {{!-- macros and scripts --}}
+            {{#if (eq action.type 'macro')}}
+                <button class="chatCard-button text-trunc" data-action="action-macro-exec">
+                    <div class="flexrow">
+                        <div class="short-field action-icon">
+                            <img class="" src="{{action.img}}" data-tooltip="{{action.name}}" />
+                        </div>
+                        <div class="center-text text-trunc">{{localize "ARS.actions.type.macro"}}</div>
+                    </div>
+                </button>
+            {{/if}}
+
             {{#includes action.type 'cast||melee||ranged||thrown'}}
                 {{#if (eq action.abilityCheck.type 'none')}}
                     {{!-- Do nothing --}}

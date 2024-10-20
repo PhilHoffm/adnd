@@ -786,8 +786,8 @@ export const registerSystemSettings = function () {
 
     // #psionic
     game.settings.register('ars', 'usePsionics', {
-        name: 'Psionics (BETA)',
-        hint: 'Enable Psionics system core - subject to change in active development',
+        name: 'Psionics',
+        hint: 'Enable Psionics system core',
         scope: 'world',
         config: true,
         default: false,
@@ -803,7 +803,7 @@ export const registerSystemSettings = function () {
 
     game.settings.register('ars', 'usePsionicsV1', {
         name: 'Psionics v1 Behavior',
-        hint: 'Enable v1/0 style mechanics/automation',
+        hint: 'Enable v1/0 style mechanics/automation for core Psionics',
         scope: 'world',
         config: true,
         default: false,
@@ -820,7 +820,7 @@ export const registerSystemSettings = function () {
 
     game.settings.register('ars', 'useExperimental', {
         name: 'Enable Experimental',
-        hint: 'Enable experimental features (various)',
+        hint: 'Enable experimental features (various) as they become available - subject rapid change.',
         scope: 'world',
         config: true,
         default: false,

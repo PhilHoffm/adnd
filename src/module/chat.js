@@ -599,6 +599,23 @@ export async function chatAction(event) {
             }
             break;
 
+        // marco and/or script execution as action!
+        case 'action-macro-exec':
+            {
+                const macroId = sourceAction.macro.macroId || null;
+                const rawScript = sourceAction.macro.rawScript || null;
+
+                // execute macro by id
+                if (macroId) {
+                    const macro = game.macros.get(macroId);
+                    if (macro) macro.execute();
+                }
+
+                // execute raw js
+                if (rawScript) eval(rawScript);
+            }
+            break;
+
         default:
             console.log('item.js chatAction unknown performAction', { performAction });
             break;

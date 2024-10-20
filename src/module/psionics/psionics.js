@@ -758,6 +758,13 @@ export class ARSPsionics {
             // Resolve psychic contest
             await ARSPsionics.broadcastPsionicCombatResults1e(results);
         }
+
+        // audio
+        if (this?.power?.system?.audio?.file) {
+            this.power.playAudio();
+        } else {
+            this._playAudioCast(true, 'publicroll', false);
+        }
     }
 
     static async broadcastPsionicCombatResults1e(results) {
