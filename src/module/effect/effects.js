@@ -40,15 +40,18 @@ export class ARSActiveEffect extends ActiveEffect {
      *
      * @returns schemaData
      */
-    static defineSchema() {
-        const fields = foundry.data.fields;
-        const schemaData = super.defineSchema();
-        schemaData.changes = foundry.utils.mergeObject(schemaData.changes, {
-            isMacro: new fields.BooleanField(),
-            lastTime: new fields.NumberField({ initial: 0, label: 'ARS.EFFECT.lastTime' }),
-        });
-        return schemaData;
-    }
+    //
+    // you cannot override/change system datamodels apparently. This is ignored ;()
+    //
+    // static defineSchema() {
+    //     const fields = foundry.data.fields;
+    //     const schemaData = super.defineSchema();
+    //     schemaData.changes = foundry.utils.mergeObject(schemaData.changes, {
+    //         isMacro: new fields.BooleanField({ initial: false, label: 'ARS.EFFECT.isMacro' }),
+    //         lastTime: new fields.NumberField({ initial: 0, label: 'ARS.EFFECT.lastTime' }),
+    //     });
+    //     return schemaData;
+    // }
     /** @override */
     async _onDelete(options, id) {
         // console.log('effects.js ARSActiveEffect _onDelete', { options, id });
@@ -1013,7 +1016,7 @@ export async function manageEffectExpirations(worldTime) {
                             // store any remaining time that wasn't exact
                             const lastChecked = remaining > 0 ? worldTime - remaining : worldTime;
                             await effect.setFlag('world', flagPath, lastChecked);
-                            change.lastTime = lastChecked;
+                            // change.lastTime = lastChecked;
                             // effect.update({ changes: changes }, { diff: false });
                             // activatedOngoing = true;
                         } else {
@@ -1021,7 +1024,7 @@ export async function manageEffectExpirations(worldTime) {
                         }
                     } //rate > 0
                 }
-                await effect.update({ changes: effect.changes }, { diff: false });
+                // await effect.update({ changes: effect.changes }, { diff: false });
             } // for (const change of effect.changes)
             // if (activatedOngoing)
             // await actor.update({ 'effects': effectsBundle });
