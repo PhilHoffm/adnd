@@ -1734,8 +1734,7 @@ export async function giveCurrency(actor, copperBaseGiven) {
                 // create coin item
                 change[currencyOrder] += Math.ceil(count);
                 const currencyName =
-                    game.i18n.localize(`ARS.currency.short.${currencyOrder}`) + ` ${game.i18n.localize('ARS.coins')}` ||
-                    'Change';
+                    game.i18n.localize(`ARS.currency.short.${currencyOrder}`) + ` ${game.i18n.localize('ARS.coins')}` || 'Change';
                 const currencyWeight = 1 / ARS.currencyWeight[variant];
                 const currencyData = {
                     name: currencyName,
@@ -2029,9 +2028,7 @@ export function findSimilarItem(
     if (
         (itemToMatch.system?.attributes?.type != '' || itemToMatch.system.attributes?.subtype != '') &&
         !matchToType &&
-        !['type', 'subtype'].some((attr) =>
-            attributeTypes.includes(itemToMatch?.system?.attributes?.[attr]?.toLowerCase() ?? '')
-        )
+        !['type', 'subtype'].some((attr) => attributeTypes.includes(itemToMatch?.system?.attributes?.[attr]?.toLowerCase() ?? ''))
     ) {
         return undefined;
     }
@@ -2218,10 +2215,7 @@ export function textAddSimpleMarkup(text) {
     newText = newText.replace(/<p\/>([\w\/]+):/gim, (match, word) => `<h2>${word}</h2>`);
     // replace dice roll strings with inline roll
     // newText = newText.replace(/(\d+)?d(\d+)([+-]\d+)?/gm, (match) => `[[/roll ${match}]]`);
-    newText = newText.replace(
-        /(?<!\[\[?\/roll [^\]]*?)(\d+)?d(\d+)([+-]\d+)?(?![^\[]*?\]?])/gm,
-        (match) => `[[/roll ${match}]]`
-    );
+    newText = newText.replace(/(?<!\[\[?\/roll [^\]]*?)(\d+)?d(\d+)([+-]\d+)?(?![^\[]*?\]?])/gm, (match) => `[[/roll ${match}]]`);
     newText = textAddBoldTags(newText, ARS.markupPhrases);
 
     return newText;
@@ -3339,3 +3333,950 @@ export function isAltActive() {
 export function isShiftActive() {
     return keyboard.isModifierActive(KeyboardManager.MODIFIER_KEYS.SHIFT);
 }
+
+// #region compendium formatter - this turns a compendium with headers into individual pages as well as intelligently sets page title level
+
+window.openCompendiumBuilder = () => {
+    new Dialog({
+        title: 'Format Compendium',
+        content: `
+      <form>
+        <div class="form-group">
+          <label for="journal-id">Enter Journal ID:</label>
+          <input type="text" id="journal-id" name="journal-id" placeholder="Enter Journal Entry ID">
+        </div>
+        <div class="form-group">
+          <label for="start-page-id">Enter Page ID (Optional):</label>
+          <input type="text" id="start-page-id" name="start-page-id" placeholder="Enter Page ID">
+        </div>
+        <div class="form-group">
+          <label for="only-current-page">Process Only This Page:</label>
+          <input type="checkbox" id="only-current-page" name="only-current-page">
+        </div>
+        <div class="form-group">
+          <label for="delete-original-page">Delete Original Page After Processing:</label>
+          <input type="checkbox" id="delete-original-page" name="delete-original-page">
+        </div>
+      </form>
+    `,
+        buttons: {
+            ok: {
+                label: 'Format Compendium',
+                callback: async (html) => {
+                    // Get the entered journal ID, starting page ID, and checkbox values
+                    let journalId = html.find('[name="journal-id"]').val().trim();
+                    let startPageId = html.find('[name="start-page-id"]').val().trim();
+                    let onlyCurrentPage = html.find('[name="only-current-page"]').is(':checked');
+                    let deleteOriginalPage = html.find('[name="delete-original-page"]').is(':checked');
+
+                    // Call the method to process the journal
+                    createPagesFromJournal(journalId, startPageId, onlyCurrentPage, deleteOriginalPage);
+                },
+            },
+            cancel: {
+                label: 'Cancel',
+            },
+        },
+        default: 'ok',
+    }).render(true);
+};
+window.createPagesFromJournal = async function (
+    journalId,
+    startPageId = '',
+    onlyCurrentPage = false,
+    deleteOriginalPage = false
+) {
+    // Get the journal entry by its ID
+    let journal = game.journal.get(journalId);
+
+    if (!journal) {
+        ui.notifications.error(`Journal Entry with ID ${journalId} not found.`);
+        return;
+    }
+
+    const hasPageId = startPageId !== '';
+    let startProcessing = true; // Start immediately if no start page ID is given
+
+    // Loop over each existing page in the journal
+    for (let page of journal.pages.contents) {
+        if (hasPageId && page.id === startPageId) {
+            startProcessing = true;
+        }
+
+        // Skip processing until we reach the start page
+        if (!startProcessing) continue;
+
+        // Create a new page for the current journal page with level 1 title
+        const currentPageTitle = page.name;
+        const newParentPage = await journal.createEmbeddedDocuments('JournalEntryPage', [
+            {
+                name: currentPageTitle,
+                title: { show: true, level: 1 },
+                text: { content: '' }, // No content for the main chapter page, subpages will hold the content
+                type: 'text',
+            },
+        ]);
+
+        console.log(`Created new parent page: ${currentPageTitle} (Level 1)`);
+
+        // Get the content of the page
+        let content = page.text.content || '';
+
+        // Regex to find all H1, H2, H3 and the content until the next tag
+        let sections = content.split(/(<h1[^>]*>.*?<\/h1>|<h2[^>]*>.*?<\/h2>|<h3[^>]*>.*?<\/h3>)/g);
+
+        let currentLevel = 2; // Start creating subpages at level 2 (for H2)
+
+        // Iterate over the sections found by the split
+        for (let i = 0; i < sections.length; i++) {
+            let section = sections[i];
+
+            // Check if the section is an H1, H2, or H3
+            if (section.startsWith('<h1') || section.startsWith('<h2') || section.startsWith('<h3')) {
+                // Extract the title from the H1/H2/H3 tag, stripping out any attributes or inline styles
+                let title = section.replace(/<\/?h[123][^>]*>/g, '').trim();
+
+                // Remove any remaining HTML tags from the title
+                title = title.replace(/<[^>]+>/g, '').trim();
+
+                // Set the level based on whether it's an H1, H2, or H3
+                if (section.startsWith('<h1')) {
+                    currentLevel = 2; // Reset to level 2 when an H1 is encountered
+                } else if (section.startsWith('<h2')) {
+                    currentLevel = 2; // Level 2 for H2
+                } else if (section.startsWith('<h3')) {
+                    currentLevel = 3; // Level 3 for H3
+                }
+
+                // The next section will be the content for this title (i+1)
+                let pageContent = sections[i + 1] || ''; // Get the content after the heading or empty if none
+
+                // Create a new subpage with title and content at the correct level (2 for H2, 3 for H3)
+                await journal.createEmbeddedDocuments('JournalEntryPage', [
+                    {
+                        name: title,
+                        title: { show: true, level: currentLevel },
+                        text: { content: pageContent },
+                        type: 'text',
+                        parent: newParentPage[0].id, // Assign this subpage to the parent page
+                    },
+                ]);
+
+                console.log(`Created subpage with title: ${title} (Level ${currentLevel})`);
+            }
+        }
+
+        // If "Only Process Current Page" is checked, break after processing the current page
+        if (onlyCurrentPage) {
+            if (deleteOriginalPage) {
+                await page.delete(); // Delete the original page
+                console.log(`Deleted original page: ${page.name}`);
+            }
+            break;
+        }
+
+        // If "Delete Original Page After Processing" is checked, delete the original page after processing
+        if (deleteOriginalPage) {
+            await page.delete(); // Delete the original page
+            console.log(`Deleted original page: ${page.name}`);
+        }
+    }
+};
+
+// #endregion
+
+// #region powers bulk creator - look through a compendium journal for powers (within range of powers) and create the powers by parsing the data, as well as setting embed code for description
+
+window.openPowersBuilderDialog = () => {
+    new Dialog({
+        title: 'Create Powers from Journal',
+        content: `
+            <form>
+                <div class="form-group">
+                    <label>Journal ID:</label>
+                    <input type="text" name="journalId" value="agAQF6hmObr1tkw2" />
+                </div>
+                <div class="form-group">
+                    <label>Folder Name:</label>
+                    <input type="text" name="folderName" value="Clairsentience" />
+                </div>
+                <div class="form-group">
+                    <label>Discipline:</label>
+                    <input type="text" name="discipline" value="clairsentience" /> <!-- Default value for discipline -->
+                </div>
+                <div class="form-group">
+                    <label>Compendium ID:</label>
+                    <input type="text" name="compendiumId" value="2e-complete-psionics-handbook.2e-complete-psionics-journals" placeholder="moduleName.packName" /> <!-- Compendium ID field -->
+                </div>
+                <div class="form-group">
+                    <label>Start Page ID (Optional):</label>
+                    <input type="text" name="startPageId" value="gtOOkI0UlwchA9KC" />
+                </div>
+                <div class="form-group">
+                    <label>End Page ID (Optional):</label>
+                    <input type="text" name="endPageId" value="0OINJX2ceOB3Jfnv" />
+                </div>
+            </form>
+        `,
+        buttons: {
+            create: {
+                label: 'Create Powers',
+                callback: (html) => {
+                    const journalId = html.find('[name="journalId"]').val();
+                    const folderName = html.find('[name="folderName"]').val();
+                    const discipline = html.find('[name="discipline"]').val(); // Get the discipline value
+                    const compendiumId = html.find('[name="compendiumId"]').val(); // Get the compendium ID value
+                    const startPageId = html.find('[name="startPageId"]').val();
+                    const endPageId = html.find('[name="endPageId"]').val();
+                    createPowersFromJournal(journalId, folderName, discipline, compendiumId, startPageId, endPageId); // Pass compendiumId as a new parameter
+                },
+            },
+            cancel: {
+                label: 'Cancel',
+            },
+        },
+        default: 'create',
+    }).render(true);
+};
+
+window.createPowersFromJournal = async function (
+    journalId,
+    folderName = 'testing',
+    discipline = 'psychometabolism',
+    compendiumName = '2e-complete-psionics-handbook.2e-complete-psionics-journals', // Use the compendium name instead of a direct journal ID
+    startPageId = '',
+    endPageId = ''
+) {
+    // Get the folder where the items will be stored, or create it if it doesn't exist
+    let folder = game.folders.find((f) => f.name === folderName && f.type === 'Item');
+    if (!folder) {
+        folder = await Folder.create({
+            name: folderName,
+            type: 'Item',
+            parent: null,
+        });
+    }
+
+    console.log('--------------------------------------------- create powers ---------------------------------------------');
+
+    // Load the compendium
+    const compendium = game.packs.get(compendiumName);
+    if (!compendium) {
+        ui.notifications.error(`Compendium with name ${compendiumName} not found.`);
+        return;
+    }
+
+    // Load the Journal Entry from the compendium
+    const journalEntry = await compendium.getDocument(journalId);
+    // const journalEntry = game.journal.get(journalId // world journal version
+    if (!journalEntry) {
+        ui.notifications.error(`Journal Entry with ID ${journalId} not found in the compendium.`);
+        return;
+    }
+
+    const hasStartPageId = startPageId !== '';
+    const hasEndPageId = endPageId !== '';
+
+    let startProcessing = !hasStartPageId; // Start immediately if no start page ID is given
+    let endProcessing = false;
+
+    // Loop through each page of the journal
+    for (let page of journalEntry.pages.contents) {
+        // Skip pages until we reach the start page if startPageId is provided
+        if (hasStartPageId && page.id === startPageId) {
+            startProcessing = true;
+        }
+
+        // Process only if we are in the valid range
+        if (startProcessing && !endProcessing) {
+            const powerName = page.name.trim(); // Use the page title as the power name
+            const pageContent = page.text.content.trim(); // Content of the page
+
+            // Create a DOM parser to turn the HTML into a traversable document
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(pageContent, 'text/html');
+
+            const defaultData = {
+                discipline,
+            };
+
+            const powerData = {
+                name: powerName,
+                type: 'power',
+                img: 'icons/magic/perception/third-eye-blue-red.webp', // Default image path
+                data: defaultData,
+            };
+
+            // Search for an existing world item and update icon/action groups if found
+            const existingPower = game.items.find((i) => i.name === powerName && i.type === 'power');
+            if (existingPower) {
+                // If a matching power is found, copy its img property
+                powerData.img = existingPower.img;
+                powerData.data.actionGroups = existingPower.system.actionGroups;
+                console.log(`Found existing power: ${powerName}. Using img: ${powerData.img}`);
+            }
+
+            let captureDescription = false; // Flag to start capturing description after 'Type' field
+
+            // Parse the content of the page
+            let currentElement = doc.body.firstChild;
+            let descriptionHTML = ''; // For storing the description data
+
+            // Loop through all elements of the page content
+            while (currentElement) {
+                if (currentElement.tagName === 'P') {
+                    const content = currentElement.textContent.trim();
+
+                    if (!captureDescription) {
+                        if (content.startsWith('Power Score:') && !powerData.data.ability) {
+                            // Updated regex to handle space between sign and number (e.g., "- 5")
+                            const match = content.match(/Power Score:\s*(\w+)\s*(-?\s*\d+)?/i);
+                            if (match) {
+                                powerData.data.ability = match[1].toLowerCase();
+                                // Clean up any spaces in the ability modifier (e.g., "- 5" -> "-5")
+                                if (match[2]) {
+                                    powerData.data.abilityMod = parseInt(match[2].replace(/\s+/g, ''), 10);
+                                } else {
+                                    powerData.data.abilityMod = 0;
+                                }
+                            }
+                        }
+
+                        if (content.startsWith('Initial Cost:') && !powerData.data.powercost) {
+                            powerData.data.powercost = parseInt(content.replace('Initial Cost:', '').trim());
+                        }
+
+                        if (content.startsWith('Maintenance Cost:') && !powerData.data.maintenance) {
+                            powerData.data.maintenance = content.replace('Maintenance Cost:', '').trim().toLowerCase();
+                        }
+
+                        if (content.startsWith('Range:') && !powerData.data.range) {
+                            powerData.data.range = content.replace('Range:', '').trim().toLowerCase();
+                        }
+
+                        if (content.startsWith('Preparation Time:') && !powerData.data.prepTime) {
+                            powerData.data.prepTime = content.replace('Preparation Time:', '').trim().toLowerCase();
+                        }
+
+                        if (content.startsWith('Area of Effect:') && !powerData.data.areaOfEffect) {
+                            powerData.data.areaOfEffect = content.replace('Area of Effect:', '').trim().toLowerCase();
+                        }
+
+                        if (content.startsWith('Prerequisite:') && !powerData.data.prerequisites) {
+                            powerData.data.prerequisites = content.replace('Prerequisite:', '').trim().toLowerCase();
+                        }
+
+                        if (content.startsWith('Type:') && !powerData.data.powerCategory) {
+                            powerData.data.powerCategory = content.replace('Type:', '').trim().toLowerCase();
+                            // Once 'Type' is found, start capturing the description
+                            captureDescription = true;
+                        }
+                    }
+                }
+
+                if (captureDescription) {
+                    // Append all remaining content as part of the description
+                    descriptionHTML += currentElement.outerHTML;
+                }
+
+                // Move to the next sibling
+                currentElement = currentElement.nextSibling;
+            }
+
+            // Use the current page to construct the @Embed reference dynamically
+            const embedCode = `@Embed[Compendium.${compendiumName}.JournalEntry.${journalId}.JournalEntryPage.${page.id}]{ }`;
+
+            // Set the description to be the @Embed reference
+            powerData.data.description = embedCode;
+            powerData.data.actionGroups = [
+                {
+                    name: powerData.name,
+                    description: '',
+                    actions: [
+                        {
+                            sort: 0,
+                            name: powerData.name,
+                            type: 'cast',
+                            saveCheck: {
+                                formula: '',
+                                type: 'none',
+                            },
+                            successAction: 'none'
+                        },
+                        {
+                            sort: 1,
+                            name: powerData.name,
+                            type: 'effect',
+                            targeting: '',
+                            successAction: '',
+                            formula: '',
+                            otherdmg: [],
+                            effectList: [],
+                            effect: {
+                                duration: {
+                                    formula: '',
+                                    type: 'round',
+                                },
+                                changes: [
+                                    {
+                                        key: 'special.status',
+                                        mode: 0,
+                                        value: powerData.name,
+                                    },
+                                ],
+                                system: {
+                                    applyself: true,
+                                    visibility: 'default',
+                                },
+                            },
+                        },
+                    ],
+                },
+            ];
+
+            // Create the item in Foundry VTT inside the folder
+            const newPower = await Item.create({
+                name: powerData.name,
+                type: 'power',
+                img: powerData.img, // Set image based on matching item or default
+                hasDescription: true,
+                system: powerData.data,
+                folder: folder.id, // Store the item inside the folder
+            });
+
+            // If you want to save this item into a specific compendium, import it into the compendium
+            // const targetCompendium = game.packs.get(compendiumName);
+            // if (targetCompendium) {
+            //     await targetCompendium.importDocument(newItem);
+            //     console.log(`Item '${powerData.name}' saved to compendium '${compendiumName}'`);
+            // } else {
+            //     console.log(`Compendium '${compendiumName}' not found. Item saved to folder instead.`);
+            // }
+
+            // Mark the end of processing if this is the end page
+            if (hasEndPageId && page.id === endPageId) {
+                endProcessing = true;
+            }
+        }
+    }
+};
+
+// update all powers for the complete psionics
+window.updateAllPowers = () => {
+    window.createPowersFromJournal(
+        'agAQF6hmObr1tkw2',
+        'Clairsentience',
+        'clairsentience',
+        '2e-complete-psionics-handbook.2e-complete-psionics-journals',
+        'gtOOkI0UlwchA9KC',
+        '0OINJX2ceOB3Jfnv'
+    );
+
+    window.createPowersFromJournal(
+        'agAQF6hmObr1tkw2',
+        'Psychokinesis',
+        'psychokinesis',
+        '2e-complete-psionics-handbook.2e-complete-psionics-journals',
+        '0OINJX2ceOB3Jfnv',
+        '7uVcA3JiEzVEUacp'
+    );
+
+    window.createPowersFromJournal(
+        'agAQF6hmObr1tkw2',
+        'Psychometabolism',
+        'psychometabolism',
+        '2e-complete-psionics-handbook.2e-complete-psionics-journals',
+        '7uVcA3JiEzVEUacp',
+        'eUkH8RoalU7G7dot'
+    );
+
+    window.createPowersFromJournal(
+        'agAQF6hmObr1tkw2',
+        'Psychoportation',
+        'psychoportation',
+        '2e-complete-psionics-handbook.2e-complete-psionics-journals',
+        'eUkH8RoalU7G7dot',
+        'Sk4SGkbR9mI2mSwg'
+    );
+
+    window.createPowersFromJournal(
+        'agAQF6hmObr1tkw2',
+        'Telepathy',
+        'telepathy',
+        '2e-complete-psionics-handbook.2e-complete-psionics-journals',
+        'Sk4SGkbR9mI2mSwg',
+        'z1mRmyEg7HDcTl6F'
+    );
+
+    window.createPowersFromJournal(
+        'agAQF6hmObr1tkw2',
+        'Metapsionics',
+        'metapsionics',
+        '2e-complete-psionics-handbook.2e-complete-psionics-journals',
+        'z1mRmyEg7HDcTl6F',
+        'Z11NCUXzkmgJmSo3'
+    );
+};
+
+window.deletePowersInCompendium = async (compendiumName = `2e-complete-psionics-handbook.2e-complete-psionics-items`) => {
+    // Get the compendium
+    const compendium = game.packs.get(compendiumName);
+    if (!compendium) {
+        ui.notifications.error(`Compendium with name '${compendiumName}' not found.`);
+        return;
+    }
+
+    // Unlock the compendium to make it editable
+    if (compendium.locked) {
+        await compendium.configure({ locked: false });
+    }
+
+    // Load all documents in the compendium
+    const content = await compendium.getDocuments();
+
+    // Filter items that are of type 'power'
+    const powersToDelete = content.filter((item) => item.type === 'power');
+
+    // If there are no powers, exit the function
+    if (powersToDelete.length === 0) {
+        console.log(`No 'power' items found in compendium '${compendiumName}'.`);
+        return;
+    }
+
+    // Loop through each power and delete it
+    for (let power of powersToDelete) {
+        await power.delete();
+        console.log(`Deleted power: ${power.name}`);
+    }
+
+    console.log(`Deleted ${powersToDelete.length} 'power' items from compendium '${compendiumName}'.`);
+};
+
+// #endregion
+
+// #region NPC importer -- see notes for speciic structure the data needs to be in
+
+// call from macro
+window.openNPCCreationDialog = () => {
+    // Create the dialog structure
+    new Dialog({
+        title: 'Create NPC from Journal',
+        content: `
+            <form>
+                <div class="form-group">
+                    <label for="journalId">Journal ID:</label>
+                    <input type="text" id="journalId" name="journalId" value="agAQF6hmObr1tkw2" placeholder="Enter Journal ID" required/>
+                </div>
+                <div class="form-group">
+                    <label for="folderName">Folder Name:</label>
+                    <input type="text" id="folderName" name="folderName" placeholder="Enter Folder Name" value="" />
+                </div>
+                <div class="form-group">
+                    <label for="compendiumName">Compendium Name:</label>
+                    <input type="text" id="compendiumName" name="compendiumName" placeholder="Enter Compendium Name" value="2e-complete-psionics-handbook.2e-complete-psionics-journals" required/>
+                </div>
+                <div class="form-group">
+                    <label for="startPageId">Start Page ID (optional):</label>
+                    <input type="text" id="startPageId" name="startPageId" value="5eKh6j8uuAfZwBug" placeholder="Enter Start Page ID"/>
+                </div>
+                <div class="form-group">
+                    <label for="endPageId">End Page ID (optional):</label>
+                    <input type="text" id="endPageId" name="endPageId" placeholder="Enter End Page ID"/>
+                </div>
+            </form>
+        `,
+        buttons: {
+            submit: {
+                icon: '<i class="fas fa-check"></i>',
+                label: 'Create NPC',
+                callback: async (html) => {
+                    const journalId = html.find('[name="journalId"]').val();
+                    const folderName = html.find('[name="folderName"]').val() || 'testing';
+                    const compendiumName = html.find('[name="compendiumName"]').val();
+                    const startPageId = html.find('[name="startPageId"]').val() || '';
+                    const endPageId = html.find('[name="endPageId"]').val() || '';
+
+                    if (journalId && compendiumName) {
+                        // Call the method to create the NPC from the journal entry
+                        await createNPCFromJournal(journalId, folderName, compendiumName, startPageId, endPageId);
+                        ui.notifications.info('NPC creation process has started.');
+                    } else {
+                        ui.notifications.error('Please enter both the Journal ID and Compendium Name.');
+                    }
+                },
+            },
+            cancel: {
+                icon: '<i class="fas fa-times"></i>',
+                label: 'Cancel',
+            },
+        },
+        default: 'submit',
+        close: () => {
+            console.log('NPC creation dialog closed');
+        },
+    }).render(true);
+};
+
+// main converter
+window.createNPCFromJournal = async function (
+    journalId,
+    folderName = 'testing',
+    compendiumName = '2e-complete-psionics-handbook.2e-complete-psionics-journals',
+    startPageId = '',
+    endPageId = ''
+) {
+    // Get the folder where the actor will be stored, or create it if it doesn't exist
+    let folder = game.folders.find((f) => f.name === folderName && f.type === 'Actor');
+    if (!folder) {
+        folder = await Folder.create({
+            name: folderName,
+            type: 'Actor',
+            parent: null,
+        });
+    }
+
+    // Load the compendium
+    const compendium = game.packs.get(compendiumName);
+    if (!compendium) {
+        ui.notifications.error(`Compendium with name ${compendiumName} not found.`);
+        return;
+    }
+
+    // Load the Journal Entry from the compendium
+    const journalEntry = await compendium.getDocument(journalId);
+    if (!journalEntry) {
+        ui.notifications.error(`Journal Entry with ID ${journalId} not found in the compendium.`);
+        return;
+    }
+
+    const hasStartPageId = startPageId !== '';
+    const hasEndPageId = endPageId !== '';
+
+    let startProcessing = !hasStartPageId; // Start immediately if no start page ID is given
+    let endProcessing = false;
+
+    // Loop through each page of the journal
+    for (let page of journalEntry.pages.contents) {
+        // Skip pages until we reach the start page if startPageId is provided
+        if (hasStartPageId && page.id === startPageId) {
+            startProcessing = true;
+        }
+
+        // Process only if we are in the valid range
+        if (startProcessing && !endProcessing) {
+            const pageContent = page.text.content.trim(); // Content of the page
+
+            // Create a DOM parser to turn the HTML into a traversable document
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(pageContent, 'text/html');
+
+            // Extract stats
+            const statBlock = doc.querySelectorAll('.npc-statblock p');
+            let npcStats = {};
+            statBlock.forEach((stat) => {
+                const statName = stat.querySelector('strong').getAttribute('data-statname');
+                const statValue = stat.querySelector('strong').getAttribute('data-statvalue');
+                npcStats[statName] = statValue;
+            });
+
+            if (!statBlock.length) continue;
+
+            // Parse NPC stats into variables, cleaning up values where necessary
+            const climate = (npcStats['CLIMATE/TERRAIN'] || 'Unknown').replace(/\[\[\/r\s*|\]\]/g, '').trim();
+            const frequency = (npcStats['FREQUENCY'] || 'Unknown').replace(/\[\[\/r\s*|\]\]/g, '').trim();
+            const organization = (npcStats['ORGANIZATION'] || 'Unknown').replace(/\[\[\/r\s*|\]\]/g, '').trim();
+            const activity = (npcStats['ACTIVITY CYCLE'] || 'Unknown').replace(/\[\[\/r\s*|\]\]/g, '').trim();
+            const diet = (npcStats['DIET'] || 'Unknown').replace(/\[\[\/r\s*|\]\]/g, '').trim();
+            const intelligence = (npcStats['INTELLIGENCE'] || 'Unknown').replace(/\[\[\/r\s*|\]\]/g, '').trim();
+            const treasureType = (npcStats['TREASURE'] || 'None').replace(/\[\[\/r\s*|\]\]/g, '').trim();
+            const alignment = (npcStats['ALIGNMENT'] || 'Neutral').replace(/\[\[\/r\s*|\]\]/g, '').trim();
+            const numberAppearing = (npcStats['No. APPEARING'] || '1').replace(/\[\[\/r\s*|\]\]/g, '').trim();
+            let acValue = parseInt((npcStats['ARMOR CLASS'] || '10').replace(/\D/g, '').trim()); // Removing non-digits for AC
+            if (isNaN(acValue)) acValue = 10;
+
+            const movement = (npcStats['MOVEMENT'] || '0').replace(/\[\[\/r\s*|\]\]/g, '').trim();
+            const hitdice = (npcStats['HIT DICE'] || '1').replace(/\[\[\/r\s*|\]\]/g, '').trim();
+            let thaco = parseInt((npcStats['THAC0'] || '20').replace(/\D/g, '').trim()); // Removing non-digits
+            if (isNaN(thaco)) thaco = 10;
+            const numberAttacks = parseInt((npcStats['NO. OF ATTACKS'] || '1').replace(/\D/g, '').trim());
+            const damage = (npcStats['DAMAGE/ATTACK'] || '1d6').replace(/\[\[\/r\s*|\]\]/g, '').trim();
+            const specialAttacks = (npcStats['SPECIAL ATTACKS'] || 'None').replace(/\[\[\/r\s*|\]\]/g, '').trim();
+            const specialDefenses = (npcStats['SPECIAL DEFENSES'] || 'None').replace(/\[\[\/r\s*|\]\]/g, '').trim();
+            const magicresist = (npcStats['MAGIC RESISTANCE'] || 'None').replace(/\[\[\/r\s*|\]\]/g, '').trim();
+            const size = (npcStats['SIZE'] || 'Medium').replace(/\[\[\/r\s*|\]\]/g, '').trim();
+            const morale = (npcStats['MORALE'] || 'Steady').replace(/\[\[\/r\s*|\]\]/g, '').trim();
+            const xp = parseInt((npcStats['XP VALUE'] || '0').replace(/\D/g, '').trim()); // Removing non-digits for XP
+
+            // Create a description embed
+            const embedCode = `@Embed[Compendium.${compendiumName}.JournalEntry.${journalId}.JournalEntryPage.${page.id}]{ }`;
+
+            // Use the page title as the name of the NPC
+            const npcName = page.name || 'Unnamed NPC'; // Fetch the page title or use a fallback
+
+            // Set up actor data with parsed stats
+            const npcData = {
+                name: npcName, // Page title used as the name
+                type: 'npc',
+                img: 'icons/svg/mystery-man.svg', // Default image
+                system: {
+                    attributes: {
+                        ac: { value: acValue },
+                        hp: {
+                            max: 0,
+                            value: 0,
+                        },
+                        movement: { value: movement },
+                        thaco: { value: thaco },
+                    },
+                    climate: climate,
+                    frequency: frequency,
+                    organization: organization,
+                    activity: activity,
+                    diet: diet,
+                    intelligence: intelligence,
+                    treasureType: treasureType,
+                    numberAppearing: numberAppearing,
+                    numberAttacks: numberAttacks,
+                    damage: damage, // Parsed damage string without the [[/r...]] formula
+                    specialAttacks: specialAttacks,
+                    specialDefenses: specialDefenses,
+                    magicresist: magicresist,
+                    size: size,
+                    morale: morale,
+                    xp: {
+                        value: xp,
+                    },
+                    hitdice: hitdice,
+                    details: {
+                        alignment: alignment,
+                        biography: { value: embedCode, public: true },
+                    },
+                },
+                folder: folder.id, // Store the actor inside the folder
+            };
+
+            // Create the actor in Foundry VTT
+            await Actor.create(npcData);
+
+            // Mark the end of processing if this is the end page
+            if (hasEndPageId && page.id === endPageId) {
+                endProcessing = true;
+            }
+        }
+    }
+};
+
+// npc pages should be formatted like this - use AI to help parse your page into the following structure
+const samppleNPC_HTML = `
+<div class="npc-statblock">
+    <p><strong data-statname="CLIMATE/TERRAIN" data-statvalue="Any/Below ground">CLIMATE/TERRAIN:</strong> Any/Below ground</p>
+    <p><strong data-statname="FREQUENCY" data-statvalue="Very rare">FREQUENCY:</strong> Very rare</p>
+    <p><strong data-statname="ORGANIZATION" data-statvalue="Family">ORGANIZATION:</strong> Family</p>
+    <p><strong data-statname="ACTIVITY CYCLE" data-statvalue="Night">ACTIVITY CYCLE:</strong> Night</p>
+    <p><strong data-statname="DIET" data-statvalue="Psionic energy">DIET:</strong> Psionic energy</p>
+    <p><strong data-statname="INTELLIGENCE" data-statvalue="Animal (1)">INTELLIGENCE:</strong> Animal (1)</p>
+    <p><strong data-statname="TREASURE" data-statvalue="Nil">TREASURE:</strong> Nil</p>
+    <p><strong data-statname="ALIGNMENT" data-statvalue="Neutral">ALIGNMENT:</strong> Neutral</p>
+    <p><strong data-statname="No. APPEARING" data-statvalue="1-3">No. APPEARING:</strong> 1-3</p>
+    <p><strong data-statname="ARMOR CLASS" data-statvalue="9">ARMOR CLASS:</strong> 9</p>
+    <p><strong data-statname="MOVEMENT" data-statvalue="1, Br 3">MOVEMENT:</strong> 1, Br 3</p>
+    <p><strong data-statname="HIT DICE" data-statvalue="1 hp">HIT DICE:</strong> 1 hp</p>
+    <p><strong data-statname="THAC0" data-statvalue="Nil">THAC0:</strong> Nil</p>
+    <p><strong data-statname="NO. OF ATTACKS" data-statvalue="Nil">NO. OF ATTACKS:</strong> Nil</p>
+    <p><strong data-statname="DAMAGE/ATTACK" data-statvalue="Nil">DAMAGE/ATTACK:</strong> Nil</p>
+    <p><strong data-statname="SPECIAL ATTACKS" data-statvalue="Psionic">SPECIAL ATTACKS:</strong> Psionic</p>
+    <p><strong data-statname="SPECIAL DEFENSES" data-statvalue="Psionic">SPECIAL DEFENSES:</strong> Psionic</p>
+    <p><strong data-statname="MAGIC RESISTANCE" data-statvalue="Nil">MAGIC RESISTANCE:</strong> Nil</p>
+    <p><strong data-statname="SIZE" data-statvalue="T (3">SIZE:</strong> T (3" long)</p>
+    <p><strong data-statname="MORALE" data-statvalue="Unsteady (5-7)">MORALE:</strong> Unsteady (5-7)</p>
+    <p><strong data-statname="XP VALUE" data-statvalue="35">XP VALUE:</strong> 35</p>
+</div>
+<div class="npc-description">
+    <p><br /><strong>Description</strong></p>
+    <p>
+        <!-- no headers in here -->
+    </p>
+</div>
+<p></p>
+`;
+
+// #endregion
+
+// #region page content fixer skeleton - not implemented - just here to help guide
+
+window.pageDataFixer = async function (
+    journalId,
+    compendiumName = '2e-complete-psionics-handbook.2e-complete-psionics-journals', // Use the compendium name instead of a direct journal ID
+    startPageId = '',
+    endPageId = ''
+) {
+    // Load the compendium
+    const compendium = game.packs.get(compendiumName);
+    if (!compendium) {
+        ui.notifications.error(`Compendium with name ${compendiumName} not found.`);
+        return;
+    }
+
+    // Load the Journal Entry from the compendium
+    const journalEntry = await compendium.getDocument(journalId);
+    if (!journalEntry) {
+        ui.notifications.error(`Journal Entry with ID ${journalId} not found in the compendium.`);
+        return;
+    }
+
+    const hasStartPageId = startPageId !== '';
+    const hasEndPageId = endPageId !== '';
+
+    let startProcessing = !hasStartPageId; // Start immediately if no start page ID is given
+    let endProcessing = false;
+
+    // Loop through each page of the journal
+    for (let page of journalEntry.pages.contents) {
+        // Skip pages until we reach the start page if startPageId is provided
+        if (hasStartPageId && page.id === startPageId) {
+            startProcessing = true;
+        }
+
+        // Process only if we are in the valid range
+        if (startProcessing && !endProcessing) {
+            const pageContent = page.text.content.trim(); // Content of the page
+
+            // Create a DOM parser to turn the HTML into a traversable document
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(pageContent, 'text/html');
+
+            // Parse the content of the page
+            let currentElement = doc.body.firstChild;
+
+            // Loop through all elements of the page content
+            while (currentElement) {
+                if (currentElement.tagName === 'P') {
+                    const content = currentElement.textContent.trim();
+                    // do things with content here
+                }
+
+                // Move to the next sibling
+                currentElement = currentElement.nextSibling;
+            }
+
+            // Mark the end of processing if this is the end page
+            if (hasEndPageId && page.id === endPageId) {
+                endProcessing = true;
+            }
+        }
+    }
+};
+
+// #endregion
+
+// #region misc
+
+window.outputPackName = () => {
+    game.packs.forEach((pack) => {
+        console.log(`Compendium Name: ${pack.metadata.label} (ID: ${pack.collection})`);
+    });
+};
+
+// #endregion
+
+// #region psionic specific tools
+
+window.generatePowerSummary = async () => {
+    window.powerSummaryHtmlOutput = ''; // Initialize the global variable to store the HTML output
+
+    // Load the compendium
+    let compendium = game.packs.get('2e-complete-psionics-handbook.2e-complete-psionics-items'); // Use the actual compendium name
+    if (!compendium) {
+        ui.notifications.error('Compendium not found');
+        return;
+    }
+
+    // Load all items from the compendium
+    let items = await compendium.getDocuments();
+
+    // Filter items that are of type 'power'
+    let powers = items.filter((item) => item.type === 'power');
+
+    // Group powers by discipline and by sciences/devotions
+    let groupedPowers = powers.reduce((grouped, power) => {
+        let discipline = power.system.discipline || 'Unknown Discipline'; // Replace with your field name
+        let category = power.system.powerCategory || 'devotion'; // Assume devotions if not specified
+
+        // Initialize the discipline object if it doesn't exist
+        if (!grouped[discipline]) {
+            grouped[discipline] = { sciences: [], devotions: [] };
+        }
+
+        // Add power to the appropriate category
+        if (category === 'science') {
+            grouped[discipline].sciences.push(power);
+        } else {
+            grouped[discipline].devotions.push(power);
+        }
+
+        return grouped;
+    }, {});
+
+    // Generate HTML structure, sorting disciplines alphabetically
+    let html = '';
+
+    Object.keys(groupedPowers)
+        .sort() // Sort disciplines alphabetically
+        .forEach((discipline) => {
+            // Add discipline title
+            html += `<br><h2>${discipline.toUpperCase()}</h2>`;
+
+            // Add sciences table if there are any
+            if (groupedPowers[discipline].sciences.length > 0) {
+                html += `<h3>Sciences</h3>`;
+                html += buildTable(groupedPowers[discipline].sciences);
+            }
+
+            // Add devotions table if there are any
+            if (groupedPowers[discipline].devotions.length > 0) {
+                html += `<h3>Devotions</h3>`;
+                html += buildTable(groupedPowers[discipline].devotions);
+            }
+        });
+
+    // Store the complete HTML in the global variable for external use
+    window.powerSummaryHtmlOutput = `${html}`;
+
+    // Send the HTML to chat
+    ChatMessage.create({
+        content: window.powerSummaryHtmlOutput,
+        speaker: ChatMessage.getSpeaker(),
+    });
+
+    // Helper function to build a table for a group of powers
+    function buildTable(powers) {
+        let tableHTML = `<table border="1">
+             <tr>
+                 <th>Power</th>
+                 <th>Score</th>
+                 <th>Maintain</th>
+                 <th>Range</th>
+                 <th>Prep</th>
+                 <th>Area of Effect</th>
+             </tr>`;
+
+        powers.forEach((power) => {
+            const powerScore = `${power.system.ability} ${power.system.abilityMod}`;
+            tableHTML += `<tr>
+                 <td>${power.name}</td>
+                 <td>${powerScore}</td>
+                 <td>${power.system.maintenance || 'n/a'}</td>
+                 <td>${power.system.range || 'n/a'}</td>
+                 <td>${power.system.prepTime || 'n/a'}</td>
+                 <td>${power.system.areaOfEffect || 'n/a'}</td>
+             </tr>`;
+        });
+
+        tableHTML += `</table>`;
+
+        // Append the generated table to the global HTML output
+        window.powerSummaryHtmlOutput += tableHTML;
+
+        return tableHTML;
+    }
+};
