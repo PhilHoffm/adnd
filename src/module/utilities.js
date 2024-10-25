@@ -3701,7 +3701,7 @@ window.createPowersFromJournal = async function (
                                 formula: '',
                                 type: 'none',
                             },
-                            successAction: 'none'
+                            successAction: 'none',
                         },
                         {
                             sort: 1,
@@ -3735,14 +3735,18 @@ window.createPowersFromJournal = async function (
             ];
 
             // Create the item in Foundry VTT inside the folder
-            const newPower = await Item.create({
-                name: powerData.name,
-                type: 'power',
-                img: powerData.img, // Set image based on matching item or default
-                hasDescription: true,
-                system: powerData.data,
-                folder: folder.id, // Store the item inside the folder
-            });
+            const name = powerData.name;
+
+            if (!/Devotions|Sciences|Chapter/.test(name)) {
+                const newPower = await Item.create({
+                    name: powerData.name,
+                    type: 'power',
+                    img: powerData.img, // Set image based on matching item or default
+                    hasDescription: true,
+                    system: powerData.data,
+                    folder: folder.id, // Store the item inside the folder
+                });
+            }
 
             // If you want to save this item into a specific compendium, import it into the compendium
             // const targetCompendium = game.packs.get(compendiumName);
