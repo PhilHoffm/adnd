@@ -549,7 +549,7 @@ ARS.actions.types = {
     melee: 'ARS.actions.type.melee',
     thrown: 'ARS.actions.type.thrown',
     ranged: 'ARS.actions.type.ranged',
-    macro: 'ARS.actions.type.macro'
+    macro: 'ARS.actions.type.macro',
 };
 ARS.actions.durationTypes = {
     round: 'ARS.actions.duration.type.round',
@@ -568,6 +568,7 @@ ARS.actions.effect_modes = {
 
 ARS.actions.effect_visibility = {
     default: 'ARS.actions.effect_visibility.default',
+    always: 'ARS.actions.effect_visibility.always',
     owner: 'ARS.actions.effect_visibility.owner',
     gmonly: 'ARS.actions.effect_visibility.gmonly',
 };

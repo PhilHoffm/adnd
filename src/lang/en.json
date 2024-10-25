@@ -1,5 +1,9 @@
 {
     "ARS": {
+        "EFFECT": {
+            "lastTime": "Last Time",
+            "isMacro": "Macro"
+        },
         "material": "Material Type",
         "drophere": "<<Drop Action Group Or Object With Actions Here To Copy>>",
         "abilities": "Abilities",
@@ -107,6 +111,7 @@
             },
             "effect_visibility": {
                 "default": "Default",
+                "always": "Always",
                 "owner": "Owner",
                 "gmonly": "GM Only"
             },

@@ -35,6 +35,23 @@ export class ARSActiveEffect extends ActiveEffect {
     //     return super._preUpdate(data, options, userId);
     // }
 
+    /**
+     * Insert isMacro and lastTime into the changes.* fields
+     *
+     * @returns schemaData
+     */
+    //
+    // you cannot override/change system datamodels apparently. This is ignored ;()
+    //
+    // static defineSchema() {
+    //     const fields = foundry.data.fields;
+    //     const schemaData = super.defineSchema();
+    //     schemaData.changes = foundry.utils.mergeObject(schemaData.changes, {
+    //         isMacro: new fields.BooleanField({ initial: false, label: 'ARS.EFFECT.isMacro' }),
+    //         lastTime: new fields.NumberField({ initial: 0, label: 'ARS.EFFECT.lastTime' }),
+    //     });
+    //     return schemaData;
+    // }
     /** @override */
     async _onDelete(options, id) {
         // console.log('effects.js ARSActiveEffect _onDelete', { options, id });
@@ -137,6 +154,7 @@ export class ARSActiveEffect extends ActiveEffect {
                 case 'gmonly':
                     canSee = game.user.isGM;
                     break;
+                // 'always' falls through here to be true
                 default:
                     canSee = true;
                     break;
@@ -521,7 +539,8 @@ export function getEffectsByChangesKey(keymatch, effects) {
  */
 export async function applyActionEffect(sourceObject, targetToken, action, chatUser = game.user.id) {
     // console.log('effects.js applyActionEffect ', { sourceObject, targetToken, action, chatUser });
-    const sourceActor = sourceObject instanceof ARSActor ? sourceObject : undefined;
+    const sourceActor = sourceObject instanceof ARSActor ? sourceObject : sourceObject.actor;
+    // const sourceToken = sourceObject instanceof ARSToken ? sourceObject : sourceObject.getToken();
     const sourceItem = sourceObject instanceof ARSItem ? sourceObject : undefined;
     /**
      *
@@ -630,6 +649,17 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
 
     // let newChanges = action.effect.changes; // loop through changes, update key/value looking for evaluation of things like "[1d8]" or [@system.abilities.str.value/2] sorta things.
     const targetOfEffect = targetToken?.actor || sourceItem;
+    let canSee = action.effect.system.visibility;
+    // if npc and effect visibility set to default, we hide it
+    if ((canSee == '' || canSee == 'default') && sourceActor.type == 'npc' && targetToken?.actor?.type == 'character') {
+        canSee = 'owner';
+    }
+    const systemData = foundry.utils.duplicate(action.effect?.system) ?? {};
+    //store source uuid on effect
+    systemData.source = sourceObject?.uuid;
+    // set effect visibility
+    systemData.visibility = canSee;
+
     const effect = await targetOfEffect.createEmbeddedDocuments(
         'ActiveEffect',
         [
@@ -649,7 +679,7 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
                 //     permissions: 'all',
 
                 // },
-                system: foundry.utils.mergeObject(action.effect.system ?? {}, { source: sourceObject?.uuid }),
+                system: systemData,
                 statuses: statusIds, // status is a Set now
                 label: action.name,
                 img: action.img,
@@ -713,7 +743,18 @@ export async function applyActionEffectHelper(sourceObject, sourceAction) {
     const applySelf = sourceAction.effect.system?.applyself ?? false;
     if (applySelf) {
         const selfToken = canvas.tokens.placeables.find((token) => token.actor?.id === sourceActor.id);
-        if (selfToken) game.user.targets.add(selfToken);
+        if (selfToken) {
+            // remove existing targets
+            game.user.targets.forEach((entry) => {
+                entry.setTarget(false, {
+                    user: game.user,
+                    releaseOthers: true,
+                    groupSelection: true,
+                });
+            });
+            // set self as target
+            selfToken.setTarget(true, { user: game.user, releaseOthers: false, groupSelection: false });
+        }
     }
 
     if (sourceActor && targets.size) {
@@ -914,6 +955,7 @@ export async function manageEffectExpirations(worldTime) {
                     // const flagPath = `lastTime.${change.key.slugify({ strict: true })}`;
                     const flagPath = `lastOngoingTime`;
                     let lastTime = (await effect.getFlag('world', flagPath)) ?? 0;
+                    // let lastTime = change.lastTime;
 
                     //sanity check, if somehow lastTime is in the future, reset to worldTime (now)
                     if (lastTime > worldTime) lastTime = worldTime;
@@ -999,12 +1041,14 @@ export async function manageEffectExpirations(worldTime) {
                             const lastChecked = remaining > 0 ? worldTime - remaining : worldTime;
                             await effect.setFlag('world', flagPath, lastChecked);
                             // change.lastTime = lastChecked;
+                            // effect.update({ changes: changes }, { diff: false });
                             // activatedOngoing = true;
                         } else {
                             // do nothing
                         }
                     } //rate > 0
                 }
+                // await effect.update({ changes: effect.changes }, { diff: false });
             } // for (const change of effect.changes)
             // if (activatedOngoing)
             // await actor.update({ 'effects': effectsBundle });
