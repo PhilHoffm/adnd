@@ -655,6 +655,11 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
         canSee = 'owner';
     }
     const systemData = foundry.utils.duplicate(action.effect?.system) ?? {};
+    //store source uuid on effect
+    systemData.source = sourceObject?.uuid;
+    // set effect visibility
+    systemData.visibility = canSee;
+
     const effect = await targetOfEffect.createEmbeddedDocuments(
         'ActiveEffect',
         [
@@ -674,10 +679,7 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
                 //     permissions: 'all',
 
                 // },
-                system: foundry.utils.mergeObject(systemData, {
-                    source: sourceObject?.uuid,
-                    visibility: canSee,
-                }),
+                system: systemData,
                 statuses: statusIds, // status is a Set now
                 label: action.name,
                 img: action.img,
@@ -746,12 +748,12 @@ export async function applyActionEffectHelper(sourceObject, sourceAction) {
             game.user.targets.forEach((entry) => {
                 entry.setTarget(false, {
                     user: game.user,
-                    releaseOthers: false,
+                    releaseOthers: true,
                     groupSelection: true,
                 });
             });
             // set self as target
-            selfToken.setTarget(true, { user: game.user, releaseOthers: !shiftKey, groupSelection: true });
+            selfToken.setTarget(true, { user: game.user, releaseOthers: false, groupSelection: false });
         }
     }
 
