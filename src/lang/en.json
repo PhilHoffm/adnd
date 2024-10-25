@@ -111,6 +111,7 @@
             },
             "effect_visibility": {
                 "default": "Default",
+                "always": "Always",
                 "owner": "Owner",
                 "gmonly": "GM Only"
             },

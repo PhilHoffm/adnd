@@ -154,6 +154,7 @@ export class ARSActiveEffect extends ActiveEffect {
                 case 'gmonly':
                     canSee = game.user.isGM;
                     break;
+                // 'always' falls through here to be true
                 default:
                     canSee = true;
                     break;
@@ -538,7 +539,8 @@ export function getEffectsByChangesKey(keymatch, effects) {
  */
 export async function applyActionEffect(sourceObject, targetToken, action, chatUser = game.user.id) {
     // console.log('effects.js applyActionEffect ', { sourceObject, targetToken, action, chatUser });
-    const sourceActor = sourceObject instanceof ARSActor ? sourceObject : undefined;
+    const sourceActor = sourceObject instanceof ARSActor ? sourceObject : sourceObject.actor;
+    // const sourceToken = sourceObject instanceof ARSToken ? sourceObject : sourceObject.getToken();
     const sourceItem = sourceObject instanceof ARSItem ? sourceObject : undefined;
     /**
      *
@@ -647,6 +649,12 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
 
     // let newChanges = action.effect.changes; // loop through changes, update key/value looking for evaluation of things like "[1d8]" or [@system.abilities.str.value/2] sorta things.
     const targetOfEffect = targetToken?.actor || sourceItem;
+    let canSee = action.effect.system.visibility;
+    // if npc and effect visibility set to default, we hide it
+    if ((canSee == '' || canSee == 'default') && sourceActor.type == 'npc' && targetToken?.actor?.type == 'character') {
+        canSee = 'owner';
+    }
+    const systemData = foundry.utils.duplicate(action.effect?.system) ?? {};
     const effect = await targetOfEffect.createEmbeddedDocuments(
         'ActiveEffect',
         [
@@ -666,7 +674,10 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
                 //     permissions: 'all',
 
                 // },
-                system: foundry.utils.mergeObject(action.effect.system ?? {}, { source: sourceObject?.uuid }),
+                system: foundry.utils.mergeObject(systemData, {
+                    source: sourceObject?.uuid,
+                    visibility: canSee,
+                }),
                 statuses: statusIds, // status is a Set now
                 label: action.name,
                 img: action.img,
@@ -730,7 +741,18 @@ export async function applyActionEffectHelper(sourceObject, sourceAction) {
     const applySelf = sourceAction.effect.system?.applyself ?? false;
     if (applySelf) {
         const selfToken = canvas.tokens.placeables.find((token) => token.actor?.id === sourceActor.id);
-        if (selfToken) game.user.targets.add(selfToken);
+        if (selfToken) {
+            // remove existing targets
+            game.user.targets.forEach((entry) => {
+                entry.setTarget(false, {
+                    user: game.user,
+                    releaseOthers: false,
+                    groupSelection: true,
+                });
+            });
+            // set self as target
+            selfToken.setTarget(true, { user: game.user, releaseOthers: !shiftKey, groupSelection: true });
+        }
     }
 
     if (sourceActor && targets.size) {
