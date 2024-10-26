@@ -67,7 +67,7 @@ export class ARSCombatHUD extends Application {
     }
 
     getData() {
-        const effects = this.actor.getActiveEffects().filter((eff) => eff.isTemporary);
+        const effects = this.actor.getActiveEffects().filter((eff) => eff.isTemporary && eff.canSee);
         const context = {
             isGM: game.user.isGM,
             isDM: game.user.isDM,
