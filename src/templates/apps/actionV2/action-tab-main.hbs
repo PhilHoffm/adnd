@@ -548,6 +548,9 @@
 {{!-- macros and scripts --}}
 {{#includes action.type 'macro'}}
 <div class="action-macro effect-change">
+    {{!-- {{> "systems/ars/templates/apps/parts/macro-controls.hbs" macro=action.macro}} --}}
+
+    <div class="action-macro effect-change">
     <label for="macro-id">Macro Id</label>
     <div class="action-macro-id">
         <input id="macro-id" name="macro.macroId" type="text" value="{{action.macro.macroId}}" data-dtype="String" placeholder="" />
@@ -560,7 +563,7 @@
             <button id="close">Close</button>
         </div>
         <textarea id="embedded-script" class="code-editor effect-editor action-effect-value" style="width: 100%;"
-            name="macro.raw">{{action.macro.raw}}</textarea>
+            name="macro.rawScript">{{action.macro.rawScript}}</textarea>
     </div>
 
     <div class="effect-controls" style="flex: 0 0 40px;">
@@ -569,6 +572,7 @@
             <i class="fas fa-edit"></i>
         </a>
     </div>
+</div>
 </div>
 {{/includes}}
 
