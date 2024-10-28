@@ -542,6 +542,14 @@ export class ARSDice {
         return _makeSave.bind(this)(undefined);
     }
 
+    /**
+     * make a simple custom, generic dice roll - supports multiple parameters
+     * @param {*} formula
+     * @param {*} checkTarget
+     * @param {*} diceType
+     * @param {*} skipSituational
+     * @returns
+     */
     async makeGenericRoll(formula, checkTarget, diceType, skipSituational) {
         const genericCheck = new ARSRollGeneric(
             this.token ? this.token : this.actor,
@@ -877,6 +885,11 @@ export class ARSDice {
                     );
                 }
             }
+
+            // automatic macro execution based on result - if defined
+            if (weaponOrAction.type === 'weapon') {
+                this.execWeaponMacros(weaponOrAction, attackRoll);
+            }
         }
 
         if (!game.user.targets.size) {
@@ -885,6 +898,24 @@ export class ARSDice {
             for (const target of game.user.targets) {
                 await _makeAttack.bind(this)(target);
             }
+        }
+    }
+
+    // macro execution on hit/miss if applicable
+    async execWeaponMacros(weapon, attackRoll) {
+        const executeMacro = async (macroScript) => {
+            if (!macroScript) return;
+            const macro = game.macros.get(macroScript);
+            macro ? await macro.execute() : eval(macroScript);
+        };
+
+        // hit
+        if (attackRoll.success && weapon.system.onHit?.script) {
+            await executeMacro(weapon.system.onHit.script);
+        }
+        // miss
+        else if (!attackRoll.success && weapon.system.onMiss?.script) {
+            await executeMacro(weapon.system.onMiss.script);
         }
     }
 
@@ -940,10 +971,7 @@ export class ARSDice {
             const audioTriggerCast = game.settings.get('ars', 'audioTriggerCast');
 
             if (['publicroll', 'selfroll', 'gmroll'].includes(rollMode)) {
-                foundry.audio.AudioHelper.play(
-                    { src: audioTriggerCast, volume: audioTriggersVolume },
-                    rollMode === 'publicroll'
-                );
+                foundry.audio.AudioHelper.play({ src: audioTriggerCast, volume: audioTriggersVolume }, rollMode === 'publicroll');
             }
         }
     }

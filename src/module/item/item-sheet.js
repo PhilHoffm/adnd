@@ -466,6 +466,9 @@ export class ARSItemSheet extends ItemSheet {
             });
             return fp.browse();
         });
+
+        // code mirror for macros
+        utilitiesManager.initCodeMirror(html);
     }
 
     /**

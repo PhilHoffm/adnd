@@ -98,7 +98,7 @@ export class ARSAction {
         this.misc = data.misc || '';
         this.properties = data.properties || [];
 
-        this.saveCheck = data.saveCheck || { formula: '', type: 'spell' };
+        this.saveCheck = data.saveCheck || { formula: '', type: 'none' };
 
         this.ability = data.ability || 'none';
 

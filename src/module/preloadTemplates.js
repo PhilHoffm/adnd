@@ -54,6 +54,7 @@ export const preloadTemplates = async function () {
         'systems/ars/templates/item/parts/item-attributes-audio.hbs',
         'systems/ars/templates/item/parts/item-skillmods-block.hbs',
         'systems/ars/templates/item/parts/conditionals-block.hbs',
+        'systems/ars/templates/apps/parts/weapon-macro-controls.hbs',
 
         // Actions
         'systems/ars/templates/apps/parts/action-properties-block.hbs',
