@@ -654,7 +654,7 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
     if ((canSee == '' || canSee == 'default') && sourceActor.type == 'npc' && targetToken?.actor?.type == 'character') {
         canSee = 'owner';
     }
-    const systemData = foundry.utils.duplicate(action.effect?.system) ?? {};
+    const systemData = foundry.utils.duplicate(action.effect?.system ?? {});
     //store source uuid on effect
     systemData.source = sourceObject?.uuid;
     // set effect visibility

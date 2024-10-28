@@ -242,8 +242,13 @@ img {
   border-radius: 6px;
 }
 
-.filepicker input {
+.filepicker input,
+.filepicker .standard-form .form-group > label {
   color: black !important;
+}
+
+.theme-dark .filepicker .standard-form .form-group > label {
+  color: var(--color-text-light-highlight);
 }
 
 .ability-score input.glow-box {
