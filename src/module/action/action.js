@@ -115,10 +115,7 @@ export class ARSAction {
         this.id = data.id || foundry.utils.randomID(16);
 
         // macro and/or script execution as action
-        this.macro = data.macro || {
-            macroId: '',
-            rawScript: ''
-        };
+        this.macro = data.macro || { script: '' };
 
         this.#populateFormulaEvals();
     }

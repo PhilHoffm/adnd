@@ -602,17 +602,16 @@ export async function chatAction(event) {
         // marco and/or script execution as action!
         case 'action-macro-exec':
             {
-                const macroId = sourceAction.macro.macroId || null;
-                const rawScript = sourceAction.macro.rawScript || null;
-
-                // execute macro by id
-                if (macroId) {
-                    const macro = game.macros.get(macroId);
-                    if (macro) macro.execute();
+                // execute macro or js
+                const script = sourceAction.macro.script || null;
+                if (script) {
+                    const macro = game.macros.get(script);
+                    if (macro) {
+                        macro.execute();
+                    } else {
+                        eval(script);
+                    }
                 }
-
-                // execute raw js
-                if (rawScript) eval(rawScript);
             }
             break;
 
