@@ -3483,6 +3483,7 @@ window.openCompendiumBuilder = () => {
         default: 'ok',
     }).render(true);
 };
+
 window.createPagesFromJournal = async function (
     journalId,
     startPageId = '',
@@ -4201,12 +4202,15 @@ window.createPowersFromJournal = async function (
                     if (!captureDescription) {
                         if (content.startsWith('Power Score:') && !powerData.data.ability) {
                             // Updated regex to handle space between sign and number (e.g., "- 5")
-                            const match = content.match(/Power Score:\s*(\w+)\s*(-?\s*\d+)?/i);
+                            // Updated regex to handle both "-" and "–" (en dash), and any space between the sign and number
+                            const match = content.match(/Power Score:\s*(\w+)\s*[–-]?\s*(\d+)?/i);
+
                             if (match) {
                                 powerData.data.ability = match[1].toLowerCase();
-                                // Clean up any spaces in the ability modifier (e.g., "- 5" -> "-5")
+
+                                // Clean up any spaces in the ability modifier (e.g., "– 5" or "- 5" -> "-5")
                                 if (match[2]) {
-                                    powerData.data.abilityMod = parseInt(match[2].replace(/\s+/g, ''), 10);
+                                    powerData.data.abilityMod = parseInt(`-${match[2].replace(/\s+/g, '')}`, 10);
                                 } else {
                                     powerData.data.abilityMod = 0;
                                 }
@@ -4215,6 +4219,7 @@ window.createPowersFromJournal = async function (
 
                         if (content.startsWith('Initial Cost:') && !powerData.data.powercost) {
                             powerData.data.powercost = parseInt(content.replace('Initial Cost:', '').trim());
+                            if (isNaN(powerData.data.powercost)) powerData.data.powercost = 0;
                         }
 
                         if (content.startsWith('Maintenance Cost:') && !powerData.data.maintenance) {
@@ -4520,7 +4525,9 @@ window.updatePowersInCompendium = async (compendiumName = `2e-complete-psionics-
 
     // Loop through each power and delete it
     for (let power of powers) {
-        await power.udpate({ 'system.property': 'updated' });
+        // if (isNaN(power.system.powercost)) {
+        //     power.update({ 'system.powercost': 0 });
+        // }
     }
 };
 
@@ -4899,6 +4906,7 @@ window.outputPackName = () => {
 
 // #region psionic specific tools
 
+// very niche, this is for generating that summary table in the back of the book
 window.generatePowerSummary = async () => {
     window.powerSummaryHtmlOutput = ''; // Initialize the global variable to store the HTML output
 
@@ -4972,6 +4980,7 @@ window.generatePowerSummary = async () => {
              <tr>
                  <th>Power</th>
                  <th>Score</th>
+                 <th>Cost</th>
                  <th>Maintain</th>
                  <th>Range</th>
                  <th>Prep</th>
@@ -4983,6 +4992,7 @@ window.generatePowerSummary = async () => {
             tableHTML += `<tr>
                  <td>${power.name}</td>
                  <td>${powerScore}</td>
+                 <td>${power.system.powercost}</td>
                  <td>${power.system.maintenance || 'n/a'}</td>
                  <td>${power.system.range || 'n/a'}</td>
                  <td>${power.system.prepTime || 'n/a'}</td>
