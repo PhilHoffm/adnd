@@ -4952,14 +4952,15 @@ window.generatePowerSummary = async () => {
             // Add discipline title
             html += `<br><h2>${discipline.toUpperCase()}</h2>`;
 
-            // Add sciences table if there are any
+            // Sort sciences and devotions by name within each discipline
             if (groupedPowers[discipline].sciences.length > 0) {
+                groupedPowers[discipline].sciences.sort((a, b) => a.name.localeCompare(b.name));
                 html += `<h3>Sciences</h3>`;
                 html += buildTable(groupedPowers[discipline].sciences);
             }
 
-            // Add devotions table if there are any
             if (groupedPowers[discipline].devotions.length > 0) {
+                groupedPowers[discipline].devotions.sort((a, b) => a.name.localeCompare(b.name));
                 html += `<h3>Devotions</h3>`;
                 html += buildTable(groupedPowers[discipline].devotions);
             }
