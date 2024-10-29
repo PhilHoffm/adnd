@@ -2961,10 +2961,7 @@ export async function updateActorPowersFromSources(actor) {
 
     /** helper function to match power */
     function validPowerMatch(item, power) {
-        return (
-            item.type === 'power' &&
-            item.name === power.name
-        );
+        return item.type === 'power' && item.name === power.name;
     }
 
     /**
@@ -4275,15 +4272,37 @@ window.createPowersFromJournal = async function (
             });
 
             if (hasMaintain) {
+                let maintenance = powerData.data.maintenance;
+
+                // Extract number from maintenance (if any)
+                const diceMatch = maintenance.match(/\b\d+d\d+\b/);
+                const numberMatch = maintenance.match(/\d+/);
+                let formula = numberMatch ? parseInt(numberMatch[0], 10) : 0;
+                if (diceMatch) formula = diceMatch;
+
+                formula = formula + '';
+
+                // Set cycle based on keywords in the maintenance string
+                let cycle = 'round';
+                if (maintenance.includes('day')) {
+                    cycle = 'day';
+                } else if (maintenance.includes('hour')) {
+                    cycle = 'hour';
+                } else if (maintenance.includes('round')) {
+                    cycle = 'round';
+                } else if (maintenance.includes('turn')) {
+                    cycle = 'turn';
+                }
+
                 changes.push({
                     key: 'special.ongoing',
                     mode: 0,
                     value: JSON.stringify({
                         type: 'pspmaintain',
                         rate: '1',
-                        cycle: 'round',
+                        cycle: cycle,
                         dmgType: '',
-                        formula: '5',
+                        formula: formula,
                     }),
                 });
             }
@@ -4474,6 +4493,37 @@ window.deletePowersInCompendium = async (compendiumName = `2e-complete-psionics-
     console.log(`Deleted ${powersToDelete.length} 'power' items from compendium '${compendiumName}'.`);
 };
 
+window.updatePowersInCompendium = async (compendiumName = `2e-complete-psionics-handbook.2e-complete-psionics-items`) => {
+    // Get the compendium
+    const compendium = game.packs.get(compendiumName);
+    if (!compendium) {
+        ui.notifications.error(`Compendium with name '${compendiumName}' not found.`);
+        return;
+    }
+
+    // Unlock the compendium to make it editable
+    if (compendium.locked) {
+        await compendium.configure({ locked: false });
+    }
+
+    // Load all documents in the compendium
+    const content = await compendium.getDocuments();
+
+    // Filter items that are of type 'power'
+    const powers = content.filter((item) => item.type === 'power');
+
+    // If there are no powers, exit the function
+    if (powers.length === 0) {
+        console.log(`No 'power' items found in compendium '${compendiumName}'.`);
+        return;
+    }
+
+    // Loop through each power and delete it
+    for (let power of powers) {
+        await power.udpate({ 'system.property': 'updated' });
+    }
+};
+
 // #endregion
 
 // #region NPC importer -- see notes for speciic structure the data needs to be in
@@ -4513,7 +4563,7 @@ window.openNPCCreationDialog = () => {
                 label: 'Create NPC',
                 callback: async (html) => {
                     const journalId = html.find('[name="journalId"]').val();
-                    const folderName = html.find('[name="folderName"]').val() || 'testing';
+                    const folderName = html.find('[name="folderName"]').val() || 'NEW NPCS - GENERATED';
                     const compendiumName = html.find('[name="compendiumName"]').val();
                     const startPageId = html.find('[name="startPageId"]').val() || '';
                     const endPageId = html.find('[name="endPageId"]').val() || '';
@@ -4542,7 +4592,7 @@ window.openNPCCreationDialog = () => {
 // main converter
 window.createNPCFromJournal = async function (
     journalId,
-    folderName = 'testing',
+    folderName = '',
     compendiumName = '2e-complete-psionics-handbook.2e-complete-psionics-journals',
     startPageId = '',
     endPageId = ''
@@ -4579,6 +4629,11 @@ window.createNPCFromJournal = async function (
 
     // Loop through each page of the journal
     for (let page of journalEntry.pages.contents) {
+        // if (window.exit) {
+        //     delete window.exit;
+        //     return;
+        // }
+
         // Skip pages until we reach the start page if startPageId is provided
         if (hasStartPageId && page.id === startPageId) {
             startProcessing = true;
@@ -4611,9 +4666,27 @@ window.createNPCFromJournal = async function (
             const diet = (npcStats['DIET'] || 'Unknown').replace(/\[\[\/r\s*|\]\]/g, '').trim();
             const intelligence = (npcStats['INTELLIGENCE'] || 'Unknown').replace(/\[\[\/r\s*|\]\]/g, '').trim();
             const treasureType = (npcStats['TREASURE'] || 'None').replace(/\[\[\/r\s*|\]\]/g, '').trim();
-            const alignment = (npcStats['ALIGNMENT'] || 'Neutral').replace(/\[\[\/r\s*|\]\]/g, '').trim();
+            let alignment = (npcStats['ALIGNMENT'] || 'Neutral').replace(/\[\[\/r\s*|\]\]/g, '').trim();
+            const alignmentMap = {
+                neutral: 'n',
+                neutralgood: 'ng',
+                neutralevil: 'ne',
+                chaoticneutral: 'cn',
+                chaoticgood: 'cg',
+                chaoticevil: 'ce',
+                lawfulneutral: 'ln',
+                lawfulgood: 'lg',
+                lawfulevil: 'le',
+            };
+
+            // Normalize the alignment input by removing whitespace and making it lowercase
+            const tempAlignment = alignment.toLowerCase().replace(/\s+/g, '');
+
+            // Convert the alignment string to its shorthand value using the modified map
+            alignment = alignmentMap[tempAlignment] || 'n'; // Default to "n" (Neutral) if no match is found
+
             const numberAppearing = (npcStats['No. APPEARING'] || '1').replace(/\[\[\/r\s*|\]\]/g, '').trim();
-            let acValue = parseInt((npcStats['ARMOR CLASS'] || '10').replace(/\D/g, '').trim()); // Removing non-digits for AC
+            let acValue = parseInt((npcStats['ARMOR CLASS'] || '10').replace(/[^\d\s-]/g, '').trim());
             if (isNaN(acValue)) acValue = 10;
 
             const movement = (npcStats['MOVEMENT'] || '0').replace(/\[\[\/r\s*|\]\]/g, '').trim();
@@ -4625,7 +4698,22 @@ window.createNPCFromJournal = async function (
             const specialAttacks = (npcStats['SPECIAL ATTACKS'] || 'None').replace(/\[\[\/r\s*|\]\]/g, '').trim();
             const specialDefenses = (npcStats['SPECIAL DEFENSES'] || 'None').replace(/\[\[\/r\s*|\]\]/g, '').trim();
             const magicresist = (npcStats['MAGIC RESISTANCE'] || 'None').replace(/\[\[\/r\s*|\]\]/g, '').trim();
-            const size = (npcStats['SIZE'] || 'Medium').replace(/\[\[\/r\s*|\]\]/g, '').trim();
+            const sizenote = (npcStats['SIZE'] || 'Medium').replace(/\[\[\/r\s*|\]\]/g, '').trim();
+            let size = 'medium';
+            if (sizenote.includes('T (')) {
+                size = 'tiny';
+            } else if (sizenote.includes('S (')) {
+                size = 'small';
+            } else if (sizenote.includes('M (')) {
+                size = 'medium';
+            } else if (sizenote.includes('L (')) {
+                size = 'large';
+            } else if (sizenote.includes('H (')) {
+                size = 'huge';
+            } else if (sizenote.includes('G (')) {
+                size = 'gargantuan';
+            }
+
             const morale = (npcStats['MORALE'] || 'Steady').replace(/\[\[\/r\s*|\]\]/g, '').trim();
             const xp = parseInt((npcStats['XP VALUE'] || '0').replace(/\D/g, '').trim()); // Removing non-digits for XP
 
@@ -4641,6 +4729,9 @@ window.createNPCFromJournal = async function (
                 type: 'npc',
                 img: 'icons/svg/mystery-man.svg', // Default image
                 system: {
+                    armorClass: {
+                        armor: acValue,
+                    },
                     attributes: {
                         ac: { value: acValue },
                         hp: {
@@ -4649,6 +4740,7 @@ window.createNPCFromJournal = async function (
                         },
                         movement: { value: movement },
                         thaco: { value: thaco },
+                        size: size,
                     },
                     climate: climate,
                     frequency: frequency,
@@ -4663,14 +4755,16 @@ window.createNPCFromJournal = async function (
                     specialAttacks: specialAttacks,
                     specialDefenses: specialDefenses,
                     magicresist: magicresist,
-                    size: size,
+                    sizenote: sizenote,
                     morale: morale,
+                    movement: movement,
                     xp: {
                         value: xp,
                     },
                     hitdice: hitdice,
                     details: {
                         alignment: alignment,
+                        source: 'Complete Psionics Handbook',
                         biography: { value: embedCode, public: true },
                     },
                 },
@@ -4684,6 +4778,8 @@ window.createNPCFromJournal = async function (
             if (hasEndPageId && page.id === endPageId) {
                 endProcessing = true;
             }
+
+            // window.exit = true;
         }
     }
 };
