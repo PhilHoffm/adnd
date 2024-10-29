@@ -2951,6 +2951,112 @@ export async function updateActorSpellsFromSources(actor) {
     ui.notifications.notify(`Update complete.`);
 }
 
+/**
+ * Sync owned powers with source powers. A simple port of the sync-spells method
+ * @param {Actor} actor - The actor to search through.
+ */
+export async function updateActorPowersFromSources(actor) {
+    // Ensure the actor has items
+    if (!actor.items) return;
+
+    /** helper function to match power */
+    function validPowerMatch(item, power) {
+        return (
+            item.type === 'power' &&
+            item.name === power.name
+        );
+    }
+
+    /**
+     * Update the power on the actor with differences from the found power.
+     * @param {Item} power - The actor's power to update.
+     * @param {Item} foundPower - The found matching power.
+     */
+    async function updatePower(power, foundPower) {
+        const diff = foundry.utils.diffObject(power.toObject(), foundPower.toObject());
+
+        // Define an array of properties to exclude from the update
+        const excludeProperties = ['quantity', 'learned', 'xp', 'attributes', 'weight'];
+
+        // Remove the excluded properties from diff.system if present
+        if (diff.system) {
+            excludeProperties.forEach((prop) => {
+                if (diff.system.hasOwnProperty(prop)) delete diff.system[prop];
+            });
+        }
+
+        // Check if there's anything left to update after excluding properties
+        if (!foundry.utils.isEmpty(diff) && !foundry.utils.isEmpty(diff.system)) {
+            // ui.notifications.warn(`Updating ${power.name}.`);
+            console.log(`Updating ${power.name}`, { power, foundPower }, diff);
+            await power.update({ img: foundPower.img, system: diff.system });
+            ARSActionGroup.loadAll(power);
+        }
+    }
+
+    // Search in compendiums
+    const allItemPacks = game.packs.filter((i) => i.metadata.type === 'Item');
+    let packItems = [];
+    for (let pack of allItemPacks) {
+        const packContent = await pack.getDocuments();
+        packItems = packItems.concat(packContent);
+    }
+
+    // Search for matches in game.items and loaded compendiums
+    let loopTotal = game.items.size;
+    let loopCount = 0;
+    for (let power of actor.powers) {
+        loopCount++;
+        let matches = [];
+        game.items.forEach((item) => {
+            if (validPowerMatch(item, power)) {
+                matches.push({ item, source: 'World' });
+            }
+        });
+
+        packItems.forEach((item) => {
+            if (validPowerMatch(item, power)) {
+                // matches.push({ item, source: pack.metadata.label });
+                matches.push({ item, source: getCompendiumLabelFromPackIdentifier(item.pack) });
+            }
+        });
+
+        // If there are multiple matches, prompt the user to select one
+        if (matches.length > 1) {
+            let dialogContent = `<form><div class="form-group"><label>Multiple matches found for ${power.name}, select one:</label><select id="match-select">`;
+            matches.forEach((match, index) => {
+                dialogContent += `<option value="${index}">${match.item.name} (${match.source})</option>`;
+            });
+            dialogContent += `</select></div></form>`;
+
+            new Dialog({
+                title: `Select Match for ${power.name}`,
+                content: dialogContent,
+                buttons: {
+                    select: {
+                        icon: '<i class="fas fa-check"></i>',
+                        label: 'Select',
+                        callback: (html) => {
+                            const selectedIndex = parseInt(html.find('#match-select').val());
+                            const selectedMatch = matches[selectedIndex];
+                            updatePower(power, selectedMatch.item);
+                        },
+                    },
+                },
+            }).render(true);
+        } else if (matches.length === 1) {
+            // If there is exactly one match, update the power directly
+            updatePower(power, matches[0].item);
+        }
+        SceneNavigation.displayProgressBar({
+            label: `Updating power ${power.name}`,
+            pct: Math.round((loopCount * 100) / loopTotal),
+        });
+    }
+    SceneNavigation.displayProgressBar({ label: 'Updating powers', pct: 100 });
+    ui.notifications.notify(`Update complete.`);
+}
+
 export function playAudioDeath(rollMode = 'publicroll') {
     const audioPlayTriggers = game.settings.get('ars', 'audioPlayTriggers');
     const audioTriggersVolume = game.settings.get('ars', 'audioTriggersVolume');
@@ -3721,7 +3827,7 @@ window.createPowersFromJournal = async function (
             img: 'icons/magic/nature/plant-undersea-seaweed-glow-green.webp',
         },
         'Cell Adjustment': {
-            img: 'icons/skills/wounds/blood-cells-vessel-blue.webp',
+            img: 'icons/skills/wounds/blood-cells-vessel-red.webp',
         },
         'Chameleon Power': {
             img: 'icons/magic/nature/leaf-armor-scale-worn-green.webp',
@@ -3757,7 +3863,7 @@ window.createPowersFromJournal = async function (
             img: 'icons/magic/defensive/shield-barrier-deflect-teal.webp',
         },
         'Lend Health': {
-            img: 'icons/magic/perception/third-eye-blue-red.webp',
+            img: 'icons/magic/life/heart-hand-gold-green-light.webp',
         },
         'Mind Over Body': {
             img: 'icons/magic/symbols/chevron-elipse-circle-blue.webp',
