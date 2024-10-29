@@ -8,6 +8,7 @@ import * as dialogManager from './dialog.js';
 import { ARSDamage } from './dice/damage.js';
 import { ARSRollDamage } from './dice/rolls.js';
 // import { ARSRollAttack, ARSRollDamage } from './dice/rolls.js';
+import { isControlActive, isAltActive, isShiftActive } from './utilities.js';
 
 /**
  *
@@ -517,9 +518,27 @@ export class ARSRollTable extends RollTable {
         // Return the Roll and the results
         return { roll, results };
     }
+
+    /**
+     *
+     * allows shift to hide roll
+     *
+     * shift = blind-gm
+     * alt = private gm roll
+     *
+     * @param {*} param0
+     * @returns
+     */
     async draw({ roll, recursive = true, results = [], displayChat = true, rollMode } = {}) {
+        // if (!rollMode && displayChat) {
+        //     rollMode = await dialogManager.promptRollMode();
+        // }
         if (!rollMode && displayChat) {
-            rollMode = await dialogManager.promptRollMode();
+            if (isShiftActive()) {
+                rollMode = 'blindroll';
+            } else if (isAltActive()) {
+                rollMode = 'gmroll';
+            }
         }
         // console.log('overrides.js ARSRollTable draw', { roll, recursive, results, displayChat, rollMode });
         return super.draw({ roll, recursive, results, displayChat, rollMode });
