@@ -556,6 +556,17 @@ export class ARSRollTableConfig extends RollTableConfig {
             height: '650',
         });
     }
+
+    activateListeners(html) {
+        super.activateListeners(html);
+
+        // Now add a tooltip to the specific button after the form is rendered
+        const rollButton = html.find('button.roll');
+
+        if (rollButton.length) {
+            rollButton.attr('title', 'SHIFT+CLICK = Blind GM Roll, ALT+CLICK = Private GM Roll');
+        }
+    }
 } //ARSRollTableConfig
 
 export class ARSTokenConfig extends TokenConfig {
