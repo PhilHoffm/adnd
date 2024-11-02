@@ -3499,7 +3499,7 @@ window.createPagesFromJournal = async function (
     }
 
     const hasPageId = startPageId !== '';
-    let startProcessing = true; // Start immediately if no start page ID is given
+    let startProcessing = hasPageId ? false : true; // Start immediately if no start page ID is given
 
     // Loop over each existing page in the journal
     for (let page of journal.pages.contents) {
@@ -3527,7 +3527,8 @@ window.createPagesFromJournal = async function (
         let content = page.text.content || '';
 
         // Regex to find all H1, H2, H3 and the content until the next tag
-        let sections = content.split(/(<h1[^>]*>.*?<\/h1>|<h2[^>]*>.*?<\/h2>|<h3[^>]*>.*?<\/h3>)/g);
+        // let sections = content.split(/(<h1[^>]*>.*?<\/h1>|<h2[^>]*>.*?<\/h2>|<h3[^>]*>.*?<\/h3>)/g);
+        let sections = content.split(/(<h1[^>]*>.*?<\/h1>|<h2[^>]*>.*?<\/h2>)/g);
 
         let currentLevel = 2; // Start creating subpages at level 2 (for H2)
 
