@@ -5011,3 +5011,125 @@ window.generatePowerSummary = async () => {
 };
 
 // #endregion
+
+// Main function to open a dialog and run the image update
+window.openPathDialog = () => {
+    new Dialog({
+        title: 'Set Token Images',
+        content: `
+            <p>Enter the path to the image folder (relative to the Foundry data root):</p>
+            <div style="margin-bottom: 10px;">
+                <input type="text" id="imagePath" style="width: 100%" placeholder="modules/yourModuleName/assets/tokens" value="modules/mc-planescape/assets/tokens/" />
+            </div>
+        `,
+        buttons: {
+            ok: {
+                label: 'Set Images',
+                callback: async (html) => {
+                    const imageDirectoryPath = html.find('#imagePath').val();
+                    await setActorTokenImages(imageDirectoryPath);
+                    // if (imageDirectoryPath) {
+
+                    // } else {
+                    //     ui.notifications.warn('No path entered. Operation cancelled.');
+                    // }
+                },
+            },
+            cancel: {
+                label: 'Cancel',
+            },
+        },
+        default: 'ok',
+    }).render(true);
+};
+
+// Function to set images based on path
+async function setActorTokenImages(imageDirectoryPath = 'modules/mc-planescape/assets/tokens/') {
+    // Get all files in the specified directory using FilePicker
+    const result = await FilePicker.browse('data', imageDirectoryPath);
+
+    if (result.files.length === 0) {
+        ui.notifications.warn(`No images found in directory: ${imageDirectoryPath}`);
+        return;
+    }
+
+    // Loop through all actors
+    for (let actor of game.actors.contents) {
+        const actorName = actor.name;
+
+        // Find the closest matching file based on actor name
+        const bestMatch = findClosestMatch(result.files, actorName, imageDirectoryPath);
+
+        if (bestMatch) {
+            console.log(`Setting image for ${actorName} to ${bestMatch}`);
+
+            await actor.update({
+                img: bestMatch,
+            });
+
+            await actor.prototypeToken.update({
+                img: bestMatch,
+            });
+            ui.notifications.info(`Updated token image for ${actorName}`);
+        } else {
+            console.warn(`No suitable image found for actor: ${actorName}`);
+        }
+    }
+}
+
+// Helper function to find the closest filename match based on actor's name
+function findClosestMatch(files, actorName, imageDirectoryPath) {
+    let bestMatch = null;
+    let highestSimilarity = 0;
+
+    files.forEach((file) => {
+        // Remove the directory path, then remove the file extension
+        let fileName = file
+            .replace(imageDirectoryPath, '') // Remove the root directory path
+            .replace(/\.[^/.]+$/, '') // Remove only the final dot and file extension
+            .replace(/[^a-zA-Z]/g, '') // Remove non-letter characters
+            .toLowerCase(); // Convert to lowercase
+
+        const normalizedActorName = actorName.replace(/[^a-zA-Z]/g, '').toLowerCase();
+
+        console.log('File:', fileName);
+        console.log('Actor:', normalizedActorName);
+
+        // Calculate similarity score
+        const similarity = longestSubstringMatchScore(normalizedActorName, fileName);
+
+        if (similarity > highestSimilarity) {
+            highestSimilarity = similarity;
+            bestMatch = file;
+        }
+    });
+
+    return bestMatch;
+}
+
+// Calculate similarity based on longest matching word sequence
+function longestSubstringMatchScore(str1, str2) {
+    let longestMatchLength = 0;
+
+    for (let i = 0; i < str1.length; i++) {
+        for (let j = i + 1; j <= str1.length; j++) {
+            const substring = str1.slice(i, j);
+            if (str2.includes(substring) && substring.length > longestMatchLength) {
+                longestMatchLength = substring.length;
+            }
+        }
+    }
+
+    return longestMatchLength;
+}
+
+window.updateActorTokenImages = async () => {
+    // Loop through all actors
+    for (let actor of game.actors.contents) {
+        const img = actor.img;
+
+        await actor.prototypeToken.update({
+            img: img,
+        });
+    }
+};
