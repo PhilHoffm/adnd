@@ -879,7 +879,7 @@ export class PartySidebar extends SidebarTab {
      * @param {*} type
      * @param {*} amount
      */
-    async _onTimeAdvance(type, amount, skipDialog = false) {
+    async _onTimeAdvance(type, amount, skipDialog = isControlActive()) {
         amount = Math.round(amount);
         const finalAmount = skipDialog
             ? amount
@@ -2043,7 +2043,7 @@ export class ARSRequestedRolls extends Application {
             actorId: actor.id,
             ownerId: gmUserId,
             items: results,
-            pending: pendingIds
+            pending: pendingIds,
         };
         if (owners.length) {
             for (let owner of owners) {
