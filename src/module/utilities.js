@@ -3439,7 +3439,111 @@ export function isShiftActive() {
 
 // authoring scripts to help with content
 window.authoringHelpers = function () {
-    // Function to set images based on path
+    // output all compendium pack names - useful for getting the correct path
+    function outputPackNames() {
+        game.packs.forEach((pack) => {
+            console.log(`Compendium Name: ${pack.metadata.label} (ID: ${pack.collection})`);
+        });
+    }
+
+    // skeletonn - modify for what you need -
+    async function pageDataFixer(
+        journalId,
+        compendiumName = '2e-complete-psionics-handbook.2e-complete-psionics-journals', // Use the compendium name instead of a direct journal ID
+        startPageId = '',
+        endPageId = ''
+    ) {
+        // Load the compendium
+        const compendium = game.packs.get(compendiumName);
+        if (!compendium) {
+            ui.notifications.error(`Compendium with name ${compendiumName} not found.`);
+            return;
+        }
+
+        // Load the Journal Entry from the compendium
+        const journalEntry = await compendium.getDocument(journalId);
+        if (!journalEntry) {
+            ui.notifications.error(`Journal Entry with ID ${journalId} not found in the compendium.`);
+            return;
+        }
+
+        const hasStartPageId = startPageId !== '';
+        const hasEndPageId = endPageId !== '';
+
+        let startProcessing = !hasStartPageId; // Start immediately if no start page ID is given
+        let endProcessing = false;
+
+        // Loop through each page of the journal
+        for (let page of journalEntry.pages.contents) {
+            // Skip pages until we reach the start page if startPageId is provided
+            if (hasStartPageId && page.id === startPageId) {
+                startProcessing = true;
+            }
+
+            // Process only if we are in the valid range
+            if (startProcessing && !endProcessing) {
+                const pageContent = page.text.content.trim(); // Content of the page
+
+                // Create a DOM parser to turn the HTML into a traversable document
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(pageContent, 'text/html');
+
+                // Parse the content of the page
+                let currentElement = doc.body.firstChild;
+
+                // Loop through all elements of the page content
+                while (currentElement) {
+                    if (currentElement.tagName === 'P') {
+                        const content = currentElement.textContent.trim();
+                        // do things with content here
+                    }
+
+                    // Move to the next sibling
+                    currentElement = currentElement.nextSibling;
+                }
+
+                // Mark the end of processing if this is the end page
+                if (hasEndPageId && page.id === endPageId) {
+                    endProcessing = true;
+                }
+            }
+        }
+    }
+
+    // update an item in a compendium - modify as needed to anything
+    async function updateSomethingInCompendium(
+        compendiumName = `2e-complete-psionics-handbook.2e-complete-psionics-items`,
+        type
+    ) {
+        // Get the compendium
+        const compendium = game.packs.get(compendiumName);
+        if (!compendium) {
+            ui.notifications.error(`Compendium with name '${compendiumName}' not found.`);
+            return;
+        }
+
+        // Unlock the compendium to make it editable
+        if (compendium.locked) {
+            await compendium.configure({ locked: false });
+        }
+
+        // Load all documents in the compendium
+        const content = await compendium.getDocuments();
+
+        // Filter items that are of type
+        const obj = content.filter((item) => item.type === type);
+
+        // If there are no powers, exit the function
+        if (obj.length === 0) {
+            console.log(`No items found in compendium '${compendiumName}'.`);
+            return;
+        }
+
+        for (let power of obj) {
+        }
+    }
+
+    // find token match by name - best match
     async function setActorTokenImages(imageDirectoryPath = 'modules/mc-planescape/assets/tokens/') {
         // Get all files in the specified directory using FilePicker
         const result = await FilePicker.browse('data', imageDirectoryPath);
@@ -3520,8 +3624,7 @@ window.authoringHelpers = function () {
         }
     }
 
-    // update protoype image from base image
-    // Update prototype image from base image with optional updates for the actor only
+    // Update properties of all actors in world
     async function updateActorProperties(optionalActorUpdates = {}) {
         // Loop through all actors
         for (let actor of game.actors.contents) {
@@ -3546,6 +3649,25 @@ window.authoringHelpers = function () {
             // Update the actor's prototype token image
             await actor.prototypeToken.update(prototypeTokenUpdates);
         }
+    }
+
+    // delete everything in a specific compendium!!
+    async function compendiumDeletion(compendiumName = '') {
+        // Get the compendium pack
+        const compendium = game.packs.get(compendiumName);
+        if (!compendium) {
+            return ui.notifications.error(`Compendium "${compendiumName}" not found.`);
+        }
+
+        // Load all documents in the compendium
+        const documents = await compendium.getDocuments();
+
+        for (const document of documents) {
+            await document.delete();
+            console.log(`Deleted document: ${document.name}`);
+        }
+
+        ui.notifications.info(`Deleted ${documents.length} documents from compendium ${compendiumName}.`);
     }
 
     // wrapper dialog for power builder
@@ -4527,366 +4649,6 @@ window.authoringHelpers = function () {
         }
     }
 
-    // output all compendium pack names - useful for getting the correct path
-    function outputPackNames() {
-        game.packs.forEach((pack) => {
-            console.log(`Compendium Name: ${pack.metadata.label} (ID: ${pack.collection})`);
-        });
-    }
-
-    // skeletonn - modify for what you need -
-    async function pageDataFixer(
-        journalId,
-        compendiumName = '2e-complete-psionics-handbook.2e-complete-psionics-journals', // Use the compendium name instead of a direct journal ID
-        startPageId = '',
-        endPageId = ''
-    ) {
-        // Load the compendium
-        const compendium = game.packs.get(compendiumName);
-        if (!compendium) {
-            ui.notifications.error(`Compendium with name ${compendiumName} not found.`);
-            return;
-        }
-
-        // Load the Journal Entry from the compendium
-        const journalEntry = await compendium.getDocument(journalId);
-        if (!journalEntry) {
-            ui.notifications.error(`Journal Entry with ID ${journalId} not found in the compendium.`);
-            return;
-        }
-
-        const hasStartPageId = startPageId !== '';
-        const hasEndPageId = endPageId !== '';
-
-        let startProcessing = !hasStartPageId; // Start immediately if no start page ID is given
-        let endProcessing = false;
-
-        // Loop through each page of the journal
-        for (let page of journalEntry.pages.contents) {
-            // Skip pages until we reach the start page if startPageId is provided
-            if (hasStartPageId && page.id === startPageId) {
-                startProcessing = true;
-            }
-
-            // Process only if we are in the valid range
-            if (startProcessing && !endProcessing) {
-                const pageContent = page.text.content.trim(); // Content of the page
-
-                // Create a DOM parser to turn the HTML into a traversable document
-                const parser = new DOMParser();
-                const doc = parser.parseFromString(pageContent, 'text/html');
-
-                // Parse the content of the page
-                let currentElement = doc.body.firstChild;
-
-                // Loop through all elements of the page content
-                while (currentElement) {
-                    if (currentElement.tagName === 'P') {
-                        const content = currentElement.textContent.trim();
-                        // do things with content here
-                    }
-
-                    // Move to the next sibling
-                    currentElement = currentElement.nextSibling;
-                }
-
-                // Mark the end of processing if this is the end page
-                if (hasEndPageId && page.id === endPageId) {
-                    endProcessing = true;
-                }
-            }
-        }
-    }
-
-    // dialog wrapper for createNPCFromJournal
-    function openNPCCreationDialog() {
-        // Create the dialog structure
-        new Dialog({
-            title: 'Create NPC from Journal',
-            content: `
-                <form>
-                    <div class="form-group">
-                        <label for="journalId">Journal ID:</label>
-                        <input type="text" id="journalId" name="journalId" value="agAQF6hmObr1tkw2" placeholder="Enter Journal ID" required/>
-                    </div>
-                    <div class="form-group">
-                        <label for="folderName">Folder Name:</label>
-                        <input type="text" id="folderName" name="folderName" placeholder="Enter Folder Name" value="" />
-                    </div>
-                    <div class="form-group">
-                        <label for="compendiumName">Compendium Name:</label>
-                        <input type="text" id="compendiumName" name="compendiumName" placeholder="Enter Compendium Name" value="2e-complete-psionics-handbook.2e-complete-psionics-journals" required/>
-                    </div>
-                    <div class="form-group">
-                        <label for="startPageId">Start Page ID (optional):</label>
-                        <input type="text" id="startPageId" name="startPageId" value="5eKh6j8uuAfZwBug" placeholder="Enter Start Page ID"/>
-                    </div>
-                    <div class="form-group">
-                        <label for="endPageId">End Page ID (optional):</label>
-                        <input type="text" id="endPageId" name="endPageId" placeholder="Enter End Page ID"/>
-                    </div>
-                </form>
-            `,
-            buttons: {
-                submit: {
-                    icon: '<i class="fas fa-check"></i>',
-                    label: 'Create NPC',
-                    callback: async (html) => {
-                        const journalId = html.find('[name="journalId"]').val();
-                        const folderName = html.find('[name="folderName"]').val() || 'NEW NPCS - GENERATED';
-                        const compendiumName = html.find('[name="compendiumName"]').val();
-                        const startPageId = html.find('[name="startPageId"]').val() || '';
-                        const endPageId = html.find('[name="endPageId"]').val() || '';
-
-                        if (journalId && compendiumName) {
-                            // Call the method to create the NPC from the journal entry
-                            await createNPCFromJournal(journalId, folderName, compendiumName, startPageId, endPageId);
-                            ui.notifications.info('NPC creation process has started.');
-                        } else {
-                            ui.notifications.error('Please enter both the Journal ID and Compendium Name.');
-                        }
-                    },
-                },
-                cancel: {
-                    icon: '<i class="fas fa-times"></i>',
-                    label: 'Cancel',
-                },
-            },
-            default: 'submit',
-            close: () => {
-                console.log('NPC creation dialog closed');
-            },
-        }).render(true);
-    }
-
-    // npc parser from journal - not useful anymore because A) mike has a good parser, and b- it requires a very specific structure - however, leaving for science purposes, you never know
-    async function createNPCFromJournal(
-        journalId,
-        folderName = '',
-        compendiumName = '2e-complete-psionics-handbook.2e-complete-psionics-journals',
-        startPageId = '',
-        endPageId = ''
-    ) {
-        // Get the folder where the actor will be stored, or create it if it doesn't exist
-        let folder = game.folders.find((f) => f.name === folderName && f.type === 'Actor');
-        if (!folder) {
-            folder = await Folder.create({
-                name: folderName,
-                type: 'Actor',
-                parent: null,
-            });
-        }
-
-        // Load the compendium
-        const compendium = game.packs.get(compendiumName);
-        if (!compendium) {
-            ui.notifications.error(`Compendium with name ${compendiumName} not found.`);
-            return;
-        }
-
-        // Load the Journal Entry from the compendium
-        const journalEntry = await compendium.getDocument(journalId);
-        if (!journalEntry) {
-            ui.notifications.error(`Journal Entry with ID ${journalId} not found in the compendium.`);
-            return;
-        }
-
-        const hasStartPageId = startPageId !== '';
-        const hasEndPageId = endPageId !== '';
-
-        let startProcessing = !hasStartPageId; // Start immediately if no start page ID is given
-        let endProcessing = false;
-
-        // Loop through each page of the journal
-        for (let page of journalEntry.pages.contents) {
-            // if (window.exit) {
-            //     delete window.exit;
-            //     return;
-            // }
-
-            // Skip pages until we reach the start page if startPageId is provided
-            if (hasStartPageId && page.id === startPageId) {
-                startProcessing = true;
-            }
-
-            // Process only if we are in the valid range
-            if (startProcessing && !endProcessing) {
-                const pageContent = page.text.content.trim(); // Content of the page
-
-                // Create a DOM parser to turn the HTML into a traversable document
-                const parser = new DOMParser();
-                const doc = parser.parseFromString(pageContent, 'text/html');
-
-                // Extract stats
-                const statBlock = doc.querySelectorAll('.npc-statblock p');
-                let npcStats = {};
-                statBlock.forEach((stat) => {
-                    const statName = stat.querySelector('strong').getAttribute('data-statname');
-                    const statValue = stat.querySelector('strong').getAttribute('data-statvalue');
-                    npcStats[statName] = statValue;
-                });
-
-                if (!statBlock.length) continue;
-
-                // Parse NPC stats into variables, cleaning up values where necessary
-                const climate = (npcStats['CLIMATE/TERRAIN'] || 'Unknown').replace(/\[\[\/r\s*|\]\]/g, '').trim();
-                const frequency = (npcStats['FREQUENCY'] || 'Unknown').replace(/\[\[\/r\s*|\]\]/g, '').trim();
-                const organization = (npcStats['ORGANIZATION'] || 'Unknown').replace(/\[\[\/r\s*|\]\]/g, '').trim();
-                const activity = (npcStats['ACTIVITY CYCLE'] || 'Unknown').replace(/\[\[\/r\s*|\]\]/g, '').trim();
-                const diet = (npcStats['DIET'] || 'Unknown').replace(/\[\[\/r\s*|\]\]/g, '').trim();
-                const intelligence = (npcStats['INTELLIGENCE'] || 'Unknown').replace(/\[\[\/r\s*|\]\]/g, '').trim();
-                const treasureType = (npcStats['TREASURE'] || 'None').replace(/\[\[\/r\s*|\]\]/g, '').trim();
-                let alignment = (npcStats['ALIGNMENT'] || 'Neutral').replace(/\[\[\/r\s*|\]\]/g, '').trim();
-                const alignmentMap = {
-                    neutral: 'n',
-                    neutralgood: 'ng',
-                    neutralevil: 'ne',
-                    chaoticneutral: 'cn',
-                    chaoticgood: 'cg',
-                    chaoticevil: 'ce',
-                    lawfulneutral: 'ln',
-                    lawfulgood: 'lg',
-                    lawfulevil: 'le',
-                };
-
-                // Normalize the alignment input by removing whitespace and making it lowercase
-                const tempAlignment = alignment.toLowerCase().replace(/\s+/g, '');
-
-                // Convert the alignment string to its shorthand value using the modified map
-                alignment = alignmentMap[tempAlignment] || 'n'; // Default to "n" (Neutral) if no match is found
-
-                const numberAppearing = (npcStats['No. APPEARING'] || '1').replace(/\[\[\/r\s*|\]\]/g, '').trim();
-                let acValue = parseInt((npcStats['ARMOR CLASS'] || '10').replace(/[^\d\s-]/g, '').trim());
-                if (isNaN(acValue)) acValue = 10;
-
-                const movement = (npcStats['MOVEMENT'] || '0').replace(/\[\[\/r\s*|\]\]/g, '').trim();
-                const hitdice = (npcStats['HIT DICE'] || '1').replace(/\[\[\/r\s*|\]\]/g, '').trim();
-                let thaco = parseInt((npcStats['THAC0'] || '20').replace(/\D/g, '').trim()); // Removing non-digits
-                if (isNaN(thaco)) thaco = 10;
-                const numberAttacks = parseInt((npcStats['NO. OF ATTACKS'] || '1').replace(/\D/g, '').trim());
-                const damage = (npcStats['DAMAGE/ATTACK'] || '1d6').replace(/\[\[\/r\s*|\]\]/g, '').trim();
-                const specialAttacks = (npcStats['SPECIAL ATTACKS'] || 'None').replace(/\[\[\/r\s*|\]\]/g, '').trim();
-                const specialDefenses = (npcStats['SPECIAL DEFENSES'] || 'None').replace(/\[\[\/r\s*|\]\]/g, '').trim();
-                const magicresist = (npcStats['MAGIC RESISTANCE'] || 'None').replace(/\[\[\/r\s*|\]\]/g, '').trim();
-                const sizenote = (npcStats['SIZE'] || 'Medium').replace(/\[\[\/r\s*|\]\]/g, '').trim();
-                let size = 'medium';
-                if (sizenote.includes('T (')) {
-                    size = 'tiny';
-                } else if (sizenote.includes('S (')) {
-                    size = 'small';
-                } else if (sizenote.includes('M (')) {
-                    size = 'medium';
-                } else if (sizenote.includes('L (')) {
-                    size = 'large';
-                } else if (sizenote.includes('H (')) {
-                    size = 'huge';
-                } else if (sizenote.includes('G (')) {
-                    size = 'gargantuan';
-                }
-
-                const morale = (npcStats['MORALE'] || 'Steady').replace(/\[\[\/r\s*|\]\]/g, '').trim();
-                const xp = parseInt((npcStats['XP VALUE'] || '0').replace(/\D/g, '').trim()); // Removing non-digits for XP
-
-                // Create a description embed
-                const embedCode = `@Embed[Compendium.${compendiumName}.JournalEntry.${journalId}.JournalEntryPage.${page.id}]{ }`;
-
-                // Use the page title as the name of the NPC
-                const npcName = page.name || 'Unnamed NPC'; // Fetch the page title or use a fallback
-
-                // Set up actor data with parsed stats
-                const npcData = {
-                    name: npcName, // Page title used as the name
-                    type: 'npc',
-                    img: 'icons/svg/mystery-man.svg', // Default image
-                    system: {
-                        armorClass: {
-                            armor: acValue,
-                        },
-                        attributes: {
-                            ac: { value: acValue },
-                            hp: {
-                                max: 0,
-                                value: 0,
-                            },
-                            movement: { value: movement },
-                            thaco: { value: thaco },
-                            size: size,
-                        },
-                        climate: climate,
-                        frequency: frequency,
-                        organization: organization,
-                        activity: activity,
-                        diet: diet,
-                        intelligence: intelligence,
-                        treasureType: treasureType,
-                        numberAppearing: numberAppearing,
-                        numberAttacks: numberAttacks,
-                        damage: damage, // Parsed damage string without the [[/r...]] formula
-                        specialAttacks: specialAttacks,
-                        specialDefenses: specialDefenses,
-                        magicresist: magicresist,
-                        sizenote: sizenote,
-                        morale: morale,
-                        movement: movement,
-                        xp: {
-                            value: xp,
-                        },
-                        hitdice: hitdice,
-                        details: {
-                            alignment: alignment,
-                            source: 'Complete Psionics Handbook',
-                            biography: { value: embedCode, public: true },
-                        },
-                    },
-                    folder: folder.id, // Store the actor inside the folder
-                };
-
-                // Create the actor in Foundry VTT
-                await Actor.create(npcData);
-
-                // Mark the end of processing if this is the end page
-                if (hasEndPageId && page.id === endPageId) {
-                    endProcessing = true;
-                }
-
-                // window.exit = true;
-            }
-        }
-    }
-
-    // update an item in a compendium - modify as needed to anything
-    async function updateSomethingInCompendium(
-        compendiumName = `2e-complete-psionics-handbook.2e-complete-psionics-items`,
-        type
-    ) {
-        // Get the compendium
-        const compendium = game.packs.get(compendiumName);
-        if (!compendium) {
-            ui.notifications.error(`Compendium with name '${compendiumName}' not found.`);
-            return;
-        }
-
-        // Unlock the compendium to make it editable
-        if (compendium.locked) {
-            await compendium.configure({ locked: false });
-        }
-
-        // Load all documents in the compendium
-        const content = await compendium.getDocuments();
-
-        // Filter items that are of type
-        const obj = content.filter((item) => item.type === type);
-
-        // If there are no powers, exit the function
-        if (obj.length === 0) {
-            console.log(`No items found in compendium '${compendiumName}'.`);
-            return;
-        }
-
-        for (let power of obj) {
-        }
-    }
-
     // dialog wrapper for page builder
     function openCompendiumBuilder() {
         new Dialog({
@@ -5033,120 +4795,8 @@ window.authoringHelpers = function () {
         }
     }
 
-    async function createNPCsFromObjects(npcArray, folderName = '', journalId) {
-        // Utility function for alignment shorthand mapping
-        function getAlignmentShorthand(alignmentString) {
-            const alignments = {
-                'lawful good': 'lg',
-                'lawful neutral': 'ln',
-                'lawful evil': 'le',
-                'neutral good': 'ng',
-                'neutral evil': 'ne',
-                neutral: 'n',
-                'chaotic good': 'cg',
-                'chaotic neutral': 'cn',
-                'chaotic evil': 'ce',
-            };
-
-            alignmentString = alignmentString?.toLowerCase();
-
-            for (const [alignment, shorthand] of Object.entries(alignments)) {
-                if (alignmentString?.includes(alignment)) {
-                    return shorthand;
-                }
-            }
-
-            return 'n'; // Default to neutral if no match is found
-        }
-
-        // Get or create the folder to store actors
-        let folder = game.folders.find((f) => f.name === folderName && f.type === 'Actor');
-        if (!folder) {
-            folder = await Folder.create({
-                name: folderName,
-                type: 'Actor',
-                parent: null,
-            });
-        }
-
-        // Retrieve the specified Journal Entry by ID
-        const journal = game.journal.get(journalId);
-        if (!journal) {
-            ui.notifications.error(`Journal Entry with ID ${journalId} not found.`);
-            return;
-        }
-
-        // Iterate over each NPC object in the array
-        for (const npcObject of npcArray) {
-            const { actorname, page, stats = {} } = npcObject;
-
-            // Step 1: Create a minimal journal page
-            let newPage = await journal.createEmbeddedDocuments('JournalEntryPage', [
-                {
-                    name: actorname,
-                    type: 'text',
-                    text: {
-                        format: 1,
-                    },
-                },
-            ]);
-
-            // Access the created page
-            newPage = newPage[0];
-
-            // Step 2: Update the page with the HTML content
-            await newPage.update({ 'text.content': page });
-
-            // Debugging check to ensure content is set correctly
-            console.log('Updated Journal Page with HTML Content:', newPage);
-
-            // Step 3: Map NPC stats to Actor data structure and create the Actor
-            const alignment = getAlignmentShorthand(stats.alignment || '');
-
-            const npcData = {
-                name: actorname,
-                type: 'npc',
-                img: 'icons/svg/mystery-man.svg',
-                folder: folder.id,
-                system: {
-                    armorClass: { value: parseInt(stats.armorclass) || 10 },
-                    attributes: {
-                        ac: { value: parseInt(stats.armorclass) || 10 },
-                        hp: { max: 0, value: 0 },
-                        movement: { value: stats.movement || '0' },
-                        thaco: { value: parseInt(stats.thac) || 20 },
-                        size: stats.size || 'medium',
-                    },
-                    climate: stats.climateterrain || 'Unknown',
-                    frequency: stats.frequency || 'Unknown',
-                    organization: stats.organization || 'Unknown',
-                    activity: stats.activitycycle || 'Unknown',
-                    diet: stats.diet || 'Unknown',
-                    intelligence: stats.intelligence || 'Unknown',
-                    treasureType: stats.treasure || 'None',
-                    numberAppearing: stats.noappearing || '1',
-                    numberAttacks: parseInt(stats.noofattacks) || 1,
-                    damage: stats.damageattack || '1d6',
-                    specialAttacks: stats.specialattacks || 'None',
-                    specialDefenses: stats.specialdefenses || 'None',
-                    magicresist: stats.magicresistance || 'None',
-                    morale: stats.morale || 'Steady',
-                    xp: { value: parseInt(stats.xpvalue?.replace(/,/g, '')) || 0 },
-                    hitdice: stats.hitdice || '1',
-                    details: {
-                        alignment: alignment,
-                        source: 'Complete Psionics Handbook',
-                    },
-                },
-            };
-
-            // Create the Actor for each NPC
-            await Actor.create(npcData);
-        }
-    }
-
     // Open a dialog to collect inputs for the folder path, journal ID, actor folder name, and compendium names
-    function openImportDialog() {
+    function npcImporterDialog() {
         new Dialog({
             title: 'Import Monsters',
             content: `
@@ -5200,6 +4850,7 @@ window.authoringHelpers = function () {
             },
         }).render(true);
     }
+
     // Recursive function to browse subdirectories and collect HTML files
     async function browseSubdirectories(basePath) {
         const htmlFiles = [];
@@ -5363,6 +5014,24 @@ window.authoringHelpers = function () {
             return 'n';
         }
 
+        function getSize(sizenote = '') {
+            let size = 'medium';
+            if (sizenote.includes('T (')) {
+                size = 'tiny';
+            } else if (sizenote.includes('S (')) {
+                size = 'small';
+            } else if (sizenote.includes('M (')) {
+                size = 'medium';
+            } else if (sizenote.includes('L (')) {
+                size = 'large';
+            } else if (sizenote.includes('H (')) {
+                size = 'huge';
+            } else if (sizenote.includes('G (')) {
+                size = 'gargantuan';
+            }
+            return size;
+        }
+
         const journalPack = game.packs.get(journalCompendium);
         const actorPack = game.packs.get(actorCompendium);
 
@@ -5402,6 +5071,7 @@ window.authoringHelpers = function () {
 
             for (const stat of stats) {
                 const alignment = getAlignmentShorthand(stat.alignment || '');
+                const size = getSize(stat.size);
                 const name = stat.name ? `${actorname}, ${stat.name}` : `${actorname}`;
 
                 // Create a description embed
@@ -5417,9 +5087,9 @@ window.authoringHelpers = function () {
                         attributes: {
                             ac: { value: parseInt(stat.armorclass) || 10 },
                             hp: { max: 0, value: 0 },
-                            movement: { value: stat.movement || '0' },
+                            movement: { text: stat.movement },
                             thaco: { value: parseInt(stat.thac) || 20 },
-                            size: stat.size || 'medium',
+                            size: size,
                         },
                         climate: stat.climateterrain || 'Unknown',
                         frequency: stat.frequency || 'Unknown',
@@ -5433,10 +5103,13 @@ window.authoringHelpers = function () {
                         damage: stat.damageattack || '1d6',
                         specialAttacks: stat.specialattacks || 'None',
                         specialDefenses: stat.specialdefenses || 'None',
+                        sizenote: stat.size || '',
                         magicresist: stat.magicresistance || 'None',
                         morale: stat.morale || 'Steady',
+                        movement: stat.movement,
                         xp: { value: parseInt(stat.xpvalue?.replace(/,/g, '')) || 0 },
                         hitdice: stat.hitdice || '1',
+                        hpCalculation: '',
                         details: {
                             alignment: alignment,
                             source: '',
@@ -5451,40 +5124,19 @@ window.authoringHelpers = function () {
         }
     }
 
-    async function compendiumDeletion(compendiumName = '') {
-        // Get the compendium pack
-        const compendium = game.packs.get(compendiumName);
-        if (!compendium) {
-            return ui.notifications.error(`Compendium "${compendiumName}" not found.`);
-        }
-
-        // Load all documents in the compendium
-        const documents = await compendium.getDocuments();
-
-        for (const document of documents) {
-            await document.delete();
-            console.log(`Deleted document: ${document.name}`);
-        }
-
-        ui.notifications.info(`Deleted ${documents.length} documents from compendium ${compendiumName}.`);
-    }
-
     return {
+        outputPackNames,
+        pageDataFixer,
+        updateSomethingInCompendium,
         setActorTokenImages,
         updateActorProperties,
-        outputPackNames,
+        compendiumDeletion,
         generatePowerSummary,
-        pageDataFixer,
-        openNPCCreationDialog,
-        createNPCFromJournal,
-        updateSomethingInCompendium,
         openPowersBuilderDialog,
         createPowersFromJournal,
         updateAllPowers,
         openCompendiumBuilder,
         createPagesFromJournal,
-        createNPCsFromObjects,
-        openImportDialog,
-        compendiumDeletion,
+        npcImporterDialog,
     };
 };
