@@ -3505,12 +3505,13 @@ window.authoringHelpers = function () {
             if (bestMatch) {
                 console.log(`Setting image for ${actorName} to ${bestMatch}`);
 
+                // Update the actor's portrait image
                 await actor.update({
-                    img: bestMatch,
+                    img: img,
                 });
 
                 await actor.prototypeToken.update({
-                    img: bestMatch,
+                    'texture.src': img,
                 });
                 ui.notifications.info(`Updated token image for ${actorName}`);
             } else {
@@ -3520,19 +3521,30 @@ window.authoringHelpers = function () {
     }
 
     // update protoype image from base image
-    async function updateActorTokenImages() {
+    // Update prototype image from base image with optional updates for the actor only
+    async function updateActorProperties(optionalActorUpdates = {}) {
         // Loop through all actors
         for (let actor of game.actors.contents) {
             const img = actor.img; // Get the current portrait image
 
-            // Update the actor's portrait image
-            await actor.update({
+            // Default updates for the actor
+            let actorUpdates = {
                 img: img,
-            });
+            };
 
-            await actor.prototypeToken.update({
+            // Merge optionalActorUpdates only with actor updates
+            actorUpdates = { ...actorUpdates, ...optionalActorUpdates };
+
+            // Default update for the prototype token image
+            let prototypeTokenUpdates = {
                 'texture.src': img, // Use texture.src to update the token image
-            });
+            };
+
+            // Update the actor's portrait image and system details
+            await actor.update(actorUpdates);
+
+            // Update the actor's prototype token image
+            await actor.prototypeToken.update(prototypeTokenUpdates);
         }
     }
 
@@ -5021,9 +5033,427 @@ window.authoringHelpers = function () {
         }
     }
 
+    async function createNPCsFromObjects(npcArray, folderName = '', journalId) {
+        // Utility function for alignment shorthand mapping
+        function getAlignmentShorthand(alignmentString) {
+            const alignments = {
+                'lawful good': 'lg',
+                'lawful neutral': 'ln',
+                'lawful evil': 'le',
+                'neutral good': 'ng',
+                'neutral evil': 'ne',
+                neutral: 'n',
+                'chaotic good': 'cg',
+                'chaotic neutral': 'cn',
+                'chaotic evil': 'ce',
+            };
+
+            alignmentString = alignmentString?.toLowerCase();
+
+            for (const [alignment, shorthand] of Object.entries(alignments)) {
+                if (alignmentString?.includes(alignment)) {
+                    return shorthand;
+                }
+            }
+
+            return 'n'; // Default to neutral if no match is found
+        }
+
+        // Get or create the folder to store actors
+        let folder = game.folders.find((f) => f.name === folderName && f.type === 'Actor');
+        if (!folder) {
+            folder = await Folder.create({
+                name: folderName,
+                type: 'Actor',
+                parent: null,
+            });
+        }
+
+        // Retrieve the specified Journal Entry by ID
+        const journal = game.journal.get(journalId);
+        if (!journal) {
+            ui.notifications.error(`Journal Entry with ID ${journalId} not found.`);
+            return;
+        }
+
+        // Iterate over each NPC object in the array
+        for (const npcObject of npcArray) {
+            const { actorname, page, stats = {} } = npcObject;
+
+            // Step 1: Create a minimal journal page
+            let newPage = await journal.createEmbeddedDocuments('JournalEntryPage', [
+                {
+                    name: actorname,
+                    type: 'text',
+                    text: {
+                        format: 1,
+                    }, // Pre-set format to HTML
+                },
+            ]);
+
+            // Access the created page
+            newPage = newPage[0];
+
+            // Step 2: Update the page with the HTML content
+            await newPage.update({ 'text.content': page });
+
+            // Debugging check to ensure content is set correctly
+            console.log('Updated Journal Page with HTML Content:', newPage);
+
+            // Step 3: Map NPC stats to Actor data structure and create the Actor
+            const alignment = getAlignmentShorthand(stats.alignment || '');
+
+            const npcData = {
+                name: actorname,
+                type: 'npc',
+                img: 'icons/svg/mystery-man.svg',
+                folder: folder.id,
+                system: {
+                    armorClass: { value: parseInt(stats.armorclass) || 10 },
+                    attributes: {
+                        ac: { value: parseInt(stats.armorclass) || 10 },
+                        hp: { max: 0, value: 0 },
+                        movement: { value: stats.movement || '0' },
+                        thaco: { value: parseInt(stats.thac) || 20 },
+                        size: stats.size || 'medium',
+                    },
+                    climate: stats.climateterrain || 'Unknown',
+                    frequency: stats.frequency || 'Unknown',
+                    organization: stats.organization || 'Unknown',
+                    activity: stats.activitycycle || 'Unknown',
+                    diet: stats.diet || 'Unknown',
+                    intelligence: stats.intelligence || 'Unknown',
+                    treasureType: stats.treasure || 'None',
+                    numberAppearing: stats.noappearing || '1',
+                    numberAttacks: parseInt(stats.noofattacks) || 1,
+                    damage: stats.damageattack || '1d6',
+                    specialAttacks: stats.specialattacks || 'None',
+                    specialDefenses: stats.specialdefenses || 'None',
+                    magicresist: stats.magicresistance || 'None',
+                    morale: stats.morale || 'Steady',
+                    xp: { value: parseInt(stats.xpvalue?.replace(/,/g, '')) || 0 },
+                    hitdice: stats.hitdice || '1',
+                    details: {
+                        alignment: alignment,
+                        source: 'Complete Psionics Handbook',
+                    },
+                },
+            };
+
+            // Create the Actor for each NPC
+            await Actor.create(npcData);
+        }
+    }
+
+    // Open a dialog to collect inputs for the folder path, journal ID, and actor folder name
+    function openImportDialog() {
+        new Dialog({
+            title: 'Import Monsters',
+            content: `
+            <form>
+                <div class="form-group">
+                    <label>Folder Path (e.g., modules/your-module-name/monsters):</label>
+                    <input type="text" name="path" placeholder="Enter folder path">
+                </div>
+                <div class="form-group">
+                    <label>Journal Entry ID:</label>
+                    <input type="text" name="journalId" placeholder="Enter Journal ID">
+                </div>
+                <div class="form-group">
+                    <label>Folder Name for Actors:</label>
+                    <input type="text" name="folderName" placeholder="Enter Actor Folder Name">
+                </div>
+            </form>
+        `,
+            buttons: {
+                import: {
+                    label: 'Import',
+                    callback: async (html) => {
+                        const folderPath = html.find('input[name="path"]').val();
+                        const journalId = html.find('input[name="journalId"]').val();
+                        const folderName = html.find('input[name="folderName"]').val();
+
+                        if (!folderPath || !journalId || !folderName) {
+                            return ui.notifications.warn('All fields are required.');
+                        }
+
+                        // Start the import process
+                        await importMonsters(folderPath, folderName, journalId);
+                    },
+                },
+                cancel: {
+                    label: 'Cancel',
+                },
+            },
+        }).render(true);
+    }
+
+    // Open a dialog to collect inputs for the folder path, journal ID, and actor folder name
+    function openImportDialog() {
+        new Dialog({
+            title: 'Import Monsters',
+            content: `
+            <form>
+                <div class="form-group">
+                    <label>Base Folder Path (e.g., modules/your-module-name/monsters):</label>
+                    <input type="text" name="path" placeholder="Enter base folder path">
+                </div>
+                <div class="form-group">
+                    <label>Journal Entry ID:</label>
+                    <input type="text" name="journalId" placeholder="Enter Journal ID">
+                </div>
+                <div class="form-group">
+                    <label>Folder Name for Actors:</label>
+                    <input type="text" name="folderName" placeholder="Enter Actor Folder Name">
+                </div>
+            </form>
+        `,
+            buttons: {
+                import: {
+                    label: 'Import',
+                    callback: async (html) => {
+                        const basePath = html.find('input[name="path"]').val();
+                        const journalId = html.find('input[name="journalId"]').val();
+                        const folderName = html.find('input[name="folderName"]').val();
+
+                        if (!basePath || !journalId || !folderName) {
+                            return ui.notifications.warn('All fields are required.');
+                        }
+
+                        // Start the import process
+                        await importMonsters(basePath, folderName, journalId);
+                    },
+                },
+                cancel: {
+                    label: 'Cancel',
+                },
+            },
+        }).render(true);
+    }
+
+    // Recursive function to browse subdirectories and collect HTML files
+    async function browseSubdirectories(basePath) {
+        const htmlFiles = [];
+        const directory = await FilePicker.browse('data', basePath);
+
+        // Loop through each entry in the directory
+        for (const entry of directory.dirs) {
+            // Recursive call for each subdirectory
+            const subFiles = await browseSubdirectories(entry);
+            htmlFiles.push(...subFiles);
+        }
+
+        // Look for HTML files in the current directory, typically named "index.html"
+        const filesInDir = directory.files.filter((file) => file.endsWith('.html'));
+        htmlFiles.push(...filesInDir);
+
+        return htmlFiles;
+    }
+
+    // Main function to import monsters
+    async function importMonsters(basePath, folderName, journalId) {
+        const htmlFiles = await browseSubdirectories(basePath);
+
+        if (htmlFiles.length === 0) {
+            return ui.notifications.warn('No HTML files found in the specified folder structure.');
+        }
+
+        // Array to store parsed NPC objects
+        const npcArray = [];
+
+        // Read and parse each HTML file
+        for (const file of htmlFiles) {
+            const response = await fetch(file);
+            const htmlContent = await response.text();
+            const parsedMonsters = extractMonsters(htmlContent); // Parse HTML content into NPC objects
+            npcArray.push(...parsedMonsters); // Add parsed monsters to the array
+        }
+
+        // Call the NPC creation function with parsed NPC array
+        await createNPCsFromObjects(npcArray, folderName, journalId);
+    }
+
+    // Process HTML content with specified modifications
+    function processHtmlSection(htmlContent) {
+        const $content = $('<div>').html(htmlContent);
+
+        // Remove classes and update `src` paths
+        $content.find('[class]').removeAttr('class');
+        $content.find('img').each((_, img) => {
+            const originalSrc = $(img).attr('src');
+            const fileName = originalSrc ? originalSrc.split('/').pop() : '';
+            $(img).attr('src', `assets/images/${fileName}`);
+        });
+
+        // Remove unnecessary tags and clean up content
+        $content.find('a, hr').remove();
+        $content.find('[name], [id]').removeAttr('name id');
+        $content.find('th').css('text-align', 'left');
+        $content.find('h1, h2, h3, h4, h5, h6').before('<p></p>');
+        $content.find('table tr').each((_, row) => {
+            const label = $(row)
+                .find('th')
+                .text()
+                .toLowerCase()
+                .replace(/[^a-z]/g, '');
+            if (label) $(row).addClass(label);
+        });
+
+        return $content.html();
+    }
+
+    // Parse stats from the table; handle single or multiple columns
+    function parseStatsTable(tableHtml, actorName) {
+        const $table = $('<div>').html(tableHtml).find('table');
+        const headers = $table
+            .find('tr:first-child th')
+            .slice(1)
+            .map((_, th) => $(th).text().trim())
+            .get();
+        const isMultiColumn = headers.length > 0;
+
+        const variations = isMultiColumn ? headers : [actorName];
+        const monsterVariations = [];
+
+        variations.forEach((variationName, index) => {
+            const monster = { name: `${actorName} ${variationName}`.trim(), stats: {} };
+
+            $table.find('tr').each((_, row) => {
+                const statLabel = $(row).find('th').text().trim();
+                const statValue = $(row)
+                    .find('td')
+                    .eq(isMultiColumn ? index : 0)
+                    .text()
+                    .trim();
+                if (statLabel && statValue) {
+                    const key = statLabel.toLowerCase().replace(/[^a-z]/g, '');
+                    monster.stats[key] = statValue;
+                }
+            });
+
+            monsterVariations.push(monster);
+        });
+
+        return monsterVariations;
+    }
+
+    // Extract monster information from HTML content
+    function extractMonsters(htmlContent) {
+        const $content = $('<div>').html(htmlContent);
+        const startElement = $content.find(`div[class*="monsterpage-module--top-header-"]`).first();
+        const extractedHtmlElements = startElement.nextUntil(`div[class*="monsterpage-module--source-list-"]`).addBack();
+        const extractedHtml = extractedHtmlElements
+            .map((_, el) => $(el).prop('outerHTML'))
+            .get()
+            .join('');
+
+        const processedHtml = processHtmlSection(extractedHtml);
+        const actorName = startElement.find('h1').text().trim() || 'Unknown Actor';
+
+        const table = $(processedHtml).find('table').first();
+        const npcArray = table.length
+            ? parseStatsTable(table.prop('outerHTML'), actorName)
+            : [{ name: actorName, page: processedHtml, stats: {} }];
+
+        return npcArray.map((variation) => ({
+            actorname: variation.name,
+            page: processedHtml,
+            stats: variation.stats,
+        }));
+    }
+
+    // Function to create NPCs from parsed objects in Foundry VTT
+    async function createNPCsFromObjects(npcArray, folderName = '', journalId) {
+        function getAlignmentShorthand(alignmentString) {
+            const alignments = {
+                'lawful good': 'lg',
+                'lawful neutral': 'ln',
+                'lawful evil': 'le',
+                'neutral good': 'ng',
+                'neutral evil': 'ne',
+                neutral: 'n',
+                'chaotic good': 'cg',
+                'chaotic neutral': 'cn',
+                'chaotic evil': 'ce',
+            };
+            alignmentString = alignmentString?.toLowerCase();
+
+            for (const [alignment, shorthand] of Object.entries(alignments)) {
+                if (alignmentString?.includes(alignment)) {
+                    return shorthand;
+                }
+            }
+
+            return 'n'; // Default to neutral if no match
+        }
+
+        let folder = game.folders.find((f) => f.name === folderName && f.type === 'Actor');
+        if (!folder) {
+            folder = await Folder.create({ name: folderName, type: 'Actor', parent: null });
+        }
+
+        const journal = game.journal.get(journalId);
+        if (!journal) {
+            ui.notifications.error(`Journal Entry with ID ${journalId} not found.`);
+            return;
+        }
+
+        for (const npcObject of npcArray) {
+            const { actorname, page, stats = {} } = npcObject;
+
+            let newPage = await journal.createEmbeddedDocuments('JournalEntryPage', [
+                { name: actorname, type: 'text', text: { format: 1 } },
+            ]);
+
+            newPage = newPage[0];
+            await newPage.update({ 'text.content': page });
+
+            const alignment = getAlignmentShorthand(stats.alignment || '');
+
+            const npcData = {
+                name: actorname,
+                type: 'npc',
+                img: 'icons/svg/mystery-man.svg',
+                folder: folder.id,
+                system: {
+                    armorClass: { value: parseInt(stats.armorclass) || 10 },
+                    attributes: {
+                        ac: { value: parseInt(stats.armorclass) || 10 },
+                        hp: { max: 0, value: 0 },
+                        movement: { value: stats.movement || '0' },
+                        thaco: { value: parseInt(stats.thac) || 20 },
+                        size: stats.size || 'medium',
+                    },
+                    climate: stats.climateterrain || 'Unknown',
+                    frequency: stats.frequency || 'Unknown',
+                    organization: stats.organization || 'Unknown',
+                    activity: stats.activitycycle || 'Unknown',
+                    diet: stats.diet || 'Unknown',
+                    intelligence: stats.intelligence || 'Unknown',
+                    treasureType: stats.treasure || 'None',
+                    numberAppearing: stats.noappearing || '1',
+                    numberAttacks: parseInt(stats.noofattacks) || 1,
+                    damage: stats.damageattack || '1d6',
+                    specialAttacks: stats.specialattacks || 'None',
+                    specialDefenses: stats.specialdefenses || 'None',
+                    magicresist: stats.magicresistance || 'None',
+                    morale: stats.morale || 'Steady',
+                    xp: { value: parseInt(stats.xpvalue?.replace(/,/g, '')) || 0 },
+                    hitdice: stats.hitdice || '1',
+                    details: {
+                        alignment: alignment,
+                        source: 'Complete Psionics Handbook',
+                    },
+                },
+            };
+
+            await Actor.create(npcData);
+        }
+    }
+
     return {
         setActorTokenImages,
-        updateActorTokenImages,
+        updateActorProperties,
         outputPackNames,
         generatePowerSummary,
         pageDataFixer,
@@ -5034,6 +5464,8 @@ window.authoringHelpers = function () {
         createPowersFromJournal,
         updateAllPowers,
         openCompendiumBuilder,
-        createPagesFromJournal
+        createPagesFromJournal,
+        createNPCsFromObjects,
+        openImportDialog,
     };
 };
