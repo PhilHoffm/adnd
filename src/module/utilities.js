@@ -5087,7 +5087,7 @@ window.authoringHelpers = function () {
                     type: 'text',
                     text: {
                         format: 1,
-                    }, // Pre-set format to HTML
+                    },
                 },
             ]);
 
@@ -5145,105 +5145,71 @@ window.authoringHelpers = function () {
         }
     }
 
-    // Open a dialog to collect inputs for the folder path, journal ID, and actor folder name
+    // Open a dialog to collect inputs for the folder path, journal ID, actor folder name, and compendium names
     function openImportDialog() {
         new Dialog({
             title: 'Import Monsters',
             content: `
-            <form>
-                <div class="form-group">
-                    <label>Folder Path (e.g., modules/your-module-name/monsters):</label>
-                    <input type="text" name="path" placeholder="Enter folder path">
-                </div>
-                <div class="form-group">
-                    <label>Journal Entry ID:</label>
-                    <input type="text" name="journalId" placeholder="Enter Journal ID">
-                </div>
-                <div class="form-group">
-                    <label>Folder Name for Actors:</label>
-                    <input type="text" name="folderName" placeholder="Enter Actor Folder Name">
-                </div>
-            </form>
+        <form>
+            <div class="form-group">
+                <label>Module Name:</label>
+                <input type="text" name="moduleName" placeholder="Enter module name" value="mc-planescape">
+            </div>
+            <div class="form-group">
+                <label>Folder Path (e.g., modules/your-module-name/monsters):</label>
+                <input type="text" name="path" placeholder="Enter folder path" value="testing">
+            </div>
+            <div class="form-group">
+                <label>Journal Compendium Name:</label>
+                <input type="text" name="journalCompendium" placeholder="Enter Journal Compendium Name" value="mc-planescape.mc-planescape-journals">
+            </div>
+            <div class="form-group">
+                <label>Journal Entry ID (optional):</label>
+                <input type="text" name="journalId" placeholder="Enter Journal ID">
+            </div>
+            <div class="form-group">
+                <label>Actor Compendium Name:</label>
+                <input type="text" name="actorCompendium" placeholder="Enter Actor Compendium Name" value="mc-planescape.mc-planescape-actors">
+            </div>
+            <div class="form-group">
+                <label>Folder Name for Actors:</label>
+                <input type="text" name="folderName" placeholder="Enter Actor Folder Name" value="Actors Folder from Automation">
+            </div>
+        </form>
         `,
             buttons: {
                 import: {
                     label: 'Import',
                     callback: async (html) => {
+                        const moduleName = html.find('input[name="moduleName"]').val();
                         const folderPath = html.find('input[name="path"]').val();
+                        const journalCompendium = html.find('input[name="journalCompendium"]').val();
                         const journalId = html.find('input[name="journalId"]').val();
+                        const actorCompendium = html.find('input[name="actorCompendium"]').val();
                         const folderName = html.find('input[name="folderName"]').val();
 
-                        if (!folderPath || !journalId || !folderName) {
+                        if (!moduleName || !folderPath || !journalCompendium || !actorCompendium || !folderName) {
                             return ui.notifications.warn('All fields are required.');
                         }
 
-                        // Start the import process
-                        await importMonsters(folderPath, folderName, journalId);
+                        // Start the import process with the provided folder name
+                        await importMonsters(folderPath, folderName, journalCompendium, journalId, actorCompendium, moduleName);
                     },
                 },
-                cancel: {
-                    label: 'Cancel',
-                },
+                cancel: { label: 'Cancel' },
             },
         }).render(true);
     }
-
-    // Open a dialog to collect inputs for the folder path, journal ID, and actor folder name
-    function openImportDialog() {
-        new Dialog({
-            title: 'Import Monsters',
-            content: `
-            <form>
-                <div class="form-group">
-                    <label>Base Folder Path (e.g., modules/your-module-name/monsters):</label>
-                    <input type="text" name="path" placeholder="Enter base folder path">
-                </div>
-                <div class="form-group">
-                    <label>Journal Entry ID:</label>
-                    <input type="text" name="journalId" placeholder="Enter Journal ID">
-                </div>
-                <div class="form-group">
-                    <label>Folder Name for Actors:</label>
-                    <input type="text" name="folderName" placeholder="Enter Actor Folder Name">
-                </div>
-            </form>
-        `,
-            buttons: {
-                import: {
-                    label: 'Import',
-                    callback: async (html) => {
-                        const basePath = html.find('input[name="path"]').val();
-                        const journalId = html.find('input[name="journalId"]').val();
-                        const folderName = html.find('input[name="folderName"]').val();
-
-                        if (!basePath || !journalId || !folderName) {
-                            return ui.notifications.warn('All fields are required.');
-                        }
-
-                        // Start the import process
-                        await importMonsters(basePath, folderName, journalId);
-                    },
-                },
-                cancel: {
-                    label: 'Cancel',
-                },
-            },
-        }).render(true);
-    }
-
     // Recursive function to browse subdirectories and collect HTML files
     async function browseSubdirectories(basePath) {
         const htmlFiles = [];
         const directory = await FilePicker.browse('data', basePath);
 
-        // Loop through each entry in the directory
         for (const entry of directory.dirs) {
-            // Recursive call for each subdirectory
             const subFiles = await browseSubdirectories(entry);
             htmlFiles.push(...subFiles);
         }
 
-        // Look for HTML files in the current directory, typically named "index.html"
         const filesInDir = directory.files.filter((file) => file.endsWith('.html'));
         htmlFiles.push(...filesInDir);
 
@@ -5251,41 +5217,34 @@ window.authoringHelpers = function () {
     }
 
     // Main function to import monsters
-    async function importMonsters(basePath, folderName, journalId) {
+    async function importMonsters(basePath, folderName, journalCompendium, journalId, actorCompendium, moduleName) {
         const htmlFiles = await browseSubdirectories(basePath);
 
         if (htmlFiles.length === 0) {
             return ui.notifications.warn('No HTML files found in the specified folder structure.');
         }
 
-        // Array to store parsed NPC objects
         const npcArray = [];
-
-        // Read and parse each HTML file
         for (const file of htmlFiles) {
             const response = await fetch(file);
             const htmlContent = await response.text();
-            const parsedMonsters = extractMonsters(htmlContent); // Parse HTML content into NPC objects
-            npcArray.push(...parsedMonsters); // Add parsed monsters to the array
+            const parsedMonsters = extractMonsters(htmlContent, moduleName); // Pass moduleName for image path setup
+            npcArray.push(...parsedMonsters);
         }
 
-        // Call the NPC creation function with parsed NPC array
-        await createNPCsFromObjects(npcArray, folderName, journalId);
+        // Call the NPC creation function with parsed NPC array and target compendiums
+        await createNPCsFromObjects(npcArray, folderName, journalCompendium, journalId, actorCompendium);
     }
 
     // Process HTML content with specified modifications
-    function processHtmlSection(htmlContent) {
+    function processHtmlSection(htmlContent, moduleName, actorName) {
         const $content = $('<div>').html(htmlContent);
 
-        // Remove classes and update `src` paths
         $content.find('[class]').removeAttr('class');
         $content.find('img').each((_, img) => {
-            const originalSrc = $(img).attr('src');
-            const fileName = originalSrc ? originalSrc.split('/').pop() : '';
-            $(img).attr('src', `assets/images/${fileName}`);
+            $(img).attr('src', `modules/${moduleName}/assets/images/${actorName}.webp`);
         });
 
-        // Remove unnecessary tags and clean up content
         $content.find('a, hr').remove();
         $content.find('[name], [id]').removeAttr('name id');
         $content.find('th').css('text-align', 'left');
@@ -5312,48 +5271,69 @@ window.authoringHelpers = function () {
             .get();
         const isMultiColumn = headers.length > 0;
 
-        const variations = isMultiColumn ? headers : [actorName];
-        const monsterVariations = [];
-
-        variations.forEach((variationName, index) => {
-            const monster = { name: `${actorName} ${variationName}`.trim(), stats: {} };
-
+        const statsArray = [];
+        if (isMultiColumn) {
+            headers.forEach((headerName, index) => {
+                const stats = { name: headerName };
+                $table.find('tr').each((_, row) => {
+                    const statLabel = $(row).find('th').text().trim();
+                    const statValue = $(row).find('td').eq(index).text().trim();
+                    if (statLabel && statValue) {
+                        stats[statLabel.toLowerCase().replace(/[^a-z]/g, '')] = statValue;
+                    }
+                });
+                statsArray.push(stats);
+            });
+        } else {
+            const stats = {};
             $table.find('tr').each((_, row) => {
                 const statLabel = $(row).find('th').text().trim();
-                const statValue = $(row)
-                    .find('td')
-                    .eq(isMultiColumn ? index : 0)
-                    .text()
-                    .trim();
+                const statValue = $(row).find('td').text().trim();
                 if (statLabel && statValue) {
-                    const key = statLabel.toLowerCase().replace(/[^a-z]/g, '');
-                    monster.stats[key] = statValue;
+                    stats[statLabel.toLowerCase().replace(/[^a-z]/g, '')] = statValue;
                 }
             });
+            statsArray.push(stats);
+        }
 
-            monsterVariations.push(monster);
-        });
-
-        return monsterVariations;
+        return [{ name: actorName, stats: statsArray }];
     }
 
     // Extract monster information from HTML content
-    function extractMonsters(htmlContent) {
+    function extractMonsters(htmlContent, moduleName) {
         const $content = $('<div>').html(htmlContent);
         const startElement = $content.find(`div[class*="monsterpage-module--top-header-"]`).first();
+
+        // Get actor name and format it for the src path
+        const actorName = startElement.find('h1').text().trim() || 'Unknown Actor';
+        const formattedActorName = actorName
+            .toLowerCase()
+            .replace(/[^a-z0-9\s]/g, '') // Remove special characters
+            .replace(/\s+/g, '_'); // Replace spaces with underscores
+
+        // Set the image src with the formatted actor name
+        const imageElement = startElement.find('img').first();
+        if (imageElement.length) {
+            imageElement.attr('src', `modules/${moduleName}/assets/images/${formattedActorName}.webp`);
+        }
+
+        // Remove the h1 to exclude it from the HTML content
+        startElement.find('h1').remove();
+
+        // Get the HTML content from the specified start element to the end
         const extractedHtmlElements = startElement.nextUntil(`div[class*="monsterpage-module--source-list-"]`).addBack();
         const extractedHtml = extractedHtmlElements
             .map((_, el) => $(el).prop('outerHTML'))
             .get()
             .join('');
 
-        const processedHtml = processHtmlSection(extractedHtml);
-        const actorName = startElement.find('h1').text().trim() || 'Unknown Actor';
-
+        const processedHtml = processHtmlSection(extractedHtml, moduleName, formattedActorName);
         const table = $(processedHtml).find('table').first();
+
+        // Parse the table or create a single NPC object if no table is found
         const npcArray = table.length
             ? parseStatsTable(table.prop('outerHTML'), actorName)
-            : [{ name: actorName, page: processedHtml, stats: {} }];
+            : [{ name: actorName, page: processedHtml, stats: [{}] }];
 
         return npcArray.map((variation) => ({
             actorname: variation.name,
@@ -5362,8 +5342,8 @@ window.authoringHelpers = function () {
         }));
     }
 
-    // Function to create NPCs from parsed objects in Foundry VTT
-    async function createNPCsFromObjects(npcArray, folderName = '', journalId) {
+    // Modify the `createNPCsFromObjects` function to target compendiums with folder organization
+    async function createNPCsFromObjects(npcArray, folderName, journalCompendium, journalId, actorCompendium) {
         function getAlignmentShorthand(alignmentString) {
             const alignments = {
                 'lawful good': 'lg',
@@ -5377,14 +5357,33 @@ window.authoringHelpers = function () {
                 'chaotic evil': 'ce',
             };
             alignmentString = alignmentString?.toLowerCase();
-
             for (const [alignment, shorthand] of Object.entries(alignments)) {
-                if (alignmentString?.includes(alignment)) {
-                    return shorthand;
-                }
+                if (alignmentString?.includes(alignment)) return shorthand;
             }
+            return 'n';
+        }
 
-            return 'n'; // Default to neutral if no match
+        const journalPack = game.packs.get(journalCompendium);
+        const actorPack = game.packs.get(actorCompendium);
+
+        if (!journalPack) {
+            ui.notifications.error(`Journal Compendium "${journalCompendium}" not found.`);
+            return;
+        }
+        if (!actorPack) {
+            ui.notifications.error(`Actor Compendium "${actorCompendium}" not found.`);
+            return;
+        }
+
+        // Try to get the existing Journal Entry by ID
+        let journalEntry;
+        if (journalId) {
+            journalEntry = await journalPack.getDocument(journalId);
+        }
+
+        // If Journal Entry doesn't exist, create a new one in the compendium
+        if (!journalEntry) {
+            journalEntry = await JournalEntry.create({ name: 'Imported Monsters' }, { pack: journalCompendium });
         }
 
         let folder = game.folders.find((f) => f.name === folderName && f.type === 'Actor');
@@ -5392,63 +5391,82 @@ window.authoringHelpers = function () {
             folder = await Folder.create({ name: folderName, type: 'Actor', parent: null });
         }
 
-        const journal = game.journal.get(journalId);
-        if (!journal) {
-            ui.notifications.error(`Journal Entry with ID ${journalId} not found.`);
-            return;
-        }
-
         for (const npcObject of npcArray) {
-            const { actorname, page, stats = {} } = npcObject;
+            const { actorname, page, stats = [] } = npcObject;
 
-            let newPage = await journal.createEmbeddedDocuments('JournalEntryPage', [
-                { name: actorname, type: 'text', text: { format: 1 } },
+            // Create a Journal Page in the compendium
+            let newPage = await journalEntry.createEmbeddedDocuments('JournalEntryPage', [
+                { name: actorname, type: 'text', text: { content: page, format: 1 } },
             ]);
-
             newPage = newPage[0];
-            await newPage.update({ 'text.content': page });
 
-            const alignment = getAlignmentShorthand(stats.alignment || '');
+            for (const stat of stats) {
+                const alignment = getAlignmentShorthand(stat.alignment || '');
+                const name = stat.name ? `${actorname}, ${stat.name}` : `${actorname}`;
 
-            const npcData = {
-                name: actorname,
-                type: 'npc',
-                img: 'icons/svg/mystery-man.svg',
-                folder: folder.id,
-                system: {
-                    armorClass: { value: parseInt(stats.armorclass) || 10 },
-                    attributes: {
-                        ac: { value: parseInt(stats.armorclass) || 10 },
-                        hp: { max: 0, value: 0 },
-                        movement: { value: stats.movement || '0' },
-                        thaco: { value: parseInt(stats.thac) || 20 },
-                        size: stats.size || 'medium',
+                // Create a description embed
+                const embedCode = `@Embed[Compendium.${journalCompendium}.JournalEntry.${journalEntry.id}.JournalEntryPage.${newPage.id}]{ }`;
+
+                const npcData = {
+                    name: name,
+                    type: 'npc',
+                    img: 'icons/svg/mystery-man.svg',
+                    folder: folder.id,
+                    system: {
+                        armorClass: { value: parseInt(stat.armorclass) || 10 },
+                        attributes: {
+                            ac: { value: parseInt(stat.armorclass) || 10 },
+                            hp: { max: 0, value: 0 },
+                            movement: { value: stat.movement || '0' },
+                            thaco: { value: parseInt(stat.thac) || 20 },
+                            size: stat.size || 'medium',
+                        },
+                        climate: stat.climateterrain || 'Unknown',
+                        frequency: stat.frequency || 'Unknown',
+                        organization: stat.organization || 'Unknown',
+                        activity: stat.activitycycle || 'Unknown',
+                        diet: stat.diet || 'Unknown',
+                        intelligence: stat.intelligence || 'Unknown',
+                        treasureType: stat.treasure || 'None',
+                        numberAppearing: stat.noappearing || '1',
+                        numberAttacks: parseInt(stat.noofattacks) || 1,
+                        damage: stat.damageattack || '1d6',
+                        specialAttacks: stat.specialattacks || 'None',
+                        specialDefenses: stat.specialdefenses || 'None',
+                        magicresist: stat.magicresistance || 'None',
+                        morale: stat.morale || 'Steady',
+                        xp: { value: parseInt(stat.xpvalue?.replace(/,/g, '')) || 0 },
+                        hitdice: stat.hitdice || '1',
+                        details: {
+                            alignment: alignment,
+                            source: '',
+                            biography: { value: embedCode, public: true },
+                        },
                     },
-                    climate: stats.climateterrain || 'Unknown',
-                    frequency: stats.frequency || 'Unknown',
-                    organization: stats.organization || 'Unknown',
-                    activity: stats.activitycycle || 'Unknown',
-                    diet: stats.diet || 'Unknown',
-                    intelligence: stats.intelligence || 'Unknown',
-                    treasureType: stats.treasure || 'None',
-                    numberAppearing: stats.noappearing || '1',
-                    numberAttacks: parseInt(stats.noofattacks) || 1,
-                    damage: stats.damageattack || '1d6',
-                    specialAttacks: stats.specialattacks || 'None',
-                    specialDefenses: stats.specialdefenses || 'None',
-                    magicresist: stats.magicresistance || 'None',
-                    morale: stats.morale || 'Steady',
-                    xp: { value: parseInt(stats.xpvalue?.replace(/,/g, '')) || 0 },
-                    hitdice: stats.hitdice || '1',
-                    details: {
-                        alignment: alignment,
-                        source: 'Complete Psionics Handbook',
-                    },
-                },
-            };
+                };
 
-            await Actor.create(npcData);
+                // Save the NPC Actor in the specified compendium pack with the folder name
+                await Actor.create(npcData);
+            }
         }
+    }
+
+    async function compendiumDeletion(compendiumName = '') {
+        // Get the compendium pack
+        const compendium = game.packs.get(compendiumName);
+        if (!compendium) {
+            return ui.notifications.error(`Compendium "${compendiumName}" not found.`);
+        }
+
+        // Load all documents in the compendium
+        const documents = await compendium.getDocuments();
+
+        for (const document of documents) {
+            await document.delete();
+            console.log(`Deleted document: ${document.name}`);
+        }
+
+        ui.notifications.info(`Deleted ${documents.length} documents from compendium ${compendiumName}.`);
     }
 
     return {
@@ -5467,5 +5485,6 @@ window.authoringHelpers = function () {
         createPagesFromJournal,
         createNPCsFromObjects,
         openImportDialog,
+        compendiumDeletion,
     };
 };
