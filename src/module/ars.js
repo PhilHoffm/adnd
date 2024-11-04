@@ -3,6 +3,7 @@ import { ARS } from './config.js';
 import { registerSystemSettings } from './settings.js';
 import { preloadTemplates } from './preloadTemplates.js';
 import { Enrichers } from './text-enrichers.js';
+import { AuthoringToolbox } from './authoring_toolbox/authoring-toolbox.js';
 
 // Overrides
 import { ARSActor } from './actor/actor.js';
@@ -131,7 +132,7 @@ Hooks.once('init', async function () {
         combatManager: CombatManager,
         migrationManager: migrationManager,
         importManager: ImportManager,
-
+        AuthoringToolbox,
         library: {},
         //    chat: chat,
         // rollItemMacro: macrosManager.rollItemMacro,
