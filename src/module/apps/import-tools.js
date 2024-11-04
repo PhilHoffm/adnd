@@ -302,7 +302,7 @@ export class ImportSheet extends FormApplication {
             const regex = /\d+\/(\d+)\s*\+\s*(\d+)\/hp/;
             const [_, exp, perhpxp] = xpcalc.match(regex);
             // 195+(@system.attributes.hp.max*4)
-            if (exp && perhpxp) block.xp_value = `${exp}+(@system.attributes.hp.max*${perhpxp})`;
+            if (exp && perhpxp) block.xp_value = `${exp}+(@attributes.hp.max*${perhpxp})`;
             else if (exp) block.xp_value = `${exp}`;
             else block.xp_value = 0;
         } else {
