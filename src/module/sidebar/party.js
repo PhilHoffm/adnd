@@ -910,7 +910,7 @@ export class PartySidebar extends SidebarTab {
 
     async _onTimeAdvanceCustom(event) {
         // console.log("party.js _onTimeAdvanceCustom", { event });
-        const timePassage = await this.getTimePassage(`Passage of TIme`);
+        const timePassage = await this.getTimePassage(`Passage of Time`);
         if (timePassage) {
             for (const key in timePassage) {
                 // console.log("party.js _onTimeAdvanceCustom", { key }, timePassage[key])

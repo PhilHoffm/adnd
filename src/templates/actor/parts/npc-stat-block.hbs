@@ -12,7 +12,8 @@
                     <table style="border: none;padding: 0px;margin: 0px;">
                         <tr>
                             <td data-tooltip="Specific numeric AC value used">
-                                <input type="text" name="system.attributes.ac.value" value="{{system.attributes.ac.value}}" data-dtype="Number" />
+                                <input type="text" name="system.attributes.ac.value"
+                                    value="{{system.attributes.ac.value}}" data-dtype="Number" />
                             </td>
                             <td data-tooltip="Notes on AC variances">
                                 <input type="text" name="system.acNote" value="{{system.acNote}}" data-dtype="text" />
@@ -48,42 +49,56 @@
                 </td>
             </tr>
 
-            <tr>
-                <td class="npc-data-label">
-                    <label for="system.hpCalculation" class="resource-label">{{ localize 'ARS.hpCalculation' }}</label>
-                </td>
-                <td class="npc-data-input">
-                    <input name="system.hpCalculation" type="text" value="{{system.hpCalculation}}" />
-                </td>
-            </tr>
+            {{#if actor.classes}}
+                <tr>
+                    <td class="npc-data-label">
+                        <label for="system.classname" class="resource-label">{{ localize 'ARS.classname' }}</label>
+                    </td>
+                    <td class="npc-data-input">
+                        <input name="system.classname" type="text" value="{{system.classname}}" readonly />
+                    </td>
+                </tr>
+            {{else}}
+                <tr>
+                    <td class="npc-data-label">
+                        <label for="system.hpCalculation"
+                            class="resource-label">{{ localize 'ARS.hpCalculation' }}</label>
+                    </td>
+                    <td class="npc-data-input">
+                        <input name="system.hpCalculation" type="text" value="{{system.hpCalculation}}" />
+                    </td>
+                </tr>
 
-            <tr>
-                <td class="npc-data-label">
-                    <label class="resource-label">{{ localize 'ARS.hp' }}</label>
-                </td>
-                <td class="npc-data-input">
-                    <input type="text" name="system.attributes.hp.value" value="{{system.attributes.hp.value}}" data-dtype="Number" />
-                </td>
-            </tr>
-
+                <tr>
+                    <td class="npc-data-label">
+                        <label class="resource-label">{{ localize 'ARS.hp' }}</label>
+                    </td>
+                    <td class="npc-data-input">
+                        <input type="text" name="system.attributes.hp.value" value="{{system.attributes.hp.value}}"
+                            data-dtype="Number" />
+                    </td>
+                </tr>
+            {{/if}}
             <tr>
                 <td class="npc-data-label">
                     {{#if (eq @root.config.settings.systemVariant '2')}}
-                    <label for="system.attributes.thaco.value" class="resource-label">{{ localize 'ARS.thaco' }} <a class="npc-thaco-calculate"><i
-                                class="fa fa-refresh"></i>
-                        </a></label>
+                        <label for="system.attributes.thaco.value" class="resource-label">{{ localize 'ARS.thaco' }} <a
+                                class="npc-thaco-calculate"><i class="fa fa-refresh"></i>
+                            </a></label>
                     {{else}}
-                    <label for="system.matrixTable" class="resource-label" data-tooltip="Combat matrix used to determine AC hit">{{ localize
+                        <label for="system.matrixTable" class="resource-label"
+                            data-tooltip="Combat matrix used to determine AC hit">{{ localize
                         'ARS.attackmatrix' }}</label>
                     {{/if}}
                 </td>
                 <td class="npc-data-input">
                     {{#if (eq @root.config.settings.systemVariant '2')}}
-                    <input name="system.attributes.thaco.value" type="text" value="{{system.attributes.thaco.value}}" data-dtype="Number" />
+                        <input name="system.attributes.thaco.value" type="text"
+                            value="{{system.attributes.thaco.value}}" data-dtype="Number" />
                     {{else}}
-                    <div class="class-attack-matrix-select">
-                        <select name="system.matrixTable">
-                            {{!-- {{#select system.matrixTable}}
+                        <div class="class-attack-matrix-select">
+                            <select name="system.matrixTable">
+                                {{!-- {{#select system.matrixTable}}
                             {{#if (eq @root.config.settings.systemVariant '1')}}
                             <option value="monster">{{ capfirst (localize 'monster') }}</option>
                             {{else}}
@@ -94,20 +109,20 @@
                             {{/each}}
                             {{/select}} --}}
 
-                            {{log "@root.attackMatrixIds" @root.attackMatrixIds}}
+                                {{log "@root.attackMatrixIds" @root.attackMatrixIds}}
 
-                            {{#if (eq @root.config.settings.systemVariant '1')}}
-                            <option value="monster">{{ capfirst (localize 'monster') }}</option>
-                            {{selectOptions @root.attackMatrixIds selected=system.matrixTable
+                                {{#if (eq @root.config.settings.systemVariant '1')}}
+                                    <option value="monster">{{ capfirst (localize 'monster') }}</option>
+                                    {{selectOptions @root.attackMatrixIds selected=system.matrixTable
                             localize=true}}
-                            {{else}}
-                            <option value="fighter">{{ capfirst (localize 'fighter') }}</option>
-                            {{selectOptions @root.attackMatrixIds selected=system.matrixTable
+                                {{else}}
+                                    <option value="fighter">{{ capfirst (localize 'fighter') }}</option>
+                                    {{selectOptions @root.attackMatrixIds selected=system.matrixTable
                             localize=true}}
-                            {{/if}}
-                        </select>
+                                {{/if}}
+                            </select>
 
-                    </div>
+                        </div>
                     {{/if}}
 
                 </td>
@@ -133,7 +148,8 @@
 
             <tr>
                 <td class="npc-data-label">
-                    <label for="system.specialAttacks" class="resource-label">{{ localize 'ARS.specialAttacks' }}</label>
+                    <label for="system.specialAttacks"
+                        class="resource-label">{{ localize 'ARS.specialAttacks' }}</label>
                 </td>
                 <td class="npc-data-input">
                     <input name="system.specialAttacks" type="text" value="{{system.specialAttacks}}" />
@@ -142,7 +158,8 @@
 
             <tr>
                 <td class="npc-data-label">
-                    <label for="system.specialDefenses" class="resource-label">{{ localize 'ARS.specialDefenses' }}</label>
+                    <label for="system.specialDefenses"
+                        class="resource-label">{{ localize 'ARS.specialDefenses' }}</label>
                 </td>
                 <td class="npc-data-input">
                     <input name="system.specialDefenses" type="text" value="{{system.specialDefenses}}" />
@@ -228,14 +245,14 @@
             </tr>
 
             {{#unless (eq @root.config.settings.systemVariant '2')}}
-            <tr>
-                <td class="npc-data-label">
-                    <label class="resource-label">{{ localize 'ARS.inlair' }}</label>
-                </td>
-                <td class="npc-data-input">
-                    <input type="text" name="system.inlair" value="{{system.inlair}}" />
-                </td>
-            </tr>
+                <tr>
+                    <td class="npc-data-label">
+                        <label class="resource-label">{{ localize 'ARS.inlair' }}</label>
+                    </td>
+                    <td class="npc-data-input">
+                        <input type="text" name="system.inlair" value="{{system.inlair}}" />
+                    </td>
+                </tr>
             {{/unless}}
 
             <tr>
@@ -257,32 +274,32 @@
             </tr>
 
             {{#if (eq @root.config.settings.systemVariant '2')}}
-            <tr>
-                <td class="npc-data-label">
-                    <label class="resource-label">{{ localize 'ARS.organization' }}</label>
-                </td>
-                <td class="npc-data-input">
-                    <input type="text" name="system.organization" value="{{system.organization}}" />
-                </td>
-            </tr>
+                <tr>
+                    <td class="npc-data-label">
+                        <label class="resource-label">{{ localize 'ARS.organization' }}</label>
+                    </td>
+                    <td class="npc-data-input">
+                        <input type="text" name="system.organization" value="{{system.organization}}" />
+                    </td>
+                </tr>
 
-            <tr>
-                <td class="npc-data-label">
-                    <label class="resource-label">{{ localize 'ARS.diet' }}</label>
-                </td>
-                <td class="npc-data-input">
-                    <input type="text" name="system.diet" value="{{system.diet}}" />
-                </td>
-            </tr>
+                <tr>
+                    <td class="npc-data-label">
+                        <label class="resource-label">{{ localize 'ARS.diet' }}</label>
+                    </td>
+                    <td class="npc-data-input">
+                        <input type="text" name="system.diet" value="{{system.diet}}" />
+                    </td>
+                </tr>
 
-            <tr>
-                <td class="npc-data-label">
-                    <label class="resource-label">{{ localize 'ARS.activity' }}</label>
-                </td>
-                <td class="npc-data-input">
-                    <input type="text" name="system.activity" value="{{system.activity}}" />
-                </td>
-            </tr>
+                <tr>
+                    <td class="npc-data-label">
+                        <label class="resource-label">{{ localize 'ARS.activity' }}</label>
+                    </td>
+                    <td class="npc-data-input">
+                        <input type="text" name="system.activity" value="{{system.activity}}" />
+                    </td>
+                </tr>
             {{/if}}
 
             <tr>
@@ -313,15 +330,16 @@
             </tr>
 
             {{#if @root.config.settings.usePsionics}}
-            <tr>
-                <td class="npc-data-label">
-                    <label class="resource-label">{{ localize 'Psionic' }}</label>
-                </td>
-                <td class="npc-data-input">
-                    <input type="checkbox" id="cbIsPsionic" name="system.psionics.isPsionic" data-edit="system.psionics.isPsionic" {{#if
+                <tr>
+                    <td class="npc-data-label">
+                        <label class="resource-label">{{ localize 'Psionic' }}</label>
+                    </td>
+                    <td class="npc-data-input">
+                        <input type="checkbox" id="cbIsPsionic" name="system.psionics.isPsionic"
+                            data-edit="system.psionics.isPsionic" {{#if
                         system.psionics.isPsionic}}checked{{/if}} />
-                </td>
-            </tr>
+                    </td>
+                </tr>
             {{/if}}
 
         </table>
