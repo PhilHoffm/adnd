@@ -470,8 +470,9 @@ export class ARSDamage {
         const absorbedInformation = this.totalAbsorbed
             ? `<a data-value="" class="secure-value"> (absorbed ${this.totalAbsorbed}) </a>`
             : '';
+
         let context =
-            `<div data-id="${this.target?.id}" class="damage-card secure-name">${this.actor.name}</div>` +
+            `<div data-id="${this.target?.id}" class="damage-card secure-name gm-only-view">${this.actor.name}</div>` +
             `<a data-id="${this.target?.id}" data-value="${this.roll.total}" class="damage-card secure-value">${this.totalDamage}</a>` +
             `${absorbedInformation}` +
             ` ${damageTypeLocalized}${this.isDamage ? ' damage' : ' healing'}${flavor ? ` ${flavor.toUpperCase()}` : ''}`;
