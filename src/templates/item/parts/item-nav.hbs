@@ -13,6 +13,12 @@
             </a>
         {{/includes}}
 
+        {{#if (eq item.type 'weapon')}}
+            <a class="item" data-tab="macros" data-tooltip="{{ localize "ARS.tabs.macros" }}">
+                <i class="fas fa-code"></i>
+            </a>
+        {{/if}}
+
         {{#ifnoteq item.type 'currency'}}
             <a class=" item" data-tab="attributes" data-tooltip="{{ localize "ARS.tabs.attributes" }}">
                 <i class="fas fa-cogs"></i>

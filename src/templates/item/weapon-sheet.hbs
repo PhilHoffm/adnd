@@ -191,9 +191,6 @@
                 </div>
             {{/if}}
 
-            {{!-- experimental macro on hit/miss --}}
-            {{> "systems/ars/templates/apps/parts/weapon-macro-controls.hbs"}}
-
             {{> "systems/ars/templates/item/parts/item-description-block.hbs"}}
         </div>
 
@@ -207,7 +204,12 @@
             <div class="tab actions" data-group="primary" data-tab="actions">
                 {{> "systems/ars/templates/item/parts/actions-block-list.hbs"}}
             </div>
+            {{!-- Macros Tab --}}
+            <div class="tab macros" data-group="primary" data-tab="macros">
+                {{> "systems/ars/templates/apps/parts/weapon-macro-controls.hbs"}}
+            </div>
         {{/if}}
+
 
         {{!-- Effects Tab --}}
         {{#if item.isIdentified}}
