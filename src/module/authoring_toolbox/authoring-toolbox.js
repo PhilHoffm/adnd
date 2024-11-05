@@ -10,9 +10,7 @@ import * as debug from '../debug.js';
 import { CombatManager } from '../combat/combat.js';
 import { ARSPsionics } from '../psionics/psionics.js';
 
-export class AuthoringToolbox {
-
-}
+export class AuthoringToolbox {}
 
 // authoring scripts to help with content
 window.usedTokens = [];
@@ -123,26 +121,30 @@ window.authoringHelpers = function () {
     }
 
     // find token match by name - best match
-    async function setActorTokenImages(imageDirectoryPath = 'modules/mc-planescape/assets/tokens/', folder = null) {
-        // Get all files in the specified directory using FilePicker
+    async function setActorTokenImages(
+        imageDirectoryPath = 'modules/mc-planescape/assets/tokens/',
+        folder = null,
+        ignoreWordsPattern = ''
+    ) {
         const result = await FilePicker.browse('data', imageDirectoryPath);
 
-        // Util helper to find the closest filename match based on actor's name
         const findClosestMatch = (files, actorName, imageDirectoryPath) => {
             let bestMatch = null;
             let highestSimilarity = 0;
 
             files.forEach((file) => {
-                // Process file name
                 let fileName = file
-                    .replace(imageDirectoryPath, '') // Remove the root directory path
-                    .replace(/\.[^/.]+$/, '') // Remove the file extension
+                    .replace(imageDirectoryPath, '') // Remove root directory path
+                    .replace(/\.[^/.]+$/, '') // Remove file extension
+                    .replace(ignoreWordsPattern, '') // Remove ignored words
                     .replace(/[^a-zA-Z]/g, '') // Remove non-letter characters
                     .toLowerCase(); // Convert to lowercase
 
-                const normalizedActorName = actorName.replace(/[^a-zA-Z]/g, '').toLowerCase();
+                const normalizedActorName = actorName
+                    .replace(ignoreWordsPattern, '')
+                    .replace(/[^a-zA-Z]/g, '')
+                    .toLowerCase();
 
-                // Calculate similarity score
                 const similarity = longestSubstringMatchScore(normalizedActorName, fileName);
 
                 if (similarity > highestSimilarity) {
@@ -154,10 +156,8 @@ window.authoringHelpers = function () {
             return bestMatch;
         };
 
-        // Util helper - calculate similarity based on longest matching word sequence
         const longestSubstringMatchScore = (str1, str2) => {
             let longestMatchLength = 0;
-
             for (let i = 0; i < str1.length; i++) {
                 for (let j = i + 1; j <= str1.length; j++) {
                     const substring = str1.slice(i, j);
@@ -166,7 +166,6 @@ window.authoringHelpers = function () {
                     }
                 }
             }
-
             return longestMatchLength;
         };
 
@@ -175,21 +174,16 @@ window.authoringHelpers = function () {
             return;
         }
 
-        // Loop through all actors
         for (let actor of game.actors.contents) {
-            // If a folder is specified, skip actors not in that folder
             if (folder && actor.folder?.name !== folder) {
                 console.log(`Skipping actor ${actor.name} (not in folder ${folder})`);
                 continue;
             }
 
             const actorName = actor.name;
-
-            // Find the closest matching file based on actor name
             const bestMatch = findClosestMatch(result.files, actorName, imageDirectoryPath);
 
             if (bestMatch) {
-                // Update the actor's token images
                 await actor.prototypeToken.update({
                     'texture.src': bestMatch,
                 });
@@ -197,8 +191,6 @@ window.authoringHelpers = function () {
                 window.usedImages.push(actor.img.replace(/^.*[\\/]/, ''));
                 window.usedTokens.push(actor.prototypeToken?.texture?.src?.replace(/^.*[\\/]/, ''));
                 console.log(`Setting image for ${actorName} to ${bestMatch}`);
-
-                // ui.notifications.info(`Updated token image for ${actorName}`);
             } else {
                 console.warn(`No suitable image found for actor: ${actorName}`);
             }
@@ -249,40 +241,6 @@ window.authoringHelpers = function () {
         }
 
         ui.notifications.info(`Deleted ${documents.length} documents from compendium ${compendiumName}.`);
-    }
-
-    async function cleanUpUnusedFiles(directoryPath) {
-        debugger;
-        // Combine usedTokens and usedImages into a single array of files to keep
-        const filesToKeep = [...window.usedTokens, ...window.usedImages].map((name) => name.toLowerCase());
-
-        // Get all files and directories in the current directory
-        const result = await FilePicker.browse('data', directoryPath);
-
-        // Process files in the current directory
-        for (const file of result.files) {
-            // Extract the file name (without path) and normalize to lowercase
-            const fileName = file.replace(/^.*[\\/]/, '').toLowerCase();
-
-            // If the file is not in the keep list, delete it
-            if (!filesToKeep.includes(fileName)) {
-                try {
-                    await FilePicker.upload('data', file, null, { action: 'delete' });
-                    console.log(`Deleted unused file: ${file}`);
-                    // Optional notification
-                    // ui.notifications.info(`Deleted unused file: ${file}`);
-                } catch (error) {
-                    console.error(`Failed to delete file: ${file}`, error);
-                    // Optional error notification
-                    // ui.notifications.error(`Failed to delete file: ${file}`);
-                }
-            }
-        }
-
-        // Recursively process subdirectories
-        for (const dir of result.dirs) {
-            await cleanUpUnusedFiles(dir);
-        }
     }
 
     // wrapper dialog for power builder
@@ -963,7 +921,7 @@ window.authoringHelpers = function () {
             </div>
             <div class="form-group">
                 <label>Folder Path (e.g., modules/your-module-name/monsters):</label>
-                <input type="text" name="path" placeholder="Enter folder path" value="testing">
+                <input type="text" name="path" placeholder="Enter folder path" value="modules/mc-planescape/2602">
             </div>
             <div class="form-group">
                 <label>Journal Compendium Name:</label>
@@ -1125,6 +1083,9 @@ window.authoringHelpers = function () {
         const mainImage = $content.find('[class*="monsterpage-module--monster-img-frame"]');
         const actorName = startElement.find('h1').text().trim() || 'Unknown Actor';
 
+        // if (actorName.toLowerCase().includes('sla'))
+        //     debugger;
+
         // Get the HTML content from the specified start element to the end
         const extractedHtmlElements = startElement.nextUntil(`div[class*="monsterpage-module--source-list-"]`).addBack();
         const extractedHtml = extractedHtmlElements
@@ -1134,7 +1095,8 @@ window.authoringHelpers = function () {
 
         const processedHtml = processHtmlSection(extractedHtml, moduleName);
         const table = $(processedHtml).find('table').first();
-        const portrait = $(processedHtml).find('.mc-npc-main-img img').attr('src');
+        const portrait =
+            $(processedHtml).find('.mc-npc-main-img img').attr('src') || $(processedHtml).find('img').eq(1).attr('src');
 
         // Parse the table or create a single NPC object if no table is found
         const npcArray = table.length
@@ -1276,9 +1238,9 @@ window.authoringHelpers = function () {
                 // Save the NPC Actor in the specified compendium pack with the folder name
                 await Actor.create(npcData);
             }
-
-            await setActorTokenImages('modules/mc-planescape/assets/tokens/', 'Actors Folder from Automation');
         }
+
+        // await setActorTokenImages('modules/mc-planescape/assets/tokens/', 'Actors Folder from Automation', /\b(Greater|Lesser|Black|Red|Blue|Tanar'ri|True|Yugoloth|Aasimon|Baatezu|Least|Minor|Major|True)\b/gi);
     }
 
     return {
@@ -1288,7 +1250,6 @@ window.authoringHelpers = function () {
         setActorTokenImages,
         updateActorProperties,
         compendiumDeletion,
-        cleanUpUnusedFiles,
         generatePowerSummary,
         openPowersBuilderDialog,
         createPowersFromJournal,
