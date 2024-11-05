@@ -548,31 +548,24 @@
 {{!-- macros and scripts --}}
 {{#includes action.type 'macro'}}
 <div class="action-macro effect-change">
-    {{!-- {{> "systems/ars/templates/apps/parts/macro-controls.hbs" macro=action.macro}} --}}
-
     <div class="action-macro effect-change">
-    <label for="macro-id">Macro Id</label>
-    <div class="action-macro-id">
-        <input id="macro-id" name="macro.macroId" type="text" value="{{action.macro.macroId}}" data-dtype="String" placeholder="" />
-    </div>
-
-    <label for="embedded-script">Embedded Script</label>
-    <div>
-        <div class="cm-toolbar">
-            <button id="format-code">Format Code</button>
-            <button id="close">Close</button>
+        <label for="macro-id-hit">Enter Macro Id or JS:</label>
+        <div>
+            <div class="cm-toolbar">
+                <button id="format-code">Format Code</button>
+                <button id="close">Close</button>
+            </div>
+            <textarea id="embedded-script" class="code-editor effect-editor action-effect-value" style="width: 100%;"
+                name="macro.script">{{action.macro.script}}</textarea>
         </div>
-        <textarea id="embedded-script" class="code-editor effect-editor action-effect-value" style="width: 100%;"
-            name="macro.rawScript">{{action.macro.rawScript}}</textarea>
-    </div>
 
-    <div class="effect-controls" style="flex: 0 0 40px;">
-        <a class="effect-control" data-action="delete"><i class="fas fa-trash"></i></a>
-        <a class="effect-control cm-launch" title="Launch Code Editor" style="margin-right: 3px;" data-action="edit">
-            <i class="fas fa-edit"></i>
-        </a>
+        <div class="effect-controls" style="flex: 0 0 40px;">
+            <a class="effect-control" data-action="delete"><i class="fas fa-trash"></i></a>
+            <a class="effect-control cm-launch" title="Launch Code Editor" style="margin-right: 3px;" data-action="edit">
+                <i class="fas fa-edit"></i>
+            </a>
+        </div>
     </div>
-</div>
 </div>
 {{/includes}}
 

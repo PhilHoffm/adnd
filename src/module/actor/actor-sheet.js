@@ -742,6 +742,7 @@ export class ARSActorSheet extends ActorSheet {
             btnToggleSearchControls = html.find('.btn_toggle_search'),
             btnCollapsible = html.find('.ars_clps'),
             btnSyncOwnedSpells = html.find('.sync-owned-spells'),
+            btnSyncOwnedPowers = html.find('.sync-owned-powers'),
             btnToggleItemMagic = html.find('.item-show-magic'),
             btnToggleItemIdentified = html.find('.item-show-identified'),
             btnItemQuantity = html.find('.item-quantity-control'),
@@ -960,6 +961,9 @@ export class ARSActorSheet extends ActorSheet {
 
             // Sync spells
             btnSyncOwnedSpells.click(this._onSyncSpells.bind(this));
+
+            // sync powers
+            btnSyncOwnedPowers.click(this._onSyncPowers.bind(this));
 
             // click add for missing weapon prof in action tab
             btnProfMissing.click(this._onMissingProficiency.bind(this));
@@ -2150,6 +2154,22 @@ export class ARSActorSheet extends ActorSheet {
             utilitiesManager.updateActorSpellsFromSources(this.actor);
         }
     }
+
+    /**
+     * Sync owned spells click event
+     * @param {*} event
+     */
+    async _onSyncPowers(event) {
+        event.stopImmediatePropagation();
+        const areYouSure = await dialogManager.confirm(
+            'Are you sure you want to synchronize powers with source versions?',
+            'Synchronize Powers'
+        );
+        if (areYouSure) {
+            utilitiesManager.updateActorPowersFromSources(this.actor);
+        }
+    }
+
     /**
      *
      * one click add prof for weapon in actions tab w/o proficiency
