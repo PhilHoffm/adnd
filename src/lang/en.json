@@ -806,6 +806,7 @@
         "tabs": {
             "abilities": "Abilities",
             "actions": "Actions",
+            "macros": "Macros",
             "advancement": "Advancement",
             "attributes": "Attributes",
             "buildtools": "Build Tools",
