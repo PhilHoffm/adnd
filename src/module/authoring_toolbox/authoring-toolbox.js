@@ -1013,6 +1013,7 @@ window.authoringHelpers = function () {
         mainImage.addClass('mc-npc-main-img');
         startElement.find('h1').remove();
 
+        // Update image paths to point to the module's asset directory
         $content.find('img').each((_, img) => {
             const src = $(img).attr('src');
             const fileName = src.split('/').pop();
@@ -1020,12 +1021,15 @@ window.authoringHelpers = function () {
             $(img).attr('src', newSrc);
         });
 
+        // Remove unnecessary elements and attributes
         $content.find('a > img').unwrap();
         $content.find('a, hr').remove();
         $content.find('[name], [id]').removeAttr('name id');
         $content.find('th').css('text-align', 'left');
         $content.find('h1, h2, h3, h4, h5, h6').before('<p></p>');
         $content.find('table').addClass('mc-statblock-table');
+
+        // Apply custom classes to table rows based on header content
         $content.find('table tr').each((_, row) => {
             const label = $(row)
                 .find('th')
@@ -1034,6 +1038,10 @@ window.authoringHelpers = function () {
                 .replace(/[^a-z]/g, '');
             if (label) $(row).addClass(label);
         });
+
+        // Replace dice formulas with [[/roll N]] pattern
+        const diceFormulaRegex = /\b(\d+d\d+(\+\d+)?)\b/g;
+        $content.html((_, html) => html.replace(diceFormulaRegex, '[[/roll $1]]'));
 
         return $content[0].outerHTML;
     }
