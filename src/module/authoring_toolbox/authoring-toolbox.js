@@ -1087,8 +1087,7 @@ window.authoringHelpers = function () {
         const mainImage = $content.find('[class*="monsterpage-module--monster-img-frame"]');
         const actorName = startElement.find('h1').text().trim() || 'Unknown Actor';
 
-        // if (actorName.toLowerCase().includes('sla'))
-        //     debugger;
+        // if (actorName === 'Unknown Actor') debugger;
 
         // Get the HTML content from the specified start element to the end
         const extractedHtmlElements = startElement.nextUntil(`div[class*="monsterpage-module--source-list-"]`).addBack();
@@ -1099,8 +1098,10 @@ window.authoringHelpers = function () {
 
         const processedHtml = processHtmlSection(extractedHtml, moduleName);
         const table = $(processedHtml).find('table').first();
-        const portrait =
+        let portrait =
             $(processedHtml).find('.mc-npc-main-img img').attr('src') || $(processedHtml).find('img').eq(1).attr('src');
+
+        if (portrait?.includes('.html')) portrait = $(processedHtml).find('img:not(.mc-npc-main-img img)').attr('src');
 
         // Parse the table or create a single NPC object if no table is found
         const npcArray = table.length
@@ -1250,7 +1251,7 @@ window.authoringHelpers = function () {
             }
         }
 
-        // await setActorTokenImages('modules/mc-planescape/assets/tokens/', 'Actors Folder from Automation', /\b(Greater|Lesser|Black|Red|Blue|Tanar'ri|True|Yugoloth|Aasimon|Baatezu|Least|Minor|Major|True)\b/gi);
+        await setActorTokenImages('modules/mc-planescape/assets/tokens/', 'Actors Folder from Automation', /\b(Greater|Lesser|Black|Red|Blue|Tanar'ri|True|Yugoloth|Aasimon|Baatezu|Least|Minor|Major|True)\b/gi);
     }
 
     return {
