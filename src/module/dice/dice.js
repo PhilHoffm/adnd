@@ -212,6 +212,8 @@ export class ARSDice {
             return;
         }
 
+        const bypassCost = isShiftActive();
+
         // use power @ cost message and IF you have suffecient to even try to use the power
         ARSPsionics.broadcastUsePower(actor, {
             name,
@@ -220,6 +222,7 @@ export class ARSDice {
             powerCostAttack,
             powerCostDefense,
             maintenance,
+            bypassCost
         });
 
         // sound triggered using spell sound if configured
@@ -255,7 +258,12 @@ export class ARSDice {
 
         // result psp drain
         const path = `system.psionics.psp.value`;
-        const cost = result.success ? powerCost : powerCost / 2;
+        let cost = result.success ? powerCost : powerCost / 2;
+
+        // bypass cost when shift is held down, useful for powers that can be activated multiple times in a round, at a single
+        if (isShiftActive())
+            cost = 0;
+
         const newValue = Math.max(0, currentPSP - cost);
         actor.update({ [path]: newValue });
 

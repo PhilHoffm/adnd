@@ -305,6 +305,7 @@ export class ARSPsionics {
         const currentPSP = actor.system.psionics.psp.value;
         const currentPSPAttack = actor.system.psionics.pspattack.value;
         const currentPSPDefense = actor.system.psionics.pspdefense.value;
+        const bypassCost = data.bypassCost;
 
         const title = `<h3 class="pwr-chat-output-header">Use <b>${name}</b></h3>`;
         const maintain = `<div class="pwr-details"><span>Maintenance Cost: ${maintenance}</span></div>`;
@@ -324,11 +325,16 @@ export class ARSPsionics {
                     : '',
             ].join('');
         } else {
-            msg = `<div class="pwr-details"><span>PSP Cost: ${powerCost}</span></div>`;
-            insufficientMessage =
-                currentPSP < powerCost
-                    ? `<div class="use-pwr-insuffecient hide-1e"><span>You have insufficient PSP</span></div>`
-                    : '';
+            if (bypassCost) {
+                msg = `<div class="pwr-details"><span>PSP Cost: 0 - Bypassed Cost (Shift Held)</span></div>`;
+            }
+            else {
+                msg = `<div class="pwr-details"><span>PSP Cost: ${powerCost}</span></div>`;
+                insufficientMessage =
+                    currentPSP < powerCost
+                        ? `<div class="use-pwr-insuffecient hide-1e"><span>You have insufficient PSP</span></div>`
+                        : '';
+            }
         }
 
         msg = `${msg}${insufficientMessage}${maintain}<div class="non-owner-only-view">${game.i18n.localize(
@@ -358,7 +364,6 @@ export class ARSPsionics {
             ? `<div class="pwr-details"><b>${actor.name}</b> has activated <b>${powerName}</b> psionic defense.</div>`
             : `<div class="pwr-details"><b>${actor.name}</b> has insufficient PSP to activate <b>${powerName}</b>.</div>`;
 
-
         // If sufficient PSP, create the effect
         const effectData = {
             label: powerName,
@@ -381,16 +386,14 @@ export class ARSPsionics {
 
         // Check if the effect already exists on the actor and if so, dont apply it
         let alreadyApplied = actor.effects.some((eff) => eff.name === powerName);
-        if (!alreadyApplied)
-            await actor.createEmbeddedDocuments('ActiveEffect', [effectData]);
+        if (!alreadyApplied) await actor.createEmbeddedDocuments('ActiveEffect', [effectData]);
 
         const targets = Array.from(game.user.targets);
         for (const targetToken of targets) {
             const defenderActor = targetToken.actor;
             const isPsionic = defenderActor.system.psionics.isPsionic;
             alreadyApplied = defenderActor.effects.some((eff) => eff.name === powerName);
-            if (!alreadyApplied)
-                await defenderActor.createEmbeddedDocuments('ActiveEffect', [effectData]);
+            if (!alreadyApplied) await defenderActor.createEmbeddedDocuments('ActiveEffect', [effectData]);
         }
 
         utilitiesManager.chatMessage(speaker, title, msg, icon);
