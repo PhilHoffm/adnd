@@ -1039,10 +1039,6 @@ window.authoringHelpers = function () {
             if (label) $(row).addClass(label);
         });
 
-        // Replace dice formulas with [[/roll N]] pattern
-        const diceFormulaRegex = /\b(\d+d\d+(\+\d+)?)\b/g;
-        $content.html((_, html) => html.replace(diceFormulaRegex, '[[/roll $1]]'));
-
         return $content[0].outerHTML;
     }
 
@@ -1111,9 +1107,15 @@ window.authoringHelpers = function () {
             ? parseStatsTable(table.prop('outerHTML'), actorName, portrait)
             : [{ name: actorName, page: processedHtml, stats: [{}] }];
 
+        // Replace dice formulas with [[/roll N]] pattern
+        const diceFormulaRegex = /\b(\d+d\d+(\+\d+)?)\b/g;
+        let page = $(processedHtml);
+        page.html((_, html) => html.replace(diceFormulaRegex, '[[/roll $1]]'));
+        page = page[0].outerHTML;
+
         return npcArray.map((npc) => ({
             actorname: npc.name,
-            page: processedHtml,
+            page: page,
             stats: npc.stats,
         }));
     }
