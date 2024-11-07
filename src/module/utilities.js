@@ -3361,6 +3361,7 @@ export async function searchHelper(html, searchQuery, filter) {
 export async function initCodeMirror(container) {
     // delegate button launch event to the container
     container.not('.cm-initialized').on('click', '.cm-launch', function (e) {
+        const modal = $(this).closest('.window-app');
         const effectContainer = $(this).closest('.effect-change');
         const textarea = effectContainer.find('.effect-editor')[0];
         const toolbar = effectContainer.find('.cm-toolbar');
@@ -3374,6 +3375,10 @@ export async function initCodeMirror(container) {
             toolbar.hide();
             return;
         }
+
+        // whack w/h to show entire editor when opening the fucking thing, i have to drag resize this shit everytime i open - this auto-sizes
+        modal.css('height', '');
+        modal.css('width', '640px');
 
         // expose toolbar
         toolbar.show();
