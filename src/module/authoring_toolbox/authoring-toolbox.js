@@ -1013,6 +1013,7 @@ window.authoringHelpers = function () {
         mainImage.addClass('mc-npc-main-img');
         startElement.find('h1').remove();
 
+        // Update image paths to point to the module's asset directory
         $content.find('img').each((_, img) => {
             const src = $(img).attr('src');
             const fileName = src.split('/').pop();
@@ -1020,12 +1021,15 @@ window.authoringHelpers = function () {
             $(img).attr('src', newSrc);
         });
 
+        // Remove unnecessary elements and attributes
         $content.find('a > img').unwrap();
         $content.find('a, hr').remove();
         $content.find('[name], [id]').removeAttr('name id');
         $content.find('th').css('text-align', 'left');
         $content.find('h1, h2, h3, h4, h5, h6').before('<p></p>');
         $content.find('table').addClass('mc-statblock-table');
+
+        // Apply custom classes to table rows based on header content
         $content.find('table tr').each((_, row) => {
             const label = $(row)
                 .find('th')
@@ -1083,8 +1087,7 @@ window.authoringHelpers = function () {
         const mainImage = $content.find('[class*="monsterpage-module--monster-img-frame"]');
         const actorName = startElement.find('h1').text().trim() || 'Unknown Actor';
 
-        // if (actorName.toLowerCase().includes('sla'))
-        //     debugger;
+        // if (actorName === 'Unknown Actor') debugger;
 
         // Get the HTML content from the specified start element to the end
         const extractedHtmlElements = startElement.nextUntil(`div[class*="monsterpage-module--source-list-"]`).addBack();
@@ -1095,17 +1098,25 @@ window.authoringHelpers = function () {
 
         const processedHtml = processHtmlSection(extractedHtml, moduleName);
         const table = $(processedHtml).find('table').first();
-        const portrait =
+        let portrait =
             $(processedHtml).find('.mc-npc-main-img img').attr('src') || $(processedHtml).find('img').eq(1).attr('src');
+
+        if (portrait?.includes('.html')) portrait = $(processedHtml).find('img:not(.mc-npc-main-img img)').attr('src');
 
         // Parse the table or create a single NPC object if no table is found
         const npcArray = table.length
             ? parseStatsTable(table.prop('outerHTML'), actorName, portrait)
             : [{ name: actorName, page: processedHtml, stats: [{}] }];
 
+        // Replace dice formulas with [[/roll N]] pattern
+        const diceFormulaRegex = /\b(\d+d\d+(\+\d+)?)\b/g;
+        let page = $(processedHtml);
+        page.html((_, html) => html.replace(diceFormulaRegex, '[[/roll $1]]'));
+        page = page[0].outerHTML;
+
         return npcArray.map((npc) => ({
             actorname: npc.name,
-            page: processedHtml,
+            page: page,
             stats: npc.stats,
         }));
     }
@@ -1240,7 +1251,7 @@ window.authoringHelpers = function () {
             }
         }
 
-        // await setActorTokenImages('modules/mc-planescape/assets/tokens/', 'Actors Folder from Automation', /\b(Greater|Lesser|Black|Red|Blue|Tanar'ri|True|Yugoloth|Aasimon|Baatezu|Least|Minor|Major|True)\b/gi);
+        await setActorTokenImages('modules/mc-planescape/assets/tokens/', 'Actors Folder from Automation', /\b(Greater|Lesser|Black|Red|Blue|Tanar'ri|True|Yugoloth|Aasimon|Baatezu|Least|Minor|Major|True)\b/gi);
     }
 
     return {
