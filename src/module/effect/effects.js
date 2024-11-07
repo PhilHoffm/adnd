@@ -649,9 +649,9 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
 
     // let newChanges = action.effect.changes; // loop through changes, update key/value looking for evaluation of things like "[1d8]" or [@system.abilities.str.value/2] sorta things.
     const targetOfEffect = targetToken?.actor || sourceItem;
-    let canSee = action.effect.system.visibility;
+    let canSee = action.effect?.system?.visibility;
     // if npc and effect visibility set to default, we hide it
-    if ((canSee == '' || canSee == 'default') && sourceActor.type == 'npc' && targetToken?.actor?.type == 'character') {
+    if ((!canSee || canSee == 'default') && sourceActor.type == 'npc' && targetToken?.actor?.type == 'character') {
         canSee = 'owner';
     }
     const systemData = foundry.utils.duplicate(action.effect?.system ?? {});
