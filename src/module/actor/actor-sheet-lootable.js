@@ -68,7 +68,13 @@ export class ARSLootableSheet extends ARSNPCSheet {
 
         // const validLock = utilitiesManager.cleanStaleSheetLocks(this);
         const lockedBy = this.actor.isLockedLootable();
-        if (this.object.type === 'lootable' && force && !game.user.isGM && (!lockedBy || lockedBy.id === game.user.id)) {
+        if (
+            this.object.type === 'lootable' &&
+            force &&
+            !game.user.isGM &&
+            !!game.paused &&
+            (!lockedBy || lockedBy.id === game.user.id)
+        ) {
             this.actor.lockLootable(game.user);
             utilitiesManager.chatMessage(
                 ChatMessage.getSpeaker({ actor: game.user?.character }),
