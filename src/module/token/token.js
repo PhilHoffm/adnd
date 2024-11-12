@@ -510,7 +510,7 @@ export class ARSTokenDocument extends TokenDocument {
         const light = {
             dim: token.actor.prototypeToken.light.dim || 0,
             bright: token.actor.prototypeToken.light.bright || 0,
-            angle: token.actor.prototypeToken.light.angle || 0,
+            angle: token.actor.prototypeToken.light.angle || 360,
             alpha: token.actor.prototypeToken.light.alpha || 0.5,
             color: token.actor.prototypeToken.light.color || '#FFFFFF',
             luminosity: token.actor.prototypeToken.light.luminosity,
@@ -582,7 +582,7 @@ export class ARSTokenDocument extends TokenDocument {
         const sight = {
             enabled: false,
             range: 0,
-            sightAngle: 360,
+            angle: 360,
             visionMode: 'basic',
         };
         let detectionModes = token.actor.prototypeToken.detectionModes;
@@ -601,14 +601,14 @@ export class ARSTokenDocument extends TokenDocument {
                     try {
                         // Parse change value as JSON
                         const range = parseInt(detailsLowerCase.range);
-                        const sightAngle = parseInt(detailsLowerCase.angle) || 360;
+                        const angle = parseInt(detailsLowerCase.angle) || 360;
                         const visionMode = detailsLowerCase.mode || 'basic';
 
                         // Update vision settings if the new range is greater or default is 0
                         if (sight.range === 0 || sight.range < range) {
                             sight.enabled = true;
                             sight.range = range;
-                            sight.sightAngle = sightAngle;
+                            sight.angle = angle;
                             sight.visionMode = visionMode;
                         }
                     } catch (err) {
@@ -632,7 +632,7 @@ export class ARSTokenDocument extends TokenDocument {
             function setSight(actor) {
                 sight.enabled = actor.prototypeToken.sight.enabled;
                 sight.range = actor.prototypeToken.sight.range;
-                sight.sightAngle = actor.prototypeToken.sight.angle;
+                sight.angle = actor.prototypeToken.sight.angle;
                 sight.visionMode = actor.prototypeToken.sight.visionMode;
             }
 

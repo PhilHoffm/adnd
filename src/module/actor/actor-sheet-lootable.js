@@ -72,7 +72,7 @@ export class ARSLootableSheet extends ARSNPCSheet {
             this.object.type === 'lootable' &&
             force &&
             !game.user.isGM &&
-            !!game.paused &&
+            !game.paused &&
             (!lockedBy || lockedBy.id === game.user.id)
         ) {
             this.actor.lockLootable(game.user);
@@ -88,6 +88,9 @@ export class ARSLootableSheet extends ARSNPCSheet {
         } else if (this.object.type === 'lootable') {
             if (lockedBy) {
                 ui.notifications.error(`${lockedBy.name} is already looting ${this.object.name}`);
+            } else if (game.paused) {
+                ui.notifications.error(`${this.object?.token?.name} cannot be looted while game is paused.`);
+                console.warn(`${this.object?.token?.name} cannot be looted while game is paused.`);
             }
             return undefined;
         }

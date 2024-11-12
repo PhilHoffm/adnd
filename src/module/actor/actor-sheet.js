@@ -701,6 +701,7 @@ export class ARSActorSheet extends ActorSheet {
             dragLinks = html.find('#drag-link'),
             btnCreateSpellLists = html.find('.createspelllist-button'),
             btnCreateActionLists = html.find('.createactions-button'),
+            btnRandomSpellListPopulation = html.find('.memslot-random-populate-control'),
             invItems = html.find('li.item'),
             invLootCoins = html.find('li.coin-loot'),
             btnLongrest = html.find('.actor-longrest'),
@@ -1250,6 +1251,7 @@ export class ARSActorSheet extends ActorSheet {
 
             btnCreateSpellLists.click(this._createNPCSpellList.bind(this));
             btnCreateActionLists.click(this._createNPCActionList.bind(this));
+            btnRandomSpellListPopulation.click(this._randomSpellListPopulation.bind(this));
 
             // #region search and filter
 
@@ -1614,6 +1616,136 @@ export class ARSActorSheet extends ActorSheet {
     }
     /* -------------------------------------------- */
 
+    /**
+     *
+     * Triggers on build tools recycle on memorize spells click
+     * Control-LEFTCLICK will force all spell slots reset
+     *
+     * @param {*} event
+     */
+    _randomSpellListPopulation(event) {
+        event.preventDefault();
+        // const element = event.currentTarget;
+        // const spellType = event.target.getAttribute('data-type') || 'arcane';
+        // const resetAllSlots = event?.target?.getAttribute('data-reset') || false;
+        const spellList = this._randomlyChooseSpellList();
+        const controlSelected = isControlActive();
+        if (spellList.length) this._memorizeSpells(spellList, isControlActive());
+        ui.notifications.notify(`Random Memorization choices made for ${controlSelected ? 'all' : 'open'} slots.`);
+    }
+    /**
+     *
+     * Will randomly populate an array of spell objects from the world/compendiums for each spell slot
+     *
+     * @returns {Array} spellList
+     */
+    _randomlyChooseSpellList() {
+        const MAX_SPELL_LEVELS = { arcane: 9, divine: 7 };
+
+        const getAllSpellsForLevel = (spellType, level) => {
+            const allSpells = game.ars.library.packs.items.filter((item) => item.type == 'spell');
+            return allSpells.filter((item) => item.system?.type.toLowerCase() == spellType && item.system?.level == level);
+        };
+
+        const getRandomizedSpells = (spells, maxSlots) => {
+            return spells.sort(() => 0.5 - Math.random()).slice(0, maxSlots);
+        };
+
+        const spellList = ['arcane', 'divine']
+            .flatMap((spellType) => {
+                const maxLevel = MAX_SPELL_LEVELS[spellType];
+                return Array.from({ length: maxLevel + 1 }, (_, level) => {
+                    const maxSlots = this.actor.system?.spellInfo?.slots?.[spellType]?.value?.[level] ?? 0;
+                    if (!maxSlots) return []; // Skip if no slots are available
+
+                    const spellsAvailable = getAllSpellsForLevel(spellType, level);
+                    return getRandomizedSpells(spellsAvailable, maxSlots);
+                });
+            })
+            .flat();
+
+        return spellList;
+    }
+
+    /**
+     * Attempt to memorize spells in list to empty slots
+     *
+     * @param {Array} array of spells to memorize
+     * @param {Boolean} replace all spell slots with spellList
+     */
+    _memorizeSpells(spellList, replaceAll = false) {
+        if (!spellList) {
+            ui.notifications.error('actor.js:_memorizeSpell() No spells in list.');
+        } else {
+            function clearMemorization(bundle, spellType, max = 9) {
+                for (let i = 0; i <= max; i++) {
+                    // Check if the property exists before attempting to modify it
+                    if (bundle.memorization[spellType].hasOwnProperty(i)) {
+                        for (let ii = 0; ii <= max; ii++) {
+                            if (bundle.memorization[spellType][i].hasOwnProperty(ii)) {
+                                bundle.memorization[spellType][i][ii] = { name: null, id: null, uuid: null };
+                            }
+                        }
+                    }
+                }
+            }
+            const spellInfoBundle = foundry.utils.duplicate(this.actor.system.spellInfo);
+            if (replaceAll) {
+                clearMemorization(spellInfoBundle, 'arcane', 9);
+                clearMemorization(spellInfoBundle, 'divine', 7);
+            }
+            spellList.forEach((spell) => {
+                const spellLevel = parseInt(spell.system.level);
+                const spellType = spell.system.type.toLowerCase();
+                // Ensure the memorization structure for this type and level exists
+                if (!spellInfoBundle.memorization[spellType][spellLevel]) {
+                    spellInfoBundle.memorization[spellType][spellLevel] = {};
+                }
+
+                // Attempt to find an empty memorization slot
+                let emptySlotFound = false;
+                for (const [index, slot] of Object.entries(spellInfoBundle.memorization[spellType][spellLevel])) {
+                    if (slot.name === null || slot.id === null) {
+                        // Fill the empty slot with the current spell
+                        spellInfoBundle.memorization[spellType][spellLevel][index] = {
+                            name: spell.name,
+                            img: spell.img,
+                            id: spell.id,
+                            uuid: spell.uuid,
+                            cast: false,
+                            level: spell.system.level,
+                            owned: spell.isOwned,
+                            spellItem: spell.toObject(),
+                        };
+                        emptySlotFound = true;
+                        break; // Exit the loop once an empty slot is filled
+                    }
+                }
+
+                // // If no empty slot is found, add a new one
+                // if (!emptySlotFound) {
+                //     const newSlotIndex = Object.keys(spellInfoBundle.memorization[spellType][spellLevel]).length;
+                //     spellInfoBundle.memorization[spellType][spellLevel][`${newSlotIndex}`] = {
+                //         name: spell.name,
+                //         img: spell.img,
+                //         id: spell.id,
+                //         uuid: spell.uuid,
+                //         cast: false,
+                //         level: spell.system.level,
+                //         owned: spell.isOwned,
+                //         spellItem: spell.toObject(),
+                //     };
+                //     // Ensure the slots for this spell level exist and increment the slot count
+                //     if (!spellInfoBundle.slots[spellType].value[spellLevel]) {
+                //         spellInfoBundle.slots[spellType].value[spellLevel] = 1;
+                //     } else {
+                //         spellInfoBundle.slots[spellType].value[spellLevel]++;
+                //     }
+                // }
+            });
+            this.actor.update({ 'system.spellInfo': spellInfoBundle });
+        }
+    }
     /**
      * take the arcane/divine spell list, look for them and
      * then set them as memorized and make sure the actor has spell slots for them.

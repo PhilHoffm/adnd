@@ -167,7 +167,7 @@ export class ARSItemSheet extends ItemSheet {
 
         if (data.system.itemList) {
             for (const entry of data.system.itemList) {
-                console.warn(`data.system.itemList=`, { entry, data });
+                // console.warn(`data.system.itemList=`, { entry, data });
                 if (!data.item.actor && !entry.uuid) {
                     console.log(
                         'item-sheet.js _prepareSubItems',

@@ -1,7 +1,11 @@
 {{#if (eq actor.type 'npc')}}
     {{log "npc-buildspellist.hbs" this}}
     <div class="general-header" data-tooltip="{{localize "ARS.createSpellList.spellistdescription"}}">
-        {{localize "ARS.createSpellList.createspelllist"}}</div>
+        {{localize "ARS.createSpellList.createspelllist"}}
+        <a class="memslot-random-populate-control"
+            data-tooltip="Memorize available slots by random choice. CONTROL-LEFTCLICK will reset slots and randomly set all">
+            <i class="fas fa-recycle"></i></a>
+    </div>
     <div class="createspelllist-control">
         <div class="flexrow">
             <label for="arcaneSpellList" class="label-control"
