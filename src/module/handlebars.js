@@ -170,7 +170,16 @@ export default function () {
 
     Handlebars.registerHelper('displayDuration', function (effect) {
         if (effect.duration && effect.duration.type === 'seconds') {
-            return (effect.duration.seconds / 60).toFixed(0) + ' Rounds';
+            const worldTime = game.time.worldTime;
+            const startTime = effect.duration.startTime;
+            const duration = effect.duration.seconds;
+            if (startTime) {
+                const timePassed = worldTime - startTime;
+                const leftOver = duration - timePassed;
+                return (leftOver / 60).toFixed(0) + ' Rounds';
+            } else {
+                return 'No start time';
+            }
         } else {
             return effect.duration.label || '';
         }
