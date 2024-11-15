@@ -219,9 +219,14 @@ export class PartySidebar extends SidebarTab {
     }
 
     getLogs() {
+        function sortLogsByReverseDate(logArray) {
+            return logArray.sort((a, b) => new Date(b.date) - new Date(a.date));
+        }
+
         let partyLogs = game.settings.get('ars', 'partyLogs') || [];
         if (Array.isArray(partyLogs)) {
-            partyLogs.sort().reverse();
+            // partyLogs.sort().reverse();
+            partyLogs = sortLogsByReverseDate(partyLogs);
         }
         return partyLogs;
     }
@@ -730,7 +735,7 @@ export class PartySidebar extends SidebarTab {
         // console.log("party.js addAward", { description, xp, sourceId });
         const awardsBundle = foundry.utils.deepClone(Object.values(this.getAwards())) || [];
         awardsBundle.push({
-            date: new Date().toString(),
+            date: new Date().toLocaleString(),
             text: description,
             xp: xp,
             sourceId: sourceId,
@@ -1534,9 +1539,13 @@ export class ARSPartyAwardLog extends Application {
     }
 
     getLogs() {
+        function sortLogsByReverseDate(logArray) {
+            return logArray.sort((a, b) => new Date(b.date) - new Date(a.date));
+        }
         let partyLogs = game.settings.get('ars', 'partyLogs') || [];
         if (Array.isArray(partyLogs)) {
-            partyLogs.sort().reverse();
+            // partyLogs.sort().reverse();
+            partyLogs = sortLogsByReverseDate(partyLogs);
         }
         return partyLogs;
     }
