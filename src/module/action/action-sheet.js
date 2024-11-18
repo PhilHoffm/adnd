@@ -9,12 +9,12 @@ export class ActionSheet extends FormApplication {
     /** @override */
     static get defaultOptions() {
         return foundry.utils.mergeObject(super.defaultOptions, {
-            classes: ['ars', 'action-sheet'],
+            classes: ['ars', 'sheet', 'action-sheet'],
             closeOnSubmit: true,
             width: 500,
-            height: 400,    
+            height: 400,
             // width: 'auto',
-            // height: 'auto',        
+            // height: 'auto',
             // id: 'action-sheet',
             resizable: true,
             submitOnChange: true,
