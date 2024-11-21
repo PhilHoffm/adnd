@@ -641,34 +641,35 @@ export class ARSItem extends Item {
     async getRange() {
         const ammo = await this.getAmmo(true);
         let ranged = null;
+
         switch (this.system?.attack?.type) {
             case 'thrown':
-            case 'ranged':
-                // juggle things around to allow ammo w/o range mods to default to weapon range mods
-                ranged = {
+            case 'ranged': {
+                // Define weapon range as fallback
+                const weaponRange = {
                     short: this.system?.attack?.range?.short || 0,
                     medium: this.system?.attack?.range?.medium || 0,
                     long: this.system?.attack?.range?.long || 0,
                 };
-                if (ammo) {
-                    // set things to ammo's if they exist, otherwise use the weapon range
-                    ranged = {
-                        short: !ammo.system?.attack?.range?.short ? ranged.short : ammo.system.attack.range.short,
-                        medium: !ammo.system?.attack?.range?.medium ? ranged.medium : ammo.system.attack.range.medium,
-                        long: !ammo.system?.attack?.range?.long ? ranged.long : ammo.system.attack.range.long,
-                    };
-                }
-                // sanity checks
-                ranged.short = parseInt(ranged.short);
-                ranged.medium = parseInt(ranged.medium);
-                ranged.long = parseInt(ranged.long);
+
+                // If ammo exists, use ammo range or fallback to weapon range
+                ranged = {
+                    short: ammo?.system?.attack?.range?.short ?? weaponRange.short,
+                    medium: ammo?.system?.attack?.range?.medium ?? weaponRange.medium,
+                    long: ammo?.system?.attack?.range?.long ?? weaponRange.long,
+                };
+
+                // Ensure values are integers
+                ranged.short = parseInt(ranged.short, 10);
+                ranged.medium = parseInt(ranged.medium, 10);
+                ranged.long = parseInt(ranged.long, 10);
                 break;
+            }
 
             default:
                 break;
         }
 
-        // console.log('item.js getRange', { ranged });
         return ranged;
     }
 
