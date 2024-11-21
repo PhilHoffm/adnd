@@ -3383,7 +3383,7 @@ export async function initCodeMirror(container) {
 
         // initialization
         const cmInstance = CodeMirror.fromTextArea(textarea, {
-            mode: 'application/json',
+            mode: 'javascript',
             lineNumbers: true,
             theme: 'default',
         });
@@ -3397,7 +3397,7 @@ export async function initCodeMirror(container) {
         btnFormat.click((e) => {
             try {
                 const code = cmInstance.getValue();
-                const formattedCode = js_beautify(JSON.stringify(JSON.parse(code), null, 2));
+                const formattedCode = js_beautify(code);
                 cmInstance.setValue(formattedCode);
             } catch (e) {
                 // console.error('JSON formatting error:', e);
