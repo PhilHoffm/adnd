@@ -3265,11 +3265,13 @@ export async function filterHelper(html, filter) {
         items.show();
     } else {
         items.hide();
+        debugger;
 
         items.each(function () {
             const row = $(this);
             const type = (row.attr('data-type') || '').trim().toLowerCase();
-            const isMagic = row.attr('data-magic') === 'true' || type === 'spell';
+            const isMagicItem = row.attr('data-magic') === 'true';
+            const isSpell = row.attr('data-type') === 'spell';
             const location = (row.attr('data-location') || '').trim().toLowerCase();
             const identified = row.attr('data-identified') === 'true';
 
@@ -3281,7 +3283,8 @@ export async function filterHelper(html, filter) {
             }
 
             if (
-                (filter === 'magic' && isMagic) ||
+                (filter === 'magic' && isMagicItem) ||
+                (filter === 'spells' && isSpell) ||
                 (filter === 'indentified' && identified) ||
                 (filter === 'unidentified' && !identified) ||
                 (filter === 'equipped' && location === 'equipped') ||
@@ -3303,15 +3306,24 @@ export async function filterHelper(html, filter) {
  */
 export async function searchHelper(html, searchQuery, filter) {
     let items = html.find('.item-list.inventory .item-entry');
-
+debugger;
     if (filter !== 'none') {
         switch (filter) {
-            case 'magic':
+            case 'spells':
                 if (game.user.isGM) {
-                    items = items.filter('[data-magic="true"], [data-type="spell"]');
+                    items = items.filter('[data-type="spell"]');
                 } else {
                     items = items.filter(
-                        '[data-magic="true"][data-identified="true"], [data-type="spell"][data-identified="true"]'
+                        '[data-type="spell"][data-identified="true"]'
+                    );
+                }
+                break;
+            case 'magic':
+                if (game.user.isGM) {
+                    items = items.filter('[data-magic="true"]');
+                } else {
+                    items = items.filter(
+                        '[data-magic="true"][data-identified="true"]'
                     );
                 }
                 break;

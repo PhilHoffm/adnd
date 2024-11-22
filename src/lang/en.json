@@ -488,7 +488,8 @@
             "equipped": "Equipped",
             "gear": "Gear",
             "identified": "Identified",
-            "magic": "Magic",
+            "magic": "Magic Items",
+            "spells": "Spells",
             "none": "None",
             "unidentified": "Unidentified",
             "weapon": "Weapon"

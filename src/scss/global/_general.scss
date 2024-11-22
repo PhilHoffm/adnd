@@ -205,7 +205,6 @@ legend {
 
 // change the default css for select to have a white background
 .ars.sheet {
-
     select,
     input[type],
     textarea {
@@ -220,10 +219,7 @@ legend {
         color: black;
         border: 1px solid var(--color-border-light-tertiary);
     }
-
-
 }
-
 
 ol.subdirectory {
     margin-left: 10px;

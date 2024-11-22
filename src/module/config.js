@@ -596,6 +596,7 @@ ARS.gearSearchFilters = {
     gear: 'ARS.gearSearchFilters.gear',
     container: 'ARS.gearSearchFilters.container',
     magic: 'ARS.gearSearchFilters.magic',
+    spells:  'ARS.gearSearchFilters.spells',
     indentified: 'ARS.gearSearchFilters.identified',
     unidentified: 'ARS.gearSearchFilters.unidentified',
     equipped: 'ARS.gearSearchFilters.equipped',
