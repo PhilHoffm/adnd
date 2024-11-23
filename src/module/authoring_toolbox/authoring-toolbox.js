@@ -13,9 +13,37 @@ import { ARSPsionics } from '../psionics/psionics.js';
 export class AuthoringToolbox {}
 
 // authoring scripts to help with content
-window.usedTokens = [];
-window.usedImages = [];
 window.authoringHelpers = function () {
+    // Function to build Everything search string for a specific folder with formatted terms
+    function createEverythingSearchString(folderPath) {
+        const searchTerms = [];
+
+        // Loop through each actor in the world to gather image file names
+        game.actors.forEach((actor) => {
+            // Decode URI components, get file name, remove the extension
+            let actorImageFileName = decodeURIComponent(actor.img.split('/').pop().split('.').slice(0, -1).join('.'));
+            let tokenImageFileName = decodeURIComponent(
+                actor.prototypeToken.texture.src.split('/').pop().split('.').slice(0, -1).join('.')
+            );
+
+            // Remove whitespace, special characters, convert to lowercase, and add wildcards for partial matching
+            actorImageFileName = `*${actorImageFileName.replace(/[^a-zA-Z0-9]/g, '').toLowerCase()}*`;
+            tokenImageFileName = `*${tokenImageFileName.replace(/[^a-zA-Z0-9]/g, '').toLowerCase()}*`;
+
+            // Add to search terms
+            searchTerms.push(actorImageFileName, tokenImageFileName);
+        });
+
+        // Remove duplicates by converting to a Set and back to an array
+        const uniqueImages = [...new Set(searchTerms)];
+
+        // Join the terms with " | " for OR search
+        const combinedTerms = uniqueImages.join(' | ');
+
+        // Apply the folder path restriction once, for the entire search string
+        return `path:"${folderPath}" (${combinedTerms})`;
+    }
+
     // output all compendium pack names - useful for getting the correct path
     function outputPackNames() {
         game.packs.forEach((pack) => {
@@ -188,8 +216,6 @@ window.authoringHelpers = function () {
                     'texture.src': bestMatch,
                 });
 
-                window.usedImages.push(actor.img.replace(/^.*[\\/]/, ''));
-                window.usedTokens.push(actor.prototypeToken?.texture?.src?.replace(/^.*[\\/]/, ''));
                 console.log(`Setting image for ${actorName} to ${bestMatch}`);
             } else {
                 console.warn(`No suitable image found for actor: ${actorName}`);
@@ -1202,6 +1228,9 @@ window.authoringHelpers = function () {
                 const size = getSize(stat.size);
                 const name = stat.name ? `${actorname}, ${stat.name}` : `${actorname}`;
 
+                const nameSanityCheck = name.toLowerCase();
+                if (nameSanityCheck.includes('general information') || nameSanityCheck.includes('unknown')) continue;
+
                 // Create a description embed
                 const embedCode = `@Embed[Compendium.${journalCompendium}.JournalEntry.${journalEntry.id}.JournalEntryPage.${newPage.id}]{ }`;
 
@@ -1251,10 +1280,15 @@ window.authoringHelpers = function () {
             }
         }
 
-        await setActorTokenImages('modules/mc-planescape/assets/tokens/', 'Actors Folder from Automation', /\b(Greater|Lesser|Black|Red|Blue|Tanar'ri|True|Yugoloth|Aasimon|Baatezu|Least|Minor|Major|True)\b/gi);
+        await setActorTokenImages(
+            'modules/mc-planescape/assets/tokens/',
+            'Actors Folder from Automation',
+            /\b(Greater|Lesser|Black|Red|Blue|Tanar'ri|True|Yugoloth|Aasimon|Baatezu|Least|Minor|Major|True)\b/gi
+        );
     }
 
     return {
+        createEverythingSearchString,
         outputPackNames,
         pageDataFixer,
         updateSomethingInCompendium,

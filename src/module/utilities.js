@@ -3265,11 +3265,13 @@ export async function filterHelper(html, filter) {
         items.show();
     } else {
         items.hide();
+        debugger;
 
         items.each(function () {
             const row = $(this);
             const type = (row.attr('data-type') || '').trim().toLowerCase();
-            const isMagic = row.attr('data-magic') === 'true' || type === 'spell';
+            const isMagicItem = row.attr('data-magic') === 'true';
+            const isSpell = row.attr('data-type') === 'spell';
             const location = (row.attr('data-location') || '').trim().toLowerCase();
             const identified = row.attr('data-identified') === 'true';
 
@@ -3281,7 +3283,8 @@ export async function filterHelper(html, filter) {
             }
 
             if (
-                (filter === 'magic' && isMagic) ||
+                (filter === 'magic' && isMagicItem) ||
+                (filter === 'spells' && isSpell) ||
                 (filter === 'indentified' && identified) ||
                 (filter === 'unidentified' && !identified) ||
                 (filter === 'equipped' && location === 'equipped') ||
@@ -3303,15 +3306,24 @@ export async function filterHelper(html, filter) {
  */
 export async function searchHelper(html, searchQuery, filter) {
     let items = html.find('.item-list.inventory .item-entry');
-
+debugger;
     if (filter !== 'none') {
         switch (filter) {
-            case 'magic':
+            case 'spells':
                 if (game.user.isGM) {
-                    items = items.filter('[data-magic="true"], [data-type="spell"]');
+                    items = items.filter('[data-type="spell"]');
                 } else {
                     items = items.filter(
-                        '[data-magic="true"][data-identified="true"], [data-type="spell"][data-identified="true"]'
+                        '[data-type="spell"][data-identified="true"]'
+                    );
+                }
+                break;
+            case 'magic':
+                if (game.user.isGM) {
+                    items = items.filter('[data-magic="true"]');
+                } else {
+                    items = items.filter(
+                        '[data-magic="true"][data-identified="true"]'
                     );
                 }
                 break;
@@ -3359,6 +3371,7 @@ export async function searchHelper(html, searchQuery, filter) {
 export async function initCodeMirror(container) {
     // delegate button launch event to the container
     container.not('.cm-initialized').on('click', '.cm-launch', function (e) {
+        const modal = $(this).closest('.window-app');
         const effectContainer = $(this).closest('.effect-change');
         const textarea = effectContainer.find('.effect-editor')[0];
         const toolbar = effectContainer.find('.cm-toolbar');
@@ -3373,12 +3386,16 @@ export async function initCodeMirror(container) {
             return;
         }
 
+        // whack w/h to show entire editor when opening the fucking thing, i have to drag resize this shit everytime i open - this auto-sizes
+        modal.css('height', '');
+        modal.css('width', '640px');
+
         // expose toolbar
         toolbar.show();
 
         // initialization
         const cmInstance = CodeMirror.fromTextArea(textarea, {
-            mode: 'application/json',
+            mode: 'javascript',
             lineNumbers: true,
             theme: 'default',
         });
@@ -3392,7 +3409,7 @@ export async function initCodeMirror(container) {
         btnFormat.click((e) => {
             try {
                 const code = cmInstance.getValue();
-                const formattedCode = js_beautify(JSON.stringify(JSON.parse(code), null, 2));
+                const formattedCode = js_beautify(code);
                 cmInstance.setValue(formattedCode);
             } catch (e) {
                 // console.error('JSON formatting error:', e);

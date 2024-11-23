@@ -353,7 +353,7 @@ export class ARSActiveEffectConfig extends ActiveEffectConfig {
     /** @override */
     static get defaultOptions() {
         return foundry.utils.mergeObject(super.defaultOptions, {
-            classes: ['sheet', 'active-effect-sheet'],
+            classes: ['ars', 'sheet', 'active-effect-sheet'],
             title: 'EFFECT.ConfigTitle',
             template: 'systems/ars/templates/effects/active-effect-config.hbs',
             width: 560,
