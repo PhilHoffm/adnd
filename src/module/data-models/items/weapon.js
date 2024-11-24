@@ -26,9 +26,9 @@ export default class ARSItemWeapon extends itemDataSchema {
                 magicBonus: new fields.NumberField({ initial: 0, default: 0 }),
                 magicPotency: new fields.NumberField({ initial: 0, default: 0 }),
                 range: new fields.SchemaField({
-                    short: new fields.StringField({ default: '' }),
-                    medium: new fields.StringField({ default: '' }),
-                    long: new fields.StringField({ default: '' }),
+                    short: new fields.StringField({ blank: true, nullable: true, default: null, initial: null }),
+                    medium: new fields.StringField({ blank: true, nullable: true, default: null, initial: null }),
+                    long: new fields.StringField({ blank: true, nullable: true, default: null, initial: null }),
                 }),
                 primary: new fields.BooleanField({ default: false }),
             }),
@@ -45,8 +45,8 @@ export default class ARSItemWeapon extends itemDataSchema {
                 script: new fields.StringField({ default: '', initial: '' }),
             }),
             onMiss: new fields.SchemaField({
-                script: new fields.StringField({ default: '', initial: ''  }),
-            })
+                script: new fields.StringField({ default: '', initial: '' }),
+            }),
         });
     }
 }
