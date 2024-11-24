@@ -720,7 +720,8 @@ export async function postNPCTokenCreate(token) {
     }
 
     if (!hpStatic) {
-        const roll = await new Roll(formula).evaluate();
+        const sanitizedFormula = formula.replace(/\([^)]*\)/g, '');
+        const roll = await new Roll(sanitizedFormula).evaluate();
         hp = roll.total;
     }
     // at least 1 hp

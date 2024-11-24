@@ -848,6 +848,10 @@ window.authoringHelpers = function () {
         const hasPageId = startPageId !== '';
         let startProcessing = hasPageId ? false : true; // Start immediately if no start page ID is given
 
+        // Initialize sort increment
+        let sortIncrement = 100; // Adjust as needed for spacing between pages
+        let currentSort = journal.pages.contents[journal.pages.contents.length - 1]?.sort || 0; // Start after the last page if no starting sort is provided
+
         // Loop over each existing page in the journal
         for (let page of journal.pages.contents) {
             if (hasPageId && page.id === startPageId) {
@@ -857,6 +861,9 @@ window.authoringHelpers = function () {
             // Skip processing until we reach the start page
             if (!startProcessing) continue;
 
+            // Increment sort for the new parent page
+            currentSort += sortIncrement;
+
             // Create a new page for the current journal page with level 1 title
             const currentPageTitle = page.name;
             const newParentPage = await journal.createEmbeddedDocuments('JournalEntryPage', [
@@ -865,6 +872,7 @@ window.authoringHelpers = function () {
                     title: { show: true, level: 1 },
                     text: { content: '' }, // No content for the main chapter page, subpages will hold the content
                     type: 'text',
+                    sort: currentSort, // Assign a sort value
                 },
             ]);
 
@@ -874,7 +882,6 @@ window.authoringHelpers = function () {
             let content = page.text.content || '';
 
             // Regex to find all H1, H2, H3 and the content until the next tag
-            // let sections = content.split(/(<h1[^>]*>.*?<\/h1>|<h2[^>]*>.*?<\/h2>|<h3[^>]*>.*?<\/h3>)/g);
             let sections = content.split(/(<h1[^>]*>.*?<\/h1>|<h2[^>]*>.*?<\/h2>)/g);
 
             let currentLevel = 2; // Start creating subpages at level 2 (for H2)
@@ -903,6 +910,9 @@ window.authoringHelpers = function () {
                     // The next section will be the content for this title (i+1)
                     let pageContent = sections[i + 1] || ''; // Get the content after the heading or empty if none
 
+                    // Increment sort for the subpage
+                    currentSort += sortIncrement;
+
                     // Create a new subpage with title and content at the correct level (2 for H2, 3 for H3)
                     await journal.createEmbeddedDocuments('JournalEntryPage', [
                         {
@@ -911,6 +921,7 @@ window.authoringHelpers = function () {
                             text: { content: pageContent },
                             type: 'text',
                             parent: newParentPage[0].id, // Assign this subpage to the parent page
+                            sort: currentSort, // Assign a sort value
                         },
                     ]);
 
@@ -934,6 +945,7 @@ window.authoringHelpers = function () {
             }
         }
     }
+
 
     // Open a dialog to collect inputs for the folder path, journal ID, actor folder name, and compendium names
     function npcImporterDialog() {
