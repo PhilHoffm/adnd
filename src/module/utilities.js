@@ -2018,8 +2018,8 @@ export function findSimilarItem(targetActor, itemToMatch, itemTypes = ['item', '
         return undefined;
     }
 
-    // if only matching a item, only look at specific attribute types, not everything
-    if (
+     // if only matching a item, only look at specific attribute types, not everything
+     if (
         (itemToMatch.system?.attributes?.type != '' || itemToMatch.system.attributes?.subtype != '') &&
         !matchToType &&
         !['type', 'subtype'].some((attr) =>
@@ -3266,8 +3266,6 @@ export async function filterHelper(html, filter) {
         items.show();
     } else {
         items.hide();
-        debugger;
-
         items.each(function () {
             const row = $(this);
             const type = (row.attr('data-type') || '').trim().toLowerCase();
@@ -3307,25 +3305,21 @@ export async function filterHelper(html, filter) {
  */
 export async function searchHelper(html, searchQuery, filter) {
     let items = html.find('.item-list.inventory .item-entry');
-debugger;
+
     if (filter !== 'none') {
         switch (filter) {
             case 'spells':
                 if (game.user.isGM) {
                     items = items.filter('[data-type="spell"]');
                 } else {
-                    items = items.filter(
-                        '[data-type="spell"][data-identified="true"]'
-                    );
+                    items = items.filter('[data-type="spell"][data-identified="true"]');
                 }
                 break;
             case 'magic':
                 if (game.user.isGM) {
                     items = items.filter('[data-magic="true"]');
                 } else {
-                    items = items.filter(
-                        '[data-magic="true"][data-identified="true"]'
-                    );
+                    items = items.filter('[data-magic="true"][data-identified="true"]');
                 }
                 break;
             case 'indentified':
@@ -3363,6 +3357,89 @@ debugger;
             }
         });
     }
+}
+
+/**
+ * @summary Sort by item type and alpha - maintaining hierarchy
+ * @param {*} actor
+ */
+export async function sortActorItems(actor) {
+    // Filter items by ARS.itemGearTypes
+    const filteredItems = actor.inventoryItems;
+
+    // Identify containers and their IDs
+    const containerIds = new Set(filteredItems.filter((item) => item.type === 'container').map((container) => container.id));
+
+    // Map items into containers or loose items
+    const containerMap = new Map(); // Map of container IDs to their contents
+    const looseItems = []; // Loose items not inside any container
+
+    for (const item of filteredItems) {
+        const containerId = item.system.containedIn?.id; // Get the ID from the containedIn object
+        if (containerId && containerIds.has(containerId)) {
+            // If item belongs to a valid container
+            if (!containerMap.has(containerId)) {
+                containerMap.set(containerId, []);
+            }
+            containerMap.get(containerId).push(item);
+        } else {
+            // Loose item (no container or invalid container)
+            looseItems.push(item);
+        }
+    }
+
+    // Helper function to sort items by type and then alphabetically
+    const sortItems = (items) => {
+        return items.sort((a, b) => {
+            // Sort by type first
+            const typeCompare = a.type.localeCompare(b.type);
+            if (typeCompare !== 0) return typeCompare;
+
+            // If same type, sort alphabetically by name
+            return a.name.localeCompare(b.name);
+        });
+    };
+
+    // Sort loose items
+    const sortedLooseItems = sortItems(looseItems);
+
+    // Sort each container's contents
+    for (const [containerId, containerItems] of containerMap.entries()) {
+        containerMap.set(containerId, sortItems(containerItems));
+    }
+
+    // Rebuild items array with sorted containers and their contents
+    const rebuildHierarchy = (items, containerMap) => {
+        const result = [];
+        for (const item of items) {
+            result.push(item); // Add the item itself
+            if (containerMap.has(item.id)) {
+                // If the item is a container, add its sorted contents
+                const sortedContents = rebuildHierarchy(containerMap.get(item.id), containerMap);
+                result.push(...sortedContents);
+            }
+        }
+        return result;
+    };
+
+    const sortedItems = rebuildHierarchy(sortedLooseItems, containerMap);
+
+    // Prepare update data for reordering in the actor's inventory
+    const updates = [];
+    let sortIndex = 0;
+
+    for (const item of sortedItems) {
+        updates.push({
+            _id: item.id,
+            sort: sortIndex * 10, // Assign a numeric sort value for ordering
+        });
+        sortIndex++;
+    }
+
+    // Apply the updated sort order to the actor's items
+    await actor.updateEmbeddedDocuments('Item', updates);
+
+    // console.log('Actor items sorted successfully, maintaining container hierarchy.');
 }
 
 /**

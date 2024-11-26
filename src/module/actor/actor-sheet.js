@@ -741,6 +741,7 @@ export class ARSActorSheet extends ActorSheet {
             selFilter = html.find('.sel_inventory_filter'),
             txtSearch = html.find('.txt_inventory_search'),
             btnToggleSearchControls = html.find('.btn_toggle_search'),
+            btnSort = html.find('.btn_sort'),
             btnCollapsible = html.find('.ars_clps'),
             btnSyncOwnedSpells = html.find('.sync-owned-spells'),
             btnSyncOwnedPowers = html.find('.sync-owned-powers'),
@@ -1253,7 +1254,7 @@ export class ARSActorSheet extends ActorSheet {
             btnCreateActionLists.click(this._createNPCActionList.bind(this));
             btnRandomSpellListPopulation.click(this._randomSpellListPopulation.bind(this));
 
-            // #region search and filter
+            // #region search, filter and sort
 
             // toggle panel
             btnToggleSearchControls.click(function () {
@@ -1284,6 +1285,12 @@ export class ARSActorSheet extends ActorSheet {
                 const searchQuery = this.value;
                 const filter = selFilter.val();
                 utilitiesManager.searchHelper(html, searchQuery, filter);
+            });
+
+            // sort
+            btnSort.click(function (event){
+                utilitiesManager.sortActorItems(actor);
+                event.stopPropagation();
             });
 
             // #endregion
