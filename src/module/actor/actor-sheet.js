@@ -785,9 +785,6 @@ export class ARSActorSheet extends ActorSheet {
             this.actor.update({ 'system.psionics.closedMind': 3 });
         });
 
-        // do this so the search box is default collapsed view
-        searchControls.removeClass('open');
-
         // #endregion
 
         super.activateListeners(html);
