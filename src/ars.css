@@ -188,29 +188,18 @@ legend {
   color: white;
 }
 
-select,
-input[type],
-textarea {
+.ars.sheet select,
+.ars.sheet input[type],
+.ars.sheet textarea {
   background: white;
   margin: 2px 2px 2px 0px !important;
   border-radius: 5px;
   color: var(--color-text-dark-primary);
 }
-
-.dialog-content input,
-input[type=range],
-input[name=casting] {
-  background: transparent;
-}
-
-input[disabled]:not([name=formula]) {
+.ars.sheet input[disabled]:not([name=formula]) {
   background: #ccc;
   color: black;
   border: 1px solid var(--color-border-light-tertiary);
-}
-
-input[type=number] {
-  padding-right: 0px !important;
 }
 
 ol.subdirectory {
@@ -240,15 +229,6 @@ img {
   margin-right: 0px;
   line-height: 20px;
   border-radius: 6px;
-}
-
-.filepicker input,
-.filepicker .standard-form .form-group > label {
-  color: black !important;
-}
-
-.theme-dark .filepicker .standard-form .form-group > label {
-  color: var(--color-text-light-highlight) !important;
 }
 
 .ability-score input.glow-box {
