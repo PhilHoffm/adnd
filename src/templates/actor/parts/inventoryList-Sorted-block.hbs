@@ -9,6 +9,9 @@
     <a class="btn_select_all" style="margin-left: 5px;" data-tooltip="Select all items">
         <i class="fas fa-line-height"></i>
     </a>
+    <a class="btn_sort" style="margin-left: 5px;" data-tooltip="Sort by both type and alphabetical">
+        <i class="fa-solid fa-sort"></i>
+    </a>
      <a class="btn_expand_all" style="margin-left: 5px;" data-tooltip="Toggle all containers">
         <i class="fas fa-up-right-and-down-left-from-center"></i>
     </a>
@@ -21,7 +24,7 @@
 <div class="category inventory ars_clps_container">
 
     {{!-- advanced search and filter --}}
-    <div class="pnl_search_controls">
+    <div class="pnl_search_controls open">
 
         <select class="sel_inventory_filter adv_search_control" title="Filter Inventory">
             {{selectOptions config.gearSearchFilters selected=value localize=true}}

@@ -204,6 +204,7 @@ legend {
 }
 
 // change the default css for select to have a white background
+.window-app.ars,
 .ars.sheet {
     select,
     input[type],
@@ -218,6 +219,9 @@ legend {
         background: #ccc;
         color: black;
         border: 1px solid var(--color-border-light-tertiary);
+    }
+    input[type=range] {
+        background-color: transparent;
     }
 }
 
