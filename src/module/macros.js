@@ -2,21 +2,21 @@ import * as utilitiesManager from './utilities.js';
 import { ARSAction, ARSActionGroup } from './action/action.js';
 
 /* -------------------------------------------- */
-/*  Hotbar Macros                               */
+/*  Hotbar Macros Extended                      */
 /* -------------------------------------------- */
 
 /**
- * Create a Macro from an Item drop.
- *
+ * @summary: Modify macro creation behavior on drop - extends default functionality to support automatically create macros from things like item, journal drops to the hotbar.
  * @param {Object} dropData     The dropped data
  * @param {number} slot     The hotbar slot to use
- *
  */
 export async function createARSMacro(dropData, slot) {
     console.log('macros.js createARSMacro', { dropData, slot });
     const macroData = { type: 'script', scope: 'actor' };
     switch (dropData.type) {
-        case 'Memorization':
+
+        // look: review this ....
+        case 'Memorization': {
             const actor = fromUuidSync(dropData.actorUuid);
             const command =
                 `// Macro to use Memorization slot created for "${actor.name}"\n` +
@@ -33,27 +33,34 @@ export async function createARSMacro(dropData, slot) {
                 flags: { 'ars.itemMacro': true },
             });
             break;
+        }
 
-        case 'Item':
-            const item = await fromUuid(dropData.uuid);
-            if (['weapon', 'skill', 'potion'].includes(item.type)) {
-                const command =
+        // items to horbar - create macro to launch items sheet for quick ref.
+        case 'Item': {
+            const item = await fromUuid(dropData.itemUuid);
+            if (item) {
+                const cmd =
                     `// Macro to use Item created for "${item.actor.name}"\n` +
-                    `const item = await fromUuid('${item.uuid}');\n` +
-                    `item.runMacro();\n`;
+                    `const item = await fromUuid('${dropData.itemUuid}');\n` +
+                    `item.sheet.render(true);\n`;
 
                 foundry.utils.mergeObject(macroData, {
                     name: item.name,
                     img: item.img,
-                    command: command,
+                    command: cmd,
                     flags: { 'ars.itemMacro': true },
                 });
+            } else {
+                ui.notifications.error(`Cannot find ${dropData.type} to create macro for "${dropData.uuid}".`);
+                return true;
             }
             break;
+        }
 
+        // actors, tables and journals - create macro to launch respective sheets/apps
         case 'Actor':
         case 'RollTable':
-        case 'JournalEntry':
+        case 'JournalEntry': {
             const objectEntry = await fromUuid(dropData.uuid);
             if (objectEntry) {
                 const command =
@@ -71,9 +78,10 @@ export async function createARSMacro(dropData, slot) {
                 return true;
             }
             break;
+        }
 
-        //allow copy macro to another slot
-        case 'Macro':
+        // allow copy macro to another slot
+        case 'Macro': {
             const copyMacro = await fromUuid(dropData.uuid);
             if (copyMacro) {
                 foundry.utils.mergeObject(macroData, copyMacro.toObject());
@@ -82,8 +90,10 @@ export async function createARSMacro(dropData, slot) {
                 return true;
             }
             break;
+        }
 
-        case 'Compendium':
+        // compendium - macro to quickly fire up compendium for ref.
+        case 'Compendium': {
             {
                 const command = `//Macro to open a Compendium\n` + `game.packs.get("${dropData.id}").render(true)\n`;
                 const compendium = game.packs.get(dropData.id);
@@ -99,18 +109,24 @@ export async function createARSMacro(dropData, slot) {
                 }
             }
             break;
+        }
 
-        default:
+        // nada - exit
+        default: {
             ui.notifications.error(`Macros for type "${dropData.type}" are not currently supported.`);
             return true;
-            break;
+        }
     }
 
-    // console.log("macros.js createARSMacro", { slot, macroData })
-
+    // look: modified author.isSelf - use permissions to drive the users capabilitiy to delete a shared macros - not perfect
+    // essentially this will stop it from creating duplicates of macros to stuff that should really be shared, not duplicated (x) of times per drop
+    // to prevent the player or user from deleting these 'shared' macros, just set limited permissions
+    // only drawback right now is its a name/command match, but if there is one slight difference, it becomes unique, therefore a new macro will be created
+    // e.g. the command (script) has the users name in a comment, or additional logic
     const macro =
-        game.macros.find((m) => m.name === macroData.name && m.command === macroData.command && m.author.isSelf) ||
+        (await game.macros.find((m) => m.name === macroData.name && m.command === macroData.command)) ||
         (await Macro.create(macroData));
+
     // console.log("macros.js createARSMacro", foundry.utils.duplicate(macro))
     game.user.assignHotbarMacro(macro, slot);
 }

@@ -205,7 +205,8 @@ legend {
 
 // change the default css for select to have a white background
 .window-app.ars,
-.ars.sheet {
+.ars.sheet,
+.macro-sheet {
     select,
     input[type],
     textarea {
