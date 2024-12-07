@@ -267,6 +267,7 @@ Hooks.once('init', async function () {
         encumbranceIncludeCoin: game.settings.get('ars', 'encumbranceIncludeCoin'),
         identificationActor: game.settings.get('ars', 'identificationActor'),
         identificationItem: game.settings.get('ars', 'identificationItem'),
+        combineStack: game.settings.get('ars', 'combineStack'),
         systemVariant: game.settings.get('ars', 'systemVariant'),
         useArmorDamage: game.settings.get('ars', 'useArmorDamage'),
         initiativeUseSpeed: game.settings.get('ars', 'initiativeUseSpeed'),

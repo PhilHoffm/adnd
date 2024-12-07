@@ -732,6 +732,19 @@ export const registerSystemSettings = function () {
         },
     });
 
+    // combine inventory/stack mechanics
+    game.settings.register('ars', 'combineStack', {
+        name: 'SETTINGS.combineStack',
+        hint: 'SETTINGS.combineStackTT',
+        scope: 'world',
+        config: true,
+        default: true,
+        type: Boolean,
+        onChange: (combineStack) => {
+            CONFIG.ARS.settings.combineStack = combineStack;
+        },
+    });
+
     //const panOnInitiative = game.settings.get("ars", "panOnInitiative");
     game.settings.register('ars', 'panOnInitiative', {
         name: 'SETTINGS.panOnInitiative',

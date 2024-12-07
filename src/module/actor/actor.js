@@ -2461,7 +2461,11 @@ export class ARSActor extends Actor {
         // check for existing same name items and ask for stack?
         for (const newItem of data) {
             const itemsFound = contextopt?.skipCombine ? undefined : utilitiesManager.findSimilarItem(this, newItem);
-            if (itemsFound?.length) {
+
+            // attemp to combine similar items - bit
+            const combineStackItems = game.ars.config.settings.combineStack;
+
+            if (itemsFound?.length && combineStackItems) {
                 for (let i = 0; i < itemsFound.length; i++) {
                     const itemFound = itemsFound[i];
                     // console.log("actor.js createEmbeddedDocuments create", { itemFound });
