@@ -2,6 +2,7 @@ import { ARS } from './config.js';
 import * as debug from './debug.js';
 import { ARSSettingsAudio } from './apps/settings-audio.js';
 import { ARSSettingsCombat } from './apps/settings-combat.js';
+import { ARSSettingsMisc } from './apps/settings-misc.js';
 import { SocketManager } from './sockets.js';
 import * as utilitiesManager from './utilities.js';
 
@@ -30,6 +31,15 @@ export const registerSystemSettings = function () {
         hint: 'Configuration options for ruleset specific combat',
         icon: 'fas fa-cog',
         type: ARSSettingsCombat,
+        restricted: true,
+    });
+
+    game.settings.registerMenu('ars', 'arsMisc', {
+        name: 'Misc',
+        label: 'Misc Options',
+        hint: 'Configuration various misc. options for the ruleset',
+        icon: 'fas fa-cog',
+        type: ARSSettingsMisc,
         restricted: true,
     });
 
@@ -737,7 +747,7 @@ export const registerSystemSettings = function () {
         name: 'SETTINGS.combineStack',
         hint: 'SETTINGS.combineStackTT',
         scope: 'world',
-        config: true,
+        config: false,
         default: true,
         type: Boolean,
         onChange: (combineStack) => {
@@ -802,7 +812,7 @@ export const registerSystemSettings = function () {
         name: 'Psionics',
         hint: 'Enable Psionics system core',
         scope: 'world',
-        config: true,
+        config: false,
         default: false,
         restricted: true,
         requiresReload: true,
@@ -818,7 +828,7 @@ export const registerSystemSettings = function () {
         name: 'Psionics v1 Behavior',
         hint: 'Enable v1/0 style mechanics/automation for core Psionics',
         scope: 'world',
-        config: true,
+        config: false,
         default: false,
         restricted: true,
         requiresReload: true,

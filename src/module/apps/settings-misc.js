@@ -1,0 +1,42 @@
+import { ARS } from '../config.js';
+import * as utilitiesManager from '../utilities.js';
+import * as dialogManager from '../dialog.js';
+import * as debug from '../debug.js';
+
+export class ARSSettingsMisc extends FormApplication {
+    static get defaultOptions() {
+        return foundry.utils.mergeObject(super.defaultOptions, {
+            id: 'ars-settings-misc-form',
+            title: 'Configure Misc Settings',
+            template: 'systems/ars/templates/apps/settings-misc.hbs',
+            width: 600,
+            // height: 860,
+            resizable: true,
+            height: 'auto',
+            closeOnSubmit: true,
+        });
+    }
+
+    async getData() {
+        let data = super.getData();
+        const variant = parseInt(game.ars.config.settings.systemVariant);
+        foundry.utils.mergeObject(data, {
+            usePsionics: await game.settings.get('ars', 'usePsionics'),
+            usePsionicsV1: await game.settings.get('ars', 'usePsionicsV1'),
+            combineStack: await game.settings.get('ars', 'combineStack'),
+        });
+
+        return data;
+    }
+
+    activateListeners(html) {
+        super.activateListeners(html);
+    }
+
+    async _updateObject(event, formData) {
+        for (let setting in formData) {
+            game.settings.set('ars', setting, formData[setting]);
+        }
+        window.location.reload();
+    }
+}
