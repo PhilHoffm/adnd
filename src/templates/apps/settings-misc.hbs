@@ -23,6 +23,7 @@
 
         </fieldset>
 
+        {{!-- various workflow features - extendable --}}
         <fieldset>
             <legend>Workflow</legend>
 
@@ -34,6 +35,21 @@
                 <p class='notes'>{{localize 'SETTINGS.combineStackTT'}}</p>
             </div>
 
+        </fieldset>
+
+        {{!-- experimental features --}}
+        <fieldset>
+            <legend>Experimental or BETA</legend>
+
+            <div class='form-group'>
+                <label>{{localize 'Enable Experimental (General)'}}</label>
+                <div class='form-fields'>
+                    <input type='checkbox' name='useExperimental' data-dtype='Boolean' {{checked useExperimental}} />
+                </div>
+                <p class='notes'>{{localize
+                    'Enable experimental features (various) as they become available - subject to rapid change'
+                    }}</p>
+            </div>
         </fieldset>
 
         <button type='submit' name='submit'><i class='fas fa-save'></i>{{localize 'Submit'}}</button>

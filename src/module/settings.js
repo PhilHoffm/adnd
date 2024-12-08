@@ -841,11 +841,12 @@ export const registerSystemSettings = function () {
         },
     });
 
+    // experimental settings - subject to remove/change at any time - this is for general global stuff - there is more niche settings below for granular control
     game.settings.register('ars', 'useExperimental', {
         name: 'Enable Experimental',
         hint: 'Enable experimental features (various) as they become available - subject rapid change.',
         scope: 'world',
-        config: true,
+        config: false,
         default: false,
         restricted: true,
         requiresReload: true,
