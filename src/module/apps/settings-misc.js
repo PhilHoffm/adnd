@@ -19,11 +19,12 @@ export class ARSSettingsMisc extends FormApplication {
 
     async getData() {
         let data = super.getData();
-        const variant = parseInt(game.ars.config.settings.systemVariant);
         foundry.utils.mergeObject(data, {
             usePsionics: await game.settings.get('ars', 'usePsionics'),
             usePsionicsV1: await game.settings.get('ars', 'usePsionicsV1'),
             combineStack: await game.settings.get('ars', 'combineStack'),
+            useExperimental: await game.settings.get('ars', 'useExperimental'),
+            useAscendingAC: await game.settings.get('ars', 'useAscendingAC'),
         });
 
         return data;

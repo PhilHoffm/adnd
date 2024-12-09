@@ -857,6 +857,17 @@ export const registerSystemSettings = function () {
         },
     });
 
+    game.settings.register('ars', 'useAscendingAC', {
+        name: 'Enable Ascending AC',
+        hint: 'Enable experimental Ascending AC for variant 2.',
+        scope: 'world',
+        config: false,
+        default: false,
+        restricted: true,
+        requiresReload: true,
+        type: Boolean,
+    });
+
     //const debugMode = game.settings.get("ars", "debugMode");
     game.settings.register('ars', 'debugMode', {
         name: 'SETTINGS.debugMode',

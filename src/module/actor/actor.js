@@ -1662,17 +1662,18 @@ export class ARSActor extends Actor {
         );
         // data.armorClass.dex;
 
+        const adjust = game.settings.get('ars', 'useAscendingAC') ? 20 : 0;
         data.armorClass.tooltip =
             `<b>AC</b><p/>` +
-            `Normal ${data.armorClass.normal}<p/>` +
-            `Rear ${data.armorClass.rear}<p/>` +
-            `Shieldless ${data.armorClass.shieldless}<p/>` +
-            `No Dexterity ${data.armorClass.nodex}<p/>` +
-            `Touch ${data.armorClass.touch}<p/>` +
-            `Melee ${data.armorClass.melee}<p/>` +
-            `Melee Rear ${data.armorClass.meleerear}<p/>` +
-            `Ranged ${data.armorClass.ranged}<p/>` +
-            `Ranged Rear ${data.armorClass.rangedrear}`;
+            `Normal ${adjust - data.armorClass.normal}<p/>` +
+            `Rear ${adjust - data.armorClass.rear}<p/>` +
+            `Shieldless ${adjust - data.armorClass.shieldless}<p/>` +
+            `No Dexterity ${adjust - data.armorClass.nodex}<p/>` +
+            `Touch ${adjust - data.armorClass.touch}<p/>` +
+            `Melee ${adjust - data.armorClass.melee}<p/>` +
+            `Melee Rear ${adjust - data.armorClass.meleerear}<p/>` +
+            `Ranged ${adjust - data.armorClass.ranged}<p/>` +
+            `Ranged Rear ${adjust - data.armorClass.rangedrear}`;
     }
 
     /**

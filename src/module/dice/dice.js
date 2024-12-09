@@ -1103,6 +1103,14 @@ export class ARSDice {
 
         roll.diceToolTip = await roll.getTooltip();
 
+        // experimental - ascending AC - all this does is tweak the output after all the math is already done.
+        const useAscendingAC = game.ars.config.settings.useAscendingAC;
+        if (useAscendingAC) {
+            roll.targetAc = 20 - roll.targetAc;
+            roll.acHit = roll.total;
+            roll.hitnumber = roll.total;
+        }
+
         // Create a Chat Message
         const sourceSpeaker = ChatMessage.getSpeaker({ actor: this.actor });
         let cardData = {

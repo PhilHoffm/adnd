@@ -273,6 +273,7 @@ Hooks.once('init', async function () {
         initiativeUseSpeed: game.settings.get('ars', 'initiativeUseSpeed'),
         automateEncumbrance: game.settings.get('ars', 'automateEncumbrance'),
         useExperimental: game.settings.get('ars', 'useExperimental'),
+        useAscendingAC: game.settings.get('ars', 'useAscendingAC')
     };
     // set this setting dependant on variant type
     // game.settings.settings.get("ars.useArmorDamage").config = CONFIG.ARS.settings.systemVariant == '2';
