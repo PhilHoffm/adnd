@@ -503,6 +503,11 @@ option[value='pspattack'],
 // hide max press from 1e - rolls eyes
 [data-system-variant='0'],
 [data-system-variant='1'] {
+
+    .variant2-feature {
+        display: none !important;
+    }
+
     [data-field='press'] {
         display: none !important;
     }

@@ -1107,9 +1107,11 @@ export class ARSDice {
         const useAscendingAC = game.ars.config.settings.useAscendingAC;
         if (useAscendingAC) {
             roll.targetAc = 20 - roll.targetAc;
-            roll.acHit = roll.total;
-            roll.hitnumber = roll.total;
+            roll.acHit =  roll.total + (20 - roll.thaco);
+            roll._total =  roll.acHit;
         }
+
+        // console.log(roll);
 
         // Create a Chat Message
         const sourceSpeaker = ChatMessage.getSpeaker({ actor: this.actor });
