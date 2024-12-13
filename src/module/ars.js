@@ -261,18 +261,19 @@ Hooks.once('init', async function () {
         automateLighting: game.settings.get('ars', 'automateLighting'),
         automateVision: game.settings.get('ars', 'automateVision'),
         npcLootable: game.settings.get('ars', 'npcLootable'),
-        usePsionics: game.settings.get('ars', 'usePsionics'), // #psionic
         debugMode: game.settings.get('ars', 'debugMode'),
         ctShowOnlyVisible: game.settings.get('ars', 'ctShowOnlyVisible'),
         encumbranceIncludeCoin: game.settings.get('ars', 'encumbranceIncludeCoin'),
         identificationActor: game.settings.get('ars', 'identificationActor'),
         identificationItem: game.settings.get('ars', 'identificationItem'),
-        combineStack: game.settings.get('ars', 'combineStack'),
-        macroDontCloneOnDrop: game.settings.get('ars', 'macroDontCloneOnDrop'),
         systemVariant: game.settings.get('ars', 'systemVariant'),
         useArmorDamage: game.settings.get('ars', 'useArmorDamage'),
         initiativeUseSpeed: game.settings.get('ars', 'initiativeUseSpeed'),
         automateEncumbrance: game.settings.get('ars', 'automateEncumbrance'),
+        usePsionics: game.settings.get('ars', 'usePsionics'), // #psionic
+        usePsionicsV1: game.settings.get('ars', 'usePsionicsV1'), // #psionic
+        combineStack: game.settings.get('ars', 'combineStack'),
+        macroDontCloneOnDrop: game.settings.get('ars', 'macroDontCloneOnDrop'),
         useExperimental: game.settings.get('ars', 'useExperimental'),
         useAscendingAC: game.settings.get('ars', 'useAscendingAC')
     };

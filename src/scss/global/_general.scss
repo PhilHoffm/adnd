@@ -203,14 +203,15 @@ legend {
     color: white;
 }
 
-// change the default css for select to have a white background
+// change the default css for form elements because foundrys default styling looks like absolute shit
 .window-app.ars,
+.window.app.package-configuration,
+.token-sheet,
 .ars.sheet,
 .macro-sheet {
     select,
-    input[type],
+    input[type]:not([type='color']):not([type='range']),
     textarea {
-        // nudge from new maching -- will figure out a way to have the best of both worlds regarding form elements and stop fighting their lame grey background
         background: white;
         margin: 2px 2px 2px 0px !important;
         border-radius: 5px;
