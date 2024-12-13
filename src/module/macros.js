@@ -14,7 +14,6 @@ export async function createARSMacro(dropData, slot) {
     console.log('macros.js createARSMacro', { dropData, slot });
     const macroData = { type: 'script', scope: 'actor' };
     switch (dropData.type) {
-
         // look: review this ....
         case 'Memorization': {
             const actor = fromUuidSync(dropData.actorUuid);
@@ -37,12 +36,20 @@ export async function createARSMacro(dropData, slot) {
 
         // items to horbar - create macro to launch items sheet for quick ref.
         case 'Item': {
-            const item = await fromUuid(dropData.itemUuid);
+            const item = await fromUuid(dropData.uuid);
             if (item) {
-                const cmd =
-                    `// Macro to use Item created for "${item.actor.name}"\n` +
-                    `const item = await fromUuid('${dropData.itemUuid}');\n` +
-                    `item.sheet.render(true);\n`;
+                let cmd;
+                if (['weapon', 'skill', 'potion'].includes(item.type)) {
+                    cmd =
+                        `// Macro to use Item created for "${item.actor.name}"\n` +
+                        `const item = await fromUuid('${item.uuid}');\n` +
+                        `item.runMacro();\n`;
+                } else {
+                    cmd =
+                        `// Macro to use Item created for "${item.actor.name}"\n` +
+                        `const item = await fromUuid('${dropData.itemUuid}');\n` +
+                        `item.sheet.render(true);\n`;
+                }
 
                 foundry.utils.mergeObject(macroData, {
                     name: item.name,
