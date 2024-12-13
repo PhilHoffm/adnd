@@ -204,11 +204,7 @@ legend {
 }
 
 // change the default css for form elements because foundrys default styling looks like absolute shit
-.window-app.ars,
-.window-app.package-configuration,
-.token-sheet,
-.ars.sheet,
-.macro-sheet {
+.window-app:not(.filepicker) {
     select,
     input[type]:not([type='color']):not([type='range']),
     textarea {
