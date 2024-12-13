@@ -155,11 +155,11 @@ export class ARSItem extends Item {
                     let subItem = undefined;
                     if (this.actor) {
                         subItem = this.actor.items.get(carried.id);
-                    } else if (carried.uuid) {
-                        subItem = await fromUuid(carried.uuid);
-                    } else {
-                        subItem = game.items.get(carried.id);
                     }
+                    if (!subItem && carried.uuid) {
+                        subItem = await fromUuid(carried.uuid);
+                    }
+                    if (!subItem) subItem = game.items.get(carried.id);
 
                     if (subItem) {
                         contains.push(subItem);
