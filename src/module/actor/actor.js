@@ -2689,6 +2689,15 @@ export class ARSActor extends Actor {
         return inventory;
     }
 
+    get totalMagicExp() {
+        const inv = this.inventoryItems;
+        let totalMagicExp = 0;
+        for (const item of inv) {
+            totalMagicExp += item.system.xp;
+        }
+        return totalMagicExp;
+    }
+
     // is this npc dead?
     get isDead() {
         if (this.type === 'character') return false;

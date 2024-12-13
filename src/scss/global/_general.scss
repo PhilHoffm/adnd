@@ -494,13 +494,8 @@ option[value='pspattack'],
         display: none !important;
     }
 }
-[data-user='player']:not(.experimental-enabled) {
-    [data-tab='party'] {
-        display: none !important;
-    }
-}
 
-// hide max press from 1e - rolls eyes
+// variant specific
 [data-system-variant='0'],
 [data-system-variant='1'] {
 
@@ -509,6 +504,12 @@ option[value='pspattack'],
     }
 
     [data-field='press'] {
+        display: none !important;
+    }
+}
+
+[data-system-variant='2'] {
+    .variant1-feature {
         display: none !important;
     }
 }
