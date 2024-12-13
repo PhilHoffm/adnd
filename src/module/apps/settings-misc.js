@@ -23,6 +23,7 @@ export class ARSSettingsMisc extends FormApplication {
             usePsionics: await game.settings.get('ars', 'usePsionics'),
             usePsionicsV1: await game.settings.get('ars', 'usePsionicsV1'),
             combineStack: await game.settings.get('ars', 'combineStack'),
+            macroDontCloneOnDrop: await game.settings.get('ars', 'macroDontCloneOnDrop'),
             useExperimental: await game.settings.get('ars', 'useExperimental'),
             useAscendingAC: await game.settings.get('ars', 'useAscendingAC'),
         });

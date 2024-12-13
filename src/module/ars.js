@@ -268,6 +268,7 @@ Hooks.once('init', async function () {
         identificationActor: game.settings.get('ars', 'identificationActor'),
         identificationItem: game.settings.get('ars', 'identificationItem'),
         combineStack: game.settings.get('ars', 'combineStack'),
+        macroDontCloneOnDrop: game.settings.get('ars', 'macroDontCloneOnDrop'),
         systemVariant: game.settings.get('ars', 'systemVariant'),
         useArmorDamage: game.settings.get('ars', 'useArmorDamage'),
         initiativeUseSpeed: game.settings.get('ars', 'initiativeUseSpeed'),

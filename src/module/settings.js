@@ -742,19 +742,6 @@ export const registerSystemSettings = function () {
         },
     });
 
-    // combine inventory/stack mechanics
-    game.settings.register('ars', 'combineStack', {
-        name: 'SETTINGS.combineStack',
-        hint: 'SETTINGS.combineStackTT',
-        scope: 'world',
-        config: false,
-        default: true,
-        type: Boolean,
-        onChange: (combineStack) => {
-            CONFIG.ARS.settings.combineStack = combineStack;
-        },
-    });
-
     //const panOnInitiative = game.settings.get("ars", "panOnInitiative");
     game.settings.register('ars', 'panOnInitiative', {
         name: 'SETTINGS.panOnInitiative',
@@ -838,6 +825,32 @@ export const registerSystemSettings = function () {
             document.body.classList.toggle('psionics-enabled-v1', usePsionicsV1);
             const usePsionics = game.settings.get('ars', 'usePsionics');
             if (!usePsionics) game.settings.set('ars', 'usePsionics', true);
+        },
+    });
+
+    // combine inventory/stack mechanics
+    game.settings.register('ars', 'combineStack', {
+        name: 'SETTINGS.combineStack',
+        hint: 'SETTINGS.combineStackTT',
+        scope: 'world',
+        config: false,
+        default: true,
+        type: Boolean,
+        onChange: (combineStack) => {
+            CONFIG.ARS.settings.combineStack = combineStack;
+        },
+    });
+
+    // macros - clone on drop
+    game.settings.register('ars', 'macroDontCloneOnDrop', {
+        name: 'SETTINGS.macroDontCloneOnDrop',
+        hint: 'SETTINGS.macroDontCloneOnDrop',
+        scope: 'world',
+        config: false,
+        default: false,
+        type: Boolean,
+        onChange: (macroDontCloneOnDrop) => {
+            CONFIG.ARS.settings.macroDontCloneOnDrop = macroDontCloneOnDrop;
         },
     });
 

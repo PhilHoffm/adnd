@@ -125,14 +125,26 @@ export async function createARSMacro(dropData, slot) {
         }
     }
 
-    // look: modified author.isSelf - use permissions to drive the users capabilitiy to delete a shared macros - not perfect
-    // essentially this will stop it from creating duplicates of macros to stuff that should really be shared, not duplicated (x) of times per drop
-    // to prevent the player or user from deleting these 'shared' macros, just set limited permissions
-    // only drawback right now is its a name/command match, but if there is one slight difference, it becomes unique, therefore a new macro will be created
-    // e.g. the command (script) has the users name in a comment, or additional logic
-    const macro =
-        (await game.macros.find((m) => m.name === macroData.name && m.command === macroData.command)) ||
-        (await Macro.create(macroData));
+    const dontClone = game.settings.get('ars', 'macroDontCloneOnDrop');
+
+    let macro;
+
+    if (dontClone) {
+        // look: modified author.isSelf - use permissions to drive the users capabilitiy to delete a shared macros - not perfect
+        // essentially this will stop it from creating duplicates of macros to stuff that should really be shared, not duplicated (x) of times per drop
+        // to prevent the player or user from deleting these 'shared' macros, just set limited permissions
+        // only drawback right now is its a name/command match, but if there is one slight difference, it becomes unique, therefore a new macro will be created
+        // e.g. the command (script) has the users name in a comment, or additional logic
+        macro =
+            (await game.macros.find((m) => m.name === macroData.name && m.command === macroData.command)) ||
+            (await Macro.create(macroData));
+    }
+    // classic behavior - creates a copy on drop
+    else {
+        macro =
+            game.macros.find((m) => m.name === macroData.name && m.command === macroData.command && m.author.isSelf) ||
+            (await Macro.create(macroData));
+    }
 
     // console.log("macros.js createARSMacro", foundry.utils.duplicate(macro))
     game.user.assignHotbarMacro(macro, slot);
