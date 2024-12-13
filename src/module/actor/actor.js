@@ -709,6 +709,7 @@ export class ARSActor extends Actor {
      *
      */
     async updateEncumbrance() {
+        // if (this.isOwner) {
         const automateEncumbrance = game.settings.get('ars', 'automateEncumbrance');
 
         const statuses = [];
@@ -726,7 +727,13 @@ export class ARSActor extends Actor {
         // get current status effect if any
         const effect = this.effects.get(staticid);
         // if no encumbrance nuke the effect
-        if (!statuses.length || !automateEncumbrance) return effect?.delete();
+        if (!statuses.length || !automateEncumbrance) {
+            return effect?.delete();
+            // setTimeout(async () => {
+            //     await effect?.delete();
+            // }, 1500);
+            // return;
+        }
 
         // build status effect
         const encData = CONFIG.statusEffects.find((effect) => effect.id === encId);
@@ -737,10 +744,18 @@ export class ARSActor extends Actor {
         if (effect) {
             // const hasEffect = effect.statuses.get(endId);
             return effect.update(effectData);
+            // setTimeout(async () => {
+            //     await effect.update(effectData);
+            // }, 1500);
+            // return;
         }
 
         // create status effect
         return ActiveEffect.implementation.create({ _id: staticid, ...effectData }, { parent: this, keepId: true });
+        // setTimeout(async () => {
+        //     await ActiveEffect.implementation.create({ _id: staticid, ...effectData }, { parent: this, keepId: true });
+        // }, 1500);
+        // }
     }
 
     /** do somethings after creating actor */
@@ -818,7 +833,6 @@ export class ARSActor extends Actor {
         super._onDeleteDescendantDocuments(parent, collection, documents, ids, options, userId);
         if (this.isOwner && ['items', 'effects'].includes(collection)) {
             await this.updateEncumbrance(options);
-
             const hpData = this._getClassHPData();
             if (hpData) await this.update(hpData);
             await this.getToken()?.updateLight();

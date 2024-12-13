@@ -188,6 +188,9 @@ legend {
   color: white;
 }
 
+.window-app.ars select,
+.window-app.ars input[type],
+.window-app.ars textarea,
 .ars.sheet select,
 .ars.sheet input[type],
 .ars.sheet textarea {
@@ -196,10 +199,15 @@ legend {
   border-radius: 5px;
   color: var(--color-text-dark-primary);
 }
+.window-app.ars input[disabled]:not([name=formula]),
 .ars.sheet input[disabled]:not([name=formula]) {
   background: #ccc;
   color: black;
   border: 1px solid var(--color-border-light-tertiary);
+}
+.window-app.ars input[type=range],
+.ars.sheet input[type=range] {
+  background-color: transparent;
 }
 
 ol.subdirectory {
@@ -4117,6 +4125,7 @@ button.chatCard-button.bulk {
 }
 .sidebar-tab .party-tracker input,
 .sidebar-tab .party-tracker select {
+  background: white;
   color: black;
 }
 .sidebar-tab .party-tracker .member-top-controls {

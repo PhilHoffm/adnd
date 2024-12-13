@@ -127,12 +127,20 @@ export class ARSItem extends Item {
      * prepare contans list for contained items
      */
     async _prepareContains() {
-        // console.log("item.js _prepareContains", this);
+        // console.log('item.js _prepareContains', this);
         let contains = [];
         let removedItems = [];
         let containedNames = [];
         let capacityCarried = 0;
 
+        if (this.containedIn) {
+            if (!this.containedIn?.system?.itemList?.some((item) => item.id === this.id)) {
+                // console.warn(
+                //     `${this.name} is not found in ${this.containedIn.name}'s itemList. Setting containedIn to undefined.`
+                // );
+                this.containedIn = undefined;
+            }
+        }
         if (this.system?.itemList?.length) {
             for (const carried of this.system.itemList) {
                 try {
@@ -144,11 +152,14 @@ export class ARSItem extends Item {
                         );
                     }
 
-                    let subItem = this.actor
-                        ? this.actor.items.get(carried.id)
-                        : carried.uuid
-                        ? await fromUuid(carried.uuid)
-                        : game.items.get(carried.id);
+                    let subItem = undefined;
+                    if (this.actor) {
+                        subItem = this.actor.items.get(carried.id);
+                    } else if (carried.uuid) {
+                        subItem = await fromUuid(carried.uuid);
+                    } else {
+                        subItem = game.items.get(carried.id);
+                    }
 
                     if (subItem) {
                         contains.push(subItem);
@@ -162,7 +173,9 @@ export class ARSItem extends Item {
                             capacityCarried += parseFloat(subItem.capacity.value) || 0.0;
                         }
                     } else {
-                        // console.warn(`Dropped ${carried.name} from ${this.actor.name}, could not find it.`);
+                        console.warn(
+                            `Dropped ${carried.name}(${carried.uuid}/${carried.id}) from ${this.actor.name} in ${this.name}, could not find it.`
+                        );
                         removedItems.push(carried.id);
                     }
                 } catch (err) {
@@ -170,6 +183,12 @@ export class ARSItem extends Item {
                     // this.actor.items don't exist during certain phases but eventually do.
                 }
             }
+            if (removedItems.length) {
+                let bundle = foundry.utils.duplicate(this.system.itemList); // Create a duplicate to avoid direct mutation
+                bundle = bundle.filter((item) => !removedItems.includes(item.id)); // Filter out removed items
+                await this.update({ 'system.itemList': bundle }); // Correct update structure
+            }
+
             const roundedCarryWeight = parseFloat(capacityCarried).toFixed(2) || 0;
 
             let overloaded = false;
