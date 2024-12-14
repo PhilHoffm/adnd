@@ -1304,14 +1304,7 @@ export class ARSActorSheet extends ActorSheet {
         } // end was owner
 
         // effect info helper
-        utilitiesManager.setupTooltip({
-            containerSelector: '.tab.effects',
-            itemSelector: '.item.effect',
-            type: 'effect',
-            getDataCallback: async (uuid) => {
-                return fromUuid(uuid);
-            },
-        });
+        utilitiesManager.setupTooltip({ delay: 500 });
 
         this._disableOverriddenFields(html);
     }
