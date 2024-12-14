@@ -1107,7 +1107,10 @@ export class ARSDice {
         const useAscendingAC = game.ars.config.settings.useAscendingAC;
         if (useAscendingAC) {
             roll.targetAc = 20 - roll.targetAc;
-            roll.acHit =  roll.total + (20 - roll.thaco);
+            const thacoBonus = 20 - roll.thaco;
+            roll.acHit =  roll.total + thacoBonus;
+            roll.adjustedFormula = roll.formula + ` + ${thacoBonus}`;
+            roll.rawformula += ` + @thac0Bonus ${thacoBonus}`;
             roll._total =  roll.acHit;
         }
 
