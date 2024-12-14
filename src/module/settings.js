@@ -124,7 +124,6 @@ export const registerSystemSettings = function () {
 
             const useAscendingAC = game.settings.get('ars', 'useAscendingAC');
             if (systemVariant !== '2' && useAscendingAC) {
-                alert('TURN IT OFF')
                 game.settings.set('ars', 'useAscendingAC', false);
             }
         },
