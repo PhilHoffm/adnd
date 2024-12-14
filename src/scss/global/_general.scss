@@ -552,6 +552,19 @@ option[value='pspattack'],
         padding: 5px;
     }
 
+    &__image {
+        text-align: center;
+        padding: 5px 0;
+
+        img {
+            text-align: left;
+            max-width: 50px;
+            max-height: 50px;
+            width: auto;
+            height: auto;
+        }
+    }
+
     &__duration-table {
         width: 100%;
         border-collapse: collapse;
@@ -565,6 +578,12 @@ option[value='pspattack'],
     &__separator {
         padding: 5px 10px;
         text-align: center;
+    }
+
+    .inline-roll.roll,
+    .content-link {
+        background-color: #000;
+        border: 1px solid white;
     }
 }
 

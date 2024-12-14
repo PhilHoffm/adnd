@@ -3355,6 +3355,7 @@ export async function searchHelper(html, searchQuery, filter) {
 
 export async function setupTooltip({ delay = 625 }) {
     let tooltipTimeout;
+    let activeTooltip = null;
     const containers = document.querySelectorAll('.help-info-outer-container');
 
     // Handler for tooltip events
@@ -3362,9 +3363,9 @@ export async function setupTooltip({ delay = 625 }) {
         const container = event.currentTarget;
         const type = container.getAttribute('data-info-type');
         const itemSelector = container.getAttribute('data-info-item');
-        const target = event.target.closest(itemSelector);
+        const _item = event.target.closest(itemSelector);
 
-        if (!target || !container.contains(target)) return;
+        if (!_item || !container.contains(_item)) return;
 
         if (event.type === 'mouseover') {
             // Clear any existing timeout to debounce
@@ -3377,13 +3378,16 @@ export async function setupTooltip({ delay = 625 }) {
                 switch (type) {
                     case 'effect': {
                         // Retrieve the data based on the provided UUID
-                        const itemId = target.getAttribute(`data-effect-uuid`);
+                        const itemId = _item.getAttribute(`data-effect-uuid`);
                         const data = await fromUuid(itemId);
 
                         // Ensure data exists
                         if (!data) return;
 
                         const { name = 'Unknown', description = 'No description available.', duration = {}, changes = [] } = data;
+
+                        // Parse the description to evaluate embed codes
+                        const enrichedDescription = await TextEditor.enrichHTML(description, { async: true });
 
                         // Determine the duration display
                         let durationDisplay = '';
@@ -3415,7 +3419,7 @@ export async function setupTooltip({ delay = 625 }) {
                             <div class="ars-info-helper" style="top: ${event.pageY}px; left: ${event.pageX}px;">
                                 <table class="ars-info-helper__table">
                                     <tr><th colspan="2" class="ars-info-helper__header">${name}</th></tr>
-                                    <tr><td class="ars-info-helper__label">Description:</td><td class="ars-info-helper__value">${description}</td></tr>
+                                    <tr><td class="ars-info-helper__label">Description:</td><td class="ars-info-helper__value">${enrichedDescription}</td></tr>
                                     ${durationDisplay}
                                     ${changes
                                         .map(
@@ -3432,31 +3436,71 @@ export async function setupTooltip({ delay = 625 }) {
                         break;
                     }
                     case 'skill': {
-                        // Retrieve the data based on the provided UUID
-                        const itemId = target.getAttribute(`data-skill-uuid`);
+                        const itemId = _item.getAttribute(`data-skill-uuid`);
                         const data = await fromUuid(itemId);
 
-                        // Ensure data exists
                         if (!data) return;
+
+                        const { name = 'Unknown', img = '', system = {} } = data;
+                        const { description = '', features = {} } = system;
+                        const { ability = 'N/A', target = 'N/A', formula = 'N/A' } = features;
+
+                        // Parse the description to evaluate embed codes
+                        const enrichedDescription = await TextEditor.enrichHTML(description, { async: true });
+
+                        // Generate tooltip content
+                        tooltipContent = `
+                            <div class="ars-info-helper" style="top: ${event.pageY}px; left: ${event.pageX}px;">
+                                <table class="ars-info-helper__table">
+                                    <tr><th colspan="2" class="ars-info-helper__header">${name}</th></tr>
+                                    <tr><td colspan="2" class="ars-info-helper__image" style="text-align: left"><img src="${img}" alt="${name}" class="tooltip-image"></td></tr>
+                                    <tr><td class="ars-info-helper__label">Description:</td><td class="ars-info-helper__value">${enrichedDescription}</td></tr>
+                                    <tr><td class="ars-info-helper__label">Ability:</td><td class="ars-info-helper__value">${ability}</td></tr>
+                                    <tr><td class="ars-info-helper__label">Target:</td><td class="ars-info-helper__value">${target}</td></tr>
+                                    <tr><td class="ars-info-helper__label">Formula:</td><td class="ars-info-helper__value">${formula}</td></tr>
+                                </table>
+                            </div>
+                        `;
                         break;
                     }
                     default:
                         return;
                 }
 
-                if (!tooltipContent)
-                    return;
+                if (!tooltipContent) return;
+
+                // Remove any existing tooltip
+                if (activeTooltip) activeTooltip.remove();
 
                 // Append tooltip to body
                 document.body.insertAdjacentHTML('beforeend', tooltipContent);
+                activeTooltip = document.querySelector('.ars-info-helper');
+
+                // Add event listeners to keep tooltip visible on hover
+                activeTooltip.addEventListener('mouseover', () => {
+                    clearTimeout(tooltipTimeout);
+                });
+
+                activeTooltip.addEventListener('mouseout', () => {
+                    tooltipTimeout = setTimeout(() => {
+                        if (activeTooltip) {
+                            activeTooltip.remove();
+                            activeTooltip = null;
+                        }
+                    }, delay);
+                });
             }, delay);
         } else if (event.type === 'mouseout') {
             // Clear the timeout if the mouse leaves before the delay
             clearTimeout(tooltipTimeout);
 
-            // Remove the tooltip
-            const tooltip = document.querySelector('.ars-info-helper');
-            if (tooltip) tooltip.remove();
+            // Set a timeout to remove the tooltip after a delay
+            tooltipTimeout = setTimeout(() => {
+                if (activeTooltip) {
+                    activeTooltip.remove();
+                    activeTooltip = null;
+                }
+            }, delay);
         }
     };
 
