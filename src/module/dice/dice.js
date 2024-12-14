@@ -1106,12 +1106,15 @@ export class ARSDice {
         // experimental - ascending AC - all this does is tweak the output after all the math is already done.
         const useAscendingAC = game.ars.config.settings.useAscendingAC;
         if (useAscendingAC) {
-            roll.targetAc = 20 - roll.targetAc;
+            // a characters BaB for thac0
             const thacoBonus = 20 - roll.thaco;
-            roll.acHit =  roll.total + thacoBonus;
+
+            // get the targets AC by subtracting 20 from their current AC
+            roll.targetAc = 20 - roll.targetAc;
+            roll.acHit =  20 - roll.acHit;
             roll.adjustedFormula = roll.formula + ` + ${thacoBonus}`;
             roll.rawformula += ` + @thac0Bonus ${thacoBonus}`;
-            roll._total =  roll.acHit;
+            roll._total =  roll._total + thacoBonus;
         }
 
         // console.log(roll);
