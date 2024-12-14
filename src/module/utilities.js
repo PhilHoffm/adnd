@@ -3452,9 +3452,8 @@ export async function setupTooltip({ delay = 625 }) {
                         tooltipContent = `
                             <div class="ars-info-helper" style="top: ${event.pageY}px; left: ${event.pageX}px;">
                                 <table class="ars-info-helper__table">
-                                    <tr><th colspan="2" class="ars-info-helper__header">${name}</th></tr>
-                                    <tr><td colspan="2" class="ars-info-helper__image" style="text-align: left"><img src="${img}" alt="${name}" class="tooltip-image"></td></tr>
-                                    <tr><td class="ars-info-helper__label">Description:</td><td class="ars-info-helper__value">${enrichedDescription}</td></tr>
+                                    <tr><th colspan="2" class="ars-info-helper__header">${name}</th></tr>                                    
+                                    <tr><td class="ars-info-helper__label image"><img src="${img}" alt="${name}" class="tooltip-image"></td><td class="ars-info-helper__value">${enrichedDescription}</td></tr>
                                     <tr><td class="ars-info-helper__label">Ability:</td><td class="ars-info-helper__value">${ability}</td></tr>
                                     <tr><td class="ars-info-helper__label">Target:</td><td class="ars-info-helper__value">${target}</td></tr>
                                     <tr><td class="ars-info-helper__label">Formula:</td><td class="ars-info-helper__value">${formula}</td></tr>
@@ -3480,8 +3479,10 @@ export async function setupTooltip({ delay = 625 }) {
 
                 // Set the position dynamically
                 activeTooltip.style.position = 'absolute';
-                activeTooltip.style.top = `${rect.top + window.scrollY}px`; // Align vertically with the row
-                activeTooltip.style.left = `${rect.right + window.scrollX}px`; // Align left edge with the row's right edge
+
+                // Align bottom left of tooltip with bottom right of the row
+                activeTooltip.style.top = `${rect.bottom + window.scrollY - tooltipRect.height}px`; // Align bottom
+                activeTooltip.style.left = `${rect.right + window.scrollX}px`; // Align left with row's right edge
 
                 // Add event listeners to keep tooltip visible on hover
                 activeTooltip.addEventListener('mouseover', () => {

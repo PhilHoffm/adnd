@@ -218,7 +218,7 @@ legend {
         color: black;
         border: 1px solid var(--color-border-light-tertiary);
     }
-    input[type=range] {
+    input[type='range'] {
         background-color: transparent;
     }
 }
@@ -495,7 +495,6 @@ option[value='pspattack'],
 // variant specific
 [data-system-variant='0'],
 [data-system-variant='1'] {
-
     .variant2-feature {
         display: none !important;
     }
@@ -528,8 +527,12 @@ option[value='pspattack'],
     border-radius: 6px;
     padding: 10px;
     font-size: 12px;
-    max-height: 400px;
+    min-width: 250px;
+    min-height: 50px;
+    max-height: 550px;
+    max-width: 550px;
     overflow-y: scroll;
+    margin-left: 15px;
 
     &__table {
         width: 100%;
@@ -545,24 +548,18 @@ option[value='pspattack'],
     &__value,
     &__change {
         padding: 5px !important;
+    }
 
+    &__label.image {
+        display: block;
+        img {
+            max-width: 50px;
+            max-height: 50px;
+        }
     }
 
     &__duration {
         padding: 5px;
-    }
-
-    &__image {
-        text-align: center;
-        padding: 5px 0;
-
-        img {
-            text-align: left;
-            max-width: 50px;
-            max-height: 50px;
-            width: auto;
-            height: auto;
-        }
     }
 
     &__duration-table {
