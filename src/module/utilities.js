@@ -3360,10 +3360,6 @@ export async function setupTooltip({ delay = 625 }) {
 
     // Handler for tooltip events
     const handleEvent = async (event) => {
-
-        if (!isControlActive())
-            return;
-
         const container = event.currentTarget;
         const type = container.getAttribute('data-info-type');
         const itemSelector = container.getAttribute('data-info-item');
@@ -3471,14 +3467,21 @@ export async function setupTooltip({ delay = 625 }) {
                         return;
                 }
 
-                if (!tooltipContent) return;
-
                 // Remove any existing tooltip
                 if (activeTooltip) activeTooltip.remove();
 
                 // Append tooltip to body
                 document.body.insertAdjacentHTML('beforeend', tooltipContent);
                 activeTooltip = document.querySelector('.ars-info-helper');
+
+                // Adjust the tooltip position
+                const rect = _item.getBoundingClientRect(); // Get the bounding rectangle of the hovered item
+                const tooltipRect = activeTooltip.getBoundingClientRect(); // Get tooltip dimensions (after rendering)
+
+                // Set the position dynamically
+                activeTooltip.style.position = 'absolute';
+                activeTooltip.style.top = `${rect.top + window.scrollY}px`; // Align vertically with the row
+                activeTooltip.style.left = `${rect.right + window.scrollX}px`; // Align left edge with the row's right edge
 
                 // Add event listeners to keep tooltip visible on hover
                 activeTooltip.addEventListener('mouseover', () => {
