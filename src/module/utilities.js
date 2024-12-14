@@ -3384,7 +3384,13 @@ export async function setupTooltip({ delay = 625 }) {
                         // Ensure data exists
                         if (!data) return;
 
-                        const { name = 'Unknown', description = 'No description available.', duration = {}, changes = [] } = data;
+                        const {
+                            name = 'Unknown',
+                            description = 'No description available.',
+                            img,
+                            duration = {},
+                            changes = [],
+                        } = data;
 
                         // Parse the description to evaluate embed codes
                         const enrichedDescription = await TextEditor.enrichHTML(description, { async: true });
@@ -3419,15 +3425,20 @@ export async function setupTooltip({ delay = 625 }) {
                             <div class="ars-info-helper" style="top: ${event.pageY}px; left: ${event.pageX}px;">
                                 <table class="ars-info-helper__table">
                                     <tr><th colspan="2" class="ars-info-helper__header">${name}</th></tr>
-                                    <tr><td class="ars-info-helper__label">Description:</td><td class="ars-info-helper__value">${enrichedDescription}</td></tr>
+                                    <tr class="img-banner">
+                                        <td class="ars-info-helper__label image">
+                                            ${img ? `<img src="${img}" alt="${name}" class="tooltip-image">` : ''}
+                                        </td>
+                                        <td class="ars-info-helper__value">${enrichedDescription}</td>
+                                    </tr>
                                     ${durationDisplay}
                                     ${changes
                                         .map(
                                             (change) => `
-                                        <tr>
-                                            <td colspan="2" class="ars-info-helper__change">${change.key}: ${change.value}</td>
-                                        </tr>
-                                    `
+                                                <tr>
+                                                    <td colspan="2" class="ars-info-helper__change">${change.key}: ${change.value}</td>
+                                                </tr>
+                                            `
                                         )
                                         .join('')}
                                 </table>
@@ -3453,7 +3464,7 @@ export async function setupTooltip({ delay = 625 }) {
                             <div class="ars-info-helper" style="top: ${event.pageY}px; left: ${event.pageX}px;">
                                 <table class="ars-info-helper__table">
                                     <tr><th colspan="2" class="ars-info-helper__header">${name}</th></tr>                                    
-                                    <tr><td class="ars-info-helper__label image"><img src="${img}" alt="${name}" class="tooltip-image"></td><td class="ars-info-helper__value">${enrichedDescription}</td></tr>
+                                    <tr class="img-banner"><td class="ars-info-helper__label image"><img src="${img}" alt="${name}" class="tooltip-image"></td><td class="ars-info-helper__value">${enrichedDescription}</td></tr>
                                     <tr><td class="ars-info-helper__label">Ability:</td><td class="ars-info-helper__value">${ability}</td></tr>
                                     <tr><td class="ars-info-helper__label">Target:</td><td class="ars-info-helper__value">${target}</td></tr>
                                     <tr><td class="ars-info-helper__label">Formula:</td><td class="ars-info-helper__value">${formula}</td></tr>
