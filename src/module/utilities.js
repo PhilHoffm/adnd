@@ -3354,6 +3354,103 @@ export async function searchHelper(html, searchQuery, filter) {
 }
 
 /**
+ * @summary Initializes tooltips for specified items within a container using event delegation.
+ * @param {Object} options - Configuration options.
+ * @param {string} options.containerSelector - Selector for the static parent container.
+ * @param {string} options.itemSelector - Selector for the child items to attach tooltips to.
+ * @param {string} options.type - Data attribute type for identifying items.
+ * @param {Function} options.getDataCallback - Async function to fetch data based on item ID.
+ * @param {number} [options.delay=625] - Delay in milliseconds before showing the tooltip.
+ */
+export async function setupTooltip({ containerSelector, itemSelector, type, getDataCallback, delay = 625 }) {
+    let tooltipTimeout;
+    const container = document.querySelector(containerSelector);
+
+    // Event handler for mouseover and mouseout events
+    const handleEvent = async (event) => {
+        const target = event.target.closest(itemSelector);
+        if (!target || !container.contains(target)) return;
+
+        if (event.type === 'mouseover') {
+            // Clear any existing timeout to debounce
+            clearTimeout(tooltipTimeout);
+
+            // Delay showing the tooltip
+            tooltipTimeout = setTimeout(async () => {
+                // Retrieve the data based on the provided callback
+                const itemId = target.getAttribute(`data-${type}-uuid`);
+                const data = await getDataCallback(itemId);
+
+                // Ensure data exists
+                if (!data) return;
+
+                // Extract data details
+                const { name = 'Unknown', description = 'No description available.', duration = {}, changes = [] } = data;
+
+                // Determine the duration display
+                let durationDisplay = '';
+                if (duration.type && duration.type !== 'none') {
+                    const totalRounds = duration.seconds ? (duration.seconds / 60).toFixed(0) : 'N/A';
+                    let remainingRounds = 'N/A';
+
+                    if (duration.type === 'seconds' && duration.startTime) {
+                        const worldTime = game.time.worldTime;
+                        const timePassed = worldTime - duration.startTime;
+                        const leftOver = duration.seconds - timePassed;
+                        remainingRounds = (leftOver / 60).toFixed(0);
+                    }
+
+                    durationDisplay = `
+                        <tr>
+                            <td class="ars-info-helper__label">Total Duration:</td>
+                            <td class="ars-info-helper__value">${totalRounds} Rounds</td>
+                        </tr>
+                        <tr>
+                            <td class="ars-info-helper__label">Remaining Duration:</td>
+                            <td class="ars-info-helper__value">${remainingRounds} Rounds</td>
+                        </tr>
+                    `;
+                }
+
+                // Generate tooltip content
+                const tooltipContent = `
+                    <div class="ars-info-helper" style="top: ${event.pageY}px; left: ${event.pageX}px;">
+                        <table class="ars-info-helper__table">
+                            <tr><th colspan="2" class="ars-info-helper__header">${name}</th></tr>
+                            <tr><td class="ars-info-helper__label">Description:</td><td class="ars-info-helper__value">${description}</td></tr>
+                            ${durationDisplay}
+                            ${changes
+                                .map(
+                                    (change) => `
+                                <tr>
+                                    <td colspan="2" class="ars-info-helper__change">${change.key}: ${change.value}</td>
+                                </tr>
+                            `
+                                )
+                                .join('')}
+                        </table>
+                    </div>
+                `;
+
+                // Append tooltip to body
+                document.body.insertAdjacentHTML('beforeend', tooltipContent);
+            }, delay); // Delay before showing the tooltip
+        } else if (event.type === 'mouseout') {
+            // Clear the timeout if the mouse leaves before the delay
+            clearTimeout(tooltipTimeout);
+
+            // Remove the tooltip
+            const tooltip = document.querySelector('.ars-info-helper');
+            if (tooltip) tooltip.remove();
+        }
+    };
+
+    // Attach event listeners for mouseover and mouseout using event delegation
+    container.addEventListener('mouseover', handleEvent);
+    container.addEventListener('mouseout', handleEvent);
+}
+
+/**
  * @summary Sort by item type and alpha - maintaining hierarchy
  * @param {*} actor
  */

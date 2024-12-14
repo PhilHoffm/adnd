@@ -516,3 +516,56 @@ option[value='pspattack'],
 }
 
 // #endregion
+
+// #region ars tooltip helper prototype
+
+.ars-info-helper {
+    position: absolute;
+    z-index: 9999;
+    background: #333;
+    color: #fff;
+    border: 1px solid #444;
+    border-radius: 6px;
+    padding: 10px;
+    font-size: 12px;
+    max-height: 400px;
+    overflow-y: scroll;
+
+    &__table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    &__header {
+        text-align: left;
+        border-bottom: 1px solid #555;
+    }
+
+    &__label,
+    &__value,
+    &__change {
+        padding: 5px !important;
+
+    }
+
+    &__duration {
+        padding: 5px;
+    }
+
+    &__duration-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    &__duration-cell {
+        padding: 5px 10px;
+        text-align: center;
+    }
+
+    &__separator {
+        padding: 5px 10px;
+        text-align: center;
+    }
+}
+
+// #endregion
