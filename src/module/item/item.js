@@ -174,7 +174,7 @@ export class ARSItem extends Item {
                         }
                     } else {
                         console.warn(
-                            `Dropped ${carried.name}(${carried.uuid}/${carried.id}) from ${this.actor.name} in ${this.name}, could not find it.`
+                            `Dropped ${carried.name}(${carried.uuid}/${carried.id}) from ${this?.actor?.name} in ${this.name}, could not find it.`
                         );
                         removedItems.push(carried.id);
                     }
