@@ -3360,6 +3360,10 @@ export async function setupTooltip({ delay = 625 }) {
 
     // Handler for tooltip events
     const handleEvent = async (event) => {
+
+        if (!isControlActive())
+            return;
+
         const container = event.currentTarget;
         const type = container.getAttribute('data-info-type');
         const itemSelector = container.getAttribute('data-info-item');
