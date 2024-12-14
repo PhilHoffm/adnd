@@ -1285,7 +1285,7 @@ export class ARSActorSheet extends ActorSheet {
             });
 
             // sort
-            btnSort.click(function (event){
+            btnSort.click(function (event) {
                 utilitiesManager.sortActorItems(actor);
                 event.stopPropagation();
             });
@@ -1302,6 +1302,76 @@ export class ARSActorSheet extends ActorSheet {
             new ContextMenu(html, '.weapon-combat', this.combatItemContext);
             new ContextMenu(html, '.memorization-slot', this.combatItemContext);
         } // end was owner
+
+        // effect quick reference
+        let tooltipTimeout;
+        const effectsGrid = html.find('.effects-list');
+
+        effectsGrid
+            .on('mouseenter', '.item.effect', async function (e) {
+                // Clear any existing timeout to debounce
+                clearTimeout(tooltipTimeout);
+
+                // Delay showing the tooltip
+                tooltipTimeout = setTimeout(async () => {
+                    // Retrieve the effect data
+                    const effectId = $(this).attr('data-effect-uuid');
+                    const effect = await fromUuid(effectId);
+
+                    // Ensure the effect exists
+                    if (!effect) return;
+
+                    // Extract effect details
+                    const effectName = effect.name || 'Unknown Effect';
+                    const description = effect.description || 'No description available.';
+                    const duration = effect.duration || {};
+                    const changes = effect.changes || [];
+
+                    // Generate the duration row with non-null properties and add spacing + pipe
+                    const durationRow = Object.entries(duration)
+                        .filter(([_, value]) => value !== null) // Exclude null values
+                        .map(([key, value]) => `<td style="padding: 5px 10px; text-align: center;">${key}: ${value}</td>`)
+                        .join('<td style="padding: 5px 10px; text-align: center;">|</td>'); // Add pipe as a separator
+
+                    // Generate tooltip content
+                    const tooltipContent = `
+                        <div class="effect-tooltip" style="position: absolute; top: ${e.pageY}px; left: ${
+                                    e.pageX
+                                }px; z-index: 9999; background: #333; color: #fff; border: 1px solid #444; border-radius: 5px; padding: 10px; font-size: 12px;">
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <tr><th colspan="2" style="text-align: left; border-bottom: 1px solid #555;">${effectName}</th></tr>
+                                <tr><td style="padding: 5px 0;">Description:</td><td style="padding: 5px 0;">${description}</td></tr>
+                                <tr>
+                                    <td colspan="2" style="padding: 5px 0;">
+                                        <table style="width: 100%; border-collapse: collapse;">
+                                            <tr>${durationRow}</tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                ${changes
+                                    .map(
+                                        (change) => `
+                                    <tr>
+                                        <td colspan="2" style="padding: 5px 0;">${change.key}: ${change.value}</td>
+                                    </tr>
+                                `
+                                    )
+                                    .join('')}
+                            </table>
+                        </div>
+                    `;
+
+                    // Append tooltip to body
+                    $('body').append(tooltipContent);
+                }, 300); // 300ms delay before showing the tooltip
+            })
+            .on('mouseleave', '.item.effect', function () {
+                // Clear the timeout if the mouse leaves before the delay
+                clearTimeout(tooltipTimeout);
+
+                // Remove the tooltip
+                $('.effect-tooltip').remove();
+            });
 
         this._disableOverriddenFields(html);
     }
@@ -1386,12 +1456,9 @@ export class ARSActorSheet extends ActorSheet {
         );
         if (newValue == undefined) return;
         item.update({ 'system.quantity': newValue });
-        console.warn(
-            `${game.user.name} changed quantity of ${item.name} from ${oldValue} to ${newValue} on ${item.actor.name}`,
-            {
-                item,
-            }
-        );
+        console.warn(`${game.user.name} changed quantity of ${item.name} from ${oldValue} to ${newValue} on ${item.actor.name}`, {
+            item,
+        });
     }
     /**
      *
@@ -2999,12 +3066,7 @@ export class ARSActorSheet extends ActorSheet {
                 keepId: true,
             });
             if (showitems)
-                await dialogManager.showItems(
-                    actor,
-                    addAbilitiesIds,
-                    `Added the following`,
-                    `Items Added (Advancement Change)`
-                );
+                await dialogManager.showItems(actor, addAbilitiesIds, `Added the following`, `Items Added (Advancement Change)`);
         }
         // remove any abilities we dont have
         if (removeAbilityIds.length) {
@@ -3056,11 +3118,7 @@ export class ARSActorSheet extends ActorSheet {
                 currentRanks[index].thaco < thaco
             )
                 thaco = currentRanks[index].thaco;
-            if (
-                currentRanks[index]?.move !== undefined &&
-                currentRanks[index]?.move !== null &&
-                currentRanks[index].move > move
-            )
+            if (currentRanks[index]?.move !== undefined && currentRanks[index]?.move !== null && currentRanks[index].move > move)
                 move = currentRanks[index].move;
         });
 
@@ -3109,11 +3167,7 @@ export class ARSActorSheet extends ActorSheet {
                     }
 
                     // iterate over each level of spell and add slots in total
-                    for (
-                        let spellLevel = 0;
-                        spellLevel < Object.values(dataBundle.slots[spellType].value).length;
-                        spellLevel++
-                    ) {
+                    for (let spellLevel = 0; spellLevel < Object.values(dataBundle.slots[spellType].value).length; spellLevel++) {
                         // // spell slots will change for this
                         // if (dataBundle.slots[spellType].value[spellLevel] &&
                         //   dataBundle.slots[spellType].value[spellLevel] != currentRanks[maxLevelIndex][spellType][spellLevel]) {
@@ -3183,9 +3237,7 @@ export class ARSActorSheet extends ActorSheet {
                 }
                 // 2e
                 else {
-                    newPSP = generateStartingPSP
-                        ? ARSPsionics.getInherentPotential(actor)
-                        : ARSPsionics.gainPSPsOnLevelUp(actor);
+                    newPSP = generateStartingPSP ? ARSPsionics.getInherentPotential(actor) : ARSPsionics.gainPSPsOnLevelUp(actor);
                     curPSP += newPSP;
                 }
             }
