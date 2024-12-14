@@ -121,6 +121,12 @@ export const registerSystemSettings = function () {
                     game.settings.set('ars', 'initiativeFormula', '1d6');
                     break;
             }
+
+            const useAscendingAC = game.settings.get('ars', 'useAscendingAC');
+            if (systemVariant !== '2' && useAscendingAC) {
+                alert('TURN IT OFF')
+                game.settings.set('ars', 'useAscendingAC', false);
+            }
         },
     });
 
@@ -879,6 +885,9 @@ export const registerSystemSettings = function () {
         restricted: true,
         requiresReload: true,
         type: Boolean,
+        onChange: (useAscendingAC) => {
+            CONFIG.ARS.settings.useAscendingAC = useAscendingAC;
+        },
     });
 
     //const debugMode = game.settings.get("ars", "debugMode");

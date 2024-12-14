@@ -1100,7 +1100,6 @@ export class ARSDice {
         }
 
         roll.success = hitSuccess;
-
         roll.diceToolTip = await roll.getTooltip();
 
         // experimental - ascending AC - all this does is tweak the output after all the math is already done.
