@@ -833,6 +833,19 @@ export const registerSystemSettings = function () {
         },
     });
 
+    // enable ars info helper
+    game.settings.register('ars', 'useInfoHelper', {
+        name: 'SETTINGS.useInfoHelper',
+        hint: 'SETTINGS.useInfoHelperTT',
+        scope: 'world',
+        config: false,
+        default: false,
+        type: Boolean,
+        onChange: (useInfoHelper) => {
+            CONFIG.ARS.settings.useInfoHelper = useInfoHelper;
+        },
+    });
+
     // combine inventory/stack mechanics
     game.settings.register('ars', 'combineStack', {
         name: 'SETTINGS.combineStack',
@@ -849,7 +862,7 @@ export const registerSystemSettings = function () {
     // macros - clone on drop
     game.settings.register('ars', 'macroDontCloneOnDrop', {
         name: 'SETTINGS.macroDontCloneOnDrop',
-        hint: 'SETTINGS.macroDontCloneOnDrop',
+        hint: 'SETTINGS.macroDontCloneOnDropTT',
         scope: 'world',
         config: false,
         default: false,

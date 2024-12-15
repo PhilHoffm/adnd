@@ -519,8 +519,7 @@ option[value='pspattack'],
 // #region ars tooltip helper prototype
 
 .ars-info-helper {
-    // opacity: 0;
-    // transition: opacity 0.3s ease-in-out;
+
     position: absolute;
     z-index: 9999;
     background: #333;
@@ -534,7 +533,7 @@ option[value='pspattack'],
     max-height: 550px;
     max-width: 550px;
     overflow-y: scroll;
-    margin-left: 15px;
+    margin-left: 30px;
 
     &__table {
         width: 100%;

@@ -22,6 +22,7 @@ export class ARSSettingsMisc extends FormApplication {
         foundry.utils.mergeObject(data, {
             usePsionics: await game.settings.get('ars', 'usePsionics'),
             usePsionicsV1: await game.settings.get('ars', 'usePsionicsV1'),
+            useInfoHelper: await game.settings.get('ars', 'useInfoHelper'),
             combineStack: await game.settings.get('ars', 'combineStack'),
             macroDontCloneOnDrop: await game.settings.get('ars', 'macroDontCloneOnDrop'),
             useExperimental: await game.settings.get('ars', 'useExperimental'),

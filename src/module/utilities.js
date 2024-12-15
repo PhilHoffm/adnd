@@ -3354,6 +3354,9 @@ export async function searchHelper(html, searchQuery, filter) {
 }
 
 export async function initInfoTooltips(infoContainer, { delay = 625 } = {}) {
+    const useInfoHelper = game.settings.get('ars', 'useInfoHelper');
+    if (!useInfoHelper) return;
+
     let tooltipTimeout;
     let activeTooltip = null;
 
