@@ -23,7 +23,7 @@
             {{/if}}
             {{#each actor.skills as |item id|}}
 
-            <li class="item skill flexrow reveal-hidden" data-id="{{item.id}}" data-skill-uuid="{{item.uuid}}" data-type="{{item.type}}" style="height: 25px;">
+            <li class="item skill flexrow reveal-hidden info-item" data-id="{{item.id}}" data-skill-uuid="{{item.uuid}}" data-type="{{item.type}}" style="height: 25px;">
                 <div class="item-image" aria-label="{{item.name}}" style="background-image: url('{{item.img}}')">
                 </div>
                 <div class="item-name rollable flexrow chatCard-roll" style="height: 25px;">
@@ -32,7 +32,7 @@
                     </div>
                 </div>
                 <div class="item-details text-trunc">{{item.system.features.formula}}</div>
-                <div class="text-trunc">
+                <div class="text-trunc target-info">
                     {{#if (eq item.system.features.ability 'none')}}{{item.system.features.target}}
                     {{else}}{{localize (concat "ARS.abilityTypes." item.system.features.ability)}}
                     ({{lookup (lookup @root.system.abilities item.system.features.ability) 'value'}})

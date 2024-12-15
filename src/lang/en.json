@@ -969,6 +969,8 @@
         "identificationActorTT": "Unidentified actor's name will be masked",
         "identificationItem": "Identification: Item",
         "identificationItemTT": "Unidentified item's name will be masked",
+        "useInfoHelper": "Use ARS Info Helper",
+        "useInfoHelperTT": "A dynamic tooltip which displays information for Effects, Skills and other Items.",
         "combineStack": "Combine Items/Stack",
         "combineStackTT": "Attempt to find similar items in inventory on drop, and combine them.",
         "macroDontCloneOnDrop": "Disable Marco Cloning",

@@ -274,6 +274,7 @@ Hooks.once('init', async function () {
         usePsionicsV1: game.settings.get('ars', 'usePsionicsV1'), // #psionic
         combineStack: game.settings.get('ars', 'combineStack'),
         macroDontCloneOnDrop: game.settings.get('ars', 'macroDontCloneOnDrop'),
+        useInfoHelper: game.settings.get('ars', 'useInfoHelper'),
         useExperimental: game.settings.get('ars', 'useExperimental'),
         useAscendingAC: game.settings.get('ars', 'useAscendingAC')
     };

@@ -1,8 +1,8 @@
 <form class="{{cssClass}}" autocomplete="off">
 
-    {{!-- {{log "ability-sheet, actor---->" actor}} 
-    {{log "ability-sheet, item---->" item}} 
-    {{log "ability-sheet, data---->" data}} 
+    {{!-- {{log "ability-sheet, actor---->" actor}}
+    {{log "ability-sheet, item---->" item}}
+    {{log "ability-sheet, data---->" data}}
     {{log "ability-sheet, this---->" this}}  --}}
 
     {{> "systems/ars/templates/item/parts/item-header.hbs"}}
@@ -24,7 +24,7 @@
         </div>
 
         {{!-- Effects Tab --}}
-        <div class="tab effects flexcol" data-group="primary" data-tab="effects">
+        <div class="tab effects info-helper-enabled flexcol" data-group="primary" data-tab="effects" data-info-type="effect">
             <div class="grouping-border">
                 {{> "systems/ars/templates/effects/parts/active-effects.hbs"}}
             </div>

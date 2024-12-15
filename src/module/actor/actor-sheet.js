@@ -1303,8 +1303,8 @@ export class ARSActorSheet extends ActorSheet {
             new ContextMenu(html, '.memorization-slot', this.combatItemContext);
         } // end was owner
 
-        // effect info helper
-        utilitiesManager.setupTooltip({ delay: 500 });
+        // init info helper
+        utilitiesManager.initInfoTooltips(html);
 
         this._disableOverriddenFields(html);
     }

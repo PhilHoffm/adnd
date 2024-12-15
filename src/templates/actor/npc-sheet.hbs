@@ -161,7 +161,7 @@
             </div>
             {{/if}}
 
-            <div class="tab effects" data-group="primary" data-tab="effects">
+            <div class="tab effects info-helper-enabled" data-group="primary" data-tab="effects" data-info-type="effect">
                 <div class="general-header ars_clps{{#if (getViewState @root.actor.id "effects")}} ars_clps_on{{/if}}"
                     data-vs-control="effects">{{ localize 'ARS.effects' }}</div>
                 <div class="ars_clps_container" style="margin-bottom: 5px;">
@@ -187,7 +187,7 @@
                 </div>
                 {{!-- skills --}}
                 {{!-- {{#if actor.skills}} --}}
-                <div class="skill-block help-info-outer-container" data-info-type="skill" data-info-item=".item.skill">
+                <div class="skill-block info-helper-enabled" data-info-type="skill">
                     {{> "systems/ars/templates/actor/parts/skills-block.hbs" tab="proficiencies"}}
                 </div>
                 {{!-- {{/if}} --}}

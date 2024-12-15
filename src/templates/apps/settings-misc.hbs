@@ -28,6 +28,14 @@
             <legend>Workflow</legend>
 
             <div class='form-group'>
+                <label>{{localize 'SETTINGS.useInfoHelper'}}</label>
+                <div class='form-fields'>
+                    <input type='checkbox' name='useInfoHelper' data-dtype='Boolean' {{checked useInfoHelper}} />
+                </div>
+                <p class='notes'>{{localize 'SETTINGS.useInfoHelperTT'}}</p>
+            </div>
+
+            <div class='form-group'>
                 <label>{{localize 'SETTINGS.combineStack'}}</label>
                 <div class='form-fields'>
                     <input type='checkbox' name='combineStack' data-dtype='Boolean' {{checked combineStack}} />
@@ -60,8 +68,8 @@
                     }}</p>
             </div>
 
-            {{!-- ascending AC  --}}
-             <div class='form-group variant2-feature'>
+            {{!-- ascending AC --}}
+            <div class='form-group variant2-feature'>
                 <label>{{localize 'Enable Ascending AC (variant 2)'}}</label>
                 <div class='form-fields'>
                     <input type='checkbox' name='useAscendingAC' data-dtype='Boolean' {{checked useAscendingAC}} />
