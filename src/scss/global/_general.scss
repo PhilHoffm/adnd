@@ -519,6 +519,8 @@ option[value='pspattack'],
 // #region ars tooltip helper prototype
 
 .ars-info-helper {
+    // opacity: 0;
+    // transition: opacity 0.3s ease-in-out;
     position: absolute;
     z-index: 9999;
     background: #333;
