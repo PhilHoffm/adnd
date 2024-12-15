@@ -188,25 +188,20 @@ legend {
   color: white;
 }
 
-.window-app.ars select,
-.window-app.ars input[type],
-.window-app.ars textarea,
-.ars.sheet select,
-.ars.sheet input[type],
-.ars.sheet textarea {
+.window-app:not(.filepicker) select,
+.window-app:not(.filepicker) input[type]:not([type=color]):not([type=range]),
+.window-app:not(.filepicker) textarea {
   background: white;
   margin: 2px 2px 2px 0px !important;
   border-radius: 5px;
   color: var(--color-text-dark-primary);
 }
-.window-app.ars input[disabled]:not([name=formula]),
-.ars.sheet input[disabled]:not([name=formula]) {
+.window-app:not(.filepicker) input[disabled]:not([name=formula]) {
   background: #ccc;
   color: black;
   border: 1px solid var(--color-border-light-tertiary);
 }
-.window-app.ars input[type=range],
-.ars.sheet input[type=range] {
+.window-app:not(.filepicker) input[type=range] {
   background-color: transparent;
 }
 
@@ -424,13 +419,79 @@ option[value=pspattack],
   display: none !important;
 }
 
-[data-user=player]:not(.experimental-enabled) [data-tab=party] {
+[data-system-variant="0"] .variant2-feature,
+[data-system-variant="1"] .variant2-feature {
   display: none !important;
 }
-
 [data-system-variant="0"] [data-field=press],
 [data-system-variant="1"] [data-field=press] {
   display: none !important;
+}
+
+[data-system-variant="2"] .variant1-feature {
+  display: none !important;
+}
+
+.spencers-hidden-features {
+  display: none;
+}
+
+.ars-info-helper {
+  position: absolute;
+  z-index: 9999;
+  background: #333;
+  color: #fff;
+  border: 1px solid #444;
+  border-radius: 6px;
+  padding: 10px;
+  font-size: 12px;
+  min-width: 250px;
+  min-height: 50px;
+  max-height: 550px;
+  max-width: 550px;
+  overflow-y: scroll;
+  margin-left: 15px;
+}
+.ars-info-helper__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.ars-info-helper__header {
+  text-align: left;
+  border-bottom: 1px solid #555;
+}
+.ars-info-helper__label, .ars-info-helper__value, .ars-info-helper__change {
+  padding: 5px !important;
+}
+.ars-info-helper .img-banner {
+  background-color: transparent;
+}
+.ars-info-helper__label.image {
+  display: block;
+}
+.ars-info-helper__label.image img {
+  max-width: 50px;
+  max-height: 50px;
+}
+.ars-info-helper__duration {
+  padding: 5px;
+}
+.ars-info-helper__duration-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.ars-info-helper__duration-cell {
+  padding: 5px 10px;
+  text-align: center;
+}
+.ars-info-helper__separator {
+  padding: 5px 10px;
+  text-align: center;
+}
+.ars-info-helper .inline-roll.roll,
+.ars-info-helper .content-link {
+  background-color: #000;
+  border: 1px solid white;
 }
 
 .window-app {

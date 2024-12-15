@@ -158,6 +158,10 @@ export class ARSItem extends Item {
                     }
                     if (!subItem && carried.uuid) {
                         subItem = await fromUuid(carried.uuid);
+                        if (!subItem) {
+                            const id = carried.uuid.split('.').pop();
+                            subItem = await utilitiesManager.getItem(id);
+                        }
                     }
                     if (!subItem) subItem = game.items.get(carried.id);
 
