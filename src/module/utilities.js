@@ -3353,20 +3353,20 @@ export async function searchHelper(html, searchQuery, filter) {
     }
 }
 
-export async function initInfoTooltips($container, { delay = 625 } = {}) {
+export async function initInfoTooltips(infoContainer, { delay = 625 } = {}) {
     let tooltipTimeout;
-    let $activeTooltip = null;
+    let activeTooltip = null;
 
     // Ensure all previously bound events in this namespace are removed
-    $container.off('.infoHelper');
+    infoContainer.off('.infoHelper');
 
     // Attach event handlers
-    $container.on('mouseover.infoHelper', '.info-helper-enabled .info-item', async function (event) {
+    infoContainer.on('mouseover.infoHelper', '.info-helper-enabled .info-item', async function (event) {
         clearTimeout(tooltipTimeout);
 
-        const $infoItem = $(this);
-        const $container = $infoItem.closest('.info-helper-enabled');
-        const type = $container.data('info-type');
+        const infoItem = $(this);
+        const container = infoItem.closest('.info-helper-enabled');
+        const type = container.data('info-type');
 
         // Delay showing the tooltip
         tooltipTimeout = setTimeout(async () => {
@@ -3374,7 +3374,7 @@ export async function initInfoTooltips($container, { delay = 625 } = {}) {
 
             switch (type) {
                 case 'effect': {
-                    const itemId = $infoItem.data('effect-uuid');
+                    const itemId = infoItem.data('effect-uuid');
                     const data = await fromUuid(itemId);
 
                     if (!data) return;
@@ -3439,15 +3439,15 @@ export async function initInfoTooltips($container, { delay = 625 } = {}) {
                     break;
                 }
                 case 'skill': {
-                    const itemId = $infoItem.data('skill-uuid');
+                    const itemId = infoItem.data('skill-uuid');
                     const data = await fromUuid(itemId);
 
                     if (!data) return;
 
                     const { name = 'Unknown', img = '', system = {} } = data;
                     const { description = '', features = {} } = system;
-                    const { ability = 'N/A', target = 'N/A', formula = 'N/A' } = features;
-
+                    const { ability = 'N/A', formula = 'N/A' } = features;
+                    const target = infoItem.find('.target-info').html();
                     const enrichedDescription = await TextEditor.enrichHTML(description, { async: true });
 
                     tooltipContent = `
@@ -3470,15 +3470,15 @@ export async function initInfoTooltips($container, { delay = 625 } = {}) {
                     return;
             }
 
-            if ($activeTooltip) $activeTooltip.remove();
+            if (activeTooltip) activeTooltip.remove();
 
             $('body').append(tooltipContent);
-            $activeTooltip = $('.ars-info-helper');
+            activeTooltip = $('.ars-info-helper');
 
-            const rect = $infoItem[0].getBoundingClientRect();
-            const tooltipRect = $activeTooltip[0].getBoundingClientRect();
+            const rect = infoItem[0].getBoundingClientRect();
+            const tooltipRect = activeTooltip[0].getBoundingClientRect();
 
-            $activeTooltip.css({
+            activeTooltip.css({
                 position: 'absolute',
                 top: `${rect.bottom + window.scrollY - tooltipRect.height}px`,
                 left: `${rect.right + window.scrollX}px`,
@@ -3487,21 +3487,21 @@ export async function initInfoTooltips($container, { delay = 625 } = {}) {
             });
 
             requestAnimationFrame(() => {
-                $activeTooltip.css('opacity', 1);
+                activeTooltip.css('opacity', 1);
             });
 
-            $activeTooltip.on('mouseover', () => {
+            activeTooltip.on('mouseover', () => {
                 clearTimeout(tooltipTimeout);
             });
 
-            $activeTooltip.on('mouseout', () => {
+            activeTooltip.on('mouseout', () => {
                 tooltipTimeout = setTimeout(() => {
-                    if ($activeTooltip) {
-                        $activeTooltip.css('opacity', 0);
+                    if (activeTooltip) {
+                        activeTooltip.css('opacity', 0);
                         setTimeout(() => {
-                            if ($activeTooltip) {
-                                $activeTooltip.remove();
-                                $activeTooltip = null;
+                            if (activeTooltip) {
+                                activeTooltip.remove();
+                                activeTooltip = null;
                             }
                         }, 300);
                     }
@@ -3510,23 +3510,22 @@ export async function initInfoTooltips($container, { delay = 625 } = {}) {
         }, delay);
     });
 
-    $container.on('mouseout.infoHelper', '.info-helper-enabled .info-item', function () {
+    infoContainer.on('mouseout.infoHelper', '.info-helper-enabled .info-item', function () {
         clearTimeout(tooltipTimeout);
 
         tooltipTimeout = setTimeout(() => {
-            if ($activeTooltip) {
-                $activeTooltip.css('opacity', 0);
+            if (activeTooltip) {
+                activeTooltip.css('opacity', 0);
                 setTimeout(() => {
-                    if ($activeTooltip) {
-                        $activeTooltip.remove();
-                        $activeTooltip = null;
+                    if (activeTooltip) {
+                        activeTooltip.remove();
+                        activeTooltip = null;
                     }
                 }, 300);
             }
         }, delay);
     });
 }
-
 
 /**
  * @summary Sort by item type and alpha - maintaining hierarchy
