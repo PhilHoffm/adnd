@@ -3353,19 +3353,18 @@ export async function searchHelper(html, searchQuery, filter) {
     }
 }
 
-export async function setupTooltip({ delay = 625 }) {
+export async function initInfoTooltips(container, { delay = 625 } = {}) {
     let tooltipTimeout;
     let activeTooltip = null;
-    const containers = document.querySelectorAll('.help-info-outer-container');
+    const containers = container[0].querySelectorAll('.info-helper-enabled');
 
     // Handler for tooltip events
     const handleEvent = async (event) => {
         const container = event.currentTarget;
         const type = container.getAttribute('data-info-type');
-        const itemSelector = container.getAttribute('data-info-item');
-        const _item = event.target.closest(itemSelector);
+        const infoItem = event.target.closest('.info-item');
 
-        if (!_item || !container.contains(_item)) return;
+        if (!infoItem || !container.contains(infoItem)) return;
 
         if (event.type === 'mouseover') {
             // Clear any existing timeout to debounce
@@ -3378,7 +3377,7 @@ export async function setupTooltip({ delay = 625 }) {
                 switch (type) {
                     case 'effect': {
                         // Retrieve the data based on the provided UUID
-                        const itemId = _item.getAttribute(`data-effect-uuid`);
+                        const itemId = infoItem.getAttribute(`data-effect-uuid`);
                         const data = await fromUuid(itemId);
 
                         // Ensure data exists
@@ -3447,7 +3446,7 @@ export async function setupTooltip({ delay = 625 }) {
                         break;
                     }
                     case 'skill': {
-                        const itemId = _item.getAttribute(`data-skill-uuid`);
+                        const itemId = infoItem.getAttribute(`data-skill-uuid`);
                         const data = await fromUuid(itemId);
 
                         if (!data) return;
@@ -3485,7 +3484,7 @@ export async function setupTooltip({ delay = 625 }) {
                 activeTooltip = document.querySelector('.ars-info-helper');
 
                 // Adjust the tooltip position
-                const rect = _item.getBoundingClientRect(); // Get the bounding rectangle of the hovered item
+                const rect = infoItem.getBoundingClientRect(); // Get the bounding rectangle of the hovered item
                 const tooltipRect = activeTooltip.getBoundingClientRect(); // Get tooltip dimensions (after rendering)
 
                 // Set the position dynamically

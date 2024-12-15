@@ -469,6 +469,9 @@ export class ARSItemSheet extends ItemSheet {
 
         // code mirror for macros
         utilitiesManager.initCodeMirror(html);
+
+        // init info helper
+        utilitiesManager.initInfoTooltips(html);
     }
 
     /**
