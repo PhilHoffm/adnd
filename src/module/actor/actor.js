@@ -1676,17 +1676,18 @@ export class ARSActor extends Actor {
         );
         // data.armorClass.dex;
 
+        const adjust = game.settings.get('ars', 'useAscendingAC') ? 20 : 0;
         data.armorClass.tooltip =
             `<b>AC</b><p/>` +
-            `Normal ${data.armorClass.normal}<p/>` +
-            `Rear ${data.armorClass.rear}<p/>` +
-            `Shieldless ${data.armorClass.shieldless}<p/>` +
-            `No Dexterity ${data.armorClass.nodex}<p/>` +
-            `Touch ${data.armorClass.touch}<p/>` +
-            `Melee ${data.armorClass.melee}<p/>` +
-            `Melee Rear ${data.armorClass.meleerear}<p/>` +
-            `Ranged ${data.armorClass.ranged}<p/>` +
-            `Ranged Rear ${data.armorClass.rangedrear}`;
+            `Normal ${adjust - data.armorClass.normal}<p/>` +
+            `Rear ${adjust - data.armorClass.rear}<p/>` +
+            `Shieldless ${adjust - data.armorClass.shieldless}<p/>` +
+            `No Dexterity ${adjust - data.armorClass.nodex}<p/>` +
+            `Touch ${adjust - data.armorClass.touch}<p/>` +
+            `Melee ${adjust - data.armorClass.melee}<p/>` +
+            `Melee Rear ${adjust - data.armorClass.meleerear}<p/>` +
+            `Ranged ${adjust - data.armorClass.ranged}<p/>` +
+            `Ranged Rear ${adjust - data.armorClass.rangedrear}`;
     }
 
     /**
@@ -2475,7 +2476,11 @@ export class ARSActor extends Actor {
         // check for existing same name items and ask for stack?
         for (const newItem of data) {
             const itemsFound = contextopt?.skipCombine ? undefined : utilitiesManager.findSimilarItem(this, newItem);
-            if (itemsFound?.length) {
+
+            // attemp to combine similar items - bit
+            const combineStackItems = game.ars.config.settings.combineStack;
+
+            if (itemsFound?.length && combineStackItems) {
                 for (let i = 0; i < itemsFound.length; i++) {
                     const itemFound = itemsFound[i];
                     // console.log("actor.js createEmbeddedDocuments create", { itemFound });
@@ -2696,6 +2701,15 @@ export class ARSActor extends Actor {
         }
         // console.log("actor.js inventoryItems", { inventory })
         return inventory;
+    }
+
+    get totalMagicExp() {
+        const inv = this.inventoryItems;
+        let totalMagicExp = 0;
+        for (const item of inv) {
+            totalMagicExp += item.system.xp;
+        }
+        return totalMagicExp;
     }
 
     // is this npc dead?

@@ -1100,8 +1100,23 @@ export class ARSDice {
         }
 
         roll.success = hitSuccess;
-
         roll.diceToolTip = await roll.getTooltip();
+
+        // experimental - ascending AC - all this does is tweak the output after all the math is already done.
+        const useAscendingAC = game.ars.config.settings.useAscendingAC;
+        if (useAscendingAC) {
+            // a characters BaB for thac0
+            const thacoBonus = 20 - roll.thaco;
+
+            // get the targets AC by subtracting 20 from their current AC
+            roll.targetAc = 20 - roll.targetAc;
+            roll.acHit =  20 - roll.acHit;
+            roll.adjustedFormula = roll.formula + ` + ${thacoBonus}`;
+            roll.rawformula += ` + @thac0Bonus ${thacoBonus}`;
+            roll._total =  roll._total + thacoBonus;
+        }
+
+        // console.log(roll);
 
         // Create a Chat Message
         const sourceSpeaker = ChatMessage.getSpeaker({ actor: this.actor });

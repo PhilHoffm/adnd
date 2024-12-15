@@ -894,10 +894,18 @@ export async function manageEffectExpirations(worldTime) {
     }
 
     async function applyOngoing(actor, formula, isDamage, dmgType = '', hideDice = false) {
+
+        // stop spamming the chat if healing/damaging and already MIN/MAX hp - just do it silently
+        const skipBroadCast = (!isDamage && actor.system.attributes.hp.max == actor.system.attributes.hp.value)
+                                || (isDamage && actor.system.attributes.hp.min == actor.system.attributes.hp.value);
+
         console.log('dice.js applyOngoing', { actor, formula, isDamage, dmgType });
+
         const _rolledDamage = new ARSRoll(formula, actor.getRollData());
+
         // _rolledDamage.rollMode = 'gmroll';
         await _rolledDamage.roll();
+
         // dont show dice rolls to anyone but the GM
         // if (game.dice3d)
         //     await game.dice3d.showForRoll(
@@ -916,10 +924,15 @@ export async function manageEffectExpirations(worldTime) {
 
         const dmg = new ARSDamage(isDamage, actor, targetToken, undefined, dmgType, _rolledDamage);
         await dmg.applyDamageAdjustments();
+
         console.log('dice.js makeDamageRoll', { dmg, _rolledDamage });
+
         // send damage chat message
         const otherDiff = dmg.applyDamageToActor();
-        dmg.sendDamageChatCard(otherDiff, { flavor: ' ONGOING', showRolls: false, whisperActors: [actor] });
+
+        // send to chat
+        if (!skipBroadCast)
+            dmg.sendDamageChatCard(otherDiff, { flavor: ' ONGOING', showRolls: false, whisperActors: [actor] });
     }
 
     /**
@@ -946,7 +959,7 @@ export async function manageEffectExpirations(worldTime) {
             });
         });
         for (const effect of ongoingEffects) {
-            console.log('effects.js _ongoingEffects', { effect, worldTime });
+            // console.log('effects.js _ongoingEffects', { effect, worldTime });
             const startTime = effect.duration.startTime;
             const change = effect.changes.find((c) => c.key.toLowerCase() === 'special.ongoing');
             // for (const change of effect.changes) {

@@ -2,6 +2,7 @@ import { ARS } from './config.js';
 import * as debug from './debug.js';
 import { ARSSettingsAudio } from './apps/settings-audio.js';
 import { ARSSettingsCombat } from './apps/settings-combat.js';
+import { ARSSettingsMisc } from './apps/settings-misc.js';
 import { SocketManager } from './sockets.js';
 import * as utilitiesManager from './utilities.js';
 
@@ -30,6 +31,15 @@ export const registerSystemSettings = function () {
         hint: 'Configuration options for ruleset specific combat',
         icon: 'fas fa-cog',
         type: ARSSettingsCombat,
+        restricted: true,
+    });
+
+    game.settings.registerMenu('ars', 'arsMisc', {
+        name: 'Misc',
+        label: 'Misc Options',
+        hint: 'Configuration various misc. options for the ruleset',
+        icon: 'fas fa-cog',
+        type: ARSSettingsMisc,
         restricted: true,
     });
 
@@ -110,6 +120,11 @@ export const registerSystemSettings = function () {
                 default:
                     game.settings.set('ars', 'initiativeFormula', '1d6');
                     break;
+            }
+
+            const useAscendingAC = game.settings.get('ars', 'useAscendingAC');
+            if (systemVariant !== '2' && useAscendingAC) {
+                game.settings.set('ars', 'useAscendingAC', false);
             }
         },
     });
@@ -789,7 +804,7 @@ export const registerSystemSettings = function () {
         name: 'Psionics',
         hint: 'Enable Psionics system core',
         scope: 'world',
-        config: true,
+        config: false,
         default: false,
         restricted: true,
         requiresReload: true,
@@ -805,7 +820,7 @@ export const registerSystemSettings = function () {
         name: 'Psionics v1 Behavior',
         hint: 'Enable v1/0 style mechanics/automation for core Psionics',
         scope: 'world',
-        config: true,
+        config: false,
         default: false,
         restricted: true,
         requiresReload: true,
@@ -818,11 +833,38 @@ export const registerSystemSettings = function () {
         },
     });
 
+    // combine inventory/stack mechanics
+    game.settings.register('ars', 'combineStack', {
+        name: 'SETTINGS.combineStack',
+        hint: 'SETTINGS.combineStackTT',
+        scope: 'world',
+        config: false,
+        default: true,
+        type: Boolean,
+        onChange: (combineStack) => {
+            CONFIG.ARS.settings.combineStack = combineStack;
+        },
+    });
+
+    // macros - clone on drop
+    game.settings.register('ars', 'macroDontCloneOnDrop', {
+        name: 'SETTINGS.macroDontCloneOnDrop',
+        hint: 'SETTINGS.macroDontCloneOnDrop',
+        scope: 'world',
+        config: false,
+        default: false,
+        type: Boolean,
+        onChange: (macroDontCloneOnDrop) => {
+            CONFIG.ARS.settings.macroDontCloneOnDrop = macroDontCloneOnDrop;
+        },
+    });
+
+    // experimental settings - subject to remove/change at any time - this is for general global stuff - there is more niche settings below for granular control
     game.settings.register('ars', 'useExperimental', {
         name: 'Enable Experimental',
         hint: 'Enable experimental features (various) as they become available - subject rapid change.',
         scope: 'world',
-        config: true,
+        config: false,
         default: false,
         restricted: true,
         requiresReload: true,
@@ -830,6 +872,20 @@ export const registerSystemSettings = function () {
         onChange: (useExperimental) => {
             CONFIG.ARS.settings.useExperimental = useExperimental;
             document.body.classList.toggle('experimental-enabled', useExperimental);
+        },
+    });
+
+    game.settings.register('ars', 'useAscendingAC', {
+        name: 'Enable Ascending AC',
+        hint: 'Enable experimental Ascending AC for variant 2.',
+        scope: 'world',
+        config: false,
+        default: false,
+        restricted: true,
+        requiresReload: true,
+        type: Boolean,
+        onChange: (useAscendingAC) => {
+            CONFIG.ARS.settings.useAscendingAC = useAscendingAC;
         },
     });
 

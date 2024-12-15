@@ -203,13 +203,11 @@ legend {
     color: white;
 }
 
-// change the default css for select to have a white background
-.window-app.ars,
-.ars.sheet {
+// change the default css for form elements because foundrys default styling looks like absolute shit
+.window-app:not(.filepicker) {
     select,
-    input[type],
+    input[type]:not([type='color']):not([type='range']),
     textarea {
-        // nudge from new maching -- will figure out a way to have the best of both worlds regarding form elements and stop fighting their lame grey background
         background: white;
         margin: 2px 2px 2px 0px !important;
         border-radius: 5px;
@@ -220,7 +218,7 @@ legend {
         color: black;
         border: 1px solid var(--color-border-light-tertiary);
     }
-    input[type=range] {
+    input[type='range'] {
         background-color: transparent;
     }
 }
@@ -493,17 +491,99 @@ option[value='pspattack'],
         display: none !important;
     }
 }
-[data-user='player']:not(.experimental-enabled) {
-    [data-tab='party'] {
+
+// variant specific
+[data-system-variant='0'],
+[data-system-variant='1'] {
+    .variant2-feature {
+        display: none !important;
+    }
+
+    [data-field='press'] {
         display: none !important;
     }
 }
 
-// hide max press from 1e - rolls eyes
-[data-system-variant='0'],
-[data-system-variant='1'] {
-    [data-field='press'] {
+[data-system-variant='2'] {
+    .variant1-feature {
         display: none !important;
+    }
+}
+
+.spencers-hidden-features {
+    display: none;
+}
+
+// #endregion
+
+// #region ars tooltip helper prototype
+
+.ars-info-helper {
+    position: absolute;
+    z-index: 9999;
+    background: #333;
+    color: #fff;
+    border: 1px solid #444;
+    border-radius: 6px;
+    padding: 10px;
+    font-size: 12px;
+    min-width: 250px;
+    min-height: 50px;
+    max-height: 550px;
+    max-width: 550px;
+    overflow-y: scroll;
+    margin-left: 15px;
+
+    &__table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    &__header {
+        text-align: left;
+        border-bottom: 1px solid #555;
+    }
+
+    &__label,
+    &__value,
+    &__change {
+        padding: 5px !important;
+    }
+
+    .img-banner {
+        background-color: transparent;
+    }
+    &__label.image {
+        display: block;
+        img {
+            max-width: 50px;
+            max-height: 50px;
+        }
+    }
+
+    &__duration {
+        padding: 5px;
+    }
+
+    &__duration-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    &__duration-cell {
+        padding: 5px 10px;
+        text-align: center;
+    }
+
+    &__separator {
+        padding: 5px 10px;
+        text-align: center;
+    }
+
+    .inline-roll.roll,
+    .content-link {
+        background-color: #000;
+        border: 1px solid white;
     }
 }
 
