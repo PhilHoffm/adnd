@@ -3370,6 +3370,10 @@ export async function initInfoTooltips(infoContainer, { delay = 625 } = {}) {
         const infoItem = $(this);
         const container = infoItem.closest('.info-helper-enabled');
         const type = container.data('info-type');
+        const cap = (str) => {
+            str = str.toString();
+            return str ? str.charAt(0).toUpperCase() + str.slice(1) : '';
+        };
 
         // Delay showing the tooltip
         tooltipTimeout = setTimeout(async () => {
@@ -3422,7 +3426,7 @@ export async function initInfoTooltips(infoContainer, { delay = 625 } = {}) {
                                 <tr><th colspan="2" class="ars-info-helper__header">${name}</th></tr>
                                 <tr class="img-banner">
                                     <td class="ars-info-helper__label image">
-                                        ${img ? `<img src="${img}" alt="${name}" class="tooltip-image">` : ''}
+                                        ${img ? `<img src="${img}" alt="${name}" class="tooltip-image smaller">` : ''}
                                     </td>
                                     <td class="ars-info-helper__value">${enrichedDescription}</td>
                                 </tr>
@@ -3469,6 +3473,175 @@ export async function initInfoTooltips(infoContainer, { delay = 625 } = {}) {
                     `;
                     break;
                 }
+                case 'action': {
+                    const sourceItemId = infoItem.data('sourceitem-uuid');
+                    const sourceObject = await fromUuid(sourceItemId);
+                    const actionGroupId = infoItem.attr('data-action-group-id');
+                    const actionGroup = sourceObject?.actionGroups?.get(actionGroupId);
+
+                    if (!actionGroup || !(actionGroup.actions instanceof Map)) return;
+
+                    const actions = Array.from(actionGroup.actions.values()); // Convert Map values to array
+                    let actionRows = '';
+
+                    // Helper to create a resource row
+                    const buildResourceRow = (resource) =>
+                        `Type: ${cap(resource.type)}, 
+                         Cost: ${resource.count?.cost || 'N/A'}, 
+                         Min: ${resource.count?.min || 'N/A'}, 
+                         Max: ${resource.count?.max || 'N/A'}, 
+                         Value: ${resource.count?.value || 'N/A'}, 
+                         Reuse Time: ${cap(resource.reusetime || 'N/A')}`;
+
+                    // Helper to add a row
+                    const addRow = (label, value) =>
+                        `<tr><td class="ars-info-helper__label">${cap(label)}:</td><td class="ars-info-helper__value">${cap(
+                            value || 'N/A'
+                        )}</td></tr>`;
+
+                    for (const action of actions) {
+                        const {
+                            type = 'N/A',
+                            name = 'Unknown',
+                            img,
+                            ability = 'N/A',
+                            abilityCheck = { type: 'none', formula: '' },
+                            damagetype = 'N/A',
+                            effect = {},
+                            formula = 'N/A',
+                            resource = { type: 'none', count: {}, reusetime: '' },
+                            saveCheck = { type: 'none', formula: '' },
+                            speed = 0,
+                            successAction = 'None',
+                            otherdmg = [],
+                            misc = '',
+                            macro = { script: 'N/A' },
+                        } = action;
+
+                        // Add separator between actions
+                        if (actionRows) {
+                            actionRows += `<tr><td colspan="2"><hr style="margin: 8px 0;"></td></tr>`;
+                        }
+
+                        // Start with the action type, name, and misc
+                        let actionContent = `
+                            ${`<tr class="img-banner"><td class="ars-info-helper__label image"><img class="smaller" src="${img}" alt="${name}" class="tooltip-image"></td></tr>`}
+                            ${addRow('Type', type)}
+                            ${addRow('Name', name)}
+                        `;
+                        if (misc) {
+                            actionContent += `
+                                ${addRow('Desc', misc)}
+                            `;
+                        }
+
+                        // Add type-specific rows
+                        switch (type) {
+                            case 'damage':
+                                actionContent += `
+                                    ${addRow('Ability', ability)}
+                                    ${addRow('Damage Type', damagetype)}
+                                    ${addRow('Formula', formula)}
+                                `;
+                                if (otherdmg.length > 0) {
+                                    actionContent += `
+                                        <tr><td class="ars-info-helper__label">Additional Damage:</td><td class="ars-info-helper__value">
+                                            ${otherdmg
+                                                .map((dmg) => `Formula: ${cap(dmg.formula)}, Type: ${cap(dmg.type)}`)
+                                                .join('<br>')}
+                                        </td></tr>
+                                    `;
+                                }
+                                break;
+
+                            case 'cast':
+                                actionContent += `
+                                    ${addRow('Success Action', successAction)}
+                                    ${addRow('Speed', speed)}
+                                `;
+                                if (resource.type !== 'none') {
+                                    actionContent += addRow('Resource', buildResourceRow(resource));
+                                }
+                                if (saveCheck.type !== 'none') {
+                                    actionContent += `
+                                        ${addRow('Save Type', saveCheck.type)}
+                                        ${addRow('Save Formula', saveCheck.formula)}
+                                    `;
+                                }
+                                if (abilityCheck.type !== 'none') {
+                                    actionContent += `
+                                        ${addRow('Ability Check Type', abilityCheck.type)}
+                                        ${addRow('Ability Check Formula', abilityCheck.formula)}
+                                    `;
+                                }
+                                break;
+
+                            case 'effect':
+                            case 'item-effect':
+                                const {
+                                    duration = { formula: 'N/A', type: 'N/A' },
+                                    changes = [],
+                                    system = { applyself: false, visibility: 'N/A' },
+                                } = effect;
+                                actionContent += `
+                                    ${addRow('Duration', `${duration.formula} (${duration.type})`)}
+                                    ${addRow('Apply Self', system.applyself ? 'Yes' : 'No')}
+                                    ${addRow('Visibility', system.visibility)}
+                                `;
+                                if (changes.length > 0) {
+                                    actionContent += `
+                                        <tr><td class="ars-info-helper__label">Changes:</td><td class="ars-info-helper__value">
+                                            ${changes
+                                                .map((change) => `${cap(change.key)}: ${cap(change.value)} (${change.mode})`)
+                                                .join('<br>')}
+                                        </td></tr>
+                                    `;
+                                }
+                                break;
+
+                            case 'heal':
+                                actionContent += `
+                                    ${addRow('Formula', formula)}
+                                `;
+                                break;
+
+                            case 'use':
+                                if (resource.type !== 'none') {
+                                    actionContent += addRow('Resource', buildResourceRow(resource));
+                                }
+                                break;
+
+                            case 'macro':
+                                actionContent += addRow('Macro', macro.script);
+                                break;
+
+                            case 'melee':
+                            case 'ranged':
+                            case 'thrown':
+                                actionContent += `
+                                    ${addRow('Ability', ability)}
+                                    ${addRow('Speed', speed)}
+                                    ${addRow('Formula', formula)}
+                                `;
+                                break;
+
+                            default:
+                                break;
+                        }
+
+                        actionRows += actionContent;
+                    }
+
+                    tooltipContent = `
+                        <div class="ars-info-helper">
+                            <table class="ars-info-helper__table">
+                                ${actionRows}
+                            </table>
+                        </div>
+                    `;
+                    break;
+                }
+
                 default:
                     return;
             }

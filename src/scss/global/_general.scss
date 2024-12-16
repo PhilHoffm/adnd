@@ -560,6 +560,10 @@ option[value='pspattack'],
             max-width: 50px;
             max-height: 50px;
         }
+        img.smaller {
+            max-width: 32px;
+            max-height: 32px;
+        }
     }
 
     &__duration {
