@@ -521,9 +521,9 @@ option[value='pspattack'],
 .ars-info-helper {
     position: absolute;
     z-index: 9999;
-    background: #333;
+    background: var(--ars_purple_darker);
     color: #fff;
-    border: 1px solid #444;
+    border: 1px solid #9c9c9c;
     border-radius: 6px;
     padding: 10px;
     font-size: 12px;
@@ -537,11 +537,11 @@ option[value='pspattack'],
     &__table {
         width: 100%;
         border-collapse: collapse;
+        border-top: none;
     }
 
     &__header {
         text-align: left;
-        border-bottom: 1px solid #555;
     }
 
     &__label,
