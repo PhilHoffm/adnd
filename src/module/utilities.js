@@ -3353,6 +3353,12 @@ export async function searchHelper(html, searchQuery, filter) {
     }
 }
 
+/**
+ * @summary Drives powerful generic/dynamic tooltip which display verious useful mechanical information, saving the need to have to drill into something for details
+ * @param {*} infoContainer - static contain - enabled via special class - see .info-helper-enabled
+ * @param {*} delay - optional delay calibration
+ * @returns
+ */
 export async function initInfoTooltips(infoContainer, { delay = 625 } = {}) {
     const useInfoHelper = game.settings.get('ars', 'useInfoHelper');
     if (!useInfoHelper) return;
@@ -3373,6 +3379,33 @@ export async function initInfoTooltips(infoContainer, { delay = 625 } = {}) {
         const cap = (str) => {
             str = str.toString();
             return str ? str.charAt(0).toUpperCase() + str.slice(1) : '';
+        };
+        const renderChanges = (changes) => {
+            // Define the mode mapping
+            const effectModes = {
+                0: 'Custom',
+                1: 'Multiply',
+                2: 'Add',
+                3: 'Downgrade',
+                4: 'Upgrade',
+                5: 'Override',
+            };
+            if (!changes || !changes.length) return '';
+
+            return `
+                <tr><td colspan="2" class="ars-info-helper__subheader">Changes</td></tr>
+                ${changes
+                    .map(
+                        (change) => `
+                            <tr>                                            
+                                <td colspan="2" class="ars-info-helper__value">
+                                    ${change.key} (${effectModes[change.mode] || 'Unknown'}) ${change.value}
+                                </td>
+                            </tr>
+                        `
+                    )
+                    .join('')}
+            `;
         };
 
         // Delay showing the tooltip
@@ -3423,28 +3456,28 @@ export async function initInfoTooltips(infoContainer, { delay = 625 } = {}) {
                     tooltipContent = `
                         <div class="ars-info-helper">
                             <table class="ars-info-helper__table">
-                                <tr><th colspan="2" class="ars-info-helper__header">${name}</th></tr>
+                                <tr><th colspan="2" class="ars-info-helper__header">${cap(name)}</th></tr>
                                 <tr class="img-banner">
                                     <td class="ars-info-helper__label image">
-                                        ${img ? `<img src="${img}" alt="${name}" class="tooltip-image smaller">` : ''}
+                                        ${img ? `<img src="${img}" alt="${cap(name)}" class="tooltip-image smaller">` : ''}
                                     </td>
                                     <td class="ars-info-helper__value">${enrichedDescription}</td>
                                 </tr>
                                 ${durationDisplay}
-                                ${changes
-                                    .map(
-                                        (change) => `
-                                            <tr>
-                                                <td colspan="2" class="ars-info-helper__change">${change.key}: ${change.value}</td>
-                                            </tr>
-                                        `
-                                    )
-                                    .join('')}
+                    `;
+
+                    // Add changes in the new style
+                    if (changes.length) {
+                        tooltipContent += renderChanges(changes);
+                    }
+
+                    tooltipContent += `
                             </table>
                         </div>
                     `;
                     break;
                 }
+
                 case 'skill': {
                     const itemId = infoItem.data('skill-uuid');
                     const data = await fromUuid(itemId);
@@ -3454,25 +3487,35 @@ export async function initInfoTooltips(infoContainer, { delay = 625 } = {}) {
                     const { name = 'Unknown', img = '', system = {} } = data;
                     const { description = '', features = {} } = system;
                     const { ability = 'N/A', formula = 'N/A' } = features;
-                    const target = infoItem.find('.target-info').html();
+                    const target = infoItem.find('.target-info').html() || 'N/A';
                     const enrichedDescription = await TextEditor.enrichHTML(description, { async: true });
+
+                    // Helper to add a row
+                    const addRow = (label, value) =>
+                        `<tr><td class="ars-info-helper__label">${cap(label)}:</td><td class="ars-info-helper__value">${cap(
+                            value
+                        )}</td></tr>`;
 
                     tooltipContent = `
                         <div class="ars-info-helper">
                             <table class="ars-info-helper__table">
-                                <tr><th colspan="2" class="ars-info-helper__header">${name}</th></tr>                                    
                                 <tr class="img-banner">
-                                    <td class="ars-info-helper__label image"><img src="${img}" alt="${name}" class="tooltip-image"></td>
-                                    <td class="ars-info-helper__value">${enrichedDescription}</td>
+                                    <td class="ars-info-helper__label image">
+                                        <img src="${img}" alt="${name}" class="tooltip-image smaller">
+                                    </td>
                                 </tr>
-                                <tr><td class="ars-info-helper__label">Ability:</td><td class="ars-info-helper__value">${ability}</td></tr>
-                                <tr><td class="ars-info-helper__label">Target:</td><td class="ars-info-helper__value">${target}</td></tr>
-                                <tr><td class="ars-info-helper__label">Formula:</td><td class="ars-info-helper__value">${formula}</td></tr>
+                                ${addRow('Type', 'Skill')}
+                                ${addRow('Name', name)}
+                                ${addRow('Description', enrichedDescription)}
+                                ${addRow('Ability', ability)}
+                                ${addRow('Target', target)}
+                                ${addRow('Formula', formula)}
                             </table>
                         </div>
                     `;
                     break;
                 }
+
                 case 'action': {
                     const sourceItemId = infoItem.data('sourceitem-uuid');
                     const sourceObject = await fromUuid(sourceItemId);
@@ -3487,11 +3530,10 @@ export async function initInfoTooltips(infoContainer, { delay = 625 } = {}) {
                     // Helper to create a resource row
                     const buildResourceRow = (resource) =>
                         `Type: ${cap(resource.type)}, 
+                         Reuse Time: ${cap(resource.reusetime || 'N/A')}, 
                          Cost: ${resource.count?.cost || 'N/A'}, 
-                         Min: ${resource.count?.min || 'N/A'}, 
-                         Max: ${resource.count?.max || 'N/A'}, 
-                         Value: ${resource.count?.value || 'N/A'}, 
-                         Reuse Time: ${cap(resource.reusetime || 'N/A')}`;
+                         Value: ${resource.count?.value || 'N/A'},                          
+                         Max: ${resource.count?.max || 'N/A'}`;
 
                     // Helper to add a row
                     const addRow = (label, value) =>
@@ -3516,6 +3558,7 @@ export async function initInfoTooltips(infoContainer, { delay = 625 } = {}) {
                             otherdmg = [],
                             misc = '',
                             macro = { script: 'N/A' },
+                            properties = [], // Properties array
                         } = action;
 
                         // Add separator between actions
@@ -3525,14 +3568,24 @@ export async function initInfoTooltips(infoContainer, { delay = 625 } = {}) {
 
                         // Start with the action type, name, and misc
                         let actionContent = `
-                            ${`<tr class="img-banner"><td class="ars-info-helper__label image"><img class="smaller" src="${img}" alt="${name}" class="tooltip-image"></td></tr>`}
+                            <tr class="img-banner">
+                                <td class="ars-info-helper__label image">
+                                    <img class="smaller" src="${img}" alt="${name}" class="tooltip-image">
+                                </td>
+                            </tr>
                             ${addRow('Type', type)}
                             ${addRow('Name', name)}
                         `;
+
+                        // Add misc (description) if present
                         if (misc) {
-                            actionContent += `
-                                ${addRow('Desc', misc)}
-                            `;
+                            actionContent += addRow('Desc', misc);
+                        }
+
+                        // Add properties row if not empty
+                        if (properties.length) {
+                            const propertiesRow = properties.map((prop) => cap(prop)).join(', ');
+                            actionContent += addRow('Properties', propertiesRow);
                         }
 
                         // Add type-specific rows
@@ -3577,27 +3630,25 @@ export async function initInfoTooltips(infoContainer, { delay = 625 } = {}) {
                                 break;
 
                             case 'effect':
-                            case 'item-effect':
+                            case 'item-effect': {
                                 const {
                                     duration = { formula: 'N/A', type: 'N/A' },
                                     changes = [],
                                     system = { applyself: false, visibility: 'N/A' },
                                 } = effect;
+
                                 actionContent += `
-                                    ${addRow('Duration', `${duration.formula} (${duration.type})`)}
-                                    ${addRow('Apply Self', system.applyself ? 'Yes' : 'No')}
-                                    ${addRow('Visibility', system.visibility)}
-                                `;
-                                if (changes.length > 0) {
-                                    actionContent += `
-                                        <tr><td class="ars-info-helper__label">Changes:</td><td class="ars-info-helper__value">
-                                            ${changes
-                                                .map((change) => `${cap(change.key)}: ${cap(change.value)} (${change.mode})`)
-                                                .join('<br>')}
-                                        </td></tr>
+                                        ${addRow('Duration', `${duration.formula} (${duration.type})`)}
+                                        ${addRow('Apply Self', system.applyself ? 'Yes' : 'No')}
+                                        ${addRow('Visibility', system.visibility)}
                                     `;
+
+                                if (changes.length > 0) {
+                                    actionContent += renderChanges(changes);
                                 }
+
                                 break;
+                            }
 
                             case 'heal':
                                 actionContent += `
@@ -3641,7 +3692,6 @@ export async function initInfoTooltips(infoContainer, { delay = 625 } = {}) {
                     `;
                     break;
                 }
-
                 default:
                     return;
             }
