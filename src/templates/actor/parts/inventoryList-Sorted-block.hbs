@@ -32,12 +32,10 @@
         <input class="txt_inventory_search adv_search_control" type="text" placeholder="Search"
             title="Search Inventory" />
         {{#if @root.game.ars.config.settings.useExperimental}}
-            {{#if isGM}}
-                <div class="total-magic-exp player-hide" style="float: right">
-                    Magic Exp: <input class="" style="width: 100px; background: #ccc; point-events: none;" readonly
-                        type="text" placeholder="Search" title="Search Inventory" value="{{actor.totalMagicExp}}" />
-                </div>
-            {{/if}}
+            <div class="total-magic-exp player-hide" style="float: right">
+                Magic Exp: <input class="" style="width: 100px; background: #ccc; point-events: none;" readonly
+                    type="text" placeholder="Search" title="Search Inventory" value="{{actor.totalMagicExp}}" />
+            </div>
         {{/if}}
     </div>
 
