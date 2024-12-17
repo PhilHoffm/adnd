@@ -3830,7 +3830,7 @@ export async function initInfoTooltips(infoContainer, { delay = 625 } = {}) {
                     const sharedRows = `
                         ${addRow('Type', cap(type))}
                         ${!playerHide ? addRow('Description', enrichedDescription) : ''}
-                        ${addRow('GM Notes', enrichedGMText, false, 'player-hide')}
+                        ${addRow('GM Notes', enrichedGMText, true)}
                         ${addRow('Weight', weight)}
                         ${addRow('XP', xp, playerHide)}
                         ${addRow('Cost', `${cost.value || ''} ${cost.currency || ''}`.trim(), playerHide)}                        
