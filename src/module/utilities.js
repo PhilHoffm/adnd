@@ -3700,6 +3700,11 @@ export async function initInfoTooltips(infoContainer, { delay = 625 } = {}) {
                 }
 
                 case 'item': {
+
+                    const experimental = game.settings.get('ars', 'useExperimental');
+                    if (!experimental)
+                        return;
+
                     const itemId = infoItem.data('uuid');
                     const data = await fromUuid(itemId);
 
@@ -3709,7 +3714,7 @@ export async function initInfoTooltips(infoContainer, { delay = 625 } = {}) {
 
                     const {
                         alias = '',
-                        attack = {}, // Default to an empty object
+                        attack = {},
                         damage = {},
                         description = '',
                         dmonlytext = '',
