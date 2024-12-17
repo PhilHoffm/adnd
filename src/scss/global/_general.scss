@@ -519,12 +519,11 @@ option[value='pspattack'],
 // #region ars tooltip helper prototype
 
 .ars-info-helper {
-
     position: absolute;
     z-index: 9999;
-    background: #333;
+    background: var(--ars_purple_darker);
     color: #fff;
-    border: 1px solid #444;
+    border: 1px solid #9c9c9c;
     border-radius: 6px;
     padding: 10px;
     font-size: 12px;
@@ -538,11 +537,11 @@ option[value='pspattack'],
     &__table {
         width: 100%;
         border-collapse: collapse;
+        border-top: none;
     }
 
     &__header {
         text-align: left;
-        border-bottom: 1px solid #555;
     }
 
     &__label,
@@ -559,6 +558,10 @@ option[value='pspattack'],
         img {
             max-width: 50px;
             max-height: 50px;
+        }
+        img.smaller {
+            max-width: 32px;
+            max-height: 32px;
         }
     }
 

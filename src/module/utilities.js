@@ -3353,6 +3353,12 @@ export async function searchHelper(html, searchQuery, filter) {
     }
 }
 
+/**
+ * @summary Drives powerful generic/dynamic tooltip which display verious useful mechanical information, saving the need to have to drill into something for details
+ * @param {*} infoContainer - static contain - enabled via special class - see .info-helper-enabled
+ * @param {*} delay - optional delay calibration
+ * @returns
+ */
 export async function initInfoTooltips(infoContainer, { delay = 625 } = {}) {
     const useInfoHelper = game.settings.get('ars', 'useInfoHelper');
     if (!useInfoHelper) return;
@@ -3370,6 +3376,215 @@ export async function initInfoTooltips(infoContainer, { delay = 625 } = {}) {
         const infoItem = $(this);
         const container = infoItem.closest('.info-helper-enabled');
         const type = container.data('info-type');
+        const cap = (str) => {
+            str = str.toString();
+            return str ? str.charAt(0).toUpperCase() + str.slice(1) : '';
+        };
+        const addRow = (label, value, playerHide) => {
+            return `<tr class="${playerHide ? 'player-hide' : ''}"><td class="ars-info-helper__label">${cap(
+                label
+            )}:</td><td class="ars-info-helper__value">${cap(value || 'N/A')}</td></tr>`;
+        };
+        const renderChanges = (changes) => {
+            // Define the mode mapping
+            const effectModes = {
+                0: 'Custom',
+                1: 'Multiply',
+                2: 'Add',
+                3: 'Downgrade',
+                4: 'Upgrade',
+                5: 'Override',
+            };
+            if (!changes || !changes.length) return '';
+
+            return `
+                <tr><td colspan="2" class="ars-info-helper__subheader">Changes</td></tr>
+                ${changes
+                    .map(
+                        (change) => `
+                            <tr>                                            
+                                <td colspan="2" class="ars-info-helper__value">
+                                    ${change.key} (${effectModes[change.mode] || 'Unknown'}) ${change.value}
+                                </td>
+                            </tr>
+                        `
+                    )
+                    .join('')}
+            `;
+        };
+        const renderActions = async (infoItem) => {
+            let tooltipContent = '';
+            const sourceItemId = infoItem.data('sourceitem-uuid');
+            const sourceObject = await fromUuid(sourceItemId);
+            const actionGroupId = infoItem.attr('data-action-group-id');
+            const actionGroup = sourceObject?.actionGroups?.get(actionGroupId);
+
+            if (!actionGroup || !(actionGroup.actions instanceof Map)) return;
+
+            const actions = Array.from(actionGroup.actions.values()); // Convert Map values to array
+            let actionRows = '';
+
+            // Helper to create a resource row
+            const buildResourceRow = (resource) => {
+                `Type: ${cap(resource.type)},
+                         Reuse Time: ${cap(resource.reusetime || 'N/A')},
+                         Cost: ${resource.count?.cost || 'N/A'},
+                         Value: ${resource.count?.value || 'N/A'},
+                         Max: ${resource.count?.max || 'N/A'}`;
+            };
+
+            for (const action of actions) {
+                const {
+                    type = 'N/A',
+                    name = 'Unknown',
+                    img,
+                    ability = 'N/A',
+                    abilityCheck = { type: 'none', formula: '' },
+                    damagetype = 'N/A',
+                    effect = {},
+                    formula = 'N/A',
+                    resource = { type: 'none', count: {}, reusetime: '' },
+                    saveCheck = { type: 'none', formula: '' },
+                    speed = 0,
+                    successAction = 'None',
+                    otherdmg = [],
+                    misc = '',
+                    macro = { script: 'N/A' },
+                    properties = [], // Properties array
+                } = action;
+
+                // Add separator between actions
+                if (actionRows) {
+                    actionRows += `<tr><td colspan="2"><hr style="margin: 8px 0;"></td></tr>`;
+                }
+
+                // Start with the action type, name, and misc
+                let actionContent = `
+                            <tr class="img-banner">
+                                <td class="ars-info-helper__label image">
+                                    <img class="smaller" src="${img}" alt="${name}" class="tooltip-image">
+                                </td>
+                            </tr>
+                            ${addRow('Type', type)}
+                            ${addRow('Name', name)}
+                        `;
+
+                // Add misc (description) if present
+                if (misc) {
+                    actionContent += addRow('Desc', misc);
+                }
+
+                // Add properties row if not empty
+                if (properties.length) {
+                    const propertiesRow = properties.map((prop) => cap(prop)).join(', ');
+                    actionContent += addRow('Properties', propertiesRow);
+                }
+
+                // Add type-specific rows
+                switch (type) {
+                    case 'damage':
+                        actionContent += `
+                                    ${addRow('Ability', ability)}
+                                    ${addRow('Damage Type', damagetype)}
+                                    ${addRow('Formula', formula)}
+                                `;
+                        if (otherdmg.length > 0) {
+                            actionContent += `
+                                        <tr><td class="ars-info-helper__label">Additional Damage:</td><td class="ars-info-helper__value">
+                                            ${otherdmg
+                                                .map((dmg) => `Formula: ${cap(dmg.formula)}, Type: ${cap(dmg.type)}`)
+                                                .join('<br>')}
+                                        </td></tr>
+                                    `;
+                        }
+                        break;
+
+                    case 'cast':
+                        actionContent += `
+                                    ${addRow('Success Action', successAction)}
+                                    ${addRow('Speed', speed)}
+                                `;
+                        if (resource.type !== 'none') {
+                            actionContent += addRow('Resource', buildResourceRow(resource));
+                        }
+                        if (saveCheck.type !== 'none') {
+                            actionContent += `
+                                        ${addRow('Save Type', saveCheck.type)}
+                                        ${addRow('Save Formula', saveCheck.formula)}
+                                    `;
+                        }
+                        if (abilityCheck.type !== 'none') {
+                            actionContent += `
+                                        ${addRow('Ability Check Type', abilityCheck.type)}
+                                        ${addRow('Ability Check Formula', abilityCheck.formula)}
+                                    `;
+                        }
+                        break;
+
+                    case 'effect':
+                    case 'item-effect': {
+                        const {
+                            duration = { formula: 'N/A', type: 'N/A' },
+                            changes = [],
+                            system = { applyself: false, visibility: 'N/A' },
+                        } = effect;
+
+                        actionContent += `
+                                        ${addRow('Duration', `${duration.formula} (${duration.type})`)}
+                                        ${addRow('Apply Self', system.applyself ? 'Yes' : 'No')}
+                                        ${addRow('Visibility', system.visibility)}
+                                    `;
+
+                        if (changes.length > 0) {
+                            actionContent += renderChanges(changes);
+                        }
+
+                        break;
+                    }
+
+                    case 'heal':
+                        actionContent += `
+                                    ${addRow('Formula', formula)}
+                                `;
+                        break;
+
+                    case 'use':
+                        if (resource.type !== 'none') {
+                            actionContent += addRow('Resource', buildResourceRow(resource));
+                        }
+                        break;
+
+                    case 'macro':
+                        actionContent += addRow('Macro', macro.script);
+                        break;
+
+                    case 'melee':
+                    case 'ranged':
+                    case 'thrown':
+                        actionContent += `
+                                    ${addRow('Ability', ability)}
+                                    ${addRow('Speed', speed)}
+                                    ${addRow('Formula', formula)}
+                                `;
+                        break;
+
+                    default:
+                        break;
+                }
+
+                actionRows += actionContent;
+            }
+
+            tooltipContent = `
+                <div class="ars-info-helper">
+                    <table class="ars-info-helper__table">
+                        ${actionRows}
+                    </table>
+                </div>
+            `;
+
+            return tooltipContent;
+        };
 
         // Delay showing the tooltip
         tooltipTimeout = setTimeout(async () => {
@@ -3419,28 +3634,28 @@ export async function initInfoTooltips(infoContainer, { delay = 625 } = {}) {
                     tooltipContent = `
                         <div class="ars-info-helper">
                             <table class="ars-info-helper__table">
-                                <tr><th colspan="2" class="ars-info-helper__header">${name}</th></tr>
+                                <tr><th colspan="2" class="ars-info-helper__header">${cap(name)}</th></tr>
                                 <tr class="img-banner">
                                     <td class="ars-info-helper__label image">
-                                        ${img ? `<img src="${img}" alt="${name}" class="tooltip-image">` : ''}
+                                        ${img ? `<img src="${img}" alt="${cap(name)}" class="tooltip-image smaller">` : ''}
                                     </td>
                                     <td class="ars-info-helper__value">${enrichedDescription}</td>
                                 </tr>
                                 ${durationDisplay}
-                                ${changes
-                                    .map(
-                                        (change) => `
-                                            <tr>
-                                                <td colspan="2" class="ars-info-helper__change">${change.key}: ${change.value}</td>
-                                            </tr>
-                                        `
-                                    )
-                                    .join('')}
+                    `;
+
+                    // Add changes in the new style
+                    if (changes.length) {
+                        tooltipContent += renderChanges(changes);
+                    }
+
+                    tooltipContent += `
                             </table>
                         </div>
                     `;
                     break;
                 }
+
                 case 'skill': {
                     const itemId = infoItem.data('skill-uuid');
                     const data = await fromUuid(itemId);
@@ -3450,20 +3665,212 @@ export async function initInfoTooltips(infoContainer, { delay = 625 } = {}) {
                     const { name = 'Unknown', img = '', system = {} } = data;
                     const { description = '', features = {} } = system;
                     const { ability = 'N/A', formula = 'N/A' } = features;
-                    const target = infoItem.find('.target-info').html();
+                    const target = infoItem.find('.target-info').html() || 'N/A';
                     const enrichedDescription = await TextEditor.enrichHTML(description, { async: true });
+
+                    // Helper to add a row
+                    const addRow = (label, value) =>
+                        `<tr><td class="ars-info-helper__label">${cap(label)}:</td><td class="ars-info-helper__value">${cap(
+                            value
+                        )}</td></tr>`;
 
                     tooltipContent = `
                         <div class="ars-info-helper">
                             <table class="ars-info-helper__table">
-                                <tr><th colspan="2" class="ars-info-helper__header">${name}</th></tr>                                    
                                 <tr class="img-banner">
-                                    <td class="ars-info-helper__label image"><img src="${img}" alt="${name}" class="tooltip-image"></td>
-                                    <td class="ars-info-helper__value">${enrichedDescription}</td>
+                                    <td class="ars-info-helper__label image">
+                                        <img src="${img}" alt="${name}" class="tooltip-image smaller">
+                                    </td>
                                 </tr>
-                                <tr><td class="ars-info-helper__label">Ability:</td><td class="ars-info-helper__value">${ability}</td></tr>
-                                <tr><td class="ars-info-helper__label">Target:</td><td class="ars-info-helper__value">${target}</td></tr>
-                                <tr><td class="ars-info-helper__label">Formula:</td><td class="ars-info-helper__value">${formula}</td></tr>
+                                ${addRow('Type', 'Skill')}
+                                ${addRow('Name', name)}
+                                ${addRow('Description', enrichedDescription)}
+                                ${addRow('Ability', ability)}
+                                ${addRow('Target', target)}
+                                ${addRow('Formula', formula)}
+                            </table>
+                        </div>
+                    `;
+                    break;
+                }
+
+                case 'action': {
+                    tooltipContent = await renderActions(infoItem);
+                    break;
+                }
+
+                case 'item': {
+                    const itemId = infoItem.data('uuid');
+                    const data = await fromUuid(itemId);
+
+                    if (!data) return;
+
+                    const { name = 'Unknown', type = 'N/A', img = '', system = {} } = data;
+
+                    const {
+                        alias = '',
+                        attack = {}, // Default to an empty object
+                        damage = {},
+                        description = '',
+                        dmonlytext = '',
+                        weaponstyle = '',
+                        armorstyle = '',
+                        weight = '',
+                        xp = '',
+                        cost = {},
+                        protection = {},
+                    } = system;
+
+                    // Add a default range object inside the attack structure
+                    attack.range = attack.range || { short: '', medium: '', long: '' };
+
+                    const playerHide = !system.attributes?.identified && !game.user.isGM;
+                    const enrichedDescription = await TextEditor.enrichHTML(description, { async: true });
+                    const enrichedGMText = await TextEditor.enrichHTML(dmonlytext, { async: true });
+
+                    // Helper to capitalize and prettify
+                    const cap = (str) => str.charAt(0).toUpperCase() + str.slice(1);
+
+                    // Helper to create a row only if the value is valid
+                    const addRow = (label, value, playerHide) => {
+                        if (value === '' || value === null || value === undefined) return '';
+                        return `
+                            <tr class="${playerHide ? 'player-hide' : ''}">
+                                <td class="ars-info-helper__label">${cap(label)}:</td>
+                                <td class="ars-info-helper__value">${value}</td>
+                            </tr>
+                        `;
+                    };
+
+                    // Function to render attack properties, passing playerHide conditionally for specific keys
+                    const renderAttack = (attackData, playerHide) => {
+                        const hideKeys = ['magic', 'magicpotency', 'magicbonus']; // Keys to pass playerHide as 3rd parameter to addRow
+
+                        return Object.entries(attackData)
+                            .filter(([_, value]) => value) // Skip invalid values
+                            .map(([key, value]) => {
+                                if (typeof value === 'object' && value !== null) {
+                                    // Handle nested objects
+                                    return Object.entries(value)
+                                        .filter(([_, subValue]) => subValue !== '' && subValue !== null && subValue !== undefined)
+                                        .map(([subKey, subValue]) => {
+                                            const shouldHide = hideKeys.includes(key.toLowerCase());
+                                            return addRow(
+                                                `${cap(key)} ${cap(subKey)}`,
+                                                subValue,
+                                                shouldHide ? playerHide : false
+                                            );
+                                        })
+                                        .join('');
+                                }
+
+                                // For top-level properties
+                                const shouldHide = hideKeys.includes(key.toLowerCase());
+                                return addRow(cap(key.replace(/_/g, ' ')), value, shouldHide ? playerHide : false);
+                            })
+                            .join('');
+                    };
+
+                    // Function to render damage properties under a single "Damage" header
+                    const renderDamageProperties = (damageData, playerHide) => {
+                        const excludeKeys = ['magicbonus'];
+
+                        const rows = Object.entries(damageData)
+                            .filter(([_, value]) => value !== '' && value !== null && value !== undefined)
+                            .map(([key, value]) => {
+                                const shouldHide = playerHide && excludeKeys.includes(key.toLowerCase());
+                                return addRow(cap(key.replace(/_/g, ' ')), value, shouldHide); // Use addRow, pass playerHide conditionally
+                            })
+                            .join('');
+
+                        if (!rows) return ''; // No valid damage rows, skip entirely
+
+                        // Return the unified "Damage" section with rows below it
+                        return `
+                            <tr>
+                                <td class="ars-info-helper__label">Damage</td>
+                                <td></td>
+                            </tr>
+                            ${rows}
+                        `;
+                    };
+
+                    // Function to render attributes as individual rows, with "magic" and "identified" hidden when playerHide is true
+                    const renderAttributes = (attributesData, playerHide) => {
+                        const excludeKeys = ['magic', 'identified']; // Keys to exclude when playerHide is true
+
+                        return Object.entries(attributesData)
+                            .filter(([key, value]) => {
+                                if (value === '' || value === null || value === undefined) return false; // Skip invalid values
+                                if (playerHide && excludeKeys.includes(key.toLowerCase())) return false; // Hide specific keys if playerHide
+                                if (key.toLowerCase() === 'infiniteammo' && value === false) return false; // Hide infiniteammo if false
+                                return true;
+                            })
+                            .map(([key, value]) => {
+                                // If the value is an array, join it into a single comma-separated string
+                                if (Array.isArray(value)) {
+                                    const joinedValues = value.filter((v) => v).join(', '); // Remove empty values and join
+                                    return joinedValues ? addRow(cap(key.replace(/_/g, ' ')), joinedValues) : '';
+                                }
+                                // If the value is an object (like skillsMod), join its values into a single comma-separated string
+                                if (typeof value === 'object' && value !== null) {
+                                    const joinedValues = Object.values(value)
+                                        .filter((v) => v !== '' && v !== null && v !== undefined) // Filter out invalid values
+                                        .join(', ');
+                                    return joinedValues ? addRow(cap(key.replace(/_/g, ' ')), joinedValues) : '';
+                                }
+                                // Standard key-value rendering
+                                return addRow(cap(key.replace(/_/g, ' ')), value);
+                            })
+                            .filter((row) => row) // Filter out empty rows
+                            .join('');
+                    };
+
+                    // Common tooltip content
+                    const sharedRows = `
+                        ${addRow('Type', cap(type))}
+                        ${!playerHide ? addRow('Description', enrichedDescription) : ''}
+                        ${addRow('GM Notes', enrichedGMText, true)}
+                        ${addRow('Weight', weight)}
+                        ${addRow('XP', xp, playerHide)}
+                        ${addRow('Cost', `${cost.value || ''} ${cost.currency || ''}`.trim(), playerHide)}                        
+                    `;
+
+                    // ${renderAttributes(system.attributes, playerHide)}
+
+                    // Type-specific content
+                    const itemSpecificRows = (() => {
+                        if (type === 'weapon') {
+                            return `
+                                ${addRow('Weapon Style', weaponstyle)}
+                                ${renderAttack(attack, playerHide)}
+                                ${renderDamageProperties(damage, playerHide)} <!-- Updated function -->
+                            `;
+                        }
+                        if (type === 'armor') {
+                            return `
+                                ${addRow('Armor Style', armorstyle)}
+                                ${addRow('AC', protection?.ac)}
+                                ${addRow('AC Modifier', protection?.modifier, playerHide)}
+                            `;
+                        }
+                        return ''; // Fallback for generic items
+                    })();
+
+                    // Final tooltip content
+                    tooltipContent = `
+                        <div class="ars-info-helper">
+                            <table class="ars-info-helper__table">
+                                <tr><th colspan="2" class="ars-info-helper__header">${
+                                    playerHide ? cap(alias) : cap(name)
+                                }</th></tr>
+                                <tr class="img-banner">
+                                    <td class="ars-info-helper__label image">
+                                        <img src="${img}" alt="${name}" class="tooltip-image smaller">
+                                    </td>
+                                </tr>
+                                ${sharedRows}
+                                ${itemSpecificRows}
                             </table>
                         </div>
                     `;

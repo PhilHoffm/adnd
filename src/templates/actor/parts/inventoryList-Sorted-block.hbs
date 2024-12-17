@@ -40,7 +40,7 @@
     </div>
 
     {{!-- inventory list --}}
-    <div class="item-list inventory">
+    <div class="item-list inventory info-helper-enabled" data-info-type="item">
         <div class="general-subheader flexrow" style="align-items: center;">
             <div class="short-field"></div>
             <div class="item-name-details flexrow">
@@ -71,7 +71,7 @@
             {{#if item.containedIn}}
             {{else}}
                 {{> "systems/ars/templates/actor/parts/inventoryList-item.hbs" looting=../looting isGM=@root.isGM item=item
-        config=@root.config}}
+                config=@root.config}}
             {{/if}}
         {{/each}}
     </div>
