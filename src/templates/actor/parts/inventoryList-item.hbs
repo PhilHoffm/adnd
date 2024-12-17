@@ -4,7 +4,7 @@
 {{#if (and item.notLootable looting)}}
     {{!-- hide No-Drop items when looting --}}
 {{else}}
-    <li class="item item-entry flexrow reveal-hidden{{#if (eq item.type 'currency')}} inventory-currency-item {{/if}}{{#if item.system.quantity}} quantityNonZero{{else}} quantityZero{{/if}}"
+    <li class="item item-entry info-item flexrow reveal-hidden{{#if (eq item.type 'currency')}} inventory-currency-item {{/if}}{{#if item.system.quantity}} quantityNonZero{{else}} quantityZero{{/if}}"
         data-id="{{item.id}}" data-item-id="{{item.id}}" data-magic="{{item.system.attributes.magic}}"
         data-identified="{{item.system.attributes.identified}}" data-location="{{item.system.location.state}}"
         data-name="{{item.name}}" data-type="{{item.type}}" data-loot="{{looting}}" data-uuid="{{item.uuid}}">
