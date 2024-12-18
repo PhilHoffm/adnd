@@ -3359,7 +3359,7 @@ export async function searchHelper(html, searchQuery, filter) {
  * @param {*} delay - optional delay calibration
  * @returns
  */
-export async function initInfoTooltips(infoContainer, { delay = 625 } = {}) {
+export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
     const useInfoHelper = game.settings.get('ars', 'useInfoHelper');
     if (!useInfoHelper) return;
 
@@ -3412,12 +3412,66 @@ export async function initInfoTooltips(infoContainer, { delay = 625 } = {}) {
                     .join('')}
             `;
         };
-        const renderActions = async (infoItem) => {
+        const renderEffects = async (effects) => {
+            if (!Array.isArray(effects) || !effects.length) return '';
+
+            // Function to calculate and render duration
+            const renderDuration = (duration) => {
+                if (!duration?.type || duration.type === 'none') return '';
+
+                const totalRounds = duration.seconds ? (duration.seconds / 60).toFixed(0) : 'N/A';
+                let remainingRounds = 'N/A';
+
+                if (duration.type === 'seconds' && duration.startTime) {
+                    const worldTime = game.time.worldTime;
+                    const timePassed = worldTime - duration.startTime;
+                    const leftOver = duration.seconds - timePassed;
+                    remainingRounds = (leftOver / 60).toFixed(0);
+                }
+
+                return `
+                    <tr>
+                        <td class="ars-info-helper__label">Total Duration:</td>
+                        <td class="ars-info-helper__value">${totalRounds} Rounds</td>
+                    </tr>
+                    <tr>
+                        <td class="ars-info-helper__label">Remaining Duration:</td>
+                        <td class="ars-info-helper__value">${remainingRounds} Rounds</td>
+                    </tr>
+                `;
+            };
+
+            let tooltipContent = '';
+
+            // Loop through each effect and build the tooltip
+            for (const effect of effects) {
+                const { name = 'Unknown', description = 'No description available.', img, duration = {}, changes = [] } = effect;
+
+                // Enrich description HTML
+                const enrichedDescription = await TextEditor.enrichHTML(description, { async: true });
+                const durationDisplay = renderDuration(duration);
+
+                // Build tooltip for the current effect
+                tooltipContent += `                                    
+                    <tr class="img-banner">
+                        <td class="ars-info-helper__label image">
+                            ${img ? `<img src="${img}" alt="${cap(name)}" class="tooltip-image smaller">` : ''}
+                        </td>
+                        <td class="ars-info-helper__value">${enrichedDescription}</td>
+                    </tr>
+                    ${durationDisplay}
+                    ${changes.length ? renderChanges(changes) : ''}
+                `;
+            }
+
+            return tooltipContent;
+        };
+        const renderActions = async (infoItem, actionGroup) => {
             let tooltipContent = '';
             const sourceItemId = infoItem.data('sourceitem-uuid');
             const sourceObject = await fromUuid(sourceItemId);
             const actionGroupId = infoItem.attr('data-action-group-id');
-            const actionGroup = sourceObject?.actionGroups?.get(actionGroupId);
+            actionGroup = actionGroup || sourceObject?.actionGroups?.get(actionGroupId);
 
             if (!actionGroup || !(actionGroup.actions instanceof Map)) return;
 
@@ -3427,10 +3481,10 @@ export async function initInfoTooltips(infoContainer, { delay = 625 } = {}) {
             // Helper to create a resource row
             const buildResourceRow = (resource) => {
                 `Type: ${cap(resource.type)},
-                         Reuse Time: ${cap(resource.reusetime || 'N/A')},
-                         Cost: ${resource.count?.cost || 'N/A'},
-                         Value: ${resource.count?.value || 'N/A'},
-                         Max: ${resource.count?.max || 'N/A'}`;
+                 Reuse Time: ${cap(resource.reusetime || 'N/A')},
+                 Cost: ${resource.count?.cost || 'N/A'},
+                 Value: ${resource.count?.value || 'N/A'},
+                 Max: ${resource.count?.max || 'N/A'}`;
             };
 
             for (const action of actions) {
@@ -3498,7 +3552,6 @@ export async function initInfoTooltips(infoContainer, { delay = 625 } = {}) {
                                     `;
                         }
                         break;
-
                     case 'cast':
                         actionContent += `
                                     ${addRow('Success Action', successAction)}
@@ -3520,7 +3573,6 @@ export async function initInfoTooltips(infoContainer, { delay = 625 } = {}) {
                                     `;
                         }
                         break;
-
                     case 'effect':
                     case 'item-effect': {
                         const {
@@ -3541,23 +3593,19 @@ export async function initInfoTooltips(infoContainer, { delay = 625 } = {}) {
 
                         break;
                     }
-
                     case 'heal':
                         actionContent += `
                                     ${addRow('Formula', formula)}
                                 `;
                         break;
-
                     case 'use':
                         if (resource.type !== 'none') {
                             actionContent += addRow('Resource', buildResourceRow(resource));
                         }
                         break;
-
                     case 'macro':
                         actionContent += addRow('Macro', macro.script);
                         break;
-
                     case 'melee':
                     case 'ranged':
                     case 'thrown':
@@ -3567,7 +3615,6 @@ export async function initInfoTooltips(infoContainer, { delay = 625 } = {}) {
                                     ${addRow('Formula', formula)}
                                 `;
                         break;
-
                     default:
                         break;
                 }
@@ -3655,7 +3702,6 @@ export async function initInfoTooltips(infoContainer, { delay = 625 } = {}) {
                     `;
                     break;
                 }
-
                 case 'skill': {
                     const itemId = infoItem.data('skill-uuid');
                     const data = await fromUuid(itemId);
@@ -3693,17 +3739,13 @@ export async function initInfoTooltips(infoContainer, { delay = 625 } = {}) {
                     `;
                     break;
                 }
-
                 case 'action': {
                     tooltipContent = await renderActions(infoItem);
                     break;
                 }
-
                 case 'item': {
-
                     const experimental = game.settings.get('ars', 'useExperimental');
-                    if (!experimental)
-                        return;
+                    if (!experimental) return;
 
                     const itemId = infoItem.data('uuid');
                     const data = await fromUuid(itemId);
@@ -3862,6 +3904,21 @@ export async function initInfoTooltips(infoContainer, { delay = 625 } = {}) {
                         return ''; // Fallback for generic items
                     })();
 
+                    // actions
+                    const actionGroups = data.actionGroups;
+                    let _actions = '';
+                    if (actionGroups instanceof Map) {
+                        for (const [groupId, groupData] of actionGroups.entries()) {
+                            // Append the rendered actions for each action group
+                            _actions += await renderActions(infoItem, groupData);
+                        }
+                    } else {
+                        console.warn('actionGroups is not a valid Map:', actionGroups);
+                    }
+
+                    let effectsRows = '';
+                    effectsRows = await renderEffects(data._source.effects);
+
                     // Final tooltip content
                     tooltipContent = `
                         <div class="ars-info-helper">
@@ -3875,7 +3932,8 @@ export async function initInfoTooltips(infoContainer, { delay = 625 } = {}) {
                                     </td>
                                 </tr>
                                 ${sharedRows}
-                                ${itemSpecificRows}
+                                ${itemSpecificRows}                                 
+                                ${effectsRows}
                             </table>
                         </div>
                     `;
@@ -3899,6 +3957,11 @@ export async function initInfoTooltips(infoContainer, { delay = 625 } = {}) {
                 left: `${rect.right + window.scrollX}px`,
                 opacity: 0,
                 transition: 'opacity 0.3s ease-in-out',
+            });
+
+            activeTooltip.draggable({
+                containment: 'window',
+                scroll: false,
             });
 
             requestAnimationFrame(() => {
