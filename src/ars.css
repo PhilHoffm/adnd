@@ -1550,6 +1550,7 @@ div.action-resource-trunc > select {
 }
 .dialog input[name=modifier] {
   margin-left: 2px;
+  padding-right: 0px;
   width: 35%;
 }
 

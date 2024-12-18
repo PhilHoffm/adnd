@@ -3376,14 +3376,16 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
         const infoItem = $(this);
         const container = infoItem.closest('.info-helper-enabled');
         const type = container.data('info-type');
-        const cap = (str) => {
-            str = str.toString();
-            return str ? str.charAt(0).toUpperCase() + str.slice(1) : '';
-        };
+
         const addRow = (label, value, playerHide) => {
-            return `<tr class="${playerHide ? 'player-hide' : ''}"><td class="ars-info-helper__label">${cap(
-                label
-            )}:</td><td class="ars-info-helper__value">${cap(value || 'N/A')}</td></tr>`;
+            // console.log(value)
+            if (value === '' || value === null || value === undefined || value === '<p></p>') return '';
+            return `
+                <tr class="${playerHide ? 'player-hide' : ''}">
+                    <td class="ars-info-helper__label">${cap(label)}:</td>
+                    <td class="ars-info-helper__value">${value}</td>
+                </tr>
+            `;
         };
         const renderChanges = (changes) => {
             // Define the mode mapping
@@ -3632,6 +3634,10 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
 
             return tooltipContent;
         };
+        const cap = (str) => {
+            str = str.toString();
+            return str ? str.charAt(0).toUpperCase() + str.slice(1) : '';
+        };
 
         // Delay showing the tooltip
         tooltipTimeout = setTimeout(async () => {
@@ -3775,20 +3781,6 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                     const enrichedDescription = await TextEditor.enrichHTML(description, { async: true });
                     const enrichedGMText = await TextEditor.enrichHTML(dmonlytext, { async: true });
 
-                    // Helper to capitalize and prettify
-                    const cap = (str) => str.charAt(0).toUpperCase() + str.slice(1);
-
-                    // Helper to create a row only if the value is valid
-                    const addRow = (label, value, playerHide) => {
-                        if (value === '' || value === null || value === undefined) return '';
-                        return `
-                            <tr class="${playerHide ? 'player-hide' : ''}">
-                                <td class="ars-info-helper__label">${cap(label)}:</td>
-                                <td class="ars-info-helper__value">${value}</td>
-                            </tr>
-                        `;
-                    };
-
                     // Function to render attack properties, passing playerHide conditionally for specific keys
                     const renderAttack = (attackData, playerHide) => {
                         const hideKeys = ['magic', 'magicpotency', 'magicbonus']; // Keys to pass playerHide as 3rd parameter to addRow
@@ -3820,13 +3812,29 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
 
                     // Function to render damage properties under a single "Damage" header
                     const renderDamageProperties = (damageData, playerHide) => {
-                        const excludeKeys = ['magicbonus'];
+                        const excludeKeys = ['magicbonus', 'magic']; // Keys to exclude if playerHide is true
 
                         const rows = Object.entries(damageData)
-                            .filter(([_, value]) => value !== '' && value !== null && value !== undefined)
-                            .map(([key, value]) => {
+                            .filter(([key, value]) => value !== '' && value !== null && value !== undefined) // Filter out empty or null values
+                            .flatMap(([key, value]) => {
+                                const formattedKey = cap(key.replace(/_/g, ' '));
+
+                                if (key.toLowerCase() === 'otherdmg' && Array.isArray(value) && value.length > 0) {
+                                    // Special handling for 'otherdmg' array
+                                    return value.map(damageObj => {
+                                        // Build a comma-separated string for each damage object
+                                        const damageDescription = Object.entries(damageObj)
+                                            .filter(([_, objValue]) => objValue !== '' && objValue !== null && objValue !== undefined)
+                                            .map(([objKey, objValue]) => `${cap(objKey)}: ${objValue}`)
+                                            .join(', ');
+
+                                        return addRow(formattedKey, damageDescription, false); // Never hide rows from 'otherdmg'
+                                    });
+                                }
+
+                                // General handling for all other keys
                                 const shouldHide = playerHide && excludeKeys.includes(key.toLowerCase());
-                                return addRow(cap(key.replace(/_/g, ' ')), value, shouldHide); // Use addRow, pass playerHide conditionally
+                                return addRow(formattedKey, value, shouldHide);
                             })
                             .join('');
 
@@ -3889,14 +3897,14 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                     const itemSpecificRows = (() => {
                         if (type === 'weapon') {
                             return `
-                                ${addRow('Weapon Style', weaponstyle)}
+                                ${addRow('Weapon Style', cap(weaponstyle))}
                                 ${renderAttack(attack, playerHide)}
-                                ${renderDamageProperties(damage, playerHide)} <!-- Updated function -->
+                                ${renderDamageProperties(damage, playerHide)}
                             `;
                         }
                         if (type === 'armor') {
                             return `
-                                ${addRow('Armor Style', armorstyle)}
+                                ${addRow('Armor Style', cap(armorstyle))}
                                 ${addRow('AC', protection?.ac)}
                                 ${addRow('AC Modifier', protection?.modifier, playerHide)}
                             `;
@@ -3917,7 +3925,7 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                     }
 
                     let effectsRows = '';
-                    effectsRows = await renderEffects(data._source.effects);
+                    effectsRows = !playerHide ? await renderEffects(data._source.effects) : '';
 
                     // Final tooltip content
                     tooltipContent = `
@@ -3932,7 +3940,7 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                                     </td>
                                 </tr>
                                 ${sharedRows}
-                                ${itemSpecificRows}                                 
+                                ${itemSpecificRows}
                                 ${effectsRows}
                             </table>
                         </div>
