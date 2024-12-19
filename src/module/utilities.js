@@ -3377,16 +3377,34 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
         const container = infoItem.closest('.info-helper-enabled');
         const type = container.data('info-type');
 
-        const addRow = (label, value, playerHide) => {
-            // console.log(value)
-            if (value === '' || value === null || value === undefined || value === '<p></p>') return '';
-            return `
-                <tr class="${playerHide ? 'player-hide' : ''}">
-                    <td class="ars-info-helper__label">${cap(label)}:</td>
-                    <td class="ars-info-helper__value">${value}</td>
+        const addRow = (label, value, playerHide, stack) => {
+            if (!value || value === '<p></p>') return '';
+
+            const hideClass = playerHide ? 'player-hide' : '';
+            const formattedLabel = cap(label);
+
+            if (stack) {
+                return `
+                <tr class="${hideClass}">
+                    <td class="ars-info-helper__label">${formattedLabel}:</td>
+                    <td class="ars-info-helper__value"></td>
                 </tr>
+                <tr class="${hideClass}">
+                    <td colspan="2" class="ars-info-helper__value">${value}</td>
+                </tr>
+                `;
+            }
+
+            const formattedValue = label.includes('changes') ? value : cap(value);
+
+            return `
+            <tr class="${hideClass}">
+                <td class="ars-info-helper__label">${formattedLabel}:</td>
+                <td class="ars-info-helper__value">${formattedValue}</td>
+            </tr>
             `;
         };
+
         const renderChanges = (changes) => {
             // Define the mode mapping
             const effectModes = {
@@ -3400,7 +3418,7 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
             if (!changes || !changes.length) return '';
 
             return `
-                <tr><td colspan="2" class="ars-info-helper__subheader">Changes</td></tr>
+                <tr><td colspan="2" class="ars-info-helper__subheader">Effects:</td></tr>
                 ${changes
                     .map(
                         (change) => `
@@ -3454,7 +3472,7 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                 const durationDisplay = renderDuration(duration);
 
                 // Build tooltip for the current effect
-                tooltipContent += `                                    
+                tooltipContent += `
                     <tr class="img-banner">
                         <td class="ars-info-helper__label image">
                             ${img ? `<img src="${img}" alt="${cap(name)}" class="tooltip-image smaller">` : ''}
@@ -3516,14 +3534,14 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
 
                 // Start with the action type, name, and misc
                 let actionContent = `
-                            <tr class="img-banner">
-                                <td class="ars-info-helper__label image">
-                                    <img class="smaller" src="${img}" alt="${name}" class="tooltip-image">
-                                </td>
-                            </tr>
-                            ${addRow('Type', type)}
-                            ${addRow('Name', name)}
-                        `;
+                    <tr class="img-banner">
+                        <td class="ars-info-helper__label image">
+                            <img class="smaller" src="${img}" alt="${name}" class="tooltip-image">
+                        </td>
+                    </tr>
+                    ${addRow('Type', type)}
+                    ${addRow('Name', name)}
+                `;
 
                 // Add misc (description) if present
                 if (misc) {
@@ -3540,39 +3558,37 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                 switch (type) {
                     case 'damage':
                         actionContent += `
-                                    ${addRow('Ability', ability)}
-                                    ${addRow('Damage Type', damagetype)}
-                                    ${addRow('Formula', formula)}
-                                `;
+                            ${addRow('Ability', ability)}
+                            ${addRow('Damage Type', damagetype)}
+                            ${addRow('Formula', formula)}
+                        `;
                         if (otherdmg.length > 0) {
                             actionContent += `
-                                        <tr><td class="ars-info-helper__label">Additional Damage:</td><td class="ars-info-helper__value">
-                                            ${otherdmg
-                                                .map((dmg) => `Formula: ${cap(dmg.formula)}, Type: ${cap(dmg.type)}`)
-                                                .join('<br>')}
-                                        </td></tr>
-                                    `;
+                                <tr><td class="ars-info-helper__label">Additional Damage:</td><td class="ars-info-helper__value">
+                                ${otherdmg.map((dmg) => `Formula: ${cap(dmg.formula)}, Type: ${cap(dmg.type)}`).join('<br>')}
+                                </td></tr>
+                            `;
                         }
                         break;
                     case 'cast':
                         actionContent += `
-                                    ${addRow('Success Action', successAction)}
-                                    ${addRow('Speed', speed)}
-                                `;
+                            ${addRow('Success Action', successAction)}
+                            ${addRow('Speed', speed)}
+                        `;
                         if (resource.type !== 'none') {
                             actionContent += addRow('Resource', buildResourceRow(resource));
                         }
                         if (saveCheck.type !== 'none') {
                             actionContent += `
-                                        ${addRow('Save Type', saveCheck.type)}
-                                        ${addRow('Save Formula', saveCheck.formula)}
-                                    `;
+                                ${addRow('Save Type', saveCheck.type)}
+                                ${addRow('Save Formula', saveCheck.formula)}
+                            `;
                         }
                         if (abilityCheck.type !== 'none') {
                             actionContent += `
-                                        ${addRow('Ability Check Type', abilityCheck.type)}
-                                        ${addRow('Ability Check Formula', abilityCheck.formula)}
-                                    `;
+                                ${addRow('Ability Check Type', abilityCheck.type)}
+                                ${addRow('Ability Check Formula', abilityCheck.formula)}
+                            `;
                         }
                         break;
                     case 'effect':
@@ -3584,10 +3600,10 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                         } = effect;
 
                         actionContent += `
-                                        ${addRow('Duration', `${duration.formula} (${duration.type})`)}
-                                        ${addRow('Apply Self', system.applyself ? 'Yes' : 'No')}
-                                        ${addRow('Visibility', system.visibility)}
-                                    `;
+                            ${addRow('Duration', `${duration.formula} (${duration.type})`)}
+                            ${addRow('Apply Self', system.applyself ? 'Yes' : 'No')}
+                            ${addRow('Visibility', system.visibility)}
+                        `;
 
                         if (changes.length > 0) {
                             actionContent += renderChanges(changes);
@@ -3597,8 +3613,8 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                     }
                     case 'heal':
                         actionContent += `
-                                    ${addRow('Formula', formula)}
-                                `;
+                            ${addRow('Formula', formula)}
+                        `;
                         break;
                     case 'use':
                         if (resource.type !== 'none') {
@@ -3612,10 +3628,10 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                     case 'ranged':
                     case 'thrown':
                         actionContent += `
-                                    ${addRow('Ability', ability)}
-                                    ${addRow('Speed', speed)}
-                                    ${addRow('Formula', formula)}
-                                `;
+                            ${addRow('Ability', ability)}
+                            ${addRow('Speed', speed)}
+                            ${addRow('Formula', formula)}
+                        `;
                         break;
                     default:
                         break;
@@ -3702,10 +3718,7 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                         tooltipContent += renderChanges(changes);
                     }
 
-                    tooltipContent += `
-                            </table>
-                        </div>
-                    `;
+                    tooltipContent += `</table></div>`;
                     break;
                 }
                 case 'skill': {
@@ -3821,10 +3834,12 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
 
                                 if (key.toLowerCase() === 'otherdmg' && Array.isArray(value) && value.length > 0) {
                                     // Special handling for 'otherdmg' array
-                                    return value.map(damageObj => {
+                                    return value.map((damageObj) => {
                                         // Build a comma-separated string for each damage object
                                         const damageDescription = Object.entries(damageObj)
-                                            .filter(([_, objValue]) => objValue !== '' && objValue !== null && objValue !== undefined)
+                                            .filter(
+                                                ([_, objValue]) => objValue !== '' && objValue !== null && objValue !== undefined
+                                            )
                                             .map(([objKey, objValue]) => `${cap(objKey)}: ${objValue}`)
                                             .join(', ');
 
@@ -3884,8 +3899,8 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                     // Common tooltip content
                     const sharedRows = `
                         ${addRow('Type', cap(type))}
-                        ${!playerHide ? addRow('Description', enrichedDescription) : ''}
-                        ${addRow('GM Notes', enrichedGMText, true)}
+                        ${!playerHide ? addRow('Description', enrichedDescription, playerHide, true) : ''}
+                        ${addRow('GM Notes', enrichedGMText, true, true)}
                         ${addRow('Weight', weight)}
                         ${addRow('XP', xp, playerHide)}
                         ${addRow('Cost', `${cost.value || ''} ${cost.currency || ''}`.trim(), playerHide)}                        
@@ -3931,14 +3946,14 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                     tooltipContent = `
                         <div class="ars-info-helper">
                             <table class="ars-info-helper__table">
-                                <tr><th colspan="2" class="ars-info-helper__header">${
+                               <tr><th colspan="2" class="ars-info-helper__header">${
                                     playerHide ? cap(alias) : cap(name)
                                 }</th></tr>
                                 <tr class="img-banner">
                                     <td class="ars-info-helper__label image">
                                         <img src="${img}" alt="${name}" class="tooltip-image smaller">
                                     </td>
-                                </tr>
+                                </tr>                            
                                 ${sharedRows}
                                 ${itemSpecificRows}
                                 ${effectsRows}
@@ -3961,7 +3976,7 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
 
             activeTooltip.css({
                 position: 'absolute',
-                top: `${rect.bottom + window.scrollY - tooltipRect.height}px`,
+                top: `${rect.bottom + window.scrollY - tooltipRect.height / 2}px`,
                 left: `${rect.right + window.scrollX}px`,
                 opacity: 0,
                 transition: 'opacity 0.3s ease-in-out',

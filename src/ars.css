@@ -437,12 +437,12 @@ option[value=pspattack],
   z-index: 9999;
   background: var(--ars_purple_darker);
   color: #fff;
-  border: 1px solid #9c9c9c;
+  border: 1px solid #979797;
   border-radius: 6px;
   padding: 10px;
   font-size: 12px;
   min-width: 250px;
-  min-height: 50px;
+  min-height: 250px;
   max-height: 550px;
   max-width: 550px;
   overflow-y: scroll;
