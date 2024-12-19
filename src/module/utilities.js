@@ -3538,9 +3538,9 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                         <td class="ars-info-helper__label image">
                             <img class="smaller" src="${img}" alt="${name}" class="tooltip-image">
                         </td>
+                        <td>${cap(name)}</td>
                     </tr>
                     ${addRow('Type', type)}
-                    ${addRow('Name', name)}
                 `;
 
                 // Add misc (description) if present
@@ -3641,7 +3641,7 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
             }
 
             tooltipContent = `
-                <div class="ars-info-helper">
+                <div class="ars-info-helper">                   
                     <table class="ars-info-helper__table">
                         ${actionRows}
                     </table>
@@ -3767,11 +3767,11 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                     if (!experimental) return;
 
                     const itemId = infoItem.data('uuid');
-                    const data = await fromUuid(itemId);
+                    const item = await fromUuid(itemId);
 
-                    if (!data) return;
+                    if (!item) return;
 
-                    const { name = 'Unknown', type = 'N/A', img = '', system = {} } = data;
+                    const { name = 'Unknown', type = 'N/A', img = '', system = {} } = item;
 
                     const {
                         alias = '',
@@ -3928,7 +3928,7 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                     })();
 
                     // actions
-                    const actionGroups = data.actionGroups;
+                    const actionGroups = item.actionGroups;
                     let _actions = '';
                     if (actionGroups instanceof Map) {
                         for (const [groupId, groupData] of actionGroups.entries()) {
@@ -3939,8 +3939,9 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                         console.warn('actionGroups is not a valid Map:', actionGroups);
                     }
 
-                    let effectsRows = '';
-                    effectsRows = !playerHide ? await renderEffects(data._source.effects) : '';
+                    const itemEffects = Array.from(item.effects);
+
+                    const effectsRows = !playerHide ? await renderEffects(itemEffects) : '';
 
                     // Final tooltip content
                     tooltipContent = `
