@@ -3534,7 +3534,7 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
 
                 // Start with the action type, name, and misc
                 let actionContent = `
-                    <tr>
+                    <tr class="ars-info-helper__wrapper">
                         <td class="ars-info-helper__header">${cap(name)}</td>
                         <td class="ars-info-helper__label image main-image">
                             ${img ? `<img src="${img}" class="tooltip-image">` : ''}
@@ -3703,7 +3703,7 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                     tooltipContent = `
                         <div class="ars-info-helper">
                             <table class="ars-info-helper__table">
-                                <tr>
+                                <tr class="ars-info-helper__wrapper">
                                     <td class="ars-info-helper__header">${cap(name)}</td>
                                      <td class="ars-info-helper__label image main-image">
                                         ${img ? `<img src="${img}" class="tooltip-image">` : ''}
@@ -3738,7 +3738,7 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                     tooltipContent = `
                         <div class="ars-info-helper">
                             <table class="ars-info-helper__table">
-                                <tr>
+                                <tr class="ars-info-helper__wrapper">
                                     <td class="ars-info-helper__header">${cap(name)}</td>
                                     <td class="ars-info-helper__label image main-image">
                                         ${img ? `<img src="${img}" class="tooltip-image">` : ''}
@@ -3760,8 +3760,8 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                     break;
                 }
                 case 'item': {
-                    const experimental = game.settings.get('ars', 'useExperimental');
-                    if (!experimental) return;
+                    // const experimental = game.settings.get('ars', 'useExperimental');
+                    // if (!experimental) return;
 
                     const itemId = infoItem.data('uuid');
                     const item = await fromUuid(itemId);
@@ -3944,9 +3944,8 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                     tooltipContent = `
                         <div class="ars-info-helper">
                             <table class="ars-info-helper__table">
-                               <tr>
-                                    <td class="ars-info-helper__header">${
-                                        playerHide ? cap(alias) : cap(name)}
+                                <tr class="ars-info-helper__wrapper">
+                                    <td class="ars-info-helper__header">${playerHide ? cap(alias) : cap(name)}
                                     </td>
                                     <td class="ars-info-helper__label image main-image">
                                         <img src="${img}" alt="${name}" class="tooltip-image">
