@@ -3534,12 +3534,12 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
 
                 // Start with the action type, name, and misc
                 let actionContent = `
-                    <tr class="img-banner">
-                        <td class="ars-info-helper__label image">
-                            <img class="smaller" src="${img}" alt="${name}" class="tooltip-image">
-                        </td>
-                        <td>${cap(name)}</td>
-                    </tr>
+                    <tr>
+                        <td class="ars-info-helper__header">${cap(name)}</td>
+                        <td class="ars-info-helper__label image main-image">
+                            ${img ? `<img src="${img}" class="tooltip-image">` : ''}
+                        </td>                                                                
+                    </tr>                                        
                     ${addRow('Type', type)}
                 `;
 
@@ -3703,11 +3703,13 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                     tooltipContent = `
                         <div class="ars-info-helper">
                             <table class="ars-info-helper__table">
-                                <tr><th colspan="2" class="ars-info-helper__header">${cap(name)}</th></tr>
-                                <tr class="img-banner">
-                                    <td class="ars-info-helper__label image">
-                                        ${img ? `<img src="${img}" alt="${cap(name)}" class="tooltip-image smaller">` : ''}
-                                    </td>
+                                <tr>
+                                    <td class="ars-info-helper__header">${cap(name)}</td>
+                                     <td class="ars-info-helper__label image main-image">
+                                        ${img ? `<img src="${img}" class="tooltip-image">` : ''}
+                                     </td>                                                                
+                                </tr>
+                                <tr class="img-banner">                                   
                                     <td class="ars-info-helper__value">${enrichedDescription}</td>
                                 </tr>
                                 ${durationDisplay}
@@ -3733,23 +3735,18 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                     const target = infoItem.find('.target-info').html() || 'N/A';
                     const enrichedDescription = await TextEditor.enrichHTML(description, { async: true });
 
-                    // Helper to add a row
-                    const addRow = (label, value) =>
-                        `<tr><td class="ars-info-helper__label">${cap(label)}:</td><td class="ars-info-helper__value">${cap(
-                            value
-                        )}</td></tr>`;
-
                     tooltipContent = `
                         <div class="ars-info-helper">
                             <table class="ars-info-helper__table">
-                                <tr class="img-banner">
-                                    <td class="ars-info-helper__label image">
-                                        <img src="${img}" alt="${name}" class="tooltip-image smaller">
-                                    </td>
+                                <tr>
+                                    <td class="ars-info-helper__header">${cap(name)}</td>
+                                    <td class="ars-info-helper__label image main-image">
+                                        ${img ? `<img src="${img}" class="tooltip-image">` : ''}
+                                     </td>                                                                
                                 </tr>
                                 ${addRow('Type', 'Skill')}
                                 ${addRow('Name', name)}
-                                ${addRow('Description', enrichedDescription)}
+                                ${addRow('Description', enrichedDescription, false, true)}
                                 ${addRow('Ability', ability)}
                                 ${addRow('Target', target)}
                                 ${addRow('Formula', formula)}
@@ -3947,14 +3944,15 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                     tooltipContent = `
                         <div class="ars-info-helper">
                             <table class="ars-info-helper__table">
-                               <tr><th colspan="2" class="ars-info-helper__header">${
-                                    playerHide ? cap(alias) : cap(name)
-                                }</th></tr>
-                                <tr class="img-banner">
-                                    <td class="ars-info-helper__label image">
-                                        <img src="${img}" alt="${name}" class="tooltip-image smaller">
+                               <tr>
+                                    <td class="ars-info-helper__header">${
+                                        playerHide ? cap(alias) : cap(name)}
                                     </td>
-                                </tr>                            
+                                    <td class="ars-info-helper__label image main-image">
+                                        <img src="${img}" alt="${name}" class="tooltip-image">
+                                    </td>
+                                </tr>
+                                                          
                                 ${sharedRows}
                                 ${itemSpecificRows}
                                 ${effectsRows}
