@@ -374,13 +374,20 @@ export class ARSCombatHUD extends Application {
                 }
 
                 if (selected) {
+
+                    const useHudToggleKey = game.settings.get('ars', 'useHudToggleKey');
+                    const augmentedHUDLaunch = useHudToggleKey && isShiftActive();
+                    const defaultBehavior = !useHudToggleKey;
+
                     // if selected and token hud doesnt exist, make one
                     if (!token.combatHud) {
                         const cHud = new ARSCombatHUD(token);
-                        cHud.createHud();
+                        if (defaultBehavior) cHud.createHud();
+                        else if (augmentedHUDLaunch) cHud.createHud();
                     } else {
                         // otherwise force re-render it
-                        token.combatHud.render(true);
+                        if (defaultBehavior) token.combatHud.render(true);
+                        else if (augmentedHUDLaunch) token.combatHud.render(true);
                     }
                 }
                 // else if (!selected) {
