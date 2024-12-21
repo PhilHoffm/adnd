@@ -52,6 +52,12 @@ export class ViewState {
             'spellsbylevel-divine6',
             'spellsbylevel-divine7',
             'weapons',
+            'hudActions',
+            'hudItems',
+            'hudWeapons',
+            'hudPowers',
+            'hudSkills',
+            'hudSpells'
         ];
 
         // collapsed
@@ -87,6 +93,7 @@ export class ViewState {
      * @param {*} value - new value, could be boolean, could be string... depends on type
      */
     static updateViewState(obj, type, control, value) {
+
         // key
         const dataKey = `viewState.${obj.id}`;
 

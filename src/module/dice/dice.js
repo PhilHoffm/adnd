@@ -912,9 +912,11 @@ export class ARSDice {
     // macro execution on hit/miss if applicable
     async execWeaponMacros(weapon, attackRoll) {
         const executeMacro = async (macroScript) => {
-            if (!macroScript) return;
-            const macro = game.macros.get(macroScript);
-            macro ? await macro.execute() : eval(macroScript);
+            try {
+                if (!macroScript) return;
+                const macro = await game.macros.get(macroScript);
+                macro ? await macro.execute() : eval(macroScript);
+            } catch (e) {}
         };
 
         // hit
@@ -1110,10 +1112,10 @@ export class ARSDice {
 
             // get the targets AC by subtracting 20 from their current AC
             roll.targetAc = 20 - roll.targetAc;
-            roll.acHit =  20 - roll.acHit;
+            roll.acHit = 20 - roll.acHit;
             roll.adjustedFormula = roll.formula + ` + ${thacoBonus}`;
             roll.rawformula += ` + @thac0Bonus ${thacoBonus}`;
-            roll._total =  roll._total + thacoBonus;
+            roll._total = roll._total + thacoBonus;
         }
 
         // console.log(roll);

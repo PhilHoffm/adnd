@@ -501,6 +501,32 @@ option[value=pspattack],
   border: 1px solid white;
 }
 
+.mini-action {
+  transform: translateX(0);
+  opacity: 1;
+  transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out, width 0.3s ease-in-out;
+}
+
+.vertical-bar.collapsed {
+  width: 50px !important;
+  margin-right: 2px;
+  border-radius: 6px;
+  border: 1px solid rgb(56, 56, 56);
+}
+
+.mini-action.collapsed {
+  transform: translateX(-100%);
+  opacity: 0;
+  width: 0px !important;
+}
+
+.mini-hud-toggle {
+  float: right;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .window-app {
   font-family: "Arial", "Sans-serif";
 }
@@ -1450,7 +1476,6 @@ div.action-resource-trunc > select {
   flex-wrap: wrap;
   justify-content: left;
   align-items: center;
-  gap: 1px;
   margin: auto;
   list-style: none;
 }

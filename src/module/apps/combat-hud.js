@@ -1,5 +1,6 @@
 import * as debug from '../debug.js';
 import { prepareActiveEffectCategories } from '../effect/effects.js';
+import { ViewState } from '../viewstate.js';
 import * as utilitiesManager from '../utilities.js';
 import { isControlActive, isAltActive, isShiftActive } from '../utilities.js';
 
@@ -89,6 +90,7 @@ export class ARSCombatHUD extends Application {
     /**@override to add auto close toggle */
     _getHeaderButtons() {
         const buttons = super._getHeaderButtons();
+
         const autoCloseButton = {
             label: 'Auto-Close',
             hint: 'Close hud when token unselected',
@@ -97,32 +99,31 @@ export class ARSCombatHUD extends Application {
             onclick: () => this.#toggleAutoClose(),
         };
 
+        const collapseHudToggle = {
+            label: '',
+            hint: 'Toggle the Hud Collapsed',
+            class: 'toggleHudCollapse',
+            icon: 'fa-solid fa-sort',
+            onclick: () => this.#toggleHud(),
+        };
+
         // Find the index of the "Close" button
         const closeButtonIndex = buttons.findIndex((button) => button.label === 'Close');
 
-        // Insert the "Auto-Close" button before the "Close" button
-        if (closeButtonIndex !== -1) {
-            buttons.splice(closeButtonIndex, 0, autoCloseButton);
-        } else {
-            // If the "Close" button is not found, push the "Auto-Close" button to the end
-            buttons.push(autoCloseButton);
-        }
+        // Insert the "Collapse HUD" button before "Auto-Close"
+        const autoCloseButtonIndex = closeButtonIndex !== -1 ? closeButtonIndex : buttons.length;
+        buttons.splice(autoCloseButtonIndex, 0, collapseHudToggle); // Insert collapseHudToggle
+        buttons.splice(autoCloseButtonIndex + 1, 0, autoCloseButton); // Insert autoCloseButton after collapseHudToggle
         return buttons;
     }
 
     activateListeners(html) {
         super.activateListeners(html);
-
+        const actor = this.actor;
+        const arsHUDContainer = html.closest('.ars-combat-hud');
         const btnMiniHud = html.find('.chatCard-roll, .spellCard-roll');
-        // const btnMiniHudAction = html.find('.actionCard-roll');
         const btnActionCardRollV2 = html.find('.actionCard-rollV2');
-
         const hudInitiativeControl = html.find('.initiative-control');
-
-        // // Actions...
-        // btnMiniHudAction.click((e) => {
-        //     this.actor.sheet._actionChatRoll.bind(this.actor.sheet)(e);
-        // });
 
         // weapon/skills/spells...
         btnMiniHud.click((e) => {
@@ -175,6 +176,23 @@ export class ARSCombatHUD extends Application {
                     break;
             }
         });
+
+        const bars = $('.vertical-bar');
+        bars.click(function (e) {
+            const bar = $(this).toggleClass('collapsed');
+            const hudName = bar.attr('data-type');
+            const buttons = bar.nextUntil('.vertical-bar');
+            const collapsed = bar.hasClass('collapsed');
+
+            // collapse buttonss
+            buttons.toggleClass('collapsed');
+
+            // viewstate
+            ViewState.updateViewState(actor, 'collapsed', hudName, collapsed);
+
+            // reset height so we dont get a weird overflow due to # of items fluxing dimensions
+            arsHUDContainer.css('height', '');
+        });
     } // end activateListeners
 
     /** toggle auto close option in header */
@@ -186,6 +204,21 @@ export class ARSCombatHUD extends Application {
         } else {
             iconElement.removeClass('fa-check').addClass('fa-ban');
         }
+    }
+
+    #toggleHud() {
+        const actor = this.actor;
+        const btnsHud = $('.vertical-bar, .mini-action').toggleClass('collapsed');
+        const arsHUDContainer = btnsHud.closest('.ars-combat-hud');
+        const collapsed = btnsHud.hasClass('collapsed');
+        btnsHud.each(function () {
+            const btn = $(this);
+            if (btn.hasClass('vertical-bar')) {
+                const hudName = btn.attr('data-type');
+                ViewState.updateViewState(actor, 'collapsed', hudName, collapsed);
+            }
+        });
+        arsHUDContainer.css('height', '');
     }
 
     _onDragStart(event) {
@@ -374,7 +407,6 @@ export class ARSCombatHUD extends Application {
                 }
 
                 if (selected) {
-
                     const useHudToggleKey = game.settings.get('ars', 'useHudToggleKey');
                     const augmentedHUDLaunch = useHudToggleKey && isShiftActive();
                     const defaultBehavior = !useHudToggleKey;

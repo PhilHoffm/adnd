@@ -914,7 +914,6 @@ export const registerSystemSettings = function () {
         onChange: (value) => {
         },
     });
-    
 
     //const debugMode = game.settings.get("ars", "debugMode");
     game.settings.register('ars', 'debugMode', {
