@@ -3664,6 +3664,8 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
         tooltipTimeout = setTimeout(async () => {
             let tooltipContent;
 
+            $('.ars-info-helper').remove();
+
             switch (type) {
                 case 'effect': {
                     const itemId = infoItem.data('effect-uuid');
