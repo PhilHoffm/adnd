@@ -501,11 +501,6 @@ option[value=pspattack],
   border: 1px solid white;
 }
 
-.ability-score-row-com,
-.ability-score-row-hnr {
-  display: none;
-}
-
 .window-app {
   font-family: "Arial", "Sans-serif";
 }

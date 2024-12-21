@@ -2029,16 +2029,6 @@ export class ARSActor extends Actor {
                     Object.assign(abl, abl.fields);
                     break;
                 }
-                case 'com': {
-                    abl.fields = buildFields(key, ARS.comelinessTable[systemVariant], abl.value, [], 3);
-                    Object.assign(abl, abl.fields);
-                    break;
-                }
-                case 'hnr': {
-                    abl.fields = buildFields(key, ARS.honorTable[systemVariant], abl.value, [], 3);
-                    Object.assign(abl, abl.fields);
-                    break;
-                }
                 default: {
                     console.log(`Unknown ability type ${key}`);
                     ui.notifications.error(`Unknown ability type ${key}`);

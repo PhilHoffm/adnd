@@ -3,7 +3,7 @@
     <legend>{{ localize "ARS.abilities" }}</legend>
     <table>
         {{#each system.abilities as |ability key|}}
-        <tr class="ability-score-row-{{key}}">
+        <tr>
             <td>
                 <div class="ability-label">
                     <label for="system.abilities.{{key}}.value" class="ability-score rollable ability-check" data-roll="d20"

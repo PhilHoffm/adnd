@@ -93,16 +93,6 @@ export class actorDataSchema extends arsBaseDataModel {
                     value: new fields.NumberField({ require: true, initial: 9, default: 10 }),
                     percent: new fields.NumberField({ require: true, initial: 0, default: 0 }),
                 }),
-                com: new fields.SchemaField({
-                    base: new fields.NumberField({ require: true, initial: 0, default: 10 }),
-                    value: new fields.NumberField({ require: true, initial: 9, default: 10 }),
-                    percent: new fields.NumberField({ require: true, initial: 0, default: 0 }),
-                }),
-                hnr: new fields.SchemaField({
-                    base: new fields.NumberField({ require: true, initial: 0, default: 10 }),
-                    value: new fields.NumberField({ require: true, initial: 9, default: 10 }),
-                    percent: new fields.NumberField({ require: true, initial: 0, default: 0 }),
-                }),
             }),
             saves: new fields.SchemaField({
                 paralyzation: new fields.SchemaField({

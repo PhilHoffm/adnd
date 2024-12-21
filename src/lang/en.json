@@ -74,11 +74,7 @@
             "str": "Strength",
             "strabbr": "Str",
             "wis": "Wisdom",
-            "wisabbr": "Wis",
-            "com": "Comeliness",
-            "comabbr": "Com",
-            "hnr": "Honor",
-            "hnrabbr": "Hnr"
+            "wisabbr": "Wis"
         },
         "actions": {
             "visibility": "Visibility",
