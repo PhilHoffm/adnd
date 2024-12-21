@@ -188,7 +188,7 @@
 
                         {{!-- weapons  --}}
                         {{#if actor.weapons.length}}
-                            <div class="vertical-bar{{#if (getViewState @root.actor.id "hudWeapons")}} collapsed{{/if}}" data-type="hudWeapons" title="{{localize "ARS.wpns"}}"><i class="fas fa-swords"></i></div>
+                            <div class="vertical-bar{{#if (getViewState @root.actor.id "hudWeapons")}} collapsed{{/if}}" data-type="hudWeapons" title="{{localize "ARS.weapons"}}"><i class="fas fa-swords"></i></div>
                             {{#each actor.weapons as |item id|}}
                                 {{#if item.notAmmo}}
                                     <li class="{{#if item.isRanged}}{{#if item.ammoCount}}hasAmmoLeft {{else}}noAmmoLeft {{/if}}{{/if}} mini-action item flexrow weapon-combat with-background-image{{#if (getViewState @root.actor.id "hudWeapons")}} collapsed{{/if}}"
