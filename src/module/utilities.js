@@ -3361,7 +3361,7 @@ export async function searchHelper(html, searchQuery, filter) {
  */
 export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
     const useInfoHelper = game.settings.get('ars', 'useInfoHelper');
-    debugger;
+
     if (!useInfoHelper) return;
 
     let tooltipTimeout;
@@ -3761,7 +3761,8 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                     break;
                 }
                 case 'item':
-                case 'spell': {
+                case 'spell':
+                case 'power': {
                     // const experimental = game.settings.get('ars', 'useExperimental');
                     // if (!experimental) return;
 
