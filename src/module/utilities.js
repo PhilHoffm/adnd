@@ -3419,7 +3419,7 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
             if (!changes || !changes.length) return '';
 
             return `
-                <tr><td colspan="2" class="ars-info-helper__subheader">Effects:</td></tr>
+                <tr><td colspan="2" class="ars-info-helper__subheader" style="padding: 5px !important;">Effects:</td></tr>
                 ${changes
                     .map(
                         (change) => `
@@ -3487,7 +3487,7 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
 
             return tooltipContent;
         };
-        const renderActions = async (infoItem, actionGroup) => {
+        const renderActions = async (infoItem, actionGroup, justRows) => {
             let tooltipContent = '';
             const sourceItemId = infoItem.data('sourceitem-uuid');
             const sourceObject = await fromUuid(sourceItemId);
@@ -3641,13 +3641,17 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                 actionRows += actionContent;
             }
 
-            tooltipContent = `
+            if (justRows) {
+                tooltipContent = actionRows;
+            } else {
+                tooltipContent = `
                 <div class="ars-info-helper">                   
                     <table class="ars-info-helper__table">
                         ${actionRows}
                     </table>
                 </div>
-            `;
+                `;
+            }
 
             return tooltipContent;
         };
@@ -3929,11 +3933,11 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
 
                     // actions
                     const actionGroups = item.actionGroups;
-                    let _actions = '';
+                    let actions = '';
                     if (actionGroups instanceof Map) {
                         for (const [groupId, groupData] of actionGroups.entries()) {
                             // Append the rendered actions for each action group
-                            _actions += await renderActions(infoItem, groupData);
+                            actions += await renderActions(infoItem, groupData, true);
                         }
                     } else {
                         console.warn('actionGroups is not a valid Map:', actionGroups);
@@ -3957,7 +3961,8 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                                                           
                                 ${sharedRows}
                                 ${itemSpecificRows}
-                                ${effectsRows}
+                                ${actions ? '<tr><td colspan="2"><hr style="margin: 8px 0;"></td></tr>' + actions : ''}
+                                ${effectsRows ? '<tr><td colspan="2"><hr style="margin: 8px 0;"></td></tr>' + effectsRows : ''}
                             </table>
                         </div>
                     `;
