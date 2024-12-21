@@ -501,32 +501,6 @@ option[value=pspattack],
   border: 1px solid white;
 }
 
-.mini-action {
-  transform: translateX(0);
-  opacity: 1;
-  transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out, width 0.3s ease-in-out;
-}
-
-.vertical-bar.collapsed {
-  width: 50px !important;
-  margin-right: 2px;
-  border-radius: 6px;
-  border: 1px solid rgb(56, 56, 56);
-}
-
-.mini-action.collapsed {
-  transform: translateX(-100%);
-  opacity: 0;
-  width: 0px !important;
-}
-
-.mini-hud-toggle {
-  float: right;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
 .window-app {
   font-family: "Arial", "Sans-serif";
 }
@@ -1407,13 +1381,18 @@ div.action-resource-trunc > select {
   flex-direction: column;
   text-align: center;
   overflow: hidden;
-  width: 20px; /* Width of the bar */
-  background-color: var(--ars_navy);
-  font-size: var(--font-size-12);
-  color: white; /* Text color */
+  background-color: var(--ars_purple_light2);
+  color: white;
+  width: 50px;
   height: 50px;
-  writing-mode: vertical-lr; /* Make text vertical */
-  transform: rotate(180deg); /* Flip text to be readable bottom to top */
+  border-radius: 6px;
+  border: 1px solid #636363;
+  font-size: var(--font-size-20);
+}
+.ars-combat-hud .action-buttons-menu .vertical-bar.collapsed {
+  background-color: var(--ars_purple_darker);
+  border-radius: 6px;
+  border: 1px solid rgb(56, 56, 56);
 }
 .ars-combat-hud .action-buttons-menu legend {
   color: white;
@@ -1432,7 +1411,7 @@ div.action-resource-trunc > select {
   word-wrap: break-word;
   border: 0.5px solid #fff;
   overflow: hidden;
-  border-radius: 5px;
+  border-radius: 6px;
 }
 .ars-combat-hud .action-buttons-menu .mini-action-button .memorization-slot {
   border: none;
@@ -1440,11 +1419,22 @@ div.action-resource-trunc > select {
 .ars-combat-hud .action-buttons-menu li.mini-action {
   height: 50px;
   width: 50px;
-  border-radius: 5px;
+  border-radius: 6px;
+  transform: translateX(0);
+  opacity: 1;
+  transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out, width 0.3s ease-in-out;
 }
 .ars-combat-hud .action-buttons-menu li.mini-action:hover, .ars-combat-hud .action-buttons-menu li.mini-action:focus {
   transform: scale(1.2);
   cursor: pointer;
+}
+.ars-combat-hud .action-buttons-menu .mini-action.collapsed {
+  transform: translateX(-100%);
+  opacity: 0;
+  width: 0px !important;
+}
+.ars-combat-hud .action-buttons-menu .mini-action.collapsed .action-name {
+  display: none !important;
 }
 .ars-combat-hud .action-buttons-menu .hud-mini-popup {
   background-color: black;
