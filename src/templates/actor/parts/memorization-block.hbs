@@ -37,7 +37,7 @@
                     </li>
                     <div class="ars_clps_container">
                         {{#each (lookup slotData.memslots level) as | memslot slotindex|}}
-                            <li class="memorization-slot item reveal-hidden flexrow{{#if memslot.cast}} memorization-used{{/if}}"
+                            <li class="memorization-slot item reveal-hidden flexrow{{#if memslot.cast}} memorization-used{{/if}} info-item"
                                 data-control-type="memorization" data-id="{{memslot.id}}" data-uuid="{{memslot.uuid}}"
                                 data-level="{{level}}" data-index="{{slotindex}}" data-type="{{spellType}}"
                                 data-owned="{{memslot.owned}}">

@@ -151,13 +151,24 @@
             flex-direction: column;
             text-align: center;
             overflow: hidden;
-            width: 20px; /* Width of the bar */
-            background-color: var(--ars_navy);
-            font-size: var(--font-size-12);
-            color: white; /* Text color */
+            background-color: var(--ars_purple_light2);
+            color: white;
+            width: 50px;
             height: 50px;
-            writing-mode: vertical-lr; /* Make text vertical */
-            transform: rotate(180deg); /* Flip text to be readable bottom to top */
+            border-radius: 6px;
+            border: 1px solid #636363;
+            font-size: var(--font-size-20);
+            cursor: pointer;
+        }
+
+        .vertical-bar:hover {
+            background-color: #918c8c !important;
+        }
+
+        .vertical-bar.collapsed {
+            background-color: var(--ars_purple_darker);
+            border-radius: 6px;
+            border: 1px solid rgb(56, 56, 56);
         }
 
         legend {
@@ -178,9 +189,7 @@
             word-wrap: break-word;
             border: 0.5px solid #fff;
             overflow: hidden;
-
-            border-radius: 5px;
-
+            border-radius: 6px;
             .memorization-slot {
                 border: none;
             }
@@ -189,12 +198,23 @@
         li.mini-action {
             height: 50px;
             width: 50px;
-            border-radius: 5px;
+            border-radius: 6px;
+            transform: translateX(0);
+            opacity: 1;
+            transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out, width 0.3s ease-in-out;
 
             &:hover,
             &:focus {
                 transform: scale(1.2);
                 cursor: pointer;
+            }
+        }
+        .mini-action.collapsed {
+            transform: translateX(-100%);
+            opacity: 0;
+            width: 0px !important;
+            .action-name {
+                display: none !important;
             }
         }
 
@@ -231,7 +251,7 @@
                 flex-wrap: wrap;
                 justify-content: left;
                 align-items: center;
-                gap: 1px;
+                // gap: 1px;
                 margin: auto;
                 list-style: none;
                 // background-color: $hud-background-color;

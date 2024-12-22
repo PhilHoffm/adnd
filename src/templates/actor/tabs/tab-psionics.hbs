@@ -212,7 +212,7 @@
                 <div class="item-controls"></div>
             </div>
             {{#each this}}
-            <li class="item flexrow reveal-hidden" data-id="{{this.id}}" data-type="{{this.type}}" style="height: 25px;">
+            <li class="item flexrow reveal-hidden info-item" data-id="{{this.id}}" data-type="{{this.type}}" data-uuid="{{this.uuid}}" style="height: 25px;">
 
                 {{!-- init/image --}}
                 {{#if (and @root.actor.needsInitiative @root.game.ars.config.settings.initiativeUseSpeed)}}

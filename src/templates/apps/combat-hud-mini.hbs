@@ -32,8 +32,9 @@
                 {{#if actor.flags.ars.attacksPerRoundTracking.remainingAttacks}}
                     <div class="mini-hud-attack-track">
                         #Attk: {{actor.flags.ars.attacksPerRoundTracking.remainingAttacks}}
-                    </div>                    
+                    </div>
                 {{/if}}
+
             </div>
         </div>
 
@@ -71,7 +72,7 @@
                         {{#if (or actor.needsInitiative actor.initiativeActive)}}
 
                             {{!-- bar separator --}}
-                            <div class="vertical-bar">{{localize "ARS.initiative"}}</div>
+                            <div class="vertical-bar" title="{{localize "ARS.initiative"}}"><i class="fa-solid fa-dice-d10"></i></div>
 
                             {{!-- roll initiative --}}
                             {{#if actor.needsInitiative}}
@@ -124,9 +125,9 @@
                             {{/each}}
                         {{/if}} --}}
                         {{#if actor.actionGroups.size}}
-                            <div class="vertical-bar">{{localize "ARS.actions.actionsTitle"}}</div>
+                            <div class="vertical-bar{{#if (getViewState @root.actor.id "hudActions")}} collapsed{{/if}}" data-type="hudActions" title="{{localize "ARS.actions.actionsTitle"}}"><i class="fas fa-bolt"></i></i></div>
                             {{#each (mapToArray actor.actionGroups) as |actionGroup|}}
-                                <li class="actionCard-rollV2 {{#if actionGroup.hasResource}}{{#if actionGroup.hasUses}}hasCharges {{else}}noCharges {{/if}}{{/if}} mini-action action-header with-background-image flexrow"
+                                <li class="actionCard-rollV2 {{#if actionGroup.hasResource}}{{#if actionGroup.hasUses}}hasCharges {{else}}noCharges {{/if}}{{/if}} mini-action action-header with-background-image flexrow{{#if (getViewState @root.actor.id "hudActions")}} collapsed{{/if}}"
                                     data-action-group="{{actionGroup.name}}"
                                     data-sourceitem-uuid="{{actionGroup.source.uuid}}"
                                     data-tooltip="{{actionGroup.name}}" data-action-group-id="{{actionGroup.id}}"
@@ -159,7 +160,7 @@
                         {{/if}} --}}
 
                         {{#if actor.hasActionItems}}
-                            <div class="vertical-bar">{{localize "ARS.actions.actionItems"}}</div>
+                            <div class="vertical-bar{{#if (getViewState @root.actor.id "hudItems")}} collapsed{{/if}}" data-type="hudItems" title="{{localize "ARS.actions.actionItems"}}"><i class="fas fa-treasure-chest"></i></div>
                             {{#each actor.items as |item id|}}
                                 {{#if item.actionGroups.size}}
                                     {{#each (mapToArray item.actionGroups) as |actionGroup|}}
@@ -167,7 +168,7 @@
 
                                             {{!-- #psionic --}}
                                             {{#if (isfalse actionGroup.isPsionic)}}
-                                                <li class="actionCard-rollV2 {{#if actionGroup.hasResource}}{{#if actionGroup.hasUses}}hasCharges {{else}}noCharges {{/if}}{{/if}} mini-action action-header with-background-image flexrow"
+                                                <li class="actionCard-rollV2 {{#if actionGroup.hasResource}}{{#if actionGroup.hasUses}}hasCharges {{else}}noCharges {{/if}}{{/if}} mini-action action-header with-background-image flexrow{{#if (getViewState @root.actor.id "hudItems")}} collapsed{{/if}}"
                                                     data-sourceitem-uuid="{{actionGroup.source.uuid}}"
                                                     data-action-group-id="{{actionGroup.id}}"
                                                     data-tooltip="{{actionGroup.name}}"
@@ -187,10 +188,10 @@
 
                         {{!-- weapons  --}}
                         {{#if actor.weapons.length}}
-                            <div class="vertical-bar">{{localize "ARS.wpns"}}</div>
+                            <div class="vertical-bar{{#if (getViewState @root.actor.id "hudWeapons")}} collapsed{{/if}}" data-type="hudWeapons" title="{{localize "ARS.weapons"}}"><i class="fas fa-swords"></i></div>
                             {{#each actor.weapons as |item id|}}
                                 {{#if item.notAmmo}}
-                                    <li class="{{#if item.isRanged}}{{#if item.ammoCount}}hasAmmoLeft {{else}}noAmmoLeft {{/if}}{{/if}} mini-action item flexrow weapon-combat with-background-image"
+                                    <li class="{{#if item.isRanged}}{{#if item.ammoCount}}hasAmmoLeft {{else}}noAmmoLeft {{/if}}{{/if}} mini-action item flexrow weapon-combat with-background-image{{#if (getViewState @root.actor.id "hudWeapons")}} collapsed{{/if}}"
                                         data-control-type="weapon" data-id="{{item.id}}" data-type="{{item.type}}"
                                         data-tooltip="{{item.name}}" style="background-image: url('{{item.img}}')">
                                         <div class="mini-action-button action-name rollable flexrow chatCard-roll"
@@ -203,9 +204,9 @@
 
                         {{!-- skills --}}
                         {{#if actor.skills.length}}
-                            <div class="vertical-bar">{{localize "ARS.skills"}}</div>
+                            <div class="vertical-bar{{#if (getViewState @root.actor.id "hudSkills")}} collapsed{{/if}}" data-type="hudSkills" title="{{localize "ARS.skills"}}"><i class="fas fa-fist-raised"></i></div>
                             {{#each actor.skills as |item id|}}
-                                <li class="mini-action item with-background-image" data-id="{{item.id}}"
+                                <li class="mini-action item with-background-image{{#if (getViewState @root.actor.id "hudSkills")}} collapsed{{/if}}" data-id="{{item.id}}"
                                     data-type="{{item.type}}" data-tooltip="{{item.name}}"
                                     style="background-image: url('{{item.img}}')">
                                     <div class="mini-action-button action-name rollable chatCard-roll">{{item.name}}
@@ -216,9 +217,9 @@
 
                          {{!-- powers --}}
                         {{#if actor.powers.length}}
-                            <div class="vertical-bar">{{localize "ARS.power"}}</div>
+                            <div class="vertical-bar{{#if (getViewState @root.actor.id "hudPowers")}} collapsed{{/if}}" data-type="hudPowers" title="{{localize "ARS.power"}}"><i class="fas fa-head-side-brain"></i></div>
                             {{#each actor.powers as |item id|}}
-                                <li class="mini-action item with-background-image" data-id="{{item.id}}"
+                                <li class="mini-action item with-background-image{{#if (getViewState @root.actor.id "hudPowers")}} collapsed{{/if}}" data-id="{{item.id}}"
                                     data-type="{{item.type}}" data-tooltip="{{item.name}}"
                                     style="background-image: url('{{item.img}}')">
                                     <div class="mini-action-button action-name rollable chatCard-roll">{{item.name}}
@@ -229,13 +230,13 @@
 
                         {{!-- spells --}}
                         {{#if actor.hasSpellSlots}}
-                            <div class="vertical-bar">{{localize "ARS.spells"}}</div>
+                            <div class="vertical-bar{{#if (getViewState @root.actor.id "hudSpells")}} collapsed{{/if}}" data-type="hudSpells" title="{{localize "ARS.spells"}}"><i class="fas fa-book-reader"></i></div>
                             {{#each system.memorizations as |slotData spellType|}}
                                 {{#each slotData.spellslots.value as |slotCount level| }}
                                     {{#if slotCount}}
                                         {{#each (lookup slotData.memslots level) as | memslot slotindex|}}
                                             {{#if memslot.id}}
-                                                <li class="{{#if memslot.cast}}memorization-used {{/if}}mini-action item with-background-image memorization-slot flexrow"
+                                                <li class="{{#if memslot.cast}}memorization-used {{/if}}mini-action item with-background-image memorization-slot flexrow{{#if (getViewState @root.actor.id "hudSpells")}} collapsed{{/if}}"
                                                     data-control-type="memorization" data-uuid="{{memslot.uuid}}"
                                                     data-id="{{memslot.id}}" data-level="{{level}}"
                                                     data-index="{{slotindex}}" data-type="{{spellType}}"

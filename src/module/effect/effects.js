@@ -1098,6 +1098,7 @@ export async function manageEffectExpirations(worldTime) {
  * @returns {Array}
  */
 export function getActiveEffects(sourceItem = undefined) {
+
     // let activeEffects = [];
     console.log('effects.js getActiveEffects', this, { sourceItem });
     let activeEffects = this.effects.filter((effect) => !effect.disabled && !effect.isSuppressed);

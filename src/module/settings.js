@@ -902,6 +902,19 @@ export const registerSystemSettings = function () {
         },
     });
 
+    // hidden setting - s.g.
+    game.settings.register('ars', 'useHudToggleKey', {
+        name: 'Augmented HUD Launch',
+        hint: 'Hold Shift and Select to open the minihud.',
+        scope: 'world',
+        config: false,
+        default: false,
+        type: Boolean,
+        default: false,
+        onChange: (value) => {
+        },
+    });
+
     //const debugMode = game.settings.get("ars", "debugMode");
     game.settings.register('ars', 'debugMode', {
         name: 'SETTINGS.debugMode',
