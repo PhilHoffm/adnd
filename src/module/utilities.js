@@ -3536,7 +3536,7 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                 // Start with the action type, name, and misc
                 let actionContent = `
                     <tr class="ars-info-helper__wrapper">
-                        <td class="ars-info-helper__header">${cap(name)}</td>
+                        <td class="ars-info-helper__header">${type.toUpperCase()} : ${cap(name)}</td>
                         <td class="ars-info-helper__label image main-image">
                             ${img ? `<img src="${img}" class="tooltip-image">` : ''}
                         </td>                                                                
@@ -3937,9 +3937,16 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                     const actionGroups = item.actionGroups;
                     let actions = '';
                     if (actionGroups instanceof Map) {
+                        let index = 0;
+                        const size = actionGroups.size; // Total number of groups
+
                         for (const [groupId, groupData] of actionGroups.entries()) {
-                            // Append the rendered actions for each action group
                             actions += await renderActions(infoItem, groupData, true);
+
+                            // Add the trailing row if it's not the last group
+                            if (++index < size) {
+                                actions += `<tr><td colspan="2"><hr style="margin: 8px 0;"></td></tr>`;
+                            }
                         }
                     } else {
                         console.warn('actionGroups is not a valid Map:', actionGroups);
@@ -3963,7 +3970,7 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                                                           
                                 ${sharedRows}
                                 ${itemSpecificRows}
-                                ${actions ? '<tr><td colspan="2"><hr style="margin: 8px 0;"></td></tr>' + actions : ''}
+                                ${actions ? `<tr><td colspan="2"><hr style="margin: 8px 0;"></td></tr>` + actions : ''}
                                 ${effectsRows ? '<tr><td colspan="2"><hr style="margin: 8px 0;"></td></tr>' + effectsRows : ''}
                             </table>
                         </div>
