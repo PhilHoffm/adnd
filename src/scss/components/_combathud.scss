@@ -158,6 +158,11 @@
             border-radius: 6px;
             border: 1px solid #636363;
             font-size: var(--font-size-20);
+            cursor: pointer;
+        }
+
+        .vertical-bar:hover {
+            background-color: #918c8c !important;
         }
 
         .vertical-bar.collapsed {

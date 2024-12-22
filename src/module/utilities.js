@@ -3361,6 +3361,7 @@ export async function searchHelper(html, searchQuery, filter) {
  */
 export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
     const useInfoHelper = game.settings.get('ars', 'useInfoHelper');
+
     if (!useInfoHelper) return;
 
     let tooltipTimeout;
@@ -3418,7 +3419,7 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
             if (!changes || !changes.length) return '';
 
             return `
-                <tr><td colspan="2" class="ars-info-helper__subheader">Effects:</td></tr>
+                <tr><td colspan="2" class="ars-info-helper__subheader" style="padding: 5px !important;">Effects:</td></tr>
                 ${changes
                     .map(
                         (change) => `
@@ -3486,7 +3487,7 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
 
             return tooltipContent;
         };
-        const renderActions = async (infoItem, actionGroup) => {
+        const renderActions = async (infoItem, actionGroup, justRows) => {
             let tooltipContent = '';
             const sourceItemId = infoItem.data('sourceitem-uuid');
             const sourceObject = await fromUuid(sourceItemId);
@@ -3535,7 +3536,7 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                 // Start with the action type, name, and misc
                 let actionContent = `
                     <tr class="ars-info-helper__wrapper">
-                        <td class="ars-info-helper__header">${cap(name)}</td>
+                        <td class="ars-info-helper__header">${cap(type)} : ${cap(name)}</td>
                         <td class="ars-info-helper__label image main-image">
                             ${img ? `<img src="${img}" class="tooltip-image">` : ''}
                         </td>                                                                
@@ -3640,13 +3641,17 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                 actionRows += actionContent;
             }
 
-            tooltipContent = `
+            if (justRows) {
+                tooltipContent = actionRows;
+            } else {
+                tooltipContent = `
                 <div class="ars-info-helper">                   
                     <table class="ars-info-helper__table">
                         ${actionRows}
                     </table>
                 </div>
-            `;
+                `;
+            }
 
             return tooltipContent;
         };
@@ -3658,6 +3663,8 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
         // Delay showing the tooltip
         tooltipTimeout = setTimeout(async () => {
             let tooltipContent;
+
+            $('.ars-info-helper').remove();
 
             switch (type) {
                 case 'effect': {
@@ -3759,9 +3766,9 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                     tooltipContent = await renderActions(infoItem);
                     break;
                 }
-                case 'item': {
-                    // const experimental = game.settings.get('ars', 'useExperimental');
-                    // if (!experimental) return;
+                case 'item':
+                case 'spell':
+                case 'power': {
 
                     const itemId = infoItem.data('uuid');
                     const item = await fromUuid(itemId);
@@ -3926,11 +3933,18 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
 
                     // actions
                     const actionGroups = item.actionGroups;
-                    let _actions = '';
+                    let actions = '';
                     if (actionGroups instanceof Map) {
+                        let index = 0;
+                        const size = actionGroups.size; // Total number of groups
+
                         for (const [groupId, groupData] of actionGroups.entries()) {
-                            // Append the rendered actions for each action group
-                            _actions += await renderActions(infoItem, groupData);
+                            actions += await renderActions(infoItem, groupData, true);
+
+                            // Add the trailing row if it's not the last group
+                            if (++index < size) {
+                                actions += `<tr><td colspan="2"><hr style="margin: 8px 0;"></td></tr>`;
+                            }
                         }
                     } else {
                         console.warn('actionGroups is not a valid Map:', actionGroups);
@@ -3954,7 +3968,8 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                                                           
                                 ${sharedRows}
                                 ${itemSpecificRows}
-                                ${effectsRows}
+                                ${actions ? `<tr><td colspan="2"><hr style="margin: 8px 0;"></td></tr>` + actions : ''}
+                                ${effectsRows ? '<tr><td colspan="2"><hr style="margin: 8px 0;"></td></tr>' + effectsRows : ''}
                             </table>
                         </div>
                     `;
