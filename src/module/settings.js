@@ -902,6 +902,20 @@ export const registerSystemSettings = function () {
         },
     });
 
+    game.settings.register('ars', 'useComeliness', {
+        name: 'Enable Comeliness',
+        hint: 'Enable additional Comeliness Ability - using rules from UA.',
+        scope: 'world',
+        config: false,
+        default: false,
+        restricted: true,
+        requiresReload: true,
+        type: Boolean,
+        onChange: (useComeliness) => {
+            CONFIG.ARS.settings.useComeliness = useComeliness;
+        },
+    });
+
     // hidden setting - s.g.
     game.settings.register('ars', 'useHudToggleKey', {
         name: 'Augmented HUD Launch',

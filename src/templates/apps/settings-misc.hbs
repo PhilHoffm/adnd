@@ -79,6 +79,17 @@
                     }}</p>
             </div>
 
+            {{!-- comeliness --}}
+            <div class='form-group'>
+                <label>{{localize 'Enable Comeliness'}}</label>
+                <div class='form-fields'>
+                    <input type='checkbox' name='useComeliness' data-dtype='Boolean' {{checked useComeliness}} />
+                </div>
+                <p class='notes'>{{localize
+                    'Enable additional Comeliness Ability - using rules from UA.'
+                    }}</p>
+            </div>
+
         </fieldset>
 
         <button type='submit' name='submit'><i class='fas fa-save'></i>{{localize 'Submit'}}</button>

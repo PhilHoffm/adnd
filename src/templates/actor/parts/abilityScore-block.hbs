@@ -4,7 +4,7 @@
     <table>
         {{#each system.abilities as |ability key|}}
 
-        <tr class="ability-score-row-{{key}}">
+        <tr class="ability-score-row-{{key}} {{#if (and (not @root.config.settings.useComeliness) (eq key 'com'))}}comeliness-disabled{{/if}}">
             <td>
                 <div class="ability-label">
                     <label for="system.abilities.{{key}}.value" class="ability-score rollable ability-check" data-roll="d20"
