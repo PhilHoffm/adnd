@@ -1,3 +1,6 @@
+
+import { ARS } from './config.js';
+
 /**
  *
  * Handlebars helpers
@@ -453,4 +456,14 @@ export default function () {
         if (!a) return true;
         else return false;
     });
-} // end default function
+
+    // Register the helper
+    Handlebars.registerHelper('getComeliness', function (value) {
+
+        const comelinessValue = ARS.comelinessTable[0][value];
+        if (comelinessValue) {
+            return comelinessValue[1];
+        }
+        return 'Unknown';
+    });
+}

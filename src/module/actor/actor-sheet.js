@@ -99,7 +99,6 @@ export class ARSActorSheet extends ActorSheet {
             config: CONFIG.ARS,
             const: CONST,
             game: game,
-
             enrichedBiography: await TextEditor.enrichHTML(this.object.system.details.biography.value, { async: true }),
             actor: this.object,
             token: this.token,
