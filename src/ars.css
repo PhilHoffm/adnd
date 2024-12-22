@@ -457,7 +457,7 @@ option[value=pspattack],
 .ars-info-helper__header {
   text-align: left;
   min-width: 110px;
-  font-size: 14px;
+  font-size: 18px;
   background-color: transparent;
 }
 .ars-info-helper__label, .ars-info-helper__value, .ars-info-helper__change {
@@ -1388,6 +1388,10 @@ div.action-resource-trunc > select {
   border-radius: 6px;
   border: 1px solid #636363;
   font-size: var(--font-size-20);
+  cursor: pointer;
+}
+.ars-combat-hud .action-buttons-menu .vertical-bar:hover {
+  background-color: #918c8c !important;
 }
 .ars-combat-hud .action-buttons-menu .vertical-bar.collapsed {
   background-color: var(--ars_purple_darker);

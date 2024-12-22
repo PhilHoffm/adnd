@@ -3536,7 +3536,7 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                 // Start with the action type, name, and misc
                 let actionContent = `
                     <tr class="ars-info-helper__wrapper">
-                        <td class="ars-info-helper__header">${type.toUpperCase()} : ${cap(name)}</td>
+                        <td class="ars-info-helper__header">${cap(type)} : ${cap(name)}</td>
                         <td class="ars-info-helper__label image main-image">
                             ${img ? `<img src="${img}" class="tooltip-image">` : ''}
                         </td>                                                                
@@ -3769,8 +3769,6 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                 case 'item':
                 case 'spell':
                 case 'power': {
-                    // const experimental = game.settings.get('ars', 'useExperimental');
-                    // if (!experimental) return;
 
                     const itemId = infoItem.data('uuid');
                     const item = await fromUuid(itemId);
