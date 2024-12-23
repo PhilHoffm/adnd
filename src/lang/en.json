@@ -76,9 +76,7 @@
             "wis": "Wisdom",
             "wisabbr": "Wis",
             "com": "Comeliness",
-            "comabbr": "Com",
-            "hnr": "Honor",
-            "hnrabbr": "Hnr"
+            "comabbr": "Com"
         },
         "actions": {
             "visibility": "Visibility",
@@ -503,6 +501,10 @@
         "hit": "Hit",
         "hitdice": "Hit Dice",
         "hitpoints": "Current Hit Points",
+        "honor": {
+            "hnr": "Honor",
+            "hnrabbr": "Hnr"
+        },
         "hp": "HP",
         "hpbase": "Base HP",
         "hpCalculation": "HP Calculation",

@@ -98,11 +98,6 @@ export class actorDataSchema extends arsBaseDataModel {
                     value: new fields.NumberField({ require: true, initial: 9, default: 10 }),
                     percent: new fields.NumberField({ require: true, initial: 0, default: 0 }),
                 }),
-                hnr: new fields.SchemaField({
-                    base: new fields.NumberField({ require: true, initial: 0, default: 10 }),
-                    value: new fields.NumberField({ require: true, initial: 9, default: 10 }),
-                    percent: new fields.NumberField({ require: true, initial: 0, default: 0 }),
-                }),
             }),
             saves: new fields.SchemaField({
                 paralyzation: new fields.SchemaField({
@@ -268,6 +263,12 @@ export class actorDataSchema extends arsBaseDataModel {
                 }),
                 size: new fields.StringField({ initial: 'medium', default: 'medium' }),
                 identified: new fields.BooleanField({ default: false }),
+                hnr: new fields.SchemaField({
+                    base: new fields.NumberField({ require: true, initial: 0, default: 0 }),
+                    value: new fields.NumberField({ require: true, initial: 0, default: 0 }),
+                    min: new fields.NumberField({ require: true, initial: 0, default: 0 }),
+                    max: new fields.NumberField({ require: true, initial: 0, default: 0 }),
+                }),
             }),
             details: new fields.SchemaField({
                 biography: new fields.SchemaField({

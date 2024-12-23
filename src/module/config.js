@@ -308,8 +308,7 @@ ARS.abilities = {
     con: 'ARS.abilityTypes.con',
     int: 'ARS.abilityTypes.int',
     wis: 'ARS.abilityTypes.wis',
-    com: 'ARS.abilityTypes.com',
-    hnr: 'ARS.abilityTypes.hnr',
+    com: 'ARS.abilityTypes.com'
 };
 ARS.abilityTypes = {
     none: 'ARS.abilityTypes.none',
@@ -320,7 +319,6 @@ ARS.abilityTypes = {
     wis: 'ARS.abilityTypes.wis',
     cha: 'ARS.abilityTypes.cha',
     com: 'ARS.abilityTypes.com',
-    hnr: 'ARS.abilityTypes.hnr',
 };
 
 ARS.abilitiesShort = {
@@ -331,7 +329,6 @@ ARS.abilitiesShort = {
     wis: 'ARS.abilityTypes.wisabbr',
     cha: 'ARS.abilityTypes.chaabbr',
     com: 'ARS.abilityTypes.comabbr',
-    hnr: 'ARS.abilityTypes.hnrabbr',
 };
 ARS.armorTypes = {
     armor: 'ARS.armorTypes.armor',
@@ -1976,44 +1973,10 @@ const comeliness = {
     ]
 };
 
-const honor = {
-    0: [''],
-    1: [''],
-    2: [''],
-    3: [''],
-    4: [''],
-    5: [''],
-    6: [''],
-    7: [''],
-    8: [''],
-    9: [''],
-    10: [''],
-    11: [''],
-    12: [''],
-    13: [''],
-    14: [''],
-    15: [''],
-    16: [''],
-    17: [''],
-    18: [''],
-    19: [''],
-    20: [''],
-    21: [''],
-    22: [''],
-    23: [''],
-    24: [''],
-    25: [''],
-};
-
 ARS.comelinessTable = {
     [0]: comeliness,
     [1]: comeliness,
     [2]: comeliness,
-};
-ARS.honorTable = {
-    [0]: honor,
-    [1]: honor,
-    [2]: honor,
 };
 
 ARS.saveArrayMap = {
