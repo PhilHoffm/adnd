@@ -177,10 +177,17 @@ export class ARSItem extends Item {
                             capacityCarried += parseFloat(subItem.capacity.value) || 0.0;
                         }
                     } else {
-                        console.warn(
-                            `Dropped ${carried.name}(${carried.uuid}/${carried.id}) from ${this?.actor?.name} in ${this.name}, could not find it.`
-                        );
-                        removedItems.push(carried.id);
+                        // for now we ignore osric compendium entries
+                        let packName = this?.actor?.pack ?? null;
+                        // if (!packName) packName = this?.pack;
+                        if (packName && packname.startsWith('osric-compendium.')) {
+                            // Do nothing
+                        } else {
+                            console.warn(
+                                `Dropped ${carried.name}(${carried.uuid}/${carried.id}) from ${this?.actor?.name} in ${this.name}, could not find it.`
+                            );
+                            removedItems.push(carried.id);
+                        }
                     }
                 } catch (err) {
                     // error, this happens due to sequencing. game.items and

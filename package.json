@@ -1,6 +1,6 @@
 {
   "name": "ars",
-  "version": "2024.12.20",
+  "version": "2024.12.22",
   "description": "CSS compiler for the ars",
   "scripts": {
     "build": "gulp",
