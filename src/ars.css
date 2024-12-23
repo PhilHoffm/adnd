@@ -2402,7 +2402,7 @@ th.npc-data-label {
   font-weight: normal;
   text-align: center;
   border: 2px solid black;
-  border-radius: 12px;
+  border-radius: 12px !important;
   padding: 2px;
   grid-row-start: 1;
   grid-column-start: 2;
@@ -4255,6 +4255,9 @@ button.chatCard-button.bulk {
   margin-top: 3px;
   margin-right: 5px;
   margin-bottom: 5px;
+}
+.sidebar-tab .party-tracker .party-members span.label-magic-exp {
+  float: right;
 }
 .sidebar-tab .party-tracker .party-logs {
   padding: 5px;

@@ -122,7 +122,7 @@
 
             {{!-- Proficiencies Tab --}}
             <div class="tab proficiencies" data-group="primary" data-tab="proficiencies">
-                <div class="proficiencies-block">
+                <div class="proficiencies-block info-helper-enabled" data-info-type="item">
                     {{> "systems/ars/templates/actor/parts/itemsByTypeList-block.hbs" tab="proficiencies" itemsByTypeList=config.academicTypes}}
                 </div>
                 <div class="skill-block info-helper-enabled" data-info-type="skill">
@@ -142,7 +142,6 @@
 
             </div>
             {{!-- end details Tab --}}
-
 
             {{!-- Description/Notes Tab--}}
             <div class="tab description" data-group="primary" data-tab="description">

@@ -3923,7 +3923,7 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                         ${addRow('XP', xp, playerHide)}
                         ${addRow(
                             'Cost',
-                            `${cost.value || ''} ${cost.currency || ''}`.trim(),
+                            `${cost?.value || ''} ${cost?.currency || ''}`.trim(),
                             playerHide
                         )}                        
                     `;

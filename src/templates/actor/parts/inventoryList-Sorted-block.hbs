@@ -29,14 +29,11 @@
         <select class="sel_inventory_filter adv_search_control" title="Filter Inventory">
             {{selectOptions config.gearSearchFilters selected=value localize=true}}
         </select>
-        <input class="txt_inventory_search adv_search_control" type="text" placeholder="Search"
-            title="Search Inventory" />
-        {{#if @root.game.ars.config.settings.useExperimental}}
-            <div class="total-magic-exp player-hide" style="float: right">
-                Magic Exp: <input class="" style="width: 100px; background: #ccc; point-events: none;" readonly
-                    type="text" placeholder="Search" title="Search Inventory" value="{{actor.totalMagicExp}}" />
-            </div>
-        {{/if}}
+        <input class="txt_inventory_search adv_search_control" type="text" placeholder="Search" title="Search Inventory" />
+
+        <div class="total-magic-exp player-hide" style="float: right">
+            <b>Magic Exp:</b> {{actor.totalMagicExp}}
+        </div>
     </div>
 
     {{!-- inventory list --}}
@@ -53,12 +50,12 @@
                 </div>
             </div>
             {{#if isGM}}
-                <div class="item-boolean" data-tooltip="{{localize " ARS.magic"}}">
-                    <i class="fa-solid fa-wand-magic-sparkles"></i>
-                </div>
-                <div class="item-boolean" data-tooltip="{{localize " ARS.identification"}}">
-                    <i class="fas fa-eye"></i>
-                </div>
+            <div class="item-boolean" data-tooltip="{{localize " ARS.magic"}}">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+            <div class="item-boolean" data-tooltip="{{localize " ARS.identification"}}">
+                <i class="fas fa-eye"></i>
+            </div>
             {{/if}}
             <div class="medium-field"><i class="fas fa-hashtag"></i></div>
             <div class="medium-field"><i class="fas fa-weight-hanging"></i></div>
@@ -68,11 +65,11 @@
         </div>
 
         {{#each actor.inventoryItems as |item id|}}
-            {{#if item.containedIn}}
-            {{else}}
-                {{> "systems/ars/templates/actor/parts/inventoryList-item.hbs" looting=../looting isGM=@root.isGM item=item
-                config=@root.config}}
-            {{/if}}
+        {{#if item.containedIn}}
+        {{else}}
+        {{> "systems/ars/templates/actor/parts/inventoryList-item.hbs" looting=../looting isGM=@root.isGM item=item
+        config=@root.config}}
+        {{/if}}
         {{/each}}
     </div>
     <div class="general-footer"></div>

@@ -25,17 +25,15 @@
                 {{localize "ARS.abilityTypes.wisabbr"}}: <a data-ability="wis">{{member.system.abilities.wis.value}}</a>,
                 {{localize "ARS.abilityTypes.chaabbr"}}: <a data-ability="cha">{{member.system.abilities.cha.value}}</a>
             </div>
-
-            {{#if (or @root.game.ars.config.settings.useComeliness @root.game.ars.config.settings.useHonor)}}
             <div class="member-stats abilities text-trunc member-stats-wrapper more-stats">
                 {{#if @root.game.ars.config.settings.useComeliness}}
-                {{localize "ARS.abilityTypes.comabbr"}}: <a data-ability="com">{{member.system.abilities.com.value}}</a>,
+                {{localize "ARS.abilityTypes.comabbr"}}: <a data-ability="com">{{member.system.abilities.com.value}}</a>{{#if @root.game.ars.config.settings.useHonor}},{{/if}}
                 {{/if}}
                 {{#if @root.game.ars.config.settings.useHonor}}
                 {{localize "ARS.honor.hnrabbr"}}: <a class="hnr">{{member.system.attributes.hnr.value}}</a>
                 {{/if}}
+                <span class="label-magic-exp">Magic Exp: {{member.totalMagicExp}}</span>
             </div>
-            {{/if}}
 
             {{!-- classes and experience until level --}}
             <div class="member-stats-wrapper more-stats">
