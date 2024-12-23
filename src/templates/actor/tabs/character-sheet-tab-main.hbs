@@ -40,8 +40,16 @@
                 {{selectOptions config.sizeTypes selected=system.attributes.size localize=true}}
             </select>
             <div>
+                {{#if @root.config.settings.useHonor}}
+                <label>{{ localize "ARS.honor.hnr" }}</label>
+                {{/if}}
             </div>
+
+            {{!-- honor --}}
             <div style="flex-grow:2;">
+                {{#if @root.config.settings.useHonor}}
+                <input type="number" name="system.attributes.hnr.value" value="{{system.attributes.hnr.value}}" data-dtype="Number" />
+                {{/if}}
             </div>
         </div>
     </div>

@@ -323,7 +323,7 @@ export class PartySidebar extends SidebarTab {
             btnPartyInventory = html.find('.btn-launch-party-inventory'),
             btnPartyAward = html.find('.btn-awards'),
             btnRolls = html.find('.btn-rolls'),
-            cardAbilityLinks = html.find('.member-stats.abilities a'),
+            cardAbilityLinks = html.find('.member-stats.abilities a').not('.hnr'),
             moreStatsState = localStorage.getItem('moreStats') === 'true';
 
         // annoying ass, full page re-render foundry bullshit, stop whacking state
