@@ -277,7 +277,8 @@ Hooks.once('init', async function () {
         useInfoHelper: game.settings.get('ars', 'useInfoHelper'),
         useExperimental: game.settings.get('ars', 'useExperimental'),
         useAscendingAC: game.settings.get('ars', 'useAscendingAC'),
-        useComeliness: game.settings.get('ars', 'useComeliness')
+        useComeliness: game.settings.get('ars', 'useComeliness'),
+        useHonor: game.settings.get('ars', 'useHonor')
     };
     // set this setting dependant on variant type
     // game.settings.settings.get("ars.useArmorDamage").config = CONFIG.ARS.settings.systemVariant == '2';

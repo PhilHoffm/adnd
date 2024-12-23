@@ -90,6 +90,17 @@
                     }}</p>
             </div>
 
+            {{!-- honor --}}
+            <div class='form-group'>
+                <label>{{localize 'Honor'}}</label>
+                <div class='form-fields'>
+                    <input type='checkbox' name='useHonor' data-dtype='Boolean' {{checked useHonor}} />
+                </div>
+                <p class='notes'>{{localize
+                    'Enable additional Honor Ability - OA.'
+                    }}</p>
+            </div>
+
         </fieldset>
 
         <button type='submit' name='submit'><i class='fas fa-save'></i>{{localize 'Submit'}}</button>

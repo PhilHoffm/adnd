@@ -599,10 +599,8 @@ option[value='pspattack'],
 }
 
 // #endregion
-.ability-score-row-com.comeliness-disabled {
-    display: none;
-}
 
-.ability-score-row-hnr {
-//    display: none;
+.ability-score-row-com.comeliness-disabled,
+.ability-score-row-hnr.honor-disabled {
+    display: none;
 }

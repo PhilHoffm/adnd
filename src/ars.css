@@ -501,11 +501,8 @@ option[value=pspattack],
   border: 1px solid white;
 }
 
-.ability-score-row-com.comeliness-disabled {
-  display: none;
-}
-
-.ability-score-row-hnr {
+.ability-score-row-com.comeliness-disabled,
+.ability-score-row-hnr.honor-disabled {
   display: none;
 }
 

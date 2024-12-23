@@ -28,6 +28,7 @@ export class ARSSettingsMisc extends FormApplication {
             useExperimental: await game.settings.get('ars', 'useExperimental'),
             useAscendingAC: await game.settings.get('ars', 'useAscendingAC'),
             useComeliness: await game.settings.get('ars', 'useComeliness'),
+            useHonor: await game.settings.get('ars', 'useHonor'),
         });
 
         return data;

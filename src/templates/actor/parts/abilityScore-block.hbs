@@ -3,8 +3,7 @@
     <legend>{{ localize "ARS.abilities" }}</legend>
     <table>
         {{#each system.abilities as |ability key|}}
-
-        <tr class="ability-score-row-{{key}} {{#if (and (not @root.config.settings.useComeliness) (eq key 'com'))}}comeliness-disabled{{/if}}">
+        <tr class="ability-score-row-{{key}}{{#if (and (not @root.config.settings.useComeliness) (eq key 'com'))}} comeliness-disabled{{/if}}">
             <td>
                 <div class="ability-label">
                     <label for="system.abilities.{{key}}.value" class="ability-score rollable ability-check" data-roll="d20"
@@ -48,6 +47,21 @@
             </td>
         </tr>
         {{/each}}
+
+        {{!-- honor --}}
+        {{#if @root.config.settings.useHonor}}
+        <tr class="ability-score-row-hnr">
+            <td>
+                <div class="ability-label">
+                    <label for="system.attributes.hnr.value" class="ability-score" data-ability-type="{{ localize "ARS.honor.hnr" }}"
+                        data-label="{{ localize "ARS.honor.hnr" }}">{{ localize "ARS.honor.hnrabbr" }}</label>
+                </div>
+                <div class="ability-score">
+                    <input type="number" name="system.attributes.hnr.value" value="{{system.attributes.hnr.value}}" data-dtype="Number" />
+                </div>
+            </td>
+        </tr>
+        {{/if}}
     </table>
 </fieldset>
 {{!-- end ability scores --}}
