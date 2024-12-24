@@ -27,8 +27,7 @@ export class ARSItemBrowserManager {
                 if (game.ars.ui?.itembrowser._getTargetOfItem()) {
                     game.ars.ui.itembrowser.render(true);
                 } else {
-                    if (!game.user.isGM)
-                        ui.notifications.error(`Must control an actor or select token to aquire items.`);
+                    if (!game.user.isGM) ui.notifications.error(`Must control an actor or select token to aquire items.`);
                     else game.ars.ui.itembrowser.render(true);
                 }
             });
@@ -288,6 +287,9 @@ export class ARSItemBrowser extends Application {
                 }
             }
         }
+
+        // init info helper
+        utilitiesManager.initInfoTooltips(html);
     } // end activeListeners
 
     /** @override to add item population */
