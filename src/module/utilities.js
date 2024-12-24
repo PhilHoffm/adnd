@@ -3411,7 +3411,6 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
             </tr>
             `;
         };
-
         const renderChanges = (changes) => {
             // Define the mode mapping
             const effectModes = {
@@ -3672,11 +3671,11 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
             return str ? str.charAt(0).toUpperCase() + str.slice(1) : '';
         };
 
-        // Delay showing the tooltip
+        // tooltip - small delay
         tooltipTimeout = setTimeout(async () => {
             let tooltipContent;
-
-            $('.ars-info-helper').remove();
+            const existingTooltip = $('.ars-info-helper');
+            existingTooltip.remove();
 
             switch (type) {
                 case 'effect': {
@@ -3734,7 +3733,7 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                                 ${durationDisplay}
                     `;
 
-                    // Add changes in the new style
+                    // get changes for this effect
                     if (changes.length) {
                         tooltipContent += renderChanges(changes);
                     }
@@ -3819,9 +3818,7 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                                 if (typeof value === 'object' && value !== null) {
                                     // Handle nested objects
                                     return Object.entries(value)
-                                        .filter(
-                                            ([_, subValue]) => subValue !== '' && subValue !== null && subValue !== undefined
-                                        )
+                                        .filter(([_, subValue]) => subValue !== '' && subValue !== null && subValue !== undefined)
                                         .map(([subKey, subValue]) => {
                                             const shouldHide = hideKeys.includes(key.toLowerCase());
                                             return addRow(
@@ -3855,8 +3852,7 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                                         // Build a comma-separated string for each damage object
                                         const damageDescription = Object.entries(damageObj)
                                             .filter(
-                                                ([_, objValue]) =>
-                                                    objValue !== '' && objValue !== null && objValue !== undefined
+                                                ([_, objValue]) => objValue !== '' && objValue !== null && objValue !== undefined
                                             )
                                             .map(([objKey, objValue]) => `${cap(objKey)}: ${objValue}`)
                                             .join(', ');
@@ -3968,8 +3964,8 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                         console.warn('actionGroups is not a valid Map:', actionGroups);
                     }
 
+                    // effects
                     const itemEffects = Array.from(item.effects);
-
                     const effectsRows = !playerHide ? await renderEffects(itemEffects) : '';
 
                     // Final tooltip content
@@ -4004,6 +4000,11 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
 
             const rect = infoItem[0].getBoundingClientRect();
             const tooltipRect = activeTooltip[0].getBoundingClientRect();
+            if (!rect.x && !rect.y) {
+                activeTooltip.remove();
+                console.log('row is no longer available');
+                return;
+            }
 
             activeTooltip.css({
                 position: 'absolute',
