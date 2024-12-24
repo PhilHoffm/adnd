@@ -516,7 +516,7 @@ option[value='pspattack'],
 
 // #endregion
 
-// #region ars tooltip helper prototype
+// #region ars info helper - dynamic tooltip sys
 
 .ars-info-helper {
     position: absolute;
@@ -529,56 +529,73 @@ option[value='pspattack'],
     font-size: 12px;
     min-width: 350px;
     min-height: 50px;
-    max-height: 550px;
     max-width: 550px;
+    max-height: 550px;
     overflow-y: scroll;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    word-wrap: break-word;
+    white-space: normal;
     margin-left: 30px;
+
+    .content-embed,
+    table {
+        max-width: 100%;
+        word-break: break-word;
+    }
+
+    figure {
+        display: block;
+        margin: 0 auto;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+
+        &.duration-table {
+            border-collapse: collapse;
+        }
+    }
 
     &__table {
         width: 100%;
-        border-collapse: collapse;
+        table-layout: auto;
         border-top: none;
-        margin: 0px;
+        margin: 0;
     }
 
     &__header {
         text-align: left;
-        min-width: 110px;
+        min-width: 155px;
         font-size: 18px;
         background-color: transparent;
     }
 
     &__label,
     &__value,
-    &__change {
-        padding: 5px !important;
-    }
-
-    .img-banner {
-        background-color: transparent;
-    }
-    &__label.image {
-        display: block;
-        img {
-            max-width: 50px;
-            max-height: 50px;
-        }
-        img.smaller {
-            max-width: 32px;
-            max-height: 32px;
-        }
-    }
-    &__label.image.main-image {
-        float: right;
-    }
-
-    &__duration {
+    &__change,
+    &__duration,
+    &__separator {
         padding: 5px;
     }
 
-    &__duration-table {
-        width: 100%;
-        border-collapse: collapse;
+    &__label.image {
+        display: block;
+
+        img {
+            max-width: 50px;
+            max-height: 50px;
+
+            &.smaller {
+                max-width: 32px;
+                max-height: 32px;
+            }
+        }
+
+        &.main-image {
+            float: right;
+        }
     }
 
     &__duration-cell {
@@ -586,9 +603,8 @@ option[value='pspattack'],
         text-align: center;
     }
 
-    &__separator {
-        padding: 5px 10px;
-        text-align: center;
+    .img-banner {
+        background-color: transparent;
     }
 
     .inline-roll.roll,
@@ -600,7 +616,10 @@ option[value='pspattack'],
 
 // #endregion
 
-.ability-score-row-com.comeliness-disabled,
-.ability-score-row-hnr.honor-disabled {
+// #region new
+
+.ability-score-row-com.comeliness-disabled {
     display: none;
 }
+
+// #endregion

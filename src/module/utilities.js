@@ -1735,8 +1735,7 @@ export async function giveCurrency(actor, copperBaseGiven) {
                 // create coin item
                 change[currencyOrder] += Math.ceil(count);
                 const currencyName =
-                    game.i18n.localize(`ARS.currency.short.${currencyOrder}`) + ` ${game.i18n.localize('ARS.coins')}` ||
-                    'Change';
+                    game.i18n.localize(`ARS.currency.short.${currencyOrder}`) + ` ${game.i18n.localize('ARS.coins')}` || 'Change';
                 const currencyWeight = 1 / ARS.currencyWeight[variant];
                 const currencyData = {
                     name: currencyName,
@@ -2022,9 +2021,7 @@ export function findSimilarItem(targetActor, itemToMatch, itemTypes = ['item', '
     if (
         (itemToMatch.system?.attributes?.type != '' || itemToMatch.system.attributes?.subtype != '') &&
         !matchToType &&
-        !['type', 'subtype'].some((attr) =>
-            attributeTypes.includes(itemToMatch?.system?.attributes?.[attr]?.toLowerCase() ?? '')
-        )
+        !['type', 'subtype'].some((attr) => attributeTypes.includes(itemToMatch?.system?.attributes?.[attr]?.toLowerCase() ?? ''))
     ) {
         return undefined;
     }
@@ -2211,10 +2208,7 @@ export function textAddSimpleMarkup(text) {
     newText = newText.replace(/<p\/>([\w\/]+):/gim, (match, word) => `<h2>${word}</h2>`);
     // replace dice roll strings with inline roll
     // newText = newText.replace(/(\d+)?d(\d+)([+-]\d+)?/gm, (match) => `[[/roll ${match}]]`);
-    newText = newText.replace(
-        /(?<!\[\[?\/roll [^\]]*?)(\d+)?d(\d+)([+-]\d+)?(?![^\[]*?\]?])/gm,
-        (match) => `[[/roll ${match}]]`
-    );
+    newText = newText.replace(/(?<!\[\[?\/roll [^\]]*?)(\d+)?d(\d+)([+-]\d+)?(?![^\[]*?\]?])/gm, (match) => `[[/roll ${match}]]`);
     newText = textAddBoldTags(newText, ARS.markupPhrases);
 
     return newText;
@@ -3383,6 +3377,8 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
         const infoItem = $(this);
         const container = infoItem.closest('.info-helper-enabled');
         const type = container.data('info-type');
+        let _name = '',
+            _img = '';
 
         const addRow = (label, value, playerHide, stack) => {
             if (!value || value === '<p></p>') return '';
@@ -3438,34 +3434,32 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                     .join('')}
             `;
         };
+        const renderDuration = (duration) => {
+            if (!duration?.type || duration.type === 'none') return '';
+
+            const totalRounds = duration.seconds ? (duration.seconds / 60).toFixed(0) : 'N/A';
+            let remainingRounds = 'N/A';
+
+            if (duration.type === 'seconds' && duration.startTime) {
+                const worldTime = game.time.worldTime;
+                const timePassed = worldTime - duration.startTime;
+                const leftOver = duration.seconds - timePassed;
+                remainingRounds = (leftOver / 60).toFixed(0);
+            }
+
+            return `
+                <tr>
+                    <td class="ars-info-helper__label">Total Duration:</td>
+                    <td class="ars-info-helper__value">${totalRounds} Rounds</td>
+                </tr>
+                <tr>
+                    <td class="ars-info-helper__label">Remaining Duration:</td>
+                    <td class="ars-info-helper__value">${remainingRounds} Rounds</td>
+                </tr>
+            `;
+        };
         const renderEffects = async (effects) => {
             if (!Array.isArray(effects) || !effects.length) return '';
-
-            // Function to calculate and render duration
-            const renderDuration = (duration) => {
-                if (!duration?.type || duration.type === 'none') return '';
-
-                const totalRounds = duration.seconds ? (duration.seconds / 60).toFixed(0) : 'N/A';
-                let remainingRounds = 'N/A';
-
-                if (duration.type === 'seconds' && duration.startTime) {
-                    const worldTime = game.time.worldTime;
-                    const timePassed = worldTime - duration.startTime;
-                    const leftOver = duration.seconds - timePassed;
-                    remainingRounds = (leftOver / 60).toFixed(0);
-                }
-
-                return `
-                    <tr>
-                        <td class="ars-info-helper__label">Total Duration:</td>
-                        <td class="ars-info-helper__value">${totalRounds} Rounds</td>
-                    </tr>
-                    <tr>
-                        <td class="ars-info-helper__label">Remaining Duration:</td>
-                        <td class="ars-info-helper__value">${remainingRounds} Rounds</td>
-                    </tr>
-                `;
-            };
 
             let tooltipContent = '';
 
@@ -3652,19 +3646,7 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                 actionRows += actionContent;
             }
 
-            if (justRows) {
-                tooltipContent = actionRows;
-            } else {
-                tooltipContent = `
-                <div class="ars-info-helper">                   
-                    <table class="ars-info-helper__table">
-                        ${actionRows}
-                    </table>
-                </div>
-                `;
-            }
-
-            return tooltipContent;
+            return actionRows;
         };
         const cap = (str) => {
             str = str.toString();
@@ -3692,53 +3674,26 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                         changes = [],
                     } = data;
 
+                    _name = name;
+                    _img = img;
+
+                    // description
                     const enrichedDescription = await TextEditor.enrichHTML(description, { async: true });
 
-                    let durationDisplay = '';
-                    if (duration.type && duration.type !== 'none') {
-                        const totalRounds = duration.seconds ? (duration.seconds / 60).toFixed(0) : 'N/A';
-                        let remainingRounds = 'N/A';
+                    // duration
+                    const durationDisplay = renderDuration(duration);
 
-                        if (duration.type === 'seconds' && duration.startTime) {
-                            const worldTime = game.time.worldTime;
-                            const timePassed = worldTime - duration.startTime;
-                            const leftOver = duration.seconds - timePassed;
-                            remainingRounds = (leftOver / 60).toFixed(0);
-                        }
-
-                        durationDisplay = `
-                            <tr>
-                                <td class="ars-info-helper__label">Total Duration:</td>
-                                <td class="ars-info-helper__value">${totalRounds} Rounds</td>
-                            </tr>
-                            <tr>
-                                <td class="ars-info-helper__label">Remaining Duration:</td>
-                                <td class="ars-info-helper__value">${remainingRounds} Rounds</td>
-                            </tr>
-                        `;
-                    }
-
-                    tooltipContent = `
-                        <div class="ars-info-helper">
-                            <table class="ars-info-helper__table">
-                                <tr class="ars-info-helper__wrapper">
-                                    <td class="ars-info-helper__header">${cap(name)}</td>
-                                     <td class="ars-info-helper__label image main-image">
-                                        ${img ? `<img src="${img}" class="tooltip-image">` : ''}
-                                     </td>                                                                
-                                </tr>
-                                <tr class="img-banner">                                   
-                                    <td class="ars-info-helper__value">${enrichedDescription}</td>
-                                </tr>
-                                ${durationDisplay}
+                    tooltipContent = `                         
+                    <tr class="img-banner">                                   
+                        <td class="ars-info-helper__value">${enrichedDescription}</td>
+                    </tr>
+                    ${durationDisplay}
                     `;
 
                     // get changes for this effect
                     if (changes.length) {
                         tooltipContent += renderChanges(changes);
                     }
-
-                    tooltipContent += `</table></div>`;
                     break;
                 }
                 case 'skill': {
@@ -3753,23 +3708,16 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                     const target = infoItem.find('.target-info').html() || 'N/A';
                     const enrichedDescription = await TextEditor.enrichHTML(description, { async: true });
 
-                    tooltipContent = `
-                        <div class="ars-info-helper">
-                            <table class="ars-info-helper__table">
-                                <tr class="ars-info-helper__wrapper">
-                                    <td class="ars-info-helper__header">${cap(name)}</td>
-                                    <td class="ars-info-helper__label image main-image">
-                                        ${img ? `<img src="${img}" class="tooltip-image">` : ''}
-                                     </td>                                                                
-                                </tr>
-                                ${addRow('Type', 'Skill')}
-                                ${addRow('Name', name)}
-                                ${addRow('Description', enrichedDescription, false, true)}
-                                ${addRow('Ability', ability)}
-                                ${addRow('Target', target)}
-                                ${addRow('Formula', formula)}
-                            </table>
-                        </div>
+                    _name = name;
+                    _img = img;
+
+                    tooltipContent = `                         
+                    ${addRow('Type', 'Skill')}
+                    ${addRow('Name', name)}
+                    ${addRow('Description', enrichedDescription, false, true)}
+                    ${addRow('Ability', ability)}
+                    ${addRow('Target', target)}
+                    ${addRow('Formula', formula)}                            
                     `;
                     break;
                 }
@@ -3800,6 +3748,9 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                         cost = {},
                         protection = {},
                     } = system;
+
+                    _name = name;
+                    _img = img;
 
                     // Add a default range object inside the attack structure
                     attack.range = attack.range || { short: '', medium: '', long: '' };
@@ -3969,23 +3920,11 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                     const effectsRows = !playerHide ? await renderEffects(itemEffects) : '';
 
                     // Final tooltip content
-                    tooltipContent = `
-                        <div class="ars-info-helper">
-                            <table class="ars-info-helper__table">
-                                <tr class="ars-info-helper__wrapper">
-                                    <td class="ars-info-helper__header">${playerHide ? cap(alias) : cap(name)}
-                                    </td>
-                                    <td class="ars-info-helper__label image main-image">
-                                        <img src="${img}" alt="${name}" class="tooltip-image">
-                                    </td>
-                                </tr>
-                                                          
-                                ${sharedRows}
-                                ${itemSpecificRows}
-                                ${actions ? `<tr><td colspan="2"><hr style="margin: 8px 0;"></td></tr>` + actions : ''}
-                                ${effectsRows ? '<tr><td colspan="2"><hr style="margin: 8px 0;"></td></tr>' + effectsRows : ''}
-                            </table>
-                        </div>
+                    tooltipContent = `                                                                                   
+                    ${sharedRows}
+                    ${itemSpecificRows}
+                    ${actions ? `<tr><td colspan="2"><hr style="margin: 8px 0;"></td></tr>` + actions : ''}
+                    ${effectsRows ? '<tr><td colspan="2"><hr style="margin: 8px 0;"></td></tr>' + effectsRows : ''}                            
                     `;
                     break;
                 }
@@ -3994,6 +3933,20 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
             }
 
             if (activeTooltip) activeTooltip.remove();
+
+            tooltipContent = `
+            <div class="ars-info-helper">
+                <table class="ars-info-helper__table">
+                    <tr class="ars-info-helper__wrapper">
+                        <td class="ars-info-helper__header">${cap(_name)}</td>
+                        <td class="ars-info-helper__label image main-image">
+                        ${_img ? `<img src="${_img}" class="tooltip-image">` : ''}
+                        </td>                                                                
+                    </tr>
+                    ${tooltipContent}
+                </table>
+            </div>
+            `;
 
             $('body').append(tooltipContent);
             activeTooltip = $('.ars-info-helper');

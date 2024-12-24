@@ -443,28 +443,45 @@ option[value=pspattack],
   font-size: 12px;
   min-width: 350px;
   min-height: 50px;
-  max-height: 550px;
   max-width: 550px;
+  max-height: 550px;
   overflow-y: scroll;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  word-wrap: break-word;
+  white-space: normal;
   margin-left: 30px;
+}
+.ars-info-helper .content-embed,
+.ars-info-helper table {
+  max-width: 100%;
+  word-break: break-word;
+}
+.ars-info-helper figure {
+  display: block;
+  margin: 0 auto;
+}
+.ars-info-helper table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.ars-info-helper table.duration-table {
+  border-collapse: collapse;
 }
 .ars-info-helper__table {
   width: 100%;
-  border-collapse: collapse;
+  table-layout: auto;
   border-top: none;
-  margin: 0px;
+  margin: 0;
 }
 .ars-info-helper__header {
   text-align: left;
-  min-width: 110px;
+  min-width: 155px;
   font-size: 18px;
   background-color: transparent;
 }
-.ars-info-helper__label, .ars-info-helper__value, .ars-info-helper__change {
-  padding: 5px !important;
-}
-.ars-info-helper .img-banner {
-  background-color: transparent;
+.ars-info-helper__label, .ars-info-helper__value, .ars-info-helper__change, .ars-info-helper__duration, .ars-info-helper__separator {
+  padding: 5px;
 }
 .ars-info-helper__label.image {
   display: block;
@@ -480,20 +497,12 @@ option[value=pspattack],
 .ars-info-helper__label.image.main-image {
   float: right;
 }
-.ars-info-helper__duration {
-  padding: 5px;
-}
-.ars-info-helper__duration-table {
-  width: 100%;
-  border-collapse: collapse;
-}
 .ars-info-helper__duration-cell {
   padding: 5px 10px;
   text-align: center;
 }
-.ars-info-helper__separator {
-  padding: 5px 10px;
-  text-align: center;
+.ars-info-helper .img-banner {
+  background-color: transparent;
 }
 .ars-info-helper .inline-roll.roll,
 .ars-info-helper .content-link {
@@ -501,8 +510,7 @@ option[value=pspattack],
   border: 1px solid white;
 }
 
-.ability-score-row-com.comeliness-disabled,
-.ability-score-row-hnr.honor-disabled {
+.ability-score-row-com.comeliness-disabled {
   display: none;
 }
 
