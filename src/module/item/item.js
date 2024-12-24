@@ -177,11 +177,11 @@ export class ARSItem extends Item {
                             capacityCarried += parseFloat(subItem.capacity.value) || 0.0;
                         }
                     } else {
-                        // for now we ignore osric compendium entries
+                        // for now we ignore any compendium entries
                         let packName = this?.actor?.pack ?? null;
-                        // if (!packName) packName = this?.pack;
-                        if (packName && packname.startsWith('osric-compendium.')) {
-                            // Do nothing
+                        if (!packName) packName = this?.pack;
+                        if (packName) {
+                            // Do nothing to anything in a compendium
                         } else {
                             console.warn(
                                 `Dropped ${carried.name}(${carried.uuid}/${carried.id}) from ${this?.actor?.name} in ${this.name}, could not find it.`
