@@ -3377,6 +3377,7 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
         const infoItem = $(this);
         const container = infoItem.closest('.info-helper-enabled');
         const type = container.data('info-type');
+        const divider = `<tr class="divider"><td colspan="2"><hr></td></tr>`;
         let _name = '',
             _img = '';
 
@@ -3535,7 +3536,7 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
 
                 // Add separator between actions
                 if (actionRows) {
-                    actionRows += `<tr><td colspan="2"><hr style="margin: 8px 0;"></td></tr>`;
+                    actionRows += divider;
                 }
 
                 // Start with the action type, name, and misc
@@ -3908,11 +3909,9 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
 
                             // Add the trailing row if it's not the last group
                             if (++index < size) {
-                                actions += `<tr><td colspan="2"><hr style="margin: 8px 0;"></td></tr>`;
+                                actions += divider;
                             }
                         }
-                    } else {
-                        console.warn('actionGroups is not a valid Map:', actionGroups);
                     }
 
                     // effects
@@ -3923,8 +3922,8 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                     tooltipContent = `                                                                                   
                     ${sharedRows}
                     ${itemSpecificRows}
-                    ${actions ? `<tr><td colspan="2"><hr style="margin: 8px 0;"></td></tr>` + actions : ''}
-                    ${effectsRows ? '<tr><td colspan="2"><hr style="margin: 8px 0;"></td></tr>' + effectsRows : ''}                            
+                    ${actions ? divider + actions : ''}
+                    ${effectsRows ? divider + effectsRows : ''}                            
                     `;
                     break;
                 }

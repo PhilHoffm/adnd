@@ -524,7 +524,7 @@ option[value='pspattack'],
     background: var(--ars_purple_darker);
     color: #fff;
     border: 1px solid #979797;
-    border-radius: 6px;
+    border-radius: 9px;
     padding: 10px;
     font-size: 12px;
     min-width: 350px;
@@ -537,6 +537,62 @@ option[value='pspattack'],
     word-wrap: break-word;
     white-space: normal;
     margin-left: 30px;
+
+    &__table {
+        width: 100%;
+        table-layout: auto;
+        border-top: none;
+        margin: 0;
+    }
+    &__header {
+        text-align: left;
+        min-width: 155px;
+        font-size: 18px;
+        background-color: transparent;
+    }
+    &__label,
+    &__value,
+    &__change,
+    &__duration,
+    &__separator {
+        padding: 5px;
+    }
+    &__label.image {
+        display: block;
+
+        img {
+            max-width: 50px;
+            max-height: 50px;
+
+            &.smaller {
+                max-width: 32px;
+                max-height: 32px;
+            }
+        }
+
+        &.main-image {
+            float: right;
+        }
+    }
+
+    .img-banner {
+        background-color: transparent;
+    }
+
+    .inline-roll.roll,
+    .content-link {
+        background-color: #000;
+        border: 1px solid white;
+    }
+
+    .divider {
+        background-color: transparent;
+
+        hr {
+            margin: 4px 0;
+            border: 1px solid #6f9ecd;
+        }
+    }
 
     .content-embed,
     table {
@@ -556,61 +612,6 @@ option[value='pspattack'],
         &.duration-table {
             border-collapse: collapse;
         }
-    }
-
-    &__table {
-        width: 100%;
-        table-layout: auto;
-        border-top: none;
-        margin: 0;
-    }
-
-    &__header {
-        text-align: left;
-        min-width: 155px;
-        font-size: 18px;
-        background-color: transparent;
-    }
-
-    &__label,
-    &__value,
-    &__change,
-    &__duration,
-    &__separator {
-        padding: 5px;
-    }
-
-    &__label.image {
-        display: block;
-
-        img {
-            max-width: 50px;
-            max-height: 50px;
-
-            &.smaller {
-                max-width: 32px;
-                max-height: 32px;
-            }
-        }
-
-        &.main-image {
-            float: right;
-        }
-    }
-
-    &__duration-cell {
-        padding: 5px 10px;
-        text-align: center;
-    }
-
-    .img-banner {
-        background-color: transparent;
-    }
-
-    .inline-roll.roll,
-    .content-link {
-        background-color: #000;
-        border: 1px solid white;
     }
 }
 
