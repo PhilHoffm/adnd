@@ -3377,7 +3377,7 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
         const infoItem = $(this);
         const container = infoItem.closest('.info-helper-enabled');
         const type = container.data('info-type');
-        const divider = `<tr class="divider"><td colspan="2"><hr></td></tr>`;
+        const divider = ``;
         let _name = '',
             _img = '';
 

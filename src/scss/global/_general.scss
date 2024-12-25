@@ -547,7 +547,7 @@ option[value='pspattack'],
     &__header {
         text-align: left;
         min-width: 155px;
-        font-size: 18px;
+        font-size: 14px;
         background-color: transparent;
     }
     &__label,
@@ -575,8 +575,14 @@ option[value='pspattack'],
         }
     }
 
-    .img-banner {
-        background-color: transparent;
+    > table > tbody > tr:not(.ars-info-helper__wrapper):not(.divider):not(.img-banner) {
+        background-color: transparent !important;
+        border-bottom: 1px solid #515151;
+    }
+
+    tr.ars-info-helper__wrapper,
+    tr.img-banner {
+        background-color: var(--ars_purple_dark_header) !important;
     }
 
     .inline-roll.roll,
@@ -598,20 +604,7 @@ option[value='pspattack'],
     table {
         max-width: 100%;
         word-break: break-word;
-    }
-
-    figure {
-        display: block;
-        margin: 0 auto;
-    }
-
-    table {
-        width: 100%;
-        border-collapse: collapse;
-
-        &.duration-table {
-            border-collapse: collapse;
-        }
+        border-bottom: none;
     }
 }
 
