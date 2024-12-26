@@ -527,7 +527,7 @@ option[value='pspattack'],
     border-radius: 9px;
     padding: 10px;
     font-size: 12px;
-    min-width: 350px;
+    min-width: 295px;
     min-height: 50px;
     max-width: 550px;
     max-height: 550px;
@@ -559,19 +559,17 @@ option[value='pspattack'],
     }
     &__label.image {
         display: block;
+        float: right;
+        img {
+            max-width: 32px;
+            max-height: 32px;
+        }
+    }
 
+    &__label.image.main-image {
         img {
             max-width: 50px;
             max-height: 50px;
-
-            &.smaller {
-                max-width: 32px;
-                max-height: 32px;
-            }
-        }
-
-        &.main-image {
-            float: right;
         }
     }
 

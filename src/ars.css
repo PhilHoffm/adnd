@@ -441,7 +441,7 @@ option[value=pspattack],
   border-radius: 9px;
   padding: 10px;
   font-size: 12px;
-  min-width: 350px;
+  min-width: 295px;
   min-height: 50px;
   max-width: 550px;
   max-height: 550px;
@@ -469,17 +469,15 @@ option[value=pspattack],
 }
 .ars-info-helper__label.image {
   display: block;
+  float: right;
 }
 .ars-info-helper__label.image img {
-  max-width: 50px;
-  max-height: 50px;
-}
-.ars-info-helper__label.image img.smaller {
   max-width: 32px;
   max-height: 32px;
 }
-.ars-info-helper__label.image.main-image {
-  float: right;
+.ars-info-helper__label.image.main-image img {
+  max-width: 50px;
+  max-height: 50px;
 }
 .ars-info-helper > table > tbody > tr:not(.ars-info-helper__wrapper):not(.divider):not(.img-banner) {
   background-color: transparent !important;

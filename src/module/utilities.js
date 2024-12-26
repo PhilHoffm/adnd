@@ -3377,7 +3377,6 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
         const infoItem = $(this);
         const container = infoItem.closest('.info-helper-enabled');
         const type = container.data('info-type');
-        const divider = ``;
         let _name = '',
             _img = '';
 
@@ -3478,14 +3477,14 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                 const enrichedDescription = await TextEditor.enrichHTML(description, { async: true });
                 const durationDisplay = renderDuration(duration);
 
-                // Build tooltip for the current effect
                 tooltipContent += `
-                    <tr class="img-banner">
+                    <tr class="ars-info-helper__wrapper">       
+                        <td class="ars-info-helper__header">${cap(name)}</td>      
                         <td class="ars-info-helper__label image">
                             ${img ? `<img src="${img}" alt="${cap(name)}" class="tooltip-image smaller">` : ''}
-                        </td>
-                        <td class="ars-info-helper__value">${enrichedDescription}</td>
-                    </tr>
+                        </td>                                                                                        
+                    </tr>  
+                    ${enrichedDescription !== '' ? addRow('Desc', enrichedDescription) : ''}
                     ${durationDisplay}
                     ${changes.length ? renderChanges(changes) : ''}
                 `;
@@ -3494,7 +3493,6 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
             return tooltipContent;
         };
         const renderActions = async (infoItem, actionGroup, justRows) => {
-            let tooltipContent = '';
             const sourceItemId = infoItem.data('sourceitem-uuid');
             const sourceObject = await fromUuid(sourceItemId);
             const actionGroupId = infoItem.attr('data-action-group-id');
@@ -3534,19 +3532,14 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                     properties = [], // Properties array
                 } = action;
 
-                // Add separator between actions
-                if (actionRows) {
-                    actionRows += divider;
-                }
-
                 // Start with the action type, name, and misc
                 let actionContent = `
                     <tr class="ars-info-helper__wrapper">
                         <td class="ars-info-helper__header">${cap(type)} : ${cap(name)}</td>
-                        <td class="ars-info-helper__label image main-image">
+                        <td class="ars-info-helper__label image">
                             ${img ? `<img src="${img}" class="tooltip-image">` : ''}
-                        </td>                                                                
-                    </tr>                                        
+                        </td>
+                    </tr>
                     ${addRow('Type', type)}
                 `;
 
@@ -3656,16 +3649,16 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
 
         // tooltip - small delay
         tooltipTimeout = setTimeout(async () => {
-            let tooltipContent;
+            let tooltipContent = '';
             const existingTooltip = $('.ars-info-helper');
             existingTooltip.remove();
 
             switch (type) {
                 case 'effect': {
                     const itemId = infoItem.data('effect-uuid');
-                    const data = await fromUuid(itemId);
+                    const effect = await fromUuid(itemId);
 
-                    if (!data) return;
+                    if (!effect) return;
 
                     const {
                         name = 'Unknown',
@@ -3673,7 +3666,7 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                         img,
                         duration = {},
                         changes = [],
-                    } = data;
+                    } = effect;
 
                     _name = name;
                     _img = img;
@@ -3684,17 +3677,11 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                     // duration
                     const durationDisplay = renderDuration(duration);
 
-                    tooltipContent = `                         
-                    <tr class="img-banner">                                   
-                        <td class="ars-info-helper__value">${enrichedDescription}</td>
-                    </tr>
+                    tooltipContent = `                    
+                    ${enrichedDescription !== '' ? addRow('Desc', enrichedDescription) : ''}
                     ${durationDisplay}
+                    ${changes.length ? renderChanges(changes) : ''}
                     `;
-
-                    // get changes for this effect
-                    if (changes.length) {
-                        tooltipContent += renderChanges(changes);
-                    }
                     break;
                 }
                 case 'skill': {
@@ -3712,13 +3699,13 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                     _name = name;
                     _img = img;
 
-                    tooltipContent = `                         
+                    tooltipContent = `
                     ${addRow('Type', 'Skill')}
                     ${addRow('Name', name)}
                     ${addRow('Description', enrichedDescription, false, true)}
                     ${addRow('Ability', ability)}
                     ${addRow('Target', target)}
-                    ${addRow('Formula', formula)}                            
+                    ${addRow('Formula', formula)}
                     `;
                     break;
                 }
@@ -3750,15 +3737,15 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                         protection = {},
                     } = system;
 
-                    _name = name;
-                    _img = img;
-
                     // Add a default range object inside the attack structure
                     attack.range = attack.range || { short: '', medium: '', long: '' };
 
                     const playerHide = !system.attributes?.identified && !game.user.isGM;
                     const enrichedDescription = await TextEditor.enrichHTML(description, { async: true });
                     const enrichedGMText = await TextEditor.enrichHTML(dmonlytext, { async: true });
+
+                    _name = playerHide ? alias : name;
+                    _img = img;
 
                     // Function to render attack properties, passing playerHide conditionally for specific keys
                     const renderAttack = (attackData, playerHide) => {
@@ -3869,11 +3856,7 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                         ${addRow('GM Notes', enrichedGMText, true, true)}
                         ${addRow('Weight', weight)}
                         ${addRow('XP', xp, playerHide)}
-                        ${addRow(
-                            'Cost',
-                            `${cost?.value || ''} ${cost?.currency || ''}`.trim(),
-                            playerHide
-                        )}                        
+                        ${addRow('Cost', `${cost?.value || ''} ${cost?.currency || ''}`.trim(), playerHide)}
                     `;
 
                     // ${renderAttributes(system.attributes, playerHide)}
@@ -3900,17 +3883,9 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                     // actions
                     const actionGroups = item.actionGroups;
                     let actions = '';
-                    if (actionGroups instanceof Map) {
-                        let index = 0;
-                        const size = actionGroups.size; // Total number of groups
-
+                    if (actionGroups instanceof Map && !playerHide) {
                         for (const [groupId, groupData] of actionGroups.entries()) {
                             actions += await renderActions(infoItem, groupData, true);
-
-                            // Add the trailing row if it's not the last group
-                            if (++index < size) {
-                                actions += divider;
-                            }
                         }
                     }
 
@@ -3919,11 +3894,11 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                     const effectsRows = !playerHide ? await renderEffects(itemEffects) : '';
 
                     // Final tooltip content
-                    tooltipContent = `                                                                                   
+                    tooltipContent = `
                     ${sharedRows}
                     ${itemSpecificRows}
-                    ${actions ? divider + actions : ''}
-                    ${effectsRows ? divider + effectsRows : ''}                            
+                    ${actions ? actions : ''}
+                    ${effectsRows ? effectsRows : ''}
                     `;
                     break;
                 }
@@ -3940,7 +3915,7 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                         <td class="ars-info-helper__header">${cap(_name)}</td>
                         <td class="ars-info-helper__label image main-image">
                         ${_img ? `<img src="${_img}" class="tooltip-image">` : ''}
-                        </td>                                                                
+                        </td>
                     </tr>
                     ${tooltipContent}
                 </table>
