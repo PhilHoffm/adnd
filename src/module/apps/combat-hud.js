@@ -208,7 +208,13 @@ export class ARSCombatHUD extends Application {
 
     #toggleHud() {
         const actor = this.actor;
-        const btnsHud = $('.vertical-bar, .mini-action').toggleClass('collapsed');
+        const toggleOn = !$('.vertical-bar, .mini-action').eq(0).hasClass('collapsed');
+        const btnsHud = $('.vertical-bar, .mini-action');
+        if (toggleOn)
+            btnsHud.addClass('collapsed');
+        else
+            btnsHud.removeClass('collapsed');
+
         const arsHUDContainer = btnsHud.closest('.ars-combat-hud');
         const collapsed = btnsHud.hasClass('collapsed');
         btnsHud.each(function () {

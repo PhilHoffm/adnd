@@ -308,7 +308,7 @@ ARS.abilities = {
     con: 'ARS.abilityTypes.con',
     int: 'ARS.abilityTypes.int',
     wis: 'ARS.abilityTypes.wis',
-    cha: 'ARS.abilityTypes.cha',
+    com: 'ARS.abilityTypes.com'
 };
 ARS.abilityTypes = {
     none: 'ARS.abilityTypes.none',
@@ -318,6 +318,7 @@ ARS.abilityTypes = {
     int: 'ARS.abilityTypes.int',
     wis: 'ARS.abilityTypes.wis',
     cha: 'ARS.abilityTypes.cha',
+    com: 'ARS.abilityTypes.com',
 };
 
 ARS.abilitiesShort = {
@@ -327,6 +328,7 @@ ARS.abilitiesShort = {
     int: 'ARS.abilityTypes.intabbr',
     wis: 'ARS.abilityTypes.wisabbr',
     cha: 'ARS.abilityTypes.chaabbr',
+    com: 'ARS.abilityTypes.comabbr',
 };
 ARS.armorTypes = {
     armor: 'ARS.armorTypes.armor',
@@ -596,7 +598,7 @@ ARS.gearSearchFilters = {
     gear: 'ARS.gearSearchFilters.gear',
     container: 'ARS.gearSearchFilters.container',
     magic: 'ARS.gearSearchFilters.magic',
-    spells:  'ARS.gearSearchFilters.spells',
+    spells: 'ARS.gearSearchFilters.spells',
     indentified: 'ARS.gearSearchFilters.identified',
     unidentified: 'ARS.gearSearchFilters.unidentified',
     equipped: 'ARS.gearSearchFilters.equipped',
@@ -1777,6 +1779,204 @@ ARS.intelligenceTable['2'] = {
     123: [12, 9, 99, 'All', 'Level: 1st, 2nd, 3rd, 4th, 5th'],
     124: [15, 9, 100, 'All', 'Level: 1st, 2nd, 3rd, 4th, 5th, 6th'],
     125: [20, 9, 100, 'All', 'Level: 1st, 2nd, 3rd, 4th, 5th, 6th, 7th'],
+};
+
+const comeliness = {
+    "-17": ['Effects'],
+    "-16": [
+        "Repulsed and horrified; viewers attempt to escape or destroy; evil viewers perceive as positive equivalent.",
+        "Those viewing a character with comeliness this low are repulsed and horrified, so as to turn away or attempt to destroy the creature so offensive to the sight. If the individual with low comeliness is powerful, the reaction will tend toward escape, or reinforcement of previously determined awe (horror) reaction. If both viewer and creature are of evil alignment, the effect is that of a positive comeliness of the same total."
+    ],
+    "-15": [
+        "Disgust; viewers look away, revile, and act hostile unless all are of evil alignment.",
+        "Disgust, evidenced by a tendency to look away, revile the individual, and act hostile in general. Under no circumstances will this character be accepted by the viewers unless all are of evil alignment, so that the negative comeliness can be regarded as positive."
+    ],
+    "-14": [
+        "Disgust; viewers look away, revile, and act hostile unless all are of evil alignment.",
+        "Disgust, evidenced by a tendency to look away, revile the individual, and act hostile in general. Under no circumstances will this character be accepted by the viewers unless all are of evil alignment, so that the negative comeliness can be regarded as positive."
+    ],
+    "-13": [
+        "Disgust; viewers look away, revile, and act hostile unless all are of evil alignment.",
+        "Disgust, evidenced by a tendency to look away, revile the individual, and act hostile in general. Under no circumstances will this character be accepted by the viewers unless all are of evil alignment, so that the negative comeliness can be regarded as positive."
+    ],
+    "-12": [
+        "Disgust; viewers look away, revile, and act hostile unless all are of evil alignment.",
+        "Disgust, evidenced by a tendency to look away, revile the individual, and act hostile in general. Under no circumstances will this character be accepted by the viewers unless all are of evil alignment, so that the negative comeliness can be regarded as positive."
+    ],
+    "-11": [
+        "Disgust; viewers look away, revile, and act hostile unless all are of evil alignment.",
+        "Disgust, evidenced by a tendency to look away, revile the individual, and act hostile in general. Under no circumstances will this character be accepted by the viewers unless all are of evil alignment, so that the negative comeliness can be regarded as positive."
+    ],
+    "-10": [
+        "Disgust; viewers look away, revile, and act hostile unless all are of evil alignment.",
+        "Disgust, evidenced by a tendency to look away, revile the individual, and act hostile in general. Under no circumstances will this character be accepted by the viewers unless all are of evil alignment, so that the negative comeliness can be regarded as positive."
+    ],
+    "-9": [
+        "Disgust; viewers look away, revile, and act hostile unless all are of evil alignment.",
+        "Disgust, evidenced by a tendency to look away, revile the individual, and act hostile in general. Under no circumstances will this character be accepted by the viewers unless all are of evil alignment, so that the negative comeliness can be regarded as positive."
+    ],
+    "-8": [
+        "Aversion; viewers seek to avoid and may become openly hostile given an excuse.",
+        "Aversion and a desire to be away from so ugly a creature will be evidenced by all viewers. If given an excuse, those near the individual will be hostile and openly aggressive; otherwise, they will merely tend toward rejection."
+    ],
+    "-7": [
+        "Aversion; viewers seek to avoid and may become openly hostile given an excuse.",
+        "Aversion and a desire to be away from so ugly a creature will be evidenced by all viewers. If given an excuse, those near the individual will be hostile and openly aggressive; otherwise, they will merely tend toward rejection."
+    ],
+    "-6": [
+        "Aversion; viewers seek to avoid and may become openly hostile given an excuse.",
+        "Aversion and a desire to be away from so ugly a creature will be evidenced by all viewers. If given an excuse, those near the individual will be hostile and openly aggressive; otherwise, they will merely tend toward rejection."
+    ],
+    "-5": [
+        "Aversion; viewers seek to avoid and may become openly hostile given an excuse.",
+        "Aversion and a desire to be away from so ugly a creature will be evidenced by all viewers. If given an excuse, those near the individual will be hostile and openly aggressive; otherwise, they will merely tend toward rejection."
+    ],
+    "-4": [
+        "Aversion; viewers seek to avoid and may become openly hostile given an excuse.",
+        "Aversion and a desire to be away from so ugly a creature will be evidenced by all viewers. If given an excuse, those near the individual will be hostile and openly aggressive; otherwise, they will merely tend toward rejection."
+    ],
+    "-3": [
+        "Aversion; viewers seek to avoid and may become openly hostile given an excuse.",
+        "Aversion and a desire to be away from so ugly a creature will be evidenced by all viewers. If given an excuse, those near the individual will be hostile and openly aggressive; otherwise, they will merely tend toward rejection."
+    ],
+    "-2": [
+        "Aversion; viewers seek to avoid and may become openly hostile given an excuse.",
+        "Aversion and a desire to be away from so ugly a creature will be evidenced by all viewers. If given an excuse, those near the individual will be hostile and openly aggressive; otherwise, they will merely tend toward rejection."
+    ],
+    "-1": [
+        "Aversion; viewers seek to avoid and may become openly hostile given an excuse.",
+        "Aversion and a desire to be away from so ugly a creature will be evidenced by all viewers. If given an excuse, those near the individual will be hostile and openly aggressive; otherwise, they will merely tend toward rejection."
+    ],
+    "0": [
+        "Aversion; viewers seek to avoid and may become openly hostile given an excuse.",
+        "Aversion and a desire to be away from so ugly a creature will be evidenced by all viewers. If given an excuse, those near the individual will be hostile and openly aggressive; otherwise, they will merely tend toward rejection."
+    ],
+    "1": [
+        "Unease; desire to get away quickly; charisma can offset ugliness after interaction.",
+        "As such an individual is simply ugly, the reaction evidenced will tend toward unease and a desire to get away from such brutishness as quickly as possible. If given the opportunity, the character’s charisma can offset ugliness, but this requires a fair amount of conversation and interaction to take place."
+    ],
+    "2": [
+        "Unease; desire to get away quickly; charisma can offset ugliness after interaction.",
+        "As such an individual is simply ugly, the reaction evidenced will tend toward unease and a desire to get away from such brutishness as quickly as possible. If given the opportunity, the character’s charisma can offset ugliness, but this requires a fair amount of conversation and interaction to take place."
+    ],
+    "3": [
+        "Unease; desire to get away quickly; charisma can offset ugliness after interaction.",
+        "As such an individual is simply ugly, the reaction evidenced will tend toward unease and a desire to get away from such brutishness as quickly as possible. If given the opportunity, the character’s charisma can offset ugliness, but this requires a fair amount of conversation and interaction to take place."
+    ],
+    "4": [
+        "Unease; desire to get away quickly; charisma can offset ugliness after interaction.",
+        "As such an individual is simply ugly, the reaction evidenced will tend toward unease and a desire to get away from such brutishness as quickly as possible. If given the opportunity, the character’s charisma can offset ugliness, but this requires a fair amount of conversation and interaction to take place."
+    ],
+    "5": [
+        "Unease; desire to get away quickly; charisma can offset ugliness after interaction.",
+        "As such an individual is simply ugly, the reaction evidenced will tend toward unease and a desire to get away from such brutishness as quickly as possible. If given the opportunity, the character’s charisma can offset ugliness, but this requires a fair amount of conversation and interaction to take place."
+    ],
+    "6": [
+        "Unease; desire to get away quickly; charisma can offset ugliness after interaction.",
+        "As such an individual is simply ugly, the reaction evidenced will tend toward unease and a desire to get away from such brutishness as quickly as possible. If given the opportunity, the character’s charisma can offset ugliness, but this requires a fair amount of conversation and interaction to take place."
+    ],
+    "7": [
+        "Negative initial reaction; high charisma can overcome with interaction.",
+        "The homeliness of the individual will be such that initial contact will be of a negative sort. This negative feeling will not be strongly evidenced. High charisma will quickly overcome it if any conversation and interpersonal interaction transpires."
+    ],
+    "8": [
+        "Negative initial reaction; high charisma can overcome with interaction.",
+        "The homeliness of the individual will be such that initial contact will be of a negative sort. This negative feeling will not be strongly evidenced. High charisma will quickly overcome it if any conversation and interpersonal interaction transpires."
+    ],
+    "9": [
+        "Negative initial reaction; high charisma can overcome with interaction.",
+        "The homeliness of the individual will be such that initial contact will be of a negative sort. This negative feeling will not be strongly evidenced. High charisma will quickly overcome it if any conversation and interpersonal interaction transpires."
+    ],
+    "10": [
+        "Plain to average appearance; no effect on viewers.",
+        "Plain to average comeliness; no effect on the viewer."
+    ],
+    "11": [
+        "Plain to average appearance; no effect on viewers.",
+        "Plain to average comeliness; no effect on the viewer."
+    ],
+    "12": [
+        "Plain to average appearance; no effect on viewers.",
+        "Plain to average comeliness; no effect on the viewer."
+    ],
+    "13": [
+        "Plain to average appearance; no effect on viewers.",
+        "Plain to average comeliness; no effect on the viewer."
+    ],
+    "14": [
+        "Good-looking; attracts attention, reaction adjustment by comeliness percentage; fascinate-like effect on others.",
+        "Interest in viewing the individual is evidenced by those in contact, as he or she is good-looking. The reaction adjustment is increased by a percentage equal to the comeliness score of the character. Individuals of the opposite sex will seek out such characters, and they will be affected as if under a fascinate spell unless wisdom of such individuals exceeds 50% of the character’s comeliness total."
+    ],
+    "15": [
+        "Good-looking; attracts attention, reaction adjustment by comeliness percentage; fascinate-like effect on others.",
+        "Interest in viewing the individual is evidenced by those in contact, as he or she is good-looking. The reaction adjustment is increased by a percentage equal to the comeliness score of the character. Individuals of the opposite sex will seek out such characters, and they will be affected as if under a fascinate spell unless wisdom of such individuals exceeds 50% of the character’s comeliness total."
+    ],
+    "16": [
+        "Good-looking; attracts attention, reaction adjustment by comeliness percentage; fascinate-like effect on others.",
+        "Interest in viewing the individual is evidenced by those in contact, as he or she is good-looking. The reaction adjustment is increased by a percentage equal to the comeliness score of the character. Individuals of the opposite sex will seek out such characters, and they will be affected as if under a fascinate spell unless wisdom of such individuals exceeds 50% of the character’s comeliness total."
+    ],
+    "17": [
+        "Good-looking; attracts attention, reaction adjustment by comeliness percentage; fascinate-like effect on others.",
+        "Interest in viewing the individual is evidenced by those in contact, as he or she is good-looking. The reaction adjustment is increased by a percentage equal to the comeliness score of the character. Individuals of the opposite sex will seek out such characters, and they will be affected as if under a fascinate spell unless wisdom of such individuals exceeds 50% of the character’s comeliness total."
+    ],
+    "18": [
+        "Beauty causes heads to turn; reaction adjustment is 150% of comeliness; fascinate-like effect based on wisdom.",
+        "The beauty of the character will cause heads to turn and hearts to race. Reaction for initial contact is at a percent equal to 150% of comeliness score. Individuals of the opposite sex will be affected as if under a fascinate spell unless their wisdom exceeds two-thirds of the character’s comeliness total. Individuals of the same sex will do likewise unless wisdom totals at least 50% of the other character’s comeliness score. Rejection of harsh nature can cause the individual rejected to have a reaction as if the character had a negative comeliness of half the actual (positive) score."
+    ],
+    "19": [
+        "Beauty causes heads to turn; reaction adjustment is 150% of comeliness; fascinate-like effect based on wisdom.",
+        "The beauty of the character will cause heads to turn and hearts to race. Reaction for initial contact is at a percent equal to 150% of comeliness score. Individuals of the opposite sex will be affected as if under a fascinate spell unless their wisdom exceeds two-thirds of the character’s comeliness total. Individuals of the same sex will do likewise unless wisdom totals at least 50% of the other character’s comeliness score. Rejection of harsh nature can cause the individual rejected to have a reaction as if the character had a negative comeliness of half the actual (positive) score."
+    ],
+    "20": [
+        "Beauty causes heads to turn; reaction adjustment is 150% of comeliness; fascinate-like effect based on wisdom.",
+        "The beauty of the character will cause heads to turn and hearts to race. Reaction for initial contact is at a percent equal to 150% of comeliness score. Individuals of the opposite sex will be affected as if under a fascinate spell unless their wisdom exceeds two-thirds of the character’s comeliness total. Individuals of the same sex will do likewise unless wisdom totals at least 50% of the other character’s comeliness score. Rejection of harsh nature can cause the individual rejected to have a reaction as if the character had a negative comeliness of half the actual (positive) score."
+    ],
+    "21": [
+        "Beauty causes heads to turn; reaction adjustment is 150% of comeliness; fascinate-like effect based on wisdom.",
+        "The beauty of the character will cause heads to turn and hearts to race. Reaction for initial contact is at a percent equal to 150% of comeliness score. Individuals of the opposite sex will be affected as if under a fascinate spell unless their wisdom exceeds two-thirds of the character’s comeliness total. Individuals of the same sex will do likewise unless wisdom totals at least 50% of the other character’s comeliness score. Rejection of harsh nature can cause the individual rejected to have a reaction as if the character had a negative comeliness of half the actual (positive) score."
+    ],
+    "22": [
+        "Stunning beauty; reaction adjustment double comeliness; fascination power affects many.",
+        "The stunning beauty and gorgeous looks of a character with so high a comeliness will be similar to that of those of lesser beauty (17-21), but individuals will actually flock around the character, follow him or her, and generally behave so foolishly or in some manner so as to attract the attention of the character. The reaction adjustment is double the score of comeliness: i.e., 22 comeliness equals +44%. Fascinate-like power will affect all those with wisdom of less than two-thirds the comeliness score of the character. If an individual of the opposite sex is actually consciously sought by a character with comeliness of 22-25, that individual will be effectively fascinated unless his or her wisdom is 18 or higher. Rejection is as above."
+    ],
+    "23": [
+        "Stunning beauty; reaction adjustment double comeliness; fascination power affects many.",
+        "The stunning beauty and gorgeous looks of a character with so high a comeliness will be similar to that of those of lesser beauty (17-21), but individuals will actually flock around the character, follow him or her, and generally behave so foolishly or in some manner so as to attract the attention of the character. The reaction adjustment is double the score of comeliness: i.e., 23 comeliness equals +46%. Fascinate-like power will affect all those with wisdom of less than two-thirds the comeliness score of the character. If an individual of the opposite sex is actually consciously sought by a character with comeliness of 23, that individual will be effectively fascinated unless his or her wisdom is 18 or higher. Rejection is as above."
+    ],
+    "24": [
+        "Stunning beauty; reaction adjustment double comeliness; fascination power affects many.",
+        "The stunning beauty and gorgeous looks of a character with so high a comeliness will be similar to that of those of lesser beauty (17-21), but individuals will actually flock around the character, follow him or her, and generally behave so foolishly or in some manner so as to attract the attention of the character. The reaction adjustment is double the score of comeliness: i.e., 24 comeliness equals +48%. Fascinate-like power will affect all those with wisdom of less than two-thirds the comeliness score of the character. If an individual of the opposite sex is actually consciously sought by a character with comeliness of 24, that individual will be effectively fascinated unless his or her wisdom is 18 or higher. Rejection is as above."
+    ],
+    "25": [
+        "Stunning beauty; reaction adjustment double comeliness; fascination power affects many.",
+        "The stunning beauty and gorgeous looks of a character with so high a comeliness will be similar to that of those of lesser beauty (17-21), but individuals will actually flock around the character, follow him or her, and generally behave so foolishly or in some manner so as to attract the attention of the character. The reaction adjustment is double the score of comeliness: i.e., 25 comeliness equals +50%. Fascinate-like power will affect all those with wisdom of less than two-thirds the comeliness score of the character. If an individual of the opposite sex is actually consciously sought by a character with comeliness of 25, that individual will be effectively fascinated unless his or her wisdom is 18 or higher. Rejection is as above."
+    ],
+    "26": [
+        "Unearthly beauty; reaction adjustment double comeliness; fascination power affects almost all; often demi-gods or deities.",
+        "Unearthly beauty of this sort can be possessed only by creatures from other planes — demi-gods and demi-goddesses and deities of unusual sort. Reaction adjustment is double comeliness score. Fascinate-like power is effective on all except those with wisdom equal to at least 75% of comeliness, except that 19 or higher wisdom always allows a saving throw versus the power. An individual of the opposite sex who is consciously sought by the possessor of such unearthly beauty and comeliness will always be under the “spell” of the individual with such beauty unless he or she has wisdom of 20 or more."
+    ],
+    "27": [
+        "Unearthly beauty; reaction adjustment double comeliness; fascination power affects almost all; often demi-gods or deities.",
+        "Unearthly beauty of this sort can be possessed only by creatures from other planes — demi-gods and demi-goddesses and deities of unusual sort. Reaction adjustment is double comeliness score. Fascinate-like power is effective on all except those with wisdom equal to at least 75% of comeliness, except that 19 or higher wisdom always allows a saving throw versus the power. An individual of the opposite sex who is consciously sought by the possessor of such unearthly beauty and comeliness will always be under the “spell” of the individual with such beauty unless he or she has wisdom of 20 or more."
+    ],
+    "28": [
+        "Unearthly beauty; reaction adjustment double comeliness; fascination power affects almost all; often demi-gods or deities.",
+        "Unearthly beauty of this sort can be possessed only by creatures from other planes — demi-gods and demi-goddesses and deities of unusual sort. Reaction adjustment is double comeliness score. Fascinate-like power is effective on all except those with wisdom equal to at least 75% of comeliness, except that 19 or higher wisdom always allows a saving throw versus the power. An individual of the opposite sex who is consciously sought by the possessor of such unearthly beauty and comeliness will always be under the “spell” of the individual with such beauty unless he or she has wisdom of 20 or more."
+    ],
+    "29": [
+        "Unearthly beauty; reaction adjustment double comeliness; fascination power affects almost all; often demi-gods or deities.",
+        "Unearthly beauty of this sort can be possessed only by creatures from other planes — demi-gods and demi-goddesses and deities of unusual sort. Reaction adjustment is double comeliness score. Fascinate-like power is effective on all except those with wisdom equal to at least 75% of comeliness, except that 19 or higher wisdom always allows a saving throw versus the power. An individual of the opposite sex who is consciously sought by the possessor of such unearthly beauty and comeliness will always be under the “spell” of the individual with such beauty unless he or she has wisdom of 20 or more."
+    ],
+    "30": [
+        "Unearthly beauty; reaction adjustment double comeliness; fascination power affects almost all; often demi-gods or deities.",
+        "Unearthly beauty of this sort can be possessed only by creatures from other planes — demi-gods and demi-goddesses and deities of unusual sort. Reaction adjustment is double comeliness score. Fascinate-like power is effective on all except those with wisdom equal to at least 75% of comeliness, except that 19 or higher wisdom always allows a saving throw versus the power. An individual of the opposite sex who is consciously sought by the possessor of such unearthly beauty and comeliness will always be under the “spell” of the individual with such beauty unless he or she has wisdom of 20 or more."
+    ]
+};
+
+ARS.comelinessTable = {
+    [0]: comeliness,
+    [1]: comeliness,
+    [2]: comeliness,
 };
 
 ARS.saveArrayMap = {

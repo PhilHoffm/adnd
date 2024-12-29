@@ -3,7 +3,7 @@
     <legend>{{ localize "ARS.abilities" }}</legend>
     <table>
         {{#each system.abilities as |ability key|}}
-        <tr>
+        <tr class="ability-score-row-{{key}}{{#if (and (not @root.config.settings.useComeliness) (eq key 'com'))}} comeliness-disabled{{/if}}">
             <td>
                 <div class="ability-label">
                     <label for="system.abilities.{{key}}.value" class="ability-score rollable ability-check" data-roll="d20"
@@ -38,7 +38,7 @@
 
                         {{#each ability.fields as | field fkey|}}
                         <td class="{{fkey}}{{#includes fkey 'bendbars||open||survival||shock||chance'}} ability-skill-check rollable{{/includes}}"
-                            data-field="{{fkey}}" data-value={{field.value}}>
+                            data-field="{{fkey}}" data-value={{field.value}} {{#ifeq key 'com' }}title="{{getComeliness ability.value}}" {{/ifeq}}>
                             <label>{{field.value}}</label>
                         </td>
                         {{/each}}

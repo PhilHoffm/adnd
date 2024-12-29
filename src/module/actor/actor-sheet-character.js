@@ -11,7 +11,7 @@ export class ARSCharacterSheet extends ARSActorSheet {
             // template: "systems/ars/templates/actor/character-sheet.hbs",
             actor: this.actor, // for actor access in character-sheet.hbs
             width: 625,
-            height: 700,
+            height: 789,
             // height: "auto",
             tabs: [{ navSelector: '.sheet-tabs', contentSelector: '.sheet-body', initial: 'main' }],
         });

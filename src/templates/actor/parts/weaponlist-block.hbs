@@ -9,7 +9,7 @@
         {{!-- weapons list --}}
         <div class="general-subheader flexrow">
             <div></div>
-            <div class="item-name" style="text-align: left;">Name</div>            
+            <div class="item-name" style="text-align: left;">Name</div>
             <div class="item-proficient short-field" data-tooltip="Proficiency with weapon">{{#if isPC}}PR{{/if}}
             </div>
             <div class="item-speed short-field" data-tooltip="Weapon speed">SP</div>
@@ -23,8 +23,8 @@
             {{#if item.notAmmo}}
                 {{!-- {{log "weaponlist-block.hbs item" item}} --}}
                 <div class="combat-weapon-entry flexcol">
-                    <li class="item flexrow weapon-combat reveal-hidden {{#if item.isRanged}}{{#if (or item.ammoCount item.system.attributes.infiniteammo)}}hasAmmoLeft{{else}}noAmmoLeft{{/if}}{{/if}}"
-                        data-control-type="weapon" data-id="{{item.id}}" data-type="{{item.type}}">
+                    <li class="item flexrow weapon-combat reveal-hidden info-item {{#if item.isRanged}}{{#if (or item.ammoCount item.system.attributes.infiniteammo)}}hasAmmoLeft{{else}}noAmmoLeft{{/if}}{{/if}}"
+                        data-control-type="weapon" data-id="{{item.id}}" data-uuid="{{item.uuid}}" data-type="{{item.type}}">
                         <div class="item-name rollable flexrow chatCard-roll" data-id="{{item.id}}">
                             {{#if (and @root.actor.needsInitiative @root.game.ars.config.settings.initiativeUseSpeed)}}
                                 {{#if @root.actor.combat.flags.ars.beginningOfRound}}

@@ -53,13 +53,38 @@
 
         </fieldset>
 
+        <fieldset>
+            <legend>Rules</legend>
+            {{!-- comeliness --}}
+            <div class='form-group'>
+                <label>{{localize 'Comeliness'}}</label>
+                <div class='form-fields'>
+                    <input type='checkbox' name='useComeliness' data-dtype='Boolean' {{checked useComeliness}} />
+                </div>
+                <p class='notes'>{{localize
+                    'Enable additional Comeliness Ability - using rules from UA.'
+                    }}</p>
+            </div>
+
+            {{!-- honor --}}
+            <div class='form-group'>
+                <label>{{localize 'Honor'}}</label>
+                <div class='form-fields'>
+                    <input type='checkbox' name='useHonor' data-dtype='Boolean' {{checked useHonor}} />
+                </div>
+                <p class='notes'>{{localize
+                    'Enable additional Honor Ability - OA.'
+                    }}</p>
+            </div>
+        </fieldset>
+
         {{!-- experimental features --}}
         <fieldset>
             <legend>Experimental or BETA</legend>
 
             {{!-- experimental (general) --}}
             <div class='form-group'>
-                <label>{{localize 'Enable Experimental (General)'}}</label>
+                <label>{{localize 'Experimental (General)'}}</label>
                 <div class='form-fields'>
                     <input type='checkbox' name='useExperimental' data-dtype='Boolean' {{checked useExperimental}} />
                 </div>
@@ -70,7 +95,7 @@
 
             {{!-- ascending AC --}}
             <div class='form-group variant2-feature'>
-                <label>{{localize 'Enable Ascending AC (variant 2)'}}</label>
+                <label>{{localize 'Ascending AC (variant 2)'}}</label>
                 <div class='form-fields'>
                     <input type='checkbox' name='useAscendingAC' data-dtype='Boolean' {{checked useAscendingAC}} />
                 </div>

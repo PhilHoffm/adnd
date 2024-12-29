@@ -902,6 +902,34 @@ export const registerSystemSettings = function () {
         },
     });
 
+    game.settings.register('ars', 'useComeliness', {
+        name: 'Enable Comeliness',
+        hint: 'Enable additional Comeliness Ability - using rules from UA.',
+        scope: 'world',
+        config: false,
+        default: false,
+        restricted: true,
+        requiresReload: true,
+        type: Boolean,
+        onChange: (useComeliness) => {
+            CONFIG.ARS.settings.useComeliness = useComeliness;
+        },
+    });
+
+    game.settings.register('ars', 'useHonor', {
+        name: 'Enable Honor',
+        hint: 'Enable additional Honor Ability - using rules from OA.',
+        scope: 'world',
+        config: false,
+        default: false,
+        restricted: true,
+        requiresReload: true,
+        type: Boolean,
+        onChange: (useHonor) => {
+            CONFIG.ARS.settings.useHonor = useHonor;
+        },
+    });
+
     // hidden setting - s.g.
     game.settings.register('ars', 'useHudToggleKey', {
         name: 'Augmented HUD Launch',

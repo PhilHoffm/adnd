@@ -1925,13 +1925,22 @@ export class ARSActor extends Actor {
 
         // console.log("_buildAbilityFields", { data })
 
-        function sanitizeValue(value) {
+        function sanitizeValue(value, key) {
             let sanitizedValue = parseInt(value) || 1;
             if (!Number.isInteger(sanitizedValue)) {
                 console.log(`${this.name} ${key}:${sanitizedValue} is bogus`);
                 sanitizedValue = 1;
             }
-            return Math.min(Math.max(sanitizedValue, 1), 25);
+
+            let min = 1,
+                max = 25;
+
+            // some abilities, like comeliness, have different ranges - support that here
+            if (key === 'com') {
+                min = -16, max = 30;
+            }
+
+            return Math.min(Math.max(sanitizedValue, min), max);
         }
 
         function getStrengthValue(abl) {
@@ -1953,7 +1962,13 @@ export class ARSActor extends Actor {
          * @returns
          */
         function buildFields(key, table, value, ignoreIndices = [], endIndex = table[0].length) {
-            return table[0]
+
+            // support non-conventional tables - comeliness/honor have ranges outside the normal bounds
+            let mainFieldIndex = 0;
+            if (key === 'com')
+                mainFieldIndex = '-17';
+
+            return table[mainFieldIndex]
                 .slice(0, endIndex)
                 .map((label, index) => ({
                     value: table[value][index],
@@ -1961,7 +1976,7 @@ export class ARSActor extends Actor {
                 }))
                 .filter((_, index) => !ignoreIndices.includes(index))
                 .reduce((acc, field, index) => {
-                    const propName = table[0][index].split('.').pop();
+                    const propName = table[mainFieldIndex][index].split('.').pop();
                     if (!acc.fields) acc.fields = {};
                     // set fields
                     acc.fields[propName] = field;
@@ -1990,7 +2005,8 @@ export class ARSActor extends Actor {
         }
 
         for (let [key, abl] of Object.entries(data.abilities)) {
-            abl.value = sanitizeValue(abl.value);
+
+            abl.value = sanitizeValue(abl.value, key);
 
             switch (key) {
                 case 'str': {
@@ -2026,6 +2042,16 @@ export class ARSActor extends Actor {
                 }
                 case 'cha': {
                     abl.fields = buildFields(key, ARS.charismaTable[systemVariant], abl.value, [], 3);
+                    Object.assign(abl, abl.fields);
+                    break;
+                }
+                case 'com': {
+                    abl.fields = buildFields(key, ARS.comelinessTable[systemVariant], abl.value, [], 3);
+                    Object.assign(abl, abl.fields);
+                    break;
+                }
+                case 'hnr': {
+                    abl.fields = buildFields(key, ARS.honorTable[systemVariant], abl.value, [], 3);
                     Object.assign(abl, abl.fields);
                     break;
                 }
