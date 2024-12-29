@@ -66,55 +66,9 @@ export class ImportManager {
             );
 
             importButton.click(function (env) {
-                let _MAX_ROLL = 0;
-                // Function to parse the table text
-                function parseTableText(text) {
-                    let lines = text.trim().split('\n');
-                    console.log('Total lines found: ', lines.length); // Log the number of lines
-                    return lines
-                        .map((line, index) => {
-                            console.log('Processing line ' + (index + 1) + ': ', line); // Log each line
-                            let match = line?.match(/^(\d+)(-\d+)?\s+(.+)/);
-                            if (!match) {
-                                console.log('No match for line: ', line); // Log if no match is found
-                                return null;
-                            }
-
-                            let min = parseInt(match[1]);
-                            let max = match[2] ? parseInt(match[2].substring(1)) : min; // Use min if max is not provided
-                            let description = match[3];
-                            if (max > _MAX_ROLL) _MAX_ROLL = max;
-                            return { min, max, description };
-                        })
-                        .filter((entry) => entry !== null); // Filter out any null entries
+                function wrapDiceRolls(text) {
+                    return text.replace(/\b(\d+d\d+)\b/gi, '[[/roll $1]]');
                 }
-
-                // Function to create the RollTable
-                async function createRollTable(tableName, tableText) {
-                    let parsedEntries = parseTableText(tableText);
-
-                    // Create a new RollTable
-                    let newTable = await RollTable.create({
-                        name: tableName,
-                        formula: `1d${_MAX_ROLL}`,
-                    });
-
-                    // Add entries to the RollTable
-                    for (let entry of parsedEntries) {
-                        await newTable.createEmbeddedDocuments('TableResult', [
-                            {
-                                range: [entry.min, entry.max],
-                                text: entry.description,
-                            },
-                        ]);
-                    }
-
-                    // show the new table
-                    newTable.sheet.render(true);
-                    // Output a message to the console
-                    console.log(`RollTable '${tableName}' created with ${parsedEntries.length} entries.`);
-                }
-
                 // Create a dialog for user input
                 let d = new Dialog({
                     title: 'Create Custom Table',
@@ -137,19 +91,71 @@ export class ImportManager {
                     </form>
                     `,
                     buttons: {
-                        ok: {
-                            icon: "<i class='fas fa-check'></i>",
-                            label: 'Submit',
-                            callback: (html) => {
-                                let tableName = html.find('#table-name').val();
-                                let tableText = html.find('#table-text').val();
-                                createRollTable(tableName, tableText);
+                        create: {
+                            icon: '<i class="fas fa-check"></i>',
+                            label: 'Create Table',
+                            callback: async (html) => {
+                                const tableName = html.find('[name="table-name"]').val().trim();
+                                const tableInput = html.find('[name="table-text"]').val().trim();
+
+                                if (!tableName || !tableInput) {
+                                    ui.notifications.error('Please provide both a table name and input!');
+                                    return;
+                                }
+
+                                // Check if a table with the given name already exists
+                                let rollTable = game.tables.find((t) => t.name === tableName);
+                                if (!rollTable) {
+                                    rollTable = await RollTable.create({ name: tableName });
+                                }
+
+                                const tableEntries = tableInput
+                                    .split('\n')
+                                    .map((line) => {
+                                        const firstTab = line.indexOf('\t');
+                                        if (firstTab === -1) {
+                                            ui.notifications.warn(`Skipping malformed line: "${line}"`);
+                                            return null; // Skip malformed lines
+                                        }
+
+                                        // Split range and description
+                                        const rangePart = line.substring(0, firstTab).trim();
+                                        const description = line.substring(firstTab + 1).trim();
+
+                                        // Handle range (e.g., 1–3 or 1-3)
+                                        let rangeStart, rangeEnd;
+                                        const dashIndex = rangePart.indexOf('-');
+                                        if (dashIndex > -1) {
+                                            rangeStart = parseInt(rangePart.substring(0, dashIndex).trim());
+                                            rangeEnd = parseInt(rangePart.substring(dashIndex + 1).trim());
+                                        } else {
+                                            rangeStart = rangeEnd = parseInt(rangePart.trim());
+                                        }
+
+                                        return {
+                                            type: 0, // Text entry
+                                            text: wrapDiceRolls(description),
+                                            weight: 1, // Default weight
+                                            range: [rangeStart, rangeEnd],
+                                        };
+                                    })
+                                    .filter((entry) => entry !== null);
+
+                                // Update RollTable
+                                await rollTable.update({ results: [] }); // Clear existing results
+                                for (const entry of tableEntries) {
+                                    await rollTable.createEmbeddedDocuments('TableResult', [entry]);
+                                }
+
+                                ui.notifications.info(`RollTable "${tableName}" has been created or updated!`);
+                                rollTable.sheet.render(true); // Open the RollTable sheet
                             },
                         },
+                        cancel: {
+                            icon: '<i class="fas fa-times"></i>',
+                            label: 'Cancel',
+                        },
                     },
-                    default: 'ok',
-                    render: (html) => console.log('Registering interactivity in the rendered dialog'),
-                    close: (html) => console.log('Dialog closed'),
                 });
 
                 d.render(true);

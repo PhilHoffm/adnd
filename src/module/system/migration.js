@@ -51,6 +51,7 @@ export async function migrationChecks() {
  * Migrate migrationData() fixes to database for actors
  */
 async function migrateActorModel() {
+    const label = 'Migrating datamodel actors';
     ui.notifications.info('Starting migrateActorModel...', { permanent: true });
     let loopTotal = game.actors.size;
     let loopCount = 0;
@@ -65,12 +66,12 @@ async function migrateActorModel() {
         if (actor.items && actor.items.contents.some((item) => item.system.migrate === true))
             migrateItemModel(actor.items, actor.name);
         SceneNavigation.displayProgressBar({
-            label: 'Migrating datamodel actors',
+            label: label,
             pct: Math.round((loopCount * 100) / loopTotal),
         });
     }
     SceneNavigation.displayProgressBar({
-        label: 'Migrating datamodel items',
+        label: label,
         pct: Math.round((loopCount * 100) / loopTotal),
     });
     ui.notifications.info(`...Completed ${count} migrateActorModel`, { permanent: true });
@@ -79,6 +80,7 @@ async function migrateActorModel() {
  * Migrate migrationData() fixes to database for items
  */
 async function migrateItemModel(itemsList, name = '') {
+    const label = 'Migrating datamodel items';
     ui.notifications.info(`Starting migrateItemModel ${name ? name : ''}...`, { permanent: name == 'World' });
     let loopTotal = itemsList.length;
     let loopCount = 0;
@@ -92,11 +94,11 @@ async function migrateItemModel(itemsList, name = '') {
             await item.update(item.toObject(), { diff: false, recursive: false });
         }
         SceneNavigation.displayProgressBar({
-            label: 'Migrating datamodel items',
+            label: label,
             pct: Math.round((loopCount * 100) / loopTotal),
         });
     }
-    SceneNavigation.displayProgressBar({ label: 'Migrating datamodel items', pct: 100 });
+    SceneNavigation.displayProgressBar({ label: b, pct: 100 });
     ui.notifications.info(`...Completed ${count} migrateItemModel`, { permanent: name == 'World' });
 }
 /**
@@ -671,9 +673,7 @@ function _migrateEffectChange_230401(object, effect, change, updateData) {
 
         if (change.key.toLowerCase() === 'light') {
             console.log(`migration.js _migrationEffects LIGHT ${object.name}`, { object, effect, change });
-            const opts = change.value
-                .split(' ')
-                .map((text) => text.trim().toLowerCase());
+            const opts = change.value.split(' ').map((text) => text.trim().toLowerCase());
             const details = {
                 color: opts[0],
                 dim: opts[1],
@@ -688,9 +688,7 @@ function _migrateEffectChange_230401(object, effect, change, updateData) {
         } else if (change.key.toLowerCase() === 'vision') {
             console.log(`migration.js _migrationEffects VISION ${object.name}`, { object, effect, change });
             // { name: "special.vision", mode: 0, value: '{"range": 10, "angle": 360, "mode": "basic"}' }
-            const opts = change.value
-                .split(' ')
-                .map((text) => text.trim().toLowerCase());
+            const opts = change.value.split(' ').map((text) => text.trim().toLowerCase());
             const details = {
                 range: parseInt(opts[0]) || 10,
                 angle: opts[1] || 360,
@@ -702,10 +700,8 @@ function _migrateEffectChange_230401(object, effect, change, updateData) {
         } else if (change.key.toLowerCase() === 'absorb') {
             console.log(`migration.js _migrationEffects ABSORB ${object.name}`, { object, effect, change });
             // { name: "special.absorb", mode: 0, value: '{"amount":10, "damageType":"fire"}' },
-            const opts = change.value
-            .split(' ')
-            .map((text) => text.trim().toLowerCase());
-        const details = {
+            const opts = change.value.split(' ').map((text) => text.trim().toLowerCase());
+            const details = {
                 amount: parseInt(opts[0]) || 10,
                 damageType: opts[1] || 'fire',
             };
@@ -715,10 +711,8 @@ function _migrateEffectChange_230401(object, effect, change, updateData) {
         } else if (change.key.toLowerCase() === 'aura') {
             console.log(`migration.js _migrationEffects AURA ${object.name}`, { object, effect, change });
             // { name: "special.aura", mode: 0, value: '{"distance": 10, "color": "red", "faction": "friendly", "opacity": "0.50", "shape": "round"}' },
-            const opts = change.value
-            .split(' ')
-            .map((text) => text.trim().toLowerCase());
-        const details = {
+            const opts = change.value.split(' ').map((text) => text.trim().toLowerCase());
+            const details = {
                 distance: parseInt(opts[0]) || 10,
                 color: opts[1] || 'red',
                 faction: opts[2] || 'friendly',
@@ -743,13 +737,9 @@ function _migrateEffectChange_230401(object, effect, change, updateData) {
         } else if (change.key.toLowerCase().startsWith('ongoing ')) {
             console.log(`migration.js _migrationEffects ONGOING ${object.name}`, { object, effect, change });
             // { name: "special.ongoing", mode: 0, value: '{"type":"heal", "rate":"1", "cycle": "round", "dmgType": "", "formula": "1d4"}' },
-            const opts = change.key
-            .split(' ')
-            .map((text) => text.trim().toLowerCase());
-        const valueOpts = change.value
-        .split(' ')
-        .map((text) => text.trim().toLowerCase());
-    const details = {
+            const opts = change.key.split(' ').map((text) => text.trim().toLowerCase());
+            const valueOpts = change.value.split(' ').map((text) => text.trim().toLowerCase());
+            const details = {
                 type: opts[1] || 'heal',
                 rate: parseInt(opts[3]) || 1,
                 cycle: opts[4] || 'round',
@@ -783,12 +773,8 @@ function _migrateEffectChange_230401(object, effect, change, updateData) {
             if (change.key.toLowerCase().startsWith('target.')) {
                 console.log(`migration.js _migrationEffects TARGET. ${object.name}`, { object, effect, change });
                 // { name: "target.alignment", mode: 0, value: '{"trigger": "ne,ce,le", "properties": "", "type": "attack", "formula": "1d6"}' },
-                const opts1 = change.key
-                    .split(':')
-                    .map((text) => text.trim().toLowerCase());
-                const opts2 = opts1[0]
-                    .split('.')
-                    .map((text) => text.trim().toLowerCase());
+                const opts1 = change.key.split(':').map((text) => text.trim().toLowerCase());
+                const opts2 = opts1[0].split('.').map((text) => text.trim().toLowerCase());
                 const triggerType = opts2[1];
                 let saveType = '';
                 if (opts1[1]?.startsWith('save')) {
@@ -812,12 +798,8 @@ function _migrateEffectChange_230401(object, effect, change, updateData) {
             } else if (change.key.toLowerCase().startsWith('attacker.')) {
                 console.log(`migration.js _migrationEffects ATTACKER. ${object.name}`, { object, effect, change });
                 // { name: "attacker.alignment", mode: 0, value: '{"trigger": "ne,ce,le", "properties": "", "type": "attack", "formula": "1d6"}' },
-                const opts1 = change.key
-                    .split(':')
-                    .map((text) => text.trim().toLowerCase());
-                const opts2 = opts1[0]
-                    .split('.')
-                    .map((text) => text.trim().toLowerCase());
+                const opts1 = change.key.split(':').map((text) => text.trim().toLowerCase());
+                const opts2 = opts1[0].split('.').map((text) => text.trim().toLowerCase());
                 const triggerType = opts2[1];
                 const details = {
                     trigger: opts2[2],
@@ -831,9 +813,7 @@ function _migrateEffectChange_230401(object, effect, change, updateData) {
             } else if (change.key.toLowerCase() === 'system.mods.saves.paralyzation') {
                 console.log(`migration.js _migrationEffects PARA ${object.name}`, { object, effect, change });
                 // { name: "system.mods.saves.paralyzation", mode: 0, value: '{"formula": "1", "properties": ""}' },
-                const opts = change.value
-                    .split(' ')
-                    .map((text) => text.trim().toLowerCase());
+                const opts = change.value.split(' ').map((text) => text.trim().toLowerCase());
                 const details = {
                     formula: opts[0] || 1,
                     properties: opts[1] || '',
@@ -844,9 +824,7 @@ function _migrateEffectChange_230401(object, effect, change, updateData) {
             } else if (change.key.toLowerCase() === 'system.mods.saves.all') {
                 console.log(`migration.js _migrationEffects ALL ${object.name}`, { object, effect, change });
                 // { name: "system.mods.saves.poison", mode: 0, value: '{"formula": "1", "properties": ""}' },
-                const opts = change.value
-                    .split(' ')
-                    .map((text) => text.trim().toLowerCase());
+                const opts = change.value.split(' ').map((text) => text.trim().toLowerCase());
                 const details = {
                     formula: opts[0] || 1,
                     properties: opts[1] || '',
@@ -857,9 +835,7 @@ function _migrateEffectChange_230401(object, effect, change, updateData) {
             } else if (change.key.toLowerCase() === 'system.mods.saves.poison') {
                 console.log(`migration.js _migrationEffects POISON ${object.name}`, { object, effect, change });
                 // { name: "system.mods.saves.poison", mode: 0, value: '{"formula": "1", "properties": ""}' },
-                const opts = change.value
-                    .split(' ')
-                    .map((text) => text.trim().toLowerCase());
+                const opts = change.value.split(' ').map((text) => text.trim().toLowerCase());
                 const details = {
                     formula: opts[0] || 1,
                     properties: opts[1] || '',
@@ -870,9 +846,7 @@ function _migrateEffectChange_230401(object, effect, change, updateData) {
             } else if (change.key.toLowerCase() === 'system.mods.saves.death') {
                 console.log(`migration.js _migrationEffects DEATH ${object.name}`, { object, effect, change });
                 // { name: "system.mods.saves.death", mode: 0, value: '{"formula": "1", "properties": ""}' },
-                const opts = change.value
-                    .split(' ')
-                    .map((text) => text.trim().toLowerCase());
+                const opts = change.value.split(' ').map((text) => text.trim().toLowerCase());
                 const details = {
                     formula: opts[0] || 1,
                     properties: opts[1] || '',
@@ -883,9 +857,7 @@ function _migrateEffectChange_230401(object, effect, change, updateData) {
             } else if (change.key.toLowerCase() === 'system.mods.saves.rod') {
                 console.log(`migration.js _migrationEffects ROD ${object.name}`, { object, effect, change });
                 // { name: "system.mods.saves.rod", mode: 0, value: '{"formula": "1", "properties": ""}' },
-                const opts = change.value
-                    .split(' ')
-                    .map((text) => text.trim().toLowerCase());
+                const opts = change.value.split(' ').map((text) => text.trim().toLowerCase());
                 const details = {
                     formula: opts[0] || 1,
                     properties: opts[1] || '',
@@ -896,9 +868,7 @@ function _migrateEffectChange_230401(object, effect, change, updateData) {
             } else if (change.key.toLowerCase() === 'system.mods.saves.staff') {
                 console.log(`migration.js _migrationEffects STAFF ${object.name}`, { object, effect, change });
                 // { name: "system.mods.saves.staff", mode: 0, value: '{"formula": "1", "properties": ""}' },
-                const opts = change.value
-                    .split(' ')
-                    .map((text) => text.trim().toLowerCase());
+                const opts = change.value.split(' ').map((text) => text.trim().toLowerCase());
                 const details = {
                     formula: opts[0] || 1,
                     properties: opts[1] || '',
@@ -909,9 +879,7 @@ function _migrateEffectChange_230401(object, effect, change, updateData) {
             } else if (change.key.toLowerCase() === 'system.mods.saves.wand') {
                 console.log(`migration.js _migrationEffects WAND ${object.name}`, { object, effect, change });
                 // { name: "system.mods.saves.wand", mode: 0, value: '{"formula": "1", "properties": ""}' },
-                const opts = change.value
-                    .split(' ')
-                    .map((text) => text.trim().toLowerCase());
+                const opts = change.value.split(' ').map((text) => text.trim().toLowerCase());
                 const details = {
                     formula: opts[0] || 1,
                     properties: opts[1] || '',
@@ -922,9 +890,7 @@ function _migrateEffectChange_230401(object, effect, change, updateData) {
             } else if (change.key.toLowerCase() === 'system.mods.saves.petrification') {
                 console.log(`migration.js _migrationEffects PETRI ${object.name}`, { object, effect, change });
                 // { name: "system.mods.saves.petrification", mode: 0, value: '{"formula": "1", "properties": ""}' },
-                const opts = change.value
-                    .split(' ')
-                    .map((text) => text.trim().toLowerCase());
+                const opts = change.value.split(' ').map((text) => text.trim().toLowerCase());
                 const details = {
                     formula: opts[0] || 1,
                     properties: opts[1] || '',
@@ -935,9 +901,7 @@ function _migrateEffectChange_230401(object, effect, change, updateData) {
             } else if (change.key.toLowerCase() === 'system.mods.saves.polymorph') {
                 console.log(`migration.js _migrationEffects POLY ${object.name}`, { object, effect, change });
                 // { name: "system.mods.saves.polymorph", mode: 0, value: '{"formula": "1", "properties": ""}' },
-                const opts = change.value
-                    .split(' ')
-                    .map((text) => text.trim().toLowerCase());
+                const opts = change.value.split(' ').map((text) => text.trim().toLowerCase());
                 const details = {
                     formula: opts[0] || 1,
                     properties: opts[1] || '',
@@ -948,9 +912,7 @@ function _migrateEffectChange_230401(object, effect, change, updateData) {
             } else if (change.key.toLowerCase() === 'system.mods.saves.breath') {
                 console.log(`migration.js _migrationEffects BREATH ${object.name}`, { object, effect, change });
                 // { name: "system.mods.saves.breath", mode: 0, value: '{"formula": "1", "properties": ""}' },
-                const opts = change.value
-                    .split(' ')
-                    .map((text) => text.trim().toLowerCase());
+                const opts = change.value.split(' ').map((text) => text.trim().toLowerCase());
                 const details = {
                     formula: opts[0] || 1,
                     properties: opts[1] || '',
@@ -961,9 +923,7 @@ function _migrateEffectChange_230401(object, effect, change, updateData) {
             } else if (change.key.toLowerCase() === 'system.mods.saves.spell') {
                 console.log(`migration.js _migrationEffects SPELL ${object.name}`, { object, effect, change });
                 // { name: "system.mods.saves.spell", mode: 0, value: '{"formula": "1", "properties": ""}' },
-                const opts = change.value
-                    .split(' ')
-                    .map((text) => text.trim().toLowerCase());
+                const opts = change.value.split(' ').map((text) => text.trim().toLowerCase());
                 const details = {
                     formula: opts[0] || 1,
                     properties: opts[1] || '',
@@ -1066,7 +1026,7 @@ async function _backfillPsionicRankData() {
         let ranks = classItem.system.ranks;
         let psionicLevel = 1;
 
-        let updatedRanks = ranks.map(rank => {
+        let updatedRanks = ranks.map((rank) => {
             let newRank = { ...rank };
 
             // Add psionic data if missing
@@ -1089,11 +1049,11 @@ async function _backfillPsionicRankData() {
 
     // Get all class items from actors and global items
     const allActors = game.actors;
-    const allItems = game.items.filter(item => item.type === 'class');
+    const allItems = game.items.filter((item) => item.type === 'class');
 
     // Update class items for all actors
     for (let actor of allActors) {
-        let classItems = actor.items.filter(item => item.type === 'class');
+        let classItems = actor.items.filter((item) => item.type === 'class');
         for (let classItem of classItems) {
             await updateRanksWithPsionics(classItem);
         }
