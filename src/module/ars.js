@@ -45,7 +45,7 @@ import {
     ARSRollSkill,
     ARSRollPower,
     ARSRollAbilityCheck,
-    ARSRollGeneric
+    ARSRollGeneric,
 } from './dice/rolls.js';
 
 import { ARSDamage } from './dice/damage.js';
@@ -183,7 +183,7 @@ Hooks.once('init', async function () {
         ARSRollPower,
         ARSRollAbilityCheck,
         ARSRollInitiative,
-        ARSRollGeneric
+        ARSRollGeneric,
     ];
     CONFIG.Actor.documentClass = ARSActor;
     CONFIG.Actor.dataModels = {
@@ -278,7 +278,7 @@ Hooks.once('init', async function () {
         useExperimental: game.settings.get('ars', 'useExperimental'),
         useAscendingAC: game.settings.get('ars', 'useAscendingAC'),
         useComeliness: game.settings.get('ars', 'useComeliness'),
-        useHonor: game.settings.get('ars', 'useHonor')
+        useHonor: game.settings.get('ars', 'useHonor'),
     };
     // set this setting dependant on variant type
     // game.settings.settings.get("ars.useArmorDamage").config = CONFIG.ARS.settings.systemVariant == '2';

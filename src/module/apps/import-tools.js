@@ -119,11 +119,13 @@ export class ImportManager {
                                         }
 
                                         // Split range and description
-                                        const rangePart = line.substring(0, firstTab).trim();
+                                        let rangePart = line.substring(0, firstTab).trim();
                                         const description = line.substring(firstTab + 1).trim();
 
                                         // Handle range (e.g., 1–3 or 1-3)
                                         let rangeStart, rangeEnd;
+                                        // Normalize en-dash or em-dash to hyphen
+                                        rangePart = rangePart.replace(/[\u2013\u2014]/g, '-');
                                         const dashIndex = rangePart.indexOf('-');
                                         if (dashIndex > -1) {
                                             rangeStart = parseInt(rangePart.substring(0, dashIndex).trim());

@@ -8,31 +8,52 @@ import * as debug from '../debug.js';
  * We extend this so we can manipulate the template and add the drag-link
  *
  */
-// export class ARSJournalSheet extends JournalSheet {
-//     /** @inheritdoc */
-//     get template() {
-//         if (this._sheetMode === 'image') return ImagePopout.defaultOptions.template;
-//         return 'systems/ars/templates/journal/journal-sheet.hbs';
-//     }
+export class ARSJournalSheet extends JournalSheet {
+    // TESTing
+    _canDragStart(event) {
+        console.log('ARSJournalSheet _canDragStart');
+        return super._canDragStart(event);
+    }
+    _onDragStart(event) {
+        console.log('ARSJournalSheetJournal sheet dragstart');
+        super._onDragStart(event);
+        // if (ui.context) ui.context.close({ animate: false });
+        // const target = event.currentTarget;
+        // const pageId = target.closest('[data-page-id]').dataset.pageId;
+        // const anchor = target.closest('[data-anchor]')?.dataset.anchor;
+        // const page = this.object.pages.get(pageId);
+        // const dragData = {
+        //     ...page.toDragData(),
+        //     anchor: { slug: anchor, name: target.innerText },
+        // };
+        // console.log('ARSJournalSheet Journal event drag start', dragData);
+        // event.dataTransfer.setData('text/plain', JSON.stringify(dragData));
+    }
 
-//     /** @override */
-//     activateListeners(html) {
-//         super.activateListeners(html);
+    /** @inheritdoc */
+    //     get template() {
+    //         if (this._sheetMode === 'image') return ImagePopout.defaultOptions.template;
+    //         return 'systems/ars/templates/journal/journal-sheet.hbs';
+    //     }
 
-//         let _dragLinkHandler = (event) => {
-//             event.dataTransfer.setData(
-//                 'text/plain',
-//                 JSON.stringify({
-//                     type: this.object.documentName,
-//                     pack: this.object.pack,
-//                     id: this.object.id,
-//                     uuid: this.object.uuid,
-//                 })
-//             );
-//         };
-//         html.find('#drag-link').each((i, draglink) => {
-//             draglink.setAttribute('draggable', true);
-//             draglink.addEventListener('dragstart', _dragLinkHandler, false);
-//         });
-//     }
-// }
+    //     /** @override */
+    //     activateListeners(html) {
+    //         super.activateListeners(html);
+
+    //         let _dragLinkHandler = (event) => {
+    //             event.dataTransfer.setData(
+    //                 'text/plain',
+    //                 JSON.stringify({
+    //                     type: this.object.documentName,
+    //                     pack: this.object.pack,
+    //                     id: this.object.id,
+    //                     uuid: this.object.uuid,
+    //                 })
+    //             );
+    //         };
+    //         html.find('#drag-link').each((i, draglink) => {
+    //             draglink.setAttribute('draggable', true);
+    //             draglink.addEventListener('dragstart', _dragLinkHandler, false);
+    //         });
+    //     }
+}
