@@ -1679,15 +1679,15 @@ export class ARSActor extends Actor {
         const adjust = game.settings.get('ars', 'useAscendingAC') ? 20 : 0;
         data.armorClass.tooltip =
             `<b>AC</b><p/>` +
-            `Normal ${adjust - data.armorClass.normal}<p/>` +
-            `Rear ${adjust - data.armorClass.rear}<p/>` +
-            `Shieldless ${adjust - data.armorClass.shieldless}<p/>` +
-            `No Dexterity ${adjust - data.armorClass.nodex}<p/>` +
-            `Touch ${adjust - data.armorClass.touch}<p/>` +
-            `Melee ${adjust - data.armorClass.melee}<p/>` +
-            `Melee Rear ${adjust - data.armorClass.meleerear}<p/>` +
-            `Ranged ${adjust - data.armorClass.ranged}<p/>` +
-            `Ranged Rear ${adjust - data.armorClass.rangedrear}`;
+            `Normal ${adjust ? adjust - data.armorClass.normal : data.armorClass.normal}<p/>` +
+            `Rear ${adjust ? adjust - data.armorClass.rear : data.armorClass.rear}<p/>` +
+            `Shieldless ${adjust ? adjust - data.armorClass.shieldless : data.armorClass.shieldless}<p/>` +
+            `No Dexterity ${adjust ? adjust - data.armorClass.nodex : data.armorClass.nodex}<p/>` +
+            `Touch ${adjust ? adjust - data.armorClass.touch : data.armorClass.touch}<p/>` +
+            `Melee ${adjust ? adjust - data.armorClass.melee : data.armorClass.melee}<p/>` +
+            `Melee Rear ${adjust ? adjust - data.armorClass.meleerear : data.armorClass.meleerear}<p/>` +
+            `Ranged ${adjust ? adjust - data.armorClass.ranged : data.armorClass.ranged}<p/>` +
+            `Ranged Rear ${adjust ? adjust - data.armorClass.rangedrear : data.armorClass.rangedrear}`;
     }
 
     /**
@@ -1937,7 +1937,7 @@ export class ARSActor extends Actor {
 
             // some abilities, like comeliness, have different ranges - support that here
             if (key === 'com') {
-                min = -16, max = 30;
+                (min = -16), (max = 30);
             }
 
             return Math.min(Math.max(sanitizedValue, min), max);
@@ -1962,11 +1962,9 @@ export class ARSActor extends Actor {
          * @returns
          */
         function buildFields(key, table, value, ignoreIndices = [], endIndex = table[0].length) {
-
             // support non-conventional tables - comeliness/honor have ranges outside the normal bounds
             let mainFieldIndex = 0;
-            if (key === 'com')
-                mainFieldIndex = '-17';
+            if (key === 'com') mainFieldIndex = '-17';
 
             return table[mainFieldIndex]
                 .slice(0, endIndex)
@@ -2005,7 +2003,6 @@ export class ARSActor extends Actor {
         }
 
         for (let [key, abl] of Object.entries(data.abilities)) {
-
             abl.value = sanitizeValue(abl.value, key);
 
             switch (key) {
