@@ -194,7 +194,7 @@ export class ARSItem extends Item {
                     // this.actor.items don't exist during certain phases but eventually do.
                 }
             }
-            if (removedItems.length) {
+            if (removedItems.length && game.user.isGM) {
                 let bundle = foundry.utils.duplicate(this.system.itemList); // Create a duplicate to avoid direct mutation
                 bundle = bundle.filter((item) => !removedItems.includes(item.id)); // Filter out removed items
                 await this.update({ 'system.itemList': bundle }); // Correct update structure
