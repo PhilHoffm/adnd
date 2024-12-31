@@ -1,3 +1,7 @@
 2024/12/30-18:38:41.589 cd8c Recovering log #3872
 2024/12/30-18:38:41.717 cd8c Delete type=0 #3872
 2024/12/30-18:38:41.717 cd8c Delete type=3 #3870
+2024/12/30-19:40:10.059 d8a4 Level-0 table #3877: started
+2024/12/30-19:40:10.060 d8a4 Level-0 table #3877: 0 bytes OK
+2024/12/30-19:40:10.110 d8a4 Delete type=0 #3875
+2024/12/30-19:40:10.160 d8a4 Manual compaction at level-0 from '!folders!U2Ldt7aJweDVZVtI' @ 72057594037927935 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)

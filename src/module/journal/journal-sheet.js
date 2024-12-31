@@ -9,6 +9,27 @@ import * as debug from '../debug.js';
  *
  */
 export class ARSJournalSheet extends JournalSheet {
+    /**
+     * Prompt the user with a Dialog for creation of a new JournalEntryPage
+     *
+     * override so we can put the new page entry below where we are currently selected
+     *
+     */
+    async createPage() {
+        const bounds = this.element[0].getBoundingClientRect();
+        const options = { parent: this.object, width: 320, top: bounds.bottom - 200, left: bounds.left + 10 };
+        let sort;
+        if (this._pages && typeof this.pageIndex === 'number') {
+            const currentSort = this._pages[this.pageIndex]?.sort ?? 0;
+            // add it to right after current index, sort order is 10 above it
+            sort = currentSort ? currentSort + CONST.SORT_INTEGER_DENSITY / 10000 : currentSort + CONST.SORT_INTEGER_DENSITY;
+        } else {
+            // Default sort value if _pages or pageIndex is missing
+            sort = 0 + CONST.SORT_INTEGER_DENSITY;
+        }
+        return JournalEntryPage.implementation.createDialog({ sort }, options);
+    }
+
     // TESTing
     _canDragStart(event) {
         console.log('ARSJournalSheet _canDragStart');

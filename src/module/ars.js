@@ -58,7 +58,7 @@ import { ARSNPCSheet } from './actor/actor-sheet-npc.js';
 import { ARSCharacterSheet } from './actor/actor-sheet-character.js';
 import { ARSMerchantSheet } from './actor/actor-sheet-merchant.js';
 
-// import { ARSJournalSheet } from './journal/journal-sheet.js';
+import { ARSJournalSheet } from './journal/journal-sheet.js';
 import { ARSItemSheet } from './item/item-sheet.js';
 import { ARSItemBrowser } from './apps/item-browser.js';
 import { ARSActorBrowser } from './apps/actor-browser.js';
@@ -96,7 +96,7 @@ Hooks.once('init', async function () {
             ARSPermissionControl,
             // ARSFolder,
             ARSActiveEffectConfig,
-            // ARSJournalSheet,
+            ARSJournalSheet,
             ARSJournalDirectory,
             ARSRollTableDirectory,
             ARSRollTableConfig,
@@ -112,7 +112,7 @@ Hooks.once('init', async function () {
         ARSActor,
         ARSItem,
         ARSActorSheet,
-        // ARSJournalSheet,
+        ARSJournalSheet,
         ARSTokenDocument,
         ARSDice,
         ARSDamage,
@@ -322,8 +322,8 @@ Hooks.once('init', async function () {
     //   label: "ARS.ActiveEffect"
     // });
 
-    // DocumentSheetConfig.unregisterSheet(JournalEntry, "core", JournalSheet);
-    // DocumentSheetConfig.registerSheet(JournalEntry, "ars", ARSJournalSheet, { makeDefault: true });
+    DocumentSheetConfig.unregisterSheet(JournalEntry, 'core', JournalSheet);
+    DocumentSheetConfig.registerSheet(JournalEntry, 'ars', ARSJournalSheet, { makeDefault: true });
 
     //include ruleset specific statusEffects
     // variant specific status effects
