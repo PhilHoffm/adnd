@@ -19,15 +19,19 @@ export class ARSJournalSheet extends JournalSheet {
         const bounds = this.element[0].getBoundingClientRect();
         const options = { parent: this.object, width: 320, top: bounds.bottom - 200, left: bounds.left + 10 };
         let sort;
+        let title = { show: true, level: 1 };
         if (this._pages && typeof this.pageIndex === 'number') {
             const currentSort = this._pages[this.pageIndex]?.sort ?? 0;
             // add it to right after current index, sort order is 10 above it
             sort = currentSort ? currentSort + CONST.SORT_INTEGER_DENSITY / 10000 : currentSort + CONST.SORT_INTEGER_DENSITY;
+            title = this._pages[this.pageIndex].title ?? { show: true, level: 1 };
         } else {
             // Default sort value if _pages or pageIndex is missing
             sort = 0 + CONST.SORT_INTEGER_DENSITY;
         }
-        return JournalEntryPage.implementation.createDialog({ sort }, options);
+        const entry = await JournalEntryPage.implementation.createDialog({ sort }, options);
+
+        entry.update({ title });
     }
 
     // TESTing
