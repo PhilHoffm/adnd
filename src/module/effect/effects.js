@@ -524,7 +524,9 @@ export function getEffectsByChangesKey(keymatch, effects) {
         return [];
     }
 
-    return effects.filter((effect) => effect.changes?.some((change) => change.key?.toLowerCase() === keymatch.toLowerCase()));
+    return effects.filter((effect) =>
+        effect.changes?.some((change) => change.key?.toLowerCase() === keymatch.trim().toLowerCase())
+    );
 }
 
 /**
@@ -894,10 +896,10 @@ export async function manageEffectExpirations(worldTime) {
     }
 
     async function applyOngoing(actor, formula, isDamage, dmgType = '', hideDice = false) {
-
         // stop spamming the chat if healing/damaging and already MIN/MAX hp - just do it silently
-        const skipBroadCast = (!isDamage && actor.system.attributes.hp.max == actor.system.attributes.hp.value)
-                                || (isDamage && actor.system.attributes.hp.min == actor.system.attributes.hp.value);
+        const skipBroadCast =
+            (!isDamage && actor.system.attributes.hp.max == actor.system.attributes.hp.value) ||
+            (isDamage && actor.system.attributes.hp.min == actor.system.attributes.hp.value);
 
         console.log('dice.js applyOngoing', { actor, formula, isDamage, dmgType });
 
@@ -931,8 +933,7 @@ export async function manageEffectExpirations(worldTime) {
         const otherDiff = dmg.applyDamageToActor();
 
         // send to chat
-        if (!skipBroadCast)
-            dmg.sendDamageChatCard(otherDiff, { flavor: ' ONGOING', showRolls: false, whisperActors: [actor] });
+        if (!skipBroadCast) dmg.sendDamageChatCard(otherDiff, { flavor: ' ONGOING', showRolls: false, whisperActors: [actor] });
     }
 
     /**
@@ -1098,7 +1099,6 @@ export async function manageEffectExpirations(worldTime) {
  * @returns {Array}
  */
 export function getActiveEffects(sourceItem = undefined) {
-
     // let activeEffects = [];
     console.log('effects.js getActiveEffects', this, { sourceItem });
     let activeEffects = this.effects.filter((effect) => !effect.disabled && !effect.isSuppressed);

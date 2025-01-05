@@ -4514,7 +4514,9 @@ export class ARSActor extends Actor {
         // Create a set of all status immunities
         const statusImmunities = new Set(
             statusImmuneEffects.flatMap((effect) =>
-                (effect.changes || []).map((change) => change.value?.toLowerCase()?.split(',') || []).flat()
+                (effect.changes || [])
+                    .map((change) => change.value?.split(',').map((text) => text?.trim()?.toLowerCase()) || [])
+                    .flat()
             )
         );
 

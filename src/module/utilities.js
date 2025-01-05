@@ -914,11 +914,11 @@ export async function getItem(itemId) {
  * @param {*} name
  * @returns
  */
-// export function getItemByName(name) {
-//     let item = getWorldItemByName(name);
-//     if (!item) item = getPackItemByName(name);
-//     return item;
-// }
+export function getItemByName(name) {
+    let item = getWorldItemByName(name);
+    if (!item) item = getPackItemByName(name);
+    return item;
+}
 
 /**
  *
@@ -965,9 +965,9 @@ export function getWorldItem(itemId) {
  * @param {*} name
  * @returns
  */
-// export function getPackItemByName(name) {
-//     return game.ars.library.packs.items.find((entry) => entry.name.toLowerCase() === name.toLowerCase());
-// }
+export function getPackItemByName(name) {
+    return game.ars.library.packs.items.find((entry) => entry.name.toLowerCase() === name.toLowerCase());
+}
 
 /**
  *
@@ -1735,7 +1735,8 @@ export async function giveCurrency(actor, copperBaseGiven) {
                 // create coin item
                 change[currencyOrder] += Math.ceil(count);
                 const currencyName =
-                    game.i18n.localize(`ARS.currency.short.${currencyOrder}`) + ` ${game.i18n.localize('ARS.coins')}` || 'Change';
+                    game.i18n.localize(`ARS.currency.short.${currencyOrder}`) + ` ${game.i18n.localize('ARS.coins')}` ||
+                    'Change';
                 const currencyWeight = 1 / ARS.currencyWeight[variant];
                 const currencyData = {
                     name: currencyName,
@@ -2021,7 +2022,9 @@ export function findSimilarItem(targetActor, itemToMatch, itemTypes = ['item', '
     if (
         (itemToMatch.system?.attributes?.type != '' || itemToMatch.system.attributes?.subtype != '') &&
         !matchToType &&
-        !['type', 'subtype'].some((attr) => attributeTypes.includes(itemToMatch?.system?.attributes?.[attr]?.toLowerCase() ?? ''))
+        !['type', 'subtype'].some((attr) =>
+            attributeTypes.includes(itemToMatch?.system?.attributes?.[attr]?.toLowerCase() ?? '')
+        )
     ) {
         return undefined;
     }
@@ -2208,7 +2211,10 @@ export function textAddSimpleMarkup(text) {
     newText = newText.replace(/<p\/>([\w\/]+):/gim, (match, word) => `<h2>${word}</h2>`);
     // replace dice roll strings with inline roll
     // newText = newText.replace(/(\d+)?d(\d+)([+-]\d+)?/gm, (match) => `[[/roll ${match}]]`);
-    newText = newText.replace(/(?<!\[\[?\/roll [^\]]*?)(\d+)?d(\d+)([+-]\d+)?(?![^\[]*?\]?])/gm, (match) => `[[/roll ${match}]]`);
+    newText = newText.replace(
+        /(?<!\[\[?\/roll [^\]]*?)(\d+)?d(\d+)([+-]\d+)?(?![^\[]*?\]?])/gm,
+        (match) => `[[/roll ${match}]]`
+    );
     newText = textAddBoldTags(newText, ARS.markupPhrases);
 
     return newText;
@@ -3757,7 +3763,9 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                                 if (typeof value === 'object' && value !== null) {
                                     // Handle nested objects
                                     return Object.entries(value)
-                                        .filter(([_, subValue]) => subValue !== '' && subValue !== null && subValue !== undefined)
+                                        .filter(
+                                            ([_, subValue]) => subValue !== '' && subValue !== null && subValue !== undefined
+                                        )
                                         .map(([subKey, subValue]) => {
                                             const shouldHide = hideKeys.includes(key.toLowerCase());
                                             return addRow(
@@ -3791,7 +3799,8 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                                         // Build a comma-separated string for each damage object
                                         const damageDescription = Object.entries(damageObj)
                                             .filter(
-                                                ([_, objValue]) => objValue !== '' && objValue !== null && objValue !== undefined
+                                                ([_, objValue]) =>
+                                                    objValue !== '' && objValue !== null && objValue !== undefined
                                             )
                                             .map(([objKey, objValue]) => `${cap(objKey)}: ${objValue}`)
                                             .join(', ');

@@ -2,6 +2,7 @@ import { ARS } from '../config.js';
 import * as utilitiesManager from '../utilities.js';
 import * as dialogManager from '../dialog.js';
 import * as debug from '../debug.js';
+import { ability } from '../data-models/_models.js';
 
 export class ImportManager {
     static showImportFromStatblock() {
@@ -112,7 +113,7 @@ export class ImportManager {
                                 const tableEntries = tableInput
                                     .split('\n')
                                     .map((line) => {
-                                        const firstTab = line.indexOf('\t');
+                                        const firstTab = line.search(/\s/);
                                         if (firstTab === -1) {
                                             ui.notifications.warn(`Skipping malformed line: "${line}"`);
                                             return null; // Skip malformed lines
@@ -409,7 +410,7 @@ export class ImportSheet extends FormApplication {
      *
      * @param {*} text
      */
-    importStatBlockText(text, addMarkup = false) {
+    async importStatBlockText(text, addMarkup = false) {
         const fieldMappings = {
             ac: { matchStrings: ['AC'], type: 'string' },
             acNote: { matchStrings: ['AC'], type: 'string' },
@@ -424,9 +425,26 @@ export class ImportSheet extends FormApplication {
             damage: { matchStrings: ['Dmg'], type: 'string' },
             size: { matchStrings: ['SZ', 'SIZE'], type: 'string' },
             morale: { matchStrings: ['ML'], type: 'string' },
-            intelligence: { matchStrings: ['Int', 'INTEL'], type: 'string' },
+            intelligence: { matchStrings: ['INTEL'], type: 'string' },
             alignment: { matchStrings: ['AL'], type: 'string' },
             xp: { matchStrings: ['XP', 'EXPERIENCE', 'EXP'], type: 'string' },
+            // ability scores
+            ability_strength_percent: { matchStrings: ['Str'], type: 'string' },
+            ability_strength: { matchStrings: ['Str'], type: 'number' },
+            ability_dexterity: { matchStrings: ['Dex'], type: 'number' },
+            ability_consitution: { matchStrings: ['Con'], type: 'number' },
+            ability_intelligence: { matchStrings: ['Int'], type: 'number' },
+            ability_wisdom: { matchStrings: ['Wis'], type: 'number' },
+            ability_charisma: { matchStrings: ['Cha', 'Chr'], type: 'number' },
+            // thief skills
+            pick_pocket: { matchStrings: ['PP'], type: 'number' },
+            open_locks: { matchStrings: ['OL'], type: 'number' },
+            find_traps: { matchStrings: ['FT'], type: 'number' },
+            move_silently: { matchStrings: ['MS'], type: 'number' },
+            hide_shadows: { matchStrings: ['HS'], type: 'number' },
+            detect_noise: { matchStrings: ['DN', 'HN'], type: 'number' },
+            climb_walls: { matchStrings: ['CW'], type: 'number' },
+            read_languages: { matchStrings: ['RL'], type: 'number' },
         };
 
         const block = this.parseStatblockText(text, fieldMappings);
@@ -501,7 +519,80 @@ export class ImportSheet extends FormApplication {
             },
         };
 
-        this.createNPC(npcName, npcImage, newData);
+        const newActor = await this.createNPC(npcName, npcImage, newData);
+        if (newActor) {
+            // ability scores
+            if (block.ability_charisma) {
+                newActor.update({ 'system.abilities.cha.value': block.ability_charisma });
+            }
+            if (block.ability_consitution) {
+                newActor.update({ 'system.abilities.con.value': block.ability_consitution });
+            }
+            if (block.ability_dexterity) {
+                newActor.update({ 'system.abilities.dex.value': block.ability_dexterity });
+            }
+            if (block.ability_intelligence) {
+                newActor.update({ 'system.abilities.int.value': block.ability_intelligence });
+            }
+            if (block.ability_wisdom) {
+                newActor.update({ 'system.abilities.wis.value': block.ability_wisdom });
+            }
+            if (block.ability_strength) {
+                newActor.update({ 'system.abilities.str.value': block.ability_strength });
+            }
+            if (block.ability_strength_percent) {
+                let percent = block.ability_strength_percent.split('/')[1];
+                percent = parseInt(percent, 10);
+                if (!isNaN(percent)) newActor.update({ 'system.abilities.str.percent': percent });
+            }
+            // thief skills
+            //TODO: there should be a name mapping for this so OSRIC/v1/v2 can properly
+            // handle this.
+            const _PP = 'pick pockets';
+            const _FT = 'find/remove traps';
+            const _MS = 'move silently';
+            const _HS = 'hide in shadows';
+            const _DN = 'detect noise';
+            const _CW = 'climb walls';
+            const _RL = 'read languages';
+            const _OL = 'open locks';
+            async function _addSkill(skillItem, skillRating) {
+                if (skillItem) {
+                    const newSkillList = await newActor.createEmbeddedDocuments('Item', [skillItem.toObject()]);
+                    const newSkill = newSkillList[0];
+                    if (newSkill) {
+                        // adjust for the base target of the skill and set
+                        // the class to remaining
+                        const target = parseInt(newSkill.system.features.target, 10);
+                        newSkill.update({ 'system.features.modifiers.class': Math.abs(target - skillRating) });
+                    }
+                }
+            }
+            if (block.pick_pocket) {
+                _addSkill(utilitiesManager.getItemByName(_PP), block.pick_pocket);
+            }
+            if (block.find_traps) {
+                _addSkill(utilitiesManager.getItemByName(_FT), block.find_traps);
+            }
+            if (block.move_silently) {
+                _addSkill(utilitiesManager.getItemByName(_MS), block.move_silently);
+            }
+            if (block.hide_shadows) {
+                _addSkill(utilitiesManager.getItemByName(_HS), block.hide_shadows);
+            }
+            if (block.detect_noise) {
+                _addSkill(utilitiesManager.getItemByName(_DN), block.detect_noise);
+            }
+            if (block.climb_walls) {
+                _addSkill(utilitiesManager.getItemByName(_CW), block.climb_walls);
+            }
+            if (block.read_languages) {
+                _addSkill(utilitiesManager.getItemByName(_RL), block.read_languages);
+            }
+            if (block.open_locks) {
+                _addSkill(utilitiesManager.getItemByName(_OL), block.open_locks);
+            }
+        }
     }
 
     /**
@@ -589,7 +680,7 @@ export class ImportSheet extends FormApplication {
         }
 
         // Normalize the input alignment name (remove spaces and convert to lowercase)
-        const normalizedAlignmentName = alignmentName.replace(/\s+/g, '').toLowerCase();
+        const normalizedAlignmentName = alignmentName.replace(/\s+/g, '')?.toLowerCase() ?? 'N';
 
         // Return the short code for the given alignment name, or undefined if not found
         return reverseAlignmentMap[normalizedAlignmentName];
@@ -617,5 +708,6 @@ export class ImportSheet extends FormApplication {
 
         // Recalculate the saves for the new actor
         await actor.recalculateSaves();
+        return actor;
     }
 } // end ImportSheet

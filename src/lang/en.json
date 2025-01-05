@@ -1063,7 +1063,7 @@
             "character": "Player Character",
             "lootable": "Lootable",
             "npc": "Non-Player Character",
-            "merchant": "NPC Merchant"
+            "merchant": "Non-Player Merchant"
         },
         "Item": {
             "ability": "Ability",

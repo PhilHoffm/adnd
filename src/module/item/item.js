@@ -823,7 +823,7 @@ export class ARSItem extends Item {
         if (this.type === 'skill' && this.system?.groups) {
             const groupsArray = this.system.groups.split(',').map((group) => group.toLowerCase().trim());
             // Check if any of the groups match 'rogue' or 'thief'
-            const hasRogueTag = ['rogue', 'thief'].some((group) => groupsArray.includes(group));
+            const hasRogueTag = ['rogue', 'thief', 'bard'].some((group) => groupsArray.includes(group));
             const rolls1d100 = this.system.features.formula === '1d100';
             return hasRogueTag && rolls1d100;
         }
