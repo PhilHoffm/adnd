@@ -33,6 +33,8 @@
         {{!-- start --}}
 
         {{#if @root.game.user.isGM}}
+            <div class="general-header">{{ localize 'ARS.notes' }}</div>
+            {{> "systems/ars/templates/actor/parts/description.hbs"}}
             {{!-- actions for self and all items --}}
             <div class="grouping-border">
                 {{> "systems/ars/templates/actor/parts/actions-block-list.hbs" }}

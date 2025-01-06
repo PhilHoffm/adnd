@@ -680,7 +680,7 @@ export class ImportSheet extends FormApplication {
         }
 
         // Normalize the input alignment name (remove spaces and convert to lowercase)
-        const normalizedAlignmentName = alignmentName.replace(/\s+/g, '')?.toLowerCase() ?? 'N';
+        const normalizedAlignmentName = alignmentName?.replace(/\s+/g, '')?.toLowerCase() ?? 'N';
 
         // Return the short code for the given alignment name, or undefined if not found
         return reverseAlignmentMap[normalizedAlignmentName];
