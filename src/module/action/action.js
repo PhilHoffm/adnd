@@ -377,10 +377,9 @@ export class ARSActionGroup {
 
         // Iterate over each action to configure and evaluate its properties.
         if (actions.length) {
-
             // check for bulk attack/damage support
-            hasBulkAttack = actions.filter(obj => obj.type === 'melee').length > 1;
-            hasBulkDamage = actions.filter(obj => obj.type === 'damage').length > 1;
+            hasBulkAttack = actions.filter((obj) => obj.type === 'melee').length > 1;
+            hasBulkDamage = actions.filter((obj) => obj.type === 'damage').length > 1;
 
             actions.forEach((action) => {
                 // Ensure each action is a valid object with necessary properties.
@@ -679,6 +678,19 @@ export class ARSActionGroup {
         source.actionGroups = this.loadAll(source);
     }
 
+    /**
+     *
+     * Convenience function for maintenance
+     *
+     * Remove all actions from an actor
+     *
+     * @param {ARSActor} source
+     * @returns
+     */
+    static async removeAll(source = undefined) {
+        source.actionGroups = new Set();
+        return this.saveAll(source);
+    }
     /**
      * Load the actionGroups for this source
      *

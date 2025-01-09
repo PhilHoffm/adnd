@@ -968,7 +968,9 @@ export async function manageEffectExpirations(worldTime) {
                 if (change.mode == modes.CUSTOM) {
                     // const flagPath = `lastTime.${change.key.slugify({ strict: true })}`;
                     const flagPath = `lastOngoingTime`;
+                    const ongoingCountPath = 'ongoingCount';
                     let lastTime = (await effect.getFlag('world', flagPath)) ?? 0;
+                    let ongoingCount = (await effect.getFlag('world', ongoingCountPath)) ?? 0;
                     // let lastTime = change.lastTime;
 
                     //sanity check, if somehow lastTime is in the future, reset to worldTime (now)
@@ -1002,8 +1004,11 @@ export async function manageEffectExpirations(worldTime) {
                     const cycle = details.cycle;
                     const formula = details.formula;
                     const dmgType = details.dmgtype;
-
-                    if (rate > 0) {
+                    const count = details.count ?? -1;
+                    let canCountTrigger = (count && count > ongoingCount) || count == -1;
+                    //if limited count what count are we on that has triggered so far?
+                    if (!canCountTrigger && count > ongoingCount) canCountTrigger = true;
+                    if (rate > 0 && canCountTrigger) {
                         const roundsPassed = Math.floor(timePassed / CONFIG.time.roundTime);
                         const turnsPassed = Math.floor(timePassed / CONFIG.time.turnTime);
 
@@ -1054,6 +1059,8 @@ export async function manageEffectExpirations(worldTime) {
                             // store any remaining time that wasn't exact
                             const lastChecked = remaining > 0 ? worldTime - remaining : worldTime;
                             await effect.setFlag('world', flagPath, lastChecked);
+                            // set the triggered count
+                            await effect.setFlag('world', ongoingCountPath, parseInt(ongoingCount, 10) + 1);
                             // change.lastTime = lastChecked;
                             // effect.update({ changes: changes }, { diff: false });
                             // activatedOngoing = true;
