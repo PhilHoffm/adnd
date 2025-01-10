@@ -26,6 +26,10 @@
             <div data-tooltip="Is this item lootable by players">
                 <input type="checkbox" name="system.lootable" {{ checked system.lootable }} />Lootable
             </div>
+            <button type="button" style="border-radius: 5px;"
+                data-tooltip="Make item saving throws for all contained items" class="character-item-save-control"><a><i
+                        class="fas fa-check"></i>
+                    {{localize "ARS.lootable-item-saves"}}</a></button>
         </div>
     {{/if}}
 

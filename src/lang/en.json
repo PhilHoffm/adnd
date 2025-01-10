@@ -732,6 +732,7 @@
         "save": "Save",
         "save-item": "Item Save",
         "save-item-all": "Items",
+        "lootable-item-saves": "Item Saves",
         "saves": "Saves",
         "saveTypes": {
             "abbr": {
