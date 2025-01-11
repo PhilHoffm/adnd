@@ -414,7 +414,7 @@
         "damageTypes": {
             "acid": "Acid",
             "bludgeoning": "Bludgeoning",
-            "bleeding": "bleeding",
+            "bleeding": "Bleeding",
             "cold": "Cold",
             "fire": "Fire",
             "force": "Force",
