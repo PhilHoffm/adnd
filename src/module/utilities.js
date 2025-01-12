@@ -4180,3 +4180,103 @@ export function getActorCompendiumName(actor) {
     // console.warn('This actor does not belong to a compendium.');
     return null;
 }
+
+/**
+ *
+ * Prompt for NPC Actor uuid and replicate their memorized spells
+ * into a spellbook into the world item list.
+ *
+ * 'Spellbook: ${actor.name}'
+ *
+ * @returns
+ */
+export async function buildSpellbookFromActorMemorizations() {
+    // Prompt the user to input the Actor UUID
+    const actorUuid = await new Promise((resolve) => {
+        new Dialog({
+            title: 'Enter Actor UUID',
+            content: `
+                    <p>Please enter the Actor UUID:</p>
+                    <div class="form-group">
+                        <label for="actor-uuid">UUID:</label>
+                        <input type="text" id="actor-uuid" style="width:100%;" />
+                    </div>
+                `,
+            buttons: {
+                ok: {
+                    label: 'Submit',
+                    callback: (html) => resolve(html.find('#actor-uuid').val()),
+                },
+                cancel: {
+                    label: 'Cancel',
+                    callback: () => resolve(null),
+                },
+            },
+            default: 'ok',
+        }).render(true);
+    });
+
+    // Exit if no UUID is provided
+    if (!actorUuid) return ui.notifications.warn('No Actor UUID provided!');
+
+    // Load the actor using the UUID
+    const actor = await fromUuid(actorUuid);
+    if (!actor) return ui.notifications.error('Actor not found!');
+
+    // Helper function to collect spell objects
+    const collectSpellObjects = (spellInfo) => {
+        const items = [];
+        for (const type of ['arcane', 'divine']) {
+            if (!spellInfo[type]) continue;
+            for (let level = 0; level <= 9; level++) {
+                if (!spellInfo[type][level]) continue;
+                for (const [index, spell] of Object.entries(spellInfo[type][level])) {
+                    if (spell.uuid) {
+                        items.push({
+                            uuid: spell.uuid,
+                            sourceuuid: spell.uuid,
+                            type: 'spell',
+                            name: spell.name || 'Unknown Spell',
+                            img: spell.img || 'icons/svg/mystery-man.svg',
+                            id: spell.id || randomID(),
+                            quantity: 1,
+                            count: 0,
+                            cost: 0,
+                            level: level,
+                            skilltarget: 0,
+                        });
+                    }
+                }
+            }
+        }
+        return items;
+    };
+
+    // Collect all spell objects from the actor's spell info
+    const spellItems = collectSpellObjects(actor.system.spellInfo?.memorization);
+
+    if (spellItems.length === 0) {
+        return ui.notifications.info(`${actor.name} has no memorized spells.`);
+    }
+    // Create the Spellbook container item in the world
+    const spellbookData = {
+        name: `Spellbook: ${actor.name}`,
+        type: 'container',
+        img: 'icons/sundries/books/book-clasp-spiral-green.webp',
+        system: {
+            itemList: [], // Initialize with an empty item list
+        },
+    };
+    const spellbookItem = await Item.create(spellbookData, { showItem: true });
+
+    if (!spellbookItem) {
+        return ui.notifications.error('Failed to create Spellbook item!');
+    }
+
+    // Copy the collected spell objects to the Spellbook's itemList
+    await spellbookItem.update({
+        'system.itemList': spellItems,
+    });
+
+    ui.notifications.info(`Spellbook created for ${actor.name} with ${spellItems.length} spells.`);
+}
