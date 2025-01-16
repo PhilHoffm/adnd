@@ -1086,11 +1086,6 @@ option[value=pspattack],
   font-size: 1.5em;
 }
 
-.hud-mini-popup {
-  padding: 1px;
-  margin: 1px;
-}
-
 .action-collapse .action-header:nth-of-type(odd) {
   background-color: rgba(223, 223, 223, 0.712);
 }
@@ -1352,9 +1347,6 @@ div.action-resource-trunc > select {
   margin: -8px;
   margin-bottom: 10px;
 }
-.ars-combat-hud .mini-weapon-list .noAmmoLeft {
-  opacity: 0.5;
-}
 .ars-combat-hud .mini-combat-hud-subheader {
   display: flex;
   background-color: var(--ars_purple_darker);
@@ -1406,6 +1398,11 @@ div.action-resource-trunc > select {
   border: none;
   flex-shrink: 1;
   margin-right: 6px;
+}
+.ars-combat-hud .hud-mini-popup {
+  background-color: black;
+  padding: 1px;
+  margin: 2px;
 }
 .ars-combat-hud .action-buttons-menu {
   display: flex;
@@ -1477,11 +1474,6 @@ div.action-resource-trunc > select {
 .ars-combat-hud .action-buttons-menu .mini-action.collapsed .action-name {
   display: none !important;
 }
-.ars-combat-hud .action-buttons-menu .hud-mini-popup {
-  background-color: black;
-  padding: 1px;
-  margin: 2px;
-}
 .ars-combat-hud .action-buttons-menu .memorization-slot {
   border: none;
   margin: 0px;
@@ -1510,6 +1502,12 @@ div.action-resource-trunc > select {
   align-items: center;
   margin: auto;
   list-style: none;
+}
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .noAmmoLeft {
+  opacity: 0.5;
+}
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .memorization-used {
+  opacity: 0.5;
 }
 .ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .with-background-image {
   background-size: 100%;

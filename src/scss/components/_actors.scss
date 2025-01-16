@@ -40,6 +40,15 @@
     border: none !important;
 }
 
+// div.action-buttons-menu.hud-mini-popup > div > div > div > div > li.memorization-used {
+//     opacity: 0.5;
+// }
+// I dont like using !important but this works and is more simple than the commented above this
+// any ides Spencer ?
+// .action-buttons-menu .memorization-used {
+//     opacity: 0.5 !important;
+// }
+
 .memorization-used {
     opacity: 0.5;
 }
@@ -229,7 +238,7 @@
     }
 }
 
-.hud-mini-popup {
-    padding: 1px;
-    margin: 1px;
-}
+// .hud-mini-popup {
+//     padding: 1px;
+//     margin: 1px;
+// }
