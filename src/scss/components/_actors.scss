@@ -126,8 +126,23 @@
         }
     }
 
+    .npc-header-fields {
+        display: flex; /* Use flexbox to align items horizontally */
+        align-items: center; /* Vertically align input and icon */
+        gap: 8px; /* Add space between input and icon */
+    }
+
+    .generate-random-name i {
+        white-space: nowrap; /* Ensure the icon never wraps */
+        font-size: 1rem; /* Adjust size as needed */
+        color: inherit; /* Keep consistent styling with the parent */
+        cursor: pointer; /* Show pointer cursor for the icon */
+    }
+
     .actorname {
         font-size: 2em;
+        flex: 1; /* Make input take all available space */
+        margin-right: 8px; /* Optional: Extra space to ensure no overlap */
     }
     .race-background-block {
         .itemsbytype-align-title {

@@ -959,10 +959,36 @@ option[value=pspattack],
 .lootable .tab-item .fas {
   display: block;
 }
+.character .npc-header-fields,
+.npc .npc-header-fields,
+.lootable .npc-header-fields {
+  display: flex;
+  /* Use flexbox to align items horizontally */
+  align-items: center;
+  /* Vertically align input and icon */
+  gap: 8px;
+  /* Add space between input and icon */
+}
+.character .generate-random-name i,
+.npc .generate-random-name i,
+.lootable .generate-random-name i {
+  white-space: nowrap;
+  /* Ensure the icon never wraps */
+  font-size: 1rem;
+  /* Adjust size as needed */
+  color: inherit;
+  /* Keep consistent styling with the parent */
+  cursor: pointer;
+  /* Show pointer cursor for the icon */
+}
 .character .actorname,
 .npc .actorname,
 .lootable .actorname {
   font-size: 2em;
+  flex: 1;
+  /* Make input take all available space */
+  margin-right: 8px;
+  /* Optional: Extra space to ensure no overlap */
 }
 .character .race-background-block .itemsbytype-align-title,
 .npc .race-background-block .itemsbytype-align-title,
@@ -3250,6 +3276,12 @@ th.npc-data-label {
 
 .general-header .fas.fa-plus,
 .general-header .sync-owned-spells {
+  float: right;
+  margin-right: 10px;
+  margin-top: 1px;
+}
+
+.general-header .build-spellbook-from-memorized {
   float: right;
   margin-right: 10px;
   margin-top: 1px;
