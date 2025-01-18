@@ -1776,7 +1776,6 @@ export class ARSActorSheet extends ActorSheet {
              * @param {*} spellType  arcane or divine
              * @returns
              */
-            console.log('_createNPCSpellList======>', { event });
             function helperFindSpells(spellNameList, spellType = 'arcane') {
                 const spellList = spellNameList.split(/,|;/).map((text) => text.toLowerCase().trim());
                 const foundSpells = [];
@@ -1795,14 +1794,14 @@ export class ARSActorSheet extends ActorSheet {
                     function expandSpellNames(spellNames) {
                         const expandedSpells = [];
 
-                        const regex = /\((?:x)?(\d+)\)$/; // Matches (#) or (x#) at the end of the string.
+                        const regex = /(?:\((?:x)?(\d+)\)|x(\d+))$/;
 
                         for (const spell of spellNames) {
                             const match = spell.match(regex);
 
                             if (match) {
-                                const number = parseInt(match[1], 10); // Extract the number from the match.
-                                const baseName = spell.replace(regex, '').trim(); // Remove the (#)/(x#) part.
+                                const number = parseInt(match[1] || match[2], 10); // Extract the number from group 1 or group 2.
+                                const baseName = spell.replace(regex, '').trim(); // Remove the (#), (x#), or x# part.
 
                                 // Add the base spell name to the list.
                                 expandedSpells.push(baseName);
@@ -1820,7 +1819,7 @@ export class ARSActorSheet extends ActorSheet {
                         return expandedSpells;
                     }
 
-                    // adjust list for (x#)
+                    // adjust list for (x#) or x#
                     const expandedSpellList = expandSpellNames(spellList);
 
                     for (const spellName of expandedSpellList) {

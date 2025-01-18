@@ -4325,11 +4325,15 @@ export async function generateRandomName(actor) {
         return `${firstName} ${lastName}`;
     }
 
+    let content = `<p>Generate a name for a male or female character?</p>`;
+    if (actor) {
+        content = `${content} <p>Note: Will change Actor name.</p>`;
+    }
     // Create a Promise to handle dialog input
     const name = await new Promise((resolve) => {
         new Dialog({
             title: 'Name Generator',
-            content: `<p>Generate a name for a male or female character?</p>`,
+            content,
             buttons: {
                 male: {
                     label: 'Male',
