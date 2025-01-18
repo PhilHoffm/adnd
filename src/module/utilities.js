@@ -4183,44 +4183,46 @@ export function getActorCompendiumName(actor) {
 
 /**
  *
- * Prompt for NPC Actor uuid and replicate their memorized spells
- * into a spellbook into the world item list.
+ * Prompt for NPC Actor UUID and replicate their memorized spells
+ * into a spellbook in the world item list.
  *
  * 'Spellbook: ${actor.name}'
  *
  * @returns
  */
-export async function buildSpellbookFromActorMemorizations() {
-    // Prompt the user to input the Actor UUID
-    const actorUuid = await new Promise((resolve) => {
-        new Dialog({
-            title: 'Enter Actor UUID',
-            content: `
+export async function buildSpellbookFromActorMemorizations(actor = undefined) {
+    if (!actor) {
+        // Prompt the user to input the Actor UUID
+        const actorUuid = await new Promise((resolve) => {
+            new Dialog({
+                title: 'Enter Actor UUID',
+                content: `
                     <p>Please enter the Actor UUID:</p>
                     <div class="form-group">
                         <label for="actor-uuid">UUID:</label>
                         <input type="text" id="actor-uuid" style="width:100%;" />
                     </div>
                 `,
-            buttons: {
-                ok: {
-                    label: 'Submit',
-                    callback: (html) => resolve(html.find('#actor-uuid').val()),
+                buttons: {
+                    ok: {
+                        label: 'Submit',
+                        callback: (html) => resolve(html.find('#actor-uuid').val()),
+                    },
+                    cancel: {
+                        label: 'Cancel',
+                        callback: () => resolve(null),
+                    },
                 },
-                cancel: {
-                    label: 'Cancel',
-                    callback: () => resolve(null),
-                },
-            },
-            default: 'ok',
-        }).render(true);
-    });
+                default: 'ok',
+            }).render(true);
+        });
 
-    // Exit if no UUID is provided
-    if (!actorUuid) return ui.notifications.warn('No Actor UUID provided!');
+        // Exit if no UUID is provided
+        if (!actorUuid) return ui.notifications.warn('No Actor UUID provided!');
 
-    // Load the actor using the UUID
-    const actor = await fromUuid(actorUuid);
+        // Load the actor using the UUID
+        actor = await fromUuid(actorUuid);
+    }
     if (!actor) return ui.notifications.error('Actor not found!');
 
     // Helper function to collect spell objects
@@ -4230,7 +4232,7 @@ export async function buildSpellbookFromActorMemorizations() {
             if (!spellInfo[type]) continue;
             for (let level = 0; level <= 9; level++) {
                 if (!spellInfo[type][level]) continue;
-                for (const [index, spell] of Object.entries(spellInfo[type][level])) {
+                for (const spell of Object.values(spellInfo[type][level])) {
                     if (spell.uuid) {
                         items.push({
                             uuid: spell.uuid,
@@ -4253,11 +4255,21 @@ export async function buildSpellbookFromActorMemorizations() {
     };
 
     // Collect all spell objects from the actor's spell info
-    const spellItems = collectSpellObjects(actor.system.spellInfo?.memorization);
+    let spellItems = collectSpellObjects(actor.system.spellInfo?.memorization);
 
     if (spellItems.length === 0) {
         return ui.notifications.info(`${actor.name} has no memorized spells.`);
     }
+
+    // Remove duplicate spells based on their UUID
+    const uniqueSpells = new Map(); // Use a Map for unique checks
+    spellItems.forEach((spell) => {
+        if (!uniqueSpells.has(spell.uuid)) {
+            uniqueSpells.set(spell.uuid, spell);
+        }
+    });
+    spellItems = Array.from(uniqueSpells.values()); // Convert back to an array
+
     // Create the Spellbook container item in the world
     const spellbookData = {
         name: `Spellbook: ${actor.name}`,
@@ -4273,10 +4285,88 @@ export async function buildSpellbookFromActorMemorizations() {
         return ui.notifications.error('Failed to create Spellbook item!');
     }
 
-    // Copy the collected spell objects to the Spellbook's itemList
+    // Copy the collected unique spell objects to the Spellbook's itemList
     await spellbookItem.update({
         'system.itemList': spellItems,
     });
 
-    ui.notifications.info(`Spellbook created for ${actor.name} with ${spellItems.length} spells.`);
+    ui.notifications.info(`"Spellbook: ${actor.name}" created for ${actor.name} with ${spellItems.length} unique spells.`);
+}
+
+/**
+ * Generate a random name and set it on the actor.
+ *
+ * @param {ARSActor} actor - The actor to assign the generated name.
+ */
+export async function generateRandomName(actor) {
+    // Helper function to generate a random first name from two parts
+    function generateFirstName(type) {
+        const part1 = ARS.nameSegments.first[type].part1[Math.floor(Math.random() * ARS.nameSegments.first[type].part1.length)];
+        const part2 = ARS.nameSegments.first[type].part2[Math.floor(Math.random() * ARS.nameSegments.first[type].part2.length)];
+        return `${part1}${part2}`; // Combine first name segments
+    }
+
+    // Helper function to generate a random last name from two parts, avoiding duplicates
+    function generateLastName() {
+        let part1, part2;
+
+        do {
+            part1 = ARS.nameSegments.last.part1[Math.floor(Math.random() * ARS.nameSegments.last.part1.length)];
+            part2 = ARS.nameSegments.last.part2[Math.floor(Math.random() * ARS.nameSegments.last.part2.length)];
+        } while (part1.toLowerCase() === part2.toLowerCase()); // Ensure no "same-same" last names
+
+        return `${part1}${part2}`; // Combine last name segments
+    }
+
+    // Helper function to generate a random full name (first + last)
+    function generateFullName(type) {
+        const firstName = generateFirstName(type);
+        const lastName = generateLastName();
+        return `${firstName} ${lastName}`;
+    }
+
+    // Create a Promise to handle dialog input
+    const name = await new Promise((resolve) => {
+        new Dialog({
+            title: 'Name Generator',
+            content: `<p>Generate a name for a male or female character?</p>`,
+            buttons: {
+                male: {
+                    label: 'Male',
+                    callback: () => {
+                        const generatedName = generateFullName('male');
+                        ChatMessage.create({
+                            content: `<strong>Generated Male Name:</strong> ${generatedName}`,
+                            whisper: [game.user.id], // Send the message only to the current user
+                        });
+                        resolve(generatedName); // Resolve the Promise with the generated name
+                    },
+                },
+                female: {
+                    label: 'Female',
+                    callback: () => {
+                        const generatedName = generateFullName('female');
+                        ChatMessage.create({
+                            content: `<strong>Generated Female Name:</strong> ${generatedName}`,
+                            whisper: [game.user.id], // Send the message only to the current user
+                        });
+                        resolve(generatedName); // Resolve the Promise with the generated name
+                    },
+                },
+            },
+            default: 'male',
+            close: () => resolve(null),
+        }).render(true);
+    });
+
+    // Update the actor's name if an actor is provided and a name was generated
+    if (actor && name) {
+        await actor.update({ name });
+
+        // Find and update tokens on the active scene linked to this actor
+        const tokens = canvas.scene.tokens.filter((t) => t.actorId === actor.id);
+        for (const token of tokens) {
+            await token.update({ name });
+        }
+    }
 }

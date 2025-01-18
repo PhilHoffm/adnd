@@ -71,12 +71,6 @@
         margin-bottom: 10px;
     }
 
-    .mini-weapon-list {
-        .noAmmoLeft {
-            opacity: 0.5;
-        }
-    }
-
     .mini-combat-hud-subheader {
         display: flex;
         // grid-template-columns: 35% 65%;
@@ -138,6 +132,12 @@
             flex-shrink: 1;
             margin-right: 6px;
         }
+    }
+
+    .hud-mini-popup {
+        background-color: black;
+        padding: 1px;
+        margin: 2px;
     }
 
     .action-buttons-menu {
@@ -218,12 +218,6 @@
             }
         }
 
-        .hud-mini-popup {
-            background-color: black;
-            padding: 1px;
-            margin: 2px;
-        }
-
         .memorization-slot {
             border: none;
             margin: 0px;
@@ -255,6 +249,15 @@
                 margin: auto;
                 list-style: none;
                 // background-color: $hud-background-color;
+
+                .noAmmoLeft {
+                    opacity: 0.5;
+                }
+
+                // had to get this specific for it to work, not a fan
+                .memorization-used {
+                    opacity: 0.5;
+                }
 
                 .with-background-image {
                     background-size: 100%;

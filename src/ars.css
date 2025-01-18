@@ -959,10 +959,36 @@ option[value=pspattack],
 .lootable .tab-item .fas {
   display: block;
 }
+.character .npc-header-fields,
+.npc .npc-header-fields,
+.lootable .npc-header-fields {
+  display: flex;
+  /* Use flexbox to align items horizontally */
+  align-items: center;
+  /* Vertically align input and icon */
+  gap: 8px;
+  /* Add space between input and icon */
+}
+.character .generate-random-name i,
+.npc .generate-random-name i,
+.lootable .generate-random-name i {
+  white-space: nowrap;
+  /* Ensure the icon never wraps */
+  font-size: 1rem;
+  /* Adjust size as needed */
+  color: inherit;
+  /* Keep consistent styling with the parent */
+  cursor: pointer;
+  /* Show pointer cursor for the icon */
+}
 .character .actorname,
 .npc .actorname,
 .lootable .actorname {
   font-size: 2em;
+  flex: 1;
+  /* Make input take all available space */
+  margin-right: 8px;
+  /* Optional: Extra space to ensure no overlap */
 }
 .character .race-background-block .itemsbytype-align-title,
 .npc .race-background-block .itemsbytype-align-title,
@@ -1084,11 +1110,6 @@ option[value=pspattack],
 .npc-sheet .general-properties-column .flexrow .general-properties-controls,
 .character-sheet .general-properties-column .flexrow .general-properties-controls {
   font-size: 1.5em;
-}
-
-.hud-mini-popup {
-  padding: 1px;
-  margin: 1px;
 }
 
 .action-collapse .action-header:nth-of-type(odd) {
@@ -1352,9 +1373,6 @@ div.action-resource-trunc > select {
   margin: -8px;
   margin-bottom: 10px;
 }
-.ars-combat-hud .mini-weapon-list .noAmmoLeft {
-  opacity: 0.5;
-}
 .ars-combat-hud .mini-combat-hud-subheader {
   display: flex;
   background-color: var(--ars_purple_darker);
@@ -1406,6 +1424,11 @@ div.action-resource-trunc > select {
   border: none;
   flex-shrink: 1;
   margin-right: 6px;
+}
+.ars-combat-hud .hud-mini-popup {
+  background-color: black;
+  padding: 1px;
+  margin: 2px;
 }
 .ars-combat-hud .action-buttons-menu {
   display: flex;
@@ -1477,11 +1500,6 @@ div.action-resource-trunc > select {
 .ars-combat-hud .action-buttons-menu .mini-action.collapsed .action-name {
   display: none !important;
 }
-.ars-combat-hud .action-buttons-menu .hud-mini-popup {
-  background-color: black;
-  padding: 1px;
-  margin: 2px;
-}
 .ars-combat-hud .action-buttons-menu .memorization-slot {
   border: none;
   margin: 0px;
@@ -1510,6 +1528,12 @@ div.action-resource-trunc > select {
   align-items: center;
   margin: auto;
   list-style: none;
+}
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .noAmmoLeft {
+  opacity: 0.5;
+}
+.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .memorization-used {
+  opacity: 0.5;
 }
 .ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .with-background-image {
   background-size: 100%;
@@ -3252,6 +3276,12 @@ th.npc-data-label {
 
 .general-header .fas.fa-plus,
 .general-header .sync-owned-spells {
+  float: right;
+  margin-right: 10px;
+  margin-top: 1px;
+}
+
+.general-header .build-spellbook-from-memorized {
   float: right;
   margin-right: 10px;
   margin-top: 1px;
