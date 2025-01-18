@@ -395,7 +395,6 @@ export default function () {
             changeLogChecks();
         }
 
-
         // on ready - set important data to body based on settings/configuration
         const variant = game.settings.get('ars', 'systemVariant');
         const usePsionics = game.settings.get('ars', 'usePsionics'); // #psionic
@@ -570,6 +569,11 @@ export default function () {
     Hooks.on('dropCanvasData', async function (canvas, object) {
         console.log('Hooks:dropCanvasData', { canvas, object });
 
+        const dropTarget = canvas.tokens.placeables.find((token) => {
+            const maximumX = token.x + (token.hitArea?.right ?? 0);
+            const maximumY = token.y + (token.hitArea?.bottom ?? 0);
+            return object.x >= token.x && object.y >= token.y && object.x <= maximumX && object.y <= maximumY;
+        });
         /**
          *
          * Handle item/coin drag/drops on tokens
@@ -578,12 +582,6 @@ export default function () {
          */
 
         function _processActorDrop(obj) {
-            const dropTarget = canvas.tokens.placeables.find((token) => {
-                const maximumX = token.x + (token.hitArea?.right ?? 0);
-                const maximumY = token.y + (token.hitArea?.bottom ?? 0);
-                return obj.x >= token.x && obj.y >= token.y && obj.x <= maximumX && obj.y <= maximumY;
-            });
-
             const actor = dropTarget?.actor;
             if (actor && actor.isOwner) {
                 if (['character', 'npc', 'lootable', 'merchant'].includes(actor.type) && actor.sheet) {
@@ -602,14 +600,23 @@ export default function () {
                     // items from the world/compendium do not have .data, just itemid
                     // const item = await utilitiesManager.getItem(object.id);
                     const item = await fromUuid(object.uuid);
-                    if (item?.type === 'encounter') {
-                        encounterManager.encounterDrop(item, object);
-                        return false;
-                    } else {
-                        // no a encounter item, we allow rest to fall through as normal drops to actor sheet
-                        _processActorDrop(object);
-                        return false;
+                    if (item instanceof ARSItem) {
+                        if (item.type === 'encounter') {
+                            encounterManager.encounterDrop(item, object);
+                            return false;
+                        } else if (dropTarget) {
+                            _processActorDrop(object);
+                            return false;
+                        } else {
+                            //TODO: this is where the logic for dropping a item on the map will be
+                            console.warn(`${item.name} dropped on map?`);
+                        }
                     }
+                    // else {
+                    //     // no a encounter item, we allow rest to fall through as normal drops to actor sheet
+                    //     _processActorDrop(object);
+                    //     return false;
+                    // }
                 }
                 break;
 

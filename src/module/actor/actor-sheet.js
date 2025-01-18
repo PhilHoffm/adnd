@@ -1782,7 +1782,48 @@ export class ARSActorSheet extends ActorSheet {
                 const foundSpells = [];
                 const missingSpells = [];
                 if (spellList) {
-                    for (const spellName of spellList) {
+                    /**
+                     * helper function
+                     *
+                     * Process spell names to expand duplicates.
+                     * If a spell name contains (#) or (x#), it removes the (#)/(x#) part
+                     * and adds additional entries for each of those numbers minus one.
+                     *
+                     * @param {string[]} spellNames - The array of spell names to process.
+                     * @returns {string[]} The expanded and processed array of spell names.
+                     */
+                    function expandSpellNames(spellNames) {
+                        const expandedSpells = [];
+
+                        const regex = /\((?:x)?(\d+)\)$/; // Matches (#) or (x#) at the end of the string.
+
+                        for (const spell of spellNames) {
+                            const match = spell.match(regex);
+
+                            if (match) {
+                                const number = parseInt(match[1], 10); // Extract the number from the match.
+                                const baseName = spell.replace(regex, '').trim(); // Remove the (#)/(x#) part.
+
+                                // Add the base spell name to the list.
+                                expandedSpells.push(baseName);
+
+                                // Add additional entries based on the number.
+                                for (let i = 1; i < number; i++) {
+                                    expandedSpells.push(baseName);
+                                }
+                            } else {
+                                // If no match, just add the original spell name.
+                                expandedSpells.push(spell);
+                            }
+                        }
+
+                        return expandedSpells;
+                    }
+
+                    // adjust list for (x#)
+                    const expandedSpellList = expandSpellNames(spellList);
+
+                    for (const spellName of expandedSpellList) {
                         //manually search so we can test spell items and spellType
                         let found = game.items.find(
                             (entry) =>
@@ -1805,12 +1846,6 @@ export class ARSActorSheet extends ActorSheet {
                 return [foundSpells, missingSpells];
             }
             event.preventDefault();
-            // get the list of spells
-            // const inputFields = event.currentTarget.closest('.createspelllist-control');
-            // const spellNames = {
-            //     arcane: inputFields.querySelector('input[name="arcaneSpellList"]')?.value,
-            //     divine: inputFields.querySelector('input[name="divineSpellList"]')?.value,
-            // };
             const inputFields = event.currentTarget.parentElement.closest('.createspelllist-control');
             const spellNames = {
                 arcane: inputFields.querySelector('.arcaneSpellList')?.value,
