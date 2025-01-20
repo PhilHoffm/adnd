@@ -222,7 +222,7 @@ export class ARSDice {
             powerCostAttack,
             powerCostDefense,
             maintenance,
-            bypassCost
+            bypassCost,
         });
 
         // sound triggered using spell sound if configured
@@ -261,8 +261,7 @@ export class ARSDice {
         let cost = result.success ? powerCost : powerCost / 2;
 
         // bypass cost when shift is held down, useful for powers that can be activated multiple times in a round, at a single
-        if (isShiftActive())
-            cost = 0;
+        if (isShiftActive()) cost = 0;
 
         const newValue = Math.max(0, currentPSP - cost);
         actor.update({ [path]: newValue });
@@ -695,15 +694,14 @@ export class ARSDice {
             );
             await arsdmg.applyDamageAdjustments();
             // console.log('dice.js makeDamageRoll', { arsdmg });
-            const diff = arsdmg.applyDamageToActor();
+            const diff = await arsdmg.applyDamageToActor();
             // send damage chat message
             let weaponDmgFlavor = damageDiceRoll.damageStyle != 'normal' ? damageDiceRoll.damageStyle : '';
-            arsdmg.sendDamageChatCard(diff, { flavor: weaponDmgFlavor, showRolls: false });
+            await arsdmg.sendDamageChatCard(diff, { flavor: weaponDmgFlavor, showRolls: false });
 
             // if we have other damage on weapon process with simple rolls
             if (damageDiceRoll.formulas.length > 1) {
                 for (let i = 1; i < damageDiceRoll.formulas.length; i++) {
-                    // console.log('dice.js makeDamageRoll OTHER', damageDiceRoll.formulas[i].formula);
                     const _rolledOtherDMG = this.dmgOther?.[i]
                         ? this.dmgOther[i]
                         : new ARSRoll(damageDiceRoll.formulas[i].formula, this.actor.getRollData(), this.options);
@@ -729,10 +727,8 @@ export class ARSDice {
                         this.options
                     );
                     await dmgOther.applyDamageAdjustments();
-                    // console.log('dice.js makeDamageRoll', { dmgOther, _rolledOtherDMG });
-                    // send damage chat message
-                    const otherDiff = dmgOther.applyDamageToActor();
-                    dmgOther.sendDamageChatCard(otherDiff, { flavor: 'Other', showRolls: false });
+                    const otherDiff = await dmgOther.applyDamageToActor();
+                    await dmgOther.sendDamageChatCard(otherDiff, { flavor: 'Other', showRolls: false });
                 }
             }
         }
@@ -981,7 +977,10 @@ export class ARSDice {
             const audioTriggerCast = game.settings.get('ars', 'audioTriggerCast');
 
             if (['publicroll', 'selfroll', 'gmroll'].includes(rollMode)) {
-                foundry.audio.AudioHelper.play({ src: audioTriggerCast, volume: audioTriggersVolume }, rollMode === 'publicroll');
+                foundry.audio.AudioHelper.play(
+                    { src: audioTriggerCast, volume: audioTriggersVolume },
+                    rollMode === 'publicroll'
+                );
             }
         }
     }

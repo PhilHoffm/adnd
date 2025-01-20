@@ -745,7 +745,7 @@ export async function applyActionEffectHelper(sourceObject, sourceAction) {
     const applySelf = sourceAction.effect.system?.applyself ?? false;
     if (applySelf) {
         const sourceToken = sourceActor?.token?.object;
-        const selfToken = canvas.tokens.placeables.find((token) => token.id === sourceToken.id);
+        const selfToken = canvas.tokens.placeables.find((token) => token.id === sourceToken?.id);
         if (selfToken) {
             // remove existing targets
             game.user.targets.forEach((entry) => {
@@ -931,10 +931,11 @@ export async function manageEffectExpirations(worldTime) {
         console.log('dice.js makeDamageRoll', { dmg, _rolledDamage });
 
         // send damage chat message
-        const otherDiff = dmg.applyDamageToActor();
+        const otherDiff = await dmg.applyDamageToActor();
 
         // send to chat
-        if (!skipBroadCast) dmg.sendDamageChatCard(otherDiff, { flavor: ' ONGOING', showRolls: false, whisperActors: [actor] });
+        if (!skipBroadCast)
+            await dmg.sendDamageChatCard(otherDiff, { flavor: ' ONGOING', showRolls: false, whisperActors: [actor] });
     }
 
     /**

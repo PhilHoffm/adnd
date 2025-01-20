@@ -269,9 +269,9 @@ export class ARSChatLog extends ChatLog {
                 await damageDiceRoll.rollDamage(isDamage);
                 const arsdmg = new ARSDamage(isDamage, target.actor, target, undefined, damageType, damageDiceRoll);
                 await arsdmg.applyDamageAdjustments();
-                const diff = arsdmg.applyDamageToActor();
+                const diff = await arsdmg.applyDamageToActor();
                 // // send damage chat message
-                arsdmg.sendDamageChatCard(diff, { flavor: ' (Manually Applied)' });
+                await arsdmg.sendDamageChatCard(diff, { flavor: ' (Manually Applied)' });
             }
         }
 

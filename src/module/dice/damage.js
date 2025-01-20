@@ -415,7 +415,7 @@ export class ARSDamage {
      *
      * @returns {Number} hp difference
      */
-    applyDamageToActor() {
+    async applyDamageToActor() {
         if (!this.target && !this.isSelf) return 0;
         const target = this.isSelf ? this.actor : this.target?.actor;
         const dmgType = this.damagetype;
@@ -437,7 +437,7 @@ export class ARSDamage {
             hpDifference = Math.abs(originalHP - updatedHP);
         }
 
-        utilitiesManager.runAsGM({
+        await utilitiesManager.runAsGM({
             sourceFunction: 'damage.js applyDamageToActor',
             operation: sourceFunction,
             user: game.user.id,
@@ -446,7 +446,7 @@ export class ARSDamage {
             targetActorUuid: this?.target?.uuid,
             targetHPresult: updatedHP,
             dmgAdjustment,
-            dmgType
+            dmgType,
         });
 
         if (this.isDamage) CombatManager.armorDamage(this);
@@ -483,7 +483,7 @@ export class ARSDamage {
                 `<a data-value="${this.roll.total}" class="damage-card secure-value">${this.totalDamage}</a> ` +
                 `${absorbedInformation}` +
                 `${damageTypeLocalized}${this.isDamage ? ' damage' : ' healing'}` +
-                `${flavor ? `<divdamage-card-flavor>${flavor.toUpperCase()}</div>` : ''}`;
+                `${flavor ? `<divdamage-card-flavor> ${flavor.toUpperCase()}</div>` : ''}`;
         }
 
         let speaker = ChatMessage.getSpeaker({ actor: this.actor });
