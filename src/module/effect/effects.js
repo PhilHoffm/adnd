@@ -744,7 +744,8 @@ export async function applyActionEffectHelper(sourceObject, sourceAction) {
     // set self at effect level - granular
     const applySelf = sourceAction.effect.system?.applyself ?? false;
     if (applySelf) {
-        const selfToken = canvas.tokens.placeables.find((token) => token.actor?.id === sourceActor.id);
+        const sourceToken = sourceActor?.token?.object;
+        const selfToken = canvas.tokens.placeables.find((token) => token.id === sourceToken.id);
         if (selfToken) {
             // remove existing targets
             game.user.targets.forEach((entry) => {
