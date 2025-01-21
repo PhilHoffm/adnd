@@ -21,10 +21,10 @@ export class ARSJournalSheet extends JournalSheet {
         let sort;
         let title = { show: true, level: 1 };
         if (this._pages && typeof this.pageIndex === 'number') {
-            const currentSort = this._pages[this.pageIndex]?.sort ?? 0;
+            const currentSort = this._pages[this?.pageIndex]?.sort ?? 0;
             // add it to right after current index, sort order is 10 above it
             sort = currentSort ? currentSort + CONST.SORT_INTEGER_DENSITY / 10000 : currentSort + CONST.SORT_INTEGER_DENSITY;
-            title = this._pages[this.pageIndex].title ?? { show: true, level: 1 };
+            title = this._pages[this?.pageIndex]?.title ?? { show: true, level: 1 };
             console.log(`Adding journal entry at ${sort} and current sort is ${currentSort}`);
         } else {
             // Default sort value if _pages or pageIndex is missing
