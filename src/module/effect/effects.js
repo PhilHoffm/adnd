@@ -744,8 +744,13 @@ export async function applyActionEffectHelper(sourceObject, sourceAction) {
     // set self at effect level - granular
     const applySelf = sourceAction.effect.system?.applyself ?? false;
     if (applySelf) {
-        const sourceToken = sourceActor?.token?.object;
-        const selfToken = canvas.tokens.placeables.find((token) => token.id === sourceToken?.id);
+        let selfToken = undefined;
+        if (sourceActor.token) {
+            const sourceToken = sourceActor?.token?.object;
+            selfToken = canvas.tokens.placeables.find((token) => token.id === sourceToken?.id);
+        } else {
+            selfToken = canvas.tokens.placeables.find((token) => token.actor.id === sourceActor?.id);
+        }
         if (selfToken) {
             // remove existing targets
             game.user.targets.forEach((entry) => {
@@ -756,7 +761,10 @@ export async function applyActionEffectHelper(sourceObject, sourceAction) {
                 });
             });
             // set self as target
-            selfToken.setTarget(true, { user: game.user, releaseOthers: false, groupSelection: false });
+            await selfToken.setTarget(true, { user: game.user, releaseOthers: false, groupSelection: false });
+        } else {
+            ui.notification.error(`${sourceActor.name}: Unable to find valid token or actor for auto-self-target effect.`);
+            return undefined;
         }
     }
 
