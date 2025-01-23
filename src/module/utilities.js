@@ -4374,3 +4374,60 @@ export async function generateRandomName(actor) {
         }
     }
 }
+
+/**
+ * Recursively searches an object, array, or Map for any value containing a target substring
+ * and returns a list of paths where the partial match is found.
+ *
+ * @param {Object|Array|Map} obj - The object, array, or Map to search.
+ * @param {string} targetValue - The substring to search for.
+ * @param {string} [currentPath=""] - The current path within the object, used for recursive tracking.
+ * @param {Set} [visited=new Set()] - A Set to track visited objects and prevent infinite recursion.
+ * @returns {string[]} - A list of paths where the target substring is found.
+ */
+// export function findPathsForValue(obj, targetValue, currentPath = '', visited = new Set()) {
+//     const paths = []; // Array to store matching paths
+
+//     // Sanity check: stop if this object has already been visited
+//     if (visited.has(obj)) {
+//         return paths;
+//     }
+
+//     // Mark this object as visited
+//     visited.add(obj);
+
+//     // Handle Map objects
+//     if (obj instanceof Map) {
+//         for (const [key, value] of obj.entries()) {
+//             const newPath = currentPath ? `${currentPath}.${key}` : key;
+
+//             // Check for a partial match
+//             if (typeof value === 'string' && value.includes(targetValue)) {
+//                 paths.push(newPath);
+//             }
+
+//             // If the value is another object, array, or Map, recursively search it
+//             if (typeof value === 'object' && value !== null) {
+//                 paths.push(...findPathsForValue(value, targetValue, newPath, visited));
+//             }
+//         }
+//     }
+//     // Handle plain objects and arrays
+//     else if (typeof obj === 'object' && obj !== null) {
+//         for (const [key, value] of Object.entries(obj)) {
+//             const newPath = currentPath ? `${currentPath}.${key}` : key;
+
+//             // Check for a partial match
+//             if (typeof value === 'string' && value.includes(targetValue)) {
+//                 paths.push(newPath);
+//             }
+
+//             // If the value is another object, array, or Map, recursively search it
+//             if (typeof value === 'object' && value !== null) {
+//                 paths.push(...findPathsForValue(value, targetValue, newPath, visited));
+//             }
+//         }
+//     }
+
+//     return paths;
+// }

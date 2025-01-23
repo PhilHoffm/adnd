@@ -50,8 +50,13 @@ export class ARSCardPopout extends Application {
             this.combatHud = this.token.object.combatHud;
             this.token.object.popoutCards.push(this);
         }
-        this.position.left = context.event.clientX + _mousePosOffset;
-        this.position.top = context.event.clientY + _mousePosOffset;
+        // Access the global mouse position
+        const mousePosition = canvas.app.renderer.events.pointer.global;
+
+        const mouseX = mousePosition.x; // X-coordinate on the canvas
+        const mouseY = mousePosition.y; // Y-coordinate on the canvas
+        this.position.left = context?.event?.clientX + _mousePosOffset ?? mouseX;
+        this.position.top = context?.event?.clientY + _mousePosOffset ?? mouseY;
 
         // console.log('ARSCardPopout constructor', this);
     }

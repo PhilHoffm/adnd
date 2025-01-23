@@ -2835,19 +2835,6 @@ export class ARSActor extends Actor {
 
         //
 
-        // reset daily actions on actor directly
-        let updateActorActions = false;
-        for (const actionGroup of this.actionGroups.values()) {
-            for (const action of actionGroup.actions.values()) {
-                if (!action || (!action.parent && !action.parent?.isIdentifiedRaw)) continue;
-                if (action.resource.reusetime === 'daily') {
-                    action.resource.count.value = 0;
-                    updateActorActions = true;
-                }
-            }
-        }
-        if (updateActorActions) await ARSActionGroup.saveAll(this);
-
         await this.update({
             'system.spellInfo.memorization': memBundle,
         });
@@ -2903,11 +2890,16 @@ export class ARSActor extends Actor {
 
         // scan inventory of actor for items with daily resets actions
         // reset daily actions on actor directly
-        let updateItemActions = false;
-        for (const item of this.items) {
-            for (const actionGroup of item.actionGroups.values()) {
+        async function _actionRechargeHelper(actionObject) {
+            let updateItemActions = false;
+            for (const actionGroup of actionObject.actionGroups.values()) {
                 for (const action of actionGroup.actions.values()) {
-                    if (!item.isIdentifiedRaw && !ARS.nonInventoryTypes.includes(item.type)) continue;
+                    if (
+                        !['character', 'npc', 'lootable'].includes(actionObject.type) &&
+                        !actionObject.isIdentifiedRaw &&
+                        !ARS.nonInventoryTypes.includes(actionObject.type)
+                    )
+                        continue;
 
                     const reuseTime = action.resource.reusetime;
 
@@ -2934,13 +2926,66 @@ export class ARSActor extends Actor {
                 }
             }
             if (updateItemActions) {
-                await ARSActionGroup.saveAll(item);
+                await ARSActionGroup.saveAll(actionObject);
             }
         }
-        // only send messages if changes made, bulk
-        if (updateItemActions) {
-            _sendConsolidatedMessagesByActor();
+
+        // reset daily actions on actor directly
+        // let updateActorActions = false;
+        // for (const actionGroup of this.actionGroups.values()) {
+        //     for (const action of actionGroup.actions.values()) {
+        //         if (!action || (!action.parent && !action.parent?.isIdentifiedRaw)) continue;
+        //         if (action.resource.reusetime === 'daily') {
+        //             action.resource.count.value = 0;
+        //             updateActorActions = true;
+        //         }
+        //     }
+        // }
+        // if (updateActorActions) await ARSActionGroup.saveAll(this);
+        await _actionRechargeHelper.bind(this)(this);
+
+        // let updateItemActions = false;
+        for (const item of this.items) {
+            await _actionRechargeHelper.bind(this)(item);
         }
+
+        // for (const item of this.items) {
+        //     for (const actionGroup of item.actionGroups.values()) {
+        //         for (const action of actionGroup.actions.values()) {
+        //             if (!item.isIdentifiedRaw && !ARS.nonInventoryTypes.includes(item.type)) continue;
+
+        //             const reuseTime = action.resource.reusetime;
+
+        //             if (action.resource.type === 'charged' && action.resource.reusetime === 'daily') {
+        //                 action.resource.count.value = 0;
+        //                 _sendNoticeHelper(this, action.name, reuseTime);
+        //                 updateItemActions = true;
+        //             } else if (action.resource.type === 'charged' && action.resource.reusetime !== 'daily') {
+        //                 const trackTime = action.resource.trackTime;
+        //                 if (!trackTime) continue;
+        //                 const currentTime = game.time.worldTime;
+        //                 const diffTime = currentTime - trackTime;
+        //                 if (
+        //                     (reuseTime === 'weekly' && diffTime >= CONFIG.time.weekTime) ||
+        //                     (reuseTime === 'monthly' && diffTime >= CONFIG.time.monthTime) ||
+        //                     diffTime < 0
+        //                 ) {
+        //                     _sendNoticeHelper(this, action.name, reuseTime);
+        //                     action.resource.trackTime = 0;
+        //                     action.resource.count.value = 0;
+        //                     updateItemActions = true;
+        //                 }
+        //             }
+        //         }
+        //     }
+        //     if (updateItemActions) {
+        //         await ARSActionGroup.saveAll(item);
+        //     }
+        // }
+        // only send messages if changes made, bulk
+        // if (updateItemActions) {
+        //     _sendConsolidatedMessagesByActor();
+        // }
 
         // Only execute if game settings allow for food and water consumption and the entity type is 'character'
         // if (game.ars.config.settings.consumeFoodWater && this.type === 'character') {
