@@ -872,7 +872,7 @@ export async function manageEffectExpirations(worldTime) {
                         const timePassed = worldTime - startTime;
                         if (timePassed >= duration) {
                             // if this is a from a item that the pc owns then we dont delete the effect
-                            if (effect.origin.startsWith(`Actor.${actor.id}.Item.`)) {
+                            if (effect.parent instanceof ARSItem && effect.parent.parent instanceof ARSActor) {
                                 disableEffects.push(effect.id);
                             } else {
                                 expiredEffects.push(effect.id);
@@ -1103,6 +1103,27 @@ export async function manageEffectExpirations(worldTime) {
         // const actor = game.actors.get(member.id);
         await _expireEffects(actor);
         await _ongoingEffects(actor);
+    }
+
+    /**
+     * Deal with dropped items, such as torches/lanterns with light/effects
+     */
+    if (game.scenes.current) {
+        const currentScene = game.scenes.current;
+
+        // Filter tokens on the current scene
+        const lootableTokens = currentScene.tokens.filter((token) => {
+            const actor = token.actor;
+            if (!actor) return false;
+
+            // Check if the actor type is 'lootable' and has the flag set to true
+            return actor.type === 'lootable' && actor.getFlag('ars', 'droppedItem') === true;
+        });
+
+        for (const token of lootableTokens) {
+            await _expireEffects(token.actor);
+            await _ongoingEffects(token.actor);
+        }
     }
 
     // console.log("effects.js manageEffectExpirations _expireEffects DONE");

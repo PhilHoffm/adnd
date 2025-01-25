@@ -2481,7 +2481,12 @@ export class ARSActor extends Actor {
         // we do this so when a class is deleted or items that adjust hp in some way we update them
         // const hpData = this._getClassHPData();
         // if (hpData) await this.update(hpData);
-
+        if (this.token && this.getFlag('ars', 'droppedItem') && this.items.size == 0) {
+            // all dropped items retried, delete dropped item token
+            this.sheet.close();
+            //TODO: this probably needs to run as GM...
+            this.token.delete();
+        }
         return result;
     }
 

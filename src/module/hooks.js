@@ -575,12 +575,95 @@ export default function () {
             return object.x >= token.x && object.y >= token.y && object.x <= maximumX && object.y <= maximumY;
         });
         /**
+         * Helper Function
+         *
+         * Spawn a lootable at a specified location when an item is dropped.
+         *
+         * @param {Object} coords - The coordinates where the token will be placed.
+         * @param {number} coords.x - The x-coordinate for the token.
+         * @param {number} coords.y - The y-coordinate for the token.
+         * @param {Actor} sourceActor - The actor from which the item originates.
+         * @param {Item} sourceItem - The item being dropped.
+         */
+        async function dropLootableItem(coords, sourceActor, sourceItem) {
+            // Ensure proper input validation
+            if (!coords?.x || !coords?.y || !sourceActor || !sourceItem) {
+                throw new Error('Invalid arguments passed to dropLootableItem function.');
+            }
+
+            const lootActorName = 'Dropped Item'; // this is the stub actor dropped in world list
+            const lootActorType = 'lootable';
+            // Look for an existing "Dropped Item" lootable actor
+            let lootActor = game.actors.find((a) => a.name === lootActorName && a.type === lootActorType);
+
+            // Create the actor if it doesn't exist
+            if (!lootActor) {
+                lootActor = await Actor.create({
+                    name: lootActorName,
+                    type: lootActorType,
+                    flags: {
+                        ars: {
+                            droppedItem: true,
+                        },
+                    },
+                    token: {
+                        actorLink: false, // Non-linked token
+                        disposition: CONST.TOKEN_DISPOSITIONS.NEUTRAL,
+                    },
+                });
+
+                if (!lootActor) {
+                    throw new Error('Failed to create the lootable actor.');
+                }
+            }
+
+            // Get the current scene
+            const scene = game.scenes.current;
+            if (!scene) {
+                throw new Error('No active scene found.');
+            }
+
+            // Prepare token data for the lootable actor
+            const tokenData = await lootActor.getTokenDocument();
+            tokenData.updateSource({
+                x: coords.x,
+                y: coords.y,
+                height: 0.5,
+                width: 0.5,
+                name: sourceItem.name,
+                texture: {
+                    src: sourceItem.img, // Use the source item's image for the
+                },
+            });
+
+            // Validate the final position within the scene
+            if (!canvas.dimensions.rect.contains(tokenData.x, tokenData.y)) {
+                throw new Error('Token coordinates are out of bounds.');
+            }
+
+            // Create the token on the scene
+            const token = await tokenData.constructor.create(tokenData, { parent: canvas.scene });
+            if (!token) {
+                throw new Error('Failed to create the token for the lootable actor.');
+            }
+
+            // token.actor.setFlag('ars', 'droppedItem', true);
+            // Duplicate the source item and add it to the lootable actor
+            const copiedItemData = foundry.utils.duplicate(sourceItem.toObject());
+            const givenItems = await token.actor.createEmbeddedDocuments('Item', [copiedItemData]);
+            const givenItem = givenItems[0];
+
+            givenItem.update({ 'system.location.state': 'equipped' });
+            sourceActor.deleteEmbeddedDocuments('Item', [sourceItem.id]);
+            console.log(`Successfully dropped ${sourceItem.name} at (${coords.x}, ${coords.y}).`);
+        }
+
+        /**
          *
          * Handle item/coin drag/drops on tokens
          * Handle encounter drops on map
          *
          */
-
         function _processActorDrop(obj) {
             const actor = dropTarget?.actor;
             if (actor && actor.isOwner) {
@@ -610,6 +693,16 @@ export default function () {
                         } else {
                             //TODO: this is where the logic for dropping a item on the map will be
                             console.warn(`${item.name} dropped on map?`);
+                            const actor = item.parent instanceof ARSActor ? item.parent : undefined;
+                            if (actor) {
+                                if (
+                                    await dialogManager.confirm(
+                                        `Drop ${item.name}${item.system.quantity > 1? 's':''} (${item.system.quantity})?`,
+                                        `Confirm Drop Item`
+                                    )
+                                )
+                                    dropLootableItem(object, actor, item);
+                            }
                         }
                     }
                     // else {
