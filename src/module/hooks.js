@@ -653,7 +653,9 @@ export default function () {
             const givenItems = await token.actor.createEmbeddedDocuments('Item', [copiedItemData]);
             const givenItem = givenItems[0];
 
+            // make sure item dropped is "equipped" on the lootable actor incase of effects such as light
             givenItem.update({ 'system.location.state': 'equipped' });
+            // all done, remove item from sourceItem we just dropped
             sourceActor.deleteEmbeddedDocuments('Item', [sourceItem.id]);
             console.log(`Successfully dropped ${sourceItem.name} at (${coords.x}, ${coords.y}).`);
         }
@@ -697,7 +699,7 @@ export default function () {
                             if (actor) {
                                 if (
                                     await dialogManager.confirm(
-                                        `Drop ${item.name}${item.system.quantity > 1? 's':''} (${item.system.quantity})?`,
+                                        `Drop ${item.name}${item.system.quantity > 1 ? 's' : ''} (${item.system.quantity})?`,
                                         `Confirm Drop Item`
                                     )
                                 )
