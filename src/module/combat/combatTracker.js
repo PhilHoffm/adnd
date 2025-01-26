@@ -208,16 +208,6 @@ export class ARSCombatTracker extends CombatTracker {
  * Extend Combat to tweak initiative order/etc
  */
 export class ARSCombat extends Combat {
-    // async activate(options) {
-    //     const updates = this.collection.reduce((arr, c) => {
-    //         if (c.isActive) arr.push({ _id: c.id, active: false });
-    //         return arr;
-    //     }, []);
-    //     const testupdate = updates;
-    //     updates.push({ _id: this.id, active: true });
-    //     return this.constructor.updateDocuments(updates, options);
-    // }
-
     async _onUpdate(data, options, id) {
         console.log('combatTracker.js ARSCombat _onUpdate', { data, options, id });
 
