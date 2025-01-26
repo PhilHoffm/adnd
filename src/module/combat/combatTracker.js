@@ -193,21 +193,37 @@ export class ARSCombatTracker extends CombatTracker {
         }
     }
 
-    // async _onCombatCycle(event) {
-    //     console.log(`ARSCombatTracker _onCombatCycle`, { event });
-    //     super._onCombatCycle(event);
-    // }
+    async _onCombatCycle(event) {
+        console.log(`ARSCombatTracker _onCombatCycle`, { event });
+        await super._onCombatCycle(event);
+        // event.preventDefault();
+        // const btn = event.currentTarget;
+        // const combat = game.combats.get(btn.dataset.documentId);
+        // if (!combat) return;
+        // await combat.activate({ render: false });
+    }
 }
 
 /**
  * Extend Combat to tweak initiative order/etc
  */
 export class ARSCombat extends Combat {
+    // async activate(options) {
+    //     const updates = this.collection.reduce((arr, c) => {
+    //         if (c.isActive) arr.push({ _id: c.id, active: false });
+    //         return arr;
+    //     }, []);
+    //     const testupdate = updates;
+    //     updates.push({ _id: this.id, active: true });
+    //     return this.constructor.updateDocuments(updates, options);
+    // }
+
     async _onUpdate(data, options, id) {
         console.log('combatTracker.js ARSCombat _onUpdate', { data, options, id });
 
         await this.combatTurn(data, options, id);
         this.#handleCombatantSheetRefreshes();
+        super._onUpdate(data, options, id);
     }
 
     _onCreate(data, options, userId) {

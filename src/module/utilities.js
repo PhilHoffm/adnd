@@ -4406,6 +4406,8 @@ export async function gmDropItemOnMap(scene, coords, actor, item) {
  *
  * Executed from runAsGM
  *
+ * This will drop a item on a map inside a lootable actor and equip it on the lootable
+ *
  * @param {*} data
  * @returns
  */
