@@ -4466,7 +4466,7 @@ export async function _asGM_gmDropItemOnMap(data) {
         y: data.coords.y,
         height: 0.5,
         width: 0.5,
-        name: sourceItem.name, // TODO: make sure to check ID here and if not use alias
+        name: sourceItem.isIdentifiedRaw ? sourceItem.name : sourceItem.alias,
         texture: {
             src: sourceItem.img, // Use the source item's image for the
         },
@@ -4484,7 +4484,7 @@ export async function _asGM_gmDropItemOnMap(data) {
         ui.notifications.error('Drop Item on Map: Failed to create the token for the lootable actor.');
         return;
     }
-    token.actor.update({ name: sourceItem.name });
+    token.actor.update({ name: token.name });
 
     // token.actor.setFlag('ars', 'droppedItem', true);
     // Duplicate the source item and add it to the lootable actor
