@@ -132,6 +132,12 @@ async function runGMCommand(data) {
         //     }
         //     break;
 
+        case 'gmDropItemOnMap':
+            {
+                console.log('Running gmDropItemOnMap...');
+                _asGM_gmDropItemOnMap(data);
+            }
+            break;
         case 'deleteEmbeddedDocuments':
             if (targetToken && targetItemId) {
                 targetToken.actor.deleteEmbeddedDocuments('Item', [targetItemId], { hideChanges: true });
@@ -4375,6 +4381,123 @@ export async function generateRandomName(actor) {
     }
 }
 
+/**
+ *
+ * Notify we need to runAsGM a item drop on map.
+ *
+ * @param {*} scene
+ * @param {*} coords
+ * @param {*} actor
+ * @param {*} item
+ */
+export async function gmDropItemOnMap(scene, coords, actor, item) {
+    await runAsGM({
+        sourceFunction: 'utilities.js gmDropItemOnMap',
+        operation: 'gmDropItemOnMap',
+        user: game.user.id,
+        coords: { x: coords.x, y: coords.y },
+        itemUuid: item.uuid,
+        actorUuid: actor?.uuid ?? undefined,
+        sceneUuid: scene.uuid,
+    });
+}
+
+/**
+ *
+ * Executed from runAsGM
+ *
+ * @param {*} data
+ * @returns
+ */
+export async function _asGM_gmDropItemOnMap(data) {
+    const gameScene = await fromUuid(data.sceneUuid);
+    const sourceActor = data.actorUuid ? await fromUuid(data.actorUuid) : undefined;
+    const sourceItem = await fromUuid(data.itemUuid);
+
+    const lootActorName = 'Dropped Item'; // this is the stub actor dropped in world list
+    const lootActorType = 'lootable';
+    // Look for an existing "Dropped Item" lootable actor
+    let lootActor = game.actors.find((a) => a.name === lootActorName && a.type === lootActorType);
+
+    // Create the actor if it doesn't exist
+    if (!lootActor) {
+        lootActor = await Actor.create({
+            name: lootActorName,
+            type: lootActorType,
+            flags: {
+                ars: {
+                    droppedItem: true,
+                },
+            },
+            system: {
+                lootable: true,
+                attributes: {
+                    identified: true,
+                },
+                details: {
+                    biography: {
+                        value: 'Stub actor created by automation, used for any dropped items on scenes. Do not modify.',
+                    },
+                },
+            },
+            token: {
+                actorLink: false, // Non-linked token
+                disposition: CONST.TOKEN_DISPOSITIONS.NEUTRAL,
+            },
+        });
+
+        if (!lootActor) {
+            ui.notifications.error('Drop Item on Map: Failed to create the lootable actor.');
+            return;
+        }
+    }
+
+    // Get the current scene
+    const scene = gameScene;
+    if (!scene) {
+        ui.notifications.error('Drop Item on Map: No active scene found.');
+        return;
+    }
+
+    // Prepare token data for the lootable actor
+    const tokenData = await lootActor.getTokenDocument();
+    tokenData.updateSource({
+        x: data.coords.x,
+        y: data.coords.y,
+        height: 0.5,
+        width: 0.5,
+        name: sourceItem.name, // TODO: make sure to check ID here and if not use alias
+        texture: {
+            src: sourceItem.img, // Use the source item's image for the
+        },
+    });
+
+    // Validate the final position within the scene
+    if (!canvas.dimensions.rect.contains(tokenData.x, tokenData.y)) {
+        ui.notifications.error('Drop Item on Map: Token coordinates are out of bounds.');
+        return;
+    }
+
+    // Create the token on the scene
+    const token = await tokenData.constructor.create(tokenData, { parent: canvas.scene });
+    if (!token) {
+        ui.notifications.error('Drop Item on Map: Failed to create the token for the lootable actor.');
+        return;
+    }
+    token.actor.update({ name: sourceItem.name });
+
+    // token.actor.setFlag('ars', 'droppedItem', true);
+    // Duplicate the source item and add it to the lootable actor
+    const copiedItemData = foundry.utils.duplicate(sourceItem.toObject());
+    const givenItems = await token.actor.createEmbeddedDocuments('Item', [copiedItemData]);
+    const givenItem = givenItems[0];
+
+    // make sure item dropped is "equipped" on the lootable actor incase of effects such as light
+    givenItem.update({ 'system.location.state': 'equipped' });
+    // all done, remove item from sourceItem we just dropped
+    if (sourceActor) sourceActor.deleteEmbeddedDocuments('Item', [sourceItem.id]);
+    console.log(`Map: Successfully dropped ${sourceItem.name} at (${data.coords.x}, ${data.coords.y}).`);
+}
 /**
  * Recursively searches an object, array, or Map for any value containing a target substring
  * and returns a list of paths where the partial match is found.

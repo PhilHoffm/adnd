@@ -586,78 +586,26 @@ export default function () {
          * @param {Item} sourceItem - The item being dropped.
          */
         async function dropLootableItem(coords, sourceActor, sourceItem) {
+            if (!game.user.can('TOKEN_CREATE')) {
+                ui.notifications.error(
+                    'Drop Item on Map: You do not have permission settings to create a TOKEN which is required.<p>Ask GM to configure the Core permission settings to allow Token creation.</p>',
+                    { permanent: true }
+                );
+                return;
+            }
             // Ensure proper input validation
-            if (!coords?.x || !coords?.y || !sourceActor || !sourceItem) {
-                throw new Error('Invalid arguments passed to dropLootableItem function.');
+            if (!coords?.x || !coords?.y || !sourceItem) {
+                ui.notifications.error('Drop Item on Map: Invalid arguments passed to dropLootableItem function.');
+                return;
             }
 
-            const lootActorName = 'Dropped Item'; // this is the stub actor dropped in world list
-            const lootActorType = 'lootable';
-            // Look for an existing "Dropped Item" lootable actor
-            let lootActor = game.actors.find((a) => a.name === lootActorName && a.type === lootActorType);
-
-            // Create the actor if it doesn't exist
-            if (!lootActor) {
-                lootActor = await Actor.create({
-                    name: lootActorName,
-                    type: lootActorType,
-                    flags: {
-                        ars: {
-                            droppedItem: true,
-                        },
-                    },
-                    token: {
-                        actorLink: false, // Non-linked token
-                        disposition: CONST.TOKEN_DISPOSITIONS.NEUTRAL,
-                    },
-                });
-
-                if (!lootActor) {
-                    throw new Error('Failed to create the lootable actor.');
-                }
+            if (!sourceActor && !game.user.isGM) {
+                ui.notifications.error('Drop Item on Map: Not a GM and no actor for item dropped.');
+                return;
             }
 
-            // Get the current scene
-            const scene = game.scenes.current;
-            if (!scene) {
-                throw new Error('No active scene found.');
-            }
-
-            // Prepare token data for the lootable actor
-            const tokenData = await lootActor.getTokenDocument();
-            tokenData.updateSource({
-                x: coords.x,
-                y: coords.y,
-                height: 0.5,
-                width: 0.5,
-                name: sourceItem.name,
-                texture: {
-                    src: sourceItem.img, // Use the source item's image for the
-                },
-            });
-
-            // Validate the final position within the scene
-            if (!canvas.dimensions.rect.contains(tokenData.x, tokenData.y)) {
-                throw new Error('Token coordinates are out of bounds.');
-            }
-
-            // Create the token on the scene
-            const token = await tokenData.constructor.create(tokenData, { parent: canvas.scene });
-            if (!token) {
-                throw new Error('Failed to create the token for the lootable actor.');
-            }
-
-            // token.actor.setFlag('ars', 'droppedItem', true);
-            // Duplicate the source item and add it to the lootable actor
-            const copiedItemData = foundry.utils.duplicate(sourceItem.toObject());
-            const givenItems = await token.actor.createEmbeddedDocuments('Item', [copiedItemData]);
-            const givenItem = givenItems[0];
-
-            // make sure item dropped is "equipped" on the lootable actor incase of effects such as light
-            givenItem.update({ 'system.location.state': 'equipped' });
-            // all done, remove item from sourceItem we just dropped
-            sourceActor.deleteEmbeddedDocuments('Item', [sourceItem.id]);
-            console.log(`Successfully dropped ${sourceItem.name} at (${coords.x}, ${coords.y}).`);
+            const gameScene = game.scenes.current;
+            await utilitiesManager.gmDropItemOnMap(gameScene, coords, sourceActor, sourceItem);
         }
 
         /**
@@ -693,8 +641,6 @@ export default function () {
                             _processActorDrop(object);
                             return false;
                         } else {
-                            //TODO: this is where the logic for dropping a item on the map will be
-                            console.warn(`${item.name} dropped on map?`);
                             const actor = item.parent instanceof ARSActor ? item.parent : undefined;
                             if (actor) {
                                 if (
@@ -704,6 +650,8 @@ export default function () {
                                     )
                                 )
                                     dropLootableItem(object, actor, item);
+                            } else if (game.user.isGM) {
+                                dropLootableItem(object, undefined, item);
                             }
                         }
                     }
