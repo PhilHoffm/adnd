@@ -191,13 +191,6 @@ export default function () {
          * @param {Item} sourceItem - The item being dropped.
          */
         async function dropLootableItem(coords, sourceActor, sourceItem) {
-            if (!game.user.can('TOKEN_CREATE')) {
-                ui.notifications.error(
-                    'Drop Item on Map: You do not have permission settings to create a TOKEN which is required.<p>Ask GM to configure the Core permission settings to allow Token creation.</p>',
-                    { permanent: true }
-                );
-                return;
-            }
             // Ensure proper input validation
             if (!coords?.x || !coords?.y || !sourceItem) {
                 ui.notifications.error('Drop Item on Map: Invalid arguments passed to dropLootableItem function.');
