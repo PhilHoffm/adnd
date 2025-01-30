@@ -204,7 +204,9 @@
                         <div class="short-field action-icon">
                             <img class="" src="{{action.img}}" data-tooltip="{{action.name}}" />
                         </div>
-                        <div class="center-text text-trunc">{{localize "ARS.actions.type.macro"}}</div>
+                        <div class="center-text text-trunc">{{localize "ARS.actions.type.macro"}}
+                            {{#if action.name}}( {{{action.name}}} ){{/if}}
+                        </div>
                     </div>
                 </button>
             {{/if}}
