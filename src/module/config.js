@@ -722,11 +722,6 @@ ARS.selectEffectKeys = [
     { name: 'system.mods.damage.multiplier.ranged', mode: CONST.ACTIVE_EFFECT_MODES.UPGRADE, value: '2' },
     { name: 'system.mods.damage.multiplier.thrown', mode: CONST.ACTIVE_EFFECT_MODES.UPGRADE, value: '2' },
     {
-        name: 'system.mods.formula.ac.dex',
-        mode: CONST.ACTIVE_EFFECT_MODES.OVERRIDE,
-        value: '@abilities.dex.defensive*2',
-    },
-    {
         name: 'system.mods.formula.ac.value',
         mode: CONST.ACTIVE_EFFECT_MODES.OVERRIDE,
         value: '(floor(@rank.levels.max/2)+1)',
@@ -751,6 +746,13 @@ ARS.selectEffectKeys = [
         mode: CONST.ACTIVE_EFFECT_MODES.OVERRIDE,
         value: '(floor(@rank.levels.max/2)+1)',
     },
+
+    {
+        name: 'system.mods.formula.ac.dex',
+        mode: CONST.ACTIVE_EFFECT_MODES.OVERRIDE,
+        value: '@abilities.dex.defensive*2',
+    },
+
     {
         name: 'system.mods.formula.potency.resist',
         mode: CONST.ACTIVE_EFFECT_MODES.OVERRIDE,
