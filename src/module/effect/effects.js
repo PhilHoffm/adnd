@@ -227,6 +227,7 @@ export class ARSActiveEffect extends ActiveEffect {
      * @returns
      */
     static applyField(model, change, field) {
+        // console.log('effects.js applyField', { model, change, field });
         field ??= model.schema.getField(change.key);
         const current = foundry.utils.getProperty(model, change.key);
         // so we run through formula
@@ -297,10 +298,16 @@ export class ARSActiveEffect extends ActiveEffect {
                 // like @abilities.dex.reaction
                 // derived data before effects are dealt with... but then effects
                 // also set ability scores...
-                const isJSON = utilitiesManager.isJSONString(raw);
+
+                // const isJSON = utilitiesManager.isJSONString(raw);
+                // const isFormula = utilitiesManager.isValidFormula(raw);
+                // if (!isJSON && isFormula) {
+                //     delta = utilitiesManager.evaluateFormulaValueSync(raw, this?.target?.getRollData());
+                // } else delta = this._parseOrString(raw);
                 const isFormula = utilitiesManager.isValidFormula(raw);
-                if (!isJSON && isFormula) {
-                    delta = utilitiesManager.evaluateFormulaValueSync(raw, this?.target?.getRollData());
+                if (isFormula) {
+                    // these formula are parsed in actor.js
+                    delta = String(raw);
                 } else delta = this._parseOrString(raw);
         }
         return delta;

@@ -1235,7 +1235,7 @@ export class ARSActor extends Actor {
         // console.log("actor.js _prepareArmorClass start", this.name, foundry.utils.duplicate(data));
 
         const useArmorDamage = game.ars.config.settings.systemVariant == '2' && game.ars.config.settings.useArmorDamage;
-        const rollData = this.getRollData();
+        const rollData = data;
         data.armorClass = {};
 
         let bestArmor = data.attributes.ac.value;
@@ -1331,15 +1331,19 @@ export class ARSActor extends Actor {
             const modBase = parseInt(data.mods.ac.base);
             if (modBase < bestArmor) bestArmor = modBase;
         }
-        let armorMod = 0;
+        let modValue = 0;
+        let modFormulaValue = 0;
+
         if (data.mods?.ac?.value) {
-            const modValue = parseInt(data.mods.ac.value || 0);
-            armorMod = -modValue;
+            modValue = parseInt(data.mods.ac.value || 0);
         }
+
         if (data.mods?.formula?.ac?.value) {
-            const modFormulaValue = utilitiesManager.evaluateFormulaValueSync(data.mods.formula.ac.value, this.getRollData());
-            armorMod = -modFormulaValue;
+            modFormulaValue = utilitiesManager.evaluateFormulaValueSync(data.mods.formula.ac.value, rollData);
         }
+        // allow both formula and mods to apply
+        let armorMod = -(modValue + modFormulaValue);
+
         // TODO: add an override like data.mods.ac.baseoverride and ac.valueoverride ?
 
         // we flip values in AC fields so AC: 1 is good, AC: -4 would be bad
@@ -1687,7 +1691,9 @@ export class ARSActor extends Actor {
             `Melee ${adjust ? adjust - data.armorClass.melee : data.armorClass.melee}<p/>` +
             `Melee Rear ${adjust ? adjust - data.armorClass.meleerear : data.armorClass.meleerear}<p/>` +
             `Ranged ${adjust ? adjust - data.armorClass.ranged : data.armorClass.ranged}<p/>` +
-            `Ranged Rear ${adjust ? adjust - data.armorClass.rangedrear : data.armorClass.rangedrear}`;
+            `Ranged Rear ${adjust ? adjust - data.armorClass.rangedrear : data.armorClass.rangedrear}<p/>` +
+            `Dexterity AC ${adjust ? adjust - data.armorClass.dex : data.armorClass.dex}<p/>` +
+            `Armor Mod ${adjust ? adjust - armorMod : armorMod}<p/>`;
     }
 
     /**

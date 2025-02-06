@@ -212,8 +212,8 @@ export class ARSCombat extends Combat {
         console.log('combatTracker.js ARSCombat _onUpdate', { data, options, id });
 
         await this.combatTurn(data, options, id);
-        this.#handleCombatantSheetRefreshes();
         super._onUpdate(data, options, id);
+        this.#handleCombatantSheetRefreshes();
     }
 
     _onCreate(data, options, userId) {
@@ -221,8 +221,8 @@ export class ARSCombat extends Combat {
         this.#handleCombatantSheetRefreshes();
     }
     _onDelete(options, userId) {
-        this.#handleCombatantSheetRefreshes();
         super._onDelete(options, userId);
+        this.#handleCombatantSheetRefreshes();
     }
 
     /**

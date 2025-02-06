@@ -674,7 +674,7 @@ export async function evaluateFormulaValue(formula, data = {}, options = {}) {
  * @returns
  */
 export function evaluateFormulaValueSync(formula, data = {}, options = {}) {
-    // console.log("utilities.js evaluateFormulaValue 1", { formula, data });
+    // console.log('utilities.js evaluateFormulaValue 1', { formula, data });
     if (formula) {
         let fRoll;
         try {
