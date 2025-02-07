@@ -286,11 +286,13 @@ export class ARSActiveEffect extends ActiveEffect {
                 delta = Boolean(this._parseOrString(raw));
                 break;
             case 'number':
-                delta = Number.fromString(utilitiesManager.evaluateFormulaValueSync(raw, this?.target?.getRollData()));
+                // delta = Number.fromString(utilitiesManager.evaluateFormulaValueSync(raw, this?.target?.getRollData()));
+                delta = Number.fromString(raw);
                 if (Number.isNaN(delta)) delta = 0;
                 break;
             case 'string':
-                delta = String(utilitiesManager.evaluateFormulaValueSync(raw, this?.target?.getRollData()));
+                // delta = String(utilitiesManager.evaluateFormulaValueSync(raw, this?.target?.getRollData()));
+                delta = String(raw);
                 break;
             default:
                 // test if json string, then test if is formula

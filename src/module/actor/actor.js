@@ -1692,8 +1692,8 @@ export class ARSActor extends Actor {
             `Melee Rear ${adjust ? adjust - data.armorClass.meleerear : data.armorClass.meleerear}<p/>` +
             `Ranged ${adjust ? adjust - data.armorClass.ranged : data.armorClass.ranged}<p/>` +
             `Ranged Rear ${adjust ? adjust - data.armorClass.rangedrear : data.armorClass.rangedrear}<p/>` +
-            `Dexterity AC ${adjust ? adjust - data.armorClass.dex : data.armorClass.dex}<p/>` +
-            `Armor Mod ${adjust ? adjust - armorMod : armorMod}<p/>`;
+            `Dexterity Modifier ${adjust ? adjust - data.armorClass.dex : data.armorClass.dex}<p/>` +
+            `Armor Modifier ${adjust ? adjust - armorMod : armorMod}<p/>`;
     }
 
     /**
