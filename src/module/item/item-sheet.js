@@ -109,6 +109,15 @@ export class ARSItemSheet extends ItemSheet {
             data.system.rank.levels.arcane = newValue;
             data.system.rank.levels.divine = newValue;
         }
+        // check if type changed, if so refresh actionGroup to deal with scroll type changes
+        if (data.system?.attributes?.type !== undefined) {
+            // update the "derived" fields for actions
+            await game.ars.ARSActionGroup.saveAll(this.item);
+            // refresh parent sheet if opened since actions need to redraw
+            if (this.item.parent?.sheet?.rendered) {
+                this.item.parent.sheet.render();
+            }
+        }
 
         // Save the modified data
         return super._updateObject(event, foundry.utils.flattenObject(data));
