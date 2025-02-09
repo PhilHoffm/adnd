@@ -96,6 +96,24 @@ export class ARSItemSheet extends ItemSheet {
         return super.isEditable;
     }
 
+    /** @override to intercept changes for max item level and replicate to arcane/divine */
+    async _updateObject(event, formData) {
+        // Convert formData to an object structure
+        const data = foundry.utils.expandObject(formData);
+
+        // Check if rank.levels.max is being updated
+        if (data.system?.rank?.levels?.max !== undefined) {
+            const newValue = data.system.rank.levels.max;
+
+            // Ensure arcane and divine match the new max value
+            data.system.rank.levels.arcane = newValue;
+            data.system.rank.levels.divine = newValue;
+        }
+
+        // Save the modified data
+        return super._updateObject(event, foundry.utils.flattenObject(data));
+    }
+
     /** @override */
     async getData() {
         const variant = parseInt(game.ars.config.settings.systemVariant) ?? 0;

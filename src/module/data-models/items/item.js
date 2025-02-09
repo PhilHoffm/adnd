@@ -103,6 +103,8 @@ export class itemDetailsSchema {
             rank: new fields.SchemaField({
                 levels: new fields.SchemaField({
                     max: new fields.NumberField({ nullable: false, initial: 1, integer: true, default: 1 }),
+                    arcane: new fields.NumberField({ nullable: false, initial: 1, integer: true, default: 1 }),
+                    divine: new fields.NumberField({ nullable: false, initial: 1, integer: true, default: 1 }),
                 }),
             }),
             quantity: new fields.NumberField({ required: true, initial: 0, default: 0 }),
