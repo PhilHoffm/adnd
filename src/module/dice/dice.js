@@ -662,6 +662,16 @@ export class ARSDice {
      */
     async makeDamageRoll(isDamage) {
         async function _makeDamage(target) {
+            // get action parent item record
+            const actionItemParent = this.action ? await fromUuid(this.action.parentuuid) : undefined;
+
+            // default rollData to item triggering action
+            let rollData = actionItemParent ? actionItemParent.getRollData() : this.actor.getRollData();
+
+            // check if actionParent is a spell and if so use actor rollData
+            if (actionItemParent && actionItemParent.type === 'spell' && !actionItemParent.isScroll) {
+                rollData = this.actor.getRollData();
+            }
             const damageDiceRoll = this.roll
                 ? this.roll
                 : new ARSRollDamage(
@@ -669,7 +679,7 @@ export class ARSDice {
                       this.weapon ? this.weapon : this.action,
                       target,
                       '',
-                      this.actor.getRollData(),
+                      rollData,
                       {
                           event: this.options?.event,
                           skipSitiational: isControlActive(),
