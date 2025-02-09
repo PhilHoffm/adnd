@@ -328,7 +328,7 @@
         "COMBAT": {
             "casting": "Casting State",
             "delay": "Delay actor turn to end of round",
-            "targetCombatant": "Target this combatant"
+            "targetCombatant": "Set current GM targets as targets for this combatant"
         },
         "combatname": "Combat",
         "combatSelections": {

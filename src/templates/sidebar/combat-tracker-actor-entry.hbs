@@ -26,10 +26,12 @@
                 <a class="combatant-control" data-tooltip="COMBAT.PingCombatant" data-control="pingCombatant">
                     <i class="fas fa-wifi"></i>
                 </a>
-                <a class="combatant-control" data-tooltip="{{localize 'ARS.COMBAT.targetCombatant'}}"
-                    data-control="targetCombatant">
-                    <i class="fa-solid fa-bullseye-arrow"
-                        style="color: {{#if this.combatant.token.object.isTargeted}}rgb(184, 87, 87){{else}}green{{/if}};"></i></a>
+                {{#if @root.user.isGM}}
+                    <a class="combatant-control" data-tooltip="{{localize 'ARS.COMBAT.targetCombatant'}}"
+                        data-control="targetCombatant">
+                        <i class="fa-solid fa-bullseye-arrow"
+                            style="color: {{#if this.combatant.token.object.isTargeted}}rgb(184, 87, 87){{else}}green{{/if}};"></i></a>
+                {{/if}}
             {{/if}}
             {{#if this.owner}}
                 <a class="combatant-control {{#if this.combatant.flags.world.initCasting}}active{{/if}}"

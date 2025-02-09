@@ -22,14 +22,25 @@ export class SocketManager {
                     const targetToken = canvas.tokens.get(context.tokenId);
                     if (game.user.id === context.targetUserId) {
                         const shiftKey = context.shiftKey;
-                        // console.log("sockets.js socketedCommunication", { context, shiftKey, targetToken })
                         targetToken.setTarget(true, { user: game.user, releaseOthers: !shiftKey, groupSelection: true });
                         if (ui?.combat?.rendered) ui.combat.render();
                     }
                     // targetToken._refreshTarget();
                 }
                 break;
-
+            // request received to target a token
+            case 'clearTargetTokens':
+                {
+                    game.user.targets.forEach((target) => {
+                        target.setTarget(false, {
+                            user: game.user,
+                            releaseOthers: true,
+                            groupSelection: true,
+                        });
+                    });
+                    if (ui?.combat?.rendered) ui.combat.render();
+                }
+                break;
             // ----------User to User trades
 
             case 'tradeOfferUpdated':
@@ -135,7 +146,6 @@ export class SocketManager {
                 break;
         }
     }
-
 
     /**
      *

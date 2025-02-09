@@ -418,6 +418,9 @@ export class ARSCompendiumDirectory extends CompendiumDirectory {
 }
 export class ARSRollTable extends RollTable {
     /**
+     *
+     * ** @OVERRIDE: So we can increase the maximum roll depth for nested tables.
+     *
      * Evaluate a RollTable by rolling its formula and retrieving a drawn result.
      *
      * Note that this function only performs the roll and identifies the result, the RollTable#draw function should be
@@ -521,7 +524,7 @@ export class ARSRollTable extends RollTable {
 
     /**
      *
-     * allows shift to hide roll
+     * @override allows shift/alt to hide roll
      *
      * shift = blind-gm
      * alt = private gm roll
@@ -530,9 +533,6 @@ export class ARSRollTable extends RollTable {
      * @returns
      */
     async draw({ roll, recursive = true, results = [], displayChat = true, rollMode } = {}) {
-        // if (!rollMode && displayChat) {
-        //     rollMode = await dialogManager.promptRollMode();
-        // }
         if (!rollMode && displayChat) {
             if (isShiftActive()) {
                 rollMode = 'blindroll';
@@ -540,7 +540,6 @@ export class ARSRollTable extends RollTable {
                 rollMode = 'gmroll';
             }
         }
-        // console.log('overrides.js ARSRollTable draw', { roll, recursive, results, displayChat, rollMode });
         return super.draw({ roll, recursive, results, displayChat, rollMode });
     }
 } // ARSRollTable
