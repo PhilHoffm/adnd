@@ -99,6 +99,12 @@ export class itemDetailsSchema {
             resource: new fields.SchemaField({
                 itemId: new fields.StringField({ required: true, default: '' }),
             }),
+            // rank.levels.max for this item if is produces spells like feature
+            rank: new fields.SchemaField({
+                levels: new fields.SchemaField({
+                    max: new fields.NumberField({ nullable: false, initial: 1, integer: true, default: 1 }),
+                }),
+            }),
             quantity: new fields.NumberField({ required: true, initial: 0, default: 0 }),
             weight: new fields.NumberField({ required: true, initial: 0, default: 0 }),
             itemList: new fields.ArrayField(new fields.SchemaField({ ...itemListSchema.defineSchema() })),

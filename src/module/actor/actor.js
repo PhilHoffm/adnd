@@ -879,7 +879,6 @@ export class ARSActor extends Actor {
         // @rank.levels.{arcane|divine} TOTAL (base+mods)
         this._prepareCasterLevels(data);
 
-        //** wait for this to finish before the rest is processed */
         this._prepareCharacterData(data);
 
         //-- build selection lists for
@@ -900,7 +899,11 @@ export class ARSActor extends Actor {
      * Prepare Character type specific data
      */
     _prepareCharacterData(data) {
-        if (this.isOwner) this._prepareClassData();
+        if (this.isOwner) {
+            this._prepareClassData();
+            // Placing this here so movement (adjusted for encumbrance/etc) can be referenced as formula
+            this.system.attributes.movement.current = this.movement;
+        }
     }
 
     /** @override */

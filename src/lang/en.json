@@ -556,6 +556,7 @@
         },
         "item-browser": "Item Browser",
         "itemattributes": "Item Attributes",
+        "item-level-help": "Level applied if item produces spells or similar features",
         "itembrowser": {
             "attack": {
                 "type": "Type"
