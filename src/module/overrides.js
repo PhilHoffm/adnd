@@ -601,3 +601,73 @@ export class ARSUser extends User {
         return game.users?.activeGM?.id === game.user.id;
     }
 } // end ARSUser
+
+export class ARSTile extends Tile {
+    /**
+     * Is this Tile currently visible on the Canvas?
+     * @type {boolean}
+     */
+    get isVisible() {
+        const isTileControlsActive = canvas.activeLayer instanceof TilesLayer;
+        let canSee = true;
+        if (this.document?.isGMHidden && game.user.isGM && !isTileControlsActive) {
+            canSee = false;
+        } else if (this.document.hidden && !game.user.isGM) {
+            canSee = false;
+        }
+        return canSee;
+        // return !this.document.hidden || game.user.isGM;
+    }
+}
+
+export class ARSTileHUD extends TileHUD {
+    static get defaultOptions() {
+        return foundry.utils.mergeObject(super.defaultOptions, {
+            template: 'systems/ars/templates/hud/tile-hud.hbs', // Path to our custom HUD
+        });
+    }
+
+    getData(options = {}) {
+        const data = super.getData(options);
+        const tile = this.object.document;
+
+        // Use the getter for gmHidden
+        data.gmHiddenClass = tile.isGMHidden ? 'HIDDEN-FROM-GM' : 'VISIBLE';
+
+        return data;
+    }
+
+    activateListeners(html) {
+        super.activateListeners(html);
+
+        // Handle GM Hidden Toggle
+        html.find('[data-action="gm-hidden"]').on('click', async (event) => {
+            event.preventDefault();
+            const tile = this.object.document;
+
+            // Use the setter method to update the flag
+            await tile.setGmHidden(!tile.isGMHidden);
+
+            // Refresh the HUD to reflect changes
+            this.render();
+        });
+    }
+}
+
+export class ARSTileDocument extends TileDocument {
+    /**
+     * Retrieves the "Hide from GM" flag.
+     * @returns {boolean} Whether the tile is hidden from the GM.
+     */
+    get isGMHidden() {
+        return this.getFlag('ars', 'gmHidden') ?? false;
+    }
+
+    /**
+     * Sets the "Hide from GM" flag.
+     * @param {boolean} value Whether the tile should be hidden from the GM.
+     */
+    async setGmHidden(value) {
+        return this.setFlag('ars', 'gmHidden', value);
+    }
+}

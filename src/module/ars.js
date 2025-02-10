@@ -30,6 +30,9 @@ import {
     ARSChatLog,
     ARSChatMessage,
     ARSUser,
+    ARSTileHUD,
+    ARSTileDocument,
+    ARSTile,
 } from './overrides.js';
 
 import { ARSActiveEffect, ARSActiveEffectConfig } from './effect/effects.js';
@@ -247,6 +250,10 @@ Hooks.once('init', async function () {
     CONFIG.ui.playlists = ARSPlaylistDirectory;
     CONFIG.ui.compendium = ARSCompendiumDirectory;
     CONFIG.ui.party = PartySidebar;
+    CONFIG.Tile.objectClass = ARSTile;
+    CONFIG.Tile.documentClass = ARSTileDocument;
+    CONFIG.Tile.hudClass = ARSTileHUD;
+
     // CONFIG.Folder.documentClass = ARSFolder;
     // this overrides/extends the PermissionControl app class, we
     // do subfolder permission settings with this.
