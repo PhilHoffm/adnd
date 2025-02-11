@@ -261,7 +261,8 @@ export class ARSActiveEffect extends ActiveEffect {
                 if (change.mode === CONST.ACTIVE_EFFECT_MODES.UPGRADE && delta > current) update = delta;
                 else if (change.mode === CONST.ACTIVE_EFFECT_MODES.DOWNGRADE && delta < current) update = delta;
                 break;
-            // fix to set a value if there is nothing there
+            // Fix: IF there is not an existing value, this will use delta as it
+            // so it wont try to turn a number into a string or something
             default:
                 update = delta;
                 break;
@@ -309,7 +310,8 @@ export class ARSActiveEffect extends ActiveEffect {
                 const isFormula = utilitiesManager.isValidFormula(raw);
                 if (isFormula) {
                     // these formula are parsed in actor.js
-                    delta = String(raw);
+                    // test if its a number, convert it to that from string
+                    delta = raw?.trim() !== '' && Number.isFinite(Number(raw)) ? Number(raw) : raw;
                 } else delta = this._parseOrString(raw);
         }
         return delta;
