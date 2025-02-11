@@ -936,7 +936,7 @@ export class ARSDice {
                         name: `makeGenericAttack: execWeaponMacro: ${weapon.name.name}`,
                         type: 'script',
                         img: 'icons/svg/combat.svg',
-                        command: script,
+                        command: macroScript,
                     };
                     // Create the temporary macro
                     const tempMacro = await new Macro(macroData, { temporary: true });
