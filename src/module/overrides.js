@@ -602,6 +602,12 @@ export class ARSUser extends User {
     }
 } // end ARSUser
 
+/**
+ * Tile @override
+ *
+ * Used to adjust isVisible getter to include checks for Tiles hidden from GM view
+ *
+ */
 export class ARSTile extends Tile {
     /**
      * Is this Tile currently visible on the Canvas?
@@ -620,6 +626,11 @@ export class ARSTile extends Tile {
     }
 }
 
+/**
+ * TileHUD @override
+ *
+ * Used to adjust TileHUD to include the ability to hide tile from GM
+ */
 export class ARSTileHUD extends TileHUD {
     static get defaultOptions() {
         return foundry.utils.mergeObject(super.defaultOptions, {
@@ -654,6 +665,12 @@ export class ARSTileHUD extends TileHUD {
     }
 }
 
+/**
+ * TileDocument @override
+ *
+ * Functionality to handle hiding tile items from GM view
+ *
+ */
 export class ARSTileDocument extends TileDocument {
     /**
      * Retrieves the "Hide from GM" flag.
