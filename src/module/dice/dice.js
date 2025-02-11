@@ -902,7 +902,7 @@ export class ARSDice {
 
             // automatic macro execution based on result - if defined
             if (weaponOrAction.type === 'weapon') {
-                this.execWeaponMacros(weaponOrAction, attackRoll);
+                this.execWeaponMacros(weaponOrAction, attackRoll, this.actor);
             }
         }
 
@@ -915,13 +915,38 @@ export class ARSDice {
         }
     }
 
-    // macro execution on hit/miss if applicable
-    async execWeaponMacros(weapon, attackRoll) {
+    /**
+     *
+     * macro execution on hit/miss if applicable
+     *
+     * @param {*} weapon
+     * @param {*} attackRoll
+     * @param {*} sourceActor
+     */
+    async execWeaponMacros(weapon, attackRoll, sourceActor) {
         const executeMacro = async (macroScript) => {
             try {
                 if (!macroScript) return;
                 const macro = await game.macros.get(macroScript);
-                macro ? await macro.execute() : eval(macroScript);
+                if (macro) {
+                    macro.execute({ sourceActor, weapon, attackRoll });
+                } else {
+                    // Create a temporary Macro document and execute it
+                    const macroData = {
+                        name: `makeGenericAttack: execWeaponMacro: ${weapon.name.name}`,
+                        type: 'script',
+                        img: 'icons/svg/combat.svg',
+                        command: script,
+                    };
+                    // Create the temporary macro
+                    const tempMacro = await new Macro(macroData, { temporary: true });
+                    // Execute the temporary macro with the required arguments
+                    if (tempMacro) {
+                        tempMacro.execute({ sourceActor, weapon, attackRoll });
+                    } else {
+                        console.warn(`chat.js chatAction(): Unable to create macro for ${sourceAction.name}`);
+                    }
+                }
             } catch (e) {}
         };
 
