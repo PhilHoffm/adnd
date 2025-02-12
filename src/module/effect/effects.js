@@ -555,6 +555,17 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
     const sourceActor = sourceObject instanceof ARSActor ? sourceObject : sourceObject.actor;
     // const sourceToken = sourceObject instanceof ARSToken ? sourceObject : sourceObject.getToken();
     const sourceItem = sourceObject instanceof ARSItem ? sourceObject : undefined;
+    const actionItemParent = action ? await fromUuid(action.parentuuid) : undefined;
+    const itemRollData = actionItemParent && !actionItemParent.isSpell ? actionItemParent.getRollData() : undefined;
+
+    const rollData = itemRollData
+        ? itemRollData
+        : sourceActor
+        ? sourceActor.getRollData()
+        : sourceItem
+        ? sourceItem.getRollData()
+        : undefined;
+
     /**
      *
      * we use this since you can't async in a string.replace() and we need it to get formula results
@@ -573,11 +584,11 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
         const data = await Promise.all(promises);
         return str.replace(regex, () => data.shift());
     }
-    const _evaluateFormulaValue = async (match, formulaActor, regexCleanup, p1, offset, string) => {
+    const _evaluateFormulaValue = async (match, rollData, regexCleanup, p1, offset, string) => {
         /// evaluate [[1d6]] or [[@valid.formula +3]] in key/value before applying
         let formula = p1.replace(regexCleanup, '');
         //be able to formulate source or target actor using {{}} for source and [[]] for target
-        const rollData = formulaActor ? formulaActor.getRollData() : null;
+        // const rollData = formulaActor ? formulaActor.getRollData() : null;
         const formulaResult = await utilitiesManager.evaluateFormulaValue(formula, rollData);
         return formulaResult;
     };
@@ -595,7 +606,7 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
             if (changes[index].key?.match(regExSource)) {
                 changes[index].key = await replaceAsync(
                     changes[index].key,
-                    sourceActor,
+                    rollData,
                     regExSource,
                     regExSourceCleanup,
                     _evaluateFormulaValue
@@ -604,7 +615,7 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
             if (changes[index].value?.match(regExSource)) {
                 changes[index].value = await replaceAsync(
                     changes[index].value,
-                    sourceActor,
+                    rollData,
                     regExSource,
                     regExSourceCleanup,
                     _evaluateFormulaValue
@@ -615,7 +626,7 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
             if (changes[index].key?.match(regExTarget)) {
                 changes[index].key = await replaceAsync(
                     changes[index].key,
-                    targetToken.actor,
+                    targetToken.actor.getRollData(),
                     regExTarget,
                     regExTargetCleanup,
                     _evaluateFormulaValue
@@ -624,7 +635,7 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
             if (changes[index].value?.match(regExTarget)) {
                 changes[index].value = await replaceAsync(
                     changes[index].value,
-                    targetToken.actor,
+                    targetToken.actor.getRollData(),
                     regExTarget,
                     regExTargetCleanup,
                     _evaluateFormulaValue
@@ -633,8 +644,6 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
         }
         return changes;
     };
-
-    // console.log("effects.js applyActionEffect", { sourceActor, targetToken, action });
 
     //look for a status "effect" entry
     let statusIds = [];
@@ -651,16 +660,10 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
         return;
     }
 
-    // console.log("effects.js", "applyActionEffect", { ef });
-    // let durationRollResult;
     const formula = action.effect.duration.formula || '';
-    // console.log("effects.js applyActionEffect", { formula });
-    const rollData = sourceActor ? sourceActor.getRollData() : sourceItem.getRollData();
     const durationRollResult = formula ? await utilitiesManager.evaluateFormulaValue(formula, rollData) : 0;
-    // console.log("effects.js applyActionEffect", { durationRollResult });
     let effectDuration = utilitiesManager.convertTimeToSeconds(formula ? durationRollResult : 0, action.effect.duration.type);
 
-    // let newChanges = action.effect.changes; // loop through changes, update key/value looking for evaluation of things like "[1d8]" or [@system.abilities.str.value/2] sorta things.
     const targetOfEffect = targetToken?.actor || sourceItem;
     let canSee = action.effect?.system?.visibility;
     // if npc and effect visibility set to default, we hide it
@@ -677,30 +680,12 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
         'ActiveEffect',
         [
             {
-                // flags: {
-                //     world: {
-                //         sourceActor: sourceActor?.uuid || sourceItem.uuid,
-                //         sourceItem: sourceItem?.uuid,
-                //         //TODO: work on mode to hide certain effects from players but still be active (not supressed/etc)
-                //         // all=default, gmonly
-                //         permissions: 'all',
-                //     },
-                // },
-                // system : {
-                //     originActorUuid: sourceActor?.uuid,
-                //     originItemUuid: sourceItem.uuid,
-                //     permissions: 'all',
-
-                // },
                 system: systemData,
                 statuses: statusIds, // status is a Set now
                 label: action.name,
                 img: action.img,
-                // id: foundry.utils.randomID(16),
                 origin: `${targetToken?.actor?.uuid || sourceItem.uuid}`,
                 'duration.seconds': effectDuration,
-                // "duration.rounds": effectDuration,
-                // "duration.turns": effectDuration,
                 'duration.startTime': game.time.worldTime,
                 'duration.startRound': game.combat?.round,
                 'duration.startTurn': game.combat?.turn,

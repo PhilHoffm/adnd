@@ -324,6 +324,9 @@ export class ARSItem extends Item {
     get isScroll() {
         return this.type === 'spell' && this.system?.attributes?.type?.toLowerCase() === 'scroll';
     }
+    get isSpell() {
+        return this.type === 'spell' && this.system?.attributes?.type?.toLowerCase() !== 'scroll';
+    }
 
     /** getter to return best attack rate with weapon */
     get bestAttackRate() {
