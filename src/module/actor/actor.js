@@ -1313,8 +1313,8 @@ export class ARSActor extends Actor {
 
                     case 'cloak':
                         cloakArmor = parseInt(item.system.protection.modifier);
-                        if (!wornCloak) wornRing = true;
-                        if (cloakArmor > bestWornCloak) bestWornRing = cloakArmor;
+                        if (!wornCloak) wornCloak = true;
+                        if (cloakArmor > bestWornCloak) bestWornCloak = cloakArmor;
                         break;
 
                     default:
@@ -1356,7 +1356,7 @@ export class ARSActor extends Actor {
         // can't wear magic armor with rings, use only best ring
         data.armorClass.ring = -(wornMagicArmor ? 0 : bestWornRing);
         // can't wear non-leather armor, or magic armor of anytype or any shield
-        data.armorClass.cloak = -(!wornLeatherArmor || wornShield || wornMagicArmor ? 0 : bestWornCloak);
+        data.armorClass.cloak = -(wornLeatherArmor && (wornShield || wornMagicArmor) ? 0 : bestWornCloak);
         data.armorClass.other = -otherArmor;
         // get dex mod
         data.armorClass.dex = parseInt(data.abilities.dex.defensive);
@@ -1694,9 +1694,15 @@ export class ARSActor extends Actor {
             `Melee ${adjust ? adjust - data.armorClass.melee : data.armorClass.melee}<p/>` +
             `Melee Rear ${adjust ? adjust - data.armorClass.meleerear : data.armorClass.meleerear}<p/>` +
             `Ranged ${adjust ? adjust - data.armorClass.ranged : data.armorClass.ranged}<p/>` +
-            `Ranged Rear ${adjust ? adjust - data.armorClass.rangedrear : data.armorClass.rangedrear}<p/>` +
+            `Ranged Rear ${adjust ? adjust - data.armorClass.rangedrear : data.armorClass.rangedrear}` +
+            `<hr/>` +
+            `Armor Base ${adjust ? adjust - bestArmor : bestArmor}<p/>` +
+            `Armor Modifier ${adjust ? adjust - bestArmorMod : bestArmorMod}<p/>` +
             `Dexterity Modifier ${adjust ? adjust - data.armorClass.dex : data.armorClass.dex}<p/>` +
-            `Armor Modifier ${adjust ? adjust - armorMod : armorMod}<p/>`;
+            `Shield ${adjust ? adjust - data.armorClass.shield : data.armorClass.shield}<p/>` +
+            `Cloak ${adjust ? adjust - data.armorClass.cloak : data.armorClass.cloak}<p/>` +
+            `Ring ${adjust ? adjust - data.armorClass.ring : data.armorClass.ring}` +
+            ``;
     }
 
     /**

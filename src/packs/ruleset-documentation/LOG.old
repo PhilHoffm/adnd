@@ -1,7 +1,7 @@
-2025/02/11-12:10:44.622 3fc4 Recovering log #4228
-2025/02/11-12:10:44.700 3fc4 Delete type=0 #4228
-2025/02/11-12:10:44.700 3fc4 Delete type=3 #4227
-2025/02/11-15:25:42.694 a32c Level-0 table #4232: started
-2025/02/11-15:25:42.694 a32c Level-0 table #4232: 0 bytes OK
-2025/02/11-15:25:42.744 a32c Delete type=0 #4230
-2025/02/11-15:25:42.827 a32c Manual compaction at level-0 from '!folders!U2Ldt7aJweDVZVtI' @ 72057594037927935 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)
+2025/02/12-22:10:40.839 5164 Recovering log #4234
+2025/02/12-22:10:40.929 5164 Delete type=0 #4234
+2025/02/12-22:10:40.929 5164 Delete type=3 #4233
+2025/02/12-22:14:26.628 890c Level-0 table #4238: started
+2025/02/12-22:14:26.628 890c Level-0 table #4238: 0 bytes OK
+2025/02/12-22:14:26.670 890c Delete type=0 #4236
+2025/02/12-22:14:26.712 890c Manual compaction at level-0 from '!folders!U2Ldt7aJweDVZVtI' @ 72057594037927935 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)
