@@ -1252,11 +1252,15 @@ export class ARSRollSave extends ARSRollCombat {
 
         const saveEffectFormula = await this._getSaveEffectFormula();
 
-        const saveSelfStatusFormula = this?.token
-            ? this.token.actor.getStatusFormula('save', this.saveType, this.target?.actor)
-            : this?.actor
-            ? this.actor.getStatusFormula('save', this.saveType, this.target?.actor)
-            : '';
+        //
+        const saveSelfStatusFormula = undefined;
+        // not sure why this is here, shouldn't be. it causes target of someone with invis
+        // to get the bonuses of being invisibile when they are not.
+        // const saveSelfStatusFormula = this?.token
+        //     ? this.token.actor.getStatusFormula('save', this.saveType, this.target?.actor)
+        //     : this?.actor
+        //     ? this.actor.getStatusFormula('save', this.saveType, this.target?.actor)
+        //     : '';
 
         const saveTargetStatusFormula = this?.target?.actor
             ? this.target.actor.getStatusFormula('save', this.saveType, this.token?.actor)
