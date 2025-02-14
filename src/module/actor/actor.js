@@ -1689,6 +1689,9 @@ export class ARSActor extends Actor {
         );
         // data.armorClass.dex;
 
+        // here so people can reference as @armorClass.bestBase
+        data.armorClass.bestBase = bestArmor;
+
         const adjust = game.settings.get('ars', 'useAscendingAC') ? 20 : 0;
         data.armorClass.tooltip =
             `<b>AC</b><p/>` +
