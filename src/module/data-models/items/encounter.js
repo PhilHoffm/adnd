@@ -65,13 +65,16 @@ export async function encounterDrop(item, dropData) {
 
                 // now we have count and actor object, lets drop them.
                 // const snappedPosition = canvas.grid.getSnappedPoint(dropData);
-                const snappedPosition = dropData;
                 const scene = canvas.scene;
                 const spacing = canvas.grid.size; // Ensure placement honors grid size
                 let positions = [];
 
+                // Get the snapped drop position
+                let { x: px, y: py } = canvas.grid.getSnappedPosition(dropData.x, dropData.y, 1);
+                positions.push({ x: px, y: py });
+
                 // Spiral movement logic
-                let directions = [
+                const directions = [
                     { dx: 1, dy: 0 }, // Right
                     { dx: 0, dy: -1 }, // Up
                     { dx: -1, dy: 0 }, // Left
@@ -80,9 +83,6 @@ export async function encounterDrop(item, dropData) {
 
                 let step = 1,
                     dirIndex = 0;
-                let px = snappedPosition.x,
-                    py = snappedPosition.y;
-                positions.push({ x: px, y: py });
 
                 while (positions.length < countFor) {
                     for (let i = 0; i < 2; i++) {
@@ -91,7 +91,10 @@ export async function encounterDrop(item, dropData) {
                             if (positions.length >= countFor) break;
                             px += directions[dirIndex].dx * spacing;
                             py += directions[dirIndex].dy * spacing;
-                            positions.push({ x: px, y: py });
+
+                            // Snap the position to the grid
+                            let snapped = canvas.grid.getSnappedPosition(px, py, 1);
+                            positions.push({ x: snapped.x, y: snapped.y });
                         }
                         dirIndex = (dirIndex + 1) % 4; // Cycle through directions
                     }
