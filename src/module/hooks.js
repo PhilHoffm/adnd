@@ -173,7 +173,6 @@ export default function () {
      */
     Hooks.on('dropCanvasData', async function (canvas, object) {
         console.log('Hooks:dropCanvasData', { canvas, object });
-
         const dropTarget = canvas.tokens.placeables.find((token) => {
             const maximumX = token.x + (token.hitArea?.right ?? 0);
             const maximumY = token.y + (token.hitArea?.bottom ?? 0);

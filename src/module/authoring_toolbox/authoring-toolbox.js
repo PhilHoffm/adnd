@@ -150,7 +150,7 @@ window.authoringHelpers = function () {
 
     // find token match by name - best match
     async function setActorTokenImages(
-        imageDirectoryPath = 'modules/mc-planescape/assets/tokens/',
+        imageDirectoryPath = `modules/adnd2e-mc-all/images/tokens/`,
         folder = null,
         ignoreWordsPattern = ''
     ) {
@@ -344,7 +344,9 @@ window.authoringHelpers = function () {
         // see powers/scratchpad.js for data
         const lookup = window.lookup || {};
 
-        console.log('--------------------------------------------- create powers ---------------------------------------------');
+        console.log(
+            '--------------------------------------------- create powers ---------------------------------------------'
+        );
 
         // Load the compendium
         const compendium = game.packs.get(compendiumName);
@@ -946,7 +948,6 @@ window.authoringHelpers = function () {
         }
     }
 
-
     // Open a dialog to collect inputs for the folder path, journal ID, actor folder name, and compendium names
     function npcImporterDialog() {
         new Dialog({
@@ -955,15 +956,15 @@ window.authoringHelpers = function () {
         <form>
             <div class="form-group">
                 <label>Module Name:</label>
-                <input type="text" name="moduleName" placeholder="Enter module name" value="mc-planescape">
+                <input type="text" name="moduleName" placeholder="Enter module name" value="adnd2e-mc-all">
             </div>
             <div class="form-group">
                 <label>Folder Path (e.g., modules/your-module-name/monsters):</label>
-                <input type="text" name="path" placeholder="Enter folder path" value="modules/mc-planescape/2602">
+                <input type="text" name="path" placeholder="Enter folder path" value="modules/adnd2e-mc-all/monsters">
             </div>
             <div class="form-group">
                 <label>Journal Compendium Name:</label>
-                <input type="text" name="journalCompendium" placeholder="Enter Journal Compendium Name" value="mc-planescape.mc-planescape-journals">
+                <input type="text" name="journalCompendium" placeholder="Enter Journal Compendium Name" value="adnd2e-mc-all.journals">
             </div>
             <div class="form-group">
                 <label>Journal Entry ID (optional):</label>
@@ -971,7 +972,7 @@ window.authoringHelpers = function () {
             </div>
             <div class="form-group">
                 <label>Actor Compendium Name:</label>
-                <input type="text" name="actorCompendium" placeholder="Enter Actor Compendium Name" value="mc-planescape.mc-planescape-actors">
+                <input type="text" name="actorCompendium" placeholder="Enter Actor Compendium Name" value="adnd2e-mc-all.actors">
             </div>
             <div class="form-group">
                 <label>Folder Name for Actors:</label>
@@ -1036,7 +1037,7 @@ window.authoringHelpers = function () {
         }
 
         // Call the NPC creation function with parsed NPC array and target compendiums
-        await createNPCsFromObjects(npcArray, folderName, journalCompendium, journalId, actorCompendium);
+        await createNPCsFromObjects(npcArray, folderName, journalCompendium, journalId, actorCompendium, moduleName);
     }
 
     // Process HTML content with specified modifications
@@ -1055,7 +1056,7 @@ window.authoringHelpers = function () {
         $content.find('img').each((_, img) => {
             const src = $(img).attr('src');
             const fileName = src.split('/').pop();
-            const newSrc = `modules/${moduleName}/assets/images/${fileName}`;
+            const newSrc = `modules/${moduleName}/images/${fileName}`;
             $(img).attr('src', newSrc);
         });
 
@@ -1160,7 +1161,7 @@ window.authoringHelpers = function () {
     }
 
     // Modify the `createNPCsFromObjects` function to target compendiums with folder organization
-    async function createNPCsFromObjects(npcArray, folderName, journalCompendium, journalId, actorCompendium) {
+    async function createNPCsFromObjects(npcArray, folderName, journalCompendium, journalId, actorCompendium, moduleName) {
         function getAlignmentShorthand(alignmentString) {
             const alignments = {
                 'lawful good': 'lg',
@@ -1293,7 +1294,7 @@ window.authoringHelpers = function () {
         }
 
         await setActorTokenImages(
-            'modules/mc-planescape/assets/tokens/',
+            `modules/${moduleName}/images/tokens/`,
             'Actors Folder from Automation',
             /\b(Greater|Lesser|Black|Red|Blue|Tanar'ri|True|Yugoloth|Aasimon|Baatezu|Least|Minor|Major|True)\b/gi
         );
