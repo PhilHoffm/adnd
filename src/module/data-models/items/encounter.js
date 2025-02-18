@@ -64,7 +64,6 @@ export async function encounterDrop(item, dropData) {
                 console.log(`encounter.js EncounterDrop() spawning ${countFor} ${actor.name}`);
 
                 // now we have count and actor object, lets drop them.
-                // const snappedPosition = canvas.grid.getSnappedPoint(dropData);
                 const scene = canvas.scene;
                 const spacing = canvas.grid.size; // Ensure placement honors grid size
                 let positions = [];

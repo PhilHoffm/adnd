@@ -1022,6 +1022,19 @@ window.authoringHelpers = function () {
 
     // Main function to import monsters
     async function importMonsters(basePath, folderName, journalCompendium, journalId, actorCompendium, moduleName) {
+        function extractAndFormatCompendiumName(input) {
+            const parts = input.split('/'); // Split by "/"
+
+            // Ensure there are at least 4 parts in the path
+            if (parts.length < 4) return 'Imported-Monsters';
+
+            // Get 3rd and 4th from the end
+            let first = parts.at(-4).toUpperCase(); // Convert to uppercase
+            let second = parts.at(-3); // Keep as-is
+
+            return `${first}-${second}`;
+        }
+
         const htmlFiles = await browseSubdirectories(basePath);
 
         if (htmlFiles.length === 0) {
@@ -1030,9 +1043,12 @@ window.authoringHelpers = function () {
 
         const npcArray = [];
         for (const file of htmlFiles) {
+            //get the name of the parent folder this MC is located to use later.
+            const actorSourceCompendiumName = extractAndFormatCompendiumName(file);
+            // file.split('/').slice(-4, -3)[0] || 'Imported Monsters';
             const response = await fetch(file);
             const htmlContent = await response.text();
-            const parsedMonsters = extractMonsters(htmlContent, moduleName); // Pass moduleName for image path setup
+            const parsedMonsters = extractMonsters(htmlContent, moduleName, actorSourceCompendiumName); // Pass moduleName for image path setup
             npcArray.push(...parsedMonsters);
         }
 
@@ -1120,7 +1136,7 @@ window.authoringHelpers = function () {
     }
 
     // Extract monster information from HTML content
-    function extractMonsters(htmlContent, moduleName) {
+    function extractMonsters(htmlContent, moduleName, actorSourceCompendiumName) {
         const $content = $('<div>').html(htmlContent);
         const startElement = $content.find(`div[class*="monsterpage-module--top-header-"]`).first();
         const mainImage = $content.find('[class*="monsterpage-module--monster-img-frame"]');
@@ -1157,6 +1173,7 @@ window.authoringHelpers = function () {
             actorname: npc.name,
             page: page,
             stats: npc.stats,
+            actorSourceCompendiumName,
         }));
     }
 
@@ -1199,42 +1216,107 @@ window.authoringHelpers = function () {
             return size;
         }
 
-        const journalPack = game.packs.get(journalCompendium);
-        const actorPack = game.packs.get(actorCompendium);
+        /**
+         *
+         * find a compendium pack by name, make it if it doesnt exist, return it
+         *
+         * @param {*} moduleName
+         * @param {*} compendiumName
+         * @param {*} myType
+         * @returns
+         */
+        async function getComp(moduleName, compendiumName, myType) {
+            const label = `${compendiumName.toUpperCase()}-${myType.toUpperCase()}`;
+            let pack = game.packs.find((p) => p.metadata.name === label);
+            if (!pack) {
+                console.warn(`Creating pack ${label}`);
+                pack = await CompendiumCollection.createCompendium({
+                    label,
+                    name: label,
+                    package: moduleName,
+                    type: myType,
+                });
+            }
+            return pack;
+        }
+        /**
+         *
+         * find a journal Entry for this pack, or make it and return it
+         *
+         * @param {*} journalPack
+         * @returns
+         */
+        async function getJournalEntry(journalPack) {
+            // Attempt to get the Journal Entry from the compendium
+            let journalEntry = journalPack.index.getName('Imported Monsters');
 
-        if (!journalPack) {
-            ui.notifications.error(`Journal Compendium "${journalCompendium}" not found.`);
-            return;
+            if (!journalEntry) {
+                // Create the Journal Entry if it doesn't exist
+                journalEntry = await JournalEntry.create({ name: 'Imported Monsters' }, { pack: journalPack.metadata.id });
+
+                // Since `create` returns a full document, we should re-index it
+                await journalPack.getIndex();
+            } else {
+                // Load the full document from the compendium
+                journalEntry = await journalPack.getDocument(journalEntry._id);
+            }
+
+            // Return the found or created Journal Entry
+            return journalEntry;
         }
-        if (!actorPack) {
-            ui.notifications.error(`Actor Compendium "${actorCompendium}" not found.`);
-            return;
-        }
+
+        // const journalPack = game.packs.get(journalCompendium);
+        // const actorPack = game.packs.get(actorCompendium);
+
+        // if (!journalPack) {
+        //     ui.notifications.error(`Journal Compendium "${journalCompendium}" not found.`);
+        //     return;
+        // }
+        // if (!actorPack) {
+        //     ui.notifications.error(`Actor Compendium "${actorCompendium}" not found.`);
+        //     return;
+        // }
 
         // Try to get the existing Journal Entry by ID
-        let journalEntry;
-        if (journalId) {
-            journalEntry = await journalPack.getDocument(journalId);
-        }
+        // let journalEntry;
+        // if (journalId) {
+        //     journalEntry = await journalPack.getDocument(journalId);
+        // }
 
         // If Journal Entry doesn't exist, create a new one in the compendium
-        if (!journalEntry) {
-            journalEntry = await JournalEntry.create({ name: 'Imported Monsters' }, { pack: journalCompendium });
-        }
+        // if (!journalEntry) {
+        //     journalEntry = await JournalEntry.create({ name: 'Imported Monsters' }, { pack: journalCompendium });
+        // }
 
-        let folder = game.folders.find((f) => f.name === folderName && f.type === 'Actor');
-        if (!folder) {
-            folder = await Folder.create({ name: folderName, type: 'Actor', parent: null });
-        }
+        // let folder = game.folders.find((f) => f.name === folderName && f.type === 'Actor');
+        // if (!folder) {
+        //     folder = await Folder.create({ name: folderName, type: 'Actor', parent: null });
+        // }
 
         for (const npcObject of npcArray) {
             const { actorname, page, stats = [] } = npcObject;
 
-            // Create a Journal Page in the compendium
-            let newPage = await journalEntry.createEmbeddedDocuments('JournalEntryPage', [
-                { name: actorname, type: 'text', text: { content: page, format: 1 } },
-            ]);
-            newPage = newPage[0];
+            // use a specific pack for the folder ID imported
+            const journalPack = await getComp(moduleName, `${npcObject.actorSourceCompendiumName}`, 'JournalEntry');
+            // retrieve and existing journalEntry if one exists or make it
+            const journalEntry = await getJournalEntry(journalPack);
+
+            //
+            const createdPage = await JournalEntryPage.create(
+                [
+                    {
+                        name: actorname,
+                        text: { content: page, format: 1 }, // Format 1 = HTML
+                        type: 'text', // Default page type
+                    },
+                ],
+                { parent: journalEntry } // ✅ Correctly setting the parent
+            );
+            // // Create a Journal Page in the compendium
+            // let newPage = await journalEntry.createEmbeddedDocuments('JournalEntryPage', [
+            //     { name: actorname, type: 'text', text: { content: page, format: 1 } },
+            // ]);
+            let newPage = createdPage[0];
 
             for (const stat of stats) {
                 const alignment = getAlignmentShorthand(stat.alignment || '');
@@ -1245,13 +1327,13 @@ window.authoringHelpers = function () {
                 if (nameSanityCheck.includes('general information') || nameSanityCheck.includes('unknown')) continue;
 
                 // Create a description embed
-                const embedCode = `@Embed[Compendium.${journalCompendium}.JournalEntry.${journalEntry.id}.JournalEntryPage.${newPage.id}]{ }`;
+                const embedCode = `@Embed[Compendium.${journalPack.collection}.JournalEntry.${journalEntry.id}.JournalEntryPage.${newPage.id}]{ }`;
 
                 const npcData = {
                     name: name,
                     type: 'npc',
                     img: stat.portrait,
-                    folder: folder.id,
+                    // folder: folder.id,
                     system: {
                         armorClass: { value: parseInt(stat.armorclass) || 10 },
                         attributes: {
@@ -1289,7 +1371,9 @@ window.authoringHelpers = function () {
                 };
 
                 // Save the NPC Actor in the specified compendium pack with the folder name
-                await Actor.create(npcData);
+                // console.log(`Adding to compendium:${npcObject.actorSourceCompendiumName}`);
+                const actorPack = await getComp(moduleName, `${npcObject.actorSourceCompendiumName}`, 'Actor');
+                await Actor.create(npcData, { pack: actorPack.metadata.id });
             }
         }
 
