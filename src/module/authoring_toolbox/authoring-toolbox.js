@@ -997,6 +997,7 @@ window.authoringHelpers = function () {
 
                         // Start the import process with the provided folder name
                         await importMonsters(folderPath, folderName, journalCompendium, journalId, actorCompendium, moduleName);
+                        ui.notifications.info(`*** Import completed ***`);
                     },
                 },
                 cancel: { label: 'Cancel' },
@@ -1158,6 +1159,9 @@ window.authoringHelpers = function () {
 
         if (portrait?.includes('.html')) portrait = $(processedHtml).find('img:not(.mc-npc-main-img img)').attr('src');
 
+        // replace .gif with a .webp of the file.
+        portrait = portrait?.replace(/\.gif$/, '.webp') ?? portrait;
+
         // Parse the table or create a single NPC object if no table is found
         const npcArray = table.length
             ? parseStatsTable(table.prop('outerHTML'), actorName, portrait)
@@ -1166,6 +1170,8 @@ window.authoringHelpers = function () {
         // Replace dice formulas with [[/roll N]] pattern
         const diceFormulaRegex = /\b(\d+d\d+(\+\d+)?)\b/g;
         let page = $(processedHtml);
+        // replace image hrefs with .gif with .webp
+        page.html((_, html) => html.replace(/\.gif/g, '.webp'));
         page.html((_, html) => html.replace(diceFormulaRegex, '[[/roll $1]]'));
         page = page[0].outerHTML;
 
