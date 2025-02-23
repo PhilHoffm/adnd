@@ -1373,13 +1373,13 @@ export class ARSActor extends Actor {
             this.classes.forEach((classEntry) => {
                 const newAcDex =
                     parseInt(utilitiesManager.evaluateFormulaValueSync(classEntry.system.features.acDexFormula, rollData)) || 0;
-                if (acDexMod > newAcDex) acDexMod = newAcDex;
+                if (!acDexMod || Math.abs(acDexMod) > Math.abs(newAcDex)) acDexMod = newAcDex;
             });
 
             data.armorClass.dex = acDexMod;
         }
 
-        //BUG: this doesnt work if the mods formula is looking at dex.defensive because effects (mods) are triggered before abilities are calculated
+        // use a effects formula for dex defensive.
         if (data.mods?.formula?.ac?.dex !== undefined) {
             const dexACOverride = data.mods.formula.ac.dex
                 ? utilitiesManager.evaluateFormulaValueSync(data.mods.formula.ac.dex, rollData)
