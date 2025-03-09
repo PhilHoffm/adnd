@@ -714,9 +714,22 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
         game: game,
     };
 
+    // Get GM user IDs
+    const gmUsers = game.users.filter((user) => user.isGM).map((user) => user.id);
+
+    // Get the owners of the sourceActor
+    const actorOwners = sourceActor?.ownership
+        ? Object.keys(sourceActor.ownership).filter((id) => sourceActor.ownership[id] === 3)
+        : [];
+
+    // Combine GM and actor owner user IDs
+    const recipients = [...new Set([...gmUsers, ...actorOwners])];
+
     let chatData = {
         author: chatUser,
         speaker: ChatMessage.getSpeaker({ actor: sourceActor || sourceItem.actor }),
+        // only send to source of spell cast and DM
+        whisper: recipients,
     };
 
     chatData.content = await renderTemplate('systems/ars/templates/chat/parts/chatCard-action-effectApplied.hbs', cardData);
