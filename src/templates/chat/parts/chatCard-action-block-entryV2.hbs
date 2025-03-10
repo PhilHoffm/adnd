@@ -44,13 +44,15 @@
         {{#if actionGroup.hasBulkAttack}}
             <button class="chatCard-button bulk" class="chatCard-button" data-action="attack-all">
                 <img src="icons/weapons/swords/swords-short.webp"
-                    data-tooltip="Bulk Attack - Hold CTRL to bypass modifier dialog" />
+                    {{!-- data-tooltip="Bulk Attack - Hold CTRL to bypass modifier dialog"  --}}
+                    data-tooltip="Bulk Attack" />
             </button>
         {{/if}}
         {{#if actionGroup.hasBulkDamage}}
             <button class="chatCard-button bulk" class="chatCard-button" data-action="damage-all">
                 <img src="icons/skills/wounds/blood-spurt-spray-red.webp"
-                    data-tooltip="Bulk Damage - Hold CTRL to bypass modifier dialog" />
+                    {{!-- data-tooltip="Bulk Damage - Hold CTRL to bypass modifier dialog"  --}}
+                    data-tooltip="Bulk Damage" />
             </button>
         {{/if}}
 
