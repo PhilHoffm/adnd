@@ -927,28 +927,34 @@ export function getItemByName(name) {
 }
 
 /**
- *
  * Get an item from any pack file
  *
- * @param {*} itemId
- * @returns
+ * @param {string} itemId The ID of the item to find.
+ * @returns {Promise<Item|null>} The found item or null if not found.
  */
 export async function getPackItem(itemId) {
-    let item;
-    const allItemPacks = game.packs.filter((i) => i.metadata.type === 'Item');
-    // console.log('utilities.js getPackItem', { allItemPacks });
-    for (const pack of allItemPacks) {
-        const foundItem = await game.packs.get(pack.collection).getDocument(itemId);
-        if (foundItem) {
-            if (game.user.isGM || pack.visible) {
-                item = foundItem;
+    try {
+        const allItemPacks = game.packs.filter((pack) => pack.metadata.type === 'Item');
+
+        for (const pack of allItemPacks) {
+            const packInstance = game.packs.get(pack.collection);
+            if (!packInstance) continue; // Skip if the pack instance is null
+
+            // Load the index to avoid fetching all documents
+            const index = await packInstance.getIndex();
+            const entry = index.find((entry) => entry._id === itemId);
+
+            if (entry) {
+                const foundItem = await packInstance.getDocument(itemId);
+                if (foundItem && (game.user.isGM || pack.visible)) {
+                    return foundItem; // Return early once found
+                }
             }
-            break;
         }
+    } catch (error) {
+        console.error(`Error retrieving item from compendiums: ${error}`);
     }
-    // const itemIdx = game.ars.library.packs.itemsIndex.find((item) => item.id == `_${itemId}`);
-    // const item = fromUuidSync(itemIdx.uuid);
-    return item;
+    return null; // Return null if item isn't found
 }
 
 /**
@@ -1238,48 +1244,96 @@ export function convertTimeToSeconds(count = 1, type = 'round') {
  * @param {Boolean} gmOnly  Default false
  * @returns
  */
+// export async function getPackItems(objectType = 'Item', isGM = false) {
+//     // console.log("utilities.js getPackItems", { objectType, isGM })
+//     const allItemPacks = game.packs.filter((i) => i.metadata.type === objectType);
+//     // console.log("utilities.js getPackItems", { allItemPacks }, typeof allItemPacks, allItemPacks.length)
+//     const maxPacks = allItemPacks.length;
+//     let packItems = [];
+//     let count = 0;
+
+//     console.groupCollapsed('ARS | Loaded Compendium Data');
+
+//     SceneNavigation.displayProgressBar({
+//         label: `${game.i18n.localize('ARS.loadingItemBrowser')}`,
+//         // pct: ((count / allItemPacks.length) * 100).toFixed(0),
+//         pct: 1,
+//     });
+
+//     for (const pack of allItemPacks) {
+//         // console.log("utilities.js getPackItems", { pack }, pack.collection, pack.index.size)
+//         if (pack.visible) {
+//             // cap it at 99 so it shows until we're finished (see pct: 100 later)
+//             const percent = Math.min((count / maxPacks) * 100, 99).toFixed(0);
+
+//             SceneNavigation.displayProgressBar({
+//                 label: `${game.i18n.localize('ARS.loadingItemBrowser')}: ${pack.title}`,
+//                 pct: percent,
+//             });
+
+//             // const fields = ['system'];
+//             // const itemsIndex = await pack.getIndex({ fields });
+//             const items = await pack.getDocuments();
+//             console.log(`Loaded ${pack.title} ${objectType}:`, { items });
+//             packItems = packItems.concat(items);
+//         }
+//         count++;
+//     }
+
+//     SceneNavigation.displayProgressBar({
+//         label: `${game.i18n.localize('ARS.loadingItemBrowser')}`,
+//         pct: 100,
+//     });
+//     console.groupEnd();
+//     return packItems;
+// }
 export async function getPackItems(objectType = 'Item', isGM = false) {
-    // console.log("utilities.js getPackItems", { objectType, isGM })
-    const allItemPacks = game.packs.filter((i) => i.metadata.type === objectType);
-    // console.log("utilities.js getPackItems", { allItemPacks }, typeof allItemPacks, allItemPacks.length)
-    const maxPacks = allItemPacks.length;
-    let packItems = [];
-    let count = 0;
+    try {
+        const allItemPacks = game.packs.filter((pack) => pack.metadata.type === objectType);
 
-    console.groupCollapsed('ARS | Loaded Compendium Data');
+        // Set up progress tracking
+        const maxPacks = allItemPacks.length;
+        SceneNavigation.displayProgressBar({
+            label: `${game.i18n.localize('ARS.loadingItemBrowser')}`,
+            pct: 1,
+        });
 
-    SceneNavigation.displayProgressBar({
-        label: `${game.i18n.localize('ARS.loadingItemBrowser')}`,
-        // pct: ((count / allItemPacks.length) * 100).toFixed(0),
-        pct: 1,
-    });
+        // Fetch items in parallel using `Promise.all`
+        const packItems = (
+            await Promise.all(
+                allItemPacks.map(async (pack, packIndex) => {
+                    if (!pack.visible) return [];
 
-    for (const pack of allItemPacks) {
-        // console.log("utilities.js getPackItems", { pack }, pack.collection, pack.index.size)
-        if (pack.visible) {
-            // cap it at 99 so it shows until we're finished (see pct: 100 later)
-            const percent = Math.min((count / maxPacks) * 100, 99).toFixed(0);
+                    // Throttle UI updates (every 10 packs)
+                    if (packIndex % 10 === 0 || packIndex === maxPacks - 1) {
+                        const percent = Math.min(((packIndex + 1) / maxPacks) * 100, 99).toFixed(0);
+                        SceneNavigation.displayProgressBar({
+                            label: `${game.i18n.localize('ARS.loadingItemBrowser')}: ${pack.title}`,
+                            pct: percent,
+                        });
+                    }
 
-            SceneNavigation.displayProgressBar({
-                label: `${game.i18n.localize('ARS.loadingItemBrowser')}: ${pack.title}`,
-                pct: percent,
-            });
+                    // Use `getIndex()` instead of `getDocuments()` for better performance?
+                    // const packData = await pack.getIndex({ fields: ['system'] });
 
-            // const fields = ['system'];
-            // const itemsIndex = await pack.getIndex({ fields });
-            const items = await pack.getDocuments();
-            console.log(`Loaded ${pack.title} ${objectType}:`, { items });
-            packItems = packItems.concat(items);
-        }
-        count++;
+                    // TODO: Full document data is required, switch to `pack.getDocuments()` ... for now
+                    // return isGM ? await pack.getDocuments() : packData.map((entry) => entry);
+                    return await pack.getDocuments();
+                })
+            )
+        ).flat(); // Flatten the array of arrays
+
+        // Final progress update
+        SceneNavigation.displayProgressBar({
+            label: `${game.i18n.localize('ARS.loadingItemBrowser')}`,
+            pct: 100,
+        });
+
+        return packItems;
+    } catch (error) {
+        console.error('Error loading items from compendiums:', error);
+        return [];
     }
-
-    SceneNavigation.displayProgressBar({
-        label: `${game.i18n.localize('ARS.loadingItemBrowser')}`,
-        pct: 100,
-    });
-    console.groupEnd();
-    return packItems;
 }
 
 /**
