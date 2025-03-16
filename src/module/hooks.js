@@ -140,12 +140,35 @@ export default function () {
     });
 
     Hooks.on('updateWorldTime', async (worldTime, advanceTime) => {
-        console.log('hooks.js Hook: updateWorldTime', {
-            worldTime,
-            advanceTime,
-        });
-        if (game.user.isDM) {
-            await effectManager.manageEffectExpirations(worldTime);
+        console.log('Game Time Update Detected:', { worldTime, advanceTime });
+
+        // Ensure this runs only for the GM
+        if (!game.user.isDM) return;
+
+        // Handle effect expirations (assuming this is necessary for your system)
+        await effectManager.manageEffectExpirations(worldTime);
+
+        /**
+         * TODO: hard coded reminder, every 1 hour for now.
+         */
+        // Define flag scope and key for persistent storage
+        const FLAG_SCOPE = 'ars';
+        const FLAG_KEY = 'lastReminderCheckedTime';
+
+        // Retrieve the last checked time from game settings, or initialize with current worldTime
+        let lastCheckedTime = game.settings.get(FLAG_SCOPE, FLAG_KEY) ?? game.time.worldTime;
+
+        // Get the configured in-game hour duration in seconds (defaults to 3600 if undefined)
+        const hourTime = CONFIG.time.hourTime ?? 3600;
+
+        // Check if a full game hour has passed since the last notification
+        if (worldTime - lastCheckedTime >= hourTime) {
+            // Notify the GM that an in-game hour has passed
+            ui.notifications.info('DM -> An in-game hour has passed!', { permanent: false });
+            console.log('Game Hour Tracker | A game hour has passed.');
+
+            // Update the last checked time in persistent settings
+            await game.settings.set(FLAG_SCOPE, FLAG_KEY, worldTime);
         }
     });
 

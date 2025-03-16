@@ -851,7 +851,7 @@ export async function undoEffect(sourceObject, effectId) {
  * @param {*} worldTime
  */
 export async function manageEffectExpirations(worldTime) {
-    console.log('effects.js manageEffectExpirations CONFIG.time.roundTime', CONFIG.time.roundTime);
+    console.log('effects.js manageEffectExpirations CONFIG.time.roundTime', CONFIG.time.roundTime, worldTime);
 
     /**
      *

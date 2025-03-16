@@ -939,8 +939,7 @@ export const registerSystemSettings = function () {
         default: false,
         type: Boolean,
         default: false,
-        onChange: (value) => {
-        },
+        onChange: (value) => {},
     });
 
     //const debugMode = game.settings.get("ars", "debugMode");
@@ -955,5 +954,14 @@ export const registerSystemSettings = function () {
             CONFIG.debug.hooks = debugMode;
             CONFIG.ARS.settings.debugMode = debugMode;
         },
+    });
+
+    // to store reminder data
+    game.settings.register('ars', 'lastReminderCheckedTime', {
+        name: 'Last Reminder Checked Time',
+        scope: 'world', // World-scoped so it persists across sessions
+        config: false, // Hidden from the settings UI
+        type: Number,
+        default: game.time.worldTime, // Set an initial default value
     });
 };

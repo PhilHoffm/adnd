@@ -222,11 +222,6 @@ export class ARSItemSheet extends ItemSheet {
                     }
                 }
 
-                // const item = data.item.actor ? data.item.actor.items.get(entry.id) : await fromUuid(entry.uuid)
-                // const item = data.item.actor ?
-                //   await utilitiesManager.getItem(entry.id) :
-                //   await fromUuid(entry.uuid);
-                // console.log('item.js _prepareSubItems===> 1', { entry, item });
                 if (item) {
                     // if (!entry.uuid) {
                     entry.uuid = item.uuid;
@@ -537,7 +532,7 @@ export class ARSItemSheet extends ItemSheet {
         // Remove the type from the dataset since it's in the itemData.type prop.
         // delete itemData.data["type"];
 
-        // console.log("item-sheet.js _onItemCreate", { event, type, data, name, itemData });
+        console.log('item-sheet.js _onItemCreate', { event, type, data, name, itemData });
         // console.log("item-sheet.js _onItemCreate", "this", this, this.object);
 
         //Create item and add it to a list of "owned" item ids on this item.
