@@ -19,8 +19,9 @@ export class ReminderManagerApp extends HandlebarsApplicationMixin(ApplicationV2
         tag: 'form',
         window: {
             icon: 'fas fa-clock',
-            title: 'ARS.Reminders.Title',
+            title: 'ARS.reminders.title',
             contentClasses: ['standard-form'],
+            resizable: true,
         },
         actions: {
             reset: ReminderManagerApp.reset,
@@ -66,6 +67,7 @@ export class ReminderManagerApp extends HandlebarsApplicationMixin(ApplicationV2
             timeType: 'round',
             count: 1, // New field for tracking duration count
             description: '',
+            lastCheckedTime: game.time.worldTime,
         });
         await game.settings.set('ars', 'reminderData', this.#reminders);
         this.render();
@@ -81,6 +83,12 @@ export class ReminderManagerApp extends HandlebarsApplicationMixin(ApplicationV2
     async toggleReminder(event) {
         const index = Number(event.currentTarget.dataset.index);
         this.#reminders[index].enabled = event.currentTarget.checked;
+        if (this.#reminders[index].enabled) {
+            this.#reminders[index].lastCheckedTime = game.time.worldTime;
+        } else {
+            this.#reminders[index].lastCheckedTime = undefined;
+        }
+
         await game.settings.set('ars', 'reminderData', this.#reminders);
         this.render();
     }

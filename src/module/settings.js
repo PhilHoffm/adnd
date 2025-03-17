@@ -956,13 +956,13 @@ export const registerSystemSettings = function () {
         },
     });
 
-    // to store reminder data
-    game.settings.register('ars', 'lastReminderCheckedTime', {
-        name: 'Last Reminder Checked Time',
+    // To store reminder last checked times
+    game.settings.register('ars', 'lastReminderCheckedTimes', {
+        name: 'Last Reminder Checked Times',
         scope: 'world', // World-scoped so it persists across sessions
         config: false, // Hidden from the settings UI
-        type: Number,
-        default: game.time.worldTime, // Set an initial default value
+        type: Object, // Should be Object, {}
+        default: {}, // Set an initial empty object as default
     });
 
     // data store for Reminders

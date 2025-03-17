@@ -698,6 +698,10 @@
         "rarity": "Rarity",
         "rear": "Rear",
         "remove": "Remove",
+        "reminders": {
+            "title": "Reminder Control",
+            "details": "Reminders can be used to alert the GM to perform an action after a certain timeframe. Such as a random encounter every 3 hours."
+        },
         "resetusage": "Toggle spell slot used/unused",
         "resistTypes": {
             "immune": "Immunity",

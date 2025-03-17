@@ -1,12 +1,15 @@
 <form>
     <div class="reminder-container">
+        <div>
+            {{localize "ARS.reminders.details"}}
+        </div>
         <table class="reminder-table">
             <thead>
                 <tr>
-                    <th>Enabled</th>
-                    <th>Alert Text</th>
+                    <th style="width: 30px;">Enabled</th> <!-- Smaller width for checkbox -->
+                    <th style="width: 40%;">Alert Text</th> <!-- More space for alert text -->
                     <th>Time Type</th>
-                    <th>Duration</th>
+                    <th style="width: 50px;">Duration</th> <!-- Smaller width for number input -->
                     <th>Description</th>
                     <th>Actions</th>
                 </tr>
@@ -20,19 +23,20 @@
                         </td>
                         <td>
                             <input type="text" class="update-reminder" data-field="alertText" data-index="{{index}}"
-                                value="{{reminder.alertText}}" placeholder="Alert Text">
+                                value="{{reminder.alertText}}" placeholder="Alert Text" style="width: 100%;">
                         </td>
                         <td>
                             <select class="update-reminder" data-field="timeType" data-index="{{index}}">
                                 {{#each ../durationTypes as |label key|}}
                                     <option value="{{key}}" {{#if (eq reminder.timeType key)}}selected{{/if}}>
-                                        {{localize label}}</option>
+                                        {{localize label}}
+                                    </option>
                                 {{/each}}
                             </select>
                         </td>
                         <td>
                             <input type="number" class="update-reminder" data-field="count" data-index="{{index}}"
-                                value="{{reminder.count}}" min="1" placeholder="Duration">
+                                value="{{reminder.count}}" min="1" placeholder="Duration" style="width: 50px;">
                         </td>
                         <td>
                             <input type="text" class="update-reminder" data-field="description" data-index="{{index}}"
