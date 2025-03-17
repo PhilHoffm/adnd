@@ -964,4 +964,12 @@ export const registerSystemSettings = function () {
         type: Number,
         default: game.time.worldTime, // Set an initial default value
     });
+
+    // data store for Reminders
+    game.settings.register('ars', 'reminderData', {
+        scope: 'world',
+        config: false,
+        type: Array,
+        default: [],
+    });
 };

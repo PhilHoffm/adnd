@@ -26,6 +26,7 @@ import { migrationChecks, changeLogChecks } from './system/migration.js';
 import { ImportManager } from './apps/import-tools.js';
 import { SocketManager } from './sockets.js';
 import { Enrichers } from './text-enrichers.js';
+import { ReminderManagerApp } from './apps/reminders.js';
 
 export default function () {
     /**
@@ -116,6 +117,8 @@ export default function () {
             game.party.initializePartyTracker();
 
             changeLogChecks();
+
+            game.ars.ui.reminderManager = new ReminderManagerApp();
         }
 
         // on ready - set important data to body based on settings/configuration
@@ -130,6 +133,24 @@ export default function () {
         document.body.classList.toggle('psionics-enabled-v1', usePsionicsV1);
         document.body.classList.toggle('experimental-enabled', useExperimental);
         // addTradeButton();
+    });
+
+    Hooks.on('getSceneControlButtons', (controls) => {
+        // Locate the "token" control panel (same row as tokens and measurement tools)
+        if (game.user.isGM) {
+            const tokenControls = controls.find((control) => control.name === 'token');
+
+            if (tokenControls) {
+                tokenControls.tools.push({
+                    name: 'clock-icon',
+                    title: 'Reminder Control',
+                    icon: 'fas fa-clock', // FontAwesome clock icon
+                    button: true,
+                    onClick: () => game.ars.ui.reminderManager.render(true),
+                    visible: true,
+                });
+            }
+        }
     });
 
     // Wait to register hotbar drop hook on ready so that modules could register earlier if they want to
@@ -148,27 +169,29 @@ export default function () {
         // Handle effect expirations (assuming this is necessary for your system)
         await effectManager.manageEffectExpirations(worldTime);
 
-        /**
-         * TODO: hard coded reminder, every 1 hour for now.
-         */
-        // Define flag scope and key for persistent storage
-        const FLAG_SCOPE = 'ars';
-        const FLAG_KEY = 'lastReminderCheckedTime';
+        if (game.settings.get('ars', 'useExperimental')) {
+            /**
+             * TODO: hard coded reminder, every 1 hour for now.
+             */
+            // Define flag scope and key for persistent storage
+            const FLAG_SCOPE = 'ars';
+            const FLAG_KEY = 'lastReminderCheckedTime';
 
-        // Retrieve the last checked time from game settings, or initialize with current worldTime
-        let lastCheckedTime = game.settings.get(FLAG_SCOPE, FLAG_KEY) ?? game.time.worldTime;
+            // Retrieve the last checked time from game settings, or initialize with current worldTime
+            let lastCheckedTime = game.settings.get(FLAG_SCOPE, FLAG_KEY) ?? game.time.worldTime;
 
-        // Get the configured in-game hour duration in seconds (defaults to 3600 if undefined)
-        const hourTime = CONFIG.time.hourTime ?? 3600;
+            // Get the configured in-game hour duration in seconds (defaults to 3600 if undefined)
+            const hourTime = CONFIG.time.hourTime ?? 3600;
 
-        // Check if a full game hour has passed since the last notification
-        if (worldTime - lastCheckedTime >= hourTime) {
-            // Notify the GM that an in-game hour has passed
-            ui.notifications.info('DM -> An in-game hour has passed!', { permanent: false });
-            console.log('Game Hour Tracker | A game hour has passed.');
+            // Check if a full game hour has passed since the last notification
+            if (worldTime - lastCheckedTime >= hourTime) {
+                // Notify the GM that an in-game hour has passed
+                ui.notifications.info('DM -> An in-game hour has passed!', { permanent: false });
+                console.log('Game Hour Tracker | A game hour has passed.');
 
-            // Update the last checked time in persistent settings
-            await game.settings.set(FLAG_SCOPE, FLAG_KEY, worldTime);
+                // Update the last checked time in persistent settings
+                await game.settings.set(FLAG_SCOPE, FLAG_KEY, worldTime);
+            }
         }
     });
 

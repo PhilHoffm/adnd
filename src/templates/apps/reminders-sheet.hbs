@@ -1,0 +1,51 @@
+<form>
+    <div class="reminder-container">
+        <table class="reminder-table">
+            <thead>
+                <tr>
+                    <th>Enabled</th>
+                    <th>Alert Text</th>
+                    <th>Time Type</th>
+                    <th>Duration</th>
+                    <th>Description</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each reminders as |reminder index|}}
+                    <tr class="reminder-entry">
+                        <td>
+                            <input type="checkbox" class="toggle-reminder" data-index="{{index}}"
+                                {{#if reminder.enabled}}checked{{/if}}>
+                        </td>
+                        <td>
+                            <input type="text" class="update-reminder" data-field="alertText" data-index="{{index}}"
+                                value="{{reminder.alertText}}" placeholder="Alert Text">
+                        </td>
+                        <td>
+                            <select class="update-reminder" data-field="timeType" data-index="{{index}}">
+                                {{#each ../durationTypes as |label key|}}
+                                    <option value="{{key}}" {{#if (eq reminder.timeType key)}}selected{{/if}}>
+                                        {{localize label}}</option>
+                                {{/each}}
+                            </select>
+                        </td>
+                        <td>
+                            <input type="number" class="update-reminder" data-field="count" data-index="{{index}}"
+                                value="{{reminder.count}}" min="1" placeholder="Duration">
+                        </td>
+                        <td>
+                            <input type="text" class="update-reminder" data-field="description" data-index="{{index}}"
+                                value="{{reminder.description}}" placeholder="Description">
+                        </td>
+                        <td>
+                            <button type="button" class="delete-reminder" data-index="{{index}}"
+                                title="Remove Reminder">🗑️</button>
+                        </td>
+                    </tr>
+                {{/each}}
+            </tbody>
+        </table>
+        <button type="button" class="add-reminder">➕ Add Reminder</button>
+    </div>
+</form>
