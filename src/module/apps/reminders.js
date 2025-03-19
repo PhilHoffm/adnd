@@ -93,11 +93,79 @@ export class ReminderManagerApp extends HandlebarsApplicationMixin(ApplicationV2
         this.render();
     }
 
+    async togglePersist(event) {
+        const index = Number(event.currentTarget.dataset.index);
+        this.#reminders[index].persist = event.currentTarget.checked;
+        await game.settings.set('ars', 'reminderData', this.#reminders);
+        this.render();
+    }
+
     async updateReminder(event) {
         const index = Number(event.currentTarget.dataset.index);
         const field = event.currentTarget.dataset.field;
         this.#reminders[index][field] = event.currentTarget.value;
         await game.settings.set('ars', 'reminderData', this.#reminders);
         this.render();
+    }
+
+    /**
+     * Check Reminders
+     */
+    async checkReminders(worldTime) {
+        //---
+        const FLAG_SCOPE = 'ars';
+        const FLAG_KEY = 'reminderData';
+
+        // Define time conversion values
+        const TIME_CONVERSION = {
+            round: CONFIG.time.roundTime ?? 60,
+            turn: CONFIG.time.turnTime ?? 600,
+            hour: CONFIG.time.hourTime ?? 3600,
+            day: CONFIG.time.dayTime ?? 86400,
+        };
+
+        // Retrieve reminder settings from game settings
+        let reminders = (await game.settings.get(FLAG_SCOPE, FLAG_KEY)) ?? [];
+        let updated = false;
+
+        for (const reminder of reminders) {
+            if (!reminder.enabled) continue; // Skip disabled reminders
+
+            const timeType = reminder.timeType;
+            const count = parseInt(reminder.count, 10);
+            const alertText = reminder.alertText;
+
+            if (!TIME_CONVERSION[timeType]) continue; // Skip if the time type is invalid
+
+            // Generate a unique reminder key if not already set
+            if (!reminder.reminderKey) {
+                reminder.reminderKey = foundry.utils.randomID(16);
+                updated = true;
+            }
+
+            // Initialize lastCheckedTime if not set
+            if (reminder.lastCheckedTime === undefined) {
+                reminder.lastCheckedTime = worldTime;
+                updated = true;
+            }
+
+            const triggerTime = TIME_CONVERSION[timeType] * count;
+
+            if (worldTime - reminder.lastCheckedTime >= triggerTime) {
+                ui.notifications.info(`${game.i18n.localize('ARS.reminders.tag')} ${alertText}`, {
+                    permanent: reminder?.persist ?? false,
+                });
+                console.log(`Game Reminder | ${alertText}`);
+
+                // Update the last checked time for this specific reminder
+                reminder.lastCheckedTime = worldTime;
+                updated = true;
+            }
+        }
+
+        // Persist the updated reminder data
+        if (updated) {
+            await game.settings.set(FLAG_SCOPE, FLAG_KEY, reminders);
+        }
     }
 }

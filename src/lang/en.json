@@ -699,8 +699,9 @@
         "rear": "Rear",
         "remove": "Remove",
         "reminders": {
+            "tag": "GM REMINDER ->",
             "title": "Reminder Control",
-            "details": "Reminders can be used to alert the GM to perform an action after a certain timeframe. Such as a random encounter every 3 hours."
+            "details": "Configure alerts that notify the Game Master (GM) when a specific amount of in-game time has passed."
         },
         "resetusage": "Toggle spell slot used/unused",
         "resistTypes": {

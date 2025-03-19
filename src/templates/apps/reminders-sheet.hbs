@@ -7,10 +7,11 @@
             <thead>
                 <tr>
                     <th style="width: 30px;">Enabled</th> <!-- Smaller width for checkbox -->
-                    <th style="width: 40%;">Alert Text</th> <!-- More space for alert text -->
+                    <th style="width: 30%;">Alert Text</th> <!-- More space for alert text -->
                     <th>Time Type</th>
                     <th style="width: 50px;">Duration</th> <!-- Smaller width for number input -->
                     <th>Description</th>
+                    <th style="width: 30px;">Persist</th> <!-- New column for persist checkbox -->
                     <th>Actions</th>
                 </tr>
             </thead>
@@ -41,6 +42,10 @@
                         <td>
                             <input type="text" class="update-reminder" data-field="description" data-index="{{index}}"
                                 value="{{reminder.description}}" placeholder="Description">
+                        </td>
+                        <td>
+                            <input type="checkbox" class="update-reminder" data-field="persist" data-index="{{index}}"
+                                {{#if reminder.persist}}checked{{/if}}>
                         </td>
                         <td>
                             <button type="button" class="delete-reminder" data-index="{{index}}"
