@@ -1244,49 +1244,6 @@ export function convertTimeToSeconds(count = 1, type = 'round') {
  * @param {Boolean} gmOnly  Default false
  * @returns
  */
-// export async function getPackItems(objectType = 'Item', isGM = false) {
-//     // console.log("utilities.js getPackItems", { objectType, isGM })
-//     const allItemPacks = game.packs.filter((i) => i.metadata.type === objectType);
-//     // console.log("utilities.js getPackItems", { allItemPacks }, typeof allItemPacks, allItemPacks.length)
-//     const maxPacks = allItemPacks.length;
-//     let packItems = [];
-//     let count = 0;
-
-//     console.groupCollapsed('ARS | Loaded Compendium Data');
-
-//     SceneNavigation.displayProgressBar({
-//         label: `${game.i18n.localize('ARS.loadingItemBrowser')}`,
-//         // pct: ((count / allItemPacks.length) * 100).toFixed(0),
-//         pct: 1,
-//     });
-
-//     for (const pack of allItemPacks) {
-//         // console.log("utilities.js getPackItems", { pack }, pack.collection, pack.index.size)
-//         if (pack.visible) {
-//             // cap it at 99 so it shows until we're finished (see pct: 100 later)
-//             const percent = Math.min((count / maxPacks) * 100, 99).toFixed(0);
-
-//             SceneNavigation.displayProgressBar({
-//                 label: `${game.i18n.localize('ARS.loadingItemBrowser')}: ${pack.title}`,
-//                 pct: percent,
-//             });
-
-//             // const fields = ['system'];
-//             // const itemsIndex = await pack.getIndex({ fields });
-//             const items = await pack.getDocuments();
-//             console.log(`Loaded ${pack.title} ${objectType}:`, { items });
-//             packItems = packItems.concat(items);
-//         }
-//         count++;
-//     }
-
-//     SceneNavigation.displayProgressBar({
-//         label: `${game.i18n.localize('ARS.loadingItemBrowser')}`,
-//         pct: 100,
-//     });
-//     console.groupEnd();
-//     return packItems;
-// }
 export async function getPackItems(objectType = 'Item', isGM = false) {
     try {
         const allItemPacks = game.packs.filter((pack) => pack.metadata.type === objectType);
