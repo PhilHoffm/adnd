@@ -4315,7 +4315,8 @@ export async function buildSpellbookFromActorMemorizations(actor = undefined) {
  *
  * @param {ARSActor} actor - The actor to assign the generated name.
  */
-export async function generateRandomName(actor) {
+export async function generateRandomName(actor, tokenUuid) {
+    console.log('utilies.js generateRandomName', { actor, tokenUuid });
     // Helper function to generate a random first name from two parts
     function generateFirstName(type) {
         const part1 = ARS.nameSegments.first[type].part1[Math.floor(Math.random() * ARS.nameSegments.first[type].part1.length)];
@@ -4385,8 +4386,12 @@ export async function generateRandomName(actor) {
         await actor.update({ name });
 
         // Find and update tokens on the active scene linked to this actor
-        const tokens = canvas.scene.tokens.filter((t) => t.actorId === actor.id);
-        for (const token of tokens) {
+        // const tokens = canvas.scene.tokens.filter((t) => t.actorId === actor.id);
+        // for (const token of tokens) {
+        //     await token.update({ name });
+        // }
+        if (tokenUuid) {
+            const token = await fromUuid(tokenUuid);
             await token.update({ name });
         }
     }

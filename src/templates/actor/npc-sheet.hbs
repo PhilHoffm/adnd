@@ -21,7 +21,9 @@
             {{/if}}
             <div class="npc-header-fields">
                 <input class="actorname" name="name" type="text" value="{{actor.name}}" placeholder="Name" />
-                <a class="generate-random-name" data-tooltip="Generate random name">
+                {{log "npc-sheet.hbs token" token}}
+                {{log "npc-sheet.hbs token.uuid" token.uuid}}
+                <a class="generate-random-name" data-token-uuid={{token.uuid}} data-tooltip="Generate random name">
                     <i class="fas fa-recycle"></i></a>
             </div>
         </header>

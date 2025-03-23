@@ -1256,8 +1256,11 @@ export class ARSActorSheet extends ActorSheet {
                 utilitiesManager.buildSpellbookFromActorMemorizations(this.actor);
             });
             btnGenerateRandomName.click(async (event) => {
-                utilitiesManager.generateRandomName(this.actor);
+                const element = event.currentTarget;
+                const tokenId = element.getAttribute('data-token-uuid');
+                utilitiesManager.generateRandomName(this.actor, tokenId);
             });
+
             // #region search, filter and sort
 
             // toggle panel

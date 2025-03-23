@@ -116,6 +116,7 @@ export const registerSystemSettings = function () {
                     break;
                 case '2':
                     game.settings.set('ars', 'initiativeFormula', '1d10');
+                    game.settings.set('ars', 'initiativeUseSpeed', true);
                     break;
                 default:
                     game.settings.set('ars', 'initiativeFormula', '1d6');

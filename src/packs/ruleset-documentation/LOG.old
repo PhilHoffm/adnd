@@ -1,3 +1,7 @@
-2025/03/18-08:43:09.909 8198 Recovering log #4336
-2025/03/18-08:43:09.982 8198 Delete type=0 #4336
-2025/03/18-08:43:09.982 8198 Delete type=3 #4335
+2025/03/23-01:58:55.953 24ec Recovering log #4341
+2025/03/23-01:58:56.029 24ec Delete type=0 #4341
+2025/03/23-01:58:56.029 24ec Delete type=3 #4339
+2025/03/23-02:04:55.086 8eec Level-0 table #4346: started
+2025/03/23-02:04:55.086 8eec Level-0 table #4346: 0 bytes OK
+2025/03/23-02:04:55.119 8eec Delete type=0 #4344
+2025/03/23-02:04:55.195 8eec Manual compaction at level-0 from '!folders!U2Ldt7aJweDVZVtI' @ 72057594037927935 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)
