@@ -4390,10 +4390,8 @@ export async function generateRandomName(actor, tokenUuid) {
         // for (const token of tokens) {
         //     await token.update({ name });
         // }
-        if (tokenUuid) {
-            const token = await fromUuid(tokenUuid);
-            await token.update({ name });
-        }
+        const token = tokenUuid ? await fromUuid(tokenUuid) : actor.token;
+        if (token) await token.update({ name });
     }
 }
 
