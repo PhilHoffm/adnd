@@ -1537,6 +1537,20 @@ export class ARSActorSheet extends ActorSheet {
      */
     _openItemLocationContextMenu(event, item) {
         if (!item) return;
+
+        /**
+         * helper function to make sure if the item is a container to set
+         * all sub-items in the same carried state
+         * @param {*} item
+         * @param {*} location
+         */
+        async function helper_container(item, location = 'notcarried') {
+            if (item.contains) {
+                for (const subItem of item.contains) {
+                    await subItem.update({ 'system.location.state': location });
+                }
+            }
+        }
         // Generate the HTML for the context menu using divs
         let menuHtml = `
             <div class="modify-context-menu">
@@ -1563,12 +1577,15 @@ export class ARSActorSheet extends ActorSheet {
             switch (action) {
                 case 'notcarried':
                     if (currentLocationState !== 'nocarried') await item.update({ 'system.location.state': 'nocarried' });
+                    helper_container(item, 'nocarried');
                     break;
                 case 'carried':
                     if (currentLocationState !== 'carried') await item.update({ 'system.location.state': 'carried' });
+                    helper_container(item, 'carried');
                     break;
                 case 'equipped':
                     if (currentLocationState !== 'equipped') await item.update({ 'system.location.state': 'equipped' });
+                    helper_container(item, 'carried');
                     break;
                 case 'cancel':
                     menu.remove();
