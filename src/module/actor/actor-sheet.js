@@ -1541,11 +1541,12 @@ export class ARSActorSheet extends ActorSheet {
         /**
          * helper function to make sure if the item is a container to set
          * all sub-items in the same carried state
-         * @param {*} item
-         * @param {*} location
+         * @param {*} item that has moved
+         * @param {*} location - where the new item location is
          */
-        async function helper_container(item, location = 'notcarried') {
+        async function helper_container(item, location = 'carried') {
             if (item.contains) {
+                // move all items in container to the location provided
                 for (const subItem of item.contains) {
                     await subItem.update({ 'system.location.state': location });
                 }
@@ -1581,11 +1582,11 @@ export class ARSActorSheet extends ActorSheet {
                     break;
                 case 'carried':
                     if (currentLocationState !== 'carried') await item.update({ 'system.location.state': 'carried' });
-                    helper_container(item, 'carried');
+                    helper_container(item);
                     break;
                 case 'equipped':
                     if (currentLocationState !== 'equipped') await item.update({ 'system.location.state': 'equipped' });
-                    helper_container(item, 'carried');
+                    helper_container(item);
                     break;
                 case 'cancel':
                     menu.remove();
