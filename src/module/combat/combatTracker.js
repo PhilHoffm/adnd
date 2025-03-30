@@ -191,15 +191,15 @@ export class ARSCombatTracker extends CombatTracker {
         }
     }
 
-    async _onCombatCycle(event) {
-        console.log(`ARSCombatTracker _onCombatCycle`, { event });
-        await super._onCombatCycle(event);
-        // event.preventDefault();
-        // const btn = event.currentTarget;
-        // const combat = game.combats.get(btn.dataset.documentId);
-        // if (!combat) return;
-        // await combat.activate({ render: false });
-    }
+    // async _onCombatCycle(event) {
+    //     console.log(`ARSCombatTracker _onCombatCycle`, { event });
+    //     await super._onCombatCycle(event);
+    //     // event.preventDefault();
+    //     // const btn = event.currentTarget;
+    //     // const combat = game.combats.get(btn.dataset.documentId);
+    //     // if (!combat) return;
+    //     // await combat.activate({ render: false });
+    // }
 }
 
 /**
@@ -210,8 +210,8 @@ export class ARSCombat extends Combat {
         console.log('combatTracker.js ARSCombat _onUpdate', { data, options, id });
 
         await this.combatTurn(data, options, id);
-        super._onUpdate(data, options, id);
         this.#handleCombatantSheetRefreshes();
+        super._onUpdate(data, options, id);
     }
 
     _onCreate(data, options, userId) {
@@ -227,13 +227,14 @@ export class ARSCombat extends Combat {
      * refresh sheets for actor and combat huds.
      */
     #handleCombatantSheetRefreshes() {
-        for (const actor of game.combat.combatants.map((co) => co.actor)) {
-            if (actor.isOwner && actor.sheet && actor.sheet.rendered) {
-                actor.sheet.render();
+        if (game.combat?.combatants) {
+            for (const actor of game.combat.combatants.map((co) => co.actor)) {
+                if (actor.isOwner && actor.sheet && actor.sheet.rendered) {
+                    actor.sheet.render();
+                }
             }
+            // refresh active combat huds for initiative buttons (end turn/etc)
         }
-
-        // refresh active combat huds for initiative buttons (end turn/etc)
         for (const combatant of this.combatants) {
             const token = combatant?.token?.object;
             if (token.combatHud && token.actor.isOwner) token.combatHud.render(true);
