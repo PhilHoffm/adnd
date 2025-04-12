@@ -40,110 +40,9 @@ export default class ARSItemEncounter extends itemDataSchema {
  * @param {*} item item object (encounter item)
  * @param {*} dropData drop data that includes x/y
  */
+import { isControlActive, isAltActive, isShiftActive } from '../../utilities.js';
 export async function encounterDrop(item, dropData) {
     console.log('encounter.js encounterDrop', { item, dropData });
-
-    const usedLocations = [];
-
-    function findUnoccupiedPosition(startX, startY, tokenWidth, tokenHeight) {
-        let dx = 0,
-            dy = 0;
-        let direction = 0; // 0: right, 1: down, 2: left, 3: up
-        let steps = 1,
-            stepCount = 0;
-
-        const gridWidth = tokenWidth * canvas.grid.w;
-        const gridHeight = tokenHeight * canvas.grid.h;
-        while (true) {
-            // Infinite loop, will break when an unoccupied position is found
-            let checkX = startX + dx * canvas.grid.size;
-            let checkY = startY + dy * canvas.grid.size;
-
-            const snappedPosition = canvas.grid.getSnappedPosition(checkX, checkY);
-            const newLocation = {
-                x: snappedPosition.x + canvas.grid.w / 2 - gridWidth / 2,
-                y: snappedPosition.y + canvas.grid.h / 2 - gridHeight / 2,
-            };
-
-            if (isPositionUnoccupied(newLocation.x, newLocation.y, tokenWidth, tokenHeight)) {
-                // console.log(`encounter.js isPositionUnoccupied() SET:`, { newLocation });
-                usedLocations.push(`${newLocation.x}:${newLocation.y}`);
-                return { x: newLocation.x, y: newLocation.y };
-            }
-
-            switch (direction) {
-                case 0: // Move right
-                    dx++;
-                    break;
-                case 1: // Move down
-                    dy++;
-                    break;
-                case 2: // Move left
-                    dx--;
-                    break;
-                case 3: // Move up
-                    dy--;
-                    break;
-
-                case 4: // Move up right
-                    dx++;
-                    dy--;
-                    break;
-
-                case 5: // Move up left
-                    dx--;
-                    dy--;
-                    break;
-
-                case 6: // Move down left
-                    dx--;
-                    dy++;
-                    break;
-
-                case 7: // Move down right
-                    dx++;
-                    dy++;
-                    break;
-            }
-
-            stepCount++;
-            if (stepCount === steps) {
-                stepCount = 0;
-                direction = (direction + 1) % 4; // Change direction
-                if (direction === 0 || direction === 2) steps++; // Increase step size every full cycle
-                // if (direction === 0) steps++; // Increase step size every full cycle
-            }
-            // console.log(
-            //     `encounter.js isPositionUnoccupied() x${checkX} y${checkY} w${canvas.grid.width} h${canvas.grid.height}`
-            // );
-            if (checkX > canvas.grid.width || checkY > canvas.grid.height || checkX < 0 || checkY < 0) {
-                ui.notifications.error(`Reached edge of canvas and did not find clear location x${checkX} y${checkY}`);
-                return undefined;
-            }
-        }
-    }
-
-    function isPositionUnoccupied(x, y, tokenWidth, tokenHeight) {
-        // Check if the position is outside the canvas boundaries
-        if (
-            x < 0 ||
-            y < 0 ||
-            x + tokenWidth * canvas.grid.w > canvas.dimensions.width ||
-            y + tokenHeight * canvas.grid.h > canvas.dimensions.height ||
-            usedLocations.includes(`${x}:${y}`)
-        ) {
-            // console.log(`encounter.js isPositionUnoccupied DUMP OUT`, { x, y, tokenWidth, tokenHeight });
-            return false;
-        }
-
-        // Check for overlap with existing tokens
-        return !canvas.tokens.placeables.some((token) => {
-            const overlapsX = x < token.x + token.width * canvas.grid.w && x + tokenWidth * canvas.grid.w > token.x;
-            const overlapsY = y < token.y + token.height * canvas.grid.h && y + tokenHeight * canvas.grid.h > token.y;
-            return overlapsX && overlapsY;
-        });
-    }
-
     if (item) {
         for await (const npcr of item.system.npcList) {
             let actor = npcr.uuid ? await fromUuid(npcr.uuid) : await game.actors.get(npcr.id);
@@ -163,31 +62,53 @@ export async function encounterDrop(item, dropData) {
 
                 const countFor = (await utilitiesManager.evaluateFormulaValue(npcr.count)) || 1;
                 console.log(`encounter.js EncounterDrop() spawning ${countFor} ${actor.name}`);
-                for (let i = 0; i < countFor; i++) {
-                    // Prepare the Token data
-                    const td = await actor.getTokenDocument({ x: dropData.x, y: dropData.y, hidden: event.altKey });
 
-                    // Find an unoccupied position
-                    const unoccupiedPosition = findUnoccupiedPosition(td.x, td.y, td.width, td.height);
-                    if (!unoccupiedPosition) {
-                        // ui.notifications.warn(`No unoccupied space found for the ${actor.name} Token.`);
-                        console.warn(`No unoccupied space found for the ${actor.name} Token.`);
-                        continue;
+                // now we have count and actor object, lets drop them.
+                const scene = canvas.scene;
+                const spacing = canvas.grid.size; // Ensure placement honors grid size
+                let positions = [];
+
+                // Get the snapped drop position
+                let { x: px, y: py } = canvas.grid.getSnappedPosition(dropData.x, dropData.y, 1);
+                positions.push({ x: px, y: py });
+
+                // Spiral movement logic
+                const directions = [
+                    { dx: 1, dy: 0 }, // Right
+                    { dx: 0, dy: -1 }, // Up
+                    { dx: -1, dy: 0 }, // Left
+                    { dx: 0, dy: 1 }, // Down
+                ];
+
+                let step = 1,
+                    dirIndex = 0;
+
+                while (positions.length < countFor) {
+                    for (let i = 0; i < 2; i++) {
+                        // Each step size is repeated twice (square spiral pattern)
+                        for (let j = 0; j < step; j++) {
+                            if (positions.length >= countFor) break;
+                            px += directions[dirIndex].dx * spacing;
+                            py += directions[dirIndex].dy * spacing;
+
+                            // Snap the position to the grid
+                            let snapped = canvas.grid.getSnappedPosition(px, py, 1);
+                            positions.push({ x: snapped.x, y: snapped.y });
+                        }
+                        dirIndex = (dirIndex + 1) % 4; // Cycle through directions
                     }
-                    await td.updateSource({
-                        x: unoccupiedPosition.x,
-                        y: unoccupiedPosition.y,
-                    });
-
-                    console.log(`encounter.js EncounterDrop() updateSource`, { td, unoccupiedPosition });
-
-                    // Validate the final position
-                    if (!canvas.dimensions.rect.contains(td.x, td.y)) continue;
-                    // console.log(`encounter.js EncounterDrop() canvas.dimensions.rect`, { td });
-
-                    await td.constructor.create(td, { parent: canvas.scene });
-                    // console.log(`encounter.js ...END EncounterDrop() td.constructor`, { td });
+                    step++; // Increase step size every full cycle
                 }
+
+                // Create token data using actor.getTokenDocument()
+                let tokenDataArray = [];
+                for (let pos of positions) {
+                    const tokenData = await actor.getTokenDocument({ x: pos.x, y: pos.y, hidden: isAltActive() });
+                    tokenDataArray.push(tokenData.toObject()); // Convert to plain object for document creation
+                }
+
+                // Create Token Documents
+                await scene.createEmbeddedDocuments('Token', tokenDataArray);
             }
         }
     }

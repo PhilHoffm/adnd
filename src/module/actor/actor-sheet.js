@@ -1256,8 +1256,11 @@ export class ARSActorSheet extends ActorSheet {
                 utilitiesManager.buildSpellbookFromActorMemorizations(this.actor);
             });
             btnGenerateRandomName.click(async (event) => {
-                utilitiesManager.generateRandomName(this.actor);
+                const element = event.currentTarget;
+                const tokenId = element.getAttribute('data-token-uuid');
+                utilitiesManager.generateRandomName(this.actor, tokenId);
             });
+
             // #region search, filter and sort
 
             // toggle panel
@@ -1534,6 +1537,21 @@ export class ARSActorSheet extends ActorSheet {
      */
     _openItemLocationContextMenu(event, item) {
         if (!item) return;
+
+        /**
+         * helper function to make sure if the item is a container to set
+         * all sub-items in the same carried state
+         * @param {*} item that has moved
+         * @param {*} location - where the new item location is
+         */
+        async function helper_container(item, location = 'carried') {
+            if (item.contains) {
+                // move all items in container to the location provided
+                for (const subItem of item.contains) {
+                    await subItem.update({ 'system.location.state': location });
+                }
+            }
+        }
         // Generate the HTML for the context menu using divs
         let menuHtml = `
             <div class="modify-context-menu">
@@ -1560,12 +1578,15 @@ export class ARSActorSheet extends ActorSheet {
             switch (action) {
                 case 'notcarried':
                     if (currentLocationState !== 'nocarried') await item.update({ 'system.location.state': 'nocarried' });
+                    helper_container(item, 'nocarried');
                     break;
                 case 'carried':
                     if (currentLocationState !== 'carried') await item.update({ 'system.location.state': 'carried' });
+                    helper_container(item);
                     break;
                 case 'equipped':
                     if (currentLocationState !== 'equipped') await item.update({ 'system.location.state': 'equipped' });
+                    helper_container(item);
                     break;
                 case 'cancel':
                     menu.remove();
@@ -1776,13 +1797,53 @@ export class ARSActorSheet extends ActorSheet {
              * @param {*} spellType  arcane or divine
              * @returns
              */
-            console.log('_createNPCSpellList======>', { event });
             function helperFindSpells(spellNameList, spellType = 'arcane') {
                 const spellList = spellNameList.split(/,|;/).map((text) => text.toLowerCase().trim());
                 const foundSpells = [];
                 const missingSpells = [];
                 if (spellList) {
-                    for (const spellName of spellList) {
+                    /**
+                     * helper function
+                     *
+                     * Process spell names to expand duplicates.
+                     * If a spell name contains (#) or (x#), it removes the (#)/(x#) part
+                     * and adds additional entries for each of those numbers minus one.
+                     *
+                     * @param {string[]} spellNames - The array of spell names to process.
+                     * @returns {string[]} The expanded and processed array of spell names.
+                     */
+                    function expandSpellNames(spellNames) {
+                        const expandedSpells = [];
+
+                        const regex = /(?:\((?:x)?(\d+)\)|x(\d+))$/;
+
+                        for (const spell of spellNames) {
+                            const match = spell.match(regex);
+
+                            if (match) {
+                                const number = parseInt(match[1] || match[2], 10); // Extract the number from group 1 or group 2.
+                                const baseName = spell.replace(regex, '').trim(); // Remove the (#), (x#), or x# part.
+
+                                // Add the base spell name to the list.
+                                expandedSpells.push(baseName);
+
+                                // Add additional entries based on the number.
+                                for (let i = 1; i < number; i++) {
+                                    expandedSpells.push(baseName);
+                                }
+                            } else {
+                                // If no match, just add the original spell name.
+                                expandedSpells.push(spell);
+                            }
+                        }
+
+                        return expandedSpells;
+                    }
+
+                    // adjust list for (x#) or x#
+                    const expandedSpellList = expandSpellNames(spellList);
+
+                    for (const spellName of expandedSpellList) {
                         //manually search so we can test spell items and spellType
                         let found = game.items.find(
                             (entry) =>
@@ -1805,12 +1866,6 @@ export class ARSActorSheet extends ActorSheet {
                 return [foundSpells, missingSpells];
             }
             event.preventDefault();
-            // get the list of spells
-            // const inputFields = event.currentTarget.closest('.createspelllist-control');
-            // const spellNames = {
-            //     arcane: inputFields.querySelector('input[name="arcaneSpellList"]')?.value,
-            //     divine: inputFields.querySelector('input[name="divineSpellList"]')?.value,
-            // };
             const inputFields = event.currentTarget.parentElement.closest('.createspelllist-control');
             const spellNames = {
                 arcane: inputFields.querySelector('.arcaneSpellList')?.value,

@@ -116,6 +116,7 @@ export const registerSystemSettings = function () {
                     break;
                 case '2':
                     game.settings.set('ars', 'initiativeFormula', '1d10');
+                    game.settings.set('ars', 'initiativeUseSpeed', true);
                     break;
                 default:
                     game.settings.set('ars', 'initiativeFormula', '1d6');
@@ -939,8 +940,7 @@ export const registerSystemSettings = function () {
         default: false,
         type: Boolean,
         default: false,
-        onChange: (value) => {
-        },
+        onChange: (value) => {},
     });
 
     //const debugMode = game.settings.get("ars", "debugMode");
@@ -955,5 +955,22 @@ export const registerSystemSettings = function () {
             CONFIG.debug.hooks = debugMode;
             CONFIG.ARS.settings.debugMode = debugMode;
         },
+    });
+
+    // To store reminder last checked times
+    game.settings.register('ars', 'lastReminderCheckedTimes', {
+        name: 'Last Reminder Checked Times',
+        scope: 'world', // World-scoped so it persists across sessions
+        config: false, // Hidden from the settings UI
+        type: Object, // Should be Object, {}
+        default: {}, // Set an initial empty object as default
+    });
+
+    // data store for Reminders
+    game.settings.register('ars', 'reminderData', {
+        scope: 'world',
+        config: false,
+        type: Array,
+        default: [],
     });
 };

@@ -222,7 +222,7 @@ export class ARSDice {
             powerCostAttack,
             powerCostDefense,
             maintenance,
-            bypassCost
+            bypassCost,
         });
 
         // sound triggered using spell sound if configured
@@ -261,8 +261,7 @@ export class ARSDice {
         let cost = result.success ? powerCost : powerCost / 2;
 
         // bypass cost when shift is held down, useful for powers that can be activated multiple times in a round, at a single
-        if (isShiftActive())
-            cost = 0;
+        if (isShiftActive()) cost = 0;
 
         const newValue = Math.max(0, currentPSP - cost);
         actor.update({ [path]: newValue });
@@ -663,6 +662,16 @@ export class ARSDice {
      */
     async makeDamageRoll(isDamage) {
         async function _makeDamage(target) {
+            // get action parent item record
+            const actionItemParent = this.action ? await fromUuid(this.action.parentuuid) : undefined;
+
+            // default rollData to item triggering action
+            let rollData = actionItemParent ? actionItemParent.getRollData() : this.actor.getRollData();
+
+            // check if actionParent is a spell and if so use actor rollData
+            if (actionItemParent && actionItemParent.type === 'spell' && !actionItemParent.isScroll) {
+                rollData = this.actor.getRollData();
+            }
             const damageDiceRoll = this.roll
                 ? this.roll
                 : new ARSRollDamage(
@@ -670,7 +679,7 @@ export class ARSDice {
                       this.weapon ? this.weapon : this.action,
                       target,
                       '',
-                      this.actor.getRollData(),
+                      rollData,
                       {
                           event: this.options?.event,
                           skipSitiational: isControlActive(),
@@ -695,15 +704,14 @@ export class ARSDice {
             );
             await arsdmg.applyDamageAdjustments();
             // console.log('dice.js makeDamageRoll', { arsdmg });
-            const diff = arsdmg.applyDamageToActor();
+            const diff = await arsdmg.applyDamageToActor();
             // send damage chat message
             let weaponDmgFlavor = damageDiceRoll.damageStyle != 'normal' ? damageDiceRoll.damageStyle : '';
-            arsdmg.sendDamageChatCard(diff, { flavor: weaponDmgFlavor, showRolls: false });
+            await arsdmg.sendDamageChatCard(diff, { flavor: weaponDmgFlavor, showRolls: false });
 
             // if we have other damage on weapon process with simple rolls
             if (damageDiceRoll.formulas.length > 1) {
                 for (let i = 1; i < damageDiceRoll.formulas.length; i++) {
-                    // console.log('dice.js makeDamageRoll OTHER', damageDiceRoll.formulas[i].formula);
                     const _rolledOtherDMG = this.dmgOther?.[i]
                         ? this.dmgOther[i]
                         : new ARSRoll(damageDiceRoll.formulas[i].formula, this.actor.getRollData(), this.options);
@@ -729,10 +737,8 @@ export class ARSDice {
                         this.options
                     );
                     await dmgOther.applyDamageAdjustments();
-                    // console.log('dice.js makeDamageRoll', { dmgOther, _rolledOtherDMG });
-                    // send damage chat message
-                    const otherDiff = dmgOther.applyDamageToActor();
-                    dmgOther.sendDamageChatCard(otherDiff, { flavor: 'Other', showRolls: false });
+                    const otherDiff = await dmgOther.applyDamageToActor();
+                    await dmgOther.sendDamageChatCard(otherDiff, { flavor: 'Other', showRolls: false });
                 }
             }
         }
@@ -896,7 +902,7 @@ export class ARSDice {
 
             // automatic macro execution based on result - if defined
             if (weaponOrAction.type === 'weapon') {
-                this.execWeaponMacros(weaponOrAction, attackRoll);
+                this.execWeaponMacros(weaponOrAction, attackRoll, this.actor);
             }
         }
 
@@ -909,13 +915,38 @@ export class ARSDice {
         }
     }
 
-    // macro execution on hit/miss if applicable
-    async execWeaponMacros(weapon, attackRoll) {
+    /**
+     *
+     * macro execution on hit/miss if applicable
+     *
+     * @param {*} weapon
+     * @param {*} attackRoll
+     * @param {*} sourceActor
+     */
+    async execWeaponMacros(weapon, attackRoll, sourceActor) {
         const executeMacro = async (macroScript) => {
             try {
                 if (!macroScript) return;
                 const macro = await game.macros.get(macroScript);
-                macro ? await macro.execute() : eval(macroScript);
+                if (macro) {
+                    macro.execute({ sourceActor, weapon, attackRoll });
+                } else {
+                    // Create a temporary Macro document and execute it
+                    const macroData = {
+                        name: `makeGenericAttack: execWeaponMacro: ${weapon.name.name}`,
+                        type: 'script',
+                        img: 'icons/svg/combat.svg',
+                        command: macroScript,
+                    };
+                    // Create the temporary macro
+                    const tempMacro = await new Macro(macroData, { temporary: true });
+                    // Execute the temporary macro with the required arguments
+                    if (tempMacro) {
+                        tempMacro.execute({ sourceActor, weapon, attackRoll });
+                    } else {
+                        console.warn(`chat.js chatAction(): Unable to create macro for ${sourceAction.name}`);
+                    }
+                }
             } catch (e) {}
         };
 
@@ -981,7 +1012,10 @@ export class ARSDice {
             const audioTriggerCast = game.settings.get('ars', 'audioTriggerCast');
 
             if (['publicroll', 'selfroll', 'gmroll'].includes(rollMode)) {
-                foundry.audio.AudioHelper.play({ src: audioTriggerCast, volume: audioTriggersVolume }, rollMode === 'publicroll');
+                foundry.audio.AudioHelper.play(
+                    { src: audioTriggerCast, volume: audioTriggersVolume },
+                    rollMode === 'publicroll'
+                );
             }
         }
     }

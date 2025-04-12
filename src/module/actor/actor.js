@@ -879,7 +879,6 @@ export class ARSActor extends Actor {
         // @rank.levels.{arcane|divine} TOTAL (base+mods)
         this._prepareCasterLevels(data);
 
-        //** wait for this to finish before the rest is processed */
         this._prepareCharacterData(data);
 
         //-- build selection lists for
@@ -900,7 +899,11 @@ export class ARSActor extends Actor {
      * Prepare Character type specific data
      */
     _prepareCharacterData(data) {
-        if (this.isOwner) this._prepareClassData();
+        if (this.isOwner) {
+            this._prepareClassData();
+            // Placing this here so movement (adjusted for encumbrance/etc) can be referenced as formula
+            this.system.attributes.movement.current = this.movement;
+        }
     }
 
     /** @override */
@@ -1235,7 +1238,7 @@ export class ARSActor extends Actor {
         // console.log("actor.js _prepareArmorClass start", this.name, foundry.utils.duplicate(data));
 
         const useArmorDamage = game.ars.config.settings.systemVariant == '2' && game.ars.config.settings.useArmorDamage;
-        const rollData = this.getRollData();
+        const rollData = data;
         data.armorClass = {};
 
         let bestArmor = data.attributes.ac.value;
@@ -1310,8 +1313,8 @@ export class ARSActor extends Actor {
 
                     case 'cloak':
                         cloakArmor = parseInt(item.system.protection.modifier);
-                        if (!wornCloak) wornRing = true;
-                        if (cloakArmor > bestWornCloak) bestWornRing = cloakArmor;
+                        if (!wornCloak) wornCloak = true;
+                        if (cloakArmor > bestWornCloak) bestWornCloak = cloakArmor;
                         break;
 
                     default:
@@ -1331,15 +1334,19 @@ export class ARSActor extends Actor {
             const modBase = parseInt(data.mods.ac.base);
             if (modBase < bestArmor) bestArmor = modBase;
         }
-        let armorMod = 0;
+        let modValue = 0;
+        let modFormulaValue = 0;
+
         if (data.mods?.ac?.value) {
-            const modValue = parseInt(data.mods.ac.value || 0);
-            armorMod = -modValue;
+            modValue = parseInt(data.mods.ac.value || 0);
         }
+
         if (data.mods?.formula?.ac?.value) {
-            const modFormulaValue = utilitiesManager.evaluateFormulaValueSync(data.mods.formula.ac.value, this.getRollData());
-            armorMod = -modFormulaValue;
+            modFormulaValue = utilitiesManager.evaluateFormulaValueSync(data.mods.formula.ac.value, rollData);
         }
+        // allow both formula and mods to apply
+        let armorMod = -(modValue + modFormulaValue);
+
         // TODO: add an override like data.mods.ac.baseoverride and ac.valueoverride ?
 
         // we flip values in AC fields so AC: 1 is good, AC: -4 would be bad
@@ -1348,8 +1355,14 @@ export class ARSActor extends Actor {
         data.armorClass.shield = -shieldArmor;
         // can't wear magic armor with rings, use only best ring
         data.armorClass.ring = -(wornMagicArmor ? 0 : bestWornRing);
-        // can't wear non-leather armor, or magic armor of anytype or any shield
-        data.armorClass.cloak = -(!wornLeatherArmor || wornShield || wornMagicArmor ? 0 : bestWornCloak);
+        // cloaks...can't wear non-leather armor, or magic armor of anytype or any shield
+        data.armorClass.cloak = 0;
+        // this is checked individually so the logic is clear
+        if (wornLeatherArmor && !wornShield && !wornMagicArmor) {
+            data.armorClass.cloak = -bestWornCloak;
+        } else if (!wornArmor && !wornShield && !wornMagicArmor) {
+            data.armorClass.cloak = -bestWornCloak;
+        }
         data.armorClass.other = -otherArmor;
         // get dex mod
         data.armorClass.dex = parseInt(data.abilities.dex.defensive);
@@ -1360,13 +1373,13 @@ export class ARSActor extends Actor {
             this.classes.forEach((classEntry) => {
                 const newAcDex =
                     parseInt(utilitiesManager.evaluateFormulaValueSync(classEntry.system.features.acDexFormula, rollData)) || 0;
-                if (acDexMod > newAcDex) acDexMod = newAcDex;
+                if (!acDexMod || Math.abs(acDexMod) > Math.abs(newAcDex)) acDexMod = newAcDex;
             });
 
             data.armorClass.dex = acDexMod;
         }
 
-        //BUG: this doesnt work if the mods formula is looking at dex.defensive because effects (mods) are triggered before abilities are calculated
+        // use a effects formula for dex defensive.
         if (data.mods?.formula?.ac?.dex !== undefined) {
             const dexACOverride = data.mods.formula.ac.dex
                 ? utilitiesManager.evaluateFormulaValueSync(data.mods.formula.ac.dex, rollData)
@@ -1676,6 +1689,9 @@ export class ARSActor extends Actor {
         );
         // data.armorClass.dex;
 
+        // here so people can reference as @armorClass.bestBase
+        data.armorClass.bestBase = bestArmor;
+
         const adjust = game.settings.get('ars', 'useAscendingAC') ? 20 : 0;
         data.armorClass.tooltip =
             `<b>AC</b><p/>` +
@@ -1687,7 +1703,15 @@ export class ARSActor extends Actor {
             `Melee ${adjust ? adjust - data.armorClass.melee : data.armorClass.melee}<p/>` +
             `Melee Rear ${adjust ? adjust - data.armorClass.meleerear : data.armorClass.meleerear}<p/>` +
             `Ranged ${adjust ? adjust - data.armorClass.ranged : data.armorClass.ranged}<p/>` +
-            `Ranged Rear ${adjust ? adjust - data.armorClass.rangedrear : data.armorClass.rangedrear}`;
+            `Ranged Rear ${adjust ? adjust - data.armorClass.rangedrear : data.armorClass.rangedrear}` +
+            `<hr/>` +
+            `Armor Base ${adjust ? adjust - bestArmor : bestArmor}<p/>` +
+            `Armor Modifier ${adjust ? adjust - bestArmorMod : bestArmorMod}<p/>` +
+            `Dexterity Modifier ${adjust ? adjust - data.armorClass.dex : data.armorClass.dex}<p/>` +
+            `Shield ${adjust ? adjust - data.armorClass.shield : data.armorClass.shield}<p/>` +
+            `Cloak ${adjust ? adjust - data.armorClass.cloak : data.armorClass.cloak}<p/>` +
+            `Ring ${adjust ? adjust - data.armorClass.ring : data.armorClass.ring}` +
+            ``;
     }
 
     /**
@@ -2481,7 +2505,12 @@ export class ARSActor extends Actor {
         // we do this so when a class is deleted or items that adjust hp in some way we update them
         // const hpData = this._getClassHPData();
         // if (hpData) await this.update(hpData);
-
+        if (this.token && this.getFlag('ars', 'droppedItem') && this.items.size == 0) {
+            // all dropped items retried, delete dropped item token
+            this.sheet.close();
+            //TODO: this probably needs to run as GM...
+            this.token.delete();
+        }
         return result;
     }
 
@@ -2835,19 +2864,6 @@ export class ARSActor extends Actor {
 
         //
 
-        // reset daily actions on actor directly
-        let updateActorActions = false;
-        for (const actionGroup of this.actionGroups.values()) {
-            for (const action of actionGroup.actions.values()) {
-                if (!action || (!action.parent && !action.parent?.isIdentifiedRaw)) continue;
-                if (action.resource.reusetime === 'daily') {
-                    action.resource.count.value = 0;
-                    updateActorActions = true;
-                }
-            }
-        }
-        if (updateActorActions) await ARSActionGroup.saveAll(this);
-
         await this.update({
             'system.spellInfo.memorization': memBundle,
         });
@@ -2903,11 +2919,16 @@ export class ARSActor extends Actor {
 
         // scan inventory of actor for items with daily resets actions
         // reset daily actions on actor directly
-        let updateItemActions = false;
-        for (const item of this.items) {
-            for (const actionGroup of item.actionGroups.values()) {
+        async function _actionRechargeHelper(actionObject) {
+            let updateItemActions = false;
+            for (const actionGroup of actionObject.actionGroups.values()) {
                 for (const action of actionGroup.actions.values()) {
-                    if (!item.isIdentifiedRaw && !ARS.nonInventoryTypes.includes(item.type)) continue;
+                    if (
+                        !['character', 'npc', 'lootable'].includes(actionObject.type) &&
+                        !actionObject.isIdentifiedRaw &&
+                        !ARS.nonInventoryTypes.includes(actionObject.type)
+                    )
+                        continue;
 
                     const reuseTime = action.resource.reusetime;
 
@@ -2934,13 +2955,66 @@ export class ARSActor extends Actor {
                 }
             }
             if (updateItemActions) {
-                await ARSActionGroup.saveAll(item);
+                await ARSActionGroup.saveAll(actionObject);
             }
         }
-        // only send messages if changes made, bulk
-        if (updateItemActions) {
-            _sendConsolidatedMessagesByActor();
+
+        // reset daily actions on actor directly
+        // let updateActorActions = false;
+        // for (const actionGroup of this.actionGroups.values()) {
+        //     for (const action of actionGroup.actions.values()) {
+        //         if (!action || (!action.parent && !action.parent?.isIdentifiedRaw)) continue;
+        //         if (action.resource.reusetime === 'daily') {
+        //             action.resource.count.value = 0;
+        //             updateActorActions = true;
+        //         }
+        //     }
+        // }
+        // if (updateActorActions) await ARSActionGroup.saveAll(this);
+        await _actionRechargeHelper.bind(this)(this);
+
+        // let updateItemActions = false;
+        for (const item of this.items) {
+            await _actionRechargeHelper.bind(this)(item);
         }
+
+        // for (const item of this.items) {
+        //     for (const actionGroup of item.actionGroups.values()) {
+        //         for (const action of actionGroup.actions.values()) {
+        //             if (!item.isIdentifiedRaw && !ARS.nonInventoryTypes.includes(item.type)) continue;
+
+        //             const reuseTime = action.resource.reusetime;
+
+        //             if (action.resource.type === 'charged' && action.resource.reusetime === 'daily') {
+        //                 action.resource.count.value = 0;
+        //                 _sendNoticeHelper(this, action.name, reuseTime);
+        //                 updateItemActions = true;
+        //             } else if (action.resource.type === 'charged' && action.resource.reusetime !== 'daily') {
+        //                 const trackTime = action.resource.trackTime;
+        //                 if (!trackTime) continue;
+        //                 const currentTime = game.time.worldTime;
+        //                 const diffTime = currentTime - trackTime;
+        //                 if (
+        //                     (reuseTime === 'weekly' && diffTime >= CONFIG.time.weekTime) ||
+        //                     (reuseTime === 'monthly' && diffTime >= CONFIG.time.monthTime) ||
+        //                     diffTime < 0
+        //                 ) {
+        //                     _sendNoticeHelper(this, action.name, reuseTime);
+        //                     action.resource.trackTime = 0;
+        //                     action.resource.count.value = 0;
+        //                     updateItemActions = true;
+        //                 }
+        //             }
+        //         }
+        //     }
+        //     if (updateItemActions) {
+        //         await ARSActionGroup.saveAll(item);
+        //     }
+        // }
+        // only send messages if changes made, bulk
+        // if (updateItemActions) {
+        //     _sendConsolidatedMessagesByActor();
+        // }
 
         // Only execute if game settings allow for food and water consumption and the entity type is 'character'
         // if (game.ars.config.settings.consumeFoodWater && this.type === 'character') {
@@ -3786,8 +3860,8 @@ export class ARSActor extends Actor {
     getStatusFormula(type = 'attack', combatType = '', opponentToken = undefined) {
         // console.log('actor.js getStatusFormula', { type, combatType, opponentToken });
         let rollData = [],
-            bonusFormula = [],
-            acTag = '';
+            bonusFormula = [];
+        let acTags = new Set();
         const variant = parseInt(game.ars.config.settings.systemVariant);
 
         /** update rollData/bonusFormula */
@@ -3800,21 +3874,6 @@ export class ARSActor extends Actor {
             }
             rollData[formulaKey] += value;
         }
-
-        // switch (type) {
-        //     case 'ac':
-        //         break;
-        //     case 'attack':
-        //         break;
-        //     case 'attacked':
-        //         break;
-        //     case 'save':
-        //         break;
-        //     case 'move':
-        //         break;
-        //     case 'initiative':
-        //         break;
-        // }
 
         /**
          * Helper function to determine if the active effects include a particular status.
@@ -3935,9 +3994,20 @@ export class ARSActor extends Actor {
                 },
             },
             {
+                status: 'hold',
+                effect: (statusName) => {
+                    acTags.add('rear');
+                    switch (type) {
+                        case 'attacked':
+                            _updateFormulas(statusName, 4);
+                            break;
+                    }
+                },
+            },
+            {
                 status: 'stun',
                 effect: (statusName) => {
-                    acTag = 'nodexshield';
+                    acTags.add('nodexshield');
                     switch (type) {
                         case 'attack':
                             _updateFormulas(statusName, -4);
@@ -3951,7 +4021,7 @@ export class ARSActor extends Actor {
             {
                 status: 'paralysis',
                 effect: (statusName) => {
-                    acTag = 'nodexshield';
+                    acTags.add('nodexshield');
                     switch (type) {
                         case 'attacked':
                             _updateFormulas(statusName, 4);
@@ -3962,7 +4032,7 @@ export class ARSActor extends Actor {
             {
                 status: 'prone',
                 effect: (statusName) => {
-                    acTag = 'nodexshield';
+                    acTags.add('nodexshield');
                     switch (type) {
                         case 'attacked':
                             switch (combatType) {
@@ -3979,31 +4049,9 @@ export class ARSActor extends Actor {
                 },
             },
             {
-                status: 'restrain',
-                effect: (statusName) => {
-                    acTag = 'rear';
-                    switch (type) {
-                        case 'attacked':
-                            _updateFormulas(statusName, 2);
-                            break;
-                    }
-                },
-            },
-            {
-                status: 'hold',
-                effect: (statusName) => {
-                    acTag = 'rear';
-                    switch (type) {
-                        case 'attacked':
-                            _updateFormulas(statusName, 2);
-                            break;
-                    }
-                },
-            },
-            {
                 status: 'charge',
                 effect: (statusName) => {
-                    acTag = 'nodex';
+                    acTags.add('nodex');
                     switch (type) {
                         case 'ac':
                             _updateFormulas(statusName, 1);
@@ -4019,6 +4067,17 @@ export class ARSActor extends Actor {
 
         const variant0_1StatusEffects = [
             // ... other variant status effects
+            {
+                status: 'restrain',
+                effect: (statusName) => {
+                    acTags.add('rear');
+                    switch (type) {
+                        case 'attacked':
+                            _updateFormulas(statusName, 4);
+                            break;
+                    }
+                },
+            },
             {
                 status: 'cover-25%',
                 effect: (statusName) => {
@@ -4143,7 +4202,7 @@ export class ARSActor extends Actor {
             {
                 status: 'encumbrance-heavy',
                 effect: (statusName) => {
-                    acTag = 'nodex';
+                    acTags.add('nodex');
                     switch (type) {
                         case 'attacked':
                             _updateFormulas(statusName, 2);
@@ -4154,7 +4213,7 @@ export class ARSActor extends Actor {
             {
                 status: 'encumbrance-severe',
                 effect: (statusName) => {
-                    acTag = 'nodex';
+                    acTags.add('nodex');
                     switch (type) {
                         case 'attacked':
                             _updateFormulas(statusName, 2);
@@ -4165,6 +4224,17 @@ export class ARSActor extends Actor {
         ];
 
         const variant2StatusEffects = [
+            {
+                status: 'restrain',
+                effect: (statusName) => {
+                    acTags.add('rear');
+                    switch (type) {
+                        case 'attacked':
+                            _updateFormulas(statusName, 2);
+                            break;
+                    }
+                },
+            },
             {
                 status: 'cover-25%',
                 effect: (statusName) => {
@@ -4273,63 +4343,6 @@ export class ARSActor extends Actor {
                     }
                 },
             },
-            // moved to config.js statuseffect definitions
-            // {
-            //     status: 'encumbrance-light',
-            //     effect: (statusName) => {
-            //         // nothing
-            //     },
-            // },
-            // {
-            //     status: 'encumbrance-moderate',
-            //     effect: (statusName) => {
-            //         switch (type) {
-            //             case 'attack':
-            //                 _updateFormulas(statusName, -1);
-            //                 break;
-            //         }
-            //     },
-            // },
-            // {
-            //     status: 'encumbrance-heavy',
-            //     effect: (statusName) => {
-            //         switch (type) {
-            //             case 'ac':
-            //                 _updateFormulas(statusName, 1);
-            //                 break;
-            //             case 'attack':
-            //                 _updateFormulas(statusName, -2);
-            //                 break;
-            //         }
-            //     },
-            // },
-            // {
-            //     status: 'encumbrance-severe',
-            //     effect: (statusName) => {
-            //         switch (type) {
-            //             case 'ac':
-            //                 _updateFormulas(statusName, 3);
-            //                 break;
-            //             case 'attack':
-            //                 _updateFormulas(statusName, -4);
-            //                 break;
-            //         }
-            //     },
-            // },
-            // {
-            //     status: 'encumbrance-max',
-            //     effect: (statusName) => {
-            //         switch (type) {
-            //             case 'ac':
-            //                 _updateFormulas(statusName, 3);
-            //                 break;
-            //             case 'attack':
-            //                 _updateFormulas(statusName, -4);
-            //                 break;
-            //         }
-            //     },
-            // },
-            // ... other variant status effects
         ];
 
         if (variant == 0 || variant == 1) statusEffects = statusEffects.concat(variant0_1StatusEffects);
@@ -4339,7 +4352,11 @@ export class ARSActor extends Actor {
             applyStatusEffect.call(this, status, effect);
         });
 
-        if (bonusFormula?.length) {
+        // Determine the "worst" AC tag
+        const acTagHierarchy = ['rear', 'nodexshield', 'nodex', ''];
+        let acTag = [...acTags].sort((a, b) => acTagHierarchy.indexOf(a) - acTagHierarchy.indexOf(b))[0] || '';
+
+        if (type == 'ac' || bonusFormula?.length) {
             return { formula: bonusFormula, rollData, acTag };
         }
         return undefined;

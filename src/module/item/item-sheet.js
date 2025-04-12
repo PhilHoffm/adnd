@@ -96,6 +96,33 @@ export class ARSItemSheet extends ItemSheet {
         return super.isEditable;
     }
 
+    /** @override to intercept changes for max item level and replicate to arcane/divine */
+    async _updateObject(event, formData) {
+        // Convert formData to an object structure
+        const data = foundry.utils.expandObject(formData);
+
+        // Check if rank.levels.max is being updated
+        if (data.system?.rank?.levels?.max !== undefined) {
+            const newValue = data.system.rank.levels.max;
+
+            // Ensure arcane and divine match the new max value
+            data.system.rank.levels.arcane = newValue;
+            data.system.rank.levels.divine = newValue;
+        }
+        // check if type changed, if so refresh actionGroup to deal with scroll type changes
+        if (data.system?.attributes?.type !== undefined) {
+            // update the "derived" fields for actions
+            await game.ars.ARSActionGroup.saveAll(this.item);
+            // refresh parent sheet if opened since actions need to redraw
+            if (this.item.parent?.sheet?.rendered) {
+                this.item.parent.sheet.render();
+            }
+        }
+
+        // Save the modified data
+        return super._updateObject(event, foundry.utils.flattenObject(data));
+    }
+
     /** @override */
     async getData() {
         const variant = parseInt(game.ars.config.settings.systemVariant) ?? 0;
@@ -195,11 +222,6 @@ export class ARSItemSheet extends ItemSheet {
                     }
                 }
 
-                // const item = data.item.actor ? data.item.actor.items.get(entry.id) : await fromUuid(entry.uuid)
-                // const item = data.item.actor ?
-                //   await utilitiesManager.getItem(entry.id) :
-                //   await fromUuid(entry.uuid);
-                // console.log('item.js _prepareSubItems===> 1', { entry, item });
                 if (item) {
                     // if (!entry.uuid) {
                     entry.uuid = item.uuid;
@@ -510,7 +532,7 @@ export class ARSItemSheet extends ItemSheet {
         // Remove the type from the dataset since it's in the itemData.type prop.
         // delete itemData.data["type"];
 
-        // console.log("item-sheet.js _onItemCreate", { event, type, data, name, itemData });
+        console.log('item-sheet.js _onItemCreate', { event, type, data, name, itemData });
         // console.log("item-sheet.js _onItemCreate", "this", this, this.object);
 
         //Create item and add it to a list of "owned" item ids on this item.

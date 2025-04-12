@@ -26,6 +26,7 @@ import { migrationChecks, changeLogChecks } from './system/migration.js';
 import { ImportManager } from './apps/import-tools.js';
 import { SocketManager } from './sockets.js';
 import { Enrichers } from './text-enrichers.js';
+import { ReminderManagerApp } from './apps/reminders.js';
 
 export default function () {
     /**
@@ -47,20 +48,6 @@ export default function () {
         // if (item.type === 'spell') initLibrary.refreshWorldSpellsList();
         item.postCreateItem();
     });
-    /**
-     * Hook to set defaults for new items
-     *
-     */
-    // Hooks.on('preCreateItem', (createData, options, userId) => {
-    //     // console.log("hooks.js preCreateItem", { createData, options, userId });
-    // });
-
-    /**
-     * This is for ActiveEffects
-     */
-    // Hooks.on('preCreateActiveEffect', (effect, effectData, options, userId) => {
-    //     // console.log("hooks.js preCreateActiveEffect", { effect, effectData, options, userId });
-    // });
 
     Hooks.on('applyActiveEffect', (actor, effectData, change, value, changes) => {
         if (!game.user.isDM) return;
@@ -80,275 +67,12 @@ export default function () {
             }
         }
     });
-    /**
-     * when a update is triggered for an effect we check vision/light on token settings
-     */
-    // Hooks.on('updateItemLocationState', (actor, item) => {
-    //     // console.log('hooks.js updateItemLocationState', { actor, item });
-    //     // if (game.user.isGM) {
-    //     //     actor.getToken()?.object.updateAuras();
-    //     // }
-    // });
-
-    // Hooks.on('updateItem', (item, context, diff, id) => {
-    //     if (game.user.isGM) {
-    //         // console.log('hooks.js updateItem', { item, context, diff, id });
-    //         if (
-    //             item.actor &&
-    //             (context?.system?.attributes?.hasOwnProperty('identified') || context?.system?.hasOwnProperty('location'))
-    //         ) {
-    //             // console.warn("changes include identified state");
-    //             const token = item.actor.getToken();
-    //             if (token) {
-    //                 token.object.updateAuras();
-    //                 token.checkForAuras();
-    //             }
-    //         }
-    //     }
-    // });
-
-    // Hooks.on('updateActiveEffect', async (effect, options, id) => {
-    //     // console.log('hooks.js updateActiveEffect----------------------->', {
-    //     //     effect,
-    //     //     options,
-    //     //     id,
-    //     // });
-    //     const auraFound = effect.changes.find((c) => c.key.toLowerCase() === 'special.aura');
-    //     if (auraFound) {
-    //         if (game.user.isGM) {
-    //             // if (effect.parent && effect.parent.documentName === 'Actor') {
-    //             if (effect.target && effect.target instanceof ARSActor) {
-    //                 try {
-    //                     await effect?.target?.getToken()?.checkForAuras();
-    //                 } catch (err) {
-    //                     console.warn(`${err}`);
-    //                 }
-    //             } else if (effect.target) {
-    //                 // if (effect.parent.documentName === 'Item' && effect?.parent?.parent?.documentName === 'Actor') {
-    //                 if (effect.target instanceof ARSItem && effect?.target?.parent instanceof ARSActor) {
-    //                     // console.log(`${effect.name} changed when owned.`);
-    //                     effect.target.refreshEffects();
-    //                 }
-    //             }
-    //         }
-    //         for (const t of canvas.tokens.placeables) {
-    //             if (t.hasAura) {
-    //                 t.updateAuras();
-    //             }
-    //         }
-    //     }
-    //     if (!game.user.isGM) return;
-    //     console.log('hooks.js updateActiveEffect', { effect, options, id });
-    //     // if (['character', 'npc'].includes(effect.parent.type)) {
-    //     if (['character', 'npc'].includes(effect?.target?.type)) {
-    //         if (effect?.target instanceof ARSActor) {
-    //             effect.target.getToken()?.updateLight();
-    //             effect.target.getToken()?.updateSight();
-    //         }
-    //     }
-    // });
-
-    // Hooks.on('createActiveEffect', async (effect, options, id) => {
-    //     console.log('hooks.js createActiveEffect', { effect, options, id });
-    //     if (!game.user.isGM) return;
-    //     console.log('hooks.js createActiveEffect', { effect, options, id });
-    //     if (['character', 'npc'].includes(effect?.target?.type)) {
-    //         effect.target.getToken()?.updateLight();
-    //         effect.target.getToken()?.updateSight();
-    //     }
-    //     //if creating a hp.base effect
-    //     const _isRelevantChange = ({ key }) => {
-    //         const loweredKey = key.toLowerCase();
-    //         return loweredKey === 'system.attributes.hp.base' || loweredKey === 'system.abilities.con.value';
-    //     };
-    //     if (effect.changes.find(_isRelevantChange)) {
-    //         const updatedClassHPData = await effect.target._getClassHPData();
-    //         effect.target.update(updatedClassHPData);
-    //     }
-    //     if (game.user.isGM && effect.changes.find((change) => change.key.toLowerCase() == 'special.aura')) {
-    //         // console.log("hooks.js createActiveEffect special.aura=", { effect }, effect.changes.find(change => change.key.toLowerCase() == 'special.aura'));
-    //         await effect.target?.getToken()?.checkForAuras();
-    //         for (const t of canvas.tokens.placeables) {
-    //             if (t.hasAura) {
-    //                 t.updateAuras();
-    //             }
-    //         }
-    //     }
-    // });
-
-    // Hooks.on('deleteActiveEffect', async (effect, options, id) => {
-    //     if (!game.user.isGM) return;
-    //     console.log('hooks.js deleteActiveEffect', { effect, options, id });
-    //     if (['character', 'npc'].includes(effect?.target?.type)) {
-    //         effect.target.getToken()?.updateLight();
-    //         effect.target.getToken()?.updateSight();
-    //     }
-    //     // if deleting a hp.base effect
-    //     const _isRelevantChange = ({ key }) => {
-    //         const loweredKey = key.toLowerCase();
-    //         return loweredKey === 'system.attributes.hp.base' || loweredKey === 'system.abilities.con.value';
-    //     };
-    //     if (effect.changes.find(_isRelevantChange)) {
-    //         const updatedClassHPData = await effect.target._getClassHPData();
-    //         effect.target.update(updatedClassHPData);
-    //     }
-
-    //     // if deleting a aura effect
-    //     if (game.user.isGM && effect.changes.find((change) => change.key.toLowerCase() == 'special.aura')) {
-    //         await effect.target.getToken().checkForAuras();
-    //         for (const t of canvas.tokens.placeables) {
-    //             if (t.hasAura) {
-    //                 t.updateAuras();
-    //             }
-    //         }
-    //     }
-    // });
-    // Hooks.on('preCreateToken', function (token, tokenData, options) {
-    //     console.log('Hooks:preCreateToken', { token, tokenData, options });
-
-    //     if (game.user.isGM && game.ars.config.settings.automateLighting) {
-    //         // set initial light/sight settings checking effects also
-    //         // we have to do this here on creation, otherwise
-    //         // updateSight()/updateLight() will cause errors.
-    //         const light = token?.getLightSettings();
-    //         const sight = token?.getSightSettings();
-    //         token.updateSource({
-    //             sight: sight,
-    //             light: light,
-    //         });
-    //     }
-    // });
-
-    // Hooks.on('deleteToken', function (token, options, id) {
-    //     console.log('Hooks:deleteToken', { token, options, id });
-    //     if (!game.user.isGM) return;
-    //     token.checkForAuras();
-    // });
-    /**
-     * Hook to run when a token is created
-     */
-    // Hooks.on('createToken', async function (token, options, id) {
-    //     console.log('Hooks:createToken', { token, options, id });
-    //     if (!game.user.isGM) return;
-
-    //     if (token.actor.type === 'npc' && !token.actorLink) {
-    //         utilitiesManager.postNPCTokenCreate(token);
-    //     }
-    //     await token.checkForAuras();
-    //     await token?.updateSight();
-    //     await token?.updateLight();
-    // });
-
-    // Hooks.on("updateTokenDocument", async (token, hookData, options, tokenId) => {
-    //     console.log("hooks.js updateTokenDocument----------------------->", { token, hookData, options, tokenId });
-    //     if (hookData.hasOwnProperty('x') || hookData.hasOwnProperty('y') || hookData.hasOwnProperty('hidden')) {
-    //         if (game.user.isGM) {
-    //             await token.checkForAuras();
-    //         }
-    //     }
-    // });
-
-    // Hooks.on('updateToken', async (token, hookData, options, tokenId) => {
-    //     // console.log("hooks.js updateToken----------------------->", { token, hookData, options, tokenId });
-    //     if (hookData.hasOwnProperty('x') || hookData.hasOwnProperty('y') || hookData.hasOwnProperty('hidden')) {
-    //         if (!game.user.isGM) {
-    //             // refresh ct for vision changes since x/y changed?
-    //             // this is for when other tokens move
-    //             // console.log("hooks.js updateToken data", { data });
-    //             if (game.ars.config.settings.ctShowOnlyVisible) {
-    //                 ui.combat.render();
-    //             }
-    //         }
-    //         if (game.user.isGM) {
-    //             // without the timer the token is mid-move sometimes and aura will just get reapplied
-    //             // if they are stepping out of it. So we wait 1 second.
-    //             const _timeout1 = setTimeout(async () => await token.checkForAuras(), 1000);
-    //         }
-    //     }
-    // });
-
-    // /** refreshToken */
-    // Hooks.on('refreshToken', (token, options) => {
-    //     console.log("hooks.js refreshToken", { token, options });
-    // });
-
-    /** drawToken */
-    // Hooks.on('drawToken', (token, options) => {
-    //     console.log("hooks.js drawToken", { token, options });
-    // });
-
-    // /** click on target changed */
-    // Hooks.on('targetToken', (user, targetToken, targeted) => {
-    //     console.log('hooks.js targetToken=============>', { user, targetToken, targeted });
-    // });
-
-    /**
-     * hooks to add listeners for chat
-     */
-    // Hooks.on('renderChatLog', (app, html, data) => {
-    //     chatManager.chatListeners(html);
-    // });
-
-    // Hooks.on('renderChatPopout', (app, html, data) => {
-    //     chatManager.chatListeners(html);
-    // });
 
     // intercept messages and show/hide buttons based on owner/isGM
     Hooks.on('renderChatMessage', (app, html, data) => {
         // console.log("hooks.js renderChatMessage", { app, html, data });
         chatManager.renderChatMessages(app, html, data);
     });
-
-    // Hooks.on('deleteActor', (actor, data, id) => {
-    //     // console.log("hooks.js deleteActor", { actor, data, id });
-
-    //     // this makes sure if a player actor is deleted and its in the party
-    //     // that the display will update
-    //     if (game.user.isGM) {
-    //         if (game.party) {
-    //             game.party.render();
-    //         }
-    //     }
-    // });
-
-    // Hooks.on('updateActor', (actor, hookData, diff, id) => {
-    // console.log('hooks.js updateActor', { actor, hookData, diff, id });
-
-    // if (actor.type === 'npc' && hookData?.system?.attributes?.hasOwnProperty('identified')) {
-    //     // refresh the combat-tracker with new display modes
-    //     ui.combat.render();
-    //     // flip through messages and update the relevant ones
-    //     game.messages.forEach((msg) => {
-    //         const tokenId = msg.speaker.token;
-    //         if (actor.token?.id === tokenId) {
-    //             //triggers renderChatMessage which updates for display modes
-    //             ui.chat.updateMessage(msg);
-    //         }
-    //     });
-
-    //     if (!game.user.isGM && actor.token?.object) {
-    //         actor.token.object.draw();
-    //     }
-    // }
-
-    // //hookData?.system?.attributes?.hp
-    // if (hookData?.system?.attributes?.hasOwnProperty('hp') && actor.system.attributes.hp.max) {
-    //     const optionNegativeHP = game.settings.get('ars', 'optionNegativeHP');
-    //     const dead = optionNegativeHP
-    //         ? hookData.system.attributes.hp.value <= actor.system.attributes.hp.min
-    //         : hookData.system.attributes.hp.value <= 0;
-    //     const unconscious = !dead && optionNegativeHP ? hookData.system.attributes.hp.value <= 0 : false;
-    //     if (!actor.hasStatusEffect('dead') && dead) {
-    //         playAudioDeath();
-    //         if (actor.type === 'npc' && game.party?.getMembers().length) {
-    //             game.party.addDefeatedAward(actor.getToken());
-    //         }
-    //     } else if (!actor.hasStatusEffect('unconscious') && unconscious) {
-    //         playAudioUnconscious();
-    //     }
-    // }
-
-    // });
 
     /**
      * Do anything after initialization but before "ready"
@@ -393,8 +117,9 @@ export default function () {
             game.party.initializePartyTracker();
 
             changeLogChecks();
-        }
 
+            game.ars.ui.reminderManager = new ReminderManagerApp();
+        }
 
         // on ready - set important data to body based on settings/configuration
         const variant = game.settings.get('ars', 'systemVariant');
@@ -410,6 +135,27 @@ export default function () {
         // addTradeButton();
     });
 
+    Hooks.on('getSceneControlButtons', (controls) => {
+        /**
+         * Place the CLOCK icon to manage the "Reminders"
+         */
+        if (game.user.isGM) {
+            const tokenControls = controls.find((control) => control.name === 'token');
+
+            if (tokenControls) {
+                tokenControls.tools.push({
+                    name: 'clock-icon',
+                    title: 'Reminder Control',
+                    icon: 'fas fa-clock', // FontAwesome clock icon
+                    button: true,
+                    onClick: () => game.ars.ui.reminderManager.render(true),
+                    visible: true,
+                });
+            }
+        }
+        // end reminders
+    });
+
     // Wait to register hotbar drop hook on ready so that modules could register earlier if they want to
     Hooks.on('hotbarDrop', (bar, data, slot) => {
         // console.log("hooks.js hotbarDrop", { bar, data, slot });
@@ -417,104 +163,17 @@ export default function () {
         return false;
     });
 
-    /**
-     *
-     * A hook event that fires whenever the contents of a Compendium pack were modified.
-     * This hook fires for all connected clients after the update has been processed.
-     *
-     */
-    // Hooks.on('updateCompendium', (object, documents, options, userId) => {
-    //     // console.log("hooks.js Hook:updateCompendium", { object, documents, options, userId });
-    //     // we've disabled the compendium cache method
-    //     // initLibrary.default();
-    //     //
-    //     // for (const actor of game.actors) {
-    //     //     if (actor.hasSpellSlots && actor.sheet && actor.sheet.rendered) {
-    //     //         actor.sheet.render(true); //refresh sheet since compendiums were updated and a spell might be gone/added
-    //     //     }
-    //     // }
-    // });
-
-    /**
-     *  Hover over token hook
-     */
-    // Hooks.on("hoverToken", async function(tokenData,onControl) {
-    //   // console.log("Hooks:hoverToken",{tokenData, onControl});
-    //   // token.actor.system.attributes.hp.value = 15;
-    //   // token.actor.system.attributes.hp.max = 15;
-
-    //   console.log("hoverToken:token",{tokenData});
-    // })
-
-    // /**
-    //  * Hook for macros on items
-    //  */
-    // Hooks.once("ready", async function () {
-    //   // Wait to register hotbar drop hook on ready so that modules could register earlier if they want to
-    //   Hooks.on("hotbarDrop", (bar, data, slot) => macrosManager.createARSMacro(data, slot));
-    // });
-
-    /**
-     * Hook to manage start of new combat turn
-     *
-     */
-    // Hooks.on('preUpdateCombat', (combat, updateData, options, userId) => {
-    //     // console.log("hooks.js Hook: preUpdateCombat", { combat, updateData, options, userId });
-    //     combatTracker._preUpdateCombat(combat, updateData, options, userId);
-    // });
-    // Hooks.on('createCombat', (combat, updateData, options, userId) => {
-    //     // console.log("hooks.js Hook: createCombat START ", { combat, updateData, options, userId });
-    // });
-    // Hooks.on('updateCombat', async (combat, updateData, options, userId) => {
-    //     // console.log('hooks.js Hook: updateCombat START ', {
-    //     //     combat,
-    //     //     updateData,
-    //     //     options,
-    //     //     userId,
-    //     // });
-    //     await combatTracker.combatTurn(combat, updateData);
-
-    //     for (const actor of game.combat.combatants.map((co) => co.actor)) {
-    //         if (actor.isOwner && actor.sheet && actor.sheet.rendered) {
-    //             actor.sheet.render();
-    //         }
-    //     } // end for
-    // });
-
-    // Hooks.on('combatTurn', (combat, updateData, options, userId) => {
-    //     // console.log('hooks.js Hook: combatTurn START ', {
-    //     //     combat,
-    //     //     updateData,
-    //     //     options,
-    //     //     userId,
-    //     // });
-    // });
-
-    // Hooks.on('preDeleteCombat', (combat, updateData, options, userId) => {
-    //     // console.log("hooks.js Hook: preDeleteCombat START ", { combat, updateData, options, userId });
-    // });
-    // Hooks.on('deleteCombat', async (combat, updateData, options, userId) => {
-
-    // });
-
-    // //triggers when adding combatant to combat tracker. also preCreateCombatant
-    // Hooks.on('createCombatant', (combat, options, id) => {
-    //     // console.log("hooks.js Hook: createCombatant", { combat, options, id });
-    // });
-    // Hooks.on('updateCombatant', (combat, options, id) => {
-    //     // console.log("hooks.js Hook: updateCombatant", { combat, options, id });
-    // });
-    // Hooks.on('deleteCombatant', (combat, options, id) => {
-    //     // console.log("hooks.js Hook: deleteCombatant", { combat, options, id });
-    // });
-
     Hooks.on('updateWorldTime', async (worldTime, advanceTime) => {
-        console.log('hooks.js Hook: updateWorldTime', {
-            worldTime,
-            advanceTime,
-        });
-        if (game.user.isDM) {
-            await effectManager.manageEffectExpirations(worldTime);
+        console.log('Game Time Update Detected:', { worldTime, advanceTime });
+
+        // Ensure this runs only for the GM
+        if (!game.user.isDM) return;
+
+        // Handle effect expirations (assuming this is necessary for your system)
+        await effectManager.manageEffectExpirations(worldTime);
+
+        if (game.ars?.ui?.reminderManager?.checkReminders) {
+            await game.ars.ui.reminderManager.checkReminders(worldTime);
         }
     });
 
@@ -536,39 +195,43 @@ export default function () {
             utilitiesManager.delayExecution(() => actor.update(data), 300);
         }
     });
-    /**
-     *
-     * If needed you can manipulate data in updatedData before it's
-     * sent to .update() and not trigger an additional derivedData() event
-     *
-     */
-    // Hooks.on("preUpdateActor", (actor, data, options, userId) => {
-    // console.log("hooks.js Hook: preUpdateActor", { actor, data, options, userId });
-
-    // if (updatedData.data.spellInfo) {
-    //   console.log("hooks.js", "Hook: preUpdateActor spellInfo", updatedData.data.spellInfo);
-    //   const slotBundle = actor.buildSpellInfoBundle(updatedData);
-    //   updatedData.data.spellInfo = slotBundle;
-    // }
-
-    // console.log("hooks.js", "Hook: preUpdateActor __END");
-    // });
-
-    /**
-     * Hook to capture the drop item on actor sheet
-     *
-
-     */
-    // Hooks.on("dropActorSheetData", async function (targetActor, targetSheet, itemData) {
-    // console.log("Hooks:dropActorSheetData", { targetActor, targetSheet, itemData });
-    // return true; // let super continue
-    // });
 
     /**
      * When something dropped on canvas
      */
     Hooks.on('dropCanvasData', async function (canvas, object) {
         console.log('Hooks:dropCanvasData', { canvas, object });
+        const dropTarget = canvas.tokens.placeables.find((token) => {
+            const maximumX = token.x + (token.hitArea?.right ?? 0);
+            const maximumY = token.y + (token.hitArea?.bottom ?? 0);
+            return object.x >= token.x && object.y >= token.y && object.x <= maximumX && object.y <= maximumY;
+        });
+        /**
+         * Helper Function
+         *
+         * Spawn a lootable at a specified location when an item is dropped.
+         *
+         * @param {Object} coords - The coordinates where the token will be placed.
+         * @param {number} coords.x - The x-coordinate for the token.
+         * @param {number} coords.y - The y-coordinate for the token.
+         * @param {Actor} sourceActor - The actor from which the item originates.
+         * @param {Item} sourceItem - The item being dropped.
+         */
+        async function dropLootableItem(coords, sourceActor, sourceItem) {
+            // Ensure proper input validation
+            if (!coords?.x || !coords?.y || !sourceItem) {
+                ui.notifications.error('Drop Item on Map: Invalid arguments passed to dropLootableItem function.');
+                return;
+            }
+
+            if (!sourceActor && !game.user.isGM) {
+                ui.notifications.error('Drop Item on Map: Not a GM and no actor for item dropped.');
+                return;
+            }
+
+            const gameScene = game.scenes.current;
+            await utilitiesManager.gmDropItemOnMap(gameScene, coords, sourceActor, sourceItem);
+        }
 
         /**
          *
@@ -576,14 +239,7 @@ export default function () {
          * Handle encounter drops on map
          *
          */
-
         function _processActorDrop(obj) {
-            const dropTarget = canvas.tokens.placeables.find((token) => {
-                const maximumX = token.x + (token.hitArea?.right ?? 0);
-                const maximumY = token.y + (token.hitArea?.bottom ?? 0);
-                return obj.x >= token.x && obj.y >= token.y && obj.x <= maximumX && obj.y <= maximumY;
-            });
-
             const actor = dropTarget?.actor;
             if (actor && actor.isOwner) {
                 if (['character', 'npc', 'lootable', 'merchant'].includes(actor.type) && actor.sheet) {
@@ -602,14 +258,33 @@ export default function () {
                     // items from the world/compendium do not have .data, just itemid
                     // const item = await utilitiesManager.getItem(object.id);
                     const item = await fromUuid(object.uuid);
-                    if (item?.type === 'encounter') {
-                        encounterManager.encounterDrop(item, object);
-                        return false;
-                    } else {
-                        // no a encounter item, we allow rest to fall through as normal drops to actor sheet
-                        _processActorDrop(object);
-                        return false;
+                    if (item instanceof ARSItem) {
+                        if (item.type === 'encounter') {
+                            encounterManager.encounterDrop(item, object);
+                            return false;
+                        } else if (dropTarget) {
+                            _processActorDrop(object);
+                            return false;
+                        } else {
+                            const actor = item.parent instanceof ARSActor ? item.parent : undefined;
+                            if (actor) {
+                                if (
+                                    await dialogManager.confirm(
+                                        `Drop ${item.name}${item.system.quantity > 1 ? 's' : ''} (${item.system.quantity})?`,
+                                        `Confirm Drop Item`
+                                    )
+                                )
+                                    dropLootableItem(object, actor, item);
+                            } else if (game.user.isGM) {
+                                dropLootableItem(object, undefined, item);
+                            }
+                        }
                     }
+                    // else {
+                    //     // no a encounter item, we allow rest to fall through as normal drops to actor sheet
+                    //     _processActorDrop(object);
+                    //     return false;
+                    // }
                 }
                 break;
 
@@ -700,24 +375,6 @@ export default function () {
 
         return true;
     });
-
-    // add custom command lines
-    // Hooks.on('chatMessage', async (log, data, chatData) => {
-    //     console.log('hooks.js chatMessage2', { log, data, chatData });
-    //     if (data[0] !== '/') return;
-
-    //     // check for valid command line
-    //     // if (!cfn) return;
-
-    //     // try {
-    //     //     //run valid command like
-    //     //     cfn(args, chatData);
-    //     //     return false;
-    //     // }
-    //     // catch (error) {
-    //     //     console.error({ command, args }, error);
-    //     // }
-    // });
 
     // hook tags for token vision updates to use for updating CT views.
     // lightingRefreshm, sightRefresh

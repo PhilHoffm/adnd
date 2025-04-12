@@ -156,13 +156,7 @@ export class ARSCombatTracker extends CombatTracker {
             // Target the Combatant
             case 'targetCombatant':
                 {
-                    const targetToken = c.token; //canvas.tokens.get(c.tokenId);
-                    targetToken.object.setTarget(true, {
-                        user: game.user,
-                        releaseOthers: !event.shiftKey,
-                        groupSelection: true,
-                    });
-                    ui.combat.render();
+                    const targetedTokenIds = Array.from(game.user.targets).map((token) => token.id);
                     // if user is GM, try and set the target for the person with active initiative if they own
                     // the actor and are connected
                     if (game.user.isGM) {
@@ -176,13 +170,17 @@ export class ARSCombatTracker extends CombatTracker {
                                 game.user.id != activeUser.id &&
                                 (defaultLevel >= 3 || sourceToken.actor.ownership?.[activeUser.id] >= 3)
                             ) {
-                                // targetToken.object.setTarget(true, { user: activeUser, releaseOthers: !event.shiftKey, groupSelection: true });
-                                // console.log("combatTracker.js _onCombatantControl", { activeUser, targetToken });
-                                if (game.user.id != activeUser.id)
-                                    SocketManager.notify(game.user.id, activeUser.id, 'TargetToken', {
-                                        shiftKey: event.shiftKey,
-                                        tokenId: targetToken.id,
+                                if (game.user.id != activeUser.id) {
+                                    // clear all targets at user side
+                                    SocketManager.notify(game.user.id, activeUser.id, 'clearTargetTokens', {});
+                                    // set all targets current on user side
+                                    targetedTokenIds.forEach((tokenId) => {
+                                        SocketManager.notify(game.user.id, activeUser.id, 'TargetToken', {
+                                            shiftKey: true, //event.shiftKey,
+                                            tokenId: tokenId,
+                                        });
                                     });
+                                }
                             }
                         }
                     }
@@ -195,7 +193,12 @@ export class ARSCombatTracker extends CombatTracker {
 
     // async _onCombatCycle(event) {
     //     console.log(`ARSCombatTracker _onCombatCycle`, { event });
-    //     super._onCombatCycle(event);
+    //     await super._onCombatCycle(event);
+    //     // event.preventDefault();
+    //     // const btn = event.currentTarget;
+    //     // const combat = game.combats.get(btn.dataset.documentId);
+    //     // if (!combat) return;
+    //     // await combat.activate({ render: false });
     // }
 }
 
@@ -208,6 +211,7 @@ export class ARSCombat extends Combat {
 
         await this.combatTurn(data, options, id);
         this.#handleCombatantSheetRefreshes();
+        super._onUpdate(data, options, id);
     }
 
     _onCreate(data, options, userId) {
@@ -215,21 +219,22 @@ export class ARSCombat extends Combat {
         this.#handleCombatantSheetRefreshes();
     }
     _onDelete(options, userId) {
-        this.#handleCombatantSheetRefreshes();
         super._onDelete(options, userId);
+        this.#handleCombatantSheetRefreshes();
     }
 
     /**
      * refresh sheets for actor and combat huds.
      */
     #handleCombatantSheetRefreshes() {
-        for (const actor of game.combat.combatants.map((co) => co.actor)) {
-            if (actor.isOwner && actor.sheet && actor.sheet.rendered) {
-                actor.sheet.render();
+        if (game.combat?.combatants) {
+            for (const actor of game.combat.combatants.map((co) => co.actor)) {
+                if (actor.isOwner && actor.sheet && actor.sheet.rendered) {
+                    actor.sheet.render();
+                }
             }
+            // refresh active combat huds for initiative buttons (end turn/etc)
         }
-
-        // refresh active combat huds for initiative buttons (end turn/etc)
         for (const combatant of this.combatants) {
             const token = combatant?.token?.object;
             if (token.combatHud && token.actor.isOwner) token.combatHud.render(true);

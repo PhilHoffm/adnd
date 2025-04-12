@@ -10,7 +10,8 @@
             <img src="{{action.img}}" data-tooltip="{{action.name}}" width="48" height="48" />
         </div>
         <div class="action-description-applied">
-            {{{action.name}}} applied to <div style="display: inline" class="secure-name">{{targetToken.name}}</div>
+            {{{action.name}}} applied to <div style="display: inline" class="secure-name" data-id={{targetToken.id}}>
+                {{targetToken.name}}</div>
             successfully.
         </div>
         <button class="undo-action" data-action="undo-action-effect">

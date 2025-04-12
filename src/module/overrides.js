@@ -269,9 +269,9 @@ export class ARSChatLog extends ChatLog {
                 await damageDiceRoll.rollDamage(isDamage);
                 const arsdmg = new ARSDamage(isDamage, target.actor, target, undefined, damageType, damageDiceRoll);
                 await arsdmg.applyDamageAdjustments();
-                const diff = arsdmg.applyDamageToActor();
+                const diff = await arsdmg.applyDamageToActor();
                 // // send damage chat message
-                arsdmg.sendDamageChatCard(diff, { flavor: ' (Manually Applied)' });
+                await arsdmg.sendDamageChatCard(diff, { flavor: ' (Manually Applied)' });
             }
         }
 
@@ -418,6 +418,9 @@ export class ARSCompendiumDirectory extends CompendiumDirectory {
 }
 export class ARSRollTable extends RollTable {
     /**
+     *
+     * ** @OVERRIDE: So we can increase the maximum roll depth for nested tables.
+     *
      * Evaluate a RollTable by rolling its formula and retrieving a drawn result.
      *
      * Note that this function only performs the roll and identifies the result, the RollTable#draw function should be
@@ -521,7 +524,7 @@ export class ARSRollTable extends RollTable {
 
     /**
      *
-     * allows shift to hide roll
+     * @override allows shift/alt to hide roll
      *
      * shift = blind-gm
      * alt = private gm roll
@@ -530,9 +533,6 @@ export class ARSRollTable extends RollTable {
      * @returns
      */
     async draw({ roll, recursive = true, results = [], displayChat = true, rollMode } = {}) {
-        // if (!rollMode && displayChat) {
-        //     rollMode = await dialogManager.promptRollMode();
-        // }
         if (!rollMode && displayChat) {
             if (isShiftActive()) {
                 rollMode = 'blindroll';
@@ -540,7 +540,6 @@ export class ARSRollTable extends RollTable {
                 rollMode = 'gmroll';
             }
         }
-        // console.log('overrides.js ARSRollTable draw', { roll, recursive, results, displayChat, rollMode });
         return super.draw({ roll, recursive, results, displayChat, rollMode });
     }
 } // ARSRollTable
@@ -602,3 +601,90 @@ export class ARSUser extends User {
         return game.users?.activeGM?.id === game.user.id;
     }
 } // end ARSUser
+
+/**
+ * Tile @override
+ *
+ * Used to adjust isVisible getter to include checks for Tiles hidden from GM view
+ *
+ */
+export class ARSTile extends Tile {
+    /**
+     * Is this Tile currently visible on the Canvas?
+     * @type {boolean}
+     */
+    get isVisible() {
+        const isTileControlsActive = canvas.activeLayer instanceof TilesLayer;
+        let canSee = true;
+        if (this.document?.isGMHidden && game.user.isGM && !isTileControlsActive) {
+            canSee = false;
+        } else if (this.document.hidden && !game.user.isGM) {
+            canSee = false;
+        }
+        return canSee;
+        // return !this.document.hidden || game.user.isGM;
+    }
+}
+
+/**
+ * TileHUD @override
+ *
+ * Used to adjust TileHUD to include the ability to hide tile from GM
+ */
+export class ARSTileHUD extends TileHUD {
+    static get defaultOptions() {
+        return foundry.utils.mergeObject(super.defaultOptions, {
+            template: 'systems/ars/templates/hud/tile-hud.hbs', // Path to our custom HUD
+        });
+    }
+
+    getData(options = {}) {
+        const data = super.getData(options);
+        const tile = this.object.document;
+
+        // Use the getter for gmHidden
+        data.gmHiddenClass = tile.isGMHidden ? 'HIDDEN-FROM-GM' : 'VISIBLE';
+
+        return data;
+    }
+
+    activateListeners(html) {
+        super.activateListeners(html);
+
+        // Handle GM Hidden Toggle
+        html.find('[data-action="gm-hidden"]').on('click', async (event) => {
+            event.preventDefault();
+            const tile = this.object.document;
+
+            // Use the setter method to update the flag
+            await tile.setGmHidden(!tile.isGMHidden);
+
+            // Refresh the HUD to reflect changes
+            this.render();
+        });
+    }
+}
+
+/**
+ * TileDocument @override
+ *
+ * Functionality to handle hiding tile items from GM view
+ *
+ */
+export class ARSTileDocument extends TileDocument {
+    /**
+     * Retrieves the "Hide from GM" flag.
+     * @returns {boolean} Whether the tile is hidden from the GM.
+     */
+    get isGMHidden() {
+        return this.getFlag('ars', 'gmHidden') ?? false;
+    }
+
+    /**
+     * Sets the "Hide from GM" flag.
+     * @param {boolean} value Whether the tile should be hidden from the GM.
+     */
+    async setGmHidden(value) {
+        return this.setFlag('ars', 'gmHidden', value);
+    }
+}

@@ -13,7 +13,7 @@ export async function buildPackItemList() {
     console.log('Building pack items list for game.ars.library.packs.items', {
         game,
     });
-    const packItems = await utilitiesManager.getPackItems('Item', game.user.isDM);
+    const packItems = await utilitiesManager.getPackItems('Item', game.user.isGM);
 
     if (!game.ars.library.packs?.items) foundry.utils.mergeObject(game.ars.library.packs, { items: packItems });
     else game.ars.library.packs.items = packItems;
@@ -23,23 +23,38 @@ export async function buildPackItemList() {
     });
 }
 
+/**
+ *
+ * Load Actors for actor browser functionality
+ *
+ * @returns
+ */
 export async function buildPackActorList() {
+    // Prevent concurrent loads
     if (game.ars.library.loadingActors) return;
 
-    game.ars.library.loadingActors = true;
-    console.log('Building pack actors list for game.ars.library.packs.actors', {
-        game,
-    });
+    try {
+        game.ars.library.loadingActors = true;
 
-    let packActors = [];
-    if (game.user.isDM) packActors = await utilitiesManager.getPackItems('Actor', game.user.isDM);
+        console.debug('Building pack actors list for game.ars.library.packs.actors');
 
-    if (!game.ars.library.packs?.actors) foundry.utils.mergeObject(game.ars.library.packs, { actors: packActors });
-    else game.ars.library.packs.actors = packActors;
-    console.log('Pack list built as game.ars.library.packs.actors', {
-        packActors,
-    });
-    game.ars.library.loadingActors = false;
+        // Only fetch if user is a GM
+        const isGM = game.user.isGM;
+        const packActors = isGM ? await utilitiesManager.getPackItems('Actor', isGM) : [];
+
+        // Initialize game.ars.library.packs if missing
+        game.ars.library.packs ??= {};
+
+        // Direct assignment is more efficient unless you need deep merge
+        game.ars.library.packs.actors = packActors;
+
+        console.debug('Pack list built as game.ars.library.packs.actors', packActors);
+    } catch (error) {
+        ui.notifications.error(`Failed to build pack actors list: ${error}`);
+        console.error('Failed to build pack actors list:', error);
+    } finally {
+        game.ars.library.loadingActors = false;
+    }
 }
 
 export default async function () {

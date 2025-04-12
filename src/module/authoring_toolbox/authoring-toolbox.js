@@ -150,7 +150,7 @@ window.authoringHelpers = function () {
 
     // find token match by name - best match
     async function setActorTokenImages(
-        imageDirectoryPath = 'modules/mc-planescape/assets/tokens/',
+        imageDirectoryPath = `modules/adnd2e-mc-all/images/tokens/`,
         folder = null,
         ignoreWordsPattern = ''
     ) {
@@ -344,7 +344,9 @@ window.authoringHelpers = function () {
         // see powers/scratchpad.js for data
         const lookup = window.lookup || {};
 
-        console.log('--------------------------------------------- create powers ---------------------------------------------');
+        console.log(
+            '--------------------------------------------- create powers ---------------------------------------------'
+        );
 
         // Load the compendium
         const compendium = game.packs.get(compendiumName);
@@ -608,15 +610,6 @@ window.authoringHelpers = function () {
                         folder: folder.id, // Store the item inside the folder
                     });
                 }
-
-                // If you want to save this item into a specific compendium, import it into the compendium
-                // const targetCompendium = game.packs.get(compendiumName);
-                // if (targetCompendium) {
-                //     await targetCompendium.importDocument(newItem);
-                //     console.log(`Item '${powerData.name}' saved to compendium '${compendiumName}'`);
-                // } else {
-                //     console.log(`Compendium '${compendiumName}' not found. Item saved to folder instead.`);
-                // }
 
                 // Mark the end of processing if this is the end page
                 if (hasEndPageId && page.id === endPageId) {
@@ -946,7 +939,6 @@ window.authoringHelpers = function () {
         }
     }
 
-
     // Open a dialog to collect inputs for the folder path, journal ID, actor folder name, and compendium names
     function npcImporterDialog() {
         new Dialog({
@@ -955,15 +947,15 @@ window.authoringHelpers = function () {
         <form>
             <div class="form-group">
                 <label>Module Name:</label>
-                <input type="text" name="moduleName" placeholder="Enter module name" value="mc-planescape">
+                <input type="text" name="moduleName" placeholder="Enter module name" value="adnd2e-mc-all">
             </div>
             <div class="form-group">
                 <label>Folder Path (e.g., modules/your-module-name/monsters):</label>
-                <input type="text" name="path" placeholder="Enter folder path" value="modules/mc-planescape/2602">
+                <input type="text" name="path" placeholder="Enter folder path" value="modules/adnd2e-mc-all/monsters">
             </div>
             <div class="form-group">
                 <label>Journal Compendium Name:</label>
-                <input type="text" name="journalCompendium" placeholder="Enter Journal Compendium Name" value="mc-planescape.mc-planescape-journals">
+                <input type="text" name="journalCompendium" placeholder="Enter Journal Compendium Name" value="adnd2e-mc-all.journals">
             </div>
             <div class="form-group">
                 <label>Journal Entry ID (optional):</label>
@@ -971,7 +963,7 @@ window.authoringHelpers = function () {
             </div>
             <div class="form-group">
                 <label>Actor Compendium Name:</label>
-                <input type="text" name="actorCompendium" placeholder="Enter Actor Compendium Name" value="mc-planescape.mc-planescape-actors">
+                <input type="text" name="actorCompendium" placeholder="Enter Actor Compendium Name" value="adnd2e-mc-all.actors">
             </div>
             <div class="form-group">
                 <label>Folder Name for Actors:</label>
@@ -996,6 +988,7 @@ window.authoringHelpers = function () {
 
                         // Start the import process with the provided folder name
                         await importMonsters(folderPath, folderName, journalCompendium, journalId, actorCompendium, moduleName);
+                        ui.notifications.info(`*** Import completed ***`, { permanent: true });
                     },
                 },
                 cancel: { label: 'Cancel' },
@@ -1021,22 +1014,40 @@ window.authoringHelpers = function () {
 
     // Main function to import monsters
     async function importMonsters(basePath, folderName, journalCompendium, journalId, actorCompendium, moduleName) {
+        function extractAndFormatCompendiumName(input) {
+            const parts = input.split('/'); // Split by "/"
+
+            // Ensure there are at least 4 parts in the path
+            if (parts.length < 4) return 'Imported-Monsters';
+
+            // Get 3rd and 4th from the end
+            let first = parts.at(-4).toUpperCase(); // Convert to uppercase
+            let second = parts.at(-3); // Keep as-is
+
+            return `${first}-${second}`;
+        }
+
         const htmlFiles = await browseSubdirectories(basePath);
 
         if (htmlFiles.length === 0) {
             return ui.notifications.warn('No HTML files found in the specified folder structure.');
         }
 
+        ui.notifications.info('Scanning for index.html files...');
         const npcArray = [];
         for (const file of htmlFiles) {
+            //get the name of the parent folder this MC is located to use later.
+            const actorSourceCompendiumName = extractAndFormatCompendiumName(file);
+            // file.split('/').slice(-4, -3)[0] || 'Imported Monsters';
             const response = await fetch(file);
             const htmlContent = await response.text();
-            const parsedMonsters = extractMonsters(htmlContent, moduleName); // Pass moduleName for image path setup
+            const parsedMonsters = extractMonsters(htmlContent, moduleName, actorSourceCompendiumName); // Pass moduleName for image path setup
             npcArray.push(...parsedMonsters);
         }
 
         // Call the NPC creation function with parsed NPC array and target compendiums
-        await createNPCsFromObjects(npcArray, folderName, journalCompendium, journalId, actorCompendium);
+        ui.notifications.info('Processing data found...');
+        await createNPCsFromObjects(npcArray, folderName, journalCompendium, journalId, actorCompendium, moduleName);
     }
 
     // Process HTML content with specified modifications
@@ -1055,7 +1066,7 @@ window.authoringHelpers = function () {
         $content.find('img').each((_, img) => {
             const src = $(img).attr('src');
             const fileName = src.split('/').pop();
-            const newSrc = `modules/${moduleName}/assets/images/${fileName}`;
+            const newSrc = `modules/${moduleName}/images/${fileName}`;
             $(img).attr('src', newSrc);
         });
 
@@ -1119,7 +1130,7 @@ window.authoringHelpers = function () {
     }
 
     // Extract monster information from HTML content
-    function extractMonsters(htmlContent, moduleName) {
+    function extractMonsters(htmlContent, moduleName, actorSourceCompendiumName) {
         const $content = $('<div>').html(htmlContent);
         const startElement = $content.find(`div[class*="monsterpage-module--top-header-"]`).first();
         const mainImage = $content.find('[class*="monsterpage-module--monster-img-frame"]');
@@ -1141,6 +1152,9 @@ window.authoringHelpers = function () {
 
         if (portrait?.includes('.html')) portrait = $(processedHtml).find('img:not(.mc-npc-main-img img)').attr('src');
 
+        // replace .gif with a .webp of the file.
+        portrait = portrait?.replace(/\.gif$/, '.webp') ?? portrait;
+
         // Parse the table or create a single NPC object if no table is found
         const npcArray = table.length
             ? parseStatsTable(table.prop('outerHTML'), actorName, portrait)
@@ -1149,6 +1163,8 @@ window.authoringHelpers = function () {
         // Replace dice formulas with [[/roll N]] pattern
         const diceFormulaRegex = /\b(\d+d\d+(\+\d+)?)\b/g;
         let page = $(processedHtml);
+        // replace image hrefs with .gif with .webp
+        page.html((_, html) => html.replace(/\.gif/g, '.webp'));
         page.html((_, html) => html.replace(diceFormulaRegex, '[[/roll $1]]'));
         page = page[0].outerHTML;
 
@@ -1156,11 +1172,12 @@ window.authoringHelpers = function () {
             actorname: npc.name,
             page: page,
             stats: npc.stats,
+            actorSourceCompendiumName,
         }));
     }
 
     // Modify the `createNPCsFromObjects` function to target compendiums with folder organization
-    async function createNPCsFromObjects(npcArray, folderName, journalCompendium, journalId, actorCompendium) {
+    async function createNPCsFromObjects(npcArray, folderName, journalCompendium, journalId, actorCompendium, moduleName) {
         function getAlignmentShorthand(alignmentString) {
             const alignments = {
                 'lawful good': 'lg',
@@ -1198,42 +1215,119 @@ window.authoringHelpers = function () {
             return size;
         }
 
-        const journalPack = game.packs.get(journalCompendium);
-        const actorPack = game.packs.get(actorCompendium);
+        /**
+         *
+         * find a compendium pack by name, make it if it doesnt exist, return it
+         *
+         * @param {*} moduleName
+         * @param {*} compendiumName
+         * @param {*} myType
+         * @returns
+         */
+        async function getComp(moduleName, compendiumName, myType) {
+            const label = `${compendiumName.toUpperCase()}-${myType.toUpperCase()}`;
+            let pack = game.packs.find((p) => p.metadata.name === label);
+            if (!pack) {
+                console.warn(`Creating pack ${label}`);
+                pack = await CompendiumCollection.createCompendium({
+                    label,
+                    name: label,
+                    package: moduleName,
+                    type: myType,
+                });
+            }
+            return pack;
+        }
+        /**
+         *
+         * find a journal Entry for this pack, or make it and return it
+         *
+         * @param {*} journalPack
+         * @returns
+         */
+        async function getJournalEntry(mcName, journalPack) {
+            // Attempt to get the Journal Entry from the compendium
+            const name = `${mcName} Creatures`;
+            let journalEntry = journalPack.index.getName(name);
 
-        if (!journalPack) {
-            ui.notifications.error(`Journal Compendium "${journalCompendium}" not found.`);
-            return;
+            if (!journalEntry) {
+                // Create the Journal Entry if it doesn't exist
+                journalEntry = await JournalEntry.create({ name: name }, { pack: journalPack.metadata.id });
+
+                // Since `create` returns a full document, we should re-index it
+                await journalPack.getIndex();
+            } else {
+                // Load the full document from the compendium
+                journalEntry = await journalPack.getDocument(journalEntry._id);
+            }
+
+            // Return the found or created Journal Entry
+            return journalEntry;
         }
-        if (!actorPack) {
-            ui.notifications.error(`Actor Compendium "${actorCompendium}" not found.`);
-            return;
-        }
+
+        // const journalPack = game.packs.get(journalCompendium);
+        // const actorPack = game.packs.get(actorCompendium);
+
+        // if (!journalPack) {
+        //     ui.notifications.error(`Journal Compendium "${journalCompendium}" not found.`);
+        //     return;
+        // }
+        // if (!actorPack) {
+        //     ui.notifications.error(`Actor Compendium "${actorCompendium}" not found.`);
+        //     return;
+        // }
 
         // Try to get the existing Journal Entry by ID
-        let journalEntry;
-        if (journalId) {
-            journalEntry = await journalPack.getDocument(journalId);
-        }
+        // let journalEntry;
+        // if (journalId) {
+        //     journalEntry = await journalPack.getDocument(journalId);
+        // }
 
         // If Journal Entry doesn't exist, create a new one in the compendium
-        if (!journalEntry) {
-            journalEntry = await JournalEntry.create({ name: 'Imported Monsters' }, { pack: journalCompendium });
-        }
+        // if (!journalEntry) {
+        //     journalEntry = await JournalEntry.create({ name: 'Imported Monsters' }, { pack: journalCompendium });
+        // }
 
-        let folder = game.folders.find((f) => f.name === folderName && f.type === 'Actor');
-        if (!folder) {
-            folder = await Folder.create({ name: folderName, type: 'Actor', parent: null });
-        }
+        // let folder = game.folders.find((f) => f.name === folderName && f.type === 'Actor');
+        // if (!folder) {
+        //     folder = await Folder.create({ name: folderName, type: 'Actor', parent: null });
+        // }
 
+        // Sort by the bundle name so we can add a prompt to maybe deal with OOM
+        npcArray.sort((a, b) =>
+            a.actorSourceCompendiumName.toLowerCase().localeCompare(b.actorSourceCompendiumName.toLowerCase())
+        );
+        let lastBundleName = '';
         for (const npcObject of npcArray) {
             const { actorname, page, stats = [] } = npcObject;
 
-            // Create a Journal Page in the compendium
-            let newPage = await journalEntry.createEmbeddedDocuments('JournalEntryPage', [
-                { name: actorname, type: 'text', text: { content: page, format: 1 } },
-            ]);
-            newPage = newPage[0];
+            const newOne = npcObject.actorSourceCompendiumName.toLowerCase().split('-')[0];
+            if (newOne != lastBundleName) {
+                // await dialogManager.confirm(`Now saving ${newOne}`, 'Processing...');
+                lastBundleName = newOne;
+                ui.notifications.info(`Importing entries for ${newOne}...`);
+            }
+            // use a specific pack for the folder ID imported
+            const journalPack = await getComp(moduleName, npcObject.actorSourceCompendiumName, 'JournalEntry');
+            // retrieve and existing journalEntry if one exists or make it
+            const journalEntry = await getJournalEntry(npcObject.actorSourceCompendiumName, journalPack);
+
+            //
+            const createdPage = await JournalEntryPage.create(
+                [
+                    {
+                        name: actorname,
+                        text: { content: page, format: 1 }, // Format 1 = HTML
+                        type: 'text', // Default page type
+                    },
+                ],
+                { parent: journalEntry } // ✅ Correctly setting the parent
+            );
+            // // Create a Journal Page in the compendium
+            // let newPage = await journalEntry.createEmbeddedDocuments('JournalEntryPage', [
+            //     { name: actorname, type: 'text', text: { content: page, format: 1 } },
+            // ]);
+            let newPage = createdPage[0];
 
             for (const stat of stats) {
                 const alignment = getAlignmentShorthand(stat.alignment || '');
@@ -1244,13 +1338,13 @@ window.authoringHelpers = function () {
                 if (nameSanityCheck.includes('general information') || nameSanityCheck.includes('unknown')) continue;
 
                 // Create a description embed
-                const embedCode = `@Embed[Compendium.${journalCompendium}.JournalEntry.${journalEntry.id}.JournalEntryPage.${newPage.id}]{ }`;
+                const embedCode = `@Embed[Compendium.${journalPack.collection}.JournalEntry.${journalEntry.id}.JournalEntryPage.${newPage.id}]{ }`;
 
                 const npcData = {
                     name: name,
                     type: 'npc',
                     img: stat.portrait,
-                    folder: folder.id,
+                    // folder: folder.id,
                     system: {
                         armorClass: { value: parseInt(stat.armorclass) || 10 },
                         attributes: {
@@ -1288,12 +1382,14 @@ window.authoringHelpers = function () {
                 };
 
                 // Save the NPC Actor in the specified compendium pack with the folder name
-                await Actor.create(npcData);
+                // console.log(`Adding to compendium:${npcObject.actorSourceCompendiumName}`);
+                const actorPack = await getComp(moduleName, npcObject.actorSourceCompendiumName, 'Actor');
+                await Actor.create(npcData, { pack: actorPack.metadata.id });
             }
         }
 
         await setActorTokenImages(
-            'modules/mc-planescape/assets/tokens/',
+            `modules/${moduleName}/images/tokens/`,
             'Actors Folder from Automation',
             /\b(Greater|Lesser|Black|Red|Blue|Tanar'ri|True|Yugoloth|Aasimon|Baatezu|Least|Minor|Major|True)\b/gi
         );

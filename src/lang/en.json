@@ -328,7 +328,7 @@
         "COMBAT": {
             "casting": "Casting State",
             "delay": "Delay actor turn to end of round",
-            "targetCombatant": "Target this combatant"
+            "targetCombatant": "Set current GM targets as targets for this combatant"
         },
         "combatname": "Combat",
         "combatSelections": {
@@ -556,6 +556,7 @@
         },
         "item-browser": "Item Browser",
         "itemattributes": "Item Attributes",
+        "item-level-help": "Level applied if item produces spells or similar features",
         "itembrowser": {
             "attack": {
                 "type": "Type"
@@ -697,6 +698,11 @@
         "rarity": "Rarity",
         "rear": "Rear",
         "remove": "Remove",
+        "reminders": {
+            "tag": "GM REMINDER ->",
+            "title": "Reminder Control",
+            "details": "Configure alerts that notify the Game Master (GM) when a specific amount of in-game time has passed."
+        },
         "resetusage": "Toggle spell slot used/unused",
         "resistTypes": {
             "immune": "Immunity",

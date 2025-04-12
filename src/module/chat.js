@@ -542,7 +542,9 @@ export async function chatAction(event) {
             break;
 
         case 'cast-roll':
-            const diceRollCast = await new ARSDice(sourceToken ?? sourceActor, sourceAction, { event: event }).makeCast(slotInfo);
+            const diceRollCast = await new ARSDice(sourceToken ?? sourceActor, sourceAction, { event: event }).makeCast(
+                slotInfo
+            );
             break;
 
         case 'cast-shape-template': {
@@ -552,7 +554,9 @@ export async function chatAction(event) {
         }
 
         case 'save-roll':
-            const saveRollDiceCheck = new ARSDice(sourceToken ?? sourceActor, sourceAction, { event: event }).makeSaveRoll(true);
+            const saveRollDiceCheck = new ARSDice(sourceToken ?? sourceActor, sourceAction, { event: event }).makeSaveRoll(
+                true
+            );
 
             break;
 
@@ -582,7 +586,9 @@ export async function chatAction(event) {
                         sourceItem.img
                     );
                 } else {
-                    ui.notifications.error(`${sourceActor.name} tried to use <b>${sourceItem.name}</b> but no more uses remain.`);
+                    ui.notifications.error(
+                        `${sourceActor.name} tried to use <b>${sourceItem.name}</b> but no more uses remain.`
+                    );
                     utilitiesManager.chatMessage(
                         ChatMessage.getSpeaker({ actor: sourceActor }),
                         `${sourceItem.name}`,
@@ -607,9 +613,23 @@ export async function chatAction(event) {
                 if (script) {
                     const macro = game.macros.get(script);
                     if (macro) {
-                        macro.execute();
+                        macro.execute({ sourceActor, sourceToken, sourceAction, sourceItem, targetActor, targetToken });
                     } else {
-                        eval(script);
+                        // Create a temporary Macro document and execute it
+                        const macroData = {
+                            name: `Action Macro: ${sourceAction.name}`,
+                            type: 'script',
+                            img: 'icons/svg/dice-target.svg',
+                            command: script,
+                        };
+                        // Create the temporary macro
+                        const tempMacro = await new Macro(macroData, { temporary: true });
+                        // Execute the temporary macro with the required arguments
+                        if (tempMacro) {
+                            tempMacro.execute({ sourceActor, sourceToken, sourceAction, sourceItem, targetActor, targetToken });
+                        } else {
+                            console.warn(`chat.js chatAction(): Unable to create macro for ${sourceAction.name}`);
+                        }
                     }
                 }
             }

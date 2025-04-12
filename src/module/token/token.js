@@ -166,7 +166,9 @@ export class ARSToken extends Token {
                 }
             }
         } else {
-            ui.notifications.error(`Token: ${this.name} does not have an associated actor.`);
+            ui.notifications.error(`Token: ${this.name} does not have an associated actor. Token ID: ${this.id}`);
+            const token = this;
+            console.log(`${this.name} token no associated actor linked. `, { token });
         }
     }
 

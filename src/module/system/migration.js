@@ -72,7 +72,7 @@ async function migrateActorModel() {
     }
     SceneNavigation.displayProgressBar({
         label: label,
-        pct: Math.round((loopCount * 100) / loopTotal),
+        pct: 100,
     });
     ui.notifications.info(`...Completed ${count} migrateActorModel`, { permanent: true });
 }

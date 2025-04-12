@@ -227,6 +227,7 @@ export class ARSActiveEffect extends ActiveEffect {
      * @returns
      */
     static applyField(model, change, field) {
+        // console.log('effects.js applyField', { model, change, field });
         field ??= model.schema.getField(change.key);
         const current = foundry.utils.getProperty(model, change.key);
         // so we run through formula
@@ -260,7 +261,8 @@ export class ARSActiveEffect extends ActiveEffect {
                 if (change.mode === CONST.ACTIVE_EFFECT_MODES.UPGRADE && delta > current) update = delta;
                 else if (change.mode === CONST.ACTIVE_EFFECT_MODES.DOWNGRADE && delta < current) update = delta;
                 break;
-            // fix to set a value if there is nothing there
+            // Fix: IF there is not an existing value, this will use delta as it
+            // so it wont try to turn a number into a string or something
             default:
                 update = delta;
                 break;
@@ -285,11 +287,13 @@ export class ARSActiveEffect extends ActiveEffect {
                 delta = Boolean(this._parseOrString(raw));
                 break;
             case 'number':
-                delta = Number.fromString(utilitiesManager.evaluateFormulaValueSync(raw, this?.target?.getRollData()));
+                // delta = Number.fromString(utilitiesManager.evaluateFormulaValueSync(raw, this?.target?.getRollData()));
+                delta = Number.fromString(raw);
                 if (Number.isNaN(delta)) delta = 0;
                 break;
             case 'string':
-                delta = String(utilitiesManager.evaluateFormulaValueSync(raw, this?.target?.getRollData()));
+                // delta = String(utilitiesManager.evaluateFormulaValueSync(raw, this?.target?.getRollData()));
+                delta = String(raw);
                 break;
             default:
                 // test if json string, then test if is formula
@@ -297,10 +301,17 @@ export class ARSActiveEffect extends ActiveEffect {
                 // like @abilities.dex.reaction
                 // derived data before effects are dealt with... but then effects
                 // also set ability scores...
-                const isJSON = utilitiesManager.isJSONString(raw);
+
+                // const isJSON = utilitiesManager.isJSONString(raw);
+                // const isFormula = utilitiesManager.isValidFormula(raw);
+                // if (!isJSON && isFormula) {
+                //     delta = utilitiesManager.evaluateFormulaValueSync(raw, this?.target?.getRollData());
+                // } else delta = this._parseOrString(raw);
                 const isFormula = utilitiesManager.isValidFormula(raw);
-                if (!isJSON && isFormula) {
-                    delta = utilitiesManager.evaluateFormulaValueSync(raw, this?.target?.getRollData());
+                if (isFormula) {
+                    // these formula are parsed in actor.js
+                    // test if its a number, convert it to that from string
+                    delta = raw?.trim() !== '' && Number.isFinite(Number(raw)) ? Number(raw) : raw;
                 } else delta = this._parseOrString(raw);
         }
         return delta;
@@ -544,6 +555,17 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
     const sourceActor = sourceObject instanceof ARSActor ? sourceObject : sourceObject.actor;
     // const sourceToken = sourceObject instanceof ARSToken ? sourceObject : sourceObject.getToken();
     const sourceItem = sourceObject instanceof ARSItem ? sourceObject : undefined;
+    const actionItemParent = action ? await fromUuid(action.parentuuid) : undefined;
+    const itemRollData = actionItemParent && !actionItemParent.isSpell ? actionItemParent.getRollData() : undefined;
+
+    const rollData = itemRollData
+        ? itemRollData
+        : sourceActor
+        ? sourceActor.getRollData()
+        : sourceItem
+        ? sourceItem.getRollData()
+        : undefined;
+
     /**
      *
      * we use this since you can't async in a string.replace() and we need it to get formula results
@@ -562,11 +584,11 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
         const data = await Promise.all(promises);
         return str.replace(regex, () => data.shift());
     }
-    const _evaluateFormulaValue = async (match, formulaActor, regexCleanup, p1, offset, string) => {
+    const _evaluateFormulaValue = async (match, rollData, regexCleanup, p1, offset, string) => {
         /// evaluate [[1d6]] or [[@valid.formula +3]] in key/value before applying
         let formula = p1.replace(regexCleanup, '');
         //be able to formulate source or target actor using {{}} for source and [[]] for target
-        const rollData = formulaActor ? formulaActor.getRollData() : null;
+        // const rollData = formulaActor ? formulaActor.getRollData() : null;
         const formulaResult = await utilitiesManager.evaluateFormulaValue(formula, rollData);
         return formulaResult;
     };
@@ -584,7 +606,7 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
             if (changes[index].key?.match(regExSource)) {
                 changes[index].key = await replaceAsync(
                     changes[index].key,
-                    sourceActor,
+                    rollData,
                     regExSource,
                     regExSourceCleanup,
                     _evaluateFormulaValue
@@ -593,7 +615,7 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
             if (changes[index].value?.match(regExSource)) {
                 changes[index].value = await replaceAsync(
                     changes[index].value,
-                    sourceActor,
+                    rollData,
                     regExSource,
                     regExSourceCleanup,
                     _evaluateFormulaValue
@@ -604,7 +626,7 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
             if (changes[index].key?.match(regExTarget)) {
                 changes[index].key = await replaceAsync(
                     changes[index].key,
-                    targetToken.actor,
+                    targetToken.actor.getRollData(),
                     regExTarget,
                     regExTargetCleanup,
                     _evaluateFormulaValue
@@ -613,7 +635,7 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
             if (changes[index].value?.match(regExTarget)) {
                 changes[index].value = await replaceAsync(
                     changes[index].value,
-                    targetToken.actor,
+                    targetToken.actor.getRollData(),
                     regExTarget,
                     regExTargetCleanup,
                     _evaluateFormulaValue
@@ -622,8 +644,6 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
         }
         return changes;
     };
-
-    // console.log("effects.js applyActionEffect", { sourceActor, targetToken, action });
 
     //look for a status "effect" entry
     let statusIds = [];
@@ -640,16 +660,10 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
         return;
     }
 
-    // console.log("effects.js", "applyActionEffect", { ef });
-    // let durationRollResult;
     const formula = action.effect.duration.formula || '';
-    // console.log("effects.js applyActionEffect", { formula });
-    const rollData = sourceActor ? sourceActor.getRollData() : sourceItem.getRollData();
     const durationRollResult = formula ? await utilitiesManager.evaluateFormulaValue(formula, rollData) : 0;
-    // console.log("effects.js applyActionEffect", { durationRollResult });
     let effectDuration = utilitiesManager.convertTimeToSeconds(formula ? durationRollResult : 0, action.effect.duration.type);
 
-    // let newChanges = action.effect.changes; // loop through changes, update key/value looking for evaluation of things like "[1d8]" or [@system.abilities.str.value/2] sorta things.
     const targetOfEffect = targetToken?.actor || sourceItem;
     let canSee = action.effect?.system?.visibility;
     // if npc and effect visibility set to default, we hide it
@@ -666,30 +680,12 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
         'ActiveEffect',
         [
             {
-                // flags: {
-                //     world: {
-                //         sourceActor: sourceActor?.uuid || sourceItem.uuid,
-                //         sourceItem: sourceItem?.uuid,
-                //         //TODO: work on mode to hide certain effects from players but still be active (not supressed/etc)
-                //         // all=default, gmonly
-                //         permissions: 'all',
-                //     },
-                // },
-                // system : {
-                //     originActorUuid: sourceActor?.uuid,
-                //     originItemUuid: sourceItem.uuid,
-                //     permissions: 'all',
-
-                // },
                 system: systemData,
                 statuses: statusIds, // status is a Set now
                 label: action.name,
                 img: action.img,
-                // id: foundry.utils.randomID(16),
                 origin: `${targetToken?.actor?.uuid || sourceItem.uuid}`,
                 'duration.seconds': effectDuration,
-                // "duration.rounds": effectDuration,
-                // "duration.turns": effectDuration,
                 'duration.startTime': game.time.worldTime,
                 'duration.startRound': game.combat?.round,
                 'duration.startTurn': game.combat?.turn,
@@ -718,9 +714,22 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
         game: game,
     };
 
+    // Get GM user IDs
+    const gmUsers = game.users.filter((user) => user.isGM).map((user) => user.id);
+
+    // Get the owners of the sourceActor
+    const actorOwners = sourceActor?.ownership
+        ? Object.keys(sourceActor.ownership).filter((id) => sourceActor.ownership[id] === 3)
+        : [];
+
+    // Combine GM and actor owner user IDs
+    const recipients = [...new Set([...gmUsers, ...actorOwners])];
+
     let chatData = {
         author: chatUser,
         speaker: ChatMessage.getSpeaker({ actor: sourceActor || sourceItem.actor }),
+        // only send to source of spell cast and DM
+        whisper: recipients,
     };
 
     chatData.content = await renderTemplate('systems/ars/templates/chat/parts/chatCard-action-effectApplied.hbs', cardData);
@@ -744,7 +753,13 @@ export async function applyActionEffectHelper(sourceObject, sourceAction) {
     // set self at effect level - granular
     const applySelf = sourceAction.effect.system?.applyself ?? false;
     if (applySelf) {
-        const selfToken = canvas.tokens.placeables.find((token) => token.actor?.id === sourceActor.id);
+        let selfToken = undefined;
+        if (sourceActor.token) {
+            const sourceToken = sourceActor?.token?.object;
+            selfToken = canvas.tokens.placeables.find((token) => token.id === sourceToken?.id);
+        } else {
+            selfToken = canvas.tokens.placeables.find((token) => token.actor.id === sourceActor?.id);
+        }
         if (selfToken) {
             // remove existing targets
             game.user.targets.forEach((entry) => {
@@ -755,7 +770,10 @@ export async function applyActionEffectHelper(sourceObject, sourceAction) {
                 });
             });
             // set self as target
-            selfToken.setTarget(true, { user: game.user, releaseOthers: false, groupSelection: false });
+            await selfToken.setTarget(true, { user: game.user, releaseOthers: false, groupSelection: false });
+        } else {
+            ui.notification.error(`${sourceActor.name}: Unable to find valid token or actor for auto-self-target effect.`);
+            return undefined;
         }
     }
 
@@ -833,7 +851,7 @@ export async function undoEffect(sourceObject, effectId) {
  * @param {*} worldTime
  */
 export async function manageEffectExpirations(worldTime) {
-    console.log('effects.js manageEffectExpirations CONFIG.time.roundTime', CONFIG.time.roundTime);
+    console.log('effects.js manageEffectExpirations CONFIG.time.roundTime', CONFIG.time.roundTime, worldTime);
 
     /**
      *
@@ -863,7 +881,7 @@ export async function manageEffectExpirations(worldTime) {
                         const timePassed = worldTime - startTime;
                         if (timePassed >= duration) {
                             // if this is a from a item that the pc owns then we dont delete the effect
-                            if (effect.origin.startsWith(`Actor.${actor.id}.Item.`)) {
+                            if (effect.parent instanceof ARSItem && effect.parent.parent instanceof ARSActor) {
                                 disableEffects.push(effect.id);
                             } else {
                                 expiredEffects.push(effect.id);
@@ -930,10 +948,11 @@ export async function manageEffectExpirations(worldTime) {
         console.log('dice.js makeDamageRoll', { dmg, _rolledDamage });
 
         // send damage chat message
-        const otherDiff = dmg.applyDamageToActor();
+        const otherDiff = await dmg.applyDamageToActor();
 
         // send to chat
-        if (!skipBroadCast) dmg.sendDamageChatCard(otherDiff, { flavor: ' ONGOING', showRolls: false, whisperActors: [actor] });
+        if (!skipBroadCast)
+            await dmg.sendDamageChatCard(otherDiff, { flavor: ' ONGOING', showRolls: false, whisperActors: [actor] });
     }
 
     /**
@@ -1093,6 +1112,27 @@ export async function manageEffectExpirations(worldTime) {
         // const actor = game.actors.get(member.id);
         await _expireEffects(actor);
         await _ongoingEffects(actor);
+    }
+
+    /**
+     * Deal with dropped items, such as torches/lanterns with light/effects
+     */
+    if (game.scenes.current) {
+        const currentScene = game.scenes.current;
+
+        // Filter tokens on the current scene
+        const lootableTokens = currentScene.tokens.filter((token) => {
+            const actor = token.actor;
+            if (!actor) return false;
+
+            // Check if the actor type is 'lootable' and has the flag set to true
+            return actor.type === 'lootable' && actor.getFlag('ars', 'droppedItem') === true;
+        });
+
+        for (const token of lootableTokens) {
+            await _expireEffects(token.actor);
+            await _ongoingEffects(token.actor);
+        }
     }
 
     // console.log("effects.js manageEffectExpirations _expireEffects DONE");

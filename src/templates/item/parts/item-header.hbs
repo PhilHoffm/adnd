@@ -56,7 +56,7 @@
 
 
         {{#includes item.type 'item||container||armor||weapon||potion||spell||currency'}}
-            <div class="item-titles">
+            <div class="item-titles item-header-titles">
                 <div class="flexrow general-header">
                     <div class="item-quantity short-number">
                         <label class="resource-label">Quantity</label>
@@ -84,6 +84,9 @@
                         {{#if item.system.attributes.magic}}
                             <div class="item-xp">
                                 <label class="resource-label">XP</label>
+                            </div>
+                            <div class="item-level">
+                                <label class="resource-label">{{localize "ARS.level"}}</label>
                             </div>
                         {{/if}}
                     {{/if}}
@@ -120,6 +123,10 @@
                     {{#if item.system.attributes.magic}}
                         <div class="item-xp">
                             <input type="text" name="system.xp" value="{{system.xp}}" />
+                        </div>
+                        <div class="item-level short-number">
+                            <input type="number" name="system.rank.levels.max" value="{{system.rank.levels.max}}"
+                                data-dtype="Number" />
                         </div>
                     {{/if}}
                 {{/if}}

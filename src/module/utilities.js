@@ -132,6 +132,12 @@ async function runGMCommand(data) {
         //     }
         //     break;
 
+        case 'gmDropItemOnMap':
+            {
+                console.log('Running gmDropItemOnMap...');
+                _asGM_gmDropItemOnMap(data);
+            }
+            break;
         case 'deleteEmbeddedDocuments':
             if (targetToken && targetItemId) {
                 targetToken.actor.deleteEmbeddedDocuments('Item', [targetItemId], { hideChanges: true });
@@ -668,7 +674,7 @@ export async function evaluateFormulaValue(formula, data = {}, options = {}) {
  * @returns
  */
 export function evaluateFormulaValueSync(formula, data = {}, options = {}) {
-    // console.log("utilities.js evaluateFormulaValue 1", { formula, data });
+    // console.log('utilities.js evaluateFormulaValue 1', { formula, data });
     if (formula) {
         let fRoll;
         try {
@@ -921,28 +927,34 @@ export function getItemByName(name) {
 }
 
 /**
- *
  * Get an item from any pack file
  *
- * @param {*} itemId
- * @returns
+ * @param {string} itemId The ID of the item to find.
+ * @returns {Promise<Item|null>} The found item or null if not found.
  */
 export async function getPackItem(itemId) {
-    let item;
-    const allItemPacks = game.packs.filter((i) => i.metadata.type === 'Item');
-    // console.log('utilities.js getPackItem', { allItemPacks });
-    for (const pack of allItemPacks) {
-        const foundItem = await game.packs.get(pack.collection).getDocument(itemId);
-        if (foundItem) {
-            if (game.user.isGM || pack.visible) {
-                item = foundItem;
+    try {
+        const allItemPacks = game.packs.filter((pack) => pack.metadata.type === 'Item');
+
+        for (const pack of allItemPacks) {
+            const packInstance = game.packs.get(pack.collection);
+            if (!packInstance) continue; // Skip if the pack instance is null
+
+            // Load the index to avoid fetching all documents
+            const index = await packInstance.getIndex();
+            const entry = index.find((entry) => entry._id === itemId);
+
+            if (entry) {
+                const foundItem = await packInstance.getDocument(itemId);
+                if (foundItem && (game.user.isGM || pack.visible)) {
+                    return foundItem; // Return early once found
+                }
             }
-            break;
         }
+    } catch (error) {
+        console.error(`Error retrieving item from compendiums: ${error}`);
     }
-    // const itemIdx = game.ars.library.packs.itemsIndex.find((item) => item.id == `_${itemId}`);
-    // const item = fromUuidSync(itemIdx.uuid);
-    return item;
+    return null; // Return null if item isn't found
 }
 
 /**
@@ -1233,47 +1245,52 @@ export function convertTimeToSeconds(count = 1, type = 'round') {
  * @returns
  */
 export async function getPackItems(objectType = 'Item', isGM = false) {
-    // console.log("utilities.js getPackItems", { objectType, isGM })
-    const allItemPacks = game.packs.filter((i) => i.metadata.type === objectType);
-    // console.log("utilities.js getPackItems", { allItemPacks }, typeof allItemPacks, allItemPacks.length)
-    const maxPacks = allItemPacks.length;
-    let packItems = [];
-    let count = 0;
+    try {
+        const allItemPacks = game.packs.filter((pack) => pack.metadata.type === objectType);
 
-    console.groupCollapsed('ARS | Loaded Compendium Data');
+        // Set up progress tracking
+        const maxPacks = allItemPacks.length;
+        SceneNavigation.displayProgressBar({
+            label: `${game.i18n.localize('ARS.loadingItemBrowser')}`,
+            pct: 1,
+        });
 
-    SceneNavigation.displayProgressBar({
-        label: `${game.i18n.localize('ARS.loadingItemBrowser')}`,
-        // pct: ((count / allItemPacks.length) * 100).toFixed(0),
-        pct: 1,
-    });
+        // Fetch items in parallel using `Promise.all`
+        const packItems = (
+            await Promise.all(
+                allItemPacks.map(async (pack, packIndex) => {
+                    if (!pack.visible) return [];
 
-    for (const pack of allItemPacks) {
-        // console.log("utilities.js getPackItems", { pack }, pack.collection, pack.index.size)
-        if (pack.visible) {
-            // cap it at 99 so it shows until we're finished (see pct: 100 later)
-            const percent = Math.min((count / maxPacks) * 100, 99).toFixed(0);
+                    // Throttle UI updates (every 10 packs)
+                    if (packIndex % 10 === 0 || packIndex === maxPacks - 1) {
+                        const percent = Math.min(((packIndex + 1) / maxPacks) * 100, 99).toFixed(0);
+                        SceneNavigation.displayProgressBar({
+                            label: `${game.i18n.localize('ARS.loadingItemBrowser')}: ${pack.title}`,
+                            pct: percent,
+                        });
+                    }
 
-            SceneNavigation.displayProgressBar({
-                label: `${game.i18n.localize('ARS.loadingItemBrowser')}: ${pack.title}`,
-                pct: percent,
-            });
+                    // Use `getIndex()` instead of `getDocuments()` for better performance?
+                    // const packData = await pack.getIndex({ fields: ['system'] });
 
-            // const fields = ['system'];
-            // const itemsIndex = await pack.getIndex({ fields });
-            const items = await pack.getDocuments();
-            console.log(`Loaded ${pack.title} ${objectType}:`, { items });
-            packItems = packItems.concat(items);
-        }
-        count++;
+                    // TODO: Full document data is required, switch to `pack.getDocuments()` ... for now
+                    // return isGM ? await pack.getDocuments() : packData.map((entry) => entry);
+                    return await pack.getDocuments();
+                })
+            )
+        ).flat(); // Flatten the array of arrays
+
+        // Final progress update
+        SceneNavigation.displayProgressBar({
+            label: `${game.i18n.localize('ARS.loadingItemBrowser')}`,
+            pct: 100,
+        });
+
+        return packItems;
+    } catch (error) {
+        console.error('Error loading items from compendiums:', error);
+        return [];
     }
-
-    SceneNavigation.displayProgressBar({
-        label: `${game.i18n.localize('ARS.loadingItemBrowser')}`,
-        pct: 100,
-    });
-    console.groupEnd();
-    return packItems;
 }
 
 /**
@@ -4298,7 +4315,8 @@ export async function buildSpellbookFromActorMemorizations(actor = undefined) {
  *
  * @param {ARSActor} actor - The actor to assign the generated name.
  */
-export async function generateRandomName(actor) {
+export async function generateRandomName(actor, tokenUuid) {
+    console.log('utilies.js generateRandomName', { actor, tokenUuid });
     // Helper function to generate a random first name from two parts
     function generateFirstName(type) {
         const part1 = ARS.nameSegments.first[type].part1[Math.floor(Math.random() * ARS.nameSegments.first[type].part1.length)];
@@ -4325,11 +4343,15 @@ export async function generateRandomName(actor) {
         return `${firstName} ${lastName}`;
     }
 
+    let content = `<p>Generate a name for a male or female character?</p>`;
+    if (actor) {
+        content = `${content} <p>Note: Will change Actor name.</p>`;
+    }
     // Create a Promise to handle dialog input
     const name = await new Promise((resolve) => {
         new Dialog({
             title: 'Name Generator',
-            content: `<p>Generate a name for a male or female character?</p>`,
+            content,
             buttons: {
                 male: {
                     label: 'Male',
@@ -4364,9 +4386,187 @@ export async function generateRandomName(actor) {
         await actor.update({ name });
 
         // Find and update tokens on the active scene linked to this actor
-        const tokens = canvas.scene.tokens.filter((t) => t.actorId === actor.id);
-        for (const token of tokens) {
-            await token.update({ name });
-        }
+        // const tokens = canvas.scene.tokens.filter((t) => t.actorId === actor.id);
+        // for (const token of tokens) {
+        //     await token.update({ name });
+        // }
+        const token = tokenUuid ? await fromUuid(tokenUuid) : actor.token;
+        if (token) await token.update({ name });
     }
 }
+
+/**
+ *
+ * Notify we need to runAsGM a item drop on map.
+ *
+ * @param {*} scene
+ * @param {*} coords
+ * @param {*} actor
+ * @param {*} item
+ */
+export async function gmDropItemOnMap(scene, coords, actor, item) {
+    await runAsGM({
+        sourceFunction: 'utilities.js gmDropItemOnMap',
+        operation: 'gmDropItemOnMap',
+        user: game.user.id,
+        coords: { x: coords.x, y: coords.y },
+        itemUuid: item.uuid,
+        actorUuid: actor?.uuid ?? undefined,
+        sceneUuid: scene.uuid,
+    });
+}
+
+/**
+ *
+ * Executed from runAsGM
+ *
+ * This will drop a item on a map inside a lootable actor and equip it on the lootable
+ *
+ * @param {*} data
+ * @returns
+ */
+export async function _asGM_gmDropItemOnMap(data) {
+    const gameScene = await fromUuid(data.sceneUuid);
+    const sourceActor = data.actorUuid ? await fromUuid(data.actorUuid) : undefined;
+    const sourceItem = await fromUuid(data.itemUuid);
+
+    const lootActorName = 'Dropped Item'; // this is the stub actor dropped in world list
+    const lootActorType = 'lootable';
+    // Look for an existing "Dropped Item" lootable actor
+    let lootActor = game.actors.find((a) => a.name === lootActorName && a.type === lootActorType);
+
+    // Create the actor if it doesn't exist
+    if (!lootActor) {
+        lootActor = await Actor.create({
+            name: lootActorName,
+            type: lootActorType,
+            flags: {
+                ars: {
+                    droppedItem: true,
+                },
+            },
+            system: {
+                lootable: true,
+                attributes: {
+                    identified: true,
+                },
+                details: {
+                    biography: {
+                        value: 'Stub actor created by automation, used for any dropped items on scenes. Do not modify.',
+                    },
+                },
+            },
+            token: {
+                actorLink: false, // Non-linked token
+                disposition: CONST.TOKEN_DISPOSITIONS.NEUTRAL,
+            },
+        });
+
+        if (!lootActor) {
+            ui.notifications.error('Drop Item on Map: Failed to create the lootable actor.');
+            return;
+        }
+    }
+
+    // Get the current scene
+    const scene = gameScene;
+    if (!scene) {
+        ui.notifications.error('Drop Item on Map: No active scene found.');
+        return;
+    }
+
+    // Prepare token data for the lootable actor
+    const tokenData = await lootActor.getTokenDocument();
+    tokenData.updateSource({
+        x: data.coords.x,
+        y: data.coords.y,
+        height: 0.5,
+        width: 0.5,
+        name: sourceItem.isIdentifiedRaw ? sourceItem.name : sourceItem.alias,
+        texture: {
+            src: sourceItem.img, // Use the source item's image for the
+        },
+    });
+
+    // Validate the final position within the scene
+    if (!canvas.dimensions.rect.contains(tokenData.x, tokenData.y)) {
+        ui.notifications.error('Drop Item on Map: Token coordinates are out of bounds.');
+        return;
+    }
+
+    // Create the token on the scene
+    const token = await tokenData.constructor.create(tokenData, { parent: canvas.scene });
+    if (!token) {
+        ui.notifications.error('Drop Item on Map: Failed to create the token for the lootable actor.');
+        return;
+    }
+    token.actor.update({ name: token.name });
+
+    // token.actor.setFlag('ars', 'droppedItem', true);
+    // Duplicate the source item and add it to the lootable actor
+    const copiedItemData = foundry.utils.duplicate(sourceItem.toObject());
+    const givenItems = await token.actor.createEmbeddedDocuments('Item', [copiedItemData]);
+    const givenItem = givenItems[0];
+
+    // make sure item dropped is "equipped" on the lootable actor incase of effects such as light
+    givenItem.update({ 'system.location.state': 'equipped' });
+    // all done, remove item from sourceItem we just dropped
+    if (sourceActor) sourceActor.deleteEmbeddedDocuments('Item', [sourceItem.id]);
+    console.log(`Map: Successfully dropped ${sourceItem.name} at (${data.coords.x}, ${data.coords.y}).`);
+}
+/**
+ * Recursively searches an object, array, or Map for any value containing a target substring
+ * and returns a list of paths where the partial match is found.
+ *
+ * @param {Object|Array|Map} obj - The object, array, or Map to search.
+ * @param {string} targetValue - The substring to search for.
+ * @param {string} [currentPath=""] - The current path within the object, used for recursive tracking.
+ * @param {Set} [visited=new Set()] - A Set to track visited objects and prevent infinite recursion.
+ * @returns {string[]} - A list of paths where the target substring is found.
+ */
+// export function findPathsForValue(obj, targetValue, currentPath = '', visited = new Set()) {
+//     const paths = []; // Array to store matching paths
+
+//     // Sanity check: stop if this object has already been visited
+//     if (visited.has(obj)) {
+//         return paths;
+//     }
+
+//     // Mark this object as visited
+//     visited.add(obj);
+
+//     // Handle Map objects
+//     if (obj instanceof Map) {
+//         for (const [key, value] of obj.entries()) {
+//             const newPath = currentPath ? `${currentPath}.${key}` : key;
+
+//             // Check for a partial match
+//             if (typeof value === 'string' && value.includes(targetValue)) {
+//                 paths.push(newPath);
+//             }
+
+//             // If the value is another object, array, or Map, recursively search it
+//             if (typeof value === 'object' && value !== null) {
+//                 paths.push(...findPathsForValue(value, targetValue, newPath, visited));
+//             }
+//         }
+//     }
+//     // Handle plain objects and arrays
+//     else if (typeof obj === 'object' && obj !== null) {
+//         for (const [key, value] of Object.entries(obj)) {
+//             const newPath = currentPath ? `${currentPath}.${key}` : key;
+
+//             // Check for a partial match
+//             if (typeof value === 'string' && value.includes(targetValue)) {
+//                 paths.push(newPath);
+//             }
+
+//             // If the value is another object, array, or Map, recursively search it
+//             if (typeof value === 'object' && value !== null) {
+//                 paths.push(...findPathsForValue(value, targetValue, newPath, visited));
+//             }
+//         }
+//     }
+
+//     return paths;
+// }

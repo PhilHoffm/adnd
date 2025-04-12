@@ -64,7 +64,7 @@ export class ARSCombatHUD extends Application {
 
         return `${this.actor.name}, AC:${this.actor.system.armorClass?.normal || 10} / HP:${
             this.actor.system.attributes?.hp?.value
-        } / MV:${move}`;
+        } / MV:${this.actor.movement} (${move})`;
     }
 
     getData() {
@@ -210,10 +210,8 @@ export class ARSCombatHUD extends Application {
         const actor = this.actor;
         const toggleOn = !$('.vertical-bar, .mini-action').eq(0).hasClass('collapsed');
         const btnsHud = $('.vertical-bar, .mini-action');
-        if (toggleOn)
-            btnsHud.addClass('collapsed');
-        else
-            btnsHud.removeClass('collapsed');
+        if (toggleOn) btnsHud.addClass('collapsed');
+        else btnsHud.removeClass('collapsed');
 
         const arsHUDContainer = btnsHud.closest('.ars-combat-hud');
         const collapsed = btnsHud.hasClass('collapsed');
