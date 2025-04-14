@@ -687,7 +687,7 @@ function _migrateEffectChange_230401(object, effect, change, updateData) {
             change.value = JSON.stringify(details);
         } else if (change.key.toLowerCase() === 'vision') {
             console.log(`migration.js _migrationEffects VISION ${object.name}`, { object, effect, change });
-            // { name: "special.vision", mode: 0, value: '{"range": 10, "angle": 360, "mode": "basic"}' }
+            // { name: "special.vision", mode: 0, value: '{"range": 10, "angle": 360, "visionMode": "basic"}' }
             const opts = change.value.split(' ').map((text) => text.trim().toLowerCase());
             const details = {
                 range: parseInt(opts[0]) || 10,

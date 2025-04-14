@@ -47,16 +47,28 @@ export class ARSMerchantSheet extends ActorSheet {
     }
 
     /** override to capture close  */
-    close() {
+    close(options) {
+        // find any apps entries for this and remove it
+        const apps = this.customer?.actor?.apps;
+        if (apps) {
+            for (const [id, app] of Object.entries(apps)) {
+                if (app === this) {
+                    delete apps[id];
+                    // break;
+                }
+            }
+        }
+
         this.customer.user = undefined;
         this.customer.actor = undefined;
-        super.close();
+
+        return super.close(options);
     }
 
     /** override to set customer.actor  */
     async render(force = false, options = {}) {
         if (!this.customer.actor) {
-            this.customer.actor = await dialogManager.selectTradingActor();
+            this.customer.actor = await dialogManager.selectTradingActor(this);
             if (!this.customer.actor) return false;
             this.customer.actor.apps[this.appId] = this;
         }

@@ -578,75 +578,82 @@ export class ARSTokenDocument extends TokenDocument {
     }
 
     getSightSettings() {
-        // Get the token object from the current context
+        // Get the token object from current context ("this" is expected to be a Token instance)
         const token = this;
+
         // Initialize default vision settings
         const sight = {
             enabled: false,
-            range: 0,
-            angle: 360,
-            visionMode: 'basic',
+            range: 0, // Default to no range
+            angle: 360, // Omnidirectional by default
+            visionMode: 'basic', // Default mode
         };
+
+        // Start with the actor's prototype token detection modes as a fallback
         let detectionModes = token.actor.prototypeToken.detectionModes;
 
-        // Iterate through active effects on the token's actor
+        // Loop through all active effects on the token's actor
         for (const effect of token.actor.getActiveEffects()) {
-            // Iterate through effect changes
+            // Check each change on the effect
             for (const change of effect.changes) {
-                // Check if the change affects vision and has a value
-                if (change.key === 'special.vision' && change.value.length) {
-                    // we need some of these to not have case adjusted
-                    const details = JSON.parse(change.value);
-                    //
-                    const detailsLowerCase = JSON.parse(change.value.toLowerCase());
-
+                // If the change is meant to affect vision and has a value
+                if (change.key === 'special.vision' && change.value?.length) {
                     try {
-                        // Parse change value as JSON
-                        const range = parseInt(detailsLowerCase.range);
-                        const angle = parseInt(detailsLowerCase.angle) || 360;
-                        const visionMode = detailsLowerCase.mode || 'basic';
+                        // Attempt to parse the vision settings from the JSON string
+                        const details = JSON.parse(change.value);
 
-                        // Update vision settings if the new range is greater or default is 0
+                        // Safely parse range and fall back if undefined or invalid
+                        let range = Number.parseInt(details?.range);
+                        if (isNaN(range)) range = token.document?.sight?.range ?? 0;
+
+                        // Same for angle
+                        let angle = Number.parseInt(details?.angle);
+                        if (isNaN(angle)) angle = token.document?.sight?.angle ?? 360;
+
+                        // Mode fallback, matching .mode for old content, new should use visionMode.
+                        const visionMode = details?.mode ?? details?.visionMode ?? token.document?.sight?.visionMode ?? 'basic';
+
+                        // If new range is greater than existing or default is 0, apply new settings
                         if (sight.range === 0 || sight.range < range) {
                             sight.enabled = true;
                             sight.range = range;
                             sight.angle = angle;
                             sight.visionMode = visionMode;
                         }
-                    } catch (err) {
-                        // Show error notification if the change value is not formatted correctly
-                        ui.notifications.error(
-                            `VISION data field "${change.value}" is formatted incorrectly. It must be at least "sightRange#"`
-                        );
-                    }
 
-                    const effectDetectionModes = details.detectionModes || undefined;
-                    if (effectDetectionModes) {
-                        detectionModes = effectDetectionModes;
+                        // Override detection modes if provided and valid
+                        if (Array.isArray(details.detectionModes)) {
+                            detectionModes = details.detectionModes;
+                        }
+                    } catch (err) {
+                        // Show user-facing error notification for malformed input
+                        ui.notifications.error(
+                            `VISION data field "${change.value}" is formatted incorrectly. It must be valid JSON.`
+                        );
                     }
                 }
             }
         }
 
-        // If no vision changes were found in the active effects
+        // If no vision-altering effects were found, default to actor settings
         if (!sight.enabled) {
-            // Helper function to set vision settings from the actor's prototype token
-            function setSight(actor) {
+            // Helper function to set sight values from the prototype token
+            const setSight = (actor) => {
                 sight.enabled = actor.prototypeToken.sight.enabled;
                 sight.range = actor.prototypeToken.sight.range;
                 sight.angle = actor.prototypeToken.sight.angle;
                 sight.visionMode = actor.prototypeToken.sight.visionMode;
-            }
+            };
 
-            let visionRange = 0;
-
-            // Handle NPC vision settings
+            // Check for "vision" keyword in NPC abilities/descriptions
             if (token.actor.type === 'npc') {
                 const visionCheck = `${token.actor.system?.specialDefenses} ${token.actor.system?.specialAttacks}`;
                 try {
-                    const [match, ...remain] = visionCheck.match(/vision (\d+)/i) || [];
-                    visionRange = match ? parseInt(remain[0]) : 0;
+                    // Look for something like "vision 60" and extract the range
+                    const match = visionCheck.match(/vision\s+(\d+)/i);
+                    const visionRange = match ? parseInt(match[1]) : 0;
 
+                    // Apply NPC-specific vision if found, else use prototype settings
                     if (visionRange) {
                         sight.enabled = true;
                         sight.range = visionRange;
@@ -654,15 +661,19 @@ export class ARSTokenDocument extends TokenDocument {
                         setSight(token.actor);
                     }
                 } catch (err) {
-                    ui.notifications.error(`Error in token.js getSightSettings() ${err}`);
+                    ui.notifications.error(`Error in getSightSettings(): ${err}`);
                 }
-                // Handle character vision settings
-            } else if (token.actor.type === 'character') {
+            }
+            // For PCs or other actor types, just use prototype settings
+            else if (token.actor.type === 'character') {
                 setSight(token.actor);
             }
         }
+
+        // Return final vision settings and detection modes
         return [sight, detectionModes];
     }
+
     /**
      * Update token vision based on effects applied
      */

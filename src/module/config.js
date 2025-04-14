@@ -670,7 +670,7 @@ ARS.selectEffectKeys = [
     {
         name: 'special.vision',
         mode: CONST.ACTIVE_EFFECT_MODES.CUSTOM,
-        value: '{"range": 0, "angle": 360, "mode": "basic"}',
+        value: '{"range": 0, "angle": 360, "visionMode": "basic"}',
     },
 
     { name: 'system.attributes.hp.base', mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: '5' },

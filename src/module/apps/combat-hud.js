@@ -16,7 +16,7 @@ export class ARSCombatHUD extends Application {
         this.actor = token.actor;
         this.combatant = this?.actor?.combatant;
         this.combat = this?.actor?.combat;
-        token.actor.apps[this.appId] = this;
+        // token.actor.apps[this.appId] = this;
         if (token.combatHud) this.#closepopoutCards();
         token.combatHud = this;
         token.popoutCards = [];
@@ -115,6 +115,20 @@ export class ARSCombatHUD extends Application {
         buttons.splice(autoCloseButtonIndex, 0, collapseHudToggle); // Insert collapseHudToggle
         buttons.splice(autoCloseButtonIndex + 1, 0, autoCloseButton); // Insert autoCloseButton after collapseHudToggle
         return buttons;
+    }
+
+    /**
+     * Override of render to settle appId.
+     * 
+     * @param {*} force
+     * @param {*} options
+     */
+    async _render(force = false, options = {}) {
+        const element = this.element;
+        this.appId = element.data('appid') ?? ++_appId;
+        this.token.actor.apps[this.appId] = this;
+
+        super._render(force, options);
     }
 
     activateListeners(html) {
@@ -360,7 +374,7 @@ export class ARSCombatHUD extends Application {
         }
     }
 
-    async close() {
+    async close(options) {
         const index = game.user.combatHuds.indexOf(this);
         if (index !== -1) {
             game.user.combatHuds.splice(index, 1);
@@ -374,11 +388,21 @@ export class ARSCombatHUD extends Application {
         // destroy temp variable from memory if it exists
         delete window.preventCardClose;
 
-        delete this?.token?.actor?.apps?.[this.appId];
+        // delete this?.token?.actor?.apps?.[this.appId];
+        // find any apps entries for this and remove it
+        const apps = this?.token?.actor?.apps;
+        if (apps) {
+            for (const [id, app] of Object.entries(apps)) {
+                if (app === this) {
+                    delete apps[id];
+                    // break;
+                }
+            }
+        }
         delete this?.token?.combatHud;
         delete this?.token?.popoutCards;
 
-        return super.close();
+        return super.close(options);
         //for some reason super.close() doesn't seem to shut it down
         // entirely when the automated initiative target goes to next
         // actor for GM. This fixed that tho im sure there is a reason to not do this.

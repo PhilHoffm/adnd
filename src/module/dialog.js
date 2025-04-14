@@ -759,7 +759,7 @@ export async function promptItemSaveType() {
 /**
  * Dialog to prompt user for actor to trade as
  */
-export async function selectTradingActor() {
+export async function selectTradingActor(merchantSheet) {
     return new Promise((resolve, reject) => {
         // Get the current user
         const user = game.user;
