@@ -427,9 +427,8 @@ export class ARSRollAttack extends ARSRollCombat {
             switch (this.targetAcLocation) {
                 case 'rear':
                     if (['ranged', 'thrown'].includes(this.attackType)) {
-                        this.targetAc =
-                            target.actor.system.armorClass[`ranged${this.targetAcLocation}`] +
-                            parseInt(statusEffects.target.acRanged.mod);
+                        this.targetAc = target.actor.system.armorClass[`ranged${this.targetAcLocation}`];
+                        // + parseInt(statusEffects.target.acRanged.mod);
                     } else {
                         // melee is default rear ac
                     }
