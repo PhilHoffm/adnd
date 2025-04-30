@@ -1,5 +1,5 @@
 import { TradeManager, ARSItemTrade } from './apps/item-trade.js';
-import { ARSRequestedRolls } from './sidebar/party.js';
+// import { ARSRequestedRolls } from './sidebar/party.js';
 import * as utilitiesManager from './utilities.js';
 
 export class SocketManager {

@@ -119,13 +119,13 @@ export class ARSCombatHUD extends Application {
 
     /**
      * Override of render to settle appId.
-     * 
+     *
      * @param {*} force
      * @param {*} options
      */
     async _render(force = false, options = {}) {
         const element = this.element;
-        this.appId = element.data('appid') ?? ++_appId;
+        this.appId = element.data('appid') ?? ++foundry.applications.api.ApplicationV2._appId;
         this.token.actor.apps[this.appId] = this;
 
         super._render(force, options);

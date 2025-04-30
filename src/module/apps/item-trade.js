@@ -20,11 +20,14 @@ export class TradeManager {
             });
         });
 
-        const content = await renderTemplate('systems/ars/templates/dialogs/dialog-trade-requested.hbs', {
-            tradeUser,
-            customerUser: game.user,
-            tokens: tokens,
-        });
+        const content = await foundry.applications.handlebars.foundry.applications.handlebars.renderTemplate(
+            'systems/ars/templates/dialogs/dialog-trade-requested.hbs',
+            {
+                tradeUser,
+                customerUser: game.user,
+                tokens: tokens,
+            }
+        );
 
         let gmSelectedTokenId = null;
         const confirmed = await new Promise((resolve, reject) => {
@@ -79,11 +82,14 @@ async function _getTradeCustomer() {
         });
     });
 
-    const content = await renderTemplate('systems/ars/templates/dialogs/dialog-trade-make-request.hbs', {
-        trader: game.user,
-        tokens: tokens,
-        customers: possibleCustomers,
-    });
+    const content = await foundry.applications.handlebars.renderTemplate(
+        'systems/ars/templates/dialogs/dialog-trade-make-request.hbs',
+        {
+            trader: game.user,
+            tokens: tokens,
+            customers: possibleCustomers,
+        }
+    );
 
     let gmSelectedTokenId = null;
     const playerID = await new Promise((resolve, reject) => {
@@ -121,51 +127,101 @@ async function _getSourceOfTrade() {
     return actor;
 }
 
-export function addTradeButton() {
-    // console.log("item-trade.js addTradeButton")
+export function addTradeButton(app, html) {
+    console.log('item-trade.js addTradeButton', { app, html });
 
-    const tradeButton = document.createElement('button');
-    tradeButton.textContent = `Request Trade `;
-    tradeButton.setAttribute('id', 'trade-request-button');
-    tradeButton.setAttribute('class', 'playerlist-trade-button item-trade');
+    const tradeButton = $(`
+        <button id="trade-request-button" class="playerlist-trade-button item-trade" data-tooltip="Initiate Item Trade">
+            Request Trade <i class="fas fa-retweet"></i>
+        </button>
+    `);
 
-    const tradeButtonIcon = document.createElement('i');
-    tradeButtonIcon.setAttribute('class', 'fas fa-retweet');
-    tradeButton.appendChild(tradeButtonIcon);
+    tradeButton.on('click', async function () {
+        const playerConnected = game.users.some((u) => u.active && u !== game.user);
 
-    // const playerList = document.getElementById('players');
-    const playerList = document.getElementById('player-list');
-    const parentOfPlayerList = playerList.parentElement;
-    parentOfPlayerList.appendChild(tradeButton);
-
-    // tradeButton.click(async function (env) {
-    tradeButton.addEventListener('click', async function (env) {
-        const playerConnected = game.users.some((u) => {
-            return u.active && u !== game.user;
-        });
-        if (playerConnected) {
-            // console.log("item-trade.js tradeButton", { env })
-            const player = await _getTradeCustomer();
-            // this needs to go after finding trade customer..
-            const trader = await _getSourceOfTrade();
-            //
-
-            if (!trader) {
-                ui.notifications.error(`Must control an actor to trade items.`);
-            }
-            const itemtrade = new ARSItemTrade({ trader: trader, customer: player });
-            if (itemtrade) {
-                game.ars.ui.itemtrade = itemtrade;
-                itemtrade._requestTradeWithPlayer();
-                ui.notifications.notify(`Waiting on trade request approval from ${player.name}...`);
-            } else {
-                ui.notifications.error(`Cannot create Trade widow...`);
-            }
-        } else {
+        if (!playerConnected) {
             ui.notifications.warn(`No one is connected you can trade with.`);
+            return;
         }
+
+        const player = await _getTradeCustomer();
+        const trader = await _getSourceOfTrade();
+
+        if (!trader) {
+            ui.notifications.error(`Must control an actor to trade items.`);
+            return;
+        }
+
+        const itemtrade = new ARSItemTrade({ trader, customer: player });
+
+        if (!itemtrade) {
+            ui.notifications.error(`Cannot create Trade window...`);
+            return;
+        }
+
+        game.ars.ui.itemtrade = itemtrade;
+        itemtrade._requestTradeWithPlayer();
+        ui.notifications.notify(`Waiting on trade request approval from ${player.name}...`);
     });
+
+    // Scope to current app HTML
+    const $html = $(html);
+
+    // Find the element before which to insert the button
+    const $performanceStats = $html.find('#performance-stats');
+
+    if ($performanceStats.length) {
+        $performanceStats.before(tradeButton);
+    } else {
+        console.warn('Trade button insertion failed: #performance-stats not found in html.');
+    }
 }
+
+// export function addTradeButtonORIG(app, html) {
+//     // console.log("item-trade.js addTradeButton")
+
+//     const tradeButton = document.createElement('button');
+//     tradeButton.textContent = `Trade `;
+//     tradeButton.setAttribute('id', 'trade-request-button');
+//     tradeButton.setAttribute('class', 'playerlist-trade-button item-trade');
+
+//     const tradeButtonIcon = document.createElement('i');
+//     tradeButtonIcon.setAttribute('class', 'fas fa-retweet');
+//     tradeButton.appendChild(tradeButtonIcon);
+
+//     // const playerList = document.getElementById('players');
+//     const playerList = document.getElementById('players-active');
+//     const parentOfPlayerList = playerList.parentElement;
+//     parentOfPlayerList.appendChild(tradeButton);
+
+//     // tradeButton.click(async function (env) {
+//     tradeButton.addEventListener('click', async function (env) {
+//         const playerConnected = game.users.some((u) => {
+//             return u.active && u !== game.user;
+//         });
+//         if (playerConnected) {
+//             // console.log("item-trade.js tradeButton", { env })
+//             const player = await _getTradeCustomer();
+//             // this needs to go after finding trade customer..
+//             const trader = await _getSourceOfTrade();
+//             //
+
+//             if (!trader) {
+//                 ui.notifications.error(`Must control an actor to trade items.`);
+//             }
+//             const itemtrade = new ARSItemTrade({ trader: trader, customer: player });
+//             if (itemtrade) {
+//                 game.ars.ui.itemtrade = itemtrade;
+//                 itemtrade._requestTradeWithPlayer();
+//                 ui.notifications.notify(`Waiting on trade request approval from ${player.name}...`);
+//             } else {
+//                 ui.notifications.error(`Cannot create Trade widow...`);
+//             }
+//         } else {
+//             ui.notifications.warn(`No one is connected you can trade with.`);
+//         }
+//     });
+// }
 /**
  * Trader is an actor object
  * Customer is a player object (gm uses setFlag for actor, players use game.user.character)

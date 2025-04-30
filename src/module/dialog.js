@@ -29,12 +29,15 @@ export async function getQuantity(
     // if default set to 0 we set it to maxcount (for loot mode)
     if (!default_amount) default_amount = maxcount;
 
-    const content = await renderTemplate('systems/ars/templates/dialogs/dialog-quantity.hbs', {
-        question,
-        mincount,
-        maxcount,
-        default_amount,
-    });
+    const content = await foundry.applications.handlebars.foundry.applications.handlebars.renderTemplate(
+        'systems/ars/templates/dialogs/dialog-quantity.hbs',
+        {
+            question,
+            mincount,
+            maxcount,
+            default_amount,
+        }
+    );
 
     return new Promise((resolve) => {
         new foundry.applications.api.DialogV2(
@@ -188,15 +191,18 @@ export async function getSituational(
         const mod = parseInt(situationalDice[safeKey].value) || 0;
         if (mod) defmod = mod;
     }
-    const content = await renderTemplate('systems/ars/templates/dialogs/dialog-situational-modifier.hbs', {
-        flavor,
-        question,
-        min,
-        max,
-        defmod,
-        CONFIG,
-        defaultRollMode,
-    });
+    const content = await foundry.applications.handlebars.foundry.applications.handlebars.renderTemplate(
+        'systems/ars/templates/dialogs/dialog-situational-modifier.hbs',
+        {
+            flavor,
+            question,
+            min,
+            max,
+            defmod,
+            CONFIG,
+            defaultRollMode,
+        }
+    );
     return new Promise((resolve) => {
         let dialog = new foundry.applications.api.DialogV2(
             {
@@ -252,14 +258,17 @@ export async function getSituational(
  * @returns
  */
 export async function getInventoryItem(actor, question = 'Select Item Resource', title = 'Resource Selection', options = {}) {
-    const content = await renderTemplate('systems/ars/templates/dialogs/dialog-inventory-item.hbs', {
-        actor,
-        title,
-        question,
-        CONFIG,
-        type: options?.type ?? '',
-        inventoryList: options?.inventory ? options.inventory : actor.inventory,
-    });
+    const content = await foundry.applications.handlebars.foundry.applications.handlebars.renderTemplate(
+        'systems/ars/templates/dialogs/dialog-inventory-item.hbs',
+        {
+            actor,
+            title,
+            question,
+            CONFIG,
+            type: options?.type ?? '',
+            inventoryList: options?.inventory ? options.inventory : actor.inventory,
+        }
+    );
     return new Promise((resolve) => {
         new foundry.applications.api.DialogV2(
             {
@@ -320,11 +329,14 @@ export async function showItems(
         if (item) items.push(item);
     }
     // console.log("dialog.js dialogShowItems", { text, itemList, items })
-    const content = await renderTemplate('systems/ars/templates/dialogs/dialog-show-items.hbs', {
-        text,
-        items,
-        CONFIG,
-    });
+    const content = await foundry.applications.handlebars.foundry.applications.handlebars.renderTemplate(
+        'systems/ars/templates/dialogs/dialog-show-items.hbs',
+        {
+            text,
+            items,
+            CONFIG,
+        }
+    );
 
     return new Promise((resolve) => {
         new foundry.applications.api.DialogV2({
@@ -444,13 +456,16 @@ export async function getAttack(
         if (mod) defmod = mod;
     }
 
-    const content = await renderTemplate('systems/ars/templates/dialogs/dialog-get-attack.hbs', {
-        flavor,
-        defmod,
-        CONFIG,
-        defaultRollMode,
-        weapon,
-    });
+    const content = await foundry.applications.handlebars.foundry.applications.handlebars.renderTemplate(
+        'systems/ars/templates/dialogs/dialog-get-attack.hbs',
+        {
+            flavor,
+            defmod,
+            CONFIG,
+            defaultRollMode,
+            weapon,
+        }
+    );
 
     return new Promise((resolve) => {
         let dialog = new foundry.applications.api.DialogV2({
@@ -529,12 +544,15 @@ export async function getDamage(
         if (mod) defmod = mod;
     }
 
-    const content = await renderTemplate('systems/ars/templates/dialogs/dialog-get-damage.hbs', {
-        flavor,
-        defmod,
-        CONFIG,
-        defaultRollMode,
-    });
+    const content = await foundry.applications.handlebars.foundry.applications.handlebars.renderTemplate(
+        'systems/ars/templates/dialogs/dialog-get-damage.hbs',
+        {
+            flavor,
+            defmod,
+            CONFIG,
+            defaultRollMode,
+        }
+    );
 
     return new Promise((resolve) => {
         let dialog = new foundry.applications.api.DialogV2({
@@ -608,16 +626,19 @@ export async function getInitiative(
         if (mod) defmod = mod;
         // casting = situationalDice[title.slugify({ strict: true })].casting;
     }
-    const content = await renderTemplate('systems/ars/templates/dialogs/dialog-initiative-modifier.hbs', {
-        flavor,
-        question,
-        defmod,
-        casting,
-        CONFIG,
-        actionText: options?.actionText,
-        usePower: options?.usePower,
-        defaultRollMode,
-    });
+    const content = await foundry.applications.handlebars.foundry.applications.handlebars.renderTemplate(
+        'systems/ars/templates/dialogs/dialog-initiative-modifier.hbs',
+        {
+            flavor,
+            question,
+            defmod,
+            casting,
+            CONFIG,
+            actionText: options?.actionText,
+            usePower: options?.usePower,
+            defaultRollMode,
+        }
+    );
 
     return new Promise((resolve) => {
         new foundry.applications.api.DialogV2({

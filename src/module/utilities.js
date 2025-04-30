@@ -1160,10 +1160,13 @@ export function chatMessagePrivate(
  * @param {*} roll
  */
 export async function chatMessageForSideVSideInitiative(speaker, title, roll) {
-    const content = await renderTemplate('systems/ars/templates/chat/parts/chatCard-sidevside-roll.hbs', {
-        title,
-        roll,
-    });
+    const content = await foundry.applications.handlebars.foundry.applications.handlebars.renderTemplate(
+        'systems/ars/templates/chat/parts/chatCard-sidevside-roll.hbs',
+        {
+            title,
+            roll,
+        }
+    );
 
     let chatData = {
         title: title,
@@ -1250,7 +1253,7 @@ export async function getPackItems(objectType = 'Item', isGM = false) {
 
         // Set up progress tracking
         const maxPacks = allItemPacks.length;
-        SceneNavigation.displayProgressBar({
+        foundry.applications.ui.SceneNavigation.displayProgressBar({
             label: `${game.i18n.localize('ARS.loadingItemBrowser')}`,
             pct: 1,
         });
@@ -1264,7 +1267,7 @@ export async function getPackItems(objectType = 'Item', isGM = false) {
                     // Throttle UI updates (every 10 packs)
                     if (packIndex % 10 === 0 || packIndex === maxPacks - 1) {
                         const percent = Math.min(((packIndex + 1) / maxPacks) * 100, 99).toFixed(0);
-                        SceneNavigation.displayProgressBar({
+                        foundry.applications.ui.SceneNavigation.displayProgressBar({
                             label: `${game.i18n.localize('ARS.loadingItemBrowser')}: ${pack.title}`,
                             pct: percent,
                         });
@@ -1281,7 +1284,7 @@ export async function getPackItems(objectType = 'Item', isGM = false) {
         ).flat(); // Flatten the array of arrays
 
         // Final progress update
-        SceneNavigation.displayProgressBar({
+        foundry.applications.ui.SceneNavigation.displayProgressBar({
             label: `${game.i18n.localize('ARS.loadingItemBrowser')}`,
             pct: 100,
         });
@@ -2958,12 +2961,12 @@ export async function updateActorSpellsFromSources(actor) {
             // If there is exactly one match, update the spell directly
             updateSpell(spell, matches[0].item);
         }
-        SceneNavigation.displayProgressBar({
+        foundry.applications.ui.SceneNavigation.displayProgressBar({
             label: `Updating spell ${spell.name}`,
             pct: Math.round((loopCount * 100) / loopTotal),
         });
     }
-    SceneNavigation.displayProgressBar({ label: 'Updating spells', pct: 100 });
+    foundry.applications.ui.SceneNavigation.displayProgressBar({ label: 'Updating spells', pct: 100 });
     ui.notifications.notify(`Update complete.`);
 }
 
@@ -3061,12 +3064,12 @@ export async function updateActorPowersFromSources(actor) {
             // If there is exactly one match, update the power directly
             updatePower(power, matches[0].item);
         }
-        SceneNavigation.displayProgressBar({
+        foundry.applications.ui.SceneNavigation.displayProgressBar({
             label: `Updating power ${power.name}`,
             pct: Math.round((loopCount * 100) / loopTotal),
         });
     }
-    SceneNavigation.displayProgressBar({ label: 'Updating powers', pct: 100 });
+    foundry.applications.ui.SceneNavigation.displayProgressBar({ label: 'Updating powers', pct: 100 });
     ui.notifications.notify(`Update complete.`);
 }
 
@@ -3497,7 +3500,9 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                 } = effect;
 
                 // Enrich description HTML
-                const enrichedDescription = await TextEditor.enrichHTML(description, { async: true });
+                const enrichedDescription = await foundry.applications.ux.TextEditor.implementation.enrichHTML(description, {
+                    async: true,
+                });
                 const durationDisplay = renderDuration(duration);
 
                 tooltipContent += `
@@ -3695,7 +3700,10 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                     _img = img;
 
                     // description
-                    const enrichedDescription = await TextEditor.enrichHTML(description, { async: true });
+                    const enrichedDescription = await foundry.applications.ux.TextEditor.implementation.enrichHTML(
+                        description,
+                        { async: true }
+                    );
 
                     // duration
                     const durationDisplay = renderDuration(duration);
@@ -3717,7 +3725,10 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                     const { description = '', features = {} } = system;
                     const { ability = 'N/A', formula = 'N/A' } = features;
                     const target = infoItem.find('.target-info').html() || 'N/A';
-                    const enrichedDescription = await TextEditor.enrichHTML(description, { async: true });
+                    const enrichedDescription = await foundry.applications.ux.TextEditor.implementation.enrichHTML(
+                        description,
+                        { async: true }
+                    );
 
                     _name = name;
                     _img = img;
@@ -3764,8 +3775,13 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                     attack.range = attack.range || { short: '', medium: '', long: '' };
 
                     const playerHide = !system.attributes?.identified && !game.user.isGM;
-                    const enrichedDescription = await TextEditor.enrichHTML(description, { async: true });
-                    const enrichedGMText = await TextEditor.enrichHTML(dmonlytext, { async: true });
+                    const enrichedDescription = await foundry.applications.ux.TextEditor.implementation.enrichHTML(
+                        description,
+                        { async: true }
+                    );
+                    const enrichedGMText = await foundry.applications.ux.TextEditor.implementation.enrichHTML(dmonlytext, {
+                        async: true,
+                    });
 
                     _name = playerHide ? alias : name;
                     _img = img;

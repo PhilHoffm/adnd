@@ -16,157 +16,233 @@ export class ImportManager {
     }
 
     static addImportActorButton(app, html) {
-        // console.log("import-tools.js addImportFromStatblockButton", { app, html })
-        if (game.user.isGM && app.id == 'actors') {
-            const flexBlock = $(`<div class='npc-import-buttons' style='display: flex;flex-direction: row;'>` + `</div>`);
-            html.find('.header-actions').append(flexBlock);
+        if (!game.user.isGM || app.id !== 'actors') return;
 
-            const statblockImportButton = $(
-                `<button class='import-manager' data-tooltip='Import NPC by statblock'> ` +
-                    `<i class='fas fa-user-plus'></i>` +
-                    `Import Statblock` +
-                    `</button>`
-            );
+        const $html = $(html);
 
-            statblockImportButton.click(function (env) {
-                // console.log("import-tools.js addImportFromStatblockButton", { env })
-                ImportManager.showImportFromStatblock();
-            });
-
-            // html.find(".header-actions").append(statblockImportButton);
-            html.find('.npc-import-buttons').prepend(statblockImportButton);
-
-            const npctextbutton = $(
-                `<button class='import-manager' data-tooltip='Import NPC by text'> ` +
-                    `<i class='fas fa-user-plus'></i>` +
-                    `Import NPCText` +
-                    `</button>`
-            );
-
-            npctextbutton.click(function (env) {
-                // console.log("import-tools.js addImportFromNPCTextButton", { env })
-                ImportManager.showImportFromNPCtext();
-            });
-
-            // html.find(".header-actions").append(npctextbutton);
-            html.find('.npc-import-buttons').prepend(npctextbutton);
+        // Find the header action button bar (safe target)
+        const $headerActions = $html.find('.header-actions.action-buttons');
+        if (!$headerActions.length) {
+            console.warn('ImportActorButton: Cannot find .header-actions.action-buttons');
+            return;
         }
+
+        // Create container for import buttons
+        const $importContainer = $(`
+            <div class='npc-import-buttons' style='display: flex; flex-direction: row; gap: 4px;'></div>
+        `);
+        $headerActions.append($importContainer);
+
+        // Statblock Import Button
+        const $statblockButton = $(`
+            <button class='import-manager' data-tooltip='Import NPC by statblock'>
+                <i class='fas fa-user-plus'></i> Import Statblock
+            </button>
+        `);
+
+        $statblockButton.on('click', () => {
+            ImportManager.showImportFromStatblock();
+        });
+
+        // NPC Text Import Button
+        const $npcTextButton = $(`
+            <button class='import-manager' data-tooltip='Import NPC by text'>
+                <i class='fas fa-user-plus'></i> Import NPCText
+            </button>
+        `);
+
+        $npcTextButton.on('click', () => {
+            ImportManager.showImportFromNPCtext();
+        });
+
+        // Add buttons to container
+        $importContainer.append($npcTextButton, $statblockButton);
     }
 
+    /**
+     *
+     * Import Actor (by text or block)
+     *
+     * @param {*} app
+     * @param {*} html
+     * @returns
+     */
+    static addImportActorButton(app, html) {
+        if (!game.user.isGM || app.id !== 'actors') return;
+
+        const $html = $(html);
+
+        // Find the <search> element to insert before it
+        const $search = $html.find('search');
+        if (!$search.length) {
+            console.warn('ImportActorButton: <search> element not found');
+            return;
+        }
+
+        // Create a flex container with full width and gap between buttons
+        const $buttonContainer = $(`
+        <div class="header-actions action-buttons flexrow npc-import-buttons" style="margin: 0.25rem 0 0.5rem 0; gap: 0.5rem;">
+        </div>
+    `);
+
+        // Statblock Import Button
+        const $statblockButton = $(`
+        <button class="import-manager create-entry" data-tooltip="Import NPC by statblock" style="flex: 1;">
+            <i class="fas fa-user-plus"></i> Import Statblock
+        </button>
+    `).on('click', () => {
+            ImportManager.showImportFromStatblock();
+        });
+
+        // NPC Text Import Button
+        const $npcTextButton = $(`
+        <button class="import-manager create-entry" data-tooltip="Import NPC by text" style="flex: 1;">
+            <i class="fas fa-user-plus"></i> Import NPCText
+        </button>
+    `).on('click', () => {
+            ImportManager.showImportFromNPCtext();
+        });
+
+        // Add both buttons to the container
+        $buttonContainer.append($statblockButton, $npcTextButton);
+
+        // Insert the container before the search bar
+        $search.before($buttonContainer);
+    }
+
+    /**
+     *
+     * Import Table by text
+     *
+     * 0-1 Something
+     * 2-10 Something
+     * 11-100 Something
+     *
+     * @param {*} app
+     * @param {*} html
+     * @returns
+     */
     static addImportTableButton(app, html) {
-        // console.log('import-tools.js addImportTableButton', { app, html });
-        if (game.user.isGM && app.id == 'tables') {
-            const flexBlock = $(`<div class='table-import-buttons' style='display: flex;flex-direction: row;'>` + `</div>`);
-            html.find('.header-actions').append(flexBlock);
+        if (!game.user.isGM || app.id !== 'tables') return;
 
-            const importButton = $(
-                `<button class='import-manager' data-tooltip='Import Table From Text'> ` +
-                    `<i class='fas fa-user-plus'></i>` +
-                    `Import Table` +
-                    `</button>`
-            );
+        const $html = $(html);
+        const $search = $html.find('search');
 
-            importButton.click(function (env) {
-                function wrapDiceRolls(text) {
-                    return text.replace(/\b(\d+d\d+)\b/gi, '[[/roll $1]]');
-                }
-                // Create a dialog for user input
-                let d = new Dialog({
-                    title: 'Create Custom Table',
-                    content: `
-                    <form>
-                        <div class="form-group">
-                            <label>Table Name:</label>
-                            <input type="text" id="table-name" name="table-name" placeholder="Enter table name" style="width: 100%;"/>
+        if (!$search.length) {
+            console.warn('ImportTableButton: <search> element not found.');
+            return;
+        }
+
+        // Use existing container if available
+        let $buttonContainer = $html.find('.table-import-buttons');
+        if (!$buttonContainer.length) {
+            $buttonContainer = $(`
+            <div class="header-actions action-buttons flexrow table-import-buttons" style="margin: 0.25rem 0 0.5rem 0; gap: 0.5rem;"></div>
+        `);
+            $search.before($buttonContainer);
+        }
+
+        // Create the import button
+        const $importButton = $(`
+        <button class="import-manager create-entry" data-tooltip="Import Table From Text" style="flex: 1;">
+            <i class="fas fa-user-plus"></i> Import Table
+        </button>
+    `);
+
+        $importButton.on('click', function () {
+            function wrapDiceRolls(text) {
+                return text.replace(/\b(\d+d\d+)\b/gi, '[[/roll $1]]');
+            }
+
+            const dialog = new Dialog({
+                title: 'Create Custom Table',
+                content: `
+                <form>
+                    <div class="form-group">
+                        <label>Table Name:</label>
+                        <input type="text" name="table-name" placeholder="Enter table name" style="width: 100%;"/>
+                    </div>
+                    <div class="form-group">
+                        <label>Table Text:</label>
+                        <div class="notes">
+                            <div>01-08 Result Text</div>
+                            <div>09-20 Other Text result</div>
                         </div>
-                        <div class="form-group">
-                            <label>
-                                <div class="flexrow">
-                                    <div>Table Text:<div>
-                                    <div>01-08 Result Text</div>
-                                    <div>09-20 Other Text result</div>
-                                </div>
-                            </label>
-                            <textarea id="table-text" name="table-text" rows="10" style="width: 100%;"></textarea>
-                        </div>
-                    </form>
-                    `,
-                    buttons: {
-                        create: {
-                            icon: '<i class="fas fa-check"></i>',
-                            label: 'Create Table',
-                            callback: async (html) => {
-                                const tableName = html.find('[name="table-name"]').val().trim();
-                                const tableInput = html.find('[name="table-text"]').val().trim();
+                        <textarea name="table-text" rows="10" style="width: 100%;"></textarea>
+                    </div>
+                </form>
+            `,
+                buttons: {
+                    create: {
+                        icon: '<i class="fas fa-check"></i>',
+                        label: 'Create Table',
+                        callback: async (html) => {
+                            const tableName = html.find('[name="table-name"]').val().trim();
+                            const tableInput = html.find('[name="table-text"]').val().trim();
 
-                                if (!tableName || !tableInput) {
-                                    ui.notifications.error('Please provide both a table name and input!');
-                                    return;
-                                }
+                            if (!tableName || !tableInput) {
+                                ui.notifications.error('Please provide both a table name and input!');
+                                return;
+                            }
 
-                                // Check if a table with the given name already exists
-                                let rollTable = game.tables.find((t) => t.name === tableName);
-                                if (!rollTable) {
-                                    rollTable = await RollTable.create({ name: tableName });
-                                }
+                            let rollTable = game.tables.find((t) => t.name === tableName);
+                            if (!rollTable) {
+                                rollTable = await RollTable.create({ name: tableName });
+                            }
 
-                                const tableEntries = tableInput
-                                    .split('\n')
-                                    .map((line) => {
-                                        const firstTab = line.search(/\s/);
-                                        if (firstTab === -1) {
-                                            ui.notifications.warn(`Skipping malformed line: "${line}"`);
-                                            return null; // Skip malformed lines
-                                        }
+                            const tableEntries = tableInput
+                                .split('\n')
+                                .map((line) => {
+                                    const firstSpace = line.search(/\s/);
+                                    if (firstSpace === -1) {
+                                        ui.notifications.warn(`Skipping malformed line: "${line}"`);
+                                        return null;
+                                    }
 
-                                        // Split range and description
-                                        let rangePart = line.substring(0, firstTab).trim();
-                                        const description = line.substring(firstTab + 1).trim();
+                                    let rangePart = line.substring(0, firstSpace).trim();
+                                    const description = line.substring(firstSpace + 1).trim();
 
-                                        // Handle range (e.g., 1–3 or 1-3)
-                                        let rangeStart, rangeEnd;
-                                        // Normalize en-dash or em-dash to hyphen
-                                        rangePart = rangePart.replace(/[\u2013\u2014]/g, '-');
-                                        const dashIndex = rangePart.indexOf('-');
-                                        if (dashIndex > -1) {
-                                            rangeStart = parseInt(rangePart.substring(0, dashIndex).trim());
-                                            rangeEnd = parseInt(rangePart.substring(dashIndex + 1).trim());
-                                        } else {
-                                            rangeStart = rangeEnd = parseInt(rangePart.trim());
-                                        }
+                                    rangePart = rangePart.replace(/[\u2013\u2014]/g, '-');
+                                    const dashIndex = rangePart.indexOf('-');
 
-                                        return {
-                                            type: 0, // Text entry
-                                            text: wrapDiceRolls(description),
-                                            weight: 1, // Default weight
-                                            range: [rangeStart, rangeEnd],
-                                        };
-                                    })
-                                    .filter((entry) => entry !== null);
+                                    let rangeStart, rangeEnd;
+                                    if (dashIndex > -1) {
+                                        rangeStart = parseInt(rangePart.slice(0, dashIndex).trim());
+                                        rangeEnd = parseInt(rangePart.slice(dashIndex + 1).trim());
+                                    } else {
+                                        rangeStart = rangeEnd = parseInt(rangePart);
+                                    }
 
-                                // Update RollTable
-                                await rollTable.update({ results: [] }); // Clear existing results
-                                for (const entry of tableEntries) {
-                                    await rollTable.createEmbeddedDocuments('TableResult', [entry]);
-                                }
+                                    return {
+                                        type: 0,
+                                        text: wrapDiceRolls(description),
+                                        weight: 1,
+                                        range: [rangeStart, rangeEnd],
+                                    };
+                                })
+                                .filter((e) => e !== null);
 
-                                ui.notifications.info(`RollTable "${tableName}" has been created or updated!`);
-                                rollTable.sheet.render(true); // Open the RollTable sheet
-                            },
-                        },
-                        cancel: {
-                            icon: '<i class="fas fa-times"></i>',
-                            label: 'Cancel',
+                            await rollTable.update({ results: [] });
+                            for (const entry of tableEntries) {
+                                await rollTable.createEmbeddedDocuments('TableResult', [entry]);
+                            }
+
+                            ui.notifications.info(`RollTable "${tableName}" has been created or updated!`);
+                            rollTable.sheet.render(true);
                         },
                     },
-                });
-
-                d.render(true);
+                    cancel: {
+                        icon: '<i class="fas fa-times"></i>',
+                        label: 'Cancel',
+                    },
+                },
             });
 
-            // html.find(".header-actions").append(statblockImportButton);
-            html.find('.table-import-buttons').prepend(importButton);
-        }
+            dialog.render(true);
+        });
+
+        // Add the import button to the container
+        $buttonContainer.append($importButton);
     }
 } // end ImportManager
 

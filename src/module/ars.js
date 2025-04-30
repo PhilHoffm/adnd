@@ -13,13 +13,15 @@ import { ARSAction, ARSActionGroup } from './action/action.js';
 import { ARSCombatTracker, ARSCombat } from './combat/combatTracker.js';
 import { CombatManager } from './combat/combat.js';
 import { ARSPsionics } from './psionics/psionics.js';
-import { PartySidebar } from './sidebar/party.js';
+// v13 need to update for this PartySidebar
+// import { PartySidebar } from './sidebar/party.js';
 import { ARSToken, ARSTokenDocument, ARSTokenLayer } from './token/token.js';
 
 import {
     ARSRollTable,
     ARSCombatant,
-    ARSPermissionControl,
+    // v13 need to update for this ARSPermissionControl
+    // ARSPermissionControl,
     ARSJournalDirectory,
     ARSRollTableDirectory,
     ARSItemDirectory,
@@ -96,7 +98,8 @@ Hooks.once('init', async function () {
             ARSNPCSheet,
             ARSLootableSheet,
             ARSCombatant,
-            ARSPermissionControl,
+            // v13 need to update for this ARSPermissionControl
+            // ARSPermissionControl,
             // ARSFolder,
             ARSActiveEffectConfig,
             ARSJournalSheet,
@@ -233,7 +236,7 @@ Hooks.once('init', async function () {
     //  */
     CONFIG.ChatMessage = {
         documentClass: ARSChatMessage,
-        collection: Messages,
+        collection: foundry.documents.collections.ChatMessages,
         template: 'systems/ars/templates/chat/chat-message.hbs',
         sidebarIcon: 'fas fa-comments',
         batchSize: 100,
@@ -249,7 +252,7 @@ Hooks.once('init', async function () {
     CONFIG.ui.tables = ARSRollTableDirectory;
     CONFIG.ui.playlists = ARSPlaylistDirectory;
     CONFIG.ui.compendium = ARSCompendiumDirectory;
-    CONFIG.ui.party = PartySidebar;
+    // CONFIG.ui.party = PartySidebar;
     CONFIG.Tile.objectClass = ARSTile;
     CONFIG.Tile.documentClass = ARSTileDocument;
     CONFIG.Tile.hudClass = ARSTileHUD;
@@ -257,7 +260,7 @@ Hooks.once('init', async function () {
     // CONFIG.Folder.documentClass = ARSFolder;
     // this overrides/extends the PermissionControl app class, we
     // do subfolder permission settings with this.
-    DocumentOwnershipConfig = ARSPermissionControl;
+    // DocumentOwnershipConfig = ARSPermissionControl;
 
     // Register System Settings
     registerSystemSettings();
@@ -294,43 +297,45 @@ Hooks.once('init', async function () {
     CONFIG.debug.hooks = CONFIG.ARS.settings.debugMode;
 
     // Register sheet application classes
-    Actors.unregisterSheet('core', ActorSheet);
+    foundry.documents.collections.Actors.unregisterSheet('core', foundry.appv1.sheets.ActorSheet);
     // Actors.registerSheet("ars", ARSActorSheet, { makeDefault: true });
-    Actors.registerSheet('ars', ARSCharacterSheet, {
+    foundry.documents.collections.Actors.registerSheet('ars', ARSCharacterSheet, {
         types: ['character'],
         makeDefault: true,
         label: 'ARS.sheet.actor.character',
     });
-    Actors.registerSheet('ars', ARSNPCSheet, {
+    foundry.documents.collections.Actors.registerSheet('ars', ARSNPCSheet, {
         types: ['npc'],
         makeDefault: true,
         label: 'ARS.sheet.actor.npc',
     });
-    Actors.registerSheet('ars', ARSLootableSheet, {
+    foundry.documents.collections.Actors.registerSheet('ars', ARSLootableSheet, {
         types: ['lootable'],
         makeDefault: true,
         label: 'ARS.sheet.actor.lootable',
     });
-    Actors.registerSheet('ars', ARSMerchantSheet, {
+    foundry.documents.collections.Actors.registerSheet('ars', ARSMerchantSheet, {
         types: ['merchant'],
         makeDefault: true,
         label: 'ARS.sheet.actor.merchant',
     });
 
-    Items.unregisterSheet('core', ItemSheet);
-    Items.registerSheet('ars', ARSItemSheet, { makeDefault: true });
+    foundry.documents.collections.Items.unregisterSheet('core', foundry.appv1.sheets.ItemSheet);
+    foundry.documents.collections.Items.registerSheet('ars', ARSItemSheet, { makeDefault: true });
 
-    DocumentSheetConfig.registerSheet(TokenDocument, 'ars', ARSTokenConfig, { makeDefault: true });
-    DocumentSheetConfig.registerSheet(ActiveEffect, 'ars', ARSActiveEffectConfig, { makeDefault: true });
-    DocumentSheetConfig.registerSheet(RollTable, 'ars', ARSRollTableConfig, { makeDefault: true });
+    foundry.applications.apps.DocumentSheetConfig.registerSheet(TokenDocument, 'ars', ARSTokenConfig, { makeDefault: true });
+    foundry.applications.apps.DocumentSheetConfig.registerSheet(ActiveEffect, 'ars', ARSActiveEffectConfig, {
+        makeDefault: true,
+    });
+    foundry.applications.apps.DocumentSheetConfig.registerSheet(RollTable, 'ars', ARSRollTableConfig, { makeDefault: true });
 
     // DocumentSheetConfig.registerSheet(ActiveEffect, "ars", ARSActiveEffect, {
     //   makeDefault: true,
     //   label: "ARS.ActiveEffect"
     // });
 
-    DocumentSheetConfig.unregisterSheet(JournalEntry, 'core', JournalSheet);
-    DocumentSheetConfig.registerSheet(JournalEntry, 'ars', ARSJournalSheet, { makeDefault: true });
+    foundry.applications.apps.DocumentSheetConfig.unregisterSheet(JournalEntry, 'core', foundry.appv1.sheets.JournalSheet);
+    foundry.applications.apps.DocumentSheetConfig.registerSheet(JournalEntry, 'ars', ARSJournalSheet, { makeDefault: true });
 
     //include ruleset specific statusEffects
     // variant specific status effects

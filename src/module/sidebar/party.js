@@ -74,7 +74,7 @@ export function addPartyTab(app, html) {
  */
 export class PartySidebar extends SidebarTab {
     constructor(options = {}) {
-        super(options);
+        // super(options);
         this.initialized = false;
         if (ui.sidebar) ui.sidebar.tabs.party = this;
         // if (!this.popOut) game.party.apps.push(this);
@@ -933,9 +933,12 @@ export class PartySidebar extends SidebarTab {
      * @returns
      */
     async getTimePassage(title, options = {}) {
-        const content = await renderTemplate('systems/ars/templates/dialogs/dialog-getTimePassage.hbs', {
-            CONFIG,
-        });
+        const content = await foundry.applications.handlebars.renderTemplate(
+            'systems/ars/templates/dialogs/dialog-getTimePassage.hbs',
+            {
+                CONFIG,
+            }
+        );
 
         const _onDialogSubmit = (html) => {
             const form = html[0].querySelector('form');
@@ -1002,12 +1005,15 @@ export class PartySidebar extends SidebarTab {
         // const characterList = game.actors;
         // console.log('party.js _getCharacter', { characterList });
 
-        const content = await renderTemplate('systems/ars/templates/sidebar/party-dialog-addmember.hbs', {
-            text,
-            title,
-            characterList,
-            CONFIG,
-        });
+        const content = await foundry.applications.handlebars.renderTemplate(
+            'systems/ars/templates/sidebar/party-dialog-addmember.hbs',
+            {
+                text,
+                title,
+                characterList,
+                CONFIG,
+            }
+        );
 
         return new Promise((resolve) => {
             new Dialog(

@@ -8,7 +8,7 @@ import * as utilitiesManager from './utilities.js';
 import { ARSRollAttack, ARSRollDamage } from './dice/rolls.js';
 import { CombatManager } from './combat/combat.js';
 import { ARSPsionics } from './psionics/psionics.js';
-import { ARSRequestedRolls } from './sidebar/party.js';
+// import { ARSRequestedRolls } from './sidebar/party.js';
 
 /**
  *

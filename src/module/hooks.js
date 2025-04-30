@@ -17,7 +17,7 @@ import * as combatTracker from './combat/combatTracker.js';
 import * as initLibrary from './library.js';
 import * as encounterManager from './data-models/items/encounter.js';
 import * as debug from './debug.js';
-import { addPartyTab } from './sidebar/party.js';
+// import { addPartyTab } from './sidebar/party.js';
 import { ARSItemBrowserManager, ARSItemBrowser } from './apps/item-browser.js';
 import { ARSActorBrowserManager, ARSActorBrowser } from './apps/actor-browser.js';
 import { addTradeButton } from './apps/item-trade.js';
@@ -111,10 +111,22 @@ export default function () {
 
         // last thing we do is initiallize the party-tracker bits
 
+        if (game.user.isGM) {
+            ui.controls.controls.tokens.tools.reminderControl = {
+                name: 'clockIcon',
+                order: 99,
+                title: 'Reminder Control',
+                icon: 'fas fa-clock', // FontAwesome clock icon
+                button: true,
+                onClick: () => game.ars.ui.reminderManager.render(true),
+                visible: game.user.isGM,
+            };
+        }
         if (game.user.isDM) {
             migrationChecks();
 
-            game.party.initializePartyTracker();
+            // add back for v13
+            // game.party.initializePartyTracker();
 
             changeLogChecks();
 
@@ -139,20 +151,17 @@ export default function () {
         /**
          * Place the CLOCK icon to manage the "Reminders"
          */
-        if (game.user.isGM) {
-            const tokenControls = controls.find((control) => control.name === 'token');
-
-            if (tokenControls) {
-                tokenControls.tools.push({
-                    name: 'clock-icon',
-                    title: 'Reminder Control',
-                    icon: 'fas fa-clock', // FontAwesome clock icon
-                    button: true,
-                    onClick: () => game.ars.ui.reminderManager.render(true),
-                    visible: true,
-                });
-            }
-        }
+        // if (game.user.isGM) {
+        //     ui.controls.controls.reminderControl = {
+        //         name: 'clockIcon',
+        //         order: 99,
+        //         title: 'Reminder Control',
+        //         icon: 'fas fa-clock', // FontAwesome clock icon
+        //         button: true,
+        //         onClick: () => game.ars.ui.reminderManager.render(true),
+        //         visible: game.user.isGM,
+        //     };
+        // }
         // end reminders
     });
 
@@ -326,22 +335,35 @@ export default function () {
     });
 
     Hooks.on('renderSidebar', (app, html) => {
-        // console.log("hooks.js renderSidebar", { app, html })
         // add the partyTab
-        addPartyTab(app, html);
+        // addPartyTab(app, html);
     });
 
-    Hooks.on('renderSidebarTab', (app, html) => {
-        // console.log("hooks.js renderSidebarTab", { app, html })
-        ARSItemBrowserManager.addItemBrowserButton(app, html);
+    // need v13 version of this now....
+    // Hooks.on('renderSidebarTab', (app, html) => {
+    //     ARSItemBrowserManager.addItemBrowserButton(app, html);
+    //     ARSActorBrowserManager.addActorBrowserButton(app, html);
+    //     ImportManager.addImportActorButton(app, html);
+    //     ImportManager.addImportTableButton(app, html);
+    // });
+    Hooks.on('renderActorDirectory', (app, html, data, options) => {
+        console.log('hooks.js renderActorDirectory', { app, html, data, options });
         ARSActorBrowserManager.addActorBrowserButton(app, html);
         ImportManager.addImportActorButton(app, html);
+    });
+    Hooks.on('renderItemDirectory', (app, html, data, options) => {
+        console.log('hooks.js renderItemDirectory', { app, html, data, options });
+        ARSItemBrowserManager.addItemBrowserButton(app, html);
+    });
+    Hooks.on('renderRollTableDirectory', (app, html, data, options) => {
+        console.log('hooks.js renderRollTableDirectory', { app, html, data, options });
         ImportManager.addImportTableButton(app, html);
     });
 
-    Hooks.on('renderPlayerList', (app, html) => {
-        // console.log("hooks.js renderPlayerList", { app, html })
-        if (!document.getElementById('trade-request-button')) addTradeButton();
+    // need v13 version of this now...
+    Hooks.on('renderPlayers', (app, html, data, options) => {
+        console.warn('hooks.js renderPlayers', { app, html, data, options });
+        if (!document.getElementById('trade-request-button')) addTradeButton(app, html);
     });
 
     // Hooks.on('renderActorSheet', (app, html, data) => {

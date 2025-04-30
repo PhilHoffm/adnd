@@ -6,43 +6,57 @@ import * as initLibrary from '../library.js';
 
 export class ARSActorBrowserManager {
     static addActorBrowserButton(app, html) {
-        // console.log("actor-browser.js addBrowserButton", { app, html })
-        if (
-            (game.user.isGM && (app.id == 'compendium' || app.id == 'actors')) ||
-            app.id == 'actors-popout' ||
-            app.id == 'compendium-popout'
-        ) {
-            const browserButton = $(
-                `<button class='actor-browser' data-tooltip='Browse Actors'> ` +
-                    `<i class='fas fa-users'></i>` +
-                    `Actor Browser` +
-                    `</button>`
-            );
+        const validIds = ['compendium', 'actors', 'actors-popout', 'compendium-popout'];
+        if (!game.user.isGM || !validIds.includes(app.id)) return;
 
-            browserButton.click(async function (env) {
-                console.log('actor-browser.js browserButton', { env });
-                // const packItems = await utilitiesManager.getPackItems('Item', game.user.isGM);
-                if (game.ars.library?.loadingActors) {
-                    ui.notifications.warn(`Actor browser is still loading pack data...`);
-                    return;
-                } else if (!game?.ars?.library?.packs?.actors) {
-                    ui.notifications.warn(`Actor browser is loading pack data...this could take sometime, please wait.`);
-                    await initLibrary.buildPackActorList();
-                }
-                if (!game.ars.ui.actorbrowser) {
-                    // if (!game?.ars?.library?.packs?.actors)
-                    //     ui.notifications.warn(`Actor browser is loading data...please wait.`);
-                    // return;
-                    game.ars.ui = {
-                        actorbrowser: new ARSActorBrowser(),
-                    };
-                }
-                game.ars.ui.actorbrowser.render(true);
-            });
+        const $html = $(html);
 
-            // html.find(".directory-header").append(browserButton);
-            html.find('.header-search').before(browserButton);
+        // Find the <search> element to place button row before
+        const $search = $html.find('search');
+        if (!$search.length) {
+            console.warn('ActorBrowserButton: <search> element not found');
+            return;
         }
+
+        // Reuse or create the shared button container below header
+        let $buttonContainer = $html.find('.npc-import-buttons');
+        if (!$buttonContainer.length) {
+            $buttonContainer = $(`
+                <div class="header-actions action-buttons flexrow npc-import-buttons" style="margin: 0.25rem 0 0.5rem 0; gap: 0.5rem;">
+                </div>
+            `);
+            $search.before($buttonContainer);
+        }
+
+        // Create the Actor Browser button with flex layout
+        const $browserButton = $(`
+            <button class="actor-browser create-entry" data-tooltip="Browse Actors" style="flex: 1;">
+                <i class="fas fa-users"></i> Actor Browser
+            </button>
+        `);
+
+        $browserButton.on('click', async () => {
+            if (game.ars.library?.loadingActors) {
+                ui.notifications.warn(`Actor browser is still loading pack data...`);
+                return;
+            }
+
+            if (!game?.ars?.library?.packs?.actors) {
+                ui.notifications.warn(`Actor browser is loading pack data...this could take some time, please wait.`);
+                await initLibrary.buildPackActorList();
+            }
+
+            if (!game.ars.ui.actorbrowser) {
+                game.ars.ui = {
+                    actorbrowser: new ARSActorBrowser(),
+                };
+            }
+
+            game.ars.ui.actorbrowser.render(true);
+        });
+
+        // Append button to container
+        $buttonContainer.append($browserButton);
     }
 }
 export class ARSActorBrowser extends Application {

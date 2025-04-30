@@ -8,7 +8,7 @@ import * as debug from '../debug.js';
  * We extend this so we can manipulate the template and add the drag-link
  *
  */
-export class ARSJournalSheet extends JournalSheet {
+export class ARSJournalSheet extends foundry.appv1.sheets.JournalSheet {
     /**
      * Prompt the user with a Dialog for creation of a new JournalEntryPage
      *

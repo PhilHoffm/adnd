@@ -75,61 +75,64 @@ export class ARSCombatant extends Combatant {
  *
  * this will check for children in folder and if exist also set permissions in those
  *
+ *
+ * is this needed in v13? disabled for now to test other things
+ *
  */
-export class ARSPermissionControl extends DocumentOwnershipConfig {
-    async _updateObject(event, formData) {
-        // console.log("overrides.js ARSPermissionControl _updateObject", { event, formData });
-        // console.log("overrides.js ARSPermissionControl _updateObject this.document", this.document);
-        event.preventDefault();
-        if (!game.user.isGM) throw new Error('You do not have the ability to configure permissions.');
-        // Collect user permissions
-        const metaLevels = CONST.DOCUMENT_META_OWNERSHIP_LEVELS;
-        const isFolder = this.document instanceof Folder;
-        const omit = isFolder ? metaLevels.NOCHANGE : metaLevels.DEFAULT;
+// export class ARSPermissionControl extends DocumentOwnershipConfig {
+//     async _updateObject(event, formData) {
+//         // console.log("overrides.js ARSPermissionControl _updateObject", { event, formData });
+//         // console.log("overrides.js ARSPermissionControl _updateObject this.document", this.document);
+//         event.preventDefault();
+//         if (!game.user.isGM) throw new Error('You do not have the ability to configure permissions.');
+//         // Collect user permissions
+//         const metaLevels = CONST.DOCUMENT_META_OWNERSHIP_LEVELS;
+//         const isFolder = this.document instanceof Folder;
+//         const omit = isFolder ? metaLevels.NOCHANGE : metaLevels.DEFAULT;
 
-        const ownershipLevels = {};
-        for (let [user, level] of Object.entries(formData)) {
-            if (level === omit) {
-                delete ownershipLevels[user];
-                continue;
-            }
-            ownershipLevels[user] = level;
-        }
+//         const ownershipLevels = {};
+//         for (let [user, level] of Object.entries(formData)) {
+//             if (level === omit) {
+//                 delete ownershipLevels[user];
+//                 continue;
+//             }
+//             ownershipLevels[user] = level;
+//         }
 
-        const allFolders = (folderDoc) => {
-            console.log('overrides.js ARSPermissionControl', folderDoc.name, { folderDoc });
-            const updates = folderDoc.contents.map((e) => {
-                const ownership = foundry.utils.deepClone(e.ownership);
-                for (let [k, v] of Object.entries(ownershipLevels)) {
-                    if (v === metaLevels.DEFAULT) delete ownership[k];
-                    else ownership[k] = v;
-                    // if (v === -2) delete p[k];
-                    // else p[k] = v;
-                }
-                // return { _id: e.id, permission: p }
-                return { _id: e.id, ownership };
-            });
-            const cls = getDocumentClass(folderDoc.type);
-            cls.updateDocuments(updates, { diff: false, recursive: false, noHook: true });
-            const children = folderDoc?.children;
-            if (children)
-                children.forEach((e) => {
-                    if (e?.folder instanceof Folder) allFolders(e.folder);
-                });
-        };
+//         const allFolders = (folderDoc) => {
+//             console.log('overrides.js ARSPermissionControl', folderDoc.name, { folderDoc });
+//             const updates = folderDoc.contents.map((e) => {
+//                 const ownership = foundry.utils.deepClone(e.ownership);
+//                 for (let [k, v] of Object.entries(ownershipLevels)) {
+//                     if (v === metaLevels.DEFAULT) delete ownership[k];
+//                     else ownership[k] = v;
+//                     // if (v === -2) delete p[k];
+//                     // else p[k] = v;
+//                 }
+//                 // return { _id: e.id, permission: p }
+//                 return { _id: e.id, ownership };
+//             });
+//             const cls = getDocumentClass(folderDoc.type);
+//             cls.updateDocuments(updates, { diff: false, recursive: false, noHook: true });
+//             const children = folderDoc?.children;
+//             if (children)
+//                 children.forEach((e) => {
+//                     if (e?.folder instanceof Folder) allFolders(e.folder);
+//                 });
+//         };
 
-        // Update all documents in a Folder
-        if (this.document instanceof Folder) {
-            return allFolders(this.document);
-        }
+//         // Update all documents in a Folder
+//         if (this.document instanceof Folder) {
+//             return allFolders(this.document);
+//         }
 
-        // Update a single Document
-        // return this.document.update({ permission: perms }, { diff: false, recursive: false, noHook: true });
-        return this.document.update({ ownership: ownershipLevels }, { diff: false, recursive: false, noHook: true });
-    }
-}
+//         // Update a single Document
+//         // return this.document.update({ permission: perms }, { diff: false, recursive: false, noHook: true });
+//         return this.document.update({ ownership: ownershipLevels }, { diff: false, recursive: false, noHook: true });
+//     }
+// }
 
-export class ARSJournalDirectory extends JournalDirectory {
+export class ARSJournalDirectory extends foundry.applications.sidebar.tabs.JournalDirectory {
     // /** @inheritdoc */
     // static get defaultOptions() {
     //     const opts = super.defaultOptions;
@@ -146,7 +149,7 @@ export class ARSJournalDirectory extends JournalDirectory {
     }
 }
 
-export class ARSRollTableDirectory extends RollTableDirectory {
+export class ARSRollTableDirectory extends foundry.applications.sidebar.tabs.RollTableDirectory {
     // /** @inheritdoc */
     // static get defaultOptions() {
     //     const opts = super.defaultOptions;
@@ -167,13 +170,71 @@ export class ARSRollTableDirectory extends RollTableDirectory {
  * to use in chat message view (see it's img)
  */
 export class ARSChatMessage extends ChatMessage {
+    /**
+     *
+     * More stuff they made #private for no reason that I have to
+     * override so I can make one change in getHtml().
+     *
+     * Render HTML for the array of Roll objects included in this message.
+     * @param {boolean} isPrivate   Is the chat message private?
+     * @returns {Promise<string>}   The rendered HTML string
+     */
+    async #renderRollHTML(isPrivate) {
+        let html = '';
+        for (const roll of this.rolls) {
+            html += await roll.render({ isPrivate, message: this });
+        }
+        return html;
+    }
+
+    /**
+     *
+     * Why they made this #private I'll never know but now
+     * I have to also override it to use it.
+     *
+     * Render the inner HTML content for ROLL type messages.
+     * @param {object} messageData      The chat message data used to render the message HTML
+     * @returns {Promise<void>}
+     */
+    async #renderRollContent(messageData) {
+        const data = messageData.message;
+        const renderRolls = async (isPrivate) => {
+            let html = '';
+            for (const r of this.rolls) {
+                html += await r.render({ isPrivate });
+            }
+            return html;
+        };
+
+        // Suppress the "to:" whisper flavor for private rolls
+        if (this.blind || this.whisper.length) messageData.isWhisper = false;
+
+        // Display standard Roll HTML content
+        if (this.isContentVisible) {
+            const el = document.createElement('div');
+            el.innerHTML = data.content; // Ensure the content does not already contain custom HTML
+            if (!el.childElementCount && this.rolls.length) data.content = await this.#renderRollHTML(false);
+        }
+
+        // Otherwise, show "rolled privately" messages for Roll content
+        else {
+            const name = this.author?.name ?? game.i18n.localize('CHAT.UnknownUser');
+            data.flavor = game.i18n.format('CHAT.PrivateRollContent', { user: foundry.utils.escapeHTML(name) });
+            data.content = await renderRolls(true);
+            messageData.alias = name;
+        }
+    }
+
     async getHTML() {
         // const context = await super.getHTML();
         // console.log('overrides.js ARSChatMessage ', { context });
         // return context;
         // Determine some metadata
         const context = this.toObject(false);
-        context.content = await TextEditor.enrichHTML(this.content, { async: true, rollData: this.getRollData() });
+        context.content = await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.content, {
+            async: true,
+            rollData: this.getRollData(),
+        });
         // console.trace('overrides.js ARSChatMessage ', { context }, this);
         const isWhisper = this.whisper.length;
 
@@ -206,7 +267,7 @@ export class ARSChatMessage extends ChatMessage {
 
         // Render message data specifically for ROLL type messages
         if (this.isRoll) {
-            await this._renderRollContent(messageData);
+            await this.#renderRollContent(messageData);
         }
 
         // Define a border color
@@ -215,7 +276,7 @@ export class ARSChatMessage extends ChatMessage {
         }
 
         // Render the chat message
-        let html = await renderTemplate(CONFIG.ChatMessage.template, messageData);
+        let html = await foundry.applications.handlebars.renderTemplate(CONFIG.ChatMessage.template, messageData);
         html = $(html);
 
         // Flag expanded state of dice rolls
@@ -235,7 +296,7 @@ export class ARSChatMessage extends ChatMessage {
     }
 } // end ARSChatMessage
 
-export class ARSChatLog extends ChatLog {
+export class ARSChatLog extends foundry.applications.sidebar.tabs.ChatLog {
     /** @override */
     createPopout() {
         const pop = super.createPopout();
@@ -369,7 +430,7 @@ export class ARSChatLog extends ChatLog {
     //     return context;
     // }
 }
-export class ARSItemDirectory extends ItemDirectory {
+export class ARSItemDirectory extends foundry.applications.sidebar.tabs.ItemDirectory {
     // /** @inheritdoc */
     // static get defaultOptions() {
     //     const opts = super.defaultOptions;
@@ -386,7 +447,7 @@ export class ARSItemDirectory extends ItemDirectory {
     }
 }
 
-export class ARSPlaylistDirectory extends PlaylistDirectory {
+export class ARSPlaylistDirectory extends foundry.applications.sidebar.tabs.PlaylistDirectory {
     // /** @inheritdoc */
     // static get defaultOptions() {
     //     const opts = super.defaultOptions;
@@ -401,7 +462,7 @@ export class ARSPlaylistDirectory extends PlaylistDirectory {
         return pop;
     }
 }
-export class ARSCompendiumDirectory extends CompendiumDirectory {
+export class ARSCompendiumDirectory extends foundry.applications.sidebar.tabs.CompendiumDirectory {
     // /** @inheritdoc */
     // static get defaultOptions() {
     //     const opts = super.defaultOptions;
@@ -547,7 +608,7 @@ export class ARSRollTable extends RollTable {
 /**
  * @override to resize RollTable sheet window
  */
-export class ARSRollTableConfig extends RollTableConfig {
+export class ARSRollTableConfig extends foundry.applications.sheets.RollTableSheet {
     /** @override */
     static get defaultOptions() {
         return foundry.utils.mergeObject(super.defaultOptions, {
@@ -568,7 +629,7 @@ export class ARSRollTableConfig extends RollTableConfig {
     }
 } //ARSRollTableConfig
 
-export class ARSTokenConfig extends TokenConfig {
+export class ARSTokenConfig extends foundry.applications.sheets.TokenConfig {
     /**@override */
     static get defaultOptions() {
         const defaultOpts = super.defaultOptions;
@@ -608,7 +669,7 @@ export class ARSUser extends User {
  * Used to adjust isVisible getter to include checks for Tiles hidden from GM view
  *
  */
-export class ARSTile extends Tile {
+export class ARSTile extends foundry.canvas.placeables.Tile {
     /**
      * Is this Tile currently visible on the Canvas?
      * @type {boolean}
@@ -631,7 +692,7 @@ export class ARSTile extends Tile {
  *
  * Used to adjust TileHUD to include the ability to hide tile from GM
  */
-export class ARSTileHUD extends TileHUD {
+export class ARSTileHUD extends foundry.applications.hud.TileHUD {
     static get defaultOptions() {
         return foundry.utils.mergeObject(super.defaultOptions, {
             template: 'systems/ars/templates/hud/tile-hud.hbs', // Path to our custom HUD

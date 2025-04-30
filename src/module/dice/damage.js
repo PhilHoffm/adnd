@@ -511,7 +511,10 @@ export class ARSDamage {
             game: game,
         };
 
-        const content = await renderTemplate('systems/ars/templates/chat/parts/chatCard-healthAdjust.hbs', cardData);
+        const content = await foundry.applications.handlebars.renderTemplate(
+            'systems/ars/templates/chat/parts/chatCard-healthAdjust.hbs',
+            cardData
+        );
 
         let whisperTargets = undefined;
         if (whisperActors) {

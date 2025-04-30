@@ -743,125 +743,6 @@ option[value=pspattack],
   text-align: right;
 }
 
-.flex-text-center {
-  text-align: center;
-  padding: 0;
-  font-weight: normal;
-}
-
-.flexrowtrunc {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.flexrowtrunc > * {
-  flex: 1;
-}
-
-.flex-center {
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-}
-
-.flex-between {
-  justify-content: space-between;
-}
-
-/* ----------------------------------------- */
-/*  Flexbox                                  */
-/* ----------------------------------------- */
-.flexrow {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-}
-.flexrow > * {
-  flex: 1;
-}
-.flexrow .flex1 {
-  flex: 1;
-}
-.flexrow .flex2 {
-  flex: 2;
-}
-.flexrow .flex3 {
-  flex: 3;
-}
-.flexrow .flex4 {
-  flex: 4;
-}
-.flexrow .flex5 {
-  flex: 5;
-}
-.flexrow .flex6 {
-  flex: 6;
-}
-.flexrow .flexshrink0 {
-  flex-shrink: 0;
-}
-.flexrow .flexshrink1 {
-  flex-shrink: 1;
-}
-.flexrow .flexshrink2 {
-  flex-shrink: 2;
-}
-.flexrow .flexshrink3 {
-  flex-shrink: 3;
-}
-.flexrow .flexshrink4 {
-  flex-shrink: 4;
-}
-.flexrow .flexshrink5 {
-  flex-shrink: 5;
-}
-.flexrow .text-trunc {
-  flex-shrink: 0;
-  min-width: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.flexcol {
-  display: flex;
-  flex-direction: column;
-  flex-wrap: nowrap;
-}
-.flexcol > * {
-  flex: 1;
-}
-.flexcol .flex1 {
-  flex: 1;
-}
-.flexcol .flex2 {
-  flex: 2;
-}
-.flexcol .flex3 {
-  flex: 3;
-}
-.flexcol .flex4 {
-  flex: 4;
-}
-.flexcol .flex5 {
-  flex: 5;
-}
-.flexcol .flex6 {
-  flex: 6;
-}
-.flexcol .text-trunc {
-  flex-shrink: 0;
-  min-width: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
 /* Styles limited to ars sheets */
 .memorization-slot {
   font-size: 1em;
@@ -3975,7 +3856,8 @@ th.npc-data-label {
   color: white;
   background: #5e758d;
 }
-.chat-message .window-content .spell-card .grid-container, .chat-message .window-content .power-card .grid-container,
+.chat-message .window-content .spell-card .grid-container,
+.chat-message .window-content .power-card .grid-container,
 .chat-message .message-content .spell-card .grid-container,
 .chat-message .message-content .power-card .grid-container,
 .app.window-app.ars .window-content .spell-card .grid-container,
@@ -3988,7 +3870,8 @@ th.npc-data-label {
   padding: 1px;
   width: 100%;
 }
-.chat-message .window-content .spell-card .grid-item, .chat-message .window-content .power-card .grid-item,
+.chat-message .window-content .spell-card .grid-item,
+.chat-message .window-content .power-card .grid-item,
 .chat-message .message-content .spell-card .grid-item,
 .chat-message .message-content .power-card .grid-item,
 .app.window-app.ars .window-content .spell-card .grid-item,
@@ -4001,7 +3884,8 @@ th.npc-data-label {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.chat-message .window-content .spell-card .spell-title, .chat-message .window-content .power-card .spell-title,
+.chat-message .window-content .spell-card .spell-title,
+.chat-message .window-content .power-card .spell-title,
 .chat-message .message-content .spell-card .spell-title,
 .chat-message .message-content .power-card .spell-title,
 .app.window-app.ars .window-content .spell-card .spell-title,

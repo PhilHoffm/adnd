@@ -11,7 +11,7 @@ import * as dialogManager from '../dialog.js';
  * Extend the basic ItemSheet with some very simple modifications
  * @extends {ItemSheet}
  */
-export class ARSItemSheet extends ItemSheet {
+export class ARSItemSheet extends foundry.appv1.sheets.ItemSheet {
     constructor(...args) {
         super(...args);
         switch (this.object.type) {
@@ -139,8 +139,13 @@ export class ARSItemSheet extends ItemSheet {
             system: baseData.item.system,
             config: CONFIG.ARS,
             const: CONST,
-            enrichedDMOnly: await TextEditor.enrichHTML(this.object.system.dmonlytext, { async: true }), //secrets: this?.actor?.isOwner,rollData: this.object.getRollData(),
-            enrichedBiography: await TextEditor.enrichHTML(this.object.system.description, { async: true }), //secrets: this?.actor?.isOwner,rollData: this.object.getRollData(),
+            enrichedDMOnly: await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.object.system.dmonlytext, {
+                async: true,
+            }), //secrets: this?.actor?.isOwner,rollData: this.object.getRollData(),
+            enrichedBiography: await foundry.applications.ux.TextEditor.implementation.enrichHTML(
+                this.object.system.description,
+                { async: true }
+            ), //secrets: this?.actor?.isOwner,rollData: this.object.getRollData(),
             actor: this.item.actor,
 
             // weaponVarmor0: ARS.weaponVarmor[0],

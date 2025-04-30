@@ -400,7 +400,8 @@
             }
         }
 
-        .spell-card, .power-card {
+        .spell-card,
+        .power-card {
             .grid-container {
                 display: inline-grid;
                 grid-template-columns: auto auto;

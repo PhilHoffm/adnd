@@ -5,36 +5,87 @@ import * as debug from '../debug.js';
 import * as initLibrary from '../library.js';
 
 export class ARSItemBrowserManager {
+    // static addItemBrowserButton(app, html) {
+    //     // console.log('item-browser.js addBrowserButton', { app, html });
+    //     if (app.id == 'compendium' || app.id == 'items' || app.id == 'items-popout' || app.id == 'compendium-popout') {
+    //         const browserButton = $(
+    //             `<button class='item-browser' data-tooltip='Browse Items'> ` +
+    //                 `<i class='fas fa-shopping-basket'></i>` +
+    //                 `Item Browser` +
+    //                 `</button>`
+    //         );
+
+    //         browserButton.click(function (env) {
+    //             console.log('item-browser.js browserButton', { env });
+    //             if (!game.ars.ui.itembrowser) {
+    //                 ui.notifications.warn(`Item browser is loading data...please wait.`);
+    //                 // return;
+    //                 game.ars.ui = {
+    //                     itembrowser: new ARSItemBrowser(),
+    //                 };
+    //             }
+    //             if (game.ars.ui?.itembrowser._getTargetOfItem()) {
+    //                 game.ars.ui.itembrowser.render(true);
+    //             } else {
+    //                 if (!game.user.isGM) ui.notifications.error(`Must control an actor or select token to aquire items.`);
+    //                 else game.ars.ui.itembrowser.render(true);
+    //             }
+    //         });
+
+    //         // html.find(".directory-header").append(browserButton);
+    //         html.find('.header-search').before(browserButton);
+    //     }
+    // }
+
     static addItemBrowserButton(app, html) {
-        // console.log('item-browser.js addBrowserButton', { app, html });
-        if (app.id == 'compendium' || app.id == 'items' || app.id == 'items-popout' || app.id == 'compendium-popout') {
-            const browserButton = $(
-                `<button class='item-browser' data-tooltip='Browse Items'> ` +
-                    `<i class='fas fa-shopping-basket'></i>` +
-                    `Item Browser` +
-                    `</button>`
-            );
+        const validIds = ['compendium', 'items', 'items-popout', 'compendium-popout'];
+        if (!validIds.includes(app.id)) return;
 
-            browserButton.click(function (env) {
-                console.log('item-browser.js browserButton', { env });
-                if (!game.ars.ui.itembrowser) {
-                    ui.notifications.warn(`Item browser is loading data...please wait.`);
-                    // return;
-                    game.ars.ui = {
-                        itembrowser: new ARSItemBrowser(),
-                    };
-                }
-                if (game.ars.ui?.itembrowser._getTargetOfItem()) {
-                    game.ars.ui.itembrowser.render(true);
-                } else {
-                    if (!game.user.isGM) ui.notifications.error(`Must control an actor or select token to aquire items.`);
-                    else game.ars.ui.itembrowser.render(true);
-                }
-            });
+        const $html = $(html);
 
-            // html.find(".directory-header").append(browserButton);
-            html.find('.header-search').before(browserButton);
+        // Find the <search> element so we can insert before it
+        const $search = $html.find('search');
+        if (!$search.length) {
+            console.warn('ItemBrowserButton: <search> element not found.');
+            return;
         }
+
+        // Create a flex container that distributes child buttons evenly
+        const $buttonContainer = $(`
+            <div class="item-browser-container flexrow" style="margin: 0.25rem 0 0.5rem 0; gap: 0.5rem; padding: 0 0.5rem;">
+            </div>
+        `);
+
+        // Create a flex-growing button that fills space based on count
+        const $browserButton = $(`<button class="item-browser create-entry" data-tooltip="Browse Items" style="flex: 1;">
+        <i class="fas fa-shopping-basket"></i> Item Browser
+    </button>`);
+
+        $browserButton.on('click', () => {
+            console.log('item-browser.js browserButton clicked');
+
+            if (!game.ars.ui.itembrowser) {
+                ui.notifications.warn(`Item browser is loading data...please wait.`);
+                game.ars.ui = {
+                    itembrowser: new ARSItemBrowser(),
+                };
+            }
+
+            const canOpen = game.ars.ui?.itembrowser._getTargetOfItem?.();
+            if (canOpen) {
+                game.ars.ui.itembrowser.render(true);
+            } else {
+                if (!game.user.isGM) {
+                    ui.notifications.error(`Must control an actor or select a token to acquire items.`);
+                } else {
+                    game.ars.ui.itembrowser.render(true);
+                }
+            }
+        });
+
+        // Assemble and insert before <search>
+        $buttonContainer.append($browserButton);
+        $search.before($buttonContainer);
     }
 }
 

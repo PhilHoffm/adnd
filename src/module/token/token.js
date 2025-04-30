@@ -10,7 +10,7 @@ import { ARS } from '../config.js';
  * Token is a PlaceableObject and we need to manipulate certain views of things for it.
  */
 
-export class ARSToken extends Token {
+export class ARSToken extends foundry.canvas.placeables.Token {
     // #drawNameplate() {
     //     console.log(`ARSToken: -----------------> we are trying this here.`)
     //     const style = this._getTextStyle();
@@ -244,7 +244,9 @@ export class ARSToken extends Token {
  * A filter used to apply a reverse mask on the target display object.
  * The caller must choose a channel to use (alpha is a good candidate).
  */
-class ReverseMaskFilter extends AdaptiveFragmentChannelMixin(AbstractBaseMaskFilter) {
+class ReverseMaskFilter extends foundry.canvas.rendering.mixins.AdaptiveFragmentChannelMixin(
+    foundry.canvas.rendering.filters.AbstractBaseMaskFilter
+) {
     /** @override */
     static adaptiveFragmentShader(channel) {
         return `
@@ -933,7 +935,7 @@ export class ARSTokenDocument extends TokenDocument {
     }
 } // end TokenDocument
 
-export class ARSTokenLayer extends TokenLayer {
+export class ARSTokenLayer extends foundry.canvas.layers.TokenLayer {
     /**
      *
      * This override is to push pack versions be dropped into folder called "Map Drops"
@@ -963,7 +965,7 @@ export class ARSTokenLayer extends TokenLayer {
         if (!actor.isOwner) {
             return ui.notifications.warn(`You do not have permission to create a new Token for the ${actor.name} Actor.`);
         }
-        if (actor.compendium) {
+        if (actor.inCompendium) {
             const actorData = game.actors.fromCompendium(actor);
             // actor = await Actor.implementation.create(actorData);
             //** new piece -cel

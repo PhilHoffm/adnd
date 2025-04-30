@@ -632,7 +632,10 @@ export class ARSDice {
             // data: data,
         };
 
-        const content = await renderTemplate('systems/ars/templates/chat/parts/chatCard-check.hbs', cardData);
+        const content = await foundry.applications.handlebars.renderTemplate(
+            'systems/ars/templates/chat/parts/chatCard-check.hbs',
+            cardData
+        );
         let chatData = {
             content: content,
             author: game.user.id,
@@ -1177,7 +1180,10 @@ export class ARSDice {
             // action: dd.action,
         };
 
-        const content = await renderTemplate('systems/ars/templates/chat/parts/chatCard-attack.hbs', cardData);
+        const content = await foundry.applications.handlebars.renderTemplate(
+            'systems/ars/templates/chat/parts/chatCard-attack.hbs',
+            cardData
+        );
         let chatData = {
             content: content,
             author: game.user.id,

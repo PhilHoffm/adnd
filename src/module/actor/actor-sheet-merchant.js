@@ -2,7 +2,7 @@
 // import { ARSNPCSheet } from './actor-sheet-npc.js';
 import * as utilitiesManager from '../utilities.js';
 import * as dialogManager from '../dialog.js';
-export class ARSMerchantSheet extends ActorSheet {
+export class ARSMerchantSheet extends foundry.appv1.sheets.ActorSheet {
     constructor(options = {}) {
         super(options);
         this.customer = {

@@ -360,7 +360,7 @@ export class ARSActiveEffect extends ActiveEffect {
  * @param {ActiveEffect} object     The target active effect being configured
  * @param {object} [options]        Additional options which modify this application instance
  */
-export class ARSActiveEffectConfig extends ActiveEffectConfig {
+export class ARSActiveEffectConfig extends foundry.applications.sheets.ActiveEffectConfig {
     /** @override */
     static get defaultOptions() {
         return foundry.utils.mergeObject(super.defaultOptions, {
@@ -732,7 +732,10 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
         whisper: recipients,
     };
 
-    chatData.content = await renderTemplate('systems/ars/templates/chat/parts/chatCard-action-effectApplied.hbs', cardData);
+    chatData.content = await foundry.applications.handlebars.renderTemplate(
+        'systems/ars/templates/chat/parts/chatCard-action-effectApplied.hbs',
+        cardData
+    );
 
     ChatMessage.create(chatData);
 }
@@ -1108,10 +1111,12 @@ export async function manageEffectExpirations(worldTime) {
     // flip through all PCs in party tracker
     // const partyMembers = game.party.getMembers();
     // for (const member of partyMembers) {
-    for (const [key, actor] of game.party.members) {
-        // const actor = game.actors.get(member.id);
-        await _expireEffects(actor);
-        await _ongoingEffects(actor);
+    if (game?.party?.members) {
+        for (const [key, actor] of game.party.members) {
+            // const actor = game.actors.get(member.id);
+            await _expireEffects(actor);
+            await _ongoingEffects(actor);
+        }
     }
 
     /**

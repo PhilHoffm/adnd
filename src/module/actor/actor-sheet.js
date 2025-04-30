@@ -23,7 +23,7 @@ import { ARSItemBrowser } from '../apps/item-browser.js';
  * Extend the basic ActorSheet with some very simple modifications
  * @extends {ActorSheet}
  */
-export class ARSActorSheet extends ActorSheet {
+export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
     // foundry.applications.api.HandlebarsApplicationMixin(foundry.applications.sheets.ActorSheetV2) {
     // foundry.applications.api.HandlebarsApplicationMixin(
     // foundry.applications.sheets.ActorSheetV2
@@ -99,7 +99,7 @@ export class ARSActorSheet extends ActorSheet {
             config: CONFIG.ARS,
             const: CONST,
             game: game,
-            enrichedBiography: await TextEditor.enrichHTML(this.object.system.details.biography.value, { async: true }),
+            enrichedBiography: await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.object.system.details.biography.value, { async: true }),
             actor: this.object,
             token: this.token,
             effects: prepareActiveEffectCategories(this.actor.allApplicableEffects()),
@@ -144,7 +144,7 @@ export class ARSActorSheet extends ActorSheet {
         console.log('actor-sheet.js _onDrop', { event });
         // check if we had action drop
         if (!(await onDropAction.bind(this.actor)(event))) {
-            const data = TextEditor.getDragEventData(event);
+            const data = foundry.applications.ux.TextEditor.implementation.getDragEventData(event);
             const actor = this.actor;
 
             console.log('actor-sheet.js _onDrop', { event, data });

@@ -50,7 +50,7 @@ export async function encounterDrop(item, dropData) {
                 actor = await game.packs.get(npcr.pack).getDocument(npcr.id);
             }
             if (actor) {
-                if (actor.compendium) {
+                if (actor.inCompendium) {
                     const actorData = game.actors.fromCompendium(actor);
                     // create local actor, use same id so we can use it instead if we drop this again
                     actor = await Actor.implementation.create({ ...actorData, id: npcr.id, _id: npcr.id }, { keepId: true });

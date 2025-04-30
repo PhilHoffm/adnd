@@ -488,7 +488,7 @@ export class ARSItem extends Item {
     //         return null;
     //     }
     //     const templateType = data.type ? data.type : this.type;
-    //     chatData.content = await renderTemplate(this.chatTemplate[templateType], cardData);
+    //     chatData.content = await foundry.applications.handlebars.renderTemplate(this.chatTemplate[templateType], cardData);
     //     return ChatMessage.create(chatData);
     // }
 
@@ -526,7 +526,7 @@ export class ARSItem extends Item {
             return null;
         }
         const templateType = context.type ? context.type : this.type;
-        chatData.content = await renderTemplate(this.chatTemplate[templateType], cardData);
+        chatData.content = await foundry.applications.handlebars.renderTemplate(this.chatTemplate[templateType], cardData);
         return ChatMessage.create(chatData);
     }
     /**
@@ -906,12 +906,15 @@ export class ARSItem extends Item {
         const dice = new ARSDice(this);
         dice._playAudioCheck(success);
 
-        const content = await renderTemplate('systems/ars/templates/chat/chatCard-itemSaves.hbs', {
-            actor: this.actor,
-            listFailed,
-            listSaved,
-            saveType,
-        });
+        const content = await foundry.applications.handlebars.renderTemplate(
+            'systems/ars/templates/chat/chatCard-itemSaves.hbs',
+            {
+                actor: this.actor,
+                listFailed,
+                listSaved,
+                saveType,
+            }
+        );
 
         let chatData = {
             title: 'Item Saves',

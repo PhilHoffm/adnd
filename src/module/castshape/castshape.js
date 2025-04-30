@@ -6,7 +6,7 @@ import { isControlActive, isAltActive, isShiftActive } from '../utilities.js';
 /**
  * A helper class for building MeasuredTemplates for actions
  */
-class AbilityTemplate extends MeasuredTemplate {
+class AbilityTemplate extends foundry.canvas.placeables.MeasuredTemplate {
     /**
      * Track the timestamp when the last mouse move event was captured.
      * @type {number}

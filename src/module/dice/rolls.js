@@ -56,7 +56,10 @@ export class ARSRoll extends ARSRollBase {
     async getTooltip() {
         const parts = this.dice.map((d) => d.getTooltipData());
         // console.log('rolls.js class ARSRoll getTooltip()', { parts }, this);
-        return renderTemplate(this.constructor.TOOLTIP_TEMPLATE, { parts, rawformula: this.rawformula });
+        return foundry.applications.handlebars.renderTemplate(this.constructor.TOOLTIP_TEMPLATE, {
+            parts,
+            rawformula: this.rawformula,
+        });
     }
 
     /**
@@ -80,7 +83,7 @@ export class ARSRoll extends ARSRollBase {
         };
 
         // console.log('rolls.js class ARSRoll render()', { flavor, template, chatData }, this);
-        return renderTemplate(template, chatData);
+        return foundry.applications.handlebars.renderTemplate(template, chatData);
     }
 }
 

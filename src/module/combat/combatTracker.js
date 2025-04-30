@@ -7,7 +7,7 @@ import { SocketManager } from '../sockets.js';
 import { isControlActive, isAltActive, isShiftActive } from '../utilities.js';
 import { ARSPsionics } from '../psionics/psionics.js';
 
-export class ARSCombatTracker extends CombatTracker {
+export class ARSCombatTracker extends foundry.applications.sidebar.tabs.CombatTracker {
     // async _preCreate(data, options, id) {
     //     console.log('combatTracker.js ARSCombatTracker _preCreate', { data, options, id });
     // }
@@ -273,9 +273,9 @@ export class ARSCombat extends Combat {
 
         // Construct chat message data
         const toolHTML = await roll.getTooltip();
-        const tooltip = await TextEditor.enrichHTML(toolHTML);
+        const tooltip = await foundry.applications.ux.TextEditor.implementation.enrichHTML(toolHTML);
         // console.log('combatTracker.js rollInitiativeIndividual() ', { toolHTML, tooltip }, roll.getTooltip());
-        const content = await renderTemplate('systems/ars/templates/dice/dice-roll.hbs', {
+        const content = await foundry.applications.handlebars.renderTemplate('systems/ars/templates/dice/dice-roll.hbs', {
             ARS,
             isGM: game.user.isGM,
             isDM: game.user.isDM,
