@@ -2181,7 +2181,7 @@ export class ARSActor extends Actor {
     //         return null;
     //     }
 
-    //     chatData.content = await foundry.applications.handlebars.foundry.applications.handlebars.renderTemplate(this.chatTemplate[data.type], cardData);
+    //     chatData.content = await foundry.applications.handlebars.renderTemplate(this.chatTemplate[data.type], cardData);
     //     return ChatMessage.create(chatData);
     // }
 
@@ -2218,10 +2218,7 @@ export class ARSActor extends Actor {
             return null;
         }
 
-        chatData.content = await foundry.applications.handlebars.foundry.applications.handlebars.renderTemplate(
-            this.chatTemplate[context.type],
-            cardData
-        );
+        chatData.content = await foundry.applications.handlebars.renderTemplate(this.chatTemplate[context.type], cardData);
         return ChatMessage.create(chatData);
     }
     /**
@@ -4608,7 +4605,7 @@ export class ARSActor extends Actor {
             const dice = await new ARSDice(this);
             dice._playAudioCheck(!listFailed.length);
             // -----------------------
-            const content = await foundry.applications.handlebars.foundry.applications.handlebars.renderTemplate(
+            const content = await foundry.applications.handlebars.renderTemplate(
                 'systems/ars/templates/chat/chatCard-itemSaves.hbs',
                 {
                     actor: this,

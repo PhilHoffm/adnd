@@ -20,7 +20,7 @@ export class TradeManager {
             });
         });
 
-        const content = await foundry.applications.handlebars.foundry.applications.handlebars.renderTemplate(
+        const content = await foundry.applications.handlebars.renderTemplate(
             'systems/ars/templates/dialogs/dialog-trade-requested.hbs',
             {
                 tradeUser,

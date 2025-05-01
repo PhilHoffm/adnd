@@ -1,82 +1,23 @@
-/**
- *
- * Not used currently, need to figure out how to intiate in "ready" instead
- * of renderSidebar hook
- *
- */
 import * as debug from '../debug.js';
 import { ARS } from '../config.js';
-import * as effectManager from '../effect/effects.js';
+// import * as effectManager from '../effect/effects.js';
 import * as utilitiesManager from '../utilities.js';
 import * as dialogManager from '../dialog.js';
 import { SocketManager } from '../sockets.js';
 import { ARSDice } from '../dice/dice.js';
-import { ViewState } from '../viewstate.js';
+// import { ViewState } from '../viewstate.js';
 import { isControlActive } from '../utilities.js';
-
 /**
  *
- * Party Tracker
+ * Party Tracker application
  *
  */
-
-/**
- *
- * Add party TAB to sidebar
- *
- * @param {*} app
- * @param {*} html
- */
-export function addPartyTab(app, html) {
-    if (!game.user.isGM) return;
-    // Create tab Party
-    // Calculate new tab width
-
-    // this doesnt work in firefox, it doesnt support CSS.px
-    // html[0]
-    //     .querySelector("#sidebar-tabs")
-    //     .style.setProperty(
-    //         "--sidebar-tab-width",
-    //         CSS.px(
-    //             Math.floor(
-    //                 parseInt(getComputedStyle(html[0]).getPropertyValue("--sidebar-width")) /
-    //                 (document.querySelector("#sidebar-tabs").childElementCount + 1)
-    //             )
-    //         )
-    //     );
-    html[0].querySelector('#sidebar-tabs').style.setProperty('--sidebar-tab-width', '23px');
-    const tab = document.createElement('a');
-    tab.classList.add('item');
-    tab.dataset.tab = 'party';
-    tab.dataset.tooltip = 'Party tracker';
-    if (!('tooltip' in game)) tab.title = 'Party tracker';
-
-    // Add icon for tab
-    const icon = document.createElement('i');
-    icon.setAttribute('class', `fas fa-users`);
-    tab.append(icon);
-
-    // Add Party tab to sidebar before compendiums if it's not already there
-    if (!document.querySelector("#sidebar-tabs > [data-tab='party']"))
-        document.querySelector("#sidebar-tabs > [data-tab='combat']").after(tab);
-
-    // this template determines where the <section> for PartySidebar is placed
-    document
-        .querySelector('template#combat')
-        .insertAdjacentHTML('afterend', `<template class="tab" id="party" data-tab="party"></template>`);
-    // end party tab
-}
-
-/**
- *
- * PartySidebar class
- *
- */
-export class PartySidebar extends SidebarTab {
+export class PartyTracker extends Application {
     constructor(options = {}) {
-        // super(options);
+        super(options);
         this.initialized = false;
-        if (ui.sidebar) ui.sidebar.tabs.party = this;
+        // if (ui.sidebar) ui.sidebar.tabs.party = this;
+        if (ui.party) ui.party = this;
         // if (!this.popOut) game.party.apps.push(this);
 
         if (!game.party) {
@@ -85,6 +26,7 @@ export class PartySidebar extends SidebarTab {
     }
 
     async initializePartyTracker() {
+        console.log('PartyTracker initializePartyTracker');
         this.initialized = true;
         let firstTimeInitialization = false;
         let partyMembers = await game.settings.get('ars', 'partyMembers');
@@ -113,7 +55,7 @@ export class PartySidebar extends SidebarTab {
         });
         this.members = membersMap;
 
-        this._reRender(true);
+        // this._render(true);
     }
 
     /** @override */
@@ -123,34 +65,37 @@ export class PartySidebar extends SidebarTab {
     static get defaultOptions() {
         return foundry.utils.mergeObject(super.defaultOptions, {
             id: 'party',
-            template: 'systems/ars/templates/sidebar/party-tracker.hbs',
+            template: 'systems/ars/templates/apps/party-tracker.hbs',
             title: 'Party',
-            scrollY: ['.directory-list'],
-            height: 500,
-            resizable: false,
+            icon: 'fas fa-user',
+            // scrollY: ['.directory-list'],
+            // height: 'auto',
+            // width: 'auto',
+            resizable: true,
         });
     }
 
-    /** @override */
-    createPopout() {
-        const pop = super.createPopout();
-        pop.initialize({ party: this.viewed, render: true });
-        pop.options.resizable = true;
-        pop.members = this.members;
-        return pop;
-    }
+    // /** @override */
+    // createPopout() {
+    //     const pop = super.createPopout();
+    //     pop.initialize({ party: this.viewed, render: true });
+    //     pop.options.resizable = true;
+    //     pop.members = this.members;
+    //     return pop;
+    // }
 
-    /** @override */
-    initialize({ party = null, render = true } = {}) {
-        // Also initialize the popout
-        if (this._popout) this._popout.initialize({ party, render: false });
+    // /** @override */
+    // initialize({ party = null, render = true } = {}) {
+    //     // Also initialize the popout
+    //     if (this._popout) this._popout.initialize({ party, render: false });
 
-        // Render the tracker
-        if (render) this.render();
-    }
+    //     // Render the tracker
+    //     if (render) this.render();
+    // }
 
     /** @override */
     async getData(options) {
+        console.log('PartyTracker getData', { options });
         // console.log("party.js getData", { options }, this.initialized);
         // Prepare rendering data
         let data;
@@ -242,7 +187,7 @@ export class PartySidebar extends SidebarTab {
      * @returns
      */
     async _onDrop(event) {
-        // console.log("party.js _onDrop", {event});
+        console.log('party.js _onDrop', { event });
         event.preventDefault();
         const data = JSON.parse(event.originalEvent.dataTransfer.getData('text/plain'));
         // console.log("party.js _onDrop", { data }, data.type, data.id);
@@ -261,15 +206,15 @@ export class PartySidebar extends SidebarTab {
         }
     }
 
-    // one shot function to render in popout and original sidebar
-    _reRender(ref) {
-        if (this._original?.render) {
-            this._original.render(ref);
-        } else {
-            this.render(ref);
-        }
-        if (this._popout) this._popout.render(ref);
-    }
+    // // one shot function to render in popout and original sidebar
+    // _reRender(ref) {
+    //     if (this._original?.render) {
+    //         this._original.render(ref);
+    //     } else {
+    //         this.render(ref);
+    //     }
+    //     if (this._popout) this._popout.render(ref);
+    // }
 
     /** @override */
     activateListeners(html) {
@@ -348,7 +293,7 @@ export class PartySidebar extends SidebarTab {
         btnPartyInventory.click((ev) => this._partyInventoryApp(ev));
 
         // party awards app
-        btnPartyAward.click((ev) => this._partyAwardsApp(ev));
+        btnPartyAward.click((ev) => this._partyLogsApp(ev));
 
         // party rolls (aka requested rolls) app
         btnRolls.click((ev) => this._partyRollsApp(ev));
@@ -398,7 +343,7 @@ export class PartySidebar extends SidebarTab {
         event.preventDefault();
         if (await dialogManager.confirm(`Purge all party logs?`)) {
             await this.setLogs([]);
-            this._reRender(true);
+            this._render(true);
         }
     }
 
@@ -542,7 +487,7 @@ export class PartySidebar extends SidebarTab {
         const bundle = foundry.utils.deepClone(Object.values(this.getAwards()));
         bundle.splice(index, 1);
         await this.setAwards(bundle);
-        this._reRender(true);
+        this._render(true);
     }
 
     /**
@@ -571,7 +516,7 @@ export class PartySidebar extends SidebarTab {
 
         // re-render!
         await this.setAwards(bundle);
-        this._reRender(true);
+        this._render(true);
     }
 
     /**
@@ -600,7 +545,7 @@ export class PartySidebar extends SidebarTab {
 
         // re-render!
         await this.setAwards(bundle);
-        this._reRender(true);
+        this._render(true);
     }
 
     /**
@@ -618,7 +563,7 @@ export class PartySidebar extends SidebarTab {
         const bundle = foundry.utils.deepClone(this.getAwards() || []);
         bundle[index].targetId = actorId;
         await this.setAwards(bundle);
-        this._reRender(true);
+        this._render(true);
     }
 
     /**
@@ -688,7 +633,15 @@ export class PartySidebar extends SidebarTab {
 
         const actor = game.party.members.get(actorId);
         // remove this actor's app id link PartySidebar class to stop refreshes
-        delete actor.apps[this.appId];
+        // delete actor.apps[this.appId];
+        const apps = actor?.apps;
+        if (apps) {
+            for (const [id, app] of Object.entries(apps)) {
+                if (app === this) {
+                    delete apps[id];
+                }
+            }
+        }
 
         game.party.members.delete(actorId);
         // const membersBundle = foundry.utils.deepClone(Object.values(this.getMembers()));
@@ -761,7 +714,7 @@ export class PartySidebar extends SidebarTab {
         let logBundle = foundry.utils.deepClone(this.getLogs()) || [];
         logBundle.push({ date: new Date().toLocaleString(), text: text });
         await this.setLogs(logBundle);
-        this._reRender(true);
+        this._render(true);
     }
 
     /**
@@ -805,7 +758,7 @@ export class PartySidebar extends SidebarTab {
     //     // if (!game.party?.getMembers().length) return;
     //     if (!game.party?.members?.size) return;
 
-    //     this._reRender(true);
+    //     this._render(true);
     // }
 
     /**
@@ -1006,7 +959,7 @@ export class PartySidebar extends SidebarTab {
         // console.log('party.js _getCharacter', { characterList });
 
         const content = await foundry.applications.handlebars.renderTemplate(
-            'systems/ars/templates/sidebar/party-dialog-addmember.hbs',
+            'systems/ars/templates/apps/party-dialog-addmember.hbs',
             {
                 text,
                 title,
@@ -1081,8 +1034,8 @@ export class PartySidebar extends SidebarTab {
      * Launch the party award logs app - overview of all experiencs/ect rewards
      * @param {*} event
      */
-    _partyAwardsApp(event) {
-        const app = new ARSPartyAwardLog();
+    _partyLogsApp(event) {
+        const app = new ARSPartyLogs();
         app.render(true);
     }
 }
@@ -1475,7 +1428,7 @@ export class ARSPartyStats extends Application {
  * @summary: Party award log
  * todo: extend with more robust features for given out rewards, add support for distributing currency and items
  */
-export class ARSPartyAwardLog extends Application {
+export class ARSPartyLogs extends Application {
     constructor(app) {
         super(app);
         this.items = [];
@@ -1488,7 +1441,7 @@ export class ARSPartyAwardLog extends Application {
             minimizable: true,
             id: 'party-award-logs-sheet',
             classes: ['ars', 'party-award-logs'],
-            title: 'Award Logs',
+            title: 'ARS.party.logstitle',
             template: 'systems/ars/templates/apps/party-award-logs.hbs',
             width: 600,
             height: 600,

@@ -1,5 +1,5 @@
 {{!-- {{log "party-tracker.hbs" this}} --}}
-<section class="tab sidebar-tab directory flexcol" id="party" data-tab="party">
+<section class="flexcol" id="party">
     <div class="party-tracker directory-list">
         <nav style="padding-bottom: 1px;" class="party-commands time general-header">
             <div class="flexrow">
@@ -51,10 +51,10 @@
                         Inv
                     </div>
                 </a>
-                <a class="boxed btn-awards" data-tooltip="View a detailed breakdown of all Awards">
+                <a class="boxed btn-awards" data-tooltip="View a logs">
                     <div class="time-type">
-                        <i class="fas fa-trophy"></i>
-                        Awards
+                        <i class="fas fa-file-alt"></i>
+                        {{localize "ARS.party.logs"}}
                     </div>
                 </a>
                 <a class="boxed btn-rolls" data-tooltip="Launch Requested Rolls">
@@ -93,7 +93,8 @@
                     </div>
                     <div> {{localize "ARS.stats"}}</div>
                 </div>
-                <div class="member-top-controls member-add" style="margin-right: 0px;" data-tooltip="Add member to party">
+                <div class="member-top-controls member-add" style="margin-right: 0px;"
+                    data-tooltip="Add member to party">
                     <div style="margin-top: 2px;">
                         <a><i class="fas fa-plus" style="margin-right: 5px;"></i></a>
                     </div>
@@ -101,7 +102,7 @@
                 </div>
             </nav>
             <nav class="list flexcol">
-                {{> "systems/ars/templates/sidebar/party-sheet-cards.hbs" members=members }}
+                {{> "systems/ars/templates/apps/party-sheet-cards.hbs" members=members }}
             </nav>
 
             {{!-- <div style="margin-top: 10px; margin-left: 4px;">
@@ -119,46 +120,48 @@
                     <a class="award-create" data-tooltip="Add party experience award"><i class="fas fa-plus"></i></a>
                 </div>
                 <div class="control">
-                    <a class="award-apply" data-tooltip="Grant all queued awards to current party members"><i class="fas fa-trophy"></i></a>
+                    <a class="award-apply" data-tooltip="Grant all queued awards to current party members"><i
+                            class="fas fa-trophy"></i></a>
                 </div>
             </nav>
             <nav class="list flexcol">
                 {{#if awards.length}}
-                <div class="general-subheader award-titles">
-                    <li class="flexrow">
-                        <div class="award-xp">XP</div>
-                        <div class="text-trunc">{{localize "ARS.party.description"}}</div>
-                        <div style="flex: 0 0 100px; max-width: 100px;">{{localize "ARS.party.destination"}}</div>
-                        <div class="control"></div>
-                    </li>
-                </div>
+                    <div class="general-subheader award-titles">
+                        <li class="flexrow">
+                            <div class="award-xp">XP</div>
+                            <div class="text-trunc">{{localize "ARS.party.description"}}</div>
+                            <div style="flex: 0 0 100px; max-width: 100px;">{{localize "ARS.party.destination"}}</div>
+                            <div class="control"></div>
+                        </li>
+                    </div>
                 {{/if}}
                 {{#each awards as |award index|}}
-                <li class="flexrow" data-index="{{index}}">
-                    <div>
-                        <input class="award-xp" type="number" value="{{award.xp}}" data-dtype="Number" />
-                    </div>
-                    <div class="text-trunc">
-                        <input class="award-text" type="text" value="{{award.text}}" placeholder="Award description" />
-                    </div>
-                    <div style="flex: 0 0 100px; max-width: 100px;">
-                        <select class="award-destination">
+                    <li class="flexrow" data-index="{{index}}">
+                        <div>
+                            <input class="award-xp" type="number" value="{{award.xp}}" data-dtype="Number" />
+                        </div>
+                        <div class="text-trunc">
+                            <input class="award-text" type="text" value="{{award.text}}"
+                                placeholder="Award description" />
+                        </div>
+                        <div style="flex: 0 0 100px; max-width: 100px;">
+                            <select class="award-destination">
 
-                            <option value="">{{localize "ARS.party.party"}}</option>
-                            {{selectOptions ../members selected=targetId valueAttr="id" labelAttr="name" localize=true}}
-                        </select>
-                    </div>
-                    <div class="control">
-                        <a class="award-delete" data-tooltip="Delete award"><i class="fas fa-minus"></i></a>
-                    </div>
-                </li>
+                                <option value="">{{localize "ARS.party.party"}}</option>
+                                {{selectOptions ../members selected=targetId valueAttr="id" labelAttr="name" localize=true}}
+                            </select>
+                        </div>
+                        <div class="control">
+                            <a class="award-delete" data-tooltip="Delete award"><i class="fas fa-minus"></i></a>
+                        </div>
+                    </li>
                 {{/each}}
             </nav>
         </div>
 
         {{!-- look: disable this only when the log app is 100% complete - i need instant re-render of logs when things are added/changed in the
         sidebar --}}
-        <div class="party-logs">
+        {{!-- <div class="party-logs">
             <nav class="general-header flexrow">
                 <div>{{localize "ARS.party.logs"}}</div>
                 <div class="control">
@@ -167,14 +170,14 @@
             </nav>
             <nav class="list flexcol">
                 {{#each logs as |log index|}}
-                <span data-index="{{index}}">
-                    <div class="log">
-                        <div class="date">[{{log.date}}]</div>{{log.text}}
-                    </div>
-                </span>
+                    <span data-index="{{index}}">
+                        <div class="log">
+                            <div class="date">[{{log.date}}]</div>{{log.text}}
+                        </div>
+                    </span>
                 {{/each}}
             </nav>
-        </div>
+        </div> --}}
 
     </div>
 

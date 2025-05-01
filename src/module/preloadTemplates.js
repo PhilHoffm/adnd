@@ -68,10 +68,7 @@ export const preloadTemplates = async function () {
         //mini
         // 'systems/ars/templates/apps/parts/actions-block-mini.hbs',
         //sidebar
-        'systems/ars/templates/sidebar/party-sheet-cards.hbs',
-        'systems/ars/templates/sidebar/party-tracker.hbs',
         'systems/ars/templates/sidebar/combat-tracker-actor-entry.hbs',
-        'systems/ars/templates/sidebar/party-dialog-addmember.hbs',
         // Chat Cards
         'systems/ars/templates/chat/parts/chatCard-actions-block.hbs',
         'systems/ars/templates/chat/parts/chatCard-actions-blockV2.hbs',
@@ -102,6 +99,9 @@ export const preloadTemplates = async function () {
         'systems/ars/templates/apps/item-browser.hbs',
         'systems/ars/templates/apps/changelog-view.hbs',
         'systems/ars/templates/apps/import-sheet.hbs',
+        'systems/ars/templates/apps/party-tracker.hbs',
+        'systems/ars/templates/apps/party-dialog-addmember.hbs',
+        'systems/ars/templates/apps/party-sheet-cards.hbs',
     ];
     return foundry.applications.handlebars.loadTemplates(templatePaths);
 };

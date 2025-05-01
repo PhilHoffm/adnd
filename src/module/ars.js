@@ -15,6 +15,8 @@ import { CombatManager } from './combat/combat.js';
 import { ARSPsionics } from './psionics/psionics.js';
 // v13 need to update for this PartySidebar
 // import { PartySidebar } from './sidebar/party.js';
+import { PartyTracker } from './apps/party.js';
+// import { PartySidebarTab } from './sidebar/partyTracker.mjs';
 import { ARSToken, ARSTokenDocument, ARSTokenLayer } from './token/token.js';
 
 import {
@@ -252,7 +254,7 @@ Hooks.once('init', async function () {
     CONFIG.ui.tables = ARSRollTableDirectory;
     CONFIG.ui.playlists = ARSPlaylistDirectory;
     CONFIG.ui.compendium = ARSCompendiumDirectory;
-    // CONFIG.ui.party = PartySidebar;
+    CONFIG.ui.party = PartyTracker;
     CONFIG.Tile.objectClass = ARSTile;
     CONFIG.Tile.documentClass = ARSTileDocument;
     CONFIG.Tile.hudClass = ARSTileHUD;

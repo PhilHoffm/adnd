@@ -1160,7 +1160,7 @@ export function chatMessagePrivate(
  * @param {*} roll
  */
 export async function chatMessageForSideVSideInitiative(speaker, title, roll) {
-    const content = await foundry.applications.handlebars.foundry.applications.handlebars.renderTemplate(
+    const content = await foundry.applications.handlebars.renderTemplate(
         'systems/ars/templates/chat/parts/chatCard-sidevside-roll.hbs',
         {
             title,
@@ -4189,15 +4189,15 @@ export async function initCodeMirror(container) {
 // import { isControlActive, isAltActive,isShiftActive } from './utilities.js';
 /** detect if CONTROL key is active */
 export function isControlActive() {
-    return keyboard.isModifierActive(KeyboardManager.MODIFIER_KEYS.CONTROL);
+    return game.keyboard.isModifierActive(foundry.helpers.interaction.KeyboardManager.MODIFIER_KEYS.CONTROL);
 }
 /** detect if ALT key is active */
 export function isAltActive() {
-    return keyboard.isModifierActive(KeyboardManager.MODIFIER_KEYS.ALT);
+    return game.keyboard.isModifierActive(foundry.helpers.interaction.KeyboardManager.MODIFIER_KEYS.ALT);
 }
 /** detect if SHIFT key is active */
 export function isShiftActive() {
-    return keyboard.isModifierActive(KeyboardManager.MODIFIER_KEYS.SHIFT);
+    return game.keyboard.isModifierActive(foundry.helpers.interaction.KeyboardManager.MODIFIER_KEYS.SHIFT);
 }
 
 /**

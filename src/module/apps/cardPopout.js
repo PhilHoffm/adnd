@@ -148,16 +148,23 @@ export class ARSCardPopout extends Application {
             this.item?.system?.description && context.actionGroup ? this.item.system.description : this.properCard.description;
 
         if (descriptionSource) {
-            const enrichedDescription = await foundry.applications.ux.TextEditor.implementation.enrichHTML(descriptionSource, { async: true });
+            const enrichedDescription = await foundry.applications.ux.TextEditor.implementation.enrichHTML(descriptionSource, {
+                async: true,
+            });
             context.itemDescription = enrichedDescription;
             if (context.actionGroup) context.actionGroup.description = enrichedDescription;
         }
 
         if (this.item && this.item?.pack)
-            this.item.packLink = await foundry.applications.ux.TextEditor.implementation.enrichHTML(`@Compendium[${this.item.pack}.${this.item.id}]`, { async: true });
+            this.item.packLink = await foundry.applications.ux.TextEditor.implementation.enrichHTML(
+                `@Compendium[${this.item.pack}.${this.item.id}]`,
+                { async: true }
+            );
 
         if (this.item && !this.item?.isOwned)
-            this.item.itemLink = await foundry.applications.ux.TextEditor.implementation.enrichHTML(`@Item[${this.item.id}]`, { async: true });
+            this.item.itemLink = await foundry.applications.ux.TextEditor.implementation.enrichHTML(`@Item[${this.item.id}]`, {
+                async: true,
+            });
 
         return context;
     }
@@ -196,6 +203,7 @@ export class ARSCardPopout extends Application {
 
     activateListeners(html) {
         super.activateListeners(html);
+
         html.on('click', '.chatCard-expand-view', chatManager._onToggleCardDescription);
         html.on('click', '.card-buttons button', chatManager.chatAction);
     }

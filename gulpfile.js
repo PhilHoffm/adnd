@@ -212,7 +212,11 @@ function buildWatch() {
     gulp.watch('src/**/*.ts', { ignoreInitial: false }, buildTS);
     gulp.watch('src/**/*.less', { ignoreInitial: false }, buildLess);
     gulp.watch('src/**/*.scss', { ignoreInitial: false }, buildSASS);
-    gulp.watch(['src/fonts', 'src/templates', 'src/*.json', 'src/**/*.js'], { ignoreInitial: false }, copyFiles);
+    gulp.watch(
+        ['src/fonts', 'src/templates', 'src/*.json', 'src/**/*.js', 'src/**/*.mjs'],
+        { ignoreInitial: false },
+        copyFiles
+    );
     console.log('End buildWatch...');
 }
 

@@ -615,3 +615,12 @@ option[value='pspattack'],
 }
 
 // #endregion
+
+// this should probably go back to the _flex section when v13 changes are resolved
+.text-trunc {
+    flex-shrink: 0;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}

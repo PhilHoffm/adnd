@@ -653,12 +653,14 @@
         "origin": "Origin",
         "owned": "Owned",
         "party": {
+            "title": "Party Tracker",
             "addcharacter": "Add",
             "awards": "Awards",
             "cancel": "Cancel",
             "description": "Description",
             "destination": "Destination",
             "logs": "Logs",
+            "logstitle": "Party - Logs",
             "members": "Members",
             "nonewmembers": "No Other Characters",
             "party": "Party"

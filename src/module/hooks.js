@@ -17,7 +17,7 @@ import * as combatTracker from './combat/combatTracker.js';
 import * as initLibrary from './library.js';
 import * as encounterManager from './data-models/items/encounter.js';
 import * as debug from './debug.js';
-// import { addPartyTab } from './sidebar/party.js';
+// import { addPartyTab } from './sidebar/partyTracker.mjs';
 import { ARSItemBrowserManager, ARSItemBrowser } from './apps/item-browser.js';
 import { ARSActorBrowserManager, ARSActorBrowser } from './apps/actor-browser.js';
 import { addTradeButton } from './apps/item-trade.js';
@@ -112,21 +112,31 @@ export default function () {
         // last thing we do is initiallize the party-tracker bits
 
         if (game.user.isGM) {
-            ui.controls.controls.tokens.tools.reminderControl = {
-                name: 'clockIcon',
-                order: 99,
-                title: 'Reminder Control',
-                icon: 'fas fa-clock', // FontAwesome clock icon
-                button: true,
-                onClick: () => game.ars.ui.reminderManager.render(true),
-                visible: game.user.isGM,
-            };
+            // ui.controls.controls.tokens.tools.reminderControl = {
+            //     name: 'clockIcon',
+            //     order: 99,
+            //     title: 'Reminder Control',
+            //     icon: 'fas fa-clock',
+            //     button: true,
+            //     onClick: () => game.ars.ui.reminderManager.render(true),
+            //     visible: game.user.isGM,
+            // };
+            // ui.controls.controls.tokens.tools.partyTracker = {
+            //     name: 'party-tracker',
+            //     order: 99,
+            //     title: 'Party Tracker',
+            //     icon: 'fas fa-users',
+            //     button: true,
+            //     onClick: () => ui.party.render(true),
+            //     visible: game.user.isGM,
+            // };
+            // addPartyTab();
         }
         if (game.user.isDM) {
             migrationChecks();
 
             // add back for v13
-            // game.party.initializePartyTracker();
+            // game.party.render(true);
 
             changeLogChecks();
 
@@ -147,21 +157,35 @@ export default function () {
         // addTradeButton();
     });
 
-    Hooks.on('getSceneControlButtons', (controls) => {
+    Hooks.on('getSceneControlButtons', (buttons) => {
         /**
          * Place the CLOCK icon to manage the "Reminders"
          */
-        // if (game.user.isGM) {
-        //     ui.controls.controls.reminderControl = {
-        //         name: 'clockIcon',
-        //         order: 99,
-        //         title: 'Reminder Control',
-        //         icon: 'fas fa-clock', // FontAwesome clock icon
-        //         button: true,
-        //         onClick: () => game.ars.ui.reminderManager.render(true),
-        //         visible: game.user.isGM,
-        //     };
-        // }
+        if (game.user.isGM) {
+            if (buttons.tokens) {
+                buttons.tokens.tools.reminderControl = {
+                    name: 'reminderControl', // this needs to match the tools.NAMEHERE
+                    // order: 99,
+                    title: 'ARS.reminders.title',
+                    icon: 'fas fa-clock', // FontAwesome clock icon
+                    button: true,
+                    onClick: () => game.ars.ui.reminderManager.render(true),
+                    visible: game.user.isGM,
+                };
+                if (!ui.party.initialized) ui.party.initializePartyTracker();
+                buttons.tokens.tools.partyTracker = {
+                    name: 'partyTracker',
+                    order: 99,
+                    title: 'ARS.party.title',
+                    icon: 'fas fa-users',
+                    button: true,
+                    onClick: () => {
+                        ui.party.render(true);
+                    },
+                    visible: game.user.isGM,
+                };
+            }
+        }
         // end reminders
     });
 
@@ -334,18 +358,12 @@ export default function () {
         // }
     });
 
-    Hooks.on('renderSidebar', (app, html) => {
-        // add the partyTab
-        // addPartyTab(app, html);
-    });
-
-    // need v13 version of this now....
-    // Hooks.on('renderSidebarTab', (app, html) => {
-    //     ARSItemBrowserManager.addItemBrowserButton(app, html);
-    //     ARSActorBrowserManager.addActorBrowserButton(app, html);
-    //     ImportManager.addImportActorButton(app, html);
-    //     ImportManager.addImportTableButton(app, html);
+    // Hooks.on('renderAbstractSidebarTab', (app, html, data, options) => {
+    // console.log('hooks.js renderAbstractSidebarTab', { app, html, data, options });
+    // add the partyTab
+    // addPartyTab(app, html);
     // });
+
     Hooks.on('renderActorDirectory', (app, html, data, options) => {
         console.log('hooks.js renderActorDirectory', { app, html, data, options });
         ARSActorBrowserManager.addActorBrowserButton(app, html);
@@ -362,7 +380,7 @@ export default function () {
 
     // need v13 version of this now...
     Hooks.on('renderPlayers', (app, html, data, options) => {
-        console.warn('hooks.js renderPlayers', { app, html, data, options });
+        // console.warn('hooks.js renderPlayers', { app, html, data, options });
         if (!document.getElementById('trade-request-button')) addTradeButton(app, html);
     });
 

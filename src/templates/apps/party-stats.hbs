@@ -1,12 +1,13 @@
 {{!-- {{log "party-stats.hbs" this}} --}}
-<div class="party-stats-sheet sidebar-tab directory">
-    <div class="party-tracker directory-list">
+<div class="party-stats-sheet">
+    <div class="party-tracker">
         <div class="party-members">
             <nav class="members-header general-header flexrow">
                 <div style="flex-grow:1;">
                     {{localize "ARS.party.members"}}
                 </div>
-                <div style="font-size:0.75rem;display: flex; flex-direction: column; align-items: center; justify-content: center; flex-grow:0;">
+                <div
+                    style="font-size:0.75rem;display: flex; flex-direction: column; align-items: center; justify-content: center; flex-grow:0;">
                     <div>
                         <a class="member-add" data-tooltip="Add member to party"><i class="fas fa-plus"></i></a>
                     </div>
@@ -14,7 +15,7 @@
                 </div>
             </nav>
             <nav class="list flexcol">
-                {{> "systems/ars/templates/sidebar/party-sheet-cards.hbs" members=members }}
+                {{> "systems/ars/templates/apps/party-sheet-cards.hbs" members=members }}
             </nav>
         </div>
         <br>

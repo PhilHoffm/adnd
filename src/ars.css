@@ -514,6 +514,14 @@ option[value=pspattack],
   display: none;
 }
 
+.text-trunc {
+  flex-shrink: 0;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .window-app {
   font-family: "Arial", "Sans-serif";
 }
@@ -4107,167 +4115,22 @@ button.chatCard-button.bulk {
   background: transparent;
 }
 
-.sidebar-tab .party-tracker {
-  padding: 1px;
-  margin: 1px;
+.journal-sheet-container .journal-sidebar .directory-list .directory-item.text {
+  color: var(--color-text-dark-primary);
 }
-.sidebar-tab .party-tracker .members-header {
-  padding-right: 10px;
+.journal-sheet-container .journal-sidebar .directory-list .directory-item:nth-child(odd) {
+  background-color: var(--table-row-color-odd);
 }
-.sidebar-tab .party-tracker .general-header {
-  text-align: left;
-  padding-left: 5px;
-  font-size: 1rem;
-  font-weight: normal;
-  background: transparent;
-  color: #fff;
-  margin: 3px 0 3px 0;
+.journal-sheet-container .journal-sidebar .directory-list .directory-item:nth-child(even) {
+  background-color: var(--table-row-color-even);
 }
-.sidebar-tab .party-tracker .general-subheader {
-  text-align: center;
-  font-weight: bold;
-  padding: 3px;
-  color: white;
-  background: none;
+.journal-sheet-container .journal-sidebar .directory-list .directory-item:hover {
+  color: var(--color-text-selection);
+  background-color: var(--table-row-color-highlight);
 }
-.sidebar-tab .party-tracker .general-footer {
-  min-height: 3px;
-  width: 100%;
-}
-.sidebar-tab .party-tracker input,
-.sidebar-tab .party-tracker select {
-  background: white;
-  color: black;
-}
-.sidebar-tab .party-tracker .member-top-controls {
-  font-size: 0.75rem;
-  flex-grow: 0;
-  text-align: center;
-  margin-right: 10px;
-  cursor: pointer;
-}
-.sidebar-tab .party-tracker .more-stats {
-  display: none;
-}
-.sidebar-tab .party-tracker .party-commands .boxed {
-  display: block;
-  text-align: center;
-  font-size: 0.75rem;
-  border-radius: 6px;
-  margin-right: 2px;
-  padding: 3px;
-}
-.sidebar-tab .party-tracker .party-commands .boxed:hover, .sidebar-tab .party-tracker .party-commands .boxed:focus {
-  background-color: grey;
-  cursor: pointer;
-}
-.sidebar-tab .party-tracker .party-commands .boxed .time-type {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-.sidebar-tab .party-tracker .party-members nav > div {
-  margin-top: 0px;
-  margin-bottom: 2px;
-}
-.sidebar-tab .party-tracker .party-members .tracker-entry-bar {
-  background: url(ui/parchment.webp) repeat;
-  border-radius: 6px;
-  padding: 5px;
-  color: var(--color-dark-2);
-}
-.sidebar-tab .party-tracker .party-members .tracker-entry-bar .token-image {
-  width: 35px;
-  margin-right: 10px;
-  float: left;
-  box-shadow: 6px 8px 8px rgba(0, 0, 0, 0.2);
-}
-.sidebar-tab .party-tracker .party-members .tracker-entry-bar:hover {
-  transform: scale(1.01);
-}
-.sidebar-tab .party-tracker .party-members .member-base-controls {
-  position: absolute;
-  right: -3px;
-  top: -5px;
-  background: url(ui/parchment.webp) repeat;
-  padding: 5px;
-}
-.sidebar-tab .party-tracker .party-members .member-stats-wrapper {
-  border: 2px groove var(--color-border-light-highlight);
-  border-radius: 6px;
-  padding: 1px;
-}
-.sidebar-tab .party-tracker .party-members .member-stats-container {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  gap: 5px;
-  margin-top: 2px;
-}
-.sidebar-tab .party-tracker .party-members .member-stats-container .flexrow {
-  align-items: center;
-}
-.sidebar-tab .party-tracker .party-members div#progress-container {
-  height: 10px;
-}
-.sidebar-tab .party-tracker .party-members div#progress-bar {
-  height: 8px;
-}
-.sidebar-tab .party-tracker .party-members .health-bar-container,
-.sidebar-tab .party-tracker .party-members .armor-damage-container {
-  flex: 1;
-  /* Ensures both elements take equal space */
-}
-.sidebar-tab .party-tracker .party-members .entry .member {
-  font-size: 1em;
-  font-family: "Signika";
-  color: var(--color-border-dark-4);
-  font-weight: bold;
-  margin-bottom: 5px;
-}
-.sidebar-tab .party-tracker .party-members .entry .henchman {
-  color: aqua;
-}
-.sidebar-tab .party-tracker .party-members .member-stats {
-  font-family: "Signika";
-  font-size: small;
-  margin-top: 3px;
-  margin-right: 5px;
-  margin-bottom: 5px;
-}
-.sidebar-tab .party-tracker .party-members span.label-magic-exp {
-  float: right;
-}
-.sidebar-tab .party-tracker .party-logs {
-  padding: 5px;
-  border-radius: 6px;
-}
-.sidebar-tab .party-tracker .party-logs .date {
-  color: var(--ars_red);
-}
-.sidebar-tab .party-tracker .party-logs .log {
-  padding-bottom: 10px;
-  margin: 5px;
-  box-shadow: 1px -1px 8px 1px rgba(255, 255, 255, 0.2);
-  padding: 5px;
-  border-radius: 8px;
-}
-.sidebar-tab .party-tracker .party-logs .log:hover {
-  transform: scale(1.01);
-}
-.sidebar-tab .party-tracker .control {
-  flex-basis: 25px;
-  flex-grow: 0;
-  text-align: center;
-  font-size: 0.99em;
-}
-.sidebar-tab .party-tracker .party-awards .award-xp {
-  flex-shrink: 1;
-}
-.sidebar-tab .party-tracker select.award-destination {
-  width: 100px;
+.journal-sheet-container .journal-sidebar .directory-list .directory-item.active {
+  color: var(--color-text-selection);
+  background-color: var(--color-text-selection-bg);
 }
 
 article.journal-entry-page,
@@ -4671,4 +4534,167 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
 .party-rolls-sheet button {
   padding: 10px;
   border-radius: 6px;
+}
+
+.party-tracker {
+  padding: 1px;
+  margin: 1px;
+}
+.party-tracker .members-header {
+  padding-right: 10px;
+}
+.party-tracker .general-header {
+  text-align: left;
+  padding-left: 5px;
+  font-size: 1rem;
+  font-weight: normal;
+  background: var(--color-dark-2);
+  color: #fff;
+  margin: 3px 0 3px 0;
+}
+.party-tracker .general-subheader {
+  text-align: center;
+  font-weight: bold;
+  padding: 3px;
+  color: white;
+  background: none;
+}
+.party-tracker .general-footer {
+  min-height: 3px;
+  width: 100%;
+}
+.party-tracker input,
+.party-tracker select {
+  background: white;
+  color: black;
+}
+.party-tracker .member-top-controls {
+  font-size: 0.75rem;
+  flex-grow: 0;
+  text-align: center;
+  margin-right: 10px;
+  cursor: pointer;
+}
+.party-tracker .more-stats {
+  display: none;
+}
+.party-tracker .party-commands .boxed {
+  display: block;
+  text-align: center;
+  font-size: 0.75rem;
+  border-radius: 6px;
+  margin-right: 2px;
+  padding: 3px;
+}
+.party-tracker .party-commands .boxed:hover, .party-tracker .party-commands .boxed:focus {
+  background-color: grey;
+  cursor: pointer;
+}
+.party-tracker .party-commands .boxed .time-type {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.party-tracker .party-members nav > div {
+  margin-top: 0px;
+  margin-bottom: 2px;
+}
+.party-tracker .party-members .tracker-entry-bar {
+  background: url(ui/parchment.webp) repeat;
+  border-radius: 6px;
+  padding: 5px;
+  color: var(--color-dark-2);
+}
+.party-tracker .party-members .tracker-entry-bar .token-image {
+  width: 35px;
+  margin-right: 10px;
+  float: left;
+  box-shadow: 6px 8px 8px rgba(0, 0, 0, 0.2);
+}
+.party-tracker .party-members .tracker-entry-bar:hover {
+  transform: scale(1.01);
+}
+.party-tracker .party-members .member-base-controls {
+  position: absolute;
+  right: -3px;
+  top: -5px;
+  background: url(ui/parchment.webp) repeat;
+  padding: 5px;
+}
+.party-tracker .party-members .member-stats-wrapper {
+  border: 2px groove var(--color-border-light-highlight);
+  border-radius: 6px;
+  padding: 1px;
+}
+.party-tracker .party-members .member-stats-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  margin-top: 2px;
+}
+.party-tracker .party-members .member-stats-container .flexrow {
+  align-items: center;
+}
+.party-tracker .party-members div#progress-container {
+  height: 10px;
+}
+.party-tracker .party-members div#progress-bar {
+  height: 8px;
+}
+.party-tracker .party-members .health-bar-container,
+.party-tracker .party-members .armor-damage-container {
+  flex: 1;
+  /* Ensures both elements take equal space */
+}
+.party-tracker .party-members .entry .member {
+  font-size: 1em;
+  font-family: "Signika";
+  color: var(--color-border-dark-4);
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+.party-tracker .party-members .entry .henchman {
+  color: aqua;
+}
+.party-tracker .party-members .member-stats {
+  font-family: "Signika";
+  font-size: small;
+  margin-top: 3px;
+  margin-right: 5px;
+  margin-bottom: 5px;
+}
+.party-tracker .party-members span.label-magic-exp {
+  float: right;
+}
+.party-tracker .party-logs {
+  padding: 5px;
+  border-radius: 6px;
+}
+.party-tracker .party-logs .date {
+  color: var(--ars_red);
+}
+.party-tracker .party-logs .log {
+  padding-bottom: 10px;
+  margin: 5px;
+  box-shadow: 1px -1px 8px 1px rgba(255, 255, 255, 0.2);
+  padding: 5px;
+  border-radius: 8px;
+}
+.party-tracker .party-logs .log:hover {
+  transform: scale(1.01);
+}
+.party-tracker .control {
+  flex-basis: 25px;
+  flex-grow: 0;
+  text-align: center;
+  font-size: 0.99em;
+}
+.party-tracker .party-awards .award-xp {
+  flex-shrink: 1;
+}
+.party-tracker select.award-destination {
+  width: 100px;
 }
