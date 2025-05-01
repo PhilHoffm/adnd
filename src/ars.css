@@ -4536,6 +4536,24 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
   border-radius: 6px;
 }
 
+/* Highlight active tab in the #party app */
+#party .tabs.tabs-primary .item.active {
+  background: rgba(255, 255, 255, 0.15);
+  border-bottom: 2px solid var(--color-text-light-highlight);
+  color: var(--color-text-light-highlight);
+  font-weight: bold;
+}
+
+/* Dim inactive tabs inside #party */
+#party .tabs.tabs-primary .item:not(.active) {
+  opacity: 0.75;
+  transition: opacity 0.2s ease-in-out;
+}
+
+#party .tabs.tabs-primary .item:not(.active):hover {
+  opacity: 1;
+}
+
 .party-tracker {
   padding: 1px;
   margin: 1px;
@@ -4670,18 +4688,17 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
   float: right;
 }
 .party-tracker .party-logs {
-  padding: 5px;
   border-radius: 6px;
 }
 .party-tracker .party-logs .date {
   color: var(--ars_red);
 }
 .party-tracker .party-logs .log {
-  padding-bottom: 10px;
-  margin: 5px;
-  box-shadow: 1px -1px 8px 1px rgba(255, 255, 255, 0.2);
-  padding: 5px;
-  border-radius: 8px;
+  padding-bottom: 2px;
+  margin: 2px;
+  box-shadow: 1px -1px 4px 1px rgba(255, 255, 255, 0.2);
+  padding: 2px;
+  border-radius: 4px;
 }
 .party-tracker .party-logs .log:hover {
   transform: scale(1.01);

@@ -66,12 +66,11 @@ export class PartyTracker extends Application {
         return foundry.utils.mergeObject(super.defaultOptions, {
             id: 'party',
             template: 'systems/ars/templates/apps/party-tracker.hbs',
-            title: 'Party',
+            title: 'ARS.party.title',
             icon: 'fas fa-user',
-            // scrollY: ['.directory-list'],
-            // height: 'auto',
-            // width: 'auto',
             resizable: true,
+            // scrollY: ['.party-members .list', '.party-awards .list', '.party-logs .list'],
+            tabs: [{ navSelector: '.tabs', contentSelector: '.sheet-body', initial: 'party' }],
         });
     }
 

@@ -114,8 +114,8 @@
 
                     {{!-- effect key/data point --}}
                     <div class="key">
-                        <input class="effect-change-key" list="predefinedOptions_{{@root.effect.uuid}}" type="text" name="changes.{{i}}.key"
-                            value="{{change.key}}" />
+                        <input class="effect-change-key" list="predefinedOptions_{{@root.effect.uuid}}" type="text"
+                            name="changes.{{i}}.key" value="{{change.key}}" />
                         <datalist id="predefinedOptions_{{@root.effect.uuid}}">
                             {{#each @root.selectEffectKeys}}
                                 {{#unless this.actionOnly}}
@@ -133,16 +133,18 @@
                     </div>
 
                     {{!-- effect data - supports codemirror editor --}}
-                    <div class="value">                        
+                    <div class="value">
                         <div class="cm-toolbar">
                             <button id="format-code">Format Code</button>
                             <button id="close">Close</button>
                         </div>
-                        <textarea class="code-editor effect-editor" type="text" name="changes.{{i}}.value">{{change.value}}</textarea>
+                        <textarea class="code-editor effect-editor" type="text"
+                            name="changes.{{i}}.value">{{change.value}}</textarea>
                     </div>
                     <div class="effect-controls" style="flex: 0 0 40px;">
                         <a class="effect-control" data-action="delete"><i class="fas fa-trash"></i></a>
-                        <a class="effect-control cm-launch" title="Launch Code Editor" style="margin-right: 3px;" data-action="edit"><i class="fas fa-edit"></i></a>
+                        <a class="effect-control cm-launch" title="Launch Code Editor" style="margin-right: 3px;"
+                            data-action="edit"><i class="fas fa-edit"></i></a>
                     </div>
                 </li>
             {{/each}}
