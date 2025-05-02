@@ -3443,7 +3443,22 @@ th.npc-data-label {
   background: #bfbfbf;
 }
 
-.card-buttons .chatCard-button {
+/** 
+    more specific so we can get this set. 
+    --button-hover-text-color doesnt work, maybe because its Appv1 (popoutcard)?
+    but it does work in the sidebar/chat cards.
+**/
+body.game .app.window-app .window-content .card-buttons button.chatCard-button:hover {
+  color: white;
+}
+
+.card-buttons a.button:hover,
+.card-buttons button:hover {
+  background: var(--button-hover-background-color);
+  color: var(--button-hover-text-color);
+  border-color: var(--button-hover-border-color);
+}
+.card-buttons button {
   width: 100%;
   display: block;
   /* or inline-block if necessary */

@@ -154,9 +154,27 @@
 //     flex-basis: 32px;
 // }
 
-.card-buttons .chatCard-button {
-    width: 100%;
-    display: block; /* or inline-block if necessary */
+/** 
+    more specific so we can get this set. 
+    --button-hover-text-color doesnt work, maybe because its Appv1 (popoutcard)?
+    but it does work in the sidebar/chat cards.
+**/
+
+body.game .app.window-app .window-content .card-buttons button.chatCard-button:hover {
+    color: white;
+}
+.card-buttons {
+    a.button:hover,
+    button:hover {
+        background: var(--button-hover-background-color);
+        color: var(--button-hover-text-color);
+        border-color: var(--button-hover-border-color);
+    }
+
+    button {
+        width: 100%;
+        display: block; /* or inline-block if necessary */
+    }
 }
 
 .traded-list {

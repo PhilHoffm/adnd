@@ -112,19 +112,7 @@
                             {{/if}}
 
                         {{/if}}
-                        {{!-- {{#if actions.length}}
 
-                            {{#each system.actionList as |actionGroup actionGroupName|}}
-                                <li class="actionCard-roll {{#if actionGroup.data.hasResource}}{{#if actionGroup.data.hasUses}}hasCharges {{else}}noCharges {{/if}}{{/if}} mini-action action-header with-background-image flexrow"
-                                    data-action-group="{{actionGroupName}}" data-sourceitem-id="{{../item.id}}"
-                                    data-tooltip="{{actionGroupName}}"
-                                    style="background-image: url('{{actionGroup.img}}')">
-                                    <div class="mini-action-button action-name rollable" data-type="action-name">
-                                        <div class="item-name">{{actionGroupName}}</div>
-                                    </div>
-                                </li>
-                            {{/each}}
-                        {{/if}} --}}
                         {{#if actor.actionGroups.size}}
                             <div class="vertical-bar{{#if (getViewState @root.actor.id "hudActions")}} collapsed{{/if}}"
                                 data-type="hudActions" title="{{localize "ARS.actions.actionsTitle"}}"><i
@@ -141,26 +129,6 @@
                                 </li>
                             {{/each}}
                         {{/if}}
-                        {{!-- buttons for actions on items --}}
-                        {{!-- {{> "systems/ars/templates/actor/parts/actions-block-inventory-mini.hbs"}} --}}
-
-                        {{!-- {{#if actor.system.itemActionCount}}
-                            {{#each actor.actionInventory as |item id|}}
-                                {{#if item.system.actionCount}}
-                                    {{#each item.system.actionList as |actionGroup actionGroupName|}}
-                                        <li class="actionCard-roll {{#if actionGroup.data.hasResource}}{{#if actionGroup.data.hasUses}}hasCharges {{else}}noCharges {{/if}}{{/if}}mini-action action-header with-background-image flexrow"
-                                            data-action-group="{{actionGroupName}}" data-sourceitem-id="{{item.id}}"
-                                            data-tooltip="{{item.name}}: {{actionGroupName}}"
-                                            style="background-image: url('{{actionGroup.img}}')">
-                                            <div class="mini-action-button action-name rollable"
-                                                data-type="action-name">
-                                                <div class="item-name">{{actionGroupName}}</div>
-                                            </div>
-                                        </li>
-                                    {{/each}}
-                                {{/if}}
-                            {{/each}}
-                        {{/if}} --}}
 
                         {{#if actor.hasActionItems}}
                             <div class="vertical-bar{{#if (getViewState @root.actor.id "hudItems")}} collapsed{{/if}}"
@@ -272,40 +240,5 @@
                 </div>
             </div>
         </div>
-
-        {{!-- memorizationlist --}}
-        {{!-- <div class="mini-spells-list hud-actions">
-            {{#if actor.hasSpellSlots}}
-                <div class="mini-hud-grouping-border">
-                    <legend>{{localize "ARS.spells"}}</legend>
-                    <div class="spells-list">
-                        {{#each system.memorizations as |slotData spellType|}}
-                            <div class="mini-actions-buttons">
-                                {{#each slotData.spellslots.value as |slotCount level| }}
-                                    {{#if slotCount}}
-                                        {{#each (lookup slotData.memslots level) as | memslot slotindex|}}
-                                            {{#if memslot.id}}
-                                                <li class="{{#if memslot.cast}}memorization-used {{/if}}mini-action item with-background-image memorization-slot flexrow"
-                                                    data-control-type="memorization" data-uuid="{{memslot.uuid}}"
-                                                    data-id="{{memslot.id}}" data-level="{{level}}"
-                                                    data-index="{{slotindex}}" data-type="{{spellType}}"
-                                                    data-owned="{{memslot.owned}}" data-tooltip="{{memslot.name}}"
-                                                    style="background-image: url('{{memslot.img}}')">
-                                                    <div class="mini-action-button action-name rollable spellCard-roll"
-                                                        data-id="{{memslot.id}}">
-                                                        <div class="item-name">{{memslot.name}}</div>
-                                                    </div>
-                                                </li>
-                                            {{/if}}
-                                        {{/each}}
-                                    {{/if}}
-                                {{/each}}
-                            </div>
-                        {{/each}}
-                    </div>
-                </div>
-            {{/if}}
-        </div> --}}
-
     </div>
 </div>

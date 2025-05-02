@@ -56,6 +56,7 @@ async function migrateActorModel() {
     let loopTotal = game.actors.size;
     let loopCount = 0;
     let count = 0;
+    const progress = ui.notifications.info(label, { progress: true });
     for (const actor of game.actors) {
         if (actor.system.migrate) {
             count++;
@@ -65,15 +66,11 @@ async function migrateActorModel() {
         }
         if (actor.items && actor.items.contents.some((item) => item.system.migrate === true))
             migrateItemModel(actor.items, actor.name);
-        foundry.applications.ui.SceneNavigation.displayProgressBar({
-            label: label,
-            pct: Math.round((loopCount * 100) / loopTotal),
-        });
+
+        const pct = Math.min((loopCount + 1) / loopTotal, 1.0);
+        progress.update({ pct, message: label });
     }
-    foundry.applications.ui.SceneNavigation.displayProgressBar({
-        label: label,
-        pct: 100,
-    });
+    progress.update({ pct: 1.0, message: `${label} DONE!` });
     ui.notifications.info(`...Completed ${count} migrateActorModel`, { permanent: true });
 }
 /**
@@ -85,6 +82,8 @@ async function migrateItemModel(itemsList, name = '') {
     let loopTotal = itemsList.length;
     let loopCount = 0;
     let count = 0;
+    const progress = ui.notifications.info(label, { progress: true });
+
     for (const item of itemsList) {
         loopCount++;
         if (item.system.migrate) {
@@ -93,12 +92,10 @@ async function migrateItemModel(itemsList, name = '') {
             await item.updateSource({ 'system.migrate': false });
             await item.update(item.toObject(), { diff: false, recursive: false });
         }
-        foundry.applications.ui.SceneNavigation.displayProgressBar({
-            label: label,
-            pct: Math.round((loopCount * 100) / loopTotal),
-        });
+        const pct = Math.min((loopCount + 1) / loopTotal, 1.0);
+        progress.update({ pct, message: label });
     }
-    foundry.applications.ui.SceneNavigation.displayProgressBar({ label: b, pct: 100 });
+    progress.update({ pct: 1.0, message: `${label} DONE!` });
     ui.notifications.info(`...Completed ${count} migrateItemModel`, { permanent: name == 'World' });
 }
 /**
@@ -118,7 +115,9 @@ export async function migrateWorld() {
     // Migrate World Actors
     let loopTotal = game.actors.size;
     let loopCount = 0;
+    let label = 'Migrating actors';
     console.groupCollapsed('ARS | Actor Migration');
+    const progress = ui.notifications.info(label, { progress: true });
     for (let a of game.actors) {
         loopCount++;
         try {
@@ -136,18 +135,18 @@ export async function migrateWorld() {
             err.message = `Failed system migration for Actor ${a.name}: ${err.message}`;
             console.error(err);
         }
-        foundry.applications.ui.SceneNavigation.displayProgressBar({
-            label: 'Migrating actors',
-            pct: Math.round((loopCount * 100) / loopTotal),
-        });
+        const pct = Math.min((loopCount + 1) / loopTotal, 1.0);
+        progress.update({ pct, message: label });
     }
-    foundry.applications.ui.SceneNavigation.displayProgressBar({ label: 'Migrating actors', pct: 100 });
+    progress.update({ pct: 1.0, message: `${label} DONE!` });
     console.groupEnd();
 
     // Migrate World Items
     loopTotal = game.items.size;
     loopCount = 0;
     console.groupCollapsed('ARS | Item Migration');
+    label = 'Migrating items';
+    progress = ui.notifications.info(label, { progress: true });
     for (let i of game.items) {
         loopCount++;
         try {
@@ -161,12 +160,10 @@ export async function migrateWorld() {
             err.message = `Failed system migration for Item ${i.name}: ${err.message}`;
             console.error(err);
         }
-        foundry.applications.ui.SceneNavigation.displayProgressBar({
-            label: 'Migrating items',
-            pct: Math.round((loopCount * 100) / loopTotal),
-        });
+        const pct = Math.min((loopCount + 1) / loopTotal, 1.0);
+        progress.update({ pct, message: label });
     }
-    foundry.applications.ui.SceneNavigation.displayProgressBar({ label: 'Migrating items', pct: 100 });
+    progress.update({ pct: 1.0, message: `${label} DONE!` });
     console.groupEnd();
     // // Migrate World Macros
     // for (const m of game.macros) {
@@ -186,6 +183,8 @@ export async function migrateWorld() {
     loopTotal = game.items.size;
     loopCount = 0;
     console.groupCollapsed('ARS | Scene Migration');
+    label = 'Migrating scenes';
+    progress = ui.notifications.info(label, { progress: true });
     for (let s of game.scenes) {
         loopCount++;
         try {
@@ -201,28 +200,26 @@ export async function migrateWorld() {
             err.message = `Failed system migration for Scene ${s.name}: ${err.message}`;
             console.error(err);
         }
-        foundry.applications.ui.SceneNavigation.displayProgressBar({
-            label: 'Migrating scenes',
-            pct: Math.round((loopCount * 100) / loopTotal),
-        });
+        const pct = Math.min((loopCount + 1) / loopTotal, 1.0);
+        progress.update({ pct, message: label });
     }
-    foundry.applications.ui.SceneNavigation.displayProgressBar({ label: 'Migrating scenes', pct: 100 });
+    progress.update({ pct: 1.0, message: `${label} DONE!` });
     console.groupEnd();
     // Migrate World Compendium Packs
     loopTotal = game.items.size;
     loopCount = 0;
+    label = 'Migrating world packs';
+    progress = ui.notifications.info(label, { progress: true });
     console.groupCollapsed('ARS | Pack Migration');
     for (let p of game.packs) {
         loopCount++;
         if (p.metadata.packageType !== 'world') continue;
         if (!['Actor', 'Item', 'Scene'].includes(p.documentName)) continue;
         await migrateCompendium(p);
-        foundry.applications.ui.SceneNavigation.displayProgressBar({
-            label: 'Migrating world packs',
-            pct: Math.round((loopCount * 100) / loopTotal),
-        });
+        const pct = Math.min((loopCount + 1) / loopTotal, 1.0);
+        progress.update({ pct, message: label });
     }
-    foundry.applications.ui.SceneNavigation.displayProgressBar({ label: 'Migrating world packs', pct: 100 });
+    progress.update({ pct: 1.0, message: `${label} DONE!` });
     console.groupEnd();
     // Set the migration as complete
     console.log('migration.js migrationChecks UPDATING COMPLETE');

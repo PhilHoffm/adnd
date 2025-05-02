@@ -1253,11 +1253,7 @@ export async function getPackItems(objectType = 'Item', isGM = false) {
 
         // Set up progress tracking
         const maxPacks = allItemPacks.length;
-        foundry.applications.ui.SceneNavigation.displayProgressBar({
-            label: `${game.i18n.localize('ARS.loadingItemBrowser')}`,
-            pct: 1,
-        });
-
+        const progress = ui.notifications.info(game.i18n.localize('ARS.loadingItemBrowser'), { progress: true });
         // Fetch items in parallel using `Promise.all`
         const packItems = (
             await Promise.all(
@@ -1266,10 +1262,12 @@ export async function getPackItems(objectType = 'Item', isGM = false) {
 
                     // Throttle UI updates (every 10 packs)
                     if (packIndex % 10 === 0 || packIndex === maxPacks - 1) {
-                        const percent = Math.min(((packIndex + 1) / maxPacks) * 100, 99).toFixed(0);
-                        foundry.applications.ui.SceneNavigation.displayProgressBar({
-                            label: `${game.i18n.localize('ARS.loadingItemBrowser')}: ${pack.title}`,
+                        // const percent = Math.min(((packIndex + 1) / maxPacks) * 100, 99).toFixed(0);
+                        const percent = Math.min((packIndex + 1) / maxPacks, 0.99);
+
+                        progress.update({
                             pct: percent,
+                            message: `${game.i18n.localize('ARS.loadingItemBrowser')}: ${pack.title}`,
                         });
                     }
 
@@ -1284,11 +1282,7 @@ export async function getPackItems(objectType = 'Item', isGM = false) {
         ).flat(); // Flatten the array of arrays
 
         // Final progress update
-        foundry.applications.ui.SceneNavigation.displayProgressBar({
-            label: `${game.i18n.localize('ARS.loadingItemBrowser')}`,
-            pct: 100,
-        });
-
+        progress.update({ pct: 1.0, message: game.i18n.localize('ARS.loadingItemBrowser') });
         return packItems;
     } catch (error) {
         console.error('Error loading items from compendiums:', error);
@@ -2918,6 +2912,13 @@ export async function updateActorSpellsFromSources(actor) {
 
     let loopTotal = game.items.size;
     let loopCount = 0;
+    // Create the progress notification
+    // const progress = ui.notifications.notify(`Updating spell ${spell.name}`, {
+    //     type: 'info',
+    //     progress: true,
+    //     permanent: true,
+    // });
+    const progress = ui.notifications.info('Updating spells', { progress: true });
     for (let spell of actor.spells) {
         loopCount++;
         let matches = [];
@@ -2961,12 +2962,10 @@ export async function updateActorSpellsFromSources(actor) {
             // If there is exactly one match, update the spell directly
             updateSpell(spell, matches[0].item);
         }
-        foundry.applications.ui.SceneNavigation.displayProgressBar({
-            label: `Updating spell ${spell.name}`,
-            pct: Math.round((loopCount * 100) / loopTotal),
-        });
+        const pct = Math.min((loopCount + 1) / loopTotal, 1.0);
+        progress.update({ pct, message: `Updating spell ${spell.name}` });
     }
-    foundry.applications.ui.SceneNavigation.displayProgressBar({ label: 'Updating spells', pct: 100 });
+    progress.update({ pct: 1.0, message: `Updating spells` });
     ui.notifications.notify(`Update complete.`);
 }
 
@@ -3021,6 +3020,8 @@ export async function updateActorPowersFromSources(actor) {
     // Search for matches in game.items and loaded compendiums
     let loopTotal = game.items.size;
     let loopCount = 0;
+    // Create the progress notification
+    const progress = ui.notifications.info('Updating powers', { progress: true });
     for (let power of actor.powers) {
         loopCount++;
         let matches = [];
@@ -3064,12 +3065,10 @@ export async function updateActorPowersFromSources(actor) {
             // If there is exactly one match, update the power directly
             updatePower(power, matches[0].item);
         }
-        foundry.applications.ui.SceneNavigation.displayProgressBar({
-            label: `Updating power ${power.name}`,
-            pct: Math.round((loopCount * 100) / loopTotal),
-        });
+        const pct = Math.min((loopCount + 1) / loopTotal, 1.0);
+        progress.update({ pct, message: `Updating power ${power.name}` });
     }
-    foundry.applications.ui.SceneNavigation.displayProgressBar({ label: 'Updating powers', pct: 100 });
+    progress.update({ pct: 1.0, message: `Updating powers` });
     ui.notifications.notify(`Update complete.`);
 }
 
