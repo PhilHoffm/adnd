@@ -204,8 +204,10 @@ export class ARSCardPopout extends Application {
     activateListeners(html) {
         super.activateListeners(html);
 
-        html.on('click', '.chatCard-expand-view', chatManager._onToggleCardDescription);
-        html.on('click', '.card-buttons button', chatManager.chatAction);
+        html.find('.chatCard-expand-view').on('click', (event) =>
+            chatManager._onToggleCardDescription.call(chatManager, event)
+        );
+        html.find('.card-buttons button').on('click', (event) => chatManager.chatAction.call(chatManager, event));
     }
 
     async close() {

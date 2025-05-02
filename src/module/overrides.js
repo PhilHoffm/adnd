@@ -171,130 +171,31 @@ export class ARSRollTableDirectory extends foundry.applications.sidebar.tabs.Rol
  */
 export class ARSChatMessage extends ChatMessage {
     /**
-     *
-     * More stuff they made #private for no reason that I have to
-     * override so I can make one change in getHtml().
-     *
-     * Render HTML for the array of Roll objects included in this message.
-     * @param {boolean} isPrivate   Is the chat message private?
-     * @returns {Promise<string>}   The rendered HTML string
+     * @override includes token in html for reference/display
+     * @param {*} options
+     * @returns
      */
-    async #renderRollHTML(isPrivate) {
-        let html = '';
-        for (const roll of this.rolls) {
-            html += await roll.render({ isPrivate, message: this });
-        }
-        return html;
-    }
+    async renderHTML(options) {
+        // Custom context enrichment
+        let context = {};
+        const scene = this.speaker?.scene ? game.scenes.get(this.speaker.scene) : null;
+        const token = scene ? scene?.tokens?.get(this.speaker?.token) ?? undefined : undefined;
+        if (token) context = { token };
 
-    /**
-     *
-     * Why they made this #private I'll never know but now
-     * I have to also override it to use it.
-     *
-     * Render the inner HTML content for ROLL type messages.
-     * @param {object} messageData      The chat message data used to render the message HTML
-     * @returns {Promise<void>}
-     */
-    async #renderRollContent(messageData) {
-        const data = messageData.message;
-        const renderRolls = async (isPrivate) => {
-            let html = '';
-            for (const r of this.rolls) {
-                html += await r.render({ isPrivate });
-            }
-            return html;
-        };
-
-        // Suppress the "to:" whisper flavor for private rolls
-        if (this.blind || this.whisper.length) messageData.isWhisper = false;
-
-        // Display standard Roll HTML content
-        if (this.isContentVisible) {
-            const el = document.createElement('div');
-            el.innerHTML = data.content; // Ensure the content does not already contain custom HTML
-            if (!el.childElementCount && this.rolls.length) data.content = await this.#renderRollHTML(false);
-        }
-
-        // Otherwise, show "rolled privately" messages for Roll content
-        else {
-            const name = this.author?.name ?? game.i18n.localize('CHAT.UnknownUser');
-            data.flavor = game.i18n.format('CHAT.PrivateRollContent', { user: foundry.utils.escapeHTML(name) });
-            data.content = await renderRolls(true);
-            messageData.alias = name;
-        }
-    }
-
-    async getHTML() {
-        // const context = await super.getHTML();
-        // console.log('overrides.js ARSChatMessage ', { context });
-        // return context;
-        // Determine some metadata
-        const context = this.toObject(false);
-        context.content = await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.content, {
-            async: true,
-            rollData: this.getRollData(),
+        // Call base rendering method and include context
+        const html = await super.renderHTML(context, options);
+        // ✅ Add event listeners here
+        html.querySelectorAll('.chatCard-expand-view').forEach((btn) => {
+            btn.addEventListener('click', chatManager._onToggleCardDescription);
         });
-        // console.trace('overrides.js ARSChatMessage ', { context }, this);
-        const isWhisper = this.whisper.length;
 
-        //get token
-        const scene = context.speaker?.scene ? game.scenes.get(context.speaker.scene) : null;
-        const token = scene ? scene.tokens.get(context.speaker.token) ?? undefined : undefined;
+        html.querySelectorAll('.card-buttons button').forEach((btn) => {
+            btn.addEventListener('click', chatManager.chatAction);
+        });
 
-        // Construct message data
-        const messageData = {
-            message: context,
-            user: game.user,
-            author: this.author,
-            alias: this.alias,
-            token: token,
-            cssClass: [
-                this.style === CONST.CHAT_MESSAGE_STYLES.IC ? 'ic' : null,
-                this.style === CONST.CHAT_MESSAGE_STYLES.EMOTE ? 'emote' : null,
-                isWhisper ? 'whisper' : null,
-                this.blind ? 'blind' : null,
-            ].filterJoin(' '),
-            isWhisper: this.whisper.length,
-            canDelete: game.user.isGM, // Only GM users are allowed to have the trash-bin icon in the chat log itself
-            whisperTo: this.whisper
-                .map((u) => {
-                    let user = game.users.get(u);
-                    return user ? user.name : null;
-                })
-                .filterJoin(', '),
-        };
-
-        // Render message data specifically for ROLL type messages
-        if (this.isRoll) {
-            await this.#renderRollContent(messageData);
-        }
-
-        // Define a border color
-        if (this.style === CONST.CHAT_MESSAGE_STYLES.OOC) {
-            messageData.borderColor = this.author?.color;
-        }
-
-        // Render the chat message
-        let html = await foundry.applications.handlebars.renderTemplate(CONFIG.ChatMessage.template, messageData);
-        html = $(html);
-
-        // Flag expanded state of dice rolls
-        if (this._rollExpanded) html.find('.dice-tooltip').addClass('expanded');
-        Hooks.call('renderChatMessage', this, html, messageData);
-
-        this.activateListeners(html);
-
-        // console.log('overrides.js ARSChatMessage ', { context, html, messageData });
         return html;
     }
-
-    activateListeners(html) {
-        /** we use chatManager because as put a popout card at mouse as well */
-        html.on('click', '.chatCard-expand-view', chatManager._onToggleCardDescription);
-        html.on('click', '.card-buttons button', chatManager.chatAction);
-    }
-} // end ARSChatMessage
+}
 
 export class ARSChatLog extends foundry.applications.sidebar.tabs.ChatLog {
     /** @override */
@@ -675,7 +576,7 @@ export class ARSTile extends foundry.canvas.placeables.Tile {
      * @type {boolean}
      */
     get isVisible() {
-        const isTileControlsActive = canvas.activeLayer instanceof TilesLayer;
+        const isTileControlsActive = canvas.activeLayer instanceof foundry.canvas.layers.TilesLayer;
         let canSee = true;
         if (this.document?.isGMHidden && game.user.isGM && !isTileControlsActive) {
             canSee = false;

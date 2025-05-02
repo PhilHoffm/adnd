@@ -751,6 +751,65 @@ option[value=pspattack],
   text-align: right;
 }
 
+/**
+
+Customized flex* 
+
+**/
+.flex-text-center {
+  text-align: center;
+  padding: 0;
+  font-weight: normal;
+}
+
+.flex1 {
+  flex: 1;
+}
+
+.flex2 {
+  flex: 2;
+}
+
+.flex3 {
+  flex: 3;
+}
+
+.flex4 {
+  flex: 4;
+}
+
+.flex5 {
+  flex: 5;
+}
+
+.flex6 {
+  flex: 6;
+}
+
+.flexshrink0 {
+  flex-shrink: 0;
+}
+
+.flexshrink1 {
+  flex-shrink: 1;
+}
+
+.flexshrink2 {
+  flex-shrink: 2;
+}
+
+.flexshrink3 {
+  flex-shrink: 3;
+}
+
+.flexshrink4 {
+  flex-shrink: 4;
+}
+
+.flexshrink5 {
+  flex-shrink: 5;
+}
+
 /* Styles limited to ars sheets */
 .memorization-slot {
   font-size: 1em;
@@ -3255,6 +3314,14 @@ th.npc-data-label {
 }
 
 /* #endregion */
+.rolledTotal .dice-tooltip {
+  display: none;
+}
+
+.rolledTotal.expanded .dice-tooltip {
+  display: block;
+}
+
 .check-flavor.dice-flavor {
   margin-top: 5px;
   margin-bottom: 5px;
@@ -3376,8 +3443,10 @@ th.npc-data-label {
   background: #bfbfbf;
 }
 
-.chatCard-button .flexrow .action-icon {
-  flex-basis: 32px;
+.card-buttons .chatCard-button {
+  width: 100%;
+  display: block;
+  /* or inline-block if necessary */
 }
 
 .traded-list {
@@ -3447,16 +3516,16 @@ th.npc-data-label {
 .chat-message .message-content .dice-flavor,
 .chat-message .message-content .sheet-card,
 .chat-message .message-content .testResult,
-.app.window-app.ars .window-content .attack-result-block,
-.app.window-app.ars .window-content .hpadjustment,
-.app.window-app.ars .window-content .dice-flavor,
-.app.window-app.ars .window-content .sheet-card,
-.app.window-app.ars .window-content .testResult,
-.app.window-app.ars .message-content .attack-result-block,
-.app.window-app.ars .message-content .hpadjustment,
-.app.window-app.ars .message-content .dice-flavor,
-.app.window-app.ars .message-content .sheet-card,
-.app.window-app.ars .message-content .testResult {
+.system-ars .window-content .attack-result-block,
+.system-ars .window-content .hpadjustment,
+.system-ars .window-content .dice-flavor,
+.system-ars .window-content .sheet-card,
+.system-ars .window-content .testResult,
+.system-ars .message-content .attack-result-block,
+.system-ars .message-content .hpadjustment,
+.system-ars .message-content .dice-flavor,
+.system-ars .message-content .sheet-card,
+.system-ars .message-content .testResult {
   border-radius: 5px;
 }
 .chat-message .window-content .attack-result-block .check-result,
@@ -3469,16 +3538,16 @@ th.npc-data-label {
 .chat-message .message-content .dice-flavor .check-result,
 .chat-message .message-content .sheet-card .check-result,
 .chat-message .message-content .testResult .check-result,
-.app.window-app.ars .window-content .attack-result-block .check-result,
-.app.window-app.ars .window-content .hpadjustment .check-result,
-.app.window-app.ars .window-content .dice-flavor .check-result,
-.app.window-app.ars .window-content .sheet-card .check-result,
-.app.window-app.ars .window-content .testResult .check-result,
-.app.window-app.ars .message-content .attack-result-block .check-result,
-.app.window-app.ars .message-content .hpadjustment .check-result,
-.app.window-app.ars .message-content .dice-flavor .check-result,
-.app.window-app.ars .message-content .sheet-card .check-result,
-.app.window-app.ars .message-content .testResult .check-result {
+.system-ars .window-content .attack-result-block .check-result,
+.system-ars .window-content .hpadjustment .check-result,
+.system-ars .window-content .dice-flavor .check-result,
+.system-ars .window-content .sheet-card .check-result,
+.system-ars .window-content .testResult .check-result,
+.system-ars .message-content .attack-result-block .check-result,
+.system-ars .message-content .hpadjustment .check-result,
+.system-ars .message-content .dice-flavor .check-result,
+.system-ars .message-content .sheet-card .check-result,
+.system-ars .message-content .testResult .check-result {
   border-top-left-radius: 5px;
   border-top-right-radius: 5px;
 }
@@ -3492,16 +3561,16 @@ th.npc-data-label {
 .chat-message .message-content .dice-flavor .succeedCheck .check-result,
 .chat-message .message-content .sheet-card .succeedCheck .check-result,
 .chat-message .message-content .testResult .succeedCheck .check-result,
-.app.window-app.ars .window-content .attack-result-block .succeedCheck .check-result,
-.app.window-app.ars .window-content .hpadjustment .succeedCheck .check-result,
-.app.window-app.ars .window-content .dice-flavor .succeedCheck .check-result,
-.app.window-app.ars .window-content .sheet-card .succeedCheck .check-result,
-.app.window-app.ars .window-content .testResult .succeedCheck .check-result,
-.app.window-app.ars .message-content .attack-result-block .succeedCheck .check-result,
-.app.window-app.ars .message-content .hpadjustment .succeedCheck .check-result,
-.app.window-app.ars .message-content .dice-flavor .succeedCheck .check-result,
-.app.window-app.ars .message-content .sheet-card .succeedCheck .check-result,
-.app.window-app.ars .message-content .testResult .succeedCheck .check-result {
+.system-ars .window-content .attack-result-block .succeedCheck .check-result,
+.system-ars .window-content .hpadjustment .succeedCheck .check-result,
+.system-ars .window-content .dice-flavor .succeedCheck .check-result,
+.system-ars .window-content .sheet-card .succeedCheck .check-result,
+.system-ars .window-content .testResult .succeedCheck .check-result,
+.system-ars .message-content .attack-result-block .succeedCheck .check-result,
+.system-ars .message-content .hpadjustment .succeedCheck .check-result,
+.system-ars .message-content .dice-flavor .succeedCheck .check-result,
+.system-ars .message-content .sheet-card .succeedCheck .check-result,
+.system-ars .message-content .testResult .succeedCheck .check-result {
   background-color: var(--ars_success_header_green);
   color: white;
 }
@@ -3515,16 +3584,16 @@ th.npc-data-label {
 .chat-message .message-content .dice-flavor .failedCheck .check-result,
 .chat-message .message-content .sheet-card .failedCheck .check-result,
 .chat-message .message-content .testResult .failedCheck .check-result,
-.app.window-app.ars .window-content .attack-result-block .failedCheck .check-result,
-.app.window-app.ars .window-content .hpadjustment .failedCheck .check-result,
-.app.window-app.ars .window-content .dice-flavor .failedCheck .check-result,
-.app.window-app.ars .window-content .sheet-card .failedCheck .check-result,
-.app.window-app.ars .window-content .testResult .failedCheck .check-result,
-.app.window-app.ars .message-content .attack-result-block .failedCheck .check-result,
-.app.window-app.ars .message-content .hpadjustment .failedCheck .check-result,
-.app.window-app.ars .message-content .dice-flavor .failedCheck .check-result,
-.app.window-app.ars .message-content .sheet-card .failedCheck .check-result,
-.app.window-app.ars .message-content .testResult .failedCheck .check-result {
+.system-ars .window-content .attack-result-block .failedCheck .check-result,
+.system-ars .window-content .hpadjustment .failedCheck .check-result,
+.system-ars .window-content .dice-flavor .failedCheck .check-result,
+.system-ars .window-content .sheet-card .failedCheck .check-result,
+.system-ars .window-content .testResult .failedCheck .check-result,
+.system-ars .message-content .attack-result-block .failedCheck .check-result,
+.system-ars .message-content .hpadjustment .failedCheck .check-result,
+.system-ars .message-content .dice-flavor .failedCheck .check-result,
+.system-ars .message-content .sheet-card .failedCheck .check-result,
+.system-ars .message-content .testResult .failedCheck .check-result {
   color: white;
   background-color: var(--ars_failure_header_red);
 }
@@ -3538,16 +3607,16 @@ th.npc-data-label {
 .chat-message .message-content .dice-flavor .check-details-block .check-status-block .left-side,
 .chat-message .message-content .sheet-card .check-details-block .check-status-block .left-side,
 .chat-message .message-content .testResult .check-details-block .check-status-block .left-side,
-.app.window-app.ars .window-content .attack-result-block .check-details-block .check-status-block .left-side,
-.app.window-app.ars .window-content .hpadjustment .check-details-block .check-status-block .left-side,
-.app.window-app.ars .window-content .dice-flavor .check-details-block .check-status-block .left-side,
-.app.window-app.ars .window-content .sheet-card .check-details-block .check-status-block .left-side,
-.app.window-app.ars .window-content .testResult .check-details-block .check-status-block .left-side,
-.app.window-app.ars .message-content .attack-result-block .check-details-block .check-status-block .left-side,
-.app.window-app.ars .message-content .hpadjustment .check-details-block .check-status-block .left-side,
-.app.window-app.ars .message-content .dice-flavor .check-details-block .check-status-block .left-side,
-.app.window-app.ars .message-content .sheet-card .check-details-block .check-status-block .left-side,
-.app.window-app.ars .message-content .testResult .check-details-block .check-status-block .left-side {
+.system-ars .window-content .attack-result-block .check-details-block .check-status-block .left-side,
+.system-ars .window-content .hpadjustment .check-details-block .check-status-block .left-side,
+.system-ars .window-content .dice-flavor .check-details-block .check-status-block .left-side,
+.system-ars .window-content .sheet-card .check-details-block .check-status-block .left-side,
+.system-ars .window-content .testResult .check-details-block .check-status-block .left-side,
+.system-ars .message-content .attack-result-block .check-details-block .check-status-block .left-side,
+.system-ars .message-content .hpadjustment .check-details-block .check-status-block .left-side,
+.system-ars .message-content .dice-flavor .check-details-block .check-status-block .left-side,
+.system-ars .message-content .sheet-card .check-details-block .check-status-block .left-side,
+.system-ars .message-content .testResult .check-details-block .check-status-block .left-side {
   width: 50%;
   border-right: 1px groove black;
   padding: 0px 5px 5px 5px;
@@ -3562,16 +3631,16 @@ th.npc-data-label {
 .chat-message .message-content .dice-flavor .check-details-block .check-status-block .right-side,
 .chat-message .message-content .sheet-card .check-details-block .check-status-block .right-side,
 .chat-message .message-content .testResult .check-details-block .check-status-block .right-side,
-.app.window-app.ars .window-content .attack-result-block .check-details-block .check-status-block .right-side,
-.app.window-app.ars .window-content .hpadjustment .check-details-block .check-status-block .right-side,
-.app.window-app.ars .window-content .dice-flavor .check-details-block .check-status-block .right-side,
-.app.window-app.ars .window-content .sheet-card .check-details-block .check-status-block .right-side,
-.app.window-app.ars .window-content .testResult .check-details-block .check-status-block .right-side,
-.app.window-app.ars .message-content .attack-result-block .check-details-block .check-status-block .right-side,
-.app.window-app.ars .message-content .hpadjustment .check-details-block .check-status-block .right-side,
-.app.window-app.ars .message-content .dice-flavor .check-details-block .check-status-block .right-side,
-.app.window-app.ars .message-content .sheet-card .check-details-block .check-status-block .right-side,
-.app.window-app.ars .message-content .testResult .check-details-block .check-status-block .right-side {
+.system-ars .window-content .attack-result-block .check-details-block .check-status-block .right-side,
+.system-ars .window-content .hpadjustment .check-details-block .check-status-block .right-side,
+.system-ars .window-content .dice-flavor .check-details-block .check-status-block .right-side,
+.system-ars .window-content .sheet-card .check-details-block .check-status-block .right-side,
+.system-ars .window-content .testResult .check-details-block .check-status-block .right-side,
+.system-ars .message-content .attack-result-block .check-details-block .check-status-block .right-side,
+.system-ars .message-content .hpadjustment .check-details-block .check-status-block .right-side,
+.system-ars .message-content .dice-flavor .check-details-block .check-status-block .right-side,
+.system-ars .message-content .sheet-card .check-details-block .check-status-block .right-side,
+.system-ars .message-content .testResult .check-details-block .check-status-block .right-side {
   width: 50%;
   padding: 0px 5px 5px 5px;
 }
@@ -3585,16 +3654,16 @@ th.npc-data-label {
 .chat-message .message-content .dice-flavor .check-details-block .succeedCheck,
 .chat-message .message-content .sheet-card .check-details-block .succeedCheck,
 .chat-message .message-content .testResult .check-details-block .succeedCheck,
-.app.window-app.ars .window-content .attack-result-block .check-details-block .succeedCheck,
-.app.window-app.ars .window-content .hpadjustment .check-details-block .succeedCheck,
-.app.window-app.ars .window-content .dice-flavor .check-details-block .succeedCheck,
-.app.window-app.ars .window-content .sheet-card .check-details-block .succeedCheck,
-.app.window-app.ars .window-content .testResult .check-details-block .succeedCheck,
-.app.window-app.ars .message-content .attack-result-block .check-details-block .succeedCheck,
-.app.window-app.ars .message-content .hpadjustment .check-details-block .succeedCheck,
-.app.window-app.ars .message-content .dice-flavor .check-details-block .succeedCheck,
-.app.window-app.ars .message-content .sheet-card .check-details-block .succeedCheck,
-.app.window-app.ars .message-content .testResult .check-details-block .succeedCheck {
+.system-ars .window-content .attack-result-block .check-details-block .succeedCheck,
+.system-ars .window-content .hpadjustment .check-details-block .succeedCheck,
+.system-ars .window-content .dice-flavor .check-details-block .succeedCheck,
+.system-ars .window-content .sheet-card .check-details-block .succeedCheck,
+.system-ars .window-content .testResult .check-details-block .succeedCheck,
+.system-ars .message-content .attack-result-block .check-details-block .succeedCheck,
+.system-ars .message-content .hpadjustment .check-details-block .succeedCheck,
+.system-ars .message-content .dice-flavor .check-details-block .succeedCheck,
+.system-ars .message-content .sheet-card .check-details-block .succeedCheck,
+.system-ars .message-content .testResult .check-details-block .succeedCheck {
   background-color: var(--ars_success_green);
   border-bottom-left-radius: 5px;
   border-bottom-right-radius: 5px;
@@ -3609,16 +3678,16 @@ th.npc-data-label {
 .chat-message .message-content .dice-flavor .check-details-block .failedCheck,
 .chat-message .message-content .sheet-card .check-details-block .failedCheck,
 .chat-message .message-content .testResult .check-details-block .failedCheck,
-.app.window-app.ars .window-content .attack-result-block .check-details-block .failedCheck,
-.app.window-app.ars .window-content .hpadjustment .check-details-block .failedCheck,
-.app.window-app.ars .window-content .dice-flavor .check-details-block .failedCheck,
-.app.window-app.ars .window-content .sheet-card .check-details-block .failedCheck,
-.app.window-app.ars .window-content .testResult .check-details-block .failedCheck,
-.app.window-app.ars .message-content .attack-result-block .check-details-block .failedCheck,
-.app.window-app.ars .message-content .hpadjustment .check-details-block .failedCheck,
-.app.window-app.ars .message-content .dice-flavor .check-details-block .failedCheck,
-.app.window-app.ars .message-content .sheet-card .check-details-block .failedCheck,
-.app.window-app.ars .message-content .testResult .check-details-block .failedCheck {
+.system-ars .window-content .attack-result-block .check-details-block .failedCheck,
+.system-ars .window-content .hpadjustment .check-details-block .failedCheck,
+.system-ars .window-content .dice-flavor .check-details-block .failedCheck,
+.system-ars .window-content .sheet-card .check-details-block .failedCheck,
+.system-ars .window-content .testResult .check-details-block .failedCheck,
+.system-ars .message-content .attack-result-block .check-details-block .failedCheck,
+.system-ars .message-content .hpadjustment .check-details-block .failedCheck,
+.system-ars .message-content .dice-flavor .check-details-block .failedCheck,
+.system-ars .message-content .sheet-card .check-details-block .failedCheck,
+.system-ars .message-content .testResult .check-details-block .failedCheck {
   background-color: var(--ars_failure_red);
   border-bottom-left-radius: 5px;
   border-bottom-right-radius: 5px;
@@ -3633,16 +3702,16 @@ th.npc-data-label {
 .chat-message .message-content .dice-flavor .check-details-block .check-name,
 .chat-message .message-content .sheet-card .check-details-block .check-name,
 .chat-message .message-content .testResult .check-details-block .check-name,
-.app.window-app.ars .window-content .attack-result-block .check-details-block .check-name,
-.app.window-app.ars .window-content .hpadjustment .check-details-block .check-name,
-.app.window-app.ars .window-content .dice-flavor .check-details-block .check-name,
-.app.window-app.ars .window-content .sheet-card .check-details-block .check-name,
-.app.window-app.ars .window-content .testResult .check-details-block .check-name,
-.app.window-app.ars .message-content .attack-result-block .check-details-block .check-name,
-.app.window-app.ars .message-content .hpadjustment .check-details-block .check-name,
-.app.window-app.ars .message-content .dice-flavor .check-details-block .check-name,
-.app.window-app.ars .message-content .sheet-card .check-details-block .check-name,
-.app.window-app.ars .message-content .testResult .check-details-block .check-name {
+.system-ars .window-content .attack-result-block .check-details-block .check-name,
+.system-ars .window-content .hpadjustment .check-details-block .check-name,
+.system-ars .window-content .dice-flavor .check-details-block .check-name,
+.system-ars .window-content .sheet-card .check-details-block .check-name,
+.system-ars .window-content .testResult .check-details-block .check-name,
+.system-ars .message-content .attack-result-block .check-details-block .check-name,
+.system-ars .message-content .hpadjustment .check-details-block .check-name,
+.system-ars .message-content .dice-flavor .check-details-block .check-name,
+.system-ars .message-content .sheet-card .check-details-block .check-name,
+.system-ars .message-content .testResult .check-details-block .check-name {
   font-weight: bold;
   padding-top: 5px;
   padding-bottom: 5px;
@@ -3657,16 +3726,16 @@ th.npc-data-label {
 .chat-message .message-content .dice-flavor .action-card,
 .chat-message .message-content .sheet-card .action-card,
 .chat-message .message-content .testResult .action-card,
-.app.window-app.ars .window-content .attack-result-block .action-card,
-.app.window-app.ars .window-content .hpadjustment .action-card,
-.app.window-app.ars .window-content .dice-flavor .action-card,
-.app.window-app.ars .window-content .sheet-card .action-card,
-.app.window-app.ars .window-content .testResult .action-card,
-.app.window-app.ars .message-content .attack-result-block .action-card,
-.app.window-app.ars .message-content .hpadjustment .action-card,
-.app.window-app.ars .message-content .dice-flavor .action-card,
-.app.window-app.ars .message-content .sheet-card .action-card,
-.app.window-app.ars .message-content .testResult .action-card {
+.system-ars .window-content .attack-result-block .action-card,
+.system-ars .window-content .hpadjustment .action-card,
+.system-ars .window-content .dice-flavor .action-card,
+.system-ars .window-content .sheet-card .action-card,
+.system-ars .window-content .testResult .action-card,
+.system-ars .message-content .attack-result-block .action-card,
+.system-ars .message-content .hpadjustment .action-card,
+.system-ars .message-content .dice-flavor .action-card,
+.system-ars .message-content .sheet-card .action-card,
+.system-ars .message-content .testResult .action-card {
   border-radius: 5px;
 }
 .chat-message .window-content .attack-result-block .action-card .chatCard-action .action-card-image-title,
@@ -3679,16 +3748,16 @@ th.npc-data-label {
 .chat-message .message-content .dice-flavor .action-card .chatCard-action .action-card-image-title,
 .chat-message .message-content .sheet-card .action-card .chatCard-action .action-card-image-title,
 .chat-message .message-content .testResult .action-card .chatCard-action .action-card-image-title,
-.app.window-app.ars .window-content .attack-result-block .action-card .chatCard-action .action-card-image-title,
-.app.window-app.ars .window-content .hpadjustment .action-card .chatCard-action .action-card-image-title,
-.app.window-app.ars .window-content .dice-flavor .action-card .chatCard-action .action-card-image-title,
-.app.window-app.ars .window-content .sheet-card .action-card .chatCard-action .action-card-image-title,
-.app.window-app.ars .window-content .testResult .action-card .chatCard-action .action-card-image-title,
-.app.window-app.ars .message-content .attack-result-block .action-card .chatCard-action .action-card-image-title,
-.app.window-app.ars .message-content .hpadjustment .action-card .chatCard-action .action-card-image-title,
-.app.window-app.ars .message-content .dice-flavor .action-card .chatCard-action .action-card-image-title,
-.app.window-app.ars .message-content .sheet-card .action-card .chatCard-action .action-card-image-title,
-.app.window-app.ars .message-content .testResult .action-card .chatCard-action .action-card-image-title {
+.system-ars .window-content .attack-result-block .action-card .chatCard-action .action-card-image-title,
+.system-ars .window-content .hpadjustment .action-card .chatCard-action .action-card-image-title,
+.system-ars .window-content .dice-flavor .action-card .chatCard-action .action-card-image-title,
+.system-ars .window-content .sheet-card .action-card .chatCard-action .action-card-image-title,
+.system-ars .window-content .testResult .action-card .chatCard-action .action-card-image-title,
+.system-ars .message-content .attack-result-block .action-card .chatCard-action .action-card-image-title,
+.system-ars .message-content .hpadjustment .action-card .chatCard-action .action-card-image-title,
+.system-ars .message-content .dice-flavor .action-card .chatCard-action .action-card-image-title,
+.system-ars .message-content .sheet-card .action-card .chatCard-action .action-card-image-title,
+.system-ars .message-content .testResult .action-card .chatCard-action .action-card-image-title {
   margin-bottom: 5px;
 }
 .chat-message .window-content .attack-result-block .action-card .chatCard-action .action-card-image-title .action-title,
@@ -3701,23 +3770,29 @@ th.npc-data-label {
 .chat-message .message-content .dice-flavor .action-card .chatCard-action .action-card-image-title .action-title,
 .chat-message .message-content .sheet-card .action-card .chatCard-action .action-card-image-title .action-title,
 .chat-message .message-content .testResult .action-card .chatCard-action .action-card-image-title .action-title,
-.app.window-app.ars .window-content .attack-result-block .action-card .chatCard-action .action-card-image-title .action-title,
-.app.window-app.ars .window-content .hpadjustment .action-card .chatCard-action .action-card-image-title .action-title,
-.app.window-app.ars .window-content .dice-flavor .action-card .chatCard-action .action-card-image-title .action-title,
-.app.window-app.ars .window-content .sheet-card .action-card .chatCard-action .action-card-image-title .action-title,
-.app.window-app.ars .window-content .testResult .action-card .chatCard-action .action-card-image-title .action-title,
-.app.window-app.ars .message-content .attack-result-block .action-card .chatCard-action .action-card-image-title .action-title,
-.app.window-app.ars .message-content .hpadjustment .action-card .chatCard-action .action-card-image-title .action-title,
-.app.window-app.ars .message-content .dice-flavor .action-card .chatCard-action .action-card-image-title .action-title,
-.app.window-app.ars .message-content .sheet-card .action-card .chatCard-action .action-card-image-title .action-title,
-.app.window-app.ars .message-content .testResult .action-card .chatCard-action .action-card-image-title .action-title {
+.system-ars .window-content .attack-result-block .action-card .chatCard-action .action-card-image-title .action-title,
+.system-ars .window-content .hpadjustment .action-card .chatCard-action .action-card-image-title .action-title,
+.system-ars .window-content .dice-flavor .action-card .chatCard-action .action-card-image-title .action-title,
+.system-ars .window-content .sheet-card .action-card .chatCard-action .action-card-image-title .action-title,
+.system-ars .window-content .testResult .action-card .chatCard-action .action-card-image-title .action-title,
+.system-ars .message-content .attack-result-block .action-card .chatCard-action .action-card-image-title .action-title,
+.system-ars .message-content .hpadjustment .action-card .chatCard-action .action-card-image-title .action-title,
+.system-ars .message-content .dice-flavor .action-card .chatCard-action .action-card-image-title .action-title,
+.system-ars .message-content .sheet-card .action-card .chatCard-action .action-card-image-title .action-title,
+.system-ars .message-content .testResult .action-card .chatCard-action .action-card-image-title .action-title {
   border-top-left-radius: 5px;
   border-top-right-radius: 5px;
 }
+.chat-message .window-content .flexrow,
+.chat-message .message-content .flexrow,
+.system-ars .window-content .flexrow,
+.system-ars .message-content .flexrow {
+  align-items: stretch;
+}
 .chat-message .window-content .action-title,
 .chat-message .message-content .action-title,
-.app.window-app.ars .window-content .action-title,
-.app.window-app.ars .message-content .action-title {
+.system-ars .window-content .action-title,
+.system-ars .message-content .action-title {
   display: flex;
   flex-wrap: nowrap;
   align-content: center;
@@ -3736,8 +3811,8 @@ th.npc-data-label {
 }
 .chat-message .window-content .chatCard-description,
 .chat-message .message-content .chatCard-description,
-.app.window-app.ars .window-content .chatCard-description,
-.app.window-app.ars .message-content .chatCard-description {
+.system-ars .window-content .chatCard-description,
+.system-ars .message-content .chatCard-description {
   margin-top: 2px;
   margin-bottom: 2px;
   padding: 8px;
@@ -3746,8 +3821,8 @@ th.npc-data-label {
 }
 .chat-message .window-content .chatCard-description-short,
 .chat-message .message-content .chatCard-description-short,
-.app.window-app.ars .window-content .chatCard-description-short,
-.app.window-app.ars .message-content .chatCard-description-short {
+.system-ars .window-content .chatCard-description-short,
+.system-ars .message-content .chatCard-description-short {
   min-height: 5px;
   max-height: 90px;
   overflow: hidden;
@@ -3755,8 +3830,8 @@ th.npc-data-label {
 }
 .chat-message .window-content .chatCard-description-full,
 .chat-message .message-content .chatCard-description-full,
-.app.window-app.ars .window-content .chatCard-description-full,
-.app.window-app.ars .message-content .chatCard-description-full {
+.system-ars .window-content .chatCard-description-full,
+.system-ars .message-content .chatCard-description-full {
   white-space: wrap;
 }
 .chat-message .window-content .dice-flavor,
@@ -3765,12 +3840,12 @@ th.npc-data-label {
 .chat-message .message-content .dice-flavor,
 .chat-message .message-content .check-result,
 .chat-message .message-content .attack-results,
-.app.window-app.ars .window-content .dice-flavor,
-.app.window-app.ars .window-content .check-result,
-.app.window-app.ars .window-content .attack-results,
-.app.window-app.ars .message-content .dice-flavor,
-.app.window-app.ars .message-content .check-result,
-.app.window-app.ars .message-content .attack-results {
+.system-ars .window-content .dice-flavor,
+.system-ars .window-content .check-result,
+.system-ars .window-content .attack-results,
+.system-ars .message-content .dice-flavor,
+.system-ars .message-content .check-result,
+.system-ars .message-content .attack-results {
   padding: 5px;
   width: auto;
   text-align: center;
@@ -3779,31 +3854,31 @@ th.npc-data-label {
 }
 .chat-message .window-content .attack-results,
 .chat-message .message-content .attack-results,
-.app.window-app.ars .window-content .attack-results,
-.app.window-app.ars .message-content .attack-results {
+.system-ars .window-content .attack-results,
+.system-ars .message-content .attack-results {
   border-top-left-radius: 5px;
   border-top-right-radius: 5px;
   color: white;
 }
 .chat-message .window-content .attack-result-container,
 .chat-message .message-content .attack-result-container,
-.app.window-app.ars .window-content .attack-result-container,
-.app.window-app.ars .message-content .attack-result-container {
+.system-ars .window-content .attack-result-container,
+.system-ars .message-content .attack-result-container {
   text-align: center;
   border-bottom-left-radius: 5px;
   border-bottom-right-radius: 5px;
 }
 .chat-message .window-content .gm-only-view,
 .chat-message .message-content .gm-only-view,
-.app.window-app.ars .window-content .gm-only-view,
-.app.window-app.ars .message-content .gm-only-view {
+.system-ars .window-content .gm-only-view,
+.system-ars .message-content .gm-only-view {
   border-bottom-left-radius: 5px;
   border-bottom-right-radius: 5px;
 }
 .chat-message .window-content .a25-image,
 .chat-message .message-content .a25-image,
-.app.window-app.ars .window-content .a25-image,
-.app.window-app.ars .message-content .a25-image {
+.system-ars .window-content .a25-image,
+.system-ars .message-content .a25-image {
   overflow: hidden;
   flex-basis: 40px;
   flex-grow: 0;
@@ -3814,32 +3889,32 @@ th.npc-data-label {
 }
 .chat-message .window-content .a25-image img,
 .chat-message .message-content .a25-image img,
-.app.window-app.ars .window-content .a25-image img,
-.app.window-app.ars .message-content .a25-image img {
+.system-ars .window-content .a25-image img,
+.system-ars .message-content .a25-image img {
   vertical-align: middle;
   width: 40px;
   height: 40px;
 }
 .chat-message .window-content .a25-image .a25-token,
 .chat-message .message-content .a25-image .a25-token,
-.app.window-app.ars .window-content .a25-image .a25-token,
-.app.window-app.ars .message-content .a25-image .a25-token {
+.system-ars .window-content .a25-image .a25-token,
+.system-ars .message-content .a25-image .a25-token {
   transform: scale(1.8);
 }
 .chat-message .window-content .a25-image + span,
 .chat-message .message-content .a25-image + span,
-.app.window-app.ars .window-content .a25-image + span,
-.app.window-app.ars .message-content .a25-image + span {
+.system-ars .window-content .a25-image + span,
+.system-ars .message-content .a25-image + span {
   margin-left: 10px;
 }
 .chat-message .window-content .actor-save-img,
 .chat-message .window-content .actor-damage-img,
 .chat-message .message-content .actor-save-img,
 .chat-message .message-content .actor-damage-img,
-.app.window-app.ars .window-content .actor-save-img,
-.app.window-app.ars .window-content .actor-damage-img,
-.app.window-app.ars .message-content .actor-save-img,
-.app.window-app.ars .message-content .actor-damage-img {
+.system-ars .window-content .actor-save-img,
+.system-ars .window-content .actor-damage-img,
+.system-ars .message-content .actor-save-img,
+.system-ars .message-content .actor-damage-img {
   flex-basis: 50px;
   flex-grow: 0;
 }
@@ -3847,16 +3922,16 @@ th.npc-data-label {
 .chat-message .window-content .actor-damage-img img,
 .chat-message .message-content .actor-save-img img,
 .chat-message .message-content .actor-damage-img img,
-.app.window-app.ars .window-content .actor-save-img img,
-.app.window-app.ars .window-content .actor-damage-img img,
-.app.window-app.ars .message-content .actor-save-img img,
-.app.window-app.ars .message-content .actor-damage-img img {
+.system-ars .window-content .actor-save-img img,
+.system-ars .window-content .actor-damage-img img,
+.system-ars .message-content .actor-save-img img,
+.system-ars .message-content .actor-damage-img img {
   vertical-align: middle;
 }
 .chat-message .window-content .dice-roll .initiative-flavor,
 .chat-message .message-content .dice-roll .initiative-flavor,
-.app.window-app.ars .window-content .dice-roll .initiative-flavor,
-.app.window-app.ars .message-content .dice-roll .initiative-flavor {
+.system-ars .window-content .dice-roll .initiative-flavor,
+.system-ars .message-content .dice-roll .initiative-flavor {
   padding: 10px;
   width: auto;
   text-align: center;
@@ -3868,10 +3943,10 @@ th.npc-data-label {
 .chat-message .window-content .power-card .grid-container,
 .chat-message .message-content .spell-card .grid-container,
 .chat-message .message-content .power-card .grid-container,
-.app.window-app.ars .window-content .spell-card .grid-container,
-.app.window-app.ars .window-content .power-card .grid-container,
-.app.window-app.ars .message-content .spell-card .grid-container,
-.app.window-app.ars .message-content .power-card .grid-container {
+.system-ars .window-content .spell-card .grid-container,
+.system-ars .window-content .power-card .grid-container,
+.system-ars .message-content .spell-card .grid-container,
+.system-ars .message-content .power-card .grid-container {
   display: inline-grid;
   grid-template-columns: auto auto;
   margin-top: 2px;
@@ -3882,10 +3957,10 @@ th.npc-data-label {
 .chat-message .window-content .power-card .grid-item,
 .chat-message .message-content .spell-card .grid-item,
 .chat-message .message-content .power-card .grid-item,
-.app.window-app.ars .window-content .spell-card .grid-item,
-.app.window-app.ars .window-content .power-card .grid-item,
-.app.window-app.ars .message-content .spell-card .grid-item,
-.app.window-app.ars .message-content .power-card .grid-item {
+.system-ars .window-content .spell-card .grid-item,
+.system-ars .window-content .power-card .grid-item,
+.system-ars .message-content .spell-card .grid-item,
+.system-ars .message-content .power-card .grid-item {
   padding: 1px;
   text-align: left;
   white-space: nowrap;
@@ -3896,48 +3971,48 @@ th.npc-data-label {
 .chat-message .window-content .power-card .spell-title,
 .chat-message .message-content .spell-card .spell-title,
 .chat-message .message-content .power-card .spell-title,
-.app.window-app.ars .window-content .spell-card .spell-title,
-.app.window-app.ars .window-content .power-card .spell-title,
-.app.window-app.ars .message-content .spell-card .spell-title,
-.app.window-app.ars .message-content .power-card .spell-title {
+.system-ars .window-content .spell-card .spell-title,
+.system-ars .window-content .power-card .spell-title,
+.system-ars .message-content .spell-card .spell-title,
+.system-ars .message-content .power-card .spell-title {
   font-size: 1.2em;
   text-align: center;
 }
 .chat-message .window-content .content-link,
 .chat-message .message-content .content-link,
-.app.window-app.ars .window-content .content-link,
-.app.window-app.ars .message-content .content-link {
+.system-ars .window-content .content-link,
+.system-ars .message-content .content-link {
   background-color: transparent;
 }
 .chat-message .window-content .chatCard-itemSaves .save-list .contained i,
 .chat-message .message-content .chatCard-itemSaves .save-list .contained i,
-.app.window-app.ars .window-content .chatCard-itemSaves .save-list .contained i,
-.app.window-app.ars .message-content .chatCard-itemSaves .save-list .contained i {
+.system-ars .window-content .chatCard-itemSaves .save-list .contained i,
+.system-ars .message-content .chatCard-itemSaves .save-list .contained i {
   margin-right: 5px;
   font-size: 0.25em;
 }
 .chat-message .window-content .chatCard-itemSaves .save-list .item-save-quicknav:hover,
 .chat-message .message-content .chatCard-itemSaves .save-list .item-save-quicknav:hover,
-.app.window-app.ars .window-content .chatCard-itemSaves .save-list .item-save-quicknav:hover,
-.app.window-app.ars .message-content .chatCard-itemSaves .save-list .item-save-quicknav:hover {
+.system-ars .window-content .chatCard-itemSaves .save-list .item-save-quicknav:hover,
+.system-ars .message-content .chatCard-itemSaves .save-list .item-save-quicknav:hover {
   background-color: #a2a6ad;
 }
 .chat-message .window-content .chatCard-itemSaves .save-list div:nth-of-type(odd),
 .chat-message .message-content .chatCard-itemSaves .save-list div:nth-of-type(odd),
-.app.window-app.ars .window-content .chatCard-itemSaves .save-list div:nth-of-type(odd),
-.app.window-app.ars .message-content .chatCard-itemSaves .save-list div:nth-of-type(odd) {
+.system-ars .window-content .chatCard-itemSaves .save-list div:nth-of-type(odd),
+.system-ars .message-content .chatCard-itemSaves .save-list div:nth-of-type(odd) {
   background-color: rgba(223, 223, 223, 0.712);
 }
 .chat-message .window-content .chatCard-itemSaves .save-list div:nth-of-type(even),
 .chat-message .message-content .chatCard-itemSaves .save-list div:nth-of-type(even),
-.app.window-app.ars .window-content .chatCard-itemSaves .save-list div:nth-of-type(even),
-.app.window-app.ars .message-content .chatCard-itemSaves .save-list div:nth-of-type(even) {
+.system-ars .window-content .chatCard-itemSaves .save-list div:nth-of-type(even),
+.system-ars .message-content .chatCard-itemSaves .save-list div:nth-of-type(even) {
   background-color: rgba(201, 201, 198, 0.76);
 }
 .chat-message .window-content .chatCard-itemSaves .failed-saves-title,
 .chat-message .message-content .chatCard-itemSaves .failed-saves-title,
-.app.window-app.ars .window-content .chatCard-itemSaves .failed-saves-title,
-.app.window-app.ars .message-content .chatCard-itemSaves .failed-saves-title {
+.system-ars .window-content .chatCard-itemSaves .failed-saves-title,
+.system-ars .message-content .chatCard-itemSaves .failed-saves-title {
   padding: 6px;
   text-align: center;
   background-color: red;
@@ -3946,8 +4021,8 @@ th.npc-data-label {
 }
 .chat-message .window-content .chatCard-itemSaves .success-saves-title,
 .chat-message .message-content .chatCard-itemSaves .success-saves-title,
-.app.window-app.ars .window-content .chatCard-itemSaves .success-saves-title,
-.app.window-app.ars .message-content .chatCard-itemSaves .success-saves-title {
+.system-ars .window-content .chatCard-itemSaves .success-saves-title,
+.system-ars .message-content .chatCard-itemSaves .success-saves-title {
   padding: 6px;
   text-align: center;
   background-color: rgb(19, 116, 6);
@@ -3956,13 +4031,13 @@ th.npc-data-label {
 }
 .chat-message .window-content .chatCard-itemSaves .save.item-save-quicknav,
 .chat-message .message-content .chatCard-itemSaves .save.item-save-quicknav,
-.app.window-app.ars .window-content .chatCard-itemSaves .save.item-save-quicknav,
-.app.window-app.ars .message-content .chatCard-itemSaves .save.item-save-quicknav {
+.system-ars .window-content .chatCard-itemSaves .save.item-save-quicknav,
+.system-ars .message-content .chatCard-itemSaves .save.item-save-quicknav {
   cursor: pointer;
   padding: 3px;
 }
 .chat-message .message-content.basic-message .a25-image,
-.app.window-app.ars .message-content.basic-message .a25-image {
+.system-ars .message-content.basic-message .a25-image {
   box-shadow: none;
 }
 

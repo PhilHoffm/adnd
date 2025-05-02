@@ -50,13 +50,13 @@ export class ARSRoll extends ARSRollBase {
         super(formula, rollData, options);
     }
 
-    static CHAT_TEMPLATE = 'systems/ars/templates/dice/dice-roll.hbs';
-    static TOOLTIP_TEMPLATE = 'systems/ars/templates/dice/tooltip.hbs';
+    static ARS_CHAT_TEMPLATE = 'systems/ars/templates/dice/dice-roll.hbs';
+    static ARS_TOOLTIP_TEMPLATE = 'systems/ars/templates/dice/tooltip.hbs';
 
     async getTooltip() {
         const parts = this.dice.map((d) => d.getTooltipData());
-        // console.log('rolls.js class ARSRoll getTooltip()', { parts }, this);
-        return foundry.applications.handlebars.renderTemplate(this.constructor.TOOLTIP_TEMPLATE, {
+        console.warn('rolls.js class ARSRoll getTooltip()', { parts }, this);
+        return foundry.applications.handlebars.renderTemplate(this.constructor.ARS_TOOLTIP_TEMPLATE, {
             parts,
             rawformula: this.rawformula,
         });
@@ -71,7 +71,7 @@ export class ARSRoll extends ARSRollBase {
      * @returns {Promise<string>}                 The rendered HTML template as a string
      */
 
-    async render({ flavor, template = this.constructor.CHAT_TEMPLATE, isPrivate = false } = {}) {
+    async render({ flavor, template = this.constructor.ARS_CHAT_TEMPLATE, isPrivate = false } = {}) {
         if (!this._evaluated) await this.evaluate();
         const chatData = {
             formula: isPrivate ? '???' : this._formula,
@@ -90,7 +90,7 @@ export class ARSRoll extends ARSRollBase {
 /**
  * ARSRollCombat base class for attack/damage rolls
  */
-export class ARSRollCombat extends ARSRollBase {
+export class ARSRollCombat extends ARSRoll {
     /**
      *
      * @param {*} token

@@ -179,7 +179,8 @@ Hooks.once('init', async function () {
     CONFIG.time.monthTime = CONFIG.time.dayTime * 30;
 
     // Define custom Entity classes
-    // CONFIG.ChatMessage.documentClass = ARSChatMessage;
+    CONFIG.ChatMessage.documentClass = ARSChatMessage;
+
     CONFIG.Dice.rolls = [
         ARSRollBase,
         ARSRoll,

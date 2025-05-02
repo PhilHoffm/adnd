@@ -7,16 +7,12 @@
                 data-tooltip="{{roll.rawformula}}" disabled />
 
         </div>
-        <div class="rolledText dice-tooltip">{{roll.result}}
-            {{!-- <input type="text" name="result" value="{{roll.result}}" disabled /> --}}
-        </div>
-        {{#if roll.diceToolTip}}
-        {{!-- {{log "chatCard-dice-roll.hbs roll.diceToolTip" roll.diceToolTip}} --}}
-        {{{roll.diceToolTip}}}
-        {{/if}}
-        <div class="rolledText rolledTotal dice-total" title="Expand for Details">{{roll.total}}
-
-            {{!-- <input class="rolledTotal" type="text" name="total" value="{{roll.total}}" disabled /> --}}
+        <div class="rolledText dice-tooltip">{{roll.result}}</div>
+        <div class="rolledText rolledTotal dice-total" title="Expand for Details" data-action="expandRoll">
+            {{roll.total}}
+            {{#if roll.diceToolTip}}
+                {{{roll.diceToolTip}}}
+            {{/if}}
         </div>
     </div>
 </div>

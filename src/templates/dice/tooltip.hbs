@@ -5,11 +5,20 @@
             <section class="tooltip-part">
                 <div class="dice">
                     <header class="part-header flexrow">
+
+                        {{#if icon}}
+                            <span class="part-method" data-tooltip aria-label="{{ localize method }}">
+                                {{{ icon }}}
+                            </span>
+                        {{/if}}
+
                         <span class="part-formula">{{this.formula}}</span>
-                        {{#if this.flavor}}<span class="part-flavor">{{this.flavor}}</span>{{/if}}
+                        {{#if this.flavor}}
+                            <span class="part-flavor">{{this.flavor}}</span>
+                        {{/if}}
                         <span class="part-total">{{this.total}}</span>
                     </header>
-                    <ol class="dice-rolls">
+                    <ol class="dice-rolls" data-action="expandRoll">
                         {{#each this.rolls}}
                             <li class="roll {{this.classes}}">{{{this.result}}}</li>
                         {{/each}}

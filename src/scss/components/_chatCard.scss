@@ -1,3 +1,10 @@
+.rolledTotal .dice-tooltip {
+    display: none;
+}
+.rolledTotal.expanded .dice-tooltip {
+    display: block;
+}
+
 .check-flavor.dice-flavor {
     margin-top: 5px;
     margin-bottom: 5px;
@@ -143,8 +150,13 @@
     background: #bfbfbf;
 }
 
-.chatCard-button .flexrow .action-icon {
-    flex-basis: 32px;
+// .chatCard-button .flexrow .action-icon {
+//     flex-basis: 32px;
+// }
+
+.card-buttons .chatCard-button {
+    width: 100%;
+    display: block; /* or inline-block if necessary */
 }
 
 .traded-list {
@@ -218,15 +230,7 @@
 // }
 
 .chat-message,
-.app.window-app.ars {
-    // button {
-    //     border: 1px solid rgb(221 221 221);
-    // }
-
-    // select {
-    //     border: 1px solid rgb(221 221 221);
-    // }
-
+.system-ars {
     .window-content,
     .message-content {
         .attack-result-block,
@@ -296,6 +300,9 @@
         //     background-color: rgb(201, 184, 165);
         // }
 
+        .flexrow {
+            align-items: stretch;
+        }
         .action-title {
             display: flex;
             flex-wrap: nowrap;
@@ -308,7 +315,6 @@
             background: var(--ars_action_title);
             border-radius: 8px;
             color: white;
-
             // this should make the text more responsive and prevent overflows
             overflow: hidden;
             word-wrap: break-word;

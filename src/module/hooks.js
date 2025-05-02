@@ -69,9 +69,9 @@ export default function () {
     });
 
     // intercept messages and show/hide buttons based on owner/isGM
-    Hooks.on('renderChatMessage', (app, html, data) => {
-        // console.log("hooks.js renderChatMessage", { app, html, data });
-        chatManager.renderChatMessages(app, html, data);
+    Hooks.on('renderChatMessageHTML', (msg, element, context) => {
+        console.log('hooks.js renderChatMessageHTML', { msg, element, context });
+        chatManager.renderChatMessages(msg, element, context);
     });
 
     /**

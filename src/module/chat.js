@@ -18,7 +18,8 @@ import { ARSPsionics } from './psionics/psionics.js';
  * @param {*} html
  * @param {*} data
  */
-export function renderChatMessages(message, html, data) {
+export function renderChatMessages(message, htmlElement, data) {
+    const html = $(htmlElement); // This wraps the HTMLElement in a jQuery object
     // console.log("chat.js", "-------------------renderChatMessages-----------------------", { message, html, data });
 
     // hide buttons for non-owners of the chatCard
@@ -262,15 +263,9 @@ export function updateForNPCIdentification(message, html) {
     }
 }
 
-// export function chatListeners(html) {
-//     // html.on('click', '.card-buttons button', this.chatAction.bind(this));
-//     html.on('click', '.chatCard-expand-view', _onToggleCardDescription);
-//     // html.find('.spellCard-description').click(event => _onToggleSpellDescription(event, html));
-//     html.on('click', '.card-buttons button', chatAction);
-// }
-
 // toggle between long/short spell description
 export function _onToggleCardDescription(event) {
+    // console.log('chat.js _onToggleCardDescription', { event });
     // target and elements
     const element = $(event.currentTarget);
     const parentCard = element.closest('.popoutCard');
