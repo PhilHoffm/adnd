@@ -968,28 +968,57 @@ function _migrateItemClass(item, updateData) {
 }
 
 /** ------------------- ChangeLog ----------------------- */
-class ARSChangeLogView extends Application {
-    static get defaultOptions() {
-        return foundry.utils.mergeObject(super.defaultOptions, {
-            resizable: true,
-            minimizable: true,
-            id: 'changelog-view-sheet',
-            classes: ['ars', 'changelog-view'],
-            title: 'Change Log View',
-            template: 'systems/ars/templates/apps/changelog-view.hbs',
+// class ARSChangeLogView extends Application {
+//     static get defaultOptions() {
+//         return foundry.utils.mergeObject(super.defaultOptions, {
+//             resizable: true,
+//             minimizable: true,
+//             id: 'changelog-view-sheet',
+//             classes: ['ars', 'changelog-view'],
+//             title: 'Change Log View',
+//             template: 'systems/ars/templates/apps/changelog-view.hbs',
+//             width: 700,
+//             height: 600,
+//             // scrollY: [".filter-list", ".item-list"],
+//         });
+//     }
+
+//     async getData() {
+//         const data = await super.getData();
+
+//         data.gameSystem = game.system;
+//         data.ARS = ARS;
+
+//         return data;
+//     }
+// }
+
+const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
+
+export class ARSChangeLogView extends HandlebarsApplicationMixin(ApplicationV2) {
+    static DEFAULT_OPTIONS = {
+        id: 'changelog-view',
+        position: {
             width: 700,
             height: 600,
-            // scrollY: [".filter-list", ".item-list"],
-        });
-    }
+        },
+        window: {
+            title: 'Change Log View',
+            resizable: true,
+            minimizable: true,
+            contentClasses: ['ars', 'changelog-view'],
+        },
+    };
 
-    async getData() {
-        const data = await super.getData();
+    static PARTS = {
+        body: { template: 'systems/ars/templates/apps/changelog-view.hbs' },
+    };
 
-        data.gameSystem = game.system;
-        data.ARS = ARS;
-
-        return data;
+    _prepareContext(options) {
+        return {
+            gameSystem: game.system,
+            ARS: ARS,
+        };
     }
 }
 
