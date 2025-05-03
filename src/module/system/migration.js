@@ -968,33 +968,7 @@ function _migrateItemClass(item, updateData) {
 }
 
 /** ------------------- ChangeLog ----------------------- */
-// class ARSChangeLogView extends Application {
-//     static get defaultOptions() {
-//         return foundry.utils.mergeObject(super.defaultOptions, {
-//             resizable: true,
-//             minimizable: true,
-//             id: 'changelog-view-sheet',
-//             classes: ['ars', 'changelog-view'],
-//             title: 'Change Log View',
-//             template: 'systems/ars/templates/apps/changelog-view.hbs',
-//             width: 700,
-//             height: 600,
-//             // scrollY: [".filter-list", ".item-list"],
-//         });
-//     }
-
-//     async getData() {
-//         const data = await super.getData();
-
-//         data.gameSystem = game.system;
-//         data.ARS = ARS;
-
-//         return data;
-//     }
-// }
-
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
-
 export class ARSChangeLogView extends HandlebarsApplicationMixin(ApplicationV2) {
     static DEFAULT_OPTIONS = {
         id: 'changelog-view',

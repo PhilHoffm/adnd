@@ -8,12 +8,19 @@ import { isControlActive, isAltActive, isShiftActive } from '../utilities.js';
 import { ARSPsionics } from '../psionics/psionics.js';
 
 export class ARSCombatTracker extends foundry.applications.sidebar.tabs.CombatTracker {
-    // async _preCreate(data, options, id) {
-    //     console.log('combatTracker.js ARSCombatTracker _preCreate', { data, options, id });
-    // }
-    // async _onUpdate(data, options, id) {
-    //     console.log('combatTracker.js ARSCombatTracker _onUpdate', { data, options, id });
-    // }
+    /** @inheritDoc */
+    async _onClickAction(event, target) {
+        console.log('combatTracker.js _onClickAction', { event, target });
+        if (!event.target.closest('.combat-control')) return;
+
+        // added prompt for next round trigger
+        let processCommand = true;
+        if (target?.dataset?.action === 'nextRound') {
+            processCommand = await dialogManager.confirm('Are you sure you want to advance to next round?');
+        }
+        // --- end add
+        if (processCommand) super._onClickAction(event, target);
+    }
 
     /** @inheritdoc */
     static get defaultOptions() {
@@ -40,116 +47,74 @@ export class ARSCombatTracker extends foundry.applications.sidebar.tabs.CombatTr
      * turns[x].index gets added so we can look up the correct index even if the turns list has hidden entries
      * turns[x].combatant is added so we can look at token.object.isVisible (so we can hide things their token can't see) and a few other things.
      *
+     *
+     *
      */
-    async getData(options) {
-        const data = await super.getData(options);
+    // broken in v13, not used at all, V2 apps
+    // async getData(options) {
+    //     const data = await super.getData(options);
 
-        data.game = game;
-        // data.turn.css = `${data.turn.css}`
-        // console.log('combatTracker.js getData', { data }, this);
-
-        if (data.combat?.turns) {
-            for (let [i, combatant] of data.combat.turns.entries()) {
-                data.combat.turns[i].index = i;
-                const turnsIndex = data.turns.findIndex((entry) => {
-                    return entry.id === data.combat.turns[i].id;
-                });
-                if (data.turns[turnsIndex]) {
-                    data.turns[turnsIndex].index = i;
-                    data.turns[turnsIndex].combatant = data.combat.turns[i];
-                    // Actor and Token effects records instead of just the effect image
-                    data.turns[turnsIndex].effects = new Set();
-                    if (combatant.token) {
-                        data.turns[turnsIndex].effects = new Set(combatant.token.actor.temporaryEffects);
-                    }
-                    if (combatant.actor) {
-                        for (const effect of combatant.actor.temporaryEffects) {
-                            if (effect.img) data.turns[turnsIndex].effects.add(effect);
-                        }
-                    }
-                }
-            }
-        }
-        // data.turns.for(turn => { console.log("combatTracker.js getData", { turn }) })
-
-        return data;
-    }
-
-    /**
-     * Handle click events on Combat control buttons
-     * @private
-     * @param {Event} event   The originating mousedown event
-     */
-    async _onCombatControl(event) {
-        event.preventDefault();
-        const combat = this.viewed;
-        const ctrl = event.currentTarget;
-        if (ctrl.getAttribute('disabled')) return;
-        else ctrl.setAttribute('disabled', true);
-        try {
-            const fn = combat[ctrl.dataset.control];
-            if (fn) {
-                const processCommand =
-                    ctrl.dataset.control == 'nextRound'
-                        ? await dialogManager.confirm('Are you sure you want to advance to next round?')
-                        : true;
-                if (processCommand) await fn.bind(combat)();
-            }
-        } finally {
-            ctrl.removeAttribute('disabled');
-        }
-    }
+    //     data.game = game;
+    //     if (data.combat?.turns) {
+    //         for (let [i, combatant] of data.combat.turns.entries()) {
+    //             data.combat.turns[i].index = i;
+    //             const turnsIndex = data.turns.findIndex((entry) => {
+    //                 return entry.id === data.combat.turns[i].id;
+    //             });
+    //             if (data.turns[turnsIndex]) {
+    //                 data.turns[turnsIndex].index = i;
+    //                 data.turns[turnsIndex].combatant = data.combat.turns[i];
+    //                 // Actor and Token effects records instead of just the effect image
+    //                 data.turns[turnsIndex].effects = new Set();
+    //                 if (combatant.token) {
+    //                     data.turns[turnsIndex].effects = new Set(combatant.token.actor.temporaryEffects);
+    //                 }
+    //                 if (combatant.actor) {
+    //                     for (const effect of combatant.actor.temporaryEffects) {
+    //                         if (effect.img) data.turns[turnsIndex].effects.add(effect);
+    //                     }
+    //                 }
+    //             }
+    //         }
+    //     }
+    //     return data;
+    // }
 
     /**
      * Handle a Combatant control toggle
      * @private
      * @param {Event} event   The originating mousedown event
      */
-    async _onCombatantControl(event) {
+    async _onCombatantControl(event, target) {
         // console.log("combatTracker.js _onCombatantControl", { event });
         event.preventDefault();
         event.stopPropagation();
-        const btn = event.currentTarget;
-        const li = btn.closest('.combatant');
-        const combat = this.viewed;
-        const c = combat.combatants.get(li.dataset.combatantId);
 
-        console.log('combatTracker.js _onCombatantControl', { combat, c }, this, event.shiftKey);
+        const { combatantId } = target.closest('[data-combatant-id]')?.dataset ?? {};
+        const combatant = this.viewed?.combatants.get(combatantId);
+        if (!combatant) return;
+        const combat = this.viewed;
+        console.log('combatTracker.js _onCombatantControl', { combat, combatant }, this, event.shiftKey);
 
         // Switch control action
-        switch (btn.dataset.control) {
-            // Toggle combatant visibility
-            case 'toggleHidden':
-                return c.update({ hidden: !c.hidden });
-
-            // Toggle combatant defeated flag
-            case 'toggleDefeated':
-                return this._onToggleDefeatedStatus(c);
-
-            // toggle casting state
+        switch (target.dataset.action) {
             case 'toggleCasting':
-                await c.setFlag('world', 'initCasting', !c.getFlag('world', 'initCasting'));
-                // await c.token.setFlag("world", "initCasting", !c.token.getFlag("world", "initCasting"));
-                // this.render();
+                await combatant.setFlag('world', 'initCasting', !combatant.getFlag('world', 'initCasting'));
                 break;
-
-            // Actively ping the Combatant
-            case 'pingCombatant':
-                return this._onPingCombatant(c);
 
             // Roll combatant initiative
             case 'rollInitiative':
-                return await utilitiesManager.rollCombatantInitiative(c, combat, isControlActive());
+                return await utilitiesManager.rollCombatantInitiative(combatant, combat, isControlActive());
 
             // delay turn to end of turn order +1
             case 'delayTurn':
                 const lastInit = combat._getLastInInitiative();
-                console.log('_onCombatantControl', { c, combat, lastInit }, c.id, combat.combatant.id);
-                if (c.id == combat.combatant.id) {
+                console.log('_onCombatantControl', { combatant, combat, lastInit }, combatant.id, combat.combatant.id);
+                if (combatant.id == combat.combatant.id) {
                     // if the combatant and this person are the same, flip to next turn
                     // and reset initiative to last +1
-                    await combat.nextTurn(c);
-                    return c.update({ initiative: lastInit + 1 });
+                    await combat.nextTurn(combatant);
+                    return combatant.update({ initiative: lastInit + 1 });
                 }
                 break;
 
@@ -188,18 +153,13 @@ export class ARSCombatTracker extends foundry.applications.sidebar.tabs.CombatTr
                     // const _timeout1 = setTimeout(async () => targetToken.object._refreshTarget(), 1000);
                 }
                 break;
+            default: {
+                //if its not any of the others, use foundry default
+                super._onCombatantControl(event, target);
+                break;
+            }
         }
     }
-
-    // async _onCombatCycle(event) {
-    //     console.log(`ARSCombatTracker _onCombatCycle`, { event });
-    //     await super._onCombatCycle(event);
-    //     // event.preventDefault();
-    //     // const btn = event.currentTarget;
-    //     // const combat = game.combats.get(btn.dataset.documentId);
-    //     // if (!combat) return;
-    //     // await combat.activate({ render: false });
-    // }
 }
 
 /**
@@ -219,8 +179,8 @@ export class ARSCombat extends Combat {
         this.#handleCombatantSheetRefreshes();
     }
     _onDelete(options, userId) {
-        super._onDelete(options, userId);
         this.#handleCombatantSheetRefreshes();
+        super._onDelete(options, userId);
     }
 
     /**

@@ -1,4 +1,3 @@
-const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 import * as chatManager from '../chat.js';
 import * as utilitiesManager from '../utilities.js';
 
@@ -216,3 +215,142 @@ export class ARSCardPopout extends Application {
         return super.close();
     }
 }
+
+/**
+ * ApplicationV2 of the above, untested
+ */
+// const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
+
+// import * as chatManager from '../chat.js';
+// import * as utilitiesManager from '../utilities.js';
+
+// export class ARSCardPopout extends HandlebarsApplicationMixin(ApplicationV2) {
+//     static DEFAULT_OPTIONS = {
+//         id: 'ars-card-popout',
+//         position: {
+//             width: 330,
+//             height: 'auto',
+//         },
+//         window: {
+//             resizable: true,
+//             title: 'Card Popout',
+//             contentClasses: ['ars', 'popoutCard'],
+//         },
+//     };
+
+//     static PARTS = {
+//         body: { template: 'systems/ars/templates/chat/parts/chatCard-spell.hbs' }, // default; dynamic override handled in get template
+//     };
+
+//     constructor(context, options = {}) {
+//         const _mousePosOffset = 50;
+//         super(options);
+
+//         if (!context) throw new Error('Context is required');
+
+//         this.item = context.item || null;
+//         this.context = foundry.utils.deepClone(context);
+//         this.actor = context.sourceActor || null;
+//         this.token = context.sourceToken || this.actor?.getToken();
+
+//         let cardDescription = this.item?.system?.description || context?.actionGroup?.description || '';
+
+//         if (context.actionV2) {
+//             this.actionV2 = true;
+//             this.actionGroup = context.actionGroup || null;
+//             cardDescription = this.actionGroup?.description;
+//         } else {
+//             this.actionGroup = context.actionGroup || null;
+//             this.actionGroups = context.actionGroups || null;
+//             this.actions = context.actions || null;
+//         }
+
+//         const cardType = context.type || this.item?.type;
+
+//         this.properCard = {
+//             type: cardType,
+//             id: this.item?.id || this.actor?.id || null,
+//             name: this.item?.name || this.actionGroup || '',
+//             description: cardDescription,
+//         };
+
+//         if (this.token?.object?.combatHud) {
+//             this.combatHud = this.token.object.combatHud;
+//             this.token.object.popoutCards.push(this);
+//         }
+
+//         const mousePosition = canvas.app.renderer.events.pointer.global;
+//         this.position.left = context?.event?.clientX + _mousePosOffset ?? mousePosition.x;
+//         this.position.top = context?.event?.clientY + _mousePosOffset ?? mousePosition.y;
+//     }
+
+//     static cardTemplate = {
+//         skill: 'systems/ars/templates/chat/parts/chatCard-skill.hbs',
+//         weapon: 'systems/ars/templates/chat/parts/chatCard-weapon.hbs',
+//         spell: 'systems/ars/templates/chat/parts/chatCard-spell.hbs',
+//         power: 'systems/ars/templates/chat/parts/chatCard-power.hbs',
+//         action: 'systems/ars/templates/chat/parts/chatCard-actionV2.hbs',
+//         potion: 'systems/ars/templates/chat/parts/chatCard-actionV2.hbs',
+//     };
+
+//     get id() {
+//         return `${this.properCard.type}_${this.properCard.id}`;
+//     }
+
+//     get template() {
+//         const type = this.properCard?.type ?? 'action';
+//         return ARSCardPopout.cardTemplate[type] ?? ARSCardPopout.cardTemplate['action'];
+//     }
+
+//     get title() {
+//         const actorName = this.actor?.name ?? 'Unknown';
+//         const typeLabel = utilitiesManager.capitalize(this.properCard?.type ?? 'action');
+//         const name = this.properCard?.name ?? 'Unnamed';
+//         return `[${actorName}] ${typeLabel}: ${name}`;
+//     }
+
+//     async _prepareContext(options) {
+//         const context = foundry.utils.mergeObject({}, this.context);
+//         context.isPopout = true;
+
+//         const descriptionSource = this.item?.system?.description && context.actionGroup
+//             ? this.item.system.description
+//             : this.properCard.description;
+
+//         if (descriptionSource) {
+//             const enrichedDescription = await foundry.applications.ux.TextEditor.implementation.enrichHTML(descriptionSource, { async: true });
+//             context.itemDescription = enrichedDescription;
+//             if (context.actionGroup) context.actionGroup.description = enrichedDescription;
+//         }
+
+//         if (this.item?.pack) {
+//             context.item.packLink = await foundry.applications.ux.TextEditor.implementation.enrichHTML(
+//                 `@Compendium[${this.item.pack}.${this.item.id}]`, { async: true });
+//         }
+
+//         if (this.item && !this.item?.isOwned) {
+//             context.item.itemLink = await foundry.applications.ux.TextEditor.implementation.enrichHTML(
+//                 `@Item[${this.item.id}]`, { async: true });
+//         }
+
+//         return context;
+//     }
+
+//     _onRender(context, options) {
+//         const html = $(this.element);
+//         html.find('.chatCard-expand-view').on('click', (event) =>
+//             chatManager._onToggleCardDescription.call(chatManager, event)
+//         );
+//         html.find('.card-buttons button').on('click', (event) =>
+//             chatManager.chatAction.call(chatManager, event)
+//         );
+//     }
+
+//     async close() {
+//         if (this?.token?.object?.popoutCards) {
+//             const index = this.token.object.popoutCards.indexOf(this);
+//             if (index >= 0) this.token.object.popoutCards.splice(index, 1);
+//         }
+//         return super.close();
+//     }
+// }
