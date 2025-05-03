@@ -265,7 +265,7 @@ export class PartyTracker extends Application {
         // gm tools - s.g.
         let btnStatsToggle = html.find('.member-stats-toggle'),
             btnPartyInventory = html.find('.btn-launch-party-inventory'),
-            btnPartyAward = html.find('.btn-awards'),
+            // btnPartyAward = html.find('.btn-awards'),
             btnRolls = html.find('.btn-rolls'),
             cardAbilityLinks = html.find('.member-stats.abilities a').not('.hnr'),
             moreStatsState = localStorage.getItem('moreStats') === 'true';
@@ -292,7 +292,7 @@ export class PartyTracker extends Application {
         btnPartyInventory.click((ev) => this._partyInventoryApp(ev));
 
         // party awards app
-        btnPartyAward.click((ev) => this._partyLogsApp(ev));
+        // btnPartyAward.click((ev) => this._partyLogsApp(ev));
 
         // party rolls (aka requested rolls) app
         btnRolls.click((ev) => this._partyRollsApp(ev));
@@ -1033,10 +1033,10 @@ export class PartyTracker extends Application {
      * Launch the party award logs app - overview of all experiencs/ect rewards
      * @param {*} event
      */
-    _partyLogsApp(event) {
-        const app = new ARSPartyLogs();
-        app.render(true);
-    }
+    // _partyLogsApp(event) {
+    //     const app = new ARSPartyLogs();
+    //     app.render(true);
+    // }
 }
 
 /**
@@ -1427,90 +1427,91 @@ export class ARSPartyStats extends Application {
  * @summary: Party award log
  * todo: extend with more robust features for given out rewards, add support for distributing currency and items
  */
-export class ARSPartyLogs extends Application {
-    constructor(app) {
-        super(app);
-        this.items = [];
-        this.filters = [];
-    }
+// disabled, redundant with log tab in party tracker now...
+// export class ARSPartyLogs extends Application {
+//     constructor(app) {
+//         super(app);
+//         this.items = [];
+//         this.filters = [];
+//     }
 
-    static get defaultOptions() {
-        return foundry.utils.mergeObject(super.defaultOptions, {
-            resizable: true,
-            minimizable: true,
-            id: 'party-award-logs-sheet',
-            classes: ['ars', 'party-award-logs'],
-            title: 'ARS.party.logstitle',
-            template: 'systems/ars/templates/apps/party-award-logs.hbs',
-            width: 600,
-            height: 600,
-            scrollY: ['.filter-list', '.item-list'],
-        });
-    }
+//     static get defaultOptions() {
+//         return foundry.utils.mergeObject(super.defaultOptions, {
+//             resizable: true,
+//             minimizable: true,
+//             id: 'party-award-logs-sheet',
+//             classes: ['ars', 'party-award-logs'],
+//             title: 'ARS.party.logstitle',
+//             template: 'systems/ars/templates/apps/party-award-logs.hbs',
+//             width: 600,
+//             height: 600,
+//             scrollY: ['.filter-list', '.item-list'],
+//         });
+//     }
 
-    /** @override */
-    async getData() {
-        const data = await super.getData();
+//     /** @override */
+//     async getData() {
+//         const data = await super.getData();
 
-        // data.documentTypes = ['all', ...game.system.documentTypes.Item];
-        const docTypes = ['all', ...Object.keys(game.system.documentTypes.Item)];
+//         // data.documentTypes = ['all', ...game.system.documentTypes.Item];
+//         const docTypes = ['all', ...Object.keys(game.system.documentTypes.Item)];
 
-        // Convert the array to an object with keys and values being the same
-        data.documentTypes = docTypes.reduce((acc, type) => {
-            acc[type] = utilitiesManager.capitalize(type);
-            return acc;
-        }, {});
+//         // Convert the array to an object with keys and values being the same
+//         data.documentTypes = docTypes.reduce((acc, type) => {
+//             acc[type] = utilitiesManager.capitalize(type);
+//             return acc;
+//         }, {});
 
-        data.this = this;
-        data.filters = this.filters;
-        data.game = game;
-        data.config = ARS;
-        data.isGM = game.user.isGM;
+//         data.this = this;
+//         data.filters = this.filters;
+//         data.game = game;
+//         data.config = ARS;
+//         data.isGM = game.user.isGM;
 
-        data.logs = this.getLogs();
-        // console.log(data.members[0]);
-        return data;
-    }
+//         data.logs = this.getLogs();
+//         // console.log(data.members[0]);
+//         return data;
+//     }
 
-    /** @override */
-    activateListeners(html) {
-        // const btnMember = html.find('.member, .token-image');
-    } // end activeListeners
+//     /** @override */
+//     activateListeners(html) {
+//         // const btnMember = html.find('.member, .token-image');
+//     } // end activeListeners
 
-    /** @override to add item population */
-    async _render(force = false, options = {}) {
-        await super._render(force, options);
-    }
+//     /** @override to add item population */
+//     async _render(force = false, options = {}) {
+//         await super._render(force, options);
+//     }
 
-    getMemberArray() {
-        // clean up missing actors
-        // they got deleted but not removed from party
-        if (this.members) {
-            for (const [key, actor] of this.members) {
-                if (!actor || !game.actors.get(key)) this.members.delete(key);
-            }
-            return Array.from(this.members, ([key, value]) => {
-                return value;
-            });
-        }
-        return [];
-    }
+//     getMemberArray() {
+//         // clean up missing actors
+//         // they got deleted but not removed from party
+//         if (this.members) {
+//             for (const [key, actor] of this.members) {
+//                 if (!actor || !game.actors.get(key)) this.members.delete(key);
+//             }
+//             return Array.from(this.members, ([key, value]) => {
+//                 return value;
+//             });
+//         }
+//         return [];
+//     }
 
-    getLogs() {
-        function sortLogsByReverseDate(logArray) {
-            return logArray.sort((a, b) => new Date(b.date) - new Date(a.date));
-        }
-        let partyLogs = game.settings.get('ars', 'partyLogs') || [];
-        if (Array.isArray(partyLogs)) {
-            // partyLogs.sort().reverse();
-            partyLogs = sortLogsByReverseDate(partyLogs);
-        }
-        return partyLogs;
-    }
-    async setLogs(logsList) {
-        await game.settings.set('ars', 'partyLogs', logsList);
-    }
-}
+//     getLogs() {
+//         function sortLogsByReverseDate(logArray) {
+//             return logArray.sort((a, b) => new Date(b.date) - new Date(a.date));
+//         }
+//         let partyLogs = game.settings.get('ars', 'partyLogs') || [];
+//         if (Array.isArray(partyLogs)) {
+//             // partyLogs.sort().reverse();
+//             partyLogs = sortLogsByReverseDate(partyLogs);
+//         }
+//         return partyLogs;
+//     }
+//     async setLogs(logsList) {
+//         await game.settings.set('ars', 'partyLogs', logsList);
+//     }
+// }
 
 /**
  * @summary: Requested rolls app is a powerful multi-purpose tool for GM's to request/track rolls from actors

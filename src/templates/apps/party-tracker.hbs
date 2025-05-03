@@ -1,6 +1,6 @@
 {{!-- {{log "party-tracker.hbs" this}} --}}
-<section class="sheet-body app flexcol" id="party" style="margin-bottom: 15px;">
-    <div class="party-tracker directory-list">
+<section class="sheet-body flexcol" id="party" style="margin-bottom: 15px;">
+    <div class="party-tracker app">
 
         <!-- Top Tab Navigation -->
         <div class="tabs tabs-primary" data-group="main-tabs">
@@ -9,7 +9,7 @@
             <a class="item" data-tab="logs">{{localize "ARS.party.logs"}}</a>
         </div>
 
-
+        <!-- party commands/options -->
         <div class="party-options">
             <nav style="padding-bottom: 1px;" class="party-commands time general-header">
                 <div class="flexrow">
@@ -54,19 +54,19 @@
             <nav style="padding-bottom: 1px;" class="party-commands misc general-header">
                 <div class="flexrow">
 
-                    {{!-- launch party inventory --}}
+                    <!-- launch party inventory -->
                     <a class="boxed btn-launch-party-inventory" data-tooltip="Launch Party Inventory">
                         <div class="time-type">
                             <i class="fas fa-suitcase"></i>
                             Inv
                         </div>
                     </a>
-                    <a class="boxed btn-awards" data-tooltip="View a logs">
+                    {{!-- <a class="boxed btn-awards" data-tooltip="View a logs">
                         <div class="time-type">
                             <i class="fas fa-file-alt"></i>
                             {{localize "ARS.party.logs"}}
                         </div>
-                    </a>
+                    </a> --}}
                     <a class="boxed btn-rolls" data-tooltip="Launch Requested Rolls">
                         <div class="time-type">
                             <i class="fas fa-dice-d20"></i>
@@ -93,7 +93,7 @@
                 </div>
             </nav>
         </div>
-        <!-- Party Tab -->
+        <!-- Party Members -->
         <div class="tab active" data-group="main-tabs" data-tab="party">
             <div class="party-members">
                 <nav class="members-header general-header flexrow">
@@ -193,5 +193,6 @@
 
     </div>
 
+    <!-- Footer for party tracker -->
     <footer style="margin-top: 5px;margin-bottom: 5px;" class="directory-footer"></footer>
 </section>
