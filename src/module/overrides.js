@@ -211,7 +211,7 @@ export class ARSChatLog extends foundry.applications.sidebar.tabs.ChatLog {
         let contextOptions = super._getEntryContextOptions();
 
         async function applyDamageHelper(li, adjustment) {
-            const message = game.messages.get(li.data('messageId'));
+            const message = game.messages.get(li.dataset.messageId);
             const damage = message.system.damage;
             const damageType = message.system.damageType;
             const adjustedDamage = Math.round(damage * adjustment);
@@ -271,7 +271,7 @@ export class ARSChatLog extends foundry.applications.sidebar.tabs.ChatLog {
             name: 'CHAT.ApplyDamage', //"Apply damage to Current Target",
             icon: '<i class="fa-solid fa-swords"></i>',
             condition: (li) => {
-                const message = game.messages.get(li.data('messageId'));
+                const message = game.messages.get(li.dataset.messageId);
                 return game.user.isGM && message.system.damage ? true : false;
             },
             callback: (li) => {
@@ -283,7 +283,7 @@ export class ARSChatLog extends foundry.applications.sidebar.tabs.ChatLog {
             name: 'CHAT.ApplyHalfDamage',
             icon: '<i class="fa-solid fa-swords"></i>',
             condition: (li) => {
-                const message = game.messages.get(li.data('messageId'));
+                const message = game.messages.get(li.dataset.messageId);
                 return game.user.isGM && message.system.damage ? true : false;
             },
             callback: (li) => {
@@ -295,7 +295,7 @@ export class ARSChatLog extends foundry.applications.sidebar.tabs.ChatLog {
             name: 'CHAT.ApplyQuarterDamage',
             icon: '<i class="fa-solid fa-swords"></i>',
             condition: (li) => {
-                const message = game.messages.get(li.data('messageId'));
+                const message = game.messages.get(li.dataset.messageId);
                 return game.user.isGM && message.system.damage ? true : false;
             },
             callback: (li) => {
@@ -307,12 +307,12 @@ export class ARSChatLog extends foundry.applications.sidebar.tabs.ChatLog {
             name: 'CHAT.WriteToJournal',
             icon: '<i class="fa-solid fa-book"></i>',
             condition: (li) => {
-                const message = game.messages.get(li.data('messageId'));
+                const message = game.messages.get(li.dataset.messageId);
                 // return message.flags?.core?.RollTable ? true : false;
                 return true;
             },
             callback: (li) => {
-                const message = game.messages.get(li.data('messageId'));
+                const message = game.messages.get(li.dataset.messageId);
                 writeJournalHelper(message);
             },
         };
