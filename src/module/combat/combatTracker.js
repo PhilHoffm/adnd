@@ -8,6 +8,57 @@ import { isControlActive, isAltActive, isShiftActive } from '../utilities.js';
 import { ARSPsionics } from '../psionics/psionics.js';
 
 export class ARSCombatTracker extends foundry.applications.sidebar.tabs.CombatTracker {
+    /** @override */
+    static PARTS = {
+        header: {
+            template: 'templates/sidebar/tabs/combat/header.hbs',
+        },
+        tracker: {
+            // template: 'templates/sidebar/tabs/combat/tracker.hbs',
+            template: 'systems/ars/templates/sidebar/combat-tracker-v2.hbs',
+        },
+        footer: {
+            template: 'templates/sidebar/tabs/combat/footer.hbs',
+        },
+    };
+
+    /**
+     * Prepare render context for the tracker part.
+     * @param {ApplicationRenderContext} context
+     * @param {HandlebarsRenderOptions} options
+     * @returns {Promise<void>}
+     * @protected
+     */
+    async _prepareTrackerContext(context, options) {
+        // console.log('ARSCombatTracker _prepareTrackerContext', { context, options });
+        await super._prepareTrackerContext(context, options);
+        context.game = game;
+
+        //add in full effects object to reference name for tooltip
+        if (context.combat?.turns) {
+            for (let [i, combatant] of context.combat.turns.entries()) {
+                context.combat.turns[i].index = i;
+                const turnsIndex = context.turns.findIndex((entry) => {
+                    return entry.id === context.combat.turns[i].id;
+                });
+                if (context.turns[turnsIndex]) {
+                    context.turns[turnsIndex].index = i;
+                    context.turns[turnsIndex].combatant = context.combat.turns[i];
+                    // Actor and Token effects records instead of just the effect image
+                    context.turns[turnsIndex].effects = new Set();
+                    if (combatant.token) {
+                        context.turns[turnsIndex].effects = new Set(combatant.token.actor.temporaryEffects);
+                    }
+                    if (combatant.actor) {
+                        for (const effect of combatant.actor.temporaryEffects) {
+                            if (effect.img) context.turns[turnsIndex].effects.add(effect);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     /** @inheritDoc */
     async _onClickAction(event, target) {
         console.log('combatTracker.js _onClickAction', { event, target });
@@ -30,15 +81,6 @@ export class ARSCombatTracker extends foundry.applications.sidebar.tabs.CombatTr
             title: 'COMBAT.SidebarTitle',
             scrollY: ['.directory-list'],
         });
-    }
-
-    /** @override */
-    createPopout() {
-        const pop = super.createPopout();
-        pop.initialize({ combat: this.viewed, render: true });
-        pop.options.resizable = true;
-        pop.options.height = 650;
-        return pop;
     }
 
     /** @override

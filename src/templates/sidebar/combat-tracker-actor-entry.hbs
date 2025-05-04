@@ -1,49 +1,44 @@
-{{!-- {{log "combat-tracker-actor-entry.hbs" this}} --}}
-{{!-- {{log "combat-tracker-actor-entry.hbs user" user}}
-{{log "combat-tracker-actor-entry.hbs turn" turn}}
-{{log "combat-tracker-actor-entry.hbs cturn" cturn}} --}}
-{{!-- {{log "combat-tracker-actor-entry.hbs this.combatant.token>>>" this.combatant.token}} --}}
+{{log "combat-tracker-actor-entry.hbs" this}}
 
-<li class="combatant actor directory-item flexrow {{this.css}}" data-combatant-id="{{this.id}}">
-    <img class="token-image" data-src="{{this.img}}" data-tooltip="{{this.name}}" />
-    <div class="token-name flexcol">
+<li class="combatant {{ css }}" data-combatant-id="{{this.id}}" data-action="activateCombatant">
+    <img class="token-image" src="{{ this.img }}" alt="{{ this.name }}" loading="lazy">
+    <div class="token-name">
 
-        <h4
-            style="white-space: normal; overflow: visible;color:{{#if (eq this.combatant.token.disposition 1)}}greenyellow{{else if (eq this.combatant.token.disposition -1)}}orange{{else}}white{{/if}}">
-            {{this.name}}
-        </h4>
+        <strong class="name"
+            style="white-space: normal; overflow: visible;color:{{#if (eq this.combatant.token.disposition 1)}}greenyellow{{else if (eq this.combatant.token.disposition -1)}}orange{{else}}white{{/if}}">{{ this.name }}</strong>
 
-        <div class="combatant-controls flexrow">
-
+        <div class="combatant-controls">
             {{#if @root.user.isGM}}
-                <a class="combatant-control {{#if this.hidden}}active{{/if}}" data-tooltip="COMBAT.ToggleVis"
-                    data-control="toggleHidden"><i class="fas fa-eye-slash"></i></a>
-
-                <a class="combatant-control {{#if this.defeated}}active{{/if}}" data-tooltip="COMBAT.ToggleDead"
-                    data-control="toggleDefeated"><i class="fas fa-skull"></i></a>
+                <button type="button"
+                    class="inline-control combatant-control icon fa-solid fa-eye-slash {{#if hidden}}active{{/if}}"
+                    data-action="toggleHidden" data-tooltip aria-label="{{ localize "COMBAT.ToggleVis" }}"></button>
+                <button type="button"
+                    class="inline-control combatant-control icon fa-solid fa-skull {{#if isDefeated}}active{{/if}}"
+                    data-action="toggleDefeated" data-tooltip aria-label="{{ localize "COMBAT.ToggleDead" }}"></button>
             {{/if}}
             {{#if this.canPing}}
-                <a class="combatant-control" data-tooltip="COMBAT.PingCombatant" data-control="pingCombatant">
-                    <i class="fas fa-wifi"></i>
-                </a>
-                {{#if @root.user.isGM}}
-                    <a class="combatant-control" data-tooltip="{{localize 'ARS.COMBAT.targetCombatant'}}"
-                        data-control="targetCombatant">
-                        <i class="fa-solid fa-bullseye-arrow"
-                            style="color: {{#if this.combatant.token.object.isTargeted}}rgb(184, 87, 87){{else}}green{{/if}};"></i></a>
-                {{/if}}
+                <button type="button" class="inline-control combatant-control icon fa-solid fa-bullseye-arrow"
+                    data-action="pingCombatant" data-tooltip
+                    aria-label="{{ localize "COMBAT.PingCombatant" }}"></button>
             {{/if}}
-            {{#if this.owner}}
-                <a class="combatant-control {{#if this.combatant.flags.world.initCasting}}active{{/if}}"
-                    data-tooltip="{{localize 'ARS.COMBAT.casting'}}" {{#if @root.user.isGM}}data-control="toggleCasting"
-                    {{/if}}><i class="fas fa-magic"></i></a>
-                {{#if this.active}}
-                    <a class="combatant-control" data-tooltip="{{localize 'ARS.COMBAT.delay'}}"
-                        data-control="delayTurn">
-                        <i class="fas fa-hourglass-end" style="color: white;"></i></a>
-                {{/if}}
+            {{#unless @root.user.isGM}}
+                <button type="button" class="inline-control combatant-control icon fa-solid fa-arrows-to-eye"
+                    data-action="panToCombatant" data-tooltip
+                    aria-label="{{ localize "COMBAT.PanToCombatant" }}"></button>
+                <button type="button" class="inline-control combatant-control icon fa-solid fa-bullseye-arrow"
+                    data-action="targetCombatant" data-tooltip aria-label="{{ localize "ARS.COMBAT.targetCombatant" }}"
+                    style="color: {{#if this.combatant.token.object.isTargeted}}rgb(184, 87, 87){{else}}green{{/if}};"></button>
+            {{/unless}}
+            {{#if @root.user.isOwner}}
+                <button type="button"
+                    class="inline-control combatant-control icon fas fa-magic {{#if this.combatant.flags.world.initCasting}}active{{/if}}"
+                    data-action="toggleCasting" data-tooltip aria-label="{{ localize "ARS.COMBAT.casting" }}"></button>
             {{/if}}
-
+            {{#if this.active}}
+                <button type="button" class="inline-control combatant-control icon fas fa-hourglass-end"
+                    data-action="delayTurn" data-tooltip aria-label="{{ localize "ARS.COMBAT.delay" }}"
+                    style="color: white;"></button>
+            {{/if}}
             <div class="token-effects">
                 {{#each this.effects}}
                     <img class="token-effect" src="{{this.img}}" data-tooltip="{{this.name}}" />
@@ -52,21 +47,35 @@
         </div>
     </div>
 
-    {{#if this.hasResource}}
+    {{!-- Resource --}}
+    {{#if resource includeZero=true}}
         <div class="token-resource">
-            <span class="resource">{{this.resource}}</span>
+            <span class="resource">{{ resource }}</span>
         </div>
     {{/if}}
 
     <div class="token-initiative">
-        {{#if this.hasRolled}}
-            {{#if this.owner}}
-                <span class="initiative">{{this.initiative}}</span>
+        {{#if initiative}}
+            {{!-- Decimal Initiative --}}
+            {{#if @root.hasDecimals}}
+                <span>{{ this.initiative }}</span>
+                {{!-- Simple Initiative --}}
             {{else}}
-                <span class="initiative"><i class="fas fa-question"></i></span>
+                <input type="text" inputmode="numeric" pattern="^[+=\-]?\d*" value="{{ initiative }}"
+                    aria-label="{{ localize "COMBAT.InitiativeScore" }}" {{#unless @root.user.isGM}}readonly{{/unless}}>
             {{/if}}
-        {{else if this.owner}}
-            <a class="combatant-control roll" data-tooltip="COMBAT.InitiativeRoll" data-control="rollInitiative"></a>
+            {{#if @root.user.isGM}}
+            {{else}}
+                {{#if @root.user.isOwner}}
+                    <span class="initiative">{{this.initiative}}</span>
+                {{else}}
+                    <span class="initiative"><i class="fas fa-question"></i></span>
+                {{/if}}
+            {{/if}}
+        {{else if @root.user.isOwner}}
+            <button type="button" class="combatant-control roll" data-action="rollInitiative" data-tooltip
+                aria-label="{{ localize "COMBAT.InitiativeRoll" }}"
+                style="--initiative-icon: url('{{ @root.initiativeIcon.icon }}'); --initiative-icon-hover: url('{{ @root.initiativeIcon.hover }}');"></button>
         {{/if}}
     </div>
 </li>

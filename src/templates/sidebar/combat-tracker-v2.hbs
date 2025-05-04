@@ -1,0 +1,24 @@
+{{!-- {{log "combat-tracker-v2.hbs this" this}} --}}
+
+<ol class="combat-tracker plain">
+    {{#each turns}}
+        {{#if @root.user.isGM}}
+            {{> "systems/ars/templates/sidebar/combat-tracker-actor-entry.hbs"}}
+        {{else}}
+            {{#if @root.game.ars.config.settings.ctShowOnlyVisible}}
+                {{#if @root.user.isOwner}}
+                    {{> "systems/ars/templates/sidebar/combat-tracker-actor-entry.hbs"}}
+                {{else}}
+                    {{#if this.hidden}}
+                    {{else}}
+                        {{#if this.combatant.token.object.isVisible}}
+                            {{> "systems/ars/templates/sidebar/combat-tracker-actor-entry.hbs"}}
+                        {{/if}}
+                    {{/if}}
+                {{/if}}
+            {{else}}
+                {{> "systems/ars/templates/sidebar/combat-tracker-actor-entry.hbs"}}
+            {{/if}}
+        {{/if}}
+    {{/each}}
+</ol>
