@@ -99,7 +99,10 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
             config: CONFIG.ARS,
             const: CONST,
             game: game,
-            enrichedBiography: await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.object.system.details.biography.value, { async: true }),
+            enrichedBiography: await foundry.applications.ux.TextEditor.implementation.enrichHTML(
+                this.object.system.details.biography.value,
+                { async: true }
+            ),
             actor: this.object,
             token: this.token,
             effects: prepareActiveEffectCategories(this.actor.allApplicableEffects()),
@@ -664,8 +667,11 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
             name: 'Roll Initiative',
             icon: '<i class="actor-sheet fas fa-dice"></i>',
             callback: async (element) => {
-                const itemId = element[0].dataset.id;
-                const itemUuid = element[0].dataset.uuid;
+                // const itemId = element[0].dataset.id;
+                // const itemUuid = element[0].dataset.uuid;
+                const itemId = element.dataset.id;
+                const itemUuid = element.dataset.uuid;
+
                 let item = this.actor.items.get(itemId);
                 if (!item && itemUuid) item = await fromUuid(itemUuid);
                 if (this.actor.initiative !== undefined && !game.user.isGM) {
@@ -1309,8 +1315,16 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
              * This is a context menu for weapons and mem-slots to roll initiative with them
              *
              */
-            new ContextMenu(html, '.weapon-combat', this.combatItemContext);
-            new ContextMenu(html, '.memorization-slot', this.combatItemContext);
+            // new ContextMenu(html, '.weapon-combat', this.combatItemContext);
+            new foundry.applications.ux.ContextMenu.implementation(html[0], '.weapon-combat', this.combatItemContext, {
+                jQuery: false,
+            });
+
+            new foundry.applications.ux.ContextMenu.implementation(html[0], '.memorization-slot', this.combatItemContext, {
+                jQuery: false,
+            });
+
+            // new ContextMenu(html, '.memorization-slot', this.combatItemContext);
         } // end was owner
 
         // init info helper

@@ -70,7 +70,7 @@
             {{!-- build the buttons for the various actions ... --}}
             {{#if (eq action.type 'use')}}
                 <button class="chatCard-button" class="chatCard-button" data-action="use-roll">
-                    <div class="flexrow">
+                    <div class="chatCard-button-actionDetails flexrow">
                         <div class="action-icon"><img src="{{action.img}}" data-tooltip="{{action.name}}" />
                         </div>
                         <div class="center-text">{{localize "ARS.chat.use"}}</div>
@@ -80,7 +80,7 @@
 
             {{#if (eq action.type 'castshape')}}
                 <button class="chatCard-button" class="chatCard-button" data-action="cast-shape-template">
-                    <div class="flexrow">
+                    <div class="chatCard-button-actionDetails flexrow">
                         <div class="action-icon"><img src="{{action.img}}" data-tooltip="{{action.name}}" />
                         </div>
                         <div class="center-text text-trunc" data-tooltip="{{localize "ARS.chat.castshapeToolTip"}}">
@@ -93,7 +93,7 @@
 
             {{#if (eq action.type 'cast')}}
                 <button class="chatCard-button" class="chatCard-button" data-action="cast-roll">
-                    <div class="flexrow">
+                    <div class="chatCard-button-actionDetails flexrow">
                         <div class="action-icon"><img src="{{action.img}}" data-tooltip="{{action.name}}" />
                         </div>
                         <div class="center-text text-trunc">{{localize "ARS.chat.cast"}}
@@ -107,7 +107,7 @@
 
             {{#includes action.type 'melee||ranged||thrown'}}
                 <button class="chatCard-button" data-action="action-attack-roll">
-                    <div class="flexrow">
+                    <div class="chatCard-button-actionDetails flexrow">
                         <div class="action-icon">
                             <img src="{{action.img}}" data-tooltip="{{action.name}}" />
                         </div>
@@ -154,7 +154,7 @@
 
             {{#if (eq action.type 'heal')}}
                 <button class="chatCard-button" data-action="action-heal-roll">
-                    <div class="flexrow">
+                    <div class="chatCard-button-actionDetails flexrow">
                         <div class="action-icon">
                             <img class="" src="{{action.img}}" data-tooltip="{{action.name}}" />
                         </div>
@@ -173,7 +173,7 @@
                 {{!-- {{log "action.effect EFFECT" action.effect}} --}}
                 <button class="chatCard-button text-trunc" data-action="action-effect-roll"
                     data-tooltip="{{action.effect.toolTip}}">
-                    <div class="flexrow">
+                    <div class="chatCard-button-actionDetails flexrow">
                         <div class="short-field action-icon">
                             <img class="" src="{{action.img}}" data-tooltip="{{action.name}}" />
                         </div>
@@ -188,7 +188,7 @@
             {{#if (eq action.type 'item-effect')}}
                 <button class="chatCard-button text-trunc" data-action="action-item-effect-roll"
                     data-tooltip="{{action.effect.toolTip}}">
-                    <div class="flexrow">
+                    <div class="chatCard-button-actionDetails flexrow">
                         <div class="short-field action-icon">
                             <img class="" src="{{action.img}}" data-tooltip="{{action.name}}" />
                         </div>
@@ -202,7 +202,7 @@
             {{!-- macros and scripts --}}
             {{#if (eq action.type 'macro')}}
                 <button class="chatCard-button text-trunc" data-action="action-macro-exec">
-                    <div class="flexrow">
+                    <div class="chatCard-button-actionDetails flexrow">
                         <div class="short-field action-icon">
                             <img class="" src="{{action.img}}" data-tooltip="{{action.name}}" />
                         </div>
@@ -218,7 +218,7 @@
                     {{!-- Do nothing --}}
                 {{else}}
                     <button class="chatCard-button" data-action="ability-roll">
-                        <div class="flexrow">
+                        <div class="chatCard-button-actionDetails flexrow">
                             <div class="action-icon">
                                 <img src="{{action.img}}" data-tooltip="{{action.name}}" />
                             </div>
@@ -241,7 +241,7 @@
                     data-sourceitem-uuid="{{action.source.uuid}}" data-action-id="{{action.id}}"
                     data-action-group-id="{{action.parentGroup.id}}">
                     <button class="chatCard-button" data-action="save-roll">
-                        <div class="flexrow">
+                        <div class="chatCard-button-actionDetails flexrow">
                             <div class="action-icon"><img src="{{action.img}}" data-tooltip="{{action.name}}" />
                             </div>
                             <div class="center-text text-trunc">{{localize "ARS.chat.save"}} vs

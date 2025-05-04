@@ -1,11 +1,12 @@
-{{log "combat-tracker-actor-entry.hbs" this}}
+{{!-- {{log "combat-tracker-actor-entry.hbs" this}} --}}
 
 <li class="combatant {{ css }}" data-combatant-id="{{this.id}}" data-action="activateCombatant">
     <img class="token-image" src="{{ this.img }}" alt="{{ this.name }}" loading="lazy">
     <div class="token-name">
 
-        <strong class="name"
-            style="white-space: normal; overflow: visible;color:{{#if (eq this.combatant.token.disposition 1)}}greenyellow{{else if (eq this.combatant.token.disposition -1)}}orange{{else}}white{{/if}}">{{ this.name }}</strong>
+        <strong class="name">
+            {{!-- style="white-space: normal; overflow: visible;color:{{#if (eq this.combatant.token.disposition 1)}}greenyellow{{else if (eq this.combatant.token.disposition -1)}}orange{{else}}white{{/if}}"> --}}
+            {{ this.name }} </strong>
 
         <div class="combatant-controls">
             {{#if @root.user.isGM}}
@@ -67,7 +68,7 @@
             {{#if @root.user.isGM}}
             {{else}}
                 {{#if @root.user.isOwner}}
-                    <span class="initiative">{{this.initiative}}</span>
+                    {{!-- <span class="initiative">{{this.initiative}}</span> --}}
                 {{else}}
                     <span class="initiative"><i class="fas fa-question"></i></span>
                 {{/if}}

@@ -99,8 +99,17 @@ class AbilityTemplate extends foundry.canvas.placeables.MeasuredTemplate {
 
         // canvas.grid.getSnappedPoint({x:300, y:100}, {mode:CONST.GRID_SNAPPING_MODES.TOP_LEFT_CORNER} )
 
-        const snappedTopLeft = canvas.grid.getSnappedPosition(shapeBounds.left, shapeBounds.top, 1);
-        const snappedBottomRight = canvas.grid.getSnappedPosition(shapeBounds.right, shapeBounds.bottom, 1);
+        // const snappedTopLeft = canvas.grid.getSnappedPosition(shapeBounds.left, shapeBounds.top, 1);
+        // const snappedBottomRight = canvas.grid.getSnappedPosition(shapeBounds.right, shapeBounds.bottom, 1);
+        const mode = utilitiesManager.getCanvasMode();
+        const snappedTopLeft = canvas.grid.getSnappedPoint(
+            { x: shapeBounds.left, y: shapeBounds.top },
+            { mode, resolution: 1 }
+        );
+        const snappedBottomRight = canvas.grid.getSnappedPoint(
+            { x: shapeBounds.right, y: shapeBounds.bottom },
+            { mode, resolution: 1 }
+        );
         [shapeBounds.left, shapeBounds.top] = [snappedTopLeft.x, snappedTopLeft.y];
         [shapeBounds.right, shapeBounds.bottom] = [snappedBottomRight.x, snappedBottomRight.y];
 
@@ -146,7 +155,7 @@ class AbilityTemplate extends foundry.canvas.placeables.MeasuredTemplate {
     updateTargets() {
         if (this.document.author.id === game.userId) {
             // Clear current targets
-            game.user.updateTokenTargets();
+            game.user._onUpdateTokenTargets([]);
 
             // If selection is none, return
             if (this.document.flags.targetShapeSelection == 'none' || !this.shape) {
@@ -167,8 +176,16 @@ class AbilityTemplate extends foundry.canvas.placeables.MeasuredTemplate {
                 const rowCount = Math.ceil(shapeBounds.height() / grid.sizeY) + 2; //? Add a padding ring around for any outlier cases
 
                 // Get the offset of the template origin relative to the top-left grid space
-                const [tx, ty] = canvas.grid.getTopLeft(this.document.x, this.document.y);
-                const [row0, col0] = grid.getGridPositionFromPixels(shapeBounds.left + tx, shapeBounds.top + ty);
+                // const [tx, ty] =
+                const topleft = canvas.grid.getTopLeftPoint({ x: this.document.x, y: this.document.y });
+                const tx = topleft.x;
+                const ty = topleft.y;
+                const cordX = shapeBounds.left + tx;
+                const cordY = shapeBounds.top + ty;
+                const offset = grid.getOffset({ x: cordX, y: cordY });
+                const row0 = offset.i;
+                const col0 = offset.j;
+
                 const hx = canvas.grid.sizeX / 2;
                 const hy = canvas.grid.sizeY / 2;
 
@@ -224,7 +241,12 @@ class AbilityTemplate extends foundry.canvas.placeables.MeasuredTemplate {
                 for (let r = -1; r < rowCount; r++) {
                     //? Start on -1 to account for padding ring of cells around test area
                     for (let c = -1; c < colCount; c++) {
-                        const [gx, gy] = canvas.grid.getPixelsFromGridPosition(row0 + r, col0 + c);
+                        const cordX = row0 + r;
+                        const cordY = col0 + c;
+                        const topLeft = canvas.grid.getTopLeftPoint({ cordX, cordY });
+                        const gx = topLeft.x;
+                        const gy = topLeft.y;
+
                         const testX = gx + hx;
                         const testY = gy + hy;
                         const testRect = new PIXI.Rectangle(gx, gy, canvas.grid.sizeX, canvas.grid.sizeY).normalize();
@@ -492,7 +514,9 @@ class AbilityTemplate extends foundry.canvas.placeables.MeasuredTemplate {
         if (now - this.#moveTime <= 20) return;
         const center = event.data.getLocalPosition(this.layer);
         const interval = canvas.grid.type === CONST.GRID_TYPES.GRIDLESS ? 0 : 2;
-        const snapped = canvas.grid.getSnappedPosition(center.x, center.y, interval);
+        // const snapped = canvas.grid.getSnappedPosition(center.x, center.y, interval);
+        const mode = utilitiesManager.getCanvasMode();
+        const snapped = canvas.grid.getSnappedPoint({ x: center.x, y: center.y }, { mode, resolution: 1 });
         //const defaultOutOfRangeFillColor = "#696df2";
         //const defaultFillColor = this.document.flags.fillColor;
 
@@ -569,11 +593,15 @@ class AbilityTemplate extends foundry.canvas.placeables.MeasuredTemplate {
         // Change color of template shape if placement exceeds the range of the spell
         if (objectDistance > this.document.flags.spellrange) {
             this.document.updateSource({
-                fillColor: this.document.flags.outOfRangeColor,
+                fillColor: foundry.utils.isEmpty(this.document.flags?.outOfRangeColor)
+                    ? '#ff336b'
+                    : this.document.flags.outOfRangeColor,
             });
         } else {
             this.document.updateSource({
-                fillColor: this.document.flags.inRangeColor,
+                fillColor: foundry.utils.isEmpty(this.document.flags?.inRangeColor)
+                    ? '#6bff33'
+                    : this.document.flags.inRangeColor,
             });
         }
         this.refresh();
@@ -613,7 +641,9 @@ class AbilityTemplate extends foundry.canvas.placeables.MeasuredTemplate {
     async _onConfirmPlacement(event) {
         await this._finishPlacement(event);
         const interval = canvas.grid.type === CONST.GRID_TYPES.GRIDLESS ? 0 : 2;
-        const destination = canvas.grid.getSnappedPosition(this.document.x, this.document.y, interval);
+        // const destination = canvas.grid.getSnappedPosition(this.document.x, this.document.y, interval);
+        const mode = utilitiesManager.getCanvasMode();
+        const destination = canvas.grid.getSnappedPoint({ x: this.document.x, y: this.document.y }, { mode, resolution: 1 });
         this.document.updateSource(destination);
         // Update Targeting
         this.updateTargets();
@@ -628,7 +658,7 @@ class AbilityTemplate extends foundry.canvas.placeables.MeasuredTemplate {
      */
     async _onCancelPlacement(event) {
         await this._finishPlacement(event);
-        game.user.updateTokenTargets();
+        game.user._onUpdateTokenTargets([]);
         this.#events.reject();
     }
 }
@@ -652,7 +682,7 @@ export class PlaceCastShape {
             x: 0,
             y: 0,
             distance: 0,
-            fillColor: sourceAction.castShape.properties?.inRangeColor,
+            fillColor: sourceAction.castShape.properties?.inRangeColor ?? '#d4ff33',
             flags: {
                 spellrange: 0,
                 actorOrigin_x: 0,

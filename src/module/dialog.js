@@ -756,7 +756,8 @@ export async function promptItemSaveType() {
                     label: 'Save',
                     icon: 'fas fa-check',
                     callback: (event, button, dialog) => {
-                        const selectedIndex = parseInt(dialog.querySelector("[name='saveType']").value, 10);
+                        const selectedIndex = parseInt(dialog.element.querySelector("[name='saveType']").value, 10);
+
                         resolve(selectedIndex);
                     },
                 },
@@ -827,7 +828,9 @@ export async function selectTradingActor(merchantSheet) {
                     label: 'Select',
                     default: true,
                     callback: (event, button, dialog) => {
-                        const selectedActorId = dialog.querySelector('[name="actor-select"]').value;
+                        // const selectedActorId = dialog.querySelector('[name="actor-select"]').value;
+                        const selectedActorId = dialog.element.querySelector('[name="actor-select"]').value;
+
                         const selectedActor =
                             game.actors.get(selectedActorId) ||
                             canvas.tokens.placeables.find((token) => token.actor?.id === selectedActorId)?.actor;
@@ -872,7 +875,7 @@ export async function promptRollMode() {
                     label: 'Save',
                     icon: 'fas fa-check',
                     callback: (event, button, dialog) => {
-                        const selectedRollMode = dialog.querySelector("[name='rollMode']").value;
+                        const selectedRollMode = dialog.element.querySelector("[name='rollMode']").value;
                         resolve(selectedRollMode);
                     },
                 },

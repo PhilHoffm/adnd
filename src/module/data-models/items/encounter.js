@@ -69,7 +69,9 @@ export async function encounterDrop(item, dropData) {
                 let positions = [];
 
                 // Get the snapped drop position
-                let { x: px, y: py } = canvas.grid.getSnappedPosition(dropData.x, dropData.y, 1);
+                // let { x: px, y: py } = canvas.grid.getSnappedPosition(dropData.x, dropData.y, 1);
+                const mode = utilitiesManager.getCanvasMode();
+                const { x: px, y: py } = canvas.grid.getSnappedPoint({ x: dropData.x, y: dropData.y }, { mode, resolution: 1 });
                 positions.push({ x: px, y: py });
 
                 // Spiral movement logic
@@ -92,7 +94,9 @@ export async function encounterDrop(item, dropData) {
                             py += directions[dirIndex].dy * spacing;
 
                             // Snap the position to the grid
-                            let snapped = canvas.grid.getSnappedPosition(px, py, 1);
+                            // let snapped = canvas.grid.getSnappedPosition(px, py, 1);
+                            const mode = utilitiesManager.getCanvasMode();
+                            let snapped = canvas.grid.getSnappedPoint({ x: px, y: py }, { mode, resolution: 1 });
                             positions.push({ x: snapped.x, y: snapped.y });
                         }
                         dirIndex = (dirIndex + 1) % 4; // Cycle through directions

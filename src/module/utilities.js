@@ -4585,3 +4585,16 @@ export async function _asGM_gmDropItemOnMap(data) {
 
 //     return paths;
 // }
+
+/**
+ *
+ * Because they changed snap, we need to get mode everytime now...
+ *
+ * @returns mode
+ */
+export function getCanvasMode() {
+    let mode = CONST.GRID_SNAPPING_MODES.CENTER | CONST.GRID_SNAPPING_MODES.VERTEX | CONST.GRID_SNAPPING_MODES.EDGE_MIDPOINT;
+    if (canvas.grid.isSquare) mode |= CONST.GRID_SNAPPING_MODES.CORNER;
+
+    return mode;
+}

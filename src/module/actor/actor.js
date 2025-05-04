@@ -648,7 +648,7 @@ export class ARSActor extends Actor {
     /** @override onDelete to fiddle with game.party */
     async _onDelete(options, id) {
         if (game.user.isDM) {
-            if (game.party) {
+            if (game.party && game.party.rendered) {
                 game.party.render();
             }
         }

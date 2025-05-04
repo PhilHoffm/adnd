@@ -2103,11 +2103,12 @@ a.item-control.item-create {
 }
 
 .modify-context-menu {
+  color: black;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-  border: 1px solid #ddd;
+  border: 1px solid black;
   border-radius: 10px;
   /* Rounded borders */
-  background-color: white;
+  background-color: grey;
   position: absolute;
   z-index: 1000;
 }
@@ -2121,7 +2122,7 @@ a.item-control.item-create {
 .modify-context-menu .action:hover {
   transform: scale(1.1);
   /* Slightly increases the size */
-  background-color: #f0f0f0;
+  background-color: white;
 }
 
 .item-controls {
@@ -4155,6 +4156,26 @@ button.chatCard-button.bulk {
   padding: 0;
   border-radius: 6px;
   margin-right: -3px;
+}
+
+.actionChat-list {
+  max-width: 100%;
+}
+
+.chatCard-button {
+  max-width: 100%;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: normal;
+  /* allow text to wrap instead of being forced into one line */
+}
+.chatCard-button .center-text {
+  overflow-wrap: break-word;
+  overflow: visible;
+  white-space: normal;
+  max-width: 100%;
+  flex: 1;
 }
 
 .martial-combat-card .mc-header {

@@ -995,6 +995,8 @@ export class ARSTokenLayer extends foundry.canvas.layers.TokenLayer {
         position.x = data.x - position.x;
         position.y = data.y - position.y;
         if (!event.shiftKey) position = t.getSnappedPosition(position);
+        // const mode = utilitiesManager.getCanvasMode();
+        // if (!event.shiftKey) position = t.getSnappedPoint(position, { mode, resolution: 1 });
         t.destroy({ children: true });
         td.updateSource(position);
 

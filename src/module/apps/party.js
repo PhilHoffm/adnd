@@ -270,7 +270,6 @@ export class PartyTracker extends Application {
             cardAbilityLinks = html.find('.member-stats.abilities a').not('.hnr'),
             moreStatsState = localStorage.getItem('moreStats') === 'true';
 
-        // annoying ass, full page re-render foundry bullshit, stop whacking state
         if (moreStatsState) html.find('.more-stats').show();
         btnStatsToggle.click((e) => {
             html.find('.more-stats').toggle();
@@ -342,7 +341,7 @@ export class PartyTracker extends Application {
         event.preventDefault();
         if (await dialogManager.confirm(`Purge all party logs?`)) {
             await this.setLogs([]);
-            this._render(true);
+            if (this.rendered) this._render(true);
         }
     }
 
@@ -486,7 +485,7 @@ export class PartyTracker extends Application {
         const bundle = foundry.utils.deepClone(Object.values(this.getAwards()));
         bundle.splice(index, 1);
         await this.setAwards(bundle);
-        this._render(true);
+        if (this.rendered) this._render(true);
     }
 
     /**
@@ -515,7 +514,7 @@ export class PartyTracker extends Application {
 
         // re-render!
         await this.setAwards(bundle);
-        this._render(true);
+        if (this.rendered) this._render(true);
     }
 
     /**
@@ -544,7 +543,7 @@ export class PartyTracker extends Application {
 
         // re-render!
         await this.setAwards(bundle);
-        this._render(true);
+        if (this.rendered) this._render(true);
     }
 
     /**
@@ -562,7 +561,7 @@ export class PartyTracker extends Application {
         const bundle = foundry.utils.deepClone(this.getAwards() || []);
         bundle[index].targetId = actorId;
         await this.setAwards(bundle);
-        this._render(true);
+        if (this.rendered) this._render(true);
     }
 
     /**
@@ -713,7 +712,7 @@ export class PartyTracker extends Application {
         let logBundle = foundry.utils.deepClone(this.getLogs()) || [];
         logBundle.push({ date: new Date().toLocaleString(), text: text });
         await this.setLogs(logBundle);
-        this._render(true);
+        if (this.rendered) this._render(true);
     }
 
     /**

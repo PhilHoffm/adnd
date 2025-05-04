@@ -390,10 +390,11 @@ a.item-control.item-create {
 // }
 // modify menu from context control
 .modify-context-menu {
+    color: black;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-    border: 1px solid #ddd;
+    border: 1px solid black;
     border-radius: 10px; /* Rounded borders */
-    background-color: white;
+    background-color: grey;
     position: absolute;
     z-index: 1000;
     .action {
@@ -404,7 +405,7 @@ a.item-control.item-create {
     }
     .action:hover {
         transform: scale(1.1); /* Slightly increases the size */
-        background-color: #f0f0f0;
+        background-color: white;
     }
 }
 

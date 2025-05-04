@@ -8,6 +8,17 @@ import { isControlActive, isAltActive, isShiftActive } from '../utilities.js';
 import { ARSPsionics } from '../psionics/psionics.js';
 
 export class ARSCombatTracker extends foundry.applications.sidebar.tabs.CombatTracker {
+    static get DEFAULT_OPTIONS() {
+        return foundry.utils.mergeObject(super.DEFAULT_OPTIONS, {
+            actions: {
+                toggleCasting: ARSCombatTracker.#onCombatantControl,
+                rollInitiative: ARSCombatTracker.#onCombatantControl,
+                delayTurn: ARSCombatTracker.#onCombatantControl,
+                targetCombatant: ARSCombatTracker.#onCombatantControl,
+            },
+        });
+    }
+
     /** @override */
     static PARTS = {
         header: {
@@ -21,6 +32,12 @@ export class ARSCombatTracker extends foundry.applications.sidebar.tabs.CombatTr
             template: 'templates/sidebar/tabs/combat/footer.hbs',
         },
     };
+
+    // Define your static handler methods
+    static #onCombatantControl(...args) {
+        console.log('combatTracker.js #onCombatantControl', { ...args });
+        return this._onCombatantControl(...args);
+    }
 
     /**
      * Prepare render context for the tracker part.
@@ -73,62 +90,13 @@ export class ARSCombatTracker extends foundry.applications.sidebar.tabs.CombatTr
         if (processCommand) super._onClickAction(event, target);
     }
 
-    /** @inheritdoc */
-    static get defaultOptions() {
-        return foundry.utils.mergeObject(super.defaultOptions, {
-            id: 'combat',
-            template: 'systems/ars/templates/sidebar/combat-tracker.hbs',
-            title: 'COMBAT.SidebarTitle',
-            scrollY: ['.directory-list'],
-        });
-    }
-
-    /** @override
-     * we do this so we can inject "game" and a few other things into the combat.turns and turns
-     *
-     * turns[x].index gets added so we can look up the correct index even if the turns list has hidden entries
-     * turns[x].combatant is added so we can look at token.object.isVisible (so we can hide things their token can't see) and a few other things.
-     *
-     *
-     *
-     */
-    // broken in v13, not used at all, V2 apps
-    // async getData(options) {
-    //     const data = await super.getData(options);
-
-    //     data.game = game;
-    //     if (data.combat?.turns) {
-    //         for (let [i, combatant] of data.combat.turns.entries()) {
-    //             data.combat.turns[i].index = i;
-    //             const turnsIndex = data.turns.findIndex((entry) => {
-    //                 return entry.id === data.combat.turns[i].id;
-    //             });
-    //             if (data.turns[turnsIndex]) {
-    //                 data.turns[turnsIndex].index = i;
-    //                 data.turns[turnsIndex].combatant = data.combat.turns[i];
-    //                 // Actor and Token effects records instead of just the effect image
-    //                 data.turns[turnsIndex].effects = new Set();
-    //                 if (combatant.token) {
-    //                     data.turns[turnsIndex].effects = new Set(combatant.token.actor.temporaryEffects);
-    //                 }
-    //                 if (combatant.actor) {
-    //                     for (const effect of combatant.actor.temporaryEffects) {
-    //                         if (effect.img) data.turns[turnsIndex].effects.add(effect);
-    //                     }
-    //                 }
-    //             }
-    //         }
-    //     }
-    //     return data;
-    // }
-
     /**
      * Handle a Combatant control toggle
      * @private
      * @param {Event} event   The originating mousedown event
      */
     async _onCombatantControl(event, target) {
-        // console.log("combatTracker.js _onCombatantControl", { event });
+        console.log('combatTracker.js _onCombatantControl', { event });
         event.preventDefault();
         event.stopPropagation();
 

@@ -612,6 +612,27 @@ button.chatCard-button.bulk {
     margin-right: -3px;
 }
 
+.actionChat-list {
+    max-width: 100%;
+}
+
+.chatCard-button {
+    max-width: 100%;
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: normal; /* allow text to wrap instead of being forced into one line */
+
+    .center-text {
+        overflow-wrap: break-word;
+        // word-break: break-word;
+        overflow: visible;
+        white-space: normal;
+        max-width: 100%;
+        flex: 1;
+    }
+}
+
 .martial-combat-card {
     .mc-header {
         text-align: center;
