@@ -2742,7 +2742,7 @@ export class ARSActor extends Actor {
             // console.log("actor.js inventoryItems", item.name, item.inContainer)
             if (!game.ars.config.nonInventoryTypes.includes(item.type) && !item.inContainer) {
                 inventory.push(item);
-                if (item.contains) {
+                if (item.contains.length) {
                     const sortSubItems = item.contains;
                     sortSubItems.sort(utilitiesManager.sortBySort);
                     for (const subItem of sortSubItems) {
@@ -4594,7 +4594,7 @@ export class ARSActor extends Actor {
                     } else {
                         console.log(`${item.name} FAILED!`, { item, saveResult, success });
                         listFailed.push({ item, rolled: saveResult, saveTarget, formula });
-                        if (item.contains) {
+                        if (item.contains.length) {
                             await getAllContained(item, listFailed);
                         }
                     }

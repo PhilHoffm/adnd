@@ -593,13 +593,13 @@ class AbilityTemplate extends foundry.canvas.placeables.MeasuredTemplate {
         // Change color of template shape if placement exceeds the range of the spell
         if (objectDistance > this.document.flags.ars.spellrange) {
             this.document.updateSource({
-                fillColor: foundry.utils.isEmpty(this.document.flags?.outOfRangeColor)
+                fillColor: foundry.utils.isEmpty(this.document.flags?.ars?.outOfRangeColor)
                     ? '#ff336b'
                     : this.document.flags.ars.outOfRangeColor,
             });
         } else {
             this.document.updateSource({
-                fillColor: foundry.utils.isEmpty(this.document.flags?.inRangeColor)
+                fillColor: foundry.utils.isEmpty(this.document.flags?.ars?.inRangeColor)
                     ? '#6bff33'
                     : this.document.flags.ars.inRangeColor,
             });

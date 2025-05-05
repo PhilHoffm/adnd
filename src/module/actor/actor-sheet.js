@@ -1483,7 +1483,7 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
 
                     break;
                 case 'duplicate':
-                    if (item.contains) {
+                    if (item.contains.length) {
                         ui.notifications.error(`${item.name} contains items and cannot be duplicated.`);
                     } else if (
                         await dialogManager.confirm(
@@ -1559,7 +1559,7 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
          * @param {*} location - where the new item location is
          */
         async function helper_container(item, location = 'carried') {
-            if (item.contains) {
+            if (item.contains.length) {
                 // move all items in container to the location provided
                 for (const subItem of item.contains) {
                     await subItem.update({ 'system.location.state': location });
@@ -2460,7 +2460,7 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
         const locationState = game.ars.library.const.location;
 
         // If the item is a container, we need to set the state for everything under it too.
-        if (item.contains) {
+        if (item.contains.length) {
             // "Contained" items can't be equipped, so if that's the target state, make them carried instead.
             var containedItemState = newState == locationState.EQUIPPED ? locationState.CARRIED : newState;
 
