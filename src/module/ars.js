@@ -24,7 +24,7 @@ import {
     ARSCombatant,
     // v13 need to update for this ARSPermissionControl
     // ARSPermissionControl,
-    ARSTokenConfig,
+    // ARSTokenConfig,
     ARSRollTableConfig,
     ARSChatLog,
     ARSChatMessage,
@@ -218,7 +218,7 @@ Hooks.once('init', async function () {
     // CONFIG.ActiveEffect.dataModels.custom = dataModels.activeEffectData;
     CONFIG.Token.documentClass = ARSTokenDocument;
     CONFIG.Token.objectClass = ARSToken;
-    CONFIG.Token.prototypeSheetClass = ARSTokenConfig;
+    // CONFIG.Token.prototypeSheetClass = ARSTokenConfig;
     //
     CONFIG.JournalEntryPage.documentClass = ARSJournalEntryPage;
 
@@ -317,7 +317,7 @@ Hooks.once('init', async function () {
     foundry.documents.collections.Items.unregisterSheet('core', foundry.appv1.sheets.ItemSheet);
     foundry.documents.collections.Items.registerSheet('ars', ARSItemSheet, { makeDefault: true });
 
-    foundry.applications.apps.DocumentSheetConfig.registerSheet(TokenDocument, 'ars', ARSTokenConfig, { makeDefault: true });
+    // foundry.applications.apps.DocumentSheetConfig.registerSheet(TokenDocument, 'ars', ARSTokenConfig, { makeDefault: true });
     foundry.applications.apps.DocumentSheetConfig.registerSheet(ActiveEffect, 'ars', ARSActiveEffectConfig, {
         makeDefault: true,
     });
@@ -372,6 +372,32 @@ Hooks.once('init', async function () {
     await preloadTemplates();
 
     Enrichers.registerCustomEnrichers();
+
+    // bind "P" key to toggle open/close party tracker.
+    game.keybindings.register('ars', 'togglePartyApp', {
+        name: 'Toggle Party Tracker',
+        hint: "Press 'P' to show or hide the ARS Party App (GM Only).",
+        editable: [
+            {
+                key: 'KeyP',
+            },
+        ],
+        onDown: () => {
+            if (game.user.isGM) {
+                const visible = ui.party?.rendered;
+                if (visible) {
+                    ui.party.close();
+                } else {
+                    ui.party.render(true);
+                }
+            }
+            return true; // prevent default
+        },
+        restricted: true,
+        precedence: CONST.KEYBINDING_PRECEDENCE.NORMAL,
+        reservedModifiers: [],
+        repeat: false,
+    });
 });
 
 initHooks.default();

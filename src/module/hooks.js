@@ -176,7 +176,7 @@ export default function () {
                 buttons.tokens.tools.partyTracker = {
                     name: 'partyTracker',
                     order: 99,
-                    title: 'ARS.party.title',
+                    title: 'ARS.party.titleControl',
                     icon: 'fas fa-users',
                     button: true,
                     onClick: () => {

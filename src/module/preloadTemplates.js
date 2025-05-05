@@ -89,9 +89,9 @@ export const preloadTemplates = async function () {
         'systems/ars/templates/dialogs/parts/dialog-rollMode-selection.hbs',
 
         //scene
-        'systems/ars/templates/scene/token-config.hbs',
+        // 'systems/ars/templates/scene/token-config.hbs',
         //scene/parts
-        'systems/ars/templates/scene/parts/token-aura.hbs',
+        // 'systems/ars/templates/scene/parts/token-aura.hbs',
 
         //apps
         'systems/ars/templates/apps/settings-audio.hbs',

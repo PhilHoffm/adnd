@@ -443,23 +443,24 @@ export class ARSRollTableConfig extends foundry.applications.sheets.RollTableShe
     }
 } //ARSRollTableConfig
 
-export class ARSTokenConfig extends foundry.applications.sheets.TokenConfig {
-    /**@override */
-    static get defaultOptions() {
-        const defaultOpts = super.defaultOptions;
-        defaultOpts.template = 'systems/ars/templates/scene/token-config.hbs';
-        return defaultOpts;
-    }
+// Dont think I need this anymore? not sure why I did it but obviously I changed something and it doesnt use it any longer so for now, removed at v13 cel
+// export class ARSTokenConfig extends foundry.applications.sheets.TokenConfig {
+//     /**@override */
+//     static get defaultOptions() {
+//         const defaultOpts = super.defaultOptions;
+//         defaultOpts.template = 'systems/ars/templates/scene/token-config.hbs';
+//         return defaultOpts;
+//     }
 
-    /**@override */
-    async getData() {
-        // console.log('overrides.js ARSTokenConfig getData', {});
-        const sheetData = await super.getData();
-        sheetData.config = ARS;
-        // console.log('overrides.js ARSTokenConfig getData', { sheetData });
-        return sheetData;
-    }
-} // ARSTokenConfig
+//     /**@override */
+//     async getData() {
+//         // console.log('overrides.js ARSTokenConfig getData', {});
+//         const sheetData = await super.getData();
+//         sheetData.config = ARS;
+//         // console.log('overrides.js ARSTokenConfig getData', { sheetData });
+//         return sheetData;
+//     }
+// } // ARSTokenConfig
 
 export class ARSUser extends User {
     /**

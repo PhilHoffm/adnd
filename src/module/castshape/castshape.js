@@ -38,11 +38,11 @@ class AbilityTemplate extends foundry.canvas.placeables.MeasuredTemplate {
      */
 
     static fromItem(item, templateData) {
-        const target = item.target ?? {};
-
+        // const target = item.target ?? {};
         // Return the template constructed from the item data
         const cls = CONFIG.MeasuredTemplate.documentClass;
         const template = new cls(templateData, { parent: canvas.scene });
+
         const object = new this(template);
         object.item = item;
         object.actorSheet = item.actor?.sheet || null;
@@ -158,7 +158,7 @@ class AbilityTemplate extends foundry.canvas.placeables.MeasuredTemplate {
             game.user._onUpdateTokenTargets([]);
 
             // If selection is none, return
-            if (this.document.flags.targetShapeSelection == 'none' || !this.shape) {
+            if (this.document.flags.ars.targetShapeSelection == 'none' || !this.shape) {
                 return;
             }
 
@@ -408,7 +408,7 @@ class AbilityTemplate extends foundry.canvas.placeables.MeasuredTemplate {
                                         (this.item.actor.type !== 'character' &&
                                             this.item.isHostile &&
                                             token.actor.type === 'character');
-                                switch (this.document.flags.targetShapeSelection) {
+                                switch (this.document.flags.ars.targetShapeSelection) {
                                     // none case handled at beginning of method
                                     case 'hostile': {
                                         // if (token.isHostile) {
@@ -518,7 +518,7 @@ class AbilityTemplate extends foundry.canvas.placeables.MeasuredTemplate {
         const mode = utilitiesManager.getCanvasMode();
         const snapped = canvas.grid.getSnappedPoint({ x: center.x, y: center.y }, { mode, resolution: 1 });
         //const defaultOutOfRangeFillColor = "#696df2";
-        //const defaultFillColor = this.document.flags.fillColor;
+        //const defaultFillColor = this.document.flags.ars.fillColor;
 
         if (isControlActive()) {
             this.document.updateSource({ x: center.x, y: center.y });
@@ -532,7 +532,7 @@ class AbilityTemplate extends foundry.canvas.placeables.MeasuredTemplate {
             objectDistance =
                 (Math.sqrt(
                     Math.pow(
-                        this.document.flags.actorOrigin_x -
+                        this.document.flags.ars.actorOrigin_x -
                             (snapped.x +
                                 (Math.cos((this.document.direction * Math.PI) / 180) *
                                     this.document.distance *
@@ -542,7 +542,7 @@ class AbilityTemplate extends foundry.canvas.placeables.MeasuredTemplate {
                         2
                     ) +
                         Math.pow(
-                            this.document.flags.actorOrigin_y -
+                            this.document.flags.ars.actorOrigin_y -
                                 (snapped.y +
                                     (Math.sin((this.document.direction * Math.PI) / 180) *
                                         this.document.distance *
@@ -554,11 +554,11 @@ class AbilityTemplate extends foundry.canvas.placeables.MeasuredTemplate {
                 ) /
                     canvas.grid.sizeX) *
                 canvas.dimensions.distance;
-        } else if (this.document.flags.orientCenter == true) {
+        } else if (this.document.flags.ars.orientCenter == true) {
             objectDistance =
                 (Math.sqrt(
                     Math.pow(
-                        this.document.flags.actorOrigin_x -
+                        this.document.flags.ars.actorOrigin_x -
                             (snapped.x +
                                 (Math.cos((this.document.direction * Math.PI) / 180) *
                                     this.document.distance *
@@ -568,7 +568,7 @@ class AbilityTemplate extends foundry.canvas.placeables.MeasuredTemplate {
                         2
                     ) +
                         Math.pow(
-                            this.document.flags.actorOrigin_y -
+                            this.document.flags.ars.actorOrigin_y -
                                 (snapped.y +
                                     (Math.sin((this.document.direction * Math.PI) / 180) *
                                         this.document.distance *
@@ -583,25 +583,25 @@ class AbilityTemplate extends foundry.canvas.placeables.MeasuredTemplate {
         } else {
             objectDistance =
                 (Math.sqrt(
-                    Math.pow(this.document.flags.actorOrigin_x - snapped.x, 2) +
-                        Math.pow(this.document.flags.actorOrigin_y - snapped.y, 2)
+                    Math.pow(this.document.flags.ars.actorOrigin_x - snapped.x, 2) +
+                        Math.pow(this.document.flags.ars.actorOrigin_y - snapped.y, 2)
                 ) /
                     canvas.grid.sizeX) *
                 canvas.dimensions.distance;
         }
 
         // Change color of template shape if placement exceeds the range of the spell
-        if (objectDistance > this.document.flags.spellrange) {
+        if (objectDistance > this.document.flags.ars.spellrange) {
             this.document.updateSource({
                 fillColor: foundry.utils.isEmpty(this.document.flags?.outOfRangeColor)
                     ? '#ff336b'
-                    : this.document.flags.outOfRangeColor,
+                    : this.document.flags.ars.outOfRangeColor,
             });
         } else {
             this.document.updateSource({
                 fillColor: foundry.utils.isEmpty(this.document.flags?.inRangeColor)
                     ? '#6bff33'
-                    : this.document.flags.inRangeColor,
+                    : this.document.flags.ars.inRangeColor,
             });
         }
         this.refresh();
@@ -684,25 +684,27 @@ export class PlaceCastShape {
             distance: 0,
             fillColor: sourceAction.castShape.properties?.inRangeColor ?? '#d4ff33',
             flags: {
-                spellrange: 0,
-                actorOrigin_x: 0,
-                actorOrigin_y: 0,
-                orientCenter: false,
-                inRangeColor: sourceAction.castShape.properties.inRangeColor,
-                outOfRangeColor: sourceAction.castShape.properties.outOfRangeColor,
-                targetShapeSelection: sourceAction.castShape.selection?.type,
+                ars: {
+                    spellrange: 0,
+                    actorOrigin_x: 0,
+                    actorOrigin_y: 0,
+                    orientCenter: false,
+                    inRangeColor: sourceAction.castShape.properties.inRangeColor,
+                    outOfRangeColor: sourceAction.castShape.properties.outOfRangeColor,
+                    targetShapeSelection: sourceAction.castShape.selection?.type,
+                },
             },
         };
         // Try catch if there is some condition that creates an actor without x,y co-ords.
         try {
-            templateData.flags.actorOrigin_x = Number(
+            templateData.flags.ars.actorOrigin_x = Number(
                 sourceToken.document.x + (sourceToken.document.width * canvas.grid.sizeX) / 2
             );
         } catch (err) {
             console.log('Actor origin missing', err);
         }
         try {
-            templateData.flags.actorOrigin_y = Number(
+            templateData.flags.ars.actorOrigin_y = Number(
                 sourceToken.document.y + (sourceToken.document.height * canvas.grid.sizeX) / 2
             );
         } catch (err) {
@@ -721,7 +723,7 @@ export class PlaceCastShape {
                 );
                 templateData.t = 'circle';
                 templateData.distance = circleRadius;
-                templateData.flags.spellrange = circlecastRange;
+                templateData.flags.ars.spellrange = circlecastRange;
                 break;
 
             case 'ray':
@@ -740,7 +742,7 @@ export class PlaceCastShape {
                 templateData.t = 'ray';
                 templateData.distance = rayLength;
                 templateData.width = rayWidth;
-                templateData.flags.spellrange = raycastRange;
+                templateData.flags.ars.spellrange = raycastRange;
                 break;
 
             case 'ray2': // used for creating a rectangle that rotates around the middle cursor
@@ -759,8 +761,8 @@ export class PlaceCastShape {
                 templateData.t = 'ray';
                 templateData.distance = ray2Length;
                 templateData.width = ray2Width;
-                templateData.flags.spellrange = ray2castRange;
-                templateData.flags.orientCenter = true;
+                templateData.flags.ars.spellrange = ray2castRange;
+                templateData.flags.ars.orientCenter = true;
                 break;
 
             case 'rectangle':
@@ -778,7 +780,7 @@ export class PlaceCastShape {
                 );
                 templateData.t = 'rect';
                 templateData.distance = Math.sqrt(rectangleWidth * rectangleWidth + rectangleLength * rectangleLength);
-                templateData.flags.spellrange = rectanglecastRange;
+                templateData.flags.ars.spellrange = rectanglecastRange;
                 try {
                     templateData.direction = (Math.atan(rectangleWidth / rectangleLength) * 180) / Math.PI;
                 } catch (err) {
@@ -816,7 +818,7 @@ export class PlaceCastShape {
                 templateData.t = 'cone';
                 templateData.distance = coneLength;
                 templateData.angle = coneAngle;
-                templateData.flags.spellrange = conecastRange;
+                templateData.flags.ars.spellrange = conecastRange;
                 break;
 
             case 'default':

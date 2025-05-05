@@ -654,6 +654,7 @@
         "owned": "Owned",
         "party": {
             "title": "Party Tracker",
+            "titleControl": "Party Tracker (P)",
             "addcharacter": "Add",
             "awards": "Awards",
             "cancel": "Cancel",
