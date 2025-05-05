@@ -60,7 +60,7 @@ import { ARSNPCSheet } from './actor/actor-sheet-npc.js';
 import { ARSCharacterSheet } from './actor/actor-sheet-character.js';
 import { ARSMerchantSheet } from './actor/actor-sheet-merchant.js';
 
-import { ARSJournalEntrySheet } from './journal/journal-entry-sheet.js';
+import { ARSJournalEntryPage, ARSJournalEntrySheet } from './journal/journal-entry-sheet.js';
 import { ARSItemSheet } from './item/item-sheet.js';
 import { ARSItemBrowser } from './apps/item-browser.js';
 import { ARSActorBrowser } from './apps/actor-browser.js';
@@ -99,7 +99,7 @@ Hooks.once('init', async function () {
             // ARSPermissionControl,
             // ARSFolder,
             ARSActiveEffectConfig,
-            ARSJournalEntrySheet,
+            JournalEntryPage,
             ARSRollTableConfig,
             ARSChatLog,
             ARSItemBrowser,
@@ -110,7 +110,7 @@ Hooks.once('init', async function () {
         ARSActor,
         ARSItem,
         ARSActorSheet,
-        ARSJournalEntrySheet,
+        JournalEntryPage,
         ARSTokenDocument,
         ARSDice,
         ARSDamage,
@@ -219,10 +219,11 @@ Hooks.once('init', async function () {
     CONFIG.Token.documentClass = ARSTokenDocument;
     CONFIG.Token.objectClass = ARSToken;
     CONFIG.Token.prototypeSheetClass = ARSTokenConfig;
+    //
+    CONFIG.JournalEntryPage.documentClass = ARSJournalEntryPage;
 
     // CONFIG.Token.documentClass = ARSFormApplication;
 
-    // /**
     //  * Configuration for the ChatMessage document
     //  *
     //  * needed to tweak the chat-message template
@@ -332,14 +333,20 @@ Hooks.once('init', async function () {
     //     'core',
     //     foundry.applications.sheets.journal.JournalEntrySheet
     // );
-    // foundry.applications.apps.DocumentSheetConfig.registerSheet(
-    //     foundry.applications.sheets.journal.JournalEntrySheet,
-    //     'ars',
-    //     ARSJournalEntrySheet,
-    //     {
-    //         makeDefault: true,
-    //     }
-    // );
+    foundry.applications.apps.DocumentSheetConfig.unregisterSheet(
+        CONFIG.JournalEntry.documentClass,
+        'core',
+        foundry.applications.sheets.journal.JournalEntrySheet
+    );
+
+    foundry.applications.apps.DocumentSheetConfig.registerSheet(
+        CONFIG.JournalEntry.documentClass,
+        'ars',
+        ARSJournalEntrySheet,
+        {
+            makeDefault: true,
+        }
+    );
 
     //include ruleset specific statusEffects
     // variant specific status effects
