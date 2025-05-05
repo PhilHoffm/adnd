@@ -132,39 +132,6 @@ export class ARSCombatant extends Combatant {
 //     }
 // }
 
-export class ARSJournalDirectory extends foundry.applications.sidebar.tabs.JournalDirectory {
-    // /** @inheritdoc */
-    // static get defaultOptions() {
-    //     const opts = super.defaultOptions;
-    //     opts.resizable = true;
-    //     return opts;
-    // }
-
-    /** @override */
-    createPopout() {
-        const pop = super.createPopout();
-        pop.options.resizable = true;
-        pop.options.height = 650;
-        return pop;
-    }
-}
-
-export class ARSRollTableDirectory extends foundry.applications.sidebar.tabs.RollTableDirectory {
-    // /** @inheritdoc */
-    // static get defaultOptions() {
-    //     const opts = super.defaultOptions;
-    //     opts.resizable = true;
-    //     return opts;
-    // }
-    /** @override */
-    createPopout() {
-        const pop = super.createPopout();
-        pop.options.resizable = true;
-        pop.options.height = 650;
-        return pop;
-    }
-}
-
 /**
  * Override ChatMessage so we can insert token object
  * to use in chat message view (see it's img)
@@ -331,58 +298,10 @@ export class ARSChatLog extends foundry.applications.sidebar.tabs.ChatLog {
     //     return context;
     // }
 }
-export class ARSItemDirectory extends foundry.applications.sidebar.tabs.ItemDirectory {
-    // /** @inheritdoc */
-    // static get defaultOptions() {
-    //     const opts = super.defaultOptions;
-    //     opts.resizable = true;
-    //     return opts;
-    // }
-    /** @override */
-    createPopout() {
-        const pop = super.createPopout();
-        pop.options.resizable = true;
-        pop.options.height = 650;
-        // ARSItemBrowserManager.addItemBrowserButton({ id: 'items' }, pop.element);
-        return pop;
-    }
-}
-
-export class ARSPlaylistDirectory extends foundry.applications.sidebar.tabs.PlaylistDirectory {
-    // /** @inheritdoc */
-    // static get defaultOptions() {
-    //     const opts = super.defaultOptions;
-    //     opts.resizable = true;
-    //     return opts;
-    // }
-    /** @override */
-    createPopout() {
-        const pop = super.createPopout();
-        pop.options.resizable = true;
-        pop.options.height = 650;
-        return pop;
-    }
-}
-export class ARSCompendiumDirectory extends foundry.applications.sidebar.tabs.CompendiumDirectory {
-    // /** @inheritdoc */
-    // static get defaultOptions() {
-    //     const opts = super.defaultOptions;
-    //     opts.resizable = true;
-    //     return opts;
-    // }
-    /** @override */
-    createPopout() {
-        const pop = super.createPopout();
-        pop.options.resizable = true;
-        pop.options.height = 650;
-        return pop;
-    }
-}
 export class ARSRollTable extends RollTable {
     /**
      *
-     * ** @OVERRIDE: So we can increase the maximum roll depth for nested tables.
-     *
+     * @OVERRIDE: So we can increase the maximum roll depth for nested tables.
      * Evaluate a RollTable by rolling its formula and retrieving a drawn result.
      *
      * Note that this function only performs the roll and identifies the result, the RollTable#draw function should be
@@ -406,10 +325,11 @@ export class ARSRollTable extends RollTable {
      * ```
      */
     async roll({ roll, recursive = true, _depth = 0 } = {}) {
+        // console.log('overrides.js ARSRollTable roll()', { roll, _depth });
         const _MAX_DEPTH = 100;
         // Prevent excessive recursion
         if (_depth > _MAX_DEPTH) {
-            throw new Error(`Maximum recursion depth exceeded when attempting to draw from RollTable ${this.id}`);
+            throw new Error(`Maximum recursion depth (${_depth}) exceeded when attempting to draw from RollTable ${this.id}`);
         }
 
         // If there is no formula, automatically calculate an even distribution
@@ -459,21 +379,15 @@ export class ARSRollTable extends RollTable {
 
         // Draw results recursively from any inner Roll Tables
         if (recursive) {
-            let inner = [];
-            for (let result of results) {
-                let pack;
-                let documentName;
-                if (result.type === CONST.TABLE_RESULT_TYPES.DOCUMENT) documentName = result.documentCollection;
-                else if (result.type === CONST.TABLE_RESULT_TYPES.COMPENDIUM) {
-                    pack = game.packs.get(result.documentCollection);
-                    documentName = pack?.documentName;
-                }
-                if (documentName === 'RollTable') {
-                    const id = result.documentId;
-                    const innerTable = pack ? await pack.getDocument(id) : game.tables.get(id);
+            const inner = [];
+            for (const result of results) {
+                const { type, documentUuid } = result;
+                const documentName = foundry.utils.parseUuid(documentUuid)?.type;
+                if (type === 'document' && documentName === 'RollTable') {
+                    const innerTable = await fromUuid(documentUuid);
                     if (innerTable) {
                         const innerRoll = await innerTable.roll({ _depth: _depth + 1 });
-                        inner = inner.concat(innerRoll.results);
+                        inner.push(...innerRoll.results);
                     }
                 } else inner.push(result);
             }
@@ -483,7 +397,6 @@ export class ARSRollTable extends RollTable {
         // Return the Roll and the results
         return { roll, results };
     }
-
     /**
      *
      * @override allows shift/alt to hide roll

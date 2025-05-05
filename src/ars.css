@@ -4226,24 +4226,6 @@ button.chatCard-button.bulk {
   background: transparent;
 }
 
-.journal-sheet-container .journal-sidebar .directory-list .directory-item.text {
-  color: var(--color-text-dark-primary);
-}
-.journal-sheet-container .journal-sidebar .directory-list .directory-item:nth-child(odd) {
-  background-color: var(--table-row-color-odd);
-}
-.journal-sheet-container .journal-sidebar .directory-list .directory-item:nth-child(even) {
-  background-color: var(--table-row-color-even);
-}
-.journal-sheet-container .journal-sidebar .directory-list .directory-item:hover {
-  color: var(--color-text-selection);
-  background-color: var(--table-row-color-highlight);
-}
-.journal-sheet-container .journal-sidebar .directory-list .directory-item.active {
-  color: var(--color-text-selection);
-  background-color: var(--color-text-selection-bg);
-}
-
 article.journal-entry-page,
 .editor {
   background: white;
@@ -4410,8 +4392,7 @@ article.journal-entry-page .editor-content a.loadscene-link i,
 }
 
 #sidebar.app,
-.app.tab.sidebar-tab.sidebar-popout,
-.journal-sheet {
+.app.tab.sidebar-tab.sidebar-popout {
   background: var(--ars_purple_darker);
 }
 

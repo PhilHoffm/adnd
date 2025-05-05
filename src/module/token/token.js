@@ -44,7 +44,7 @@ export class ARSToken extends foundry.canvas.placeables.Token {
 
     /**@override */
     _onUpdate(data, options, id) {
-        console.log('ARSToken _onUpdate', { data, options, id }, this);
+        // console.log('ARSToken _onUpdate', { data, options, id }, this);
         super._onUpdate(data, options, id);
         if (game.user.id !== id) return;
         this.updateAuras();

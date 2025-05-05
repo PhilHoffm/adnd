@@ -3,29 +3,29 @@
 // .journal-sheet {
 // }
 
-.journal-sheet-container .journal-sidebar .directory-list .directory-item {
-    &.text {
-        color: var(--color-text-dark-primary);
-    }
+// .journal-sheet-container .journal-sidebar .directory-list .directory-item {
+//     &.text {
+//         color: var(--color-text-dark-primary);
+//     }
 
-    &:nth-child(odd) {
-        background-color: var(--table-row-color-odd);
-    }
+//     &:nth-child(odd) {
+//         background-color: var(--table-row-color-odd);
+//     }
 
-    &:nth-child(even) {
-        background-color: var(--table-row-color-even);
-    }
+//     &:nth-child(even) {
+//         background-color: var(--table-row-color-even);
+//     }
 
-    &:hover {
-        color: var(--color-text-selection);
-        background-color: var(--table-row-color-highlight);
-    }
+//     &:hover {
+//         color: var(--color-text-selection);
+//         background-color: var(--table-row-color-highlight);
+//     }
 
-    &.active {
-        color: var(--color-text-selection);
-        background-color: var(--color-text-selection-bg);
-    }
-}
+//     &.active {
+//         color: var(--color-text-selection);
+//         background-color: var(--color-text-selection-bg);
+//     }
+// }
 
 article.journal-entry-page,
 .editor {

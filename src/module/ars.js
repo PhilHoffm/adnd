@@ -24,11 +24,6 @@ import {
     ARSCombatant,
     // v13 need to update for this ARSPermissionControl
     // ARSPermissionControl,
-    ARSJournalDirectory,
-    ARSRollTableDirectory,
-    ARSItemDirectory,
-    ARSPlaylistDirectory,
-    ARSCompendiumDirectory,
     ARSTokenConfig,
     ARSRollTableConfig,
     ARSChatLog,
@@ -65,7 +60,7 @@ import { ARSNPCSheet } from './actor/actor-sheet-npc.js';
 import { ARSCharacterSheet } from './actor/actor-sheet-character.js';
 import { ARSMerchantSheet } from './actor/actor-sheet-merchant.js';
 
-import { ARSJournalSheet } from './journal/journal-sheet.js';
+import { ARSJournalEntrySheet } from './journal/journal-entry-sheet.js';
 import { ARSItemSheet } from './item/item-sheet.js';
 import { ARSItemBrowser } from './apps/item-browser.js';
 import { ARSActorBrowser } from './apps/actor-browser.js';
@@ -104,14 +99,9 @@ Hooks.once('init', async function () {
             // ARSPermissionControl,
             // ARSFolder,
             ARSActiveEffectConfig,
-            ARSJournalSheet,
-            ARSJournalDirectory,
-            ARSRollTableDirectory,
+            ARSJournalEntrySheet,
             ARSRollTableConfig,
             ARSChatLog,
-            ARSItemDirectory,
-            ARSPlaylistDirectory,
-            ARSCompendiumDirectory,
             ARSItemBrowser,
             ARSActorBrowser,
             ImportSheet,
@@ -120,7 +110,7 @@ Hooks.once('init', async function () {
         ARSActor,
         ARSItem,
         ARSActorSheet,
-        ARSJournalSheet,
+        ARSJournalEntrySheet,
         ARSTokenDocument,
         ARSDice,
         ARSDamage,
@@ -250,11 +240,11 @@ Hooks.once('init', async function () {
     CONFIG.Canvas.layers.tokens.layerClass = ARSTokenLayer;
     CONFIG.ui.chat = ARSChatLog;
     CONFIG.ui.combat = ARSCombatTracker;
-    CONFIG.ui.journal = ARSJournalDirectory;
-    CONFIG.ui.items = ARSItemDirectory;
-    CONFIG.ui.tables = ARSRollTableDirectory;
-    CONFIG.ui.playlists = ARSPlaylistDirectory;
-    CONFIG.ui.compendium = ARSCompendiumDirectory;
+    // CONFIG.ui.journal = ARSJournalDirectory;
+    // CONFIG.ui.items = ARSItemDirectory;
+    // CONFIG.ui.tables = ARSRollTableDirectory;
+    // CONFIG.ui.playlists = ARSPlaylistDirectory;
+    // CONFIG.ui.compendium = ARSCompendiumDirectory;
     CONFIG.ui.party = PartyTracker;
     CONFIG.Tile.objectClass = ARSTile;
     CONFIG.Tile.documentClass = ARSTileDocument;
@@ -330,15 +320,26 @@ Hooks.once('init', async function () {
     foundry.applications.apps.DocumentSheetConfig.registerSheet(ActiveEffect, 'ars', ARSActiveEffectConfig, {
         makeDefault: true,
     });
-    foundry.applications.apps.DocumentSheetConfig.registerSheet(RollTable, 'ars', ARSRollTableConfig, { makeDefault: true });
+    // foundry.applications.apps.DocumentSheetConfig.registerSheet(RollTable, 'ars', ARSRollTableConfig, { makeDefault: true });
 
     // DocumentSheetConfig.registerSheet(ActiveEffect, "ars", ARSActiveEffect, {
     //   makeDefault: true,
     //   label: "ARS.ActiveEffect"
     // });
 
-    foundry.applications.apps.DocumentSheetConfig.unregisterSheet(JournalEntry, 'core', foundry.appv1.sheets.JournalSheet);
-    foundry.applications.apps.DocumentSheetConfig.registerSheet(JournalEntry, 'ars', ARSJournalSheet, { makeDefault: true });
+    // foundry.applications.apps.DocumentSheetConfig.unregisterSheet(
+    //     foundry.applications.sheets.journal.JournalEntrySheet,
+    //     'core',
+    //     foundry.applications.sheets.journal.JournalEntrySheet
+    // );
+    // foundry.applications.apps.DocumentSheetConfig.registerSheet(
+    //     foundry.applications.sheets.journal.JournalEntrySheet,
+    //     'ars',
+    //     ARSJournalEntrySheet,
+    //     {
+    //         makeDefault: true,
+    //     }
+    // );
 
     //include ruleset specific statusEffects
     // variant specific status effects
