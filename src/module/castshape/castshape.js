@@ -152,309 +152,426 @@ class AbilityTemplate extends foundry.canvas.placeables.MeasuredTemplate {
         return shape;
     }
 
-    updateTargets() {
-        if (this.document.author.id === game.userId) {
-            // Clear current targets
-            game.user._onUpdateTokenTargets([]);
+    /**
+     *
+     * Core functionality of templates, will target things within their space
+     *
+     * @returns
+     */
+    // updateTargets() {
+    //     // Exit early if the current user isn't the template's author.
+    //     if (this.document.author.id !== game.userId) return;
 
-            // If selection is none, return
-            if (this.document.flags.ars.targetShapeSelection == 'none' || !this.shape) {
-                return;
+    //     // Clear any currently selected targets for this user.
+    //     game.user._onUpdateTokenTargets([]);
+
+    //     // If shape-based targeting is disabled or shape is not yet initialized, abort.
+    //     if (this.document.flags.ars.targetShapeSelection === 'none' || !this.shape) return;
+
+    //     const grid = canvas.grid;
+    //     const d = canvas.dimensions;
+
+    //     // Determine the bounding box of the template in grid-space coordinates.
+    //     const shapeBounds = this.calculateGridTestArea();
+
+    //     // Compute number of grid cells to test, padded slightly for border coverage.
+    //     const colCount = Math.ceil(shapeBounds.width() / grid.sizeX) + 2;
+    //     const rowCount = Math.ceil(shapeBounds.height() / grid.sizeY) + 2;
+
+    //     // Anchor grid offset at the template origin, snapped to top-left of nearest grid square.
+    //     const updateTopleft = canvas.grid.getTopLeftPoint({ x: this.document.x, y: this.document.y });
+    //     const tx = updateTopleft.x;
+    //     const ty = updateTopleft.y;
+    //     const cordX = shapeBounds.left + tx;
+    //     const cordY = shapeBounds.top + ty;
+    //     const offset = grid.getOffset({ x: cordX, y: cordY });
+    //     const row0 = offset.i;
+    //     const col0 = offset.j;
+
+    //     const hx = grid.sizeX / 2;
+    //     const hy = grid.sizeY / 2;
+
+    //     // Extract and normalize shape properties.
+    //     let { direction, distance, angle, width } = this.document;
+    //     distance *= d.size / d.distance; // convert to pixel units
+    //     width *= d.size / d.distance;
+    //     angle = Math.toRadians(angle);
+    //     direction = Math.toRadians((direction % 360) + 360); // normalize angle
+
+    //     const isRound = game.settings.get('core', 'coneTemplateType') === 'round';
+
+    //     // For round cones, the ray is simply the radius; for flat cones, calculate projection.
+    //     const rayLength = isRound ? distance : (distance / Math.sin(Math.PI / 2 - angle / 2)) * Math.sin(Math.PI / 2);
+
+    //     // Coordinates for cone or ray edge lines
+    //     let ax1, ay1, bx1, by1, ax2, ay2, bx2, by2;
+
+    //     // Precompute cone geometry edges
+    //     if (this.document.t === 'cone') {
+    //         [ax1, ay1, bx1, by1] = [
+    //             this.document.x,
+    //             this.document.y,
+    //             this.document.x + Math.cos(direction - angle / 2) * rayLength,
+    //             this.document.y + Math.sin(direction - angle / 2) * rayLength,
+    //         ];
+    //         [ax2, ay2, bx2, by2] = [
+    //             this.document.x,
+    //             this.document.y,
+    //             this.document.x + Math.cos(direction + angle / 2) * rayLength,
+    //             this.document.y + Math.sin(direction + angle / 2) * rayLength,
+    //         ];
+    //     }
+
+    //     // Precompute ray edge geometry
+    //     if (this.document.t === 'ray') {
+    //         [ax1, ay1] = [
+    //             this.document.x + Math.cos(direction - Math.PI / 2) * (width / 2),
+    //             this.document.y + Math.sin(direction - Math.PI / 2) * (width / 2),
+    //         ];
+    //         [bx1, by1] = [ax1 + Math.cos(direction) * distance, ay1 + Math.sin(direction) * distance];
+    //         [ax2, ay2] = [
+    //             this.document.x + Math.cos(direction + Math.PI / 2) * (width / 2),
+    //             this.document.y + Math.sin(direction + Math.PI / 2) * (width / 2),
+    //         ];
+    //         [bx2, by2] = [ax2 + Math.cos(direction) * distance, ay2 + Math.sin(direction) * distance];
+    //     }
+
+    //     const r2 = distance * distance; // precompute radius² for circle/cone checks
+
+    //     // Helper function for filtering tokens by disposition
+    //     const shouldTargetToken = (token) => {
+    //         let isHostile = token.isHostile;
+
+    //         if (this.item.actor && token.actor) {
+    //             isHostile =
+    //                 (this.item.actor.type === 'character' && token.isHostile) ||
+    //                 (this.item.actor.type !== 'character' && !this.item.isHostile && token.isHostile) ||
+    //                 (this.item.actor.type !== 'character' && this.item.isHostile && token.actor.type === 'character');
+    //         }
+
+    //         switch (this.document.flags.ars.targetShapeSelection) {
+    //             case 'hostile':
+    //                 return isHostile;
+    //             case 'friendly':
+    //                 return !isHostile;
+    //             case 'all':
+    //             case 'default':
+    //                 return true;
+    //             default:
+    //                 return false;
+    //         }
+    //     };
+
+    //     // Iterate over each test grid cell within the bounding box
+    //     for (let r = -1; r < rowCount; r++) {
+    //         for (let c = -1; c < colCount; c++) {
+    //             const cordI = row0 + r;
+    //             const cordJ = col0 + c;
+    //             const loopTopLeft = grid.getTopLeftPoint({ i: cordI, j: cordJ });
+    //             const gx = loopTopLeft.x;
+    //             const gy = loopTopLeft.y;
+
+    //             // Compute center point of the grid cell
+    //             const testX = gx + hx;
+    //             const testY = gy + hy;
+    //             const testRect = new PIXI.Rectangle(gx, gy, grid.sizeX, grid.sizeY).normalize();
+    //             let contains = false;
+
+    //             // Shape-specific geometry tests
+    //             switch (this.document.t) {
+    //                 case 'rect': {
+    //                     const rect = this.MeasuredTemplate_getRectShape(direction, distance, true);
+    //                     if (rect instanceof PIXI.Polygon) {
+    //                         contains = this.shape.contains(testX - this.document.x, testY - this.document.y);
+    //                         if (contains) break;
+
+    //                         // Translate polygon points to scene space
+    //                         [ax1, ay1, bx1, by1, bx2, by2, ax2, ay2] = rect.points.map(
+    //                             (e, i) => e + (i % 2 ? this.document.y : this.document.x)
+    //                         );
+
+    //                         contains =
+    //                             LineToBoxCollision.cohenSutherlandLineClipAndDraw(ax1, ay1, bx1, by1, testRect) ||
+    //                             LineToBoxCollision.cohenSutherlandLineClipAndDraw(bx1, by1, bx2, by2, testRect) ||
+    //                             LineToBoxCollision.cohenSutherlandLineClipAndDraw(bx2, by2, ax2, ay2, testRect) ||
+    //                             LineToBoxCollision.cohenSutherlandLineClipAndDraw(ax2, ay2, ax1, ay1, testRect);
+    //                     } else {
+    //                         // Rect fallback for simple axis-aligned boxes
+    //                         rect.x += this.document.x;
+    //                         rect.y += this.document.y;
+    //                         rect.width -= 1;
+    //                         rect.height -= 1;
+    //                         contains = !(
+    //                             rect.left >= testRect.right ||
+    //                             rect.right <= testRect.left ||
+    //                             rect.top >= testRect.bottom ||
+    //                             rect.bottom <= testRect.top
+    //                         );
+    //                     }
+    //                     break;
+    //                 }
+
+    //                 case 'ray': {
+    //                     contains = this.shape.contains(testX - this.document.x, testY - this.document.y);
+    //                     if (contains) break;
+
+    //                     // Line-edge tests
+    //                     contains =
+    //                         LineToBoxCollision.cohenSutherlandLineClipAndDraw(ax1, ay1, bx1, by1, testRect) ||
+    //                         LineToBoxCollision.cohenSutherlandLineClipAndDraw(ax2, ay2, bx2, by2, testRect) ||
+    //                         LineToBoxCollision.cohenSutherlandLineClipAndDraw(ax1, ay1, ax2, ay2, testRect) ||
+    //                         LineToBoxCollision.cohenSutherlandLineClipAndDraw(bx1, by1, bx2, by2, testRect);
+    //                     break;
+    //                 }
+
+    //                 case 'cone': {
+    //                     contains = this.shape.contains(testX - this.document.x, testY - this.document.y);
+    //                     if (contains) break;
+
+    //                     contains =
+    //                         LineToBoxCollision.cohenSutherlandLineClipAndDraw(ax1, ay1, bx1, by1, testRect) ||
+    //                         LineToBoxCollision.cohenSutherlandLineClipAndDraw(ax2, ay2, bx2, by2, testRect);
+    //                     if (contains) break;
+
+    //                     if (isRound) {
+    //                         const testPoint = (x, y) => {
+    //                             const dx = x - this.document.x;
+    //                             const dy = y - this.document.y;
+    //                             return dx * dx + dy * dy <= r2;
+    //                         };
+
+    //                         const testAngle = (vx, vy) => {
+    //                             const mag = Math.sqrt(vx * vx + vy * vy);
+    //                             vx /= mag;
+    //                             let vecAngle = Math.acos(vx);
+    //                             if (vy < 0) vecAngle = Math.PI * 2 - vecAngle;
+    //                             const minAngle = direction - angle / 2;
+    //                             const maxAngle = direction + angle / 2;
+    //                             if (minAngle < 0) return vecAngle <= maxAngle || vecAngle >= Math.PI * 2 + minAngle;
+    //                             else if (maxAngle > Math.PI * 2)
+    //                                 return vecAngle <= maxAngle - Math.PI * 2 || vecAngle >= minAngle;
+    //                             else return vecAngle <= maxAngle && vecAngle >= minAngle;
+    //                         };
+
+    //                         for (const [x, y] of [
+    //                             [testRect.left, testRect.top],
+    //                             [testRect.right, testRect.top],
+    //                             [testRect.left, testRect.bottom],
+    //                             [testRect.right, testRect.bottom],
+    //                         ]) {
+    //                             const vx = x - this.document.x;
+    //                             const vy = y - this.document.y;
+    //                             if (vx * vx + vy * vy <= r2 && testAngle(vx, vy)) {
+    //                                 contains = true;
+    //                                 break;
+    //                             }
+    //                         }
+    //                     } else {
+    //                         contains = LineToBoxCollision.cohenSutherlandLineClipAndDraw(bx1, by1, bx2, by2, testRect);
+    //                     }
+
+    //                     break;
+    //                 }
+
+    //                 case 'circle': {
+    //                     const dx = testX - this.document.x;
+    //                     const dy = testY - this.document.y;
+    //                     contains = dx * dx + dy * dy <= r2;
+    //                     if (contains) break;
+
+    //                     const circleX = this.document.x;
+    //                     const circleY = this.document.y;
+    //                     const closestX = Math.max(testRect.left, Math.min(circleX, testRect.right));
+    //                     const closestY = Math.max(testRect.top, Math.min(circleY, testRect.bottom));
+    //                     const dxc = circleX - closestX;
+    //                     const dyc = circleY - closestY;
+    //                     contains = dxc * dxc + dyc * dyc <= r2;
+    //                     break;
+    //                 }
+    //             }
+
+    //             // Skip this grid cell if it wasn't intersected
+    //             if (!contains) continue;
+
+    //             // Check each token against the current grid cell for targeting
+    //             for (const token of canvas.tokens.placeables) {
+    //                 const tokenRect = token.bounds;
+    //                 const pointsToTest = [
+    //                     [tokenRect.left, tokenRect.top],
+    //                     [tokenRect.right, tokenRect.top],
+    //                     [tokenRect.left, tokenRect.bottom],
+    //                     [tokenRect.right, tokenRect.bottom],
+    //                     [token.center.x, token.center.y],
+    //                 ];
+
+    //                 // Token is considered inside if any of its bounds lie within the shape
+    //                 const inTemplate = pointsToTest.some(([x, y]) =>
+    //                     this.shape.contains(x - this.document.x, y - this.document.y)
+    //                 );
+
+    //                 // Apply targeting if shape match + disposition rules pass
+    //                 if (inTemplate && shouldTargetToken(token)) {
+    //                     token.setTarget(true, {
+    //                         user: game.user,
+    //                         releaseOthers: false,
+    //                         groupSelection: true,
+    //                     });
+    //                 }
+    //             }
+    //         }
+    //     }
+    // }
+
+    //--------------------------------------------------------------------------
+    // --- Supporting Geometry Helpers for updateTargets ---
+
+    // --- Supporting Geometry Helpers for updateTargets ---
+
+    /**
+     * Check whether a line segment (x1,y1)-(x2,y2) intersects any of the edges of a rectangle.
+     * @param {PIXI.Rectangle} rect - The bounding rectangle to test against.
+     * @returns {boolean} True if any edge of the rectangle intersects the line.
+     */
+    rectLineIntersect(rect, x1, y1, x2, y2) {
+        // Define the 4 edges of the rectangle
+        const lines = [
+            [rect.left, rect.top, rect.right, rect.top], // Top
+            [rect.right, rect.top, rect.right, rect.bottom], // Right
+            [rect.right, rect.bottom, rect.left, rect.bottom], // Bottom
+            [rect.left, rect.bottom, rect.left, rect.top], // Left
+        ];
+
+        // Test intersection between the line and each edge of the rectangle
+        for (const [rx1, ry1, rx2, ry2] of lines) {
+            if (this.segmentsIntersect(x1, y1, x2, y2, rx1, ry1, rx2, ry2)) return true;
+        }
+
+        return false;
+    }
+
+    /**
+     * Determine whether two line segments intersect.
+     * @returns {boolean} True if the two segments intersect.
+     */
+    segmentsIntersect(ax1, ay1, ax2, ay2, bx1, by1, bx2, by2) {
+        const d = (ax2 - ax1) * (by2 - by1) - (ay2 - ay1) * (bx2 - bx1);
+        if (d === 0) return false; // Segments are parallel, no intersection
+
+        const u = ((bx1 - ax1) * (by2 - by1) - (by1 - ay1) * (bx2 - bx1)) / d;
+        const v = ((bx1 - ax1) * (ay2 - ay1) - (by1 - ay1) * (ax2 - ax1)) / d;
+
+        return u >= 0 && u <= 1 && v >= 0 && v <= 1;
+    }
+
+    // --- Main Targeting Logic ---
+
+    /**
+     * Identify tokens within the area of effect of the template and apply targeting rules.
+     */
+    updateTargets() {
+        // Only the template's author can assign targets
+        if (this.document.author.id !== game.userId) return;
+
+        // Clear existing user targets
+        game.user._onUpdateTokenTargets([]);
+
+        // Exit early if targeting is disabled or the shape is invalid
+        if (this.document.flags.ars.targetShapeSelection === 'none' || !this.shape) return;
+
+        // Extract and normalize template data
+        const d = canvas.dimensions;
+        let { direction, distance, angle, width } = this.document;
+        distance *= d.size / d.distance;
+        width *= d.size / d.distance;
+        angle = Math.toRadians(angle);
+        direction = Math.toRadians((direction % 360) + 360);
+        const r2 = distance * distance;
+
+        const originX = this.document.x;
+        const originY = this.document.y;
+        const shape = this.shape; // PIXI.Polygon or PIXI.Circle
+
+        /**
+         * Determine whether a token should be targeted based on ARS disposition logic.
+         */
+        const shouldTargetToken = (token) => {
+            let isHostile = token.isHostile;
+
+            if (this.item.actor && token.actor) {
+                isHostile =
+                    (this.item.actor.type === 'character' && token.isHostile) ||
+                    (this.item.actor.type !== 'character' && !this.item.isHostile && token.isHostile) ||
+                    (this.item.actor.type !== 'character' && this.item.isHostile && token.actor.type === 'character');
             }
 
-            // if selection is not none, process tokens for targeting
-            else {
-                const grid = canvas.grid;
-                const d = canvas.dimensions;
+            switch (this.document.flags.ars.targetShapeSelection) {
+                case 'hostile':
+                    return isHostile;
+                case 'friendly':
+                    return !isHostile;
+                case 'all':
+                case 'default':
+                    return true;
+                default:
+                    return false;
+            }
+        };
 
-                /////////////////////
-                // Get number of rows and columns
-                const shapeBounds = this.calculateGridTestArea(); //}
-                //catch(err){break;}
+        /**
+         * Determine if a token intersects with the current template shape.
+         * Supports both polygon and circle shapes, including edge intersection detection.
+         */
+        const tokenIntersectsTemplate = (token) => {
+            const bounds = token.bounds;
 
-                const colCount = Math.ceil(shapeBounds.width() / grid.sizeX) + 2; //? Add a padding ring around for any outlier cases
-                const rowCount = Math.ceil(shapeBounds.height() / grid.sizeY) + 2; //? Add a padding ring around for any outlier cases
+            // Token corners and center for inclusion test
+            const pointsToTest = [
+                [bounds.left, bounds.top],
+                [bounds.right, bounds.top],
+                [bounds.left, bounds.bottom],
+                [bounds.right, bounds.bottom],
+                [token.center.x, token.center.y],
+            ];
 
-                // Get the offset of the template origin relative to the top-left grid space
-                // const [tx, ty] =
-                const topleft = canvas.grid.getTopLeftPoint({ x: this.document.x, y: this.document.y });
-                const tx = topleft.x;
-                const ty = topleft.y;
-                const cordX = shapeBounds.left + tx;
-                const cordY = shapeBounds.top + ty;
-                const offset = grid.getOffset({ x: cordX, y: cordY });
-                const row0 = offset.i;
-                const col0 = offset.j;
+            // Polygon (cone, ray, rect)
+            if (shape instanceof PIXI.Polygon) {
+                // Check if any point of the token is inside the polygon
+                if (pointsToTest.some(([x, y]) => shape.contains(x - originX, y - originY))) return true;
 
-                const hx = canvas.grid.sizeX / 2;
-                const hy = canvas.grid.sizeY / 2;
+                // Check if any polygon edge intersects token bounds
+                const poly = shape.points;
+                for (let i = 0; i < poly.length; i += 2) {
+                    const x1 = poly[i] + originX;
+                    const y1 = poly[i + 1] + originY;
+                    const x2 = poly[(i + 2) % poly.length] + originX;
+                    const y2 = poly[(i + 3) % poly.length] + originY;
 
-                // START OF CODE EDIT
-                // Extract and prepare data
-                let { direction, distance, angle, width } = this.document;
-                distance *= d.size / d.distance;
-                width *= d.size / d.distance;
-                angle = Math.toRadians(angle);
-                direction = Math.toRadians((direction % 360) + 360);
-
-                // If we are round, the side is of length `distance`, otherwise calculate the true length of the hypotenouse
-                const isRound = game.settings.get('core', 'coneTemplateType') === 'round';
-                const rayLength = isRound ? distance : (distance / Math.sin(Math.PI / 2 - angle / 2)) * Math.sin(Math.PI / 2);
-
-                let [ax1, ay1, bx1, by1] = [0, 0, 0, 0];
-                let [ax2, ay2, bx2, by2] = [0, 0, 0, 0];
-                let coneInitialized = false;
-
-                const generateConeData = () => {
-                    if (coneInitialized) return;
-                    coneInitialized = true;
-                    [ax1, ay1, bx1, by1] = [
-                        this.document.x,
-                        this.document.y,
-                        this.document.x + Math.cos(direction - angle / 2) * rayLength,
-                        this.document.y + Math.sin(direction - angle / 2) * rayLength,
-                    ];
-                    [ax2, ay2, bx2, by2] = [
-                        this.document.x,
-                        this.document.y,
-                        this.document.x + Math.cos(direction + angle / 2) * rayLength,
-                        this.document.y + Math.sin(direction + angle / 2) * rayLength,
-                    ];
-                };
-
-                const generateRayData = () => {
-                    if (coneInitialized) return;
-                    [ax1, ay1] = [
-                        this.document.x + Math.cos(direction - Math.PI / 2) * (width / 2),
-                        this.document.y + Math.sin(direction - Math.PI / 2) * (width / 2),
-                    ];
-                    [bx1, by1] = [ax1 + Math.cos(direction) * distance, ay1 + Math.sin(direction) * distance];
-                    [ax2, ay2] = [
-                        this.document.x + Math.cos(direction + Math.PI / 2) * (width / 2),
-                        this.document.y + Math.sin(direction + Math.PI / 2) * (width / 2),
-                    ];
-                    [bx2, by2] = [ax2 + Math.cos(direction) * distance, ay2 + Math.sin(direction) * distance];
-                };
-
-                // Identify grid coordinates covered by the template Graphics
-                //? Start on -1 to account for padding ring of cells around test area
-                for (let r = -1; r < rowCount; r++) {
-                    //? Start on -1 to account for padding ring of cells around test area
-                    for (let c = -1; c < colCount; c++) {
-                        const cordX = row0 + r;
-                        const cordY = col0 + c;
-                        const topLeft = canvas.grid.getTopLeftPoint({ cordX, cordY });
-                        const gx = topLeft.x;
-                        const gy = topLeft.y;
-
-                        const testX = gx + hx;
-                        const testY = gy + hy;
-                        const testRect = new PIXI.Rectangle(gx, gy, canvas.grid.sizeX, canvas.grid.sizeY).normalize();
-                        let contains = false;
-                        switch (this.document.t) {
-                            case 'rect': {
-                                const rect = this.MeasuredTemplate_getRectShape(direction, distance, true);
-                                if (rect instanceof PIXI.Polygon) {
-                                    contains = this.shape.contains(testX - this.document.x, testY - this.document.y);
-                                    if (contains) break;
-                                    // Rectangle vertex data order
-                                    // A1───▶B1
-                                    // ▲      │
-                                    // │      ▼
-                                    // A2◀───B2
-
-                                    // Translate points to the position of the MeasuredTemplate and map the points to the dataset
-                                    [ax1, ay1, bx1, by1, bx2, by2, ax2, ay2] = rect.points.map(
-                                        (e, i) => e + (i % 2 ? this.document.y : this.document.x)
-                                    );
-                                    // check the top line
-                                    contains =
-                                        LineToBoxCollision.cohenSutherlandLineClipAndDraw(ax1, ay1, bx1, by1, testRect) ||
-                                        // check the right line
-                                        LineToBoxCollision.cohenSutherlandLineClipAndDraw(bx1, by1, bx2, by2, testRect) ||
-                                        // check the bottom line
-                                        LineToBoxCollision.cohenSutherlandLineClipAndDraw(bx2, by2, ax2, ay2, testRect) ||
-                                        // check the left line
-                                        LineToBoxCollision.cohenSutherlandLineClipAndDraw(ax2, ay2, ax1, ay1, testRect);
-                                } else {
-                                    rect.x += this.document.x;
-                                    rect.y += this.document.y;
-                                    // The normalized rectangle always adds 1 to the width and height
-                                    rect.width -= 1;
-                                    rect.height -= 1;
-                                    // Standard 2D Box Collision detection
-                                    contains = !(
-                                        rect.left >= testRect.right ||
-                                        rect.right <= testRect.left ||
-                                        rect.top >= testRect.bottom ||
-                                        rect.bottom <= testRect.top
-                                    );
-                                }
-                                break;
-                            }
-
-                            case 'ray': {
-                                contains = this.shape.contains(testX - this.document.x, testY - this.document.y);
-                                if (contains) break;
-                                generateRayData();
-                                // check the top line
-                                contains =
-                                    LineToBoxCollision.cohenSutherlandLineClipAndDraw(ax1, ay1, bx1, by1, testRect) ||
-                                    // check the bottom line
-                                    LineToBoxCollision.cohenSutherlandLineClipAndDraw(ax2, ay2, bx2, by2, testRect) ||
-                                    // check the left endcap line
-                                    LineToBoxCollision.cohenSutherlandLineClipAndDraw(ax1, ay1, ax2, ay2, testRect) ||
-                                    // check the right endcap line
-                                    LineToBoxCollision.cohenSutherlandLineClipAndDraw(bx1, by1, bx2, by2, testRect);
-                                break;
-                            }
-                            case 'cone': {
-                                contains = this.shape.contains(testX - this.document.x, testY - this.document.y);
-
-                                if (contains) break;
-                                //if (contains || TemplateConfig.config.cone === HighlightMode.CENTER) break;
-                                generateConeData();
-
-                                // check the top line
-                                contains = LineToBoxCollision.cohenSutherlandLineClipAndDraw(ax1, ay1, bx1, by1, testRect);
-                                //if(contains){console.log(contains);console.log("------------");}
-                                if (contains) break;
-
-                                // check the bottom line
-                                contains = LineToBoxCollision.cohenSutherlandLineClipAndDraw(ax2, ay2, bx2, by2, testRect);
-                                if (contains) break;
-
-                                // check the end-cap
-                                if (isRound) {
-                                    const sqrDistance = distance * distance;
-                                    let [vx, vy] = [0, 0];
-                                    let mag = 0;
-                                    let vecAngle = 0;
-                                    const testPoint = (x, y) => {
-                                        [vx, vy] = [x - this.document.x, y - this.document.y];
-                                        return vx * vx + vy * vy < sqrDistance;
-                                    };
-
-                                    const testAngle = () => {
-                                        // calculate vector magnitude
-                                        mag = Math.sqrt(vx * vx + vy * vy);
-                                        // normalize the vector
-                                        vx /= mag;
-                                        // Calculate the vector's angle, adjusting for bottom hemisphere if Y is negative
-                                        vecAngle = Math.acos(vx);
-                                        if (vy < 0) vecAngle = Math.PI * 2 - vecAngle;
-                                        const minAngle = direction - angle / 2;
-                                        const maxAngle = direction + angle / 2;
-                                        if (minAngle < 0) return vecAngle <= maxAngle || vecAngle >= Math.PI * 2 + minAngle;
-                                        else if (maxAngle > Math.PI * 2)
-                                            return vecAngle <= maxAngle - Math.PI * 2 || vecAngle >= minAngle;
-                                        else return vecAngle <= maxAngle && vecAngle >= minAngle;
-                                    };
-                                    if (testPoint(testRect.left, testRect.top)) {
-                                        contains = testAngle();
-                                        if (contains) break;
-                                    }
-                                    if (testPoint(testRect.right, testRect.top)) {
-                                        contains = testAngle();
-                                        if (contains) break;
-                                    }
-                                    if (testPoint(testRect.left, testRect.bottom)) {
-                                        contains = testAngle();
-                                        if (contains) break;
-                                    }
-                                    if (testPoint(testRect.right, testRect.bottom)) {
-                                        contains = testAngle();
-                                    }
-                                } else
-                                    contains = LineToBoxCollision.cohenSutherlandLineClipAndDraw(bx1, by1, bx2, by2, testRect);
-
-                                break;
-                            }
-
-                            case 'circle': {
-                                // Calculate the vector from the PoI to the grid square center
-                                const [rcx, rcy] = [testX - this.document.x, testY - this.document.y];
-                                // If the distance between the centres is <= the circle's radius
-                                contains = rcx * rcx + rcy * rcy <= distance * distance;
-                                if (contains) break;
-
-                                const sqrDistance = distance * distance;
-                                let [vx, vy] = [0, 0];
-                                const testPoint = (x, y) => {
-                                    [vx, vy] = [x - this.document.x, y - this.document.y];
-                                    return vx * vx + vy * vy < sqrDistance;
-                                };
-
-                                contains =
-                                    testPoint(testRect.left, testRect.top) ||
-                                    testPoint(testRect.right, testRect.top) ||
-                                    testPoint(testRect.left, testRect.bottom) ||
-                                    testPoint(testRect.right, testRect.bottom);
-                                break;
-                            }
-                        }
-                        if (!contains) continue;
-
-                        // get tokens within bounds of shape and target based on disposition set to castshape
-                        for (const token of canvas.tokens.placeables) {
-                            if (this.shape.contains(token.center.x - this.document.x, token.center.y - this.document.y)) {
-                                // set a default
-                                let isHostile = token.isHostile;
-                                // sanity checks to ensure data points exist
-                                if (this.item.actor && token.actor)
-                                    isHostile =
-                                        (this.item.actor.type === 'character' && token.isHostile) ||
-                                        (this.item.actor.type !== 'character' && !this.item.isHostile && token.isHostile) ||
-                                        (this.item.actor.type !== 'character' &&
-                                            this.item.isHostile &&
-                                            token.actor.type === 'character');
-                                switch (this.document.flags.ars.targetShapeSelection) {
-                                    // none case handled at beginning of method
-                                    case 'hostile': {
-                                        // if (token.isHostile) {
-                                        if (isHostile) {
-                                            token.setTarget(true, {
-                                                user: game.user,
-                                                releaseOthers: false,
-                                                groupSelection: true,
-                                            });
-                                        } else {
-                                        }
-                                        break;
-                                    }
-                                    case 'friendly': {
-                                        // if (!token.isHostile) {
-                                        if (!isHostile) {
-                                            token.setTarget(true, {
-                                                user: game.user,
-                                                releaseOthers: false,
-                                                groupSelection: true,
-                                            });
-                                        } else {
-                                        }
-                                        break;
-                                    }
-                                    case 'all': {
-                                        token.setTarget(true, {
-                                            user: game.user,
-                                            releaseOthers: false,
-                                            groupSelection: true,
-                                        });
-                                        break;
-                                    }
-                                    case 'default': {
-                                        token.setTarget(true, {
-                                            user: game.user,
-                                            releaseOthers: false,
-                                            groupSelection: true,
-                                        });
-                                        break;
-                                    }
-                                }
-                            }
-                        }
-                    }
+                    if (this.rectLineIntersect(bounds, x1, y1, x2, y2)) return true;
                 }
+            }
+
+            // Circle (sphere)
+            if (shape instanceof PIXI.Circle) {
+                const cx = shape.x + originX;
+                const cy = shape.y + originY;
+                return pointsToTest.some(([x, y]) => {
+                    const dx = x - cx;
+                    const dy = y - cy;
+                    return dx * dx + dy * dy <= r2;
+                });
+            }
+
+            return false;
+        };
+
+        // Evaluate all tokens on the canvas
+        for (const token of canvas.tokens.placeables) {
+            if (tokenIntersectsTemplate(token) && shouldTargetToken(token)) {
+                token.setTarget(true, {
+                    user: game.user,
+                    releaseOthers: false,
+                    groupSelection: true,
+                });
             }
         }
     }
