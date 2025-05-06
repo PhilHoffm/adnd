@@ -362,57 +362,199 @@ export class ARSActiveEffect extends ActiveEffect {
  */
 export class ARSActiveEffectConfig extends foundry.applications.sheets.ActiveEffectConfig {
     /** @override */
-    static get defaultOptions() {
-        return foundry.utils.mergeObject(super.defaultOptions, {
-            classes: ['ars', 'sheet', 'active-effect-sheet'],
-            title: 'EFFECT.ConfigTitle',
-            template: 'systems/ars/templates/effects/active-effect-config.hbs',
-            width: 560,
-            // height: 560,
-            resizable: true,
-            tabs: [{ navSelector: '.tabs', contentSelector: 'form', initial: 'details' }],
-        });
+
+    /**
+     * @override to add in our format code editor
+     */
+    static get PARTS() {
+        return {
+            ...super.PARTS,
+            changes: {
+                template: 'systems/ars/templates/effects/ars-changes.hbs',
+                scrollable: ['ol[data-changes]'],
+            },
+        };
     }
 
-    async getData() {
-        const context = await super.getData();
+    /**
+     * Insert selectEffectKeys
+     * @param {*} options
+     * @returns
+     */
+    async _prepareContext(options) {
+        let context = await super._prepareContext(options);
         context.selectEffectKeys = game.ars.config.selectEffectKeys;
         return context;
     }
 
-    /** @override */
-    activateListeners(html) {
-        super.activateListeners(html);
+    // static get defaultOptions() {
+    //     return foundry.utils.mergeObject(super.defaultOptions, {
+    //         classes: ['ars', 'sheet', 'active-effect-sheet'],
+    //         title: 'EFFECT.ConfigTitle',
+    //         template: 'systems/ars/templates/effects/active-effect-config.hbs',
+    //         width: 560,
+    //         // height: 560,
+    //         resizable: true,
+    //         tabs: [{ navSelector: '.tabs', contentSelector: 'form', initial: 'details' }],
+    //     });
+    // }
 
-        html.find('.changes-list .effect-change .effect-change-key').change((event) => this._updateKeyValue(event));
+    // async getData() {
+    //     const context = await super.getData();
+    //     context.selectEffectKeys = game.ars.config.selectEffectKeys;
+    //     return context;
+    // }
 
-        // setup codemirror for effects textareas
-        utilitiesManager.initCodeMirror(html);
+    /**
+     * @override so we can insert a listener
+     *
+     * @param {*} context
+     * @param {*} options
+     */
+    _onRender(context, options) {
+        const html = $(this.element);
+
+        html.find('button.format-code').on('click', (event) => {
+            const btn = event.currentTarget;
+            const li = btn.closest('li');
+            const input = li.querySelector('.value-input');
+            const editorContainer = li.querySelector('.editor-container');
+            const textarea = editorContainer?.querySelector('textarea');
+
+            if (!textarea || !input) return;
+
+            // Show the CodeMirror editor container
+            editorContainer.hidden = false;
+
+            // Initialize if not already done
+            if (!textarea._codemirror) {
+                this._initEmbeddedCodeEditor(textarea, input);
+            }
+        });
+
+        html.find('.effect-change-key').on('change', (event) => this._updateKeyValue(event));
+
+        super._onRender(context, options);
     }
 
+    _initEmbeddedCodeEditor(textarea, input) {
+        if (textarea._codemirror) return;
+
+        const cm = CodeMirror.fromTextArea(textarea, {
+            mode: 'application/json',
+            autofocus: true,
+            lineNumbers: false,
+            lineWrapping: true,
+            viewportMargin: Infinity,
+        });
+
+        textarea._codemirror = cm;
+
+        cm.on('change', () => {
+            const value = cm.getValue();
+            textarea.value = value;
+            input.value = value;
+            input.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+
+        // Optional formatting
+        try {
+            const formatted = JSON.stringify(JSON.parse(cm.getValue()), null, 2);
+            cm.setValue(formatted);
+        } catch {
+            // don't format if invalid
+        }
+
+        setTimeout(() => cm.refresh(), 50);
+    }
+
+    // /** @override */
+    // _processFormData(event, form, formData) {
+    //     // Use the actual form element passed in
+    //     const html = $(form);
+
+    //     // Optional: Debug output
+    //     console.log('_processFormData →', { event, form, formData, html });
+
+    //     // Sync CodeMirror to underlying <textarea>
+    //     html.find('.embedded-code-editor').each((_, el) => el._codemirror?.save());
+
+    //     // Proceed with base processing
+    //     return super._processFormData(event, form, formData);
+    // }
+
+    // /** @override */
+    // activateListeners(html) {
+    //     super.activateListeners(html);
+
+    //     html.find('.changes-list .effect-change .effect-change-key').change((event) => this._updateKeyValue(event));
+
+    //     // setup codemirror for effects textareas
+    //     utilitiesManager.initCodeMirror(html);
+    // }
+
+    // async _updateKeyValue(event) {
+    //     // console.log('effects.js _updateKeyValue', { event }, this);
+    //     const element = event.currentTarget;
+    //     const value = element.value;
+    //     const li = element.closest('li');
+    //     if (value) {
+    //         const details = game.ars.config.selectEffectKeys.find((a) => a.name === value);
+    //         if (details) {
+    //             event.preventDefault();
+    //             // Find the input elements with class names "mode" and "value"
+    //             const modeInput = li.querySelector(`.mode select`);
+    //             const valueInput = li.querySelector(`.value textarea`);
+    //             if (!modeInput || !valueInput) {
+    //                 console.warn('Expected inputs not found in _updateKeyValue');
+    //                 return;
+    //             }
+
+    //             modeInput.value = details.mode;
+    //             valueInput.value = details.value;
+    //         } else {
+    //             console.warn(`No matching config entry found for effect key: ${value}`);
+    //         }
+    //     }
+    // }
+
     async _updateKeyValue(event) {
-        // event.stopPropagation();
-        console.log('effects.js _updateKeyValue', { event }, this);
-        // const effect = this.document;
-
+        // console.log('effects.js _updateKeyValue', { event });
         const element = event.currentTarget;
-        const value = element.value;
+        const value = element.value?.trim();
         const li = element.closest('li');
-        // const dataset = li.dataset;
-        // const index = dataset.index;
+        if (!value || !li) return;
 
-        // console.log("effects.js _updateKeyValue", { element, effect, value, li, dataset, index });
-        if (value) {
-            const details = game.ars.config.selectEffectKeys.find((a) => a.name === value);
-            if (details) {
-                event.preventDefault();
-                // Find the input elements with class names "mode" and "value"
-                const modeInput = li.querySelector(`.mode select`);
-                const valueInput = li.querySelector(`.value textarea`);
+        const details = game.ars.config.selectEffectKeys.find((a) => a.name === value);
+        if (!details) {
+            console.warn(`No matching config entry found for effect key: ${value}`);
+            return;
+        }
 
-                modeInput.value = details.mode;
-                valueInput.value = details.value;
-            }
+        event.preventDefault();
+
+        // Update mode
+        const modeInput = li.querySelector(`.mode select`);
+        if (modeInput) {
+            modeInput.value = details.mode;
+            modeInput.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+
+        // Update value: input, textarea, codemirror (sync all)
+        const valueInput = li.querySelector(`.value input.value-input`);
+        const codeArea = li.querySelector(`.value textarea.embedded-code-editor`);
+        const codeMirror = codeArea?._codemirror;
+
+        if (codeMirror) {
+            codeMirror.setValue(details.value);
+            codeArea.value = details.value;
+            valueInput.value = details.value;
+            valueInput.dispatchEvent(new Event('change', { bubbles: true }));
+        } else if (valueInput) {
+            valueInput.value = details.value;
+            valueInput.dispatchEvent(new Event('change', { bubbles: true }));
+        } else {
+            console.warn('No value input or CodeMirror found in _updateKeyValue');
         }
     }
 } // end ARSActiveEffectConfig

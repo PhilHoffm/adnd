@@ -4807,3 +4807,22 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
 .party-tracker select.award-destination {
   width: 100px;
 }
+
+section.tab.changes.active .CodeMirror {
+  height: 150px;
+}
+section.tab.changes.active .editor-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+  font-weight: bold;
+}
+section.tab.changes.active .editor-toolbar label {
+  margin: 0;
+  font-size: 0.9em;
+}
+section.tab.changes.active .editor-toolbar .format-code {
+  font-size: 0.8em;
+  padding: 2px 6px;
+}

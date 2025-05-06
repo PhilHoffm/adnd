@@ -3,57 +3,13 @@ import * as debug from '../debug.js';
 
 /**
  *
- *
- * Doesnt work, yet, v13 changed this and I'll come back to it some other time
- *
- *
- * so we can put the new page entry below where we are currently selected
+ * @override to allow drag/drop of journal into another
  *
  */
-// export class ARSJournalEntrySheet extends foundry.applications.sheets.journal.JournalEntrySheet {
-// static get DEFAULT_OPTIONS() {
-//     let options = super.DEFAULT_OPTIONS;
-//     options.actions.createPage = this.createPageDialog;
-//     return options;
-// }
-/**
- * Prompt the user with a Dialog for creation of a new JournalEntryPage
- *
- * override so we can put the new page entry below where we are currently selected
- *
- */
-// createPage() {
-//     const bounds = this.element[0].getBoundingClientRect();
-//     const options = { position: {width: 320, top: bounds.bottom - 200, left: bounds.left + 10} };
-//     const sort = (this._pages.at(-1)?.sort ?? 0) + SORT_INTEGER_DENSITY;
-//     return JournalEntryPage.implementation.createDialog({sort}, {parent: this.object}, options);
-//   }
-// async createPage() {
-//     const bounds = this.element[0].getBoundingClientRect();
-//     const options = { parent: this.object, width: 320, top: bounds.bottom - 200, left: bounds.left + 10 };
-//     let sort;
-//     let title = { show: true, level: 1 };
-//     if (this._pages && typeof this.pageIndex === 'number') {
-//         const currentSort = this._pages[this?.pageIndex]?.sort ?? 0;
-//         // add it to right after current index, sort order is 10 above it
-//         sort = currentSort ? currentSort + CONST.SORT_INTEGER_DENSITY / 10000 : currentSort + CONST.SORT_INTEGER_DENSITY;
-//         title = this._pages[this?.pageIndex]?.title ?? { show: true, level: 1 };
-//         console.log(`Adding journal entry at ${sort} and current sort is ${currentSort}`);
-//     } else {
-//         // Default sort value if _pages or pageIndex is missing
-//         sort = 0 + CONST.SORT_INTEGER_DENSITY;
-//     }
-//     const entry = await JournalEntryPage.implementation.createDialog({ sort }, { parent: this.object }, options);
-//     if (entry) {
-//         console.log(`Added journal entry ${entry.name} at ${entry.sort}`);
-//         entry.update({ title });
-//     }
-// }
-
 export class ARSJournalEntrySheet extends foundry.applications.sheets.journal.JournalEntrySheet {
     /**
      *
-     * @override
+     * @override to allow drag/drop of journal into another
      *
      * @param {*} event
      * @returns
@@ -113,7 +69,18 @@ export class ARSJournalEntrySheet extends foundry.applications.sheets.journal.Jo
     }
 }
 
+/**
+ * overrides for drag/drop journals and add new page at selection
+ */
 export class ARSJournalEntryPage extends JournalEntryPage {
+    /**
+     * @override so we can force it to accept a full journal to drag/drop into this one
+     *
+     *
+     * @param {*} data
+     * @param {*} options
+     * @returns
+     */
     static async fromDropData(data, options = {}) {
         console.log('ARSJournalEntryPage fromDropData', { data, options });
 
@@ -143,6 +110,9 @@ export class ARSJournalEntryPage extends JournalEntryPage {
     }
 
     /**
+     * @override so we can force it to add the new page at the currently
+     * selected location (this doesn't work v13)
+     *
      * Prompt the user with a Dialog for creation of a new JournalEntryPage.
      */
     createPageDialog() {

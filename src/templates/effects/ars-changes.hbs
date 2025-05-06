@@ -1,0 +1,72 @@
+{{log "ars-changes.hbs" this}}
+
+<section class="tab changes{{#if tab.active}} active{{/if}}" data-group="{{tab.group}}" data-tab="{{tab.id}}">
+    <header style="display: flex; gap: 0.5em; align-items: center; padding: 0.5em; border-bottom: 1px solid #888;">
+        <div class="key" style="flex: 6;">{{localize "EFFECT.ChangeKey"}}</div>
+        <div class="mode" style="flex: 3;">{{localize "EFFECT.ChangeMode"}}</div>
+        <div class="priority" style="flex: 1; min-width: 5em;">{{localize "EFFECT.ChangePriority"}}</div>
+        <div class="controls" style=style="flex: 1; min-width: 5em;">
+            <a data-action="addChange"><i class="fa-regular fa-square-plus"></i></a>
+        </div>
+    </header>
+
+    <ol class="scrollable" data-changes style="display: block;">
+        {{#each source.changes as |change i|}}
+            {{#with ../fields.changes.element.fields as |changeFields|}}
+
+                <li data-index="{{i}}" style="display: flex; flex-direction: column; gap: 0.1em; padding: 0.1em;">
+                    <!-- Top row with key, mode, priority, controls -->
+                    <div style="display: flex; gap: 0.5em; align-items: center; flex-wrap: nowrap;">
+
+                        <div class="key" style="flex: 0 0 50%;">
+                            <input class="effect-change-key" list="predefinedOptions_{{@root.effect.uuid}}" type="text"
+                                name="changes.{{i}}.key" value="{{change.key}}" style="width: 100%;" />
+                            <datalist id="predefinedOptions_{{@root.effect.uuid}}">
+                                {{#each @root.selectEffectKeys}}
+                                    {{#unless this.actionOnly}}
+                                        <option value="{{this.name}}">
+                                    {{/unless}}
+                                {{/each}}
+                            </datalist>
+                        </div>
+
+                        <div class="mode" style="flex: 0 0 30%;">
+                            {{formInput changeFields.mode name=(concat "changes." i ".mode") value=change.mode choices=@root.modes style="width: 100%;"}}
+                        </div>
+
+                        <div class="priority" style="flex: 0 0 30px;">
+                            {{formInput changeFields.priority name=(concat "changes." i ".priority") value=change.priority
+        placeholder=(lookup ../../priorities change.mode) style="width: 100%;"}}
+                        </div>
+
+                        <div class="controls" style="flex: 0 0 10%; ">
+                            <a data-action="deleteChange"><i class="fa-solid fa-trash"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Bottom full-width value field -->
+                    <div class="value" style="width: 99%;">
+                        <input type="text" class="value-input" name="{{concat 'changes.' i '.value'}}"
+                            value="{{change.value}}" style="width: 100%;" />
+
+                        <div class="editor-container" hidden>
+                            <textarea class="embedded-code-editor" name="codemirror-{{i}}" data-index="{{i}}"
+                                style="width: 100%;" spellcheck="false">{{~change.value~}}</textarea>
+                        </div>
+
+                        <div class="editor-toolbar"
+                            style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.25em;">
+                            <label>Value</label>
+                            <button type="button" class="format-code" data-index="{{i}}">Format</button>
+                        </div>
+                    </div>
+
+                </li>
+
+
+
+
+            {{/with}}
+        {{/each}}
+    </ol>
+</section>
