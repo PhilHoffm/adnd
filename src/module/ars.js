@@ -372,32 +372,6 @@ Hooks.once('init', async function () {
     await preloadTemplates();
 
     Enrichers.registerCustomEnrichers();
-
-    // bind "P" key to toggle open/close party tracker.
-    game.keybindings.register('ars', 'togglePartyApp', {
-        name: 'Toggle Party Tracker',
-        hint: "Press 'P' to show or hide the ARS Party App (GM Only).",
-        editable: [
-            {
-                key: 'KeyP',
-            },
-        ],
-        onDown: () => {
-            if (game.user.isGM) {
-                const visible = ui.party?.rendered;
-                if (visible) {
-                    ui.party.close();
-                } else {
-                    ui.party.render(true);
-                }
-            }
-            return true; // prevent default
-        },
-        restricted: true,
-        precedence: CONST.KEYBINDING_PRECEDENCE.NORMAL,
-        reservedModifiers: [],
-        repeat: false,
-    });
 });
 
 initHooks.default();

@@ -55,10 +55,17 @@
                         </div>
 
                         <div class="editor-toolbar"
-                            style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.25em;">
+                            style="display: flex; justify-content: space-between; align-items: center; gap: 1em; margin-top: 0.25em;">
                             <label>Value</label>
+                            <div class="editor-status"
+                                style="flex: 1; text-align: center; font-size: 0.85em; font-weight: bold; display: none;">
+                                <span class="valid-status" style="color: green;">VALID JSON</span>
+                            </div>
                             <button type="button" class="format-code" data-index="{{i}}">Format</button>
                         </div>
+
+
+
                     </div>
 
                 </li>

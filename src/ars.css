@@ -4239,6 +4239,13 @@ article.journal-entry-page,
   margin-right: 15px;
   margin: 20px;
 }
+article.journal-entry-page .journal-page-content,
+.editor .journal-page-content {
+  max-width: 100%;
+  overflow-x: auto;
+  box-sizing: border-box;
+  padding-right: 1em;
+}
 article.journal-entry-page section > table > tbody > tr > td > p,
 .editor section > table > tbody > tr > td > p {
   padding: 0.1em 0;
@@ -4808,9 +4815,6 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
   width: 100px;
 }
 
-section.tab.changes.active .CodeMirror {
-  height: 150px;
-}
 section.tab.changes.active .editor-toolbar {
   display: flex;
   justify-content: space-between;

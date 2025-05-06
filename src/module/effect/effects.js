@@ -361,8 +361,6 @@ export class ARSActiveEffect extends ActiveEffect {
  * @param {object} [options]        Additional options which modify this application instance
  */
 export class ARSActiveEffectConfig extends foundry.applications.sheets.ActiveEffectConfig {
-    /** @override */
-
     /**
      * @override to add in our format code editor
      */
@@ -387,24 +385,6 @@ export class ARSActiveEffectConfig extends foundry.applications.sheets.ActiveEff
         return context;
     }
 
-    // static get defaultOptions() {
-    //     return foundry.utils.mergeObject(super.defaultOptions, {
-    //         classes: ['ars', 'sheet', 'active-effect-sheet'],
-    //         title: 'EFFECT.ConfigTitle',
-    //         template: 'systems/ars/templates/effects/active-effect-config.hbs',
-    //         width: 560,
-    //         // height: 560,
-    //         resizable: true,
-    //         tabs: [{ navSelector: '.tabs', contentSelector: 'form', initial: 'details' }],
-    //     });
-    // }
-
-    // async getData() {
-    //     const context = await super.getData();
-    //     context.selectEffectKeys = game.ars.config.selectEffectKeys;
-    //     return context;
-    // }
-
     /**
      * @override so we can insert a listener
      *
@@ -428,6 +408,8 @@ export class ARSActiveEffectConfig extends foundry.applications.sheets.ActiveEff
 
             // Initialize if not already done
             if (!textarea._codemirror) {
+                // Sync the input value into the textarea before CodeMirror initializes
+                textarea.value = input.value;
                 this._initEmbeddedCodeEditor(textarea, input);
             }
         });
@@ -438,34 +420,107 @@ export class ARSActiveEffectConfig extends foundry.applications.sheets.ActiveEff
     }
 
     _initEmbeddedCodeEditor(textarea, input) {
+        // Skip initialization if already active
         if (textarea._codemirror) return;
 
+        // Create a CodeMirror instance bound to the textarea
         const cm = CodeMirror.fromTextArea(textarea, {
             mode: 'application/json',
             autofocus: true,
+            matchBrackets: true,
+            styleActiveLine: true,
+            autoCloseBrackets: true,
             lineNumbers: false,
             lineWrapping: true,
             viewportMargin: Infinity,
+            gutters: ['CodeMirror-lint-markers'],
+            lint: true,
         });
 
+        // Store the editor instance for future access
         textarea._codemirror = cm;
 
+        // Locate the status container and span inside the same value block
+        const statusEl = textarea.closest('.value').querySelector('.editor-status');
+        const statusSpan = statusEl.querySelector('.valid-status');
+
+        // Helper to update the validation status UI
+        function updateStatus(isValid) {
+            statusEl.style.display = 'block';
+            if (isValid) {
+                statusSpan.textContent = 'VALID JSON';
+                statusSpan.style.color = 'green';
+                statusSpan.onclick = null;
+                statusSpan.style.cursor = 'default';
+            } else {
+                statusSpan.innerHTML = `<a href="https://jsonlint.com/" target="_blank" rel="noopener noreferrer" style="color: red; text-decoration: underline;">
+    <i class="fa-solid fa-triangle-exclamation" style="margin-right: 0.25em;"></i>INVALID JSON FORMAT
+</a>`;
+
+                statusSpan.style.cursor = 'pointer';
+            }
+        }
+
+        // When the input field is manually edited, update CodeMirror with the formatted version if valid
+        input.addEventListener('input', () => {
+            const current = input.value;
+            const editorValue = cm.getValue();
+
+            if (current !== editorValue) {
+                try {
+                    const formatted = JSON.stringify(JSON.parse(current), null, 2);
+                    cm.setValue(formatted);
+                    setEditorHeight();
+                } catch {
+                    // If invalid, just copy the raw text into CodeMirror
+                    cm.setValue(current);
+                    setEditorHeight();
+                }
+            }
+        });
+
+        // Set the initial CodeMirror content from the input value
+        cm.setValue(input.value);
+
+        // Helper to resize the editor based on current line count
+        const setEditorHeight = () => {
+            const lineCount = cm.lineCount();
+            const baseLineHeightEm = 1.4;
+            const height = `${Math.max(5, lineCount * baseLineHeightEm)}em`;
+            cm.setSize(null, height);
+        };
+
+        // Initial height set based on initial content
+        setEditorHeight();
+
+        // Handle changes made inside the CodeMirror editor
         cm.on('change', () => {
             const value = cm.getValue();
+
+            // Sync changes to the textarea and input field
             textarea.value = value;
             input.value = value;
             input.dispatchEvent(new Event('change', { bubbles: true }));
+
+            setEditorHeight();
+
+            // Update status to show whether the value is valid JSON
+            try {
+                JSON.parse(value);
+                updateStatus(true);
+            } catch {
+                updateStatus(false);
+            }
         });
 
-        // Optional formatting
+        // Attempt to format the initial JSON and reapply the height
         try {
             const formatted = JSON.stringify(JSON.parse(cm.getValue()), null, 2);
             cm.setValue(formatted);
+            setEditorHeight();
         } catch {
-            // don't format if invalid
+            // Leave unformatted if JSON is invalid
         }
-
-        setTimeout(() => cm.refresh(), 50);
     }
 
     // /** @override */
@@ -518,6 +573,14 @@ export class ARSActiveEffectConfig extends foundry.applications.sheets.ActiveEff
     //     }
     // }
 
+    /**
+     *
+     * Update mode/value when selecting from selectEffectKeys drop-down choice using
+     * default parameters for that key.
+     *
+     * @param {*} event
+     * @returns
+     */
     async _updateKeyValue(event) {
         // console.log('effects.js _updateKeyValue', { event });
         const element = event.currentTarget;
@@ -545,16 +608,15 @@ export class ARSActiveEffectConfig extends foundry.applications.sheets.ActiveEff
         const codeArea = li.querySelector(`.value textarea.embedded-code-editor`);
         const codeMirror = codeArea?._codemirror;
 
-        if (codeMirror) {
-            codeMirror.setValue(details.value);
-            codeArea.value = details.value;
-            valueInput.value = details.value;
-            valueInput.dispatchEvent(new Event('change', { bubbles: true }));
-        } else if (valueInput) {
+        if (valueInput) {
             valueInput.value = details.value;
             valueInput.dispatchEvent(new Event('change', { bubbles: true }));
         } else {
-            console.warn('No value input or CodeMirror found in _updateKeyValue');
+            console.warn('No value input found in _updateKeyValue');
+        }
+        if (codeMirror) {
+            codeMirror.setValue(details.value);
+            codeArea.value = details.value;
         }
     }
 } // end ARSActiveEffectConfig

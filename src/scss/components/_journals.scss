@@ -40,6 +40,13 @@ article.journal-entry-page,
     margin-right: 15px;
     margin: 20px;
 
+    .journal-page-content {
+        max-width: 100%;
+        overflow-x: auto;
+        box-sizing: border-box;
+        padding-right: 1em;
+    }
+
     // keep the table entries compact and not bloated
     section > table > tbody > tr > td > p {
         padding: 0.1em 0;
@@ -75,12 +82,6 @@ article.journal-entry-page,
             // margin-right: 15px;
         }
 
-        // img {
-        //     border-bottom: none;
-        //     border-top: none;
-        // }
-        // for image/text side by side
-        // .journal-page-content {
         .container-sidebar-image {
             img {
                 border: none;
