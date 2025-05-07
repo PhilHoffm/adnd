@@ -624,3 +624,34 @@ option[value='pspattack'],
     overflow: hidden;
     text-overflow: ellipsis;
 }
+
+// Light/Dark theme settings here ----------------
+
+// if this is active they will override interface
+// and I dont want that. I was #interface to be the
+// primary if both are different. At least for this.
+//
+// /* Base theme fallback from body */
+// body.theme-dark .fa-hourglass-end,
+// body.theme-dark .fa-hourglass-start {
+//     color: white;
+// }
+// body.theme-light .fa-hourglass-end,
+// body.theme-light .fa-hourglass-start {
+//     color: black;
+// }
+/* Interface override with higher specificity */
+#interface.theme-dark .fa-hourglass-end,
+#interface.theme-dark .fa-hourglass-start {
+    color: white;
+}
+#interface.theme-light .fa-hourglass-end,
+#interface.theme-light .fa-hourglass-start {
+    color: black;
+}
+/* Always transition color smoothly */
+.fa-hourglass-end,
+.fa-hourglass-start {
+    transition: color 0.3s ease-in-out;
+}
+// END Light/Dark theme settings ----------------

@@ -77,6 +77,7 @@ export class ARSCombatant extends Combatant {
  *
  *
  * is this needed in v13? disabled for now to test other things
+ * this might be DocumentOwnershipConfig now?
  *
  */
 // export class ARSPermissionControl extends DocumentOwnershipConfig {
@@ -420,47 +421,18 @@ export class ARSRollTable extends RollTable {
 } // ARSRollTable
 
 /**
- * @override to resize RollTable sheet window
+ * @override to add tooltip to draw result button
  */
 export class ARSRollTableConfig extends foundry.applications.sheets.RollTableSheet {
-    /** @override */
-    static get defaultOptions() {
-        return foundry.utils.mergeObject(super.defaultOptions, {
-            resizable: true,
-            height: '650',
-        });
-    }
-
-    activateListeners(html) {
-        super.activateListeners(html);
-
-        // Now add a tooltip to the specific button after the form is rendered
-        const rollButton = html.find('button.roll');
-
+    async _onRender(context, options) {
+        await super._onRender(context, options);
+        const html = $(this.element);
+        const rollButton = html.find('button[data-action="drawResult"]');
         if (rollButton.length) {
-            rollButton.attr('title', 'SHIFT+CLICK = Blind GM Roll, ALT+CLICK = Private GM Roll');
+            rollButton.attr('data-tooltip', 'SHIFT+CLICK = Blind GM Roll, ALT+CLICK = Private GM Roll');
         }
     }
 } //ARSRollTableConfig
-
-// Dont think I need this anymore? not sure why I did it but obviously I changed something and it doesnt use it any longer so for now, removed at v13 cel
-// export class ARSTokenConfig extends foundry.applications.sheets.TokenConfig {
-//     /**@override */
-//     static get defaultOptions() {
-//         const defaultOpts = super.defaultOptions;
-//         defaultOpts.template = 'systems/ars/templates/scene/token-config.hbs';
-//         return defaultOpts;
-//     }
-
-//     /**@override */
-//     async getData() {
-//         // console.log('overrides.js ARSTokenConfig getData', {});
-//         const sheetData = await super.getData();
-//         sheetData.config = ARS;
-//         // console.log('overrides.js ARSTokenConfig getData', { sheetData });
-//         return sheetData;
-//     }
-// } // ARSTokenConfig
 
 export class ARSUser extends User {
     /**

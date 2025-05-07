@@ -9,6 +9,17 @@ import { ARSPsionics } from '../psionics/psionics.js';
 
 export class ARSCombatTracker extends foundry.applications.sidebar.tabs.CombatTracker {
     static get DEFAULT_OPTIONS() {
+        const defaultOptions = foundry.utils.deepClone(super.DEFAULT_OPTIONS);
+        defaultOptions.actions ??= {};
+        defaultOptions.actions.toggleCasting = ARSCombatTracker.#onCombatantControl;
+        defaultOptions.actions.rollInitiative = ARSCombatTracker.#onCombatantControl;
+        defaultOptions.actions.delayTurn = ARSCombatTracker.#onCombatantControl;
+        defaultOptions.actions.targetCombatant = ARSCombatTracker.#onCombatantControl;
+        defaultOptions.window.resizable = true;
+        return defaultOptions;
+    }
+
+    static get DEFAULT_OPTIONS() {
         return foundry.utils.mergeObject(super.DEFAULT_OPTIONS, {
             actions: {
                 toggleCasting: ARSCombatTracker.#onCombatantControl,

@@ -321,7 +321,7 @@ Hooks.once('init', async function () {
     foundry.applications.apps.DocumentSheetConfig.registerSheet(ActiveEffect, 'ars', ARSActiveEffectConfig, {
         makeDefault: true,
     });
-    // foundry.applications.apps.DocumentSheetConfig.registerSheet(RollTable, 'ars', ARSRollTableConfig, { makeDefault: true });
+    foundry.applications.apps.DocumentSheetConfig.registerSheet(RollTable, 'ars', ARSRollTableConfig, { makeDefault: true });
 
     // DocumentSheetConfig.registerSheet(ActiveEffect, "ars", ARSActiveEffect, {
     //   makeDefault: true,

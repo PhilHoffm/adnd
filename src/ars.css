@@ -522,6 +522,23 @@ option[value=pspattack],
   text-overflow: ellipsis;
 }
 
+/* Interface override with higher specificity */
+#interface.theme-dark .fa-hourglass-end,
+#interface.theme-dark .fa-hourglass-start {
+  color: white;
+}
+
+#interface.theme-light .fa-hourglass-end,
+#interface.theme-light .fa-hourglass-start {
+  color: black;
+}
+
+/* Always transition color smoothly */
+.fa-hourglass-end,
+.fa-hourglass-start {
+  transition: color 0.3s ease-in-out;
+}
+
 .window-app {
   font-family: "Arial", "Sans-serif";
 }
