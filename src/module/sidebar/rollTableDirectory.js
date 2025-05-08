@@ -6,6 +6,8 @@ export class ARSRollTableDirectory extends foundry.applications.sidebar.tabs.Rol
         const defaultOptions = foundry.utils.deepClone(super.DEFAULT_OPTIONS);
         defaultOptions.window ??= {};
         defaultOptions.window.resizable = true;
+        // defaultOptions.window.height = 400;
+        // defaultOptions.window.width = 300;
         return defaultOptions;
     }
     async _onFirstRender(context, options) {
@@ -14,8 +16,8 @@ export class ARSRollTableDirectory extends foundry.applications.sidebar.tabs.Rol
         if (this.isPopout) {
             // this.options.window.resizable = true;
             // options.window.resizable = true;
-            const width = Math.round(this.element.offsetWidth);
-            const height = Math.round(this.element.offsetHeight);
+            let { width, height } = this.element.getBoundingClientRect();
+            // height += 80;
             // Set actual pixel values
             this.setPosition({ width, height });
         }

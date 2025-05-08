@@ -4243,6 +4243,10 @@ button.chatCard-button.bulk {
   background: transparent;
 }
 
+.directory-list.plain {
+  padding-bottom: 2rem;
+}
+
 article.journal-entry-page,
 .editor {
   background: white;

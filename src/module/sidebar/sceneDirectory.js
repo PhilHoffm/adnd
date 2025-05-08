@@ -14,8 +14,7 @@ export class ARSSceneDirectory extends foundry.applications.sidebar.tabs.SceneDi
         if (this.isPopout) {
             // this.options.window.resizable = true;
             // options.window.resizable = true;
-            const width = Math.round(this.element.offsetWidth);
-            const height = Math.round(this.element.offsetHeight);
+            let { width, height } = this.element.getBoundingClientRect();
             // Set actual pixel values
             this.setPosition({ width, height });
         }
