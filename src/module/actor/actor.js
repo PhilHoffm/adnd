@@ -694,8 +694,10 @@ export class ARSActor extends Actor {
             const unconscious = !dead && optionNegativeHP ? data.system.attributes.hp.value <= 0 : false;
             if (!this.hasStatusEffect('dead') && dead) {
                 utilitiesManager.playAudioDeath();
-                if (this.type === 'npc' && game.party?.getMembers().length) {
-                    game.party.addDefeatedAward(this.getToken());
+                if (this.type === 'npc') {
+                    if (game.party?.getMembers().length) {
+                        game.party.addDefeatedAward(this.getToken());
+                    }
                 }
             } else if (!this.hasStatusEffect('dying') && unconscious) {
                 utilitiesManager.playAudioUnconscious();

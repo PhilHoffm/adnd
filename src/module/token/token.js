@@ -933,6 +933,31 @@ export class ARSTokenDocument extends TokenDocument {
         }
         return false;
     }
+
+    /**
+     * Toggle this token's sort value based on death state.
+     * Sends to back if newly dead, restores if revived.
+     * Safe to call even if token is not currently rendered.
+     *
+     * @param {boolean} isDead - Whether the token is considered dead.
+     * @param {boolean} hasDeathStatus - Whether the token has a death status effect.
+     */
+    async toggleSortByDeathState(isDead, hasDeathStatus) {
+        let newSort = this.sort;
+        const baseSort = Math.abs(this.sort || 10); // Ensure a positive baseline
+
+        if (!hasDeathStatus && isDead) {
+            // Newly dead: move to back
+            newSort = -baseSort;
+        } else if (hasDeathStatus && !isDead) {
+            // Revived: move to front
+            newSort = baseSort;
+        }
+
+        if (newSort !== this.sort) {
+            await this.update({ sort: newSort });
+        }
+    }
 } // end TokenDocument
 
 export class ARSTokenLayer extends foundry.canvas.layers.TokenLayer {

@@ -330,7 +330,6 @@ export async function setHealthStatusMarkers(targetActor) {
         // const effectUnconscious = token.actor && statusUnconscious ? statusUnconscious : undefined;
 
         // check to see if they need dead mark or remove dead mark
-        // if ((!dead && alreadyDown) || (dead && !alreadyDown)) {
         if ((!hasUnconsciousStatus && isUnconscious) || (hasUnconsciousStatus && !isUnconscious)) {
             await token.actor.toggleStatusEffect('dying', {
                 overlay: isUnconscious,
@@ -338,18 +337,12 @@ export async function setHealthStatusMarkers(targetActor) {
             });
         }
 
+        // adjust send to back or send to front sorting
+        await token.document.toggleSortByDeathState(isDead, hasDeathStatus);
+
         if ((!hasDeathStatus && isDead) || (hasDeathStatus && !isDead)) {
             await token.actor.toggleStatusEffect('dead', { overlay: isDead, active: isDead });
         }
-        // if (hasDeathStatus && isDead) {
-        //     // dont need to add it, we have it already
-        // } else {
-        //     await token.toggleEffect(effect, {
-        //         overlay: defeated,
-        //         active: defeated,
-        //     });
-        // }
-        // }
     }
 }
 
