@@ -19,16 +19,16 @@ export class ARSCombatTracker extends foundry.applications.sidebar.tabs.CombatTr
         return defaultOptions;
     }
 
-    static get DEFAULT_OPTIONS() {
-        return foundry.utils.mergeObject(super.DEFAULT_OPTIONS, {
-            actions: {
-                toggleCasting: ARSCombatTracker.#onCombatantControl,
-                rollInitiative: ARSCombatTracker.#onCombatantControl,
-                delayTurn: ARSCombatTracker.#onCombatantControl,
-                targetCombatant: ARSCombatTracker.#onCombatantControl,
-            },
-        });
-    }
+    // static get DEFAULT_OPTIONS() {
+    //     return foundry.utils.mergeObject(super.DEFAULT_OPTIONS, {
+    //         actions: {
+    //             toggleCasting: ARSCombatTracker.#onCombatantControl,
+    //             rollInitiative: ARSCombatTracker.#onCombatantControl,
+    //             delayTurn: ARSCombatTracker.#onCombatantControl,
+    //             targetCombatant: ARSCombatTracker.#onCombatantControl,
+    //         },
+    //     });
+    // }
 
     /** @override */
     static PARTS = {
@@ -43,6 +43,19 @@ export class ARSCombatTracker extends foundry.applications.sidebar.tabs.CombatTr
             template: 'templates/sidebar/tabs/combat/footer.hbs',
         },
     };
+
+    async _onFirstRender(context, options) {
+        console.log('ARSCombatTracker _onFirstRender', { context, options });
+        await super._onFirstRender(context, options);
+        if (this.isPopout) {
+            // this.options.window.resizable = true;
+            // options.window.resizable = true;
+            const width = Math.round(this.element.offsetWidth);
+            const height = Math.round(this.element.offsetHeight);
+            // Set actual pixel values
+            this.setPosition({ width, height });
+        }
+    }
 
     // Define your static handler methods
     static #onCombatantControl(...args) {

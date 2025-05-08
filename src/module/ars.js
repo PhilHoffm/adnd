@@ -19,6 +19,14 @@ import { PartyTracker } from './apps/party.js';
 // import { PartySidebarTab } from './sidebar/partyTracker.mjs';
 import { ARSToken, ARSTokenDocument, ARSTokenLayer } from './token/token.js';
 
+import { ARSPlaylistDirectory } from './sidebar/playlistDirectory.js';
+import { ARSActorDirectory } from './sidebar/actorDirectory.js';
+import { ARSCompendiumDirectory } from './sidebar/compendiumDirectory.js';
+import { ARSItemDirectory } from './sidebar/itemDirectory.js';
+import { ARSSceneDirectory } from './sidebar/sceneDirectory.js';
+import { ARSJournalDirectory } from './sidebar/journalDirectory.js';
+import { ARSRollTableDirectory } from './sidebar/rollTableDirectory.js';
+import { ARSChatLog } from './sidebar/chatlog.js';
 import {
     ARSRollTable,
     ARSCombatant,
@@ -26,7 +34,6 @@ import {
     // ARSPermissionControl,
     // ARSTokenConfig,
     ARSRollTableConfig,
-    ARSChatLog,
     ARSChatMessage,
     ARSUser,
     ARSTileHUD,
@@ -241,11 +248,13 @@ Hooks.once('init', async function () {
     CONFIG.Canvas.layers.tokens.layerClass = ARSTokenLayer;
     CONFIG.ui.chat = ARSChatLog;
     CONFIG.ui.combat = ARSCombatTracker;
-    // CONFIG.ui.journal = ARSJournalDirectory;
-    // CONFIG.ui.items = ARSItemDirectory;
-    // CONFIG.ui.tables = ARSRollTableDirectory;
-    // CONFIG.ui.playlists = ARSPlaylistDirectory;
-    // CONFIG.ui.compendium = ARSCompendiumDirectory;
+    CONFIG.ui.journal = ARSJournalDirectory;
+    CONFIG.ui.items = ARSItemDirectory;
+    CONFIG.ui.scenes = ARSSceneDirectory;
+    CONFIG.ui.tables = ARSRollTableDirectory;
+    CONFIG.ui.playlists = ARSPlaylistDirectory;
+    CONFIG.ui.compendium = ARSCompendiumDirectory;
+    CONFIG.ui.actors = ARSActorDirectory;
     CONFIG.ui.party = PartyTracker;
     CONFIG.Tile.objectClass = ARSTile;
     CONFIG.Tile.documentClass = ARSTileDocument;
