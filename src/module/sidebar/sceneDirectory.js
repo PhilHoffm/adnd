@@ -17,6 +17,7 @@ export class ARSSceneDirectory extends foundry.applications.sidebar.tabs.SceneDi
             let { width, height } = this.element.getBoundingClientRect();
             // Set actual pixel values
             this.setPosition({ width, height });
+            
         }
     }
 }
