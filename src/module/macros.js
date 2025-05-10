@@ -57,12 +57,12 @@ export async function createARSMacro(dropData, slot) {
                 let cmd;
                 if (['weapon', 'skill', 'potion'].includes(item.type)) {
                     cmd =
-                        `// Macro to use Item created for "${item.actor.name}"\n` +
+                        `// Macro to use Item created for "${game.user.name}"\n` +
                         `const item = await fromUuid('${item.uuid}');\n` +
                         `item.runMacro();\n`;
                 } else {
                     cmd =
-                        `// Macro to use Item created for "${item.actor.name}"\n` +
+                        `// Macro to use Item created for "${game.user.name}"\n` +
                         `const item = await fromUuid('${dropData.itemUuid}');\n` +
                         `item.sheet.render(true);\n`;
                 }
@@ -127,8 +127,8 @@ export async function createARSMacro(dropData, slot) {
          */
         case 'Compendium': {
             {
-                const command = `//Macro to open a Compendium\n` + `game.packs.get("${dropData.id}").render(true)\n`;
-                const compendium = game.packs.get(dropData.id);
+                const command = `//Macro to open a Compendium\n` + `game.packs.get("${dropData.collection}").render(true)\n`;
+                const compendium = game.packs.get(dropData.collection);
                 if (compendium) {
                     foundry.utils.mergeObject(macroData, {
                         name: compendium.title,
@@ -136,7 +136,7 @@ export async function createARSMacro(dropData, slot) {
                         command: command,
                     });
                 } else {
-                    ui.notifications.error(`Cannot find compendium to open "${dropData.id}".`);
+                    ui.notifications.error(`Cannot find compendium to open "${dropData.collection}".`);
                     return true;
                 }
             }
