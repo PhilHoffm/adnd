@@ -884,6 +884,7 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
         'ActiveEffect',
         [
             {
+                name: action.name,
                 system: systemData,
                 statuses: statusIds, // status is a Set now
                 label: action.name,
