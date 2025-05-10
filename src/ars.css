@@ -2011,11 +2011,16 @@ input.resource-percent {
 .item-list .item .icon-row .tooltip:hover .tooltip-text {
   visibility: visible;
 }
+.item-titles .item-entry,
+.item-list .item-entry {
+  border-radius: 5px;
+  box-shadow: 6px 8px 8px rgba(0, 0, 0, 0.2);
+}
 .item-titles li.item:hover,
 .item-titles .item-entry:hover,
 .item-list li.item:hover,
 .item-list .item-entry:hover {
-  background-color: var(--ars_yellow);
+  background-color: rgb(179, 179, 179);
   transition: all 0.3s ease;
   transform: scale(1.01);
   /* Slightly increases the size */
@@ -2023,6 +2028,28 @@ input.resource-percent {
 
 .rank-grid {
   padding-bottom: 10px;
+}
+
+.class-list {
+  list-style: none;
+  margin: 0px;
+  padding: 1px 0;
+}
+.class-list li:nth-of-type(odd) {
+  background-color: rgba(223, 223, 223, 0.712);
+}
+.class-list li:nth-of-type(even) {
+  background-color: rgba(201, 201, 198, 0.76);
+}
+.class-list .item-classes-entry {
+  border-radius: 5px;
+  box-shadow: 6px 8px 8px rgba(0, 0, 0, 0.2);
+}
+.class-list .item-classes-entry:hover {
+  background-color: rgb(179, 179, 179);
+  transition: all 0.3s ease;
+  transform: scale(1.01);
+  /* Slightly increases the size */
 }
 
 .item .item-header-input .short-number,

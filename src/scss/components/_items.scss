@@ -260,9 +260,15 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
             }
         }
     }
+    .item-entry {
+        border-radius: 5px;
+        box-shadow: 6px 8px 8px rgba(0, 0, 0, 0.2);
+    }
+
     li.item:hover,
     .item-entry:hover {
-        background-color: var(--ars_yellow);
+        // background-color: var(--ars_yellow);
+        background-color: $contained-item-background-color;
         transition: all 0.3s ease;
         transform: scale(1.01); /* Slightly increases the size */
     }
@@ -270,6 +276,31 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
 
 .rank-grid {
     padding-bottom: 10px;
+}
+
+// added hover and a few other things to the details/class/race/background tab
+.class-list {
+    list-style: none;
+    margin: 0px;
+    padding: 1px 0;
+
+    li:nth-of-type(odd) {
+        background-color: $item-background-color;
+    }
+
+    li:nth-of-type(even) {
+        background-color: $item-background-alt-color;
+    }
+
+    .item-classes-entry {
+        border-radius: 5px;
+        box-shadow: 6px 8px 8px rgba(0, 0, 0, 0.2);
+    }
+    .item-classes-entry:hover {
+        background-color: $contained-item-background-color;
+        transition: all 0.3s ease;
+        transform: scale(1.01); /* Slightly increases the size */
+    }
 }
 
 .item {
