@@ -1,3 +1,27 @@
+/**
+ * Registers all system settings, menus, and keybindings for the Advanced Roleplay System (ARS).
+ *
+ * This function defines and registers various settings, menus, and keybindings used by the ARS module.
+ * These settings include configuration options for audio, combat, miscellaneous features, and experimental
+ * features, as well as internal system tracking and party tracker settings. It also includes keybindings
+ * for toggling specific features.
+ *
+ * @function
+ * @name registerSystemSettings
+ *
+ * @example
+ * // Call this function during module initialization to register all settings
+ * registerSystemSettings();
+ *
+ * @remarks
+ * - Settings are registered using `game.settings.register` and `game.settings.registerMenu`.
+ * - Keybindings are registered using `game.keybindings.register`.
+ * - Some settings include `onChange` handlers to update the system configuration dynamically.
+ * - Certain settings require a reload of the Foundry VTT client to take effect.
+ *
+ * @see {@link https://foundryvtt.com} for more information about Foundry VTT.
+ */
+
 import { ARS } from './config.js';
 import * as debug from './debug.js';
 import { ARSSettingsAudio } from './apps/settings-audio.js';
@@ -5,6 +29,7 @@ import { ARSSettingsCombat } from './apps/settings-combat.js';
 import { ARSSettingsMisc } from './apps/settings-misc.js';
 import { SocketManager } from './sockets.js';
 import * as utilitiesManager from './utilities.js';
+
 
 export const registerSystemSettings = function () {
     //@override Left-Click Deselection

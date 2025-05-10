@@ -4,10 +4,12 @@ import * as utilitiesManager from './utilities.js';
 import * as debug from './debug.js';
 
 /**
+ * Scans compendiums and world spells, then populates `game.ars.library.packs.items`
+ * with the retrieved items for use in various spell lists.
  *
- * This scans compendiums and world spells and places them into game.ars.library.packs.items.*
- * for use in various spell lists
- *
+ * @async
+ * @function buildPackItemList
+ * @returns {Promise<void>} Resolves when the pack items list is built.
  */
 export async function buildPackItemList() {
     console.log('Building pack items list for game.ars.library.packs.items', {
@@ -24,10 +26,12 @@ export async function buildPackItemList() {
 }
 
 /**
+ * Loads actors into `game.ars.library.packs.actors` for actor browser functionality.
+ * Only fetches data if the user is a GM.
  *
- * Load Actors for actor browser functionality
- *
- * @returns
+ * @async
+ * @function buildPackActorList
+ * @returns {Promise<void>} Resolves when the pack actors list is built.
  */
 export async function buildPackActorList() {
     // Prevent concurrent loads
@@ -57,6 +61,14 @@ export async function buildPackActorList() {
     }
 }
 
+/**
+ * Initializes the `game.ars.library` object with default structure and constants,
+ * and triggers the building of the pack items list.
+ *
+ * @async
+ * @function defaultExport
+ * @returns {Promise<void>} Resolves when initialization is complete.
+ */
 export default async function () {
     game.ars.library = {
         packs: {

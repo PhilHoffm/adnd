@@ -5,7 +5,22 @@ import * as debug from '../debug.js';
 
 const { ApplicationV2, HandlebarsApplicationMixin, TemplateApplication } = foundry.applications.api;
 
+/**
+ * ReminderManagerApp is an application for managing reminders in the ARS system.
+ * It provides functionality to add, delete, toggle, and update reminders.
+ * Extends the HandlebarsApplicationMixin for templating support.
+ */
 export class ReminderManagerApp extends HandlebarsApplicationMixin(ApplicationV2) {
+    /**
+     * Default options for the ReminderManagerApp.
+     * @type {object}
+     * @property {string} id - The unique ID of the application.
+     * @property {object} form - Configuration for form submission.
+     * @property {object} position - Default dimensions of the application window.
+     * @property {string} tag - The HTML tag used for the form.
+     * @property {object} window - Window configuration including icon, title, and resizability.
+     * @property {object} actions - Actions available for the application.
+     */
     static DEFAULT_OPTIONS = {
         id: 'reminder-manager',
         form: {
@@ -28,13 +43,29 @@ export class ReminderManagerApp extends HandlebarsApplicationMixin(ApplicationV2
         },
     };
 
+    /**
+     * Templates used in the application.
+     * @type {object}
+     * @property {object} reminders - Template for the reminders sheet.
+     * @property {object} footer - Template for the form footer.
+     */
     static PARTS = {
         reminders: { template: 'systems/ars/templates/apps/reminders-sheet.hbs' },
         footer: { template: 'templates/generic/form-footer.hbs' },
     };
 
+    /**
+     * Stores the current reminders data.
+     * @type {Array<object>}
+     * @private
+     */
     #reminders = game.settings.get('ars', 'reminderData') || [];
 
+    /**
+     * Prepares the context for rendering the application.
+     * @param {object} options - Options passed to the application.
+     * @returns {object} The context object for rendering.
+     */
     _prepareContext(options) {
         return {
             reminders: this.#reminders,
@@ -43,6 +74,12 @@ export class ReminderManagerApp extends HandlebarsApplicationMixin(ApplicationV2
         };
     }
 
+    /**
+     * Handles rendering logic for the application.
+     * Sets up event listeners for various actions.
+     * @param {object} context - The rendering context.
+     * @param {object} options - Options passed to the application.
+     */
     _onRender(context, options) {
         const html = $(this.element);
         html.find('.add-reminder').on('click', () => this.addReminder());
@@ -51,15 +88,30 @@ export class ReminderManagerApp extends HandlebarsApplicationMixin(ApplicationV2
         html.find('.update-reminder').on('change', (event) => this.updateReminder(event));
     }
 
+    /**
+     * Handles form submission for the application.
+     * @param {Event} event - The form submission event.
+     * @param {HTMLFormElement} form - The form element.
+     * @param {object} formData - The data submitted in the form.
+     * @private
+     */
     static async #onSubmit(event, form, formData) {
         // const reminders = foundry.utils.expandObject(formData.object).reminders;
         // await game.settings.set('ars', 'reminderData', reminders);
     }
 
+    /**
+     * Resets all reminders by clearing the reminder data.
+     * @returns {Promise<void>}
+     */
     static async reset() {
         await game.settings.set('ars', 'reminderData', []);
     }
 
+    /**
+     * Adds a new reminder to the list.
+     * @returns {Promise<void>}
+     */
     async addReminder() {
         this.#reminders.push({
             enabled: true,
@@ -73,6 +125,11 @@ export class ReminderManagerApp extends HandlebarsApplicationMixin(ApplicationV2
         this.render();
     }
 
+    /**
+     * Deletes a reminder from the list.
+     * @param {Event} event - The click event triggered by the delete button.
+     * @returns {Promise<void>}
+     */
     async deleteReminder(event) {
         const index = Number(event.currentTarget.dataset.index);
         this.#reminders.splice(index, 1);
@@ -80,6 +137,11 @@ export class ReminderManagerApp extends HandlebarsApplicationMixin(ApplicationV2
         this.render();
     }
 
+    /**
+     * Toggles the enabled state of a reminder.
+     * @param {Event} event - The change event triggered by the toggle checkbox.
+     * @returns {Promise<void>}
+     */
     async toggleReminder(event) {
         const index = Number(event.currentTarget.dataset.index);
         this.#reminders[index].enabled = event.currentTarget.checked;
@@ -93,6 +155,11 @@ export class ReminderManagerApp extends HandlebarsApplicationMixin(ApplicationV2
         this.render();
     }
 
+    /**
+     * Toggles the persistence state of a reminder.
+     * @param {Event} event - The change event triggered by the persist checkbox.
+     * @returns {Promise<void>}
+     */
     async togglePersist(event) {
         const index = Number(event.currentTarget.dataset.index);
         this.#reminders[index].persist = event.currentTarget.checked;
@@ -100,6 +167,11 @@ export class ReminderManagerApp extends HandlebarsApplicationMixin(ApplicationV2
         this.render();
     }
 
+    /**
+     * Updates a specific field of a reminder.
+     * @param {Event} event - The change event triggered by the input field.
+     * @returns {Promise<void>}
+     */
     async updateReminder(event) {
         const index = Number(event.currentTarget.dataset.index);
         const field = event.currentTarget.dataset.field;
@@ -109,7 +181,9 @@ export class ReminderManagerApp extends HandlebarsApplicationMixin(ApplicationV2
     }
 
     /**
-     * Check Reminders
+     * Checks all reminders and triggers notifications if conditions are met.
+     * @param {number} worldTime - The current world time.
+     * @returns {Promise<void>}
      */
     async checkReminders(worldTime) {
         //---

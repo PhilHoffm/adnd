@@ -1,6 +1,6 @@
 {{#each members as |member| }}
     <div class="tracker-entry-bar">
-        <li class="entry actor" data-index="{{index}}" data-id="{{member.id}}" style="position: relative;">
+        <div class="entry actor" data-index="{{index}}" data-id="{{member.id}}" style="position: relative;">
             <img class="token-image" src="{{member.img}}" data-tooltip="{{member.name}}" />
             <div class="member-base-controls">
                 {{#if member.flags.world.henchman}} <i
@@ -198,6 +198,6 @@
                     {{/if}}
                 </div>
             </div>
-        </li>
+        </div>
     </div>
 {{/each}}

@@ -28,6 +28,40 @@ import { SocketManager } from './sockets.js';
 import { Enrichers } from './text-enrichers.js';
 import { ReminderManagerApp } from './apps/reminders.js';
 
+/**
+ * Initializes and registers various Foundry VTT hooks for the Advanced Roleplay System (ARS).
+ *
+ * This module sets up hooks to handle actor and item creation, active effect application,
+ * chat message rendering, socket communication, and other game-related events.
+ *
+ * Hooks include:
+ * - `createItem`: Handles post-creation logic for items.
+ * - `applyActiveEffect`: Manages active effect durations for actors.
+ * - `renderChatMessageHTML`: Customizes chat message rendering.
+ * - `setup`: Placeholder for setup logic before the "ready" hook.
+ * - `ready`: Initializes ARS-specific UI components, socket listeners, and settings.
+ * - `getSceneControlButtons`: Adds custom scene control buttons for reminders and party tracking.
+ * - `hotbarDrop`: Handles macro creation when items are dropped on the hotbar.
+ * - `updateWorldTime`: Manages effect expirations and reminders based on world time updates.
+ * - `arsUpdateToken`: Updates token data with a delay.
+ * - `arsUpdateActor`: Updates actor data with a delay.
+ * - `dropCanvasData`: Handles item and coin drops on the canvas and processes actor drops.
+ * - `controlToken`: Activates the combat HUD for selected tokens.
+ * - `renderActorDirectory`: Adds custom buttons to the actor directory.
+ * - `renderItemDirectory`: Adds custom buttons to the item directory.
+ * - `renderRollTableDirectory`: Adds custom buttons to the roll table directory.
+ * - `renderPlayers`: Adds a trade request button to the players' sidebar.
+ * - `chatMessage`: Captures and processes custom chat commands (e.g., `/loadscene`).
+ * - `sightRefresh`: Updates the combat tracker view based on token vision.
+ * - `updateSetting`: Updates the system variant attribute on the document body.
+ * - `postRollAbility`: Placeholder for post-ability roll logic.
+ * - `postRollSave`: Placeholder for post-save roll logic.
+ * - `postRollAttack`: Placeholder for post-attack roll logic.
+ * - `postRollSkill`: Placeholder for post-skill roll logic.
+ *
+ * This module is designed to enhance the gameplay experience by providing
+ * additional functionality and customization options for the ARS system.
+ */
 export default function () {
     /**
      * Hook to set default values for new actors
@@ -343,26 +377,7 @@ export default function () {
     Hooks.on('controlToken', async (token, selected) => {
         // console.log('hooks.js controlToken', { token, selected });
         await ARSCombatHUD.activateCombatHud(token, selected);
-        // if (game.settings.get('ars', 'floatingHudAllowPlayer')) {
-        //     if (token?.actor?.type !== 'lootable') {
-        //         if (selected) {
-        //             new ARSCombatHUD(token).createHud();
-        //         } else {
-        //             if (game.user.isGM && token.combatHud) {
-        //                 token.combatHud.close();
-        //             } else {
-        //                 console.log(`hooks.js NOTHING TO CLOSE Name=${token.actor.name} ID: ${token.id}`);
-        //             }
-        //         }
-        //     }
-        // }
     });
-
-    // Hooks.on('renderAbstractSidebarTab', (app, html, data, options) => {
-    // console.log('hooks.js renderAbstractSidebarTab', { app, html, data, options });
-    // add the partyTab
-    // addPartyTab(app, html);
-    // });
 
     Hooks.on('renderActorDirectory', (app, html, data, options) => {
         console.log('hooks.js renderActorDirectory', { app, html, data, options });
@@ -419,15 +434,6 @@ export default function () {
     // hook tags for token vision updates to use for updating CT views.
     // lightingRefreshm, sightRefresh
     Hooks.on('sightRefresh', (sightLayer) => {
-        // console.log("hooks.js sightRefresh", { sightLayer })
-
-        // dont need this, siteRefresh only triggers for the user, not everyone
-        // sightLayer.sources.forEach((tokenObject) => {
-        //     console.log("hooks.js sightRefresh", { tokenObject }, tokenObject.object.actor.id, game.user.data.character)
-        //     if (game.user.data.character === tokenObject.object.actor.id) {
-        //         ui.combat.render();
-        //     }
-        // });
         if (!game.user.isDM) {
             if (game.ars.config.settings.ctShowOnlyVisible) {
                 ui.combat.render();

@@ -1,4 +1,15 @@
+/**
+ * A custom implementation of the Foundry VTT ChatLog for the Advanced Roleplay System (ARS).
+ * Extends the default ChatLog to provide additional functionality such as resizable windows
+ * and custom context menu options for chat log entries.
+ */
 export class ARSChatLog extends foundry.applications.sidebar.tabs.ChatLog {
+    /**
+     * Override the default options for the ARSChatLog.
+     * Enables the window to be resizable.
+     *
+     * @returns {Object} The modified default options.
+     */
     static get DEFAULT_OPTIONS() {
         const defaultOptions = foundry.utils.deepClone(super.DEFAULT_OPTIONS);
         defaultOptions.window ??= {};
@@ -6,6 +17,14 @@ export class ARSChatLog extends foundry.applications.sidebar.tabs.ChatLog {
         return defaultOptions;
     }
 
+    /**
+     * Handle the first render of the chat log.
+     * Ensures the popout window has its dimensions set correctly.
+     *
+     * @param {Object} context - The rendering context.
+     * @param {Object} options - The rendering options.
+     * @returns {Promise<void>} Resolves when the render logic is complete.
+     */
     async _onFirstRender(context, options) {
         // console.log('ARSChatLog _onFirstRender', { context, options });
         await super._onFirstRender(context, options);
@@ -18,10 +37,21 @@ export class ARSChatLog extends foundry.applications.sidebar.tabs.ChatLog {
         }
     }
 
-    /**@override so we can insert some additional context menus */
+    /**
+     * Override to insert additional context menu options for chat log entries.
+     *
+     * @returns {Array<Object>} An array of context menu options.
+     */
     _getEntryContextOptions() {
         let contextOptions = super._getEntryContextOptions();
 
+        /**
+         * Helper function to apply damage to the current target(s).
+         *
+         * @param {HTMLElement} li - The list item element representing the chat message.
+         * @param {number} adjustment - The damage adjustment multiplier (e.g., 1 for full damage, 0.5 for half damage).
+         * @returns {Promise<void>} Resolves when the damage has been applied.
+         */
         async function applyDamageHelper(li, adjustment) {
             const message = game.messages.get(li.dataset.messageId);
             const damage = message.system.damage;
@@ -49,6 +79,12 @@ export class ARSChatLog extends foundry.applications.sidebar.tabs.ChatLog {
             }
         }
 
+        /**
+         * Helper function to write a chat message to a journal entry.
+         *
+         * @param {Object} message - The chat message object to write to the journal.
+         * @returns {Promise<void>} Resolves when the journal entry has been created.
+         */
         async function writeJournalHelper(message) {
             const name = message.flavor
                 ? message.flavor
@@ -136,10 +172,4 @@ export class ARSChatLog extends foundry.applications.sidebar.tabs.ChatLog {
 
         return contextOptions;
     }
-
-    // async getData() {
-    //     const context = await super.getData();
-    //     console.log('overrides.js ARSChatLog ', { context });
-    //     return context;
-    // }
 }
