@@ -23,6 +23,15 @@ export function capitalize(s) {
 }
 
 /**
+ * Check if any GM is currently active
+ *
+ */
+function isGMActive() {
+    // Check all connected users for at least one active GM
+    return game.users.some((user) => user.active && user.isGM);
+}
+
+/**
  *
  * Request a action to be performed by the connected GM
  *
@@ -44,7 +53,7 @@ export async function runAsGM(data = {}) {
     // if GM we skip to the command
     if (game.user.isGM) {
         await runGMCommand(data);
-    } else {
+    } else if (isGMActive()) {
         // send data to socket and look for GM to run the command for user
         const dataPacket = {
             requestId: foundry.utils.randomID(16),
@@ -54,7 +63,11 @@ export async function runAsGM(data = {}) {
         // Emit a socket event
         console.trace('runAsGM', { data, dataPacket });
         await game.socket.emit('system.ars', dataPacket);
+    } else {
+        ui.notifications.error(`There is no GM logged in, this action cannot be completed ${JSON.stringify(data)}`);
+        return false;
     }
+    return true;
 }
 
 /**
@@ -1033,7 +1046,7 @@ export async function getFolder(folderName, type, sort = 'a', sortNumber = 0) {
  * @param {Token} targetToken
  */
 export async function deleteSaveCache(targetToken) {
-    await runAsGM({
+    return await runAsGM({
         operation: 'unsetFlag',
         user: game.user.id,
         targetTokenId: targetToken.id,
@@ -1054,7 +1067,7 @@ export async function deleteSaveCache(targetToken) {
  * @param {Token} targetToken
  */
 export async function setSaveCache(sourceActor, targetToken) {
-    await runAsGM({
+    return await runAsGM({
         operation: 'setFlag',
         user: game.user.id,
         targetTokenId: targetToken.id,
@@ -1643,16 +1656,21 @@ export async function payCopperBase(actor, costInBase, costCurrency) {
             // might seem redundant but we need async and can't async a socket/runAsGM
             await item.update({ 'system.quantity': quantity });
         } else {
-            await runAsGM({
-                sourceFunction: 'utilities.js payCopperBase',
-                operation: 'itemUpdate',
-                user: game.user.id,
-                targetTokenId: actor.getToken()?.id,
-                targetActorId: actor.id,
-                targetActorUuid: actor.uuid,
-                targetItemId: item.id,
-                update: { 'system.quantity': quantity },
-            });
+            if (
+                !(await runAsGM({
+                    sourceFunction: 'utilities.js payCopperBase',
+                    operation: 'itemUpdate',
+                    user: game.user.id,
+                    targetTokenId: actor.getToken()?.id,
+                    targetActorId: actor.id,
+                    targetActorUuid: actor.uuid,
+                    targetItemId: item.id,
+                    update: { 'system.quantity': quantity },
+                }))
+            ) {
+                // no GM around, fail
+                return;
+            }
         }
     }
 
@@ -1662,15 +1680,20 @@ export async function payCopperBase(actor, costInBase, costCurrency) {
             await actor.deleteEmbeddedDocuments('Item', [coinItem.id]);
         } else {
             const itemId = coinItem.id;
-            await runAsGM({
-                sourceFunction: 'actor-sheet.js handleSourceActor',
-                operation: 'deleteEmbeddedDocuments',
-                user: game.user.id,
-                targetTokenId: actor.getToken()?.id,
-                targetActorId: actor.id,
-                targetActorUuid: actor.uuid,
-                targetItemId: itemId,
-            });
+            if (
+                !(await runAsGM({
+                    sourceFunction: 'actor-sheet.js handleSourceActor',
+                    operation: 'deleteEmbeddedDocuments',
+                    user: game.user.id,
+                    targetTokenId: actor.getToken()?.id,
+                    targetActorId: actor.id,
+                    targetActorUuid: actor.uuid,
+                    targetItemId: itemId,
+                }))
+            ) {
+                //no gm, fail
+                return;
+            }
         }
     }
 
@@ -1728,16 +1751,21 @@ export async function giveCurrency(actor, copperBaseGiven) {
                 const newQuantity = quantity + count;
                 // await coinItem.update({ 'system.quantity': newQuantity });
 
-                await runAsGM({
-                    sourceFunction: 'utilities.js giveCurrency',
-                    operation: 'itemUpdate',
-                    user: game.user.id,
-                    targetTokenId: actor.getToken()?.id,
-                    targetActorId: actor.id,
-                    targetActorUuid: actor.uuid,
-                    targetItemId: coinItem.id,
-                    update: { 'system.quantity': newQuantity },
-                });
+                if (
+                    !(await runAsGM({
+                        sourceFunction: 'utilities.js giveCurrency',
+                        operation: 'itemUpdate',
+                        user: game.user.id,
+                        targetTokenId: actor.getToken()?.id,
+                        targetActorId: actor.id,
+                        targetActorUuid: actor.uuid,
+                        targetItemId: coinItem.id,
+                        update: { 'system.quantity': newQuantity },
+                    }))
+                ) {
+                    // no gm, fail
+                    return;
+                }
             } else {
                 // create coin item
                 change[currencyOrder] += Math.ceil(count);
@@ -1770,15 +1798,20 @@ export async function giveCurrency(actor, copperBaseGiven) {
             await actor.createEmbeddedDocuments('Item', currencyItems, { hideChanges: true });
         } else {
             for (const itemData of currencyItems) {
-                await runAsGM({
-                    sourceFunction: 'utilities.js giveCurrency()',
-                    operation: 'createEmbeddedDocuments',
-                    user: game.user.id,
-                    targetTokenId: actor.getToken()?.id,
-                    targetActorId: actor.id,
-                    targetActorUuid: actor.uuid,
-                    itemData,
-                });
+                if (
+                    !(await runAsGM({
+                        sourceFunction: 'utilities.js giveCurrency()',
+                        operation: 'createEmbeddedDocuments',
+                        user: game.user.id,
+                        targetTokenId: actor.getToken()?.id,
+                        targetActorId: actor.id,
+                        targetActorUuid: actor.uuid,
+                        itemData,
+                    }))
+                ) {
+                    // no gm, fail
+                    return;
+                }
             }
         }
     }
@@ -1803,6 +1836,10 @@ export async function giveCurrency(actor, copperBaseGiven) {
 export async function purchaseItem(actor, item, buy, cost, quantity = 10000, count = 0, merchant = undefined) {
     console.log('utilities.js purchaseItem', { actor, item, buy, cost, quantity, count, merchant });
 
+    if (!isGMActive()) {
+        ui.notifications.error(`ERROR: GM is not active, cannot aquire items.`);
+        return;
+    }
     async function getCount(quantity, item) {
         return ['item', 'container', 'potion', 'weapon'].includes(item.type)
             ? await dialogManager.getQuantity(
@@ -1869,7 +1906,7 @@ export async function purchaseItem(actor, item, buy, cost, quantity = 10000, cou
                 if (actor.isOwner) {
                     await actor.createEmbeddedDocuments('Item', [itemData]);
                 } else {
-                    await runAsGM({
+                    if (!await runAsGM({
                         sourceFunction: 'utilities.js purchaseItem()',
                         operation: 'createEmbeddedDocuments',
                         user: game.user.id,
@@ -1877,7 +1914,10 @@ export async function purchaseItem(actor, item, buy, cost, quantity = 10000, cou
                         targetActorId: actor.id,
                         targetActorUuid: actor.uuid,
                         itemData,
-                    });
+                    })) {
+                        // no gm, fail
+                        return;
+                    }
                 }
 
                 console.log('utilities.js purchaseItem', { itemData });
@@ -4413,7 +4453,7 @@ export async function generateRandomName(actor, tokenUuid) {
  * @param {*} item
  */
 export async function gmDropItemOnMap(scene, coords, actor, item) {
-    await runAsGM({
+    return await runAsGM({
         sourceFunction: 'utilities.js gmDropItemOnMap',
         operation: 'gmDropItemOnMap',
         user: game.user.id,

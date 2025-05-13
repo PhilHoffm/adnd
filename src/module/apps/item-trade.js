@@ -139,6 +139,10 @@ export function addTradeButton(app, html) {
     tradeButton.on('click', async function () {
         const playerConnected = game.users.some((u) => u.active && u !== game.user);
 
+        if (!utilitiesManager.isGMActive()) {
+            ui.notifications.error(`A GM must be present to allow trades`);
+            return;
+        }
         if (!playerConnected) {
             ui.notifications.warn(`No one is connected you can trade with.`);
             return;

@@ -973,8 +973,8 @@ export class ARSChangeLogView extends HandlebarsApplicationMixin(ApplicationV2) 
     static DEFAULT_OPTIONS = {
         id: 'changelog-view',
         position: {
-            width: 700,
-            height: 600,
+            width: 730,
+            height: 640,
         },
         window: {
             title: 'Change Log View',
