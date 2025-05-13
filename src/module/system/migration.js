@@ -38,31 +38,64 @@ export async function migrationChecks() {
     });
     // check if any items in world need migration
     const needItemModelMigration = game.items.some((item) => item.system.migrate === true);
-    if (needActorModelMigration) migrateActorModel();
+    if (needActorModelMigration) await migrateActorModel(game.actors, 'World');
     if (needItemModelMigration) {
-        migrateItemModel(game.items, 'World');
+        await migrateItemModel(game.items, 'World');
     }
 
+    await migrateActorsFromScenes();
     //game.packs.get('my-data-module.items').locked
     // end model migration
 
     return game.settings.set('ars', 'systemCurrentVersion', game.system.version);
 }
 
+async function migrateActorsFromScenes() {
+    if (!game.scenes.size) {
+        console.log('No world scenes found.');
+        return;
+    }
+
+    for (const scene of game.scenes) {
+        const actorList = [];
+
+        for (const tokenData of scene.tokens) {
+            const uuid = tokenData.actor?.uuid;
+            if (!uuid) continue;
+
+            const actor = await fromUuid(uuid);
+            if (!actor) continue;
+
+            const actorNeedsMigration = actor.system?.migrate === true;
+            const itemsNeedMigration = actor.items.some((i) => i.system?.migrate === true);
+
+            if (actorNeedsMigration || itemsNeedMigration) {
+                actorList.push(actor);
+            }
+        }
+
+        if (actorList.length) {
+            console.log(`Migrating actors in scene "${scene.name}" (${actorList.length} actors)`);
+            await migrateActorModel(actorList, `Scene ${scene.name}`);
+        }
+    }
+}
+
 /**
  * Migrate migrationData() fixes to database for actors
  */
-export async function migrateActorModel() {
+export async function migrateActorModel(actorList = undefined, name = '') {
     const label = 'Migrating datamodel actors';
-    ui.notifications.info('Starting migrateActorModel...', { permanent: true });
+    console.log('Starting migrateActorModel...');
 
-    const loopTotal = game.actors.size || 1;
+    // const loopTotal = actorList || 1;
+    const loopTotal = typeof actorList.size === 'number' ? actorList.size : actorList.length;
     let loopCount = 0;
     let migratedCount = 0;
 
     const progress = ui.notifications.info(label, { progress: true });
 
-    for (const actor of game.actors) {
+    for (const actor of actorList) {
         if (actor.system?.migrate) {
             migratedCount++;
             console.log(`migrateActorModel: Updating ${actor.name}...`);
@@ -76,11 +109,16 @@ export async function migrateActorModel() {
 
         loopCount++;
         const pct = Math.min((loopCount + 1.0) / loopTotal, 1.0);
-        progress.update({ pct, message: label });
+        try {
+            progress.update({ pct, message: `${name} ${label}` });
+        } catch (err) {}
     }
 
-    progress.update({ pct: 1.0, message: `${label} DONE!` });
-    ui.notifications.info(`...Completed ${migratedCount} migrateActorModel`, { permanent: true });
+    try {
+        progress.update({ pct: 1.0, message: `${name} ${label} DONE!` });
+    } catch (err) {}
+
+    console.log(`...Completed ${migratedCount} migrateActorModel`);
 }
 
 /**
@@ -88,11 +126,12 @@ export async function migrateActorModel() {
  */
 export async function migrateItemModel(itemsList, name = '') {
     const label = 'Migrating datamodel items';
-    ui.notifications.info(`Starting migrateItemModel ${name || ''}...`, { permanent: name === 'World' });
+    console.log(`Starting migrateItemModel ${name || ''}...`);
 
     const loopTotal = typeof itemsList.size === 'number' ? itemsList.size : itemsList.length;
     let loopCount = 0;
     let migratedCount = 0;
+
     const progress = ui.notifications.info(`${name || ''} ${label}`, { progress: true });
 
     for (const item of itemsList) {
@@ -100,29 +139,25 @@ export async function migrateItemModel(itemsList, name = '') {
 
         if (item.system?.migrate) {
             migratedCount++;
-            console.log(`migrateItemModel: Updating ${item.name}...`);
+            console.log(`migrateItemModel: Updating ${item.name}...`, { item });
             await item.updateSource({ 'system.migrate': false });
             await item.update(item.toObject(), { diff: false, recursive: false });
         }
 
         const pct = Math.min((loopCount + 1) / (loopTotal || 1.0), 1.0);
 
+        // console.log('migrateItemModel itemsList', { progress });
+
         try {
             progress.update({ pct, message: `${name || ''} ${label}` });
-        } catch (err) {
-            console.error(`Error updating ${name || ''} ${label}, ${item.name}: ${err.message}`);
-            ui.notifications.error(`Error updating ${name || ''} ${label}, ${item.name}: ${err.message}`);
-        }
+        } catch (err) {}
     }
 
     try {
         progress.update({ pct: 1.0, message: `${name || ''} ${label} DONE!` });
-    } catch (err) {
-        console.error(`Error updating ${name || ''} ${label}: ${err.message}`);
-        ui.notifications.error(`Error updating ${name || ''} ${label}: ${err.message}`);
-    }
+    } catch (err) {}
 
-    ui.notifications.info(`...Completed ${migratedCount} migrateItemModel`, { permanent: name === 'World' });
+    console.log(`...Completed ${migratedCount} migrateItemModel`);
 }
 
 /**
@@ -143,7 +178,7 @@ export async function migrateWorld() {
     let loopTotal = game.actors.size;
     let loopCount = 0;
     let label = 'Migrating actors';
-    console.groupCollapsed('ARS | Actor Migration');
+    console.log('ARS | Actor Migration');
     const progress = ui.notifications.info(label, { progress: true });
     for (let a of game.actors) {
         loopCount++;
@@ -168,12 +203,12 @@ export async function migrateWorld() {
         progress.update({ pct, message: label });
     }
     progress.update({ pct: 1.0, message: `${label} DONE!` });
-    console.groupEnd();
+    //console.groupEnd();
 
     // Migrate World Items
     loopTotal = game.items.size;
     loopCount = 0;
-    console.groupCollapsed('ARS | Item Migration');
+    console.log('ARS | Item Migration');
     label = 'Migrating items';
     progress = ui.notifications.info(label, { progress: true });
     for (let i of game.items) {
@@ -195,7 +230,7 @@ export async function migrateWorld() {
         progress.update({ pct, message: label });
     }
     progress.update({ pct: 1.0, message: `${label} DONE!` });
-    console.groupEnd();
+    // //console.groupEnd();
     // // Migrate World Macros
     // for (const m of game.macros) {
     //     try {
@@ -213,7 +248,7 @@ export async function migrateWorld() {
     // Migrate Actor Override Tokens
     loopTotal = game.items.size;
     loopCount = 0;
-    console.groupCollapsed('ARS | Scene Migration');
+    console.log('ARS | Scene Migration');
     label = 'Migrating scenes';
     progress = ui.notifications.info(label, { progress: true });
     for (let s of game.scenes) {
@@ -237,13 +272,13 @@ export async function migrateWorld() {
         progress.update({ pct, message: label });
     }
     progress.update({ pct: 1.0, message: `${label} DONE!` });
-    console.groupEnd();
+    //console.groupEnd();
     // Migrate World Compendium Packs
     loopTotal = game.items.size;
     loopCount = 0;
     label = 'Migrating world packs';
     progress = ui.notifications.info(label, { progress: true });
-    console.groupCollapsed('ARS | Pack Migration');
+    console.log('ARS | Pack Migration');
     for (let p of game.packs) {
         loopCount++;
         if (p.metadata.packageType !== 'world') continue;
@@ -255,7 +290,7 @@ export async function migrateWorld() {
         progress.update({ pct, message: label });
     }
     progress.update({ pct: 1.0, message: `${label} DONE!` });
-    console.groupEnd();
+    //console.groupEnd();
     // Set the migration as complete
     console.log('migration.js migrationChecks UPDATING COMPLETE');
     game.settings.set('ars', 'systemCurrentVersion', game.system.version);

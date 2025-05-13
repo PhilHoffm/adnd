@@ -380,16 +380,16 @@ export default function () {
     });
 
     Hooks.on('renderActorDirectory', (app, html, data, options) => {
-        console.log('hooks.js renderActorDirectory', { app, html, data, options });
+        // console.log('hooks.js renderActorDirectory', { app, html, data, options });
         ARSActorBrowserManager.addActorBrowserButton(app, html);
         ImportManager.addImportActorButton(app, html);
     });
     Hooks.on('renderItemDirectory', (app, html, data, options) => {
-        console.log('hooks.js renderItemDirectory', { app, html, data, options });
+        // console.log('hooks.js renderItemDirectory', { app, html, data, options });
         ARSItemBrowserManager.addItemBrowserButton(app, html);
     });
     Hooks.on('renderRollTableDirectory', (app, html, data, options) => {
-        console.log('hooks.js renderRollTableDirectory', { app, html, data, options });
+        // console.log('hooks.js renderRollTableDirectory', { app, html, data, options });
         ImportManager.addImportTableButton(app, html);
     });
 

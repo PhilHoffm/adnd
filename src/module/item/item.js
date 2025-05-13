@@ -35,22 +35,27 @@ export class ARSItem extends Item {
         power: 'systems/ars/templates/chat/parts/chatCard-power.hbs',
     };
 
+    // migrateSystemData() {
+    //     console.log('ARSItem.js migrateSystemData', this);
+    //     super.migrateSystemData();
+    // }
+
     /**@override */
     async _onUpdate(data, options, id) {
-        // console.log('item.js _onUpdate', { data, options, id });
         await super._onUpdate(data, options, id);
         if (game.user.id !== id) return;
 
         if (game.user.isDM) {
-            // console.log('hooks.js updateItem', { item, context, diff, id });
             if (
                 this.actor &&
                 (data?.system?.attributes?.hasOwnProperty('identified') || data?.system?.hasOwnProperty('location'))
             ) {
-                // console.warn("changes include identified state");
                 const token = this.actor.getToken();
-                if (token) {
-                    await token.object.updateAuras();
+                const scene = token?.scene;
+
+                // Only update auras if token is on the active scene
+                if (token && scene?.id === game.scenes.active?.id) {
+                    await token.object?.updateAuras();
                     await token.checkForAuras();
                 }
             }

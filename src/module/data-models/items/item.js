@@ -19,7 +19,7 @@ export class itemDataSchema extends arsBaseDataModel {
         };
     }
 
-    static migrateData(data) {
+    static migrateData(source) {
         const legacyMap = {
             Alchemical: 'alchemical',
             Ammunition: 'ammunition',
@@ -45,25 +45,17 @@ export class itemDataSchema extends arsBaseDataModel {
             'No-Drop': 'noDrop',
         };
 
-        // super.migrateData(data);
-        const attrs = data.attributes;
-
-        // console.log('itemDataSchema migrateData attributes', { data, attrs });
-
+        const attrs = source.attributes;
         if (!attrs) return;
 
-        if (legacyMap[attrs.type]) {
-            const current = attrs.type;
-            attrs.type = legacyMap[attrs.type];
-            data.migrate = true;
-            console.log(`itemDataSchema migrateData attributes.type from ${current} to ${attrs.type}`);
-        }
-
-        if (legacyMap[attrs.subtype]) {
-            const current = attrs.subtype;
-            attrs.subtype = legacyMap[attrs.subtype];
-            data.migrate = true;
-            console.log(`itemDataSchema migrateData attributes.subtype from ${current} to ${attrs.subtype}`);
+        for (const key of ['type', 'subtype']) {
+            const legacyValue = attrs[key];
+            const mapped = legacyMap[legacyValue?.trim?.()];
+            if (mapped) {
+                console.log(`itemDataSchema migrateData attributes.${key} from ${legacyValue} to ${mapped}`, { source });
+                attrs[key] = mapped;
+                source.migrate = true;
+            }
         }
     }
 }
