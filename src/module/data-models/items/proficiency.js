@@ -2,6 +2,7 @@ import { itemDataSchema } from './item.js';
 export default class ARSItemProficiency extends itemDataSchema {
     /** @inheritdoc */
     static migrateData(source) {
+        super.migrateData(source);
         // console.log('ARSItemProficiency migrateData', { source }, source?.proficiencies?.cost, source?.cost);
         // if ('cost' in source && (source.proficiencies?.cost == undefined || source.proficiencies?.cost == null)) {
         if (source?.cost && source.proficiencies) {

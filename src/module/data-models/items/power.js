@@ -38,8 +38,10 @@ export default class ARSItemPower extends itemDataSchema {
             }),
         });
 
-        // console.log(`==================== ARSItemPower Schema ======================: ${schema}`);
-
         return schema;
+    }
+
+    static migrateData(source) {
+        super.migrateData(source);
     }
 }

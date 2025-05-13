@@ -13,4 +13,8 @@ export default class ARSItemRace extends itemDataSchema {
             // type: new fields.StringField(),
         });
     }
+
+    static migrateData(source) {
+        super.migrateData(source);
+    }
 }

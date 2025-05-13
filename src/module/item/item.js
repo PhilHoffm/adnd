@@ -91,7 +91,7 @@ export class ARSItem extends Item {
             // detect actual description by scrubbing html/whitespace
             const node = document.createElement('div');
             node.innerHTML = this.system.description;
-            const desc = (node.textContent || '').replace(/\s/g, '');
+            const desc = (node?.textContent || '').replace(/\s/g, '');
             this.hasDescription = false;
             if (desc != '') {
                 this.hasDescription = true;

@@ -165,6 +165,29 @@
                                 {{ checked actor.system.market.canBuy }} />
                         </div>
                     </div>
+                    <!-- New: Select item types merchant can buy -->
+                    <div class="form-group">
+                        <label>{{localize "ARS.market.canBuy"}}: Inventory Types</label>
+                        <div class="flexrow">
+                            {{log "itemTypes" itemTypes}}
+                            {{#if (eq itemTypes.length 0)}}
+                                <div class="no-item-types">{{localize "ARS.market.noItemTypes"}}</div>
+                            {{/if}}
+                            {{#if (gt itemTypes.length 0)}}
+                                <div class="item-types">
+                                    {{#each itemTypes as |label key|}}
+                                        <div class="form-group">
+                                            <label>
+                                                <input type="checkbox" name="itemTypes" value="{{key}}"
+                                                    {{#if (includes ../selectedTypes key)}}checked{{/if}} />
+                                                {{label}}
+                                            </label>
+                                        </div>
+                                    {{/each}}
+                                </div>
+                            {{/if}}
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>

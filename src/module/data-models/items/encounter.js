@@ -27,10 +27,10 @@ export default class ARSItemEncounter extends itemDataSchema {
         });
     }
 
-    /** @inheritdoc */
     static migrateData(source) {
-        // console.log('ARSItemEncounter migratePropertiesData', { source });
+        super.migrateData(source);        
     }
+
 }
 
 /**

@@ -24,4 +24,8 @@ export default class ARSItemSpell extends itemDataSchema {
             save: new fields.StringField({ initial: '', default: '' }),
         });
     }
+
+    static migrateData(source) {
+        super.migrateData(source);
+    }
 }

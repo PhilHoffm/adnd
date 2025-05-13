@@ -1,14 +1,7 @@
 import { itemDataSchema, itemSoundSchema, itemCostSchema } from './item.js';
 export default class ARSItemWeapon extends itemDataSchema {
     static migrateData(source) {
-        // console.log('ARSItemWeapon migrateData', { source });
-        //TODO: move weaponstyle to attack.weaponstyle
-        // if (source.weaponstyle) {
-        //     console.log('ARSItemWeapon migrateData source.attack.weaponstyle', { source }, source.weaponstyle);
-        //     source.attack.weaponstyle = source.weaponstyle;
-        //     delete source.weaponstyle;
-        //     source.migrate = true;
-        // }
+        super.migrateData(source);
     }
 
     /** @inheritDoc */

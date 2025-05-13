@@ -39,7 +39,9 @@ export async function migrationChecks() {
     // check if any items in world need migration
     const needItemModelMigration = game.items.some((item) => item.system.migrate === true);
     if (needActorModelMigration) migrateActorModel();
-    if (needItemModelMigration) migrateItemModel(game.items, 'World');
+    if (needItemModelMigration) {
+        migrateItemModel(game.items, 'World');
+    }
 
     //game.packs.get('my-data-module.items').locked
     // end model migration
@@ -50,54 +52,79 @@ export async function migrationChecks() {
 /**
  * Migrate migrationData() fixes to database for actors
  */
-async function migrateActorModel() {
+export async function migrateActorModel() {
     const label = 'Migrating datamodel actors';
     ui.notifications.info('Starting migrateActorModel...', { permanent: true });
-    let loopTotal = game.actors.size;
+
+    const loopTotal = game.actors.size || 1;
     let loopCount = 0;
-    let count = 0;
+    let migratedCount = 0;
+
     const progress = ui.notifications.info(label, { progress: true });
+
     for (const actor of game.actors) {
-        if (actor.system.migrate) {
-            count++;
+        if (actor.system?.migrate) {
+            migratedCount++;
             console.log(`migrateActorModel: Updating ${actor.name}...`);
             await actor.updateSource({ 'system.migrate': false });
             await actor.update(actor.toObject(), { diff: false, recursive: false });
         }
-        if (actor.items && actor.items.contents.some((item) => item.system.migrate === true))
-            migrateItemModel(actor.items, actor.name);
 
-        const pct = Math.min((loopCount + 1) / loopTotal, 1.0);
+        if (actor.items?.contents?.some((item) => item.system?.migrate === true)) {
+            await migrateItemModel(actor.items, actor.name);
+        }
+
+        loopCount++;
+        const pct = Math.min((loopCount + 1.0) / loopTotal, 1.0);
         progress.update({ pct, message: label });
     }
+
     progress.update({ pct: 1.0, message: `${label} DONE!` });
-    ui.notifications.info(`...Completed ${count} migrateActorModel`, { permanent: true });
+    ui.notifications.info(`...Completed ${migratedCount} migrateActorModel`, { permanent: true });
 }
+
 /**
  * Migrate migrationData() fixes to database for items
  */
-async function migrateItemModel(itemsList, name = '') {
+export async function migrateItemModel(itemsList, name = '') {
     const label = 'Migrating datamodel items';
-    ui.notifications.info(`Starting migrateItemModel ${name ? name : ''}...`, { permanent: name == 'World' });
-    let loopTotal = itemsList.length;
+    ui.notifications.info(`Starting migrateItemModel ${name || ''}...`, { permanent: name === 'World' });
+
+    const loopTotal = typeof itemsList.size === 'number' ? itemsList.size : itemsList.length;
     let loopCount = 0;
-    let count = 0;
-    const progress = ui.notifications.info(label, { progress: true });
+    let migratedCount = 0;
+    const progress = ui.notifications.info(`${name || ''} ${label}`, { progress: true });
 
     for (const item of itemsList) {
         loopCount++;
-        if (item.system.migrate) {
-            count++;
+
+        if (item.system?.migrate) {
+            migratedCount++;
             console.log(`migrateItemModel: Updating ${item.name}...`);
             await item.updateSource({ 'system.migrate': false });
             await item.update(item.toObject(), { diff: false, recursive: false });
         }
-        const pct = Math.min((loopCount + 1) / loopTotal, 1.0);
-        progress.update({ pct, message: label });
+
+        const pct = Math.min((loopCount + 1) / (loopTotal || 1.0), 1.0);
+
+        try {
+            progress.update({ pct, message: `${name || ''} ${label}` });
+        } catch (err) {
+            console.error(`Error updating ${name || ''} ${label}, ${item.name}: ${err.message}`);
+            ui.notifications.error(`Error updating ${name || ''} ${label}, ${item.name}: ${err.message}`);
+        }
     }
-    progress.update({ pct: 1.0, message: `${label} DONE!` });
-    ui.notifications.info(`...Completed ${count} migrateItemModel`, { permanent: name == 'World' });
+
+    try {
+        progress.update({ pct: 1.0, message: `${name || ''} ${label} DONE!` });
+    } catch (err) {
+        console.error(`Error updating ${name || ''} ${label}: ${err.message}`);
+        ui.notifications.error(`Error updating ${name || ''} ${label}: ${err.message}`);
+    }
+
+    ui.notifications.info(`...Completed ${migratedCount} migrateItemModel`, { permanent: name === 'World' });
 }
+
 /**
  *
  * Migrate all world data
@@ -135,7 +162,9 @@ export async function migrateWorld() {
             err.message = `Failed system migration for Actor ${a.name}: ${err.message}`;
             console.error(err);
         }
-        const pct = Math.min((loopCount + 1) / loopTotal, 1.0);
+        let pct = Math.min((loopCount + 1) / loopTotal, 1.0);
+        if (Number.isNaN(pct)) pct = 1.0;
+
         progress.update({ pct, message: label });
     }
     progress.update({ pct: 1.0, message: `${label} DONE!` });
@@ -160,7 +189,9 @@ export async function migrateWorld() {
             err.message = `Failed system migration for Item ${i.name}: ${err.message}`;
             console.error(err);
         }
-        const pct = Math.min((loopCount + 1) / loopTotal, 1.0);
+        let pct = Math.min((loopCount + 1) / loopTotal, 1.0);
+        if (Number.isNaN(pct)) pct = 1.0;
+
         progress.update({ pct, message: label });
     }
     progress.update({ pct: 1.0, message: `${label} DONE!` });
@@ -200,7 +231,9 @@ export async function migrateWorld() {
             err.message = `Failed system migration for Scene ${s.name}: ${err.message}`;
             console.error(err);
         }
-        const pct = Math.min((loopCount + 1) / loopTotal, 1.0);
+        let pct = Math.min((loopCount + 1) / loopTotal, 1.0);
+        if (Number.isNaN(pct)) pct = 1.0;
+
         progress.update({ pct, message: label });
     }
     progress.update({ pct: 1.0, message: `${label} DONE!` });
@@ -216,7 +249,9 @@ export async function migrateWorld() {
         if (p.metadata.packageType !== 'world') continue;
         if (!['Actor', 'Item', 'Scene'].includes(p.documentName)) continue;
         await migrateCompendium(p);
-        const pct = Math.min((loopCount + 1) / loopTotal, 1.0);
+        let pct = Math.min((loopCount + 1) / loopTotal, 1.0);
+        if (Number.isNaN(pct)) pct = 1.0;
+
         progress.update({ pct, message: label });
     }
     progress.update({ pct: 1.0, message: `${label} DONE!` });

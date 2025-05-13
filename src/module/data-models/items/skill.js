@@ -26,4 +26,8 @@ export default class ARSItemSkill extends itemDataSchema {
             }),
         });
     }
+
+    static migrateData(source) {
+        super.migrateData(source);
+    }
 }

@@ -12,4 +12,7 @@ export default class ARSItemBackground extends itemDataSchema {
             // type: new fields.StringField(),
         });
     }
+    static migrateData(source) {
+        super.migrateData(source);
+    }
 }

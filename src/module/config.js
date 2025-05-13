@@ -2776,28 +2776,7 @@ ARS.currencyWeight = {
     1: 10,
     2: 50,
 };
-// ARS.itemTypes = [
-//     'Alchemical',
-//     'Ammunition',
-//     'Animal',
-//     'Art',
-//     'Clothing',
-//     'Daily Food and Lodging',
-//     'Equipment Packs',
-//     'Gear',
-//     'Gem',
-//     'Jewelry',
-//     'Provisions',
-//     'Scroll',
-//     'Service',
-//     'Herb or Spice',
-//     'Tack and Harness',
-//     'Tool',
-//     'Transport',
-//     'Other',
-//     'No-Drop',
-// ];
-ARS.itemTypes = {
+ARS.itemTypes_legacy = {
     Alchemical: 'Alchemical',
     Ammunition: 'Ammunition',
     Animal: 'Animal',
@@ -2820,6 +2799,31 @@ ARS.itemTypes = {
     Transport: 'Transport',
     Other: 'Other',
     'No-Drop': 'No-Drop',
+};
+
+ARS.itemTypes = {
+    alchemical: 'Alchemical',
+    ammunition: 'Ammunition',
+    animal: 'Animal',
+    art: 'Art',
+    bracer: 'Bracer',
+    cloak: 'Cloak',
+    clothing: 'Clothing',
+    dailyFoodLodging: 'Daily Food and Lodging',
+    equipmentPacks: 'Equipment Packs',
+    gear: 'Gear',
+    gem: 'Gem',
+    jewelry: 'Jewelry',
+    provisions: 'Provisions',
+    ring: 'Ring',
+    scroll: 'Scroll',
+    service: 'Service',
+    herbOrSpice: 'Herb or Spice',
+    tackAndHarness: 'Tack and Harness',
+    tool: 'Tool',
+    transport: 'Transport',
+    other: 'Other',
+    noDrop: 'No-Drop',
 };
 
 // ARS.itemRarityTypes = ['Common', 'Uncommon', 'Rare', 'Very Rare', 'Unique', 'Other'];

@@ -1,6 +1,7 @@
 import { itemDataSchema, itemCostSchema } from './item.js';
 export default class ARSItemArmor extends itemDataSchema {
     static migrateData(source) {
+        super.migrateData(source);
         // console.log('ARSItemArmor migrateData', { source });
         //TODO: move armorstyle to attack.armorstyle
         // if (source.armorstyle) {

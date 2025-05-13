@@ -98,9 +98,30 @@ export class ARSMerchantSheet extends foundry.appv1.sheets.ActorSheet {
             this.customer.actor.inventoryCarried,
             this.actor.system.markup.buy
         );
+
+        // Add all ARS item types for the buyTypes selector
+        // context.itemTypes = game.ars.config.itemTypes;
+        context.itemTypes = Object.entries(game.ars.config.itemTypes).map(([key, label]) => ({ key, label }));
+        // Ensure buyTypes is always an array
+        if (!Array.isArray(context.actor.system.market.buyTypes)) {
+            context.actor.system.market.buyTypes = [];
+        }
+
         context.playerItems = this.playerItems;
         return context;
     }
+
+    // async _updateObject(event, formData) {
+    //     // Convert buyTypes checkboxes to array
+    //     if (Array.isArray(formData['system.market.buyTypes'])) {
+    //         // already array
+    //     } else if (formData['system.market.buyTypes']) {
+    //         formData['system.market.buyTypes'] = [formData['system.market.buyTypes']];
+    //     } else {
+    //         formData['system.market.buyTypes'] = [];
+    //     }
+    //     await this.object.update(formData);
+    // }
 
     /**
      *

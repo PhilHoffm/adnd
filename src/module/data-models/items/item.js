@@ -18,6 +18,54 @@ export class itemDataSchema extends arsBaseDataModel {
             actionGroups: new fields.ArrayField(new fields.ObjectField(), { required: true }),
         };
     }
+
+    static migrateData(data) {
+        const legacyMap = {
+            Alchemical: 'alchemical',
+            Ammunition: 'ammunition',
+            Animal: 'animal',
+            Art: 'art',
+            Bracer: 'bracer',
+            Cloak: 'cloak',
+            Clothing: 'clothing',
+            'Daily Food and Lodging': 'dailyFoodLodging',
+            'Equipment Packs': 'equipmentPacks',
+            Gear: 'gear',
+            Gem: 'gem',
+            Jewelry: 'jewelry',
+            Provisions: 'provisions',
+            Ring: 'ring',
+            Scroll: 'scroll',
+            Service: 'service',
+            'Herb or Spice': 'herbOrSpice',
+            'Tack and Harness': 'tackAndHarness',
+            Tool: 'tool',
+            Transport: 'transport',
+            Other: 'other',
+            'No-Drop': 'noDrop',
+        };
+
+        // super.migrateData(data);
+        const attrs = data.attributes;
+
+        // console.log('itemDataSchema migrateData attributes', { data, attrs });
+
+        if (!attrs) return;
+
+        if (legacyMap[attrs.type]) {
+            const current = attrs.type;
+            attrs.type = legacyMap[attrs.type];
+            data.migrate = true;
+            console.log(`itemDataSchema migrateData attributes.type from ${current} to ${attrs.type}`);
+        }
+
+        if (legacyMap[attrs.subtype]) {
+            const current = attrs.subtype;
+            attrs.subtype = legacyMap[attrs.subtype];
+            data.migrate = true;
+            console.log(`itemDataSchema migrateData attributes.subtype from ${current} to ${attrs.subtype}`);
+        }
+    }
 }
 /**
  * Schema for a item with a itemList (contained) items

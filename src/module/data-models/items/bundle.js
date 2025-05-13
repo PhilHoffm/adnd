@@ -8,4 +8,8 @@ export default class ARSItemBundle extends itemDataSchema {
             ...currencyDataSchema.defineSchema(),
         });
     }
+
+    static migrateData(source) {
+        super.migrateData(source);
+    }
 }

@@ -7,4 +7,8 @@ export default class ARSItemCurrency extends itemDataSchema {
             ...itemCostSchema.defineSchema(),
         });
     }
+
+    static migrateData(source) {
+        super.migrateData(source);
+    }
 }
