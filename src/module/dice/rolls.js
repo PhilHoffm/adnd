@@ -1371,7 +1371,7 @@ export class ARSRollSkill extends ARSRollCombat {
         this.skill = skill;
         if (skill) {
             this.abilityCheck = skill.system.features.ability !== 'none';
-            this.safekey = utilitiesManager.safeKey(skill.name);
+            this.safekey = utilitiesManager.safeKey(skill.name).toLowerCase();
             this.checkTarget = this.abilityCheck
                 ? this.actor.system.abilities[skill.system.features.ability].value
                 : skill.system.features.target;
@@ -1459,7 +1459,7 @@ export class ARSRollSkill extends ARSRollCombat {
         let checkNameFormulaValue;
         const tokenRollData = this.actor.getRollData();
         if (this.actor.system.mods.skill?.[this.safekey]) {
-            bonusFormula.push(`@${this.safekey}`);
+            bonusFormula.push(`@${this.safekey.toLowerCase()}`);
             checkNameFormulaValue = utilitiesManager.evaluateFormulaValueSync(
                 this.actor.system.mods.skill?.[this.safekey],
                 tokenRollData
@@ -1720,7 +1720,7 @@ export class ARSRollPower extends ARSRollCombat {
         this.power = power;
         if (power) {
             this.abilityCheck = power.system.ability !== 'none';
-            this.safekey = utilitiesManager.safeKey(power.name);
+            this.safekey = utilitiesManager.safeKey(power.name).toLowerCase();
 
             // get the power score by adding the target ability to the modifier for the power
             const abilityScore = this.actor.system.abilities[this.power.system.ability].value || 0;
