@@ -121,10 +121,16 @@ th.npc-data-label {
     .merchant-information {
         font-size: 1.5em;
     }
-    .item-quantity-control {
+    .item-image {
         margin: auto;
+    }
+    .item-quantity-control {
+        // margin: auto;
         border: 1px inset rgb(184, 184, 184);
         border-radius: 5px;
+        width: 4em;
+        margin-left: 0.5em;
+        // align-content: center;
     }
 
     .outlined-text {

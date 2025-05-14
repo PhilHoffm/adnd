@@ -67,7 +67,7 @@
                                     <div class="item-sellable rollable">
                                         {{entry.item.name}}
                                     </div>
-                                    <div style="margin:auto;">
+                                    <div>
                                         {{entry.cost}} {{entry.item.system.cost.currency}}
                                     </div>
                                     {{#if @root.isGM}}
@@ -75,8 +75,8 @@
                                             {{entry.item.system.quantity}}
                                         </div>
                                     {{/if}}
-                                    <div style="margin:auto;" class="merchant-controls"><a data-tooltip="Buy"
-                                            class="item-buy"><i class="fa-solid fa-coins"></i></a>{{#if @root.isGM}}
+                                    <div class="merchant-controls"><a data-tooltip="Buy" class="item-buy"><i
+                                                class="fa-solid fa-coins"></i></a>{{#if @root.isGM}}
                                             <a data-tooltip="Take" class="item-take"><i
                                                     class="fas fa-hand-paper"></i></a>
                                             <a data-tooltip="Remove" class="item-remove"><i
@@ -105,7 +105,7 @@
                                     <div class="item-sellable rollable">
                                         {{entry.item.name}}
                                     </div>
-                                    <div style="margin:auto;">
+                                    <div>
                                         {{entry.cost}} {{entry.item.system.cost.currency}}
                                     </div>
                                     {{#if @root.isGM}}
@@ -113,8 +113,8 @@
                                             {{entry.item.system.quantity}}
                                         </div>
                                     {{/if}}
-                                    <div style="margin:auto;" class="merchant-controls"><a data-tooltip="Sell"
-                                            class="item-sell"><i class="fa-solid fa-coins"></i></a>
+                                    <div class="merchant-controls"><a data-tooltip="Sell" class="item-sell"><i
+                                                class="fa-solid fa-coins"></i></a>
                                         {{!-- {{#if @root.isGM}}
                                             <a data-tooltip="Take" class="item-take"><i
                                                     class="fas fa-hand-paper"></i></a>
@@ -165,29 +165,65 @@
                                 {{ checked actor.system.market.canBuy }} />
                         </div>
                     </div>
-                    <!-- New: Select item types merchant can buy -->
-                    <div class="form-group">
-                        <label>{{localize "ARS.market.canBuy"}}: Inventory Types</label>
-                        <div class="flexrow">
-                            {{log "itemTypes" itemTypes}}
-                            {{#if (eq itemTypes.length 0)}}
-                                <div class="no-item-types">{{localize "ARS.market.noItemTypes"}}</div>
-                            {{/if}}
-                            {{#if (gt itemTypes.length 0)}}
-                                <div class="item-types">
+
+
+
+                    <div class="form-group flexrow">
+
+                        {{!-- Sell Types Column --}}
+                        <div class="market-column">
+                            {{!-- <label for="itemTypeSelectSell">{{localize "ARS.market.canSell"}}</label> --}}
+                            <div class="flexrow">
+                                <select id="itemTypeSelectSell" class="item-type-select-sell" name="itemTypeSelectSell">
                                     {{#each itemTypes as |label key|}}
-                                        <div class="form-group">
-                                            <label>
-                                                <input type="checkbox" name="itemTypes" value="{{key}}"
-                                                    {{#if (includes ../selectedTypes key)}}checked{{/if}} />
-                                                {{label}}
-                                            </label>
-                                        </div>
+                                        {{#unless (arrayIncludes ../actor.system.market.sellTypes key)}}
+                                            <option value="{{key}}">{{label}}</option>
+                                        {{/unless}}
                                     {{/each}}
-                                </div>
-                            {{/if}}
+                                </select>
+                                <button type="button" class="add-sell-type"><i class="fas fa-plus"></i> Add</button>
+                            </div>
+
+                            <div class="sell-types-list">
+                                {{#each actor.system.market.sellTypes as |key|}}
+                                    <div class="buy-type-row" data-key="{{key}}">
+                                        <span class="buy-type-label">{{lookup ../itemTypes key}}</span>
+                                        <button type="button" class="remove-sell-type"><i
+                                                class="fas fa-times"></i></button>
+                                    </div>
+                                {{/each}}
+                            </div>
                         </div>
+
+                        {{!-- Buy Types Column --}}
+                        <div class="market-column">
+                            {{!-- <label for="itemTypeSelect">{{localize "ARS.market.canBuy"}}</label> --}}
+                            <div class="flexrow">
+                                <select id="itemTypeSelect" class="item-type-select" name="itemTypeSelect">
+                                    {{#each itemTypes as |label key|}}
+                                        {{#unless (arrayIncludes ../actor.system.market.buyTypes key)}}
+                                            <option value="{{key}}">{{label}}</option>
+                                        {{/unless}}
+                                    {{/each}}
+                                </select>
+                                <button type="button" class="add-buy-type"><i class="fas fa-plus"></i> Add</button>
+                            </div>
+
+                            <div class="buy-types-list">
+                                {{#each actor.system.market.buyTypes as |key|}}
+                                    <div class="buy-type-row" data-key="{{key}}">
+                                        <span class="buy-type-label">{{lookup ../itemTypes key}}</span>
+                                        <button type="button" class="remove-buy-type"><i
+                                                class="fas fa-times"></i></button>
+                                    </div>
+                                {{/each}}
+                            </div>
+                        </div>
+
                     </div>
+
+
+
                 </div>
             </div>
         </section>

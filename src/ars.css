@@ -907,7 +907,8 @@ Customized flex*
 
 .character .tab-item,
 .npc .tab-item,
-.lootable .tab-item {
+.lootable .tab-item,
+.merchant .tab-item {
   display: inline-block;
   text-align: center;
   text-decoration: none;
@@ -915,18 +916,21 @@ Customized flex*
 }
 .character .tab-item .icon-text-container,
 .npc .tab-item .icon-text-container,
-.lootable .tab-item .icon-text-container {
+.lootable .tab-item .icon-text-container,
+.merchant .tab-item .icon-text-container {
   display: inline-block;
   text-align: center;
 }
 .character .tab-item .fas,
 .npc .tab-item .fas,
-.lootable .tab-item .fas {
+.lootable .tab-item .fas,
+.merchant .tab-item .fas {
   display: block;
 }
 .character .npc-header-fields,
 .npc .npc-header-fields,
-.lootable .npc-header-fields {
+.lootable .npc-header-fields,
+.merchant .npc-header-fields {
   display: flex;
   /* Use flexbox to align items horizontally */
   align-items: center;
@@ -936,7 +940,8 @@ Customized flex*
 }
 .character .generate-random-name i,
 .npc .generate-random-name i,
-.lootable .generate-random-name i {
+.lootable .generate-random-name i,
+.merchant .generate-random-name i {
   white-space: nowrap;
   /* Ensure the icon never wraps */
   font-size: 1rem;
@@ -948,7 +953,8 @@ Customized flex*
 }
 .character .actorname,
 .npc .actorname,
-.lootable .actorname {
+.lootable .actorname,
+.merchant .actorname {
   font-size: 2em;
   flex: 1;
   /* Make input take all available space */
@@ -957,17 +963,20 @@ Customized flex*
 }
 .character .race-background-block .itemsbytype-align-title,
 .npc .race-background-block .itemsbytype-align-title,
-.lootable .race-background-block .itemsbytype-align-title {
+.lootable .race-background-block .itemsbytype-align-title,
+.merchant .race-background-block .itemsbytype-align-title {
   text-align: center;
 }
 .character .actor-titles.center,
 .npc .actor-titles.center,
-.lootable .actor-titles.center {
+.lootable .actor-titles.center,
+.merchant .actor-titles.center {
   text-align: center;
 }
 .character .actor-titles,
 .npc .actor-titles,
-.lootable .actor-titles {
+.lootable .actor-titles,
+.merchant .actor-titles {
   list-style: none;
   margin: 0px;
   padding: 3px;
@@ -976,13 +985,15 @@ Customized flex*
 }
 .character .actor-titles .actor-header,
 .npc .actor-titles .actor-header,
-.lootable .actor-titles .actor-header {
+.lootable .actor-titles .actor-header,
+.merchant .actor-titles .actor-header {
   font-weight: bold;
   background-color: rgba(0, 0, 0, 0.25);
 }
 .character .actor-titles .actor-image,
 .npc .actor-titles .actor-image,
-.lootable .actor-titles .actor-image {
+.lootable .actor-titles .actor-image,
+.merchant .actor-titles .actor-image {
   flex: 0 0 24px;
   height: 24px;
   background-size: 24px;
@@ -992,7 +1003,8 @@ Customized flex*
 }
 .character .actor-titles .actor,
 .npc .actor-titles .actor,
-.lootable .actor-titles .actor {
+.lootable .actor-titles .actor,
+.merchant .actor-titles .actor {
   height: 25px;
   line-height: 24px;
   padding: 1px 0;
@@ -1000,7 +1012,8 @@ Customized flex*
 }
 .character .actor-titles .actor .actor-name,
 .npc .actor-titles .actor .actor-name,
-.lootable .actor-titles .actor .actor-name {
+.lootable .actor-titles .actor .actor-name,
+.merchant .actor-titles .actor .actor-name {
   flex: 2;
   margin: 0;
   overflow: hidden;
@@ -1011,36 +1024,54 @@ Customized flex*
 }
 .character .share-looted-coins,
 .npc .share-looted-coins,
-.lootable .share-looted-coins {
+.lootable .share-looted-coins,
+.merchant .share-looted-coins {
   text-align: center;
   font-size: 1.02em;
 }
 .character .actor-lootable-portrait,
 .npc .actor-lootable-portrait,
-.lootable .actor-lootable-portrait {
+.lootable .actor-lootable-portrait,
+.merchant .actor-lootable-portrait {
   flex: 0 0 64px;
 }
 .character .currency .coin-value,
 .npc .currency .coin-value,
-.lootable .currency .coin-value {
+.lootable .currency .coin-value,
+.merchant .currency .coin-value {
   flex-grow: 3;
   text-align: center;
   font-size: 1.5em;
 }
 .character .currency .control,
 .npc .currency .control,
-.lootable .currency .control {
+.lootable .currency .control,
+.merchant .currency .control {
   flex-shrink: 2;
 }
 .character .currency .coin-type,
 .npc .currency .coin-type,
-.lootable .currency .coin-type {
+.lootable .currency .coin-type,
+.merchant .currency .coin-type {
   flex-shrink: 1;
 }
 
+.item-sheet,
+.action-sheet,
+.npc-sheet,
+.merchant-sheet,
+.character-sheet {
+  /* Tighten spacing inside the form group for both buy and sell selects */
+  /* Make both Add buttons visually match the select */
+  /* Shared styles for both buy and sell lists */
+  /* Shared item row layout */
+  /* Shared label styling */
+  /* Shared remove button styling for both */
+}
 .item-sheet .general-properties-column,
 .action-sheet .general-properties-column,
 .npc-sheet .general-properties-column,
+.merchant-sheet .general-properties-column,
 .character-sheet .general-properties-column {
   display: flex;
   flex-direction: row;
@@ -1053,6 +1084,7 @@ Customized flex*
 .item-sheet .general-properties-column .flexrow,
 .action-sheet .general-properties-column .flexrow,
 .npc-sheet .general-properties-column .flexrow,
+.merchant-sheet .general-properties-column .flexrow,
 .character-sheet .general-properties-column .flexrow {
   flex: 1 1 100px;
   /* Adjust this value based on desired number of columns / item width */
@@ -1067,14 +1099,120 @@ Customized flex*
 .item-sheet .general-properties-column .flexrow input,
 .action-sheet .general-properties-column .flexrow input,
 .npc-sheet .general-properties-column .flexrow input,
+.merchant-sheet .general-properties-column .flexrow input,
 .character-sheet .general-properties-column .flexrow input {
   border: none;
 }
 .item-sheet .general-properties-column .flexrow .general-properties-controls,
 .action-sheet .general-properties-column .flexrow .general-properties-controls,
 .npc-sheet .general-properties-column .flexrow .general-properties-controls,
+.merchant-sheet .general-properties-column .flexrow .general-properties-controls,
 .character-sheet .general-properties-column .flexrow .general-properties-controls {
   font-size: 1.5em;
+}
+.item-sheet .market-column,
+.action-sheet .market-column,
+.npc-sheet .market-column,
+.merchant-sheet .market-column,
+.character-sheet .market-column {
+  flex: 1;
+  padding: 0 0.5em;
+  display: flex;
+  flex-direction: column;
+}
+.item-sheet .form-group select.item-type-select,
+.item-sheet .form-group select.item-type-select-sell,
+.action-sheet .form-group select.item-type-select,
+.action-sheet .form-group select.item-type-select-sell,
+.npc-sheet .form-group select.item-type-select,
+.npc-sheet .form-group select.item-type-select-sell,
+.merchant-sheet .form-group select.item-type-select,
+.merchant-sheet .form-group select.item-type-select-sell,
+.character-sheet .form-group select.item-type-select,
+.character-sheet .form-group select.item-type-select-sell {
+  font-size: 0.85em;
+  padding: 2px 4px;
+  height: auto;
+  line-height: 1.2;
+}
+.item-sheet .add-buy-type,
+.item-sheet .add-sell-type,
+.action-sheet .add-buy-type,
+.action-sheet .add-sell-type,
+.npc-sheet .add-buy-type,
+.npc-sheet .add-sell-type,
+.merchant-sheet .add-buy-type,
+.merchant-sheet .add-sell-type,
+.character-sheet .add-buy-type,
+.character-sheet .add-sell-type {
+  margin-left: 0.5em;
+  font-size: 0.85em;
+  height: auto;
+  line-height: 1;
+}
+.item-sheet .buy-types-list,
+.item-sheet .sell-types-list,
+.action-sheet .buy-types-list,
+.action-sheet .sell-types-list,
+.npc-sheet .buy-types-list,
+.npc-sheet .sell-types-list,
+.merchant-sheet .buy-types-list,
+.merchant-sheet .sell-types-list,
+.character-sheet .buy-types-list,
+.character-sheet .sell-types-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  /* vertical and horizontal spacing between rows/columns */
+}
+.item-sheet .buy-types-list .buy-type-row,
+.item-sheet .sell-types-list .buy-type-row,
+.action-sheet .buy-types-list .buy-type-row,
+.action-sheet .sell-types-list .buy-type-row,
+.npc-sheet .buy-types-list .buy-type-row,
+.npc-sheet .sell-types-list .buy-type-row,
+.merchant-sheet .buy-types-list .buy-type-row,
+.merchant-sheet .sell-types-list .buy-type-row,
+.character-sheet .buy-types-list .buy-type-row,
+.character-sheet .sell-types-list .buy-type-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: calc(50% - 8px);
+  padding: 2px 4px;
+  font-size: 0.85em;
+  border-bottom: 1px solid var(--color-border-light-2);
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 3px;
+}
+.item-sheet .buy-type-label,
+.action-sheet .buy-type-label,
+.npc-sheet .buy-type-label,
+.merchant-sheet .buy-type-label,
+.character-sheet .buy-type-label {
+  flex: 1;
+  padding-right: 0.25em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.item-sheet .remove-buy-type,
+.item-sheet .remove-sell-type,
+.action-sheet .remove-buy-type,
+.action-sheet .remove-sell-type,
+.npc-sheet .remove-buy-type,
+.npc-sheet .remove-sell-type,
+.merchant-sheet .remove-buy-type,
+.merchant-sheet .remove-sell-type,
+.character-sheet .remove-buy-type,
+.character-sheet .remove-sell-type {
+  width: 2em;
+  height: 1.3em;
+  padding: 0;
+  font-size: 0.85em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .action-collapse .action-header:nth-of-type(odd) {
@@ -2326,10 +2464,14 @@ th.npc-data-label {
 .merchant .merchant-information {
   font-size: 1.5em;
 }
-.merchant .item-quantity-control {
+.merchant .item-image {
   margin: auto;
+}
+.merchant .item-quantity-control {
   border: 1px inset rgb(184, 184, 184);
   border-radius: 5px;
+  width: 4em;
+  margin-left: 0.5em;
 }
 .merchant .outlined-text {
   color: white;

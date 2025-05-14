@@ -849,7 +849,8 @@
         },
         "market": {
             "canSell": "Can Sell Items",
-            "canBuy": "Can Buy Items"
+            "canBuy": "Can Buy Items",
+            "currentBuyTypes": "Current Buy Types"
         },
         "targetShape": {
             "circle": "Circle",

@@ -17,7 +17,7 @@ export class ARSMerchantSheet extends foundry.appv1.sheets.ActorSheet {
      */
     static get defaultOptions() {
         return foundry.utils.mergeObject(super.defaultOptions, {
-            classes: ['ars', 'sheet', 'actor', 'merchant'],
+            classes: ['ars', 'sheet', 'actor', 'merchant-sheet', 'merchant'],
             template: 'systems/ars/templates/actor/merchant-sheet.hbs',
             width: 600,
             height: 'auto',
@@ -86,22 +86,25 @@ export class ARSMerchantSheet extends foundry.appv1.sheets.ActorSheet {
         context.customer = this.customer.actor;
         //
         this.sellingList = this.calculateItemCosts(
+            'sell',
             this.actor.system.market.canSell,
             this.actor.items,
-            this.actor.system.markup.sell
+            this.actor.system.markup.sell,
+            this.actor.system.market.sellTypes
         );
         context.items = this.sellingList;
 
         // customer items
         this.playerItems = this.calculateItemCosts(
+            'buy',
             this.actor.system.market.canBuy,
             this.customer.actor.inventoryCarried,
-            this.actor.system.markup.buy
+            this.actor.system.markup.buy,
+            this.actor.system.market.buyTypes
         );
 
         // Add all ARS item types for the buyTypes selector
-        // context.itemTypes = game.ars.config.itemTypes;
-        context.itemTypes = Object.entries(game.ars.config.itemTypes).map(([key, label]) => ({ key, label }));
+        context.itemTypes = game.ars.config.itemTypes;
         // Ensure buyTypes is always an array
         if (!Array.isArray(context.actor.system.market.buyTypes)) {
             context.actor.system.market.buyTypes = [];
@@ -112,6 +115,7 @@ export class ARSMerchantSheet extends foundry.appv1.sheets.ActorSheet {
     }
 
     // async _updateObject(event, formData) {
+    //     console.log('_updateObject', { event, formData });
     //     // Convert buyTypes checkboxes to array
     //     if (Array.isArray(formData['system.market.buyTypes'])) {
     //         // already array
@@ -124,50 +128,66 @@ export class ARSMerchantSheet extends foundry.appv1.sheets.ActorSheet {
     // }
 
     /**
+     * Calculate the costs of each item using markup and sort them.
      *
-     * calculate costs of each item using markup and sort
-     *
-     * @param {Boolean} canProcess - pass market.canSell, market.canBuy
-     * @param {Array} items
-     * @param {Number} markup - percent markup
-     * @returns
+     * @param {string} costType - The type of cost calculation ('sell' or 'buy').
+     * @param {boolean} canProcess - Indicates whether the market can process the items (e.g., market.canSell or market.canBuy).
+     * @param {Array} items - The list of items to process.
+     * @param {number} markup - The percentage markup to apply to item costs.
+     * @param {Array} [typeFilter] - Optional. Restricts the calculation to specific types or subtypes (e.g., buyTypes or sellTypes).
+     * @returns {Array} A sorted list of items with calculated costs and their sellability.
      */
-    calculateItemCosts(canProcess, items, markup) {
+    calculateItemCosts(costType = 'sell', canProcess, items, markup, typeFilter = undefined) {
         function sortByItemName(arr) {
             return arr.sort((a, b) => {
                 const nameA = a.item.name.toUpperCase();
                 const nameB = b.item.name.toUpperCase();
-
-                if (nameA < nameB) {
-                    return -1;
-                }
-                if (nameA > nameB) {
-                    return 1;
-                }
-                return 0; // names are equal
+                if (nameA < nameB) return -1;
+                if (nameA > nameB) return 1;
+                return 0;
             });
         }
-        // Function to calculate the new price after markup
         function calculateMarkupPrice(cost, markupPercent) {
-            // Convert the markup percentage to a decimal
             const markupDecimal = markupPercent / 100;
-            // Calculate the markup amount
             const markupAmount = cost * markupDecimal;
-            // Calculate the new price after applying the markup
-            const newPrice = cost + markupAmount;
-            return newPrice;
+            return cost + markupAmount;
         }
+
+        // If typeFilter not provided, try to get from actor (prefer sellTypes if markup is sell, buyTypes otherwise)
+        if (!typeFilter) {
+            ui.notifications.error('No typeFilter provided, using default');
+            return items;
+            // if (markup === this.actor.system.markup.sell && this.actor.system.market.sellTypes) {
+            //     typeFilter = this.actor.system.market.sellTypes;
+            // } else if (this.actor.system.market.buyTypes) {
+            //     typeFilter = this.actor.system.market.buyTypes;
+            // }
+        }
+        // Ensure typeFilter is an array
+        if (!Array.isArray(typeFilter)) typeFilter = [];
 
         const sellingList = [];
         for (const item of items) {
-            if (item.type == 'currency' && !game.user.isGM) continue;
+            // Check type/subtype against typeFilter
+            const type = item.system?.attributes?.type;
+            const subtype = item.system?.attributes?.subtype;
+            let allowed = false;
+            if (type && typeFilter.includes(type)) allowed = true;
+            else if (subtype && typeFilter.includes(subtype)) allowed = true;
+            else if (!type && !subtype && typeFilter.includes('other')) allowed = true;
+
+            // Only GM can see currency
+            if (costType == 'sell' && item.type == 'currency' && game.user.isGM) allowed = true;
+            else if (item.type === 'currency') allowed = false;
+
+            if (!allowed) continue;
+
             const cost = Math.round(calculateMarkupPrice(item.system.cost.value, markup));
             // let GM always sell/buy but others abide by settings
             const canSell = canProcess ? (item.system.quantity > 0 && cost > 0) || game.user.isGM : game.user.isGM;
             sellingList.push({ item, cost, canSell });
         }
-        const list = sortByItemName(sellingList);
-        return list;
+        return sortByItemName(sellingList);
     }
 
     //** get actor to place item on */
@@ -201,6 +221,34 @@ export class ARSMerchantSheet extends foundry.appv1.sheets.ActorSheet {
         html.find('.player-items .item-sellable').click((event) => this._onViewItem(event, 'customer'));
 
         html.find('.item-quantity-control').click(this.#setItemQuantity.bind(this));
+
+        // Setup dynamic add/remove for a market type list (buy or sell)
+        const setupMarketTypeControls = (type) => {
+            const select = html.find(`.item-type-select-${type}`);
+            const addBtn = html.find(`.add-${type}-type`);
+
+            addBtn.on('click', async () => {
+                const selected = select.val();
+                const current = this.actor.system.market[`${type}Types`] || [];
+
+                if (selected && !current.includes(selected)) {
+                    const updated = [...current, selected];
+                    await this.actor.update({ [`system.market.${type}Types`]: updated });
+                    this.render();
+                }
+            });
+
+            html.on('click', `.remove-${type}-type`, async (ev) => {
+                const key = $(ev.currentTarget).closest('[data-key]').data('key');
+                const current = this.actor.system.market[`${type}Types`] || [];
+                const updated = current.filter((k) => k !== key);
+                await this.actor.update({ [`system.market.${type}Types`]: updated });
+                this.render();
+            });
+        };
+
+        setupMarketTypeControls('buy');
+        setupMarketTypeControls('sell');
     }
 
     async _onViewItem(event, type) {

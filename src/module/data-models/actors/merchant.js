@@ -22,6 +22,7 @@ export default class ARSActorMerchantData extends actorDataSchema {
                 canSell: new fields.BooleanField({ initial: true, default: true }),
                 canBuy: new fields.BooleanField({ initial: true, default: true }),
                 buyTypes: new fields.ArrayField(new fields.StringField()),
+                sellTypes: new fields.ArrayField(new fields.StringField()),
             }),
         });
     }
