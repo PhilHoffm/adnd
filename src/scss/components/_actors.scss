@@ -262,8 +262,7 @@
     }
 
     /* Tighten spacing inside the form group for both buy and sell selects */
-    .form-group select.item-type-select,
-    .form-group select.item-type-select-sell {
+    .form-group select.item-type-select-buy .form-group select.item-type-select-sell {
         font-size: 0.85em;
         padding: 2px 4px;
         height: auto;

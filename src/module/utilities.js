@@ -1266,16 +1266,16 @@ export async function getPackItems(objectType = 'Item', isGM = false) {
                 allItemPacks.map(async (pack, packIndex) => {
                     if (!pack.visible) return [];
 
+                    const percent = Math.min((packIndex + 1.0) / maxPacks, 1.0);
                     // Throttle UI updates (every 10 packs)
-                    if (packIndex % 10 === 0 || packIndex === maxPacks - 1) {
-                        // const percent = Math.min(((packIndex + 1) / maxPacks) * 100, 99).toFixed(0);
-                        const percent = Math.min((packIndex + 1) / maxPacks, 0.99);
+                    // if (packIndex % 10 === 0 || packIndex === maxPacks - 1) {
+                    // const percent = Math.min(((packIndex + 1) / maxPacks) * 100, 99).toFixed(0);
 
-                        progress.update({
-                            pct: percent,
-                            message: `${game.i18n.localize('ARS.loadingItemBrowser')}: ${pack.title}`,
-                        });
-                    }
+                    progress.update({
+                        pct: percent,
+                        message: `${game.i18n.localize('ARS.loadingItemBrowser')}: ${pack.title}`,
+                    });
+                    // }
 
                     // Use `getIndex()` instead of `getDocuments()` for better performance?
                     // const packData = await pack.getIndex({ fields: ['system'] });
@@ -1906,15 +1906,17 @@ export async function purchaseItem(actor, item, buy, cost, quantity = 10000, cou
                 if (actor.isOwner) {
                     await actor.createEmbeddedDocuments('Item', [itemData]);
                 } else {
-                    if (!await runAsGM({
-                        sourceFunction: 'utilities.js purchaseItem()',
-                        operation: 'createEmbeddedDocuments',
-                        user: game.user.id,
-                        targetTokenId: actor.getToken()?.id,
-                        targetActorId: actor.id,
-                        targetActorUuid: actor.uuid,
-                        itemData,
-                    })) {
+                    if (
+                        !(await runAsGM({
+                            sourceFunction: 'utilities.js purchaseItem()',
+                            operation: 'createEmbeddedDocuments',
+                            user: game.user.id,
+                            targetTokenId: actor.getToken()?.id,
+                            targetActorId: actor.id,
+                            targetActorUuid: actor.uuid,
+                            itemData,
+                        }))
+                    ) {
                         // no gm, fail
                         return;
                     }

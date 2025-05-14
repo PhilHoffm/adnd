@@ -1120,16 +1120,11 @@ Customized flex*
   display: flex;
   flex-direction: column;
 }
-.item-sheet .form-group select.item-type-select,
-.item-sheet .form-group select.item-type-select-sell,
-.action-sheet .form-group select.item-type-select,
-.action-sheet .form-group select.item-type-select-sell,
-.npc-sheet .form-group select.item-type-select,
-.npc-sheet .form-group select.item-type-select-sell,
-.merchant-sheet .form-group select.item-type-select,
-.merchant-sheet .form-group select.item-type-select-sell,
-.character-sheet .form-group select.item-type-select,
-.character-sheet .form-group select.item-type-select-sell {
+.item-sheet .form-group select.item-type-select-buy .form-group select.item-type-select-sell,
+.action-sheet .form-group select.item-type-select-buy .form-group select.item-type-select-sell,
+.npc-sheet .form-group select.item-type-select-buy .form-group select.item-type-select-sell,
+.merchant-sheet .form-group select.item-type-select-buy .form-group select.item-type-select-sell,
+.character-sheet .form-group select.item-type-select-buy .form-group select.item-type-select-sell {
   font-size: 0.85em;
   padding: 2px 4px;
   height: auto;
@@ -2472,6 +2467,9 @@ th.npc-data-label {
   border-radius: 5px;
   width: 4em;
   margin-left: 0.5em;
+}
+.merchant .hidden-market-item {
+  opacity: 0.5;
 }
 .merchant .outlined-text {
   color: white;

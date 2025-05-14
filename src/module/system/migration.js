@@ -132,7 +132,7 @@ export async function migrateItemModel(itemsList, name = '') {
     let loopCount = 0;
     let migratedCount = 0;
 
-    const progress = ui.notifications.info(`${name || ''} ${label}`, { progress: true });
+    const progress = ui.notifications.info(`${name || ''} ${label} ${item?.name || ''}`, { progress: true });
 
     for (const item of itemsList) {
         loopCount++;

@@ -105,6 +105,18 @@ export class ARSMerchantSheet extends foundry.appv1.sheets.ActorSheet {
 
         // Add all ARS item types for the buyTypes selector
         context.itemTypes = game.ars.config.itemTypes;
+        context.itemTypes = {
+            ...context.itemTypes,
+            all: 'All',
+            armor: 'Armor',
+            weapon: 'Weapon',
+            potion: 'Potion',
+            spell: 'Spell',
+            magic: 'Magic',
+        };
+        // Sort the object by key
+        context.itemTypes = Object.fromEntries(Object.entries(context.itemTypes).sort(([a], [b]) => a.localeCompare(b)));
+
         // Ensure buyTypes is always an array
         if (!Array.isArray(context.actor.system.market.buyTypes)) {
             context.actor.system.market.buyTypes = [];
@@ -131,13 +143,13 @@ export class ARSMerchantSheet extends foundry.appv1.sheets.ActorSheet {
      * Calculate the costs of each item using markup and sort them.
      *
      * @param {string} costType - The type of cost calculation ('sell' or 'buy').
-     * @param {boolean} canProcess - Indicates whether the market can process the items (e.g., market.canSell or market.canBuy).
+     * @param {boolean} canMarket - Indicates whether the market can process the items (e.g., market.canSell or market.canBuy).
      * @param {Array} items - The list of items to process.
      * @param {number} markup - The percentage markup to apply to item costs.
      * @param {Array} [typeFilter] - Optional. Restricts the calculation to specific types or subtypes (e.g., buyTypes or sellTypes).
      * @returns {Array} A sorted list of items with calculated costs and their sellability.
      */
-    calculateItemCosts(costType = 'sell', canProcess, items, markup, typeFilter = undefined) {
+    calculateItemCosts(costType = 'sell', canMarket, items, markup, typeFilter = undefined) {
         function sortByItemName(arr) {
             return arr.sort((a, b) => {
                 const nameA = a.item.name.toUpperCase();
@@ -157,11 +169,6 @@ export class ARSMerchantSheet extends foundry.appv1.sheets.ActorSheet {
         if (!typeFilter) {
             ui.notifications.error('No typeFilter provided, using default');
             return items;
-            // if (markup === this.actor.system.markup.sell && this.actor.system.market.sellTypes) {
-            //     typeFilter = this.actor.system.market.sellTypes;
-            // } else if (this.actor.system.market.buyTypes) {
-            //     typeFilter = this.actor.system.market.buyTypes;
-            // }
         }
         // Ensure typeFilter is an array
         if (!Array.isArray(typeFilter)) typeFilter = [];
@@ -172,20 +179,30 @@ export class ARSMerchantSheet extends foundry.appv1.sheets.ActorSheet {
             const type = item.system?.attributes?.type;
             const subtype = item.system?.attributes?.subtype;
             let allowed = false;
-            if (type && typeFilter.includes(type)) allowed = true;
+            let hidden = false;
+            if (typeFilter.includes('all')) allowed = true;
+            else if (type && typeFilter.includes(type)) allowed = true;
             else if (subtype && typeFilter.includes(subtype)) allowed = true;
             else if (!type && !subtype && typeFilter.includes('other')) allowed = true;
+            else if (typeFilter.includes(item.type)) allowed = true;
+            else if (typeFilter.includes('magic') && item.isMagic && item.isIdentified) allowed = true;
 
-            // Only GM can see currency
-            if (costType == 'sell' && item.type == 'currency' && game.user.isGM) allowed = true;
+            // temporary value for hidden items so can * them for GM to know they are hidden normally (he can see them)
+            if (!allowed && game.user.isGM) {
+                hidden = true;
+                allowed = true;
+            }
+
+            // Only GM can see everything in sell
+            if (costType == 'sell' && game.user.isGM) allowed = true;
             else if (item.type === 'currency') allowed = false;
 
             if (!allowed) continue;
 
             const cost = Math.round(calculateMarkupPrice(item.system.cost.value, markup));
             // let GM always sell/buy but others abide by settings
-            const canSell = canProcess ? (item.system.quantity > 0 && cost > 0) || game.user.isGM : game.user.isGM;
-            sellingList.push({ item, cost, canSell });
+            const marketable = canMarket ? (item.system.quantity > 0 && cost > 0) || game.user.isGM : game.user.isGM;
+            sellingList.push({ item, cost, marketable, hidden });
         }
         return sortByItemName(sellingList);
     }
@@ -247,8 +264,8 @@ export class ARSMerchantSheet extends foundry.appv1.sheets.ActorSheet {
             });
         };
 
-        setupMarketTypeControls('buy');
         setupMarketTypeControls('sell');
+        setupMarketTypeControls('buy');
     }
 
     async _onViewItem(event, type) {

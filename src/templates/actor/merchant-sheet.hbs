@@ -55,16 +55,22 @@
 
             <div class="tab buy" data-group="primary" data-tab="buy">
                 <div class="items merchant-items">
-                    <h2>Items for Sale to {{customer.name}}</h2>
+                    <h2>Items for Sale to {{customer.name}}{{#if isGM}} (GM View){{/if}}</h2>
                     <div class="item-list">
                         {{#each items as |entry index|}}
-                            {{#if entry.canSell}}
-                                <li class="item flexrow" data-item-id="{{entry.item.id}}"
-                                    data-item-uuid="{{entry.item.uuid}}">
+                            {{#if entry.marketable}}
+                                <li class="item flexrow {{#if @root.isGM}}{{#if entry.hidden}}hidden-market-item{{/if}}{{/if}}"
+                                    data-item-id="{{entry.item.id}}" data-item-uuid="{{entry.item.uuid}}">
                                     <div class="item-image">
                                         <img src="{{entry.item.img}}" data-tooltip="{{entry.item.name}}" />
                                     </div>
                                     <div class="item-sellable rollable">
+                                        {{#if @root.isGM}}
+                                            {{#if entry.hidden}}
+                                                <i style="font-size:0.7em" ; class="fas fa-eye-slash"
+                                                    data-tooltip="Hidden Item"></i>
+                                            {{/if}}
+                                        {{/if}}
                                         {{entry.item.name}}
                                     </div>
                                     <div>
@@ -92,17 +98,23 @@
 
             <div class="tab sell" data-group="primary" data-tab="sell">
                 <div class="player-items">
-                    <h2>Sell Your Items on {{customer.name}}</h2>
+                    <h2>Sell Your Items on {{customer.name}}{{#if isGM}} (GM View){{/if}}</h2>
                     <div class="item-list">
 
                         {{#each playerItems as |entry index|}}
-                            {{#if entry.canSell}}
-                                <li class="item flexrow" data-item-id="{{entry.item.id}}"
-                                    data-item-uuid="{{entry.item.uuid}}">
+                            {{#if entry.marketable}}
+                                <li class="item flexrow {{#if @root.isGM}}{{#if entry.hidden}}hidden-market-item{{/if}}{{/if}}"
+                                    data-item-id="{{entry.item.id}}" data-item-uuid="{{entry.item.uuid}}">
                                     <div class="item-image">
                                         <img src="{{entry.item.img}}" data-tooltip="{{entry.item.name}}" />
                                     </div>
                                     <div class="item-sellable rollable">
+                                        {{#if @root.isGM}}
+                                            {{#if entry.hidden}}
+                                                <i style="font-size:0.7em" ; class="fas fa-eye-slash"
+                                                    data-tooltip="Hidden Item"></i>
+                                            {{/if}}
+                                        {{/if}}
                                         {{entry.item.name}}
                                     </div>
                                     <div>
@@ -158,7 +170,7 @@
                     <div class="flexrow">
                         <div class="market-cansell-label">{{localize "ARS.market.canSell"}}</div>
                         <div><input type="checkbox" name="system.market.canSell"
-                                {{ checked actor.system.market.canSell }} />
+                                {{ checked actor.system.market.marketable }} />
                         </div>
                         <div class="market-cansell-label">{{localize "ARS.market.canBuy"}}</div>
                         <div><input type="checkbox" name="system.market.canBuy"
@@ -187,7 +199,8 @@
                             <div class="sell-types-list">
                                 {{#each actor.system.market.sellTypes as |key|}}
                                     <div class="buy-type-row" data-key="{{key}}">
-                                        <span class="buy-type-label">{{lookup ../itemTypes key}}</span>
+                                        <span class="buy-type-label"
+                                            data-tooltip="{{lookup ../itemTypes key}}">{{lookup ../itemTypes key}}</span>
                                         <button type="button" class="remove-sell-type"><i
                                                 class="fas fa-times"></i></button>
                                     </div>
@@ -199,7 +212,7 @@
                         <div class="market-column">
                             {{!-- <label for="itemTypeSelect">{{localize "ARS.market.canBuy"}}</label> --}}
                             <div class="flexrow">
-                                <select id="itemTypeSelect" class="item-type-select" name="itemTypeSelect">
+                                <select id="itemTypeSelectBuy" class="item-type-select-buy" name="itemTypeSelectBuy">
                                     {{#each itemTypes as |label key|}}
                                         {{#unless (arrayIncludes ../actor.system.market.buyTypes key)}}
                                             <option value="{{key}}">{{label}}</option>
@@ -212,7 +225,8 @@
                             <div class="buy-types-list">
                                 {{#each actor.system.market.buyTypes as |key|}}
                                     <div class="buy-type-row" data-key="{{key}}">
-                                        <span class="buy-type-label">{{lookup ../itemTypes key}}</span>
+                                        <span class="buy-type-label"
+                                            data-tooltip="{{lookup ../itemTypes key}}">{{lookup ../itemTypes key}}</span>
                                         <button type="button" class="remove-buy-type"><i
                                                 class="fas fa-times"></i></button>
                                     </div>
