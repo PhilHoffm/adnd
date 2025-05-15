@@ -6,9 +6,12 @@
 
             <div class="flexrow">
                 {{#if token}}
-                    <div class="a25-image">
-                        <img src="{{token.texture.src}}" width="25" height="25">
-                    </div>
+                    {{!-- hide the .src if this is a card since we already show there --}}
+                    {{#unless message.flags.world.context.actorUuid}}
+                        <div class="a25-image">
+                            <img src="{{token.texture.src}}" width="25" height="25">
+                        </div>
+                    {{/unless}}
                 {{/if}}
                 <div style="margin: auto; flex-grow: 1; text-align: center;" data-id="{{message.speaker.token}}"
                     class="secure-name">{{alias}}</div>

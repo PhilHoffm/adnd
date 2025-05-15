@@ -606,6 +606,7 @@ export class ARSDice {
 
         // card data for ability/save/skill checks
         let cardData = {
+            isCheckResult: true,
             isGM: game.user.isGM,
             isDM: game.user.isDM,
             speaker: sourceSpeaker,
