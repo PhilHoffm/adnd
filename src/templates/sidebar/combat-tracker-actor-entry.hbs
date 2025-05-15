@@ -30,7 +30,7 @@
                     data-action="targetCombatant" data-tooltip aria-label="{{ localize "ARS.COMBAT.targetCombatant" }}"
                     style="color: {{#if this.combatant.token.object.isTargeted}}rgb(184, 87, 87){{else}}green{{/if}};"></button>
             {{/unless}}
-            {{#if @root.user.isOwner}}
+            {{#if this.isOwner}}
                 <button type="button"
                     class="inline-control combatant-control icon fas fa-magic {{#if this.combatant.flags.world.initCasting}}active{{/if}}"
                     data-action="toggleCasting" data-tooltip aria-label="{{ localize "ARS.COMBAT.casting" }}"></button>
@@ -61,18 +61,22 @@
                 <span>{{ this.initiative }}</span>
                 {{!-- Simple Initiative --}}
             {{else}}
-                <input type="text" inputmode="numeric" pattern="^[+=\-]?\d*" value="{{ initiative }}"
-                    aria-label="{{ localize "COMBAT.InitiativeScore" }}" {{#unless @root.user.isGM}}readonly{{/unless}}>
-            {{/if}}
-            {{#if @root.user.isGM}}
-            {{else}}
-                {{#if @root.user.isOwner}}
-                    {{!-- <span class="initiative">{{this.initiative}}</span> --}}
-                {{else}}
-                    <span class="initiative"><i class="fas fa-question"></i></span>
+                {{#if @root.user.isGM}}
+                    <input type="text" inputmode="numeric" pattern="^[+=\-]?\d*" value="{{ initiative }}"
+                        aria-label="{{ localize "COMBAT.InitiativeScore" }}"
+                        {{#unless @root.user.isGM}}readonly{{/unless}}>
                 {{/if}}
             {{/if}}
-        {{else if @root.user.isOwner}}
+            {{#unless @root.user.isGM}}
+                {{#if this.isOwner}}
+                    <span class="initiative"
+                        data-tooltip="{{ localize "COMBAT.InitiativeScore" }}">{{this.initiative}}</span>
+                {{else}}
+                    <span class="initiative" data-tooltip="{{ localize "COMBAT.InitiativeScore" }}"><i
+                            class="fas fa-question"></i></span>
+                {{/if}}
+            {{/unless}}
+        {{else if this.isOwner}}
             <button type="button" class="combatant-control roll" data-action="rollInitiative" data-tooltip
                 aria-label="{{ localize "COMBAT.InitiativeRoll" }}"
                 style="--initiative-icon: url('{{ @root.initiativeIcon.icon }}'); --initiative-icon-hover: url('{{ @root.initiativeIcon.hover }}');"></button>

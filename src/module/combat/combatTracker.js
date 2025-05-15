@@ -85,6 +85,10 @@ export class ARSCombatTracker extends foundry.applications.sidebar.tabs.CombatTr
                 if (context.turns[turnsIndex]) {
                     context.turns[turnsIndex].index = i;
                     context.turns[turnsIndex].combatant = context.combat.turns[i];
+                    // store the player's character(s) owned isVisible to this combatant
+                    const isVisibleToMe = context.combat.turns[i].token?.object?.isVisible;
+
+                    context.turns[turnsIndex].combatant.isVisibleToMe = isVisibleToMe;
                     // Actor and Token effects records instead of just the effect image
                     context.turns[turnsIndex].effects = new Set();
                     if (combatant.token) {
@@ -231,7 +235,7 @@ export class ARSCombat extends Combat {
         }
         for (const combatant of this.combatants) {
             const token = combatant?.token?.object;
-            if (token.combatHud && token.actor.isOwner) token.combatHud.render(true);
+            if (token?.combatHud && token?.actor.isOwner) token.combatHud.render(true);
         }
     }
     /**@override so we can reset the current initiative indicator to 0 on rollAll*/

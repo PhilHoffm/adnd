@@ -6,15 +6,14 @@
             {{> "systems/ars/templates/sidebar/combat-tracker-actor-entry.hbs"}}
         {{else}}
             {{#if @root.game.ars.config.settings.ctShowOnlyVisible}}
-                {{#if @root.user.isOwner}}
+                {{#if this.isOwner}}
                     {{> "systems/ars/templates/sidebar/combat-tracker-actor-entry.hbs"}}
                 {{else}}
-                    {{#if this.hidden}}
-                    {{else}}
-                        {{#if this.combatant.token.object.isVisible}}
+                    {{#unless this.hidden}}
+                        {{#if this.combatant.isVisibleToMe}}
                             {{> "systems/ars/templates/sidebar/combat-tracker-actor-entry.hbs"}}
                         {{/if}}
-                    {{/if}}
+                    {{/unless}}
                 {{/if}}
             {{else}}
                 {{> "systems/ars/templates/sidebar/combat-tracker-actor-entry.hbs"}}
