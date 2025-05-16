@@ -35,7 +35,7 @@ export default class ARSItemProficiency extends itemDataSchema {
             damage: new fields.StringField({ default: '' }),
             speed: new fields.NumberField({ default: 0 }),
             attacks: new fields.StringField({ default: '' }),
-            // TODO: this can be removed someday (v13?), moved to proficiencies.cost to not collide with item.cost
+            // TODO: this can be removed someday (v14?), moved to proficiencies.cost to not collide with item.cost
             cost: new fields.StringField({ nullable: true, initial: null, required: false }),
         });
     }

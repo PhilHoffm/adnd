@@ -847,13 +847,13 @@ export class ARSTokenDocument extends TokenDocument {
 
             // console.log('ARSTokenDocument auraManagement', { auraChanges, auraEffectData });
 
-            //TODO: remove this by v13
+            // Removed this by v13
             // clear old style
-            t.document.actor.effects.forEach((e) => {
-                if (e.getFlag('world', 'sourceAuraUUID') === effect.uuid) {
-                    e.delete();
-                }
-            });
+            // t.document.actor.effects.forEach((e) => {
+            //     if (e.getFlag('world', 'sourceAuraUUID') === effect.uuid) {
+            //         e.delete();
+            //     }
+            // });
             //end clear old style
 
             // if we already have an effect, update

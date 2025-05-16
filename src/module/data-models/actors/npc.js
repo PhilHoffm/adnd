@@ -34,7 +34,7 @@ export default class ARSActorNPC extends actorDataSchema {
             numberAppearing: new fields.StringField({ trim: true, default: '' }),
             movement: new fields.StringField({ trim: true, initial: '12', default: '' }),
             hitdice: new fields.StringField({ trim: true, initial: '1', default: '1' }),
-            //TODO: remove this in v13 (it is a typoe)
+            //TODO: remove this in v14 (it is a typoe)
             hitediceNotes: new fields.StringField({ trim: true, default: '' }),
             //
             hitdiceNotes: new fields.StringField({ trim: true, default: '' }),

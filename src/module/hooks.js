@@ -169,9 +169,6 @@ export default function () {
         if (game.user.isDM) {
             migrationChecks();
 
-            // add back for v13
-            // game.party.render(true);
-
             changeLogChecks();
 
             game.ars.ui.reminderManager = new ReminderManagerApp();
@@ -393,7 +390,6 @@ export default function () {
         ImportManager.addImportTableButton(app, html);
     });
 
-    // need v13 version of this now...
     Hooks.on('renderPlayers', (app, html, data, options) => {
         // console.warn('hooks.js renderPlayers', { app, html, data, options });
         if (!document.getElementById('trade-request-button')) addTradeButton(app, html);

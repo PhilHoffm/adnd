@@ -364,7 +364,7 @@ export class actorDataSchema extends arsBaseDataModel {
             rank: new fields.ObjectField(),
             // data points for trading between players with request trade
             tradeInfo: new fields.ObjectField(),
-            // old actions, can be removed in v13
+            // old actions, can be removed in v14
             actions: new fields.ArrayField(new fields.ObjectField()),
             // name shown when not identified
             alias: new fields.StringField({ default: '' }),

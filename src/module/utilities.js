@@ -3244,7 +3244,7 @@ export function createHashFromIds(effectId, actorId) {
  * have a *.system.actionGroup but do have .actions.
  *
  *
- * This can be removed after v13 probably
+ * This can be removed after v14 probably
  */
 export async function ConvertOldActionsManually() {
     /**
