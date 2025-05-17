@@ -336,6 +336,9 @@
             "acLocationDetails": "Targeted AC, other modifiers need to be applied separately if applicable",
             "damageStyle": "Damage style"
         },
+        "combatHud": {
+            "title": "Combat Hud"
+        },
         "components": "Components",
         "componentsAbbr": "CMP",
         "conditionals": "Conditionals",

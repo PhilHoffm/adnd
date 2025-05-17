@@ -68,7 +68,7 @@ import { ARSJournalEntryPage, ARSJournalEntrySheet } from './journal/journal-ent
 import { ARSItemSheet } from './item/item-sheet.js';
 import { ARSItemBrowser } from './apps/item-browser.js';
 import { ARSActorBrowser } from './apps/actor-browser.js';
-import { ARSCombatHUD } from './apps/combat-hud.js';
+import { ARSCombatHUD } from './apps/combat-hudV2.js';
 import { ImportSheet, ImportManager } from './apps/import-tools.js';
 // Import Helpers
 // import * as chat from "./chat.js";

@@ -19,17 +19,6 @@ export class ARSCombatTracker extends foundry.applications.sidebar.tabs.CombatTr
         return defaultOptions;
     }
 
-    // static get DEFAULT_OPTIONS() {
-    //     return foundry.utils.mergeObject(super.DEFAULT_OPTIONS, {
-    //         actions: {
-    //             toggleCasting: ARSCombatTracker.#onCombatantControl,
-    //             rollInitiative: ARSCombatTracker.#onCombatantControl,
-    //             delayTurn: ARSCombatTracker.#onCombatantControl,
-    //             targetCombatant: ARSCombatTracker.#onCombatantControl,
-    //         },
-    //     });
-    // }
-
     /** @override */
     static PARTS = {
         header: {

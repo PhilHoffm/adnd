@@ -391,7 +391,9 @@ export class ARSActiveEffectConfig extends foundry.applications.sheets.ActiveEff
      * @param {*} context
      * @param {*} options
      */
-    _onRender(context, options) {
+    async _onRender(context, options) {
+        await super._onRender(context, options);
+
         const html = $(this.element);
 
         html.find('button.format-code').on('click', (event) => {

@@ -21,7 +21,7 @@ import * as debug from './debug.js';
 import { ARSItemBrowserManager, ARSItemBrowser } from './apps/item-browser.js';
 import { ARSActorBrowserManager, ARSActorBrowser } from './apps/actor-browser.js';
 import { addTradeButton } from './apps/item-trade.js';
-import { ARSCombatHUD } from './apps/combat-hud.js';
+import { ARSCombatHUD } from './apps/combat-hudV2.js';
 import { migrationChecks, changeLogChecks } from './system/migration.js';
 import { ImportManager } from './apps/import-tools.js';
 import { SocketManager } from './sockets.js';

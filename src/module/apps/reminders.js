@@ -80,7 +80,8 @@ export class ReminderManagerApp extends HandlebarsApplicationMixin(ApplicationV2
      * @param {object} context - The rendering context.
      * @param {object} options - Options passed to the application.
      */
-    _onRender(context, options) {
+    async _onRender(context, options) {
+        await super._onRender(context, options);
         const html = $(this.element);
         html.find('.add-reminder').on('click', () => this.addReminder());
         html.find('.delete-reminder').on('click', (event) => this.deleteReminder(event));

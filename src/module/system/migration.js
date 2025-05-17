@@ -1047,6 +1047,7 @@ export class ARSChangeLogView extends HandlebarsApplicationMixin(ApplicationV2) 
             height: 640,
         },
         window: {
+            icon: 'fas fa-book',
             title: 'Change Log View',
             resizable: true,
             minimizable: true,

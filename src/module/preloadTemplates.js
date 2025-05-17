@@ -41,7 +41,8 @@ export const preloadTemplates = async function () {
         // hud actions
         // 'systems/ars/templates/actor/parts/actions-block-list-mini.hbs',
         'systems/ars/templates/actor/parts/itemsByTypeList-block.hbs',
-        // "systems/ars/templates/actor/hud/hud-mini.hbs",
+        // 'systems/ars/templates/apps/combat-hud-miniV2.hbs',
+        // 'systems/ars/templates/actor/hud/hud-mini.hbs',
 
         // Items sheets
         'systems/ars/templates/item/parts/item-header.hbs',

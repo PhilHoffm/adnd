@@ -1466,6 +1466,10 @@ div.action-resource-trunc > select {
 }
 .ars-combat-hud .window-content {
   background: transparent;
+  padding-left: 0px;
+  padding-right: 1px;
+  padding-top: 1px;
+  padding-bottom: 1px;
 }
 .ars-combat-hud .main-mini-combat-hud {
   margin: -8px;

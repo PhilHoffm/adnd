@@ -336,7 +336,7 @@ export class ARSCardPopout extends Application {
 //         return context;
 //     }
 
-//     _onRender(context, options) {
+//    async _onRender(context, options) {
 //         const html = $(this.element);
 //         html.find('.chatCard-expand-view').on('click', (event) =>
 //             chatManager._onToggleCardDescription.call(chatManager, event)

@@ -108,8 +108,12 @@ export class ActionSheet extends FormApplication {
             actor: this.action.source?.actor,
             config: CONFIG.ARS,
             const: CONST,
-            enrichedDesc: await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.action?.description, { async: true }),
-            enrichedMisc: await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.action?.misc, { async: true }),
+            enrichedDesc: await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.action?.description, {
+                async: true,
+            }),
+            enrichedMisc: await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.action?.misc, {
+                async: true,
+            }),
             selectEffectKeys: game.ars.config.selectEffectKeys,
             isEditable: this.action.source.isOwner,
             owner: this.action.source.isOwner,
@@ -459,7 +463,7 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 //     //     return this.#dragDrop;
 //     // }
 
-//     // _onRender(context, options) {
+//     //async _onRender(context, options) {
 //     //     this.#dragDrop.forEach((d) => d.bind(this.element));
 //     // }
 
@@ -586,7 +590,10 @@ export class ActionGroupSheet extends FormApplication {
         // });
 
         // context.enrichedDescription = 'Testing text here';
-        context.enrichedDescription = await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.actionGroup.description, { async: true });
+        context.enrichedDescription = await foundry.applications.ux.TextEditor.implementation.enrichHTML(
+            this.actionGroup.description,
+            { async: true }
+        );
 
         return context;
     }
