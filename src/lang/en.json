@@ -463,7 +463,9 @@
             "genericcheckdetails": "Generic Check Details",
             "areYouBack": "Are you back?",
             "back": "Back",
-            "no": "No"
+            "no": "No",
+            "ready": "Ready",
+            "notready": "Not Ready"
         },
         "dicevisibility": "Dice Visibility",
         "diet": "Diet",

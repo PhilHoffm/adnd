@@ -57,26 +57,28 @@ export async function readyCheckAllPlayers() {
                 ${statusRows}
             </div>
         `;
+
+        // Always close and re-create the dialog for updates
         if (statusDialog) {
-            statusDialog.updateContent(`<div class="readycheck-status-table">${html}</div>`);
-        } else {
-            statusDialog = new foundry.applications.api.DialogV2({
-                window: { title: 'Ready Check Status' },
-                content: `<div class="readycheck-status-table">${html}</div>`,
-                modal: false,
-                buttons: [
-                    {
-                        action: 'close',
-                        label: 'Close',
-                        icon: 'fas fa-times',
-                        callback: () => {
-                            statusDialog = null;
-                        },
-                    },
-                ],
-            });
-            statusDialog.render(true);
+            statusDialog.close({ force: true });
+            statusDialog = null;
         }
+        statusDialog = new foundry.applications.api.DialogV2({
+            window: { title: 'Ready Check Status' },
+            content: `<div class="readycheck-status-table">${html}</div>`,
+            modal: false,
+            buttons: [
+                {
+                    action: 'close',
+                    label: 'Close',
+                    icon: 'fas fa-times',
+                    callback: () => {
+                        statusDialog = null;
+                    },
+                },
+            ],
+        });
+        statusDialog.render(true);
     }
 
     renderStatusDialog();

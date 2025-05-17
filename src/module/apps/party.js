@@ -624,9 +624,9 @@ export class PartyTracker extends Application {
     async _onRemoveMember(event) {
         event.preventDefault();
         const element = event.currentTarget;
-        const li = element.closest('li');
-        const actorId = li.dataset.id;
-        const index = li.dataset.index;
+        const divEl = element.closest('div.entry.actor');
+        const actorId = divEl.dataset.id;
+        const index = divEl.dataset.index;
         // const actor = game.actors.get(actorId);
 
         const actor = game.party.members.get(actorId);

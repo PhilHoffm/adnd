@@ -124,15 +124,18 @@ export async function readyCheckRemote(jsonData = {}) {
     if (!question) question = `<p>Are you Ready?</p>`;
     if (!title) title = 'Ready Check';
 
+    // Play a notification sound for the user
+    AudioHelper.play({ src: ARS.sounds.initiative.startCombatSound, volume: 0.8, autoplay: true, loop: false }, true);
+
     return new Promise((resolve) => {
         new foundry.applications.api.DialogV2({
-            window: { title },
+            window: { title, zIndex: 99999 },
             content: question,
             modal: true,
             buttons: [
                 {
                     action: 'back',
-                    label: 'ARS.dialog.back',
+                    label: 'ARS.dialog.ready',
                     icon: 'fas fa-undo',
                     default: true,
                     callback: () => {
@@ -142,7 +145,7 @@ export async function readyCheckRemote(jsonData = {}) {
                 },
                 {
                     action: 'no',
-                    label: 'ARS.dialog.no',
+                    label: 'ARS.dialog.notready',
                     icon: 'fas fa-times',
                     callback: () => {
                         console.log(`READYCHECK: ${game.user.name} still away from keyboard`);

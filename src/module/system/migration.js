@@ -110,7 +110,7 @@ export async function migrateActorModel(actorList = undefined, name = '') {
         loopCount++;
         const pct = Math.min((loopCount + 1.0) / loopTotal, 1.0);
         try {
-            progress.update({ pct, message: `${name} ${label}` });
+            progress.update({ pct, message: `${name} ${label} ${actor?.name || ''}` });
         } catch (err) {}
     }
 
@@ -132,7 +132,7 @@ export async function migrateItemModel(itemsList, name = '') {
     let loopCount = 0;
     let migratedCount = 0;
 
-    const progress = ui.notifications.info(`${name || ''} ${label} ${item?.name || ''}`, { progress: true });
+    const progress = ui.notifications.info(`${name || ''} ${label}`, { progress: true });
 
     for (const item of itemsList) {
         loopCount++;
@@ -149,7 +149,7 @@ export async function migrateItemModel(itemsList, name = '') {
         // console.log('migrateItemModel itemsList', { progress });
 
         try {
-            progress.update({ pct, message: `${name || ''} ${label}` });
+            progress.update({ pct, message: `${name || ''} ${label} ${item?.name || ''}` });
         } catch (err) {}
     }
 
