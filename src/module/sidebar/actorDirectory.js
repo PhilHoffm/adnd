@@ -22,7 +22,6 @@ export class ARSActorDirectory extends foundry.applications.sidebar.tabs.ActorDi
      * @param {object} options - The options passed to the application during rendering.
      */
     async _onFirstRender(context, options) {
-        console.log('ARSActorDirectory _onFirstRender', { context, options });
         await super._onFirstRender(context, options);
         if (this.isPopout) {
             let { width, height } = this.element.getBoundingClientRect();

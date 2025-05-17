@@ -23,7 +23,6 @@ export class ARSCompendiumDirectory extends foundry.applications.sidebar.tabs.Co
      * @returns {Promise<void>} A promise that resolves once the render logic is complete.
      */
     async _onFirstRender(context, options) {
-        console.log('ARSCompendiumDirectory _onFirstRender', { context, options });
         await super._onFirstRender(context, options);
         if (this.isPopout) {
             let { width, height } = this.element.getBoundingClientRect();

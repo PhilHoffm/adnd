@@ -22,7 +22,6 @@ export class ARSPlaylistDirectory extends foundry.applications.sidebar.tabs.Play
      * @param {object} options - The options used for rendering.
      */
     async _onFirstRender(context, options) {
-        console.log('ARSPlaylistDirectory _onFirstRender', { context, options });
         await super._onFirstRender(context, options);
         if (this.isPopout) {
             let { width, height } = this.element.getBoundingClientRect();

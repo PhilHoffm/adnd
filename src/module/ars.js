@@ -76,6 +76,7 @@ import * as debug from './debug.js';
 import * as effectManager from './effect/effects.js';
 import * as chatManager from './chat.js';
 import * as utilitiesManager from './utilities.js';
+import * as gmTools from './tools/gmtools.mjs';
 import * as macrosManager from './macros.js';
 import * as dialogManager from './dialog.js';
 import * as migrationManager from './system/migration.js';
@@ -130,6 +131,7 @@ Hooks.once('init', async function () {
         actionsManager: actionsManager,
         ARSPsionics: ARSPsionics,
         utilitiesManager: utilitiesManager,
+        gmTools: gmTools,
         dialogManager: dialogManager,
         combatManager: CombatManager,
         migrationManager: migrationManager,
@@ -378,6 +380,11 @@ Hooks.once('init', async function () {
     await preloadTemplates();
 
     Enrichers.registerCustomEnrichers();
+
+    //TESTING
+    // await game.user.query("CONFIRM",{'question':'Duh...?','title':'Well?'},{timeout:5000})
+    CONFIG.queries['CONFIRM'] = dialogManager.confirmRemote;
+    CONFIG.queries['readycheck'] = dialogManager.readyCheckRemote;
 });
 
 initHooks.default();

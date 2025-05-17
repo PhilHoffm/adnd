@@ -21,7 +21,6 @@ export class ARSSceneDirectory extends foundry.applications.sidebar.tabs.SceneDi
      * @param {object} options - The rendering options.
      */
     async _onFirstRender(context, options) {
-        console.log('ARSSceneDirectory _onFirstRender', { context, options });
         await super._onFirstRender(context, options);
         if (this.isPopout) {
             let { width, height } = this.element.getBoundingClientRect();

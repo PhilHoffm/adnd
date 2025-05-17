@@ -52,13 +52,10 @@ export class itemDataSchema extends arsBaseDataModel {
             const legacyValue = attrs[key];
             const mapped = legacyMap[legacyValue?.trim?.()];
             if (mapped) {
-                console.groupCollapsed(`itemDataSchema migrateData attributes.${key} from ${legacyValue} to ${mapped}`, {
-                    source,
-                });
+                // console.log(`itemDataSchema migrateData attributes.${key} from ${legacyValue} to ${mapped}`, {source});
                 attrs[key] = mapped;
                 source.migrate = true;
             }
-            console.groupEnd;
         }
     }
 }

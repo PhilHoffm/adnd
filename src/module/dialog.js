@@ -91,6 +91,69 @@ export async function confirm(question = `<p>Are you sure?</p>`, title = 'Confir
         },
     });
 }
+/**
+ *
+ * @param {*} jsonData
+ * @returns
+ */
+export async function confirmRemote(jsonData) {
+    let { question, title, options } = jsonData;
+    if (!question) question = `<p>Are you sure?</p>`;
+    if (!title) title = 'Confirmation';
+    return foundry.applications.api.DialogV2.confirm({
+        window: { title },
+        content: question,
+        modal: true,
+        yes: () => {
+            return true;
+        },
+        no: () => {
+            return false;
+        },
+    });
+}
+
+/**
+ * Remote ready check dialog with "Back:" and "No" buttons.
+ * Returns true if "Back:" is clicked, false if "No" is clicked.
+ * @param {*} jsonData
+ * @returns {Promise<boolean>}
+ */
+export async function readyCheckRemote(jsonData = {}) {
+    let { question, title, options } = jsonData;
+    if (!question) question = `<p>Are you Ready?</p>`;
+    if (!title) title = 'Ready Check';
+
+    return new Promise((resolve) => {
+        new foundry.applications.api.DialogV2({
+            window: { title },
+            content: question,
+            modal: true,
+            buttons: [
+                {
+                    action: 'back',
+                    label: 'ARS.dialog.back',
+                    icon: 'fas fa-undo',
+                    default: true,
+                    callback: () => {
+                        console.log(`READYCHECK: ${game.user.name} clicked BACK`);
+                        resolve(true);
+                    },
+                },
+                {
+                    action: 'no',
+                    label: 'ARS.dialog.no',
+                    icon: 'fas fa-times',
+                    callback: () => {
+                        console.log(`READYCHECK: ${game.user.name} still away from keyboard`);
+                        resolve(false);
+                    },
+                },
+            ],
+            ...options,
+        }).render(true);
+    });
+}
 
 /**
  *

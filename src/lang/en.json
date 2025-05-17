@@ -460,7 +460,10 @@
             "savedetails": "Save Details",
             "skilldetails": "Skill Details",
             "powerdetails": "Power Details",
-            "genericcheckdetails": "Generic Check Details"
+            "genericcheckdetails": "Generic Check Details",
+            "areYouBack": "Are you back?",
+            "back": "Back",
+            "no": "No"
         },
         "dicevisibility": "Dice Visibility",
         "diet": "Diet",

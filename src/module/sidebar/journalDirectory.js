@@ -23,7 +23,6 @@ export class ARSJournalDirectory extends foundry.applications.sidebar.tabs.Journ
      * @returns {Promise<void>} A promise that resolves once the rendering logic is complete.
      */
     async _onFirstRender(context, options) {
-        console.log('ARSJournalDirectory _onFirstRender', { context, options });
         await super._onFirstRender(context, options);
         if (this.isPopout) {
             let { width, height } = this.element.getBoundingClientRect();

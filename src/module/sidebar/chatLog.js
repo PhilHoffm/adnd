@@ -26,7 +26,6 @@ export class ARSChatLog extends foundry.applications.sidebar.tabs.ChatLog {
      * @returns {Promise<void>} Resolves when the render logic is complete.
      */
     async _onFirstRender(context, options) {
-        // console.log('ARSChatLog _onFirstRender', { context, options });
         await super._onFirstRender(context, options);
         if (this.isPopout) {
             // this.options.window.resizable = true;

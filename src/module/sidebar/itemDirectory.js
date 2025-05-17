@@ -22,7 +22,6 @@ export class ARSItemDirectory extends foundry.applications.sidebar.tabs.ItemDire
      * @param {object} options - The options passed to the application.
      */
     async _onFirstRender(context, options) {
-        console.log('ItemDirectory _onFirstRender', { context, options });
         await super._onFirstRender(context, options);
         if (this.isPopout) {
             let { width, height } = this.element.getBoundingClientRect();

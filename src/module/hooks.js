@@ -9,6 +9,7 @@ import { ARS } from './config.js';
 import { ARSActor } from './actor/actor.js';
 import * as chatManager from './chat.js';
 import * as utilitiesManager from './utilities.js';
+import * as gmTools from './tools/gmtools.mjs';
 import * as macrosManager from './macros.js';
 import * as effectManager from './effect/effects.js';
 import { CombatManager } from './combat/combat.js';
@@ -422,6 +423,23 @@ export default function () {
                     return false;
                 }
             }
+        }
+        // Check if the message starts with your command
+        if (message.startsWith('/readycheck')) {
+            // Only allow GMs to use this command
+            if (!game.user.isGM) {
+                ui.notifications.warn('Only GMs can use this command.');
+                return false; // Prevents the message from being sent to chat
+            }
+
+            // Your GM-only command logic here
+            ChatMessage.create({
+                content: `<b>Making a Ready check!</b>`,
+                whisper: [game.user.id], // Only whisper to the GM who used the command
+            });
+            gmTools.readyCheckAllPlayers();
+
+            return false; // Prevents the message from being sent to chat
         }
 
         return true;

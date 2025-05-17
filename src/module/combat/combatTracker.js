@@ -34,7 +34,6 @@ export class ARSCombatTracker extends foundry.applications.sidebar.tabs.CombatTr
     };
 
     async _onFirstRender(context, options) {
-        console.log('ARSCombatTracker _onFirstRender', { context, options });
         await super._onFirstRender(context, options);
         if (this.isPopout) {
             // this.options.window.resizable = true;
