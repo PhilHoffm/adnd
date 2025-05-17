@@ -465,6 +465,8 @@ export default function () {
         return 'Unknown';
     });
 
+    // does the array contain the value
+    // example: {{#if (arrayIncludes item.system.protection.ac "armor")}}
     Handlebars.registerHelper('arrayIncludes', function (array, value) {
         if (!Array.isArray(array)) return false;
         return array.includes(value);
