@@ -58,24 +58,23 @@ export async function readyCheckAllPlayers() {
             </div>
         `;
         if (statusDialog) {
-            statusDialog.element.find('.readycheck-status-table').html(html);
+            statusDialog.updateContent(`<div class="readycheck-status-table">${html}</div>`);
         } else {
-            statusDialog = new Dialog(
-                {
-                    title: 'Ready Check Status',
-                    content: `<div class="readycheck-status-table">${html}</div>`,
-                    buttons: {
-                        close: {
-                            label: 'Close',
-                            callback: () => {
-                                statusDialog = null;
-                            },
+            statusDialog = new foundry.applications.api.DialogV2({
+                window: { title: 'Ready Check Status' },
+                content: `<div class="readycheck-status-table">${html}</div>`,
+                modal: false,
+                buttons: [
+                    {
+                        action: 'close',
+                        label: 'Close',
+                        icon: 'fas fa-times',
+                        callback: () => {
+                            statusDialog = null;
                         },
                     },
-                    default: 'close',
-                },
-                { width: 350, resizable: true }
-            );
+                ],
+            });
             statusDialog.render(true);
         }
     }
