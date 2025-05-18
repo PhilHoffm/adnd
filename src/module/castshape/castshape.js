@@ -849,7 +849,7 @@ export class PlaceCastShape {
                     sourceActor
                 );
                 let rayWidth = await PlaceCastShape.evaluateFormula(
-                    sourceAction.castShape.properties.width.formula,
+                    sourceAction.castShape.properties?.width?.formula ?? 10,
                     sourceActor
                 );
                 let raycastRange = await PlaceCastShape.evaluateFormula(
@@ -868,7 +868,7 @@ export class PlaceCastShape {
                     sourceActor
                 );
                 let ray2Width = await PlaceCastShape.evaluateFormula(
-                    sourceAction.castShape.properties.width.formula,
+                    sourceAction.castShape.properties?.width?.formula ?? 10,
                     sourceActor
                 );
                 let ray2castRange = await PlaceCastShape.evaluateFormula(
@@ -888,7 +888,7 @@ export class PlaceCastShape {
                     sourceActor
                 );
                 let rectangleWidth = await PlaceCastShape.evaluateFormula(
-                    sourceAction.castShape.properties.width.formula,
+                    sourceAction.castShape.properties?.width?.formula ?? 10,
                     sourceActor
                 );
                 let rectanglecastRange = await PlaceCastShape.evaluateFormula(

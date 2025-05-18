@@ -1,3 +1,5 @@
-2025/05/17-15:42:45.428 ff4c Recovering log #4498
-2025/05/17-15:42:45.527 ff4c Delete type=0 #4498
-2025/05/17-15:42:45.527 ff4c Delete type=3 #4496
+2025/05/17-23:19:05.964 cbb0 Recovering log #4501
+2025/05/17-23:19:05.966 cbb0 Level-0 table #4503: started
+2025/05/17-23:19:06.083 cbb0 Level-0 table #4503: 145264 bytes OK
+2025/05/17-23:19:06.182 cbb0 Delete type=0 #4501
+2025/05/17-23:19:06.182 cbb0 Delete type=3 #4500

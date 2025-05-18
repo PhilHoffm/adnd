@@ -121,16 +121,16 @@ export class ARSCombatHUD extends HandlebarsApplicationMixin(ApplicationV2) {
                 top: this._pendingPosition.top,
                 width: this._pendingPosition.width,
             });
-            this.position.left = this._pendingPosition.left;
-            this.position.top = this._pendingPosition.top;
-            this.position.width = this._pendingPosition.width;
-            this.position.height = this._pendingPosition.height;
+            this.position.left = this._pendingPosition.left ?? 1;
+            this.position.top = this._pendingPosition.top ?? 1;
+            this.position.width = this._pendingPosition.width ?? 600;
+            this.position.height = this._pendingPosition.height ?? 600;
 
             this.setPosition({
-                left: this._pendingPosition?.left,
-                top: this._pendingPosition?.top,
+                left: this._pendingPosition?.left ?? 1,
+                top: this._pendingPosition?.top ?? 1,
                 width: this._pendingPosition?.width,
-                height: this._pendingPosition?.height,
+                height: this._pendingPosition?.height ?? 600,
             });
             // delete this._pendingPosition;
         }
