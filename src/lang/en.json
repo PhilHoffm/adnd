@@ -652,7 +652,7 @@
         "normal": "Normal",
         "notes": "Notes",
         "notlearned": "Not-Learned",
-        "npcBuildTools": "These tools can be used to bulk add memorizations, actions/powers to a NPC. These will be most useful for individuals creating content and looking to streamline the process.",
+        "npcBuildTools": "These tools can be used to bulk add memorizations, actions/powers to a NPC.",
         "npcdescription": "NPC Description",
         "NPCName": "NPC Name",
         "numberAppearing": "Number Appearing",
