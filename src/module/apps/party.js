@@ -235,15 +235,15 @@ export class PartyTracker extends Application {
         html.find('.member-longrest').click((ev) => {
             ev.preventDefault();
             const element = ev.currentTarget;
-            const li = element.closest('li');
-            const actorId = li.dataset.id;
+            const divEl = element.closest('div.entry.actor');
+            const actorId = divEl.dataset.id;
             this.longRest(game.party.members.get(actorId));
         });
         html.find('.member, .token-image').click((ev) => {
             ev.preventDefault();
             const element = ev.currentTarget;
-            const li = element.closest('li');
-            const actorId = li.dataset.id;
+            const divEl = element.closest('div.entry.actor');
+            const actorId = divEl.dataset.id;
             const actor = game.party.members.get(actorId);
             actor.sheet.render(true);
         });
@@ -599,9 +599,10 @@ export class PartyTracker extends Application {
     async _onConfigureMember(event) {
         event.preventDefault();
         const element = event.currentTarget;
-        const li = element.closest('li');
-        const actorId = li.dataset.id;
-        const index = li.dataset.index;
+        // const li = element.closest('li');
+        const divEl = element.closest('div.entry.actor');
+        const actorId = divEl.dataset.id;
+        // const index = divEl.dataset.index;
         const actor = game.party.members.get(actorId);
         if (actor) {
             const isHenchman = actor.getFlag('world', 'henchman');
@@ -1395,8 +1396,9 @@ export class ARSPartyStats extends Application {
         btnMember.click((ev) => {
             ev.preventDefault();
             const element = ev.currentTarget;
-            const li = element.closest('li');
-            const actorId = li.dataset.id;
+            // const li = element.closest('li');
+            const divEl = element.closest('div.entry.actor');
+            const actorId = divEl.dataset.id;
             const actor = game.party.members.get(actorId);
             actor.sheet.render(true);
         });
