@@ -27,11 +27,11 @@ export class PartyTracker extends HandlebarsApplicationMixin(ApplicationV2) {
             contentClasses: ['party-tracker-content'],
             title: 'ARS.party.title',
             resizable: true,
-            width: 600,
+            width: 400,
             height: 'auto',
         },
         position: {
-            width: 600,
+            width: 400,
             height: 'auto',
         },
         actions: {},
@@ -39,7 +39,7 @@ export class PartyTracker extends HandlebarsApplicationMixin(ApplicationV2) {
     };
 
     static PARTS = {
-        body: { template: 'systems/ars/templates/apps/party-tracker.hbs', scrollable: [''] },
+        body: { template: 'systems/ars/templates/apps/party-tracker.hbs', scrollable: ['scrollable-list'] },
         footer: { template: 'templates/generic/form-footer.hbs' },
     };
 
@@ -53,6 +53,7 @@ export class PartyTracker extends HandlebarsApplicationMixin(ApplicationV2) {
             initial: 'party',
         },
     };
+
     async initializePartyTracker() {
         console.log('PartyTracker initializePartyTracker');
         this.initialized = true;
@@ -265,7 +266,7 @@ export class PartyTracker extends HandlebarsApplicationMixin(ApplicationV2) {
         event.preventDefault();
         if (await dialogManager.confirm(`Purge all party logs?`)) {
             await this.setLogs([]);
-            if (this.rendered) this._render(true);
+            if (this.rendered) this.render(true);
         }
     }
 
@@ -368,7 +369,7 @@ export class PartyTracker extends HandlebarsApplicationMixin(ApplicationV2) {
         const bundle = foundry.utils.deepClone(Object.values(this.getAwards()));
         bundle.splice(index, 1);
         await this.setAwards(bundle);
-        if (this.rendered) this._render(true);
+        if (this.rendered) this.render(true);
     }
 
     async _awardXPChange(event) {
@@ -387,7 +388,7 @@ export class PartyTracker extends HandlebarsApplicationMixin(ApplicationV2) {
         this.setLogs(logs);
 
         await this.setAwards(bundle);
-        if (this.rendered) this._render(true);
+        if (this.rendered) this.render(true);
     }
 
     async _awardTextChange(event) {
@@ -406,7 +407,7 @@ export class PartyTracker extends HandlebarsApplicationMixin(ApplicationV2) {
         this.setLogs(logs);
 
         await this.setAwards(bundle);
-        if (this.rendered) this._render(true);
+        if (this.rendered) this.render(true);
     }
 
     async _awardDestinationChange(event) {
@@ -418,7 +419,7 @@ export class PartyTracker extends HandlebarsApplicationMixin(ApplicationV2) {
         const bundle = foundry.utils.deepClone(this.getAwards() || []);
         bundle[index].targetId = actorId;
         await this.setAwards(bundle);
-        if (this.rendered) this._render(true);
+        if (this.rendered) this.render(true);
     }
 
     async _onAwardCreate(env) {
@@ -511,7 +512,7 @@ export class PartyTracker extends HandlebarsApplicationMixin(ApplicationV2) {
         let logBundle = foundry.utils.deepClone(this.getLogs()) || [];
         logBundle.push({ date: new Date().toLocaleString(), text: text });
         await this.setLogs(logBundle);
-        if (this.rendered) this._render(true);
+        if (this.rendered) this.render(true);
     }
 
     async partyLongRest(event) {

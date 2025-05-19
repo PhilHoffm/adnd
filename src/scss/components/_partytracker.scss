@@ -20,6 +20,10 @@
     padding: 1px;
     margin: 1px;
 
+    .window-content {
+        padding: 0px;
+        margin: 0px;
+    }
     nav.tabs [data-tab].active {
         color: var(--color-text-light-0);
     }
@@ -28,6 +32,20 @@
         color: var(--color-text-light-3);
         text-align: center;
         cursor: var(--cursor-pointer);
+    }
+
+    nav.tabs [data-tab] {
+        display: block;
+        text-align: center;
+        font-size: 0.75rem;
+        border-radius: 6px;
+        margin-right: 2px;
+        padding: 3px;
+        &:hover,
+        &:focus {
+            background-color: grey;
+            cursor: pointer;
+        }
     }
 
     .members-header {

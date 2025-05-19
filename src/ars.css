@@ -4849,6 +4849,10 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
   padding: 1px;
   margin: 1px;
 }
+.party-tracker .window-content {
+  padding: 0px;
+  margin: 0px;
+}
 .party-tracker nav.tabs [data-tab].active {
   color: var(--color-text-light-0);
 }
@@ -4856,6 +4860,18 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
   color: var(--color-text-light-3);
   text-align: center;
   cursor: var(--cursor-pointer);
+}
+.party-tracker nav.tabs [data-tab] {
+  display: block;
+  text-align: center;
+  font-size: 0.75rem;
+  border-radius: 6px;
+  margin-right: 2px;
+  padding: 3px;
+}
+.party-tracker nav.tabs [data-tab]:hover, .party-tracker nav.tabs [data-tab]:focus {
+  background-color: grey;
+  cursor: pointer;
 }
 .party-tracker .members-header {
   padding-right: 10px;
