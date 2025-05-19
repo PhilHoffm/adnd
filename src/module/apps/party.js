@@ -557,7 +557,6 @@ export class PartyTracker extends Application {
         const actorId = element.value;
         const li = element.closest('li');
         const index = li.dataset.index;
-
         const bundle = foundry.utils.deepClone(this.getAwards() || []);
         bundle[index].targetId = actorId;
         await this.setAwards(bundle);

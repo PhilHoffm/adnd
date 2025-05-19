@@ -10,6 +10,7 @@ export class arsBaseDataModel extends foundry.abstract.TypeDataModel {
 
     static defineSchema() {
         return {
+            version: new fields.StringField({ initial:game.system.version ,required: true, default: game.system.version }),
             migrate: new fields.BooleanField({
                 hint: 'Flag to trigger migration process on next reload',
                 label: 'Needs Migration',
