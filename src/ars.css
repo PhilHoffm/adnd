@@ -4849,6 +4849,14 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
   padding: 1px;
   margin: 1px;
 }
+.party-tracker nav.tabs [data-tab].active {
+  color: var(--color-text-light-0);
+}
+.party-tracker nav.tabs [data-tab] {
+  color: var(--color-text-light-3);
+  text-align: center;
+  cursor: var(--cursor-pointer);
+}
 .party-tracker .members-header {
   padding-right: 10px;
 }

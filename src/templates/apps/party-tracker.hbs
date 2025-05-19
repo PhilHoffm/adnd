@@ -1,17 +1,12 @@
-{{!-- {{log "party-tracker.hbs" this}} --}}
+{{log "party-tracker.hbs" this}}
 <section class="sheet-body flexcol" id="party" style="margin-bottom: 15px;">
     <div class="party-tracker app">
-
         <!-- Top Tab Navigation -->
-        <div class="tabs tabs-primary" data-group="main-tabs">
-            <a class="item active" data-tab="party">{{localize "ARS.party.members"}}</a>
-            <a class="item" data-tab="awards">{{localize "ARS.party.awards"}}</a>
-            <a class="item" data-tab="logs">{{localize "ARS.party.logs"}}</a>
-        </div>
+        {{> "systems/ars/templates/generic/tab-navigation.hbs"}}
 
         <!-- party commands/options -->
         <div class="party-options">
-            <nav style="padding-bottom: 1px;" class="party-commands time general-header">
+            <div style="padding-bottom: 1px;" class="party-commands time general-header">
                 <div class="flexrow">
                     <a class="boxed party-longrest" data-tooltip="Long rest for party">
                         <div class="time-type">
@@ -50,8 +45,8 @@
                         </div>
                     </a>
                 </div>
-            </nav>
-            <nav style="padding-bottom: 1px;" class="party-commands misc general-header">
+            </div>
+            <div style="padding-bottom: 1px;" class="party-commands misc general-header">
                 <div class="flexrow">
 
                     <!-- launch party inventory -->
@@ -91,12 +86,12 @@
                         </div>
                     </a>
                 </div>
-            </nav>
+            </div>
         </div>
         <!-- Party Members -->
-        <div class="tab active" data-group="main-tabs" data-tab="party">
+        <div class="tab party {{tabs.party.cssClass}}" data-group="{{tabs.party.group}}" data-tab="party">
             <div class="party-members">
-                <nav class="members-header general-header flexrow">
+                <div class="members-header general-header flexrow">
                     <div style="flex-grow: 1;">
                         {{localize "ARS.party.members"}}
                     </div>
@@ -113,17 +108,17 @@
                         </div>
                         <div> {{localize "ARS.add"}}</div>
                     </div>
-                </nav>
-                <nav class="list flexcol">
+                </div>
+                <div class="list flexcol">
                     {{> "systems/ars/templates/apps/party-sheet-cards.hbs" members=members }}
-                </nav>
+                </div>
             </div>
         </div>
 
         <!-- Awards Tab -->
-        <div class="tab" data-group="main-tabs" data-tab="awards">
+        <div class="tab awards {{tabs.awards.cssClass}}" data-group="{{tabs.awards.group}}" data-tab="awards">
             <div class="party-awards">
-                <nav class="general-header flexrow">
+                <div class="general-header flexrow">
                     <div>{{localize "ARS.party.awards"}}</div>
                     <div class="control">
                         <a class="award-create" data-tooltip="Add party experience award"><i
@@ -133,8 +128,8 @@
                         <a class="award-apply" data-tooltip="Grant all queued awards to current party members"><i
                                 class="fas fa-trophy"></i></a>
                     </div>
-                </nav>
-                <nav class="list flexcol">
+                </div>
+                <div class="list flexcol">
                     {{#if awards.length}}
                         <div class="general-subheader award-titles">
                             <li class="flexrow">
@@ -166,20 +161,20 @@
                             </div>
                         </li>
                     {{/each}}
-                </nav>
+                </div>
             </div>
         </div>
 
         <!-- Logs Tab -->
-        <div class="tab" data-group="main-tabs" data-tab="logs">
+        <div class="tab logs {{tabs.logs.cssClass}}" data-group="{{tabs.logs.group}}" data-tab="logs">
             <div class="party-logs">
-                <nav class="general-header flexrow">
+                <div class="general-header flexrow">
                     <div>{{localize "ARS.party.logs"}}</div>
                     <div class="control">
                         <a class="logs-purge" data-tooltip="Purge all log entries"><i class="fas fa-trash"></i></a>
                     </div>
-                </nav>
-                <nav class="list flexcol">
+                </div>
+                <div class="list flexcol">
                     {{#each logs as |log index|}}
                         <span data-index="{{index}}">
                             <div class="log">
@@ -187,7 +182,7 @@
                             </div>
                         </span>
                     {{/each}}
-                </nav>
+                </div>
             </div>
         </div>
 

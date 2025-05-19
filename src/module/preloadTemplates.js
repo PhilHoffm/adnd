@@ -1,5 +1,8 @@
 export const preloadTemplates = async function () {
     const templatePaths = [
+        //generic
+        'systems/ars/templates/generic/tab-navigation.hbs',
+
         //Character Sheets
 
         // character-sheet-tab

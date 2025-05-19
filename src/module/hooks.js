@@ -4,21 +4,18 @@
  *
  */
 
-import { ARSItem } from './item/item.js';
 import { ARS } from './config.js';
+import { ARSItem } from './item/item.js';
 import { ARSActor } from './actor/actor.js';
 import * as chatManager from './chat.js';
 import * as utilitiesManager from './utilities.js';
 import * as gmTools from './tools/gmtools.mjs';
 import * as macrosManager from './macros.js';
 import * as effectManager from './effect/effects.js';
-import { CombatManager } from './combat/combat.js';
 import * as dialogManager from './dialog.js';
-import * as combatTracker from './combat/combatTracker.js';
 import * as initLibrary from './library.js';
 import * as encounterManager from './data-models/items/encounter.js';
 import * as debug from './debug.js';
-// import { addPartyTab } from './sidebar/partyTracker.mjs';
 import { ARSItemBrowserManager, ARSItemBrowser } from './apps/item-browser.js';
 import { ARSActorBrowserManager, ARSActorBrowser } from './apps/actor-browser.js';
 import { addTradeButton } from './apps/item-trade.js';
