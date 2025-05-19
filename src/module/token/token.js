@@ -860,7 +860,7 @@ export class ARSTokenDocument extends TokenDocument {
             if (auraEffect) return auraEffect.update(auraEffectData);
 
             return ActiveEffect.implementation.create(
-                { _id: auraEffectId, ...auraEffectData },
+                { _id: auraEffectId, name: auraEffectData.label, ...auraEffectData },
                 { parent: t.document.actor, keepId: true }
             );
         }

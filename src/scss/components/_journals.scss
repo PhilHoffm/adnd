@@ -27,9 +27,18 @@
 //     }
 // }
 
+.theme-dark .application.journal-sheet .journal-entry-page {
+    background-color: rgb(54, 54, 54);
+    // color: var(--color-text-dark-primary);
+}
+.theme-light .application.journal-sheet .journal-entry-page {
+    background-color: white;
+    // color: var(--color-text-light-primary);
+}
+
 article.journal-entry-page,
 .editor {
-    background: white;
+    // background: white;
     box-sizing: content-box;
     border-width: 3px;
     border-style: inset;
@@ -55,7 +64,6 @@ article.journal-entry-page,
 
     section.journal-page-content,
     .editor-content {
-        // 	background: url(ui/textured_paper.png) repeat;
         margin: 20px;
 
         img {
@@ -67,19 +75,13 @@ article.journal-entry-page,
         }
         h2 {
             border-bottom: 3px double black;
-            color: rgb(146, 3, 3);
+            color: rgb(167, 2, 2);
         }
         h3 {
             color: rgb(7, 118, 245);
-            // color: rgb(138, 7, 245);
-            // float: left;
-            // margin-right: 15px;
         }
         h4 {
             color: rgb(7, 118, 245);
-            // color: rgb(104, 1, 145);
-            // float: left;
-            // margin-right: 15px;
         }
 
         .container-sidebar-image {
@@ -89,14 +91,10 @@ article.journal-entry-page,
             display: flex;
 
             .image-sidebar-left {
-                // width: 100px; /* Adjust the width as needed */
-                // height: auto;
                 margin-right: 5px; /* Space between text and image */
             }
 
             .image-sidebar-right {
-                // width: 100px; /* Adjust the width as needed */
-                // height: auto;
                 margin-left: 5px; /* Space between text and image */
             }
 
