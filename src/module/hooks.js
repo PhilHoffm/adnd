@@ -27,7 +27,7 @@ import { migrationChecks, changeLogChecks } from './system/migration.js';
 import { ImportManager } from './apps/import-tools.js';
 import { SocketManager } from './sockets.js';
 import { Enrichers } from './text-enrichers.js';
-import { ReminderManagerApp } from './apps/reminders.js';
+import { ReminderManagerApp } from './desktop/reminders.mjs';
 
 /**
  * Initializes and registers various Foundry VTT hooks for the Advanced Roleplay System (ARS).

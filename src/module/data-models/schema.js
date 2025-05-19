@@ -1,5 +1,14 @@
 const fields = foundry.data.fields;
 export class arsBaseDataModel extends foundry.abstract.TypeDataModel {
+    static migrateData(source) {
+        super.migrateData(source);
+
+        if (source.hasOwnProperty('version') && (source.version === undefined || source.version === null)) {
+            console.log('arsBaseDataModel migrateData version not found', { source });
+            source.version = game.system.version;
+            source.migrate = true;
+        }
+    }
     // _initializeSource(data, options = {}) {
     //     console.log('arsBaseDataModel _initializeSource', { data, options }, this);
     //     return super._initializeSource(data, options);
@@ -10,7 +19,15 @@ export class arsBaseDataModel extends foundry.abstract.TypeDataModel {
 
     static defineSchema() {
         return {
-            version: new fields.StringField({ initial:game.system.version ,required: true, default: game.system.version }),
+            version: new fields.StringField({
+                required: true,
+                nullable: true,
+                initial: null,
+                defult: null,
+                gmOnly: true,
+                hint: 'Version of the data model',
+                label: 'Version',
+            }),
             migrate: new fields.BooleanField({
                 hint: 'Flag to trigger migration process on next reload',
                 label: 'Needs Migration',

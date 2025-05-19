@@ -9,6 +9,7 @@ import { ARSActionGroup } from '../action/action.js';
 
 export async function migrationChecks() {
     if (!game.user.isDM) return;
+
     const totalDocuments = game.actors.size + game.scenes.size + game.items.size;
 
     // previous '2024.04.31';

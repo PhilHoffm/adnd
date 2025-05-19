@@ -10,6 +10,7 @@ export default class ARSActorNPC extends actorDataSchema {
         if (source.hitediceNotes) {
             source.hitdiceNotes = source.hitediceNotes;
             delete source.hitediceNotes;
+            console.warn('ARSActorNPC migrateData', { source }, 'hitediceNotes -> hitdiceNotes');
             source.migrate = true;
         }
         // console.log('ARSActorNPC migrateData', { source }, source.attributes.movement.value);

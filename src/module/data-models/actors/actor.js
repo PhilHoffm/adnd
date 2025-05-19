@@ -17,6 +17,9 @@ const fields = foundry.data.fields;
 export class actorDataSchema extends arsBaseDataModel {
     // /** @inheritdoc */
     static migrateData(source) {
+        super.migrateData(source);
+
+        
         // console.log('source---', { source });
         if (source.attributes && source.attributes.movement && !Number.isFinite(source.attributes.movement.value)) {
             console.log('actorDataSchema migrateData movement.value', { source }, source.attributes.movement.value);

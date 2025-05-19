@@ -20,6 +20,8 @@ export class itemDataSchema extends arsBaseDataModel {
     }
 
     static migrateData(source) {
+        super.migrateData(source);
+
         const legacyMap = {
             Alchemical: 'alchemical',
             Ammunition: 'ammunition',
@@ -52,7 +54,7 @@ export class itemDataSchema extends arsBaseDataModel {
             const legacyValue = attrs[key];
             const mapped = legacyMap[legacyValue?.trim?.()];
             if (mapped) {
-                // console.log(`itemDataSchema migrateData attributes.${key} from ${legacyValue} to ${mapped}`, {source});
+                // console.log(`itemDataSchema migrateData attributes.${key} from ${legacyValue} to ${mapped}`, { source });
                 attrs[key] = mapped;
                 source.migrate = true;
             }

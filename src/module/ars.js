@@ -13,7 +13,7 @@ import { ARSAction, ARSActionGroup } from './action/action.js';
 import { ARSCombatTracker, ARSCombat } from './combat/combatTracker.js';
 import { CombatManager } from './combat/combat.js';
 import { ARSPsionics } from './psionics/psionics.js';
-import { PartyTracker } from './apps/party.js';
+import { PartyTracker } from './desktop/party.mjs';
 import { ARSToken, ARSTokenDocument, ARSTokenLayer } from './token/token.js';
 
 import { ARSPlaylistDirectory } from './sidebar/playlistDirectory.js';
