@@ -753,7 +753,7 @@ export class ARSActor extends Actor {
         }
 
         // create status effect
-        return ActiveEffect.implementation.create({ _id: staticid, ...effectData }, { parent: this, keepId: true });
+        return ActiveEffect.implementation.create({ _id: staticid, name: effectData.label, ...effectData }, { parent: this, keepId: true });
         // setTimeout(async () => {
         //     await ActiveEffect.implementation.create({ _id: staticid, ...effectData }, { parent: this, keepId: true });
         // }, 1500);

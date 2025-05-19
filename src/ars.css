@@ -4418,9 +4418,16 @@ button.chatCard-button.bulk {
   padding-bottom: 2rem;
 }
 
+.theme-dark .application.journal-sheet .journal-entry-page {
+  background-color: rgb(54, 54, 54);
+}
+
+.theme-light .application.journal-sheet .journal-entry-page {
+  background-color: white;
+}
+
 article.journal-entry-page,
 .editor {
-  background: white;
   box-sizing: content-box;
   border-width: 3px;
   border-style: inset;
@@ -4467,7 +4474,7 @@ article.journal-entry-page .editor-content h2,
 .editor section.journal-page-content h2,
 .editor .editor-content h2 {
   border-bottom: 3px double black;
-  color: rgb(146, 3, 3);
+  color: rgb(167, 2, 2);
 }
 article.journal-entry-page section.journal-page-content h3,
 article.journal-entry-page .editor-content h3,
