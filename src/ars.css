@@ -905,6 +905,18 @@ Customized flex*
   text-overflow: ellipsis;
 }
 
+.character .item-list li:nth-of-type(odd),
+.npc .item-list li:nth-of-type(odd),
+.lootable .item-list li:nth-of-type(odd),
+.merchant .item-list li:nth-of-type(odd) {
+  background-color: rgba(223, 223, 223, 0.712);
+}
+.character .item-list li:nth-of-type(even),
+.npc .item-list li:nth-of-type(even),
+.lootable .item-list li:nth-of-type(even),
+.merchant .item-list li:nth-of-type(even) {
+  background-color: rgba(201, 201, 198, 0.76);
+}
 .character .tab-item,
 .npc .tab-item,
 .lootable .tab-item,
@@ -1995,13 +2007,13 @@ input.resource-percent {
   background: #23221d;
   background-color: #23221d;
 }
-.item-titles li:nth-of-type(odd),
-.item-list li:nth-of-type(odd) {
-  background-color: rgba(223, 223, 223, 0.712);
+.item-titles .inventory li:nth-of-type(odd),
+.item-list .inventory li:nth-of-type(odd) {
+  background-color: red !important;
 }
-.item-titles li:nth-of-type(even),
-.item-list li:nth-of-type(even) {
-  background-color: rgba(201, 201, 198, 0.76);
+.item-titles .inventory li:nth-of-type(even),
+.item-list .inventory li:nth-of-type(even) {
+  background-color: blue !important;
 }
 .item-titles .item-container-collapsed,
 .item-list .item-container-collapsed {
@@ -4907,11 +4919,6 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
   min-height: 3px;
   width: 100%;
 }
-#party.party-tracker input,
-#party.party-tracker select {
-  background: white;
-  color: black;
-}
 #party.party-tracker .member-top-controls {
   font-size: 0.75rem;
   flex-grow: 0;
@@ -5047,6 +5054,9 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
 }
 #party.party-tracker .party-awards .tracker-awards-bar:hover {
   transform: scale(1.01);
+}
+#party.party-tracker .party-awards .tracker-awards-bar .award-field {
+  margin-right: 0.2em;
 }
 #party.party-tracker .party-awards .award-xp {
   flex-shrink: 1;

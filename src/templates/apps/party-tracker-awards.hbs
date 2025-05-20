@@ -25,14 +25,14 @@
             {{/if}}
             {{#each awards as |award index|}}
                 <li class="tracker-awards-bar flexrow" data-index="{{index}}">
-                    <div>
+                    <div class="award-field">
                         <input class="award-xp" type="number" value="{{award.xp}}" data-dtype="Number" />
                     </div>
-                    <div class="text-trunc">
+                    <div class="text-trunc award-field">
                         <input class="award-text" type="text" value="{{award.text}}" placeholder="Award description" />
                     </div>
                     <div style="flex: 0 0 100px; max-width: 100px;">
-                        <select class="award-destination">
+                        <select class="award-destination award-field">
                             <option value="">{{localize "ARS.party.party"}}</option>
                             {{selectOptions ../members selected=targetId valueAttr="id" labelAttr="name" localize=true}}
                         </select>

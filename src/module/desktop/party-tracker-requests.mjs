@@ -5,7 +5,7 @@ import { ARSDice } from '../dice/dice.js';
 import { isControlActive } from '../utilities.js';
 const { ApplicationV2, HandlebarsApplicationMixin, TemplateApplication } = foundry.applications.api;
 
-export class ARSRequestedRolls extends ApplicationV2 {
+export class ARSRequestedRolls extends HandlebarsApplicationMixin(ApplicationV2) {
     constructor(app) {
         super(app);
         this.items = [];
@@ -29,7 +29,7 @@ export class ARSRequestedRolls extends ApplicationV2 {
 
     static PARTS = {
         body: { template: 'systems/ars/templates/apps/party-tracker-requests.hbs' },
-        // footer: { template: 'templates/generic/form-footer.hbs' },
+        footer: { template: 'systems/ars/templates/apps/party-tracker-requests-footer.hbs' },
     };
 
     async _prepareContext(options) {

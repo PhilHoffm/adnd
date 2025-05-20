@@ -103,12 +103,16 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
         background-color: #23221d;
     }
 
-    li:nth-of-type(odd) {
-        background-color: $item-background-color;
+    .inventory li:nth-of-type(odd) {
+        // background-color: $item-background-color;
+        // background-color: var(--table-row-color-odd)
+        background-color: red !important;
     }
 
-    li:nth-of-type(even) {
-        background-color: $item-background-alt-color;
+    .inventory li:nth-of-type(even) {
+        // background-color: $item-background-alt-color;
+        // background-color: var(--table-row-color-even);
+        background-color: blue !important;
     }
 
     .item-container-collapsed {
