@@ -4835,7 +4835,7 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
 }
 
 /* Highlight active tab in the #party app */
-#party .tabs.tabs-primary .item.active {
+#party .tabs .active {
   background: rgba(255, 255, 255, 0.15);
   border-bottom: 2px solid var(--color-text-light-highlight);
   color: var(--color-text-light-highlight);
@@ -4843,47 +4843,52 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
 }
 
 /* Dim inactive tabs inside #party */
-#party .tabs.tabs-primary .item:not(.active) {
-  opacity: 0.75;
-  transition: opacity 0.2s ease-in-out;
-}
-
-#party .tabs.tabs-primary .item:not(.active):hover {
+#party .tabs :not(.active):hover {
   opacity: 1;
 }
 
-.party-tracker {
+[data-application-part=members],
+[data-application-part=awards],
+[data-application-part=logs] {
+  overflow-y: auto;
+}
+
+#party.party-tracker {
   padding: 1px;
   margin: 1px;
 }
-.party-tracker .window-content {
+#party.party-tracker .window-content {
   padding: 0px;
   margin: 0px;
 }
-.party-tracker nav.tabs [data-tab].active {
-  color: var(--color-text-light-0);
+#party.party-tracker nav.tabs {
+  font-size: 1.1em;
+  font-family: "Signika";
 }
-.party-tracker nav.tabs [data-tab] {
+#party.party-tracker nav.tabs [data-tab].active {
+  color: var(--color-text-light-0);
+  font-size: 1.2em;
+}
+#party.party-tracker nav.tabs [data-tab] {
   color: var(--color-text-light-3);
   text-align: center;
   cursor: var(--cursor-pointer);
 }
-.party-tracker nav.tabs [data-tab] {
+#party.party-tracker nav.tabs [data-tab] {
   display: block;
   text-align: center;
-  font-size: 0.75rem;
   border-radius: 6px;
   margin-right: 2px;
   padding: 3px;
 }
-.party-tracker nav.tabs [data-tab]:hover, .party-tracker nav.tabs [data-tab]:focus {
+#party.party-tracker nav.tabs [data-tab]:hover, #party.party-tracker nav.tabs [data-tab]:focus {
   background-color: grey;
   cursor: pointer;
 }
-.party-tracker .members-header {
+#party.party-tracker .members-header {
   padding-right: 10px;
 }
-.party-tracker .general-header {
+#party.party-tracker .general-header {
   text-align: left;
   padding-left: 5px;
   font-size: 1rem;
@@ -4892,33 +4897,33 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
   color: #fff;
   margin: 3px 0 3px 0;
 }
-.party-tracker .general-subheader {
+#party.party-tracker .general-subheader {
   text-align: center;
   font-weight: bold;
   padding: 3px;
   color: white;
   background: none;
 }
-.party-tracker .general-footer {
+#party.party-tracker .general-footer {
   min-height: 3px;
   width: 100%;
 }
-.party-tracker input,
-.party-tracker select {
+#party.party-tracker input,
+#party.party-tracker select {
   background: white;
   color: black;
 }
-.party-tracker .member-top-controls {
+#party.party-tracker .member-top-controls {
   font-size: 0.75rem;
   flex-grow: 0;
   text-align: center;
   margin-right: 10px;
   cursor: pointer;
 }
-.party-tracker .more-stats {
+#party.party-tracker .more-stats {
   display: none;
 }
-.party-tracker .party-commands .boxed {
+#party.party-tracker .party-commands .boxed {
   display: block;
   text-align: center;
   font-size: 0.75rem;
@@ -4926,48 +4931,50 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
   margin-right: 2px;
   padding: 3px;
 }
-.party-tracker .party-commands .boxed:hover, .party-tracker .party-commands .boxed:focus {
+#party.party-tracker .party-commands .boxed:hover, #party.party-tracker .party-commands .boxed:focus {
   background-color: grey;
   cursor: pointer;
 }
-.party-tracker .party-commands .boxed .time-type {
+#party.party-tracker .party-commands .boxed .time-type {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
 }
-.party-tracker .party-members nav > div {
+#party.party-tracker .party-members .list {
   margin-top: 0px;
   margin-bottom: 2px;
+  padding-bottom: 2px;
 }
-.party-tracker .party-members .tracker-entry-bar {
+#party.party-tracker .party-members .tracker-entry-bar {
   background: url(ui/parchment.webp) repeat;
   border-radius: 6px;
   padding: 5px;
+  margin-bottom: 2px;
   color: var(--color-dark-2);
 }
-.party-tracker .party-members .tracker-entry-bar .token-image {
+#party.party-tracker .party-members .tracker-entry-bar .token-image {
   width: 35px;
   margin-right: 10px;
   float: left;
   box-shadow: 6px 8px 8px rgba(0, 0, 0, 0.2);
 }
-.party-tracker .party-members .tracker-entry-bar:hover {
+#party.party-tracker .party-members .tracker-entry-bar:hover {
   transform: scale(1.01);
 }
-.party-tracker .party-members .member-base-controls {
+#party.party-tracker .party-members .member-base-controls {
   position: absolute;
   right: -3px;
   top: -5px;
   background: url(ui/parchment.webp) repeat;
   padding: 5px;
 }
-.party-tracker .party-members .member-stats-wrapper {
+#party.party-tracker .party-members .member-stats-wrapper {
   border: 2px groove var(--color-border-light-highlight);
   border-radius: 6px;
   padding: 1px;
 }
-.party-tracker .party-members .member-stats-container {
+#party.party-tracker .party-members .member-stats-container {
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -4975,66 +4982,77 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
   gap: 5px;
   margin-top: 2px;
 }
-.party-tracker .party-members .member-stats-container .flexrow {
+#party.party-tracker .party-members .member-stats-container .flexrow {
   align-items: center;
 }
-.party-tracker .party-members div#progress-container {
+#party.party-tracker .party-members div#progress-container {
   height: 10px;
 }
-.party-tracker .party-members div#progress-bar {
+#party.party-tracker .party-members div#progress-bar {
   height: 8px;
 }
-.party-tracker .party-members .health-bar-container,
-.party-tracker .party-members .armor-damage-container {
+#party.party-tracker .party-members .health-bar-container,
+#party.party-tracker .party-members .armor-damage-container {
   flex: 1;
   /* Ensures both elements take equal space */
 }
-.party-tracker .party-members .entry .member {
+#party.party-tracker .party-members .entry .member {
   font-size: 1em;
   font-family: "Signika";
   color: var(--color-border-dark-4);
   font-weight: bold;
   margin-bottom: 5px;
 }
-.party-tracker .party-members .entry .henchman {
+#party.party-tracker .party-members .entry .henchman {
   color: aqua;
 }
-.party-tracker .party-members .member-stats {
+#party.party-tracker .party-members .member-stats {
   font-family: "Signika";
   font-size: small;
   margin-top: 3px;
   margin-right: 5px;
   margin-bottom: 5px;
 }
-.party-tracker .party-members span.label-magic-exp {
+#party.party-tracker .party-members span.label-magic-exp {
   float: right;
 }
-.party-tracker .party-logs {
+#party.party-tracker .party-logs {
   border-radius: 6px;
 }
-.party-tracker .party-logs .date {
+#party.party-tracker .party-logs .date {
   color: var(--ars_red);
 }
-.party-tracker .party-logs .log {
+#party.party-tracker .party-logs .log {
   padding-bottom: 2px;
   margin: 2px;
   box-shadow: 1px -1px 4px 1px rgba(255, 255, 255, 0.2);
   padding: 2px;
   border-radius: 4px;
 }
-.party-tracker .party-logs .log:hover {
+#party.party-tracker .party-logs .log:hover {
   transform: scale(1.01);
 }
-.party-tracker .control {
+#party.party-tracker .control {
   flex-basis: 25px;
   flex-grow: 0;
   text-align: center;
   font-size: 0.99em;
 }
-.party-tracker .party-awards .award-xp {
+#party.party-tracker .party-awards .tracker-awards-bar {
+  margin-bottom: 2px;
+  padding-bottom: 2px;
+  margin: 2px;
+  box-shadow: 1px -1px 4px 1px rgba(255, 255, 255, 0.2);
+  padding: 2px;
+  border-radius: 4px;
+}
+#party.party-tracker .party-awards .tracker-awards-bar:hover {
+  transform: scale(1.01);
+}
+#party.party-tracker .party-awards .award-xp {
   flex-shrink: 1;
 }
-.party-tracker select.award-destination {
+#party.party-tracker select.award-destination {
   width: 100px;
 }
 

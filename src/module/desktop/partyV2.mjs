@@ -39,7 +39,11 @@ export class PartyTracker extends HandlebarsApplicationMixin(ApplicationV2) {
     };
 
     static PARTS = {
-        body: { template: 'systems/ars/templates/apps/party-tracker.hbs', scrollable: ['scrollable-list'] },
+        navBar: { template: 'systems/ars/templates/generic/tab-navigation.hbs' },
+        body: { template: 'systems/ars/templates/apps/party-tracker-body.hbs' },
+        members: { template: 'systems/ars/templates/apps/party-tracker-members.hbs', scrollable: ['scrollable'] },
+        awards: { template: 'systems/ars/templates/apps/party-tracker-awards.hbs', scrollable: ['scrollable'] },
+        logs: { template: 'systems/ars/templates/apps/party-tracker-logs.hbs', scrollable: ['scrollable'] },
         footer: { template: 'templates/generic/form-footer.hbs' },
     };
 
