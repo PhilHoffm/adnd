@@ -99,8 +99,22 @@ export class PartyTracker extends HandlebarsApplicationMixin(ApplicationV2) {
         await super._onRender(context, options);
         const html = $(this.element);
 
-        html.find('.entry.actor').on('dragstart', (ev) => this._onDragStart(ev));
-        html.find('.party-tracker').on('drop', (ev) => this._onDrop(ev));
+        // Drag and Drop
+        new foundry.applications.ux.DragDrop.implementation({
+            dragSelector: '.entry.actor',
+            dropSelector: '.window-content',
+            permissions: {
+                dragstart: () => game.user?.isGM,
+                drop: () => game.user?.isGM,
+            },
+            callbacks: {
+                drop: this._onDrop.bind(this),
+                dragstart: this._onDragStart.bind(this),
+            },
+        }).bind(this.element);
+
+        // html.find('.entry.actor').on('dragstart', (ev) => this._onDragStart(ev));
+        // html.find('.party-tracker').on('drop', (ev) => this._onDrop(ev));
         html.find('.party-longrest').on('click', (ev) => this.partyLongRest(ev));
         html.find('.member-configure').on('click', (ev) => this._onConfigureMember(ev));
         html.find('.member-remove').on('click', (ev) => this._onRemoveMember(ev));
@@ -222,7 +236,7 @@ export class PartyTracker extends HandlebarsApplicationMixin(ApplicationV2) {
     async _onDrop(event) {
         console.log('party.js _onDrop', { event });
         event.preventDefault();
-        const data = JSON.parse(event.originalEvent.dataTransfer.getData('text/plain'));
+        const data = JSON.parse(event.dataTransfer.getData('text/plain'));
         if (!data.type) return;
         switch (data.type) {
             case 'Actor':
@@ -239,17 +253,13 @@ export class PartyTracker extends HandlebarsApplicationMixin(ApplicationV2) {
     }
 
     async _onDragStart(event) {
-        const li = event.currentTarget.closest('.entry');
+        const el = event.currentTarget.closest('.entry');
         let actor = null;
-        if (li.dataset.id) {
-            actor = game.actors.get(li.dataset.id);
+        if (el.dataset.id) {
+            actor = game.actors.get(el.dataset.id);
             if (!actor || !actor.visible) return false;
         }
-
-        super._onDragStart(event);
-
         event.stopPropagation();
-
         const dragData = {
             type: actor.documentName,
             id: actor.id,
@@ -257,11 +267,11 @@ export class PartyTracker extends HandlebarsApplicationMixin(ApplicationV2) {
         };
         event.dataTransfer.setData('text/plain', JSON.stringify(dragData));
         if (actor && canvas.ready) {
-            const img = li.querySelector('img');
+            const img = el.querySelector('img');
             const td = actor.prototypeToken;
             const w = td.width * canvas.dimensions.size * td.scale * canvas.stage.scale.x;
             const h = td.height * canvas.dimensions.size * td.scale * canvas.stage.scale.y;
-            const preview = DragDrop.createDragImage(img, w, h);
+            const preview = foundry.applications.ux.DragDrop.createDragImage(img, w, h);
             event.dataTransfer.setDragImage(preview, w / 2, h / 2);
         }
     }
