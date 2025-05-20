@@ -31,12 +31,12 @@
         margin: 0px;
     }
     nav.tabs {
-        font-size: 1.1em;
+        font-size: 1em;
         font-family: 'Signika';
     }
     nav.tabs [data-tab].active {
         color: var(--color-text-light-0);
-        font-size: 1.2em;
+        font-size: 1.1em;
     }
 
     nav.tabs [data-tab] {

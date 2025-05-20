@@ -1,5 +1,7 @@
 import { ARS } from '../config.js';
 // import * as effectManager from '../effect/effects.js';
+import * as ARSPartyInventory from './party-tracker-inventory.mjs';
+import * as ARSRequests from './party-tracker-requests.mjs';
 import * as utilitiesManager from '../utilities.js';
 import * as dialogManager from '../dialog.js';
 import { ARSDice } from '../dice/dice.js';
@@ -39,7 +41,8 @@ export class PartyTracker extends HandlebarsApplicationMixin(ApplicationV2) {
     };
 
     static PARTS = {
-        navBar: { template: 'systems/ars/templates/generic/tab-navigation.hbs' },
+        // navBar: { template: 'systems/ars/templates/generic/tab-navigation.hbs' },
+        navBar: { template: 'templates/generic/tab-navigation.hbs' },
         body: { template: 'systems/ars/templates/apps/party-tracker-body.hbs' },
         members: { template: 'systems/ars/templates/apps/party-tracker-members.hbs', scrollable: ['scrollable'] },
         awards: { template: 'systems/ars/templates/apps/party-tracker-awards.hbs', scrollable: ['scrollable'] },
@@ -727,12 +730,12 @@ export class PartyTracker extends HandlebarsApplicationMixin(ApplicationV2) {
     }
 
     _partyInventoryApp(event) {
-        const app = new ARSPartyInventoryBrowswer();
+        const app = new ARSPartyInventory.ARSPartyInventoryBrowswer();
         app.render(true);
     }
 
     _partyRollsApp(event) {
-        const app = new ARSRequestedRolls();
+        const app = new ARSRequests.ARSRequestedRolls();
         app.render(true);
     }
 

@@ -142,28 +142,6 @@ export default function () {
         });
 
         // last thing we do is initiallize the party-tracker bits
-
-        if (game.user.isGM) {
-            // ui.controls.controls.tokens.tools.reminderControl = {
-            //     name: 'clockIcon',
-            //     order: 99,
-            //     title: 'Reminder Control',
-            //     icon: 'fas fa-clock',
-            //     button: true,
-            //     onClick: () => game.ars.ui.reminderManager.render(true),
-            //     visible: game.user.isGM,
-            // };
-            // ui.controls.controls.tokens.tools.partyTracker = {
-            //     name: 'party-tracker',
-            //     order: 99,
-            //     title: 'Party Tracker',
-            //     icon: 'fas fa-users',
-            //     button: true,
-            //     onClick: () => ui.party.render(true),
-            //     visible: game.user.isGM,
-            // };
-            // addPartyTab();
-        }
         if (game.user.isDM) {
             migrationChecks();
 
