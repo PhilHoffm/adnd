@@ -3446,7 +3446,6 @@ th.npc-data-label {
 .adv_search_control {
   float: left !important;
   width: 170px !important;
-  background: white !important;
   border-radius: 6px !important;
 }
 
@@ -4862,12 +4861,12 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
   margin: 0px;
 }
 #party.party-tracker nav.tabs {
-  font-size: 1.1em;
+  font-size: 1em;
   font-family: "Signika";
 }
 #party.party-tracker nav.tabs [data-tab].active {
   color: var(--color-text-light-0);
-  font-size: 1.2em;
+  font-size: 1.1em;
 }
 #party.party-tracker nav.tabs [data-tab] {
   color: var(--color-text-light-3);
