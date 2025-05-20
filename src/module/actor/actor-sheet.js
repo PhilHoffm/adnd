@@ -24,16 +24,6 @@ import { ARSItemBrowser } from '../apps/item-browser.js';
  * @extends {ActorSheet}
  */
 export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
-    // foundry.applications.api.HandlebarsApplicationMixin(foundry.applications.sheets.ActorSheetV2) {
-    // foundry.applications.api.HandlebarsApplicationMixin(
-    // foundry.applications.sheets.ActorSheetV2
-    // )
-
-    // constructor(...args) {
-    //   super(...args);
-    //   // for use later
-    // }
-
     /** @override */
     static get defaultOptions() {
         return foundry.utils.mergeObject(super.defaultOptions, {
@@ -50,8 +40,6 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
                     initial: 'main',
                 },
             ],
-            // dragDrop: [{ dragSelector: null, dropSelector: '.tab .items' }],
-            // dragDrop: [{ dropSelector: 'action-block' }],
             dragDrop: [
                 {
                     dragSelector: '.action-move-control',
@@ -1339,11 +1327,6 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
      */
     #characterBrowserDirector(event) {
         const type = $(event.currentTarget).data('type');
-        // game.ars.ui.itembrowser.filters.type = 'skill'
-        // game.ars.ui.itembrowser.filters.general.name='move'
-        // game.ars.ui.itembrowser.filters.skill.groups.value = 'rogue|general'
-        // game.ars.ui.itembrowser.render(true)
-
         let filterString = '';
         switch (type) {
             case 'class':
@@ -1770,27 +1753,6 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
                         break; // Exit the loop once an empty slot is filled
                     }
                 }
-
-                // // If no empty slot is found, add a new one
-                // if (!emptySlotFound) {
-                //     const newSlotIndex = Object.keys(spellInfoBundle.memorization[spellType][spellLevel]).length;
-                //     spellInfoBundle.memorization[spellType][spellLevel][`${newSlotIndex}`] = {
-                //         name: spell.name,
-                //         img: spell.img,
-                //         id: spell.id,
-                //         uuid: spell.uuid,
-                //         cast: false,
-                //         level: spell.system.level,
-                //         owned: spell.isOwned,
-                //         spellItem: spell.toObject(),
-                //     };
-                //     // Ensure the slots for this spell level exist and increment the slot count
-                //     if (!spellInfoBundle.slots[spellType].value[spellLevel]) {
-                //         spellInfoBundle.slots[spellType].value[spellLevel] = 1;
-                //     } else {
-                //         spellInfoBundle.slots[spellType].value[spellLevel]++;
-                //     }
-                // }
             });
             this.actor.update({ 'system.spellInfo': spellInfoBundle });
         }
@@ -2158,25 +2120,8 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
                             root: rootAttr,
                         })
                     );
-                    // const preview = DragDrop.createDragImage(itemSource.img, 10, 10);
-                    // event.dataTransfer.setDragImage(preview, 10, 10);
                 }
             }
-            // else if (currencyType && currencyCount) {
-            //     event.dataTransfer.setData(
-            //         'text/plain',
-            //         JSON.stringify({
-            //             type: 'Coin',
-            //             loot: loot,
-            //             actorId: this.actor.id,
-            //             actorUuid: this.actor.uuid,
-            //             tokenId: this.actor?.token?.id,
-            //             sceneId: this.actor?.token?.parent?.documentName === 'Scene' ? this.actor.token.parent.id : '',
-            //             currencyCount: currencyCount,
-            //             currencyType: currencyType,
-            //         })
-            //     );
-            // }
         }
     }
 
@@ -2233,17 +2178,9 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
         const dataset = li.dataset;
         const actor = this.actor;
         const spellId = element.value;
-        // console.log('actor-sheet.js _onSelectedSpell', {
-        //     event,
-        //     element,
-        //     dataset,
-        //     spellId,
-        // });
-
         const type = dataset.type;
         const level = dataset.level;
         const index = dataset.index; // use this to replace existing spell
-        // console.log("actor-sheet.js", "_onSelectedSpell", { type, level, index });
 
         // get item id (spell) as item
         let campaignItem = false;
@@ -2477,45 +2414,6 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
 
     /**
      *
-     * This is triggered when clicking the equip/carried/notcarried icon in inventory list
-     *
-     * @param {*} event
-     */
-    // async _itemLocationControls(event) {
-    //     // console.log("actor-sheet.js _itemLocationControls", { event });
-    //     const li = $(event.currentTarget).parents('.item');
-    //     const itemId = li.data('id');
-
-    //     const item = this.actor.getEmbeddedDocument('Item', itemId);
-
-    //     // bug: noticed a runtime here - where items 'armor move ceiling item?' had a null location value - added op?.chain for protection for now, suggest always ensure
-    //     // value here - pass through model with default fallbacks
-    //     const carriedState = item.system.location?.state;
-    //     const locationState = game.ars.library.const.location;
-    //     let newState = locationState.NOCARRIED;
-
-    //     let containedItems = [];
-    //     switch (carriedState) {
-    //         case locationState.NOCARRIED:
-    //             newState = locationState.CARRIED;
-    //             break;
-
-    //         case locationState.CARRIED:
-    //             if (item.containedIn) {
-    //                 // cannot equip something in a bag
-    //                 newState = locationState.NOCARRIED;
-    //             } else {
-    //                 newState = locationState.EQUIPPED;
-    //             }
-    //             break;
-    //     }
-
-    //     await this.setItemLocationState(item, newState);
-    //     Hooks.call('updateItemLocationState', this.actor, item);
-    // }
-
-    /**
-     *
      * This is triggered when clicking an item image
      *
      * @param {*} event
@@ -2567,35 +2465,6 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
         }
     }
 
-    /**
-     *
-     * Clicking a use action button from Actions tab to generate chatCard with options
-     *
-     * @param {*} event
-     */
-    // async _actionChatRoll(event) {
-    //     const li = event.currentTarget.closest('li');
-    //     const actionGroup = li.dataset.actionGroup;
-    //     const actionGroupId = li.dataset.actionGroupId;
-    //     const itemId = li.dataset.sourceitemId;
-
-    //     let item;
-    //     if (itemId) {
-    //         item = this.actor.getEmbeddedDocument('Item', itemId);
-    //     }
-
-    //     const data = {
-    //         actionGroup: actionGroup,
-    //         type: 'action',
-    //         item: item,
-    //         event: event,
-    //     };
-
-    //     const actionSource = item ? item : this.actor;
-
-    //     this.actor._chatRoll(data, actionSource);
-    // }
-
     async _actionChatRoll(event) {
         console.log('actor-sheet.js _actionChatRoll', { event });
         const li = event.currentTarget.closest('li');
@@ -2607,11 +2476,6 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
         const source = await fromUuid(sourceUuid);
         const actionGroup = source.actionGroups.get(actionGroupId);
         const item = source;
-
-        // let item;
-        // if (itemId) {
-        //     item = this.actor.getEmbeddedDocument('Item', itemId);
-        // }
 
         const context = {
             actionGroup,
@@ -2720,38 +2584,6 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
         });
     }
 
-    /**
-     * This manages the events tied to action edit/add/remove/etc
-     *
-     * @param {*} event
-     */
-    // async _onManage_action(event) {
-    //     // console.log("actor-sheet.js _onManage_action", { event });
-    //     event.stopPropagation();
-    //     const element = event.currentTarget;
-    //     // const item = this.object;
-    //     const dataset = element.dataset;
-    //     const actionToPerform = dataset.action;
-    //     const li = element.closest('li');
-    //     let index = 0;
-    //     let itemId;
-    //     // let actionGroup;
-    //     // let actionId;
-    //     const actionInfo = {
-    //         index: 0,
-    //         actionGroup: '',
-    //         actionId: '',
-    //     };
-    //     if (li) {
-    //         actionInfo.actionId = li.dataset.actionId;
-    //         actionInfo.index = li.dataset.id;
-    //         actionInfo.actionGroup = li.dataset.actionGroup || '';
-    //         itemId = li.dataset.sourceitemId;
-    //     }
-    //     let item = itemId ? this.actor.getEmbeddedDocument('Item', itemId) : undefined;
-    //     let sourceObject = item ? item : this.actor;
-    //     return actionManager.onManage_action(sourceObject, actionToPerform, actionInfo);
-    // }
 
     /**
      *
@@ -2811,13 +2643,10 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
     }
 
     async _updateForLevelChange(sourceClass, levelup, processingDrop = false) {
-        // console.trace("actor-sheet.js _updateForLevelChange", { sourceClass, levelup, processingDrop });
         // the advancement records from all level ups
         let advancementBundle = Object.values(foundry.utils.deepClone(sourceClass.system.advancement));
-        // console.log("actor-sheet.js _updateForLevelChange 1", { advancementBundle });
         // the record we store on the class item to track what happened in this level
         let advancement = levelup ? {} : advancementBundle[advancementBundle.length - 1];
-        // const level = levelup ? advancementBundle.length + 1 : (advancementBundle[advancementBundle.length - 2].level || 1);
         const level = levelup ? advancementBundle.length + 1 : advancementBundle.length - 1 || 1;
         const levelIndex = level - 1;
         advancement.level = level;
@@ -2830,10 +2659,7 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
         } else if (!levelup && currentLevel <= 1) {
             ui.notifications.error(`Already lowest level in "${sourceClass.name}".`);
         } else {
-            // dataBundle, advancementBundle, advancement =
-            //   this._reconfigureHealth(sourceClass, dataBundle, advancementBundle, advancement, levelup);
             await this._configureHealth(sourceClass, advancementBundle, advancement, levelup, processingDrop);
-            // console.log("actor-sheet.js", "_updateForLevelChange dataBundle=--", foundry.utils.duplicate(dataBundle));
 
             // pop last entry in advancement records if removing level
             if (!levelup) {
@@ -2842,7 +2668,6 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
                 advancementBundle.push(advancement);
             }
             //this needs to be updated before updateFromClasses is run
-            // console.log("actor-sheet.js _updateForLevelChange 2", { advancementBundle });
             await sourceClass.update({
                 'system.advancement': advancementBundle,
             });
@@ -2861,13 +2686,9 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
      * @param {*} sourceClass
      */
     async _updateFromClasses(level, levelIndex, sourceClass) {
-        // console.trace("actor-sheet.js _updateFromClasses", { level, levelIndex, sourceClass });
         await this._reconfigureAcademics(sourceClass, level);
         await this._reconfigureRacialsAndBackground(level);
         await this._reconfigureSaves(levelIndex, sourceClass);
-        // this needs to be updated before spells are reconfigured.
-        // await this.actor.update({ "data": dataBundle });
-
         this._reconfigureAttributes();
         this._reconfigureSpellInfo();
         this._reconfigurePsionics(); // #psionic - progression for psp, disciplines, devotions and sciences
@@ -3125,8 +2946,6 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
             const currentRanks = Object.values(classEntry.system.ranks);
             const maxLevelIndex = classEntry.system.advancement.length - 1;
             const index = maxLevelIndex < 0 ? 0 : maxLevelIndex;
-            // console.log("actor.js _reconfigureAttributes", { currentRanks, maxLevelIndex, index })
-            // if (currentRanks[index]?.ac && currentRanks[index].ac < ac) ac = currentRanks[index].ac;
             if (currentRanks[index]?.ac !== undefined && currentRanks[index]?.ac !== null && currentRanks[index].ac < ac)
                 ac = currentRanks[index].ac;
             if (
@@ -3193,13 +3012,6 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
                         spellLevel < Object.values(dataBundle.slots[spellType].value).length;
                         spellLevel++
                     ) {
-                        // // spell slots will change for this
-                        // if (dataBundle.slots[spellType].value[spellLevel] &&
-                        //   dataBundle.slots[spellType].value[spellLevel] != currentRanks[maxLevelIndex][spellType][spellLevel]) {
-                        //   // force the slot to be expanded on character sheet
-                        //   this.actor.setFlag("world", `memslotview.${spellType}.${spellLevel}`, true);
-                        // }
-
                         dataBundle.slots[spellType].value[spellLevel] += currentRanks[maxLevelIndex][spellType][spellLevel];
                     }
                 }
