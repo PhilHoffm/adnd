@@ -65,6 +65,12 @@ import { ARSNPCSheet } from './actor/actor-sheet-npc.js';
 import { ARSCharacterSheet } from './actor/actor-sheet-character.js';
 import { ARSMerchantSheet } from './actor/actor-sheet-merchant.js';
 
+// import { ARSActorSheeV2 } from './actor/actor-sheetv2.mjs';
+import { ARSCharacterSheetV2 } from './actor/actor-sheet-characterV2.mjs';
+import { ARSNPCSheetV2 } from './actor/actor-sheet-npcv2.mjs';
+import { ARSLootableSheetV2 } from './actor/actor-sheet-lootableV2.mjs';
+import { ARSMerchantSheetV2 } from './actor/actor-sheet-merchantV2.mjs';
+
 import { ARSJournalEntryPage, ARSJournalEntrySheet } from './journal/journal-entry-sheet.js';
 import { ARSItemSheet } from './item/item-sheet.js';
 import { ARSItemBrowser } from './apps/item-browser.js';
@@ -321,6 +327,27 @@ Hooks.once('init', async function () {
         types: ['merchant'],
         makeDefault: true,
         label: 'ARS.sheet.actor.merchant',
+    });
+
+    foundry.documents.collections.Actors.registerSheet('ars', ARSCharacterSheetV2, {
+        types: ['character'],
+        label: 'Character V2 Sheet - TEST',
+        makeDefault: false,
+    });
+    foundry.documents.collections.Actors.registerSheet('ars', ARSNPCSheetV2, {
+        types: ['npc'],
+        label: 'NPC V2 Sheet - TEST',
+        makeDefault: false,
+    });
+    foundry.documents.collections.Actors.registerSheet('ars', ARSLootableSheetV2, {
+        types: ['lootable'],
+        label: 'Lootable V2 Sheet - TEST',
+        makeDefault: false,
+    });
+    foundry.documents.collections.Actors.registerSheet('ars', ARSMerchantSheetV2, {
+        types: ['merchant'],
+        label: 'Merchant V2 Sheet - TEST',
+        makeDefault: false,
     });
 
     foundry.documents.collections.Items.unregisterSheet('core', foundry.appv1.sheets.ItemSheet);
