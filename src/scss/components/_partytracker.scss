@@ -83,11 +83,11 @@
         width: 100%;
     }
 
-    input,
-    select {
-        background: white;
-        color: black;
-    }
+    // input,
+    // select {
+    //     background: white;
+    //     color: black;
+    // }
 
     .member-top-controls {
         font-size: 0.75rem;
@@ -258,6 +258,9 @@
 
             &:hover {
                 transform: scale(1.01);
+            }
+            .award-field {
+                margin-right: 0.2em;
             }
         }
 

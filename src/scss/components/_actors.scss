@@ -1,3 +1,8 @@
+$item-background-color: rgba(223, 223, 223, 0.712);
+$item-background-alt-color: rgba(201, 201, 198, 0.76);
+$contained-item-background-color: rgb(179, 179, 179);
+$contained-item-background-alt-color: rgb(172, 172, 172);
+
 .memorization-slot {
     font-size: 1em;
     display: flex;
@@ -111,6 +116,15 @@
 .lootable,
 .merchant {
     // tab items, icons centered above text
+
+    .item-list li:nth-of-type(odd) {
+        background-color: $item-background-color;
+    }
+
+    .item-list li:nth-of-type(even) {
+        background-color: $item-background-alt-color;
+    }
+
     .tab-item {
         display: inline-block;
         text-align: center;
