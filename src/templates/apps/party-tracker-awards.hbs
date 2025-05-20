@@ -1,0 +1,47 @@
+<!-- Awards Tab -->
+<div class="tab awards {{tabs.awards.cssClass}}" data-group="{{tabs.awards.group}}" data-tab="awards">
+    <div class="party-awards scrollable">
+        <div class="general-header flexrow">
+            <div>{{localize "ARS.party.awards"}}</div>
+            <div class="control">
+                <a class="award-create" data-tooltip="Add party experience award"><i class="fas fa-plus"></i></a>
+            </div>
+            <div class="control">
+                <a class="award-apply" data-tooltip="Grant all queued awards to current party members"><i
+                        class="fas fa-trophy"></i></a>
+            </div>
+        </div>
+        <div class="list flexcol">
+            {{#if awards.length}}
+                <div class="general-subheader award-titles">
+                    <li class="tracker-awards-headers flexrow">
+                        <div class="award-xp">XP</div>
+                        <div class="text-trunc">{{localize "ARS.party.description"}}</div>
+                        <div style="flex: 0 0 100px; max-width: 100px;">{{localize "ARS.party.destination"}}
+                        </div>
+                        <div class="control"></div>
+                    </li>
+                </div>
+            {{/if}}
+            {{#each awards as |award index|}}
+                <li class="tracker-awards-bar flexrow" data-index="{{index}}">
+                    <div>
+                        <input class="award-xp" type="number" value="{{award.xp}}" data-dtype="Number" />
+                    </div>
+                    <div class="text-trunc">
+                        <input class="award-text" type="text" value="{{award.text}}" placeholder="Award description" />
+                    </div>
+                    <div style="flex: 0 0 100px; max-width: 100px;">
+                        <select class="award-destination">
+                            <option value="">{{localize "ARS.party.party"}}</option>
+                            {{selectOptions ../members selected=targetId valueAttr="id" labelAttr="name" localize=true}}
+                        </select>
+                    </div>
+                    <div class="control">
+                        <a class="award-delete" data-tooltip="Delete award"><i class="fas fa-minus"></i></a>
+                    </div>
+                </li>
+            {{/each}}
+        </div>
+    </div>
+</div>

@@ -1,5 +1,5 @@
 /* Highlight active tab in the #party app */
-#party .tabs.tabs-primary .item.active {
+#party .tabs .active {
     background: rgba(255, 255, 255, 0.15);
     border-bottom: 2px solid var(--color-text-light-highlight);
     color: var(--color-text-light-highlight);
@@ -7,16 +7,22 @@
 }
 
 /* Dim inactive tabs inside #party */
-#party .tabs.tabs-primary .item:not(.active) {
-    opacity: 0.75;
-    transition: opacity 0.2s ease-in-out;
-}
+// #party .tabs :not(.active) {
+//     opacity: 0.75;
+//     transition: opacity 0.2s ease-in-out;
+// }
 
-#party .tabs.tabs-primary .item:not(.active):hover {
+#party .tabs :not(.active):hover {
     opacity: 1;
 }
 
-.party-tracker {
+[data-application-part='members'],
+[data-application-part='awards'],
+[data-application-part='logs'] {
+    overflow-y: auto;
+}
+
+#party.party-tracker {
     padding: 1px;
     margin: 1px;
 
@@ -24,8 +30,13 @@
         padding: 0px;
         margin: 0px;
     }
+    nav.tabs {
+        font-size: 1.1em;
+        font-family: 'Signika';
+    }
     nav.tabs [data-tab].active {
         color: var(--color-text-light-0);
+        font-size: 1.2em;
     }
 
     nav.tabs [data-tab] {
@@ -37,7 +48,7 @@
     nav.tabs [data-tab] {
         display: block;
         text-align: center;
-        font-size: 0.75rem;
+        // font-size: 0.75rem;
         border-radius: 6px;
         margin-right: 2px;
         padding: 3px;
@@ -113,14 +124,17 @@
         }
     }
     .party-members {
-        nav > div {
+        .list {
             margin-top: 0px;
             margin-bottom: 2px;
+            padding-bottom: 2px;
         }
+
         .tracker-entry-bar {
             background: url(ui/parchment.webp) repeat;
             border-radius: 6px;
             padding: 5px;
+            margin-bottom: 2px;
             color: var(--color-dark-2);
 
             .token-image {
@@ -207,18 +221,14 @@
         }
     }
     .party-logs {
-        // color: black;
-        // padding: 2px;
         border-radius: 6px;
-        // div, i {
-        //     // color: black;
-        // }
+        .tracker-logs-bar {
+        }
+
         .date {
             color: var(--ars_red);
         }
         .log {
-            // background: url(../../ui/parchment.jpg) repeat;
-            // color: rgb(31, 31, 31);
             padding-bottom: 2px;
             margin: 2px;
             box-shadow: 1px -1px 4px 1px rgba(255, 255, 255, 0.2);
@@ -238,6 +248,19 @@
     }
 
     .party-awards {
+        .tracker-awards-bar {
+            margin-bottom: 2px;
+            padding-bottom: 2px;
+            margin: 2px;
+            box-shadow: 1px -1px 4px 1px rgba(255, 255, 255, 0.2);
+            padding: 2px;
+            border-radius: 4px;
+
+            &:hover {
+                transform: scale(1.01);
+            }
+        }
+
         .award-xp {
             flex-shrink: 1;
         }

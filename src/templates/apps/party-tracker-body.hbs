@@ -1,0 +1,87 @@
+{{log "party-tracker-body.hbs" this}}
+
+<!-- party commands/options -->
+<div class="party-options">
+    <div style="padding-bottom: 1px;" class="party-commands time general-header">
+        <div class="flexrow">
+            <a class="boxed party-longrest" data-tooltip="Long rest for party">
+                <div class="time-type">
+                    <i class="fas fa-campground"></i>
+                    {{localize "ARS.time.longrest"}}
+                </div>
+            </a>
+            <a class="boxed time-round1" data-tooltip="Advance time by round">
+                <div class="time-type">
+                    <i class="fas fa-stopwatch"></i>
+                    {{localize "ARS.time.round"}}
+                </div>
+            </a>
+            <a class="boxed time-turn1" data-tooltip="Advance time by turn">
+                <div class="time-type">
+                    <i class="fas fa-hourglass-start"></i>
+                    {{localize "ARS.time.turn"}}
+                </div>
+            </a>
+            <a class="boxed time-hour1" data-tooltip="Advance time by hour">
+                <div class="time-type">
+                    <i class="fas fa-hourglass-end"></i>
+                    {{localize "ARS.time.hour"}}
+                </div>
+            </a>
+            <a class="boxed time-day1" data-tooltip="Advance time by day">
+                <div class="time-type">
+                    <i class="fas fa-sun"></i>
+                    {{localize "ARS.time.day"}}
+                </div>
+            </a>
+            <a class="boxed time-custom" data-tooltip="Advance time...">
+                <div class="time-type">
+                    <i class="fas fa-clock"></i>
+                    <div>{{localize "ARS.time.custom"}}</div>
+                </div>
+            </a>
+        </div>
+    </div>
+    <div style="padding-bottom: 1px;" class="party-commands misc general-header">
+        <div class="flexrow">
+
+            <!-- launch party inventory -->
+            <a style="opacity: 0.5;" class="boxed btn-launch-party-inventory"
+                data-tooltip="Launch Party Inventory (under construction)">
+                <div class="time-type">
+                    <i class="fas fa-suitcase"></i>
+                    Inv
+                </div>
+            </a>
+            {{!-- <a class="boxed btn-awards" data-tooltip="View a logs">
+                        <div class="time-type">
+                            <i class="fas fa-file-alt"></i>
+                            {{localize "ARS.party.logs"}}
+                        </div>
+                    </a> --}}
+            <a style="opacity: 0.5;" class="boxed btn-rolls" data-tooltip="Launch Requested Rolls (under construction)">
+                <div class="time-type">
+                    <i class="fas fa-dice-d20"></i>
+                    Rolls
+                </div>
+            </a>
+            <a class="boxed btn-parcels" data-tooltip="" style="pointer-events: none !important;">
+                <div class="time-type">
+                    {{!-- <i class="fas fa-suitcase"></i>
+                        Parcels --}}
+                </div>
+            </a>
+            <a class="boxed btn-stats" data-tooltip="" style="pointer-events: none !important;">
+                <div class="time-type">
+                    {{!-- <i class="fas fa-th-list"></i>
+                        Stats --}}
+                </div>
+            </a>
+            <a class="boxed" data-tooltip="" style="pointer-events: none !important;">
+                <div class="time-type">
+                    <i class=""></i>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>

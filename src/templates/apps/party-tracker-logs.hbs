@@ -1,0 +1,20 @@
+<!-- Logs Tab -->
+<div class="tab logs {{tabs.logs.cssClass}}" data-group="{{tabs.logs.group}}" data-tab="logs">
+    <div class="party-logs scrollable">
+        <div class="general-header flexrow">
+            <div>{{localize "ARS.party.logs"}}</div>
+            <div class="control">
+                <a class="logs-purge" data-tooltip="Purge all log entries"><i class="fas fa-trash"></i></a>
+            </div>
+        </div>
+        <div class="list flexcol">
+            {{#each logs as |log index|}}
+                <span data-index="{{index}}">
+                    <div class="tracker-logs-bar log">
+                        <div class="date">[{{log.date}}]</div>{{log.text}}
+                    </div>
+                </span>
+            {{/each}}
+        </div>
+    </div>
+</div>
