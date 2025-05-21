@@ -784,8 +784,32 @@
             "actor": {
                 "actor": "Actor",
                 "character": "Character",
+                "characterSheet": "Character Sheet",
+                "combat": "Combat",
                 "lootable": "Lootable",
-                "npc": "NPC"
+                "lootableSheet": "Lootable Sheet",
+                "npc": "NPC",
+                "npcSheet": "NPC Sheet",
+                "merchantSheet": "Merchant Sheet",
+                "merchant": "Merchant",
+                "spells": "Spells",
+                "effects": "Effects",
+                "items": "Gear",
+                "proficiencies": "Proficiencies",
+                "details": "Details",
+                "description": "Description",
+                "psionics": "Psionics",
+                "tooltip": {
+                    "character": "Character Main",
+                    "combat": "Actions",
+                    "spells": "Spells",
+                    "effects": "Effects",
+                    "items": "Gear",
+                    "proficiencies": "Proficiencies",
+                    "details": "Details",
+                    "description": "Description",
+                    "psionics": "Psionics Abilities"
+                }
             }
         },
         "shielddefense": "SHLD",

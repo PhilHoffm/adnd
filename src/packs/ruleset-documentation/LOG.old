@@ -1,7 +1,3 @@
-2025/05/19-18:07:43.197 db44 Recovering log #4515
-2025/05/19-18:07:43.284 db44 Delete type=0 #4515
-2025/05/19-18:07:43.284 db44 Delete type=3 #4514
-2025/05/19-20:10:34.844 cb00 Level-0 table #4519: started
-2025/05/19-20:10:34.844 cb00 Level-0 table #4519: 0 bytes OK
-2025/05/19-20:10:34.903 cb00 Delete type=0 #4517
-2025/05/19-20:10:35.011 cb00 Manual compaction at level-0 from '!folders!U2Ldt7aJweDVZVtI' @ 72057594037927935 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)
+2025/05/20-19:40:09.753 b4b8 Recovering log #4521
+2025/05/20-19:40:09.839 b4b8 Delete type=0 #4521
+2025/05/20-19:40:09.839 b4b8 Delete type=3 #4520

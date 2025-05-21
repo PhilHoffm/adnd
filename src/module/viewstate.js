@@ -57,7 +57,7 @@ export class ViewState {
             'hudWeapons',
             'hudPowers',
             'hudSkills',
-            'hudSpells'
+            'hudSpells',
         ];
 
         // collapsed
@@ -76,6 +76,8 @@ export class ViewState {
      * @param {object} obj - actor, item ...
      */
     static initViewState(obj) {
+        if (!obj?.id) return;
+
         // get current viewstate data, if any. Its always passed through the constructor to rebuild/validate and return fresh copy
         // const currentViewStateData = obj.getFlag('world', 'viewState');
         const dataKey = `viewState.${obj.id}`;
@@ -93,6 +95,7 @@ export class ViewState {
      * @param {*} value - new value, could be boolean, could be string... depends on type
      */
     static updateViewState(obj, type, control, value) {
+        if (!obj?.id) return;
 
         // key
         const dataKey = `viewState.${obj.id}`;

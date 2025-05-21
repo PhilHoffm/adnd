@@ -20,11 +20,19 @@ import {
     ARSActionGroup,
 } from '../action/action.js';
 import { ARSItemBrowser } from '../apps/item-browser.js';
+import { prepareContext } from './sheet/sheet-context.mjs';
+import { InventoryHelpers } from './sheet/sheet-inventory.mjs';
+import { SpellHelpers } from './sheet/sheet-spells.mjs';
+import { PsionicsHelpers } from './sheet/sheet-psionics.mjs';
+import { SheetUtils } from './sheet/sheet-utils.mjs';
+import * as SheetEvents from './sheet/sheet-events.mjs';
 
 const { HandlebarsApplicationMixin, DocumentSheetV2 } = foundry.applications.api;
+const { ActorSheetV2 } = foundry.applications.sheets;
 
-export class ARSActorSheetV2 extends HandlebarsApplicationMixin(DocumentSheetV2) {
+export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applications.sheets.ActorSheetV2) {
     static DEFAULT_OPTIONS = {
+        ...super.DEFAULT_OPTIONS,
         classes: ['ars', 'sheet', 'actor', 'actor-sheet'],
         window: {
             icon: 'fas fa-user',
@@ -34,79 +42,22 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(DocumentSheetV2)
             resizable: true,
             minimizable: true,
         },
-        // sheetConfig: false,
-        // tabs: [
-        //     {
-        //         navSelector: '.sheet-tabs',
-        //         contentSelector: '.sheet-body',
-        //         initial: 'main',
-        //     },
-        // ],
-        // dragDrop: [
-        //     {
-        //         dragSelector: '.action-move-control',
-        //         dropSelector: '.action-move-control',
-        //     },
-        //     {
-        //         dragSelector: '.actionGroup-move-control',
-        //         dropSelector: '.actionGroup-move-control',
-        //     },
-        //     {
-        //         // dropSelector: '.inventory',
-        //     },
-        // ],
     };
 
-    static PARTS = {
-        // body: { template: 'systems/ars/templates/actor/character-sheet.hbs' },
-    };
+    static PARTS = {};
 
-    /**
-     * @override
-     * SheetV2 context preparation for Handlebars template
-     */
+    async _onFirstRender(context, options) {
+        console.log('ARSActorSheetV2 _onFirstRender', { context, options });
+        await super._onFirstRender(context, options);
+
+        const html = $(this.element);
+        this.initializeCollapseables(html);
+    }
+
     async _prepareContext(options) {
-        const variant = game.ars.config.settings.systemVariant;
-        ViewState.initViewState(this.actor);
-
-        const superData = await super._prepareContext(options);
-
-        // Data bundle object contains all the necessary data for the actor sheet
-        const context = {
-            ...superData,
-            isDM: game.user.isDM,
-            isGM: game.user.isGM,
-            variant,
-            isNPC: this.actor.type === 'npc',
-            isPC: this.actor.type === 'character',
-            cssClass: this.actor.owner ? 'editable' : 'locked',
-            owner: this.actor.isOwner,
-            editable: this.isEditable,
-            config: CONFIG.ARS,
-            const: CONST,
-            game: game,
-            enrichedBiography: await foundry.applications.ux.TextEditor.implementation.enrichHTML(
-                this.object.system.details.biography.value,
-                { async: true }
-            ),
-            actor: this.object,
-            token: this.token,
-            effects: prepareActiveEffectCategories(this.actor.allApplicableEffects()),
-            items: this.actor.items,
-            system: this.actor.system,
-            hasActions:
-                this.actor.system?.actions?.length > 0 ||
-                this.actor.actionInventory?.some((item) => item.system?.actions?.length > 0),
-            attackMatrixIds: ARS.matrixIds[variant],
-        };
-
-        if (this.actor.isOwner) {
-            this._prepareAbilityAndSaveLabels(context);
-            this._prepareWeaponProficiencyIndicator(context);
-            this._hitTable(context);
-        }
-
-        return context;
+        // Provide a hook for super._prepareContext since we can't call it from the helper
+        this._superPrepareContext = super._prepareContext.bind(this);
+        return prepareContext(this, options);
     }
 
     /** @override */
@@ -114,284 +65,264 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(DocumentSheetV2)
         await super._onRender(context, options);
         const html = $(this.element);
         this.html = html;
-        this.initializeCollapseables(html);
+        // Store native DOM element for modern API usage
+        const rootElement = this.element;
+
+        SheetUtils.disableOverriddenFields(html, this.actor);
+        InventoryHelpers.attachDragHandlers(this, html);
+        SheetEvents.registerSheetEvents(this, html);
 
         // #region controls
 
         let actor = this.actor,
-            dragLinks = html.find('#drag-link'),
-            btnRandomSpellListPopulation = html.find('.memslot-random-populate-control'),
-            invItems = html.find('li.item'),
-            invLootCoins = html.find('li.coin-loot'),
-            btnLongrest = html.find('.actor-longrest'),
-            btnInit = html.find('.roll-initiative'),
-            btnApplyExp = html.find('button.apply-experience'),
-            revealHidden = html.find('.reveal-hidden'),
-            btnItemEdit = html.find('.item-edit'),
-            btnProfMissing = html.find('.click-prof-missing'),
-            btnProvisionsEdit = html.find('.item-provisions-edit'),
-            btnProvisionsDelete = html.find('.item-provisions-delete'),
-            btnProvisionsSelect = html.find('.item-provisions-select'),
-            btnItemPreview = html.find('.item-preview'),
-            btnItemView = html.find('.item-view'),
-            btnItemDelete = html.find('.item-delete'),
-            btnAbilityCheck = html.find('.ability-check'),
-            btnAbilitySkillCheck = html.find('.ability-skill-check'),
-            btnSaveCheck = html.find('.save-check'),
-            btnSpellCardRoll = html.find('.spellCard-roll'),
-            btnChatCardRoll = html.find('.chatCard-roll'),
-            btnActionCardRoll = html.find('.actionCard-roll-V2'),
-            btnEffectControl = html.find('.effect-control'),
-            btnMemorizationControls = html.find('.memorization-controls'),
-            btnMemspellSelect = html.find('.memspell-select'),
-            btnActionControlsV2 = html.find('.action-controlsV2'),
-            btnActionGroupControlsV2 = html.find('.action-group-controlsV2'),
-            btnActionToggleView = html.find('.action-toggle-view'),
-            btnClassControl = html.find('.class-control'),
-            btnWeaponMetalControls = html.find('.weapon-metal-controls'),
-            btnItemImage = html.find('.item-image'),
-            btnCloneCovertActor = html.find('.clone-covert-actor'),
-            btnGeneralPropertiesControls = html.find('.general-properties-controls'),
-            searchControls = html.find('.pnl_search_controls'),
-            selFilter = html.find('.sel_inventory_filter'),
-            txtSearch = html.find('.txt_inventory_search'),
-            btnToggleSearchControls = html.find('.btn_toggle_search'),
-            btnSort = html.find('.btn_sort'),
-            btnCollapsible = html.find('.ars_clps'),
-            btnSyncOwnedSpells = html.find('.sync-owned-spells'),
-            btnSyncOwnedPowers = html.find('.sync-owned-powers'),
-            btnToggleItemMagic = html.find('.item-show-magic'),
-            btnToggleItemIdentified = html.find('.item-show-identified'),
-            btnItemQuantity = html.find('.item-quantity-control'),
-            btnCharacterBrowserDirector = html.find('.character-browser-director'),
-            btnCreateItem = html.find('.item-create'),
-            btnLearnMagic = html.find('.btn-learn-magic'),
-            itemBulkSelect = html.find('.item-image'),
-            btnSelectAll = html.find('.btn_select_all'),
-            btnToggleExpand = html.find('.btn_expand_all'),
-            psiInputs = html.find('.psi-inputs, .psp-points-value'),
-            btnResetClosedMind = html.find('.reset-closed-mind');
+            // Get elements with both jQuery (for existing handlers) and native DOM (for new handlers)
+            btnRandomSpellListPopulation = rootElement.querySelectorAll('.memslot-random-populate-control'),
+            btnInit = rootElement.querySelectorAll('.roll-initiative'),
+            btnApplyExp = rootElement.querySelectorAll('button.apply-experience'),
+            revealHidden = rootElement.querySelectorAll('.reveal-hidden'),
+            btnItemEdit = rootElement.querySelectorAll('.item-edit'),
+            btnProfMissing = rootElement.querySelectorAll('.click-prof-missing'),
+            btnProvisionsEdit = rootElement.querySelectorAll('.item-provisions-edit'),
+            btnProvisionsDelete = rootElement.querySelectorAll('.item-provisions-delete'),
+            btnProvisionsSelect = rootElement.querySelectorAll('.item-provisions-select'),
+            btnItemPreview = rootElement.querySelectorAll('.item-preview'),
+            btnItemView = rootElement.querySelectorAll('.item-view'),
+            btnItemDelete = rootElement.querySelectorAll('.item-delete'),
+            btnAbilityCheck = rootElement.querySelectorAll('.ability-check'),
+            btnAbilitySkillCheck = rootElement.querySelectorAll('.ability-skill-check'),
+            btnSaveCheck = rootElement.querySelectorAll('.save-check'),
+            btnSpellCardRoll = rootElement.querySelectorAll('.spellCard-roll'),
+            btnChatCardRoll = rootElement.querySelectorAll('.chatCard-roll'),
+            btnActionCardRoll = rootElement.querySelectorAll('.actionCard-roll-V2'),
+            btnEffectControl = rootElement.querySelectorAll('.effect-control'),
+            btnMemorizationControls = rootElement.querySelectorAll('.memorization-controls'),
+            btnMemspellSelect = rootElement.querySelectorAll('.memspell-select'),
+            btnActionControlsV2 = rootElement.querySelectorAll('.action-controlsV2'),
+            btnActionGroupControlsV2 = rootElement.querySelectorAll('.action-group-controlsV2'),
+            btnActionToggleView = rootElement.querySelectorAll('.action-toggle-view'),
+            btnClassControl = rootElement.querySelectorAll('.class-control'),
+            btnWeaponMetalControls = rootElement.querySelectorAll('.weapon-metal-controls'),
+            btnItemImage = rootElement.querySelectorAll('.item-image'),
+            btnCloneCovertActor = rootElement.querySelectorAll('.clone-covert-actor'),
+            btnGeneralPropertiesControls = rootElement.querySelectorAll('.general-properties-controls'),
+            searchControls = rootElement.querySelectorAll('.pnl_search_controls'),
+            selFilter = rootElement.querySelectorAll('.sel_inventory_filter'),
+            txtSearch = rootElement.querySelectorAll('.txt_inventory_search'),
+            btnToggleSearchControls = rootElement.querySelectorAll('.btn_toggle_search'),
+            btnSort = rootElement.querySelectorAll('.btn_sort'),
+            btnCollapsible = rootElement.querySelectorAll('.ars_clps'),
+            btnSyncOwnedSpells = rootElement.querySelectorAll('.sync-owned-spells'),
+            btnSyncOwnedPowers = rootElement.querySelectorAll('.sync-owned-powers'),
+            btnToggleItemMagic = rootElement.querySelectorAll('.item-show-magic'),
+            btnToggleItemIdentified = rootElement.querySelectorAll('.item-show-identified'),
+            btnItemQuantity = rootElement.querySelectorAll('.item-quantity-control'),
+            btnCharacterBrowserDirector = rootElement.querySelectorAll('.character-browser-director'),
+            btnCreateItem = rootElement.querySelectorAll('.item-create'),
+            btnLearnMagic = rootElement.querySelectorAll('.btn-learn-magic'),
+            itemBulkSelect = rootElement.querySelectorAll('.item-image'),
+            btnSelectAll = rootElement.querySelectorAll('.btn_select_all'),
+            btnToggleExpand = rootElement.querySelectorAll('.btn_expand_all'),
+            btnCreateSpellLists = rootElement.querySelectorAll('.create-spell-lists'),
+            btnCreateActionLists = rootElement.querySelectorAll('.create-action-lists'),
+            btnMemorizedSpellbook = rootElement.querySelectorAll('.memorized-spellbook'),
+            btnGenerateRandomName = rootElement.querySelectorAll('.generate-random-name');
 
-        // #psionic
-        psiInputs.on('blur keypress', async (event) => {
-            const element = event.currentTarget;
-            const value = parseFloat(element.value);
-            const path = element.name;
-            const propDisplayName = $(element).attr('data-prop-display');
-            const originalValue = foundry.utils.getProperty(actor, path);
-
-            // Check if the event is keypress and if the key pressed is not Enter, return early
-            if (event.type === 'keypress' && event.key !== 'Enter') return;
-
-            if (originalValue === value) return;
-
-            const finalMessage = `${propDisplayName} changed from ${originalValue} to ${value}`;
-            utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: actor }), 'Psionic Adjustment', finalMessage);
-
-            // #psionics 1e - re-callibrate / record base psp for all psionic combatants
-            ARSPsionics.initPsionicCombatTracking(actor);
+        btnRandomSpellListPopulation.forEach((btn) => {
+            btn.addEventListener('click', (event) => SpellHelpers.randomSpellListPopulation(event, this.actor));
         });
-
-        if (!game.user.isGM) psiInputs.attr('readonly', true);
-
-        // reset the mind!
-        btnResetClosedMind.click((event) => {
-            ui.notifications.info('Closed Mind State is now reset');
-            this.actor.update({ 'system.psionics.closedMind': 3 });
-        });
-
-        // #endregion
-
-        super.activateListeners(html);
-
-        // allow drag/drop of token from npc-sheet to link
-        let _dragLinkHandler = (event) => {
-            console.log('actor-sheet.js _dragLinkHandler', { event }, this);
-            event.dataTransfer.setData(
-                'text/plain',
-                JSON.stringify({
-                    type: 'Actor',
-                    pack: this.actor.pack,
-                    id: this.actor.id,
-                    // data: this.actor.toObject(),
-                    uuid: this.actor.uuid,
-                })
-            );
-            // const preview = DragDrop.createDragImage(this.actor.img, 10, 10);
-            // event.dataTransfer.setDragImage(preview, 10, 10);
-        };
-
-        if (dragLinks.length) {
-            dragLinks[0].setAttribute('draggable', true);
-            dragLinks[0].addEventListener('dragstart', _dragLinkHandler, false);
-        }
 
         // Everything below here is only needed if the sheet is editable
         if (!this.options.editable && !this.actor.isLootable) return;
 
-        //modify owned items context menu
-        html.find('.item-context-controls').click((event) => {
-            const li = $(event.currentTarget).closest('.item');
-            const item = this.actor.items.get(li.data('itemId'));
-            this._openItemModifyContextMenu(event, item);
+        // Modify owned items context menu
+        rootElement.querySelectorAll('.item-context-controls').forEach((control) => {
+            control.addEventListener('click', (event) => {
+                const li = event.currentTarget.closest('.item');
+                const item = this.actor.items.get(li.dataset.itemId);
+                InventoryHelpers.openItemModifyContextMenu(this, event, item);
+            });
         });
 
-        html.find('.item-location-controls').click((event) => {
-            const li = $(event.currentTarget).closest('.item');
-            const item = this.actor.items.get(li.data('itemId'));
-            this._openItemLocationContextMenu(event, item);
+        // Item location controls
+        rootElement.querySelectorAll('.item-location-controls').forEach((control) => {
+            control.addEventListener('click', (event) => {
+                const li = event.currentTarget.closest('.item');
+                const item = this.actor.items.get(li.dataset.itemId);
+                InventoryHelpers.openItemLocationContextMenu(this, event, item);
+            });
         });
 
-        // character-item-save-control
-        html.find('.character-item-save-control').click(async () => {
-            this.actor.makeAllItemsSavingsThrow();
-        });
-
-        // Item Dragging
-        let _dragHandler = (ev) => this._onDragItemStart(ev);
-        invItems.each(function () {
-            // console.log("actor-sheet.js _dragHandler", [li])
-            this.setAttribute('draggable', true);
-            this.addEventListener('dragstart', _dragHandler, false);
-        });
-        invLootCoins.each(function () {
-            // console.log("actor-sheet.js _dragHandler", [li])
-            this.setAttribute('draggable', true);
-            this.addEventListener('dragstart', _dragHandler, false);
+        // Character item save control
+        rootElement.querySelectorAll('.character-item-save-control').forEach((control) => {
+            control.addEventListener('click', async () => {
+                this.actor.makeAllItemsSavingsThrow();
+            });
         });
 
         // collapsible containers
-        btnCollapsible.click(function () {
-            let header = $(this),
-                container = header.next('.ars_clps_container'),
-                open = container.is(':visible'),
-                control = header.attr('data-vs-control'); // pull the correct property from the attribute on the node, should be object (parse with json.parse) to support multiple types of state!
+        btnCollapsible.forEach((header) => {
+            header.addEventListener('click', function () {
+                let container = header.nextElementSibling;
+                let open = container.style.display === 'block';
+                let control = header.getAttribute('data-vs-control'); // pull the correct property from the attribute on the node, should be object (parse with json.parse) to support multiple types of state!
 
-            // collapsed toggle
-            if (open) header.addClass('ars_clps_on');
-            else header.removeClass('ars_clps_on');
+                // collapsed toggle
+                if (open) header.classList.add('ars_clps_on');
+                else header.classList.remove('ars_clps_on');
 
-            // update viewState data
-            ViewState.updateViewState(actor, 'collapsed', control, open);
+                // update viewState data
+                ViewState.updateViewState(actor, 'collapsed', control, open);
 
-            // dont bubble
-            return false;
+                // dont bubble
+                return false;
+            });
         });
 
         // #region bulk selection
 
-        window.bulkItemSelection = [];
-        itemBulkSelect.click(function (event) {
-            if (isControlActive()) {
-                // dont bubble to collapse
-                event.stopImmediatePropagation();
+        this.bulkItemSelection = [];
+        itemBulkSelect.forEach((element) => {
+            element.addEventListener('click', (event) => {
+                if (isControlActive()) {
+                    // dont bubble to collapse
+                    event.stopImmediatePropagation();
 
-                const itemRow = $(this).parent();
+                    const itemRow = element.parentElement;
 
-                if (itemRow.hasClass('lock-selection')) {
-                    //
-                    // todo: throw a notice here - you cannot select individual child elements of a container, when you have the container itself selected! Selecting a container means youre selecting all the children of that container
-                    //       if you want individual selections . . . you select individuals
-                    return;
+                    if (itemRow.classList.contains('lock-selection')) {
+                        ui.notifications.warn(
+                            'You cannot select individual items within a selected container. Deselect the container first.'
+                        );
+                        return;
+                    }
+
+                    const itemId = itemRow.getAttribute('data-item-id') || itemRow.getAttribute('data-id');
+                    if (!itemId) {
+                        ui.notifications.error('Could not determine item ID for selection');
+                        return;
+                    }
+
+                    const highlight = `item-row-selection-highlight`;
+                    const isContainer = itemRow.hasAttribute('data-type') && itemRow.getAttribute('data-type') === 'container';
+                    const containerElement = itemRow.nextElementSibling?.hasAttribute('data-container-id')
+                        ? itemRow.nextElementSibling
+                        : null;
+                    const allChildrenInContainer = containerElement
+                        ? Array.from(containerElement.querySelectorAll('.item-entry'))
+                        : [];
+                    const toggleOn = !itemRow.classList.contains(highlight);
+
+                    // container - selecting a container make sure you unselect all direct children and prevent them from being selected!
+                    if (isContainer && toggleOn) {
+                        if (allChildrenInContainer.length) {
+                            allChildrenInContainer.forEach((child) => {
+                                child.classList.add('lock-selection');
+                                child.classList.remove(highlight);
+                                const childItemId = child.getAttribute('data-item-id') || child.getAttribute('data-id');
+                                if (childItemId) {
+                                    this.bulkItemSelection = this.bulkItemSelection.filter((id) => id !== childItemId);
+                                }
+                            });
+                        }
+                    }
+                    // container - if unselecting a container, you can now unlock all direct children of the container for selection
+                    else if (isContainer && !toggleOn) {
+                        if (allChildrenInContainer.length) {
+                            allChildrenInContainer.forEach((child) => {
+                                child.classList.remove('lock-selection');
+                            });
+                        }
+                    }
+
+                    // finally, push/pop out the id to/from the bulk selection array []
+                    if (this.bulkItemSelection.includes(itemId)) {
+                        this.bulkItemSelection = this.bulkItemSelection.filter((id) => id !== itemId);
+                        itemRow.classList.remove(highlight);
+                    } else {
+                        this.bulkItemSelection.push(itemId);
+                        itemRow.classList.add(highlight);
+                    }
                 }
-
-                const itemId = itemRow.attr('data-item-id') || itemRow.attr('data-id');
-                const highlight = `item-row-selection-highlight`;
-                const isContainer = itemRow.is('[data-type="container"]');
-                const allChildrenInContainer = itemRow.next('[data-container-id]').find('.item-entry');
-                const toggleOn = !itemRow.hasClass(highlight);
-
-                // container - selecting a container make sure you unselect all direct children and prevent them from being selected!
-                if (isContainer && toggleOn) {
-                    allChildrenInContainer.addClass('lock-selection').removeClass(highlight);
-                    allChildrenInContainer.each(function () {
-                        const item = $(this);
-                        const itemId = item.attr('data-item-id') || item.attr('data-id');
-                        window.bulkItemSelection = window.bulkItemSelection.filter((id) => id !== itemId);
-                    });
-                }
-                // container - if unselecting a container, you can no unlock all direct children of the container for selection
-                else if (isContainer && !toggleOn) {
-                    allChildrenInContainer.removeClass('lock-selection');
-                }
-
-                // finally, push/pop out the id to/from the bulk selection array []
-                if (window.bulkItemSelection.includes(itemId)) {
-                    window.bulkItemSelection = window.bulkItemSelection.filter((id) => id !== itemId);
-                    itemRow.removeClass(highlight);
-                } else {
-                    window.bulkItemSelection.push(itemId);
-                    itemRow.addClass(highlight);
-                }
-            }
+            });
         });
 
         // toggle select all
-        btnSelectAll.click((event) => {
-            const items = html.find('.item-list.inventory .item.item-entry');
-            const unselect = items.eq(0).hasClass('item-row-selection-highlight');
-            window.bulkItemSelection = [];
-            if (unselect) items.removeClass('item-row-selection-highlight');
-            else {
-                items.addClass('item-row-selection-highlight');
-                items.each(function () {
-                    const item = $(this);
-                    const itemId = item.attr('data-item-id') || item.attr('data-id');
-                    window.bulkItemSelection.push(itemId);
-                });
-            }
-            event.stopPropagation();
+        btnSelectAll.forEach((button) => {
+            button.addEventListener('click', (event) => {
+                const items = Array.from(html[0].querySelectorAll('.item-list.inventory .item.item-entry'));
+                const unselect = items[0]?.classList.contains('item-row-selection-highlight');
+                this.bulkItemSelection = [];
+                if (unselect) items.forEach((item) => item.classList.remove('item-row-selection-highlight'));
+                else {
+                    items.forEach((item) => {
+                        item.classList.add('item-row-selection-highlight');
+                        const itemId = item.getAttribute('data-item-id') || item.getAttribute('data-id');
+                        this.bulkItemSelection.push(itemId);
+                    });
+                }
+                event.stopPropagation();
+            });
         });
 
         // toggle all containers
-        btnToggleExpand.click((event) => {
-            const containers = html.find('.item-list.inventory .container-collapse');
-            const open = containers.eq(0).css('display') === 'none';
-            if (open) containers.show();
-            else containers.hide();
-            event.stopPropagation();
+        btnToggleExpand.forEach((button) => {
+            button.addEventListener('click', (event) => {
+                const containers = Array.from(html[0].querySelectorAll('.item-list.inventory .container-collapse'));
+                const open = containers[0]?.style.display === 'none';
+                containers.forEach((container) => {
+                    container.style.display = open ? 'block' : 'none';
+                });
+                event.stopPropagation();
+            });
         });
 
         // #endregion
 
         // owner specific listeners
         if (this.actor.isOwner) {
-            btnLongrest.click(async (event) => {
-                if (await dialogManager.confirm('Perform long rest?', 'Rest')) {
-                    this.actor.longRest(await dialogManager.confirm('Consume provisions for this rest?', 'Consume Daily'));
-                }
+            const longrestButtons = Array.from(rootElement.querySelectorAll('.actor-longrest'));
+            longrestButtons.forEach((btn) => {
+                btn.addEventListener('click', async (event) => {
+                    if (await dialogManager.confirm('Perform long rest?', 'Rest')) {
+                        this.actor.longRest(await dialogManager.confirm('Consume provisions for this rest?', 'Consume Daily'));
+                    }
+                });
             });
 
-            btnInit.click((event) => this._initiativeRoll(event));
+            btnInit.forEach((btn) => {
+                btn.addEventListener('click', (event) => SheetEvents.initiativeRoll(this, event));
+            });
 
             // html.find(".item .item-name").click((event) => this._onItemSummary(event));
-            btnApplyExp.on('click', this._applyExperience.bind(this));
+            btnApplyExp.forEach((btn) => {
+                btn.addEventListener('click', (event) => SheetEvents.applyExperience(this, event));
+            });
 
             // mouseover/out
-            revealHidden.on('mouseover mouseout', this._onToggleHidden.bind(this));
+            revealHidden.forEach((element) => {
+                element.addEventListener('mouseover', (event) => SheetEvents.onToggleHidden(this, event));
+                element.addEventListener('mouseout', (event) => SheetEvents.onToggleHidden(this, event));
+            });
 
             // Add Inventory Item
-            btnCreateItem.click(this._onItemCreate.bind(this));
-
-            // Sync spells
-            btnSyncOwnedSpells.click(this._onSyncSpells.bind(this));
-
-            // sync powers
-            btnSyncOwnedPowers.click(this._onSyncPowers.bind(this));
+            btnCreateItem.forEach((button) => {
+                button.addEventListener('click', (event) => SheetEvents.onItemCreate(this, event));
+            });
 
             // click add for missing weapon prof in action tab
-            btnProfMissing.click(this._onMissingProficiency.bind(this));
+            btnProfMissing.click((event) => SheetEvents.onMissingProficiency(this, event));
 
             // Update Inventory Item
-            btnItemEdit.click((ev) => {
-                const li = $(ev.currentTarget).parents('.item');
-                // const item = this.actor.items.get(li.data("id"));
-                const item = this.actor.getEmbeddedDocument('Item', li.data('id'));
-                if (!item) {
-                    ui.notifications.error(`Item cannot be found in inventory.`);
-                    return;
-                }
-                item.sheet.render(true);
+            btnItemEdit.forEach((btn) => {
+                btn.addEventListener('click', (ev) => {
+                    const li = ev.currentTarget.closest('.item');
+                    const item = this.actor.getEmbeddedDocument('Item', li.dataset.id);
+                    if (!item) {
+                        ui.notifications.error(`Item cannot be found in inventory.`);
+                        return;
+                    }
+                    item.sheet.render(true);
+                });
             });
 
             // provision edit
@@ -472,7 +403,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(DocumentSheetV2)
             });
 
             // delete item button
-            btnItemDelete.click((event) => this._confirmItemDelete(event));
+            btnItemDelete.click((event) => SheetEvents.onItemDelete(this, event));
 
             // Rollable abilities.
             btnAbilityCheck.click((event) => {
@@ -558,44 +489,46 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(DocumentSheetV2)
             });
 
             // learn magic automation
-            btnLearnMagic.click(async function (event) {
-                event.stopImmediatePropagation();
+            btnLearnMagic.forEach((button) => {
+                button.addEventListener('click', async function (event) {
+                    event.stopImmediatePropagation();
 
-                const element = event.currentTarget;
-                const li = element.closest('li');
-                const itemId = li.dataset.id;
-                const rollFormula = 'd100';
-                const rollType = 'descending';
-                const targetValue = actor.system.abilities.int.chance;
-                const item = await actor.getEmbeddedDocument('Item', itemId);
-                const spellName = item.name;
-                const name = `Learn Magic ( ${spellName} )`;
+                    const element = event.currentTarget;
+                    const li = element.closest('li');
+                    const itemId = li.dataset.id;
+                    const rollFormula = 'd100';
+                    const rollType = 'descending';
+                    const targetValue = actor.system.abilities.int.chance;
+                    const item = await actor.getEmbeddedDocument('Item', itemId);
+                    const spellName = item.name;
+                    const name = `Learn Magic ( ${spellName} )`;
 
-                // Prepare the temp skill item
-                const itemData = {
-                    name: name,
-                    type: 'skill',
-                    img: 'icons/skills/trades/academics-book-study-purple.webp',
-                    system: {
-                        features: {
-                            type: rollType,
-                            target: targetValue,
-                            ability: 'none',
-                            formula: rollFormula,
+                    // Prepare the temp skill item
+                    const itemData = {
+                        name: name,
+                        type: 'skill',
+                        img: 'icons/skills/trades/academics-book-study-purple.webp',
+                        system: {
+                            features: {
+                                type: rollType,
+                                target: targetValue,
+                                ability: 'none',
+                                formula: rollFormula,
+                            },
                         },
-                    },
-                };
+                    };
 
-                const tempItem = new ARSItem(itemData, { temporary: true });
-                const skillCheck = await new ARSDice(actor, tempItem, {
-                    event: event,
-                }).makeSkillRoll();
+                    const tempItem = new ARSItem(itemData, { temporary: true });
+                    const skillCheck = await new ARSDice(actor, tempItem, {
+                        event: event,
+                    }).makeSkillRoll();
 
-                if (skillCheck.success) {
-                    item.update({
-                        'system.learned': true,
-                    });
-                }
+                    if (skillCheck.success) {
+                        item.update({
+                            'system.learned': true,
+                        });
+                    }
+                });
             });
 
             btnSaveCheck.click((event) => {
@@ -609,23 +542,18 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(DocumentSheetV2)
             // html.find('.skill-check').click(this._rollSkillCheck.bind(this));
 
             // Roll handlers, click handlers, etc. would go here.
-            btnSpellCardRoll.click(this._itemChatRoll.bind(this));
-            btnChatCardRoll.click(this._itemChatRoll.bind(this));
-            // btnActionCardRoll.click(
-            //     // direct action roll
-            //     this._actionChatRoll.bind(this)
-            // );
-            btnActionCardRoll.click(
-                // direct action roll
-                this._actionChatRoll.bind(this)
-            );
+            btnSpellCardRoll.click((event) => SheetEvents.itemChatRoll(this, event));
+            btnChatCardRoll.click((event) => SheetEvents.itemChatRoll(this, event));
+            btnActionCardRoll.click((event) => SheetEvents.actionChatRoll(this, event));
 
             // Active Effect management
             btnEffectControl.click((ev) => onManageActiveEffect(ev, this.document));
 
             // memorization controls
-            btnMemorizationControls.click(this.memorizationControl.bind(this));
-            btnMemspellSelect.change(this._onSelectedSpell.bind(this));
+            btnMemorizationControls.click((event) => SheetEvents.memorizationControl(this, event));
+            btnMemspellSelect.forEach((select) => {
+                select.addEventListener('change', (event) => SheetEvents.onSelectedSpell(this, event));
+            });
             // this is no longer used in favor of combo box selection
             // html.find('.memorization-slot-empty').on("drop", this._onDropSpell.bind(this));
 
@@ -636,10 +564,10 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(DocumentSheetV2)
             btnActionToggleView.click(toggleActionView.bind(this));
 
             // management of class options
-            btnClassControl.click(this._classControl.bind(this));
-            btnWeaponMetalControls.click(this._manageWeaponMetals.bind(this));
+            btnClassControl.click((event) => SheetEvents.classControl(this, event));
+            btnWeaponMetalControls.click((event) => SheetEvents.manageWeaponMetals(this, event));
             // btnItemLocationControls.click(this._itemLocationControls.bind(this));
-            btnItemImage.click((event) => this.onItemImageClicked(event, html));
+            btnItemImage.click((event) => SheetEvents.onItemImageClicked(this, event, html));
             btnCloneCovertActor.click(async (event) => {
                 const newType = this.actor.type === 'character' ? 'npc' : 'character';
                 if (
@@ -660,168 +588,170 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(DocumentSheetV2)
                     );
                 }
             });
-            btnGeneralPropertiesControls.click(this._manageProperties.bind(this));
+            btnGeneralPropertiesControls.click((event) => SheetEvents.manageProperties(this, event));
 
-            btnCreateSpellLists.click(this._createNPCSpellList.bind(this));
-            btnCreateActionLists.click(this._createNPCActionList.bind(this));
-            btnRandomSpellListPopulation.click(this._randomSpellListPopulation.bind(this));
-
-            btnMemorizedSpellbook.click(async (event) => {
-                utilitiesManager.buildSpellbookFromActorMemorizations(this.actor);
+            btnCreateSpellLists.forEach((button) => {
+                button.addEventListener('click', (event) => SpellHelpers.createNPCSpellList(this, event));
             });
-            btnGenerateRandomName.click(async (event) => {
-                const element = event.currentTarget;
-                const tokenId = element.getAttribute('data-token-uuid');
-                utilitiesManager.generateRandomName(this.actor, tokenId);
+            btnCreateActionLists.forEach((button) => {
+                button.addEventListener('click', (event) => SpellHelpers.createNPCActionList(this, event));
+            });
+
+            btnMemorizedSpellbook.forEach((button) => {
+                button.addEventListener('click', (event) => SpellHelpers.buildSpellbookFromActor(this, event));
+            });
+
+            btnGenerateRandomName.forEach((button) => {
+                button.addEventListener('click', (event) => {
+                    const element = event.currentTarget;
+                    const tokenId = element.getAttribute('data-token-uuid');
+                    utilitiesManager.generateRandomName(this.actor, tokenId);
+                });
             });
 
             // #region search, filter and sort
 
             // toggle panel
-            btnToggleSearchControls.click(function () {
-                searchControls.toggleClass('open');
-                return false;
+            btnToggleSearchControls.forEach((btn) => {
+                btn.addEventListener('click', function () {
+                    searchControls.forEach((control) => {
+                        control.classList.toggle('open');
+                    });
+                });
             });
 
             // btnToggleItemMagic = html.find('.item-show-magic'),
-            btnToggleItemMagic.click(this._toggleItemMagic.bind(this));
+            btnToggleItemMagic.forEach((button) => {
+                button.addEventListener('click', (event) => SheetEvents.toggleItemMagic(this, event));
+            });
             // btnToggleItemIdentified = html.find('.item-show-identified'),
-            btnToggleItemIdentified.click(this._toggleItemIdentification.bind(this));
+            btnToggleItemIdentified.forEach((button) => {
+                button.addEventListener('click', (event) => SheetEvents.toggleItemIdentification(this, event));
+            });
             // btnItemQuantity = html.find('.item-quantity-control'),
-            btnItemQuantity.click(this._setItemQuantity.bind(this));
+            btnItemQuantity.forEach((button) => {
+                button.addEventListener('click', (event) => SheetEvents.setItemQuantity(this, event));
+            });
 
             // filter
-            selFilter.change(function () {
-                const filter = this.value;
-
-                utilitiesManager.filterHelper(html, filter);
-
-                // always trigger a keyup on search
-                txtSearch.keyup();
+            selFilter.forEach((select) => {
+                select.addEventListener('change', function () {
+                    const filter = this.value;
+                    utilitiesManager.filterHelper(rootElement, filter);
+                    // Simulate keyup by calling the search function directly
+                    const searchEvent = new Event('keyup');
+                    txtSearch.forEach((input) => input.dispatchEvent(searchEvent));
+                });
             });
 
             // search
-            txtSearch.keyup(function () {
-                // search string
-                const searchQuery = this.value;
-                const filter = selFilter.val();
-                utilitiesManager.searchHelper(html, searchQuery, filter);
+            txtSearch.forEach((input) => {
+                input.addEventListener('keyup', function () {
+                    const searchQuery = this.value;
+                    // Assuming there's only one selFilter, get its value
+                    const filter = selFilter.length > 0 ? selFilter[0].value : '';
+                    utilitiesManager.searchHelper(html, searchQuery, filter);
+                });
             });
 
             // sort
-            btnSort.click(function (event) {
-                utilitiesManager.sortActorItems(actor);
-                event.stopPropagation();
+            btnSort.forEach((btn) => {
+                btn.addEventListener('click', function (event) {
+                    utilitiesManager.sortActorItems(actor);
+                    event.stopPropagation();
+                });
             });
 
             // #endregion
 
             // open item browser with filter set to specific item type
-            btnCharacterBrowserDirector.click(this._characterBrowserDirector.bind(this));
+            btnCharacterBrowserDirector.forEach((button) => {
+                button.addEventListener('click', (event) => SheetEvents.characterBrowserDirector(this, event));
+            });
 
             /**
              * This is a context menu for weapons and mem-slots to roll initiative with them
              *
              */
             // new ContextMenu(html, '.weapon-combat', this.combatItemContext);
-            new foundry.applications.ux.ContextMenu.implementation(html[0], '.weapon-combat', this.combatItemContext, {
+            new foundry.applications.ux.ContextMenu.implementation(rootElement, '.weapon-combat', this.combatItemContext, {
                 jQuery: false,
             });
 
-            new foundry.applications.ux.ContextMenu.implementation(html[0], '.memorization-slot', this.combatItemContext, {
+            new foundry.applications.ux.ContextMenu.implementation(rootElement, '.memorization-slot', this.combatItemContext, {
                 jQuery: false,
             });
 
             // new ContextMenu(html, '.memorization-slot', this.combatItemContext);
         } // end was owner
 
+        btnSyncOwnedSpells.forEach((button) => {
+            button.addEventListener('click', (event) => SpellHelpers.onSyncSpells(event, this.actor));
+        });
+        btnSyncOwnedPowers.forEach((button) => {
+            button.addEventListener('click', (event) => SpellHelpers.onSyncPowers(event, this.actor));
+        });
+
         // init info helper
-        utilitiesManager.initInfoTooltips(html);
-
-        this._disableOverriddenFields(html);
+        utilitiesManager.initInfoTooltips(rootElement);
     }
 
     /**
-     *  toggle item magic state
-     * @param {*} event
-     * @returns
+     * Initialize all collapsible containers in the sheet
+     * @param {HTMLElement|JQuery} element - The sheet's root element
      */
-    async _toggleItemMagic(event) {
-        if (!game.user.isGM) return;
-        const li = $(event.currentTarget).closest('.item');
-        const item = this.actor.items.get(li.data('itemId'));
-        const oldValue = item.system.attributes.magic;
-        if (await dialogManager.confirm(`Toggle magic state for ${item.name}?`, 'Toggle Magic'))
-            item.update({ 'system.attributes.magic': !oldValue });
+    initializeCollapseables(element) {
+        // Convert from jQuery to DOM element if needed
+        const rootElement = element instanceof jQuery ? element[0] : element;
+
+        // initialize containers
+        const listContainers = rootElement.querySelectorAll('.container-collapse');
+
+        listContainers.forEach((item) => {
+            const containerId = item.dataset.containerId;
+            const containerKey = containerId;
+            this.toggleInventoryCollapseable(rootElement, containerKey, true);
+        });
     }
 
     /**
-     * toggle item identified state
-     * @param {*} event
-     * @returns
+     * Toggle inventory container collapse state and store in localStorage
+     * @param {HTMLElement} rootElement - The root element containing the inventory
+     * @param {string} containerId - The container identifier
+     * @param {boolean} [skipPersistence=false] - Whether to skip updating localStorage
+     * @returns {void}
      */
-    async _toggleItemIdentification(event) {
-        if (!game.user.isGM) return;
-        const li = $(event.currentTarget).closest('.item');
-        const item = this.actor.items.get(li.data('itemId'));
-        const oldValue = item.system.attributes.identified;
-        if (await dialogManager.confirm(`Toggle identified state for ${item.name}?`, 'Toggle Magic'))
-            item.update({ 'system.attributes.identified': !oldValue });
-    }
+    toggleInventoryCollapseable(rootElement, containerId, skipPersistence = false) {
+        const id = this.actor.id;
+        const saveKey = `${id}-${containerId}`;
 
-    /**
-     * set item quantity value
-     * @param {*} event
-     * @returns
-     */
-    async _setItemQuantity(event) {
-        const li = $(event.currentTarget).closest('.item');
-        const item = this.actor.items.get(li.data('itemId'));
-        const oldValue = item.system.quantity;
-        const newValue = await dialogManager.getQuantity(
-            0,
-            Infinity,
-            oldValue,
-            `New Quantity`,
-            `Quantity for ${item.name}`,
-            'Update',
-            'Cancel'
-        );
-        if (newValue == undefined) return;
-        item.update({ 'system.quantity': newValue });
-        console.warn(
-            `${game.user.name} changed quantity of ${item.name} from ${oldValue} to ${newValue} on ${item.actor.name}`,
-            {
-                item,
-            }
-        );
-    }
+        // Use modern querySelector instead of jQuery find
+        const expandElement = rootElement.querySelector(`#inventory-container-expand-${containerId}`);
+        const iconElement = rootElement.querySelector(`#inventory-container-icon-${containerId}`);
 
-    /**
-     * Open item browser for data-type as filter
-     * @param {*} event
-     */
-    _characterBrowserDirector(event) {
-        const type = $(event.currentTarget).data('type');
-        let filterString = '';
-        switch (type) {
-            case 'class':
-                if (this.actor.classes.length < 1) filterString = 'class';
-                break;
-            case 'race':
-                if (this.actor.races.length < 1) filterString = 'race';
-                break;
-            case 'background':
-                if (this.actor.backgrounds.length < 1) filterString = 'background';
-                break;
-            default:
-                ui.notifications.warn(`Unknown data-type for #characterBrowserDirector (${type})`);
-                break;
+        // container with nothing in it
+        if (!iconElement) return;
+
+        const localStorageData = localStorage.getItem(saveKey);
+        // Use nullish coalescing for cleaner default handling
+        const isCollapsed = localStorageData === 'true' || localStorageData === null;
+
+        // Update localStorage unless instructed to skip
+        if (!skipPersistence) {
+            localStorage.setItem(saveKey, !isCollapsed);
         }
-        if (filterString) {
-            if (!game.ars.ui.itembrowser) game.ars.ui.itembrowser = new ARSItemBrowser();
-            game.ars.ui.itembrowser.filters.type = filterString;
-            game.ars.ui.itembrowser.render(true);
+
+        const currentCollapsed = skipPersistence ? isCollapsed : !isCollapsed;
+
+        if (currentCollapsed) {
+            // Use toggle for cleaner class manipulation
+            iconElement.classList.remove('fa-caret-down');
+            iconElement.classList.add('fa-caret-right');
+            expandElement.style.display = 'none';
+        } else {
+            iconElement.classList.remove('fa-caret-right');
+            iconElement.classList.add('fa-caret-down');
+            expandElement.style.display = 'block';
         }
     }
 }

@@ -1,0 +1,10 @@
+    {{!-- Gear/Owned Items Tab --}}
+    <div class="tab items {{tabs.items.cssClass}}" data-group="{{tabs.items.group}}" data-tab="items">
+        <div class="gear-block">
+            {{> "systems/ars/templates/actor/parts/currency-block.hbs" tab="proficiencies"}}
+            <div style="margin-bottom: 3px;">
+                {{> "systems/ars/templates/actor/parts/daily-consume.hbs" tab="proficiencies"}}
+            </div>
+            {{> "systems/ars/templates/actor/parts/inventoryList-Sorted-block.hbs" tab="proficiencies"}}
+        </div>
+    </div>

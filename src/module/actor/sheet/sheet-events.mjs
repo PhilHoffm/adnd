@@ -1,0 +1,701 @@
+import * as utilitiesManager from '../../utilities.js';
+import * as dialogManager from '../../dialog.js';
+import { ARSDice } from '../../dice/dice.js';
+import { ARSItem } from '../../item/item.js';
+import { ARSActionGroup } from '../../action/action.js';
+import { isControlActive } from '../../utilities.js';
+import { onManageActiveEffect } from '../../effect/effects.js';
+
+/**
+ * Register all event listeners for the ARSActorSheetV2.
+ * @param {ARSActorSheetV2} sheet - The sheet instance.
+ * @param {HTMLElement} rootElement - The sheet's root HTML element.
+ */
+export function registerSheetEvents(sheet, rootElement) {
+    const actor = sheet.actor;
+
+    // Example: Psionics input
+    const psiInputs = rootElement.querySelectorAll('.psi-inputs, .psp-points-value');
+    psiInputs.forEach((input) => {
+        const handlePsiInput = async (event) => {
+            const element = event.currentTarget;
+            const value = parseFloat(element.value);
+            const path = element.name;
+            const propDisplayName = element.getAttribute('data-prop-display');
+            const originalValue = foundry.utils.getProperty(actor, path);
+
+            if (event.type === 'keypress' && event.key !== 'Enter') return;
+            if (originalValue === value) return;
+
+            const finalMessage = `${propDisplayName} changed from ${originalValue} to ${value}`;
+            utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: actor }), 'Psionic Adjustment', finalMessage);
+
+            // #psionics 1e - re-callibrate / record base psp for all psionic combatants
+            if (typeof ARSPsionics !== 'undefined') ARSPsionics.initPsionicCombatTracking(actor);
+        };
+
+        input.addEventListener('blur', handlePsiInput);
+        input.addEventListener('keypress', handlePsiInput);
+    });
+
+    if (!game.user.isGM) {
+        psiInputs.forEach((input) => input.setAttribute('readonly', true));
+    }
+
+    // Reset closed mind
+    rootElement.querySelectorAll('.reset-closed-mind').forEach((btn) => {
+        btn.addEventListener('click', (event) => {
+            ui.notifications.info('Closed Mind State is now reset');
+            actor.update({ 'system.psionics.closedMind': 3 });
+        });
+    });
+
+    // Add more event bindings here as you migrate them out of the main sheet class...
+}
+
+/**
+ * Roll initiative for the actor.
+ * @param {ARSActorSheetV2} sheet - The sheet instance.
+ * @param {Event} event - The triggering event.
+ */
+export function initiativeRoll(sheet, event) {
+    event.preventDefault();
+    sheet.actor.rollInitiative({ createCombatants: true });
+}
+
+export async function onItemCreate(sheet, event) {
+    event.stopImmediatePropagation();
+    const header = event.currentTarget;
+    const type = header.dataset.type;
+    const name = `New ${type.capitalize()}`;
+    const itemData = { name, type };
+    const items = await sheet.actor.createEmbeddedDocuments('Item', [itemData]);
+    items[0].sheet.render(true);
+}
+
+export async function onItemDelete(sheet, event) {
+    const li = event.currentTarget.closest('.item');
+    try {
+        await sheet.actor.deleteEmbeddedDocuments('Item', [li.dataset.id]);
+        // Animate removal and re-render
+        const animation = li.animate(
+            [
+                { opacity: 1, height: li.offsetHeight + 'px' },
+                { opacity: 0, height: 0 },
+            ],
+            { duration: 200 }
+        );
+        animation.onfinish = () => sheet.render(false);
+    } catch (e) {
+        console.error('Failed to delete item:', e);
+        ui.notifications.error(`Failed to delete item: ${e.message}`);
+    }
+}
+
+export async function confirmItemDelete(sheet, event) {
+    const li = event.currentTarget.closest('.item');
+    const item = sheet.actor.getEmbeddedDocument('Item', li.dataset.id);
+    if (!item) {
+        ui.notifications.error('Item not found');
+        return;
+    }
+
+    // Use of dialogManager confirm is correct if dialogManager is already using DialogV2
+    if (
+        await dialogManager.confirm(
+            `<b>Delete ${item?.name} ${item?.system?.itemList?.length ? ' (and its contents)' : ''}</b><p/>Are you sure?`,
+            'Confirm Delete'
+        )
+    ) {
+        if (sheet.bulkItemSelection?.length) {
+            for (const itemId of sheet.bulkItemSelection) {
+                try {
+                    await sheet.actor.deleteEmbeddedDocuments('Item', [itemId]);
+                } catch (e) {
+                    console.error('Failed to delete item:', e);
+                    ui.notifications.warn(`Failed to delete item: ${e.message}`);
+                }
+            }
+        } else {
+            try {
+                await sheet.actor.deleteEmbeddedDocuments('Item', [li.dataset.id]);
+            } catch (e) {
+                console.error('Failed to delete item:', e);
+                ui.notifications.warn(`Failed to delete item: ${e.message}`);
+            }
+        }
+    }
+}
+
+export function onToggleHidden(sheet, event) {
+    const li = event.currentTarget.closest('li');
+    let hidden = Array.from(event.currentTarget.querySelectorAll('.item-control'));
+    if (!hidden.length) {
+        hidden = Array.from(li.parentNode.querySelectorAll('.item-control'));
+    }
+    hidden.forEach((element) => {
+        element.classList.toggle('hidden');
+    });
+}
+
+export async function onSelectedSpell(sheet, event) {
+    event.preventDefault();
+    const element = event.currentTarget;
+    const li = element.closest('li');
+    if (!li) {
+        ui.notifications.error('Cannot find parent list item');
+        return;
+    }
+
+    const dataset = li.dataset;
+    const actor = sheet.actor;
+    const spellId = element.value;
+    if (!spellId) {
+        ui.notifications.error('No spell selected');
+        return;
+    }
+
+    const type = dataset.type;
+    const level = dataset.level;
+    const index = dataset.index;
+
+    if (!type || !level || !index) {
+        ui.notifications.error('Missing required spell data');
+        return;
+    }
+
+    let campaignItem = false;
+    let item = sheet.actor.getEmbeddedDocument('Item', spellId);
+    if (!item) {
+        item = await utilitiesManager.getItem(spellId);
+        campaignItem = true;
+    }
+    if (!item) {
+        ui.notifications.error(`Unable to find spell item.`);
+        return;
+    }
+
+    let memSlots = foundry.utils.deepClone(actor.system.spellInfo.memorization);
+    if (!memSlots[type][level]) memSlots[type][level] = new Array();
+
+    memSlots[type][level][index] = {
+        name: item.name,
+        level: level,
+        img: item.img,
+        cast: false,
+        id: item.id,
+        uuid: item.uuid,
+        owned: item.isOwned,
+        spellItem: item.toObject(),
+    };
+
+    await sheet.actor.update({ 'system.spellInfo.memorization': memSlots });
+}
+
+export async function memorizationControl(sheet, event) {
+    event.preventDefault();
+    const element = event.currentTarget;
+    const dataset = element.dataset;
+    const actionToPerform = dataset.action;
+    const li = element.closest('li');
+    const type = li.dataset.type;
+    const index = li.dataset.index;
+    const level = li.dataset.level || 0;
+
+    if (actionToPerform) {
+        let memSlots = foundry.utils.deepClone(sheet.actor.system.spellInfo.memorization);
+        let confirmed = false;
+        confirmed = await dialogManager.confirm(`Are you sure you want to ${actionToPerform} this spell?`);
+        switch (actionToPerform) {
+            case 'remove':
+                memSlots[type][level][index] = {
+                    name: null,
+                    img: null,
+                    id: null,
+                    uuid: null,
+                    cast: false,
+                    level: level,
+                };
+                break;
+            case 'toggle':
+                memSlots[type][level][index].cast = !memSlots[type][level][index].cast;
+                break;
+        }
+        if (confirmed)
+            await sheet.actor.update({
+                'system.spellInfo.memorization': memSlots,
+            });
+    }
+}
+
+export async function manageProperties(sheet, event) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    const element = event.currentTarget;
+    const dataset = element.dataset;
+    const li = element.closest('li');
+    const index = li?.dataset?.index || undefined;
+    const action = dataset.action;
+
+    const propertiesBundle = foundry.utils.deepClone(Object.values(sheet.object.system.properties || []));
+    switch (action) {
+        case 'create':
+            propertiesBundle.push('');
+            await sheet.object.update({
+                'system.properties': propertiesBundle,
+            });
+            break;
+        case 'remove':
+            if (index) {
+                propertiesBundle.splice(index, 1);
+                await sheet.object.update({
+                    'system.properties': propertiesBundle,
+                });
+            }
+            break;
+    }
+}
+
+export async function manageWeaponMetals(sheet, event) {
+    event.preventDefault();
+    const element = event.currentTarget;
+    const dataset = element.dataset;
+    const action = dataset.action;
+
+    const metalBundle = foundry.utils.deepClone(Object.values(sheet.actor.system.resistances.weapon.metals) || []);
+    switch (action) {
+        case 'create':
+            metalBundle.push({
+                type: 'Silver',
+                protection: 'full',
+            });
+            await sheet.actor.update({
+                'system.resistances.weapon.metals': metalBundle,
+            });
+            break;
+        case 'remove':
+            const li = element.closest('li');
+            const index = li.dataset.index;
+            metalBundle.splice(index, 1);
+            await sheet.actor.update({
+                'system.resistances.weapon.metals': metalBundle,
+            });
+            break;
+    }
+}
+
+export async function setItemQuantity(sheet, event) {
+    const li = event.currentTarget.closest('.item');
+    const item = sheet.actor.items.get(li.dataset.itemId);
+    const oldValue = item.system.quantity;
+    const newValue = await dialogManager.getQuantity(
+        0,
+        Infinity,
+        oldValue,
+        `New Quantity`,
+        `Quantity for ${item.name}`,
+        'Update',
+        'Cancel'
+    );
+    if (newValue == undefined) return;
+    item.update({ 'system.quantity': newValue });
+    console.warn(`${game.user.name} changed quantity of ${item.name} from ${oldValue} to ${newValue} on ${item.actor.name}`, {
+        item,
+    });
+}
+
+export async function toggleItemMagic(sheet, event) {
+    if (!game.user.isGM) return;
+    const li = event.currentTarget.closest('.item');
+    const item = sheet.actor.items.get(li.dataset.itemId);
+    const oldValue = item.system.attributes.magic;
+    if (await dialogManager.confirm(`Toggle magic state for ${item.name}?`, 'Toggle Magic'))
+        item.update({ 'system.attributes.magic': !oldValue });
+}
+
+export async function toggleItemIdentification(sheet, event) {
+    if (!game.user.isGM) return;
+    const li = event.currentTarget.closest('.item');
+    const item = sheet.actor.items.get(li.dataset.itemId);
+    const oldValue = item.system.attributes.identified;
+    if (await dialogManager.confirm(`Toggle identified state for ${item.name}?`, 'Toggle Magic'))
+        item.update({ 'system.attributes.identified': !oldValue });
+}
+
+export async function onItemImageClicked(sheet, event, html) {
+    let parentData = event.currentTarget.parentElement.dataset;
+    if (parentData.type == 'container') {
+        const rootHtml = event.currentTarget.closest('.app');
+        const containerExpand = html.querySelector(`#inventory-container-expand-${parentData.itemId}`);
+        const containerId = containerExpand ? containerExpand.getAttribute('data-container-id') : null;
+        if (containerId) sheet.toggleInventoryCollapseable(rootHtml, containerId);
+    }
+}
+
+export function characterBrowserDirector(sheet, event) {
+    const type = event.currentTarget.dataset.type;
+    let filterString = '';
+    switch (type) {
+        case 'class':
+            if (sheet.actor.classes.length < 1) filterString = 'class';
+            break;
+        case 'race':
+            if (sheet.actor.races.length < 1) filterString = 'race';
+            break;
+        case 'background':
+            if (sheet.actor.backgrounds.length < 1) filterString = 'background';
+            break;
+        default:
+            ui.notifications.warn(`Unknown data-type for #characterBrowserDirector (${type})`);
+            break;
+    }
+    if (filterString) {
+        if (!game.ars.ui.itembrowser) game.ars.ui.itembrowser = new ARSItemBrowser();
+        game.ars.ui.itembrowser.filters.type = filterString;
+        game.ars.ui.itembrowser.render(true);
+    }
+}
+
+export async function applyExperience(sheet, event) {
+    const xpToApply = sheet.actor.system.details.applyxp;
+    const classCount = sheet.actor.getActiveClassCount();
+    if (!classCount) ui.notifications.error(`No class to apply experience towards.`);
+    if (xpToApply > 0 && classCount > 0) {
+        const xpPerClass = Math.round(xpToApply / classCount);
+        sheet.actor.classes.forEach((classEntry) => {
+            if (classEntry.system.active) {
+                const xpBonus = classEntry.system.xpbonus;
+                const xpModifiedPerClass = xpBonus ? xpPerClass + Math.round(xpPerClass * (xpBonus * 0.01)) : xpPerClass;
+                const newXPTotal = classEntry.system.xp + xpModifiedPerClass;
+                classEntry.update({ 'system.xp': newXPTotal });
+                let chatData = {
+                    content: `
+                    <div><h2>Applied Experience</h2></div>    
+                    <div>${sheet.actor.name} applied ${xpModifiedPerClass} experience to ${classEntry.name}</div>
+                `,
+                    author: game.user.id,
+                    speaker: ChatMessage.getSpeaker({ actor: sheet.actor }),
+                    style: game.ars.const.CHAT_MESSAGE_STYLES.OTHER,
+                };
+                ChatMessage.create(chatData);
+            }
+        });
+        sheet.actor.update({ 'system.details.applyxp': 0 });
+    }
+}
+
+export async function onMissingProficiency(sheet, event) {
+    event.preventDefault();
+    const element = event.currentTarget;
+    const li = element.closest('li');
+    const itemId = li.dataset.id;
+    const itemSource = sheet.actor.getEmbeddedDocument('Item', itemId);
+    if (itemSource) {
+        if (await dialogManager.confirm(`Create proficiency for ${itemSource.name}?`, 'Auto-Create Weapon Proficiency')) {
+            let itemData = {
+                name: itemSource.name,
+                type: 'proficiency',
+                system: {
+                    proficiencies: {
+                        cost: 1,
+                    },
+                    appliedto: [{ id: itemSource.id }],
+                    description: `Auto-created for ${itemSource.name}`,
+                },
+            };
+            await sheet.actor.createEmbeddedDocuments('Item', [itemData], {
+                renderSheet: true,
+            });
+        }
+    }
+}
+
+export async function classControl(sheet, event) {
+    event.preventDefault();
+    const element = event.currentTarget;
+    const dataset = element.dataset;
+    const actionToPerform = dataset.action;
+    const itemId = element.closest('li')?.dataset.id || undefined;
+    const actor = sheet.actor;
+    const sourceClass = sheet.actor.items.get(itemId);
+
+    if (await dialogManager.confirm(`${actionToPerform === 'addlevel' ? 'Add' : 'Remove'} level for ${sourceClass.name} ? `)) {
+        switch (actionToPerform) {
+            case 'addlevel':
+                await addLevel(sheet, sourceClass);
+                break;
+            case 'removelevel':
+                await removeLevel(sheet, sourceClass);
+                break;
+            default:
+                ui.notifications.warn(`actor-sheet.js _classControl INVALID ACTION: ${actionToPerform}`);
+                break;
+        }
+    }
+}
+
+export async function addLevel(sheet, sourceClass) {
+    await updateForLevelChange(sheet, sourceClass, true);
+}
+
+export async function removeLevel(sheet, sourceClass) {
+    await updateForLevelChange(sheet, sourceClass, false);
+}
+
+export async function updateForLevelChange(sheet, sourceClass, levelup, processingDrop = false) {
+    let advancementBundle = Object.values(foundry.utils.deepClone(sourceClass.system.advancement));
+    let advancement = levelup ? {} : advancementBundle[advancementBundle.length - 1];
+    const level = levelup ? advancementBundle.length + 1 : advancementBundle.length - 1 || 1;
+    const levelIndex = level - 1;
+    advancement.level = level;
+
+    const maxLevel = Object.values(sourceClass.system.ranks).length;
+    const currentLevel = advancementBundle.length;
+
+    if (levelup && currentLevel >= maxLevel) {
+        ui.notifications.error(`Already highest level in "${sourceClass.name}".`);
+    } else if (!levelup && currentLevel <= 1) {
+        ui.notifications.error(`Already lowest level in "${sourceClass.name}".`);
+    } else {
+        await sheet._configureHealth(sourceClass, advancementBundle, advancement, levelup, processingDrop);
+
+        if (!levelup) {
+            advancementBundle.pop();
+        } else {
+            advancementBundle.push(advancement);
+        }
+        await sourceClass.update({
+            'system.advancement': advancementBundle,
+        });
+
+        await sheet._updateFromClasses(level, levelIndex, sourceClass);
+    }
+}
+
+export async function handleDroppedBundle(sheet, bundle) {
+    await handleCurrencyCopy(sheet, bundle.system.currency);
+    let itemList = bundle.system.itemList;
+    if (itemList.length) {
+        let itemsData = await Promise.all(
+            itemList.map(async (i) => {
+                return {
+                    item: await utilitiesManager.getItem(i.id),
+                    quantity: i.count,
+                };
+            })
+        );
+        itemsData = itemsData.filter((i) => i.item);
+        await handleItemsCopy(sheet, itemsData);
+    }
+}
+
+export async function handleDroppedLootable(sheet, lootable) {
+    await handleCurrencyCopy(sheet, lootable.system.currency);
+    let itemsData = lootable.inventory.map((i) => {
+        return {
+            item: i,
+            quantity: i.system.quantity,
+        };
+    });
+    await handleItemsCopy(sheet, itemsData);
+}
+
+export async function handleItemsCopy(sheet, itemsData) {
+    const createSubItems = [];
+    if (itemsData.length) {
+        itemsData.map((i) => {
+            const newItemData = foundry.utils.deepClone(i.item.toObject());
+            newItemData.system.quantity = parseInt(i.quantity);
+            newItemData.system.sourceUuid = i.item.uuid;
+            if (newItemData) createSubItems.push(newItemData);
+        });
+
+        if (createSubItems.length) {
+            await sheet.actor.createEmbeddedDocuments('Item', createSubItems);
+        }
+    }
+}
+
+export async function handleCurrencyCopy(sheet, currency) {
+    Object.keys(currency).forEach((coin) => {
+        if (currency[coin] > 0) {
+            let currentCoin = parseInt(sheet.actor.system.currency[coin]);
+            if (isNaN(currentCoin)) {
+                currentCoin = 0;
+            }
+            sheet.actor.update({
+                [`system.currency.${coin}`]: currentCoin + parseInt(currency[coin]),
+            });
+        }
+    });
+}
+
+export async function onDragItemStart(sheet, event) {
+    const rootAttr = event.currentTarget.getAttribute('root');
+    const element = event.currentTarget;
+    const li = element.closest('li');
+    const itemId = li.dataset.id;
+    const itemUuid = li.dataset.uuid;
+    const type = li.dataset.type;
+    const owned = li.dataset?.owned === 'true' || false;
+    const loot = li.dataset?.loot === 'true' || false;
+    const controlType = li.dataset.controlType;
+    const index = li.dataset.index;
+    const level = li.dataset.level;
+
+    let selectedItems = sheet.bulkItemSelection || [];
+    if (selectedItems.length) {
+        const actor = sheet.actor;
+        const itemsData = await Promise.all(
+            selectedItems.map(async (selectedItemId) => {
+                const itemSource = sheet.actor.getEmbeddedDocument('Item', selectedItemId);
+                return {
+                    type: 'Item',
+                    id: itemSource.id,
+                    uuid: itemSource.uuid,
+                    loot: loot,
+                    actorId: itemSource.parent?.id,
+                    actorUuid: itemSource.parent?.uuid,
+                    tokenId: actor?.token?.id,
+                    sceneId: actor?.token?.parent.documentName === 'Scene' ? actor.token.parent.id : '',
+                    root: rootAttr,
+                };
+            })
+        );
+        event.dataTransfer.setData('text/plain', JSON.stringify({ items: itemsData }));
+    } else if (controlType === 'memorization') {
+        const itemSource = owned
+            ? await sheet.actor.getEmbeddedDocument('Item', itemId)
+            : await utilitiesManager.getItem(itemId);
+        const item = itemSource.toObject();
+
+        event.dataTransfer.setData(
+            'text/plain',
+            JSON.stringify({
+                type: 'Memorization',
+                actorId: sheet.actor.id,
+                actorUuid: sheet.actor.uuid,
+                id: itemId,
+                uuid: itemUuid,
+                macroData: {
+                    type: type,
+                    index: index,
+                    level: level,
+                    img: item.img,
+                    name: item.name,
+                },
+                root: rootAttr,
+            })
+        );
+    } else {
+        if (itemId) {
+            const itemSource = sheet.actor.getEmbeddedDocument('Item', itemId);
+            if (itemSource) {
+                const droppedItem = itemSource.toObject();
+                event.dataTransfer.setData(
+                    'text/plain',
+                    JSON.stringify({
+                        type: 'Item',
+                        id: itemSource.id,
+                        uuid: itemSource.uuid,
+                        loot: loot,
+                        actorId: itemSource.parent?.id,
+                        actorUuid: itemSource.parent?.uuid,
+                        tokenId: sheet.actor?.token?.id,
+                        sceneId: sheet.actor?.token?.parent.documentName === 'Scene' ? sheet.actor.token.parent.id : '',
+                        itemUuid: itemSource.uuid,
+                        itemId: itemSource.id,
+                        root: rootAttr,
+                    })
+                );
+            }
+        }
+    }
+}
+
+export async function actionChatRoll(sheet, event) {
+    const li = event.currentTarget.closest('li');
+    const actionGroupId = li.dataset.actionGroupId;
+    const itemId = li.dataset.sourceitemId;
+    const sourceUuid = li.dataset.sourceitemUuid;
+
+    const source = await fromUuid(sourceUuid);
+    const actionGroup = source.actionGroups.get(actionGroupId);
+    const item = source;
+
+    const context = {
+        actionGroup,
+        type: 'action',
+        item,
+        event,
+    };
+
+    if (!(await utilitiesManager.rollInitiativeWithSpeed(sheet.actor, item, isControlActive(), actionGroup))) {
+        sheet.actor._chatRoll(context, source);
+    }
+}
+
+export async function itemChatRoll(sheet, event, parentAppId = undefined) {
+    const itemID = event.currentTarget.closest('.item').dataset.id;
+    let slotIndex,
+        slotType,
+        slotLevel,
+        slotCast = undefined;
+
+    if (event.currentTarget.closest('.memorization-slot')) {
+        slotIndex = event.currentTarget.closest('.memorization-slot').dataset.index || undefined;
+        slotType = event.currentTarget.closest('.memorization-slot').dataset.type || undefined;
+        slotLevel = event.currentTarget.closest('.memorization-slot').dataset.level || undefined;
+        slotCast = true;
+    }
+
+    let data = undefined;
+    let item = sheet.actor.items.get(itemID);
+
+    if (slotType) {
+        if (!item) {
+            item = await utilitiesManager.getItem(itemID);
+        }
+        if (!item) {
+            ui.notifications.error(`Spell item is no longer present in this slot.`, { permanent: true });
+            return;
+        } else {
+            data = {
+                event: event,
+                slotIndex: slotIndex,
+                slotType: slotType,
+                slotLevel: slotLevel,
+                slotCast: slotCast,
+                item: item,
+                sourceActor: sheet.actor,
+                sourceToken: sheet.token,
+            };
+        }
+    } else {
+        data = {
+            event: event,
+            item: item,
+            sourceActor: sheet.actor,
+            sourceToken: sheet.token,
+        };
+    }
+
+    try {
+        if (!item) {
+            ui.notifications.error('Item not found');
+            return;
+        }
+
+        const rolledInitiative = await utilitiesManager.rollInitiativeWithSpeed(sheet.actor, item);
+        if (!rolledInitiative) {
+            if (item.type === 'weapon') {
+                await sheet.actor._makeAttackWithItem(event, item);
+            } else {
+                await item._chatRoll(data);
+            }
+        }
+    } catch (error) {
+        console.error('Error in itemChatRoll:', error);
+        ui.notifications.error('Failed to process item roll');
+    }
+}

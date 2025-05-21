@@ -1,0 +1,18 @@
+<header class="sheet-header character">
+    <img class="profile-img" style="" src="{{actor.img}}" data-edit="img" data-tooltip="{{actor.name}}" />
+    <input style="height:100%; flex-grow: 3; font-size:1.5em; margin:1px;" name="name" type="text"
+        value="{{actor.name}}" placeholder="Name" />
+
+    <div class="flexrow help-character-sheet" style="height: 60px; max-width: 30px;">
+        <a class="content-link" data-link=""
+            style="border:none;margin-left: auto;margin-bottom: auto; flex-basis: 15px;flex-grow:0;" draggable="true"
+            data-uuid={{config.HELP.actor.character.uuid}} data-id={{config.HELP.actor.character.id}}
+            data-type={{config.HELP.actor.character.type}} data-pack={{config.HELP.actor.character.pack}}
+            data-tooltip="Documentation: Character Sheet"><i class="{{config.HELP.actor.character.icon}} "></i></a>
+        {{#if game.user.isGM}}
+            <a style="margin-left: auto;margin-right:auto;margin-top: auto;flex-basis: 15px;flex-grow:0;"><i
+                    data-tooltip="Clone Character to NPC" class="clone-covert-actor fa-solid fa-dna"></i></a>
+        {{/if}}
+
+    </div>
+</header>

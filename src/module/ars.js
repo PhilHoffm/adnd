@@ -68,14 +68,14 @@ import { ARSMerchantSheet } from './actor/actor-sheet-merchant.js';
 // import { ARSActorSheeV2 } from './actor/actor-sheetv2.mjs';
 import { ARSCharacterSheetV2 } from './actor/actor-sheet-characterV2.mjs';
 import { ARSNPCSheetV2 } from './actor/actor-sheet-npcv2.mjs';
-import { ARSLootableSheetV2 } from './actor/actor-sheet-lootableV2.mjs';
-import { ARSMerchantSheetV2 } from './actor/actor-sheet-merchantV2.mjs';
+import { ARSLootableSheetV2 } from './actor/actor-sheet-lootablev2.mjs';
+import { ARSMerchantSheetV2 } from './actor/actor-sheet-merchantv2.mjs';
 
 import { ARSJournalEntryPage, ARSJournalEntrySheet } from './journal/journal-entry-sheet.js';
 import { ARSItemSheet } from './item/item-sheet.js';
 import { ARSItemBrowser } from './apps/item-browser.js';
 import { ARSActorBrowser } from './apps/actor-browser.js';
-import { ARSCombatHUD } from './apps/combat-hudV2.js';
+import { ARSCombatHUD } from './apps/combat-hudv2.mjs';
 import { ImportSheet, ImportManager } from './apps/import-tools.js';
 // Import Helpers
 // import * as chat from "./chat.js";
