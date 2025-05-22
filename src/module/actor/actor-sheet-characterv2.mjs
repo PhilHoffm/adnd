@@ -9,6 +9,7 @@ import { ARSActorSheetV2 } from './actor-sheetv2.mjs';
 
 export class ARSCharacterSheetV2 extends ARSActorSheetV2 {
     static DEFAULT_OPTIONS = {
+        ...super.DEFAULT_OPTIONS,
         classes: ['ars', 'sheetv2', 'actorv2', 'characterv2', 'character-sheetv2'],
         window: {
             title: 'ARS.sheet.actor.character',
@@ -105,59 +106,18 @@ export class ARSCharacterSheetV2 extends ARSActorSheetV2 {
             ],
             initial: 'main',
         },
-    };
-
+    }; /** @override */
     async _prepareContext(options) {
-        console.log('ARSCharacterSheetV2 _prepareContext', { options });
+        // Use debug module for logging instead of console.log
+        debug.log('ARSCharacterSheetV2', '_prepareContext', { options });
         const context = await super._prepareContext(options);
-        // Add any additional context properties here if needed
+        // Add any character-specific context properties here
         return context;
-    }
-
+    } /** @override */
     async _onRender(context, options) {
-        console.log('ARSCharacterSheetV2 _onRender', { context, options });
+        debug.log('ARSCharacterSheetV2', '_onRender', { context, options });
         await super._onRender(context, options);
-        // Add any additional listeners or logic here if needed
 
-        // Drag and Drop
-        new foundry.applications.ux.DragDrop.implementation({
-            dragSelector: '.item.item-entry',
-            dropSelector: '.character-sheetv2-content',
-            permissions: {
-                dragstart: (event, target) => this._canDragStart(event, target),
-                drop: (event, target) => this._canDrop(event, target),
-            },
-            callbacks: {
-                drop: this._onDrop.bind(this),
-                dragstart: this._onDragStart.bind(this),
-            },
-        }).bind(this.element);
-    }
-
-    _canDrop() {
-        return this.isOwner;
-    }
-    _canDragStart() {
-        return this.isOwner;
-    }
-
-    _onDrop(event, target) {
-        console.log('ARSCharacterSheetV2 _onDrop', { event, target });
-        const data = event.dataTransfer.getData('text/plain');
-        const itemId = data.split('|')[1];
-        const item = this.actor.items.get(itemId);
-        // if (item) {
-        //     this.actor.deleteEmbeddedDocuments('Item', [itemId]);
-        //     this.actor.createEmbeddedDocuments('Item', [item.toObject()]);
-        // }
-    }
-
-    _onDragStart(event, target) {
-        console.log('ARSCharacterSheetV2 _onDragStart', { event, target });
-        const itemId = event.currentTarget.dataset.itemId;
-        const item = this.actor.items.get(itemId);
-        if (item) {
-            event.dataTransfer.setData('text/plain', `item|${itemId}`);
-        }
+        // Add character-specific event handlers and logic here
     }
 }

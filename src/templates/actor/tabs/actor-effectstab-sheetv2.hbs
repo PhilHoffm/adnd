@@ -1,8 +1,9 @@
-    {{!-- effects --}}
-    <div class="tab effects info-helper-enabled {{tabs.effects.cssClass}}" data-group="{{tabs.effects.group}}" data-tab="effects" data-info-type="effect">
-        <div class="general-header ars_clps{{#if (getViewState @root.actor.id "effects")}} ars_clps_on{{/if}}"
-            data-vs-control="effects">{{ localize 'ARS.effects' }}</div>
-        <div class="ars_clps_container" style="margin-bottom: 5px;">
-            {{> "systems/ars/templates/effects/parts/active-effects.hbs"}}
-        </div>
+{{!-- effects --}}
+<div class="tab effects sheetv2-tab info-helper-enabled {{tabs.effects.cssClass}}" data-group="{{tabs.effects.group}}"
+    data-tab="effects" data-info-type="effect">
+    <div class="general-header ars_clps{{#if (getViewState @root.actor.id "effects")}} ars_clps_on{{/if}}"
+        data-vs-control="effects">{{ localize 'ARS.effects' }}</div>
+    <div class="ars_clps_container" style="margin-bottom: 5px;">
+        {{> "systems/ars/templates/effects/parts/active-effects.hbs"}}
     </div>
+</div>

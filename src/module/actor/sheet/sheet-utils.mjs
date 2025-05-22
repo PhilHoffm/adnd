@@ -23,6 +23,123 @@ export const SheetUtils = {
     },
 
     /**
+     * Register search and filtering functionality for items lists
+     * @param {ARSActorSheetV2} sheet - The sheet instance
+     * @param {HTMLElement} rootElement - The sheet's rendered HTML element
+     */
+    registerSearchFilters(sheet, rootElement) {
+        // Find all search inputs
+        const searchInputs = rootElement.querySelectorAll('.item-search-input');
+
+        searchInputs.forEach((input) => {
+            // Find the target container for this search input
+            const targetSelector = input.dataset.target;
+            if (!targetSelector) return;
+
+            const targetContainer = rootElement.querySelector(targetSelector);
+            if (!targetContainer) return;
+
+            // Add event listeners
+            input.addEventListener('keyup', (event) => {
+                this._handleSearch(event, targetContainer);
+            });
+
+            input.addEventListener('search', (event) => {
+                this._handleSearch(event, targetContainer);
+            });
+
+            // Add clear button functionality if present
+            const clearButton = input.nextElementSibling?.classList.contains('item-search-clear')
+                ? input.nextElementSibling
+                : null;
+
+            if (clearButton) {
+                clearButton.addEventListener('click', () => {
+                    input.value = '';
+                    input.dispatchEvent(new Event('search'));
+                });
+            }
+        });
+
+        // Filter dropdowns
+        const filterSelects = rootElement.querySelectorAll('.item-filter-select');
+
+        filterSelects.forEach((select) => {
+            const targetSelector = select.dataset.target;
+            if (!targetSelector) return;
+
+            const targetContainer = rootElement.querySelector(targetSelector);
+            if (!targetContainer) return;
+
+            select.addEventListener('change', (event) => {
+                this._handleFilter(event, targetContainer);
+            });
+        });
+    },
+
+    /**
+     * Handle search input events for item lists
+     * @param {Event} event - The search input event
+     * @param {HTMLElement} container - The container with items to filter
+     * @private
+     */
+    _handleSearch(event, container) {
+        const searchTerm = event.target.value.toLowerCase();
+        const items = container.querySelectorAll('.item');
+
+        items.forEach((item) => {
+            const name = item.querySelector('.item-name')?.textContent.toLowerCase() || '';
+            const description = item.querySelector('.item-description')?.textContent.toLowerCase() || '';
+            const type = item.getAttribute('data-item-type')?.toLowerCase() || '';
+
+            const isMatch = name.includes(searchTerm) || description.includes(searchTerm) || type.includes(searchTerm);
+
+            item.style.display = isMatch ? 'flex' : 'none';
+        });
+    },
+
+    /**
+     * Handle filter dropdown events
+     * @param {Event} event - The triggering event
+     * @param {HTMLElement} container - The container with items to filter
+     * @private
+     */
+    _handleFilter(event, container) {
+        const filterValue = event.target.value;
+        const items = container.querySelectorAll('.item');
+
+        if (filterValue === 'all') {
+            items.forEach((item) => (item.style.display = 'flex'));
+            return;
+        }
+
+        items.forEach((item) => {
+            const itemType = item.dataset.itemType;
+            const visible = itemType === filterValue;
+            item.style.display = visible ? 'flex' : 'none';
+        });
+    },
+
+    /**
+     * Attach drag handlers to inventory items
+     * @param {ARSActorSheetV2} sheet - The sheet instance
+     * @param {HTMLElement} rootElement - The sheet's rendered HTML element
+     */
+    attachDragHandlers(sheet, rootElement) {
+        // Find all draggable item elements
+        const draggableItems = rootElement.querySelectorAll('.item-draggable');
+
+        draggableItems.forEach((item) => {
+            item.setAttribute('draggable', true);
+
+            // Add event listener for dragstart
+            item.addEventListener('dragstart', (event) => {
+                sheet._onDragStart(event, item);
+            });
+        });
+    },
+
+    /**
      * Reconfigure saves for class add/level changes
      */
     async reconfigureSaves(actor, levelIndex, sourceClass) {

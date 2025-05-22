@@ -3514,76 +3514,112 @@ th.npc-data-label {
 }
 
 /* #endregion */
-.character select,
-.npc select,
-.lootable select {
+.character select, .character-sheetv2 select, .characterv2 select,
+.npc select, .npc-sheetv2 select, .npcv2 select,
+.lootable select, .lootable-sheetv2 select, .lootablev2 select {
   width: 100%;
   padding-top: 1px;
   padding-bottom: 1px;
   margin-left: 2px;
   margin-right: 2px;
 }
-.character .rollable:hover, .character .rollable:focus,
+.character .rollable:hover, .character .rollable:focus, .character-sheetv2 .rollable:hover, .character-sheetv2 .rollable:focus, .characterv2 .rollable:hover, .characterv2 .rollable:focus,
 .npc .rollable:hover,
-.npc .rollable:focus,
+.npc .rollable:focus, .npc-sheetv2 .rollable:hover, .npc-sheetv2 .rollable:focus, .npcv2 .rollable:hover, .npcv2 .rollable:focus,
 .lootable .rollable:hover,
-.lootable .rollable:focus {
+.lootable .rollable:focus, .lootable-sheetv2 .rollable:hover, .lootable-sheetv2 .rollable:focus, .lootablev2 .rollable:hover, .lootablev2 .rollable:focus {
   cursor: pointer !important;
 }
-.character .rollable *,
-.npc .rollable *,
-.lootable .rollable * {
+.character .rollable *, .character-sheetv2 .rollable *, .characterv2 .rollable *,
+.npc .rollable *, .npc-sheetv2 .rollable *, .npcv2 .rollable *,
+.lootable .rollable *, .lootable-sheetv2 .rollable *, .lootablev2 .rollable * {
   cursor: pointer;
 }
-.character .sheet-header h1.character-name,
-.npc .sheet-header h1.character-name,
-.lootable .sheet-header h1.character-name {
+.character .sheet-header h1.character-name, .character-sheetv2 .sheet-header h1.character-name, .characterv2 .sheet-header h1.character-name,
+.npc .sheet-header h1.character-name, .npc-sheetv2 .sheet-header h1.character-name, .npcv2 .sheet-header h1.character-name,
+.lootable .sheet-header h1.character-name, .lootable-sheetv2 .sheet-header h1.character-name, .lootablev2 .sheet-header h1.character-name {
   width: 100%;
   height: 100%;
 }
-.character .sheet-header h1.character-name input,
-.npc .sheet-header h1.character-name input,
-.lootable .sheet-header h1.character-name input {
+.character .sheet-header h1.character-name input, .character-sheetv2 .sheet-header h1.character-name input, .characterv2 .sheet-header h1.character-name input,
+.npc .sheet-header h1.character-name input, .npc-sheetv2 .sheet-header h1.character-name input, .npcv2 .sheet-header h1.character-name input,
+.lootable .sheet-header h1.character-name input, .lootable-sheetv2 .sheet-header h1.character-name input, .lootablev2 .sheet-header h1.character-name input {
   width: 95%;
   height: 100%;
 }
 .character .tab.main,
-.character .tab.attributes,
+.character .tab.attributes, .character-sheetv2 .tab.main,
+.character-sheetv2 .tab.attributes, .characterv2 .tab.main,
+.characterv2 .tab.attributes,
 .npc .tab.main,
-.npc .tab.attributes,
+.npc .tab.attributes, .npc-sheetv2 .tab.main,
+.npc-sheetv2 .tab.attributes, .npcv2 .tab.main,
+.npcv2 .tab.attributes,
 .lootable .tab.main,
-.lootable .tab.attributes {
+.lootable .tab.attributes, .lootable-sheetv2 .tab.main,
+.lootable-sheetv2 .tab.attributes, .lootablev2 .tab.main,
+.lootablev2 .tab.attributes {
   text-align: left;
 }
 .character .tab.main .ability-grid-container,
 .character .tab.main .character-main-block,
 .character .tab.attributes .ability-grid-container,
-.character .tab.attributes .character-main-block,
+.character .tab.attributes .character-main-block, .character-sheetv2 .tab.main .ability-grid-container,
+.character-sheetv2 .tab.main .character-main-block,
+.character-sheetv2 .tab.attributes .ability-grid-container,
+.character-sheetv2 .tab.attributes .character-main-block, .characterv2 .tab.main .ability-grid-container,
+.characterv2 .tab.main .character-main-block,
+.characterv2 .tab.attributes .ability-grid-container,
+.characterv2 .tab.attributes .character-main-block,
 .npc .tab.main .ability-grid-container,
 .npc .tab.main .character-main-block,
 .npc .tab.attributes .ability-grid-container,
-.npc .tab.attributes .character-main-block,
+.npc .tab.attributes .character-main-block, .npc-sheetv2 .tab.main .ability-grid-container,
+.npc-sheetv2 .tab.main .character-main-block,
+.npc-sheetv2 .tab.attributes .ability-grid-container,
+.npc-sheetv2 .tab.attributes .character-main-block, .npcv2 .tab.main .ability-grid-container,
+.npcv2 .tab.main .character-main-block,
+.npcv2 .tab.attributes .ability-grid-container,
+.npcv2 .tab.attributes .character-main-block,
 .lootable .tab.main .ability-grid-container,
 .lootable .tab.main .character-main-block,
 .lootable .tab.attributes .ability-grid-container,
-.lootable .tab.attributes .character-main-block {
+.lootable .tab.attributes .character-main-block, .lootable-sheetv2 .tab.main .ability-grid-container,
+.lootable-sheetv2 .tab.main .character-main-block,
+.lootable-sheetv2 .tab.attributes .ability-grid-container,
+.lootable-sheetv2 .tab.attributes .character-main-block, .lootablev2 .tab.main .ability-grid-container,
+.lootablev2 .tab.main .character-main-block,
+.lootablev2 .tab.attributes .ability-grid-container,
+.lootablev2 .tab.attributes .character-main-block {
   padding: 8px;
 }
 .character .tab.main .character-main-block,
-.character .tab.attributes .character-main-block,
+.character .tab.attributes .character-main-block, .character-sheetv2 .tab.main .character-main-block,
+.character-sheetv2 .tab.attributes .character-main-block, .characterv2 .tab.main .character-main-block,
+.characterv2 .tab.attributes .character-main-block,
 .npc .tab.main .character-main-block,
-.npc .tab.attributes .character-main-block,
+.npc .tab.attributes .character-main-block, .npc-sheetv2 .tab.main .character-main-block,
+.npc-sheetv2 .tab.attributes .character-main-block, .npcv2 .tab.main .character-main-block,
+.npcv2 .tab.attributes .character-main-block,
 .lootable .tab.main .character-main-block,
-.lootable .tab.attributes .character-main-block {
+.lootable .tab.attributes .character-main-block, .lootable-sheetv2 .tab.main .character-main-block,
+.lootable-sheetv2 .tab.attributes .character-main-block, .lootablev2 .tab.main .character-main-block,
+.lootablev2 .tab.attributes .character-main-block {
   padding: 0px;
   margin: 0px;
 }
 .character .tab.main .ability-save-grid,
-.character .tab.attributes .ability-save-grid,
+.character .tab.attributes .ability-save-grid, .character-sheetv2 .tab.main .ability-save-grid,
+.character-sheetv2 .tab.attributes .ability-save-grid, .characterv2 .tab.main .ability-save-grid,
+.characterv2 .tab.attributes .ability-save-grid,
 .npc .tab.main .ability-save-grid,
-.npc .tab.attributes .ability-save-grid,
+.npc .tab.attributes .ability-save-grid, .npc-sheetv2 .tab.main .ability-save-grid,
+.npc-sheetv2 .tab.attributes .ability-save-grid, .npcv2 .tab.main .ability-save-grid,
+.npcv2 .tab.attributes .ability-save-grid,
 .lootable .tab.main .ability-save-grid,
-.lootable .tab.attributes .ability-save-grid {
+.lootable .tab.attributes .ability-save-grid, .lootable-sheetv2 .tab.main .ability-save-grid,
+.lootable-sheetv2 .tab.attributes .ability-save-grid, .lootablev2 .tab.main .ability-save-grid,
+.lootablev2 .tab.attributes .ability-save-grid {
   display: grid;
   grid-template-rows: 1fr;
   grid-template-columns: 1fr 21%;
@@ -3591,11 +3627,17 @@ th.npc-data-label {
   height: 100%;
 }
 .character .tab.main .ability-tables,
-.character .tab.attributes .ability-tables,
+.character .tab.attributes .ability-tables, .character-sheetv2 .tab.main .ability-tables,
+.character-sheetv2 .tab.attributes .ability-tables, .characterv2 .tab.main .ability-tables,
+.characterv2 .tab.attributes .ability-tables,
 .npc .tab.main .ability-tables,
-.npc .tab.attributes .ability-tables,
+.npc .tab.attributes .ability-tables, .npc-sheetv2 .tab.main .ability-tables,
+.npc-sheetv2 .tab.attributes .ability-tables, .npcv2 .tab.main .ability-tables,
+.npcv2 .tab.attributes .ability-tables,
 .lootable .tab.main .ability-tables,
-.lootable .tab.attributes .ability-tables {
+.lootable .tab.attributes .ability-tables, .lootable-sheetv2 .tab.main .ability-tables,
+.lootable-sheetv2 .tab.attributes .ability-tables, .lootablev2 .tab.main .ability-tables,
+.lootablev2 .tab.attributes .ability-tables {
   grid-row-start: 1;
   grid-column-start: 1;
   grid-row-end: 2;
@@ -3604,11 +3646,17 @@ th.npc-data-label {
   padding: 1px;
 }
 .character .tab.main .save-stats,
-.character .tab.attributes .save-stats,
+.character .tab.attributes .save-stats, .character-sheetv2 .tab.main .save-stats,
+.character-sheetv2 .tab.attributes .save-stats, .characterv2 .tab.main .save-stats,
+.characterv2 .tab.attributes .save-stats,
 .npc .tab.main .save-stats,
-.npc .tab.attributes .save-stats,
+.npc .tab.attributes .save-stats, .npc-sheetv2 .tab.main .save-stats,
+.npc-sheetv2 .tab.attributes .save-stats, .npcv2 .tab.main .save-stats,
+.npcv2 .tab.attributes .save-stats,
 .lootable .tab.main .save-stats,
-.lootable .tab.attributes .save-stats {
+.lootable .tab.attributes .save-stats, .lootable-sheetv2 .tab.main .save-stats,
+.lootable-sheetv2 .tab.attributes .save-stats, .lootablev2 .tab.main .save-stats,
+.lootablev2 .tab.attributes .save-stats {
   grid-row-start: 1;
   grid-column-start: 2;
   grid-row-end: 2;
@@ -3617,11 +3665,17 @@ th.npc-data-label {
   padding: 1px;
 }
 .character .tab.main .save-stats .save-label,
-.character .tab.attributes .save-stats .save-label,
+.character .tab.attributes .save-stats .save-label, .character-sheetv2 .tab.main .save-stats .save-label,
+.character-sheetv2 .tab.attributes .save-stats .save-label, .characterv2 .tab.main .save-stats .save-label,
+.characterv2 .tab.attributes .save-stats .save-label,
 .npc .tab.main .save-stats .save-label,
-.npc .tab.attributes .save-stats .save-label,
+.npc .tab.attributes .save-stats .save-label, .npc-sheetv2 .tab.main .save-stats .save-label,
+.npc-sheetv2 .tab.attributes .save-stats .save-label, .npcv2 .tab.main .save-stats .save-label,
+.npcv2 .tab.attributes .save-stats .save-label,
 .lootable .tab.main .save-stats .save-label,
-.lootable .tab.attributes .save-stats .save-label {
+.lootable .tab.attributes .save-stats .save-label, .lootable-sheetv2 .tab.main .save-stats .save-label,
+.lootable-sheetv2 .tab.attributes .save-stats .save-label, .lootablev2 .tab.main .save-stats .save-label,
+.lootablev2 .tab.attributes .save-stats .save-label {
   text-align: center;
   font-weight: 700;
   flex-grow: 0;
@@ -3633,11 +3687,17 @@ th.npc-data-label {
   padding: 1px;
 }
 .character .tab.main .save-stats .save-value,
-.character .tab.attributes .save-stats .save-value,
+.character .tab.attributes .save-stats .save-value, .character-sheetv2 .tab.main .save-stats .save-value,
+.character-sheetv2 .tab.attributes .save-stats .save-value, .characterv2 .tab.main .save-stats .save-value,
+.characterv2 .tab.attributes .save-stats .save-value,
 .npc .tab.main .save-stats .save-value,
-.npc .tab.attributes .save-stats .save-value,
+.npc .tab.attributes .save-stats .save-value, .npc-sheetv2 .tab.main .save-stats .save-value,
+.npc-sheetv2 .tab.attributes .save-stats .save-value, .npcv2 .tab.main .save-stats .save-value,
+.npcv2 .tab.attributes .save-stats .save-value,
 .lootable .tab.main .save-stats .save-value,
-.lootable .tab.attributes .save-stats .save-value {
+.lootable .tab.attributes .save-stats .save-value, .lootable-sheetv2 .tab.main .save-stats .save-value,
+.lootable-sheetv2 .tab.attributes .save-stats .save-value, .lootablev2 .tab.main .save-stats .save-value,
+.lootablev2 .tab.attributes .save-stats .save-value {
   font-weight: normal;
   text-align: center;
   border: 2px solid black;
@@ -3651,171 +3711,285 @@ th.npc-data-label {
   padding: 1px;
 }
 .character .tab.main .save-box,
-.character .tab.attributes .save-box,
+.character .tab.attributes .save-box, .character-sheetv2 .tab.main .save-box,
+.character-sheetv2 .tab.attributes .save-box, .characterv2 .tab.main .save-box,
+.characterv2 .tab.attributes .save-box,
 .npc .tab.main .save-box,
-.npc .tab.attributes .save-box,
+.npc .tab.attributes .save-box, .npc-sheetv2 .tab.main .save-box,
+.npc-sheetv2 .tab.attributes .save-box, .npcv2 .tab.main .save-box,
+.npcv2 .tab.attributes .save-box,
 .lootable .tab.main .save-box,
-.lootable .tab.attributes .save-box {
+.lootable .tab.attributes .save-box, .lootable-sheetv2 .tab.main .save-box,
+.lootable-sheetv2 .tab.attributes .save-box, .lootablev2 .tab.main .save-box,
+.lootablev2 .tab.attributes .save-box {
   display: grid;
   grid-template-rows: 1fr;
   grid-template-columns: 1fr 1fr;
   gap: 0px;
 }
 .character .tab.main .save-box .saves-recalculate,
-.character .tab.attributes .save-box .saves-recalculate,
+.character .tab.attributes .save-box .saves-recalculate, .character-sheetv2 .tab.main .save-box .saves-recalculate,
+.character-sheetv2 .tab.attributes .save-box .saves-recalculate, .characterv2 .tab.main .save-box .saves-recalculate,
+.characterv2 .tab.attributes .save-box .saves-recalculate,
 .npc .tab.main .save-box .saves-recalculate,
-.npc .tab.attributes .save-box .saves-recalculate,
+.npc .tab.attributes .save-box .saves-recalculate, .npc-sheetv2 .tab.main .save-box .saves-recalculate,
+.npc-sheetv2 .tab.attributes .save-box .saves-recalculate, .npcv2 .tab.main .save-box .saves-recalculate,
+.npcv2 .tab.attributes .save-box .saves-recalculate,
 .lootable .tab.main .save-box .saves-recalculate,
-.lootable .tab.attributes .save-box .saves-recalculate {
+.lootable .tab.attributes .save-box .saves-recalculate, .lootable-sheetv2 .tab.main .save-box .saves-recalculate,
+.lootable-sheetv2 .tab.attributes .save-box .saves-recalculate, .lootablev2 .tab.main .save-box .saves-recalculate,
+.lootablev2 .tab.attributes .save-box .saves-recalculate {
   text-align: right;
 }
 .character .tab.main .flexcol,
-.character .tab.attributes .flexcol,
+.character .tab.attributes .flexcol, .character-sheetv2 .tab.main .flexcol,
+.character-sheetv2 .tab.attributes .flexcol, .characterv2 .tab.main .flexcol,
+.characterv2 .tab.attributes .flexcol,
 .npc .tab.main .flexcol,
-.npc .tab.attributes .flexcol,
+.npc .tab.attributes .flexcol, .npc-sheetv2 .tab.main .flexcol,
+.npc-sheetv2 .tab.attributes .flexcol, .npcv2 .tab.main .flexcol,
+.npcv2 .tab.attributes .flexcol,
 .lootable .tab.main .flexcol,
-.lootable .tab.attributes .flexcol {
+.lootable .tab.attributes .flexcol, .lootable-sheetv2 .tab.main .flexcol,
+.lootable-sheetv2 .tab.attributes .flexcol, .lootablev2 .tab.main .flexcol,
+.lootablev2 .tab.attributes .flexcol {
   padding: 1px;
 }
 .character .tab.main .flexrow,
-.character .tab.attributes .flexrow,
+.character .tab.attributes .flexrow, .character-sheetv2 .tab.main .flexrow,
+.character-sheetv2 .tab.attributes .flexrow, .characterv2 .tab.main .flexrow,
+.characterv2 .tab.attributes .flexrow,
 .npc .tab.main .flexrow,
-.npc .tab.attributes .flexrow,
+.npc .tab.attributes .flexrow, .npc-sheetv2 .tab.main .flexrow,
+.npc-sheetv2 .tab.attributes .flexrow, .npcv2 .tab.main .flexrow,
+.npcv2 .tab.attributes .flexrow,
 .lootable .tab.main .flexrow,
-.lootable .tab.attributes .flexrow {
+.lootable .tab.attributes .flexrow, .lootable-sheetv2 .tab.main .flexrow,
+.lootable-sheetv2 .tab.attributes .flexrow, .lootablev2 .tab.main .flexrow,
+.lootablev2 .tab.attributes .flexrow {
   padding: 1px;
 }
 .character .tab.main .resource,
-.character .tab.attributes .resource,
+.character .tab.attributes .resource, .character-sheetv2 .tab.main .resource,
+.character-sheetv2 .tab.attributes .resource, .characterv2 .tab.main .resource,
+.characterv2 .tab.attributes .resource,
 .npc .tab.main .resource,
-.npc .tab.attributes .resource,
+.npc .tab.attributes .resource, .npc-sheetv2 .tab.main .resource,
+.npc-sheetv2 .tab.attributes .resource, .npcv2 .tab.main .resource,
+.npcv2 .tab.attributes .resource,
 .lootable .tab.main .resource,
-.lootable .tab.attributes .resource {
+.lootable .tab.attributes .resource, .lootable-sheetv2 .tab.main .resource,
+.lootable-sheetv2 .tab.attributes .resource, .lootablev2 .tab.main .resource,
+.lootablev2 .tab.attributes .resource {
   flex-grow: 2;
   border-bottom: 1px solid;
 }
 .character .tab.main .resource-input,
-.character .tab.attributes .resource-input,
+.character .tab.attributes .resource-input, .character-sheetv2 .tab.main .resource-input,
+.character-sheetv2 .tab.attributes .resource-input, .characterv2 .tab.main .resource-input,
+.characterv2 .tab.attributes .resource-input,
 .npc .tab.main .resource-input,
-.npc .tab.attributes .resource-input,
+.npc .tab.attributes .resource-input, .npc-sheetv2 .tab.main .resource-input,
+.npc-sheetv2 .tab.attributes .resource-input, .npcv2 .tab.main .resource-input,
+.npcv2 .tab.attributes .resource-input,
 .lootable .tab.main .resource-input,
-.lootable .tab.attributes .resource-input {
+.lootable .tab.attributes .resource-input, .lootable-sheetv2 .tab.main .resource-input,
+.lootable-sheetv2 .tab.attributes .resource-input, .lootablev2 .tab.main .resource-input,
+.lootablev2 .tab.attributes .resource-input {
   height: 18px;
   border: none;
   border-bottom: 1px solid;
 }
 .character .tab.main label.ability-score,
-.character .tab.attributes label.ability-score,
+.character .tab.attributes label.ability-score, .character-sheetv2 .tab.main label.ability-score,
+.character-sheetv2 .tab.attributes label.ability-score, .characterv2 .tab.main label.ability-score,
+.characterv2 .tab.attributes label.ability-score,
 .npc .tab.main label.ability-score,
-.npc .tab.attributes label.ability-score,
+.npc .tab.attributes label.ability-score, .npc-sheetv2 .tab.main label.ability-score,
+.npc-sheetv2 .tab.attributes label.ability-score, .npcv2 .tab.main label.ability-score,
+.npcv2 .tab.attributes label.ability-score,
 .lootable .tab.main label.ability-score,
-.lootable .tab.attributes label.ability-score {
+.lootable .tab.attributes label.ability-score, .lootable-sheetv2 .tab.main label.ability-score,
+.lootable-sheetv2 .tab.attributes label.ability-score, .lootablev2 .tab.main label.ability-score,
+.lootablev2 .tab.attributes label.ability-score {
   font-size: 1.01em;
 }
 .character .tab.main label,
-.character .tab.attributes label,
+.character .tab.attributes label, .character-sheetv2 .tab.main label,
+.character-sheetv2 .tab.attributes label, .characterv2 .tab.main label,
+.characterv2 .tab.attributes label,
 .npc .tab.main label,
-.npc .tab.attributes label,
+.npc .tab.attributes label, .npc-sheetv2 .tab.main label,
+.npc-sheetv2 .tab.attributes label, .npcv2 .tab.main label,
+.npcv2 .tab.attributes label,
 .lootable .tab.main label,
-.lootable .tab.attributes label {
+.lootable .tab.attributes label, .lootable-sheetv2 .tab.main label,
+.lootable-sheetv2 .tab.attributes label, .lootablev2 .tab.main label,
+.lootablev2 .tab.attributes label {
   font-size: 0.99em;
   font-weight: 600;
 }
 .character .tab.main select,
-.character .tab.attributes select,
+.character .tab.attributes select, .character-sheetv2 .tab.main select,
+.character-sheetv2 .tab.attributes select, .characterv2 .tab.main select,
+.characterv2 .tab.attributes select,
 .npc .tab.main select,
-.npc .tab.attributes select,
+.npc .tab.attributes select, .npc-sheetv2 .tab.main select,
+.npc-sheetv2 .tab.attributes select, .npcv2 .tab.main select,
+.npcv2 .tab.attributes select,
 .lootable .tab.main select,
-.lootable .tab.attributes select {
+.lootable .tab.attributes select, .lootable-sheetv2 .tab.main select,
+.lootable-sheetv2 .tab.attributes select, .lootablev2 .tab.main select,
+.lootablev2 .tab.attributes select {
   height: 100%;
 }
 .character .tab.main .ability-tables,
-.character .tab.attributes .ability-tables,
+.character .tab.attributes .ability-tables, .character-sheetv2 .tab.main .ability-tables,
+.character-sheetv2 .tab.attributes .ability-tables, .characterv2 .tab.main .ability-tables,
+.characterv2 .tab.attributes .ability-tables,
 .npc .tab.main .ability-tables,
-.npc .tab.attributes .ability-tables,
+.npc .tab.attributes .ability-tables, .npc-sheetv2 .tab.main .ability-tables,
+.npc-sheetv2 .tab.attributes .ability-tables, .npcv2 .tab.main .ability-tables,
+.npcv2 .tab.attributes .ability-tables,
 .lootable .tab.main .ability-tables,
-.lootable .tab.attributes .ability-tables {
+.lootable .tab.attributes .ability-tables, .lootable-sheetv2 .tab.main .ability-tables,
+.lootable-sheetv2 .tab.attributes .ability-tables, .lootablev2 .tab.main .ability-tables,
+.lootablev2 .tab.attributes .ability-tables {
   text-align: center;
 }
 .character .tab.main .ability-tables .ability-label,
-.character .tab.attributes .ability-tables .ability-label,
+.character .tab.attributes .ability-tables .ability-label, .character-sheetv2 .tab.main .ability-tables .ability-label,
+.character-sheetv2 .tab.attributes .ability-tables .ability-label, .characterv2 .tab.main .ability-tables .ability-label,
+.characterv2 .tab.attributes .ability-tables .ability-label,
 .npc .tab.main .ability-tables .ability-label,
-.npc .tab.attributes .ability-tables .ability-label,
+.npc .tab.attributes .ability-tables .ability-label, .npc-sheetv2 .tab.main .ability-tables .ability-label,
+.npc-sheetv2 .tab.attributes .ability-tables .ability-label, .npcv2 .tab.main .ability-tables .ability-label,
+.npcv2 .tab.attributes .ability-tables .ability-label,
 .lootable .tab.main .ability-tables .ability-label,
-.lootable .tab.attributes .ability-tables .ability-label {
+.lootable .tab.attributes .ability-tables .ability-label, .lootable-sheetv2 .tab.main .ability-tables .ability-label,
+.lootable-sheetv2 .tab.attributes .ability-tables .ability-label, .lootablev2 .tab.main .ability-tables .ability-label,
+.lootablev2 .tab.attributes .ability-tables .ability-label {
   text-transform: uppercase;
 }
 .character .tab.main .ability-tables .ability-score input,
-.character .tab.attributes .ability-tables .ability-score input,
+.character .tab.attributes .ability-tables .ability-score input, .character-sheetv2 .tab.main .ability-tables .ability-score input,
+.character-sheetv2 .tab.attributes .ability-tables .ability-score input, .characterv2 .tab.main .ability-tables .ability-score input,
+.characterv2 .tab.attributes .ability-tables .ability-score input,
 .npc .tab.main .ability-tables .ability-score input,
-.npc .tab.attributes .ability-tables .ability-score input,
+.npc .tab.attributes .ability-tables .ability-score input, .npc-sheetv2 .tab.main .ability-tables .ability-score input,
+.npc-sheetv2 .tab.attributes .ability-tables .ability-score input, .npcv2 .tab.main .ability-tables .ability-score input,
+.npcv2 .tab.attributes .ability-tables .ability-score input,
 .lootable .tab.main .ability-tables .ability-score input,
-.lootable .tab.attributes .ability-tables .ability-score input {
+.lootable .tab.attributes .ability-tables .ability-score input, .lootable-sheetv2 .tab.main .ability-tables .ability-score input,
+.lootable-sheetv2 .tab.attributes .ability-tables .ability-score input, .lootablev2 .tab.main .ability-tables .ability-score input,
+.lootablev2 .tab.attributes .ability-tables .ability-score input {
   align-items: center;
   font-size: 1.4em;
   width: 38px;
   padding: 0px;
 }
 .character .tab.main .ability-tables table,
-.character .tab.attributes .ability-tables table,
+.character .tab.attributes .ability-tables table, .character-sheetv2 .tab.main .ability-tables table,
+.character-sheetv2 .tab.attributes .ability-tables table, .characterv2 .tab.main .ability-tables table,
+.characterv2 .tab.attributes .ability-tables table,
 .npc .tab.main .ability-tables table,
-.npc .tab.attributes .ability-tables table,
+.npc .tab.attributes .ability-tables table, .npc-sheetv2 .tab.main .ability-tables table,
+.npc-sheetv2 .tab.attributes .ability-tables table, .npcv2 .tab.main .ability-tables table,
+.npcv2 .tab.attributes .ability-tables table,
 .lootable .tab.main .ability-tables table,
-.lootable .tab.attributes .ability-tables table {
+.lootable .tab.attributes .ability-tables table, .lootable-sheetv2 .tab.main .ability-tables table,
+.lootable-sheetv2 .tab.attributes .ability-tables table, .lootablev2 .tab.main .ability-tables table,
+.lootablev2 .tab.attributes .ability-tables table {
   padding: 0px;
   margin: 0px;
 }
 .character .tab.main .ability-tables tr,
-.character .tab.attributes .ability-tables tr,
+.character .tab.attributes .ability-tables tr, .character-sheetv2 .tab.main .ability-tables tr,
+.character-sheetv2 .tab.attributes .ability-tables tr, .characterv2 .tab.main .ability-tables tr,
+.characterv2 .tab.attributes .ability-tables tr,
 .npc .tab.main .ability-tables tr,
-.npc .tab.attributes .ability-tables tr,
+.npc .tab.attributes .ability-tables tr, .npc-sheetv2 .tab.main .ability-tables tr,
+.npc-sheetv2 .tab.attributes .ability-tables tr, .npcv2 .tab.main .ability-tables tr,
+.npcv2 .tab.attributes .ability-tables tr,
 .lootable .tab.main .ability-tables tr,
-.lootable .tab.attributes .ability-tables tr {
+.lootable .tab.attributes .ability-tables tr, .lootable-sheetv2 .tab.main .ability-tables tr,
+.lootable-sheetv2 .tab.attributes .ability-tables tr, .lootablev2 .tab.main .ability-tables tr,
+.lootablev2 .tab.attributes .ability-tables tr {
   border-top: none;
 }
 .character .tab.main .ability-tables .fields,
-.character .tab.attributes .ability-tables .fields,
+.character .tab.attributes .ability-tables .fields, .character-sheetv2 .tab.main .ability-tables .fields,
+.character-sheetv2 .tab.attributes .ability-tables .fields, .characterv2 .tab.main .ability-tables .fields,
+.characterv2 .tab.attributes .ability-tables .fields,
 .npc .tab.main .ability-tables .fields,
-.npc .tab.attributes .ability-tables .fields,
+.npc .tab.attributes .ability-tables .fields, .npc-sheetv2 .tab.main .ability-tables .fields,
+.npc-sheetv2 .tab.attributes .ability-tables .fields, .npcv2 .tab.main .ability-tables .fields,
+.npcv2 .tab.attributes .ability-tables .fields,
 .lootable .tab.main .ability-tables .fields,
-.lootable .tab.attributes .ability-tables .fields {
+.lootable .tab.attributes .ability-tables .fields, .lootable-sheetv2 .tab.main .ability-tables .fields,
+.lootable-sheetv2 .tab.attributes .ability-tables .fields, .lootablev2 .tab.main .ability-tables .fields,
+.lootablev2 .tab.attributes .ability-tables .fields {
   padding: 4px;
   font-size: smaller;
 }
 .character .tab.main .ability-tables th,
-.character .tab.attributes .ability-tables th,
+.character .tab.attributes .ability-tables th, .character-sheetv2 .tab.main .ability-tables th,
+.character-sheetv2 .tab.attributes .ability-tables th, .characterv2 .tab.main .ability-tables th,
+.characterv2 .tab.attributes .ability-tables th,
 .npc .tab.main .ability-tables th,
-.npc .tab.attributes .ability-tables th,
+.npc .tab.attributes .ability-tables th, .npc-sheetv2 .tab.main .ability-tables th,
+.npc-sheetv2 .tab.attributes .ability-tables th, .npcv2 .tab.main .ability-tables th,
+.npcv2 .tab.attributes .ability-tables th,
 .lootable .tab.main .ability-tables th,
-.lootable .tab.attributes .ability-tables th {
+.lootable .tab.attributes .ability-tables th, .lootable-sheetv2 .tab.main .ability-tables th,
+.lootable-sheetv2 .tab.attributes .ability-tables th, .lootablev2 .tab.main .ability-tables th,
+.lootablev2 .tab.attributes .ability-tables th {
   padding: 0px;
   margin: 0px;
 }
 .character .tab.main .ability-tables th .percent,
-.character .tab.attributes .ability-tables th .percent,
+.character .tab.attributes .ability-tables th .percent, .character-sheetv2 .tab.main .ability-tables th .percent,
+.character-sheetv2 .tab.attributes .ability-tables th .percent, .characterv2 .tab.main .ability-tables th .percent,
+.characterv2 .tab.attributes .ability-tables th .percent,
 .npc .tab.main .ability-tables th .percent,
-.npc .tab.attributes .ability-tables th .percent,
+.npc .tab.attributes .ability-tables th .percent, .npc-sheetv2 .tab.main .ability-tables th .percent,
+.npc-sheetv2 .tab.attributes .ability-tables th .percent, .npcv2 .tab.main .ability-tables th .percent,
+.npcv2 .tab.attributes .ability-tables th .percent,
 .lootable .tab.main .ability-tables th .percent,
-.lootable .tab.attributes .ability-tables th .percent {
+.lootable .tab.attributes .ability-tables th .percent, .lootable-sheetv2 .tab.main .ability-tables th .percent,
+.lootable-sheetv2 .tab.attributes .ability-tables th .percent, .lootablev2 .tab.main .ability-tables th .percent,
+.lootablev2 .tab.attributes .ability-tables th .percent {
   width: 10%;
 }
 .character .tab.main .ability-tables td,
-.character .tab.attributes .ability-tables td,
+.character .tab.attributes .ability-tables td, .character-sheetv2 .tab.main .ability-tables td,
+.character-sheetv2 .tab.attributes .ability-tables td, .characterv2 .tab.main .ability-tables td,
+.characterv2 .tab.attributes .ability-tables td,
 .npc .tab.main .ability-tables td,
-.npc .tab.attributes .ability-tables td,
+.npc .tab.attributes .ability-tables td, .npc-sheetv2 .tab.main .ability-tables td,
+.npc-sheetv2 .tab.attributes .ability-tables td, .npcv2 .tab.main .ability-tables td,
+.npcv2 .tab.attributes .ability-tables td,
 .lootable .tab.main .ability-tables td,
-.lootable .tab.attributes .ability-tables td {
+.lootable .tab.attributes .ability-tables td, .lootable-sheetv2 .tab.main .ability-tables td,
+.lootable-sheetv2 .tab.attributes .ability-tables td, .lootablev2 .tab.main .ability-tables td,
+.lootablev2 .tab.attributes .ability-tables td {
   border: 1px groove black;
   border-bottom: none;
   padding: 0px;
   margin: 0px;
 }
 .character .tab.main .ability-tables td input.percent,
-.character .tab.attributes .ability-tables td input.percent,
+.character .tab.attributes .ability-tables td input.percent, .character-sheetv2 .tab.main .ability-tables td input.percent,
+.character-sheetv2 .tab.attributes .ability-tables td input.percent, .characterv2 .tab.main .ability-tables td input.percent,
+.characterv2 .tab.attributes .ability-tables td input.percent,
 .npc .tab.main .ability-tables td input.percent,
-.npc .tab.attributes .ability-tables td input.percent,
+.npc .tab.attributes .ability-tables td input.percent, .npc-sheetv2 .tab.main .ability-tables td input.percent,
+.npc-sheetv2 .tab.attributes .ability-tables td input.percent, .npcv2 .tab.main .ability-tables td input.percent,
+.npcv2 .tab.attributes .ability-tables td input.percent,
 .lootable .tab.main .ability-tables td input.percent,
-.lootable .tab.attributes .ability-tables td input.percent {
+.lootable .tab.attributes .ability-tables td input.percent, .lootable-sheetv2 .tab.main .ability-tables td input.percent,
+.lootable-sheetv2 .tab.attributes .ability-tables td input.percent, .lootablev2 .tab.main .ability-tables td input.percent,
+.lootablev2 .tab.attributes .ability-tables td input.percent {
   border: none;
   border-bottom: 1px solid;
   font-weight: 200;
@@ -3823,45 +3997,51 @@ th.npc-data-label {
   padding: 1px;
 }
 .character .tab.main .ability-tables td .percent,
-.character .tab.attributes .ability-tables td .percent,
+.character .tab.attributes .ability-tables td .percent, .character-sheetv2 .tab.main .ability-tables td .percent,
+.character-sheetv2 .tab.attributes .ability-tables td .percent, .characterv2 .tab.main .ability-tables td .percent,
+.characterv2 .tab.attributes .ability-tables td .percent,
 .npc .tab.main .ability-tables td .percent,
-.npc .tab.attributes .ability-tables td .percent,
+.npc .tab.attributes .ability-tables td .percent, .npc-sheetv2 .tab.main .ability-tables td .percent,
+.npc-sheetv2 .tab.attributes .ability-tables td .percent, .npcv2 .tab.main .ability-tables td .percent,
+.npcv2 .tab.attributes .ability-tables td .percent,
 .lootable .tab.main .ability-tables td .percent,
-.lootable .tab.attributes .ability-tables td .percent {
+.lootable .tab.attributes .ability-tables td .percent, .lootable-sheetv2 .tab.main .ability-tables td .percent,
+.lootable-sheetv2 .tab.attributes .ability-tables td .percent, .lootablev2 .tab.main .ability-tables td .percent,
+.lootablev2 .tab.attributes .ability-tables td .percent {
   width: 10%;
 }
-.character .weapon-block .noAmmoLeft,
-.npc .weapon-block .noAmmoLeft,
-.lootable .weapon-block .noAmmoLeft {
+.character .weapon-block .noAmmoLeft, .character-sheetv2 .weapon-block .noAmmoLeft, .characterv2 .weapon-block .noAmmoLeft,
+.npc .weapon-block .noAmmoLeft, .npc-sheetv2 .weapon-block .noAmmoLeft, .npcv2 .weapon-block .noAmmoLeft,
+.lootable .weapon-block .noAmmoLeft, .lootable-sheetv2 .weapon-block .noAmmoLeft, .lootablev2 .weapon-block .noAmmoLeft {
   opacity: 0.5;
 }
-.character .combat-stats,
-.npc .combat-stats,
-.lootable .combat-stats {
+.character .combat-stats, .character-sheetv2 .combat-stats, .characterv2 .combat-stats,
+.npc .combat-stats, .npc-sheetv2 .combat-stats, .npcv2 .combat-stats,
+.lootable .combat-stats, .lootable-sheetv2 .combat-stats, .lootablev2 .combat-stats {
   font-size: smaller;
   padding: 8px;
   overflow: hidden;
 }
-.character .combat-stats .combat-stats-breakdown .flexrow > div,
-.npc .combat-stats .combat-stats-breakdown .flexrow > div,
-.lootable .combat-stats .combat-stats-breakdown .flexrow > div {
+.character .combat-stats .combat-stats-breakdown .flexrow > div, .character-sheetv2 .combat-stats .combat-stats-breakdown .flexrow > div, .characterv2 .combat-stats .combat-stats-breakdown .flexrow > div,
+.npc .combat-stats .combat-stats-breakdown .flexrow > div, .npc-sheetv2 .combat-stats .combat-stats-breakdown .flexrow > div, .npcv2 .combat-stats .combat-stats-breakdown .flexrow > div,
+.lootable .combat-stats .combat-stats-breakdown .flexrow > div, .lootable-sheetv2 .combat-stats .combat-stats-breakdown .flexrow > div, .lootablev2 .combat-stats .combat-stats-breakdown .flexrow > div {
   display: flex;
   justify-content: center;
   align-items: center;
 }
-.character .combat-stats .combat-stats-breakdown > div > div,
-.npc .combat-stats .combat-stats-breakdown > div > div,
-.lootable .combat-stats .combat-stats-breakdown > div > div {
+.character .combat-stats .combat-stats-breakdown > div > div, .character-sheetv2 .combat-stats .combat-stats-breakdown > div > div, .characterv2 .combat-stats .combat-stats-breakdown > div > div,
+.npc .combat-stats .combat-stats-breakdown > div > div, .npc-sheetv2 .combat-stats .combat-stats-breakdown > div > div, .npcv2 .combat-stats .combat-stats-breakdown > div > div,
+.lootable .combat-stats .combat-stats-breakdown > div > div, .lootable-sheetv2 .combat-stats .combat-stats-breakdown > div > div, .lootablev2 .combat-stats .combat-stats-breakdown > div > div {
   padding: 5px;
 }
-.character .combat-stats .underline,
-.npc .combat-stats .underline,
-.lootable .combat-stats .underline {
+.character .combat-stats .underline, .character-sheetv2 .combat-stats .underline, .characterv2 .combat-stats .underline,
+.npc .combat-stats .underline, .npc-sheetv2 .combat-stats .underline, .npcv2 .combat-stats .underline,
+.lootable .combat-stats .underline, .lootable-sheetv2 .combat-stats .underline, .lootablev2 .combat-stats .underline {
   border-bottom: 1px solid black;
 }
-.character .combat-stats .combat-box,
-.npc .combat-stats .combat-box,
-.lootable .combat-stats .combat-box {
+.character .combat-stats .combat-box, .character-sheetv2 .combat-stats .combat-box, .characterv2 .combat-stats .combat-box,
+.npc .combat-stats .combat-box, .npc-sheetv2 .combat-stats .combat-box, .npcv2 .combat-stats .combat-box,
+.lootable .combat-stats .combat-box, .lootable-sheetv2 .combat-stats .combat-box, .lootablev2 .combat-stats .combat-box {
   height: 100%;
   justify-content: flex-start;
   align-items: center;
@@ -3871,78 +4051,108 @@ th.npc-data-label {
 .character .combat-stats .movement-icon,
 .character .combat-stats .thaco-icon,
 .character .combat-stats .sword-icon,
-.character .combat-stats .attacks-icon,
+.character .combat-stats .attacks-icon, .character-sheetv2 .combat-stats .armor-icon,
+.character-sheetv2 .combat-stats .hp-icon,
+.character-sheetv2 .combat-stats .movement-icon,
+.character-sheetv2 .combat-stats .thaco-icon,
+.character-sheetv2 .combat-stats .sword-icon,
+.character-sheetv2 .combat-stats .attacks-icon, .characterv2 .combat-stats .armor-icon,
+.characterv2 .combat-stats .hp-icon,
+.characterv2 .combat-stats .movement-icon,
+.characterv2 .combat-stats .thaco-icon,
+.characterv2 .combat-stats .sword-icon,
+.characterv2 .combat-stats .attacks-icon,
 .npc .combat-stats .armor-icon,
 .npc .combat-stats .hp-icon,
 .npc .combat-stats .movement-icon,
 .npc .combat-stats .thaco-icon,
 .npc .combat-stats .sword-icon,
-.npc .combat-stats .attacks-icon,
+.npc .combat-stats .attacks-icon, .npc-sheetv2 .combat-stats .armor-icon,
+.npc-sheetv2 .combat-stats .hp-icon,
+.npc-sheetv2 .combat-stats .movement-icon,
+.npc-sheetv2 .combat-stats .thaco-icon,
+.npc-sheetv2 .combat-stats .sword-icon,
+.npc-sheetv2 .combat-stats .attacks-icon, .npcv2 .combat-stats .armor-icon,
+.npcv2 .combat-stats .hp-icon,
+.npcv2 .combat-stats .movement-icon,
+.npcv2 .combat-stats .thaco-icon,
+.npcv2 .combat-stats .sword-icon,
+.npcv2 .combat-stats .attacks-icon,
 .lootable .combat-stats .armor-icon,
 .lootable .combat-stats .hp-icon,
 .lootable .combat-stats .movement-icon,
 .lootable .combat-stats .thaco-icon,
 .lootable .combat-stats .sword-icon,
-.lootable .combat-stats .attacks-icon {
+.lootable .combat-stats .attacks-icon, .lootable-sheetv2 .combat-stats .armor-icon,
+.lootable-sheetv2 .combat-stats .hp-icon,
+.lootable-sheetv2 .combat-stats .movement-icon,
+.lootable-sheetv2 .combat-stats .thaco-icon,
+.lootable-sheetv2 .combat-stats .sword-icon,
+.lootable-sheetv2 .combat-stats .attacks-icon, .lootablev2 .combat-stats .armor-icon,
+.lootablev2 .combat-stats .hp-icon,
+.lootablev2 .combat-stats .movement-icon,
+.lootablev2 .combat-stats .thaco-icon,
+.lootablev2 .combat-stats .sword-icon,
+.lootablev2 .combat-stats .attacks-icon {
   margin-right: 3px;
   background-position: center;
   background-repeat: no-repeat;
   background-size: 100%;
 }
-.character .combat-stats .armor-icon,
-.npc .combat-stats .armor-icon,
-.lootable .combat-stats .armor-icon {
+.character .combat-stats .armor-icon, .character-sheetv2 .combat-stats .armor-icon, .characterv2 .combat-stats .armor-icon,
+.npc .combat-stats .armor-icon, .npc-sheetv2 .combat-stats .armor-icon, .npcv2 .combat-stats .armor-icon,
+.lootable .combat-stats .armor-icon, .lootable-sheetv2 .combat-stats .armor-icon, .lootablev2 .combat-stats .armor-icon {
   background-image: url("icons/general/shield.webp");
   background-size: 90%;
 }
-.character .combat-stats .hp-icon,
-.npc .combat-stats .hp-icon,
-.lootable .combat-stats .hp-icon {
+.character .combat-stats .hp-icon, .character-sheetv2 .combat-stats .hp-icon, .characterv2 .combat-stats .hp-icon,
+.npc .combat-stats .hp-icon, .npc-sheetv2 .combat-stats .hp-icon, .npcv2 .combat-stats .hp-icon,
+.lootable .combat-stats .hp-icon, .lootable-sheetv2 .combat-stats .hp-icon, .lootablev2 .combat-stats .hp-icon {
   background-image: url("icons/general/heart2.webp");
   background-size: 100%;
 }
-.character .combat-stats .movement-icon,
-.npc .combat-stats .movement-icon,
-.lootable .combat-stats .movement-icon {
+.character .combat-stats .movement-icon, .character-sheetv2 .combat-stats .movement-icon, .characterv2 .combat-stats .movement-icon,
+.npc .combat-stats .movement-icon, .npc-sheetv2 .combat-stats .movement-icon, .npcv2 .combat-stats .movement-icon,
+.lootable .combat-stats .movement-icon, .lootable-sheetv2 .combat-stats .movement-icon, .lootablev2 .combat-stats .movement-icon {
   background-image: url("icons/general/leather-boot.webp");
 }
-.character .combat-stats .thaco-icon,
-.npc .combat-stats .thaco-icon,
-.lootable .combat-stats .thaco-icon {
+.character .combat-stats .thaco-icon, .character-sheetv2 .combat-stats .thaco-icon, .characterv2 .combat-stats .thaco-icon,
+.npc .combat-stats .thaco-icon, .npc-sheetv2 .combat-stats .thaco-icon, .npcv2 .combat-stats .thaco-icon,
+.lootable .combat-stats .thaco-icon, .lootable-sheetv2 .combat-stats .thaco-icon, .lootablev2 .combat-stats .thaco-icon {
   background-image: url("icons/general/combat.webp");
 }
-.character .combat-stats .sword-icon,
-.npc .combat-stats .sword-icon,
-.lootable .combat-stats .sword-icon {
+.character .combat-stats .sword-icon, .character-sheetv2 .combat-stats .sword-icon, .characterv2 .combat-stats .sword-icon,
+.npc .combat-stats .sword-icon, .npc-sheetv2 .combat-stats .sword-icon, .npcv2 .combat-stats .sword-icon,
+.lootable .combat-stats .sword-icon, .lootable-sheetv2 .combat-stats .sword-icon, .lootablev2 .combat-stats .sword-icon {
   background-image: url("icons/general/attacks.webp");
 }
-.character .combat-stats .attacks-per-round-stats,
-.npc .combat-stats .attacks-per-round-stats,
-.lootable .combat-stats .attacks-per-round-stats {
+.character .combat-stats .attacks-per-round-stats, .character-sheetv2 .combat-stats .attacks-per-round-stats, .characterv2 .combat-stats .attacks-per-round-stats,
+.npc .combat-stats .attacks-per-round-stats, .npc-sheetv2 .combat-stats .attacks-per-round-stats, .npcv2 .combat-stats .attacks-per-round-stats,
+.lootable .combat-stats .attacks-per-round-stats, .lootable-sheetv2 .combat-stats .attacks-per-round-stats, .lootablev2 .combat-stats .attacks-per-round-stats {
   justify-content: center;
 }
-.character .combat-stats .apr-header,
-.npc .combat-stats .apr-header,
-.lootable .combat-stats .apr-header {
+.character .combat-stats .apr-header, .character-sheetv2 .combat-stats .apr-header, .characterv2 .combat-stats .apr-header,
+.npc .combat-stats .apr-header, .npc-sheetv2 .combat-stats .apr-header, .npcv2 .combat-stats .apr-header,
+.lootable .combat-stats .apr-header, .lootable-sheetv2 .combat-stats .apr-header, .lootablev2 .combat-stats .apr-header {
   align-items: center;
   justify-content: center;
   font-weight: 800;
 }
-.character .combat-stats .apr-tracking-controls,
-.npc .combat-stats .apr-tracking-controls,
-.lootable .combat-stats .apr-tracking-controls {
+.character .combat-stats .apr-tracking-controls, .character-sheetv2 .combat-stats .apr-tracking-controls, .characterv2 .combat-stats .apr-tracking-controls,
+.npc .combat-stats .apr-tracking-controls, .npc-sheetv2 .combat-stats .apr-tracking-controls, .npcv2 .combat-stats .apr-tracking-controls,
+.lootable .combat-stats .apr-tracking-controls, .lootable-sheetv2 .combat-stats .apr-tracking-controls, .lootablev2 .combat-stats .apr-tracking-controls {
   margin-top: 5px;
   font-weight: 600;
 }
-.character .combat-stats .apr-tracking-controls:hover,
-.npc .combat-stats .apr-tracking-controls:hover,
-.lootable .combat-stats .apr-tracking-controls:hover {
+.character .combat-stats .apr-tracking-controls:hover, .character-sheetv2 .combat-stats .apr-tracking-controls:hover, .characterv2 .combat-stats .apr-tracking-controls:hover,
+.npc .combat-stats .apr-tracking-controls:hover, .npc-sheetv2 .combat-stats .apr-tracking-controls:hover, .npcv2 .combat-stats .apr-tracking-controls:hover,
+.lootable .combat-stats .apr-tracking-controls:hover, .lootable-sheetv2 .combat-stats .apr-tracking-controls:hover, .lootablev2 .combat-stats .apr-tracking-controls:hover {
   transform: scale(1.5);
   transition: transform 0.25;
 }
-.character .combat-stats .apr-remaining-label,
-.npc .combat-stats .apr-remaining-label,
-.lootable .combat-stats .apr-remaining-label {
+.character .combat-stats .apr-remaining-label, .character-sheetv2 .combat-stats .apr-remaining-label, .characterv2 .combat-stats .apr-remaining-label,
+.npc .combat-stats .apr-remaining-label, .npc-sheetv2 .combat-stats .apr-remaining-label, .npcv2 .combat-stats .apr-remaining-label,
+.lootable .combat-stats .apr-remaining-label, .lootable-sheetv2 .combat-stats .apr-remaining-label, .lootablev2 .combat-stats .apr-remaining-label {
   margin-top: 10px;
 }
 .character .combat-stats .hp-value,
@@ -3952,7 +4162,21 @@ th.npc-data-label {
 .character .combat-stats .ac-value,
 .character .combat-stats .movement-value,
 .character .combat-stats .thaco-value,
-.character .combat-stats .apr-value,
+.character .combat-stats .apr-value, .character-sheetv2 .combat-stats .hp-value,
+.character-sheetv2 .combat-stats .psp-value,
+.character-sheetv2 .combat-stats .psi-discipline,
+.character-sheetv2 .combat-stats .psi-closed,
+.character-sheetv2 .combat-stats .ac-value,
+.character-sheetv2 .combat-stats .movement-value,
+.character-sheetv2 .combat-stats .thaco-value,
+.character-sheetv2 .combat-stats .apr-value, .characterv2 .combat-stats .hp-value,
+.characterv2 .combat-stats .psp-value,
+.characterv2 .combat-stats .psi-discipline,
+.characterv2 .combat-stats .psi-closed,
+.characterv2 .combat-stats .ac-value,
+.characterv2 .combat-stats .movement-value,
+.characterv2 .combat-stats .thaco-value,
+.characterv2 .combat-stats .apr-value,
 .npc .combat-stats .hp-value,
 .npc .combat-stats .psp-value,
 .npc .combat-stats .psi-discipline,
@@ -3960,7 +4184,21 @@ th.npc-data-label {
 .npc .combat-stats .ac-value,
 .npc .combat-stats .movement-value,
 .npc .combat-stats .thaco-value,
-.npc .combat-stats .apr-value,
+.npc .combat-stats .apr-value, .npc-sheetv2 .combat-stats .hp-value,
+.npc-sheetv2 .combat-stats .psp-value,
+.npc-sheetv2 .combat-stats .psi-discipline,
+.npc-sheetv2 .combat-stats .psi-closed,
+.npc-sheetv2 .combat-stats .ac-value,
+.npc-sheetv2 .combat-stats .movement-value,
+.npc-sheetv2 .combat-stats .thaco-value,
+.npc-sheetv2 .combat-stats .apr-value, .npcv2 .combat-stats .hp-value,
+.npcv2 .combat-stats .psp-value,
+.npcv2 .combat-stats .psi-discipline,
+.npcv2 .combat-stats .psi-closed,
+.npcv2 .combat-stats .ac-value,
+.npcv2 .combat-stats .movement-value,
+.npcv2 .combat-stats .thaco-value,
+.npcv2 .combat-stats .apr-value,
 .lootable .combat-stats .hp-value,
 .lootable .combat-stats .psp-value,
 .lootable .combat-stats .psi-discipline,
@@ -3968,7 +4206,21 @@ th.npc-data-label {
 .lootable .combat-stats .ac-value,
 .lootable .combat-stats .movement-value,
 .lootable .combat-stats .thaco-value,
-.lootable .combat-stats .apr-value {
+.lootable .combat-stats .apr-value, .lootable-sheetv2 .combat-stats .hp-value,
+.lootable-sheetv2 .combat-stats .psp-value,
+.lootable-sheetv2 .combat-stats .psi-discipline,
+.lootable-sheetv2 .combat-stats .psi-closed,
+.lootable-sheetv2 .combat-stats .ac-value,
+.lootable-sheetv2 .combat-stats .movement-value,
+.lootable-sheetv2 .combat-stats .thaco-value,
+.lootable-sheetv2 .combat-stats .apr-value, .lootablev2 .combat-stats .hp-value,
+.lootablev2 .combat-stats .psp-value,
+.lootablev2 .combat-stats .psi-discipline,
+.lootablev2 .combat-stats .psi-closed,
+.lootablev2 .combat-stats .ac-value,
+.lootablev2 .combat-stats .movement-value,
+.lootablev2 .combat-stats .thaco-value,
+.lootablev2 .combat-stats .apr-value {
   align-self: center;
   font-size: 2.5em;
   font-weight: 600;
@@ -3978,25 +4230,55 @@ th.npc-data-label {
 .character .combat-stats .ac-value,
 .character .combat-stats .movement-value,
 .character .combat-stats .thaco-value,
-.character .combat-stats .apr-value,
+.character .combat-stats .apr-value, .character-sheetv2 .combat-stats .variant,
+.character-sheetv2 .combat-stats .hp-value,
+.character-sheetv2 .combat-stats .ac-value,
+.character-sheetv2 .combat-stats .movement-value,
+.character-sheetv2 .combat-stats .thaco-value,
+.character-sheetv2 .combat-stats .apr-value, .characterv2 .combat-stats .variant,
+.characterv2 .combat-stats .hp-value,
+.characterv2 .combat-stats .ac-value,
+.characterv2 .combat-stats .movement-value,
+.characterv2 .combat-stats .thaco-value,
+.characterv2 .combat-stats .apr-value,
 .npc .combat-stats .variant,
 .npc .combat-stats .hp-value,
 .npc .combat-stats .ac-value,
 .npc .combat-stats .movement-value,
 .npc .combat-stats .thaco-value,
-.npc .combat-stats .apr-value,
+.npc .combat-stats .apr-value, .npc-sheetv2 .combat-stats .variant,
+.npc-sheetv2 .combat-stats .hp-value,
+.npc-sheetv2 .combat-stats .ac-value,
+.npc-sheetv2 .combat-stats .movement-value,
+.npc-sheetv2 .combat-stats .thaco-value,
+.npc-sheetv2 .combat-stats .apr-value, .npcv2 .combat-stats .variant,
+.npcv2 .combat-stats .hp-value,
+.npcv2 .combat-stats .ac-value,
+.npcv2 .combat-stats .movement-value,
+.npcv2 .combat-stats .thaco-value,
+.npcv2 .combat-stats .apr-value,
 .lootable .combat-stats .variant,
 .lootable .combat-stats .hp-value,
 .lootable .combat-stats .ac-value,
 .lootable .combat-stats .movement-value,
 .lootable .combat-stats .thaco-value,
-.lootable .combat-stats .apr-value {
+.lootable .combat-stats .apr-value, .lootable-sheetv2 .combat-stats .variant,
+.lootable-sheetv2 .combat-stats .hp-value,
+.lootable-sheetv2 .combat-stats .ac-value,
+.lootable-sheetv2 .combat-stats .movement-value,
+.lootable-sheetv2 .combat-stats .thaco-value,
+.lootable-sheetv2 .combat-stats .apr-value, .lootablev2 .combat-stats .variant,
+.lootablev2 .combat-stats .hp-value,
+.lootablev2 .combat-stats .ac-value,
+.lootablev2 .combat-stats .movement-value,
+.lootablev2 .combat-stats .thaco-value,
+.lootablev2 .combat-stats .apr-value {
   flex-basis: 20px;
   flex-grow: 0;
 }
-.character .combat-stats label,
-.npc .combat-stats label,
-.lootable .combat-stats label {
+.character .combat-stats label, .character-sheetv2 .combat-stats label, .characterv2 .combat-stats label,
+.npc .combat-stats label, .npc-sheetv2 .combat-stats label, .npcv2 .combat-stats label,
+.lootable .combat-stats label, .lootable-sheetv2 .combat-stats label, .lootablev2 .combat-stats label {
   text-align: center;
   margin: 4px;
   height: 50px;
@@ -4004,194 +4286,212 @@ th.npc-data-label {
   flex-grow: 0;
   font-weight: normal;
 }
-.character .combat-stats .combat-value,
-.npc .combat-stats .combat-value,
-.lootable .combat-stats .combat-value {
+.character .combat-stats .combat-value, .character-sheetv2 .combat-stats .combat-value, .characterv2 .combat-stats .combat-value,
+.npc .combat-stats .combat-value, .npc-sheetv2 .combat-stats .combat-value, .npcv2 .combat-stats .combat-value,
+.lootable .combat-stats .combat-value, .lootable-sheetv2 .combat-stats .combat-value, .lootablev2 .combat-stats .combat-value {
   text-align: center;
   border-bottom: 1px solid black;
   border-right: 1px solid black;
   font-weight: normal;
 }
-.character .combat-stats .combat-label,
-.npc .combat-stats .combat-label,
-.lootable .combat-stats .combat-label {
+.character .combat-stats .combat-label, .character-sheetv2 .combat-stats .combat-label, .characterv2 .combat-stats .combat-label,
+.npc .combat-stats .combat-label, .npc-sheetv2 .combat-stats .combat-label, .npcv2 .combat-stats .combat-label,
+.lootable .combat-stats .combat-label, .lootable-sheetv2 .combat-stats .combat-label, .lootablev2 .combat-stats .combat-label {
   padding: 4px;
   border-right: 1px solid black;
   font-size: 0.98em;
   font-weight: 600;
 }
-.character .combat-stats .armor-damage,
-.npc .combat-stats .armor-damage,
-.lootable .combat-stats .armor-damage {
+.character .combat-stats .armor-damage, .character-sheetv2 .combat-stats .armor-damage, .characterv2 .combat-stats .armor-damage,
+.npc .combat-stats .armor-damage, .npc-sheetv2 .combat-stats .armor-damage, .npcv2 .combat-stats .armor-damage,
+.lootable .combat-stats .armor-damage, .lootable-sheetv2 .combat-stats .armor-damage, .lootablev2 .combat-stats .armor-damage {
   margin-top: 3px;
   padding: 3px;
 }
 .character .combat-stats .armor-damage,
-.character .combat-stats .health-bar,
+.character .combat-stats .health-bar, .character-sheetv2 .combat-stats .armor-damage,
+.character-sheetv2 .combat-stats .health-bar, .characterv2 .combat-stats .armor-damage,
+.characterv2 .combat-stats .health-bar,
 .npc .combat-stats .armor-damage,
-.npc .combat-stats .health-bar,
+.npc .combat-stats .health-bar, .npc-sheetv2 .combat-stats .armor-damage,
+.npc-sheetv2 .combat-stats .health-bar, .npcv2 .combat-stats .armor-damage,
+.npcv2 .combat-stats .health-bar,
 .lootable .combat-stats .armor-damage,
-.lootable .combat-stats .health-bar {
+.lootable .combat-stats .health-bar, .lootable-sheetv2 .combat-stats .armor-damage,
+.lootable-sheetv2 .combat-stats .health-bar, .lootablev2 .combat-stats .armor-damage,
+.lootablev2 .combat-stats .health-bar {
   padding-right: 5px;
 }
-.character .actions-block-list .actionGroup.action-list.noCharges,
-.npc .actions-block-list .actionGroup.action-list.noCharges,
-.lootable .actions-block-list .actionGroup.action-list.noCharges {
+.character .actions-block-list .actionGroup.action-list.noCharges, .character-sheetv2 .actions-block-list .actionGroup.action-list.noCharges, .characterv2 .actions-block-list .actionGroup.action-list.noCharges,
+.npc .actions-block-list .actionGroup.action-list.noCharges, .npc-sheetv2 .actions-block-list .actionGroup.action-list.noCharges, .npcv2 .actions-block-list .actionGroup.action-list.noCharges,
+.lootable .actions-block-list .actionGroup.action-list.noCharges, .lootable-sheetv2 .actions-block-list .actionGroup.action-list.noCharges, .lootablev2 .actions-block-list .actionGroup.action-list.noCharges {
   opacity: 0.5;
 }
-.character .combat-bar,
-.npc .combat-bar,
-.lootable .combat-bar {
+.character .combat-bar, .character-sheetv2 .combat-bar, .characterv2 .combat-bar,
+.npc .combat-bar, .npc-sheetv2 .combat-bar, .npcv2 .combat-bar,
+.lootable .combat-bar, .lootable-sheetv2 .combat-bar, .lootablev2 .combat-bar {
   margin-left: auto;
   font-size: 0.99em;
 }
-.character .combat-bar .combat-value,
-.npc .combat-bar .combat-value,
-.lootable .combat-bar .combat-value {
+.character .combat-bar .combat-value, .character-sheetv2 .combat-bar .combat-value, .characterv2 .combat-bar .combat-value,
+.npc .combat-bar .combat-value, .npc-sheetv2 .combat-bar .combat-value, .npcv2 .combat-bar .combat-value,
+.lootable .combat-bar .combat-value, .lootable-sheetv2 .combat-bar .combat-value, .lootablev2 .combat-bar .combat-value {
   text-align: center;
   border-bottom: 1px solid black;
   border-right: 1px solid black;
 }
-.character .combat-bar .combat-label,
-.npc .combat-bar .combat-label,
-.lootable .combat-bar .combat-label {
+.character .combat-bar .combat-label, .character-sheetv2 .combat-bar .combat-label, .characterv2 .combat-bar .combat-label,
+.npc .combat-bar .combat-label, .npc-sheetv2 .combat-bar .combat-label, .npcv2 .combat-bar .combat-label,
+.lootable .combat-bar .combat-label, .lootable-sheetv2 .combat-bar .combat-label, .lootablev2 .combat-bar .combat-label {
   font-weight: 700;
 }
-.character .combat-bar .bar,
-.npc .combat-bar .bar,
-.lootable .combat-bar .bar {
+.character .combat-bar .bar, .character-sheetv2 .combat-bar .bar, .characterv2 .combat-bar .bar,
+.npc .combat-bar .bar, .npc-sheetv2 .combat-bar .bar, .npcv2 .combat-bar .bar,
+.lootable .combat-bar .bar, .lootable-sheetv2 .combat-bar .bar, .lootablev2 .combat-bar .bar {
   margin: 2px;
   flex-basis: 20px;
   flex-grow: 0;
 }
-.character .combat-bar .bar-right,
-.npc .combat-bar .bar-right,
-.lootable .combat-bar .bar-right {
+.character .combat-bar .bar-right, .character-sheetv2 .combat-bar .bar-right, .characterv2 .combat-bar .bar-right,
+.npc .combat-bar .bar-right, .npc-sheetv2 .combat-bar .bar-right, .npcv2 .combat-bar .bar-right,
+.lootable .combat-bar .bar-right, .lootable-sheetv2 .combat-bar .bar-right, .lootablev2 .combat-bar .bar-right {
   margin: 2px;
   margin-left: auto;
   flex-basis: 20px;
   flex-grow: 0;
 }
-.character .combat-bar .initiative-block,
-.npc .combat-bar .initiative-block,
-.lootable .combat-bar .initiative-block {
+.character .combat-bar .initiative-block, .character-sheetv2 .combat-bar .initiative-block, .characterv2 .combat-bar .initiative-block,
+.npc .combat-bar .initiative-block, .npc-sheetv2 .combat-bar .initiative-block, .npcv2 .combat-bar .initiative-block,
+.lootable .combat-bar .initiative-block, .lootable-sheetv2 .combat-bar .initiative-block, .lootablev2 .combat-bar .initiative-block {
   margin-left: 5px;
   flex-basis: 30px;
   flex-grow: 0;
 }
-.character .combat-bar .initiative-block .roll-initiative,
-.npc .combat-bar .initiative-block .roll-initiative,
-.lootable .combat-bar .initiative-block .roll-initiative {
+.character .combat-bar .initiative-block .roll-initiative, .character-sheetv2 .combat-bar .initiative-block .roll-initiative, .characterv2 .combat-bar .initiative-block .roll-initiative,
+.npc .combat-bar .initiative-block .roll-initiative, .npc-sheetv2 .combat-bar .initiative-block .roll-initiative, .npcv2 .combat-bar .initiative-block .roll-initiative,
+.lootable .combat-bar .initiative-block .roll-initiative, .lootable-sheetv2 .combat-bar .initiative-block .roll-initiative, .lootablev2 .combat-bar .initiative-block .roll-initiative {
   flex-basis: 30px;
   flex-grow: 0;
   font-size: 1.09em;
 }
-.character .combat-bar .initiative-block .roll-initiative:hover, .character .combat-bar .initiative-block .roll-initiative:focus,
+.character .combat-bar .initiative-block .roll-initiative:hover, .character .combat-bar .initiative-block .roll-initiative:focus, .character-sheetv2 .combat-bar .initiative-block .roll-initiative:hover, .character-sheetv2 .combat-bar .initiative-block .roll-initiative:focus, .characterv2 .combat-bar .initiative-block .roll-initiative:hover, .characterv2 .combat-bar .initiative-block .roll-initiative:focus,
 .npc .combat-bar .initiative-block .roll-initiative:hover,
-.npc .combat-bar .initiative-block .roll-initiative:focus,
+.npc .combat-bar .initiative-block .roll-initiative:focus, .npc-sheetv2 .combat-bar .initiative-block .roll-initiative:hover, .npc-sheetv2 .combat-bar .initiative-block .roll-initiative:focus, .npcv2 .combat-bar .initiative-block .roll-initiative:hover, .npcv2 .combat-bar .initiative-block .roll-initiative:focus,
 .lootable .combat-bar .initiative-block .roll-initiative:hover,
-.lootable .combat-bar .initiative-block .roll-initiative:focus {
+.lootable .combat-bar .initiative-block .roll-initiative:focus, .lootable-sheetv2 .combat-bar .initiative-block .roll-initiative:hover, .lootable-sheetv2 .combat-bar .initiative-block .roll-initiative:focus, .lootablev2 .combat-bar .initiative-block .roll-initiative:hover, .lootablev2 .combat-bar .initiative-block .roll-initiative:focus {
   text-shadow: 0 0 8px red;
   cursor: pointer;
 }
-.character .matrix-block,
-.npc .matrix-block,
-.lootable .matrix-block {
+.character .matrix-block, .character-sheetv2 .matrix-block, .characterv2 .matrix-block,
+.npc .matrix-block, .npc-sheetv2 .matrix-block, .npcv2 .matrix-block,
+.lootable .matrix-block, .lootable-sheetv2 .matrix-block, .lootablev2 .matrix-block {
   text-align: center;
   font-size: smaller;
 }
-.character .matrix-block .matrix-label,
-.npc .matrix-block .matrix-label,
-.lootable .matrix-block .matrix-label {
+.character .matrix-block .matrix-label, .character-sheetv2 .matrix-block .matrix-label, .characterv2 .matrix-block .matrix-label,
+.npc .matrix-block .matrix-label, .npc-sheetv2 .matrix-block .matrix-label, .npcv2 .matrix-block .matrix-label,
+.lootable .matrix-block .matrix-label, .lootable-sheetv2 .matrix-block .matrix-label, .lootablev2 .matrix-block .matrix-label {
   font-weight: 700;
 }
-.character .matrix-block .matrix-label .ac-label,
-.npc .matrix-block .matrix-label .ac-label,
-.lootable .matrix-block .matrix-label .ac-label {
+.character .matrix-block .matrix-label .ac-label, .character-sheetv2 .matrix-block .matrix-label .ac-label, .characterv2 .matrix-block .matrix-label .ac-label,
+.npc .matrix-block .matrix-label .ac-label, .npc-sheetv2 .matrix-block .matrix-label .ac-label, .npcv2 .matrix-block .matrix-label .ac-label,
+.lootable .matrix-block .matrix-label .ac-label, .lootable-sheetv2 .matrix-block .matrix-label .ac-label, .lootablev2 .matrix-block .matrix-label .ac-label {
   border-bottom: 1px solid black;
   border-top: 1px solid black;
   border-right: 1px solid black;
 }
-.character .matrix-block .matrix-label .roll-label,
-.npc .matrix-block .matrix-label .roll-label,
-.lootable .matrix-block .matrix-label .roll-label {
+.character .matrix-block .matrix-label .roll-label, .character-sheetv2 .matrix-block .matrix-label .roll-label, .characterv2 .matrix-block .matrix-label .roll-label,
+.npc .matrix-block .matrix-label .roll-label, .npc-sheetv2 .matrix-block .matrix-label .roll-label, .npcv2 .matrix-block .matrix-label .roll-label,
+.lootable .matrix-block .matrix-label .roll-label, .lootable-sheetv2 .matrix-block .matrix-label .roll-label, .lootablev2 .matrix-block .matrix-label .roll-label {
   border-bottom: 1px solid black;
   border-right: 1px solid black;
 }
 .character .matrix-block .ac,
-.character .matrix-block .hit,
+.character .matrix-block .hit, .character-sheetv2 .matrix-block .ac,
+.character-sheetv2 .matrix-block .hit, .characterv2 .matrix-block .ac,
+.characterv2 .matrix-block .hit,
 .npc .matrix-block .ac,
-.npc .matrix-block .hit,
+.npc .matrix-block .hit, .npc-sheetv2 .matrix-block .ac,
+.npc-sheetv2 .matrix-block .hit, .npcv2 .matrix-block .ac,
+.npcv2 .matrix-block .hit,
 .lootable .matrix-block .ac,
-.lootable .matrix-block .hit {
+.lootable .matrix-block .hit, .lootable-sheetv2 .matrix-block .ac,
+.lootable-sheetv2 .matrix-block .hit, .lootablev2 .matrix-block .ac,
+.lootablev2 .matrix-block .hit {
   padding: 1px;
 }
-.character .matrix-block .ac,
-.npc .matrix-block .ac,
-.lootable .matrix-block .ac {
+.character .matrix-block .ac, .character-sheetv2 .matrix-block .ac, .characterv2 .matrix-block .ac,
+.npc .matrix-block .ac, .npc-sheetv2 .matrix-block .ac, .npcv2 .matrix-block .ac,
+.lootable .matrix-block .ac, .lootable-sheetv2 .matrix-block .ac, .lootablev2 .matrix-block .ac {
   border-top: 1px solid black;
   border-left: 1px solid black;
   border-right: 1px solid black;
 }
-.character .matrix-block .hit,
-.npc .matrix-block .hit,
-.lootable .matrix-block .hit {
+.character .matrix-block .hit, .character-sheetv2 .matrix-block .hit, .characterv2 .matrix-block .hit,
+.npc .matrix-block .hit, .npc-sheetv2 .matrix-block .hit, .npcv2 .matrix-block .hit,
+.lootable .matrix-block .hit, .lootable-sheetv2 .matrix-block .hit, .lootablev2 .matrix-block .hit {
   border: 1px solid black;
 }
-.character .matrix-block.flexrow .flexcol:hover,
-.npc .matrix-block.flexrow .flexcol:hover,
-.lootable .matrix-block.flexrow .flexcol:hover {
+.character .matrix-block.flexrow .flexcol:hover, .character-sheetv2 .matrix-block.flexrow .flexcol:hover, .characterv2 .matrix-block.flexrow .flexcol:hover,
+.npc .matrix-block.flexrow .flexcol:hover, .npc-sheetv2 .matrix-block.flexrow .flexcol:hover, .npcv2 .matrix-block.flexrow .flexcol:hover,
+.lootable .matrix-block.flexrow .flexcol:hover, .lootable-sheetv2 .matrix-block.flexrow .flexcol:hover, .lootablev2 .matrix-block.flexrow .flexcol:hover {
   scale: 1.3;
 }
-.character .special-attacks-defenses,
-.npc .special-attacks-defenses,
-.lootable .special-attacks-defenses {
+.character .special-attacks-defenses, .character-sheetv2 .special-attacks-defenses, .characterv2 .special-attacks-defenses,
+.npc .special-attacks-defenses, .npc-sheetv2 .special-attacks-defenses, .npcv2 .special-attacks-defenses,
+.lootable .special-attacks-defenses, .lootable-sheetv2 .special-attacks-defenses, .lootablev2 .special-attacks-defenses {
   padding: 5px;
 }
-.character .tab.items,
-.npc .tab.items,
-.lootable .tab.items {
+.character .tab.items, .character-sheetv2 .tab.items, .characterv2 .tab.items,
+.npc .tab.items, .npc-sheetv2 .tab.items, .npcv2 .tab.items,
+.lootable .tab.items, .lootable-sheetv2 .tab.items, .lootablev2 .tab.items {
   font-size: smaller;
 }
-.character .tab.items .currency .coin-value input.coins,
-.npc .tab.items .currency .coin-value input.coins,
-.lootable .tab.items .currency .coin-value input.coins {
+.character .tab.items .currency .coin-value input.coins, .character-sheetv2 .tab.items .currency .coin-value input.coins, .characterv2 .tab.items .currency .coin-value input.coins,
+.npc .tab.items .currency .coin-value input.coins, .npc-sheetv2 .tab.items .currency .coin-value input.coins, .npcv2 .tab.items .currency .coin-value input.coins,
+.lootable .tab.items .currency .coin-value input.coins, .lootable-sheetv2 .tab.items .currency .coin-value input.coins, .lootablev2 .tab.items .currency .coin-value input.coins {
   border: none;
   border-bottom: 1px solid black;
 }
-.character .tab.proficiencies,
-.npc .tab.proficiencies,
-.lootable .tab.proficiencies {
+.character .tab.proficiencies, .character-sheetv2 .tab.proficiencies, .characterv2 .tab.proficiencies,
+.npc .tab.proficiencies, .npc-sheetv2 .tab.proficiencies, .npcv2 .tab.proficiencies,
+.lootable .tab.proficiencies, .lootable-sheetv2 .tab.proficiencies, .lootablev2 .tab.proficiencies {
   font-size: smaller;
 }
-.character .tab.details,
-.npc .tab.details,
-.lootable .tab.details {
+.character .tab.details, .character-sheetv2 .tab.details, .characterv2 .tab.details,
+.npc .tab.details, .npc-sheetv2 .tab.details, .npcv2 .tab.details,
+.lootable .tab.details, .lootable-sheetv2 .tab.details, .lootablev2 .tab.details {
   font-size: smaller;
   text-align: center;
 }
-.character .tab.details .effect-list-types,
-.npc .tab.details .effect-list-types,
-.lootable .tab.details .effect-list-types {
+.character .tab.details .effect-list-types, .character-sheetv2 .tab.details .effect-list-types, .characterv2 .tab.details .effect-list-types,
+.npc .tab.details .effect-list-types, .npc-sheetv2 .tab.details .effect-list-types, .npcv2 .tab.details .effect-list-types,
+.lootable .tab.details .effect-list-types, .lootable-sheetv2 .tab.details .effect-list-types, .lootablev2 .tab.details .effect-list-types {
   border-bottom: 1px groove black;
 }
-.character .tab.details .class-list .inactive,
-.npc .tab.details .class-list .inactive,
-.lootable .tab.details .class-list .inactive {
+.character .tab.details .class-list .inactive, .character-sheetv2 .tab.details .class-list .inactive, .characterv2 .tab.details .class-list .inactive,
+.npc .tab.details .class-list .inactive, .npc-sheetv2 .tab.details .class-list .inactive, .npcv2 .tab.details .class-list .inactive,
+.lootable .tab.details .class-list .inactive, .lootable-sheetv2 .tab.details .class-list .inactive, .lootablev2 .tab.details .class-list .inactive {
   opacity: 0.5;
 }
 .character .tab.details .class-list .class-active,
-.character .tab.details .class-list .class-level,
+.character .tab.details .class-list .class-level, .character-sheetv2 .tab.details .class-list .class-active,
+.character-sheetv2 .tab.details .class-list .class-level, .characterv2 .tab.details .class-list .class-active,
+.characterv2 .tab.details .class-list .class-level,
 .npc .tab.details .class-list .class-active,
-.npc .tab.details .class-list .class-level,
+.npc .tab.details .class-list .class-level, .npc-sheetv2 .tab.details .class-list .class-active,
+.npc-sheetv2 .tab.details .class-list .class-level, .npcv2 .tab.details .class-list .class-active,
+.npcv2 .tab.details .class-list .class-level,
 .lootable .tab.details .class-list .class-active,
-.lootable .tab.details .class-list .class-level {
+.lootable .tab.details .class-list .class-level, .lootable-sheetv2 .tab.details .class-list .class-active,
+.lootable-sheetv2 .tab.details .class-list .class-level, .lootablev2 .tab.details .class-list .class-active,
+.lootablev2 .tab.details .class-list .class-level {
   flex: 0 0 40px;
   flex-grow: 0;
 }
-.character .tab.details .class-list .class-control,
-.npc .tab.details .class-list .class-control,
-.lootable .tab.details .class-list .class-control {
+.character .tab.details .class-list .class-control, .character-sheetv2 .tab.details .class-list .class-control, .characterv2 .tab.details .class-list .class-control,
+.npc .tab.details .class-list .class-control, .npc-sheetv2 .tab.details .class-list .class-control, .npcv2 .tab.details .class-list .class-control,
+.lootable .tab.details .class-list .class-control, .lootable-sheetv2 .tab.details .class-list .class-control, .lootablev2 .tab.details .class-list .class-control {
   padding-top: 4px;
   padding-bottom: 4px;
   padding-left: 8px;
@@ -4203,79 +4503,85 @@ th.npc-data-label {
   outline: none;
   transition: all 0.3s ease;
 }
-.character .tab.details .class-list .class-control.class-removelevel,
-.npc .tab.details .class-list .class-control.class-removelevel,
-.lootable .tab.details .class-list .class-control.class-removelevel {
+.character .tab.details .class-list .class-control.class-removelevel, .character-sheetv2 .tab.details .class-list .class-control.class-removelevel, .characterv2 .tab.details .class-list .class-control.class-removelevel,
+.npc .tab.details .class-list .class-control.class-removelevel, .npc-sheetv2 .tab.details .class-list .class-control.class-removelevel, .npcv2 .tab.details .class-list .class-control.class-removelevel,
+.lootable .tab.details .class-list .class-control.class-removelevel, .lootable-sheetv2 .tab.details .class-list .class-control.class-removelevel, .lootablev2 .tab.details .class-list .class-control.class-removelevel {
   background-image: linear-gradient(to right, #8a0404 0%, #9e7575 100%);
 }
-.character .tab.details .class-list .class-control.class-addlevel,
-.npc .tab.details .class-list .class-control.class-addlevel,
-.lootable .tab.details .class-list .class-control.class-addlevel {
+.character .tab.details .class-list .class-control.class-addlevel, .character-sheetv2 .tab.details .class-list .class-control.class-addlevel, .characterv2 .tab.details .class-list .class-control.class-addlevel,
+.npc .tab.details .class-list .class-control.class-addlevel, .npc-sheetv2 .tab.details .class-list .class-control.class-addlevel, .npcv2 .tab.details .class-list .class-control.class-addlevel,
+.lootable .tab.details .class-list .class-control.class-addlevel, .lootable-sheetv2 .tab.details .class-list .class-control.class-addlevel, .lootablev2 .tab.details .class-list .class-control.class-addlevel {
   background-image: linear-gradient(to right, #1f8a04 0%, #7d9e75 100%);
 }
-.character .tab.details .class-list .class-control.not-enough-xp,
-.npc .tab.details .class-list .class-control.not-enough-xp,
-.lootable .tab.details .class-list .class-control.not-enough-xp {
+.character .tab.details .class-list .class-control.not-enough-xp, .character-sheetv2 .tab.details .class-list .class-control.not-enough-xp, .characterv2 .tab.details .class-list .class-control.not-enough-xp,
+.npc .tab.details .class-list .class-control.not-enough-xp, .npc-sheetv2 .tab.details .class-list .class-control.not-enough-xp, .npcv2 .tab.details .class-list .class-control.not-enough-xp,
+.lootable .tab.details .class-list .class-control.not-enough-xp, .lootable-sheetv2 .tab.details .class-list .class-control.not-enough-xp, .lootablev2 .tab.details .class-list .class-control.not-enough-xp {
   background-image: linear-gradient(to right, #575757 0%, #bebebe 100%);
 }
-.character .tab.details .class-list .class-addlevel:hover,
-.npc .tab.details .class-list .class-addlevel:hover,
-.lootable .tab.details .class-list .class-addlevel:hover {
+.character .tab.details .class-list .class-addlevel:hover, .character-sheetv2 .tab.details .class-list .class-addlevel:hover, .characterv2 .tab.details .class-list .class-addlevel:hover,
+.npc .tab.details .class-list .class-addlevel:hover, .npc-sheetv2 .tab.details .class-list .class-addlevel:hover, .npcv2 .tab.details .class-list .class-addlevel:hover,
+.lootable .tab.details .class-list .class-addlevel:hover, .lootable-sheetv2 .tab.details .class-list .class-addlevel:hover, .lootablev2 .tab.details .class-list .class-addlevel:hover {
   cursor: pointer;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
   transform: scale(1.1);
   /* Slightly increases the size */
   background-image: linear-gradient(to left, #1f8a04 0%, #7d9e75 100%);
 }
-.character .tab.details .class-list .class-removelevel:hover,
-.npc .tab.details .class-list .class-removelevel:hover,
-.lootable .tab.details .class-list .class-removelevel:hover {
+.character .tab.details .class-list .class-removelevel:hover, .character-sheetv2 .tab.details .class-list .class-removelevel:hover, .characterv2 .tab.details .class-list .class-removelevel:hover,
+.npc .tab.details .class-list .class-removelevel:hover, .npc-sheetv2 .tab.details .class-list .class-removelevel:hover, .npcv2 .tab.details .class-list .class-removelevel:hover,
+.lootable .tab.details .class-list .class-removelevel:hover, .lootable-sheetv2 .tab.details .class-list .class-removelevel:hover, .lootablev2 .tab.details .class-list .class-removelevel:hover {
   cursor: pointer;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
   transform: scale(1.1);
   /* Slightly increases the size */
 }
-.character .tab.details .class-list .class-control.not-enough-xp:hover,
-.npc .tab.details .class-list .class-control.not-enough-xp:hover,
-.lootable .tab.details .class-list .class-control.not-enough-xp:hover {
+.character .tab.details .class-list .class-control.not-enough-xp:hover, .character-sheetv2 .tab.details .class-list .class-control.not-enough-xp:hover, .characterv2 .tab.details .class-list .class-control.not-enough-xp:hover,
+.npc .tab.details .class-list .class-control.not-enough-xp:hover, .npc-sheetv2 .tab.details .class-list .class-control.not-enough-xp:hover, .npcv2 .tab.details .class-list .class-control.not-enough-xp:hover,
+.lootable .tab.details .class-list .class-control.not-enough-xp:hover, .lootable-sheetv2 .tab.details .class-list .class-control.not-enough-xp:hover, .lootablev2 .tab.details .class-list .class-control.not-enough-xp:hover {
   background-image: linear-gradient(to left, #575757 0%, #bebebe 100%);
 }
 .character .tab.description .desc-label,
-.character .tab.description .desc-value,
+.character .tab.description .desc-value, .character-sheetv2 .tab.description .desc-label,
+.character-sheetv2 .tab.description .desc-value, .characterv2 .tab.description .desc-label,
+.characterv2 .tab.description .desc-value,
 .npc .tab.description .desc-label,
-.npc .tab.description .desc-value,
+.npc .tab.description .desc-value, .npc-sheetv2 .tab.description .desc-label,
+.npc-sheetv2 .tab.description .desc-value, .npcv2 .tab.description .desc-label,
+.npcv2 .tab.description .desc-value,
 .lootable .tab.description .desc-label,
-.lootable .tab.description .desc-value {
+.lootable .tab.description .desc-value, .lootable-sheetv2 .tab.description .desc-label,
+.lootable-sheetv2 .tab.description .desc-value, .lootablev2 .tab.description .desc-label,
+.lootablev2 .tab.description .desc-value {
   margin-left: 5px;
   margin-bottom: 5px;
 }
-.character .tab.description .desc-label,
-.npc .tab.description .desc-label,
-.lootable .tab.description .desc-label {
+.character .tab.description .desc-label, .character-sheetv2 .tab.description .desc-label, .characterv2 .tab.description .desc-label,
+.npc .tab.description .desc-label, .npc-sheetv2 .tab.description .desc-label, .npcv2 .tab.description .desc-label,
+.lootable .tab.description .desc-label, .lootable-sheetv2 .tab.description .desc-label, .lootablev2 .tab.description .desc-label {
   flex-basis: 50px;
   flex-grow: 0;
   font-weight: 700;
 }
-.character .tab.description .desc-value,
-.npc .tab.description .desc-value,
-.lootable .tab.description .desc-value {
+.character .tab.description .desc-value, .character-sheetv2 .tab.description .desc-value, .characterv2 .tab.description .desc-value,
+.npc .tab.description .desc-value, .npc-sheetv2 .tab.description .desc-value, .npcv2 .tab.description .desc-value,
+.lootable .tab.description .desc-value, .lootable-sheetv2 .tab.description .desc-value, .lootablev2 .tab.description .desc-value {
   flex-grow: 1;
 }
-.character .inventory,
-.npc .inventory,
-.lootable .inventory {
+.character .inventory, .character-sheetv2 .inventory, .characterv2 .inventory,
+.npc .inventory, .npc-sheetv2 .inventory, .npcv2 .inventory,
+.lootable .inventory, .lootable-sheetv2 .inventory, .lootablev2 .inventory {
   min-height: 24px;
 }
-.character .item-location-controls,
-.npc .item-location-controls,
-.lootable .item-location-controls {
+.character .item-location-controls, .character-sheetv2 .item-location-controls, .characterv2 .item-location-controls,
+.npc .item-location-controls, .npc-sheetv2 .item-location-controls, .npcv2 .item-location-controls,
+.lootable .item-location-controls, .lootable-sheetv2 .item-location-controls, .lootablev2 .item-location-controls {
   color: #000;
   /* Initial color of the icon */
   transition: transform 0.3s ease, color 0.3s ease;
 }
-.character .item-location-controls:hover,
-.npc .item-location-controls:hover,
-.lootable .item-location-controls:hover {
+.character .item-location-controls:hover, .character-sheetv2 .item-location-controls:hover, .characterv2 .item-location-controls:hover,
+.npc .item-location-controls:hover, .npc-sheetv2 .item-location-controls:hover, .npcv2 .item-location-controls:hover,
+.lootable .item-location-controls:hover, .lootable-sheetv2 .item-location-controls:hover, .lootablev2 .item-location-controls:hover {
   transform: scale(1.5);
   /* Grow the icon */
   color: var(--ars_red);
@@ -4480,6 +4786,79 @@ th.npc-data-label {
   border: 2px groove var(--color-border-light-highlight);
 }
 
+/* #endregion */
+/* #region sheetv2 specific styles */
+.sheetv2 {
+  font-family: var(--font-primary);
+}
+.sheetv2 .rollable:hover {
+  text-shadow: 0 0 8px var(--color-shadow-primary);
+}
+
+.sheetv2-combat-stats {
+  max-height: 120px;
+  font-weight: bolder;
+  font-size: 1em;
+  margin-bottom: 5px;
+  padding: 5px;
+}
+.sheetv2-combat-stats .combat-box {
+  height: 100px;
+  box-sizing: border-box;
+}
+
+.character-sheetv2-content {
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.05);
+}
+.character-sheetv2-content .tab {
+  padding: 0 5px;
+}
+.character-sheetv2-content .sheet-tabs {
+  margin-bottom: 10px;
+}
+.character-sheetv2-content .sheet-tabs .tabs {
+  border-bottom: 1px solid var(--color-border-light-tertiary);
+}
+.character-sheetv2-content .sheet-tabs .tabs .tab-item {
+  padding: 5px 8px;
+  margin: 0 2px;
+  border-radius: 5px 5px 0 0;
+}
+.character-sheetv2-content .sheet-tabs .tabs .tab-item.active {
+  border: 1px solid var(--color-border-light-tertiary);
+  border-bottom: none;
+  background: rgba(255, 255, 255, 0.1);
+}
+.character-sheetv2-content .sheet-tabs .tabs .tab-item:hover {
+  text-shadow: 0 0 8px var(--color-shadow-primary);
+}
+.character-sheetv2-content .scrollable {
+  overflow-y: auto;
+  overflow-x: hidden;
+  max-height: calc(100% - 180px);
+  margin-bottom: 10px;
+  padding-right: 5px;
+}
+.character-sheetv2-content .scrollable::-webkit-scrollbar {
+  width: 6px;
+}
+.character-sheetv2-content .scrollable::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 3px;
+}
+.character-sheetv2-content .scrollable::-webkit-scrollbar-thumb {
+  background: var(--color-border-light-tertiary);
+  border-radius: 3px;
+}
+
+.sheetv2-tab {
+  border-radius: 5px;
+  margin-bottom: 8px;
+}
+.sheetv2-tab.active {
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
 /* #endregion */
 .rolledTotal .dice-tooltip {
   display: none;

@@ -1,6 +1,12 @@
 .character,
+.character-sheetv2,
+.characterv2,
 .npc,
-.lootable {
+.npc-sheetv2,
+.npcv2,
+.lootable,
+.lootable-sheetv2,
+.lootablev2 {
     select {
         width: 100%;
         padding-top: 1px;
@@ -28,6 +34,16 @@
                 width: 95%;
                 height: 100%;
             }
+        }
+    }
+
+    .sheetv2-tab {
+        background: rgba(0, 0, 0, 0.05);
+        border-radius: 5px;
+        margin-bottom: 5px;
+
+        &.active {
+            box-shadow: 0 0 10px var(--color-shadow-primary);
         }
     }
 
@@ -197,6 +213,38 @@
                 }
                 .percent {
                     width: 10%;
+                }
+            }
+        }
+    }
+
+    .characterv2-content,
+    .character-sheetv2-content {
+        display: flex;
+        flex-direction: column;
+        padding: 0.5rem;
+
+        .sheetv2-combat-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.25rem;
+            margin-bottom: 0.5rem;
+
+            .stat-block {
+                background: rgba(255, 255, 255, 0.1);
+                border-radius: 3px;
+                padding: 0.25rem;
+                text-align: center;
+
+                .stat-label {
+                    font-size: 0.8rem;
+                    color: var(--color-text-dark-secondary);
+                    text-transform: uppercase;
+                }
+
+                .stat-value {
+                    font-size: 1.2rem;
+                    font-weight: bold;
                 }
             }
         }
@@ -556,147 +604,81 @@
     }
 }
 
-.item-damage.text-trunc,
-.item-numatks.text-trunc,
-.item-type.text-trunc {
-    text-align: center;
-}
+.character-sheetv2,
+.characterv2 {
+    .character-sheetv2-content {
+        padding: 0.5rem;
 
-.items-list.effects-list {
-    text-align: left;
-}
-.effect-source {
-    text-align: left;
-}
+        .sheetv2-tab {
+            border-radius: 5px;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
 
-.item-titles .item,
-.item-list .item {
-    height: 30px !important;
-    line-height: 24px;
-    padding: 1px 0;
-    border-bottom: 1px solid #bbb;
-    border-radius: 6px;
-}
+        .sheetv2-combat-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
 
-.item-list {
-    //visuals for ammo
-    .ammo-container {
-        margin-left: 10px;
-        margin-bottom: 5px;
-        padding-right: 10px;
+            .combat-stat {
+                text-align: center;
+                border-radius: 3px;
+                padding: 0.3rem;
+                background-color: rgba(0, 0, 0, 0.1);
+
+                .stat-label {
+                    font-size: 0.8rem;
+                    font-weight: bold;
+                    margin-bottom: 0.2rem;
+                }
+
+                .stat-value {
+                    font-size: 1.2rem;
+                    font-weight: normal;
+                }
+            }
+        }
+
+        .item-row-selection-highlight {
+            background-color: rgba(0, 128, 255, 0.2) !important;
+            box-shadow: 0 0 0 1px #0080ff !important;
+        }
+
+        .ability-grid-container {
+            margin-bottom: 1rem;
+        }
+    }
+
+    // Enhanced tab navigation
+    .sheet-tabs {
         display: flex;
         flex-wrap: wrap;
-        overflow: hidden;
-        gap: 1px; /* Spacing between squares */
-        width: 100%;
-    }
+        flex-direction: row;
+        padding: 0.25rem;
+        gap: 0.25rem;
 
-    .ammo-label {
-        margin-right: 2px;
-        max-width: 30px;
-        min-width: 30px;
-    }
-    .ammo-infinite {
-        font-size: 1.3em;
-    }
-    .ammo-square {
-        // margin-left: 5px;
-        width: 10px; /* Width of each square */
-        height: 10px; /* Height of each square */
-        // background-color: #ddd; /* Color for empty squares */
-        border: 1px solid #aaa; /* Border for squares */
-    }
-    .ammo-icon {
-        font-size: 10px; /* Small icon size */
-        color: #444; /* Color for available ammo */
-    }
-
-    .ammo-icon.far {
-        // color: #ddd; /* Color for empty ammo slots */
-    }
-
-    .ammo-square.filled {
-        // background-color: #444; /* Color for filled squares */
-    }
-
-    // visuals for provisions. The bar starts to change color as quantity gets less than 7
-    .daily-provisions-rest {
-        padding: 2px;
-    }
-
-    .item-provision {
-        .item-quantity-bar-container {
-            font-size: 0.85em;
-            // background-color: #b1b1b1; /* Fallback color */
+        .item {
             border-radius: 3px;
-            width: 100%;
-            overflow: hidden; /* Ensure the gradient doesn't spill out */
-        }
+            padding: 0.5rem;
+            transition: all 0.2s ease-in-out;
 
-        .item-quantity-bar {
-            height: 10px;
-            border-radius: 3px;
-            transition: width 0.3s ease, background 0.3s ease;
-            max-width: 100%;
-            /* Solid green for high quantity */
-            background-color: #4caf50;
-            display: flex; /* Make this a flex container too */
-            justify-content: center; /* Center content horizontally */
-            align-items: center; /* Center content vertically */
-            font-weight: bold;
-        }
+            &.active {
+                box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.5);
+                font-weight: bold;
+            }
 
-        /* Start gradient when quantity is less than 7 */
-        .item-quantity-bar[data-quantity='6'],
-        .item-quantity-bar[data-quantity='5'] {
-            background: linear-gradient(to right, #f44336, #ffeb3b, #4caf50);
-        }
-        .item-quantity-bar[data-quantity='4'],
-        .item-quantity-bar[data-quantity='3'],
-        .item-quantity-bar[data-quantity='2'] {
-            background: linear-gradient(to right, #f44336, #ffeb3b);
-        }
-        .item-quantity-bar[data-quantity='1'],
-        .item-quantity-bar[data-quantity='0'] {
-            background: #f44336;
-        }
+            &:hover {
+                background-color: rgba(255, 255, 255, 0.1);
+            }
 
-        /* Solid red for zero quantity */
-        .item-quantity-bar[data-quantity='0'] {
-            background-color: #f44336;
+            i {
+                margin-right: 0.5rem;
+            }
         }
     }
-
-    .item-entry.quantityZero {
-        opacity: 0.35;
-    }
-}
-
-.carried-weight.actor-titles.flexrow {
-    height: 30px;
-    display: flex;
-    align-content: center;
-    // background: #ebebeb;
-    border-radius: 6px;
-}
-
-.general-header .fas.fa-plus,
-.general-header .sync-owned-spells {
-    float: right;
-    margin-right: 10px;
-    margin-top: 1px;
-}
-
-.general-header .build-spellbook-from-memorized {
-    float: right;
-    margin-right: 10px;
-    margin-top: 1px;
-}
-
-.general-header .memslot-random-populate-control {
-    float: right;
-    margin-right: 10px;
-    margin-top: 1px;
 }
 
 /* #region advanced search and filtering */
@@ -773,7 +755,134 @@
 }
 
 .ars_clps_container .general-config .flexrow:nth-child(even) {
-    // background-color: $item-background-color;
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* #endregion */
+
+/* #region sheetv2 specific styles */
+
+.sheetv2 {
+    font-family: var(--font-primary);
+
+    .rollable:hover {
+        text-shadow: 0 0 8px var(--color-shadow-primary);
+    }
+}
+
+.sheetv2-combat-stats {
+    max-height: 120px;
+    font-weight: bolder;
+    font-size: 1em;
+    margin-bottom: 5px;
+    padding: 5px;
+
+    .combat-box {
+        height: 100px;
+        box-sizing: border-box;
+    }
+}
+
+.character-sheetv2-content {
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.05);
+
+    .tab {
+        padding: 0 5px;
+    }
+
+    .sheet-tabs {
+        margin-bottom: 10px;
+
+        .tabs {
+            border-bottom: 1px solid var(--color-border-light-tertiary);
+
+            .tab-item {
+                padding: 5px 8px;
+                margin: 0 2px;
+                border-radius: 5px 5px 0 0;
+
+                &.active {
+                    border: 1px solid var(--color-border-light-tertiary);
+                    border-bottom: none;
+                    background: rgba(255, 255, 255, 0.1);
+                }
+
+                &:hover {
+                    text-shadow: 0 0 8px var(--color-shadow-primary);
+                }
+            }
+        }
+    }
+
+    .scrollable {
+        overflow-y: auto;
+        overflow-x: hidden;
+        max-height: calc(100% - 180px);
+        margin-bottom: 10px;
+        padding-right: 5px;
+
+        &::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        &::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 3px;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background: var(--color-border-light-tertiary);
+            border-radius: 3px;
+        }
+    }
+}
+
+.sheetv2-tab {
+    border-radius: 5px;
+    margin-bottom: 8px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.03);
+
+    &.active {
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        background: rgba(255, 255, 255, 0.05);
+    } // Additional styling for each tab type
+    &.main {
+        background-color: rgba(255, 255, 255, 0.04);
+    }
+
+    &.combat {
+        background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    &.spells {
+        background-color: rgba(230, 230, 255, 0.05);
+    }
+
+    &.psionics {
+        background-color: rgba(240, 230, 255, 0.05);
+    }
+
+    &.effects {
+        background-color: rgba(255, 230, 230, 0.05);
+    }
+
+    &.items {
+        background-color: rgba(230, 255, 230, 0.05);
+    }
+
+    &.proficiencies {
+        background-color: rgba(255, 255, 230, 0.05);
+    }
+
+    &.details {
+        background-color: rgba(230, 240, 255, 0.05);
+    }
+
+    &.description {
+        background-color: rgba(240, 255, 240, 0.05);
+    }
 }
 
 /* #endregion */

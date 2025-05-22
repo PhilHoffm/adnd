@@ -67,6 +67,9 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         SheetUtils.disableOverriddenFields(rootElement, this.actor);
         InventoryHelpers.attachDragHandlers(this, rootElement);
 
+        // Initialize drag and drop functionality
+        this._initializeDragDrop();
+
         // Register all standard event handlers via SheetEvents module
         // This handles most of the common event registrations
         SheetEvents.registerSheetEvents(this, rootElement);
@@ -355,5 +358,288 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
             iconElement.classList.add('fa-caret-down');
             expandElement.style.display = 'block';
         }
+    }
+    /**
+     * Initialize drag and drop functionality for actor sheets
+     * @private
+     */
+    _initializeDragDrop() {
+        new foundry.applications.ux.DragDrop.implementation({
+            dragSelector: '.item.item-entry',
+            dropSelector: '.window-content',
+            permissions: {
+                dragstart: this._canDragStart.bind(this),
+                drop: this._canDrop.bind(this),
+            },
+            callbacks: {
+                drop: this._onDrop.bind(this),
+                dragstart: this._onDragStart.bind(this),
+            },
+        }).bind(this.element);
+    }
+    /**
+     * Check if the current user can drag items from this sheet
+     * @param {DragEvent} event - The drag event
+     * @param {HTMLElement} target - The drag target
+     * @returns {boolean} Whether the user can drag from this sheet
+     * @private
+     */
+    _canDragStart(event, target) {
+        return this.actor.isOwner;
+    }
+
+    /**
+     * Check if the current user can drop items onto this sheet
+     * @param {DragEvent} event - The drop event
+     * @param {HTMLElement} target - The drop target
+     * @returns {boolean} Whether the user can drop onto this sheet
+     * @private
+     */
+    _canDrop(event, target) {
+        return this.actor.isOwner;
+    }
+
+    /**
+     * Handles the beginning of a drag operation on items
+     * @param {DragEvent} event - The drag event
+     * @param {HTMLElement} target - The target element being dragged
+     * @private
+     */ _onDragStart(event, target) {
+        debug.log('ARSActorSheetV2', '_onDragStart', { event, target });
+
+        // Get item information from the target
+        const itemId = target.dataset.itemId;
+        const item = this.actor.items.get(itemId);
+
+        if (!item) return;
+
+        // Create a structured data format for the drag operation
+        const dragData = {
+            type: 'Item',
+            uuid: item.uuid,
+            id: item.id,
+            actorId: this.actor.id,
+            actorUuid: this.actor.uuid,
+            tokenId: this.actor?.token?.id || null,
+            sceneId: this.actor?.token?.parent?.id || null,
+            data: item.toObject(),
+        };
+
+        // Set data transfer with proper format
+        event.dataTransfer.setData('text/plain', JSON.stringify(dragData));
+
+        // Create a drag preview for better UX
+        const dragImage = new Image();
+        dragImage.src = item.img;
+        dragImage.width = 32;
+        event.dataTransfer.setDragImage(dragImage, 16, 16);
+    }
+    /**
+     * Handle dropping of an item onto the actor sheet
+     * @param {DragEvent} event - The drop event
+     * @private
+     */ async _onDrop(event) {
+        debug.log('ARSActorSheetV2', '_onDrop', { event });
+
+        try {
+            // Get the dropped data
+            const data = JSON.parse(event.dataTransfer.getData('text/plain'));
+
+            // Handle different drop types
+            switch (data.type) {
+                case 'Item':
+                case 'item':
+                    return this._handleItemDrop(data);
+                case 'Memorization':
+                    return this._handleMemorizationDrop(data);
+                case 'ActiveEffect':
+                    return this._handleEffectDrop(data);
+                default:
+                    return super._onDrop(event);
+            }
+        } catch (err) {
+            console.error('Error handling drop event:', err);
+            return super._onDrop(event);
+        }
+    }
+
+    /**
+     * Handle items dropped onto the sheet
+     * @param {Object} data - The drop data
+     * @private
+     */ async _handleItemDrop(data) {
+        debug.log('ARSActorSheetV2', '_handleItemDrop', { data });
+
+        // Get the item from the data
+        const item = await Item.fromDropData(data);
+        if (!item) return false;
+
+        // Determine drop target information
+        let targetContainer = null;
+        const dropTarget = document.elementFromPoint(data.clientX, data.clientY);
+        const containerElement = dropTarget?.closest('.item-container');
+
+        if (containerElement) {
+            const containerId = containerElement.dataset.containerId;
+            if (containerId) {
+                targetContainer = this.actor.items.get(containerId);
+            }
+        }
+
+        // Handle different cases based on source and destination
+        const isSameActor = data.actorId === this.actor.id;
+
+        if (isSameActor) {
+            // Re-organizing items within the same actor
+            if (targetContainer) {
+                // Moving item to a container
+                const sourceItem = this.actor.items.get(data.id);
+                if (sourceItem) {
+                    return this._moveItemToContainer(sourceItem, targetContainer);
+                }
+            } else {
+                // Moving from container to inventory (root level)
+                const sourceItem = this.actor.items.get(data.id);
+                if (sourceItem && sourceItem.system.containerId) {
+                    return this._moveItemFromContainer(sourceItem);
+                }
+            }
+        } else {
+            // Getting items from somewhere else
+            if (targetContainer) {
+                // Creating item directly in a container
+                return this._createItemInContainer(item, targetContainer);
+            } else {
+                // Creating at root level
+                return this._createItemInInventory(item);
+            }
+        }
+
+        return true;
+    }
+
+    /**
+     * Move an item to a container
+     * @param {Item} item - The item to move
+     * @param {Item} container - The target container
+     * @returns {Promise<Item>} The updated item
+     * @private
+     */
+    async _moveItemToContainer(item, container) {
+        // Check if the container can hold this item
+        const canHold = this._containerCanHoldItem(container, item);
+        if (!canHold) {
+            ui.notifications.warn(`${container.name} cannot hold this item.`);
+            return false;
+        }
+
+        // Update the item with the new container ID
+        return item.update({
+            'system.containerId': container.id,
+            'system.location.state': 'container',
+        });
+    }
+
+    /**
+     * Move an item from a container to inventory
+     * @param {Item} item - The item to move
+     * @returns {Promise<Item>} The updated item
+     * @private
+     */
+    async _moveItemFromContainer(item) {
+        return item.update({
+            'system.containerId': null,
+            'system.location.state': 'carried',
+        });
+    }
+
+    /**
+     * Create a new item directly in a container
+     * @param {Item} item - The item to create
+     * @param {Item} container - The target container
+     * @returns {Promise<Item>} The created item
+     * @private
+     */
+    async _createItemInContainer(item, container) {
+        // Check if the container can hold this item
+        const canHold = this._containerCanHoldItem(container, item);
+        if (!canHold) {
+            ui.notifications.warn(`${container.name} cannot hold this item.`);
+            return false;
+        }
+
+        // Create the item with the container ID set
+        const itemData = item.toObject();
+        itemData.system.containerId = container.id;
+        itemData.system.location.state = 'container';
+
+        return this.actor.createEmbeddedDocuments('Item', [itemData]);
+    }
+
+    /**
+     * Create a new item in the inventory (not in a container)
+     * @param {Item} item - The item to create
+     * @returns {Promise<Item>} The created item
+     * @private
+     */
+    async _createItemInInventory(item) {
+        const itemData = item.toObject();
+        itemData.system.containerId = null;
+        itemData.system.location.state = 'carried';
+
+        return this.actor.createEmbeddedDocuments('Item', [itemData]);
+    }
+
+    /**
+     * Check if a container can hold a specific item
+     * @param {Item} container - The container to check
+     * @param {Item} item - The item to check
+     * @returns {boolean} Whether the container can hold the item
+     * @private
+     */
+    _containerCanHoldItem(container, item) {
+        if (!container || container.type !== 'container') return false;
+
+        // Check container capacity
+        const currentWeight = container.system.capacity?.currentWeight || 0;
+        const itemWeight = item.system.weight * (item.system.quantity || 1);
+        const maxWeight = container.system.capacity?.maxWeight || 0;
+
+        if (maxWeight > 0 && currentWeight + itemWeight > maxWeight) return false;
+
+        return true;
+    }
+
+    /**
+     * Handle dropping spell memorization data
+     * @param {Object} data - The drop data
+     * @private
+     */ async _handleMemorizationDrop(data) {
+        debug.log('ARSActorSheetV2', '_handleMemorizationDrop', { data });
+
+        // Implement memorization drop handling
+        // This could be expanded with actual implementation
+        return true;
+    }
+
+    /**
+     * Handle dropping active effects
+     * @param {Object} data - The drop data
+     * @private
+     */ async _handleEffectDrop(data) {
+        debug.log('ARSActorSheetV2', '_handleEffectDrop', { data });
+
+        return this.actor.createEmbeddedDocuments('ActiveEffect', [data.data]);
+    }
+
+    /**
+     * Check if an item can be added to this character
+     * @param {Item} item - The item to check
+     * @returns {boolean} Whether the item can be added
+     */
+    canAddItem(item) {
+        // Add any character-specific item validation logic here
+        // For example, check if the character meets requirements for the item
+        return true;
     }
 }

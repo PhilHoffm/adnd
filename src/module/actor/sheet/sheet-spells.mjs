@@ -21,6 +21,11 @@ export const SpellHelpers = {
                 selector: '.memslot-random-populate-control',
                 handler: (event) => this.randomSpellListPopulation(event, sheet.actor),
             },
+            { selector: '.sync-owned-powers', handler: (event) => this.onSyncPowers(event, sheet.actor) },
+            { selector: '.sync-owned-spells', handler: (event) => this.onSyncSpells(event, sheet.actor) },
+            { selector: '.spellCard-roll', handler: (event) => this.handleSpellCardRoll(sheet, event) },
+            { selector: '.btn-learn-magic', handler: (event) => this.handleLearnMagic(sheet, event) },
+            { selector: '.memorization-controls', handler: (event) => this.handleMemorizationControls(sheet, event) },
         ];
 
         // Register all spell-related event listeners
@@ -30,6 +35,140 @@ export const SpellHelpers = {
             });
         });
     },
+
+    /**
+     * Handle spell card roll events
+     * @param {ARSActorSheetV2} sheet - The sheet instance
+     * @param {Event} event - The triggering event
+     */
+    async handleSpellCardRoll(sheet, event) {
+        event.preventDefault();
+        const itemID = event.currentTarget.closest('.item').dataset.id;
+        let slotIndex,
+            slotType,
+            slotLevel,
+            slotCast = undefined;
+
+        if (event.currentTarget.closest('.memorization-slot')) {
+            slotIndex = event.currentTarget.closest('.memorization-slot').dataset.index;
+            slotType = event.currentTarget.closest('.memorization-slot').dataset.type;
+            slotLevel = event.currentTarget.closest('.memorization-slot').dataset.level;
+            slotCast = true;
+        }
+
+        let data = undefined;
+        let item = sheet.actor.items.get(itemID);
+
+        if (slotType) {
+            if (!item) {
+                item = await utilitiesManager.getItem(itemID);
+            }
+            if (!item) {
+                ui.notifications.error(`Spell item is no longer present in this slot.`);
+                return;
+            } else {
+                data = {
+                    event: event,
+                    slotIndex: slotIndex,
+                    slotType: slotType,
+                    slotLevel: slotLevel,
+                    slotCast: slotCast,
+                    item: item,
+                    sourceActor: sheet.actor,
+                    sourceToken: sheet.token,
+                };
+            }
+        } else {
+            data = {
+                event: event,
+                item: item,
+                sourceActor: sheet.actor,
+                sourceToken: sheet.token,
+            };
+        }
+
+        try {
+            if (!item) {
+                ui.notifications.error('Item not found');
+                return;
+            }
+
+            const rolledInitiative = await utilitiesManager.rollInitiativeWithSpeed(sheet.actor, item);
+            if (!rolledInitiative) {
+                await item._chatRoll(data);
+            }
+        } catch (error) {
+            console.error('Error in handleSpellCardRoll:', error);
+            ui.notifications.error('Failed to process spell roll');
+        }
+    },
+
+    /**
+     * Handle learn magic button events
+     * @param {ARSActorSheetV2} sheet - The sheet instance
+     * @param {Event} event - The triggering event
+     */
+    async handleLearnMagic(sheet, event) {
+        event.stopImmediatePropagation();
+
+        const element = event.currentTarget;
+        const li = element.closest('li');
+        const itemId = li.dataset.id;
+        const rollFormula = 'd100';
+        const rollType = 'descending';
+        const targetValue = sheet.actor.system.abilities.int.chance;
+        const item = await sheet.actor.getEmbeddedDocument('Item', itemId);
+
+        if (!item) {
+            ui.notifications.error('Item not found');
+            return;
+        }
+
+        // Implement learn magic logic
+        // This would be expanded with the actual implementation
+    },
+
+    /**
+     * Handle memorization control events
+     * @param {ARSActorSheetV2} sheet - The sheet instance
+     * @param {Event} event - The triggering event
+     */
+    async handleMemorizationControls(sheet, event) {
+        event.preventDefault();
+        const element = event.currentTarget;
+        const dataset = element.dataset;
+        const actionToPerform = dataset.action;
+        const li = element.closest('li');
+        const type = li.dataset.type;
+        const index = li.dataset.index;
+        const level = li.dataset.level || 0;
+
+        if (actionToPerform) {
+            let memSlots = foundry.utils.deepClone(sheet.actor.system.spellInfo.memorization);
+            let confirmed = false;
+            confirmed = await dialogManager.confirm(`Are you sure you want to ${actionToPerform} this spell?`);
+            switch (actionToPerform) {
+                case 'remove':
+                    memSlots[type][level][index] = {
+                        name: null,
+                        img: null,
+                        id: null,
+                        uuid: null,
+                        cast: false,
+                        level: level,
+                    };
+                    break;
+                case 'toggle':
+                    memSlots[type][level][index].cast = !memSlots[type][level][index].cast;
+                    break;
+            }
+            if (confirmed)
+                await sheet.actor.update({
+                    'system.spellInfo.memorization': memSlots,
+                });
+        }
+    },
+
     /**
      * Randomly choose a spell list for memorization.
      * @param {Actor} actor
