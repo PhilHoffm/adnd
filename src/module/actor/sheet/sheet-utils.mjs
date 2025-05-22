@@ -1,6 +1,6 @@
 import * as SheetEvents from './sheet-events.mjs';
-import * as utilitiesManager from '../../utilities.mjs';
-import * as dialogManager from '../../dialog.mjs';
+import * as utilitiesManager from '../../utilities.js';
+import * as dialogManager from '../../dialog.js';
 
 /**
  * Utility helpers for ARSActorSheetV2 and descendants.
