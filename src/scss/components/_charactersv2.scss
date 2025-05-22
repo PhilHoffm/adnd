@@ -1,12 +1,21 @@
-.character,
+.character-sheetv2 {
+    [data-application-part='main'],
+    [data-application-part='combat'],
+    [data-application-part='psionics'],
+    [data-application-part='effects'],
+    [data-application-part='items'],
+    [data-application-part='proficiencies'],
+    [data-application-part='details'],
+    [data-application-part='description'],
+    [data-application-part='spells'] {
+        overflow-y: auto;
+    }
+}
+
 .character-sheetv2,
-.characterv2,
-.npc,
 .npc-sheetv2,
-.npcv2,
-.lootable,
 .lootable-sheetv2,
-.lootablev2 {
+.merchant-sheetv2 {
     select {
         width: 100%;
         padding-top: 1px;
