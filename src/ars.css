@@ -3514,6 +3514,973 @@ th.npc-data-label {
 }
 
 /* #endregion */
+.character select,
+.npc select,
+.lootable select {
+  width: 100%;
+  padding-top: 1px;
+  padding-bottom: 1px;
+  margin-left: 2px;
+  margin-right: 2px;
+}
+.character .rollable:hover, .character .rollable:focus,
+.npc .rollable:hover,
+.npc .rollable:focus,
+.lootable .rollable:hover,
+.lootable .rollable:focus {
+  cursor: pointer !important;
+}
+.character .rollable *,
+.npc .rollable *,
+.lootable .rollable * {
+  cursor: pointer;
+}
+.character .sheet-header h1.character-name,
+.npc .sheet-header h1.character-name,
+.lootable .sheet-header h1.character-name {
+  width: 100%;
+  height: 100%;
+}
+.character .sheet-header h1.character-name input,
+.npc .sheet-header h1.character-name input,
+.lootable .sheet-header h1.character-name input {
+  width: 95%;
+  height: 100%;
+}
+.character .tab.main,
+.character .tab.attributes,
+.npc .tab.main,
+.npc .tab.attributes,
+.lootable .tab.main,
+.lootable .tab.attributes {
+  text-align: left;
+}
+.character .tab.main .ability-grid-container,
+.character .tab.main .character-main-block,
+.character .tab.attributes .ability-grid-container,
+.character .tab.attributes .character-main-block,
+.npc .tab.main .ability-grid-container,
+.npc .tab.main .character-main-block,
+.npc .tab.attributes .ability-grid-container,
+.npc .tab.attributes .character-main-block,
+.lootable .tab.main .ability-grid-container,
+.lootable .tab.main .character-main-block,
+.lootable .tab.attributes .ability-grid-container,
+.lootable .tab.attributes .character-main-block {
+  padding: 8px;
+}
+.character .tab.main .character-main-block,
+.character .tab.attributes .character-main-block,
+.npc .tab.main .character-main-block,
+.npc .tab.attributes .character-main-block,
+.lootable .tab.main .character-main-block,
+.lootable .tab.attributes .character-main-block {
+  padding: 0px;
+  margin: 0px;
+}
+.character .tab.main .ability-save-grid,
+.character .tab.attributes .ability-save-grid,
+.npc .tab.main .ability-save-grid,
+.npc .tab.attributes .ability-save-grid,
+.lootable .tab.main .ability-save-grid,
+.lootable .tab.attributes .ability-save-grid {
+  display: grid;
+  grid-template-rows: 1fr;
+  grid-template-columns: 1fr 21%;
+  gap: 0px;
+  height: 100%;
+}
+.character .tab.main .ability-tables,
+.character .tab.attributes .ability-tables,
+.npc .tab.main .ability-tables,
+.npc .tab.attributes .ability-tables,
+.lootable .tab.main .ability-tables,
+.lootable .tab.attributes .ability-tables {
+  grid-row-start: 1;
+  grid-column-start: 1;
+  grid-row-end: 2;
+  grid-column-end: 2;
+  margin: 1px;
+  padding: 1px;
+}
+.character .tab.main .save-stats,
+.character .tab.attributes .save-stats,
+.npc .tab.main .save-stats,
+.npc .tab.attributes .save-stats,
+.lootable .tab.main .save-stats,
+.lootable .tab.attributes .save-stats {
+  grid-row-start: 1;
+  grid-column-start: 2;
+  grid-row-end: 2;
+  grid-column-end: 3;
+  margin: 1px;
+  padding: 1px;
+}
+.character .tab.main .save-stats .save-label,
+.character .tab.attributes .save-stats .save-label,
+.npc .tab.main .save-stats .save-label,
+.npc .tab.attributes .save-stats .save-label,
+.lootable .tab.main .save-stats .save-label,
+.lootable .tab.attributes .save-stats .save-label {
+  text-align: center;
+  font-weight: 700;
+  flex-grow: 0;
+  grid-row-start: 1;
+  grid-column-start: 1;
+  grid-row-end: 2;
+  grid-column-end: 2;
+  margin: 1px;
+  padding: 1px;
+}
+.character .tab.main .save-stats .save-value,
+.character .tab.attributes .save-stats .save-value,
+.npc .tab.main .save-stats .save-value,
+.npc .tab.attributes .save-stats .save-value,
+.lootable .tab.main .save-stats .save-value,
+.lootable .tab.attributes .save-stats .save-value {
+  font-weight: normal;
+  text-align: center;
+  border: 2px solid black;
+  border-radius: 12px !important;
+  padding: 2px;
+  grid-row-start: 1;
+  grid-column-start: 2;
+  grid-row-end: 2;
+  grid-column-end: 3;
+  margin: 1px;
+  padding: 1px;
+}
+.character .tab.main .save-box,
+.character .tab.attributes .save-box,
+.npc .tab.main .save-box,
+.npc .tab.attributes .save-box,
+.lootable .tab.main .save-box,
+.lootable .tab.attributes .save-box {
+  display: grid;
+  grid-template-rows: 1fr;
+  grid-template-columns: 1fr 1fr;
+  gap: 0px;
+}
+.character .tab.main .save-box .saves-recalculate,
+.character .tab.attributes .save-box .saves-recalculate,
+.npc .tab.main .save-box .saves-recalculate,
+.npc .tab.attributes .save-box .saves-recalculate,
+.lootable .tab.main .save-box .saves-recalculate,
+.lootable .tab.attributes .save-box .saves-recalculate {
+  text-align: right;
+}
+.character .tab.main .flexcol,
+.character .tab.attributes .flexcol,
+.npc .tab.main .flexcol,
+.npc .tab.attributes .flexcol,
+.lootable .tab.main .flexcol,
+.lootable .tab.attributes .flexcol {
+  padding: 1px;
+}
+.character .tab.main .flexrow,
+.character .tab.attributes .flexrow,
+.npc .tab.main .flexrow,
+.npc .tab.attributes .flexrow,
+.lootable .tab.main .flexrow,
+.lootable .tab.attributes .flexrow {
+  padding: 1px;
+}
+.character .tab.main .resource,
+.character .tab.attributes .resource,
+.npc .tab.main .resource,
+.npc .tab.attributes .resource,
+.lootable .tab.main .resource,
+.lootable .tab.attributes .resource {
+  flex-grow: 2;
+  border-bottom: 1px solid;
+}
+.character .tab.main .resource-input,
+.character .tab.attributes .resource-input,
+.npc .tab.main .resource-input,
+.npc .tab.attributes .resource-input,
+.lootable .tab.main .resource-input,
+.lootable .tab.attributes .resource-input {
+  height: 18px;
+  border: none;
+  border-bottom: 1px solid;
+}
+.character .tab.main label.ability-score,
+.character .tab.attributes label.ability-score,
+.npc .tab.main label.ability-score,
+.npc .tab.attributes label.ability-score,
+.lootable .tab.main label.ability-score,
+.lootable .tab.attributes label.ability-score {
+  font-size: 1.01em;
+}
+.character .tab.main label,
+.character .tab.attributes label,
+.npc .tab.main label,
+.npc .tab.attributes label,
+.lootable .tab.main label,
+.lootable .tab.attributes label {
+  font-size: 0.99em;
+  font-weight: 600;
+}
+.character .tab.main select,
+.character .tab.attributes select,
+.npc .tab.main select,
+.npc .tab.attributes select,
+.lootable .tab.main select,
+.lootable .tab.attributes select {
+  height: 100%;
+}
+.character .tab.main .ability-tables,
+.character .tab.attributes .ability-tables,
+.npc .tab.main .ability-tables,
+.npc .tab.attributes .ability-tables,
+.lootable .tab.main .ability-tables,
+.lootable .tab.attributes .ability-tables {
+  text-align: center;
+}
+.character .tab.main .ability-tables .ability-label,
+.character .tab.attributes .ability-tables .ability-label,
+.npc .tab.main .ability-tables .ability-label,
+.npc .tab.attributes .ability-tables .ability-label,
+.lootable .tab.main .ability-tables .ability-label,
+.lootable .tab.attributes .ability-tables .ability-label {
+  text-transform: uppercase;
+}
+.character .tab.main .ability-tables .ability-score input,
+.character .tab.attributes .ability-tables .ability-score input,
+.npc .tab.main .ability-tables .ability-score input,
+.npc .tab.attributes .ability-tables .ability-score input,
+.lootable .tab.main .ability-tables .ability-score input,
+.lootable .tab.attributes .ability-tables .ability-score input {
+  align-items: center;
+  font-size: 1.4em;
+  width: 38px;
+  padding: 0px;
+}
+.character .tab.main .ability-tables table,
+.character .tab.attributes .ability-tables table,
+.npc .tab.main .ability-tables table,
+.npc .tab.attributes .ability-tables table,
+.lootable .tab.main .ability-tables table,
+.lootable .tab.attributes .ability-tables table {
+  padding: 0px;
+  margin: 0px;
+}
+.character .tab.main .ability-tables tr,
+.character .tab.attributes .ability-tables tr,
+.npc .tab.main .ability-tables tr,
+.npc .tab.attributes .ability-tables tr,
+.lootable .tab.main .ability-tables tr,
+.lootable .tab.attributes .ability-tables tr {
+  border-top: none;
+}
+.character .tab.main .ability-tables .fields,
+.character .tab.attributes .ability-tables .fields,
+.npc .tab.main .ability-tables .fields,
+.npc .tab.attributes .ability-tables .fields,
+.lootable .tab.main .ability-tables .fields,
+.lootable .tab.attributes .ability-tables .fields {
+  padding: 4px;
+  font-size: smaller;
+}
+.character .tab.main .ability-tables th,
+.character .tab.attributes .ability-tables th,
+.npc .tab.main .ability-tables th,
+.npc .tab.attributes .ability-tables th,
+.lootable .tab.main .ability-tables th,
+.lootable .tab.attributes .ability-tables th {
+  padding: 0px;
+  margin: 0px;
+}
+.character .tab.main .ability-tables th .percent,
+.character .tab.attributes .ability-tables th .percent,
+.npc .tab.main .ability-tables th .percent,
+.npc .tab.attributes .ability-tables th .percent,
+.lootable .tab.main .ability-tables th .percent,
+.lootable .tab.attributes .ability-tables th .percent {
+  width: 10%;
+}
+.character .tab.main .ability-tables td,
+.character .tab.attributes .ability-tables td,
+.npc .tab.main .ability-tables td,
+.npc .tab.attributes .ability-tables td,
+.lootable .tab.main .ability-tables td,
+.lootable .tab.attributes .ability-tables td {
+  border: 1px groove black;
+  border-bottom: none;
+  padding: 0px;
+  margin: 0px;
+}
+.character .tab.main .ability-tables td input.percent,
+.character .tab.attributes .ability-tables td input.percent,
+.npc .tab.main .ability-tables td input.percent,
+.npc .tab.attributes .ability-tables td input.percent,
+.lootable .tab.main .ability-tables td input.percent,
+.lootable .tab.attributes .ability-tables td input.percent {
+  border: none;
+  border-bottom: 1px solid;
+  font-weight: 200;
+  width: 40px;
+  padding: 1px;
+}
+.character .tab.main .ability-tables td .percent,
+.character .tab.attributes .ability-tables td .percent,
+.npc .tab.main .ability-tables td .percent,
+.npc .tab.attributes .ability-tables td .percent,
+.lootable .tab.main .ability-tables td .percent,
+.lootable .tab.attributes .ability-tables td .percent {
+  width: 10%;
+}
+.character .weapon-block .noAmmoLeft,
+.npc .weapon-block .noAmmoLeft,
+.lootable .weapon-block .noAmmoLeft {
+  opacity: 0.5;
+}
+.character .combat-stats,
+.npc .combat-stats,
+.lootable .combat-stats {
+  font-size: smaller;
+  padding: 8px;
+  overflow: hidden;
+}
+.character .combat-stats .combat-stats-breakdown .flexrow > div,
+.npc .combat-stats .combat-stats-breakdown .flexrow > div,
+.lootable .combat-stats .combat-stats-breakdown .flexrow > div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.character .combat-stats .combat-stats-breakdown > div > div,
+.npc .combat-stats .combat-stats-breakdown > div > div,
+.lootable .combat-stats .combat-stats-breakdown > div > div {
+  padding: 5px;
+}
+.character .combat-stats .underline,
+.npc .combat-stats .underline,
+.lootable .combat-stats .underline {
+  border-bottom: 1px solid black;
+}
+.character .combat-stats .combat-box,
+.npc .combat-stats .combat-box,
+.lootable .combat-stats .combat-box {
+  height: 100%;
+  justify-content: flex-start;
+  align-items: center;
+}
+.character .combat-stats .armor-icon,
+.character .combat-stats .hp-icon,
+.character .combat-stats .movement-icon,
+.character .combat-stats .thaco-icon,
+.character .combat-stats .sword-icon,
+.character .combat-stats .attacks-icon,
+.npc .combat-stats .armor-icon,
+.npc .combat-stats .hp-icon,
+.npc .combat-stats .movement-icon,
+.npc .combat-stats .thaco-icon,
+.npc .combat-stats .sword-icon,
+.npc .combat-stats .attacks-icon,
+.lootable .combat-stats .armor-icon,
+.lootable .combat-stats .hp-icon,
+.lootable .combat-stats .movement-icon,
+.lootable .combat-stats .thaco-icon,
+.lootable .combat-stats .sword-icon,
+.lootable .combat-stats .attacks-icon {
+  margin-right: 3px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100%;
+}
+.character .combat-stats .armor-icon,
+.npc .combat-stats .armor-icon,
+.lootable .combat-stats .armor-icon {
+  background-image: url("icons/general/shield.webp");
+  background-size: 90%;
+}
+.character .combat-stats .hp-icon,
+.npc .combat-stats .hp-icon,
+.lootable .combat-stats .hp-icon {
+  background-image: url("icons/general/heart2.webp");
+  background-size: 100%;
+}
+.character .combat-stats .movement-icon,
+.npc .combat-stats .movement-icon,
+.lootable .combat-stats .movement-icon {
+  background-image: url("icons/general/leather-boot.webp");
+}
+.character .combat-stats .thaco-icon,
+.npc .combat-stats .thaco-icon,
+.lootable .combat-stats .thaco-icon {
+  background-image: url("icons/general/combat.webp");
+}
+.character .combat-stats .sword-icon,
+.npc .combat-stats .sword-icon,
+.lootable .combat-stats .sword-icon {
+  background-image: url("icons/general/attacks.webp");
+}
+.character .combat-stats .attacks-per-round-stats,
+.npc .combat-stats .attacks-per-round-stats,
+.lootable .combat-stats .attacks-per-round-stats {
+  justify-content: center;
+}
+.character .combat-stats .apr-header,
+.npc .combat-stats .apr-header,
+.lootable .combat-stats .apr-header {
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+.character .combat-stats .apr-tracking-controls,
+.npc .combat-stats .apr-tracking-controls,
+.lootable .combat-stats .apr-tracking-controls {
+  margin-top: 5px;
+  font-weight: 600;
+}
+.character .combat-stats .apr-tracking-controls:hover,
+.npc .combat-stats .apr-tracking-controls:hover,
+.lootable .combat-stats .apr-tracking-controls:hover {
+  transform: scale(1.5);
+  transition: transform 0.25;
+}
+.character .combat-stats .apr-remaining-label,
+.npc .combat-stats .apr-remaining-label,
+.lootable .combat-stats .apr-remaining-label {
+  margin-top: 10px;
+}
+.character .combat-stats .hp-value,
+.character .combat-stats .psp-value,
+.character .combat-stats .psi-discipline,
+.character .combat-stats .psi-closed,
+.character .combat-stats .ac-value,
+.character .combat-stats .movement-value,
+.character .combat-stats .thaco-value,
+.character .combat-stats .apr-value,
+.npc .combat-stats .hp-value,
+.npc .combat-stats .psp-value,
+.npc .combat-stats .psi-discipline,
+.npc .combat-stats .psi-closed,
+.npc .combat-stats .ac-value,
+.npc .combat-stats .movement-value,
+.npc .combat-stats .thaco-value,
+.npc .combat-stats .apr-value,
+.lootable .combat-stats .hp-value,
+.lootable .combat-stats .psp-value,
+.lootable .combat-stats .psi-discipline,
+.lootable .combat-stats .psi-closed,
+.lootable .combat-stats .ac-value,
+.lootable .combat-stats .movement-value,
+.lootable .combat-stats .thaco-value,
+.lootable .combat-stats .apr-value {
+  align-self: center;
+  font-size: 2.5em;
+  font-weight: 600;
+}
+.character .combat-stats .variant,
+.character .combat-stats .hp-value,
+.character .combat-stats .ac-value,
+.character .combat-stats .movement-value,
+.character .combat-stats .thaco-value,
+.character .combat-stats .apr-value,
+.npc .combat-stats .variant,
+.npc .combat-stats .hp-value,
+.npc .combat-stats .ac-value,
+.npc .combat-stats .movement-value,
+.npc .combat-stats .thaco-value,
+.npc .combat-stats .apr-value,
+.lootable .combat-stats .variant,
+.lootable .combat-stats .hp-value,
+.lootable .combat-stats .ac-value,
+.lootable .combat-stats .movement-value,
+.lootable .combat-stats .thaco-value,
+.lootable .combat-stats .apr-value {
+  flex-basis: 20px;
+  flex-grow: 0;
+}
+.character .combat-stats label,
+.npc .combat-stats label,
+.lootable .combat-stats label {
+  text-align: center;
+  margin: 4px;
+  height: 50px;
+  flex-basis: 50px;
+  flex-grow: 0;
+  font-weight: normal;
+}
+.character .combat-stats .combat-value,
+.npc .combat-stats .combat-value,
+.lootable .combat-stats .combat-value {
+  text-align: center;
+  border-bottom: 1px solid black;
+  border-right: 1px solid black;
+  font-weight: normal;
+}
+.character .combat-stats .combat-label,
+.npc .combat-stats .combat-label,
+.lootable .combat-stats .combat-label {
+  padding: 4px;
+  border-right: 1px solid black;
+  font-size: 0.98em;
+  font-weight: 600;
+}
+.character .combat-stats .armor-damage,
+.npc .combat-stats .armor-damage,
+.lootable .combat-stats .armor-damage {
+  margin-top: 3px;
+  padding: 3px;
+}
+.character .combat-stats .armor-damage,
+.character .combat-stats .health-bar,
+.npc .combat-stats .armor-damage,
+.npc .combat-stats .health-bar,
+.lootable .combat-stats .armor-damage,
+.lootable .combat-stats .health-bar {
+  padding-right: 5px;
+}
+.character .actions-block-list .actionGroup.action-list.noCharges,
+.npc .actions-block-list .actionGroup.action-list.noCharges,
+.lootable .actions-block-list .actionGroup.action-list.noCharges {
+  opacity: 0.5;
+}
+.character .combat-bar,
+.npc .combat-bar,
+.lootable .combat-bar {
+  margin-left: auto;
+  font-size: 0.99em;
+}
+.character .combat-bar .combat-value,
+.npc .combat-bar .combat-value,
+.lootable .combat-bar .combat-value {
+  text-align: center;
+  border-bottom: 1px solid black;
+  border-right: 1px solid black;
+}
+.character .combat-bar .combat-label,
+.npc .combat-bar .combat-label,
+.lootable .combat-bar .combat-label {
+  font-weight: 700;
+}
+.character .combat-bar .bar,
+.npc .combat-bar .bar,
+.lootable .combat-bar .bar {
+  margin: 2px;
+  flex-basis: 20px;
+  flex-grow: 0;
+}
+.character .combat-bar .bar-right,
+.npc .combat-bar .bar-right,
+.lootable .combat-bar .bar-right {
+  margin: 2px;
+  margin-left: auto;
+  flex-basis: 20px;
+  flex-grow: 0;
+}
+.character .combat-bar .initiative-block,
+.npc .combat-bar .initiative-block,
+.lootable .combat-bar .initiative-block {
+  margin-left: 5px;
+  flex-basis: 30px;
+  flex-grow: 0;
+}
+.character .combat-bar .initiative-block .roll-initiative,
+.npc .combat-bar .initiative-block .roll-initiative,
+.lootable .combat-bar .initiative-block .roll-initiative {
+  flex-basis: 30px;
+  flex-grow: 0;
+  font-size: 1.09em;
+}
+.character .combat-bar .initiative-block .roll-initiative:hover, .character .combat-bar .initiative-block .roll-initiative:focus,
+.npc .combat-bar .initiative-block .roll-initiative:hover,
+.npc .combat-bar .initiative-block .roll-initiative:focus,
+.lootable .combat-bar .initiative-block .roll-initiative:hover,
+.lootable .combat-bar .initiative-block .roll-initiative:focus {
+  text-shadow: 0 0 8px red;
+  cursor: pointer;
+}
+.character .matrix-block,
+.npc .matrix-block,
+.lootable .matrix-block {
+  text-align: center;
+  font-size: smaller;
+}
+.character .matrix-block .matrix-label,
+.npc .matrix-block .matrix-label,
+.lootable .matrix-block .matrix-label {
+  font-weight: 700;
+}
+.character .matrix-block .matrix-label .ac-label,
+.npc .matrix-block .matrix-label .ac-label,
+.lootable .matrix-block .matrix-label .ac-label {
+  border-bottom: 1px solid black;
+  border-top: 1px solid black;
+  border-right: 1px solid black;
+}
+.character .matrix-block .matrix-label .roll-label,
+.npc .matrix-block .matrix-label .roll-label,
+.lootable .matrix-block .matrix-label .roll-label {
+  border-bottom: 1px solid black;
+  border-right: 1px solid black;
+}
+.character .matrix-block .ac,
+.character .matrix-block .hit,
+.npc .matrix-block .ac,
+.npc .matrix-block .hit,
+.lootable .matrix-block .ac,
+.lootable .matrix-block .hit {
+  padding: 1px;
+}
+.character .matrix-block .ac,
+.npc .matrix-block .ac,
+.lootable .matrix-block .ac {
+  border-top: 1px solid black;
+  border-left: 1px solid black;
+  border-right: 1px solid black;
+}
+.character .matrix-block .hit,
+.npc .matrix-block .hit,
+.lootable .matrix-block .hit {
+  border: 1px solid black;
+}
+.character .matrix-block.flexrow .flexcol:hover,
+.npc .matrix-block.flexrow .flexcol:hover,
+.lootable .matrix-block.flexrow .flexcol:hover {
+  scale: 1.3;
+}
+.character .special-attacks-defenses,
+.npc .special-attacks-defenses,
+.lootable .special-attacks-defenses {
+  padding: 5px;
+}
+.character .tab.items,
+.npc .tab.items,
+.lootable .tab.items {
+  font-size: smaller;
+}
+.character .tab.items .currency .coin-value input.coins,
+.npc .tab.items .currency .coin-value input.coins,
+.lootable .tab.items .currency .coin-value input.coins {
+  border: none;
+  border-bottom: 1px solid black;
+}
+.character .tab.proficiencies,
+.npc .tab.proficiencies,
+.lootable .tab.proficiencies {
+  font-size: smaller;
+}
+.character .tab.details,
+.npc .tab.details,
+.lootable .tab.details {
+  font-size: smaller;
+  text-align: center;
+}
+.character .tab.details .effect-list-types,
+.npc .tab.details .effect-list-types,
+.lootable .tab.details .effect-list-types {
+  border-bottom: 1px groove black;
+}
+.character .tab.details .class-list .inactive,
+.npc .tab.details .class-list .inactive,
+.lootable .tab.details .class-list .inactive {
+  opacity: 0.5;
+}
+.character .tab.details .class-list .class-active,
+.character .tab.details .class-list .class-level,
+.npc .tab.details .class-list .class-active,
+.npc .tab.details .class-list .class-level,
+.lootable .tab.details .class-list .class-active,
+.lootable .tab.details .class-list .class-level {
+  flex: 0 0 40px;
+  flex-grow: 0;
+}
+.character .tab.details .class-list .class-control,
+.npc .tab.details .class-list .class-control,
+.lootable .tab.details .class-list .class-control {
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 8px;
+  padding-right: 8px;
+  margin-right: 2px;
+  font-weight: bold;
+  border: none;
+  border-radius: 30px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+.character .tab.details .class-list .class-control.class-removelevel,
+.npc .tab.details .class-list .class-control.class-removelevel,
+.lootable .tab.details .class-list .class-control.class-removelevel {
+  background-image: linear-gradient(to right, #8a0404 0%, #9e7575 100%);
+}
+.character .tab.details .class-list .class-control.class-addlevel,
+.npc .tab.details .class-list .class-control.class-addlevel,
+.lootable .tab.details .class-list .class-control.class-addlevel {
+  background-image: linear-gradient(to right, #1f8a04 0%, #7d9e75 100%);
+}
+.character .tab.details .class-list .class-control.not-enough-xp,
+.npc .tab.details .class-list .class-control.not-enough-xp,
+.lootable .tab.details .class-list .class-control.not-enough-xp {
+  background-image: linear-gradient(to right, #575757 0%, #bebebe 100%);
+}
+.character .tab.details .class-list .class-addlevel:hover,
+.npc .tab.details .class-list .class-addlevel:hover,
+.lootable .tab.details .class-list .class-addlevel:hover {
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transform: scale(1.1);
+  /* Slightly increases the size */
+  background-image: linear-gradient(to left, #1f8a04 0%, #7d9e75 100%);
+}
+.character .tab.details .class-list .class-removelevel:hover,
+.npc .tab.details .class-list .class-removelevel:hover,
+.lootable .tab.details .class-list .class-removelevel:hover {
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transform: scale(1.1);
+  /* Slightly increases the size */
+}
+.character .tab.details .class-list .class-control.not-enough-xp:hover,
+.npc .tab.details .class-list .class-control.not-enough-xp:hover,
+.lootable .tab.details .class-list .class-control.not-enough-xp:hover {
+  background-image: linear-gradient(to left, #575757 0%, #bebebe 100%);
+}
+.character .tab.description .desc-label,
+.character .tab.description .desc-value,
+.npc .tab.description .desc-label,
+.npc .tab.description .desc-value,
+.lootable .tab.description .desc-label,
+.lootable .tab.description .desc-value {
+  margin-left: 5px;
+  margin-bottom: 5px;
+}
+.character .tab.description .desc-label,
+.npc .tab.description .desc-label,
+.lootable .tab.description .desc-label {
+  flex-basis: 50px;
+  flex-grow: 0;
+  font-weight: 700;
+}
+.character .tab.description .desc-value,
+.npc .tab.description .desc-value,
+.lootable .tab.description .desc-value {
+  flex-grow: 1;
+}
+.character .inventory,
+.npc .inventory,
+.lootable .inventory {
+  min-height: 24px;
+}
+.character .item-location-controls,
+.npc .item-location-controls,
+.lootable .item-location-controls {
+  color: #000;
+  /* Initial color of the icon */
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+.character .item-location-controls:hover,
+.npc .item-location-controls:hover,
+.lootable .item-location-controls:hover {
+  transform: scale(1.5);
+  /* Grow the icon */
+  color: var(--ars_red);
+  /* Change the color of the icon */
+}
+
+.item-damage.text-trunc,
+.item-numatks.text-trunc,
+.item-type.text-trunc {
+  text-align: center;
+}
+
+.items-list.effects-list {
+  text-align: left;
+}
+
+.effect-source {
+  text-align: left;
+}
+
+.item-titles .item,
+.item-list .item {
+  height: 30px !important;
+  line-height: 24px;
+  padding: 1px 0;
+  border-bottom: 1px solid #bbb;
+  border-radius: 6px;
+}
+
+.item-list .ammo-container {
+  margin-left: 10px;
+  margin-bottom: 5px;
+  padding-right: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  overflow: hidden;
+  gap: 1px;
+  /* Spacing between squares */
+  width: 100%;
+}
+.item-list .ammo-label {
+  margin-right: 2px;
+  max-width: 30px;
+  min-width: 30px;
+}
+.item-list .ammo-infinite {
+  font-size: 1.3em;
+}
+.item-list .ammo-square {
+  width: 10px;
+  /* Width of each square */
+  height: 10px;
+  /* Height of each square */
+  border: 1px solid #aaa;
+  /* Border for squares */
+}
+.item-list .ammo-icon {
+  font-size: 10px;
+  /* Small icon size */
+  color: #444;
+  /* Color for available ammo */
+}
+.item-list .daily-provisions-rest {
+  padding: 2px;
+}
+.item-list .item-provision {
+  /* Start gradient when quantity is less than 7 */
+  /* Solid red for zero quantity */
+}
+.item-list .item-provision .item-quantity-bar-container {
+  font-size: 0.85em;
+  border-radius: 3px;
+  width: 100%;
+  overflow: hidden;
+  /* Ensure the gradient doesn't spill out */
+}
+.item-list .item-provision .item-quantity-bar {
+  height: 10px;
+  border-radius: 3px;
+  transition: width 0.3s ease, background 0.3s ease;
+  max-width: 100%;
+  /* Solid green for high quantity */
+  background-color: #4caf50;
+  display: flex;
+  /* Make this a flex container too */
+  justify-content: center;
+  /* Center content horizontally */
+  align-items: center;
+  /* Center content vertically */
+  font-weight: bold;
+}
+.item-list .item-provision .item-quantity-bar[data-quantity="6"],
+.item-list .item-provision .item-quantity-bar[data-quantity="5"] {
+  background: linear-gradient(to right, #f44336, #ffeb3b, #4caf50);
+}
+.item-list .item-provision .item-quantity-bar[data-quantity="4"],
+.item-list .item-provision .item-quantity-bar[data-quantity="3"],
+.item-list .item-provision .item-quantity-bar[data-quantity="2"] {
+  background: linear-gradient(to right, #f44336, #ffeb3b);
+}
+.item-list .item-provision .item-quantity-bar[data-quantity="1"],
+.item-list .item-provision .item-quantity-bar[data-quantity="0"] {
+  background: #f44336;
+}
+.item-list .item-provision .item-quantity-bar[data-quantity="0"] {
+  background-color: #f44336;
+}
+.item-list .item-entry.quantityZero {
+  opacity: 0.35;
+}
+
+.carried-weight.actor-titles.flexrow {
+  height: 30px;
+  display: flex;
+  align-content: center;
+  border-radius: 6px;
+}
+
+.general-header .fas.fa-plus,
+.general-header .sync-owned-spells {
+  float: right;
+  margin-right: 10px;
+  margin-top: 1px;
+}
+
+.general-header .build-spellbook-from-memorized {
+  float: right;
+  margin-right: 10px;
+  margin-top: 1px;
+}
+
+.general-header .memslot-random-populate-control {
+  float: right;
+  margin-right: 10px;
+  margin-top: 1px;
+}
+
+/* #region advanced search and filtering */
+/* toggle search panel */
+.btn_toggle_search {
+  padding-left: 10px;
+}
+
+.ars_clps_on .btn_toggle_search,
+.ars_clps_on .btn_select_all,
+.ars_clps_on .btn_expand_all {
+  display: none;
+}
+
+/* search control generic class */
+.adv_search_control {
+  float: left !important;
+  width: 170px !important;
+  border-radius: 6px !important;
+}
+
+/* advanced search/filtering panel */
+.pnl_search_controls {
+  overflow: hidden;
+  max-height: 30px;
+  margin-bottom: 0px;
+  transition: height;
+  height: 0;
+  transition: height 0.2s ease-in-out;
+}
+
+.pnl_search_controls.open {
+  height: 30px;
+}
+
+/*#endregion*/
+/* #region generic collapsible system */
+.ars_clps {
+  padding-left: 5px;
+}
+
+.ars_clps:before {
+  font-family: "Font Awesome 6 Pro";
+  content: "\f0d7";
+  font-weight: 900;
+  font-size: 1.1em;
+  margin-right: 5px;
+}
+
+.ars_clps.ars_clps_on:before {
+  content: "\f0da";
+}
+
+.ars_clps_container {
+  display: block;
+}
+
+.ars_clps.ars_clps_on + .ars_clps_container {
+  display: none !important;
+}
+
+/* #endregion */
+/* #region misc */
+.prof-details > div {
+  padding: 5px;
+  border-radius: 8px;
+  border: 2px groove var(--color-border-light-highlight);
+}
+
+/* #endregion */
 .rolledTotal .dice-tooltip {
   display: none;
 }

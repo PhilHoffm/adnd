@@ -25,6 +25,7 @@ import { InventoryHelpers } from './sheet/sheet-inventory.mjs';
 import { SpellHelpers } from './sheet/sheet-spells.mjs';
 import { PsionicsHelpers } from './sheet/sheet-psionics.mjs';
 import { SheetUtils } from './sheet/sheet-utils.mjs';
+import { ProvisionHelpers } from './sheet/sheet-provisions.mjs';
 import * as SheetEvents from './sheet/sheet-events.mjs';
 
 const { HandlebarsApplicationMixin, DocumentSheetV2 } = foundry.applications.api;
@@ -50,8 +51,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         console.log('ARSActorSheetV2 _onFirstRender', { context, options });
         await super._onFirstRender(context, options);
 
-        const html = $(this.element);
-        this.initializeCollapseables(html);
+        this.initializeCollapseables(this.element);
     }
 
     async _prepareContext(options) {
@@ -59,26 +59,24 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         this._superPrepareContext = super._prepareContext.bind(this);
         return prepareContext(this, options);
     }
-
     /** @override */ async _onRender(context, options) {
         await super._onRender(context, options);
-        const html = $(this.element);
-        this.html = html;
-        // Store native DOM element for modern API usage
+        // Use native DOM element directly instead of jQuery
         const rootElement = this.element;
 
-        SheetUtils.disableOverriddenFields(html, this.actor);
-        InventoryHelpers.attachDragHandlers(this, html);
+        SheetUtils.disableOverriddenFields(rootElement, this.actor);
+        InventoryHelpers.attachDragHandlers(this, rootElement);
 
         // Register all standard event handlers via SheetEvents module
-        // This handles most of the common event registrations        SheetEvents.registerSheetEvents(this, html);
+        // This handles most of the common event registrations
+        SheetEvents.registerSheetEvents(this, rootElement);
 
         // #region controls - only add event handlers that are not covered by SheetEvents.registerSheetEvents
 
         let actor = this.actor; // These are specialized handlers that aren't in SheetEvents
         rootElement.querySelectorAll('.btn_expand_all').forEach((button) => {
             button.addEventListener('click', (event) => {
-                const containers = Array.from(html[0].querySelectorAll('.item-list.inventory .container-collapse'));
+                const containers = Array.from(rootElement.querySelectorAll('.item-list.inventory .container-collapse'));
                 const open = containers[0]?.style.display === 'none';
                 containers.forEach((container) => {
                     container.style.display = open ? 'block' : 'none';
@@ -88,7 +86,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         });
         rootElement.querySelectorAll('.btn_select_all').forEach((button) => {
             button.addEventListener('click', (event) => {
-                const items = Array.from(html[0].querySelectorAll('.item-list.inventory .item.item-entry'));
+                const items = Array.from(rootElement.querySelectorAll('.item-list.inventory .item.item-entry'));
                 const unselect = items[0]?.classList.contains('item-row-selection-highlight');
                 this.bulkItemSelection = [];
                 if (unselect) items.forEach((item) => item.classList.remove('item-row-selection-highlight'));
@@ -141,13 +139,8 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
                     );
                 }
             });
-        });
-        rootElement.querySelectorAll('.create-action-lists').forEach((button) => {
-            button.addEventListener('click', (event) => SpellHelpers.createNPCActionList(this, event));
-        });
-        rootElement.querySelectorAll('.create-spell-lists').forEach((button) => {
-            button.addEventListener('click', (event) => SpellHelpers.createNPCSpellList(this, event));
-        });
+        }); // Register all spell-related event handlers
+        SpellHelpers.registerSpellHandlers(this, rootElement);
         rootElement.querySelectorAll('.generate-random-name').forEach((button) => {
             button.addEventListener('click', (event) => {
                 const element = event.currentTarget;
@@ -226,7 +219,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
                     }
                 } else {
                     // Default image click logic
-                    SheetEvents.onItemImageClicked(this, event, html);
+                    SheetEvents.onItemImageClicked(this, event, this.element);
                 }
             });
         });
@@ -244,8 +237,6 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
                 const item = this.actor.getEmbeddedDocument('Item', li.dataset.id);
                 const editable = isControlActive();
 
-                console.log('actor-sheet.js item-view', { element, editable });
-
                 if (!item) {
                     ui.notifications.error(`Item cannot be found in inventory.`);
                     return;
@@ -254,55 +245,8 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
                     editable: editable,
                 });
             });
-        });
-        rootElement.querySelectorAll('.item-provisions-delete').forEach((btn) => {
-            btn.addEventListener('click', async (event) => {
-                const element = event.currentTarget;
-                const li = element.closest('li');
-                const type = li.dataset.type;
-
-                if (type) {
-                    if (await dialogManager.confirm(`Remove daily ${type} item`, 'Confirm')) {
-                        await this.actor.update({
-                            [`system.details.provisions.${type}`]: null,
-                        });
-                        console.log('');
-                    }
-                }
-            });
-        });
-        rootElement.querySelectorAll('.item-provisions-edit').forEach((btn) => {
-            btn.addEventListener('click', (event) => {
-                const element = event.currentTarget;
-                const li = element.closest('li');
-                const item = this.actor.getEmbeddedDocument('Item', li.dataset.id);
-                if (!item) {
-                    ui.notifications.error(`Item cannot be found in inventory.`);
-                    return;
-                }
-                item.sheet.render(true);
-            });
-        });
-        rootElement.querySelectorAll('.item-provisions-select').forEach((btn) => {
-            btn.addEventListener('click', async (event) => {
-                const element = event.currentTarget;
-                const type = element.dataset.type;
-
-                if (type) {
-                    const itemId = await dialogManager.getInventoryItem(this.actor, `Select ${type}`, `${type} Item`, {
-                        inventory: this.actor.provisions,
-                    });
-                    const item = this.actor.getEmbeddedDocument('Item', itemId);
-                    if (item) {
-                        this.actor.update({
-                            [`system.details.provisions.${type}`]: item.id,
-                        });
-                    } else {
-                        ui.notifications.error(`'${type}' was not selected`);
-                    }
-                }
-            });
-        });
+        }); // Register provision-related event handlers
+        ProvisionHelpers.registerProvisionHandlers(this, rootElement);
         rootElement.querySelectorAll('.item-view').forEach((btn) => {
             btn.addEventListener('click', async (ev) => {
                 const li = ev.currentTarget.closest('.item');
@@ -313,35 +257,28 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
                 }
                 item.sheet.render(true);
             });
-        });
+        }); // Setup inventory search and filtering functionality
+        const setupSearchAndFilter = () => {
+            const filterSelect = rootElement.querySelector('.sel_inventory_filter');
+            const searchInput = rootElement.querySelector('.txt_inventory_search');
 
-        rootElement.querySelectorAll('.memorized-spellbook').forEach((button) => {
-            button.addEventListener('click', (event) => SpellHelpers.buildSpellbookFromActor(this, event));
-        });
-
-        rootElement.querySelectorAll('.memslot-random-populate-control').forEach((btn) => {
-            btn.addEventListener('click', (event) => SpellHelpers.randomSpellListPopulation(event, this.actor));
-        });
-
-        rootElement.querySelectorAll('.sel_inventory_filter').forEach((select) => {
-            select.addEventListener('change', function () {
-                const filter = this.value;
+            const updateSearch = () => {
+                const filter = filterSelect?.value || '';
+                const searchQuery = searchInput?.value || '';
                 utilitiesManager.filterHelper(rootElement, filter);
-                // Simulate keyup by calling the search function directly
-                const searchEvent = new Event('keyup');
-                rootElement.querySelectorAll('.txt_inventory_search').forEach((input) => input.dispatchEvent(searchEvent));
-            });
-        });
+                utilitiesManager.searchHelper(rootElement, searchQuery, filter);
+            };
 
-        rootElement.querySelectorAll('.txt_inventory_search').forEach((input) => {
-            input.addEventListener('keyup', function () {
-                const searchQuery = this.value;
-                // Assuming there's only one selFilter, get its value
-                const filterElements = rootElement.querySelectorAll('.sel_inventory_filter');
-                const filter = filterElements.length > 0 ? filterElements[0].value : '';
-                utilitiesManager.searchHelper(html, searchQuery, filter);
+            rootElement.querySelectorAll('.sel_inventory_filter').forEach((select) => {
+                select.addEventListener('change', updateSearch);
             });
-        });
+
+            rootElement.querySelectorAll('.txt_inventory_search').forEach((input) => {
+                input.addEventListener('keyup', updateSearch);
+            });
+        };
+
+        setupSearchAndFilter();
 
         // #endregion        // owner specific listeners - only register context menus here as SheetEvents handles the rest
         if (this.actor.isOwner) {

@@ -1,11 +1,35 @@
 import * as dialogManager from '../../dialog.js';
 import * as utilitiesManager from '../../utilities.js';
-import { isControlActive } from '../../utils.js';
+import { isControlActive } from '../../utilities.js';
 
 /**
  * Spell and memorization logic for ARSActorSheetV2 and descendants.
  */
 export const SpellHelpers = {
+    /**
+     * Register spell-related event handlers
+     * @param {ARSActorSheetV2} sheet - The sheet instance
+     * @param {HTMLElement} rootElement - The sheet's root element
+     */
+    registerSpellHandlers(sheet, rootElement) {
+        // Map of spell-related selector and handler pairs
+        const spellControls = [
+            { selector: '.create-action-lists', handler: (event) => this.createNPCActionList(sheet, event) },
+            { selector: '.create-spell-lists', handler: (event) => this.createNPCSpellList(sheet, event) },
+            { selector: '.memorized-spellbook', handler: (event) => this.buildSpellbookFromActor(sheet, event) },
+            {
+                selector: '.memslot-random-populate-control',
+                handler: (event) => this.randomSpellListPopulation(event, sheet.actor),
+            },
+        ];
+
+        // Register all spell-related event listeners
+        spellControls.forEach((control) => {
+            rootElement.querySelectorAll(control.selector).forEach((button) => {
+                button.addEventListener('click', control.handler);
+            });
+        });
+    },
     /**
      * Randomly choose a spell list for memorization.
      * @param {Actor} actor

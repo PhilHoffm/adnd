@@ -262,11 +262,9 @@ function registerCommonEvents(sheet, rootElement) {
 
     rootElement.querySelectorAll('.sync-owned-spells').forEach((button) => {
         button.addEventListener('click', (event) => SpellHelpers.onSyncSpells(event, actor));
-    });
-
-    // Weapon metal controls
+    }); // Weapon metal controls
     rootElement.querySelectorAll('.weapon-metal-controls').forEach((control) => {
-        button.addEventListener('click', (event) => manageWeaponMetals(sheet, event));
+        control.addEventListener('click', (event) => manageWeaponMetals(sheet, event));
     });
 }
 
@@ -568,13 +566,22 @@ export async function toggleItemIdentification(sheet, event) {
         item.update({ 'system.attributes.identified': !oldValue });
 }
 
-export async function onItemImageClicked(sheet, event, html) {
-    let parentData = event.currentTarget.parentElement.dataset;
-    if (parentData.type == 'container') {
+export async function onItemImageClicked(sheet, event, rootElement) {
+    const parentElement = event.currentTarget.parentElement;
+    const parentData = parentElement?.dataset;
+
+    if (parentData?.type === 'container') {
         const rootHtml = event.currentTarget.closest('.app');
-        const containerExpand = html.querySelector(`#inventory-container-expand-${parentData.itemId}`);
-        const containerId = containerExpand ? containerExpand.getAttribute('data-container-id') : null;
-        if (containerId) sheet.toggleInventoryCollapseable(rootHtml, containerId);
+        const itemId = parentData.itemId;
+        const containerExpandId = `inventory-container-expand-${itemId}`;
+        const containerExpand = rootElement.querySelector(`#${containerExpandId}`);
+
+        if (containerExpand) {
+            const containerId = containerExpand.dataset.containerId;
+            if (containerId) {
+                sheet.toggleInventoryCollapseable(rootHtml, containerId);
+            }
+        }
     }
 }
 
