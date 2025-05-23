@@ -1,0 +1,60 @@
+{{ log "abilityScore-block2.hbs this"  this}}
+{{!-- ability scores --}}
+<fieldset class="border-top ability-tablesv2">
+    <legend>{{ localize "ARS.abilities" }}</legend>
+    <table>
+        {{#each system.abilities as |ability key|}}
+            {{log "abilityScore-block2.hbs ability" ability}}
+            {{log "abilityScore-block2.hbs key" key}}
+            <tr
+                class="ability-score-row-{{key}}{{#if (and (not @root.config.settings.useComeliness) (eq key 'com'))}} comeliness-disabled{{/if}}">
+                <td>
+                    <div class="ability-label {{key}}">
+                        <label for="system.abilities.{{key}}.value" class="ability-score rollable ability-check"
+                            data-roll="d20" data-target="{{ability.value}}"
+                            data-ability-type="{{ localize (concat "ARS.abilityTypesAbbr." key) }}"
+                            data-label="{{ localize (concat "ARS.abilityTypes." key) }}">{{ localize (concat "ARS.abilityTypesAbbr." key) }}
+                        </label>
+                    </div>
+
+                    <div class="ability-score">
+                        <input type="number" name="system.abilities.{{key}}.value" value="{{ability.value}}"
+                            data-dtype="Number" />
+                    </div>
+                </td>
+
+                <td>
+                    <table class="fields">
+                        <tr class="table-headers">
+                            <th class="percent {{key}}">
+                                <label>{{localize "ARS.abilityFields.all.percent.label"}}</label>
+                            </th>
+
+                            {{#each ability.fields as | field fkey|}}
+                                <th class="{{fkey}}{{#includes fkey 'bendbars||open||survival||shock||chance'}} ability-skill-check rollable{{/includes}}"
+                                    data-field="{{fkey}}" data-value={{field.value}}>
+                                    <label>{{localize field.label}}</label>
+                                </th>
+                            {{/each}}
+                        </tr>
+                        <tr>
+                            <td class="percent {{key}}">
+                                <input class="percent" type="number" name="system.abilities.{{key}}.percent"
+                                    value="{{ability.percent}}" data-dtype="Number" />
+                            </td>
+
+                            {{#each ability.fields as | field fkey|}}
+                                <td class="{{fkey}}{{#includes fkey 'bendbars||open||survival||shock||chance'}} ability-skill-check rollable{{/includes}}"
+                                    data-field="{{fkey}}" data-value={{field.value}}
+                                    {{#ifeq key 'com' }}title="{{getComeliness ability.value}}" {{/ifeq}}>
+                                    <label>{{field.value}}</label>
+                                </td>
+                            {{/each}}
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        {{/each}}
+    </table>
+</fieldset>
+{{!-- end ability scores --}}

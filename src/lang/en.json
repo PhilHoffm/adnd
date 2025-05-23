@@ -78,6 +78,16 @@
             "com": "Comeliness",
             "comabbr": "Com"
         },
+        "abilityTypesAbbr": {
+            "cha": "Cha",
+            "con": "Con",
+            "dex": "Dex",
+            "int": "Int",
+            "none": "None",
+            "str": "Str",
+            "wis": "Wis",
+            "com": "Com"
+        },
         "actions": {
             "visibility": "Visibility",
             "abilityTypes": {

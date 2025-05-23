@@ -12,6 +12,9 @@ export const preloadTemplates = async function () {
         'systems/ars/templates/actor/parts/description.hbs',
         'systems/ars/templates/actor/parts/abilityScore-block.hbs',
         'systems/ars/templates/actor/parts/save-block.hbs',
+
+        'systems/ars/templates/actor/parts/abilityScore-blockv2.hbs',
+        'systems/ars/templates/actor/parts/save-blockv2.hbs',
         'systems/ars/templates/actor/parts/inventoryList-Sorted-block.hbs',
         'systems/ars/templates/actor/parts/inventoryList-item.hbs',
 

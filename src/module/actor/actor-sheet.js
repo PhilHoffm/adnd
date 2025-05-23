@@ -576,7 +576,7 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
         return super.title;
     }
 
-    /* -------------------------------------------- */
+    // /* -------------------------------------------- */
 
     /**
      *
@@ -2583,7 +2583,6 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
             $(value).toggleClass('hidden');
         });
     }
-
 
     /**
      *

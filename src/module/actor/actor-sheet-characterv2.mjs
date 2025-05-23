@@ -25,7 +25,7 @@ export class ARSCharacterSheetV2 extends ARSActorSheetV2 {
     static PARTS = {
         header: { template: 'systems/ars/templates/actor/character-header-sheetv2.hbs' },
         navbar: { template: 'templates/generic/tab-navigation.hbs' },
-        combatheader: { template: 'systems/ars/templates/actor/actor-combat-sheetv2.hbs' },
+        combatheader: { template: 'systems/ars/templates/actor/actor-combat-header-sheetv2.hbs' },
 
         main: { template: 'systems/ars/templates/actor/tabs/actor-maintab-sheetv2.hbs', scrollable: ['scrollable'] },
         combat: { template: 'systems/ars/templates/actor/tabs/actor-combattab-sheetv2.hbs', scrollable: ['scrollable'] },

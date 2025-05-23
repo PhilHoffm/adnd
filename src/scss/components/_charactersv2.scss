@@ -10,6 +10,68 @@
     [data-application-part='spells'] {
         overflow-y: auto;
     }
+
+    .profile-img {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        border: 1px solid #000;
+        border-radius: 4px;
+        margin-right: 8px;
+        flex: 0 0 auto;
+    }
+
+    .sheet-header {
+        display: flex;
+        padding: 5px;
+        height: auto;
+
+        .header-left {
+            flex: 0 0 auto;
+            margin-right: 10px;
+
+            .profile-img {
+                width: 60px;
+                height: 60px;
+                object-fit: cover;
+                border: 1px solid #000;
+                border-radius: 4px;
+            }
+        }
+
+        .header-right {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+
+            .name-container {
+                input {
+                    width: 100%;
+                    font-size: 1.5em;
+                    margin-bottom: 5px;
+                    height: 36px;
+                }
+            }
+
+            .help-character-sheet {
+                display: flex;
+                justify-content: flex-end;
+                gap: 10px;
+
+                a {
+                    border: none;
+
+                    &.content-link {
+                        flex: 0 0 auto;
+                    }
+
+                    &.clone-button {
+                        flex: 0 0 auto;
+                    }
+                }
+            }
+        }
+    }
 }
 
 .character-sheetv2,
@@ -78,7 +140,7 @@
             gap: 0px;
             height: 100%;
         }
-        .ability-tables {
+        .ability-tablesv2 {
             grid-row-start: 1;
             grid-column-start: 1;
 
@@ -87,7 +149,7 @@
             margin: 1px;
             padding: 1px;
         }
-        .save-stats {
+        .save-statsv2 {
             grid-row-start: 1;
             grid-column-start: 2;
 
@@ -166,7 +228,7 @@
             height: 100%;
         }
 
-        .ability-tables {
+        .ability-tablesv2 {
             text-align: center;
 
             .ability-label {
@@ -234,28 +296,7 @@
         padding: 0.5rem;
 
         .sheetv2-combat-stats {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 0.25rem;
-            margin-bottom: 0.5rem;
-
-            .stat-block {
-                background: rgba(255, 255, 255, 0.1);
-                border-radius: 3px;
-                padding: 0.25rem;
-                text-align: center;
-
-                .stat-label {
-                    font-size: 0.8rem;
-                    color: var(--color-text-dark-secondary);
-                    text-transform: uppercase;
-                }
-
-                .stat-value {
-                    font-size: 1.2rem;
-                    font-weight: bold;
-                }
-            }
+            display: block; // Changed from grid to block to avoid conflicts
         }
     }
 
@@ -265,139 +306,6 @@
         }
     }
 
-    .combat-stats {
-        font-size: smaller;
-        padding: 8px;
-        overflow: hidden;
-
-        .combat-stats-breakdown .flexrow > div {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-        .combat-stats-breakdown > div > div {
-            padding: 5px;
-        }
-
-        .underline {
-            border-bottom: 1px solid black;
-        }
-
-        .combat-box {
-            height: 100%;
-            justify-content: flex-start;
-            align-items: center;
-        }
-
-        .armor-icon,
-        .hp-icon,
-        .movement-icon,
-        .thaco-icon,
-        .sword-icon,
-        .attacks-icon {
-            margin-right: 3px;
-            background-position: center;
-            background-repeat: no-repeat;
-            // height:100%;
-            // background-size: 70px 55px;
-            background-size: 100%;
-        }
-        .armor-icon {
-            background-image: url('icons/general/shield.webp');
-            // background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)), url("icons/general/shield.webp");
-            background-size: 90%;
-        }
-        .hp-icon {
-            background-image: url('icons/general/heart2.webp');
-            background-size: 100%;
-        }
-        .movement-icon {
-            // background-size: 36px 47px;
-            background-image: url('icons/general/leather-boot.webp');
-        }
-        .thaco-icon {
-            background-image: url('icons/general/combat.webp');
-        }
-        .sword-icon {
-            background-image: url('icons/general/attacks.webp');
-        }
-
-        .attacks-per-round-stats {
-            justify-content: center;
-        }
-
-        .apr-header {
-            align-items: center;
-            justify-content: center;
-            font-weight: 800;
-        }
-
-        .apr-tracking-controls {
-            margin-top: 5px;
-            font-weight: 600;
-        }
-
-        .apr-tracking-controls:hover {
-            transform: scale(1.5);
-            transition: transform 0.25;
-        }
-
-        .apr-remaining-label {
-            margin-top: 10px;
-        }
-
-        .hp-value,
-        .psp-value,
-        .psi-discipline,
-        .psi-closed,
-        .ac-value,
-        .movement-value,
-        .thaco-value,
-        .apr-value {
-            align-self: center;
-            font-size: 2.5em;
-            font-weight: 600;
-        }
-        .variant,
-        .hp-value,
-        .ac-value,
-        .movement-value,
-        .thaco-value,
-        .apr-value {
-            flex-basis: 20px;
-            flex-grow: 0;
-        }
-        label {
-            text-align: center;
-            margin: 4px;
-            height: 50px;
-            flex-basis: 50px;
-            flex-grow: 0;
-            font-weight: normal;
-        }
-        .combat-value {
-            text-align: center;
-            border-bottom: 1px solid black;
-            border-right: 1px solid black;
-            font-weight: normal;
-        }
-        .combat-label {
-            padding: 4px;
-            border-right: 1px solid black;
-            font-size: 0.98em;
-            font-weight: 600;
-        }
-
-        .armor-damage {
-            margin-top: 3px;
-            padding: 3px;
-        }
-
-        .armor-damage,
-        .health-bar {
-            padding-right: 5px;
-        }
-    }
     .actions-block-list {
         .actionGroup.action-list.noCharges {
             opacity: 0.5;
@@ -626,31 +534,6 @@
             margin-bottom: 0.5rem;
         }
 
-        .sheetv2-combat-stats {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 0.5rem;
-            margin-bottom: 0.5rem;
-
-            .combat-stat {
-                text-align: center;
-                border-radius: 3px;
-                padding: 0.3rem;
-                background-color: rgba(0, 0, 0, 0.1);
-
-                .stat-label {
-                    font-size: 0.8rem;
-                    font-weight: bold;
-                    margin-bottom: 0.2rem;
-                }
-
-                .stat-value {
-                    font-size: 1.2rem;
-                    font-weight: normal;
-                }
-            }
-        }
-
         .item-row-selection-highlight {
             background-color: rgba(0, 128, 255, 0.2) !important;
             box-shadow: 0 0 0 1px #0080ff !important;
@@ -776,19 +659,6 @@
 
     .rollable:hover {
         text-shadow: 0 0 8px var(--color-shadow-primary);
-    }
-}
-
-.sheetv2-combat-stats {
-    max-height: 120px;
-    font-weight: bolder;
-    font-size: 1em;
-    margin-bottom: 5px;
-    padding: 5px;
-
-    .combat-box {
-        height: 100px;
-        box-sizing: border-box;
     }
 }
 

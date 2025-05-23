@@ -2,21 +2,6 @@ import { ViewState } from '../../viewstate.js';
 import { prepareActiveEffectCategories } from '../../effect/effects.js';
 import { ARS } from '../../config.js';
 
-/**
- * Prepare ability and save labels for the context.
- * @param {object} context
- * @param {Actor} actor
- */
-export function prepareAbilityAndSaveLabels(context, actor) {
-    context.abilityLabels = {};
-    context.saveLabels = {};
-    for (const [key, value] of Object.entries(actor.system.abilities)) {
-        context.abilityLabels[key] = game.i18n.localize(CONFIG.ARS.abilityTypes[key] || key);
-    }
-    for (const [key, value] of Object.entries(actor.system.saves)) {
-        context.saveLabels[key] = game.i18n.localize(CONFIG.ARS.saves[key] || key);
-    }
-}
 
 /**
  * Prepare weapon proficiency indicator for the context.
@@ -64,6 +49,7 @@ export async function prepareContext(sheet, options) {
 
     const context = {
         ...superData,
+        ARS:ARS,
         isDM: game.user.isDM,
         isGM: game.user.isGM,
         variant,
@@ -88,7 +74,6 @@ export async function prepareContext(sheet, options) {
     };
 
     if (sheet.actor.isOwner) {
-        prepareAbilityAndSaveLabels(context, sheet.actor);
         prepareWeaponProficiencyIndicator(context, sheet.actor);
         hitTable(context, sheet.actor);
     }

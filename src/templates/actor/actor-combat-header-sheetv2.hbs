@@ -1,9 +1,7 @@
-<div class="combat-stats container-border sheetv2-combat-stats characterv2-combat-stats">
-
+<div class="combat-statsv2 container-border sheetv2-combat-stats characterv2-combat-stats">
     <div class="flexrow combat-box sheetv2-combat-box">
         {{!-- armor class --}}
-        <div class="flexrow stat-container sheetv2-stat-container"
-            style="border-right: 1px solid black; min-width: 169px;">
+        <div class="combat-stat-section armor-class-section">
             <label class="armor-icon sheetv2-armor-icon" data-tooltip="{{actor.system.armorClass.tooltip}}">
                 <div>{{ localize 'ARS.armorclass' }}</div>
                 <div class="ac-value sheetv2-ac-value">{{#if @root.config.settings.useAscendingAC}}{{math 20 "-"
@@ -25,9 +23,9 @@
                 {{!-- only show when armor damage is enabled AND the value is defined --}}
                 {{#if (and @root.config.settings.useArmorDamage actor.system.armorClass.armorDamage)}}
                     <div class="flexrow armor-damage sheetv2-armor-damage">
-                        <div id="progress-container" class="sheetv2-progress-container"
+                        <div class="progress-container sheetv2-progress-container"
                             data-tooltip="{{actor.system.armorClass.armorDamageTooltip}}">
-                            <div id="progress-bar" class="sheetv2-progress-bar"
+                            <div class="progress-bar sheetv2-progress-bar"
                                 style="{{#if actor.system.armorClass.armorDamage}}{{progressBar actor.system.armorClass.protectionPoints actor.system.armorClass.protectionPointsMax}}{{/if}}">
                             </div>
                         </div>
@@ -37,10 +35,9 @@
         </div>
 
         {{!-- hit points --}}
-        <div class="flexrow stat-container sheetv2-stat-container"
-            style="border-right: 1px solid black; min-width: 169px;">
+        <div class="combat-stat-section hitpoints-section">
             <label class="hp-icon sheetv2-hp-icon">
-                <div style="padding-top: 1em" data-tooltip="{{localize 'ARS.hitpoints'}}">{{ localize 'ARS.hp' }}</div>
+                <div class="hp-label" data-tooltip="{{localize 'ARS.hitpoints'}}">{{ localize 'ARS.hp' }}</div>
                 <div class="hp-value sheetv2-hp-value">{{actor.system.attributes.hp.value}}</div>
             </label>
 
@@ -54,9 +51,9 @@
                     <div>{{actor.system.attributes.hp.value}}</div>
                 </div>
                 <div class="flexrow health-bar sheetv2-health-bar">
-                    <div id="progress-container" class="sheetv2-progress-container"
+                    <div class="progress-container sheetv2-progress-container"
                         data-tooltip="Health {{percentage actor.system.attributes.hp.value actor.system.attributes.hp.max}}%">
-                        <div id="progress-bar" class="sheetv2-progress-bar"
+                        <div class="progress-bar sheetv2-progress-bar"
                             style="{{progressBar actor.system.attributes.hp.value actor.system.attributes.hp.max}}">
                         </div>
                     </div>
@@ -65,9 +62,8 @@
         </div>
 
         {{!-- movement speeds --}}
-        <div class="flexrow stat-container sheetv2-stat-container"
-            style="border-right: 1px solid black; min-width: 128px;">
-            <label style="padding-top:1.01em;" class="movement-icon sheetv2-movement-icon">
+        <div class="combat-stat-section movement-section">
+            <label class="movement-icon sheetv2-movement-icon">
                 <div>{{ localize 'ARS.move' }}</div>
                 <div class="movement-value sheetv2-movement-value"
                     data-tooltip="Unencumbered move {{#if (eq actor.type 'npc')}}{{displayMvBreakdown actor.system.movement}}{{else}}{{displayMvBreakdown actor.system.attributes.movement.value}}{{/if}}">
@@ -79,18 +75,17 @@
                 <div class="flexrow underline">
                     <div>{{ localize 'ARS.movebase' }}</div>
                 </div>
-                <div class="flexrow" style="justify-content: center; margin-top: 5px;">
+                <div class="flexrow movement-base">
                     {{#if (eq actor.type 'npc')}}
                         {{actor.system.movement}}
                     {{else}}
                         {{actor.system.attributes.movement.value}}
                     {{/if}}
                 </div>
-                <div class="flexrow move-bar sheetv2-move-bar"
-                    style="{{#if (eq actor.type 'npc')}}display: none;{{/if}}">
-                    <div id="progress-container" class="sheetv2-progress-container"
+                <div class="flexrow move-bar sheetv2-move-bar {{#if (eq actor.type 'npc')}}npc-hidden{{/if}}">
+                    <div class="progress-container sheetv2-progress-container"
                         data-tooltip="Movement at {{percentage actor.movement actor.system.attributes.movement.value}}% Encumbrance Level: {{capfirst actor.encumbrance}}">
-                        <div id="progress-bar" class="sheetv2-progress-bar"
+                        <div class="progress-bar sheetv2-progress-bar"
                             style="{{progressBar actor.movement actor.system.attributes.movement.value}}">
                         </div>
                     </div>
@@ -99,15 +94,14 @@
         </div>
 
         {{!-- thaco/attack --}}
-        <div class="flexrow stat-container sheetv2-stat-container"
-            style="width: 70px; justify-content: center;{{#if actor.inCombat}} border-right: 1px solid black;{{/if}}">
+        <div class="combat-stat-section thaco-section {{#if actor.inCombat}}with-border{{/if}}">
             {{#if (eq @root.config.settings.systemVariant '2')}}
-                <label style="padding-top:1.01em;" class="thaco-icon sheetv2-thaco-icon">
+                <label class="thaco-icon sheetv2-thaco-icon">
                     <div>{{ localize 'ARS.thaco' }}</div>
                     <div class="thaco-value sheetv2-thaco-value">{{actor.system.attributes.thaco.value}}</div>
                 </label>
             {{else}}
-                <label style="padding-top:1.01em;" class="thaco-icon sheetv2-thaco-icon">
+                <label class="thaco-icon sheetv2-thaco-icon">
                     <div>{{ localize 'ARS.attackmatrix' }}</div>
                     <div class="matrix-value sheetv2-matrix-value">{{actor.system.matrixTable}}</div>
                 </label>
@@ -116,13 +110,11 @@
 
         {{!-- attacks per round <widget /helper> --}}
         {{#if actor.inCombat}}
-            <div class="flexrow stat-container sheetv2-stat-container attacks-per-round-stats sheetv2-attacks-per-round-stats"
-                style="width: 70px;">
-
+            <div class="combat-stat-section attacks-per-round-section">
                 {{!-- #attacks readout --}}
                 <label class="sword-icon sheetv2-sword-icon"
                     data-tooltip="Predicted remaining attacks {{actor.flags.ars.attacksPerRoundTracking.atksRndTooltip}}">
-                    <div class="apr-remaining-label sheetv2-apr-remaining-label"> {{ localize 'ARS.attacks.attacks' }}
+                    <div class="apr-remaining-label sheetv2-apr-remaining-label">{{ localize 'ARS.attacks.attacks' }}
                     </div>
                     <div class="apr-value sheetv2-apr-value">
                         {{actor.flags.ars.attacksPerRoundTracking.remainingAttacks}}
