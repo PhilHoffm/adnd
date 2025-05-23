@@ -8,13 +8,17 @@
                 </div>
                 <div class="character-class character-browser-director resource" data-type="class"
                     style="padding-right: 10px;">
-                    {{#if system.classname}}{{system.classname}}{{else}}<a>{{localize 'ARS.clicktoadd'}}</a>{{/if}}
+                    {{#if system.classname}}{{system.classname}}{{else}}<button
+                            class="inline-control icon fas fa-shield-halved" data-action="findClassChoice">
+                            {{localize 'ARS.clicktoadd'}}</button>{{/if}}
                 </div>
                 <div>
                     <label>{{ localize "ARS.race" }}</label>
                 </div>
                 <div class="character-race character-browser-director resource" data-type="race">
-                    {{#if @root.actor.racename}}{{@root.actor.racename}}{{else}}<a>{{localize 'ARS.clicktoadd'}}</a>{{/if}}
+                    {{#if @root.actor.racename}}{{@root.actor.racename}}{{else}}<button
+                            class="inline-control icon fas fa-user" data-action="findRaceChoice">
+                            {{localize 'ARS.clicktoadd'}}</button>{{/if}}
                 </div>
             </div>
             <div class="flexrow">
@@ -28,7 +32,9 @@
                     <label>{{ localize "ARS.background" }}</label>
                 </div>
                 <div class="character-background character-browser-director resource" data-type="background">
-                    {{#if system.backgroundname}}{{system.backgroundname}}{{else}}<a>{{localize 'ARS.clicktoadd'}}</a>{{/if}}
+                    {{#if system.backgroundname}}{{system.backgroundname}}{{else}}<button
+                            class="inline-control icon fas fa-sun-haze" data-action="findBackgroundChoice">
+                            {{localize 'ARS.clicktoadd'}}</button>{{/if}}
                 </div>
             </div>
 

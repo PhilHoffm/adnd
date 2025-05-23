@@ -105,7 +105,8 @@ legend {
   border: 2px groove var(--color-border-light-highlight);
   border-radius: 8px;
   box-shadow: 6px 8px 8px rgba(0, 0, 0, 0.2);
-  margin-bottom: 10px !important;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.5rem;
 }
 
 .general-header {
@@ -3696,6 +3697,8 @@ th.npc-data-label {
   grid-column-end: 2;
   margin: 1px;
   padding: 1px;
+  padding-bottom: 0.2rem;
+  margin-bottom: 0.2rem;
 }
 .character-sheetv2 .tab.main .save-statsv2,
 .character-sheetv2 .tab.attributes .save-statsv2,
@@ -3876,9 +3879,13 @@ th.npc-data-label {
 .merchant-sheetv2 .tab.main .ability-tablesv2 .ability-score input,
 .merchant-sheetv2 .tab.attributes .ability-tablesv2 .ability-score input {
   align-items: center;
-  font-size: 1.4em;
-  width: 38px;
-  padding: 0px;
+  font-size: 1.8em;
+  height: 2.5rem;
+  width: 2.5rem;
+  padding: 1px;
+  margin: 0px;
+  text-align: center;
+  /* Center the text inside the input */
 }
 .character-sheetv2 .tab.main .ability-tablesv2 table,
 .character-sheetv2 .tab.attributes .ability-tablesv2 table,
@@ -3959,6 +3966,7 @@ th.npc-data-label {
   font-weight: 200;
   width: 40px;
   padding: 1px;
+  text-align: center;
 }
 .character-sheetv2 .tab.main .ability-tablesv2 td .percent,
 .character-sheetv2 .tab.attributes .ability-tablesv2 td .percent,
@@ -4415,6 +4423,22 @@ th.npc-data-label {
 }
 .sheetv2 .rollable:hover {
   text-shadow: 0 0 8px var(--color-shadow-primary);
+}
+
+/* Character browser director buttons styling */
+.character-browser-director button.inline-control {
+  font-size: 0.85em;
+  /* Reduce font size */
+  padding: 2px 5px;
+  /* Add some padding for better appearance */
+  line-height: 1.2;
+  /* Adjust line height for better vertical alignment */
+  width: 100%;
+  /* Make button fill the full width of its container */
+  text-align: left;
+  /* Align text to the left for better appearance */
+  display: block;
+  /* Ensure button takes up the full width */
 }
 
 .character-sheetv2-content {

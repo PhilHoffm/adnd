@@ -148,6 +148,8 @@
             grid-column-end: 2;
             margin: 1px;
             padding: 1px;
+            padding-bottom: 0.2rem;
+            margin-bottom: 0.2rem;
         }
         .save-statsv2 {
             grid-row-start: 1;
@@ -234,14 +236,15 @@
             .ability-label {
                 text-transform: uppercase;
             }
-
             .ability-score {
                 input {
                     align-items: center;
-                    font-size: 1.4em;
-                    width: 38px;
-                    padding: 0px;
-                    // background-color: #fafafa;
+                    font-size: 1.8em;
+                    height: 2.5rem;
+                    width: 2.5rem;
+                    padding: 1px;
+                    margin: 0px;
+                    text-align: center; /* Center the text inside the input */
                 }
             }
             table {
@@ -252,13 +255,13 @@
                 border-top: none;
             }
             .fields {
-                tr:nth-of-type(odd) {
-                    // background-color: $item-background-color;
-                }
+                // tr:nth-of-type(odd) {
+                //     // background-color: $item-background-color;
+                // }
 
-                tr:nth-of-type(even) {
-                    // background-color: $item-background-alt-color;
-                }
+                // tr:nth-of-type(even) {
+                //     // background-color: $item-background-alt-color;
+                // }
 
                 padding: 4px;
                 font-size: smaller;
@@ -281,6 +284,7 @@
                     font-weight: 200;
                     width: 40px;
                     padding: 1px;
+                    text-align: center;
                 }
                 .percent {
                     width: 10%;
@@ -426,13 +430,13 @@
             .inactive {
                 opacity: 0.5;
             }
-            li:nth-of-type(odd) {
-                // background-color: $item-background-color;
-            }
+            // li:nth-of-type(odd) {
+            //     // background-color: $item-background-color;
+            // }
 
-            li:nth-of-type(even) {
-                // background-color: $item-background-alt-color;
-            }
+            // li:nth-of-type(even) {
+            //     // background-color: $item-background-alt-color;
+            // }
 
             .class-active,
             .class-level {
@@ -659,6 +663,18 @@
 
     .rollable:hover {
         text-shadow: 0 0 8px var(--color-shadow-primary);
+    }
+}
+
+/* Character browser director buttons styling */
+.character-browser-director {
+    button.inline-control {
+        font-size: 0.85em; /* Reduce font size */
+        padding: 2px 5px; /* Add some padding for better appearance */
+        line-height: 1.2; /* Adjust line height for better vertical alignment */
+        width: 100%; /* Make button fill the full width of its container */
+        text-align: left; /* Align text to the left for better appearance */
+        display: block; /* Ensure button takes up the full width */
     }
 }
 

@@ -34,6 +34,10 @@ const { ActorSheetV2 } = foundry.applications.sheets;
 export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applications.sheets.ActorSheetV2) {
     static DEFAULT_OPTIONS = {
         ...super.DEFAULT_OPTIONS,
+        form: {
+            submitOnChange: true,
+            closeOnSubmit: false,
+        },
         classes: ['ars', 'sheet', 'actor', 'actor-sheet'],
         window: {
             icon: 'fas fa-user',

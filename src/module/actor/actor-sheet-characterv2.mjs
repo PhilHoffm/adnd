@@ -19,7 +19,11 @@ export class ARSCharacterSheetV2 extends ARSActorSheetV2 {
             height: 790,
             contentClasses: ['character-sheetv2-content'],
         },
-        actions: {},
+        actions: {
+            findClassChoice: ARSCharacterSheetV2.#characterBrowserDirector,
+            findBackgroundChoice: ARSCharacterSheetV2.#characterBrowserDirector,
+            findRaceChoice: ARSCharacterSheetV2.#characterBrowserDirector,
+        },
     };
 
     static PARTS = {
@@ -119,5 +123,35 @@ export class ARSCharacterSheetV2 extends ARSActorSheetV2 {
         await super._onRender(context, options);
 
         // Add character-specific event handlers and logic here
+    }
+    /**
+     * Open item browser for data-type as filter
+     * @param {*} event
+     * @param {*} target
+     */
+    static #characterBrowserDirector(event, target) {
+        debug.log('ARSCharacterSheetV2', '_characterBrowserDirector', { event, target });
+        event.preventDefault();
+        const type = target.dataset.action;
+        let filterString = '';
+        switch (type) {
+            case 'findClassChoice':
+                if (this.actor.classes.length < 1) filterString = 'class';
+                break;
+            case 'findRaceChoice':
+                if (this.actor.races.length < 1) filterString = 'race';
+                break;
+            case 'findBackgroundChoice':
+                if (this.actor.backgrounds.length < 1) filterString = 'background';
+                break;
+            default:
+                ui.notifications.warn(`Unknown data-type for _characterBrowserDirector (${type})`);
+                break;
+        }
+        if (filterString) {
+            if (!game.ars.ui.itembrowser) game.ars.ui.itembrowser = new ARSItemBrowser();
+            game.ars.ui.itembrowser.filters.type = filterString;
+            game.ars.ui.itembrowser.render(true);
+        }
     }
 }
