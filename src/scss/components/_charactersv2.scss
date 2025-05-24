@@ -1,17 +1,198 @@
 // CSS content for the character sheet v2
-// This file contains the styles for the character sheet v2 component.
 
-.character-sheetv2 {
-    [data-application-part='main'],
-    [data-application-part='combat'],
-    [data-application-part='psionics'],
-    [data-application-part='effects'],
-    [data-application-part='items'],
-    [data-application-part='proficiencies'],
-    [data-application-part='details'],
-    [data-application-part='description'],
-    [data-application-part='spells'] {
-        overflow-y: auto;
+.character-sheetv2,
+.npc-sheetv2,
+.lootable-sheetv2,
+.merchant-sheetv2 {
+    // General styles for the character sheet v2
+    .character-sheetv2-content {
+        [data-application-part='main'],
+        [data-application-part='combat'],
+        [data-application-part='psionics'],
+        [data-application-part='effects'],
+        [data-application-part='items'],
+        [data-application-part='proficiencies'],
+        [data-application-part='details'],
+        [data-application-part='description'],
+        [data-application-part='spells'] {
+            overflow-y: auto;
+        }
+
+        nav.sheet-tabs.tabs.vertical {
+            position: absolute;
+            right: -40px;
+            top: var(--ars-sheet-header-height);
+            bottom: 0;
+            width: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            z-index: 10; /* Add z-index to ensure tabs are always on top */
+            pointer-events: auto; /* Ensure tabs remain clickable */
+
+            [data-tab] {
+                background-color: var(--sheet-tab-color-background);
+                border: none;
+                color: white;
+                width: 100%;
+                height: 60px;
+                position: relative;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                border-radius: 0 8px 8px 0;
+                font-size: var(--font-size-24);
+                transition: all 250ms ease;
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3); /* Add shadow for depth */
+
+                &.active,
+                &:hover {
+                    text-shadow: none;
+                    box-shadow: 0 0 6px var(--sheet-tab-color);
+                    color: var(--sheet-tab-color-active);
+                    --icon-fill: var(--sheet-tab-color-active);
+                    transform: translateX(-5px);
+                }
+            }
+        }
+
+        .character-browser-director {
+            button.inline-control {
+                font-size: 0.85em; /* Reduce font size */
+                padding: 2px 5px; /* Add some padding for better appearance */
+                line-height: 1.2; /* Adjust line height for better vertical alignment */
+                width: 100%; /* Make button fill the full width of its container */
+                text-align: left; /* Align text to the left for better appearance */
+                display: block; /* Ensure button takes up the full width */
+            }
+        }
+
+        display: flex;
+        flex-direction: column;
+        padding: 0.2rem;
+        border-radius: 5px;
+        margin-bottom: 0.2rem;
+        background: rgba(255, 255, 255, 0.03);
+
+        .tab {
+            padding: 0 5px;
+        }
+
+        .scrollable {
+            overflow-y: auto;
+            overflow-x: hidden;
+            max-height: calc(100% - 180px);
+            margin-bottom: 10px;
+            padding-right: 5px;
+
+            &::-webkit-scrollbar {
+                width: 6px;
+            }
+
+            &::-webkit-scrollbar-track {
+                background: rgba(0, 0, 0, 0.1);
+                border-radius: 3px;
+            }
+
+            &::-webkit-scrollbar-thumb {
+                background: var(--color-border-light-tertiary);
+                border-radius: 3px;
+            }
+        }
+
+        .sheetv2-combat-stats {
+            display: block; // Changed from grid to block to avoid conflicts
+        }
+
+        .sheetv2-tab {
+            border-radius: 5px;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 0.2rem;
+            margin-bottom: 0.3rem;
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 5px;
+            margin-bottom: 5px;
+
+            &.active {
+                box-shadow: 0 0 10px var(--color-shadow-primary);
+            }
+        }
+
+        .item-row-selection-highlight {
+            background-color: rgba(0, 128, 255, 0.2) !important;
+            box-shadow: 0 0 0 1px #0080ff !important;
+        }
+
+        &.active {
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+        } // Additional styling for each tab type
+        &.main {
+            background-color: rgba(255, 255, 255, 0.04);
+        }
+
+        &.combat {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        &.spells {
+            background-color: rgba(230, 230, 255, 0.05);
+        }
+
+        &.psionics {
+            background-color: rgba(240, 230, 255, 0.05);
+        }
+
+        &.effects {
+            background-color: rgba(255, 230, 230, 0.05);
+        }
+
+        &.items {
+            background-color: rgba(230, 255, 230, 0.05);
+        }
+
+        &.proficiencies {
+            background-color: rgba(255, 255, 230, 0.05);
+        }
+
+        &.details {
+            background-color: rgba(230, 240, 255, 0.05);
+        }
+
+        &.description {
+            background-color: rgba(240, 255, 240, 0.05);
+        }
+    }
+
+    select {
+        width: 100%;
+        padding-top: 1px;
+        padding-bottom: 1px;
+        margin-left: 2px;
+        margin-right: 2px;
+    }
+
+    .rollable {
+        &:hover,
+        &:focus {
+            cursor: pointer !important;
+            // text-shadow: 0 0 8px red;
+        }
+        * {
+            cursor: pointer;
+        }
+    }
+
+    .sheet-header {
+        h1.character-name {
+            width: 100%;
+            height: 100%;
+            input {
+                width: 95%;
+                height: 100%;
+            }
+        }
     }
 
     .profile-img {
@@ -75,56 +256,12 @@
             }
         }
     }
-}
-
-.character-sheetv2,
-.npc-sheetv2,
-.lootable-sheetv2,
-.merchant-sheetv2 {
-    select {
-        width: 100%;
-        padding-top: 1px;
-        padding-bottom: 1px;
-        margin-left: 2px;
-        margin-right: 2px;
-    }
-
-    .rollable {
-        &:hover,
-        &:focus {
-            cursor: pointer !important;
-            // text-shadow: 0 0 8px red;
-        }
-        * {
-            cursor: pointer;
-        }
-    }
-
-    .sheet-header {
-        h1.character-name {
-            width: 100%;
-            height: 100%;
-            input {
-                width: 95%;
-                height: 100%;
-            }
-        }
-    }
-
-    .sheetv2-tab {
-        background: rgba(0, 0, 0, 0.05);
-        border-radius: 5px;
-        margin-bottom: 5px;
-
-        &.active {
-            box-shadow: 0 0 10px var(--color-shadow-primary);
-        }
-    }
 
     .tab.main,
     .tab.attributes {
         .ability-grid-container,
         .character-main-block {
+            margin-bottom: 1rem;
             padding: 8px;
         }
 
@@ -296,17 +433,6 @@
         }
     }
 
-    .characterv2-content,
-    .character-sheetv2-content {
-        display: flex;
-        flex-direction: column;
-        padding: 0.2rem;
-
-        .sheetv2-combat-stats {
-            display: block; // Changed from grid to block to avoid conflicts
-        }
-    }
-
     .weapon-block {
         .noAmmoLeft {
             opacity: 0.5;
@@ -433,13 +559,6 @@
             .inactive {
                 opacity: 0.5;
             }
-            // li:nth-of-type(odd) {
-            //     // background-color: $item-background-color;
-            // }
-
-            // li:nth-of-type(even) {
-            //     // background-color: $item-background-alt-color;
-            // }
 
             .class-active,
             .class-level {
@@ -528,30 +647,6 @@
     }
 }
 
-.character-sheetv2,
-.characterv2 {
-    .character-sheetv2-content {
-        padding: 0.2rem;
-
-        .sheetv2-tab {
-            border-radius: 5px;
-            box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
-            background-color: rgba(255, 255, 255, 0.05);
-            padding: 0.2rem;
-            margin-bottom: 0.3rem;
-        }
-
-        .item-row-selection-highlight {
-            background-color: rgba(0, 128, 255, 0.2) !important;
-            box-shadow: 0 0 0 1px #0080ff !important;
-        }
-
-        .ability-grid-container {
-            margin-bottom: 1rem;
-        }
-    }
-}
-
 /* #region advanced search and filtering */
 
 /* toggle search panel */
@@ -628,107 +723,3 @@
 .ars_clps_container .general-config .flexrow:nth-child(even) {
     background-color: rgba(0, 0, 0, 0.05);
 }
-
-/* #endregion */
-
-/* #region sheetv2 specific styles */
-
-.sheetv2 {
-    font-family: var(--font-primary);
-
-    .rollable:hover {
-        text-shadow: 0 0 8px var(--color-shadow-primary);
-    }
-}
-
-/* Character browser director buttons styling */
-.character-browser-director {
-    button.inline-control {
-        font-size: 0.85em; /* Reduce font size */
-        padding: 2px 5px; /* Add some padding for better appearance */
-        line-height: 1.2; /* Adjust line height for better vertical alignment */
-        width: 100%; /* Make button fill the full width of its container */
-        text-align: left; /* Align text to the left for better appearance */
-        display: block; /* Ensure button takes up the full width */
-    }
-}
-
-.character-sheetv2-content {
-    padding: 8px;
-    background: rgba(255, 255, 255, 0.05);
-
-    .tab {
-        padding: 0 5px;
-    }
-
-    .scrollable {
-        overflow-y: auto;
-        overflow-x: hidden;
-        max-height: calc(100% - 180px);
-        margin-bottom: 10px;
-        padding-right: 5px;
-
-        &::-webkit-scrollbar {
-            width: 6px;
-        }
-
-        &::-webkit-scrollbar-track {
-            background: rgba(0, 0, 0, 0.1);
-            border-radius: 3px;
-        }
-
-        &::-webkit-scrollbar-thumb {
-            background: var(--color-border-light-tertiary);
-            border-radius: 3px;
-        }
-    }
-}
-
-.sheetv2-tab {
-    border-radius: 5px;
-    margin-bottom: 8px;
-    padding: 10px;
-    background: rgba(255, 255, 255, 0.03);
-
-    &.active {
-        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-        background: rgba(255, 255, 255, 0.05);
-    } // Additional styling for each tab type
-    &.main {
-        background-color: rgba(255, 255, 255, 0.04);
-    }
-
-    &.combat {
-        background-color: rgba(255, 255, 255, 0.05);
-    }
-
-    &.spells {
-        background-color: rgba(230, 230, 255, 0.05);
-    }
-
-    &.psionics {
-        background-color: rgba(240, 230, 255, 0.05);
-    }
-
-    &.effects {
-        background-color: rgba(255, 230, 230, 0.05);
-    }
-
-    &.items {
-        background-color: rgba(230, 255, 230, 0.05);
-    }
-
-    &.proficiencies {
-        background-color: rgba(255, 255, 230, 0.05);
-    }
-
-    &.details {
-        background-color: rgba(230, 240, 255, 0.05);
-    }
-
-    &.description {
-        background-color: rgba(240, 255, 240, 0.05);
-    }
-}
-
-/* #endregion */

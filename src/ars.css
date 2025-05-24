@@ -3515,68 +3515,250 @@ th.npc-data-label {
 }
 
 /* #endregion */
-.character-sheetv2 [data-application-part=main],
-.character-sheetv2 [data-application-part=combat],
-.character-sheetv2 [data-application-part=psionics],
-.character-sheetv2 [data-application-part=effects],
-.character-sheetv2 [data-application-part=items],
-.character-sheetv2 [data-application-part=proficiencies],
-.character-sheetv2 [data-application-part=details],
-.character-sheetv2 [data-application-part=description],
-.character-sheetv2 [data-application-part=spells] {
-  overflow-y: auto;
-}
-.character-sheetv2 .profile-img {
-  width: 60px;
-  height: 60px;
-  object-fit: cover;
-  border: 1px solid #000;
-  border-radius: 4px;
-  margin-right: 8px;
-  flex: 0 0 auto;
-}
-.character-sheetv2 .sheet-header {
-  display: flex;
-  padding: 5px;
-  height: auto;
-}
-.character-sheetv2 .sheet-header .header-left {
-  flex: 0 0 auto;
-  margin-right: 10px;
-}
-.character-sheetv2 .sheet-header .header-left .profile-img {
-  width: 60px;
-  height: 60px;
-  object-fit: cover;
-  border: 1px solid #000;
-  border-radius: 4px;
-}
-.character-sheetv2 .sheet-header .header-right {
-  flex: 1;
+.character-sheetv2 .character-sheetv2-content,
+.npc-sheetv2 .character-sheetv2-content,
+.lootable-sheetv2 .character-sheetv2-content,
+.merchant-sheetv2 .character-sheetv2-content {
   display: flex;
   flex-direction: column;
+  padding: 0.2rem;
+  border-radius: 5px;
+  margin-bottom: 0.2rem;
+  background: rgba(255, 255, 255, 0.03);
 }
-.character-sheetv2 .sheet-header .header-right .name-container input {
-  width: 100%;
-  font-size: 1.5em;
-  margin-bottom: 5px;
-  height: 36px;
+.character-sheetv2 .character-sheetv2-content [data-application-part=main],
+.character-sheetv2 .character-sheetv2-content [data-application-part=combat],
+.character-sheetv2 .character-sheetv2-content [data-application-part=psionics],
+.character-sheetv2 .character-sheetv2-content [data-application-part=effects],
+.character-sheetv2 .character-sheetv2-content [data-application-part=items],
+.character-sheetv2 .character-sheetv2-content [data-application-part=proficiencies],
+.character-sheetv2 .character-sheetv2-content [data-application-part=details],
+.character-sheetv2 .character-sheetv2-content [data-application-part=description],
+.character-sheetv2 .character-sheetv2-content [data-application-part=spells],
+.npc-sheetv2 .character-sheetv2-content [data-application-part=main],
+.npc-sheetv2 .character-sheetv2-content [data-application-part=combat],
+.npc-sheetv2 .character-sheetv2-content [data-application-part=psionics],
+.npc-sheetv2 .character-sheetv2-content [data-application-part=effects],
+.npc-sheetv2 .character-sheetv2-content [data-application-part=items],
+.npc-sheetv2 .character-sheetv2-content [data-application-part=proficiencies],
+.npc-sheetv2 .character-sheetv2-content [data-application-part=details],
+.npc-sheetv2 .character-sheetv2-content [data-application-part=description],
+.npc-sheetv2 .character-sheetv2-content [data-application-part=spells],
+.lootable-sheetv2 .character-sheetv2-content [data-application-part=main],
+.lootable-sheetv2 .character-sheetv2-content [data-application-part=combat],
+.lootable-sheetv2 .character-sheetv2-content [data-application-part=psionics],
+.lootable-sheetv2 .character-sheetv2-content [data-application-part=effects],
+.lootable-sheetv2 .character-sheetv2-content [data-application-part=items],
+.lootable-sheetv2 .character-sheetv2-content [data-application-part=proficiencies],
+.lootable-sheetv2 .character-sheetv2-content [data-application-part=details],
+.lootable-sheetv2 .character-sheetv2-content [data-application-part=description],
+.lootable-sheetv2 .character-sheetv2-content [data-application-part=spells],
+.merchant-sheetv2 .character-sheetv2-content [data-application-part=main],
+.merchant-sheetv2 .character-sheetv2-content [data-application-part=combat],
+.merchant-sheetv2 .character-sheetv2-content [data-application-part=psionics],
+.merchant-sheetv2 .character-sheetv2-content [data-application-part=effects],
+.merchant-sheetv2 .character-sheetv2-content [data-application-part=items],
+.merchant-sheetv2 .character-sheetv2-content [data-application-part=proficiencies],
+.merchant-sheetv2 .character-sheetv2-content [data-application-part=details],
+.merchant-sheetv2 .character-sheetv2-content [data-application-part=description],
+.merchant-sheetv2 .character-sheetv2-content [data-application-part=spells] {
+  overflow-y: auto;
 }
-.character-sheetv2 .sheet-header .header-right .help-character-sheet {
+.character-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical,
+.npc-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical,
+.lootable-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical,
+.merchant-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical {
+  position: absolute;
+  right: -40px;
+  top: var(--ars-sheet-header-height);
+  bottom: 0;
+  width: 40px;
   display: flex;
-  justify-content: flex-end;
-  gap: 10px;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 10;
+  /* Add z-index to ensure tabs are always on top */
+  pointer-events: auto;
+  /* Ensure tabs remain clickable */
 }
-.character-sheetv2 .sheet-header .header-right .help-character-sheet a {
+.character-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab],
+.npc-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab],
+.lootable-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab],
+.merchant-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab] {
+  background-color: var(--sheet-tab-color-background);
   border: none;
+  color: white;
+  width: 100%;
+  height: 60px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 0 8px 8px 0;
+  font-size: var(--font-size-24);
+  transition: all 250ms ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  /* Add shadow for depth */
 }
-.character-sheetv2 .sheet-header .header-right .help-character-sheet a.content-link {
-  flex: 0 0 auto;
+.character-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab].active, .character-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab]:hover,
+.npc-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab].active,
+.npc-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab]:hover,
+.lootable-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab].active,
+.lootable-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab]:hover,
+.merchant-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab].active,
+.merchant-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab]:hover {
+  text-shadow: none;
+  box-shadow: 0 0 6px var(--sheet-tab-color);
+  color: var(--sheet-tab-color-active);
+  --icon-fill: var(--sheet-tab-color-active);
+  transform: translateX(-5px);
 }
-.character-sheetv2 .sheet-header .header-right .help-character-sheet a.clone-button {
-  flex: 0 0 auto;
+.character-sheetv2 .character-sheetv2-content .character-browser-director button.inline-control,
+.npc-sheetv2 .character-sheetv2-content .character-browser-director button.inline-control,
+.lootable-sheetv2 .character-sheetv2-content .character-browser-director button.inline-control,
+.merchant-sheetv2 .character-sheetv2-content .character-browser-director button.inline-control {
+  font-size: 0.85em;
+  /* Reduce font size */
+  padding: 2px 5px;
+  /* Add some padding for better appearance */
+  line-height: 1.2;
+  /* Adjust line height for better vertical alignment */
+  width: 100%;
+  /* Make button fill the full width of its container */
+  text-align: left;
+  /* Align text to the left for better appearance */
+  display: block;
+  /* Ensure button takes up the full width */
 }
-
+.character-sheetv2 .character-sheetv2-content .tab,
+.npc-sheetv2 .character-sheetv2-content .tab,
+.lootable-sheetv2 .character-sheetv2-content .tab,
+.merchant-sheetv2 .character-sheetv2-content .tab {
+  padding: 0 5px;
+}
+.character-sheetv2 .character-sheetv2-content .scrollable,
+.npc-sheetv2 .character-sheetv2-content .scrollable,
+.lootable-sheetv2 .character-sheetv2-content .scrollable,
+.merchant-sheetv2 .character-sheetv2-content .scrollable {
+  overflow-y: auto;
+  overflow-x: hidden;
+  max-height: calc(100% - 180px);
+  margin-bottom: 10px;
+  padding-right: 5px;
+}
+.character-sheetv2 .character-sheetv2-content .scrollable::-webkit-scrollbar,
+.npc-sheetv2 .character-sheetv2-content .scrollable::-webkit-scrollbar,
+.lootable-sheetv2 .character-sheetv2-content .scrollable::-webkit-scrollbar,
+.merchant-sheetv2 .character-sheetv2-content .scrollable::-webkit-scrollbar {
+  width: 6px;
+}
+.character-sheetv2 .character-sheetv2-content .scrollable::-webkit-scrollbar-track,
+.npc-sheetv2 .character-sheetv2-content .scrollable::-webkit-scrollbar-track,
+.lootable-sheetv2 .character-sheetv2-content .scrollable::-webkit-scrollbar-track,
+.merchant-sheetv2 .character-sheetv2-content .scrollable::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 3px;
+}
+.character-sheetv2 .character-sheetv2-content .scrollable::-webkit-scrollbar-thumb,
+.npc-sheetv2 .character-sheetv2-content .scrollable::-webkit-scrollbar-thumb,
+.lootable-sheetv2 .character-sheetv2-content .scrollable::-webkit-scrollbar-thumb,
+.merchant-sheetv2 .character-sheetv2-content .scrollable::-webkit-scrollbar-thumb {
+  background: var(--color-border-light-tertiary);
+  border-radius: 3px;
+}
+.character-sheetv2 .character-sheetv2-content .sheetv2-combat-stats,
+.npc-sheetv2 .character-sheetv2-content .sheetv2-combat-stats,
+.lootable-sheetv2 .character-sheetv2-content .sheetv2-combat-stats,
+.merchant-sheetv2 .character-sheetv2-content .sheetv2-combat-stats {
+  display: block;
+}
+.character-sheetv2 .character-sheetv2-content .sheetv2-tab,
+.npc-sheetv2 .character-sheetv2-content .sheetv2-tab,
+.lootable-sheetv2 .character-sheetv2-content .sheetv2-tab,
+.merchant-sheetv2 .character-sheetv2-content .sheetv2-tab {
+  border-radius: 5px;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+  background-color: rgba(255, 255, 255, 0.05);
+  padding: 0.2rem;
+  margin-bottom: 0.3rem;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 5px;
+  margin-bottom: 5px;
+}
+.character-sheetv2 .character-sheetv2-content .sheetv2-tab.active,
+.npc-sheetv2 .character-sheetv2-content .sheetv2-tab.active,
+.lootable-sheetv2 .character-sheetv2-content .sheetv2-tab.active,
+.merchant-sheetv2 .character-sheetv2-content .sheetv2-tab.active {
+  box-shadow: 0 0 10px var(--color-shadow-primary);
+}
+.character-sheetv2 .character-sheetv2-content .item-row-selection-highlight,
+.npc-sheetv2 .character-sheetv2-content .item-row-selection-highlight,
+.lootable-sheetv2 .character-sheetv2-content .item-row-selection-highlight,
+.merchant-sheetv2 .character-sheetv2-content .item-row-selection-highlight {
+  background-color: rgba(0, 128, 255, 0.2) !important;
+  box-shadow: 0 0 0 1px #0080ff !important;
+}
+.character-sheetv2 .character-sheetv2-content.active,
+.npc-sheetv2 .character-sheetv2-content.active,
+.lootable-sheetv2 .character-sheetv2-content.active,
+.merchant-sheetv2 .character-sheetv2-content.active {
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+}
+.character-sheetv2 .character-sheetv2-content.main,
+.npc-sheetv2 .character-sheetv2-content.main,
+.lootable-sheetv2 .character-sheetv2-content.main,
+.merchant-sheetv2 .character-sheetv2-content.main {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+.character-sheetv2 .character-sheetv2-content.combat,
+.npc-sheetv2 .character-sheetv2-content.combat,
+.lootable-sheetv2 .character-sheetv2-content.combat,
+.merchant-sheetv2 .character-sheetv2-content.combat {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+.character-sheetv2 .character-sheetv2-content.spells,
+.npc-sheetv2 .character-sheetv2-content.spells,
+.lootable-sheetv2 .character-sheetv2-content.spells,
+.merchant-sheetv2 .character-sheetv2-content.spells {
+  background-color: rgba(230, 230, 255, 0.05);
+}
+.character-sheetv2 .character-sheetv2-content.psionics,
+.npc-sheetv2 .character-sheetv2-content.psionics,
+.lootable-sheetv2 .character-sheetv2-content.psionics,
+.merchant-sheetv2 .character-sheetv2-content.psionics {
+  background-color: rgba(240, 230, 255, 0.05);
+}
+.character-sheetv2 .character-sheetv2-content.effects,
+.npc-sheetv2 .character-sheetv2-content.effects,
+.lootable-sheetv2 .character-sheetv2-content.effects,
+.merchant-sheetv2 .character-sheetv2-content.effects {
+  background-color: rgba(255, 230, 230, 0.05);
+}
+.character-sheetv2 .character-sheetv2-content.items,
+.npc-sheetv2 .character-sheetv2-content.items,
+.lootable-sheetv2 .character-sheetv2-content.items,
+.merchant-sheetv2 .character-sheetv2-content.items {
+  background-color: rgba(230, 255, 230, 0.05);
+}
+.character-sheetv2 .character-sheetv2-content.proficiencies,
+.npc-sheetv2 .character-sheetv2-content.proficiencies,
+.lootable-sheetv2 .character-sheetv2-content.proficiencies,
+.merchant-sheetv2 .character-sheetv2-content.proficiencies {
+  background-color: rgba(255, 255, 230, 0.05);
+}
+.character-sheetv2 .character-sheetv2-content.details,
+.npc-sheetv2 .character-sheetv2-content.details,
+.lootable-sheetv2 .character-sheetv2-content.details,
+.merchant-sheetv2 .character-sheetv2-content.details {
+  background-color: rgba(230, 240, 255, 0.05);
+}
+.character-sheetv2 .character-sheetv2-content.description,
+.npc-sheetv2 .character-sheetv2-content.description,
+.lootable-sheetv2 .character-sheetv2-content.description,
+.merchant-sheetv2 .character-sheetv2-content.description {
+  background-color: rgba(240, 255, 240, 0.05);
+}
 .character-sheetv2 select,
 .npc-sheetv2 select,
 .lootable-sheetv2 select,
@@ -3616,19 +3798,85 @@ th.npc-data-label {
   width: 95%;
   height: 100%;
 }
-.character-sheetv2 .sheetv2-tab,
-.npc-sheetv2 .sheetv2-tab,
-.lootable-sheetv2 .sheetv2-tab,
-.merchant-sheetv2 .sheetv2-tab {
-  background: rgba(0, 0, 0, 0.05);
-  border-radius: 5px;
-  margin-bottom: 5px;
+.character-sheetv2 .profile-img,
+.npc-sheetv2 .profile-img,
+.lootable-sheetv2 .profile-img,
+.merchant-sheetv2 .profile-img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border: 1px solid #000;
+  border-radius: 4px;
+  margin-right: 8px;
+  flex: 0 0 auto;
 }
-.character-sheetv2 .sheetv2-tab.active,
-.npc-sheetv2 .sheetv2-tab.active,
-.lootable-sheetv2 .sheetv2-tab.active,
-.merchant-sheetv2 .sheetv2-tab.active {
-  box-shadow: 0 0 10px var(--color-shadow-primary);
+.character-sheetv2 .sheet-header,
+.npc-sheetv2 .sheet-header,
+.lootable-sheetv2 .sheet-header,
+.merchant-sheetv2 .sheet-header {
+  display: flex;
+  padding: 5px;
+  height: auto;
+}
+.character-sheetv2 .sheet-header .header-left,
+.npc-sheetv2 .sheet-header .header-left,
+.lootable-sheetv2 .sheet-header .header-left,
+.merchant-sheetv2 .sheet-header .header-left {
+  flex: 0 0 auto;
+  margin-right: 10px;
+}
+.character-sheetv2 .sheet-header .header-left .profile-img,
+.npc-sheetv2 .sheet-header .header-left .profile-img,
+.lootable-sheetv2 .sheet-header .header-left .profile-img,
+.merchant-sheetv2 .sheet-header .header-left .profile-img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border: 1px solid #000;
+  border-radius: 4px;
+}
+.character-sheetv2 .sheet-header .header-right,
+.npc-sheetv2 .sheet-header .header-right,
+.lootable-sheetv2 .sheet-header .header-right,
+.merchant-sheetv2 .sheet-header .header-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.character-sheetv2 .sheet-header .header-right .name-container input,
+.npc-sheetv2 .sheet-header .header-right .name-container input,
+.lootable-sheetv2 .sheet-header .header-right .name-container input,
+.merchant-sheetv2 .sheet-header .header-right .name-container input {
+  width: 100%;
+  font-size: 1.5em;
+  margin-bottom: 5px;
+  height: 36px;
+}
+.character-sheetv2 .sheet-header .header-right .help-character-sheet,
+.npc-sheetv2 .sheet-header .header-right .help-character-sheet,
+.lootable-sheetv2 .sheet-header .header-right .help-character-sheet,
+.merchant-sheetv2 .sheet-header .header-right .help-character-sheet {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.character-sheetv2 .sheet-header .header-right .help-character-sheet a,
+.npc-sheetv2 .sheet-header .header-right .help-character-sheet a,
+.lootable-sheetv2 .sheet-header .header-right .help-character-sheet a,
+.merchant-sheetv2 .sheet-header .header-right .help-character-sheet a {
+  border: none;
+}
+.character-sheetv2 .sheet-header .header-right .help-character-sheet a.content-link,
+.npc-sheetv2 .sheet-header .header-right .help-character-sheet a.content-link,
+.lootable-sheetv2 .sheet-header .header-right .help-character-sheet a.content-link,
+.merchant-sheetv2 .sheet-header .header-right .help-character-sheet a.content-link {
+  flex: 0 0 auto;
+}
+.character-sheetv2 .sheet-header .header-right .help-character-sheet a.clone-button,
+.npc-sheetv2 .sheet-header .header-right .help-character-sheet a.clone-button,
+.lootable-sheetv2 .sheet-header .header-right .help-character-sheet a.clone-button,
+.merchant-sheetv2 .sheet-header .header-right .help-character-sheet a.clone-button {
+  flex: 0 0 auto;
 }
 .character-sheetv2 .tab.main,
 .character-sheetv2 .tab.attributes,
@@ -3656,6 +3904,7 @@ th.npc-data-label {
 .merchant-sheetv2 .tab.main .character-main-block,
 .merchant-sheetv2 .tab.attributes .ability-grid-container,
 .merchant-sheetv2 .tab.attributes .character-main-block {
+  margin-bottom: 1rem;
   padding: 8px;
 }
 .character-sheetv2 .tab.main .character-main-block,
@@ -3978,28 +4227,6 @@ th.npc-data-label {
 .merchant-sheetv2 .tab.attributes .ability-tablesv2 td .percent {
   width: 10%;
 }
-.character-sheetv2 .characterv2-content,
-.character-sheetv2 .character-sheetv2-content,
-.npc-sheetv2 .characterv2-content,
-.npc-sheetv2 .character-sheetv2-content,
-.lootable-sheetv2 .characterv2-content,
-.lootable-sheetv2 .character-sheetv2-content,
-.merchant-sheetv2 .characterv2-content,
-.merchant-sheetv2 .character-sheetv2-content {
-  display: flex;
-  flex-direction: column;
-  padding: 0.2rem;
-}
-.character-sheetv2 .characterv2-content .sheetv2-combat-stats,
-.character-sheetv2 .character-sheetv2-content .sheetv2-combat-stats,
-.npc-sheetv2 .characterv2-content .sheetv2-combat-stats,
-.npc-sheetv2 .character-sheetv2-content .sheetv2-combat-stats,
-.lootable-sheetv2 .characterv2-content .sheetv2-combat-stats,
-.lootable-sheetv2 .character-sheetv2-content .sheetv2-combat-stats,
-.merchant-sheetv2 .characterv2-content .sheetv2-combat-stats,
-.merchant-sheetv2 .character-sheetv2-content .sheetv2-combat-stats {
-  display: block;
-}
 .character-sheetv2 .weapon-block .noAmmoLeft,
 .npc-sheetv2 .weapon-block .noAmmoLeft,
 .lootable-sheetv2 .weapon-block .noAmmoLeft,
@@ -4296,28 +4523,6 @@ th.npc-data-label {
   /* Change the color of the icon */
 }
 
-.character-sheetv2 .character-sheetv2-content,
-.characterv2 .character-sheetv2-content {
-  padding: 0.2rem;
-}
-.character-sheetv2 .character-sheetv2-content .sheetv2-tab,
-.characterv2 .character-sheetv2-content .sheetv2-tab {
-  border-radius: 5px;
-  box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
-  background-color: rgba(255, 255, 255, 0.05);
-  padding: 0.2rem;
-  margin-bottom: 0.3rem;
-}
-.character-sheetv2 .character-sheetv2-content .item-row-selection-highlight,
-.characterv2 .character-sheetv2-content .item-row-selection-highlight {
-  background-color: rgba(0, 128, 255, 0.2) !important;
-  box-shadow: 0 0 0 1px #0080ff !important;
-}
-.character-sheetv2 .character-sheetv2-content .ability-grid-container,
-.characterv2 .character-sheetv2-content .ability-grid-container {
-  margin-bottom: 1rem;
-}
-
 /* #region advanced search and filtering */
 /* toggle search panel */
 .btn_toggle_search {
@@ -4389,96 +4594,6 @@ th.npc-data-label {
   background-color: rgba(0, 0, 0, 0.05);
 }
 
-/* #endregion */
-/* #region sheetv2 specific styles */
-.sheetv2 {
-  font-family: var(--font-primary);
-}
-.sheetv2 .rollable:hover {
-  text-shadow: 0 0 8px var(--color-shadow-primary);
-}
-
-/* Character browser director buttons styling */
-.character-browser-director button.inline-control {
-  font-size: 0.85em;
-  /* Reduce font size */
-  padding: 2px 5px;
-  /* Add some padding for better appearance */
-  line-height: 1.2;
-  /* Adjust line height for better vertical alignment */
-  width: 100%;
-  /* Make button fill the full width of its container */
-  text-align: left;
-  /* Align text to the left for better appearance */
-  display: block;
-  /* Ensure button takes up the full width */
-}
-
-.character-sheetv2-content {
-  padding: 8px;
-  background: rgba(255, 255, 255, 0.05);
-}
-.character-sheetv2-content .tab {
-  padding: 0 5px;
-}
-.character-sheetv2-content .scrollable {
-  overflow-y: auto;
-  overflow-x: hidden;
-  max-height: calc(100% - 180px);
-  margin-bottom: 10px;
-  padding-right: 5px;
-}
-.character-sheetv2-content .scrollable::-webkit-scrollbar {
-  width: 6px;
-}
-.character-sheetv2-content .scrollable::-webkit-scrollbar-track {
-  background: rgba(0, 0, 0, 0.1);
-  border-radius: 3px;
-}
-.character-sheetv2-content .scrollable::-webkit-scrollbar-thumb {
-  background: var(--color-border-light-tertiary);
-  border-radius: 3px;
-}
-
-.sheetv2-tab {
-  border-radius: 5px;
-  margin-bottom: 8px;
-  padding: 10px;
-  background: rgba(255, 255, 255, 0.03);
-}
-.sheetv2-tab.active {
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-  background: rgba(255, 255, 255, 0.05);
-}
-.sheetv2-tab.main {
-  background-color: rgba(255, 255, 255, 0.04);
-}
-.sheetv2-tab.combat {
-  background-color: rgba(255, 255, 255, 0.05);
-}
-.sheetv2-tab.spells {
-  background-color: rgba(230, 230, 255, 0.05);
-}
-.sheetv2-tab.psionics {
-  background-color: rgba(240, 230, 255, 0.05);
-}
-.sheetv2-tab.effects {
-  background-color: rgba(255, 230, 230, 0.05);
-}
-.sheetv2-tab.items {
-  background-color: rgba(230, 255, 230, 0.05);
-}
-.sheetv2-tab.proficiencies {
-  background-color: rgba(255, 255, 230, 0.05);
-}
-.sheetv2-tab.details {
-  background-color: rgba(230, 240, 255, 0.05);
-}
-.sheetv2-tab.description {
-  background-color: rgba(240, 255, 240, 0.05);
-}
-
-/* #endregion */
 .rolledTotal .dice-tooltip {
   display: none;
 }
