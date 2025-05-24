@@ -94,7 +94,7 @@ export async function migrateActorModel(actorList = undefined, name = '') {
     let loopCount = 0;
     let migratedCount = 0;
 
-    const progress = ui.notifications.info(label, { progress: true });
+    let progress = ui.notifications.info(label, { progress: true });
 
     for (const actor of actorList) {
         if (actor.system?.migrate) {
@@ -110,14 +110,10 @@ export async function migrateActorModel(actorList = undefined, name = '') {
 
         loopCount++;
         const pct = Math.min((loopCount + 1.0) / loopTotal, 1.0);
-        try {
-            progress.update({ pct, message: `${name} ${label} ${actor?.name || ''}` });
-        } catch (err) {}
+        progress.update({ pct, message: `${name} ${label} ${actor?.name || ''}` });
     }
 
-    try {
-        progress.update({ pct: 1.0, message: `${name} ${label} DONE!` });
-    } catch (err) {}
+    progress.update({ pct: 1.0, message: `${name} ${label} DONE!` });
 
     console.log(`...Completed ${migratedCount} migrateActorModel`);
 }
@@ -133,7 +129,7 @@ export async function migrateItemModel(itemsList, name = '') {
     let loopCount = 0;
     let migratedCount = 0;
 
-    const progress = ui.notifications.info(`${name || ''} ${label}`, { progress: true });
+    let progress = ui.notifications.info(`${name || ''} ${label}`, { progress: true });
 
     for (const item of itemsList) {
         loopCount++;
@@ -149,14 +145,10 @@ export async function migrateItemModel(itemsList, name = '') {
 
         // console.log('migrateItemModel itemsList', { progress });
 
-        try {
-            progress.update({ pct, message: `${name || ''} ${label} ${item?.name || ''}` });
-        } catch (err) {}
+        progress.update({ pct, message: `${name || ''} ${label} ${item?.name || ''}` });
     }
 
-    try {
-        progress.update({ pct: 1.0, message: `${name || ''} ${label} DONE!` });
-    } catch (err) {}
+    progress.update({ pct: 1.0, message: `${name || ''} ${label} DONE!` });
 
     console.log(`...Completed ${migratedCount} migrateItemModel`);
 }
@@ -180,7 +172,7 @@ export async function migrateWorld() {
     let loopCount = 0;
     let label = 'Migrating actors';
     console.log('ARS | Actor Migration');
-    const progress = ui.notifications.info(label, { progress: true });
+    let progress = ui.notifications.info(label, { progress: true });
     for (let a of game.actors) {
         loopCount++;
         try {
@@ -296,7 +288,7 @@ export async function migrateWorld() {
     console.log('migration.js migrationChecks UPDATING COMPLETE');
     game.settings.set('ars', 'systemCurrentVersion', game.system.version);
     ui.notifications.info(
-        `System Migration to version ${game.system.version} completed! It is recommended to reload now (PRESS F5)`,
+        `System Migration to version ${game.system.version} completed, wait for datamodel migrations if in progress, then reload.`,
         { permanent: true }
     );
 }

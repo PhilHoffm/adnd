@@ -565,18 +565,20 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         try {
             // Get the dropped data
             const data = JSON.parse(event.dataTransfer.getData('text/plain'));
-
+            let dropSource = undefined;
+            if (data.uuid) {
+                dropSource = await fromUuid(data.uuid);
+            }
             // Handle different drop types
             switch (data.type) {
                 case 'Item':
-                case 'item':
-                    return this._handleItemDrop(data);
+                    return this._handleItemDrop(event, data, dropSource);
                 case 'Memorization':
-                    return this._handleMemorizationDrop(data);
+                    return this._handleMemorizationDrop(event, data, dropSource);
                 case 'ActiveEffect':
-                    return this._handleEffectDrop(data);
+                    return this._handleEffectDrop(event, data, dropSource);
                 default:
-                    return super._onDrop(event);
+                    return super._onDrop(event); // Fallback to default handling for other types
             }
         } catch (err) {
             console.error('Error handling drop event:', err);
@@ -588,28 +590,36 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
      * Handle items dropped onto the sheet
      * @param {Object} data - The drop data
      * @private
-     */ async _handleItemDrop(data) {
+     */
+    async _handleItemDrop(event, data, dropSource) {
         debug.log('ARSActorSheetV2', '_handleItemDrop', { data });
 
         // Get the item from the data
         const item = await Item.fromDropData(data);
-        if (!item) return false;
+        if (!item) {
+            ui.notifications.error('No valid item in drop data');
+            return false;
+        }
 
         // Determine drop target information
         let targetContainer = null;
-        const dropTarget = document.elementFromPoint(data.clientX, data.clientY);
-        const containerElement = dropTarget?.closest('.item-container');
 
-        if (containerElement) {
-            const containerId = containerElement.dataset.containerId;
-            if (containerId) {
-                targetContainer = this.actor.items.get(containerId);
-            }
-        }
+        // Get the drop target
+
+        // Determine the sibling items (all items except the source item being dragged)
+        const siblings = dropSource ? this.actor.items.filter((i) => i.id !== dropSource.id) : [];
+        // Find the closest element with a data-item-id attribute to the drop point
+        const dropTarget = event.target.closest('[data-item-id]');
+        const targetId = dropTarget?.dataset.itemId || null;
+        // Find the target item in the actor's items collection
+        const target = targetId ? siblings.find((s) => s.id === targetId) : null;
+
+        if (target?.type == 'container') targetContainer = this.actor.items.get(containerId);
 
         // Handle different cases based on source and destination
         const isSameActor = data.actorId === this.actor.id;
 
+        // we are moving items around in our inventory
         if (isSameActor) {
             // Re-organizing items within the same actor
             if (targetContainer) {

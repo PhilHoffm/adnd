@@ -36,6 +36,8 @@ export const preloadTemplates = async function () {
 
         // general Actor
         'systems/ars/templates/actor/tabs/tab-combat.hbs',
+        'systems/ars/templates/actor/tabs/tab-combatv2.hbs',
+        
         'systems/ars/templates/actor/tabs/tab-spells.hbs',
         'systems/ars/templates/actor/tabs/tab-psionics.hbs', // #psionic
         'systems/ars/templates/actor/tabs/tab-buildtools.hbs',
