@@ -2,7 +2,6 @@ import { ViewState } from '../../viewstate.js';
 import { prepareActiveEffectCategories } from '../../effect/effects.js';
 import { ARS } from '../../config.js';
 
-
 /**
  * Prepare weapon proficiency indicator for the context.
  * @param {object} context
@@ -35,8 +34,6 @@ export async function prepareContext(sheet, options) {
     const variant = game.ars.config.settings.systemVariant;
     ViewState.initViewState(sheet.actor);
 
-    const superData = await sheet._superPrepareContext(options);
-
     let enrichedBiography = '';
     try {
         enrichedBiography = await foundry.applications.ux.TextEditor.implementation.enrichHTML(
@@ -48,8 +45,7 @@ export async function prepareContext(sheet, options) {
     }
 
     const context = {
-        ...superData,
-        ARS:ARS,
+        ARS: ARS,
         isDM: game.user.isDM,
         isGM: game.user.isGM,
         variant,

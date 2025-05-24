@@ -20,7 +20,8 @@ import {
     ARSActionGroup,
 } from '../action/action.js';
 import { ARSItemBrowser } from '../apps/item-browser.js';
-import { prepareContext } from './sheet/sheet-context.mjs';
+// import { prepareContext } from './sheet/sheet-context.mjs';
+import * as HelperContext from './sheet/sheet-context.mjs';
 import { InventoryHelpers } from './sheet/sheet-inventory.mjs';
 import { SpellHelpers } from './sheet/sheet-spells.mjs';
 import { PsionicsHelpers } from './sheet/sheet-psionics.mjs';
@@ -38,7 +39,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
             submitOnChange: true,
             closeOnSubmit: false,
         },
-        classes: ['ars', 'sheet', 'actor', 'actor-sheet'],
+        classes: ['ars', 'sheet', 'actor', 'actor-sheetv2'],
         window: {
             icon: 'fas fa-user',
             title: 'ARS.actor.sheet.title',
@@ -171,9 +172,13 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
     }
 
     async _prepareContext(options) {
-        // Provide a hook for super._prepareContext since we can't call it from the helper
-        this._superPrepareContext = super._prepareContext.bind(this);
-        return prepareContext(this, options);
+        const superContext = await super._prepareContext(options);
+        const helperConst = await HelperContext.prepareContext(this, options);
+        return {
+            ...superContext,
+            ...helperConst,
+            verticalTabs: true,
+        };
     }
     /** @override */ async _onRender(context, options) {
         await super._onRender(context, options);

@@ -550,34 +550,6 @@
             margin-bottom: 1rem;
         }
     }
-
-    // Enhanced tab navigation
-    .sheet-tabs {
-        display: flex;
-        flex-wrap: wrap;
-        flex-direction: row;
-        padding: 0.25rem;
-        gap: 0.25rem;
-
-        .item {
-            border-radius: 3px;
-            padding: 0.5rem;
-            transition: all 0.2s ease-in-out;
-
-            &.active {
-                box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.5);
-                font-weight: bold;
-            }
-
-            &:hover {
-                background-color: rgba(255, 255, 255, 0.1);
-            }
-
-            i {
-                margin-right: 0.5rem;
-            }
-        }
-    }
 }
 
 /* #region advanced search and filtering */
@@ -687,30 +659,6 @@
 
     .tab {
         padding: 0 5px;
-    }
-
-    .sheet-tabs {
-        margin-bottom: 10px;
-
-        .tabs {
-            border-bottom: 1px solid var(--color-border-light-tertiary);
-
-            .tab-item {
-                padding: 5px 8px;
-                margin: 0 2px;
-                border-radius: 5px 5px 0 0;
-
-                &.active {
-                    border: 1px solid var(--color-border-light-tertiary);
-                    border-bottom: none;
-                    background: rgba(255, 255, 255, 0.1);
-                }
-
-                &:hover {
-                    text-shadow: 0 0 8px var(--color-shadow-primary);
-                }
-            }
-        }
     }
 
     .scrollable {
