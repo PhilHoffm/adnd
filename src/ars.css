@@ -3988,7 +3988,7 @@ th.npc-data-label {
 .merchant-sheetv2 .character-sheetv2-content {
   display: flex;
   flex-direction: column;
-  padding: 0.1rem;
+  padding: 0.2rem;
 }
 .character-sheetv2 .characterv2-content .sheetv2-combat-stats,
 .character-sheetv2 .character-sheetv2-content .sheetv2-combat-stats,
@@ -4298,14 +4298,14 @@ th.npc-data-label {
 
 .character-sheetv2 .character-sheetv2-content,
 .characterv2 .character-sheetv2-content {
-  padding: 0.1rem;
+  padding: 0.2rem;
 }
 .character-sheetv2 .character-sheetv2-content .sheetv2-tab,
 .characterv2 .character-sheetv2-content .sheetv2-tab {
   border-radius: 5px;
   box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
   background-color: rgba(255, 255, 255, 0.05);
-  padding: 0.1rem;
+  padding: 0.2rem;
   margin-bottom: 0.3rem;
 }
 .character-sheetv2 .character-sheetv2-content .item-row-selection-highlight,

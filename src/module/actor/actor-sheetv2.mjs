@@ -51,7 +51,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
 
     static PARTS = {
         header: { template: 'systems/ars/templates/actor/character-header-sheetv2.hbs' },
-        navbar: { template: 'templates/generic/tab-navigation.hbs' },
+        navbar: { template: 'systems/ars/templates/actor/parts/tab-navigation.hbs' },
         combatheader: { template: 'systems/ars/templates/actor/actor-combat-header-sheetv2.hbs' },
 
         main: { template: 'systems/ars/templates/actor/tabs/actor-maintab-sheetv2.hbs', scrollable: ['scrollable'] },

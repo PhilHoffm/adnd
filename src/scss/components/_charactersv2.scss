@@ -300,7 +300,7 @@
     .character-sheetv2-content {
         display: flex;
         flex-direction: column;
-        padding: 0.1rem;
+        padding: 0.2rem;
 
         .sheetv2-combat-stats {
             display: block; // Changed from grid to block to avoid conflicts
@@ -531,13 +531,13 @@
 .character-sheetv2,
 .characterv2 {
     .character-sheetv2-content {
-        padding: 0.1rem;
+        padding: 0.2rem;
 
         .sheetv2-tab {
             border-radius: 5px;
             box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
             background-color: rgba(255, 255, 255, 0.05);
-            padding: 0.1rem;
+            padding: 0.2rem;
             margin-bottom: 0.3rem;
         }
 
