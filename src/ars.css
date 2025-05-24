@@ -4673,6 +4673,53 @@ th.npc-data-label {
   padding-left: 0;
   flex: 1 1 0%;
   min-width: 0;
+  overflow: hidden;
+  /* Ensure the icon doesn't overflow */
+  /* Base shared styles for all background icons using SVG */
+  /* Shield icon for armor class section */
+  /* Blood icon for hitpoints section */
+  /* Pawprint icon for movement section */
+  /* Combat icon for thaco section */
+}
+.character-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section::before,
+.npc-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 85%;
+  height: 85%;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.6;
+  pointer-events: none;
+  /* Make sure it doesn't interfere with clicks */
+  z-index: 0;
+  /* Place behind content */
+  filter: brightness(3);
+  /* Increased brightness for better visibility */
+}
+.theme-dark .character-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section::before,
+.theme-dark .npc-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section::before {
+  opacity: 0.2;
+}
+.character-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section.armor-class-section::before,
+.npc-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section.armor-class-section::before {
+  background-image: url("../../icons/svg/shield.svg");
+}
+.character-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section.hitpoints-section::before,
+.npc-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section.hitpoints-section::before {
+  background-image: url("../../icons/svg/blood.svg");
+}
+.character-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section.movement-section::before,
+.npc-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section.movement-section::before {
+  background-image: url("../../icons/svg/pawprint.svg");
+}
+.character-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section.thaco-section::before,
+.npc-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section.thaco-section::before {
+  background-image: url("../../icons/svg/combat.svg");
 }
 .character-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section:last-child,
 .npc-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section:last-child {
@@ -4693,6 +4740,8 @@ th.npc-data-label {
   align-items: center;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   text-align: center;
+  position: relative;
+  z-index: 1;
 }
 .character-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section label > div:first-child,
 .npc-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section label > div:first-child {
@@ -4726,6 +4775,8 @@ th.npc-data-label {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
+  position: relative;
+  z-index: 1;
 }
 .character-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section .combat-stats-breakdown .flexrow,
 .npc-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section .combat-stats-breakdown .flexrow {

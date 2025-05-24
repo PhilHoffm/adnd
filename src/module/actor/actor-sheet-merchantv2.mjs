@@ -18,7 +18,7 @@ export class ARSMerchantSheetV2 extends ARSNPCSheetV2 {
     static DEFAULT_OPTIONS = {
         classes: ['ars', 'sheet', 'actor', 'merchant-sheet', 'merchant'],
         window: {
-            icon: 'fas fa-shopping-cart',
+            icon: 'fas fa-coins',
             title: 'ARS Merchant Sheet',
             resizable: true,
             width: 600,

@@ -10,10 +10,10 @@ import { ARSNPCSheetV2 } from './actor-sheet-npcv2.mjs';
  * This class will be used as chests, bags/etc
  */
 export class ARSLootableSheetV2 extends ARSNPCSheetV2 {
-    static DEFAULT_OPTIONS =  {
+    static DEFAULT_OPTIONS = {
         classes: ['ars', 'sheet', 'actor', 'lootable', 'lootable-sheet'],
         window: {
-            icon: 'fas fa-user',
+            icon: 'fas fa-treasure-chest',
             title: 'ARS Lootable Sheet',
             width: 550,
             height: 'auto',

@@ -24,11 +24,50 @@
                 padding-left: 0;
                 flex: 1 1 0%;
                 min-width: 0;
+                overflow: hidden; /* Ensure the icon doesn't overflow */ /* Base shared styles for all background icons using SVG */
+                &::before {
+                    content: '';
+                    position: absolute;
+                    left: 50%;
+                    top: 50%;
+                    transform: translate(-50%, -50%);
+                    width: 85%;
+                    height: 85%;
+                    background-size: contain;
+                    background-position: center;
+                    background-repeat: no-repeat;
 
+                    .theme-dark & {
+                        opacity: 0.2;
+                    }
+                    opacity: 0.6;
+                    pointer-events: none; /* Make sure it doesn't interfere with clicks */
+                    z-index: 0; /* Place behind content */
+                    filter: brightness(3); /* Increased brightness for better visibility */
+                } /* Shield icon for armor class section */
+                &.armor-class-section::before {
+                    background-image: url('../../icons/svg/shield.svg');
+                }
+
+                /* Blood icon for hitpoints section */
+                &.hitpoints-section::before {
+                    background-image: url('../../icons/svg/blood.svg');
+                }
+
+                /* Pawprint icon for movement section */
+                &.movement-section::before {
+                    background-image: url('../../icons/svg/pawprint.svg');
+                }
+
+                /* Combat icon for thaco section */
+                &.thaco-section::before {
+                    background-image: url('../../icons/svg/combat.svg');
+                }
                 &:last-child {
                     border-right: none;
-                } // Emphasized label styling
+                }
 
+                // Emphasized label styling
                 label {
                     margin: 0 0 5px 0;
                     padding: 1px 2px;
@@ -42,7 +81,11 @@
                     justify-content: center;
                     align-items: center; // Center horizontally
                     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-                    text-align: center; // Center all text                    // Main section labels
+                    text-align: center; // Center all text
+                    position: relative; // Ensure proper stacking
+                    z-index: 1; // Place above the background icon
+
+                    // Main section labels
                     & > div:first-child {
                         text-transform: uppercase;
                         letter-spacing: 0.5px;
@@ -61,7 +104,9 @@
                         text-align: center;
                         width: 100%; // Full width for proper centering
                     }
-                } // De-emphasized breakdown section
+                }
+
+                // De-emphasized breakdown section
                 .combat-stats-breakdown {
                     flex: 1 1 auto; // Allow it to grow and fill available space
                     min-height: 0; // Important for flexbox to allow proper shrinking
@@ -75,6 +120,8 @@
                     display: flex;
                     flex-direction: column; // Stack content vertically
                     justify-content: flex-start; // Start content at top
+                    position: relative; // Ensure proper stacking
+                    z-index: 1; // Place above the background icon
 
                     .flexrow {
                         display: flex;
