@@ -4805,5 +4805,4 @@ export class ARSActor extends Actor {
     }
 
     /* -------------------------------------------- */
-
 } // end actor export

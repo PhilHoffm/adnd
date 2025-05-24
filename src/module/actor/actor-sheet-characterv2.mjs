@@ -26,91 +26,43 @@ export class ARSCharacterSheetV2 extends ARSActorSheetV2 {
         },
     };
 
+    /** @override */
+    // leave this, it will be used in the future
     static PARTS = {
-        header: { template: 'systems/ars/templates/actor/character-header-sheetv2.hbs' },
-        navbar: { template: 'templates/generic/tab-navigation.hbs' },
-        combatheader: { template: 'systems/ars/templates/actor/actor-combat-header-sheetv2.hbs' },
-
-        main: { template: 'systems/ars/templates/actor/tabs/actor-maintab-sheetv2.hbs', scrollable: ['scrollable'] },
-        combat: { template: 'systems/ars/templates/actor/tabs/actor-combattab-sheetv2.hbs', scrollable: ['scrollable'] },
-        spells: { template: 'systems/ars/templates/actor/tabs/actor-spellstab-sheetv2.hbs', scrollable: ['scrollable'] },
-        psionics: { template: 'systems/ars/templates/actor/tabs/actor-psionicstab-sheetv2.hbs', scrollable: ['scrollable'] },
-        effects: { template: 'systems/ars/templates/actor/tabs/actor-effectstab-sheetv2.hbs', scrollable: ['scrollable'] },
-        items: { template: 'systems/ars/templates/actor/tabs/actor-itemstab-sheetv2.hbs', scrollable: ['scrollable'] },
-        proficiencies: {
-            template: 'systems/ars/templates/actor/tabs/actor-proficienciestab-sheetv2.hbs',
-            scrollable: ['scrollable'],
-        },
-        details: { template: 'systems/ars/templates/actor/tabs/actor-detailstab-sheetv2.hbs', scrollable: ['scrollable'] },
-        description: {
-            template: 'systems/ars/templates/actor/tabs/actor-descriptiontab-sheetv2.hbs',
-            scrollable: ['scrollable'],
-        },
-
-        footer: { template: 'systems/ars/templates/actor/actor-footer.hbs' },
+        ...super.PARTS,
     };
 
+    /** @override */
+    // leave this, it will be used in the future
     static TABS = {
-        primary: {
-            tabs: [
-                {
-                    id: 'main',
-                    icon: 'fas fa-dice-d20',
-                    label: 'ARS.sheet.actor.character',
-                    tooltip: 'ARS.sheet.actor.tooltip.character',
-                },
-                {
-                    id: 'combat',
-                    icon: 'fas fa-swords',
-                    label: 'ARS.sheet.actor.combat',
-                    tooltip: 'ARS.sheet.actor.tooltip.combat',
-                },
-                {
-                    id: 'spells',
-                    icon: 'fas fa-book-reader',
-                    label: 'ARS.sheet.actor.spells',
-                    tooltip: 'ARS.sheet.actor.tooltip.spells',
-                },
-                {
-                    id: 'psionics',
-                    icon: 'fas fa-file-alt',
-                    label: 'ARS.sheet.actor.psionics',
-                    tooltip: 'ARS.sheet.actor.tooltip.psionics',
-                },
-                {
-                    id: 'effects',
-                    icon: 'fas fa-bolt',
-                    label: 'ARS.sheet.actor.effects',
-                    tooltip: 'ARS.sheet.actor.tooltip.effects',
-                },
-                {
-                    id: 'items',
-                    icon: 'fas fa-treasure-chest',
-                    label: 'ARS.sheet.actor.items',
-                    tooltip: 'ARS.sheet.actor.tooltip.items',
-                },
-                {
-                    id: 'proficiencies',
-                    icon: 'fas fa-fist-raised',
-                    label: 'ARS.sheet.actor.proficiencies',
-                    tooltip: 'ARS.sheet.actor.tooltip.proficiencies',
-                },
-                {
-                    id: 'details',
-                    icon: 'fas fa-cog',
-                    label: 'ARS.sheet.actor.details',
-                    tooltip: 'ARS.sheet.actor.tooltip.details',
-                },
-                {
-                    id: 'description',
-                    icon: 'fas fa-feather',
-                    label: 'ARS.sheet.actor.description',
-                    tooltip: 'ARS.sheet.actor.tooltip.description',
-                },
-            ],
-            initial: 'main',
-        },
-    }; /** @override */
+        ...super.TABS,
+    };
+
+    /** @inheritdoc */
+    // leave this, it will be used in the future
+    _configureRenderParts(options) {
+        const parts = super._configureRenderParts(options);
+
+        if (this.document.limited) {
+            // const { header, tabs, biography } = parts;
+            // return { header, tabs, biography };
+        }
+
+        return parts;
+    }
+
+    /** @inheritdoc */
+    // leave this, it will be used in the future
+    _prepareTabs(group) {
+        const tabs = super._prepareTabs(group);
+
+        if (group === 'primary') {
+        }
+
+        return tabs;
+    }
+
+    /** @override */
     async _prepareContext(options) {
         // Use debug module for logging instead of console.log
         debug.log('ARSCharacterSheetV2', '_prepareContext', { options });
