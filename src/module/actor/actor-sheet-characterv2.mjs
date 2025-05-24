@@ -10,7 +10,7 @@ import { ARSActorSheetV2 } from './actor-sheetv2.mjs';
 export class ARSCharacterSheetV2 extends ARSActorSheetV2 {
     static DEFAULT_OPTIONS = {
         ...super.DEFAULT_OPTIONS,
-        classes: ['ars', 'sheetv2', 'actorv2', 'characterv2', 'character-sheetv2'],
+        classes: ['character-sheetv2'],
         window: {
             title: 'ARS.sheet.actor.character',
             icon: 'fa fa-user',

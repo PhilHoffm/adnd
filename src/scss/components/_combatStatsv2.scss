@@ -1,66 +1,151 @@
 // Combat stats styling for character sheets
 
-.combat-statsv2 {
-    width: 100%;
-    padding: 5px;
-    box-sizing: border-box;
-    display: block;
-
-    .combat-box.sheetv2-combat-box {
-        display: flex;
+.character-sheetv2,
+.npc-sheetv2 {
+    [data-application-part='combatheader'] {
         width: 100%;
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: stretch;
-        min-height: 100px;
+        padding: 1px;
+        box-sizing: border-box;
+        display: block;
 
-        .combat-stat-section {
-            position: relative;
+        .sheetv2-combat-box {
             display: flex;
+            width: 100%;
             flex-direction: row;
-            border-right: 1px solid black;
-            padding-left: 0;
-            flex: 1 1 0%;
-            min-width: 0;
+            justify-content: space-between;
+            align-items: stretch;
+            min-height: 100px;
 
-            &:last-child {
-                border-right: none;
-            }
+            .combat-stat-section {
+                position: relative;
+                display: flex;
+                flex-direction: column; /* Changed from row to column */
+                border-right: 1px solid black;
+                padding-left: 0;
+                flex: 1 1 0%;
+                min-width: 0;
 
-            // Remove image entries as requested
+                &:last-child {
+                    border-right: none;
+                } // Emphasized label styling
 
-            label {
-                margin-left: 0;
-                padding-left: 10px;
-                width: 100%;
-            }
-
-            .combat-stats-breakdown {
-                flex: 1;
-                width: 100%;
-
-                .movement-base {
-                    justify-content: center;
-                    margin-top: 5px;
-                }
-
-                // Progress bars
-                .progress-container {
+                label {
+                    margin: 0 0 5px 0;
+                    padding: 1px 2px;
                     width: 100%;
-                    height: 5px;
-                    background-color: #ddd;
-                    border-radius: 3px;
-                    overflow: hidden;
-
-                    .progress-bar {
-                        height: 100%;
-                        background-color: #4caf50;
+                    font-weight: 700; // Make text bold
+                    font-size: 1.1em; // Slightly larger font
+                    text-shadow: 0 0 2px rgba(0, 0, 0, 0.3); // Subtle text shadow for emphasis
+                    color: var(--color-text-emphatic, #f0f0f0); // Ensure text is visible
+                    display: flex;
+                    flex-direction: column; // Stack elements vertically
+                    justify-content: center;
+                    align-items: center; // Center horizontally
+                    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                    text-align: center; // Center all text                    // Main section labels
+                    & > div:first-child {
+                        text-transform: uppercase;
+                        letter-spacing: 0.5px;
+                        margin-bottom: 3px; // Space between label and value
+                        width: 100%; // Full width for proper centering
+                        font-size: 0.8em; // Reduce size of the first field (category name)
+                        opacity: 0.85; // Slightly reduce opacity to de-emphasize
                     }
-                }
 
-                // Hide for NPCs
-                .move-bar.npc-hidden {
-                    display: none;
+                    // Make the value stand out
+                    [class$='-value'] {
+                        font-size: 1.3em;
+                        color: var(--color-text-emphatic, #fff);
+                        font-weight: 800;
+                        text-shadow: 0 0 3px rgba(0, 0, 0, 0.5);
+                        text-align: center;
+                        width: 100%; // Full width for proper centering
+                    }
+                } // De-emphasized breakdown section
+                .combat-stats-breakdown {
+                    flex: 1 1 auto; // Allow it to grow and fill available space
+                    min-height: 0; // Important for flexbox to allow proper shrinking
+                    width: 100%;
+                    font-size: 0.63em; // Reduce font by 30%
+                    color: var(--color-text-primary, #aaa);
+                    padding: 0.1rem; // Reduce padding proportionally
+                    background-color: rgba(0, 0, 0, 0.1); // Subtle background for contrast
+                    border-radius: 1px; // Better spacing for rows
+                    margin-top: 0;
+                    display: flex;
+                    flex-direction: column; // Stack content vertically
+                    justify-content: flex-start; // Start content at top
+
+                    .flexrow {
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        padding: 3px 0;
+                        width: 100%;
+
+                        // Align first column to left, second to right
+                        div:first-child {
+                            text-align: left;
+                            margin-right: auto;
+                            font-style: italic; // Slight style difference
+                            color: var(--color-text-primary, #aaa);
+                            max-width: 60%; // Ensure names don't take too much space
+                            overflow: hidden;
+                            text-overflow: ellipsis;
+                            white-space: nowrap;
+                        }
+
+                        div:nth-child(2) {
+                            text-align: right;
+                            font-weight: 600; // Semi-bold for values
+                            color: var(--color-text-primary, #fff);
+                            min-width: 20%; // Ensure values have enough space
+                        }
+                    }
+
+                    // Maintain underline style while enhancing
+                    .underline {
+                        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+                        margin-bottom: 3px;
+                        padding-bottom: 3px;
+
+                        // Make header rows stand out more
+                        div:first-child {
+                            font-weight: 600;
+                            font-style: normal;
+                            color: var(--color-text-primary, #ddd);
+                            letter-spacing: 0.5px;
+                        }
+                    }
+
+                    .movement-base {
+                        justify-content: center;
+                        margin-top: 5px;
+                        font-weight: bold;
+                    }
+
+                    // Progress bars
+                    .progress-container {
+                        width: 100%;
+                        height: 5px;
+                        background-color: rgba(255, 255, 255, 0.2);
+                        border-radius: 3px;
+                        overflow: hidden;
+                        margin-top: 5px;
+                        margin-bottom: 2px;
+                        box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+
+                        .progress-bar {
+                            height: 100%;
+                            background-color: var(--color-shadow-primary, #4caf50);
+                            box-shadow: 0 0 4px var(--color-shadow-primary, #4caf50);
+                        }
+                    }
+
+                    // Hide for NPCs
+                    .move-bar.npc-hidden {
+                        display: none;
+                    }
                 }
             }
         }

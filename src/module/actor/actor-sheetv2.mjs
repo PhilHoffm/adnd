@@ -39,7 +39,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
             submitOnChange: true,
             closeOnSubmit: false,
         },
-        classes: ['ars', 'sheet', 'actor', 'actor-sheetv2'],
+        classes: ['ars', 'sheetv2', 'actorv2', 'actor-sheetv2'],
         window: {
             icon: 'fas fa-user',
             title: 'ARS.actor.sheet.title',
@@ -79,7 +79,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
             tabs: [
                 {
                     id: 'main',
-                    icon: 'fas fa-dice-d20',
+                    icon: 'fas fa-helmet-battle',
                     label: 'ARS.sheet.actor.character',
                     tooltip: 'ARS.sheet.actor.tooltip.character',
                 },
