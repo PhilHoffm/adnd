@@ -10,11 +10,12 @@
                 class="ability-score-row-{{key}}{{#if (and (not @root.config.settings.useComeliness) (eq key 'com'))}} comeliness-disabled{{/if}}">
                 <td>
                     <div class="ability-label {{key}}">
-                        <label for="system.abilities.{{key}}.value" class="ability-score rollable ability-check"
-                            data-roll="d20" data-target="{{ability.value}}"
+                        <div class="ability-score rollable ability-check" data-roll="d20"
+                            data-target="{{ability.value}}"
                             data-ability-type="{{ localize (concat "ARS.abilityTypesAbbr." key) }}"
-                            data-label="{{ localize (concat "ARS.abilityTypes." key) }}">{{ localize (concat "ARS.abilityTypesAbbr." key) }}
-                        </label>
+                            data-label="{{ localize (concat "ARS.abilityTypes." key) }}">
+                            {{ localize (concat "ARS.abilityTypesAbbr." key) }}
+                        </div>
                     </div>
 
                     <div class="ability-score">

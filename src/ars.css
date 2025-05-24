@@ -3520,6 +3520,7 @@ th.npc-data-label {
 .lootable-sheetv2,
 .merchant-sheetv2 {
   padding-right: 2rem;
+  /* Wiggle animation keyframes */
 }
 .character-sheetv2 .character-sheetv2-content,
 .npc-sheetv2 .character-sheetv2-content,
@@ -3801,6 +3802,13 @@ th.npc-data-label {
   margin-left: 2px;
   margin-right: 2px;
 }
+.character-sheetv2 .rollable,
+.npc-sheetv2 .rollable,
+.lootable-sheetv2 .rollable,
+.merchant-sheetv2 .rollable {
+  transition: all 0.2s ease;
+  border-bottom: rgba(255, 0, 0, 0.4) 1px solid;
+}
 .character-sheetv2 .rollable:hover, .character-sheetv2 .rollable:focus,
 .npc-sheetv2 .rollable:hover,
 .npc-sheetv2 .rollable:focus,
@@ -3809,12 +3817,34 @@ th.npc-data-label {
 .merchant-sheetv2 .rollable:hover,
 .merchant-sheetv2 .rollable:focus {
   cursor: pointer;
+  text-shadow: 0 0 8px rgb(197, 2, 2);
+  transform: scale(1.1);
+  /* Make font slightly bigger */
+  animation: wiggle 0.5s ease;
+  /* Apply wiggle animation */
 }
 .character-sheetv2 .rollable *,
 .npc-sheetv2 .rollable *,
 .lootable-sheetv2 .rollable *,
 .merchant-sheetv2 .rollable * {
   cursor: pointer;
+}
+@keyframes wiggle {
+  0% {
+    transform: rotate(0deg) scale(1.1);
+  }
+  25% {
+    transform: rotate(-3deg) scale(1.1);
+  }
+  50% {
+    transform: rotate(0deg) scale(1.1);
+  }
+  75% {
+    transform: rotate(3deg) scale(1.1);
+  }
+  100% {
+    transform: rotate(0deg) scale(1.1);
+  }
 }
 .character-sheetv2 .profile-img,
 .npc-sheetv2 .profile-img,
@@ -4005,7 +4035,7 @@ th.npc-data-label {
 .merchant-sheetv2 .tab.main .save-statsv2 .save-label,
 .merchant-sheetv2 .tab.attributes .save-statsv2 .save-label {
   text-align: center;
-  font-weight: 700;
+  font-weight: 600;
   flex-grow: 0;
   grid-row-start: 1;
   grid-column-start: 1;
@@ -4022,7 +4052,7 @@ th.npc-data-label {
 .lootable-sheetv2 .tab.attributes .save-statsv2 .save-value,
 .merchant-sheetv2 .tab.main .save-statsv2 .save-value,
 .merchant-sheetv2 .tab.attributes .save-statsv2 .save-value {
-  font-weight: normal;
+  font-weight: 700;
   text-align: center;
   border: 2px solid black;
   border-radius: 12px;
@@ -4100,16 +4130,6 @@ th.npc-data-label {
   border: none;
   border-bottom: 1px solid;
 }
-.character-sheetv2 .tab.main label.ability-score,
-.character-sheetv2 .tab.attributes label.ability-score,
-.npc-sheetv2 .tab.main label.ability-score,
-.npc-sheetv2 .tab.attributes label.ability-score,
-.lootable-sheetv2 .tab.main label.ability-score,
-.lootable-sheetv2 .tab.attributes label.ability-score,
-.merchant-sheetv2 .tab.main label.ability-score,
-.merchant-sheetv2 .tab.attributes label.ability-score {
-  font-size: 1.01em;
-}
 .character-sheetv2 .tab.main label,
 .character-sheetv2 .tab.attributes label,
 .npc-sheetv2 .tab.main label,
@@ -4150,6 +4170,7 @@ th.npc-data-label {
 .merchant-sheetv2 .tab.main .ability-tablesv2 .ability-label,
 .merchant-sheetv2 .tab.attributes .ability-tablesv2 .ability-label {
   text-transform: uppercase;
+  font-weight: 600;
 }
 .character-sheetv2 .tab.main .ability-tablesv2 .ability-score input,
 .character-sheetv2 .tab.attributes .ability-tablesv2 .ability-score input,
@@ -4166,7 +4187,7 @@ th.npc-data-label {
   padding: 1px;
   margin: 0px;
   text-align: center;
-  /* Center the text inside the input */
+  font-weight: 700;
 }
 .character-sheetv2 .tab.main .ability-tablesv2 table,
 .character-sheetv2 .tab.attributes .ability-tablesv2 table,

@@ -189,15 +189,38 @@
         margin-left: 2px;
         margin-right: 2px;
     }
-
     .rollable {
+        transition: all 0.2s ease;
+        border-bottom: rgba(255, 0, 0, 0.4) 1px solid;
+
         &:hover,
         &:focus {
             cursor: pointer;
-            // text-shadow: 0 0 8px red;
+            text-shadow: 0 0 8px rgb(197, 2, 2);
+            transform: scale(1.1); /* Make font slightly bigger */
+            animation: wiggle 0.5s ease; /* Apply wiggle animation */
         }
         * {
             cursor: pointer;
+        }
+    }
+
+    /* Wiggle animation keyframes */
+    @keyframes wiggle {
+        0% {
+            transform: rotate(0deg) scale(1.1);
+        }
+        25% {
+            transform: rotate(-3deg) scale(1.1);
+        }
+        50% {
+            transform: rotate(0deg) scale(1.1);
+        }
+        75% {
+            transform: rotate(3deg) scale(1.1);
+        }
+        100% {
+            transform: rotate(0deg) scale(1.1);
         }
     }
 
@@ -320,7 +343,7 @@
             .save-label {
                 // background-color: $c-mid;
                 text-align: center;
-                font-weight: 700;
+                font-weight: 600;
                 flex-grow: 0;
 
                 grid-row-start: 1;
@@ -332,7 +355,7 @@
                 padding: 1px;
             }
             .save-value {
-                font-weight: normal;
+                font-weight: 700;
                 text-align: center;
                 border: 2px solid black;
                 border-radius: 12px;
@@ -373,9 +396,7 @@
             border: none;
             border-bottom: 1px solid;
         }
-        label.ability-score {
-            font-size: 1.01em;
-        }
+
         label {
             font-size: 0.99em;
             font-weight: 600;
@@ -389,6 +410,7 @@
 
             .ability-label {
                 text-transform: uppercase;
+                font-weight: 600;
             }
             .ability-score {
                 input {
@@ -398,7 +420,8 @@
                     width: 2.5rem;
                     padding: 1px;
                     margin: 0px;
-                    text-align: center; /* Center the text inside the input */
+                    text-align: center;
+                    font-weight: 700;
                 }
             }
             table {
