@@ -1,3 +1,4 @@
+{{log "tab-navigation.hbs" this}}
 <nav class="sheet-tabs tabs{{#if verticalTabs}} vertical{{/if}}"
     aria-roledescription="{{localize "SHEETS.FormNavLabel"}}">
     {{#each tabs as |tab|}}
@@ -5,7 +6,10 @@
             {{#if tab.cssClass}}class="{{tab.cssClass}}" {{/if}} {{#if tab.tooltip}}data-tooltip="{{tab.tooltip}}"
             {{/if}}>
             {{#if tab.icon}}<i class="{{tab.icon}}" inert></i>{{/if}}
-            {{#if tab.label}}<span>{{localize tab.label}}</span>{{/if}}
+            {{#if @root.verticalTabs}}
+            {{else}}
+                {{#if tab.label}}<span>{{localize tab.label}}</span>{{/if}}
+            {{/if}}
         </a>
     {{/each}}
 </nav>
