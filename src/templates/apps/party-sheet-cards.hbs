@@ -12,7 +12,10 @@
                 <a class="member-remove control" data-tooltip="Remove party member"><i class="fas fa-minus"></i></a>
             </div>
             <div class="info">
-                <a class="member">{{member.name}}</a>
+                <a class="member">{{member.name}}
+                    {{#if member.controllers}}
+                        <controltext class="controllers">({{member.controllers}})</controltext>
+                    {{/if}}</a>
                 <div class="member-stats text-trunc">
                     {{member.system.classname}},
                     {{localize "ARS.armorclassabbr"}}: {{member.system.armorClass.normal}},

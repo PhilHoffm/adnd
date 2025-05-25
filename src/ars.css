@@ -6283,6 +6283,10 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
   margin-bottom: 2px;
   padding-bottom: 2px;
 }
+#party.party-tracker .party-members .list .controllers {
+  font-size: 0.65rem;
+  opacity: 0.5;
+}
 #party.party-tracker .party-members .tracker-entry-bar {
   background: url(ui/parchment.webp) repeat;
   border-radius: 6px;

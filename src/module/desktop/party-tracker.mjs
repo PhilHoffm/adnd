@@ -166,6 +166,34 @@ export class PartyTracker extends HandlebarsApplicationMixin(ApplicationV2) {
     }
 
     async _prepareContext(options) {
+        const members = this.getMemberArray();
+
+        //figure out who can control the actor to show on tracker
+        members.forEach((member) => {
+            let controllerNames = [];
+
+            // Get all users who own this character
+            if (member.ownership) {
+                Object.entries(member.ownership).forEach(([userId, level]) => {
+                    // Skip "default" entry, users with level < 2 (less than Observer), and GMs
+                    if (userId === 'default' || level < 2) return;
+
+                    const user = game.users.get(userId);
+                    if (!user || user.isGM) return; // Skip if user is a GM
+
+                    controllerNames.push(user.name);
+                });
+            }
+
+            // If no controllers found, add "Unassigned" as controller
+            if (controllerNames.length === 0) {
+                controllerNames.push('Unassigned');
+            }
+
+            // Join the array into a comma-separated string
+            member.controllers = controllerNames.join(', ');
+        });
+
         let data = await super._prepareContext(options);
         if (this.initialized) {
             data = {
@@ -173,7 +201,7 @@ export class PartyTracker extends HandlebarsApplicationMixin(ApplicationV2) {
                 options: options,
                 user: game.user,
                 sidebar: this,
-                members: this.getMemberArray(),
+                members,
                 awards: this.getAwards(),
                 logs: this.getLogs(),
                 game: game,
