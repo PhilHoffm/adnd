@@ -1,3 +1,6 @@
+import { ARSRollAttack, ARSRollDamage } from '../dice/rolls.js';
+import { ARSDamage } from '../dice/damage.js';
+import { ARSDice } from '../dice/dice.js';
 /**
  * A custom implementation of the Foundry VTT ChatLog for the Advanced Roleplay System (ARS).
  * Extends the default ChatLog to provide additional functionality such as resizable windows

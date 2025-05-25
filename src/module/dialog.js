@@ -129,9 +129,14 @@ export async function readyCheckRemote(jsonData = {}) {
 
     return new Promise((resolve) => {
         new foundry.applications.api.DialogV2({
-            window: { title, zIndex: 99999 },
+            window: {
+                title,
+                zIndex: 99999,
+                minimizable: false,
+                resizable: false,
+            },
+            position: { width: 300 },
             content: question,
-            modal: true,
             buttons: [
                 {
                     action: 'back',
