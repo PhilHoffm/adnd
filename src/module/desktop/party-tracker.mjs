@@ -25,7 +25,7 @@ export class PartyTracker extends HandlebarsApplicationMixin(ApplicationV2) {
         id: 'party',
         classes: ['ars', 'party-tracker'],
         window: {
-            icon: 'fas fa-user',
+            icon: 'fas fa-users',
             contentClasses: ['party-tracker-content'],
             title: 'ARS.party.title',
             resizable: true,
@@ -53,7 +53,7 @@ export class PartyTracker extends HandlebarsApplicationMixin(ApplicationV2) {
     static TABS = {
         body: {
             tabs: [
-                { id: 'party', icon: 'fas fa-users', label: 'ARS.party.members', tooltip: 'Party members' },
+                { id: 'party', icon: 'fas fa-user', label: 'ARS.party.members', tooltip: 'Party members' },
                 { id: 'awards', icon: 'fas fa-trophy', label: 'ARS.party.awards', tooltip: 'Awards for party' },
                 { id: 'logs', icon: 'fas fa-file-alt', label: 'ARS.party.logs', tooltip: 'Logs of party' },
             ],

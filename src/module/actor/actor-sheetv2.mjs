@@ -30,7 +30,6 @@ import { ProvisionHelpers } from './sheet/sheet-provisions.mjs';
 import * as SheetEvents from './sheet/sheet-events.mjs';
 
 const { HandlebarsApplicationMixin, DocumentSheetV2 } = foundry.applications.api;
-const { ActorSheetV2 } = foundry.applications.sheets;
 
 export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applications.sheets.ActorSheetV2) {
     static DEFAULT_OPTIONS = {

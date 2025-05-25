@@ -66,7 +66,7 @@ import { ARSCharacterSheet } from './actor/actor-sheet-character.js';
 import { ARSMerchantSheet } from './actor/actor-sheet-merchant.js';
 
 // import { ARSActorSheeV2 } from './actor/actor-sheetv2.mjs';
-import { ARSCharacterSheetV2 } from './actor/actor-sheet-characterV2.mjs';
+import { ARSCharacterSheetV2 } from './actor/actor-sheet-characterv2.mjs';
 import { ARSNPCSheetV2 } from './actor/actor-sheet-npcv2.mjs';
 import { ARSLootableSheetV2 } from './actor/actor-sheet-lootablev2.mjs';
 import { ARSMerchantSheetV2 } from './actor/actor-sheet-merchantv2.mjs';
