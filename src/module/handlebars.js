@@ -252,7 +252,7 @@ export default function () {
      * Capitalize the first letter handlebars helper
      */
     Handlebars.registerHelper('capfirst', function (str) {
-        if (typeof str !== 'string') return '';
+        if (typeof str !== 'string') return str;
         return str.charAt(0).toUpperCase() + str.slice(1);
     });
 

@@ -5,38 +5,6 @@ import * as debug from '../debug.js';
 import * as initLibrary from '../library.js';
 
 export class ARSItemBrowserManager {
-    // static addItemBrowserButton(app, html) {
-    //     // console.log('item-browser.js addBrowserButton', { app, html });
-    //     if (app.id == 'compendium' || app.id == 'items' || app.id == 'items-popout' || app.id == 'compendium-popout') {
-    //         const browserButton = $(
-    //             `<button class='item-browser' data-tooltip='Browse Items'> ` +
-    //                 `<i class='fas fa-shopping-basket'></i>` +
-    //                 `Item Browser` +
-    //                 `</button>`
-    //         );
-
-    //         browserButton.click(function (env) {
-    //             console.log('item-browser.js browserButton', { env });
-    //             if (!game.ars.ui.itembrowser) {
-    //                 ui.notifications.warn(`Item browser is loading data...please wait.`);
-    //                 // return;
-    //                 game.ars.ui = {
-    //                     itembrowser: new ARSItemBrowser(),
-    //                 };
-    //             }
-    //             if (game.ars.ui?.itembrowser._getTargetOfItem()) {
-    //                 game.ars.ui.itembrowser.render(true);
-    //             } else {
-    //                 if (!game.user.isGM) ui.notifications.error(`Must control an actor or select token to aquire items.`);
-    //                 else game.ars.ui.itembrowser.render(true);
-    //             }
-    //         });
-
-    //         // html.find(".directory-header").append(browserButton);
-    //         html.find('.header-search').before(browserButton);
-    //     }
-    // }
-
     static addItemBrowserButton(app, html) {
         const validIds = ['compendium', 'items', 'items-popout', 'compendium-popout'];
         if (!validIds.includes(app.id)) return;
@@ -117,72 +85,72 @@ export class ARSItemBrowser extends Application {
                     value: '', // Filter by spell type
                 },
                 level: {
-                    value: '1', // Filter by spell level, default is '1'
-                    listOptions: [], // Optional listOptions for future implementation
+                    value: '', // Filter by spell level, default is ''
+                    listOptions: [],
                 },
                 sphere: {
                     value: '', // Filter by spell sphere
-                    listOptions: [], // Optional listOptions for future implementation
+                    listOptions: [],
                 },
                 school: {
                     value: '', // Filter by spell school
-                    listOptions: [], // Optional listOptions for future implementation
+                    listOptions: [],
                 },
             },
             weapon: {
                 'attack.type': {
                     value: '', // Filter by weapon attack type
-                    listOptions: [], // Optional listOptions for future implementation
+                    listOptions: [],
                 },
                 'damage.normal': {
                     value: '', // Filter by weapon normal damage
-                    listOptions: [], // Optional listOptions for future implementation
+                    listOptions: [],
                 },
                 'damage.type': {
                     value: '', // Filter by weapon damage type
-                    listOptions: [], // Optional listOptions for future implementation
+                    listOptions: [],
                 },
             },
             armor: {
                 'protection.type': {
                     value: '', // Filter by armor protection type
-                    listOptions: [], // Optional listOptions for future implementation
+                    listOptions: [],
                 },
                 'protection.ac': {
                     value: '', // Filter by armor protection AC value
-                    listOptions: [], // Optional listOptions for future implementation
+                    listOptions: [],
                 },
             },
             skill: {
                 groups: {
                     value: '', // Filter by skill group
-                    listOptions: [], // Optional listOptions for future implementation
+                    listOptions: [],
                 },
                 'features.cost': {
                     value: '', // Filter by skill feature cost
-                    listOptions: [], // Optional listOptions for future implementation
+                    listOptions: [],
                 },
                 'features.ability': {
                     value: '', // Filter by skill feature ability
-                    listOptions: [], // Optional listOptions for future implementation
+                    listOptions: [],
                 },
                 'features.modifiers.formula': {
                     value: '', // Filter by skill feature modifiers formula
-                    listOptions: [], // Optional listOptions for future implementation
+                    listOptions: [],
                 },
             },
             item: {
                 'attributes.type': {
                     value: '', // Filter by item attribute type
-                    listOptions: [], // Optional listOptions for future implementation
+                    listOptions: [],
                 },
                 'attributes.subtype': {
                     value: '', // Filter by item attribute subtype
-                    listOptions: [], // Optional listOptions for future implementation
+                    listOptions: [],
                 },
                 'attributes.rarity': {
                     value: '', // Filter by item attribute rarity
-                    listOptions: [], // Optional listOptions for future implementation
+                    listOptions: [],
                 },
             },
         };
@@ -264,17 +232,17 @@ export class ARSItemBrowser extends Application {
             { label: 'All', value: 'all' },
             { label: 'World', value: 'world' },
         ];
-        const sources = this.items
-            .filter((i) => i.pack)
-            .forEach((m) => {
-                if (!sourceList.some((obj) => obj.value === m.pack)) {
-                    const pack = game.packs.get(m.pack);
-                    sourceList.push({
-                        label: pack.metadata.label,
-                        value: m.pack,
-                    });
-                }
-            });
+        // const sources = this.items
+        //     .filter((i) => i.pack)
+        //     .forEach((m) => {
+        //         if (!sourceList.some((obj) => obj.value === m.pack)) {
+        //             const pack = game.packs.get(m.pack);
+        //             sourceList.push({
+        //                 label: pack.metadata.label,
+        //                 value: m.pack,
+        //             });
+        //         }
+        //     });
         // set the source filter to a readable name
         data.filters.sourceName = sourceList.find((entry) => entry.value === this.filters.source).label || 'MISSING';
 
