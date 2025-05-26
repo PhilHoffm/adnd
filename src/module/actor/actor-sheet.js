@@ -9,6 +9,7 @@ import { ViewState } from '../viewstate.js';
 import { CombatManager } from '../combat/combat.js';
 import { ARSPsionics } from '../psionics/psionics.js';
 import { ARSItem } from '../item/item.js';
+import { ActorHelperUtils } from './actor-helper-utils.mjs';
 import {
     manageActionGroups,
     manageActions,
@@ -2630,18 +2631,18 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
             console.log('actor-sheet.js _classControl FALSE CONFIRM');
         }
     }
-
     _addLevel(sourceClass) {
         // console.log("actor-sheet.js _addLevel", sourceClass);
-        this._updateForLevelChange(sourceClass, true);
+        return ActorHelperUtils.updateForLevelChange(this.actor, sourceClass, true);
     }
 
     _removeLevel(sourceClass) {
         // console.log("actor-sheet.js _removeLevel", sourceClass);
-        this._updateForLevelChange(sourceClass, false);
+        return ActorHelperUtils.updateForLevelChange(this.actor, sourceClass, false);
     }
 
     async _updateForLevelChange(sourceClass, levelup, processingDrop = false) {
+        return ActorHelperUtils.updateForLevelChange(this.actor, sourceClass, levelup, processingDrop);
         // the advancement records from all level ups
         let advancementBundle = Object.values(foundry.utils.deepClone(sourceClass.system.advancement));
         // the record we store on the class item to track what happened in this level
@@ -2685,6 +2686,7 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
      * @param {*} sourceClass
      */
     async _updateFromClasses(level, levelIndex, sourceClass) {
+        return ActorHelperUtils.updateFromClasses(this.actor, level, levelIndex, sourceClass);
         await this._reconfigureAcademics(sourceClass, level);
         await this._reconfigureRacialsAndBackground(level);
         await this._reconfigureSaves(levelIndex, sourceClass);
@@ -2704,6 +2706,14 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
      * @returns
      */
     async _configureHealth(sourceClass, advancementBundle, advancement, levelup, processingDrop) {
+        return ActorHelperUtils.configureHealth(
+            this.actor,
+            sourceClass,
+            advancementBundle,
+            advancement,
+            levelup,
+            processingDrop
+        );
         const currentRanks = Object.values(sourceClass.system.ranks);
         if (levelup) {
             let activeClassCount = Object.values(this.actor.activeClasses).length;
@@ -2766,6 +2776,7 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
      * @returns
      */
     async _reconfigureSaves(levelIndex, sourceClass) {
+        return ActorHelperUtils.reconfigureSaves(this.actor, levelIndex, sourceClass);
         let saves = {
             paralyzation: {
                 value: 20,
@@ -2841,6 +2852,7 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
      * @returns
      */
     async _reconfigureAcademics(source, level, showitems = true) {
+        return ActorHelperUtils.reconfigureAcademics(this.actor, source, level, showitems);
         const actor = this.actor;
         // console.trace("actor-sheet.js _reconfigureAcademics", { source, level, actor })
         // console.log("actor-sheet.js _reconfigureAcademics", { source, level })
@@ -2919,6 +2931,7 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
      * @param {*} level
      */
     async _reconfigureRacialsAndBackground(level) {
+        return ActorHelperUtils.reconfigureRacialsAndBackground(this.actor, level);
         for (const background of this.actor.backgrounds) {
             await this._reconfigureAcademics(background, level);
         }
@@ -2937,6 +2950,7 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
      * @returns
      */
     async _reconfigureAttributes() {
+        return ActorHelperUtils.reconfigureAttributes(this.actor);
         let ac = 10;
         let move = 0;
         let thaco = 20;
@@ -2981,6 +2995,7 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
      *
      */
     async _reconfigureSpellInfo() {
+        return ActorHelperUtils.reconfigureSpellInfo(this.actor);
         // console.log("actor-sheet.js _reconfigureSpellInfo", { dataBundle, levelIndex });
         let dataBundle = foundry.utils.deepClone(this.actor.system.spellInfo);
 
@@ -3029,6 +3044,7 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
      * @returns
      */
     async _reconfigurePsionics() {
+        return ActorHelperUtils.reconfigurePsionics(this.actor);
         // #psionic
         let actor = this.actor;
         let curPSP = actor.system.psionics.psp.base || 0;
