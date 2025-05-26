@@ -13,7 +13,7 @@ export class ProvisionHelpers {
     static async handleProvisionEvent(sheet, event) {
         const element = event.currentTarget;
         const li = element.closest('li');
-        const type = li.dataset.type || element.dataset.type;
+        const type = li?.dataset?.type || element.dataset?.type;
 
         if (!type) return;
 

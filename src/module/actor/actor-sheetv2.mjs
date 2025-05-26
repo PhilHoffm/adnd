@@ -225,6 +225,10 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         // #region controls - only add event handlers that are not covered by SheetEvents.registerSheetEvents
 
         let actor = this.actor; // These are specialized handlers that aren't in SheetEvents
+
+        // Register all spell-related event handlers
+        SpellHelpers.registerSpellHandlers(this, rootElement);
+
         rootElement.querySelectorAll('.btn_expand_all').forEach((button) => {
             button.addEventListener('click', (event) => {
                 const containers = Array.from(rootElement.querySelectorAll('.item-list.inventory .container-collapse'));
@@ -290,8 +294,8 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
                     );
                 }
             });
-        }); // Register all spell-related event handlers
-        SpellHelpers.registerSpellHandlers(this, rootElement);
+        });
+
         rootElement.querySelectorAll('.generate-random-name').forEach((button) => {
             button.addEventListener('click', (event) => {
                 const element = event.currentTarget;

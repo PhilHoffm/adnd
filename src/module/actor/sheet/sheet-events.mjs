@@ -222,7 +222,7 @@ function registerCommonEvents(sheet, rootElement) {
     });
 
     // Item chat roll
-    rootElement.querySelectorAll('.item-chat-roll').forEach((btn) => {
+    rootElement.querySelectorAll('.chatCard-roll').forEach((btn) => {
         btn.addEventListener('click', (event) => itemChatRoll(sheet, event));
     });
 
