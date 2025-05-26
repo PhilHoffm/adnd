@@ -46,14 +46,14 @@
                         </div>
                     </div>
                     {{#each system.itemList as |subitem index|}}
-                        {{!-- {{log "bundle-sheet.hbs==============?" subitem}} --}}
+                        
                         <li class="item flexrow" data-type="count" data-uuid="{{subitem.uuid}}" data-id="{{subitem.id}}"
                             data-index="{{index}}">
                             <div class="short-field"><input class="bundle-subitem-count" data-type="count" type="number"
                                     value="{{subitem.count}}" data-dtype="Number" /></div>
                             <div class="item-image"><img class="item-image" src="{{subitem.img}}"
                                     data-tooltip="{{subitem.name}}" width="24" height="24" /></div>
-                            <h4 class="item-name text-trunc">{{subitem.name}}</h4>
+                            <span class="item-name text-trunc">{{subitem.name}}</span>
                             <div class="item-controls">
                                 <a class="item-control item-edit" data-tooltip="Edit Item"><i
                                         class="fas fa-edit"></i></a>
@@ -67,10 +67,8 @@
                         <div class="item-name">{{ localize "ARS.empty" }}</div>
                     </div>
                 {{/if}}
-                {{!-- </div> --}}
             </div>
 
-            {{!-- {{> "systems/ars/templates/actor/parts/currency-block.hbs" }} --}}
 
         </div>
         <div class="tab main" data-group="primary" data-tab="description">

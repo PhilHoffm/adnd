@@ -5,6 +5,38 @@
 .lootable-sheetv2,
 .merchant-sheetv2 {
     padding-right: 2rem;
+    font-family: var(--font-primary);
+
+    .item-controls {
+        display: flex; /* Ensure this is a flex container */
+        flex: 0 0 50px;
+        flex-direction: row;
+        justify-content: flex-end;
+        text-align: right;
+        align-items: center; /* Vertically center the buttons */
+        gap: 5px; /* Create space between buttons */
+
+        button.inline-control[data-action='editItem'] {
+            font-size: 0.85em; /* Custom size for edit buttons */
+            transition: transform 0.2s ease, color 0.2s ease;
+
+            &:hover {
+                transform: scale(1.2);
+                color: #337ab7; /* Blue tint on hover */
+            }
+        }
+
+        button.inline-control[data-action='deleteItem'] {
+            font-size: 0.75em; /* Smaller size for delete buttons */
+            color: #b22; /* Slight red tint */
+            transition: transform 0.2s ease, color 0.2s ease;
+
+            &:hover {
+                transform: scale(1.2);
+                color: #ff0000; /* Bright red on hover */
+            }
+        }
+    }
 
     .character-sheetv2-content {
         [data-application-part='main'],
@@ -19,6 +51,13 @@
             overflow-y: auto;
         }
 
+        [data-application-part='details'] {
+            input {
+                width: 100%;
+                height: 2em;
+                text-align: center;
+            }
+        }
         nav.sheet-tabs.tabs.vertical {
             position: absolute;
             left: 100%;
@@ -392,7 +431,7 @@
             border-bottom: 1px solid;
         }
         .resource-input {
-            height: 18px;
+            height: 1em;
             border: none;
             border-bottom: 1px solid;
         }
@@ -599,7 +638,7 @@
 
             .class-active,
             .class-level {
-                flex: 0 0 40px;
+                flex: 0 0 50px;
                 flex-grow: 0;
             }
 
@@ -610,6 +649,7 @@
                 padding-right: 8px;
                 margin-right: 2px;
                 font-weight: bold;
+                font-size: 0.9em;
                 // color: #ffffff;
                 border: none;
                 border-radius: 30px;

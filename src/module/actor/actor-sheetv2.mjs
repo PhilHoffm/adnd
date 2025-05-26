@@ -11,6 +11,7 @@ import { ViewState } from '../viewstate.js';
 import { CombatManager } from '../combat/combat.js';
 import { ARSPsionics } from '../psionics/psionics.js';
 import { ARSItem } from '../item/item.js';
+
 import {
     manageActionGroups,
     manageActions,
@@ -20,6 +21,7 @@ import {
     ARSActionGroup,
 } from '../action/action.js';
 import { ARSItemBrowser } from '../apps/item-browser.js';
+import { ActorHelperUtils } from './actor-helper-utils.mjs';
 // import { prepareContext } from './sheet/sheet-context.mjs';
 import * as HelperContext from './sheet/sheet-context.mjs';
 import { InventoryHelpers } from './sheet/sheet-inventory.mjs';
@@ -42,10 +44,14 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         window: {
             icon: 'fas fa-dragon',
             title: 'ARS.actor.sheet.title',
-            width: 550,
+            width: 700,
             height: 900,
             resizable: true,
             minimizable: true,
+        },
+        actions: {
+            editItem: ARSActorSheetV2.#editItem,
+            deleteItem: ARSActorSheetV2.#deleteItem,
         },
     };
 
@@ -177,18 +183,40 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
             ...superContext,
             ...helperConst,
             verticalTabs: true,
+            sheetv2: true,
         };
     }
-    /** @override */ async _onRender(context, options) {
+
+    static async #deleteItem(event, target) {
+        const itemId = target.closest('[data-id]').dataset.id;
+        const item = this.actor.items.get(itemId);
+        if (!item) return;
+
+        if (await dialogManager.confirm(`Are you sure you want to delete ${item.name}?`, 'Delete Item')) {
+            // Delete the item
+            return this.actor.deleteEmbeddedDocuments('Item', [item.id]);
+        }
+    }
+
+    static #editItem(event, target) {
+        const itemId = target.closest('[data-id]').dataset.id;
+        const item = this.actor.items.get(itemId);
+        if (!item) {
+            ui.notifications.error(`Item cannot be found in inventory.`);
+            return;
+        }
+        // Open item editor
+        item.sheet.render(true);
+    }
+
+    /** @override */
+    async _onRender(context, options) {
         await super._onRender(context, options);
         // Use native DOM element directly instead of jQuery
         const rootElement = this.element;
 
         SheetUtils.disableOverriddenFields(rootElement, this.actor);
         InventoryHelpers.attachDragHandlers(this, rootElement);
-
-        // Initialize drag and drop functionality
-        this._initializeDragDrop();
 
         // Register all standard event handlers via SheetEvents module
         // This handles most of the common event registrations
@@ -276,17 +304,6 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
                 const li = event.currentTarget.closest('.item');
                 const item = this.actor.items.get(li.dataset.itemId);
                 InventoryHelpers.openItemModifyContextMenu(this, event, item);
-            });
-        });
-        rootElement.querySelectorAll('.item-edit').forEach((btn) => {
-            btn.addEventListener('click', (ev) => {
-                const li = ev.currentTarget.closest('.item');
-                const item = this.actor.getEmbeddedDocument('Item', li.dataset.id);
-                if (!item) {
-                    ui.notifications.error(`Item cannot be found in inventory.`);
-                    return;
-                }
-                item.sheet.render(true);
             });
         });
         rootElement.querySelectorAll('.item-image').forEach((element) => {
@@ -479,24 +496,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
             expandElement.style.display = 'block';
         }
     }
-    /**
-     * Initialize drag and drop functionality for actor sheets
-     * @private
-     */
-    _initializeDragDrop() {
-        new foundry.applications.ux.DragDrop.implementation({
-            dragSelector: '.item.item-entry',
-            dropSelector: '.window-content',
-            permissions: {
-                dragstart: this._canDragStart.bind(this),
-                drop: this._canDrop.bind(this),
-            },
-            callbacks: {
-                drop: this._onDrop.bind(this),
-                dragstart: this._onDragStart.bind(this),
-            },
-        }).bind(this.element);
-    }
+
     /**
      * Check if the current user can drag items from this sheet
      * @param {DragEvent} event - The drag event
@@ -524,7 +524,8 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
      * @param {DragEvent} event - The drag event
      * @param {HTMLElement} target - The target element being dragged
      * @private
-     */ _onDragStart(event, target) {
+     */
+    _onDragStart(event, target) {
         debug.log('ARSActorSheetV2', '_onDragStart', { event, target });
 
         // Get item information from the target
@@ -558,7 +559,9 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
      * Handle dropping of an item onto the actor sheet
      * @param {DragEvent} event - The drop event
      * @private
-     */ async _onDrop(event) {
+     */
+
+    async _onDrop(event) {
         debug.log('ARSActorSheetV2', '_onDrop', { event });
 
         try {
@@ -771,5 +774,120 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         // Add any character-specific item validation logic here
         // For example, check if the character meets requirements for the item
         return true;
+    }
+
+    _addLevel(sourceClass) {
+        // console.log("actor-sheet.js _addLevel", sourceClass);
+        return ActorHelperUtils.updateForLevelChange(this.actor, sourceClass, true);
+    }
+
+    _removeLevel(sourceClass) {
+        // console.log("actor-sheet.js _removeLevel", sourceClass);
+        return ActorHelperUtils.updateForLevelChange(this.actor, sourceClass, false);
+    }
+
+    async _updateForLevelChange(sourceClass, levelup, processingDrop = false) {
+        return ActorHelperUtils.updateForLevelChange(this.actor, sourceClass, levelup, processingDrop);
+    }
+
+    /**
+     *
+     * Update various features/attributes for class/level change
+     *
+     * @param {*} level
+     * @param {*} levelIndex
+     * @param {*} sourceClass
+     */
+    async _updateFromClasses(level, levelIndex, sourceClass) {
+        return ActorHelperUtils.updateFromClasses(this.actor, level, levelIndex, sourceClass);
+    }
+
+    /**
+     *
+     * Configure health for level change
+     *
+     * @param {*} sourceClass
+     * @param {*} advancementBundle
+     * @param {*} advancement
+     * @param {*} levelup
+     * @returns
+     */
+    async _configureHealth(sourceClass, advancementBundle, advancement, levelup, processingDrop) {
+        return ActorHelperUtils.configureHealth(
+            this.actor,
+            sourceClass,
+            advancementBundle,
+            advancement,
+            levelup,
+            processingDrop
+        );
+    }
+
+    /**
+     *
+     * Reconfigure saves for class add/level changes
+     *
+     * @param {*} levelIndex the index of the level to configure for (level-1)
+     * @returns
+     */
+    async _reconfigureSaves(levelIndex, sourceClass) {
+        return ActorHelperUtils.reconfigureSaves(this.actor, levelIndex, sourceClass);
+    }
+
+    /**
+     *
+     * Add/remove abilities/skills (class.system.itemList items) on this class for this level
+     *
+     * Supports adding and removing if the levels change.
+     *
+     * @param {*} sourceClass
+     * @param {*} dataBundle
+     * @param {Boolean} showitems show dialog with items created
+     * @returns
+     */
+    async _reconfigureAcademics(source, level, showitems = true) {
+        return ActorHelperUtils.reconfigureAcademics(this.actor, source, level, showitems);
+    }
+
+    /**
+     *
+     * Update abilities/skills for race and background items
+     *
+     * @param {*} level
+     */
+    async _reconfigureRacialsAndBackground(level) {
+        return ActorHelperUtils.reconfigureRacialsAndBackground(this.actor, level);
+    }
+
+    /**
+     *
+     * Reconfigure attributes for class/level change
+     *
+     * @param {*} dataBundle
+     * @param {*} levelIndex
+     * @returns
+     */
+    async _reconfigureAttributes() {
+        return ActorHelperUtils.reconfigureAttributes(this.actor);
+    }
+
+    /**
+     * Recalculate all spell slots and cast level
+     *
+     */
+    async _reconfigureSpellInfo() {
+        return ActorHelperUtils.reconfigureSpellInfo(this.actor);
+    }
+
+    /**
+     *
+     * Reconfigure attributes for class/level change
+     *
+     * @param {*} dataBundle
+     * @param {*} levelIndex
+     * @returns
+     */
+    async _reconfigurePsionics() {
+        return ActorHelperUtils.reconfigurePsionics(this.actor);
     }
 }

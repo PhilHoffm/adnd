@@ -1,4 +1,4 @@
-{{!-- {{log "itemByTypeList-block.hbs" this}} --}}
+{{log "itemByTypeList-block.hbs" this}}
 {{#each itemsByTypeList as |catagory id|}}
     <div class="general-header ars_clps{{#if (getViewState @root.actor.id (concat (concat 'itembytypelist-' @root.tab) catagory)) }} ars_clps_on{{/if}}"
         data-vs-control="itembytypelist-{{@root.tab}}{{catagory}}">
@@ -15,13 +15,22 @@
                         <div class="item-image" data-id="{{item.id}}"><img src="{{item.img}}"
                                 data-tooltip="{{item.name}}" width="24" height="24" /></div>
                         <div class="item-name item-preview text-trunc">
-                            <h4>{{item.name}}</h4>
+                            <span>{{item.name}}</span>
                         </div>
                         <div class="item-controls">
-                            <a class="item-control item-edit hidden" data-tooltip="Edit Item"><i
-                                    class="fas fa-edit"></i></a>
-                            <a class="item-control item-delete hidden" data-tooltip="Delete Item"><i
-                                    class="fas fa-trash"></i></a>
+                            {{#if @root.sheetv2}}
+                                <button class="inline-control icon fas fa-edit" data-action="editItem"
+                                    data-tooltip="{{localize 'ARS.editItem'}}"
+                                    data-id="{{item.id}}"></button>
+                                <button class="inline-control icon fas fa-trash" data-action="deleteItem"
+                                    data-tooltip="{{localize 'ARS.deleteItem'}}"
+                                    data-id="{{item.id}}"></button>
+                            {{else}}
+                                <a class="item-control item-edit hidden" data-tooltip="Edit Item"><i
+                                        class="fas fa-edit"></i></a>
+                                <a class="item-control item-delete hidden" data-tooltip="Delete Item"><i
+                                        class="fas fa-trash"></i></a>
+                            {{/if}}
                         </div>
                     </li>
                 {{/each}}

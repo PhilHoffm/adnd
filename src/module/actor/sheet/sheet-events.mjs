@@ -2,9 +2,17 @@ import * as utilitiesManager from '../../utilities.js';
 import * as dialogManager from '../../dialog.js';
 import { ARSDice } from '../../dice/dice.js';
 import { ARSItem } from '../../item/item.js';
-import { ARSActionGroup } from '../../action/action.js';
 import { isControlActive } from '../../utilities.js';
 import { onManageActiveEffect } from '../../effect/effects.js';
+import { ActorHelperUtils } from '../actor-helper-utils.mjs';
+import {
+    manageActionGroups,
+    manageActions,
+    toggleActionView,
+    onDragActionStart,
+    onDropAction,
+    ARSActionGroup,
+} from '../../action/action.js';
 
 /**
  * Register all event listeners for the ARSActorSheetV2.
@@ -688,41 +696,15 @@ export async function classControl(sheet, event) {
 }
 
 export async function addLevel(sheet, sourceClass) {
-    await updateForLevelChange(sheet, sourceClass, true);
+    return ActorHelperUtils.updateForLevelChange(sheet.actor, sourceClass, true);
 }
 
 export async function removeLevel(sheet, sourceClass) {
-    await updateForLevelChange(sheet, sourceClass, false);
+    return ActorHelperUtils.updateForLevelChange(sheet.actor, sourceClass, false);
 }
 
 export async function updateForLevelChange(sheet, sourceClass, levelup, processingDrop = false) {
-    let advancementBundle = Object.values(foundry.utils.deepClone(sourceClass.system.advancement));
-    let advancement = levelup ? {} : advancementBundle[advancementBundle.length - 1];
-    const level = levelup ? advancementBundle.length + 1 : advancementBundle.length - 1 || 1;
-    const levelIndex = level - 1;
-    advancement.level = level;
-
-    const maxLevel = Object.values(sourceClass.system.ranks).length;
-    const currentLevel = advancementBundle.length;
-
-    if (levelup && currentLevel >= maxLevel) {
-        ui.notifications.error(`Already highest level in "${sourceClass.name}".`);
-    } else if (!levelup && currentLevel <= 1) {
-        ui.notifications.error(`Already lowest level in "${sourceClass.name}".`);
-    } else {
-        await sheet._configureHealth(sourceClass, advancementBundle, advancement, levelup, processingDrop);
-
-        if (!levelup) {
-            advancementBundle.pop();
-        } else {
-            advancementBundle.push(advancement);
-        }
-        await sourceClass.update({
-            'system.advancement': advancementBundle,
-        });
-
-        await sheet._updateFromClasses(level, levelIndex, sourceClass);
-    }
+    return ActorHelperUtils.updateForLevelChange(sheet.actor, sourceClass, levelup, processingDrop);
 }
 
 export async function handleDroppedBundle(sheet, bundle) {

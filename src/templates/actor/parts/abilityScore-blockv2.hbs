@@ -1,11 +1,8 @@
-{{ log "abilityScore-block2.hbs this"  this}}
 {{!-- ability scores --}}
 <fieldset class="border-top ability-tablesv2">
     <legend>{{ localize "ARS.abilities" }}</legend>
     <table>
         {{#each system.abilities as |ability key|}}
-            {{log "abilityScore-block2.hbs ability" ability}}
-            {{log "abilityScore-block2.hbs key" key}}
             <tr
                 class="ability-score-row-{{key}}{{#if (and (not @root.config.settings.useComeliness) (eq key 'com'))}} comeliness-disabled{{/if}}">
                 <td>
