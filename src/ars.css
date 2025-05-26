@@ -61,6 +61,10 @@ H1, H2, H3, H4, H5, H6 {
   border-radius: 6px;
 }
 
+button.icon {
+  font-size: 0.7rem;
+}
+
 .hidden {
   display: none;
 }
@@ -1234,13 +1238,6 @@ Customized flex*
   background-color: rgba(201, 201, 198, 0.76);
 }
 
-.actions .action-sheet-block:nth-of-type(odd) {
-  background-color: rgba(223, 223, 223, 0.712);
-}
-.actions .action-sheet-block:nth-of-type(even) {
-  background-color: rgba(201, 201, 198, 0.76);
-}
-
 .action-sheet-block {
   border-radius: 6px;
 }
@@ -2179,31 +2176,22 @@ input.resource-percent {
   transform: scale(1.01);
   /* Slightly increases the size */
 }
+.theme-dark .item-titles li.item:hover,
+.theme-dark .item-titles .item-entry:hover,
+.theme-dark .item-list li.item:hover,
+.theme-dark .item-list .item-entry:hover {
+  background-color: var(--table-row-color-highlight);
+}
+.theme-light .item-titles li.item:hover,
+.theme-light .item-titles .item-entry:hover,
+.theme-light .item-list li.item:hover,
+.theme-light .item-list .item-entry:hover {
+  color: white;
+  background-color: var(--table-row-color-highlight);
+}
 
 .rank-grid {
   padding-bottom: 10px;
-}
-
-.class-list {
-  list-style: none;
-  margin: 0px;
-  padding: 1px 0;
-}
-.class-list li:nth-of-type(odd) {
-  background-color: rgba(223, 223, 223, 0.712);
-}
-.class-list li:nth-of-type(even) {
-  background-color: rgba(201, 201, 198, 0.76);
-}
-.class-list .item-classes-entry {
-  border-radius: 5px;
-  box-shadow: 6px 8px 8px rgba(0, 0, 0, 0.2);
-}
-.class-list .item-classes-entry:hover {
-  background-color: rgb(179, 179, 179);
-  transition: all 0.3s ease;
-  transform: scale(1.01);
-  /* Slightly increases the size */
 }
 
 .item .item-header-input .short-number,
@@ -3185,6 +3173,13 @@ th.npc-data-label {
 .lootable .tab.details .effect-list-types {
   border-bottom: 1px groove black;
 }
+.character .tab.details .class-list,
+.npc .tab.details .class-list,
+.lootable .tab.details .class-list {
+  list-style: none;
+  margin: 0px;
+  padding: 1px 0;
+}
 .character .tab.details .class-list .inactive,
 .npc .tab.details .class-list .inactive,
 .lootable .tab.details .class-list .inactive {
@@ -3199,6 +3194,20 @@ th.npc-data-label {
 .npc .tab.details .class-list li:nth-of-type(even),
 .lootable .tab.details .class-list li:nth-of-type(even) {
   background-color: rgba(201, 201, 198, 0.76);
+}
+.character .tab.details .class-list .item-classes-entry,
+.npc .tab.details .class-list .item-classes-entry,
+.lootable .tab.details .class-list .item-classes-entry {
+  border-radius: 5px;
+  box-shadow: 6px 8px 8px rgba(0, 0, 0, 0.2);
+}
+.character .tab.details .class-list .item-classes-entry:hover,
+.npc .tab.details .class-list .item-classes-entry:hover,
+.lootable .tab.details .class-list .item-classes-entry:hover {
+  background-color: rgb(179, 179, 179);
+  transition: all 0.3s ease;
+  transform: scale(1.01);
+  /* Slightly increases the size */
 }
 .character .tab.details .class-list .class-active,
 .character .tab.details .class-list .class-level,
@@ -3524,7 +3533,6 @@ th.npc-data-label {
 .lootable-sheetv2,
 .merchant-sheetv2 {
   padding-right: 2rem;
-  font-family: var(--font-primary);
   /* Wiggle animation keyframes */
 }
 .character-sheetv2 .item-controls,
@@ -3707,8 +3715,6 @@ th.npc-data-label {
 .npc-sheetv2 .character-sheetv2-content .character-browser-director button.inline-control,
 .lootable-sheetv2 .character-sheetv2-content .character-browser-director button.inline-control,
 .merchant-sheetv2 .character-sheetv2-content .character-browser-director button.inline-control {
-  font-size: 0.85em;
-  /* Reduce font size */
   padding: 2px 5px;
   /* Add some padding for better appearance */
   line-height: 1.2;
@@ -4943,10 +4949,11 @@ th.npc-data-label {
 
 .sheet-card .fa-expand-alt::after {
   content: "Expand Details:";
-  font-size: var(--font-size-13);
-  font-family: var(--font-primary);
-  margin-left: 5px;
+  font-size: 0.9em;
+  opacity: 0.8;
+  font-family: "Arial", "Sans-serif";
   font-weight: 100;
+  margin-left: 5px;
 }
 
 .sheet-card .fa-compress-alt::after {

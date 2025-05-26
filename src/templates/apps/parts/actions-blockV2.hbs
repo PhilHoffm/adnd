@@ -1,15 +1,14 @@
 {{!-- {{log "actions-blockV2.hbs this=>" this}} --}}
 
-<div class="action-sheet-block actions-blockV2-hbs">
-    {{!-- {{#if (and actionGroup.actions.size actionGroup.source.isIdentified)}} --}}
+<div class="action-sheet-block item-list actions-blockV2-hbs">
     {{#if actionGroup.source.isIdentified}}
 
         {{!-- #psionic - exclude spell and power --}}
         {{#if (or @root.isItemSheet (and (isfalse actionGroup.isSpell) (isfalse actionGroup.isPsionic)))}}
             <div
-                class="actionGroup action-list {{#if actionGroup.hasResource}}{{#if actionGroup.hasUses}}hasCharges{{else}}noCharges{{/if}}{{/if}}">
+                class="actionGroup item action-list {{#if actionGroup.hasResource}}{{#if actionGroup.hasUses}}hasCharges{{else}}noCharges{{/if}}{{/if}}">
                 <div class="action">
-                    <li class="action-item flexrow info-item" data-sourceitem-id="{{../item.id}}"
+                    <li class="action-item item-entry flexrow info-item" data-sourceitem-id="{{../item.id}}"
                         data-sourceitem-uuid="{{actionGroup.source.uuid}}" data-source-id="{{actionGroup.source.id}}"
                         data-action-group-id="{{actionGroup.id}}">
                         {{#if (and @root.actor.needsInitiative @root.game.ars.config.settings.initiativeUseSpeed)}}

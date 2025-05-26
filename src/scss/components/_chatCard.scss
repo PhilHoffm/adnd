@@ -30,10 +30,11 @@
 
 .sheet-card .fa-expand-alt::after {
     content: 'Expand Details:';
-    font-size: var(--font-size-13);
-    font-family: var(--font-primary);
-    margin-left: 5px;
+    font-size: 0.9em;
+    opacity: 0.8;
+    font-family: $font-primary;
     font-weight: 100;
+    margin-left: 5px;
 }
 .sheet-card .fa-compress-alt::after {
     content: '';

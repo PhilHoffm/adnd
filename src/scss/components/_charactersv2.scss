@@ -5,7 +5,7 @@
 .lootable-sheetv2,
 .merchant-sheetv2 {
     padding-right: 2rem;
-    font-family: var(--font-primary);
+    // font-family: var(--font-primary);
 
     .item-controls {
         display: flex; /* Ensure this is a flex container */
@@ -109,7 +109,7 @@
 
         .character-browser-director {
             button.inline-control {
-                font-size: 0.85em; /* Reduce font size */
+                // font-size: 0.85em; /* Reduce font size */
                 padding: 2px 5px; /* Add some padding for better appearance */
                 line-height: 1.2; /* Adjust line height for better vertical alignment */
                 width: 100%; /* Make button fill the full width of its container */

@@ -461,6 +461,11 @@
             .inactive {
                 opacity: 0.5;
             }
+
+            list-style: none;
+            margin: 0px;
+            padding: 1px 0;
+
             li:nth-of-type(odd) {
                 background-color: $item-background-color;
             }
@@ -468,6 +473,17 @@
             li:nth-of-type(even) {
                 background-color: $item-background-alt-color;
             }
+
+            .item-classes-entry {
+                border-radius: 5px;
+                box-shadow: 6px 8px 8px rgba(0, 0, 0, 0.2);
+            }
+            .item-classes-entry:hover {
+                background-color: $contained-item-background-color;
+                transition: all 0.3s ease;
+                transform: scale(1.01); /* Slightly increases the size */
+            }
+
 
             .class-active,
             .class-level {

@@ -15,35 +15,16 @@ $hud-max-width: 550px;
     }
 }
 
-.actions {
-    .action-sheet-block:nth-of-type(odd) {
-        background-color: $action-background-color;
-    }
-
-    .action-sheet-block:nth-of-type(even) {
-        background-color: $action-background-alt-color;
-    }
-}
-
 .action-sheet-block {
     border-radius: 6px;
 }
-
-// .rollable.actionCard-roll {//     // background-color: rgb(194, 192, 192)//     // flex: 4;
-// }
-// .action-title {
-//     flex: 1;
-//     align-items: left;
-//     align-content: left;
-//     text-align: left;
-// }
 
 .action-sheet.action-name {
     flex: auto 1;
 }
 
 .action-sheet,
-.actionGroup-sheet {     
+.actionGroup-sheet {
     .action-image {
         // flex: auto 1;
         flex: 0 0 24px;

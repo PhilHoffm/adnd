@@ -1,22 +1,20 @@
 {{#if actor.classes}}
     <div class="general-header ars_clps{{#if (getViewState @root.actor.id "class")}} ars_clps_on{{/if}}"
         data-vs-control="class">{{ localize "ARS.class.classTitle" }}</div>
-    <div class="class-list ars_clps_container">
+    <div class="class-list item-list ars_clps_container">
         <div style="text-align: center;" class="general-subheader flexrow">
             <div class="short-field"></div>
             <div class="class-active">Active</div>
             <div class="class-name">Name</div>
             <div class="class-level">Level</div>
             <div class="class-level-exp" data-tooltip="{{localize "ARS.exp"}}">Earned / Next</div>
-            {{!-- <div class="class-xp">Next</div> --}}
             <div class="class-control"></div>
             <div class="class-control"></div>
             <div class="item-controls"></div>
         </div>
         {{#each actor.classes as |item id|}}
-            {{!-- {{log "actor/classlist-block.hbs item----------->" item}} --}}
             <li style="align-items:center;text-align: center;"
-                class="class item flexrow {{#if item.system.active}}active{{else}}inactive{{/if}} item-classes-entry"
+                class="class item-entry flexrow {{#if item.system.active}}active{{else}}inactive{{/if}} item-classes-entry"
                 data-id="{{item.id}}" data-uuid="{{item.uuid}}">
 
                 <div class="short-field"><img src="{{item.img}}" data-tooltip="{{item.name}}" width="24" height="24" />
