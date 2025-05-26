@@ -894,7 +894,7 @@ Customized flex*
 }
 
 .effect-controls {
-  flex: 0 0 10px;
+  flex: 0 0 80px;
   text-align: right;
   margin-right: 5px;
 }
