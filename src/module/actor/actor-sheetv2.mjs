@@ -566,7 +566,11 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
      */
 
     async _onDrop(event) {
-        debug.log('ARSActorSheetV2', '_onDrop', { event });
+        console.log('ARSActorSheetV2', '_onDrop', { event });
+
+        if (await onDropAction.bind(this.actor)(event, true)) {
+            return true; // If the drop was handled by an action, exit early
+        }
 
         try {
             // Get the dropped data
@@ -598,7 +602,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
      * @private
      */
     async _handleItemDrop(event, data, dropSource) {
-        debug.log('ARSActorSheetV2', '_handleItemDrop', { data });
+        console.log('ARSActorSheetV2', '_handleItemDrop', { data });
 
         // Get the item from the data
         const item = await Item.fromDropData(data);

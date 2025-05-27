@@ -1029,9 +1029,9 @@ export async function onDragActionStart(event) {
  * @param {*} event
  * @returns
  */
-export async function onDropAction(event) {
+export async function onDropAction(event, isV2 = false) {
     console.log('action.js onDropAction', { event });
-    const classes = Array.from(event.currentTarget.classList);
+    const classes = isV2 ? Array.from(event.target.classList) : Array.from(event.currentTarget.classList);
     if (classes.includes('action-move-control') || classes.includes('actionGroup-move-control')) {
         event.preventDefault();
         event.stopPropagation();

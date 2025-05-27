@@ -258,4 +258,6 @@ export const SheetUtils = {
     async updateForLevelChange(sheet, sourceClass, levelup, processingDrop = false) {
         return ActorHelperUtils.updateForLevelChange(sheet.actor, sourceClass, levelup, processingDrop);
     },
+
+
 };

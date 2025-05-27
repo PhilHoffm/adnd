@@ -14,15 +14,18 @@ export function prepareWeaponProficiencyIndicator(context, actor) {
     }
 }
 
-/**
- * Prepare hit table for the context.
- * @param {object} context
- * @param {Actor} actor
- */
-export function hitTable(context, actor) {
-    // Example: Add a hit table to the context (customize as needed)
-    context.hitTable = actor.system.combat?.hitTable || [];
-}
+    /**
+     * Prepare hit table for the context.
+     * @param {Actor} actor
+     */
+    export function hitTable(actor) {
+        const thaco = parseInt(actor.system.attributes.thaco.value);
+        const hits = [];
+        for (let i = 10; i > -11; i--) {
+            hits.push({ ac: i, hit: thaco - i });
+        }
+        return (actor.system.matrix = hits || []);
+    }
 
 /**
  * Prepare the context data for ARSActorSheetV2 and its descendants.
@@ -71,7 +74,7 @@ export async function prepareContext(sheet, options) {
 
     if (sheet.actor.isOwner) {
         prepareWeaponProficiencyIndicator(context, sheet.actor);
-        hitTable(context, sheet.actor);
+        hitTable(sheet.actor);
     }
 
     return context;
