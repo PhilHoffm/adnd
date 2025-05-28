@@ -12,26 +12,41 @@ export const SpellHelpers = {
      * @param {HTMLElement} rootElement - The sheet's root element
      */
     registerSpellHandlers(sheet, rootElement) {
-        // Map of spell-related selector and handler pairs
+        // Map of spell-related selector, event type, and handler pairs
         const spellControls = [
-            { selector: '.create-action-lists', handler: (event) => this.createNPCActionList(sheet, event) },
-            { selector: '.create-spell-lists', handler: (event) => this.createNPCSpellList(sheet, event) },
-            { selector: '.memorized-spellbook', handler: (event) => this.buildSpellbookFromActor(sheet, event) },
+            {
+                selector: '.create-action-lists',
+                eventType: 'click',
+                handler: (event) => this.createNPCActionList(sheet, event),
+            },
+            { selector: '.create-spell-lists', eventType: 'click', handler: (event) => this.createNPCSpellList(sheet, event) },
+            {
+                selector: '.memorized-spellbook',
+                eventType: 'click',
+                handler: (event) => this.buildSpellbookFromActor(sheet, event),
+            },
             {
                 selector: '.memslot-random-populate-control',
+                eventType: 'click',
                 handler: (event) => this.randomSpellListPopulation(event, sheet.actor),
             },
-            { selector: '.sync-owned-powers', handler: (event) => this.onSyncPowers(event, sheet.actor) },
-            { selector: '.sync-owned-spells', handler: (event) => this.onSyncSpells(event, sheet.actor) },
-            { selector: '.spellCard-roll', handler: (event) => this.handleSpellCardRoll(sheet, event) },
-            { selector: '.btn-learn-magic', handler: (event) => this.handleLearnMagic(sheet, event) },
-            { selector: '.memorization-controls', handler: (event) => this.handleMemorizationControls(sheet, event) },
+            { selector: '.sync-owned-powers', eventType: 'click', handler: (event) => this.onSyncPowers(event, sheet.actor) },
+            { selector: '.sync-owned-spells', eventType: 'click', handler: (event) => this.onSyncSpells(event, sheet.actor) },
+            { selector: '.spellCard-roll', eventType: 'click', handler: (event) => this.handleSpellCardRoll(sheet, event) },
+            { selector: '.btn-learn-magic', eventType: 'click', handler: (event) => this.handleLearnMagic(sheet, event) },
+            {
+                selector: '.memorization-controls',
+                eventType: 'click',
+                handler: (event) => this.handleMemorizationControls(sheet, event),
+            },
+            { selector: '.memspell-select', eventType: 'change', handler: (event) => this.handleOnSelectedSpell(sheet, event) },
         ];
 
         // Register all spell-related event listeners
         spellControls.forEach((control) => {
-            rootElement.querySelectorAll(control.selector).forEach((button) => {
-                button.addEventListener('click', control.handler);
+            const eventType = control.eventType || 'click'; // Default to 'click' if not specified
+            rootElement.querySelectorAll(control.selector).forEach((element) => {
+                element.addEventListener(eventType, control.handler);
             });
         });
     },
@@ -167,6 +182,78 @@ export const SpellHelpers = {
                     'system.spellInfo.memorization': memSlots,
                 });
         }
+    },
+
+    /**
+     * Handles the selection of a spell from a dropdown to place it in a memorization slot
+     *
+     * This function processes spell selection events from the actor sheet's spell interface.
+     * When a user selects a spell from a dropdown menu, this handler retrieves the spell
+     * data and assigns it to the appropriate memorization slot in the actor's data structure.
+     *
+     * @async
+     * @param {ARSActorSheetV2} sheet - The actor sheet instance triggering the event
+     * @param {Event} event - The DOM event from the spell selection dropdown
+     * @returns {Promise<void>} - Resolves when the spell memorization has been updated
+     *
+     * @throws {Error} - Displays UI notifications for various error conditions
+     *
+     * @example
+     * // Typically called as an event handler:
+     * element.addEventListener('change', (event) => SpellHelpers.handleOnSelectedSpell(this, event));
+     */
+    async handleOnSelectedSpell(sheet, event) {
+        event.preventDefault();
+        const element = event.currentTarget;
+        const li = element.closest('li');
+        if (!li) {
+            ui.notifications.error('Cannot find parent list item');
+            return;
+        }
+
+        const dataset = li.dataset;
+        const actor = sheet.actor;
+        const spellId = element.value;
+        if (!spellId) {
+            ui.notifications.error('No spell selected');
+            return;
+        }
+
+        const type = dataset.type;
+        const level = dataset.level;
+        const index = dataset.index;
+
+        if (!type || !level || !index) {
+            ui.notifications.error('Missing required spell data');
+            return;
+        }
+
+        let campaignItem = false;
+        let item = sheet.actor.getEmbeddedDocument('Item', spellId);
+        if (!item) {
+            item = await utilitiesManager.getItem(spellId);
+            campaignItem = true;
+        }
+        if (!item) {
+            ui.notifications.error(`Unable to find spell item.`);
+            return;
+        }
+
+        let memSlots = foundry.utils.deepClone(actor.system.spellInfo.memorization);
+        if (!memSlots[type][level]) memSlots[type][level] = new Array();
+
+        memSlots[type][level][index] = {
+            name: item.name,
+            level: level,
+            img: item.img,
+            cast: false,
+            id: item.id,
+            uuid: item.uuid,
+            owned: item.isOwned,
+            spellItem: item.toObject(),
+        };
+
+        await sheet.actor.update({ 'system.spellInfo.memorization': memSlots });
     },
 
     /**

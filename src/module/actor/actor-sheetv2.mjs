@@ -173,6 +173,8 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         console.log('ARSActorSheetV2 _onFirstRender', { context, options });
         await super._onFirstRender(context, options);
 
+        this.bulkItemSelection = [];
+
         this.initializeCollapseables(this.element);
     }
 
@@ -243,7 +245,6 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
             button.addEventListener('click', (event) => {
                 const items = Array.from(rootElement.querySelectorAll('.item-list.inventory .item.item-entry'));
                 const unselect = items[0]?.classList.contains('item-row-selection-highlight');
-                this.bulkItemSelection = [];
                 if (unselect) items.forEach((item) => item.classList.remove('item-row-selection-highlight'));
                 else {
                     items.forEach((item) => {

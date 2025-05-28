@@ -395,7 +395,7 @@ export class PartyTracker extends HandlebarsApplicationMixin(ApplicationV2) {
         });
         let chatData = {
             content: `
-                   <div><h2>Experience Awarded!</h2></div>    
+                   <div><h4>Experience Awarded!</h4></div>    
                    <div>${actor.name} earned ${xpPerMember} experience</div>
                `,
             author: game.user.id,

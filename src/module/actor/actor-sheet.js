@@ -2150,7 +2150,7 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
                     classEntry.update({ 'system.xp': newXPTotal });
                     let chatData = {
                         content: `
-                <div><h2>Applied Experience</h2></div>    
+                <div><h4>Applied Experience</h4></div>    
                 <div>${this.actor.name} applied ${xpModifiedPerClass} experience to ${classEntry.name}</div>
             `,
                         author: game.user.id,

@@ -179,6 +179,11 @@ function registerCommonEvents(sheet, rootElement) {
         btn.addEventListener('click', (event) => actionChatRoll(sheet, event));
     });
 
+    // Effect control buttons
+    rootElement.querySelectorAll('.effect-control').forEach((btn) => {
+        btn.addEventListener('click', (event) => onManageActiveEffect(event, actor));
+    });
+
     // Collapsible sections
     rootElement.querySelectorAll('.ars_clps').forEach((header) => {
         header.addEventListener('click', function () {
@@ -229,11 +234,6 @@ function registerCommonEvents(sheet, rootElement) {
     // Class control
     rootElement.querySelectorAll('.class-control').forEach((control) => {
         control.addEventListener('click', (event) => classControl(sheet, event));
-    });
-
-    // Memorization controls
-    rootElement.querySelectorAll('.memorization-controls').forEach((btn) => {
-        btn.addEventListener('click', (event) => memorizationControl(sheet, event));
     });
 
     // Reveal hidden elements
@@ -302,6 +302,23 @@ function registerOwnerEvents(sheet, rootElement) {
     // Add for missing weapon prof
     rootElement.querySelectorAll('.click-prof-missing').forEach((btn) => {
         btn.addEventListener('click', (event) => onMissingProficiency(sheet, event));
+    });
+
+    rootElement.querySelectorAll('.click-prof-missing').forEach((btn) => {
+        btn.addEventListener('click', (event) => onMissingProficiency(sheet, event));
+    });
+    // Toggle magic item status
+    rootElement.querySelectorAll('.item-show-magic').forEach((btn) => {
+        btn.addEventListener('click', (event) => toggleItemMagic(sheet, event));
+    });
+    // Item identification toggle
+    rootElement.querySelectorAll('.item-show-identified').forEach((btn) => {
+        btn.addEventListener('click', (event) => toggleItemIdentification(sheet, event));
+    });
+
+    // set item count for inventory item
+    rootElement.querySelectorAll('.item-quantity-control').forEach((btn) => {
+        btn.addEventListener('click', (event) => setItemQuantity(sheet, event));
     });
 }
 
@@ -390,95 +407,95 @@ export function onToggleHidden(sheet, event) {
     });
 }
 
-export async function onSelectedSpell(sheet, event) {
-    event.preventDefault();
-    const element = event.currentTarget;
-    const li = element.closest('li');
-    if (!li) {
-        ui.notifications.error('Cannot find parent list item');
-        return;
-    }
+// export async function onSelectedSpell(sheet, event) {
+//     event.preventDefault();
+//     const element = event.currentTarget;
+//     const li = element.closest('li');
+//     if (!li) {
+//         ui.notifications.error('Cannot find parent list item');
+//         return;
+//     }
 
-    const dataset = li.dataset;
-    const actor = sheet.actor;
-    const spellId = element.value;
-    if (!spellId) {
-        ui.notifications.error('No spell selected');
-        return;
-    }
+//     const dataset = li.dataset;
+//     const actor = sheet.actor;
+//     const spellId = element.value;
+//     if (!spellId) {
+//         ui.notifications.error('No spell selected');
+//         return;
+//     }
 
-    const type = dataset.type;
-    const level = dataset.level;
-    const index = dataset.index;
+//     const type = dataset.type;
+//     const level = dataset.level;
+//     const index = dataset.index;
 
-    if (!type || !level || !index) {
-        ui.notifications.error('Missing required spell data');
-        return;
-    }
+//     if (!type || !level || !index) {
+//         ui.notifications.error('Missing required spell data');
+//         return;
+//     }
 
-    let campaignItem = false;
-    let item = sheet.actor.getEmbeddedDocument('Item', spellId);
-    if (!item) {
-        item = await utilitiesManager.getItem(spellId);
-        campaignItem = true;
-    }
-    if (!item) {
-        ui.notifications.error(`Unable to find spell item.`);
-        return;
-    }
+//     let campaignItem = false;
+//     let item = sheet.actor.getEmbeddedDocument('Item', spellId);
+//     if (!item) {
+//         item = await utilitiesManager.getItem(spellId);
+//         campaignItem = true;
+//     }
+//     if (!item) {
+//         ui.notifications.error(`Unable to find spell item.`);
+//         return;
+//     }
 
-    let memSlots = foundry.utils.deepClone(actor.system.spellInfo.memorization);
-    if (!memSlots[type][level]) memSlots[type][level] = new Array();
+//     let memSlots = foundry.utils.deepClone(actor.system.spellInfo.memorization);
+//     if (!memSlots[type][level]) memSlots[type][level] = new Array();
 
-    memSlots[type][level][index] = {
-        name: item.name,
-        level: level,
-        img: item.img,
-        cast: false,
-        id: item.id,
-        uuid: item.uuid,
-        owned: item.isOwned,
-        spellItem: item.toObject(),
-    };
+//     memSlots[type][level][index] = {
+//         name: item.name,
+//         level: level,
+//         img: item.img,
+//         cast: false,
+//         id: item.id,
+//         uuid: item.uuid,
+//         owned: item.isOwned,
+//         spellItem: item.toObject(),
+//     };
 
-    await sheet.actor.update({ 'system.spellInfo.memorization': memSlots });
-}
+//     await sheet.actor.update({ 'system.spellInfo.memorization': memSlots });
+// }
 
-export async function memorizationControl(sheet, event) {
-    event.preventDefault();
-    const element = event.currentTarget;
-    const dataset = element.dataset;
-    const actionToPerform = dataset.action;
-    const li = element.closest('li');
-    const type = li.dataset.type;
-    const index = li.dataset.index;
-    const level = li.dataset.level || 0;
+// export async function memorizationControl(sheet, event) {
+//     event.preventDefault();
+//     const element = event.currentTarget;
+//     const dataset = element.dataset;
+//     const actionToPerform = dataset.action;
+//     const li = element.closest('li');
+//     const type = li.dataset.type;
+//     const index = li.dataset.index;
+//     const level = li.dataset.level || 0;
 
-    if (actionToPerform) {
-        let memSlots = foundry.utils.deepClone(sheet.actor.system.spellInfo.memorization);
-        let confirmed = false;
-        confirmed = await dialogManager.confirm(`Are you sure you want to ${actionToPerform} this spell?`);
-        switch (actionToPerform) {
-            case 'remove':
-                memSlots[type][level][index] = {
-                    name: null,
-                    img: null,
-                    id: null,
-                    uuid: null,
-                    cast: false,
-                    level: level,
-                };
-                break;
-            case 'toggle':
-                memSlots[type][level][index].cast = !memSlots[type][level][index].cast;
-                break;
-        }
-        if (confirmed)
-            await sheet.actor.update({
-                'system.spellInfo.memorization': memSlots,
-            });
-    }
-}
+//     if (actionToPerform) {
+//         let memSlots = foundry.utils.deepClone(sheet.actor.system.spellInfo.memorization);
+//         let confirmed = false;
+//         confirmed = await dialogManager.confirm(`Are you sure you want to ${actionToPerform} this spell?`);
+//         switch (actionToPerform) {
+//             case 'remove':
+//                 memSlots[type][level][index] = {
+//                     name: null,
+//                     img: null,
+//                     id: null,
+//                     uuid: null,
+//                     cast: false,
+//                     level: level,
+//                 };
+//                 break;
+//             case 'toggle':
+//                 memSlots[type][level][index].cast = !memSlots[type][level][index].cast;
+//                 break;
+//         }
+//         if (confirmed)
+//             await sheet.actor.update({
+//                 'system.spellInfo.memorization': memSlots,
+//             });
+//     }
+// }
 
 export async function manageProperties(sheet, event) {
     event.preventDefault();

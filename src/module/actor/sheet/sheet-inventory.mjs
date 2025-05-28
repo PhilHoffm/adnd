@@ -111,10 +111,10 @@ export const InventoryHelpers = {
                     }
                     break;
                 case 'cancel':
-                    document.body.removeChild(menu);
+                    // document.body?.removeChild(menu);
                     break;
             }
-            document.body.removeChild(menu);
+            // document.body.removeChild(menu);
         });
 
         menu.addEventListener('mouseleave', () => {
@@ -160,8 +160,8 @@ export const InventoryHelpers = {
             const currentLocationState = item.system.location.state;
             switch (action) {
                 case 'notcarried':
-                    if (currentLocationState !== 'notcarried') await item.update({ 'system.location.state': 'notcarried' });
-                    helper_container(item, 'notcarried');
+                    if (currentLocationState !== 'nocarried') await item.update({ 'system.location.state': 'nocarried' });
+                    helper_container(item, 'nocarried');
                     break;
                 case 'carried':
                     if (currentLocationState !== 'carried') await item.update({ 'system.location.state': 'carried' });
@@ -172,7 +172,7 @@ export const InventoryHelpers = {
                     helper_container(item);
                     break;
                 case 'cancel':
-                    document.body.removeChild(menu);
+                    // document.body.removeChild(menu);
                     break;
             }
             document.body.removeChild(menu);

@@ -1,11 +1,9 @@
 {{!-- combatStats ac/hp/thaco/move/etc --}}
-{{log "tab-combatv2.hbs this" this}}
 <div class="general-header">{{ localize 'ARS.matrix.matrixTitle' }}</div>
 
 {{!-- matrix attack block --}}
 <div class="matrix-block flexrow">
     {{#if (or (eq @root.config.settings.systemVariant '0') (eq @root.config.settings.systemVariant '1'))}}
-        {{log "tab-combatv2.hbs V0/1--------------------------"}}
         {{#each actor.matrixSlice}}
             <div class="flexcol" {{#if (eq @index 10)}}style="background-color: red;color:white" {{/if}}>
                 <div class="ac">{{math @index "-" 10}}</div>
@@ -13,12 +11,7 @@
             </div>
         {{/each}}
     {{else}}
-        {{log "tab-combatv2.hbs V2--------------------------" actor.system.matrix}}
         {{#each actor.system.matrix as |matrix index|}}
-            {{log "tab-combatv2.hbs matrix" matrix}}
-            {{log "tab-combatv2.hbs index" index}}
-            {{log "tab-combatv2.hbs ac" matrix.ac}}
-            {{log "tab-combatv2.hbs hit" matrix.hit}}
             <div class="flexcol" {{#if (eq index 10)}}style="background-color: red;color:white" {{/if}}>
                 <div class="ac">{{matrix.ac}}</div>
                 <div class="hit">{{matrix.hit}}</div>

@@ -1104,7 +1104,7 @@ export function chatMessage(
     }
     let chatData = {
         title: title,
-        content: `<div><h2>${title}</h2></div>` + `${imageHTML ? imageHTML : ''}` + `<div>${message}</div>`,
+        content: `<div><h4>${title}</h4></div>` + `${imageHTML ? imageHTML : ''}` + `<div>${message}</div>`,
         author: game.user.id,
         speaker: speaker,
         style: game.ars.const.CHAT_MESSAGE_STYLES.OTHER,
@@ -1145,7 +1145,7 @@ export function chatMessagePrivate(
     const imageHTML = img ? `<div class="a25-image"><img src="${img}" height="64"/></div>` : '';
     const chatData = {
         title: title,
-        content: `<div><h2>${title}</h2></div>` + `${imageHTML}` + `<div>${message}</div>`,
+        content: `<div><h4>${title}</h2></div>` + `${imageHTML}` + `<div>${message}</div>`,
         author: game.user.id,
         speaker: speaker,
         whisper: targetUsers.map((u) => u.id),

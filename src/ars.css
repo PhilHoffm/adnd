@@ -61,8 +61,8 @@ H1, H2, H3, H4, H5, H6 {
   border-radius: 6px;
 }
 
-button.icon {
-  font-size: 0.7rem;
+.sheetv2 button.icon {
+  font-size: 0.9rem;
 }
 
 .hidden {
@@ -4493,6 +4493,13 @@ th.npc-data-label {
 .lootable-sheetv2 .tab.items,
 .merchant-sheetv2 .tab.items {
   font-size: smaller;
+}
+.character-sheetv2 .tab.items .currency .coin-value,
+.npc-sheetv2 .tab.items .currency .coin-value,
+.lootable-sheetv2 .tab.items .currency .coin-value,
+.merchant-sheetv2 .tab.items .currency .coin-value {
+  background-color: goldenrod;
+  text-align: center;
 }
 .character-sheetv2 .tab.items .currency .coin-value input.coins,
 .npc-sheetv2 .tab.items .currency .coin-value input.coins,

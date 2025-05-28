@@ -74,6 +74,7 @@ export async function prepareContext(sheet, options) {
 
     if (sheet.actor.isOwner) {
         prepareWeaponProficiencyIndicator(context, sheet.actor);
+        // Must do this here, in onRender its too late
         hitTable(sheet.actor);
     }
 
