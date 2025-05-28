@@ -3534,6 +3534,12 @@ th.npc-data-label {
   padding-right: 2rem;
   /* Wiggle animation keyframes */
 }
+.character-sheetv2 button.inline-control.icon,
+.npc-sheetv2 button.inline-control.icon,
+.lootable-sheetv2 button.inline-control.icon,
+.merchant-sheetv2 button.inline-control.icon {
+  font-size: 0.7rem;
+}
 .character-sheetv2 .item-controls,
 .npc-sheetv2 .item-controls,
 .lootable-sheetv2 .item-controls,

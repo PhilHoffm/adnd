@@ -1,7 +1,5 @@
-<div class="actor-description">
-    {{#if sheetv2}}
-        {{editor enrichedBiography class="actor-description-text" target="system.details.biography.value" hidden=false button=true engine="prosemirror" }}
-    {{else}}
-        {{editor enrichedBiography class="actor-description-text" target="system.details.biography.value" hidden=false button=true engine="prosemirror"}}
-    {{/if}}
-</div>
+{{#if sheetv2}}
+    {{editor enrichedBiography class="actor-description-text" target="system.details.biography.value" hidden=false button=true engine="prosemirror" toggled=true compact=false}}
+{{else}}
+    {{editor enrichedBiography class="actor-description-text" target="system.details.biography.value" hidden=false button=true engine="prosemirror"}}
+{{/if}}

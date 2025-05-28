@@ -7,6 +7,10 @@
     padding-right: 2rem;
     // font-family: var(--font-primary);
 
+    button.inline-control.icon {
+        font-size: 0.7rem;
+    }
+
     .item-controls {
         display: flex; /* Ensure this is a flex container */
         flex: 0 0 50px;

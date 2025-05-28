@@ -71,6 +71,7 @@ export async function prepareContext(sheet, options) {
         const: foundry.utils.getProperty(globalThis, 'CONST') || {},
         game,
         enrichedBiography,
+        biographyField: sheet.actor.system.schema.getField("details.biography.value").fieldPath,
         actor: sheet.actor,
         token: sheet.token,
         effects: prepareActiveEffectCategories(sheet.actor.allApplicableEffects()),
