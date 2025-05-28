@@ -231,6 +231,37 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         // Register all spell-related event handlers
         SpellHelpers.registerSpellHandlers(this, rootElement);
 
+        // editor for character sheet
+        //this doesnt work, shit is all over the screen
+        rootElement.querySelectorAll('.editor-edit').forEach((button) => {
+            button.addEventListener('click', (event) => {
+                const editorElement = event.currentTarget.closest('.editor');
+                if (!editorElement) return;
+
+                const contentElement = editorElement.querySelector('.editor-content');
+                if (!contentElement) return;
+
+                const edit = contentElement.dataset.edit;
+                const collaborate = contentElement.dataset.collaborate;
+                const engine = contentElement.dataset.engine;
+                if (!edit) return;
+
+                const editorInstance = foundry.applications.ux.TextEditor.create(
+                    {
+                        target: contentElement, // Target the content element specifically
+                        document: this.actor,
+                        fieldName: edit,
+                        height: 300,
+                        engine,
+                        collaborate,
+                    },
+                    this.document?.[edit] || ''
+                );
+                editorInstance.changed = false;
+                editorInstance.active = true;
+            });
+        });
+
         rootElement.querySelectorAll('.btn_expand_all').forEach((button) => {
             button.addEventListener('click', (event) => {
                 const containers = Array.from(rootElement.querySelectorAll('.item-list.inventory .container-collapse'));

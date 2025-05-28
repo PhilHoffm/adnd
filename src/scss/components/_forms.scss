@@ -95,13 +95,13 @@
 // }
 
 //prosemirror editor settings
+.editor.prosemirror {
+    background-color: white;
+}
 .editor-container {
     height: 100%;
     margin: 5px;
     min-height: 300px;
-    .editor-content.ProseMirror {
-        background-color: white;
-    }
 }
 
 //tinyMCE editor settings
