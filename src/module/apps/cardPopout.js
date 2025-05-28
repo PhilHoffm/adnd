@@ -147,7 +147,7 @@ export class ARSCardPopout extends Application {
             this.item?.system?.description && context.actionGroup ? this.item.system.description : this.properCard.description;
 
         if (descriptionSource) {
-            const enrichedDescription = await foundry.applications.ux.TextEditor.implementation.enrichHTML(descriptionSource, {
+            const enrichedDescription = await foundry.applications.ux.TextEditor.enrichHTML(descriptionSource, {
                 async: true,
             });
             context.itemDescription = enrichedDescription;
@@ -155,13 +155,13 @@ export class ARSCardPopout extends Application {
         }
 
         if (this.item && this.item?.pack)
-            this.item.packLink = await foundry.applications.ux.TextEditor.implementation.enrichHTML(
+            this.item.packLink = await foundry.applications.ux.TextEditor.enrichHTML(
                 `@Compendium[${this.item.pack}.${this.item.id}]`,
                 { async: true }
             );
 
         if (this.item && !this.item?.isOwned)
-            this.item.itemLink = await foundry.applications.ux.TextEditor.implementation.enrichHTML(`@Item[${this.item.id}]`, {
+            this.item.itemLink = await foundry.applications.ux.TextEditor.enrichHTML(`@Item[${this.item.id}]`, {
                 async: true,
             });
 
@@ -181,7 +181,7 @@ export class ARSCardPopout extends Application {
     //             : this.properCard.description;
 
     //     if (descriptionSource) {
-    //         const enrichedDescription = await foundry.applications.ux.TextEditor.implementation.enrichHTML(descriptionSource, { async: true });
+    //         const enrichedDescription = await foundry.applications.ux.TextEditor.enrichHTML(descriptionSource, { async: true });
 
     //         if (this.item?.system?.description && context.actionGroup) {
     //             context.itemDescription = enrichedDescription;
@@ -192,10 +192,10 @@ export class ARSCardPopout extends Application {
     //     }
 
     //     if (this.item && this.item?.pack)
-    //         this.item.packLink = await foundry.applications.ux.TextEditor.implementation.enrichHTML(`@Compendium[${this.item.pack}.${this.item.id}]`, { async: true });
+    //         this.item.packLink = await foundry.applications.ux.TextEditor.enrichHTML(`@Compendium[${this.item.pack}.${this.item.id}]`, { async: true });
 
     //     if (this.item && !this.item?.isOwned)
-    //         this.item.itemLink = await foundry.applications.ux.TextEditor.implementation.enrichHTML(`@Item[${this.item.id}]`, { async: true });
+    //         this.item.itemLink = await foundry.applications.ux.TextEditor.enrichHTML(`@Item[${this.item.id}]`, { async: true });
 
     //     return context;
     // }
@@ -318,18 +318,18 @@ export class ARSCardPopout extends Application {
 //             : this.properCard.description;
 
 //         if (descriptionSource) {
-//             const enrichedDescription = await foundry.applications.ux.TextEditor.implementation.enrichHTML(descriptionSource, { async: true });
+//             const enrichedDescription = await foundry.applications.ux.TextEditor.enrichHTML(descriptionSource, { async: true });
 //             context.itemDescription = enrichedDescription;
 //             if (context.actionGroup) context.actionGroup.description = enrichedDescription;
 //         }
 
 //         if (this.item?.pack) {
-//             context.item.packLink = await foundry.applications.ux.TextEditor.implementation.enrichHTML(
+//             context.item.packLink = await foundry.applications.ux.TextEditor.enrichHTML(
 //                 `@Compendium[${this.item.pack}.${this.item.id}]`, { async: true });
 //         }
 
 //         if (this.item && !this.item?.isOwned) {
-//             context.item.itemLink = await foundry.applications.ux.TextEditor.implementation.enrichHTML(
+//             context.item.itemLink = await foundry.applications.ux.TextEditor.enrichHTML(
 //                 `@Item[${this.item.id}]`, { async: true });
 //         }
 

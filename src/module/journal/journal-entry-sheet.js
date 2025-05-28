@@ -19,7 +19,7 @@ export class ARSJournalEntrySheet extends foundry.applications.sheets.journal.Jo
         // Retrieve the dropped Journal Entry Page.
         // const data = TextEditor$1.implementation.getDragEventData(event);
         // const page = await JournalEntryPage$1.implementation.fromDropData(data);
-        const data = await foundry.applications.ux.TextEditor.implementation.getDragEventData(event);
+        const data = await foundry.applications.ux.TextEditor.getDragEventData(event);
         const page = await ARSJournalEntryPage.fromDropData(data);
 
         if (!page) return;

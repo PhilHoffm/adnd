@@ -304,9 +304,6 @@ function registerOwnerEvents(sheet, rootElement) {
         btn.addEventListener('click', (event) => onMissingProficiency(sheet, event));
     });
 
-    rootElement.querySelectorAll('.click-prof-missing').forEach((btn) => {
-        btn.addEventListener('click', (event) => onMissingProficiency(sheet, event));
-    });
     // Toggle magic item status
     rootElement.querySelectorAll('.item-show-magic').forEach((btn) => {
         btn.addEventListener('click', (event) => toggleItemMagic(sheet, event));

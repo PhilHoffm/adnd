@@ -139,18 +139,17 @@ export class ARSItemSheet extends foundry.appv1.sheets.ItemSheet {
             system: baseData.item.system,
             config: CONFIG.ARS,
             const: CONST,
-            enrichedDMOnly: await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.object.system.dmonlytext, {
+            enrichedDMOnly: await foundry.applications.ux.TextEditor.enrichHTML(this.object.system.dmonlytext, {
                 async: true,
-            }), //secrets: this?.actor?.isOwner,rollData: this.object.getRollData(),
-            enrichedBiography: await foundry.applications.ux.TextEditor.implementation.enrichHTML(
-                this.object.system.description,
-                { async: true }
-            ), //secrets: this?.actor?.isOwner,rollData: this.object.getRollData(),
+                secrets: this.item?.actor?.isOwner,
+                relativeTo: this.item?.actor,
+            }),
+            enrichedBiography: await foundry.applications.ux.TextEditor.enrichHTML(this.object.system.description, {
+                async: true,
+                secrets: this.item?.actor?.isOwner,
+                relativeTo: this.item?.actor,
+            }),
             actor: this.item.actor,
-
-            // weaponVarmor0: ARS.weaponVarmor[0],
-            // weaponVarmor1: ARS.weaponVarmor[1],
-            // weaponVarmor2: ARS.weaponVarmor[2],
 
             attackMatrixIds: ARS.matrixIds[variant],
             weaponVarmorIds: ARS.weaponVarmorIds[variant == 0 ? 1 : variant],

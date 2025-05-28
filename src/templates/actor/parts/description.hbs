@@ -1,4 +1,7 @@
-{{!-- {{log "description-tab, actor----------->" actor}}
-{{log "description-tab, data----------->" data}} --}}
-
-{{editor enrichedBiography target="system.details.biography.value" button=true editable=editable}}
+<div class="actor-description">
+    {{#if sheetv2}}
+        {{editor enrichedBiography class="actor-description-text" target="system.details.biography.value" button=true engine="prosemirror" }}
+    {{else}}
+        {{editor enrichedBiography class="actor-description-text" target="system.details.biography.value" button=true engine="prosemirror"}}
+    {{/if}}
+</div>

@@ -88,10 +88,9 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
             config: CONFIG.ARS,
             const: CONST,
             game: game,
-            enrichedBiography: await foundry.applications.ux.TextEditor.implementation.enrichHTML(
-                this.object.system.details.biography.value,
-                { async: true }
-            ),
+            enrichedBiography: await foundry.applications.ux.TextEditor.enrichHTML(this.object.system.details.biography.value, {
+                async: true,
+            }),
             actor: this.object,
             token: this.token,
             effects: prepareActiveEffectCategories(this.actor.allApplicableEffects()),
@@ -136,7 +135,7 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
         console.log('actor-sheet.js _onDrop', { event });
         // check if we had action drop
         if (!(await onDropAction.bind(this.actor)(event))) {
-            const data = foundry.applications.ux.TextEditor.implementation.getDragEventData(event);
+            const data = foundry.applications.ux.TextEditor.getDragEventData(event);
             const actor = this.actor;
 
             console.log('actor-sheet.js _onDrop', { event, data });
@@ -634,16 +633,12 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
                 profWeapons[weapon.id] = weapon.id;
             }
         } // end profs check
-        // for (const weap of data.system.weapons) {
         for (const weap of this.actor.weapons) {
             let prof = false;
             if (profWeapons[weap.id]) {
                 weap.system.proficient = true;
             }
-            // weap.update({ 'system.proficient': prof });
         }
-
-        // console.log("actor-sheet.js _prepareWeaponProficiencyIndicator", [profWeapons, data])
     }
 
     /**

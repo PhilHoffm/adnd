@@ -108,10 +108,10 @@ export class ActionSheet extends FormApplication {
             actor: this.action.source?.actor,
             config: CONFIG.ARS,
             const: CONST,
-            enrichedDesc: await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.action?.description, {
+            enrichedDesc: await foundry.applications.ux.TextEditor.enrichHTML(this.action?.description, {
                 async: true,
             }),
-            enrichedMisc: await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.action?.misc, {
+            enrichedMisc: await foundry.applications.ux.TextEditor.enrichHTML(this.action?.misc, {
                 async: true,
             }),
             selectEffectKeys: game.ars.config.selectEffectKeys,
@@ -378,7 +378,7 @@ export class ActionGroupSheet extends FormApplication {
             speed: this.actionGroup.speed,
         };
 
-        // context.enrichedDescription = await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.actionGroup.description, {
+        // context.enrichedDescription = await foundry.applications.ux.TextEditor.enrichHTML(this.actionGroup.description, {
         //     // Only show secret blocks to owner
         //     secrets: this.actionGroup.source.isOwner,
         //     // For Actors and Items
@@ -387,10 +387,9 @@ export class ActionGroupSheet extends FormApplication {
         // });
 
         // context.enrichedDescription = 'Testing text here';
-        context.enrichedDescription = await foundry.applications.ux.TextEditor.implementation.enrichHTML(
-            this.actionGroup.description,
-            { async: true }
-        );
+        context.enrichedDescription = await foundry.applications.ux.TextEditor.enrichHTML(this.actionGroup.description, {
+            async: true,
+        });
 
         return context;
     }

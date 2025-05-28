@@ -17,12 +17,12 @@
                 {{localize "ARS.details"}}
             </div>
             <div class="short-editor" style="min-width: 400px;">
-                {{editor enrichedMisc target="misc" button=true editable=isEditable }}
+                {{editor enrichedMisc target="misc" button=true editable=isEditable engine="prosemirror"}}
             </div>
 
             {{!-- <div class="general-header">{{localize "ARS.description"}}</div>
             <div class="description-text" style="min-width: 400px;">
-                {{editor enrichedDesc target="description" button=true editable=isEditable }}
+                {{editor enrichedDesc target="description" button=true editable=isEditable engine="prosemirror"}}
             </div> --}}
         </div>
     </section>

@@ -7,25 +7,34 @@ import { ARS } from '../../config.js';
  * @param {object} context
  * @param {Actor} actor
  */
-export function prepareWeaponProficiencyIndicator(context, actor) {
-    context.weaponProficiencyIndicator = {};
-    for (const weapon of actor.weapons) {
-        context.weaponProficiencyIndicator[weapon.id] = weapon.system.proficient;
+export function prepareWeaponProficiencyIndicator(context = undefined, actor) {
+    let profWeapons = {};
+    for (const profItem of actor.proficiencies) {
+        for (const weapon of Object.values(profItem.system.appliedto)) {
+            profWeapons[weapon.id] = weapon.id;
+        }
+    } // end profs check
+
+    for (const weap of actor.weapons) {
+        let prof = false;
+        if (profWeapons[weap.id]) {
+            weap.system.proficient = true;
+        }
     }
 }
 
-    /**
-     * Prepare hit table for the context.
-     * @param {Actor} actor
-     */
-    export function hitTable(actor) {
-        const thaco = parseInt(actor.system.attributes.thaco.value);
-        const hits = [];
-        for (let i = 10; i > -11; i--) {
-            hits.push({ ac: i, hit: thaco - i });
-        }
-        return (actor.system.matrix = hits || []);
+/**
+ * Prepare hit table for the context.
+ * @param {Actor} actor
+ */
+export function hitTable(actor) {
+    const thaco = parseInt(actor.system.attributes.thaco.value);
+    const hits = [];
+    for (let i = 10; i > -11; i--) {
+        hits.push({ ac: i, hit: thaco - i });
     }
+    return (actor.system.matrix = hits || []);
+}
 
 /**
  * Prepare the context data for ARSActorSheetV2 and its descendants.
@@ -38,10 +47,11 @@ export async function prepareContext(sheet, options) {
     ViewState.initViewState(sheet.actor);
 
     let enrichedBiography = '';
+
     try {
-        enrichedBiography = await foundry.applications.ux.TextEditor.implementation.enrichHTML(
+        enrichedBiography = await foundry.applications.ux.TextEditor.enrichHTML(
             sheet.actor.system.details.biography?.value || '',
-            { async: true }
+            { async: true, secrets: sheet.actor.isOwner, relativeTo: sheet.actor }
         );
     } catch (error) {
         console.error('Error enriching biography:', error);

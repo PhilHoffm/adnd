@@ -259,7 +259,7 @@ export class ARSCombat extends Combat {
 
         // Construct chat message data
         const toolHTML = await roll.getTooltip();
-        const tooltip = await foundry.applications.ux.TextEditor.implementation.enrichHTML(toolHTML);
+        const tooltip = await foundry.applications.ux.TextEditor.enrichHTML(toolHTML);
         // console.log('combatTracker.js rollInitiativeIndividual() ', { toolHTML, tooltip }, roll.getTooltip());
         const content = await foundry.applications.handlebars.renderTemplate('systems/ars/templates/dice/dice-roll.hbs', {
             ARS,

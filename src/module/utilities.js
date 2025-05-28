@@ -3534,7 +3534,7 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                 } = effect;
 
                 // Enrich description HTML
-                const enrichedDescription = await foundry.applications.ux.TextEditor.implementation.enrichHTML(description, {
+                const enrichedDescription = await foundry.applications.ux.TextEditor.enrichHTML(description, {
                     async: true,
                 });
                 const durationDisplay = renderDuration(duration);
@@ -3734,10 +3734,9 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                     _img = img;
 
                     // description
-                    const enrichedDescription = await foundry.applications.ux.TextEditor.implementation.enrichHTML(
-                        description,
-                        { async: true }
-                    );
+                    const enrichedDescription = await foundry.applications.ux.TextEditor.enrichHTML(description, {
+                        async: true,
+                    });
 
                     // duration
                     const durationDisplay = renderDuration(duration);
@@ -3759,10 +3758,9 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                     const { description = '', features = {} } = system;
                     const { ability = 'N/A', formula = 'N/A' } = features;
                     const target = infoItem.find('.target-info').html() || 'N/A';
-                    const enrichedDescription = await foundry.applications.ux.TextEditor.implementation.enrichHTML(
-                        description,
-                        { async: true }
-                    );
+                    const enrichedDescription = await foundry.applications.ux.TextEditor.enrichHTML(description, {
+                        async: true,
+                    });
 
                     _name = name;
                     _img = img;
@@ -3809,11 +3807,10 @@ export async function initInfoTooltips(infoContainer, { delay = 900 } = {}) {
                     attack.range = attack.range || { short: '', medium: '', long: '' };
 
                     const playerHide = !system.attributes?.identified && !game.user.isGM;
-                    const enrichedDescription = await foundry.applications.ux.TextEditor.implementation.enrichHTML(
-                        description,
-                        { async: true }
-                    );
-                    const enrichedGMText = await foundry.applications.ux.TextEditor.implementation.enrichHTML(dmonlytext, {
+                    const enrichedDescription = await foundry.applications.ux.TextEditor.enrichHTML(description, {
+                        async: true,
+                    });
+                    const enrichedGMText = await foundry.applications.ux.TextEditor.enrichHTML(dmonlytext, {
                         async: true,
                     });
 
