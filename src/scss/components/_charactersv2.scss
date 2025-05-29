@@ -164,28 +164,6 @@ body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 .w
             padding: 0 5px;
         }
 
-        .scrollable {
-            overflow-y: auto;
-            overflow-x: hidden;
-            max-height: calc(100% - 180px);
-            margin-bottom: 10px;
-            padding-right: 5px;
-
-            &::-webkit-scrollbar {
-                width: 6px;
-            }
-
-            &::-webkit-scrollbar-track {
-                background: rgba(0, 0, 0, 0.1);
-                border-radius: 3px;
-            }
-
-            &::-webkit-scrollbar-thumb {
-                background: var(--color-border-light-tertiary);
-                border-radius: 3px;
-            }
-        }
-
         .sheetv2-combat-stats {
             display: block; // Changed from grid to block to avoid conflicts
         }

@@ -3775,36 +3775,6 @@ body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 .w
 .merchant-sheetv2 .character-sheetv2-content .tab {
   padding: 0 5px;
 }
-.character-sheetv2 .character-sheetv2-content .scrollable,
-.npc-sheetv2 .character-sheetv2-content .scrollable,
-.lootable-sheetv2 .character-sheetv2-content .scrollable,
-.merchant-sheetv2 .character-sheetv2-content .scrollable {
-  overflow-y: auto;
-  overflow-x: hidden;
-  max-height: calc(100% - 180px);
-  margin-bottom: 10px;
-  padding-right: 5px;
-}
-.character-sheetv2 .character-sheetv2-content .scrollable::-webkit-scrollbar,
-.npc-sheetv2 .character-sheetv2-content .scrollable::-webkit-scrollbar,
-.lootable-sheetv2 .character-sheetv2-content .scrollable::-webkit-scrollbar,
-.merchant-sheetv2 .character-sheetv2-content .scrollable::-webkit-scrollbar {
-  width: 6px;
-}
-.character-sheetv2 .character-sheetv2-content .scrollable::-webkit-scrollbar-track,
-.npc-sheetv2 .character-sheetv2-content .scrollable::-webkit-scrollbar-track,
-.lootable-sheetv2 .character-sheetv2-content .scrollable::-webkit-scrollbar-track,
-.merchant-sheetv2 .character-sheetv2-content .scrollable::-webkit-scrollbar-track {
-  background: rgba(0, 0, 0, 0.1);
-  border-radius: 3px;
-}
-.character-sheetv2 .character-sheetv2-content .scrollable::-webkit-scrollbar-thumb,
-.npc-sheetv2 .character-sheetv2-content .scrollable::-webkit-scrollbar-thumb,
-.lootable-sheetv2 .character-sheetv2-content .scrollable::-webkit-scrollbar-thumb,
-.merchant-sheetv2 .character-sheetv2-content .scrollable::-webkit-scrollbar-thumb {
-  background: var(--color-border-light-tertiary);
-  border-radius: 3px;
-}
 .character-sheetv2 .character-sheetv2-content .sheetv2-combat-stats,
 .npc-sheetv2 .character-sheetv2-content .sheetv2-combat-stats,
 .lootable-sheetv2 .character-sheetv2-content .sheetv2-combat-stats,
