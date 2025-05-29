@@ -22,8 +22,10 @@
                     class="fas fa-recycle"></i></div>
         {{/if}}
     </div>
-    <button type="button" style="border-radius: 5px;" data-tooltip="Make item saving throws for all carried items"
-        class="character-item-save-control"><a><i class="fas fa-check"></i>
-            {{localize "ARS.save-item-all"}}</a></button>
+
+    <div class="flex-center item-save-button-container">
+        <button class="inline-control icon fas fa-check character-item-save-control"
+            data-action="makeAllItemsSavingsThrow" data-tooltip="{{localize 'ARS.save-item-all'}}"></button>
+    </div>
 </fieldset>
 {{!-- end saves --}}

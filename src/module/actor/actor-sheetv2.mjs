@@ -47,11 +47,12 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
             width: 700,
             height: 900,
             resizable: true,
-            minimizable: true,
+            minimizable: false,
         },
         actions: {
             editItem: ARSActorSheetV2.#editItem,
             deleteItem: ARSActorSheetV2.#deleteItem,
+            makeAllItemsSavingsThrow: ARSActorSheetV2.#makeAllItemsSavingsThrow,
         },
     };
 
@@ -211,6 +212,11 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         item.sheet.render(true);
     }
 
+    static #makeAllItemsSavingsThrow(event,target) {
+        console.log('ARSActorSheetV2', 'makeAllItemsSavingsThrow', { event, target },this);
+        this.actor.makeAllItemsSavingsThrow();
+    }
+
     /** @override */
     async _onRender(context, options) {
         await super._onRender(context, options);
@@ -277,11 +283,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
                 });
             });
         });
-        rootElement.querySelectorAll('.character-item-save-control').forEach((control) => {
-            control.addEventListener('click', async () => {
-                this.actor.makeAllItemsSavingsThrow();
-            });
-        }); // Specialized handlers that need to remain in actor-sheetV2.mjs
+        // Specialized handlers that need to remain in actor-sheetV2.mjs
         rootElement.querySelectorAll('.clone-covert-actor').forEach((btn) => {
             btn.addEventListener('click', async (event) => {
                 const newType = this.actor.type === 'character' ? 'npc' : 'character';

@@ -12,19 +12,19 @@ body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 .w
     overflow-y: visible !important;
 }
 
-// Your existing selector for the tabs
-body.vtt.game.system-ars
-    .application.sheet.ars.sheetv2.actorv2.actor-sheetv2.character-sheetv2
-    .window-content.character-sheetv2-content
-    nav.sheet-tabs.tabs.vertical {
-    overflow: visible !important;
-}
+// // Your existing selector for the tabs
+// body.vtt.game.system-ars
+//     .application.sheet.ars.sheetv2.actorv2.actor-sheetv2.character-sheetv2
+//     .window-content.character-sheetv2-content
+//     nav.sheet-tabs.tabs.vertical {
+//     overflow: visible !important;
+// }
 
 .character-sheetv2,
 .npc-sheetv2,
 .lootable-sheetv2,
 .merchant-sheetv2 {
-    z-index: 30;
+    z-index: 0;
     // Position navbar outside of the window
     .application-part.navbar,
     nav.sheet-tabs.tabs.vertical[data-application-part='navbar'] {
@@ -37,12 +37,10 @@ body.vtt.game.system-ars
         display: flex;
         flex-direction: column;
         gap: 0.2rem;
-        z-index: 20;
         cursor: pointer; // Ensure the cursor indicates it's clickable
 
         // Tab styling
         [data-tab] {
-            z-index: 5;
             color: var(--text-color);
             font-size: 1.5em;
             border: none;
@@ -102,7 +100,7 @@ body.vtt.game.system-ars
         gap: 5px; /* Create space between buttons */
 
         button.inline-control[data-action='editItem'] {
-            font-size: 0.85em; /* Custom size for edit buttons */
+            font-size: 0.9em; /* Custom size for edit buttons */
             transition: transform 0.2s ease, color 0.2s ease;
 
             &:hover {
@@ -112,7 +110,7 @@ body.vtt.game.system-ars
         }
 
         button.inline-control[data-action='deleteItem'] {
-            font-size: 0.75em; /* Smaller size for delete buttons */
+            font-size: 0.9em; /* Smaller size for delete buttons */
             color: #b22; /* Slight red tint */
             transition: transform 0.2s ease, color 0.2s ease;
 
@@ -273,7 +271,7 @@ body.vtt.game.system-ars
         &:focus {
             cursor: pointer;
             text-shadow: 0 0 8px rgb(197, 2, 2);
-            transform: scale(1.1); 
+            transform: scale(1.1);
             animation: wiggle 0.5s ease;
         }
         * {
@@ -405,6 +403,9 @@ body.vtt.game.system-ars
             margin-bottom: 0.2rem;
         }
         .save-statsv2 {
+            display: flex;
+            flex-direction: column;
+
             grid-row-start: 1;
             grid-column-start: 2;
 
@@ -412,6 +413,50 @@ body.vtt.game.system-ars
             grid-column-end: 3;
             margin: 1px;
             padding: 1px;
+
+            .flex-center {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+            // Button for all items saving throws, centered at bottom
+            .character-item-save-control {
+                display: block;
+                margin: 8px auto 0;
+                text-align: center;
+                position: relative;
+                z-index: 1;
+            }
+
+            .item-save-button-container {
+                position: relative;
+                margin-top: auto; // Push to the bottom of flex container
+                padding-top: 8px; // Add some space above the button
+                padding-bottom: 2em;
+
+                &::before {
+                    content: '';
+                    position: absolute;
+                    width: 4rem;
+                    height: 4rem;
+                    background-image: url('../../icons/svg/dice-target.svg');
+                    background-size: contain;
+                    background-repeat: no-repeat;
+                    background-position: center;
+                    filter: brightness(3);
+                    opacity: 0.85;
+                    z-index: 0;
+                    .theme-dark & {
+                        opacity: 0.2;
+                    }
+                }
+
+                .character-item-save-control {
+                    position: relative;
+                    z-index: 1;
+                }
+            }
 
             .save-quadrant {
                 // border: 1px solid black;
@@ -745,6 +790,14 @@ body.vtt.game.system-ars
         }
         .desc-value {
             flex-grow: 1;
+        }
+        .actor-description-text {
+            .editor.prosemirror.inactive {
+                min-height: 300px;
+                .editor-content {
+                    min-height: 300px;
+                }
+            }
         }
     }
 

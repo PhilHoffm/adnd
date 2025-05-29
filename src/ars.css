@@ -3511,15 +3511,11 @@ body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 .w
   overflow-y: visible !important;
 }
 
-body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2.character-sheetv2 .window-content.character-sheetv2-content nav.sheet-tabs.tabs.vertical {
-  overflow: visible !important;
-}
-
 .character-sheetv2,
 .npc-sheetv2,
 .lootable-sheetv2,
 .merchant-sheetv2 {
-  z-index: 30;
+  z-index: 0;
   /* Wiggle animation keyframes */
 }
 .character-sheetv2 .application-part.navbar,
@@ -3539,7 +3535,6 @@ body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2.ch
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
-  z-index: 20;
   cursor: pointer;
 }
 .character-sheetv2 .application-part.navbar [data-tab],
@@ -3550,7 +3545,6 @@ body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2.ch
 .lootable-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab],
 .merchant-sheetv2 .application-part.navbar [data-tab],
 .merchant-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab] {
-  z-index: 5;
   color: var(--text-color);
   font-size: 1.5em;
   border: none;
@@ -3673,7 +3667,7 @@ body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2.ch
 .npc-sheetv2 .item-controls button.inline-control[data-action=editItem],
 .lootable-sheetv2 .item-controls button.inline-control[data-action=editItem],
 .merchant-sheetv2 .item-controls button.inline-control[data-action=editItem] {
-  font-size: 0.85em;
+  font-size: 0.9em;
   /* Custom size for edit buttons */
   transition: transform 0.2s ease, color 0.2s ease;
 }
@@ -3689,7 +3683,7 @@ body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2.ch
 .npc-sheetv2 .item-controls button.inline-control[data-action=deleteItem],
 .lootable-sheetv2 .item-controls button.inline-control[data-action=deleteItem],
 .merchant-sheetv2 .item-controls button.inline-control[data-action=deleteItem] {
-  font-size: 0.75em;
+  font-size: 0.9em;
   /* Smaller size for delete buttons */
   color: #b22;
   /* Slight red tint */
@@ -4110,12 +4104,94 @@ body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2.ch
 .lootable-sheetv2 .tab.attributes .save-statsv2,
 .merchant-sheetv2 .tab.main .save-statsv2,
 .merchant-sheetv2 .tab.attributes .save-statsv2 {
+  display: flex;
+  flex-direction: column;
   grid-row-start: 1;
   grid-column-start: 2;
   grid-row-end: 2;
   grid-column-end: 3;
   margin: 1px;
   padding: 1px;
+}
+.character-sheetv2 .tab.main .save-statsv2 .flex-center,
+.character-sheetv2 .tab.attributes .save-statsv2 .flex-center,
+.npc-sheetv2 .tab.main .save-statsv2 .flex-center,
+.npc-sheetv2 .tab.attributes .save-statsv2 .flex-center,
+.lootable-sheetv2 .tab.main .save-statsv2 .flex-center,
+.lootable-sheetv2 .tab.attributes .save-statsv2 .flex-center,
+.merchant-sheetv2 .tab.main .save-statsv2 .flex-center,
+.merchant-sheetv2 .tab.attributes .save-statsv2 .flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.character-sheetv2 .tab.main .save-statsv2 .character-item-save-control,
+.character-sheetv2 .tab.attributes .save-statsv2 .character-item-save-control,
+.npc-sheetv2 .tab.main .save-statsv2 .character-item-save-control,
+.npc-sheetv2 .tab.attributes .save-statsv2 .character-item-save-control,
+.lootable-sheetv2 .tab.main .save-statsv2 .character-item-save-control,
+.lootable-sheetv2 .tab.attributes .save-statsv2 .character-item-save-control,
+.merchant-sheetv2 .tab.main .save-statsv2 .character-item-save-control,
+.merchant-sheetv2 .tab.attributes .save-statsv2 .character-item-save-control {
+  display: block;
+  margin: 8px auto 0;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+.character-sheetv2 .tab.main .save-statsv2 .item-save-button-container,
+.character-sheetv2 .tab.attributes .save-statsv2 .item-save-button-container,
+.npc-sheetv2 .tab.main .save-statsv2 .item-save-button-container,
+.npc-sheetv2 .tab.attributes .save-statsv2 .item-save-button-container,
+.lootable-sheetv2 .tab.main .save-statsv2 .item-save-button-container,
+.lootable-sheetv2 .tab.attributes .save-statsv2 .item-save-button-container,
+.merchant-sheetv2 .tab.main .save-statsv2 .item-save-button-container,
+.merchant-sheetv2 .tab.attributes .save-statsv2 .item-save-button-container {
+  position: relative;
+  margin-top: auto;
+  padding-top: 8px;
+  padding-bottom: 2em;
+}
+.character-sheetv2 .tab.main .save-statsv2 .item-save-button-container::before,
+.character-sheetv2 .tab.attributes .save-statsv2 .item-save-button-container::before,
+.npc-sheetv2 .tab.main .save-statsv2 .item-save-button-container::before,
+.npc-sheetv2 .tab.attributes .save-statsv2 .item-save-button-container::before,
+.lootable-sheetv2 .tab.main .save-statsv2 .item-save-button-container::before,
+.lootable-sheetv2 .tab.attributes .save-statsv2 .item-save-button-container::before,
+.merchant-sheetv2 .tab.main .save-statsv2 .item-save-button-container::before,
+.merchant-sheetv2 .tab.attributes .save-statsv2 .item-save-button-container::before {
+  content: "";
+  position: absolute;
+  width: 4rem;
+  height: 4rem;
+  background-image: url("../../icons/svg/dice-target.svg");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  filter: brightness(3);
+  opacity: 0.85;
+  z-index: 0;
+}
+.theme-dark .character-sheetv2 .tab.main .save-statsv2 .item-save-button-container::before,
+.theme-dark .character-sheetv2 .tab.attributes .save-statsv2 .item-save-button-container::before,
+.theme-dark .npc-sheetv2 .tab.main .save-statsv2 .item-save-button-container::before,
+.theme-dark .npc-sheetv2 .tab.attributes .save-statsv2 .item-save-button-container::before,
+.theme-dark .lootable-sheetv2 .tab.main .save-statsv2 .item-save-button-container::before,
+.theme-dark .lootable-sheetv2 .tab.attributes .save-statsv2 .item-save-button-container::before,
+.theme-dark .merchant-sheetv2 .tab.main .save-statsv2 .item-save-button-container::before,
+.theme-dark .merchant-sheetv2 .tab.attributes .save-statsv2 .item-save-button-container::before {
+  opacity: 0.2;
+}
+.character-sheetv2 .tab.main .save-statsv2 .item-save-button-container .character-item-save-control,
+.character-sheetv2 .tab.attributes .save-statsv2 .item-save-button-container .character-item-save-control,
+.npc-sheetv2 .tab.main .save-statsv2 .item-save-button-container .character-item-save-control,
+.npc-sheetv2 .tab.attributes .save-statsv2 .item-save-button-container .character-item-save-control,
+.lootable-sheetv2 .tab.main .save-statsv2 .item-save-button-container .character-item-save-control,
+.lootable-sheetv2 .tab.attributes .save-statsv2 .item-save-button-container .character-item-save-control,
+.merchant-sheetv2 .tab.main .save-statsv2 .item-save-button-container .character-item-save-control,
+.merchant-sheetv2 .tab.attributes .save-statsv2 .item-save-button-container .character-item-save-control {
+  position: relative;
+  z-index: 1;
 }
 .character-sheetv2 .tab.main .save-statsv2 .save-label,
 .character-sheetv2 .tab.attributes .save-statsv2 .save-label,
@@ -4650,6 +4726,18 @@ body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2.ch
 .lootable-sheetv2 .tab.description .desc-value,
 .merchant-sheetv2 .tab.description .desc-value {
   flex-grow: 1;
+}
+.character-sheetv2 .tab.description .actor-description-text .editor.prosemirror.inactive,
+.npc-sheetv2 .tab.description .actor-description-text .editor.prosemirror.inactive,
+.lootable-sheetv2 .tab.description .actor-description-text .editor.prosemirror.inactive,
+.merchant-sheetv2 .tab.description .actor-description-text .editor.prosemirror.inactive {
+  min-height: 300px;
+}
+.character-sheetv2 .tab.description .actor-description-text .editor.prosemirror.inactive .editor-content,
+.npc-sheetv2 .tab.description .actor-description-text .editor.prosemirror.inactive .editor-content,
+.lootable-sheetv2 .tab.description .actor-description-text .editor.prosemirror.inactive .editor-content,
+.merchant-sheetv2 .tab.description .actor-description-text .editor.prosemirror.inactive .editor-content {
+  min-height: 300px;
 }
 .character-sheetv2 .inventory,
 .npc-sheetv2 .inventory,
