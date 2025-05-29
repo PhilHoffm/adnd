@@ -60,15 +60,23 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         header: { template: 'systems/ars/templates/actor/character-header-sheetv2.hbs' },
         navbar: { template: 'systems/ars/templates/actor/parts/tab-navigation.hbs' },
         combatheader: { template: 'systems/ars/templates/actor/actor-combat-header-sheetv2.hbs' },
-        main: { template: 'systems/ars/templates/actor/tabs/actor-maintab-sheetv2.hbs' },
-        combat: { template: 'systems/ars/templates/actor/tabs/actor-combattab-sheetv2.hbs' },
-        spells: { template: 'systems/ars/templates/actor/tabs/actor-spellstab-sheetv2.hbs' },
-        psionics: { template: 'systems/ars/templates/actor/tabs/actor-psionicstab-sheetv2.hbs' },
-        effects: { template: 'systems/ars/templates/actor/tabs/actor-effectstab-sheetv2.hbs' },
-        items: { template: 'systems/ars/templates/actor/tabs/actor-itemstab-sheetv2.hbs' },
-        proficiencies: { template: 'systems/ars/templates/actor/tabs/actor-proficienciestab-sheetv2.hbs' },
-        details: { template: 'systems/ars/templates/actor/tabs/actor-detailstab-sheetv2.hbs' },
-        description: {template: 'systems/ars/templates/actor/tabs/actor-descriptiontab-sheetv2.hbs',},
+
+        main: { template: 'systems/ars/templates/actor/tabs/actor-maintab-sheetv2.hbs', scrollable: ['.scrollable'] },
+        combat: { template: 'systems/ars/templates/actor/tabs/actor-combattab-sheetv2.hbs', scrollable: ['.scrollable'] },
+        spells: { template: 'systems/ars/templates/actor/tabs/actor-spellstab-sheetv2.hbs', scrollable: ['.scrollable'] },
+        psionics: { template: 'systems/ars/templates/actor/tabs/actor-psionicstab-sheetv2.hbs', scrollable: ['.scrollable'] },
+        effects: { template: 'systems/ars/templates/actor/tabs/actor-effectstab-sheetv2.hbs', scrollable: ['.scrollable'] },
+        items: { template: 'systems/ars/templates/actor/tabs/actor-itemstab-sheetv2.hbs', scrollable: ['.scrollable'] },
+        proficiencies: {
+            template: 'systems/ars/templates/actor/tabs/actor-proficienciestab-sheetv2.hbs',
+            scrollable: ['.scrollable'],
+        },
+        details: { template: 'systems/ars/templates/actor/tabs/actor-detailstab-sheetv2.hbs', scrollable: ['.scrollable'] },
+        description: {
+            template: 'systems/ars/templates/actor/tabs/actor-descriptiontab-sheetv2.hbs',
+            scrollable: ['.scrollable'],
+        },
+
         footer: { template: 'systems/ars/templates/actor/actor-footer.hbs' },
     };
 

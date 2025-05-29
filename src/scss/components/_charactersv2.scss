@@ -414,16 +414,18 @@ body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 .w
                 padding-bottom: 2em;
 
                 &::before {
-                    content: '';
+                    content: '\f723';
+                    font-family: 'Font Awesome 6 Pro';
+                    color: white;
+                    // font-weight: 400; // Solid style
                     position: absolute;
                     width: 4rem;
                     height: 4rem;
-                    background-image: url('../../icons/svg/dice-target.svg');
-                    background-size: contain;
-                    background-repeat: no-repeat;
-                    background-position: center;
-                    filter: brightness(3);
-                    opacity: 0.85;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    font-size: 4rem;
+                    opacity: 0.7;
                     z-index: 0;
                     .theme-dark & {
                         opacity: 0.2;

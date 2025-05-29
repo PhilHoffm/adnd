@@ -22,10 +22,10 @@
 
                 {{!-- only show when armor damage is enabled AND the value is defined --}}
                 {{#if (and @root.config.settings.useArmorDamage actor.system.armorClass.armorDamage)}}
-                    <div class="flexrow armor-damage sheetv2-armor-damage">
-                        <div class="progress-container sheetv2-progress-container"
+                    <div class="armor-damage sheetv2-armor-damage">
+                        <div id="progress-container" class="sheetv2-progress-container"
                             data-tooltip="{{actor.system.armorClass.armorDamageTooltip}}">
-                            <div class="progress-bar sheetv2-progress-bar"
+                            <div id="progress-bar" class="sheetv2-progress-bar"
                                 style="{{#if actor.system.armorClass.armorDamage}}{{progressBar actor.system.armorClass.protectionPoints actor.system.armorClass.protectionPointsMax}}{{/if}}">
                             </div>
                         </div>
@@ -50,10 +50,10 @@
                     <div>{{ localize 'ARS.current' }}</div>
                     <div>{{actor.system.attributes.hp.value}}</div>
                 </div>
-                <div class="flexrow health-bar sheetv2-health-bar">
-                    <div class="progress-container sheetv2-progress-container"
+                <div class="health-bar sheetv2-health-bar">
+                    <div id="progress-container" class="sheetv2-progress-container"
                         data-tooltip="Health {{percentage actor.system.attributes.hp.value actor.system.attributes.hp.max}}%">
-                        <div class="progress-bar sheetv2-progress-bar"
+                        <div id="progress-bar" class="sheetv2-progress-bar"
                             style="{{progressBar actor.system.attributes.hp.value actor.system.attributes.hp.max}}">
                         </div>
                     </div>
@@ -74,18 +74,19 @@
             <div class="flexcol combat-stats-breakdown sheetv2-combat-stats-breakdown">
                 <div class="flexrow underline">
                     <div>{{ localize 'ARS.movebase' }}</div>
+                    <div class="movement-base">
+                        {{#if (eq actor.type 'npc')}}
+                            {{actor.system.movement}}
+                        {{else}}
+                            {{actor.system.attributes.movement.value}}
+                        {{/if}}
+                    </div>
                 </div>
-                <div class="flexrow movement-base">
-                    {{#if (eq actor.type 'npc')}}
-                        {{actor.system.movement}}
-                    {{else}}
-                        {{actor.system.attributes.movement.value}}
-                    {{/if}}
-                </div>
-                <div class="flexrow move-bar sheetv2-move-bar {{#if (eq actor.type 'npc')}}npc-hidden{{/if}}">
-                    <div class="progress-container sheetv2-progress-container"
+                <div class="flexrow empty-line-here-for-spacing"></div>
+                <div class="move-bar sheetv2-move-bar {{#if (eq actor.type 'npc')}}npc-hidden{{/if}}">
+                    <div id="progress-container" class="sheetv2-progress-container"
                         data-tooltip="Movement at {{percentage actor.movement actor.system.attributes.movement.value}}% Encumbrance Level: {{capfirst actor.encumbrance}}">
-                        <div class="progress-bar sheetv2-progress-bar"
+                        <div id="progress-bar" class="sheetv2-progress-bar"
                             style="{{progressBar actor.movement actor.system.attributes.movement.value}}">
                         </div>
                     </div>
