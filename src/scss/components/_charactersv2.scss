@@ -100,7 +100,7 @@ body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 .w
         gap: 5px; /* Create space between buttons */
 
         button.inline-control[data-action='editItem'] {
-            font-size: 0.9em; /* Custom size for edit buttons */
+            font-size: 0.9rem; /* Custom size for edit buttons */
             transition: transform 0.2s ease, color 0.2s ease;
 
             &:hover {
@@ -110,7 +110,7 @@ body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 .w
         }
 
         button.inline-control[data-action='deleteItem'] {
-            font-size: 0.9em; /* Smaller size for delete buttons */
+            font-size: 0.9rem; /* Smaller size for delete buttons */
             color: #b22; /* Slight red tint */
             transition: transform 0.2s ease, color 0.2s ease;
 

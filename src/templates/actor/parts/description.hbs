@@ -1,7 +1,6 @@
 {{#if sheetv2}}
     <div class="actor-description-text">
-        {{log "description.hbs" this}}
-        {{formInput enriched=@root.biographyHTML @root.biographyField value=system.details.biography.value name="system.details.biography.value" toggled=true disabled=(not @root.editable) engine="prosemirror"}}
+        {{formInput @root.biographyField value=system.details.biography.value name="system.details.biography.value" toggled=true disabled=(not @root.editable) engine="prosemirror"}}
 
     </div>
 {{else}}

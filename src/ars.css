@@ -3667,7 +3667,7 @@ body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 .w
 .npc-sheetv2 .item-controls button.inline-control[data-action=editItem],
 .lootable-sheetv2 .item-controls button.inline-control[data-action=editItem],
 .merchant-sheetv2 .item-controls button.inline-control[data-action=editItem] {
-  font-size: 0.9em;
+  font-size: 0.9rem;
   /* Custom size for edit buttons */
   transition: transform 0.2s ease, color 0.2s ease;
 }
@@ -3683,7 +3683,7 @@ body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 .w
 .npc-sheetv2 .item-controls button.inline-control[data-action=deleteItem],
 .lootable-sheetv2 .item-controls button.inline-control[data-action=deleteItem],
 .merchant-sheetv2 .item-controls button.inline-control[data-action=deleteItem] {
-  font-size: 0.9em;
+  font-size: 0.9rem;
   /* Smaller size for delete buttons */
   color: #b22;
   /* Slight red tint */
