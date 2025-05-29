@@ -220,15 +220,15 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
             text-align: left;
             align-items: center;
         }
-        .item-check-label .item-name {
-            cursor: pointer;
-            &.rollable:hover .item-image {
-                background-image: url('../../icons/svg/d20-grey.svg') !important;
-            }
-            &.rollable .item-image:hover {
-                background-image: url('../../icons/svg/d20-black.svg') !important;
-            }
-        }
+        // .item-check-label .item-name {
+        //     cursor: pointer;
+        //     &.rollable:hover .item-image {
+        //         background-image: url('../../icons/svg/d20-grey.svg') !important;
+        //     }
+        //     &.rollable .item-image:hover {
+        //         background-image: url('../../icons/svg/d20-black.svg') !important;
+        //     }
+        // }
 
         .item-image {
             flex: 0 0 24px;

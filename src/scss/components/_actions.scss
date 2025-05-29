@@ -163,17 +163,17 @@ div.action-resource-trunc > select {
             align-items: center;
         }
 
-        .action-name {
-            cursor: pointer;
-            &.rollable:hover .item-image,
-            &.rollable:hover .action-image {
-                background-image: url('../../icons/svg/d20-grey.svg') !important;
-            }
-            &.rollable .item-image:hover,
-            &.rollable .action-image:hover {
-                background-image: url('../../icons/svg/d20-black.svg') !important;
-            }
-        }
+        // .action-name {
+        //     cursor: pointer;
+        //     &.rollable:hover .item-image,
+        //     &.rollable:hover .action-image {
+        //         background-image: url('../../icons/svg/d20-grey.svg') !important;
+        //     }
+        //     &.rollable .item-image:hover,
+        //     &.rollable .action-image:hover {
+        //         background-image: url('../../icons/svg/d20-black.svg') !important;
+        //     }
+        // }
 
         .action-image {
             flex: 0 0 24px;

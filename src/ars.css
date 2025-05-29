@@ -1384,20 +1384,6 @@ div.action-resource-trunc > select {
   text-align: left;
   align-items: center;
 }
-.action-titles .action .action-name,
-.action-list .action .action-name {
-  cursor: pointer;
-}
-.action-titles .action .action-name.rollable:hover .item-image, .action-titles .action .action-name.rollable:hover .action-image,
-.action-list .action .action-name.rollable:hover .item-image,
-.action-list .action .action-name.rollable:hover .action-image {
-  background-image: url("../../icons/svg/d20-grey.svg") !important;
-}
-.action-titles .action .action-name.rollable .item-image:hover, .action-titles .action .action-name.rollable .action-image:hover,
-.action-list .action .action-name.rollable .item-image:hover,
-.action-list .action .action-name.rollable .action-image:hover {
-  background-image: url("../../icons/svg/d20-black.svg") !important;
-}
 .action-titles .action .action-image,
 .action-list .action .action-image {
   flex: 0 0 24px;
@@ -2056,18 +2042,6 @@ input.resource-percent {
   font-size: 1.01em;
   text-align: left;
   align-items: center;
-}
-.item-titles .item .item-check-label .item-name,
-.item-list .item .item-check-label .item-name {
-  cursor: pointer;
-}
-.item-titles .item .item-check-label .item-name.rollable:hover .item-image,
-.item-list .item .item-check-label .item-name.rollable:hover .item-image {
-  background-image: url("../../icons/svg/d20-grey.svg") !important;
-}
-.item-titles .item .item-check-label .item-name.rollable .item-image:hover,
-.item-list .item .item-check-label .item-name.rollable .item-image:hover {
-  background-image: url("../../icons/svg/d20-black.svg") !important;
 }
 .item-titles .item .item-image,
 .item-list .item .item-image {
@@ -3527,12 +3501,152 @@ th.npc-data-label {
 }
 
 /* #endregion */
+body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2,
+body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 .window-content,
+body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 .window-content > *,
+body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 .window-content.character-sheetv2-content,
+body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 .window-content.character-sheetv2-content > * {
+  overflow: visible !important;
+  overflow-x: visible !important;
+  overflow-y: visible !important;
+}
+
+body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2.character-sheetv2 .window-content.character-sheetv2-content nav.sheet-tabs.tabs.vertical {
+  overflow: visible !important;
+}
+
 .character-sheetv2,
 .npc-sheetv2,
 .lootable-sheetv2,
 .merchant-sheetv2 {
-  padding-right: 2rem;
+  z-index: 30;
   /* Wiggle animation keyframes */
+}
+.character-sheetv2 .application-part.navbar,
+.character-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar],
+.npc-sheetv2 .application-part.navbar,
+.npc-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar],
+.lootable-sheetv2 .application-part.navbar,
+.lootable-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar],
+.merchant-sheetv2 .application-part.navbar,
+.merchant-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] {
+  position: absolute;
+  left: 100%;
+  top: 2rem;
+  width: 2rem;
+  height: auto;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  z-index: 20;
+  cursor: pointer;
+}
+.character-sheetv2 .application-part.navbar [data-tab],
+.character-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab],
+.npc-sheetv2 .application-part.navbar [data-tab],
+.npc-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab],
+.lootable-sheetv2 .application-part.navbar [data-tab],
+.lootable-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab],
+.merchant-sheetv2 .application-part.navbar [data-tab],
+.merchant-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab] {
+  z-index: 5;
+  color: var(--text-color);
+  font-size: 1.5em;
+  border: none;
+  width: 100%;
+  height: 2rem;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 0 8px 8px 0;
+  transition: all 250ms ease;
+  box-shadow: 2px 0 4px rgba(0, 0, 0, 0.3);
+}
+.theme-dark .character-sheetv2 .application-part.navbar [data-tab],
+.theme-dark .character-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab],
+.theme-dark .npc-sheetv2 .application-part.navbar [data-tab],
+.theme-dark .npc-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab],
+.theme-dark .lootable-sheetv2 .application-part.navbar [data-tab],
+.theme-dark .lootable-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab],
+.theme-dark .merchant-sheetv2 .application-part.navbar [data-tab],
+.theme-dark .merchant-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab] {
+  background-color: var(--table-row-color-highlight);
+}
+.theme-light .character-sheetv2 .application-part.navbar [data-tab],
+.theme-light .character-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab],
+.theme-light .npc-sheetv2 .application-part.navbar [data-tab],
+.theme-light .npc-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab],
+.theme-light .lootable-sheetv2 .application-part.navbar [data-tab],
+.theme-light .lootable-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab],
+.theme-light .merchant-sheetv2 .application-part.navbar [data-tab],
+.theme-light .merchant-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab] {
+  color: white;
+  background-color: var(--table-row-color-highlight);
+}
+.character-sheetv2 .application-part.navbar [data-tab].active, .character-sheetv2 .application-part.navbar [data-tab]:hover,
+.character-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab].active,
+.character-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab]:hover,
+.npc-sheetv2 .application-part.navbar [data-tab].active,
+.npc-sheetv2 .application-part.navbar [data-tab]:hover,
+.npc-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab].active,
+.npc-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab]:hover,
+.lootable-sheetv2 .application-part.navbar [data-tab].active,
+.lootable-sheetv2 .application-part.navbar [data-tab]:hover,
+.lootable-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab].active,
+.lootable-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab]:hover,
+.merchant-sheetv2 .application-part.navbar [data-tab].active,
+.merchant-sheetv2 .application-part.navbar [data-tab]:hover,
+.merchant-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab].active,
+.merchant-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab]:hover {
+  outline: 2px solid goldenrod;
+  text-shadow: none;
+  transform: translateX(-5px);
+}
+.theme-dark .character-sheetv2 .application-part.navbar [data-tab].active, .theme-dark .character-sheetv2 .application-part.navbar [data-tab]:hover,
+.theme-dark .character-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab].active,
+.theme-dark .character-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab]:hover,
+.theme-dark .npc-sheetv2 .application-part.navbar [data-tab].active,
+.theme-dark .npc-sheetv2 .application-part.navbar [data-tab]:hover,
+.theme-dark .npc-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab].active,
+.theme-dark .npc-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab]:hover,
+.theme-dark .lootable-sheetv2 .application-part.navbar [data-tab].active,
+.theme-dark .lootable-sheetv2 .application-part.navbar [data-tab]:hover,
+.theme-dark .lootable-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab].active,
+.theme-dark .lootable-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab]:hover,
+.theme-dark .merchant-sheetv2 .application-part.navbar [data-tab].active,
+.theme-dark .merchant-sheetv2 .application-part.navbar [data-tab]:hover,
+.theme-dark .merchant-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab].active,
+.theme-dark .merchant-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab]:hover {
+  color: var(--color-shadow-primary);
+}
+.theme-light .character-sheetv2 .application-part.navbar [data-tab].active, .theme-light .character-sheetv2 .application-part.navbar [data-tab]:hover,
+.theme-light .character-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab].active,
+.theme-light .character-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab]:hover,
+.theme-light .npc-sheetv2 .application-part.navbar [data-tab].active,
+.theme-light .npc-sheetv2 .application-part.navbar [data-tab]:hover,
+.theme-light .npc-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab].active,
+.theme-light .npc-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab]:hover,
+.theme-light .lootable-sheetv2 .application-part.navbar [data-tab].active,
+.theme-light .lootable-sheetv2 .application-part.navbar [data-tab]:hover,
+.theme-light .lootable-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab].active,
+.theme-light .lootable-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab]:hover,
+.theme-light .merchant-sheetv2 .application-part.navbar [data-tab].active,
+.theme-light .merchant-sheetv2 .application-part.navbar [data-tab]:hover,
+.theme-light .merchant-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab].active,
+.theme-light .merchant-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab]:hover {
+  color: var(--color-shadow-primary);
+}
+.character-sheetv2 .application-part.navbar [data-tab=main],
+.character-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab=main],
+.npc-sheetv2 .application-part.navbar [data-tab=main],
+.npc-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab=main],
+.lootable-sheetv2 .application-part.navbar [data-tab=main],
+.lootable-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab=main],
+.merchant-sheetv2 .application-part.navbar [data-tab=main],
+.merchant-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab=main] {
+  padding-top: 0.7rem;
 }
 .character-sheetv2 button.inline-control.icon,
 .npc-sheetv2 button.inline-control.icon,
@@ -3646,76 +3760,6 @@ th.npc-data-label {
   height: 2em;
   text-align: center;
 }
-.character-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical,
-.npc-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical,
-.lootable-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical,
-.merchant-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical {
-  position: absolute;
-  left: 100%;
-  top: 2rem;
-  width: 2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  z-index: -10;
-  pointer-events: auto;
-  /* Ensure tabs remain clickable */
-}
-.character-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab=main],
-.npc-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab=main],
-.lootable-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab=main],
-.merchant-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab=main] {
-  padding-top: 0.7rem;
-}
-.character-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab],
-.npc-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab],
-.lootable-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab],
-.merchant-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab] {
-  color: var(--text-color);
-  right: 2rem;
-  z-index: -5;
-  border: none;
-  width: 100%;
-  height: 2rem;
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border-radius: 0 8px 8px 0;
-  font-size: var(--font-size-24);
-  transition: all 250ms ease;
-  box-shadow: 2px 0 4px rgba(0, 0, 0, 0.3);
-}
-.character-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab].active, .character-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab]:hover,
-.npc-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab].active,
-.npc-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab]:hover,
-.lootable-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab].active,
-.lootable-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab]:hover,
-.merchant-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab].active,
-.merchant-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab]:hover {
-  text-shadow: none;
-  transform: translateX(-5px);
-}
-.theme-dark .character-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab].active, .theme-dark .character-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab]:hover,
-.theme-dark .npc-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab].active,
-.theme-dark .npc-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab]:hover,
-.theme-dark .lootable-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab].active,
-.theme-dark .lootable-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab]:hover,
-.theme-dark .merchant-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab].active,
-.theme-dark .merchant-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab]:hover {
-  color: var(--color-shadow-primary);
-  box-shadow: 2px 0 6px var(--color-shadow-primary);
-}
-.theme-light .character-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab].active, .theme-light .character-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab]:hover,
-.theme-light .npc-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab].active,
-.theme-light .npc-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab]:hover,
-.theme-light .lootable-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab].active,
-.theme-light .lootable-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab]:hover,
-.theme-light .merchant-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab].active,
-.theme-light .merchant-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs.vertical [data-tab]:hover {
-  color: var(--color-shadow-primary);
-  box-shadow: 2px 0 6px var(--color-shadow-dark);
-}
 .character-sheetv2 .character-sheetv2-content .character-browser-director button.inline-control,
 .npc-sheetv2 .character-sheetv2-content .character-browser-director button.inline-control,
 .lootable-sheetv2 .character-sheetv2-content .character-browser-director button.inline-control,
@@ -3772,30 +3816,6 @@ th.npc-data-label {
 .lootable-sheetv2 .character-sheetv2-content .sheetv2-combat-stats,
 .merchant-sheetv2 .character-sheetv2-content .sheetv2-combat-stats {
   display: block;
-}
-.character-sheetv2 .character-sheetv2-content .sheetv2-tab,
-.npc-sheetv2 .character-sheetv2-content .sheetv2-tab,
-.lootable-sheetv2 .character-sheetv2-content .sheetv2-tab,
-.merchant-sheetv2 .character-sheetv2-content .sheetv2-tab {
-  border-radius: 5px;
-  box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
-  padding: 0.2rem;
-  margin-bottom: 0.3rem;
-  border-radius: 5px;
-  margin-bottom: 5px;
-  z-index: 1;
-}
-.theme-dark .character-sheetv2 .character-sheetv2-content .sheetv2-tab.active,
-.theme-dark .npc-sheetv2 .character-sheetv2-content .sheetv2-tab.active,
-.theme-dark .lootable-sheetv2 .character-sheetv2-content .sheetv2-tab.active,
-.theme-dark .merchant-sheetv2 .character-sheetv2-content .sheetv2-tab.active {
-  box-shadow: 0 0 10px var(--color-shadow-primary);
-}
-.theme-light .character-sheetv2 .character-sheetv2-content .sheetv2-tab.active,
-.theme-light .npc-sheetv2 .character-sheetv2-content .sheetv2-tab.active,
-.theme-light .lootable-sheetv2 .character-sheetv2-content .sheetv2-tab.active,
-.theme-light .merchant-sheetv2 .character-sheetv2-content .sheetv2-tab.active {
-  box-shadow: 0 0 10px var(--color-shadow-dark);
 }
 .character-sheetv2 .character-sheetv2-content .item-row-selection-highlight,
 .npc-sheetv2 .character-sheetv2-content .item-row-selection-highlight,
@@ -3892,9 +3912,7 @@ th.npc-data-label {
   cursor: pointer;
   text-shadow: 0 0 8px rgb(197, 2, 2);
   transform: scale(1.1);
-  /* Make font slightly bigger */
   animation: wiggle 0.5s ease;
-  /* Apply wiggle animation */
 }
 .character-sheetv2 .rollable *,
 .npc-sheetv2 .rollable *,

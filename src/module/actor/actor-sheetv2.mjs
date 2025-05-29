@@ -220,7 +220,6 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         SheetUtils.disableOverriddenFields(rootElement, this.actor);
         InventoryHelpers.attachDragHandlers(this, rootElement);
 
-        // Register all standard event handlers via SheetEvents module
         // This handles most of the common event registrations
         SheetEvents.registerSheetEvents(this, rootElement);
 
@@ -232,36 +231,13 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         SpellHelpers.registerSpellHandlers(this, rootElement);
 
         // editor for character sheet
-        //this doesnt work, shit is all over the screen
-        // rootElement.querySelectorAll('.editor-edit').forEach((button) => {
-        //     button.addEventListener('click', (event) => {
-        //         const editorElement = event.currentTarget.closest('.editor');
-        //         if (!editorElement) return;
-
-        //         const contentElement = editorElement.querySelector('.editor-content');
-        //         if (!contentElement) return;
-
-        //         const edit = contentElement.dataset.edit;
-        //         const collaborate = contentElement.dataset.collaborate;
-        //         const engine = contentElement.dataset.engine;
-        //         if (!edit) return;
-
-        //         const content = actor.system.details?.biography?.value || 'Enter character biography here...'
-        //         const editorInstance = foundry.applications.ux.ProseMirrorEditor.create(
-        //             editorElement,
-        //             content,
-        //             {
-        //                 uuid: actor.uuid,
-        //                 document: actor,
-        //                 fieldName: edit,
-        //                 // engine,
-        //                 collaborate,
-        //             },
-        //         );
-        //         editorInstance.changed = false;
-        //         editorInstance.active = true;
-        //     });
-        // });
+        rootElement.querySelectorAll('.editor-edit').forEach((button) => {
+            button.addEventListener('click', (event) => {
+                const { target } = event.currentTarget.closest('[data-target]').dataset;
+                this.editingDescriptionTarget = target;
+                this.render();
+            });
+        });
 
         rootElement.querySelectorAll('.btn_expand_all').forEach((button) => {
             button.addEventListener('click', (event) => {

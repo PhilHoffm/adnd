@@ -278,6 +278,7 @@ export class actorDataSchema extends arsBaseDataModel {
                     value: new fields.StringField({ default: '' }),
                     public: new fields.StringField({ default: '' }),
                     source: new fields.StringField({ trim: true, default: '' }),
+                    html: new fields.HTMLField({ default: '' }),
                 }),
                 provisions: new fields.SchemaField({
                     food: new fields.StringField({ blank: true, nullable: true, initial: '', default: '' }),

@@ -1,11 +1,92 @@
 // CSS content for the character sheet v2
+// Add this to ensure the navbar isn't clipped
+
+// Target all potential parent containers that might clip the navbar
+body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2,
+body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 .window-content,
+body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 .window-content > *,
+body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 .window-content.character-sheetv2-content,
+body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 .window-content.character-sheetv2-content > * {
+    overflow: visible !important;
+    overflow-x: visible !important;
+    overflow-y: visible !important;
+}
+
+// Your existing selector for the tabs
+body.vtt.game.system-ars
+    .application.sheet.ars.sheetv2.actorv2.actor-sheetv2.character-sheetv2
+    .window-content.character-sheetv2-content
+    nav.sheet-tabs.tabs.vertical {
+    overflow: visible !important;
+}
 
 .character-sheetv2,
 .npc-sheetv2,
 .lootable-sheetv2,
 .merchant-sheetv2 {
-    padding-right: 2rem;
-    // font-family: var(--font-primary);
+    z-index: 30;
+    // Position navbar outside of the window
+    .application-part.navbar,
+    nav.sheet-tabs.tabs.vertical[data-application-part='navbar'] {
+        position: absolute;
+        left: 100%; // Position at the right edge of the window
+        top: 2rem;
+        width: 2rem;
+        height: auto; // Allow it to size based on content
+        pointer-events: auto; // Make sure it's clickable
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+        z-index: 20;
+        cursor: pointer; // Ensure the cursor indicates it's clickable
+
+        // Tab styling
+        [data-tab] {
+            z-index: 5;
+            color: var(--text-color);
+            font-size: 1.5em;
+            border: none;
+            width: 100%;
+            height: 2rem;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 0 8px 8px 0;
+            transition: all 250ms ease;
+            box-shadow: 2px 0 4px rgba(0, 0, 0, 0.3);
+            // outline: 2px solid goldenrod;
+            .theme-dark & {
+                background-color: var(--table-row-color-highlight);
+                // no left shadow
+            }
+            .theme-light & {
+                color: white;
+                background-color: var(--table-row-color-highlight);
+            }
+
+            &.active,
+            &:hover {
+                outline: 2px solid goldenrod;
+                .theme-dark & {
+                    color: var(--color-shadow-primary);
+                    // no left shadow
+                    // box-shadow: 2px 0 6px var(--color-shadow-primary);
+                }
+                .theme-light & {
+                    color: var(--color-shadow-primary);
+                    // box-shadow: 2px 0 6px var(--color-shadow-dark);
+                }
+                text-shadow: none;
+                transform: translateX(-5px);
+            }
+        }
+
+        // I dont know why but for whatever reason the top tab has a spacing issue and this corrects.
+        [data-tab='main'] {
+            padding-top: 0.7rem;
+        }
+    }
 
     button.inline-control.icon {
         font-size: 0.7rem;
@@ -43,6 +124,13 @@
     }
 
     .character-sheetv2-content {
+        display: flex;
+        flex-direction: column;
+        padding: 0.2rem;
+        border-radius: 5px;
+        margin-bottom: 0.2rem;
+        background: rgba(255, 255, 255, 0.03);
+
         [data-application-part='main'],
         [data-application-part='combat'],
         [data-application-part='psionics'],
@@ -62,54 +150,6 @@
                 text-align: center;
             }
         }
-        nav.sheet-tabs.tabs.vertical {
-            position: absolute;
-            left: 100%;
-            top: 2rem;
-            width: 2rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.2rem;
-            z-index: -10;
-            pointer-events: auto; /* Ensure tabs remain clickable */
-
-            // I dont know why but for whatever reason the top tab has a spacing issue and this corrects.
-            [data-tab='main'] {
-                padding-top: 0.7rem;
-            }
-
-            [data-tab] {
-                color: var(--text-color);
-                right: 2rem;
-                z-index: -5;
-                border: none;
-                width: 100%;
-                height: 2rem;
-                position: relative;
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                border-radius: 0 8px 8px 0;
-                font-size: var(--font-size-24);
-                transition: all 250ms ease;
-                box-shadow: 2px 0 4px rgba(0, 0, 0, 0.3);
-
-                &.active,
-                &:hover {
-                    .theme-dark & {
-                        color: var(--color-shadow-primary);
-                        // no left shadow
-                        box-shadow: 2px 0 6px var(--color-shadow-primary);
-                    }
-                    .theme-light & {
-                        color: var(--color-shadow-primary);
-                        box-shadow: 2px 0 6px var(--color-shadow-dark);
-                    }
-                    text-shadow: none;
-                    transform: translateX(-5px);
-                }
-            }
-        }
 
         .character-browser-director {
             button.inline-control {
@@ -121,13 +161,6 @@
                 display: block; /* Ensure button takes up the full width */
             }
         }
-
-        display: flex;
-        flex-direction: column;
-        padding: 0.2rem;
-        border-radius: 5px;
-        margin-bottom: 0.2rem;
-        background: rgba(255, 255, 255, 0.03);
 
         .tab {
             padding: 0 5px;
@@ -159,25 +192,25 @@
             display: block; // Changed from grid to block to avoid conflicts
         }
 
-        .sheetv2-tab {
-            border-radius: 5px;
-            box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
-            // background-color: rgba(255, 255, 255, 0.05);
-            padding: 0.2rem;
-            margin-bottom: 0.3rem;
-            // background: rgba(0, 0, 0, 0.05);
-            border-radius: 5px;
-            margin-bottom: 5px;
-            z-index: 1;
-            &.active {
-                .theme-dark & {
-                    box-shadow: 0 0 10px var(--color-shadow-primary);
-                }
-                .theme-light & {
-                    box-shadow: 0 0 10px var(--color-shadow-dark);
-                }
-            }
-        }
+        // .sheetv2-tab {
+        //     border-radius: 5px;
+        //     box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+        //     // background-color: rgba(255, 255, 255, 0.05);
+        //     padding: 0.2rem;
+        //     margin-bottom: 0.3rem;
+        //     // background: rgba(0, 0, 0, 0.05);
+        //     border-radius: 5px;
+        //     margin-bottom: 5px;
+        //     z-index: 1;
+        //     &.active {
+        //         .theme-dark & {
+        //             box-shadow: 0 0 10px var(--color-shadow-primary);
+        //         }
+        //         .theme-light & {
+        //             box-shadow: 0 0 10px var(--color-shadow-dark);
+        //         }
+        //     }
+        // }
 
         .item-row-selection-highlight {
             background-color: rgba(0, 128, 255, 0.2);
@@ -240,8 +273,8 @@
         &:focus {
             cursor: pointer;
             text-shadow: 0 0 8px rgb(197, 2, 2);
-            transform: scale(1.1); /* Make font slightly bigger */
-            animation: wiggle 0.5s ease; /* Apply wiggle animation */
+            transform: scale(1.1); 
+            animation: wiggle 0.5s ease;
         }
         * {
             cursor: pointer;

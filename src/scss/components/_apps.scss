@@ -203,12 +203,6 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
     }
 }
 
-// requested rolls app
-// .party-rolls {
-//     min-width: 600px;
-//     height: auto !important;
-// }
-
 .party-rolls-sheet {
     .container-border {
         padding: 5px;
@@ -218,10 +212,6 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 1rem;
-        // label {
-        //     font-weight: bold;
-        //     color: var(--color-border-dark-1);
-        // }
     }
 
     .party-controls-grid.col-3 {
