@@ -484,7 +484,6 @@
                 transform: scale(1.01); /* Slightly increases the size */
             }
 
-
             .class-active,
             .class-level {
                 flex: 0 0 40px;
@@ -570,226 +569,226 @@
         transform: scale(1.5); /* Grow the icon */
         color: var(--ars_red); /* Change the color of the icon */
     }
-}
 
-.item-damage.text-trunc,
-.item-numatks.text-trunc,
-.item-type.text-trunc {
-    text-align: center;
-}
-
-.items-list.effects-list {
-    text-align: left;
-}
-.effect-source {
-    text-align: left;
-}
-
-.item-titles .item,
-.item-list .item {
-    height: 30px !important;
-    line-height: 24px;
-    padding: 1px 0;
-    border-bottom: 1px solid #bbb;
-    border-radius: 6px;
-}
-
-.item-list {
-    //visuals for ammo
-    .ammo-container {
-        margin-left: 10px;
-        margin-bottom: 5px;
-        padding-right: 10px;
-        display: flex;
-        flex-wrap: wrap;
-        overflow: hidden;
-        gap: 1px; /* Spacing between squares */
-        width: 100%;
+    .item-titles .item,
+    .item-list .item {
+        height: 30px !important;
+        line-height: 24px;
+        padding: 1px 0;
+        border-bottom: 1px solid #bbb;
+        border-radius: 6px;
     }
 
-    .ammo-label {
-        margin-right: 2px;
-        max-width: 30px;
-        min-width: 30px;
-    }
-    .ammo-infinite {
-        font-size: 1.3em;
-    }
-    .ammo-square {
-        // margin-left: 5px;
-        width: 10px; /* Width of each square */
-        height: 10px; /* Height of each square */
-        background-color: #ddd; /* Color for empty squares */
-        border: 1px solid #aaa; /* Border for squares */
-    }
-    .ammo-icon {
-        font-size: 10px; /* Small icon size */
-        color: #444; /* Color for available ammo */
-    }
-
-    .ammo-icon.far {
-        color: #ddd; /* Color for empty ammo slots */
-    }
-
-    .ammo-square.filled {
-        background-color: #444; /* Color for filled squares */
-    }
-
-    // visuals for provisions. The bar starts to change color as quantity gets less than 7
-    .daily-provisions-rest {
-        padding: 2px;
-    }
-
-    .item-provision {
-        .item-quantity-bar-container {
-            font-size: 0.85em;
-            background-color: #b1b1b1; /* Fallback color */
-            border-radius: 3px;
+    .item-list {
+        //visuals for ammo
+        .ammo-container {
+            margin-left: 10px;
+            margin-bottom: 5px;
+            padding-right: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            overflow: hidden;
+            gap: 1px; /* Spacing between squares */
             width: 100%;
-            overflow: hidden; /* Ensure the gradient doesn't spill out */
         }
 
-        .item-quantity-bar {
-            height: 10px;
-            border-radius: 3px;
-            transition: width 0.3s ease, background 0.3s ease;
-            max-width: 100%;
-            /* Solid green for high quantity */
-            background-color: #4caf50;
-            display: flex; /* Make this a flex container too */
-            justify-content: center; /* Center content horizontally */
-            align-items: center; /* Center content vertically */
-            font-weight: bold;
+        .ammo-label {
+            margin-right: 2px;
+            max-width: 30px;
+            min-width: 30px;
+        }
+        .ammo-infinite {
+            font-size: 1.3em;
+        }
+        .ammo-square {
+            // margin-left: 5px;
+            width: 10px; /* Width of each square */
+            height: 10px; /* Height of each square */
+            background-color: #ddd; /* Color for empty squares */
+            border: 1px solid #aaa; /* Border for squares */
+        }
+        .ammo-icon {
+            font-size: 10px; /* Small icon size */
+            color: #444; /* Color for available ammo */
         }
 
-        /* Start gradient when quantity is less than 7 */
-        .item-quantity-bar[data-quantity='6'],
-        .item-quantity-bar[data-quantity='5'] {
-            background: linear-gradient(to right, #f44336, #ffeb3b, #4caf50);
-        }
-        .item-quantity-bar[data-quantity='4'],
-        .item-quantity-bar[data-quantity='3'],
-        .item-quantity-bar[data-quantity='2'] {
-            background: linear-gradient(to right, #f44336, #ffeb3b);
-        }
-        .item-quantity-bar[data-quantity='1'],
-        .item-quantity-bar[data-quantity='0'] {
-            background: #f44336;
+        .ammo-icon.far {
+            color: #ddd; /* Color for empty ammo slots */
         }
 
-        /* Solid red for zero quantity */
-        .item-quantity-bar[data-quantity='0'] {
-            background-color: #f44336;
+        .ammo-square.filled {
+            background-color: #444; /* Color for filled squares */
+        }
+
+        // visuals for provisions. The bar starts to change color as quantity gets less than 7
+        .daily-provisions-rest {
+            padding: 2px;
+        }
+
+        .item-provision {
+            .item-quantity-bar-container {
+                font-size: 0.85em;
+                background-color: #b1b1b1; /* Fallback color */
+                border-radius: 3px;
+                width: 100%;
+                overflow: hidden; /* Ensure the gradient doesn't spill out */
+            }
+
+            .item-quantity-bar {
+                height: 10px;
+                border-radius: 3px;
+                transition: width 0.3s ease, background 0.3s ease;
+                max-width: 100%;
+                /* Solid green for high quantity */
+                background-color: #4caf50;
+                display: flex; /* Make this a flex container too */
+                justify-content: center; /* Center content horizontally */
+                align-items: center; /* Center content vertically */
+                font-weight: bold;
+            }
+
+            /* Start gradient when quantity is less than 7 */
+            .item-quantity-bar[data-quantity='6'],
+            .item-quantity-bar[data-quantity='5'] {
+                background: linear-gradient(to right, #f44336, #ffeb3b, #4caf50);
+            }
+            .item-quantity-bar[data-quantity='4'],
+            .item-quantity-bar[data-quantity='3'],
+            .item-quantity-bar[data-quantity='2'] {
+                background: linear-gradient(to right, #f44336, #ffeb3b);
+            }
+            .item-quantity-bar[data-quantity='1'],
+            .item-quantity-bar[data-quantity='0'] {
+                background: #f44336;
+            }
+
+            /* Solid red for zero quantity */
+            .item-quantity-bar[data-quantity='0'] {
+                background-color: #f44336;
+            }
+        }
+
+        .item-entry.quantityZero {
+            opacity: 0.35;
         }
     }
 
-    .item-entry.quantityZero {
-        opacity: 0.35;
+    .item-damage.text-trunc,
+    .item-numatks.text-trunc,
+    .item-type.text-trunc {
+        text-align: center;
     }
+
+    .items-list.effects-list {
+        text-align: left;
+    }
+    .effect-source {
+        text-align: left;
+    }
+
+    .carried-weight.actor-titles.flexrow {
+        height: 30px;
+        display: flex;
+        align-content: center;
+        background: #ebebeb;
+        border-radius: 6px;
+    }
+
+    .general-header .fas.fa-plus,
+    .general-header .sync-owned-spells {
+        float: right;
+        margin-right: 10px;
+        margin-top: 1px;
+    }
+
+    .general-header .build-spellbook-from-memorized {
+        float: right;
+        margin-right: 10px;
+        margin-top: 1px;
+    }
+
+    .general-header .memslot-random-populate-control {
+        float: right;
+        margin-right: 10px;
+        margin-top: 1px;
+    }
+
+    /* #region advanced search and filtering */
+
+    /* toggle search panel */
+    .btn_toggle_search {
+        padding-left: 10px;
+    }
+    .ars_clps_on .btn_toggle_search,
+    .ars_clps_on .btn_select_all,
+    .ars_clps_on .btn_expand_all {
+        display: none;
+    }
+
+    /* search control generic class */
+    .adv_search_control {
+        float: left !important;
+        width: 170px !important;
+        // background: white !important;
+        border-radius: 6px !important;
+    }
+
+    /* advanced search/filtering panel */
+    .pnl_search_controls {
+        overflow: hidden;
+        max-height: 30px;
+        margin-bottom: 0px;
+        transition: height;
+        height: 0;
+        transition: height 0.2s ease-in-out;
+    }
+
+    .pnl_search_controls.open {
+        height: 30px;
+    }
+
+    /*#endregion*/
+
+    /* #region generic collapsible system */
+
+    .ars_clps {
+        padding-left: 5px;
+    }
+
+    .ars_clps:before {
+        font-family: 'Font Awesome 6 Pro';
+        content: '\f0d7';
+        font-weight: 900;
+        font-size: 1.1em;
+        margin-right: 5px;
+    }
+
+    .ars_clps.ars_clps_on:before {
+        content: '\f0da';
+    }
+
+    .ars_clps_container {
+        display: block;
+    }
+
+    .ars_clps.ars_clps_on + .ars_clps_container {
+        display: none !important;
+    }
+
+    /* #endregion */
+
+    /* #region misc */
+
+    // add alittle padding to the profeciency details/breakdown
+    .prof-details > div {
+        padding: 5px;
+        border-radius: 8px;
+        border: 2px groove var(--color-border-light-highlight);
+    }
+
+    .ars_clps_container .general-config .flexrow:nth-child(even) {
+        background-color: $item-background-color;
+    }
+
+    /* #endregion */
 }
-
-.carried-weight.actor-titles.flexrow {
-    height: 30px;
-    display: flex;
-    align-content: center;
-    background: #ebebeb;
-    border-radius: 6px;
-}
-
-.general-header .fas.fa-plus,
-.general-header .sync-owned-spells {
-    float: right;
-    margin-right: 10px;
-    margin-top: 1px;
-}
-
-.general-header .build-spellbook-from-memorized {
-    float: right;
-    margin-right: 10px;
-    margin-top: 1px;
-}
-
-.general-header .memslot-random-populate-control {
-    float: right;
-    margin-right: 10px;
-    margin-top: 1px;
-}
-
-/* #region advanced search and filtering */
-
-/* toggle search panel */
-.btn_toggle_search {
-    padding-left: 10px;
-}
-.ars_clps_on .btn_toggle_search,
-.ars_clps_on .btn_select_all,
-.ars_clps_on .btn_expand_all {
-    display: none;
-}
-
-/* search control generic class */
-.adv_search_control {
-    float: left !important;
-    width: 170px !important;
-    // background: white !important;
-    border-radius: 6px !important;
-}
-
-/* advanced search/filtering panel */
-.pnl_search_controls {
-    overflow: hidden;
-    max-height: 30px;
-    margin-bottom: 0px;
-    transition: height;
-    height: 0;
-    transition: height 0.2s ease-in-out;
-}
-
-.pnl_search_controls.open {
-    height: 30px;
-}
-
-/*#endregion*/
-
-/* #region generic collapsible system */
-
-.ars_clps {
-    padding-left: 5px;
-}
-
-.ars_clps:before {
-    font-family: 'Font Awesome 6 Pro';
-    content: '\f0d7';
-    font-weight: 900;
-    font-size: 1.1em;
-    margin-right: 5px;
-}
-
-.ars_clps.ars_clps_on:before {
-    content: '\f0da';
-}
-
-.ars_clps_container {
-    display: block;
-}
-
-.ars_clps.ars_clps_on + .ars_clps_container {
-    display: none !important;
-}
-
-/* #endregion */
-
-/* #region misc */
-
-// add alittle padding to the profeciency details/breakdown
-.prof-details > div {
-    padding: 5px;
-    border-radius: 8px;
-    border: 2px groove var(--color-border-light-highlight);
-}
-
-.ars_clps_container .general-config .flexrow:nth-child(even) {
-    background-color: $item-background-color;
-}
-
-/* #endregion */

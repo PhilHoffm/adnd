@@ -24,6 +24,7 @@ H1, H2, H3, H4, H5, H6 {
   --ars_purple_dark: #25163f;
   --ars_purple_darker: #1f1c22;
   --ars_purple_dark_header: #342f3a;
+  --ars_header_darktheme: #654321
   --ars_purple_light: #2e2631;
   --ars_purple_light2: #7c6378;
   --ars_red: #e22522;
@@ -37,6 +38,16 @@ H1, H2, H3, H4, H5, H6 {
   --ars_success_green: #e1e9de;
   --ars_failure_red: #d3b4b4;
   --ars_failure_header_red: #864c4c;
+  --ars_selected_button_dark: #c58443;
+  --ars_selected_button_light: #5b8bf3;
+}
+
+.theme-dark {
+  --ars_selected_button: var(--ars_selected_button_dark);
+}
+
+.theme-light {
+  --ars_selected_button: var(--ars_selected_button_light);
 }
 
 .fa-plus,
@@ -120,13 +131,17 @@ legend {
 .general-header {
   text-align: left;
   font-weight: normal;
-  background: var(--ars_purple_dark);
+  background: linear-gradient(to left, var(--ars_navy) 60%, #353b8d 100%);
   padding: 3px 0px;
   font-size: var(--font-size-13);
   color: #fff;
   margin: 3px 0 3px 0;
   padding-left: 6px;
   border-radius: 5px;
+}
+.theme-dark .general-header {
+  background: linear-gradient(to left, #654321 60%, #8B6914 100%);
+  border: 1px solid rgba(184, 134, 11, 0.3);
 }
 
 .general-subheader {
@@ -1953,6 +1968,7 @@ input.resource-percent {
 .item-titles .memslot-collapse,
 .item-list .memslot-collapse {
   margin: auto;
+  margin-top: 0.8em;
 }
 .item-titles .memslot-expanded,
 .item-list .memslot-expanded {
@@ -2460,6 +2476,19 @@ th.npc-data-label {
   background-size: cover;
 }
 
+.character,
+.npc,
+.lootable {
+  /* #region advanced search and filtering */
+  /* toggle search panel */
+  /* search control generic class */
+  /* advanced search/filtering panel */
+  /*#endregion*/
+  /* #region generic collapsible system */
+  /* #endregion */
+  /* #region misc */
+  /* #endregion */
+}
 .character select,
 .npc select,
 .lootable select {
@@ -3284,31 +3313,21 @@ th.npc-data-label {
   color: var(--ars_red);
   /* Change the color of the icon */
 }
-
-.item-damage.text-trunc,
-.item-numatks.text-trunc,
-.item-type.text-trunc {
-  text-align: center;
-}
-
-.items-list.effects-list {
-  text-align: left;
-}
-
-.effect-source {
-  text-align: left;
-}
-
-.item-titles .item,
-.item-list .item {
+.character .item-titles .item,
+.character .item-list .item,
+.npc .item-titles .item,
+.npc .item-list .item,
+.lootable .item-titles .item,
+.lootable .item-list .item {
   height: 30px !important;
   line-height: 24px;
   padding: 1px 0;
   border-bottom: 1px solid #bbb;
   border-radius: 6px;
 }
-
-.item-list .ammo-container {
+.character .item-list .ammo-container,
+.npc .item-list .ammo-container,
+.lootable .item-list .ammo-container {
   margin-left: 10px;
   margin-bottom: 5px;
   padding-right: 10px;
@@ -3319,15 +3338,21 @@ th.npc-data-label {
   /* Spacing between squares */
   width: 100%;
 }
-.item-list .ammo-label {
+.character .item-list .ammo-label,
+.npc .item-list .ammo-label,
+.lootable .item-list .ammo-label {
   margin-right: 2px;
   max-width: 30px;
   min-width: 30px;
 }
-.item-list .ammo-infinite {
+.character .item-list .ammo-infinite,
+.npc .item-list .ammo-infinite,
+.lootable .item-list .ammo-infinite {
   font-size: 1.3em;
 }
-.item-list .ammo-square {
+.character .item-list .ammo-square,
+.npc .item-list .ammo-square,
+.lootable .item-list .ammo-square {
   width: 10px;
   /* Width of each square */
   height: 10px;
@@ -3337,28 +3362,40 @@ th.npc-data-label {
   border: 1px solid #aaa;
   /* Border for squares */
 }
-.item-list .ammo-icon {
+.character .item-list .ammo-icon,
+.npc .item-list .ammo-icon,
+.lootable .item-list .ammo-icon {
   font-size: 10px;
   /* Small icon size */
   color: #444;
   /* Color for available ammo */
 }
-.item-list .ammo-icon.far {
+.character .item-list .ammo-icon.far,
+.npc .item-list .ammo-icon.far,
+.lootable .item-list .ammo-icon.far {
   color: #ddd;
   /* Color for empty ammo slots */
 }
-.item-list .ammo-square.filled {
+.character .item-list .ammo-square.filled,
+.npc .item-list .ammo-square.filled,
+.lootable .item-list .ammo-square.filled {
   background-color: #444;
   /* Color for filled squares */
 }
-.item-list .daily-provisions-rest {
+.character .item-list .daily-provisions-rest,
+.npc .item-list .daily-provisions-rest,
+.lootable .item-list .daily-provisions-rest {
   padding: 2px;
 }
-.item-list .item-provision {
+.character .item-list .item-provision,
+.npc .item-list .item-provision,
+.lootable .item-list .item-provision {
   /* Start gradient when quantity is less than 7 */
   /* Solid red for zero quantity */
 }
-.item-list .item-provision .item-quantity-bar-container {
+.character .item-list .item-provision .item-quantity-bar-container,
+.npc .item-list .item-provision .item-quantity-bar-container,
+.lootable .item-list .item-provision .item-quantity-bar-container {
   font-size: 0.85em;
   background-color: #b1b1b1;
   /* Fallback color */
@@ -3367,7 +3404,9 @@ th.npc-data-label {
   overflow: hidden;
   /* Ensure the gradient doesn't spill out */
 }
-.item-list .item-provision .item-quantity-bar {
+.character .item-list .item-provision .item-quantity-bar,
+.npc .item-list .item-provision .item-quantity-bar,
+.lootable .item-list .item-provision .item-quantity-bar {
   height: 10px;
   border-radius: 3px;
   transition: width 0.3s ease, background 0.3s ease;
@@ -3382,74 +3421,123 @@ th.npc-data-label {
   /* Center content vertically */
   font-weight: bold;
 }
-.item-list .item-provision .item-quantity-bar[data-quantity="6"],
-.item-list .item-provision .item-quantity-bar[data-quantity="5"] {
+.character .item-list .item-provision .item-quantity-bar[data-quantity="6"],
+.character .item-list .item-provision .item-quantity-bar[data-quantity="5"],
+.npc .item-list .item-provision .item-quantity-bar[data-quantity="6"],
+.npc .item-list .item-provision .item-quantity-bar[data-quantity="5"],
+.lootable .item-list .item-provision .item-quantity-bar[data-quantity="6"],
+.lootable .item-list .item-provision .item-quantity-bar[data-quantity="5"] {
   background: linear-gradient(to right, #f44336, #ffeb3b, #4caf50);
 }
-.item-list .item-provision .item-quantity-bar[data-quantity="4"],
-.item-list .item-provision .item-quantity-bar[data-quantity="3"],
-.item-list .item-provision .item-quantity-bar[data-quantity="2"] {
+.character .item-list .item-provision .item-quantity-bar[data-quantity="4"],
+.character .item-list .item-provision .item-quantity-bar[data-quantity="3"],
+.character .item-list .item-provision .item-quantity-bar[data-quantity="2"],
+.npc .item-list .item-provision .item-quantity-bar[data-quantity="4"],
+.npc .item-list .item-provision .item-quantity-bar[data-quantity="3"],
+.npc .item-list .item-provision .item-quantity-bar[data-quantity="2"],
+.lootable .item-list .item-provision .item-quantity-bar[data-quantity="4"],
+.lootable .item-list .item-provision .item-quantity-bar[data-quantity="3"],
+.lootable .item-list .item-provision .item-quantity-bar[data-quantity="2"] {
   background: linear-gradient(to right, #f44336, #ffeb3b);
 }
-.item-list .item-provision .item-quantity-bar[data-quantity="1"],
-.item-list .item-provision .item-quantity-bar[data-quantity="0"] {
+.character .item-list .item-provision .item-quantity-bar[data-quantity="1"],
+.character .item-list .item-provision .item-quantity-bar[data-quantity="0"],
+.npc .item-list .item-provision .item-quantity-bar[data-quantity="1"],
+.npc .item-list .item-provision .item-quantity-bar[data-quantity="0"],
+.lootable .item-list .item-provision .item-quantity-bar[data-quantity="1"],
+.lootable .item-list .item-provision .item-quantity-bar[data-quantity="0"] {
   background: #f44336;
 }
-.item-list .item-provision .item-quantity-bar[data-quantity="0"] {
+.character .item-list .item-provision .item-quantity-bar[data-quantity="0"],
+.npc .item-list .item-provision .item-quantity-bar[data-quantity="0"],
+.lootable .item-list .item-provision .item-quantity-bar[data-quantity="0"] {
   background-color: #f44336;
 }
-.item-list .item-entry.quantityZero {
+.character .item-list .item-entry.quantityZero,
+.npc .item-list .item-entry.quantityZero,
+.lootable .item-list .item-entry.quantityZero {
   opacity: 0.35;
 }
-
-.carried-weight.actor-titles.flexrow {
+.character .item-damage.text-trunc,
+.character .item-numatks.text-trunc,
+.character .item-type.text-trunc,
+.npc .item-damage.text-trunc,
+.npc .item-numatks.text-trunc,
+.npc .item-type.text-trunc,
+.lootable .item-damage.text-trunc,
+.lootable .item-numatks.text-trunc,
+.lootable .item-type.text-trunc {
+  text-align: center;
+}
+.character .items-list.effects-list,
+.npc .items-list.effects-list,
+.lootable .items-list.effects-list {
+  text-align: left;
+}
+.character .effect-source,
+.npc .effect-source,
+.lootable .effect-source {
+  text-align: left;
+}
+.character .carried-weight.actor-titles.flexrow,
+.npc .carried-weight.actor-titles.flexrow,
+.lootable .carried-weight.actor-titles.flexrow {
   height: 30px;
   display: flex;
   align-content: center;
   background: #ebebeb;
   border-radius: 6px;
 }
-
-.general-header .fas.fa-plus,
-.general-header .sync-owned-spells {
+.character .general-header .fas.fa-plus,
+.character .general-header .sync-owned-spells,
+.npc .general-header .fas.fa-plus,
+.npc .general-header .sync-owned-spells,
+.lootable .general-header .fas.fa-plus,
+.lootable .general-header .sync-owned-spells {
   float: right;
   margin-right: 10px;
   margin-top: 1px;
 }
-
-.general-header .build-spellbook-from-memorized {
+.character .general-header .build-spellbook-from-memorized,
+.npc .general-header .build-spellbook-from-memorized,
+.lootable .general-header .build-spellbook-from-memorized {
   float: right;
   margin-right: 10px;
   margin-top: 1px;
 }
-
-.general-header .memslot-random-populate-control {
+.character .general-header .memslot-random-populate-control,
+.npc .general-header .memslot-random-populate-control,
+.lootable .general-header .memslot-random-populate-control {
   float: right;
   margin-right: 10px;
   margin-top: 1px;
 }
-
-/* #region advanced search and filtering */
-/* toggle search panel */
-.btn_toggle_search {
+.character .btn_toggle_search,
+.npc .btn_toggle_search,
+.lootable .btn_toggle_search {
   padding-left: 10px;
 }
-
-.ars_clps_on .btn_toggle_search,
-.ars_clps_on .btn_select_all,
-.ars_clps_on .btn_expand_all {
+.character .ars_clps_on .btn_toggle_search,
+.character .ars_clps_on .btn_select_all,
+.character .ars_clps_on .btn_expand_all,
+.npc .ars_clps_on .btn_toggle_search,
+.npc .ars_clps_on .btn_select_all,
+.npc .ars_clps_on .btn_expand_all,
+.lootable .ars_clps_on .btn_toggle_search,
+.lootable .ars_clps_on .btn_select_all,
+.lootable .ars_clps_on .btn_expand_all {
   display: none;
 }
-
-/* search control generic class */
-.adv_search_control {
+.character .adv_search_control,
+.npc .adv_search_control,
+.lootable .adv_search_control {
   float: left !important;
   width: 170px !important;
   border-radius: 6px !important;
 }
-
-/* advanced search/filtering panel */
-.pnl_search_controls {
+.character .pnl_search_controls,
+.npc .pnl_search_controls,
+.lootable .pnl_search_controls {
   overflow: hidden;
   max-height: 30px;
   margin-bottom: 0px;
@@ -3457,50 +3545,53 @@ th.npc-data-label {
   height: 0;
   transition: height 0.2s ease-in-out;
 }
-
-.pnl_search_controls.open {
+.character .pnl_search_controls.open,
+.npc .pnl_search_controls.open,
+.lootable .pnl_search_controls.open {
   height: 30px;
 }
-
-/*#endregion*/
-/* #region generic collapsible system */
-.ars_clps {
+.character .ars_clps,
+.npc .ars_clps,
+.lootable .ars_clps {
   padding-left: 5px;
 }
-
-.ars_clps:before {
+.character .ars_clps:before,
+.npc .ars_clps:before,
+.lootable .ars_clps:before {
   font-family: "Font Awesome 6 Pro";
   content: "\f0d7";
   font-weight: 900;
   font-size: 1.1em;
   margin-right: 5px;
 }
-
-.ars_clps.ars_clps_on:before {
+.character .ars_clps.ars_clps_on:before,
+.npc .ars_clps.ars_clps_on:before,
+.lootable .ars_clps.ars_clps_on:before {
   content: "\f0da";
 }
-
-.ars_clps_container {
+.character .ars_clps_container,
+.npc .ars_clps_container,
+.lootable .ars_clps_container {
   display: block;
 }
-
-.ars_clps.ars_clps_on + .ars_clps_container {
+.character .ars_clps.ars_clps_on + .ars_clps_container,
+.npc .ars_clps.ars_clps_on + .ars_clps_container,
+.lootable .ars_clps.ars_clps_on + .ars_clps_container {
   display: none !important;
 }
-
-/* #endregion */
-/* #region misc */
-.prof-details > div {
+.character .prof-details > div,
+.npc .prof-details > div,
+.lootable .prof-details > div {
   padding: 5px;
   border-radius: 8px;
   border: 2px groove var(--color-border-light-highlight);
 }
-
-.ars_clps_container .general-config .flexrow:nth-child(even) {
+.character .ars_clps_container .general-config .flexrow:nth-child(even),
+.npc .ars_clps_container .general-config .flexrow:nth-child(even),
+.lootable .ars_clps_container .general-config .flexrow:nth-child(even) {
   background-color: rgba(223, 223, 223, 0.712);
 }
 
-/* #endregion */
 body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2,
 body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 .window-content,
 body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 .window-content > *,
@@ -3511,191 +3602,76 @@ body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 .w
   overflow-y: visible !important;
 }
 
+button.inline-control[data-action=createItem] {
+  height: auto;
+  width: auto;
+  margin-left: auto;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+button.inline-control[data-action=createItem]:hover {
+  transform: scale(1.2);
+  color: #0dca1d;
+  /* Crimson enchantment on hover */
+}
+
+.memorization-slot-empty select.memspell-select {
+  height: 80%;
+  width: 100%;
+  margin-bottom: 2px;
+}
+.memorization-slot-empty select.memspell-select:hover {
+  opacity: 0.8;
+  /* Slightly dim on hover */
+}
+
 .character-sheetv2,
 .npc-sheetv2,
 .lootable-sheetv2,
 .merchant-sheetv2 {
   z-index: 0;
+  /* #region generic collapsible system */
+  /* #endregion */
   /* Wiggle animation keyframes */
+  /* #region advanced search and filtering */
+  /* toggle search panel */
+  /* search control generic class */
+  /* advanced search/filtering panel */
+  /*#endregion*/
+  /* #region misc */
 }
-.character-sheetv2 .application-part.navbar,
-.character-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar],
-.npc-sheetv2 .application-part.navbar,
-.npc-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar],
-.lootable-sheetv2 .application-part.navbar,
-.lootable-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar],
-.merchant-sheetv2 .application-part.navbar,
-.merchant-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] {
-  position: absolute;
-  left: 100%;
-  top: 2rem;
-  width: 2rem;
-  height: auto;
-  pointer-events: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  cursor: pointer;
+.character-sheetv2 .ars_clps,
+.npc-sheetv2 .ars_clps,
+.lootable-sheetv2 .ars_clps,
+.merchant-sheetv2 .ars_clps {
+  padding-left: 5px;
 }
-.character-sheetv2 .application-part.navbar [data-tab],
-.character-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab],
-.npc-sheetv2 .application-part.navbar [data-tab],
-.npc-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab],
-.lootable-sheetv2 .application-part.navbar [data-tab],
-.lootable-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab],
-.merchant-sheetv2 .application-part.navbar [data-tab],
-.merchant-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab] {
-  color: var(--text-color);
-  font-size: 1.5em;
-  border: none;
-  width: 100%;
-  height: 2rem;
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border-radius: 0 8px 8px 0;
-  transition: all 250ms ease;
-  box-shadow: 2px 0 4px rgba(0, 0, 0, 0.3);
+.character-sheetv2 .ars_clps:before,
+.npc-sheetv2 .ars_clps:before,
+.lootable-sheetv2 .ars_clps:before,
+.merchant-sheetv2 .ars_clps:before {
+  font-family: "Font Awesome 6 Pro";
+  content: "\f0d7";
+  font-weight: 900;
+  font-size: 1.1em;
+  margin-right: 5px;
 }
-.theme-dark .character-sheetv2 .application-part.navbar [data-tab],
-.theme-dark .character-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab],
-.theme-dark .npc-sheetv2 .application-part.navbar [data-tab],
-.theme-dark .npc-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab],
-.theme-dark .lootable-sheetv2 .application-part.navbar [data-tab],
-.theme-dark .lootable-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab],
-.theme-dark .merchant-sheetv2 .application-part.navbar [data-tab],
-.theme-dark .merchant-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab] {
-  background-color: var(--table-row-color-highlight);
+.character-sheetv2 .ars_clps.ars_clps_on:before,
+.npc-sheetv2 .ars_clps.ars_clps_on:before,
+.lootable-sheetv2 .ars_clps.ars_clps_on:before,
+.merchant-sheetv2 .ars_clps.ars_clps_on:before {
+  content: "\f0da";
 }
-.theme-light .character-sheetv2 .application-part.navbar [data-tab],
-.theme-light .character-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab],
-.theme-light .npc-sheetv2 .application-part.navbar [data-tab],
-.theme-light .npc-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab],
-.theme-light .lootable-sheetv2 .application-part.navbar [data-tab],
-.theme-light .lootable-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab],
-.theme-light .merchant-sheetv2 .application-part.navbar [data-tab],
-.theme-light .merchant-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab] {
-  color: white;
-  background-color: var(--table-row-color-highlight);
+.character-sheetv2 .ars_clps_container,
+.npc-sheetv2 .ars_clps_container,
+.lootable-sheetv2 .ars_clps_container,
+.merchant-sheetv2 .ars_clps_container {
+  display: block;
 }
-.character-sheetv2 .application-part.navbar [data-tab].active, .character-sheetv2 .application-part.navbar [data-tab]:hover,
-.character-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab].active,
-.character-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab]:hover,
-.npc-sheetv2 .application-part.navbar [data-tab].active,
-.npc-sheetv2 .application-part.navbar [data-tab]:hover,
-.npc-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab].active,
-.npc-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab]:hover,
-.lootable-sheetv2 .application-part.navbar [data-tab].active,
-.lootable-sheetv2 .application-part.navbar [data-tab]:hover,
-.lootable-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab].active,
-.lootable-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab]:hover,
-.merchant-sheetv2 .application-part.navbar [data-tab].active,
-.merchant-sheetv2 .application-part.navbar [data-tab]:hover,
-.merchant-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab].active,
-.merchant-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab]:hover {
-  outline: 2px solid goldenrod;
-  text-shadow: none;
-  transform: translateX(-5px);
-}
-.theme-dark .character-sheetv2 .application-part.navbar [data-tab].active, .theme-dark .character-sheetv2 .application-part.navbar [data-tab]:hover,
-.theme-dark .character-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab].active,
-.theme-dark .character-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab]:hover,
-.theme-dark .npc-sheetv2 .application-part.navbar [data-tab].active,
-.theme-dark .npc-sheetv2 .application-part.navbar [data-tab]:hover,
-.theme-dark .npc-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab].active,
-.theme-dark .npc-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab]:hover,
-.theme-dark .lootable-sheetv2 .application-part.navbar [data-tab].active,
-.theme-dark .lootable-sheetv2 .application-part.navbar [data-tab]:hover,
-.theme-dark .lootable-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab].active,
-.theme-dark .lootable-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab]:hover,
-.theme-dark .merchant-sheetv2 .application-part.navbar [data-tab].active,
-.theme-dark .merchant-sheetv2 .application-part.navbar [data-tab]:hover,
-.theme-dark .merchant-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab].active,
-.theme-dark .merchant-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab]:hover {
-  color: var(--color-shadow-primary);
-}
-.theme-light .character-sheetv2 .application-part.navbar [data-tab].active, .theme-light .character-sheetv2 .application-part.navbar [data-tab]:hover,
-.theme-light .character-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab].active,
-.theme-light .character-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab]:hover,
-.theme-light .npc-sheetv2 .application-part.navbar [data-tab].active,
-.theme-light .npc-sheetv2 .application-part.navbar [data-tab]:hover,
-.theme-light .npc-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab].active,
-.theme-light .npc-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab]:hover,
-.theme-light .lootable-sheetv2 .application-part.navbar [data-tab].active,
-.theme-light .lootable-sheetv2 .application-part.navbar [data-tab]:hover,
-.theme-light .lootable-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab].active,
-.theme-light .lootable-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab]:hover,
-.theme-light .merchant-sheetv2 .application-part.navbar [data-tab].active,
-.theme-light .merchant-sheetv2 .application-part.navbar [data-tab]:hover,
-.theme-light .merchant-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab].active,
-.theme-light .merchant-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab]:hover {
-  color: var(--color-shadow-primary);
-}
-.character-sheetv2 .application-part.navbar [data-tab=main],
-.character-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab=main],
-.npc-sheetv2 .application-part.navbar [data-tab=main],
-.npc-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab=main],
-.lootable-sheetv2 .application-part.navbar [data-tab=main],
-.lootable-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab=main],
-.merchant-sheetv2 .application-part.navbar [data-tab=main],
-.merchant-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab=main] {
-  padding-top: 0.7rem;
-}
-.character-sheetv2 button.inline-control.icon,
-.npc-sheetv2 button.inline-control.icon,
-.lootable-sheetv2 button.inline-control.icon,
-.merchant-sheetv2 button.inline-control.icon {
-  font-size: 0.7rem;
-}
-.character-sheetv2 .item-controls,
-.npc-sheetv2 .item-controls,
-.lootable-sheetv2 .item-controls,
-.merchant-sheetv2 .item-controls {
-  display: flex;
-  /* Ensure this is a flex container */
-  flex: 0 0 50px;
-  flex-direction: row;
-  justify-content: flex-end;
-  text-align: right;
-  align-items: center;
-  /* Vertically center the buttons */
-  gap: 5px;
-  /* Create space between buttons */
-}
-.character-sheetv2 .item-controls button.inline-control[data-action=editItem],
-.npc-sheetv2 .item-controls button.inline-control[data-action=editItem],
-.lootable-sheetv2 .item-controls button.inline-control[data-action=editItem],
-.merchant-sheetv2 .item-controls button.inline-control[data-action=editItem] {
-  font-size: 0.9rem;
-  /* Custom size for edit buttons */
-  transition: transform 0.2s ease, color 0.2s ease;
-}
-.character-sheetv2 .item-controls button.inline-control[data-action=editItem]:hover,
-.npc-sheetv2 .item-controls button.inline-control[data-action=editItem]:hover,
-.lootable-sheetv2 .item-controls button.inline-control[data-action=editItem]:hover,
-.merchant-sheetv2 .item-controls button.inline-control[data-action=editItem]:hover {
-  transform: scale(1.2);
-  color: #337ab7;
-  /* Blue tint on hover */
-}
-.character-sheetv2 .item-controls button.inline-control[data-action=deleteItem],
-.npc-sheetv2 .item-controls button.inline-control[data-action=deleteItem],
-.lootable-sheetv2 .item-controls button.inline-control[data-action=deleteItem],
-.merchant-sheetv2 .item-controls button.inline-control[data-action=deleteItem] {
-  font-size: 0.9rem;
-  /* Smaller size for delete buttons */
-  color: #b22;
-  /* Slight red tint */
-  transition: transform 0.2s ease, color 0.2s ease;
-}
-.character-sheetv2 .item-controls button.inline-control[data-action=deleteItem]:hover,
-.npc-sheetv2 .item-controls button.inline-control[data-action=deleteItem]:hover,
-.lootable-sheetv2 .item-controls button.inline-control[data-action=deleteItem]:hover,
-.merchant-sheetv2 .item-controls button.inline-control[data-action=deleteItem]:hover {
-  transform: scale(1.2);
-  color: #ff0000;
-  /* Bright red on hover */
+.character-sheetv2 .ars_clps.ars_clps_on + .ars_clps_container,
+.npc-sheetv2 .ars_clps.ars_clps_on + .ars_clps_container,
+.lootable-sheetv2 .ars_clps.ars_clps_on + .ars_clps_container,
+.merchant-sheetv2 .ars_clps.ars_clps_on + .ars_clps_container {
+  display: none !important;
 }
 .character-sheetv2 .character-sheetv2-content,
 .npc-sheetv2 .character-sheetv2-content,
@@ -3775,11 +3751,45 @@ body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 .w
 .merchant-sheetv2 .character-sheetv2-content .tab {
   padding: 0 5px;
 }
+.character-sheetv2 .character-sheetv2-content .general-header .fas.fa-plus,
+.character-sheetv2 .character-sheetv2-content .general-header .sync-owned-spells,
+.npc-sheetv2 .character-sheetv2-content .general-header .fas.fa-plus,
+.npc-sheetv2 .character-sheetv2-content .general-header .sync-owned-spells,
+.lootable-sheetv2 .character-sheetv2-content .general-header .fas.fa-plus,
+.lootable-sheetv2 .character-sheetv2-content .general-header .sync-owned-spells,
+.merchant-sheetv2 .character-sheetv2-content .general-header .fas.fa-plus,
+.merchant-sheetv2 .character-sheetv2-content .general-header .sync-owned-spells {
+  float: right;
+  margin-right: 10px;
+  margin-top: 1px;
+}
+.character-sheetv2 .character-sheetv2-content .general-header .build-spellbook-from-memorized,
+.npc-sheetv2 .character-sheetv2-content .general-header .build-spellbook-from-memorized,
+.lootable-sheetv2 .character-sheetv2-content .general-header .build-spellbook-from-memorized,
+.merchant-sheetv2 .character-sheetv2-content .general-header .build-spellbook-from-memorized {
+  float: right;
+  margin-right: 10px;
+  margin-top: 1px;
+}
+.character-sheetv2 .character-sheetv2-content .general-header .memslot-random-populate-control,
+.npc-sheetv2 .character-sheetv2-content .general-header .memslot-random-populate-control,
+.lootable-sheetv2 .character-sheetv2-content .general-header .memslot-random-populate-control,
+.merchant-sheetv2 .character-sheetv2-content .general-header .memslot-random-populate-control {
+  float: right;
+  margin-right: 10px;
+  margin-top: 1px;
+}
 .character-sheetv2 .character-sheetv2-content .sheetv2-combat-stats,
 .npc-sheetv2 .character-sheetv2-content .sheetv2-combat-stats,
 .lootable-sheetv2 .character-sheetv2-content .sheetv2-combat-stats,
 .merchant-sheetv2 .character-sheetv2-content .sheetv2-combat-stats {
   display: block;
+}
+.character-sheetv2 .character-sheetv2-content .sheetv2-tab,
+.npc-sheetv2 .character-sheetv2-content .sheetv2-tab,
+.lootable-sheetv2 .character-sheetv2-content .sheetv2-tab,
+.merchant-sheetv2 .character-sheetv2-content .sheetv2-tab {
+  margin: 0.1rem;
 }
 .character-sheetv2 .character-sheetv2-content .item-row-selection-highlight,
 .npc-sheetv2 .character-sheetv2-content .item-row-selection-highlight,
@@ -3848,6 +3858,203 @@ body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 .w
 .lootable-sheetv2 .character-sheetv2-content.description,
 .merchant-sheetv2 .character-sheetv2-content.description {
   background-color: rgba(240, 255, 240, 0.05);
+}
+.character-sheetv2 .application-part.navbar,
+.character-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar],
+.npc-sheetv2 .application-part.navbar,
+.npc-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar],
+.lootable-sheetv2 .application-part.navbar,
+.lootable-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar],
+.merchant-sheetv2 .application-part.navbar,
+.merchant-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] {
+  position: absolute;
+  left: 100%;
+  top: 2rem;
+  width: 2rem;
+  height: auto;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  cursor: pointer;
+}
+.character-sheetv2 .application-part.navbar [data-tab],
+.character-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab],
+.npc-sheetv2 .application-part.navbar [data-tab],
+.npc-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab],
+.lootable-sheetv2 .application-part.navbar [data-tab],
+.lootable-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab],
+.merchant-sheetv2 .application-part.navbar [data-tab],
+.merchant-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab] {
+  color: var(--text-color);
+  font-size: 1.5em;
+  border: none;
+  width: 100%;
+  height: 2rem;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 0 8px 8px 0;
+  transition: all 250ms ease;
+  box-shadow: 2px 0 4px rgba(0, 0, 0, 0.3);
+}
+.theme-dark .character-sheetv2 .application-part.navbar [data-tab],
+.theme-dark .character-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab],
+.theme-dark .npc-sheetv2 .application-part.navbar [data-tab],
+.theme-dark .npc-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab],
+.theme-dark .lootable-sheetv2 .application-part.navbar [data-tab],
+.theme-dark .lootable-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab],
+.theme-dark .merchant-sheetv2 .application-part.navbar [data-tab],
+.theme-dark .merchant-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab] {
+  background-color: var(--background);
+}
+.theme-light .character-sheetv2 .application-part.navbar [data-tab],
+.theme-light .character-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab],
+.theme-light .npc-sheetv2 .application-part.navbar [data-tab],
+.theme-light .npc-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab],
+.theme-light .lootable-sheetv2 .application-part.navbar [data-tab],
+.theme-light .lootable-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab],
+.theme-light .merchant-sheetv2 .application-part.navbar [data-tab],
+.theme-light .merchant-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab] {
+  color: white;
+  background-color: var(--table-row-color-highlight);
+}
+.character-sheetv2 .application-part.navbar [data-tab].active, .character-sheetv2 .application-part.navbar [data-tab]:hover,
+.character-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab].active,
+.character-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab]:hover,
+.npc-sheetv2 .application-part.navbar [data-tab].active,
+.npc-sheetv2 .application-part.navbar [data-tab]:hover,
+.npc-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab].active,
+.npc-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab]:hover,
+.lootable-sheetv2 .application-part.navbar [data-tab].active,
+.lootable-sheetv2 .application-part.navbar [data-tab]:hover,
+.lootable-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab].active,
+.lootable-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab]:hover,
+.merchant-sheetv2 .application-part.navbar [data-tab].active,
+.merchant-sheetv2 .application-part.navbar [data-tab]:hover,
+.merchant-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab].active,
+.merchant-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab]:hover {
+  border-right: 2px solid rgb(153, 153, 153);
+  border-left: none;
+  border-top: none;
+  border-bottom: none;
+  position: relative;
+  background: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.4) 8%, rgb(0, 0, 0) 100%);
+  color: var(--ars_selected_button);
+  text-shadow: none;
+  transform: translateX(-5px);
+}
+.character-sheetv2 .application-part.navbar [data-tab].active::before, .character-sheetv2 .application-part.navbar [data-tab]:hover::before,
+.character-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab].active::before,
+.character-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab]:hover::before,
+.npc-sheetv2 .application-part.navbar [data-tab].active::before,
+.npc-sheetv2 .application-part.navbar [data-tab]:hover::before,
+.npc-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab].active::before,
+.npc-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab]:hover::before,
+.lootable-sheetv2 .application-part.navbar [data-tab].active::before,
+.lootable-sheetv2 .application-part.navbar [data-tab]:hover::before,
+.lootable-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab].active::before,
+.lootable-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab]:hover::before,
+.merchant-sheetv2 .application-part.navbar [data-tab].active::before,
+.merchant-sheetv2 .application-part.navbar [data-tab]:hover::before,
+.merchant-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab].active::before,
+.merchant-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab]:hover::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(to right, transparent 0%, rgb(153, 153, 153) 15%, rgb(153, 153, 153) 100%);
+}
+.character-sheetv2 .application-part.navbar [data-tab].active::after, .character-sheetv2 .application-part.navbar [data-tab]:hover::after,
+.character-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab].active::after,
+.character-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab]:hover::after,
+.npc-sheetv2 .application-part.navbar [data-tab].active::after,
+.npc-sheetv2 .application-part.navbar [data-tab]:hover::after,
+.npc-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab].active::after,
+.npc-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab]:hover::after,
+.lootable-sheetv2 .application-part.navbar [data-tab].active::after,
+.lootable-sheetv2 .application-part.navbar [data-tab]:hover::after,
+.lootable-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab].active::after,
+.lootable-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab]:hover::after,
+.merchant-sheetv2 .application-part.navbar [data-tab].active::after,
+.merchant-sheetv2 .application-part.navbar [data-tab]:hover::after,
+.merchant-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab].active::after,
+.merchant-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab]:hover::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(to right, transparent 0%, rgb(153, 153, 153) 15%, rgb(153, 153, 153) 100%);
+}
+.character-sheetv2 .application-part.navbar [data-tab=main],
+.character-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab=main],
+.npc-sheetv2 .application-part.navbar [data-tab=main],
+.npc-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab=main],
+.lootable-sheetv2 .application-part.navbar [data-tab=main],
+.lootable-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab=main],
+.merchant-sheetv2 .application-part.navbar [data-tab=main],
+.merchant-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab=main] {
+  padding-top: 0.7rem;
+}
+.character-sheetv2 button.inline-control.icon,
+.npc-sheetv2 button.inline-control.icon,
+.lootable-sheetv2 button.inline-control.icon,
+.merchant-sheetv2 button.inline-control.icon {
+  font-size: 0.7rem;
+}
+.character-sheetv2 .item-controls,
+.npc-sheetv2 .item-controls,
+.lootable-sheetv2 .item-controls,
+.merchant-sheetv2 .item-controls {
+  display: flex;
+  /* Ensure this is a flex container */
+  flex: 0 0 50px;
+  flex-direction: row;
+  justify-content: flex-end;
+  text-align: right;
+  align-items: center;
+  /* Vertically center the buttons */
+  gap: 5px;
+  /* Create space between buttons */
+}
+.character-sheetv2 .item-controls button.inline-control[data-action=editItem],
+.npc-sheetv2 .item-controls button.inline-control[data-action=editItem],
+.lootable-sheetv2 .item-controls button.inline-control[data-action=editItem],
+.merchant-sheetv2 .item-controls button.inline-control[data-action=editItem] {
+  font-size: 0.9rem;
+  /* Custom size for edit buttons */
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+.character-sheetv2 .item-controls button.inline-control[data-action=editItem]:hover,
+.npc-sheetv2 .item-controls button.inline-control[data-action=editItem]:hover,
+.lootable-sheetv2 .item-controls button.inline-control[data-action=editItem]:hover,
+.merchant-sheetv2 .item-controls button.inline-control[data-action=editItem]:hover {
+  transform: scale(1.2);
+  color: #337ab7;
+  /* Blue tint on hover */
+}
+.character-sheetv2 .item-controls button.inline-control[data-action=deleteItem],
+.npc-sheetv2 .item-controls button.inline-control[data-action=deleteItem],
+.lootable-sheetv2 .item-controls button.inline-control[data-action=deleteItem],
+.merchant-sheetv2 .item-controls button.inline-control[data-action=deleteItem] {
+  font-size: 0.9rem;
+  /* Smaller size for delete buttons */
+  color: rgb(97, 16, 16);
+  /* Slight red tint */
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+.character-sheetv2 .item-controls button.inline-control[data-action=deleteItem]:hover,
+.npc-sheetv2 .item-controls button.inline-control[data-action=deleteItem]:hover,
+.lootable-sheetv2 .item-controls button.inline-control[data-action=deleteItem]:hover,
+.merchant-sheetv2 .item-controls button.inline-control[data-action=deleteItem]:hover {
+  transform: scale(1.2);
+  color: #ff0000;
+  /* Bright red on hover */
 }
 .character-sheetv2 select,
 .npc-sheetv2 select,
@@ -4733,28 +4940,38 @@ body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 .w
   color: var(--ars_red);
   /* Change the color of the icon */
 }
-
-/* #region advanced search and filtering */
-/* toggle search panel */
-.btn_toggle_search {
+.character-sheetv2 .btn_toggle_search,
+.npc-sheetv2 .btn_toggle_search,
+.lootable-sheetv2 .btn_toggle_search,
+.merchant-sheetv2 .btn_toggle_search {
   padding-left: 10px;
 }
-
-.ars_clps_on .btn_toggle_search,
-.ars_clps_on .btn_select_all,
-.ars_clps_on .btn_expand_all {
+.character-sheetv2 .ars_clps_on .btn_toggle_search,
+.character-sheetv2 .ars_clps_on .btn_select_all,
+.character-sheetv2 .ars_clps_on .btn_expand_all,
+.npc-sheetv2 .ars_clps_on .btn_toggle_search,
+.npc-sheetv2 .ars_clps_on .btn_select_all,
+.npc-sheetv2 .ars_clps_on .btn_expand_all,
+.lootable-sheetv2 .ars_clps_on .btn_toggle_search,
+.lootable-sheetv2 .ars_clps_on .btn_select_all,
+.lootable-sheetv2 .ars_clps_on .btn_expand_all,
+.merchant-sheetv2 .ars_clps_on .btn_toggle_search,
+.merchant-sheetv2 .ars_clps_on .btn_select_all,
+.merchant-sheetv2 .ars_clps_on .btn_expand_all {
   display: none;
 }
-
-/* search control generic class */
-.adv_search_control {
+.character-sheetv2 .adv_search_control,
+.npc-sheetv2 .adv_search_control,
+.lootable-sheetv2 .adv_search_control,
+.merchant-sheetv2 .adv_search_control {
   float: left;
   width: 170px;
   border-radius: 6px;
 }
-
-/* advanced search/filtering panel */
-.pnl_search_controls {
+.character-sheetv2 .pnl_search_controls,
+.npc-sheetv2 .pnl_search_controls,
+.lootable-sheetv2 .pnl_search_controls,
+.merchant-sheetv2 .pnl_search_controls {
   overflow: hidden;
   max-height: 30px;
   margin-bottom: 0px;
@@ -4762,46 +4979,24 @@ body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 .w
   height: 0;
   transition: height 0.2s ease-in-out;
 }
-
-.pnl_search_controls.open {
+.character-sheetv2 .pnl_search_controls.open,
+.npc-sheetv2 .pnl_search_controls.open,
+.lootable-sheetv2 .pnl_search_controls.open,
+.merchant-sheetv2 .pnl_search_controls.open {
   height: 30px;
 }
-
-/*#endregion*/
-/* #region generic collapsible system */
-.ars_clps {
-  padding-left: 5px;
-}
-
-.ars_clps:before {
-  font-family: "Font Awesome 6 Pro";
-  content: "\f0d7";
-  font-weight: 900;
-  font-size: 1.1em;
-  margin-right: 5px;
-}
-
-.ars_clps.ars_clps_on:before {
-  content: "\f0da";
-}
-
-.ars_clps_container {
-  display: block;
-}
-
-.ars_clps.ars_clps_on + .ars_clps_container {
-  display: none !important;
-}
-
-/* #endregion */
-/* #region misc */
-.prof-details > div {
+.character-sheetv2 .prof-details > div,
+.npc-sheetv2 .prof-details > div,
+.lootable-sheetv2 .prof-details > div,
+.merchant-sheetv2 .prof-details > div {
   padding: 5px;
   border-radius: 8px;
   border: 2px groove var(--color-border-light-highlight);
 }
-
-.ars_clps_container .general-config .flexrow:nth-child(even) {
+.character-sheetv2 .ars_clps_container .general-config .flexrow:nth-child(even),
+.npc-sheetv2 .ars_clps_container .general-config .flexrow:nth-child(even),
+.lootable-sheetv2 .ars_clps_container .general-config .flexrow:nth-child(even),
+.merchant-sheetv2 .ars_clps_container .general-config .flexrow:nth-child(even) {
   background-color: rgba(0, 0, 0, 0.05);
 }
 

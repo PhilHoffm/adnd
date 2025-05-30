@@ -1,13 +1,14 @@
-{{!-- {{log "skills-block.hbs this" this}} --}}
-
-{{!-- <fieldset class="border-top"> --}}
-{{!-- <legend>{{ localize "ARS.skills" }} <a class="item-control item-create" data-tooltip="Create item" data-type="skill" data-type="skill"><i
-                class="fas fa-plus"></i></a></legend> --}}
 <div class="general-header ars_clps{{#if (getViewState @root.actor.id (concat 'skills-' tab))}} ars_clps_on{{/if}}"
     data-vs-control="skills-{{tab}}">
     {{ localize "ARS.skills" }}
-    <a class="item-control item-create" data-tooltip="Create item" data-type="skill">
-        <i class="fas fa-plus"></i></a>
+    {{#if sheetv2}}
+        <button class="inline-control icon fas fa-plus item-create" data-tooltip="Create item" data-type="skill"
+            data-action="createItem"></button>
+    {{else}}
+
+        <a class="item-control item-create" data-tooltip="Create item" data-type="skill">
+            <i class="fas fa-plus"></i></a>
+    {{/if}}
 </div>
 <div class="category ars_clps_container">
     <div class="item-list">
@@ -17,8 +18,6 @@
                 <div>Range</div>
                 <div>Target</div>
                 <div class="item-controls"></div>
-                {{!-- <div class="item-controls"><a class="item-control item-create" data-tooltip="Create item" data-type="skill"><i
-                            class="fas fa-plus"></i></a></div> --}}
             </div>
         {{/if}}
         {{#each actor.skills as |item id|}}

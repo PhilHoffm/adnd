@@ -31,8 +31,14 @@
                         <div class="item-image"></div>
                         <span class=>Contents</span>
                         <div class="item-controls">
-                            <a class="item-control item-create" data-tooltip="Create item" data-type="item"><i
-                                    class="fas fa-plus"></i></a>
+                            {{#if sheetv2}}
+                                <button class="inline-control icon fas fa-plus item-create" data-tooltip="Create item" data-type="item"
+                                    data-action="createItem"></button>
+                            {{else}}
+
+                                <a class="item-control item-create" data-tooltip="Create item" data-type="item"><i
+                                        class="fas fa-plus"></i></a>
+                            {{/if}}
                         </div>
                     </div>
                 </div>
@@ -46,7 +52,7 @@
                         </div>
                     </div>
                     {{#each system.itemList as |subitem index|}}
-                        
+
                         <li class="item flexrow" data-type="count" data-uuid="{{subitem.uuid}}" data-id="{{subitem.id}}"
                             data-index="{{index}}">
                             <div class="short-field"><input class="bundle-subitem-count" data-type="count" type="number"

@@ -12,6 +12,26 @@ body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 .w
     overflow-y: visible !important;
 }
 
+button.inline-control[data-action='createItem'] {
+    height: auto;
+    width: auto;
+    margin-left: auto; // Pushes button to far right in flex container
+    transition: transform 0.2s ease, color 0.2s ease;
+
+    &:hover {
+        transform: scale(1.2);
+        color: #0dca1d; /* Crimson enchantment on hover */
+    }
+}
+
+.memorization-slot-empty select.memspell-select {
+    height: 80%;
+    width: 100%;
+    margin-bottom: 2px;
+    &:hover {
+        opacity: 0.8; /* Slightly dim on hover */
+    }
+}
 // // Your existing selector for the tabs
 // body.vtt.game.system-ars
 //     .application.sheet.ars.sheetv2.actorv2.actor-sheetv2.character-sheetv2
@@ -25,100 +45,31 @@ body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 .w
 .lootable-sheetv2,
 .merchant-sheetv2 {
     z-index: 0;
-    // Position navbar outside of the window
-    .application-part.navbar,
-    nav.sheet-tabs.tabs.vertical[data-application-part='navbar'] {
-        position: absolute;
-        left: 100%; // Position at the right edge of the window
-        top: 2rem;
-        width: 2rem;
-        height: auto; // Allow it to size based on content
-        pointer-events: auto; // Make sure it's clickable
-        display: flex;
-        flex-direction: column;
-        gap: 0.2rem;
-        cursor: pointer; // Ensure the cursor indicates it's clickable
 
-        // Tab styling
-        [data-tab] {
-            color: var(--text-color);
-            font-size: 1.5em;
-            border: none;
-            width: 100%;
-            height: 2rem;
-            position: relative;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            border-radius: 0 8px 8px 0;
-            transition: all 250ms ease;
-            box-shadow: 2px 0 4px rgba(0, 0, 0, 0.3);
-            // outline: 2px solid goldenrod;
-            .theme-dark & {
-                background-color: var(--table-row-color-highlight);
-                // no left shadow
-            }
-            .theme-light & {
-                color: white;
-                background-color: var(--table-row-color-highlight);
-            }
+    /* #region generic collapsible system */
 
-            &.active,
-            &:hover {
-                outline: 2px solid goldenrod;
-                .theme-dark & {
-                    color: var(--color-shadow-primary);
-                    // no left shadow
-                    // box-shadow: 2px 0 6px var(--color-shadow-primary);
-                }
-                .theme-light & {
-                    color: var(--color-shadow-primary);
-                    // box-shadow: 2px 0 6px var(--color-shadow-dark);
-                }
-                text-shadow: none;
-                transform: translateX(-5px);
-            }
-        }
-
-        // I dont know why but for whatever reason the top tab has a spacing issue and this corrects.
-        [data-tab='main'] {
-            padding-top: 0.7rem;
-        }
+    .ars_clps {
+        padding-left: 5px;
     }
 
-    button.inline-control.icon {
-        font-size: 0.7rem;
+    .ars_clps:before {
+        font-family: 'Font Awesome 6 Pro';
+        content: '\f0d7';
+        font-weight: 900;
+        font-size: 1.1em;
+        margin-right: 5px;
     }
 
-    .item-controls {
-        display: flex; /* Ensure this is a flex container */
-        flex: 0 0 50px;
-        flex-direction: row;
-        justify-content: flex-end;
-        text-align: right;
-        align-items: center; /* Vertically center the buttons */
-        gap: 5px; /* Create space between buttons */
+    .ars_clps.ars_clps_on:before {
+        content: '\f0da';
+    }
 
-        button.inline-control[data-action='editItem'] {
-            font-size: 0.9rem; /* Custom size for edit buttons */
-            transition: transform 0.2s ease, color 0.2s ease;
+    .ars_clps_container {
+        display: block;
+    }
 
-            &:hover {
-                transform: scale(1.2);
-                color: #337ab7; /* Blue tint on hover */
-            }
-        }
-
-        button.inline-control[data-action='deleteItem'] {
-            font-size: 0.9rem; /* Smaller size for delete buttons */
-            color: #b22; /* Slight red tint */
-            transition: transform 0.2s ease, color 0.2s ease;
-
-            &:hover {
-                transform: scale(1.2);
-                color: #ff0000; /* Bright red on hover */
-            }
-        }
+    .ars_clps.ars_clps_on + .ars_clps_container {
+        display: none !important;
     }
 
     .character-sheetv2-content {
@@ -164,29 +115,32 @@ body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 .w
             padding: 0 5px;
         }
 
+        .general-header .fas.fa-plus,
+        .general-header .sync-owned-spells {
+            float: right;
+            margin-right: 10px;
+            margin-top: 1px;
+        }
+
+        .general-header .build-spellbook-from-memorized {
+            float: right;
+            margin-right: 10px;
+            margin-top: 1px;
+        }
+
+        .general-header .memslot-random-populate-control {
+            float: right;
+            margin-right: 10px;
+            margin-top: 1px;
+        }
+
         .sheetv2-combat-stats {
             display: block; // Changed from grid to block to avoid conflicts
         }
 
-        // .sheetv2-tab {
-        //     border-radius: 5px;
-        //     box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
-        //     // background-color: rgba(255, 255, 255, 0.05);
-        //     padding: 0.2rem;
-        //     margin-bottom: 0.3rem;
-        //     // background: rgba(0, 0, 0, 0.05);
-        //     border-radius: 5px;
-        //     margin-bottom: 5px;
-        //     z-index: 1;
-        //     &.active {
-        //         .theme-dark & {
-        //             box-shadow: 0 0 10px var(--color-shadow-primary);
-        //         }
-        //         .theme-light & {
-        //             box-shadow: 0 0 10px var(--color-shadow-dark);
-        //         }
-        //     }
-        // }
+        .sheetv2-tab {
+            margin: 0.1rem;
+        }
 
         .item-row-selection-highlight {
             background-color: rgba(0, 128, 255, 0.2);
@@ -231,6 +185,149 @@ body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 .w
 
         &.description {
             background-color: rgba(240, 255, 240, 0.05);
+        }
+    }
+    /* #endregion */
+
+    // Position navbar outside of the window
+    .application-part.navbar,
+    nav.sheet-tabs.tabs.vertical[data-application-part='navbar'] {
+        position: absolute;
+        left: 100%; // Position at the right edge of the window
+        top: 2rem;
+        width: 2rem;
+        height: auto; // Allow it to size based on content
+        pointer-events: auto; // Make sure it's clickable
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+        cursor: pointer; // Ensure the cursor indicates it's clickable
+
+        // Tab styling
+        [data-tab] {
+            color: var(--text-color);
+            font-size: 1.5em;
+            border: none;
+            width: 100%;
+            height: 2rem;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 0 8px 8px 0;
+            transition: all 250ms ease;
+            box-shadow: 2px 0 4px rgba(0, 0, 0, 0.3);
+            // outline: 2px solid goldenrod;
+            .theme-dark & {
+                background-color: var(--background);
+                // no left shadow
+            }
+            .theme-light & {
+                color: white;
+                background-color: var(--table-row-color-highlight);
+            }
+
+            &.active,
+            &:hover {
+                $border-grey: rgb(153, 153, 153);
+                $background-select: rgb(0, 0, 0);
+                $background-select-op: rgba(0, 0, 0, 0.4);
+
+                // Solid right border
+                border-right: 2px solid $border-grey;
+                border-left: none;
+
+                // Fading top border using gradient
+                border-top: none;
+                border-bottom: none;
+
+                // Create fading border effect with pseudo-elements
+                position: relative;
+
+                &::before {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    height: 2px;
+                    background: linear-gradient(to right, transparent 0%, $border-grey 15%, $border-grey 100%);
+                }
+
+                &::after {
+                    content: '';
+                    position: absolute;
+                    bottom: 0;
+                    left: 0;
+                    right: 0;
+                    height: 2px;
+                    background: linear-gradient(to right, transparent 0%, $border-grey 15%, $border-grey 100%);
+                }
+
+                background: linear-gradient(to right, transparent 0%, $background-select-op 8%, $background-select 100%);
+
+                // .theme-dark & {
+                //     color: var(--color-shadow-primary);
+                // }
+                // .theme-light & {
+                //     color: var(--color-shadow-primary);
+                // }
+                color: var(--ars_selected_button);
+                text-shadow: none;
+                transform: translateX(-5px);
+            }
+        }
+
+        // I dont know why but for whatever reason the top tab has a spacing issue and this corrects.
+        [data-tab='main'] {
+            padding-top: 0.7rem;
+        }
+    }
+
+    button.inline-control.icon {
+        font-size: 0.7rem;
+    }
+
+    // button.inline-control[data-action='createItem'] {
+    //     // font-size: 0.3rem; /* Custom size for edit buttons */
+    //     height: auto;
+    //     width: auto;
+    //     transition: transform 0.2s ease, color 0.2s ease;
+
+    //     &:hover {
+    //         transform: scale(1.2);
+    //         color: #15b923; /* Green tint on hover */
+    //     }
+    // }
+
+    .item-controls {
+        display: flex; /* Ensure this is a flex container */
+        flex: 0 0 50px;
+        flex-direction: row;
+        justify-content: flex-end;
+        text-align: right;
+        align-items: center; /* Vertically center the buttons */
+        gap: 5px; /* Create space between buttons */
+
+        button.inline-control[data-action='editItem'] {
+            font-size: 0.9rem; /* Custom size for edit buttons */
+            transition: transform 0.2s ease, color 0.2s ease;
+
+            &:hover {
+                transform: scale(1.2);
+                color: #337ab7; /* Blue tint on hover */
+            }
+        }
+
+        button.inline-control[data-action='deleteItem'] {
+            font-size: 0.9rem; /* Smaller size for delete buttons */
+            color: rgb(97, 16, 16); /* Slight red tint */
+            transition: transform 0.2s ease, color 0.2s ease;
+
+            &:hover {
+                transform: scale(1.2);
+                color: #ff0000; /* Bright red on hover */
+            }
         }
     }
 
@@ -577,6 +674,10 @@ body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 .w
         }
     }
 
+    .action-group-controlsV2 {
+        // text-align: right; ????
+    }
+
     .actions-block-list {
         .actionGroup.action-list.noCharges {
             opacity: 0.5;
@@ -794,80 +895,52 @@ body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 .w
         transform: scale(1.5); /* Grow the icon */
         color: var(--ars_red); /* Change the color of the icon */
     }
-}
 
-/* #region advanced search and filtering */
+    /* #region advanced search and filtering */
 
-/* toggle search panel */
-.btn_toggle_search {
-    padding-left: 10px;
-}
-.ars_clps_on .btn_toggle_search,
-.ars_clps_on .btn_select_all,
-.ars_clps_on .btn_expand_all {
-    display: none;
-}
+    /* toggle search panel */
+    .btn_toggle_search {
+        padding-left: 10px;
+    }
+    .ars_clps_on .btn_toggle_search,
+    .ars_clps_on .btn_select_all,
+    .ars_clps_on .btn_expand_all {
+        display: none;
+    }
 
-/* search control generic class */
-.adv_search_control {
-    float: left;
-    width: 170px;
-    border-radius: 6px;
-}
+    /* search control generic class */
+    .adv_search_control {
+        float: left;
+        width: 170px;
+        border-radius: 6px;
+    }
 
-/* advanced search/filtering panel */
-.pnl_search_controls {
-    overflow: hidden;
-    max-height: 30px;
-    margin-bottom: 0px;
-    transition: height;
-    height: 0;
-    transition: height 0.2s ease-in-out;
-}
+    /* advanced search/filtering panel */
+    .pnl_search_controls {
+        overflow: hidden;
+        max-height: 30px;
+        margin-bottom: 0px;
+        transition: height;
+        height: 0;
+        transition: height 0.2s ease-in-out;
+    }
 
-.pnl_search_controls.open {
-    height: 30px;
-}
+    .pnl_search_controls.open {
+        height: 30px;
+    }
 
-/*#endregion*/
+    /*#endregion*/
 
-/* #region generic collapsible system */
+    /* #region misc */
 
-.ars_clps {
-    padding-left: 5px;
-}
+    // add alittle padding to the profeciency details/breakdown
+    .prof-details > div {
+        padding: 5px;
+        border-radius: 8px;
+        border: 2px groove var(--color-border-light-highlight);
+    }
 
-.ars_clps:before {
-    font-family: 'Font Awesome 6 Pro';
-    content: '\f0d7';
-    font-weight: 900;
-    font-size: 1.1em;
-    margin-right: 5px;
-}
-
-.ars_clps.ars_clps_on:before {
-    content: '\f0da';
-}
-
-.ars_clps_container {
-    display: block;
-}
-
-.ars_clps.ars_clps_on + .ars_clps_container {
-    display: none !important;
-}
-
-/* #endregion */
-
-/* #region misc */
-
-// add alittle padding to the profeciency details/breakdown
-.prof-details > div {
-    padding: 5px;
-    border-radius: 8px;
-    border: 2px groove var(--color-border-light-highlight);
-}
-
-.ars_clps_container .general-config .flexrow:nth-child(even) {
-    background-color: rgba(0, 0, 0, 0.05);
+    .ars_clps_container .general-config .flexrow:nth-child(even) {
+        background-color: rgba(0, 0, 0, 0.05);
+    }
 }

@@ -15,9 +15,14 @@
     <a class="btn_expand_all" style="margin-left: 5px;" data-tooltip="Toggle all containers">
         <i class="fas fa-up-right-and-down-left-from-center"></i>
     </a>
-    <a class="item-control item-create" data-tooltip="Create item" data-type="item">
-        <i class="fas fa-plus"></i>
-    </a>
+    {{#if sheetv2}}
+        <button class="inline-control icon fas fa-plus item-create" data-tooltip="Create item" data-type="item"
+            data-action="createItem"></button>
+    {{else}}
+        <a class="item-control item-create" data-tooltip="Create item" data-type="item">
+            <i class="fas fa-plus"></i>
+        </a>
+    {{/if}}
 </div>
 
 {{!-- inventory wrapper --}}

@@ -5,6 +5,7 @@ import { ARSItem } from '../../item/item.js';
 import { isControlActive } from '../../utilities.js';
 import { onManageActiveEffect } from '../../effect/effects.js';
 import { ActorHelperUtils } from '../actor-helper-utils.mjs';
+import { ViewState } from '../../viewstate.js';
 import {
     manageActionGroups,
     manageActions,
@@ -182,23 +183,31 @@ function registerCommonEvents(sheet, rootElement) {
     // Effect control buttons
     rootElement.querySelectorAll('.effect-control').forEach((btn) => {
         btn.addEventListener('click', (event) => onManageActiveEffect(event, actor));
-    });
-
-    // Collapsible sections
+    }); // Collapsible sections
     rootElement.querySelectorAll('.ars_clps').forEach((header) => {
-        header.addEventListener('click', function () {
+        header.addEventListener('click', function (event) {
+            // Don't collapse if the click came from a button or interactive element
+            if (event.target.matches('button, input, select, textarea, a, [data-action]')) {
+                return;
+            }
+
             let container = header.nextElementSibling;
-            let open = container.style.display === 'block';
+            // Check if currently collapsed by looking at the header class
+            let isCurrentlyCollapsed = header.classList.contains('ars_clps_on');
             let control = header.getAttribute('data-vs-control');
 
-            // collapsed toggle
-            if (open) header.classList.add('ars_clps_on');
-            else header.classList.remove('ars_clps_on');
+            // Toggle the collapsed state
+            if (isCurrentlyCollapsed) {
+                header.classList.remove('ars_clps_on');
+            } else {
+                header.classList.add('ars_clps_on');
+            }
 
-            // update viewState data
-            ViewState.updateViewState(actor, 'collapsed', control, open);
+            // Update viewState data - store the NEW state (after toggle)
+            ViewState.updateViewState(actor, 'collapsed', control, !isCurrentlyCollapsed);
 
-            // dont bubble
+            // Prevent bubbling
+            event.preventDefault();
             return false;
         });
     });
@@ -403,96 +412,6 @@ export function onToggleHidden(sheet, event) {
         element.classList.toggle('hidden');
     });
 }
-
-// export async function onSelectedSpell(sheet, event) {
-//     event.preventDefault();
-//     const element = event.currentTarget;
-//     const li = element.closest('li');
-//     if (!li) {
-//         ui.notifications.error('Cannot find parent list item');
-//         return;
-//     }
-
-//     const dataset = li.dataset;
-//     const actor = sheet.actor;
-//     const spellId = element.value;
-//     if (!spellId) {
-//         ui.notifications.error('No spell selected');
-//         return;
-//     }
-
-//     const type = dataset.type;
-//     const level = dataset.level;
-//     const index = dataset.index;
-
-//     if (!type || !level || !index) {
-//         ui.notifications.error('Missing required spell data');
-//         return;
-//     }
-
-//     let campaignItem = false;
-//     let item = sheet.actor.getEmbeddedDocument('Item', spellId);
-//     if (!item) {
-//         item = await utilitiesManager.getItem(spellId);
-//         campaignItem = true;
-//     }
-//     if (!item) {
-//         ui.notifications.error(`Unable to find spell item.`);
-//         return;
-//     }
-
-//     let memSlots = foundry.utils.deepClone(actor.system.spellInfo.memorization);
-//     if (!memSlots[type][level]) memSlots[type][level] = new Array();
-
-//     memSlots[type][level][index] = {
-//         name: item.name,
-//         level: level,
-//         img: item.img,
-//         cast: false,
-//         id: item.id,
-//         uuid: item.uuid,
-//         owned: item.isOwned,
-//         spellItem: item.toObject(),
-//     };
-
-//     await sheet.actor.update({ 'system.spellInfo.memorization': memSlots });
-// }
-
-// export async function memorizationControl(sheet, event) {
-//     event.preventDefault();
-//     const element = event.currentTarget;
-//     const dataset = element.dataset;
-//     const actionToPerform = dataset.action;
-//     const li = element.closest('li');
-//     const type = li.dataset.type;
-//     const index = li.dataset.index;
-//     const level = li.dataset.level || 0;
-
-//     if (actionToPerform) {
-//         let memSlots = foundry.utils.deepClone(sheet.actor.system.spellInfo.memorization);
-//         let confirmed = false;
-//         confirmed = await dialogManager.confirm(`Are you sure you want to ${actionToPerform} this spell?`);
-//         switch (actionToPerform) {
-//             case 'remove':
-//                 memSlots[type][level][index] = {
-//                     name: null,
-//                     img: null,
-//                     id: null,
-//                     uuid: null,
-//                     cast: false,
-//                     level: level,
-//                 };
-//                 break;
-//             case 'toggle':
-//                 memSlots[type][level][index].cast = !memSlots[type][level][index].cast;
-//                 break;
-//         }
-//         if (confirmed)
-//             await sheet.actor.update({
-//                 'system.spellInfo.memorization': memSlots,
-//             });
-//     }
-// }
 
 export async function manageProperties(sheet, event) {
     event.preventDefault();

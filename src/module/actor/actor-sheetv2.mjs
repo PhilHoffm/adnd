@@ -7,7 +7,6 @@ import { ARSDice } from '../dice/dice.js';
 import { onManageActiveEffect, prepareActiveEffectCategories } from '../effect/effects.js';
 import { isControlActive, isAltActive, isShiftActive } from '../utilities.js';
 import * as debug from '../debug.js';
-import { ViewState } from '../viewstate.js';
 import { CombatManager } from '../combat/combat.js';
 import { ARSPsionics } from '../psionics/psionics.js';
 import { ARSItem } from '../item/item.js';
@@ -52,6 +51,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         actions: {
             editItem: ARSActorSheetV2.#editItem,
             deleteItem: ARSActorSheetV2.#deleteItem,
+            createItem: ARSActorSheetV2.#createItem,
             makeAllItemsSavingsThrow: ARSActorSheetV2.#makeAllItemsSavingsThrow,
         },
     };
@@ -212,8 +212,33 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         item.sheet.render(true);
     }
 
+    static async #createItem(event, target) {
+        // Prevent any event bubbling to parent elements
+        event.preventDefault();
+
+        // Create a new item in the actor's inventory
+        const itemType = target.dataset.type || 'item';
+        const name = `New ${itemType.capitalize()}`;
+        const itemData = {
+            name: name,
+            type: itemType,
+            img: ARS.icons.general.items[itemType] || 'icons/svg/item-bag.svg',
+            data: {},
+        };
+
+        // Create the item in the actor's inventory
+        const newItem = await this.actor.createEmbeddedDocuments('Item', [itemData]);
+        if (newItem && newItem.length > 0) {
+            newItem[0].sheet.render(true);
+        } else {
+            ui.notifications.error(`Failed to create new item of type ${itemType}.`);
+        }
+
+        // Explicitly return false to prevent any further propagation
+        return false;
+    }
+
     static #makeAllItemsSavingsThrow(event, target) {
-        console.log('ARSActorSheetV2', 'makeAllItemsSavingsThrow', { event, target }, this);
         this.actor.makeAllItemsSavingsThrow();
     }
 

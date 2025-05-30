@@ -127,6 +127,8 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
     // combat tab, memorized spell collapse/expand
     .memslot-collapse {
         margin: auto;
+        margin-top: 0.8em;
+
     }
     .memslot-expanded {
         margin-bottom: 10px;
@@ -392,6 +394,7 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
 a.item-control.item-create {
     margin-right: 7px;
 }
+
 
 .item-context-controls {
     flex: 0 0 50px;
