@@ -65,6 +65,8 @@
                     </li>
                 </div>
 
+                {{log "actionGroup=actionGroup" actionGroup}}
+                {{log "actionGroup=actionGroup.collapsedState" actionGroup.collapsedState}}
                 <div class="action-collapse" style="display: {{actionGroup.collapsedState}}"
                     id="action-expand-{{actionGroup.id}}" data-action-group="{{actionGroup.name}}">
                     {{#each (mapToArray actionGroup.actions) as |action|}}
