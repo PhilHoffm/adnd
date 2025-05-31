@@ -24,19 +24,6 @@ button.inline-control[data-action='createItem'] {
     }
 }
 
-.memorization-slot-empty {
-    // height: 0.8em;
-    line-height: 0.8em;
-    width: 100%;
-    margin-bottom: 2px;
-    &:hover {
-        opacity: 0.8; /* Slightly dim on hover */
-    }
-}
-
-.memspell-select {
-    color: var(--ars_select_color);
-}
 .character-sheetv2,
 .npc-sheetv2,
 .lootable-sheetv2,
@@ -744,9 +731,7 @@ button.inline-control[data-action='createItem'] {
 
     // nice little interactive matrix
     .matrix-block.flexrow .flexcol:hover {
-        // background: rgb(56, 54, 54);
-        // color: white;
-        scale: 1.3;
+        scale: 1.1;
     }
 
     .special-attacks-defenses {
@@ -758,8 +743,9 @@ button.inline-control[data-action='createItem'] {
 
         .currency {
             .coin-value {
-                background-color: goldenrod;
+                background-color: rgb(88, 88, 88);
                 text-align: center;
+                color: var(--ars_color_light);
                 input.coins {
                     border: none;
                     border-bottom: 1px solid black;

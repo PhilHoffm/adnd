@@ -5,9 +5,24 @@
     --ars_purple_dark: #25163f;
     --ars_purple_darker: #1f1c22;
     --ars_purple_dark_header: #342f3a;
-    --ars_header_darktheme: #654321
+
+    --ars_header_darktheme: rgb(39, 23, 0);
+    --ars_header_darktheme_lightend: rgb(65, 43, 23);
+
+    --ars_subheader_darktheme: rgb(81, 55, 7);
+    --ars_subheader_darktheme_lightend: rgb(115, 73, 33);
+
+    --ars_header_lighttheme: #1a1c44;
+    --ars_header_lighttheme_lightend: #496999;
+
+    --ars_subheader_lighttheme: #2a2e75;
+    --ars_subheader_lighttheme_lightend: #1d6ee7f1;
+
+    --ars_footer_darktheme: #3f3f3f;
+    --ars_footer_lighttheme: #2a2e75;
+
     --ars_purple_light: #2e2631;
-    --ars_purple_light2: #7c6378;
+    --ars_purple_light2: #0f0f0f;
     --ars_red: #e22522;
     --ars_red_dark: #6e1513;
     --ars_yellow: #e8dbae;
@@ -25,11 +40,14 @@
     --ars_color_light: #fff;
 }
 
-    
-
 .theme-dark {
     --ars_selected_button: var(--ars_selected_button_dark);
     --ars_header_theme: var(--ars_header_darktheme);
+    --ars_header_theme_lightend: var(--ars_header_darktheme_lightend);
+    --ars_subheader_theme: var(--ars_subheader_darktheme);
+    --ars_subheader_theme_lightend: var(--ars_subheader_darktheme_lightend);
+
+    --ars_footer: var(--ars_footer_darktheme);
     --ars_background: black;
     --ars_background_odd: var(--table-row-color-odd);
     --ars_background_even: var(--table-row-color-even);
@@ -37,9 +55,15 @@
     --ars_hover_color_text: var(--ars_color_dark);
     --ars_hover_background_color: var(--table-row-color-highlight);
     --ars_color_primary: var(--color_text_primary);
+    --ars_select_option_bg: var(--color-select-option-bg);
 }
 .theme-light {
-    --ars_header_theme: var(--ars_navy);
+    --ars_header_theme: var(--ars_header_lighttheme);
+    --ars_header_theme_lightend: var(--ars_header_lighttheme_lightend);
+    --ars_subheader_theme: var(--ars_subheader_lighttheme);
+    --ars_subheader_theme_lightend: var(--ars_subheader_lighttheme_lightend);
+
+    --ars_footer: var(--ars_footer_lighttheme);
     --ars_selected_button: var(--ars_selected_button_light);
     --ars_background: rgb(116, 116, 116);
     --ars_background_odd: var(--table-row-color-odd);
@@ -48,6 +72,7 @@
     --ars_hover_color_text: var(--ars_color_light);
     --ars_hover_background_color: var(--table-row-color-highlight);
     --ars_color_primary: var(--color_text_primary);
+    --ars_select_option_bg: var(--color-select-option-bg);
 }
 
 .fa-plus,
@@ -149,19 +174,19 @@ legend {
     cursor: pointer;
     text-align: left;
     font-weight: normal;
-    background: linear-gradient(to left, var(--ars_navy) 60%, #353b8d 100%);
+    background: linear-gradient(to left, var(--ars_header_theme_lightend) 30%, var(--ars_header_theme) 100%);
     .theme-dark & {
         // background: linear-gradient(to left, var(--ars_header_darktheme) 60%, rgb(122, 93, 18) 100%);
-        background: linear-gradient(to left, #654321 60%, #8B6914 100%);
+        // background: linear-gradient(to left, #654321 60%, #8B6914 100%);
         // color: #F5DEB3; // Wheat color - warm and easy to read
-        border: 1px solid rgba(184, 134, 11, 0.3);        
+        border: 1px solid rgba(184, 134, 11, 0.3);
     }
     // .theme-light {
 
     // }
     // padding: 3px 0px;
     font-size: 1em;
-    color: #fff;
+    color: var(--ars_color_light);
     margin: 3px 0 3px 0;
     padding-left: 6px;
     border-radius: 5px;
@@ -169,16 +194,22 @@ legend {
 
 .general-subheader {
     text-align: center;
-    font-weight: bold;
-    background: rgb(161 155 140 / 54%);
-    padding: 3px;
+    font-size: 1em;
+    color: var(--ars_color_light);
+    margin: 3px 0 3px 0;
+    padding-left: 6px;
     border-radius: 5px;
-    color: var(--color-border-dark-4);
+
+    background: linear-gradient(to left, var(--ars_subheader_theme_lightend) 10%, var(--ars_subheader_theme) 100%);
+    .theme-dark & {
+        border: 1px solid rgba(184, 134, 11, 0.3);
+    }
 }
 
 .general-footer {
     min-height: 3px;
     width: 100%;
+    background-color: var(--ars_footer);
 }
 
 // ARS switch container - a fancy checkbox
@@ -390,7 +421,6 @@ img {
             text-align: center;
         }
     }
-
 
     .maintained-effect-list.container-border {
         margin-bottom: 0px !important;

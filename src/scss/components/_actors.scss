@@ -3,24 +3,38 @@ $item-background-alt-color: rgba(201, 201, 198, 0.76);
 $contained-item-background-color: rgb(179, 179, 179);
 $contained-item-background-alt-color: rgb(172, 172, 172);
 
-.memorization-slot {
-    font-size: 0.7em;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border: 1px groove;
-    border-radius: 2px;
-    margin-top: 1px;
-    margin-bottom: 1px;
-    margin-right: 2px;
-    margin-left: 2px;
-    text-align: center;
+// .memorization-slot-empty {
+//     // height: 0.8em;
+//     line-height: 0.8em;
+//     width: 100%;
+//     margin-bottom: 2px;
+//     &:hover {
+//         opacity: 0.8; /* Slightly dim on hover */
+//     }
+// }
 
-    .memorization-slot-empty {
-        select {
-            background-color: rgba(43, 255, 0, 0.25);
-        }
-    }
+// .memspell-select {
+//     // color: var(--ars_select_color);
+// }
+
+.memorization-slot {
+    // font-size: 0.7em;
+    // display: flex;
+    // justify-content: center;
+    // align-items: center;
+    // border: 1px groove;
+    // border-radius: 2px;
+    // margin-top: 1px;
+    // margin-bottom: 1px;
+    // margin-right: 2px;
+    // margin-left: 2px;
+    // text-align: center;
+
+    // .memorization-slot-empty {
+    //     &:hover {
+    //         opacity: 0.8; /* Slightly dim on hover */
+    //     }
+    // }
 
     // .long-spell-field, .short-spell-field {
     //   border-right: 1px groove black;
@@ -40,10 +54,10 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
 }
 
 /* little tweak to make the row look better when the slot is empty */
-.memorization-slot[data-id=''][data-uuid=''] {
-    background: transparent !important;
-    border: none !important;
-}
+// .memorization-slot[data-id=''][data-uuid=''] {
+//     background: transparent !important;
+//     border: none !important;
+// }
 
 // div.action-buttons-menu.hud-mini-popup > div > div > div > div > li.memorization-used {
 //     opacity: 0.5;

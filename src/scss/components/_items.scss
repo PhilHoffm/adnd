@@ -128,6 +128,14 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
     .memslot-collapse {
         margin: auto;
         margin-top: 0.8em;
+        color: var(--ars_color_light);
+        cursor: pointer;
+        text-align: left;
+        font-weight: normal;
+        background: linear-gradient(to left, var(--ars_subheader_theme_lightend) 10%, var(--ars_subheader_theme) 100%);
+        .theme-dark & {
+            border: 1px solid rgba(184, 134, 11, 0.3);
+        }
     }
     .memslot-expanded {
         margin-bottom: 10px;
@@ -208,9 +216,20 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
     }
 
     .item {
-        height: 25px;
-        line-height: 24px;
         padding: 1px 0;
+        // Add specific borders only where needed
+        border-left: 2px solid rgba(0, 0, 0, 0.2);
+        border-right: 2px solid rgba(0, 0, 0, 0.2);
+        border-top: 2px solid rgba(0, 0, 0, 0.2);
+
+        // Rounded corners - slightly larger value than before
+        border-radius: 8px 8px 0 0;
+
+        // dont want the above borders on select entries
+        select {
+            border: unset;
+        }
+
         border-bottom: 1px solid #bbb;
 
         .item-name {
@@ -220,6 +239,7 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
             font-size: 1.01em;
             text-align: left;
             align-items: center;
+            align-content: center;
         }
 
         .item-image {
@@ -301,12 +321,16 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
         flex-grow: 0;
         text-align: center;
         align-items: center;
+        align-content: center;
     }
 
     .item-quantity-control {
         border: 1px solid rgb(184, 184, 184);
         border-radius: 5px;
         height: 27px;
+        text-align: center;
+        align-items: center;
+        align-content: center;
     }
     .item-boolean {
         flex-basis: 15px;
@@ -365,7 +389,6 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
 .medium-field {
     flex-basis: 55px;
     flex-grow: 0;
-    text-align: center;
     font-size: 0.99em;
     white-space: nowrap;
     overflow: hidden;
@@ -386,13 +409,19 @@ a.item-control.item-create {
 .item-context-controls {
     flex: 0 0 50px;
     font-size: 1.5em;
-    // flex-grow: 0;
-    text-align: center;
-    // padding-left: 10px;
-    // padding-right: 15px;
     cursor: pointer;
-    // transition: all 0.3s ease;
 }
+
+// center all these
+.medium-field,
+.item-context-controls,
+.item-show-magic,
+.item-show-identified {
+    text-align: center;
+    align-items: center;
+    align-content: center;
+}
+
 // .item-context-controls:hover {
 //     transform: scale(1.4); /* Slightly increases the size */
 // }
