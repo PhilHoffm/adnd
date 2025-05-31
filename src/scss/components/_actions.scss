@@ -7,11 +7,13 @@ $hud-max-width: 550px;
 
 .action-collapse {
     .action-header:nth-of-type(odd) {
-        background-color: $action-background-color;
+        background-color: var(--ars_background_even);
+        // background-color: $action-background-color;
     }
 
     .action-header:nth-of-type(even) {
-        background-color: $action-background-alt-color;
+        background-color: var(--ars_background_odd);
+        // background-color: $action-background-alt-color;
     }
 }
 
@@ -66,6 +68,19 @@ div.action-resource-trunc > select {
     margin-left: 2px;
 }
 
+.action-groupname {
+    &:hover {
+        // background-color: var(ars_selected_button);
+        background: linear-gradient(to right, var(--ars_selected_button) 0%, var(--ars_selected_button) 70%, transparent 100%);
+        transition: all 0.3s ease;
+        color: var(--ars_select_color);
+        .theme-light & {
+            color: var(--ars_color_light);
+        }
+        // transform: scale(0.8); /* Slightly increases the size */
+    }
+}
+
 .actionEntry {
     border-width: 0.5px;
     border-style: groove hidden hidden hidden;
@@ -76,11 +91,16 @@ div.action-resource-trunc > select {
     height: 24px;
 }
 
-.action:hover,
-.actionEntry:hover {
-    background-color: var(--ars_yellow);
-    transition: all 0.3s ease;
-    transform: scale(1.01); /* Slightly increases the size */
+.action-header li.actionEntry {
+    &:hover {
+        background-color: var(--ars_selected_button);
+        color: var(--ars_select_color);
+        .theme-light & {
+            color: var(--ars_color_light);
+        }
+        transition: all 0.3s ease;
+        transform: scale(1); /* Slightly increases the size */
+    }
 }
 
 .actionEntry > div {

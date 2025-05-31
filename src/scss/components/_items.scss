@@ -128,7 +128,6 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
     .memslot-collapse {
         margin: auto;
         margin-top: 0.8em;
-
     }
     .memslot-expanded {
         margin-bottom: 10px;
@@ -222,15 +221,6 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
             text-align: left;
             align-items: center;
         }
-        // .item-check-label .item-name {
-        //     cursor: pointer;
-        //     &.rollable:hover .item-image {
-        //         background-image: url('../../icons/svg/d20-grey.svg') !important;
-        //     }
-        //     &.rollable .item-image:hover {
-        //         background-image: url('../../icons/svg/d20-black.svg') !important;
-        //     }
-        // }
 
         .item-image {
             flex: 0 0 24px;
@@ -274,15 +264,13 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
     li.item:hover,
     .item-entry:hover {
         // background-color: var(--ars_yellow);
-        .theme-dark & {
-            background-color: var(--table-row-color-highlight);
-            // no left shadow
-        }
+        color: var(--ars_select_color);
         .theme-light & {
-            color: white;
-            background-color: var(--table-row-color-highlight);
+            color: var(--ars_color_light);
         }
-        background-color: $contained-item-background-color;
+        background: linear-gradient(to right, var(--ars_selected_button) 0%, var(--ars_selected_button) 70%, transparent 100%);
+        // background-color: var(--table-row-color-highlight);
+        // background-color: $contained-item-background-color;
         transition: all 0.3s ease;
         transform: scale(1.01); /* Slightly increases the size */
     }
@@ -394,7 +382,6 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
 a.item-control.item-create {
     margin-right: 7px;
 }
-
 
 .item-context-controls {
     flex: 0 0 50px;

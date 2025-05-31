@@ -19,27 +19,24 @@ button.inline-control[data-action='createItem'] {
     transition: transform 0.2s ease, color 0.2s ease;
 
     &:hover {
-        transform: scale(1.2);
+        transform: scale(1.1);
         color: #0dca1d; /* Crimson enchantment on hover */
     }
 }
 
-.memorization-slot-empty select.memspell-select {
-    height: 80%;
+.memorization-slot-empty {
+    // height: 0.8em;
+    line-height: 0.8em;
     width: 100%;
     margin-bottom: 2px;
     &:hover {
         opacity: 0.8; /* Slightly dim on hover */
     }
 }
-// // Your existing selector for the tabs
-// body.vtt.game.system-ars
-//     .application.sheet.ars.sheetv2.actorv2.actor-sheetv2.character-sheetv2
-//     .window-content.character-sheetv2-content
-//     nav.sheet-tabs.tabs.vertical {
-//     overflow: visible !important;
-// }
 
+.memspell-select {
+    color: var(--ars_select_color);
+}
 .character-sheetv2,
 .npc-sheetv2,
 .lootable-sheetv2,
@@ -205,7 +202,6 @@ button.inline-control[data-action='createItem'] {
 
         // Tab styling
         [data-tab] {
-            color: var(--text-color);
             font-size: 1.5em;
             border: none;
             width: 100%;
@@ -217,15 +213,10 @@ button.inline-control[data-action='createItem'] {
             border-radius: 0 8px 8px 0;
             transition: all 250ms ease;
             box-shadow: 2px 0 4px rgba(0, 0, 0, 0.3);
+            color: var(--text-color);
             // outline: 2px solid goldenrod;
-            .theme-dark & {
-                background-color: var(--background);
-                // no left shadow
-            }
-            .theme-light & {
-                color: white;
-                background-color: var(--table-row-color-highlight);
-            }
+            // color: var(--ars_hover_text_color);
+            background-color: var(--ars_background);
 
             &.active,
             &:hover {
@@ -264,15 +255,18 @@ button.inline-control[data-action='createItem'] {
                     background: linear-gradient(to right, transparent 0%, $border-grey 15%, $border-grey 100%);
                 }
 
-                background: linear-gradient(to right, transparent 0%, $background-select-op 8%, $background-select 100%);
+                background: linear-gradient(
+                    to right,
+                    transparent 0%,
+                    var(--ars_hover_background_color) 8%,
+                    var(--ars_hover_background_color) 100%
+                );
 
-                // .theme-dark & {
-                //     color: var(--color-shadow-primary);
-                // }
-                // .theme-light & {
-                //     color: var(--color-shadow-primary);
-                // }
-                color: var(--ars_selected_button);
+                .theme-dark & {
+                    color: var(--ars_selected_button);
+                    background: var(--ars_background);
+                }
+                color: var(--ars_hover_color_text);
                 text-shadow: none;
                 transform: translateX(-5px);
             }
@@ -287,18 +281,6 @@ button.inline-control[data-action='createItem'] {
     button.inline-control.icon {
         font-size: 0.7rem;
     }
-
-    // button.inline-control[data-action='createItem'] {
-    //     // font-size: 0.3rem; /* Custom size for edit buttons */
-    //     height: auto;
-    //     width: auto;
-    //     transition: transform 0.2s ease, color 0.2s ease;
-
-    //     &:hover {
-    //         transform: scale(1.2);
-    //         color: #15b923; /* Green tint on hover */
-    //     }
-    // }
 
     .item-controls {
         display: flex; /* Ensure this is a flex container */
@@ -347,7 +329,7 @@ button.inline-control[data-action='createItem'] {
             cursor: pointer;
             text-shadow: 0 0 8px rgb(197, 2, 2);
             transform: scale(1.1);
-            animation: wiggle 0.5s ease;
+            // animation: wiggle 0.5s ease;
         }
         * {
             cursor: pointer;
@@ -849,10 +831,6 @@ button.inline-control[data-action='createItem'] {
             .class-control.not-enough-xp:hover {
                 background-image: linear-gradient(to left, #575757 0%, #bebebe 100%);
             }
-
-            // .class-control:hover a {
-            //     transform: scale(1.2); /* Slightly more increase for the icon to ensure visibility */
-            // }
         }
     }
 
@@ -892,7 +870,7 @@ button.inline-control[data-action='createItem'] {
         transition: transform 0.3s ease, color 0.3s ease;
     }
     .item-location-controls:hover {
-        transform: scale(1.5); /* Grow the icon */
+        transform: scale(1.1); /* Grow the icon */
         color: var(--ars_red); /* Change the color of the icon */
     }
 

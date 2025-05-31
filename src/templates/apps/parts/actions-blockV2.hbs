@@ -1,14 +1,15 @@
 {{!-- {{log "actions-blockV2.hbs this=>" this}} --}}
 
-<div class="action-sheet-block item-list actions-blockV2-hbs">
+<div class="action-sheet-block actions-blockV2-hbs">
+    {{!-- {{#if (and actionGroup.actions.size actionGroup.source.isIdentified)}} --}}
     {{#if actionGroup.source.isIdentified}}
 
         {{!-- #psionic - exclude spell and power --}}
         {{#if (or @root.isItemSheet (and (isfalse actionGroup.isSpell) (isfalse actionGroup.isPsionic)))}}
             <div
-                class="actionGroup item action-list {{#if actionGroup.hasResource}}{{#if actionGroup.hasUses}}hasCharges{{else}}noCharges{{/if}}{{/if}}">
+                class="actionGroup action-list {{#if actionGroup.hasResource}}{{#if actionGroup.hasUses}}hasCharges{{else}}noCharges{{/if}}{{/if}}">
                 <div class="action">
-                    <li class="action-item item-entry flexrow info-item" data-sourceitem-id="{{../item.id}}"
+                    <li class="action-item flexrow info-item" data-sourceitem-id="{{../item.id}}"
                         data-sourceitem-uuid="{{actionGroup.source.uuid}}" data-source-id="{{actionGroup.source.id}}"
                         data-action-group-id="{{actionGroup.id}}">
                         {{#if (and @root.actor.needsInitiative @root.game.ars.config.settings.initiativeUseSpeed)}}
@@ -67,6 +68,7 @@
 
                 {{log "actionGroup=actionGroup" actionGroup}}
                 {{log "actionGroup=actionGroup.collapsedState" actionGroup.collapsedState}}
+
                 <div class="action-collapse" style="display: {{actionGroup.collapsedState}}"
                     id="action-expand-{{actionGroup.id}}" data-action-group="{{actionGroup.name}}">
                     {{#each (mapToArray actionGroup.actions) as |action|}}
@@ -99,8 +101,6 @@
                                     </div>
                                 {{/if}}
                                 {{#includes action.type 'melee||ranged'}}
-                                    {{!-- <div class="empty-space-melee_ranged"></div> --}}
-                                    {{!-- <div class="empty-space-melee_ranged"></div> --}}
                                 {{/includes}}
 
                                 {{#if action.formula}}
@@ -125,8 +125,6 @@
                                         <div class="action-successAction text-trunc">
                                             Success:{{action.successAction}}
                                         </div>
-                                        {{!-- <div class="empty-space"></div> --}}
-                                        {{!-- <div class="empty-space-cast"></div> --}}
                                     {{/if}}
                                 {{/if}}
 
@@ -136,7 +134,6 @@
                                     </div>
                                 {{/if}}
                                 {{#if (eq action.type 'heal')}}
-                                    {{!-- <div class="empty-space-heal"></div> --}}
                                 {{/if}}
 
                                 {{!-- Action saveCheck --}}
@@ -175,9 +172,6 @@
 
                                 {{!-- Controls (delete/edit) --}}
                                 <div class="action-control">
-                                    {{!-- move --}}
-                                    {{!-- <a class="action-move-control" data-action="move" data-tooltip="Move Action"><i class="fa fa-arrows"></i></a> --}}
-                                    {{!-- edit --}}
                                     <a class="action-controlsV2" data-tooltip="Edit Item" data-action="edit"><i
                                             class="fas fa-edit"></i></a>
                                     {{!-- delete --}}

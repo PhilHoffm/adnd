@@ -21,13 +21,33 @@
     --ars_failure_header_red: #864c4c;
     --ars_selected_button_dark: #c58443;
     --ars_selected_button_light: #5b8bf3;
+    --ars_color_dark: #000;
+    --ars_color_light: #fff;
 }
+
+    
 
 .theme-dark {
     --ars_selected_button: var(--ars_selected_button_dark);
+    --ars_header_theme: var(--ars_header_darktheme);
+    --ars_background: black;
+    --ars_background_odd: var(--table-row-color-odd);
+    --ars_background_even: var(--table-row-color-even);
+    --ars_select_color: var(--ars_color_light);
+    --ars_hover_color_text: var(--ars_color_dark);
+    --ars_hover_background_color: var(--table-row-color-highlight);
+    --ars_color_primary: var(--color_text_primary);
 }
 .theme-light {
+    --ars_header_theme: var(--ars_navy);
     --ars_selected_button: var(--ars_selected_button_light);
+    --ars_background: rgb(116, 116, 116);
+    --ars_background_odd: var(--table-row-color-odd);
+    --ars_background_even: var(--table-row-color-even);
+    --ars_select_color: var(--input-text-color);
+    --ars_hover_color_text: var(--ars_color_light);
+    --ars_hover_background_color: var(--table-row-color-highlight);
+    --ars_color_primary: var(--color_text_primary);
 }
 
 .fa-plus,
@@ -37,7 +57,7 @@
 
 .fa-plus:hover,
 .fa-minus:hover {
-    transform: scale(1.5); /* Slightly increases the size */
+    transform: scale(1.3); /* Slightly increases the size */
 }
 
 /* This affects the width of the entire scrollbar */
@@ -126,6 +146,7 @@ legend {
 }
 
 .general-header {
+    cursor: pointer;
     text-align: left;
     font-weight: normal;
     background: linear-gradient(to left, var(--ars_navy) 60%, #353b8d 100%);
@@ -138,8 +159,8 @@ legend {
     // .theme-light {
 
     // }
-    padding: 3px 0px;
-    font-size: var(--font-size-13);
+    // padding: 3px 0px;
+    font-size: 1em;
     color: #fff;
     margin: 3px 0 3px 0;
     padding-left: 6px;
@@ -370,9 +391,6 @@ img {
         }
     }
 
-    .general-header {
-        cursor: pointer;
-    }
 
     .maintained-effect-list.container-border {
         margin-bottom: 0px !important;

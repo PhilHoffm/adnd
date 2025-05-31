@@ -40,14 +40,32 @@ H1, H2, H3, H4, H5, H6 {
   --ars_failure_header_red: #864c4c;
   --ars_selected_button_dark: #c58443;
   --ars_selected_button_light: #5b8bf3;
+  --ars_color_dark: #000;
+  --ars_color_light: #fff;
 }
 
 .theme-dark {
   --ars_selected_button: var(--ars_selected_button_dark);
+  --ars_header_theme: var(--ars_header_darktheme);
+  --ars_background: black;
+  --ars_background_odd: var(--table-row-color-odd);
+  --ars_background_even: var(--table-row-color-even);
+  --ars_select_color: var(--ars_color_light);
+  --ars_hover_color_text: var(--ars_color_dark);
+  --ars_hover_background_color: var(--table-row-color-highlight);
+  --ars_color_primary: var(--color_text_primary);
 }
 
 .theme-light {
+  --ars_header_theme: var(--ars_navy);
   --ars_selected_button: var(--ars_selected_button_light);
+  --ars_background: rgb(116, 116, 116);
+  --ars_background_odd: var(--table-row-color-odd);
+  --ars_background_even: var(--table-row-color-even);
+  --ars_select_color: var(--input-text-color);
+  --ars_hover_color_text: var(--ars_color_light);
+  --ars_hover_background_color: var(--table-row-color-highlight);
+  --ars_color_primary: var(--color_text_primary);
 }
 
 .fa-plus,
@@ -57,7 +75,7 @@ H1, H2, H3, H4, H5, H6 {
 
 .fa-plus:hover,
 .fa-minus:hover {
-  transform: scale(1.5);
+  transform: scale(1.3);
   /* Slightly increases the size */
 }
 
@@ -129,11 +147,11 @@ legend {
 }
 
 .general-header {
+  cursor: pointer;
   text-align: left;
   font-weight: normal;
   background: linear-gradient(to left, var(--ars_navy) 60%, #353b8d 100%);
-  padding: 3px 0px;
-  font-size: var(--font-size-13);
+  font-size: 1em;
   color: #fff;
   margin: 3px 0 3px 0;
   padding-left: 6px;
@@ -328,9 +346,6 @@ img {
 }
 .psionic-tab-view .item-list .item.flexrow > div {
   text-align: center;
-}
-.psionic-tab-view .general-header {
-  cursor: pointer;
 }
 .psionic-tab-view .maintained-effect-list.container-border {
   margin-bottom: 0px !important;
@@ -853,7 +868,7 @@ Customized flex*
 
 /* Styles limited to ars sheets */
 .memorization-slot {
-  font-size: 1em;
+  font-size: 0.7em;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -1247,10 +1262,10 @@ Customized flex*
 }
 
 .action-collapse .action-header:nth-of-type(odd) {
-  background-color: rgba(223, 223, 223, 0.712);
+  background-color: var(--ars_background_even);
 }
 .action-collapse .action-header:nth-of-type(even) {
-  background-color: rgba(201, 201, 198, 0.76);
+  background-color: var(--ars_background_odd);
 }
 
 .action-sheet-block {
@@ -1302,6 +1317,15 @@ div.action-resource-trunc > select {
   margin-left: 2px;
 }
 
+.action-groupname:hover {
+  background: linear-gradient(to right, var(--ars_selected_button) 0%, var(--ars_selected_button) 70%, transparent 100%);
+  transition: all 0.3s ease;
+  color: var(--ars_select_color);
+}
+.theme-light .action-groupname:hover {
+  color: var(--ars_color_light);
+}
+
 .actionEntry {
   border-width: 0.5px;
   border-style: groove hidden hidden hidden;
@@ -1312,12 +1336,15 @@ div.action-resource-trunc > select {
   height: 24px;
 }
 
-.action:hover,
-.actionEntry:hover {
-  background-color: var(--ars_yellow);
+.action-header li.actionEntry:hover {
+  background-color: var(--ars_selected_button);
+  color: var(--ars_select_color);
   transition: all 0.3s ease;
-  transform: scale(1.01);
+  transform: scale(1);
   /* Slightly increases the size */
+}
+.theme-light .action-header li.actionEntry:hover {
+  color: var(--ars_color_light);
 }
 
 .actionEntry > div {
@@ -2099,23 +2126,17 @@ input.resource-percent {
 .item-titles .item-entry:hover,
 .item-list li.item:hover,
 .item-list .item-entry:hover {
-  background-color: rgb(179, 179, 179);
+  color: var(--ars_select_color);
+  background: linear-gradient(to right, var(--ars_selected_button) 0%, var(--ars_selected_button) 70%, transparent 100%);
   transition: all 0.3s ease;
   transform: scale(1.01);
   /* Slightly increases the size */
-}
-.theme-dark .item-titles li.item:hover,
-.theme-dark .item-titles .item-entry:hover,
-.theme-dark .item-list li.item:hover,
-.theme-dark .item-list .item-entry:hover {
-  background-color: var(--table-row-color-highlight);
 }
 .theme-light .item-titles li.item:hover,
 .theme-light .item-titles .item-entry:hover,
 .theme-light .item-list li.item:hover,
 .theme-light .item-list .item-entry:hover {
-  color: white;
-  background-color: var(--table-row-color-highlight);
+  color: var(--ars_color_light);
 }
 
 .rank-grid {
@@ -3609,19 +3630,23 @@ button.inline-control[data-action=createItem] {
   transition: transform 0.2s ease, color 0.2s ease;
 }
 button.inline-control[data-action=createItem]:hover {
-  transform: scale(1.2);
+  transform: scale(1.1);
   color: #0dca1d;
   /* Crimson enchantment on hover */
 }
 
-.memorization-slot-empty select.memspell-select {
-  height: 80%;
+.memorization-slot-empty {
+  line-height: 0.8em;
   width: 100%;
   margin-bottom: 2px;
 }
-.memorization-slot-empty select.memspell-select:hover {
+.memorization-slot-empty:hover {
   opacity: 0.8;
   /* Slightly dim on hover */
+}
+
+.memspell-select {
+  color: var(--ars_select_color);
 }
 
 .character-sheetv2,
@@ -3886,7 +3911,6 @@ button.inline-control[data-action=createItem]:hover {
 .lootable-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab],
 .merchant-sheetv2 .application-part.navbar [data-tab],
 .merchant-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab] {
-  color: var(--text-color);
   font-size: 1.5em;
   border: none;
   width: 100%;
@@ -3898,27 +3922,8 @@ button.inline-control[data-action=createItem]:hover {
   border-radius: 0 8px 8px 0;
   transition: all 250ms ease;
   box-shadow: 2px 0 4px rgba(0, 0, 0, 0.3);
-}
-.theme-dark .character-sheetv2 .application-part.navbar [data-tab],
-.theme-dark .character-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab],
-.theme-dark .npc-sheetv2 .application-part.navbar [data-tab],
-.theme-dark .npc-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab],
-.theme-dark .lootable-sheetv2 .application-part.navbar [data-tab],
-.theme-dark .lootable-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab],
-.theme-dark .merchant-sheetv2 .application-part.navbar [data-tab],
-.theme-dark .merchant-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab] {
-  background-color: var(--background);
-}
-.theme-light .character-sheetv2 .application-part.navbar [data-tab],
-.theme-light .character-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab],
-.theme-light .npc-sheetv2 .application-part.navbar [data-tab],
-.theme-light .npc-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab],
-.theme-light .lootable-sheetv2 .application-part.navbar [data-tab],
-.theme-light .lootable-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab],
-.theme-light .merchant-sheetv2 .application-part.navbar [data-tab],
-.theme-light .merchant-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab] {
-  color: white;
-  background-color: var(--table-row-color-highlight);
+  color: var(--text-color);
+  background-color: var(--ars_background);
 }
 .character-sheetv2 .application-part.navbar [data-tab].active, .character-sheetv2 .application-part.navbar [data-tab]:hover,
 .character-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab].active,
@@ -3940,8 +3945,8 @@ button.inline-control[data-action=createItem]:hover {
   border-top: none;
   border-bottom: none;
   position: relative;
-  background: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.4) 8%, rgb(0, 0, 0) 100%);
-  color: var(--ars_selected_button);
+  background: linear-gradient(to right, transparent 0%, var(--ars_hover_background_color) 8%, var(--ars_hover_background_color) 100%);
+  color: var(--ars_hover_color_text);
   text-shadow: none;
   transform: translateX(-5px);
 }
@@ -3990,6 +3995,24 @@ button.inline-control[data-action=createItem]:hover {
   right: 0;
   height: 2px;
   background: linear-gradient(to right, transparent 0%, rgb(153, 153, 153) 15%, rgb(153, 153, 153) 100%);
+}
+.theme-dark .character-sheetv2 .application-part.navbar [data-tab].active, .theme-dark .character-sheetv2 .application-part.navbar [data-tab]:hover,
+.theme-dark .character-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab].active,
+.theme-dark .character-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab]:hover,
+.theme-dark .npc-sheetv2 .application-part.navbar [data-tab].active,
+.theme-dark .npc-sheetv2 .application-part.navbar [data-tab]:hover,
+.theme-dark .npc-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab].active,
+.theme-dark .npc-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab]:hover,
+.theme-dark .lootable-sheetv2 .application-part.navbar [data-tab].active,
+.theme-dark .lootable-sheetv2 .application-part.navbar [data-tab]:hover,
+.theme-dark .lootable-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab].active,
+.theme-dark .lootable-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab]:hover,
+.theme-dark .merchant-sheetv2 .application-part.navbar [data-tab].active,
+.theme-dark .merchant-sheetv2 .application-part.navbar [data-tab]:hover,
+.theme-dark .merchant-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab].active,
+.theme-dark .merchant-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab]:hover {
+  color: var(--ars_selected_button);
+  background: var(--ars_background);
 }
 .character-sheetv2 .application-part.navbar [data-tab=main],
 .character-sheetv2 nav.sheet-tabs.tabs.vertical[data-application-part=navbar] [data-tab=main],
@@ -4083,7 +4106,6 @@ button.inline-control[data-action=createItem]:hover {
   cursor: pointer;
   text-shadow: 0 0 8px rgb(197, 2, 2);
   transform: scale(1.1);
-  animation: wiggle 0.5s ease;
 }
 .character-sheetv2 .rollable *,
 .npc-sheetv2 .rollable *,
@@ -4935,7 +4957,7 @@ button.inline-control[data-action=createItem]:hover {
 .npc-sheetv2 .item-location-controls:hover,
 .lootable-sheetv2 .item-location-controls:hover,
 .merchant-sheetv2 .item-location-controls:hover {
-  transform: scale(1.5);
+  transform: scale(1.1);
   /* Grow the icon */
   color: var(--ars_red);
   /* Change the color of the icon */
