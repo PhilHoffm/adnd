@@ -66,7 +66,7 @@
                 </div>
 
                 <div class="action-collapse" style="display: {{actionGroup.collapsedState}}"
-                    id="action-expand-{{actionGroup.tag}}" data-action-group="{{actionGroup.name}}">
+                    id="action-expand-{{actionGroup.id}}" data-action-group="{{actionGroup.name}}">
                     {{#each (mapToArray actionGroup.actions) as |action|}}
                         <div class="action-header action-items">
                             <li class="flexrow reveal-hidden actionEntry action-move-control"
