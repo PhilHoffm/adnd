@@ -232,17 +232,17 @@ export class ARSItemBrowser extends Application {
             { label: 'All', value: 'all' },
             { label: 'World', value: 'world' },
         ];
-        // const sources = this.items
-        //     .filter((i) => i.pack)
-        //     .forEach((m) => {
-        //         if (!sourceList.some((obj) => obj.value === m.pack)) {
-        //             const pack = game.packs.get(m.pack);
-        //             sourceList.push({
-        //                 label: pack.metadata.label,
-        //                 value: m.pack,
-        //             });
-        //         }
-        //     });
+        const sources = this.items
+            .filter((i) => i.pack)
+            .forEach((m) => {
+                if (!sourceList.some((obj) => obj.value === m.pack)) {
+                    const pack = game.packs.get(m.pack);
+                    sourceList.push({
+                        label: pack.metadata.label,
+                        value: m.pack,
+                    });
+                }
+            });
         // set the source filter to a readable name
         data.filters.sourceName = sourceList.find((entry) => entry.value === this.filters.source).label || 'MISSING';
 
