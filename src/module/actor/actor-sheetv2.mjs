@@ -175,8 +175,6 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         await super._onFirstRender(context, options);
 
         this.bulkItemSelection = [];
-
-        this.initializeCollapseables(this.element);
     }
 
     async _prepareContext(options) {
@@ -260,6 +258,27 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
 
         // Register all spell-related event handlers
         SpellHelpers.registerSpellHandlers(this, rootElement);
+
+        this.initializeCollapseables(rootElement);
+
+        // Find all expand buttons and attach listeners to each one
+        // for inventory containers
+        rootElement.querySelectorAll('.btn_expand_all').forEach((button) => {
+            button.addEventListener('click', (event) => {
+                // Get all containers as an array for easier manipulation
+                const containers = Array.from(rootElement.querySelectorAll('.item-list.inventory .container-collapse'));
+
+                // Safely check first container's display state with optional chaining
+                const open = containers[0]?.style.display === 'none';
+
+                // Show or hide all containers
+                containers.forEach((container) => {
+                    container.style.display = open ? 'block' : 'none';
+                });
+
+                event.stopPropagation();
+            });
+        });
 
         // editor for character sheet
         rootElement.querySelectorAll('.editor-edit').forEach((button) => {
@@ -399,7 +418,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
                     }
                 } else {
                     // Default image click logic
-                    SheetEvents.onItemImageClicked(this, event, this.element);
+                    SheetEvents.onItemImageClicked(this, event, rootElement);
                 }
             });
         });
@@ -482,10 +501,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
      * Initialize all collapsible containers in the sheet
      * @param {HTMLElement|JQuery} element - The sheet's root element
      */
-    initializeCollapseables(element) {
-        // Convert from jQuery to DOM element if needed
-        const rootElement = element instanceof jQuery ? element[0] : element;
-
+    initializeCollapseables(rootElement) {
         // initialize containers
         const listContainers = rootElement.querySelectorAll('.container-collapse');
 
@@ -633,8 +649,14 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
     }
 
     /**
-     * Handle items dropped onto the sheet
-     * @param {Object} data - The drop data
+     * Handles the dropping of items onto the character sheet
+     * This method processes item drag and drop operations, managing inventory organization
+     * including container interactions.
+     *
+     * @param {DragEvent} event - The original drag and drop event
+     * @param {Object} data - The item data extracted from the drag event
+     * @param {Item} dropSource - The source item being dragged, if available
+     * @returns {Promise<Boolean>} - True if the operation was successful, false otherwise
      * @private
      */
     async _handleItemDrop(event, data, dropSource) {
@@ -650,48 +672,53 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         // Determine drop target information
         let targetContainer = null;
 
-        // Get the drop target
+        // Process sibling items and drop target
 
-        // Determine the sibling items (all items except the source item being dragged)
+        // Filter out the source item from siblings list if it's being moved
         const siblings = dropSource ? this.actor.items.filter((i) => i.id !== dropSource.id) : [];
-        // Find the closest element with a data-item-id attribute to the drop point
+
+        // Find the DOM element that received the drop
         const dropTarget = event.target.closest('[data-item-id]');
+
+        // Extract the target item ID from the DOM element
         const targetId = dropTarget?.dataset.itemId || null;
-        // Find the target item in the actor's items collection
+
+        // Find the corresponding item object in the actor's inventory
         const target = targetId ? siblings.find((s) => s.id === targetId) : null;
 
-        if (target?.type == 'container') targetContainer = this.actor.items.get(containerId);
+        if (target?.type == 'container') targetContainer = this.actor.items.get(target.id);
 
-        // Handle different cases based on source and destination
+        // Determine if we're moving an item within the same actor or from elsewhere
         const isSameActor = data.actorId === this.actor.id;
 
-        // we are moving items around in our inventory
+        // Handle internal inventory management
         if (isSameActor) {
-            // Re-organizing items within the same actor
+            // Internal inventory reorganization
             if (targetContainer) {
-                // Moving item to a container
+                // Move an existing item into a container
                 const sourceItem = this.actor.items.get(data.id);
                 if (sourceItem) {
                     return this._moveItemToContainer(sourceItem, targetContainer);
                 }
             } else {
-                // Moving from container to inventory (root level)
+                // Move an item from a container to the main inventory
                 const sourceItem = this.actor.items.get(data.id);
-                if (sourceItem && sourceItem.system.containerId) {
+                if (sourceItem && sourceItem.containedIn) {
                     return this._moveItemFromContainer(sourceItem);
                 }
             }
         } else {
-            // Getting items from somewhere else
+            // Handle external items being imported
             if (targetContainer) {
-                // Creating item directly in a container
+                // Add new item directly into a container
                 return this._createItemInContainer(item, targetContainer);
             } else {
-                // Creating at root level
+                // Add new item to main inventory
                 return this._createItemInInventory(item);
             }
         }
 
+        // Operation completed (reached when no specific handlers were triggered)
         return true;
     }
 
@@ -703,6 +730,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
      * @private
      */
     async _moveItemToContainer(item, container) {
+        console.log('ARSActorSheetV2', '_moveItemToContainer', { item, container });
         // Check if the container can hold this item
         const canHold = this._containerCanHoldItem(container, item);
         if (!canHold) {
@@ -710,24 +738,153 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
             return false;
         }
 
-        // Update the item with the new container ID
-        return item.update({
-            'system.containerId': container.id,
-            'system.location.state': 'container',
-        });
+        if (item.type == 'container' && this.isCircularReference(item, container)) {
+            ui.notifications.error(`Placing ${item.name} into ${container.name} would create a circular reference.`);
+            return false;
+        }
+
+        if (item.containedIn) {
+            await this._moveItemFromContainer(item);
+        }
+
+        // When trying to add an item to a container:
+        const checkResult = this.isItemInOtherContainer(item, container, this.actor);
+
+        if (checkResult.isDuplicate) {
+            ui.notifications.error(`${item.name} is in another item already ${checkResult.message}...`);
+            return false; // Prevent the action
+        } else {
+            // Proceed with adding the item to the container
+            const bundle = foundry.utils.deepClone(container.system.itemList) || [];
+            bundle.push(utilitiesManager.makeItemListRecord(item));
+            // change the equipped state since it's going into a container
+            await item.update({
+                'system.location.state': item.isEquipped ? 'carried' : item.system.location.state,
+            });
+            await container.update({ 'system.itemList': bundle });
+        }
     }
 
     /**
      * Move an item from a container to inventory
      * @param {Item} item - The item to move
-     * @returns {Promise<Item>} The updated item
+     * @returns {Promise<boolean>} Whether the operation was successful
      * @private
      */
     async _moveItemFromContainer(item) {
-        return item.update({
-            'system.containerId': null,
+        console.log('ARSActorSheetV2', '_moveItemFromContainer', { item });
+        // Get the current container ID (check both possible storage locations)
+        const containerId = item.containedIn?.id;
+        if (!containerId) return false;
+
+        const container = this.actor.items.get(containerId);
+        if (!container) {
+            // Container not found, just update the item
+            return item.update({
+                'system.location.state': 'carried',
+            });
+        }
+
+        // Update container's itemList to remove this item
+        const bundle = foundry.utils.deepClone(container.system.itemList) || [];
+        const updatedBundle = bundle.filter((i) => i.id !== item.id);
+
+        // Execute updates as a batch operation
+        await container.update({ 'system.itemList': updatedBundle });
+        await item.update({
             'system.location.state': 'carried',
         });
+        // Handle containedIn property outside Promise.all if needed
+        if (item.containedIn) {
+            item.containedIn = null;
+        }
+
+        return true;
+    }
+
+    /**
+     * Checks if placing sourceContainer into targetContainer would create a circular reference
+     * @param {Item} sourceContainer - The container being placed
+     * @param {Item} targetContainer - The container receiving the item
+     * @returns {boolean} - True if placing would create a circular reference
+     */
+    isCircularReference(sourceContainer, targetContainer) {
+        // Don't allow placing a container into itself
+        if (sourceContainer.id === targetContainer.id) return true;
+
+        // Check if the target container is already inside the source container at any level
+        let currentContainer = targetContainer.containedIn;
+        const visitedContainers = new Set();
+
+        while (currentContainer) {
+            // Prevent infinite loops in case data is already corrupted
+            if (visitedContainers.has(currentContainer.id)) break;
+            visitedContainers.add(currentContainer.id);
+
+            // Check if we've found the source container in the hierarchy
+            if (currentContainer.id === sourceContainer.id) return true;
+
+            // Move up the container chain
+            currentContainer = currentContainer.containedIn;
+        }
+
+        return false;
+    }
+
+    /**
+     * Tests if adding an item to a container would result in it being in multiple
+     * containers simultaneously on the same actor.
+     *
+     * @param {Item} newItem - The item being added to a container
+     * @param {Item} targetContainer - The container receiving the item
+     * @param {Actor} actor - The actor that owns both items
+     * @returns {Object} - { isDuplicate: boolean, existingContainer: Item|null, message: string }
+     */
+    isItemInOtherContainer(newItem, targetContainer, actor) {
+        // Basic validation
+        if (!newItem || !targetContainer || !actor) {
+            return {
+                isDuplicate: false,
+                existingContainer: null,
+                message: 'Invalid parameters provided',
+            };
+        }
+
+        // Find all containers on this actor (excluding the target container)
+        const containers = actor.items.filter((item) => item.type === 'container' && item.id !== targetContainer.id);
+
+        // Exit early if there are no other containers
+        if (!containers.length) {
+            return {
+                isDuplicate: false,
+                existingContainer: null,
+                message: '',
+            };
+        }
+
+        // Check each container's itemList for the item
+        for (const container of containers) {
+            // Make sure itemList exists and is an array
+            const itemList = container.system?.itemList || [];
+
+            // Check if the item is in this container's itemList
+            const isDuplicate = itemList.some((listItem) => listItem.id === newItem.id);
+
+            if (isDuplicate) {
+                return {
+                    isDuplicate: true,
+                    existingContainer: container,
+                    message: `Cannot add ${newItem.name} to ${targetContainer.name} because it's already in ${container.name}`,
+                };
+            }
+        }
+
+        // Item is not in any other container
+        return {
+            isDuplicate: false,
+            existingContainer: null,
+            message: '',
+        };
     }
 
     /**
@@ -738,6 +895,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
      * @private
      */
     async _createItemInContainer(item, container) {
+        console.log('ARSActorSheetV2', '_createItemInContainer', { item, container });
         // Check if the container can hold this item
         const canHold = this._containerCanHoldItem(container, item);
         if (!canHold) {
@@ -747,24 +905,25 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
 
         // Create the item with the container ID set
         const itemData = item.toObject();
-        itemData.system.containerId = container.id;
         itemData.system.location.state = 'container';
 
-        return this.actor.createEmbeddedDocuments('Item', [itemData]);
-    }
+        // Create the item first so we have its ID
+        const createdItems = await this.actor.createEmbeddedDocuments('Item', [itemData]);
+        if (!createdItems.length) return false;
 
-    /**
-     * Create a new item in the inventory (not in a container)
-     * @param {Item} item - The item to create
-     * @returns {Promise<Item>} The created item
-     * @private
-     */
-    async _createItemInInventory(item) {
-        const itemData = item.toObject();
-        itemData.system.containerId = null;
-        itemData.system.location.state = 'carried';
+        const createdItem = createdItems[0];
 
-        return this.actor.createEmbeddedDocuments('Item', [itemData]);
+        // Update container's itemList to include the new item
+        const bundle = foundry.utils.deepClone(container.system.itemList) || [];
+        bundle.push(utilitiesManager.makeItemListRecord(createdItem));
+
+        // Update the container with the new item list
+        await container.update({ 'system.itemList': bundle });
+        if (createdItem.containedIn != container) {
+            createdItem.containedIn = container;
+        }
+
+        return createdItem;
     }
 
     /**
@@ -788,10 +947,24 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
     }
 
     /**
+     * Create a new item in the inventory (not in a container)
+     * @param {Item} item - The item to create
+     * @returns {Promise<Item>} The created item
+     * @private
+     */
+    async _createItemInInventory(item) {
+        console.log('ARSActorSheetV2', '_createItemInInventory', { item });
+        const itemData = item.toObject();
+        itemData.system.location.state = 'carried';
+        return this.actor.createEmbeddedDocuments('Item', [itemData]);
+    }
+
+    /**
      * Handle dropping spell memorization data
      * @param {Object} data - The drop data
      * @private
-     */ async _handleMemorizationDrop(data) {
+     */
+    async _handleMemorizationDrop(data) {
         debug.log('ARSActorSheetV2', '_handleMemorizationDrop', { data });
 
         // Implement memorization drop handling

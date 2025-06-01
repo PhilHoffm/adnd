@@ -264,39 +264,93 @@ export class ARSActor extends Actor {
         return '';
     }
 
+    /**
+     * Calculates the total carried weight of the actor's items, accounting for container weight reductions.
+     * @returns {string} The total carried weight as a fixed-point string with 2 decimal places.
+     */
     get carriedweight() {
+        /**
+         * Finds the weight reduction percentage from the outermost container.
+         * Prevents circular references using a Map to track visited containers.
+         * @param {Item} item - The item to check for container weight reduction
+         * @returns {number} - Weight reduction percentage (0-100) or 0 if none
+         */
         function getFinalWeightReduction(item) {
+            if (!item || !item.containedIn) return 0;
+
             let currentItem = item.containedIn;
-            while (currentItem) {
-                if (!currentItem.containedIn) {
-                    return currentItem?.system?.capacity?.weightreduction;
+            const visitedContainers = new Map();
+
+            // Maximum container nesting depth to prevent potential issues
+            const maxDepth = 20;
+            let depth = 0;
+
+            while (currentItem && depth < maxDepth) {
+                // Check for circular container references
+                if (visitedContainers.has(currentItem.id)) {
+                    const otherContainer = visitedContainers.get(currentItem.id);
+                    console.warn(
+                        `Circular container reference detected for item: ${item.name} (${item.id}) in container ${currentItem.name} (${currentItem.id}) and also in ${otherContainer.name}(${otherContainer.id})`
+                    );
+                    return 0;
                 }
-                currentItem = currentItem?.containedIn || undefined;
+
+                visitedContainers.set(currentItem.id, currentItem);
+
+                // If this is the outermost container, return its weight reduction
+                if (!currentItem.containedIn) {
+                    return currentItem.system?.capacity?.weightreduction || 0;
+                }
+
+                currentItem = currentItem.containedIn;
+                depth++;
             }
+
+            if (depth >= maxDepth) {
+                console.warn(`Maximum container nesting depth reached for item: ${item.name}`);
+            }
+
             return 0;
         }
 
-        // calculate weight carried/encumbrance
-        const weightItems = this.items.filter((item) => {
-            return ['equipped', 'carried'].includes(item.system?.location?.state);
-        });
+        try {
+            // Filter items that are equipped or carried
+            const weightItems = this.items.filter((item) => {
+                return item && item.system && ['equipped', 'carried'].includes(item.system.location?.state);
+            });
 
-        let carriedweight = 0;
-        weightItems.forEach((item) => {
-            const count = parseFloat(item.system?.quantity) || 0;
-            const weight = parseFloat(item.system?.weight) || 0;
-            const itemWeight = count * weight;
-            const weightReduction = getFinalWeightReduction(item);
+            let carriedweight = 0;
 
-            if (weightReduction) {
-                carriedweight += (itemWeight * (100 - weightReduction)) / 100;
-            } else {
-                carriedweight += itemWeight;
-            }
-        });
+            // Calculate total weight
+            weightItems.forEach((item) => {
+                try {
+                    const count = parseFloat(item.system?.quantity) || 0;
+                    const weight = parseFloat(item.system?.weight) || 0;
+                    const itemWeight = count * weight;
 
-        return Number(carriedweight).toFixed(2);
+                    if (itemWeight <= 0) return; // Skip items with no weight
+
+                    const weightReduction = getFinalWeightReduction(item);
+
+                    if (weightReduction && weightReduction > 0) {
+                        // Apply weight reduction, ensuring it doesn't exceed 100%
+                        const reduction = Math.min(Math.max(weightReduction, 0), 100);
+                        carriedweight += (itemWeight * (100 - reduction)) / 100;
+                    } else {
+                        carriedweight += itemWeight;
+                    }
+                } catch (itemError) {
+                    console.error(`Error calculating weight for item ${item.name}:`, itemError);
+                }
+            });
+
+            return Number(carriedweight).toFixed(2);
+        } catch (error) {
+            console.error('Error calculating carried weight:', error);
+            return '0.00'; // Return a safe default on error
+        }
     }
+
     /**
      * get the variant 2 style optional natural weapon initiative modifiers for size
      */

@@ -543,7 +543,7 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
         }
 
         if (target) {
-            const sortUpdates = SortingHelpers.performIntegerSort(source, {
+            const sortUpdates = foundry.utils.SortingHelpers.performIntegerSort(source, {
                 target: target,
                 siblings,
             });

@@ -4076,7 +4076,7 @@ export async function sortActorItems(actor) {
     const looseItems = []; // Loose items not inside any container
 
     for (const item of filteredItems) {
-        const containerId = item.system.containedIn?.id; // Get the ID from the containedIn object
+        const containerId = item.containedIn?.id; // Get the ID from the containedIn object
         if (containerId && containerIds.has(containerId)) {
             // If item belongs to a valid container
             if (!containerMap.has(containerId)) {

@@ -520,7 +520,7 @@ export async function onItemImageClicked(sheet, event, rootElement) {
         if (containerExpand) {
             const containerId = containerExpand.dataset.containerId;
             if (containerId) {
-                sheet.toggleInventoryCollapseable(rootHtml, containerId);
+                sheet.toggleInventoryCollapseable(rootElement, containerId);
             }
         }
     }
