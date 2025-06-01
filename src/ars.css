@@ -4859,23 +4859,24 @@ button.inline-control[data-action=createItem]:hover {
   padding-left: 8px;
   padding-right: 8px;
   margin-right: 2px;
-  font-weight: bold;
+  font-weight: 400;
   font-size: 0.9em;
   border: none;
-  border-radius: 30px;
-  outline: none;
+  border-radius: 10px;
   transition: all 0.3s ease;
 }
 .character-sheetv2 .tab.details .class-list .class-control.class-removelevel,
 .npc-sheetv2 .tab.details .class-list .class-control.class-removelevel,
 .lootable-sheetv2 .tab.details .class-list .class-control.class-removelevel,
 .merchant-sheetv2 .tab.details .class-list .class-control.class-removelevel {
+  color: var(--ars_color_light);
   background-image: linear-gradient(to right, #8a0404 0%, #9e7575 100%);
 }
 .character-sheetv2 .tab.details .class-list .class-control.class-addlevel,
 .npc-sheetv2 .tab.details .class-list .class-control.class-addlevel,
 .lootable-sheetv2 .tab.details .class-list .class-control.class-addlevel,
 .merchant-sheetv2 .tab.details .class-list .class-control.class-addlevel {
+  color: var(--ars_color_light);
   background-image: linear-gradient(to right, #1f8a04 0%, #7d9e75 100%);
 }
 .character-sheetv2 .tab.details .class-list .class-control.not-enough-xp,

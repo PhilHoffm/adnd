@@ -27,14 +27,12 @@
                 <div class="class-level-exp item-preview">{{item.system.xp}} / {{item.classDetails.neededxp}}</div>
                 {{#if item.system.active}}
                     {{!-- {{#if (gte item.system.xp item.classDetails.neededxp)}} --}}
-                    <div data-tooltip="{{ localize "ARS.class.addlevel" }}"
-                        class="class-control class-addlevel flexrow {{#if (gte item.system.xp item.classDetails.neededxp)}}canlevel{{else}}not-enough-xp{{/if}}"
+                    <div class="class-control class-addlevel flexrow {{#if (gte item.system.xp item.classDetails.neededxp)}}canlevel{{else}}not-enough-xp{{/if}}"
                         data-action="addlevel">
                         {{localize "ARS.class.addlevel"}}
                         <a><i class="fas fa-user-plus"></i></a>
                     </div>
-                    <div data-tooltip="{{ localize "ARS.class.removelevel" }}"
-                        class="class-control class-removelevel flexrow" data-action="removelevel">
+                    <div class="class-control class-removelevel flexrow" data-action="removelevel">
                         {{localize "ARS.class.removelevel"}}
                         <a><i class="fas fa-user-minus"></i></a>
                     </div>

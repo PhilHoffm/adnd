@@ -781,19 +781,20 @@ button.inline-control[data-action='createItem'] {
                 padding-left: 8px;
                 padding-right: 8px;
                 margin-right: 2px;
-                font-weight: bold;
+                font-weight: 400;
                 font-size: 0.9em;
                 // color: #ffffff;
                 border: none;
-                border-radius: 30px;
-                outline: none;
+                border-radius: 10px;
                 transition: all 0.3s ease;
             }
             // give remove level red
             .class-control.class-removelevel {
+                color: var(--ars_color_light);
                 background-image: linear-gradient(to right, #8a0404 0%, #9e7575 100%);
             }
             .class-control.class-addlevel {
+                color: var(--ars_color_light);
                 background-image: linear-gradient(to right, #1f8a04 0%, #7d9e75 100%);
             }
             //not enough xp but we're still showing level up but grey
