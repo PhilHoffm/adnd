@@ -6,3 +6,12 @@
     padding-bottom: 2rem;
 }
 
+/* Interface override with higher specificity */
+#interface.theme-dark .fa-hourglass-end,
+#interface.theme-dark .fa-hourglass-start {
+    color: white;
+}
+#interface.theme-light .fa-hourglass-end,
+#interface.theme-light .fa-hourglass-start {
+    color: black;
+}

@@ -90,17 +90,17 @@
                 <div>
                     <label>{{actor.proficiency.weapon.penalty}}</label>
                 </div>
-                <div class="flexrow">
+                <div class="prof-info weapon-value flexrow">
                     <div>{{localize 'ARS.actorsheet.general.obtained'}}</div>
                     <div>{{actor.proficiency.weapon.value}}
                     </div>
                 </div>
-                <div class="flexrow">
+                <div class="prof-info skill-value flexrow">
                     <div>{{localize 'ARS.actorsheet.general.obtained'}}</div>
                     <div>{{actor.proficiency.skill.value}}
                     </div>
                 </div>
-                <div class="flexrow">
+                <div class="prof-info classpoints-value flexrow">
                     <div>{{localize 'ARS.actorsheet.general.obtained'}}</div>
                     <div>
                         {{actor.proficiency.classpoints.value}}
@@ -110,20 +110,20 @@
             <div class="general-config flexrow prof-details">
                 <div>
                 </div>
-                <div class="flexrow">
+                <div class="prof-info weapon-used flexrow">
                     <div>{{localize 'ARS.actorsheet.general.used'}}</div>
                     <div>{{actor.proficiency.weapon.used}}
                     </div>
                 </div>
-                <div class="flexrow">
+                <div class="prof-info skill-used flexrow">
                     <div>{{localize 'ARS.actorsheet.general.used'}}</div>
                     <div>{{actor.proficiency.skill.used}}</div>
                 </div>
-                <div class="flexrow">
+                <div class="prof-info general-used flexrow">
                     <div data-tooltip="Points placed into 'Class' skill modifier field on skills">
                         {{localize 'ARS.actorsheet.general.used'}}
                     </div>
-                    <div data-tooltip="{{actor.proficiency.classpoints.used}}">
+                    <div class="prof-info " data-tooltip="{{actor.proficiency.classpoints.used}}">
                         {{actor.proficiency.classpoints.used}}
                     </div>
                 </div>

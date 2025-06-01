@@ -187,7 +187,7 @@ function registerCommonEvents(sheet, rootElement) {
     rootElement.querySelectorAll('.ars_clps').forEach((header) => {
         header.addEventListener('click', function (event) {
             // Don't collapse if the click came from a button or interactive element
-            if (event.target.matches('button, input, select, textarea, a, [data-action]')) {
+            if (event.target.matches('button, input, select, textarea, a, i, [data-action]')) {
                 return;
             }
 

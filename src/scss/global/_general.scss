@@ -38,9 +38,13 @@
     --ars_selected_button_light: #5b8bf3;
     --ars_color_dark: #000;
     --ars_color_light: #fff;
+
+    --ars_border_color_darktheme: #3f3f3f;
+    --ars_border_color_lighttheme: #2a2e75;
 }
 
 .theme-dark {
+    --ars_border_color: var(--ars_border_color_darktheme);
     --ars_selected_button: var(--ars_selected_button_dark);
     --ars_header_theme: var(--ars_header_darktheme);
     --ars_header_theme_lightend: var(--ars_header_darktheme_lightend);
@@ -58,6 +62,7 @@
     --ars_select_option_bg: var(--color-select-option-bg);
 }
 .theme-light {
+    --ars_border_color: var(--ars_border_color_lighttheme);
     --ars_header_theme: var(--ars_header_lighttheme);
     --ars_header_theme_lightend: var(--ars_header_lighttheme_lightend);
     --ars_subheader_theme: var(--ars_subheader_lighttheme);
@@ -702,33 +707,13 @@ option[value='pspattack'],
 //     // cursor: se-resize;
 //   }
 
-// Light/Dark theme settings here ----------------
-
-// if this is active they will override interface
-// and I dont want that. I was #interface to be the
-// primary if both are different. At least for this.
-//
-// /* Base theme fallback from body */
-// body.theme-dark .fa-hourglass-end,
-// body.theme-dark .fa-hourglass-start {
-//     color: white;
-// }
-// body.theme-light .fa-hourglass-end,
-// body.theme-light .fa-hourglass-start {
-//     color: black;
-// }
-/* Interface override with higher specificity */
-#interface.theme-dark .fa-hourglass-end,
-#interface.theme-dark .fa-hourglass-start {
-    color: white;
-}
-#interface.theme-light .fa-hourglass-end,
-#interface.theme-light .fa-hourglass-start {
-    color: black;
-}
 /* Always transition color smoothly */
 .fa-hourglass-end,
 .fa-hourglass-start {
     transition: color 0.3s ease-in-out;
 }
-// END Light/Dark theme settings ----------------
+
+a.button,
+button {
+    height: auto;
+}

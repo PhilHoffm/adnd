@@ -44,13 +44,21 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
         text-align: center;
         flex-basis: 40px;
         flex-grow: 0;
-        text-align: left;
     }
     .long-spell-field {
         flex-grow: 2;
         margin-right: 3px;
         text-align: center;
     }
+    // .casttime,
+    // .level,
+    // .memslot-cast,
+    // .components,
+    // .castingtime,
+    // .range,
+    // .aoe {
+    //     text-align: center;
+    // }
 }
 
 /* little tweak to make the row look better when the slot is empty */

@@ -51,9 +51,12 @@ H1, H2, H3, H4, H5, H6 {
   --ars_selected_button_light: #5b8bf3;
   --ars_color_dark: #000;
   --ars_color_light: #fff;
+  --ars_border_color_darktheme: #3f3f3f;
+  --ars_border_color_lighttheme: #2a2e75;
 }
 
 .theme-dark {
+  --ars_border_color: var(--ars_border_color_darktheme);
   --ars_selected_button: var(--ars_selected_button_dark);
   --ars_header_theme: var(--ars_header_darktheme);
   --ars_header_theme_lightend: var(--ars_header_darktheme_lightend);
@@ -71,6 +74,7 @@ H1, H2, H3, H4, H5, H6 {
 }
 
 .theme-light {
+  --ars_border_color: var(--ars_border_color_lighttheme);
   --ars_header_theme: var(--ars_header_lighttheme);
   --ars_header_theme_lightend: var(--ars_header_lighttheme_lightend);
   --ars_subheader_theme: var(--ars_subheader_lighttheme);
@@ -584,21 +588,15 @@ option[value=pspattack],
   text-overflow: ellipsis;
 }
 
-/* Interface override with higher specificity */
-#interface.theme-dark .fa-hourglass-end,
-#interface.theme-dark .fa-hourglass-start {
-  color: white;
-}
-
-#interface.theme-light .fa-hourglass-end,
-#interface.theme-light .fa-hourglass-start {
-  color: black;
-}
-
 /* Always transition color smoothly */
 .fa-hourglass-end,
 .fa-hourglass-start {
   transition: color 0.3s ease-in-out;
+}
+
+a.button,
+button {
+  height: auto;
 }
 
 .window-app {
@@ -895,7 +893,6 @@ Customized flex*
   text-align: center;
   flex-basis: 40px;
   flex-grow: 0;
-  text-align: left;
 }
 .memorization-slot .long-spell-field {
   flex-grow: 2;
@@ -3670,12 +3667,9 @@ button.inline-control[data-action=createItem]:hover {
   /* #region generic collapsible system */
   /* #endregion */
   /* Wiggle animation keyframes */
-  /* #region advanced search and filtering */
   /* toggle search panel */
   /* search control generic class */
   /* advanced search/filtering panel */
-  /*#endregion*/
-  /* #region misc */
 }
 .character-sheetv2 .ars_clps,
 .npc-sheetv2 .ars_clps,
@@ -3765,7 +3759,6 @@ button.inline-control[data-action=createItem]:hover {
 .lootable-sheetv2 .character-sheetv2-content [data-application-part=details] input,
 .merchant-sheetv2 .character-sheetv2-content [data-application-part=details] input {
   width: 100%;
-  height: 2em;
   text-align: center;
 }
 .character-sheetv2 .character-sheetv2-content .character-browser-director button.inline-control,
@@ -4959,6 +4952,28 @@ button.inline-control[data-action=createItem]:hover {
 .merchant-sheetv2 .inventory {
   min-height: 24px;
 }
+.character-sheetv2 .item-list .item-damage.text-trunc,
+.character-sheetv2 .item-list .item-numatks.text-trunc,
+.character-sheetv2 .item-list .item-type.text-trunc,
+.character-sheetv2 .item-list .item-details.text-trunc,
+.character-sheetv2 .item-list .text-trunc.target-info,
+.npc-sheetv2 .item-list .item-damage.text-trunc,
+.npc-sheetv2 .item-list .item-numatks.text-trunc,
+.npc-sheetv2 .item-list .item-type.text-trunc,
+.npc-sheetv2 .item-list .item-details.text-trunc,
+.npc-sheetv2 .item-list .text-trunc.target-info,
+.lootable-sheetv2 .item-list .item-damage.text-trunc,
+.lootable-sheetv2 .item-list .item-numatks.text-trunc,
+.lootable-sheetv2 .item-list .item-type.text-trunc,
+.lootable-sheetv2 .item-list .item-details.text-trunc,
+.lootable-sheetv2 .item-list .text-trunc.target-info,
+.merchant-sheetv2 .item-list .item-damage.text-trunc,
+.merchant-sheetv2 .item-list .item-numatks.text-trunc,
+.merchant-sheetv2 .item-list .item-type.text-trunc,
+.merchant-sheetv2 .item-list .item-details.text-trunc,
+.merchant-sheetv2 .item-list .text-trunc.target-info {
+  text-align: center;
+}
 .character-sheetv2 .item-location-controls,
 .npc-sheetv2 .item-location-controls,
 .lootable-sheetv2 .item-location-controls,
@@ -5021,18 +5036,17 @@ button.inline-control[data-action=createItem]:hover {
 .merchant-sheetv2 .pnl_search_controls.open {
   height: 30px;
 }
-.character-sheetv2 .prof-details > div,
-.npc-sheetv2 .prof-details > div,
-.lootable-sheetv2 .prof-details > div,
-.merchant-sheetv2 .prof-details > div {
-  padding: 5px;
-  border-radius: 8px;
-  border: 2px groove var(--color-border-light-highlight);
+.character-sheetv2 .ars_clps_container .general-config .flexrow,
+.npc-sheetv2 .ars_clps_container .general-config .flexrow,
+.lootable-sheetv2 .ars_clps_container .general-config .flexrow,
+.merchant-sheetv2 .ars_clps_container .general-config .flexrow {
+  border: 1px groove var(--ars_border_color);
+  border-radius: 4px;
 }
-.character-sheetv2 .ars_clps_container .general-config .flexrow:nth-child(even),
-.npc-sheetv2 .ars_clps_container .general-config .flexrow:nth-child(even),
-.lootable-sheetv2 .ars_clps_container .general-config .flexrow:nth-child(even),
-.merchant-sheetv2 .ars_clps_container .general-config .flexrow:nth-child(even) {
+.character-sheetv2 .ars_clps_container .general-config .flexrow :nth-child(even),
+.npc-sheetv2 .ars_clps_container .general-config .flexrow :nth-child(even),
+.lootable-sheetv2 .ars_clps_container .general-config .flexrow :nth-child(even),
+.merchant-sheetv2 .ars_clps_container .general-config .flexrow :nth-child(even) {
   background-color: rgba(0, 0, 0, 0.05);
 }
 
@@ -6132,6 +6146,17 @@ button.chatCard-button.bulk {
 
 .directory-list.plain {
   padding-bottom: 2rem;
+}
+
+/* Interface override with higher specificity */
+#interface.theme-dark .fa-hourglass-end,
+#interface.theme-dark .fa-hourglass-start {
+  color: white;
+}
+
+#interface.theme-light .fa-hourglass-end,
+#interface.theme-light .fa-hourglass-start {
+  color: black;
 }
 
 .theme-dark .application.journal-sheet .journal-entry-page {
