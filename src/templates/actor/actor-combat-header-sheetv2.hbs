@@ -42,14 +42,7 @@
             </label>
 
             <div class="flexcol combat-stats-breakdown sheetv2-combat-stats-breakdown">
-                <div class="flexrow underline">
-                    <div>{{ localize 'ARS.max' }}</div>
-                    <div>{{actor.system.attributes.hp.max}}</div>
-                </div>
-                <div class="flexrow">
-                    <div>{{ localize 'ARS.current' }}</div>
-                    <div>{{actor.system.attributes.hp.value}}</div>
-                </div>
+
                 <div class="health-bar sheetv2-health-bar">
                     <div id="progress-container" class="sheetv2-progress-container"
                         data-tooltip="Health {{percentage actor.system.attributes.hp.value actor.system.attributes.hp.max}}%">
@@ -57,6 +50,15 @@
                             style="{{progressBar actor.system.attributes.hp.value actor.system.attributes.hp.max}}">
                         </div>
                     </div>
+                </div>
+
+                <div class="flexrow underline">
+                    <div>{{ localize 'ARS.max' }}</div>
+                    <div>{{actor.system.attributes.hp.max}}</div>
+                </div>
+                <div class="flexrow">
+                    <div>{{ localize 'ARS.current' }}</div>
+                    <div>{{actor.system.attributes.hp.value}}</div>
                 </div>
             </div>
         </div>
@@ -72,6 +74,16 @@
             </label>
 
             <div class="flexcol combat-stats-breakdown sheetv2-combat-stats-breakdown">
+
+                <div class="move-bar sheetv2-move-bar {{#if (eq actor.type 'npc')}}npc-hidden{{/if}}">
+                    <div id="progress-container" class="sheetv2-progress-container"
+                        data-tooltip="Movement at {{percentage actor.movement actor.system.attributes.movement.value}}% Encumbrance Level: {{capfirst actor.encumbrance}}">
+                        <div id="progress-bar" class="sheetv2-progress-bar"
+                            style="{{progressBar actor.movement actor.system.attributes.movement.value}}">
+                        </div>
+                    </div>
+                </div>
+
                 <div class="flexrow underline">
                     <div>{{ localize 'ARS.movebase' }}</div>
                     <div class="movement-base">
@@ -80,15 +92,6 @@
                         {{else}}
                             {{actor.system.attributes.movement.value}}
                         {{/if}}
-                    </div>
-                </div>
-                <div class="flexrow empty-line-here-for-spacing"></div>
-                <div class="move-bar sheetv2-move-bar {{#if (eq actor.type 'npc')}}npc-hidden{{/if}}">
-                    <div id="progress-container" class="sheetv2-progress-container"
-                        data-tooltip="Movement at {{percentage actor.movement actor.system.attributes.movement.value}}% Encumbrance Level: {{capfirst actor.encumbrance}}">
-                        <div id="progress-bar" class="sheetv2-progress-bar"
-                            style="{{progressBar actor.movement actor.system.attributes.movement.value}}">
-                        </div>
                     </div>
                 </div>
             </div>

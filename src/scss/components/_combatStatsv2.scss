@@ -24,7 +24,12 @@
                 padding-left: 0;
                 flex: 1 1 0%;
                 min-width: 0;
-                overflow: hidden; /* Ensure the icon doesn't overflow */ /* Base shared styles for all background icons using SVG */
+                overflow: hidden; /* Ensure the icon doesn't overflow */ 
+                .move-bar, .health-bar {
+                    padding-bottom: 0.2rem;
+                }
+                
+                /* Base shared styles for all background icons using SVG */
                 &::before {
                     content: '';
                     position: absolute;
@@ -127,7 +132,7 @@
                         display: flex;
                         justify-content: space-between;
                         align-items: center;
-                        padding: 3px 0;
+                        // padding: 3px 0;
                         width: 100%;
                         line-height: 0.85em;
                         // Align first column to left, second to right

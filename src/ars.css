@@ -3640,12 +3640,7 @@ th.npc-data-label {
   background-color: rgba(223, 223, 223, 0.712);
 }
 
-body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2,
-body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 .window-content,
-body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 .window-content > *,
-body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 .window-content.character-sheetv2-content,
-body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 .window-content.character-sheetv2-content > * {
-  overflow: visible !important;
+body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 {
   overflow-x: visible !important;
   overflow-y: visible !important;
 }
@@ -5088,6 +5083,11 @@ button.inline-control[data-action=createItem]:hover {
   /* Pawprint icon for movement section */
   /* Combat icon for thaco section */
 }
+.character-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section .move-bar, .character-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section .health-bar,
+.npc-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section .move-bar,
+.npc-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section .health-bar {
+  padding-bottom: 0.2rem;
+}
 .character-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section::before,
 .npc-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section::before {
   content: "";
@@ -5190,7 +5190,6 @@ button.inline-control[data-action=createItem]:hover {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 3px 0;
   width: 100%;
   line-height: 0.85em;
 }

@@ -43,10 +43,16 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         window: {
             icon: 'fas fa-dragon',
             title: 'ARS.actor.sheet.title',
-            width: 700,
-            height: 900,
+            // width: 580,
+            // height: 700,
             resizable: true,
             minimizable: false,
+        },
+        position: {
+            width: 600,
+            height: 780,
+            // width: 'auto',
+            // height: 'auto',
         },
         actions: {
             editItem: ARSActorSheetV2.#editItem,
@@ -57,8 +63,8 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
     };
 
     static PARTS = {
-        header: { template: 'systems/ars/templates/actor/character-header-sheetv2.hbs' },
         navbar: { template: 'systems/ars/templates/actor/parts/tab-navigation.hbs' },
+        header: { template: 'systems/ars/templates/actor/character-header-sheetv2.hbs' },
         combatheader: { template: 'systems/ars/templates/actor/actor-combat-header-sheetv2.hbs' },
 
         main: { template: 'systems/ars/templates/actor/tabs/actor-maintab-sheetv2.hbs', scrollable: ['.scrollable'] },
@@ -173,6 +179,10 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
     async _onFirstRender(context, options) {
         console.log('ARSActorSheetV2 _onFirstRender', { context, options });
         await super._onFirstRender(context, options);
+
+        // const { width, height } = this.element.getBoundingClientRect();
+        // console.log('ARSActorSheetV2 _onFirstRender', { width, height });
+        // this.setPosition({ width, height });
 
         this.bulkItemSelection = [];
     }
@@ -694,7 +704,8 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         // Determine if we're moving an item within the same actor or from elsewhere
         const isSameActor = data.actorId === this.actor.id;
 
-        const sourceItem = this.actor.items.get(data?.id);
+        const sourceId = data?.uuid ? data.uuid : data?.id;
+        const sourceItem = sourceId ? await fromUuid(sourceId) : undefined;
         // Handle internal inventory management
         if (isSameActor) {
             // Internal inventory reorganization
@@ -747,6 +758,9 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
                     ]);
                 }
             }
+        } else if (sourceItem) {
+            // If we have a source item but no target container, create a new item in the inventory
+            return this._createItemInInventory(sourceItem);
         }
     }
     /**

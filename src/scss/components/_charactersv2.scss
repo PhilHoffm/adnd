@@ -2,12 +2,8 @@
 // Add this to ensure the navbar isn't clipped
 
 // Target all potential parent containers that might clip the navbar
-body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2,
-body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 .window-content,
-body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 .window-content > *,
-body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 .window-content.character-sheetv2-content,
-body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 .window-content.character-sheetv2-content > * {
-    overflow: visible !important;
+body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 {
+    // overflow: visible !important;
     overflow-x: visible !important;
     overflow-y: visible !important;
 }

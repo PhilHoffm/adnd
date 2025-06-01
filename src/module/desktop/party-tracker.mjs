@@ -41,7 +41,6 @@ export class PartyTracker extends HandlebarsApplicationMixin(ApplicationV2) {
     };
 
     static PARTS = {
-        // navBar: { template: 'systems/ars/templates/generic/tab-navigation.hbs' },
         navBar: { template: 'templates/generic/tab-navigation.hbs' },
         body: { template: 'systems/ars/templates/apps/party-tracker-body.hbs' },
         members: { template: 'systems/ars/templates/apps/party-tracker-members.hbs', scrollable: ['scrollable'] },
