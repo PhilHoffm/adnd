@@ -431,17 +431,7 @@ button.inline-control[data-action='createItem'] {
             gap: 0px;
             height: 100%;
         }
-        .ability-tablesv2 {
-            grid-row-start: 1;
-            grid-column-start: 1;
 
-            grid-row-end: 2;
-            grid-column-end: 2;
-            margin: 1px;
-            padding: 1px;
-            padding-bottom: 0.2rem;
-            margin-bottom: 0.2rem;
-        }
         .save-statsv2 {
             display: flex;
             flex-direction: column;
@@ -570,6 +560,13 @@ button.inline-control[data-action='createItem'] {
 
         .ability-tablesv2 {
             text-align: center;
+            grid-row-start: 1;
+            grid-column-start: 1;
+
+            grid-row-end: 2;
+            grid-column-end: 2;
+            padding-bottom: 0.2rem;
+            margin-bottom: 0.2rem;
 
             .ability-label {
                 text-transform: uppercase;
@@ -588,46 +585,45 @@ button.inline-control[data-action='createItem'] {
                 }
             }
             table {
-                padding: 0px;
-                margin: 0px;
-            }
-            tr {
-                border-top: none;
-            }
-            .fields {
-                // tr:nth-of-type(odd) {
-                //     // background-color: $item-background-color;
-                // }
-
-                // tr:nth-of-type(even) {
-                //     // background-color: $item-background-alt-color;
-                // }
-
-                padding: 4px;
-                font-size: smaller;
-            }
-            th {
-                padding: 0px;
-                margin: 0px;
-                .percent {
-                    width: 10%;
-                }
-            }
-            td {
-                border: 1px groove black;
-                border-bottom: none;
-                padding: 0px;
-                margin: 0px;
-                input.percent {
-                    border: none;
-                    border-bottom: 1px solid;
-                    font-weight: 200;
-                    width: 40px;
-                    padding: 1px;
-                    text-align: center;
-                }
-                .percent {
-                    width: 10%;
+                height: 100%;
+                margin: 1px;
+                padding: 1px;
+                tbody {
+                    // dunno why tbody doesnt have border on bottom...
+                    border-bottom: 1px solid black;
+                    tr {
+                        border-top: none;
+                    }
+                    .fields {
+                        // padding: 4px;
+                        font-size: smaller;
+                    }
+                    th {
+                        padding: 0px;
+                        margin: 0px;
+                        // .percent {
+                        //     width: 10%;
+                        // }
+                    }
+                    td {
+                        border: 1px groove black;
+                        border-bottom: none;
+                        padding: 0px;
+                        margin: 0px;
+                        input.percent {
+                            border: none;
+                            // border-bottom: 1px solid;
+                            font-weight: 200;
+                            height: 100%;
+                            width: 100%;
+                            padding: 1px;
+                            text-align: center;
+                            padding-bottom: 10px;
+                        }
+                        .percent {
+                            width: 10%;
+                        }
+                    }
                 }
             }
         }

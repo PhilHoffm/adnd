@@ -4282,23 +4282,6 @@ button.inline-control[data-action=createItem]:hover {
   gap: 0px;
   height: 100%;
 }
-.character-sheetv2 .tab.main .ability-tablesv2,
-.character-sheetv2 .tab.attributes .ability-tablesv2,
-.npc-sheetv2 .tab.main .ability-tablesv2,
-.npc-sheetv2 .tab.attributes .ability-tablesv2,
-.lootable-sheetv2 .tab.main .ability-tablesv2,
-.lootable-sheetv2 .tab.attributes .ability-tablesv2,
-.merchant-sheetv2 .tab.main .ability-tablesv2,
-.merchant-sheetv2 .tab.attributes .ability-tablesv2 {
-  grid-row-start: 1;
-  grid-column-start: 1;
-  grid-row-end: 2;
-  grid-column-end: 2;
-  margin: 1px;
-  padding: 1px;
-  padding-bottom: 0.2rem;
-  margin-bottom: 0.2rem;
-}
 .character-sheetv2 .tab.main .save-statsv2,
 .character-sheetv2 .tab.attributes .save-statsv2,
 .npc-sheetv2 .tab.main .save-statsv2,
@@ -4531,6 +4514,12 @@ button.inline-control[data-action=createItem]:hover {
 .merchant-sheetv2 .tab.main .ability-tablesv2,
 .merchant-sheetv2 .tab.attributes .ability-tablesv2 {
   text-align: center;
+  grid-row-start: 1;
+  grid-column-start: 1;
+  grid-row-end: 2;
+  grid-column-end: 2;
+  padding-bottom: 0.2rem;
+  margin-bottom: 0.2rem;
 }
 .character-sheetv2 .tab.main .ability-tablesv2 .ability-label,
 .character-sheetv2 .tab.attributes .ability-tablesv2 .ability-label,
@@ -4568,87 +4557,88 @@ button.inline-control[data-action=createItem]:hover {
 .lootable-sheetv2 .tab.attributes .ability-tablesv2 table,
 .merchant-sheetv2 .tab.main .ability-tablesv2 table,
 .merchant-sheetv2 .tab.attributes .ability-tablesv2 table {
-  padding: 0px;
-  margin: 0px;
+  height: 100%;
+  margin: 1px;
+  padding: 1px;
 }
-.character-sheetv2 .tab.main .ability-tablesv2 tr,
-.character-sheetv2 .tab.attributes .ability-tablesv2 tr,
-.npc-sheetv2 .tab.main .ability-tablesv2 tr,
-.npc-sheetv2 .tab.attributes .ability-tablesv2 tr,
-.lootable-sheetv2 .tab.main .ability-tablesv2 tr,
-.lootable-sheetv2 .tab.attributes .ability-tablesv2 tr,
-.merchant-sheetv2 .tab.main .ability-tablesv2 tr,
-.merchant-sheetv2 .tab.attributes .ability-tablesv2 tr {
+.character-sheetv2 .tab.main .ability-tablesv2 table tbody,
+.character-sheetv2 .tab.attributes .ability-tablesv2 table tbody,
+.npc-sheetv2 .tab.main .ability-tablesv2 table tbody,
+.npc-sheetv2 .tab.attributes .ability-tablesv2 table tbody,
+.lootable-sheetv2 .tab.main .ability-tablesv2 table tbody,
+.lootable-sheetv2 .tab.attributes .ability-tablesv2 table tbody,
+.merchant-sheetv2 .tab.main .ability-tablesv2 table tbody,
+.merchant-sheetv2 .tab.attributes .ability-tablesv2 table tbody {
+  border-bottom: 1px solid black;
+}
+.character-sheetv2 .tab.main .ability-tablesv2 table tbody tr,
+.character-sheetv2 .tab.attributes .ability-tablesv2 table tbody tr,
+.npc-sheetv2 .tab.main .ability-tablesv2 table tbody tr,
+.npc-sheetv2 .tab.attributes .ability-tablesv2 table tbody tr,
+.lootable-sheetv2 .tab.main .ability-tablesv2 table tbody tr,
+.lootable-sheetv2 .tab.attributes .ability-tablesv2 table tbody tr,
+.merchant-sheetv2 .tab.main .ability-tablesv2 table tbody tr,
+.merchant-sheetv2 .tab.attributes .ability-tablesv2 table tbody tr {
   border-top: none;
 }
-.character-sheetv2 .tab.main .ability-tablesv2 .fields,
-.character-sheetv2 .tab.attributes .ability-tablesv2 .fields,
-.npc-sheetv2 .tab.main .ability-tablesv2 .fields,
-.npc-sheetv2 .tab.attributes .ability-tablesv2 .fields,
-.lootable-sheetv2 .tab.main .ability-tablesv2 .fields,
-.lootable-sheetv2 .tab.attributes .ability-tablesv2 .fields,
-.merchant-sheetv2 .tab.main .ability-tablesv2 .fields,
-.merchant-sheetv2 .tab.attributes .ability-tablesv2 .fields {
-  padding: 4px;
+.character-sheetv2 .tab.main .ability-tablesv2 table tbody .fields,
+.character-sheetv2 .tab.attributes .ability-tablesv2 table tbody .fields,
+.npc-sheetv2 .tab.main .ability-tablesv2 table tbody .fields,
+.npc-sheetv2 .tab.attributes .ability-tablesv2 table tbody .fields,
+.lootable-sheetv2 .tab.main .ability-tablesv2 table tbody .fields,
+.lootable-sheetv2 .tab.attributes .ability-tablesv2 table tbody .fields,
+.merchant-sheetv2 .tab.main .ability-tablesv2 table tbody .fields,
+.merchant-sheetv2 .tab.attributes .ability-tablesv2 table tbody .fields {
   font-size: smaller;
 }
-.character-sheetv2 .tab.main .ability-tablesv2 th,
-.character-sheetv2 .tab.attributes .ability-tablesv2 th,
-.npc-sheetv2 .tab.main .ability-tablesv2 th,
-.npc-sheetv2 .tab.attributes .ability-tablesv2 th,
-.lootable-sheetv2 .tab.main .ability-tablesv2 th,
-.lootable-sheetv2 .tab.attributes .ability-tablesv2 th,
-.merchant-sheetv2 .tab.main .ability-tablesv2 th,
-.merchant-sheetv2 .tab.attributes .ability-tablesv2 th {
+.character-sheetv2 .tab.main .ability-tablesv2 table tbody th,
+.character-sheetv2 .tab.attributes .ability-tablesv2 table tbody th,
+.npc-sheetv2 .tab.main .ability-tablesv2 table tbody th,
+.npc-sheetv2 .tab.attributes .ability-tablesv2 table tbody th,
+.lootable-sheetv2 .tab.main .ability-tablesv2 table tbody th,
+.lootable-sheetv2 .tab.attributes .ability-tablesv2 table tbody th,
+.merchant-sheetv2 .tab.main .ability-tablesv2 table tbody th,
+.merchant-sheetv2 .tab.attributes .ability-tablesv2 table tbody th {
   padding: 0px;
   margin: 0px;
 }
-.character-sheetv2 .tab.main .ability-tablesv2 th .percent,
-.character-sheetv2 .tab.attributes .ability-tablesv2 th .percent,
-.npc-sheetv2 .tab.main .ability-tablesv2 th .percent,
-.npc-sheetv2 .tab.attributes .ability-tablesv2 th .percent,
-.lootable-sheetv2 .tab.main .ability-tablesv2 th .percent,
-.lootable-sheetv2 .tab.attributes .ability-tablesv2 th .percent,
-.merchant-sheetv2 .tab.main .ability-tablesv2 th .percent,
-.merchant-sheetv2 .tab.attributes .ability-tablesv2 th .percent {
-  width: 10%;
-}
-.character-sheetv2 .tab.main .ability-tablesv2 td,
-.character-sheetv2 .tab.attributes .ability-tablesv2 td,
-.npc-sheetv2 .tab.main .ability-tablesv2 td,
-.npc-sheetv2 .tab.attributes .ability-tablesv2 td,
-.lootable-sheetv2 .tab.main .ability-tablesv2 td,
-.lootable-sheetv2 .tab.attributes .ability-tablesv2 td,
-.merchant-sheetv2 .tab.main .ability-tablesv2 td,
-.merchant-sheetv2 .tab.attributes .ability-tablesv2 td {
+.character-sheetv2 .tab.main .ability-tablesv2 table tbody td,
+.character-sheetv2 .tab.attributes .ability-tablesv2 table tbody td,
+.npc-sheetv2 .tab.main .ability-tablesv2 table tbody td,
+.npc-sheetv2 .tab.attributes .ability-tablesv2 table tbody td,
+.lootable-sheetv2 .tab.main .ability-tablesv2 table tbody td,
+.lootable-sheetv2 .tab.attributes .ability-tablesv2 table tbody td,
+.merchant-sheetv2 .tab.main .ability-tablesv2 table tbody td,
+.merchant-sheetv2 .tab.attributes .ability-tablesv2 table tbody td {
   border: 1px groove black;
   border-bottom: none;
   padding: 0px;
   margin: 0px;
 }
-.character-sheetv2 .tab.main .ability-tablesv2 td input.percent,
-.character-sheetv2 .tab.attributes .ability-tablesv2 td input.percent,
-.npc-sheetv2 .tab.main .ability-tablesv2 td input.percent,
-.npc-sheetv2 .tab.attributes .ability-tablesv2 td input.percent,
-.lootable-sheetv2 .tab.main .ability-tablesv2 td input.percent,
-.lootable-sheetv2 .tab.attributes .ability-tablesv2 td input.percent,
-.merchant-sheetv2 .tab.main .ability-tablesv2 td input.percent,
-.merchant-sheetv2 .tab.attributes .ability-tablesv2 td input.percent {
+.character-sheetv2 .tab.main .ability-tablesv2 table tbody td input.percent,
+.character-sheetv2 .tab.attributes .ability-tablesv2 table tbody td input.percent,
+.npc-sheetv2 .tab.main .ability-tablesv2 table tbody td input.percent,
+.npc-sheetv2 .tab.attributes .ability-tablesv2 table tbody td input.percent,
+.lootable-sheetv2 .tab.main .ability-tablesv2 table tbody td input.percent,
+.lootable-sheetv2 .tab.attributes .ability-tablesv2 table tbody td input.percent,
+.merchant-sheetv2 .tab.main .ability-tablesv2 table tbody td input.percent,
+.merchant-sheetv2 .tab.attributes .ability-tablesv2 table tbody td input.percent {
   border: none;
-  border-bottom: 1px solid;
   font-weight: 200;
-  width: 40px;
+  height: 100%;
+  width: 100%;
   padding: 1px;
   text-align: center;
+  padding-bottom: 10px;
 }
-.character-sheetv2 .tab.main .ability-tablesv2 td .percent,
-.character-sheetv2 .tab.attributes .ability-tablesv2 td .percent,
-.npc-sheetv2 .tab.main .ability-tablesv2 td .percent,
-.npc-sheetv2 .tab.attributes .ability-tablesv2 td .percent,
-.lootable-sheetv2 .tab.main .ability-tablesv2 td .percent,
-.lootable-sheetv2 .tab.attributes .ability-tablesv2 td .percent,
-.merchant-sheetv2 .tab.main .ability-tablesv2 td .percent,
-.merchant-sheetv2 .tab.attributes .ability-tablesv2 td .percent {
+.character-sheetv2 .tab.main .ability-tablesv2 table tbody td .percent,
+.character-sheetv2 .tab.attributes .ability-tablesv2 table tbody td .percent,
+.npc-sheetv2 .tab.main .ability-tablesv2 table tbody td .percent,
+.npc-sheetv2 .tab.attributes .ability-tablesv2 table tbody td .percent,
+.lootable-sheetv2 .tab.main .ability-tablesv2 table tbody td .percent,
+.lootable-sheetv2 .tab.attributes .ability-tablesv2 table tbody td .percent,
+.merchant-sheetv2 .tab.main .ability-tablesv2 table tbody td .percent,
+.merchant-sheetv2 .tab.attributes .ability-tablesv2 table tbody td .percent {
   width: 10%;
 }
 .character-sheetv2 .weapon-block .noAmmoLeft,

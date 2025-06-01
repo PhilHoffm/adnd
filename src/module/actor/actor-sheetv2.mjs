@@ -43,13 +43,11 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         window: {
             icon: 'fas fa-dragon',
             title: 'ARS.actor.sheet.title',
-            // width: 580,
-            // height: 700,
             resizable: true,
             minimizable: false,
         },
         position: {
-            width: 600,
+            width: 650,
             height: 780,
             // width: 'auto',
             // height: 'auto',
@@ -179,10 +177,6 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
     async _onFirstRender(context, options) {
         console.log('ARSActorSheetV2 _onFirstRender', { context, options });
         await super._onFirstRender(context, options);
-
-        // const { width, height } = this.element.getBoundingClientRect();
-        // console.log('ARSActorSheetV2 _onFirstRender', { width, height });
-        // this.setPosition({ width, height });
 
         this.bulkItemSelection = [];
     }
