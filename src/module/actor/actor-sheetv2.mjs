@@ -44,7 +44,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
             icon: 'fas fa-dragon',
             title: 'ARS.actor.sheet.title',
             resizable: true,
-            minimizable: false,
+            minimizable: true,
         },
         position: {
             width: 650,

@@ -24,9 +24,13 @@ button.inline-control[data-action='createItem'] {
 .npc-sheetv2,
 .lootable-sheetv2,
 .merchant-sheetv2 {
-    z-index: 0;
-
-    /* #region generic collapsible system */
+    // Hide navbar when sheet is minimized
+    &.minimized {
+        .application-part.navbar,
+        nav.sheet-tabs.tabs.vertical[data-application-part='navbar'] {
+            display: none;
+        }
+    }
 
     .ars_clps {
         padding-left: 5px;
