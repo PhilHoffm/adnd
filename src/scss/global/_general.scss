@@ -215,6 +215,9 @@ legend {
     min-height: 3px;
     width: 100%;
     background-color: var(--ars_footer);
+    .theme-light & {
+        color: var(--ars_color_light);
+    }
 }
 
 // ARS switch container - a fancy checkbox

@@ -678,7 +678,10 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         const siblings = dropSource ? this.actor.items.filter((i) => i.id !== dropSource.id) : [];
 
         // Find the DOM element that received the drop
+        // Find the DOM element that received the drop
         const dropTarget = event.target.closest('[data-item-id]');
+        const inventoryList = event.target.closest('.item-list.inventory');
+        const isDropOutsideItems = inventoryList && !dropTarget;
 
         // Extract the target item ID from the DOM element
         const targetId = dropTarget?.dataset.itemId || null;
@@ -691,37 +694,61 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         // Determine if we're moving an item within the same actor or from elsewhere
         const isSameActor = data.actorId === this.actor.id;
 
+        const sourceItem = this.actor.items.get(data?.id);
         // Handle internal inventory management
         if (isSameActor) {
             // Internal inventory reorganization
             if (targetContainer) {
                 // Move an existing item into a container
-                const sourceItem = this.actor.items.get(data.id);
                 if (sourceItem) {
                     return this._moveItemToContainer(sourceItem, targetContainer);
+                }
+            } else if (isDropOutsideItems) {
+                // Handle drop outside any specific item but within inventory area
+                if (sourceItem) {
+                    // Determine if it should go to top or bottom based on drop position
+                    const inventoryRect = inventoryList.getBoundingClientRect();
+                    const dropY = event.clientY;
+                    const midPoint = inventoryRect.top + inventoryRect.height / 2;
+
+                    // Get all sortable items
+                    const sortableItems = this.actor.items.filter((i) => !i.containedIn);
+
+                    if (dropY < midPoint) {
+                        // Drop in top half - place at the beginning
+                        return this.actor.updateEmbeddedDocuments('Item', [
+                            {
+                                _id: sourceItem.id,
+                                sort: Math.min(...sortableItems.map((i) => i.sort)) - 10,
+                            },
+                        ]);
+                    } else {
+                        // Drop in bottom half - place at the end
+                        return this.actor.updateEmbeddedDocuments('Item', [
+                            {
+                                _id: sourceItem.id,
+                                sort: Math.max(...sortableItems.map((i) => i.sort)) + 10,
+                            },
+                        ]);
+                    }
                 }
             } else {
                 // Move an item from a container to the main inventory
                 const sourceItem = this.actor.items.get(data.id);
                 if (sourceItem && sourceItem.containedIn) {
                     return this._moveItemFromContainer(sourceItem);
+                } else if (target && sourceItem.id !== target.id) {
+                    // Reorder items within the inventory (place sourceItem before target)
+                    return this.actor.updateEmbeddedDocuments('Item', [
+                        {
+                            _id: sourceItem.id,
+                            sort: target.sort - 1, // Position just before the target
+                        },
+                    ]);
                 }
             }
-        } else {
-            // Handle external items being imported
-            if (targetContainer) {
-                // Add new item directly into a container
-                return this._createItemInContainer(item, targetContainer);
-            } else {
-                // Add new item to main inventory
-                return this._createItemInInventory(item);
-            }
         }
-
-        // Operation completed (reached when no specific handlers were triggered)
-        return true;
     }
-
     /**
      * Move an item to a container
      * @param {Item} item - The item to move

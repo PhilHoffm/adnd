@@ -202,6 +202,9 @@ legend {
   width: 100%;
   background-color: var(--ars_footer);
 }
+.theme-light .general-footer {
+  color: var(--ars_color_light);
+}
 
 .ars-switch {
   position: relative;

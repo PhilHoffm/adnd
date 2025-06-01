@@ -79,15 +79,16 @@
         config=@root.config}}
             {{/if}}
         {{/each}}
-    </div>
-    <div class="general-footer">
-        <div style="margin-top:1px" class="carried-weight actor-titles flexrow">
-            <div style="text-align:left;" data-tooltip="Weight allowance/carry">
-                {{localize "ARS.max"}} {{actor.maxWeight}}
-                {{ localize (concat "ARS.abilityFields.str.encumbrance." actor.encumbrance) }}
-            </div>
-            <div style="text-align:right;" data-tooltip="Carried weight total">
-                {{localize "ARS.total"}} {{actor.carriedweight}}
+
+        <div class="general-footer">
+            <div style="margin-top:1px" class="carried-weight actor-titles flexrow">
+                <div style="text-align:left;" data-tooltip="Weight allowance/carry">
+                    {{localize "ARS.max"}} {{actor.maxWeight}}
+                    {{ localize (concat "ARS.abilityFields.str.encumbrance." actor.encumbrance) }}
+                </div>
+                <div style="text-align:right;" data-tooltip="Carried weight total">
+                    {{localize "ARS.total"}} {{actor.carriedweight}}
+                </div>
             </div>
         </div>
     </div>
