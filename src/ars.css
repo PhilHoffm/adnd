@@ -3664,8 +3664,8 @@ th.npc-data-label {
 }
 
 body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 {
-  overflow-x: visible !important;
-  overflow-y: visible !important;
+  overflow-x: visible;
+  overflow-y: visible;
 }
 
 button.inline-control[data-action=createItem] {

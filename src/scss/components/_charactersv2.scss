@@ -3,11 +3,10 @@
 
 // Target all potential parent containers that might clip the navbar
 body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 {
-    // overflow: visible !important;
-    overflow-x: visible !important;
-    overflow-y: visible !important;
+    // overflow: visible;
+    overflow-x: visible;
+    overflow-y: visible;
 }
-
 button.inline-control[data-action='createItem'] {
     height: auto;
     width: auto;
@@ -249,13 +248,17 @@ button.inline-control[data-action='createItem'] {
                     var(--ars_hover_background_color) 100%
                 );
 
-                .theme-dark & {
-                    color: var(--ars_selected_button);
-                    background: var(--ars_background);
-                }
                 color: var(--ars_hover_color_text);
                 text-shadow: none;
                 transform: translateX(-5px);
+            }
+
+            .theme-dark & {
+                &.active,
+                &:hover {
+                    color: var(--ars_selected_button);
+                    background: var(--ars_background);
+                }
             }
         }
 
