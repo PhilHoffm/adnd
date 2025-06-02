@@ -53,9 +53,24 @@ H1, H2, H3, H4, H5, H6 {
   --ars_color_light: #fff;
   --ars_border_color_darktheme: #3f3f3f;
   --ars_border_color_lighttheme: #2a2e75;
+  --ars_contained_background_color_darktheme: rgb(90, 90, 90);
+  --ars_contained_background_alt_color_darktheme: rgb(110, 110, 110);
+  --ars_item_background_color_darktheme: rgba(35, 35, 35);
+  --ars_item_background_alt_color_darktheme: rgba(45, 45, 45);
+  --ars_contained_background_color_lighttheme: rgb(180, 180, 180);
+  --ars_contained_background_alt_color_lighttheme: rgb(160, 160, 160);
+  --ars_item_background_color_lighttheme: rgba(225, 225, 225);
+  --ars_item_background_alt_color_lighttheme: rgba(215, 215, 215);
+  --ars_background_editor_darktheme: rgb(85, 85, 85);
+  --ars_background_editor_lighttheme: rgb(255, 255, 255);
 }
 
 .theme-dark {
+  --ars_background_editor: var(--ars_background_editor_darktheme);
+  --ars_contained_background_color: var(--ars_contained_background_color_darktheme);
+  --ars_contained_background_alt_color: var(--ars_contained_background_alt_color_darktheme);
+  --ars_item_background_color: var(--ars_item_background_color_darktheme);
+  --ars_item_background_alt_color: var(--ars_item_background_alt_color_darktheme);
   --ars_border_color: var(--ars_border_color_darktheme);
   --ars_selected_button: var(--ars_selected_button_dark);
   --ars_header_theme: var(--ars_header_darktheme);
@@ -71,9 +86,15 @@ H1, H2, H3, H4, H5, H6 {
   --ars_hover_background_color: var(--table-row-color-highlight);
   --ars_color_primary: var(--color_text_primary);
   --ars_select_option_bg: var(--color-select-option-bg);
+  --ars_highlight_color: var(--ars_color_light);
 }
 
 .theme-light {
+  --ars_background_editor: var(--ars_background_editor_lighttheme);
+  --ars_contained_background_color: var(--ars_contained_background_color_lighttheme);
+  --ars_contained_background_alt_color: var(--ars_contained_background_alt_color_lighttheme);
+  --ars_item_background_color: var(--ars_item_background_color_lighttheme);
+  --ars_item_background_alt_color: var(--ars_item_background_alt_color_lighttheme);
   --ars_border_color: var(--ars_border_color_lighttheme);
   --ars_header_theme: var(--ars_header_lighttheme);
   --ars_header_theme_lightend: var(--ars_header_lighttheme_lightend);
@@ -89,6 +110,7 @@ H1, H2, H3, H4, H5, H6 {
   --ars_hover_background_color: var(--table-row-color-highlight);
   --ars_color_primary: var(--color_text_primary);
   --ars_select_option_bg: var(--color-select-option-bg);
+  --ars_highlight_color: var(--ars_color_dark);
 }
 
 .fa-plus,
@@ -1806,13 +1828,14 @@ div.action-resource-trunc > select {
 }
 
 .editor.prosemirror {
-  background-color: white;
+  background-color: var(--ars_background_editor);
 }
 
 .editor-container {
   height: 100%;
   margin: 5px;
   min-height: 300px;
+  background-color: var(--ars_background_editor);
 }
 
 .editor {
@@ -1977,13 +2000,13 @@ input.resource-percent {
   background: #23221d;
   background-color: #23221d;
 }
-.item-titles .inventory li:nth-of-type(odd),
-.item-list .inventory li:nth-of-type(odd) {
-  background-color: red !important;
+.item-titles li:nth-of-type(odd),
+.item-list li:nth-of-type(odd) {
+  background-color: var(--ars_item_background_color);
 }
-.item-titles .inventory li:nth-of-type(even),
-.item-list .inventory li:nth-of-type(even) {
-  background-color: blue !important;
+.item-titles li:nth-of-type(even),
+.item-list li:nth-of-type(even) {
+  background-color: var(--ars_item_background_alt_color);
 }
 .item-titles .item-container-collapsed,
 .item-list .item-container-collapsed {
@@ -2023,11 +2046,11 @@ input.resource-percent {
 }
 .item-titles .in-container li:nth-of-type(odd),
 .item-list .in-container li:nth-of-type(odd) {
-  background-color: rgb(179, 179, 179);
+  background-color: var(--ars_contained_background_color);
 }
 .item-titles .in-container li:nth-of-type(even),
 .item-list .in-container li:nth-of-type(even) {
-  background-color: rgb(172, 172, 172);
+  background-color: var(--ars_contained_background_alt_color);
 }
 .item-titles .in-container li:first-of-type::before,
 .item-list .in-container li:first-of-type::before {
@@ -4971,12 +4994,17 @@ button.inline-control[data-action=createItem]:hover {
 .merchant-sheetv2 .item-list .text-trunc.target-info {
   text-align: center;
 }
+.character-sheetv2 .item-list .daily-provisions-rest,
+.npc-sheetv2 .item-list .daily-provisions-rest,
+.lootable-sheetv2 .item-list .daily-provisions-rest,
+.merchant-sheetv2 .item-list .daily-provisions-rest {
+  padding: 2px;
+}
 .character-sheetv2 .item-location-controls,
 .npc-sheetv2 .item-location-controls,
 .lootable-sheetv2 .item-location-controls,
 .merchant-sheetv2 .item-location-controls {
-  color: #000;
-  /* Initial color of the icon */
+  color: var(--ars_highlight_color);
   transition: transform 0.3s ease, color 0.3s ease;
 }
 .character-sheetv2 .item-location-controls:hover,

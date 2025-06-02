@@ -853,10 +853,16 @@ button.inline-control[data-action='createItem'] {
         .text-trunc.target-info {
             text-align: center;
         }
+
+        // visuals for provisions. The bar starts to change color as quantity gets less than 7
+        .daily-provisions-rest {
+            padding: 2px;
+        }
     }
     .item-location-controls {
         // font-size: 24px; /* Initial size of the icon */
-        color: #000; /* Initial color of the icon */
+        // color: #000; /* Initial color of the icon */
+        color: var(--ars_highlight_color);
         transition: transform 0.3s ease, color 0.3s ease;
     }
     .item-location-controls:hover {

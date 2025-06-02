@@ -41,9 +41,30 @@
 
     --ars_border_color_darktheme: #3f3f3f;
     --ars_border_color_lighttheme: #2a2e75;
+
+    --ars_contained_background_color_darktheme: rgb(90, 90, 90);
+    --ars_contained_background_alt_color_darktheme: rgb(110, 110, 110);
+
+    --ars_item_background_color_darktheme: rgba(35, 35, 35);
+    --ars_item_background_alt_color_darktheme: rgba(45, 45, 45);
+
+    --ars_contained_background_color_lighttheme: rgb(180, 180, 180);
+    --ars_contained_background_alt_color_lighttheme: rgb(160, 160, 160);
+
+    --ars_item_background_color_lighttheme: rgba(225, 225, 225);
+    --ars_item_background_alt_color_lighttheme: rgba(215, 215, 215);
+
+    --ars_background_editor_darktheme: rgb(85, 85, 85);
+    --ars_background_editor_lighttheme: rgb(255, 255, 255);
 }
 
 .theme-dark {
+    --ars_background_editor: var(--ars_background_editor_darktheme);
+    --ars_contained_background_color: var(--ars_contained_background_color_darktheme);
+    --ars_contained_background_alt_color: var(--ars_contained_background_alt_color_darktheme);
+    --ars_item_background_color: var(--ars_item_background_color_darktheme);
+    --ars_item_background_alt_color: var(--ars_item_background_alt_color_darktheme);
+
     --ars_border_color: var(--ars_border_color_darktheme);
     --ars_selected_button: var(--ars_selected_button_dark);
     --ars_header_theme: var(--ars_header_darktheme);
@@ -60,8 +81,15 @@
     --ars_hover_background_color: var(--table-row-color-highlight);
     --ars_color_primary: var(--color_text_primary);
     --ars_select_option_bg: var(--color-select-option-bg);
+    --ars_highlight_color: var(--ars_color_light);
 }
 .theme-light {
+    --ars_background_editor: var(--ars_background_editor_lighttheme);
+    --ars_contained_background_color: var(--ars_contained_background_color_lighttheme);
+    --ars_contained_background_alt_color: var(--ars_contained_background_alt_color_lighttheme);
+    --ars_item_background_color: var(--ars_item_background_color_lighttheme);
+    --ars_item_background_alt_color: var(--ars_item_background_alt_color_lighttheme);
+
     --ars_border_color: var(--ars_border_color_lighttheme);
     --ars_header_theme: var(--ars_header_lighttheme);
     --ars_header_theme_lightend: var(--ars_header_lighttheme_lightend);
@@ -78,6 +106,7 @@
     --ars_hover_background_color: var(--table-row-color-highlight);
     --ars_color_primary: var(--color_text_primary);
     --ars_select_option_bg: var(--color-select-option-bg);
+    --ars_highlight_color: var(--ars_color_dark);
 }
 
 .fa-plus,

@@ -96,12 +96,13 @@
 
 //prosemirror editor settings
 .editor.prosemirror {
-    background-color: white;
+    background-color: var(--ars_background_editor);
 }
 .editor-container {
     height: 100%;
     margin: 5px;
     min-height: 300px;
+    background-color: var(--ars_background_editor);
 }
 
 //tinyMCE editor settings
