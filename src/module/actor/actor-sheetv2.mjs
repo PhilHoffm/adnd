@@ -174,9 +174,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
     }
 
     async _onFirstRender(context, options) {
-        console.log('ARSActorSheetV2 _onFirstRender', { context, options });
         await super._onFirstRender(context, options);
-
         this.bulkItemSelection = [];
     }
 
@@ -500,10 +498,18 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         utilitiesManager.initInfoTooltips(rootElement);
     }
 
-    // Wrapper to the actual itemChatRoll
+    /**
+     * Processes an item chat roll by delegating to SheetEvents handler
+     * Serves as a wrapper to provide consistent access to the item chat roll functionality
+     *
+     * @param {Event} event - The triggering event
+     * @param {string|undefined} parentAppId - Optional ID of a parent application
+     * @returns {Promise|void} - The result of the SheetEvents.itemChatRoll call
+     */
     _itemChatRoll(event, parentAppId = undefined) {
         SheetEvents.itemChatRoll(this, event, parentAppId);
     }
+
     /**
      * Initialize all collapsible containers in the sheet
      * @param {HTMLElement|JQuery} element - The sheet's root element
