@@ -48,7 +48,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         },
         position: {
             width: 630,
-            height: 825,
+            height: 890,
             // width: 'auto',
             // height: 'auto',
         },
