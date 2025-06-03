@@ -26,7 +26,6 @@ import * as HelperContext from './sheet/sheet-context.mjs';
 import { InventoryHelpers } from './sheet/sheet-inventory.mjs';
 import { SpellHelpers } from './sheet/sheet-spells.mjs';
 import { PsionicsHelpers } from './sheet/sheet-psionics.mjs';
-import { SheetUtils } from './sheet/sheet-utils.mjs';
 import { ProvisionHelpers } from './sheet/sheet-provisions.mjs';
 import * as SheetEvents from './sheet/sheet-events.mjs';
 
@@ -250,7 +249,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         // Use native DOM element directly instead of jQuery
         const rootElement = this.element;
 
-        SheetUtils.disableOverriddenFields(rootElement, this.actor);
+        ActorHelperUtils.disableOverriddenFields(rootElement, this.actor);
         InventoryHelpers.attachDragHandlers(this, rootElement);
 
         // This handles most of the common event registrations
@@ -501,6 +500,10 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         utilitiesManager.initInfoTooltips(rootElement);
     }
 
+    // Wrapper to the actual itemChatRoll
+    _itemChatRoll(event, parentAppId = undefined) {
+        SheetEvents.itemChatRoll(this, event, parentAppId);
+    }
     /**
      * Initialize all collapsible containers in the sheet
      * @param {HTMLElement|JQuery} element - The sheet's root element

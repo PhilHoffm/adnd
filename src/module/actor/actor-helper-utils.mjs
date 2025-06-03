@@ -485,4 +485,20 @@ export const ActorHelperUtils = {
             await this._updateFromClasses(actor, level, levelIndex, sourceClass);
         }
     },
+
+    /**
+     * Disable any fields that are overridden by active effects and display an informative tooltip.
+     * @param {HTMLElement} rootElement  The sheet's rendered HTML element.
+     * @param {Actor} actor  The actor instance.
+     */
+    disableOverriddenFields(rootElement, actor) {
+        for (const [key, value] of Object.entries(foundry.utils.flattenObject(actor.overrides))) {
+            const controls = rootElement.querySelectorAll(`input[name="${key}"], select[name="${key}"]`);
+            controls.forEach((control) => {
+                control.classList.add('glow-box');
+                control.disabled = true;
+                control.setAttribute('data-tooltip', 'ARS.ActiveEffectOverrideWarning');
+            });
+        }
+    },
 };

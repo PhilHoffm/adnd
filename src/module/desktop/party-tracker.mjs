@@ -83,7 +83,7 @@ export class PartyTracker extends HandlebarsApplicationMixin(ApplicationV2) {
         partyMembers.forEach((member) => {
             const actor = game.actors.get(member.id);
             if (actor) {
-                actor.apps[this.appId] = this;
+                actor.apps[this.id] = this;
                 membersMap.set(member.id, actor);
             }
         });
@@ -474,7 +474,7 @@ export class PartyTracker extends HandlebarsApplicationMixin(ApplicationV2) {
     async _addMember(actor) {
         console.log('party.js _addMember', { actor });
         game.party.members.set(actor.id, actor);
-        actor.apps[this.appId] = this;
+        actor.apps[this.id] = this;
         await this.setMembers();
         await this.addLogEntry(`Added ${actor.name} to Party-Tracker`);
     }
