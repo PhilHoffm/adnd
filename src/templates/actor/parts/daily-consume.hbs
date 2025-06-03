@@ -43,10 +43,11 @@
                                     class="fas fa-trash"></i></a>
                         </div>
                     </li>
+                    <!-- Fix for food section progress bar -->
                     <div id="progress-container" class="item-quantity-bar-container">
                         <div class="item-quantity-bar" id="progress-bar"
-                            style="{{progressBar actor.dailyprovisions.food.system.quantity 7}}"
-                            {{actor.dailyprovisions.food.system.quantity}} </div>
+                            style="{{progressBar actor.dailyprovisions.food.system.quantity 7}}">
+                            {{actor.dailyprovisions.food.system.quantity}}
                         </div>
                     </div>
                 {{else}}
@@ -75,10 +76,11 @@
                                     class="fas fa-trash"></i></a>
                         </div>
                     </li>
+                    <!-- Fix for water section progress bar -->
                     <div id="progress-container" class="item-quantity-bar-container">
                         <div class="item-quantity-bar" id="progress-bar"
-                            style="{{progressBar actor.dailyprovisions.water.system.quantity 7}}"
-                            {{actor.dailyprovisions.water.system.quantity}} </div>
+                            style="{{progressBar actor.dailyprovisions.water.system.quantity 7}}">
+                            {{actor.dailyprovisions.water.system.quantity}}
                         </div>
                     </div>
                 {{else}}
@@ -89,7 +91,9 @@
                                 <i class="fas fa-beer"></i>
                             </a>
                         </div>
+                    </div>
                 {{/if}}
             </div>
         </div>
     </div>
+</div>
