@@ -122,6 +122,9 @@ button.inline-control[data-action='createItem'] {
             margin: 0;
             gap: 0;
             min-height: 2.5rem; // Set explicit height for the navbar
+            border-radius: 8px;
+
+            background: linear-gradient(to left, var(--ars_header_theme_lightend) 40%, var(--ars_header_theme) 100%);
 
             a[data-action='tab'] {
                 display: flex;
@@ -130,33 +133,16 @@ button.inline-control[data-action='createItem'] {
                 align-items: center;
                 position: relative; // Create positioning context
                 transition: all 250ms ease;
-                color: var(--text-color);
-                background-color: var(--ars_item_background_color);
-                .theme-light & {
-                    background-color: var(--ars_contained_background_color_darktheme);
-                }
+                color: var(--ars_bright_text_secondary);
                 padding: 0;
                 margin: 0;
                 height: 100%; // Fill parent height
                 min-height: 2.5rem; // Ensure minimum height
 
-                // Add border radius to first tab's left side
-                &:first-child {
-                    border-top-left-radius: 8px;
-                    border-bottom-left-radius: 8px;
-                }
-
-                // Add border radius to last tab's right side
-                &:last-child {
-                    border-top-right-radius: 8px;
-                    border-bottom-right-radius: 8px;
-                }
 
                 span {
-                    color: var(--ars_highlight_color);
-                    .theme-light & {
-                        color: var(--ars_highlight);
-                    }
+                    color: var(--ars_bright_text);
+
                     position: absolute;
                     z-index: 10;
                     font-size: 1em;
@@ -164,17 +150,17 @@ button.inline-control[data-action='createItem'] {
                     text-align: center;
                     width: 100%;
                     text-shadow: 3px 0 3px rgba(0, 0, 0, 1);
-                    top: 50%; // This is correct
+                    top: 50%;
                     left: 0;
-                    transform: translateY(-50%); // This is correct
+                    transform: translateY(-50%);
                     pointer-events: none;
                 }
 
                 i {
+                    // filter: brightness(1.2);
                     position: absolute;
                     z-index: 1;
                     font-size: 2em;
-                    opacity: 0.7;
                     top: 50%;
                     left: 50%;
                     transform: translate(-50%, -50%);
@@ -187,18 +173,26 @@ button.inline-control[data-action='createItem'] {
 
                 &.active,
                 &:hover {
-                    background-color: var(--ars_item_background_alt_color);
-                    .theme-light & {
-                        background-color: var(--ars_contained_background_alt_color_darktheme);
+                    position: relative;
+
+                    &::after {
+                        content: '';
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        right: 0;
+                        bottom: 0;
+                        background-color: rgba(255, 255, 255, 0.15);
+                        pointer-events: none;
+                        z-index: 0;
                     }
 
                     span {
                         display: none;
                     }
                     i {
-                        opacity: 1;
-                        filter: brightness(1.2);
-                        color: var(--ars_hover_color_text);
+                        filter: brightness(2);
+                        color: var(--ars_bright_text);
                         transition: transform 400ms ease, opacity 250ms ease, color 250ms ease;
                         transform: translate(-50%, -50%) translateY(2px) scale(1.02); // Keep same transform origin
                     }

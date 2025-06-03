@@ -63,6 +63,8 @@ H1, H2, H3, H4, H5, H6 {
   --ars_item_background_alt_color_lighttheme: rgba(215, 215, 215);
   --ars_background_editor_darktheme: rgb(85, 85, 85);
   --ars_background_editor_lighttheme: rgb(255, 255, 255);
+  --ars_bright_text: white;
+  --ars_bright_text_secondary: rgb(200, 200, 200);
 }
 
 .theme-dark {
@@ -3809,6 +3811,8 @@ button.inline-control[data-action=createItem]:hover {
   margin: 0;
   gap: 0;
   min-height: 2.5rem;
+  border-radius: 8px;
+  background: linear-gradient(to left, var(--ars_header_theme_lightend) 40%, var(--ars_header_theme) 100%);
 }
 .character-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab],
 .npc-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab],
@@ -3820,38 +3824,17 @@ button.inline-control[data-action=createItem]:hover {
   align-items: center;
   position: relative;
   transition: all 250ms ease;
-  color: var(--text-color);
-  background-color: var(--ars_item_background_color);
+  color: var(--ars_bright_text_secondary);
   padding: 0;
   margin: 0;
   height: 100%;
   min-height: 2.5rem;
 }
-.theme-light .character-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab],
-.theme-light .npc-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab],
-.theme-light .lootable-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab],
-.theme-light .merchant-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] {
-  background-color: var(--ars_contained_background_color_darktheme);
-}
-.character-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:first-child,
-.npc-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:first-child,
-.lootable-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:first-child,
-.merchant-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:first-child {
-  border-top-left-radius: 8px;
-  border-bottom-left-radius: 8px;
-}
-.character-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:last-child,
-.npc-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:last-child,
-.lootable-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:last-child,
-.merchant-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:last-child {
-  border-top-right-radius: 8px;
-  border-bottom-right-radius: 8px;
-}
 .character-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] span,
 .npc-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] span,
 .lootable-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] span,
 .merchant-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] span {
-  color: var(--ars_highlight_color);
+  color: var(--ars_bright_text);
   position: absolute;
   z-index: 10;
   font-size: 1em;
@@ -3864,12 +3847,6 @@ button.inline-control[data-action=createItem]:hover {
   transform: translateY(-50%);
   pointer-events: none;
 }
-.theme-light .character-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] span,
-.theme-light .npc-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] span,
-.theme-light .lootable-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] span,
-.theme-light .merchant-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] span {
-  color: var(--ars_highlight);
-}
 .character-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] i,
 .npc-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] i,
 .lootable-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] i,
@@ -3877,7 +3854,6 @@ button.inline-control[data-action=createItem]:hover {
   position: absolute;
   z-index: 1;
   font-size: 2em;
-  opacity: 0.7;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
@@ -3894,16 +3870,24 @@ button.inline-control[data-action=createItem]:hover {
 .lootable-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover,
 .merchant-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active,
 .merchant-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover {
-  background-color: var(--ars_item_background_alt_color);
+  position: relative;
 }
-.theme-light .character-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active, .theme-light .character-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover,
-.theme-light .npc-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active,
-.theme-light .npc-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover,
-.theme-light .lootable-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active,
-.theme-light .lootable-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover,
-.theme-light .merchant-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active,
-.theme-light .merchant-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover {
-  background-color: var(--ars_contained_background_alt_color_darktheme);
+.character-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active::after, .character-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover::after,
+.npc-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active::after,
+.npc-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover::after,
+.lootable-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active::after,
+.lootable-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover::after,
+.merchant-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active::after,
+.merchant-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.15);
+  pointer-events: none;
+  z-index: 0;
 }
 .character-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active span, .character-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover span,
 .npc-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active span,
@@ -3921,9 +3905,8 @@ button.inline-control[data-action=createItem]:hover {
 .lootable-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover i,
 .merchant-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active i,
 .merchant-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover i {
-  opacity: 1;
-  filter: brightness(1.2);
-  color: var(--ars_hover_color_text);
+  filter: brightness(2);
+  color: var(--ars_bright_text);
   transition: transform 400ms ease, opacity 250ms ease, color 250ms ease;
   transform: translate(-50%, -50%) translateY(2px) scale(1.02);
 }
