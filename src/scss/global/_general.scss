@@ -233,6 +233,7 @@ legend {
     margin: 3px 0 3px 0;
     padding-left: 6px;
     border-radius: 5px;
+    width: 100%;
 
     background: linear-gradient(to left, var(--ars_subheader_theme_lightend) 10%, var(--ars_subheader_theme) 100%);
     .theme-dark & {
@@ -537,11 +538,10 @@ option[value='pspattack'],
 #progress-container {
     display: block;
     width: 100%;
+    padding: 1px;
     height: 12px;
     background-color: white;
     border-radius: 42px;
-    padding: 1px;
-    padding-right: 1px;
     box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.2);
 }
 

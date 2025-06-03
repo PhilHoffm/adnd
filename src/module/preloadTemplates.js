@@ -1,7 +1,7 @@
 export const preloadTemplates = async function () {
     const templatePaths = [
         //generic
-        'systems/ars/templates/generic/tab-navigation.hbs',
+        // 'systems/ars/templates/generic/tab-navigation.hbs',
 
         //Character Sheets
 
@@ -108,7 +108,7 @@ export const preloadTemplates = async function () {
         'systems/ars/templates/apps/item-browser.hbs',
         'systems/ars/templates/apps/changelog-view.hbs',
         'systems/ars/templates/apps/import-sheet.hbs',
-        'systems/ars/templates/apps/party-tracker.hbs',
+        // 'systems/ars/templates/apps/party-tracker.hbs',
         'systems/ars/templates/apps/party-dialog-addmember.hbs',
         'systems/ars/templates/apps/party-sheet-cards.hbs',
     ];

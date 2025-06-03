@@ -2,11 +2,26 @@
 // Add this to ensure the navbar isn't clipped
 
 // Target all potential parent containers that might clip the navbar
-body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 {
-    // overflow: visible;
-    overflow-x: visible;
-    overflow-y: visible;
-}
+// body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 {
+// body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2,
+// body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 .window-content
+// body.vtt.game.system-ars
+//     .application.sheet.ars.sheetv2.actorv2.actor-sheetv2
+//     .window-content
+//     > *
+//     body.vtt.game.system-ars
+//     .application.sheet.ars.sheetv2.actorv2.actor-sheetv2
+//     .window-content.character-sheetv2-content,
+// body.vtt.game.system-ars .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 .window-content.character-sheetv2-content > *
+// .application.sheet.ars.sheetv2.actorv2.actor-sheetv2 {
+//     // overflow: visible;
+//     overflow-x: visible;
+//     overflow-y: visible;
+
+//     section {
+//         overflow: hidden;
+//     }
+// }
 button.inline-control[data-action='createItem'] {
     height: auto;
     width: auto;
@@ -63,6 +78,16 @@ button.inline-control[data-action='createItem'] {
         margin-bottom: 0.2rem;
         background: rgba(255, 255, 255, 0.03);
 
+        .character-browser-director {
+            button.inline-control {
+                padding: 2px 5px;
+                line-height: 1.2;
+                width: 100%;
+                text-align: left;
+                display: block;
+            }
+        }
+
         [data-application-part='main'],
         [data-application-part='combat'],
         [data-application-part='psionics'],
@@ -83,19 +108,102 @@ button.inline-control[data-action='createItem'] {
             }
         }
 
-        .character-browser-director {
-            button.inline-control {
-                // font-size: 0.85em; /* Reduce font size */
-                padding: 2px 5px; /* Add some padding for better appearance */
-                line-height: 1.2; /* Adjust line height for better vertical alignment */
-                width: 100%; /* Make button fill the full width of its container */
-                text-align: left; /* Align text to the left for better appearance */
-                display: block; /* Ensure button takes up the full width */
-            }
-        }
+        // navbar styling
+        nav.sheet-tabs.tabs[data-application-part='navbar'] {
+            // Tab styling
+            border: none;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            width: 100%;
+            pointer-events: auto;
+            cursor: pointer;
+            padding: 0;
+            margin: 0;
+            gap: 0;
+            min-height: 2.5rem; // Set explicit height for the navbar
 
-        .tab {
-            padding: 0 5px;
+            a[data-action='tab'] {
+                display: flex;
+                flex: 1;
+                justify-content: center;
+                align-items: center;
+                position: relative; // Create positioning context
+                transition: all 250ms ease;
+                color: var(--text-color);
+                background-color: var(--ars_item_background_color);
+                .theme-light & {
+                    background-color: var(--ars_contained_background_color_darktheme);
+                }
+                padding: 0;
+                margin: 0;
+                height: 100%; // Fill parent height
+                min-height: 2.5rem; // Ensure minimum height
+
+                // Add border radius to first tab's left side
+                &:first-child {
+                    border-top-left-radius: 8px;
+                    border-bottom-left-radius: 8px;
+                }
+
+                // Add border radius to last tab's right side
+                &:last-child {
+                    border-top-right-radius: 8px;
+                    border-bottom-right-radius: 8px;
+                }
+
+                span {
+                    color: var(--ars_highlight_color);
+                    .theme-light & {
+                        color: var(--ars_highlight);
+                    }
+                    position: absolute;
+                    z-index: 10;
+                    font-size: 1em;
+                    font-weight: bold;
+                    text-align: center;
+                    width: 100%;
+                    text-shadow: 3px 0 3px rgba(0, 0, 0, 1);
+                    top: 50%; // This is correct
+                    left: 0;
+                    transform: translateY(-50%); // This is correct
+                    pointer-events: none;
+                }
+
+                i {
+                    position: absolute;
+                    z-index: 1;
+                    font-size: 2em;
+                    opacity: 0.7;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    width: 100%;
+                    height: 100%;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                }
+
+                &.active,
+                &:hover {
+                    background-color: var(--ars_item_background_alt_color);
+                    .theme-light & {
+                        background-color: var(--ars_contained_background_alt_color_darktheme);
+                    }
+
+                    span {
+                        display: none;
+                    }
+                    i {
+                        opacity: 1;
+                        filter: brightness(1.2);
+                        color: var(--ars_hover_color_text);
+                        transition: transform 400ms ease, opacity 250ms ease, color 250ms ease;
+                        transform: translate(-50%, -50%) translateY(2px) scale(1.02); // Keep same transform origin
+                    }
+                }
+            }
         }
 
         .general-header .fas.fa-plus,
@@ -128,143 +236,6 @@ button.inline-control[data-action='createItem'] {
         .item-row-selection-highlight {
             background-color: rgba(0, 128, 255, 0.2);
             box-shadow: 0 0 0 1px #0080ff;
-        }
-
-        &.active {
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            background: rgba(255, 255, 255, 0.05);
-        } // Additional styling for each tab type
-        &.main {
-            background-color: rgba(255, 255, 255, 0.04);
-        }
-
-        &.combat {
-            background-color: rgba(255, 255, 255, 0.05);
-        }
-
-        &.spells {
-            background-color: rgba(230, 230, 255, 0.05);
-        }
-
-        &.psionics {
-            background-color: rgba(240, 230, 255, 0.05);
-        }
-
-        &.effects {
-            background-color: rgba(255, 230, 230, 0.05);
-        }
-
-        &.items {
-            background-color: rgba(230, 255, 230, 0.05);
-        }
-
-        &.proficiencies {
-            background-color: rgba(255, 255, 230, 0.05);
-        }
-
-        &.details {
-            background-color: rgba(230, 240, 255, 0.05);
-        }
-
-        &.description {
-            background-color: rgba(240, 255, 240, 0.05);
-        }
-    }
-    /* #endregion */
-
-    // Position navbar outside of the window
-    .application-part.navbar,
-    nav.sheet-tabs.tabs.vertical[data-application-part='navbar'] {
-        position: absolute;
-        left: 100%; // Position at the right edge of the window
-        top: 2rem;
-        width: 2rem;
-        height: auto; // Allow it to size based on content
-        pointer-events: auto; // Make sure it's clickable
-        display: flex;
-        flex-direction: column;
-        gap: 0.2rem;
-        cursor: pointer; // Ensure the cursor indicates it's clickable
-
-        // Tab styling
-        [data-tab] {
-            font-size: 1.5em;
-            border: none;
-            width: 100%;
-            height: 2rem;
-            position: relative;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            border-radius: 0 8px 8px 0;
-            transition: all 250ms ease;
-            box-shadow: 2px 0 4px rgba(0, 0, 0, 0.3);
-            color: var(--text-color);
-            // outline: 2px solid goldenrod;
-            // color: var(--ars_hover_text_color);
-            background-color: var(--ars_background);
-
-            &.active,
-            &:hover {
-                $border-grey: rgb(153, 153, 153);
-                $background-select: rgb(0, 0, 0);
-                $background-select-op: rgba(0, 0, 0, 0.4);
-
-                // Solid right border
-                border-right: 2px solid $border-grey;
-                border-left: none;
-
-                // Fading top border using gradient
-                border-top: none;
-                border-bottom: none;
-
-                // Create fading border effect with pseudo-elements
-                position: relative;
-
-                &::before {
-                    content: '';
-                    position: absolute;
-                    top: 0;
-                    left: 0;
-                    right: 0;
-                    height: 2px;
-                    background: linear-gradient(to right, transparent 0%, $border-grey 15%, $border-grey 100%);
-                }
-
-                &::after {
-                    content: '';
-                    position: absolute;
-                    bottom: 0;
-                    left: 0;
-                    right: 0;
-                    height: 2px;
-                    background: linear-gradient(to right, transparent 0%, $border-grey 15%, $border-grey 100%);
-                }
-
-                background: linear-gradient(
-                    to right,
-                    transparent 0%,
-                    var(--ars_hover_background_color) 8%,
-                    var(--ars_hover_background_color) 100%
-                );
-
-                color: var(--ars_hover_color_text);
-                text-shadow: none;
-                transform: translateX(-5px);
-            }
-
-            .theme-dark & {
-                &.active,
-                &:hover {
-                    color: var(--ars_selected_button);
-                    background: var(--ars_background);
-                }
-            }
-        }
-
-        // I dont know why but for whatever reason the top tab has a spacing issue and this corrects.
-        [data-tab='main'] {
-            padding-top: 0.7rem;
         }
     }
 
