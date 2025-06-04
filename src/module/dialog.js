@@ -4,6 +4,32 @@ import * as utilitiesManager from './utilities.js';
 import * as debug from './debug.js';
 
 /**
+ * Registers dialog queries for remote calls between users in Foundry VTT.
+ * This function configures handlers for specific types of dialog interactions
+ * that can be triggered remotely by other users or the system.
+ *
+ * Currently registers:
+ * - 'readycheck': Displays a ready check dialog that asks users if they are ready
+ *   with "Ready" and "Not Ready" buttons, and plays a notification sound.
+ *
+ * Usage example:
+ * const result = await game.user.query('readycheck', { question, title }, { timeout });
+ *
+ * await game.user.query("readycheck", {question: "Are you ready to begin?", title: "Combat Starting"})
+ *
+ * Can be extended to register additional remote dialog handlers as needed.
+ */
+export function registerDialogQueries() {
+    // Register dialog queries for remote calls
+
+    //TESTING
+    // await game.user.query("CONFIRM",{'question':'Duh...?','title':'Well?'},{timeout:5000})
+    // CONFIG.queries['CONFIRM'] = dialogManager.confirmRemote;
+
+    CONFIG.queries['readycheck'] = dialogManager.readyCheckRemote;
+}
+
+/**
  * prompt dialog for a quantity of something
  * @param {*} mincount
  * @param {*} maxcount

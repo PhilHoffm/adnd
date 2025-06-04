@@ -409,10 +409,8 @@ Hooks.once('init', async function () {
 
     Enrichers.registerCustomEnrichers();
 
-    //TESTING
-    // await game.user.query("CONFIRM",{'question':'Duh...?','title':'Well?'},{timeout:5000})
-    CONFIG.queries['CONFIRM'] = dialogManager.confirmRemote;
-    CONFIG.queries['readycheck'] = dialogManager.readyCheckRemote;
+    // Register the Config/Dialog Queries
+    dialogManager.registerDialogQueries();
 });
 
 initHooks.default();
