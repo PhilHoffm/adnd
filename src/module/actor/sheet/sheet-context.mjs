@@ -66,6 +66,7 @@ export async function prepareContext(sheet, options) {
         isPC: sheet.actor.type === 'character',
         cssClass: sheet.actor.owner ? 'editable' : 'locked',
         owner: sheet.actor.isOwner,
+        isOwner: sheet.actor.isOwner,
         editable: sheet.isEditable,
         config: CONFIG.ARS,
         const: foundry.utils.getProperty(globalThis, 'CONST') || {},

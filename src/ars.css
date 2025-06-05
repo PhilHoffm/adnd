@@ -4248,13 +4248,13 @@ button.inline-control[data-action=createItem]:hover {
 .npc-sheetv2 .npc-data-blockv2 div.flex-row:nth-of-type(odd),
 .lootable-sheetv2 .npc-data-blockv2 div.flex-row:nth-of-type(odd),
 .merchant-sheetv2 .npc-data-blockv2 div.flex-row:nth-of-type(odd) {
-  background-color: rgba(223, 223, 223, 0.712);
+  background-color: var(--ars_item_background_color);
 }
 .character-sheetv2 .npc-data-blockv2 div.flex-row:nth-of-type(even),
 .npc-sheetv2 .npc-data-blockv2 div.flex-row:nth-of-type(even),
 .lootable-sheetv2 .npc-data-blockv2 div.flex-row:nth-of-type(even),
 .merchant-sheetv2 .npc-data-blockv2 div.flex-row:nth-of-type(even) {
-  background-color: rgba(201, 201, 198, 0.76);
+  background-color: var(--ars_item_background_alt_color);
 }
 .character-sheetv2 .npc-data-blockv2 .flex-row,
 .npc-sheetv2 .npc-data-blockv2 .flex-row,

@@ -305,11 +305,11 @@ button.inline-control[data-action='createItem'] {
         }
 
         div.flex-row:nth-of-type(odd) {
-            background-color: $item-background-color;
+            background-color: var(--ars_item_background_color);
         }
 
         div.flex-row:nth-of-type(even) {
-            background-color: $item-background-alt-color;
+            background-color: var(--ars_item_background_alt_color);
         }
 
         .flex-row {

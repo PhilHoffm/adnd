@@ -9,8 +9,8 @@ import { npc } from '../data-models/_models.js';
 
 export class ARSNPCSheetV2 extends ARSActorSheetV2 {
     static DEFAULT_OPTIONS = {
+        ...super.DEFAULT_OPTIONS,
         classes: ['npc-sheetv2'],
-
         window: {
             title: 'ARS.sheet.actor.npc',
             resizable: true,
@@ -21,18 +21,17 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
             width: 625,
             height: 755,
         },
+        actions: {},
     };
 
     static PARTS = {
         ...super.PARTS,
-        // body: { template: 'systems/ars/templates/actor/npc-sheet.hbs' },
-        // navbar: { template: 'systems/ars/templates/actor/parts/tab-navigation.hbs' },
         header: { template: 'systems/ars/templates/actor/npc-header-sheetv2.hbs' },
         identity: { template: 'systems/ars/templates/actor/npc-identity-sheetv2.hbs' },
         npcstatblock: { template: 'systems/ars/templates/actor/tabs/npc-statblocktab-sheetv2.hbs' },
         attributes: { template: 'systems/ars/templates/actor/tabs/npc-attributestab-sheetv2.hbs' },
 
-        main: { template: 'systems/ars/templates/actor/tabs/actor-maintab-sheetv2.hbs', scrollable: ['.scrollable'] },
+        // main: { template: 'systems/ars/templates/actor/tabs/actor-maintab-sheetv2.hbs', scrollable: ['.scrollable'] },
         combat: { template: 'systems/ars/templates/actor/tabs/actor-combattab-sheetv2.hbs', scrollable: ['.scrollable'] },
         spells: { template: 'systems/ars/templates/actor/tabs/actor-spellstab-sheetv2.hbs', scrollable: ['.scrollable'] },
         psionics: { template: 'systems/ars/templates/actor/tabs/actor-psionicstab-sheetv2.hbs', scrollable: ['.scrollable'] },
@@ -64,7 +63,7 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
             tabs: [
                 {
                     id: 'npcstatblock',
-                    icon: 'fas fa-helmet-battle',
+                    icon: 'fas fa-dragon',
                     label: 'ARS.sheet.actor.npc',
                     tooltip: 'ARS.sheet.actor.tooltip.npc',
                 },
@@ -164,6 +163,19 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
     // }
 
     /** @inheritdoc */
+    // leave this, it will be used in the future
+    _configureRenderParts(options) {
+        const parts = super._configureRenderParts(options);
+
+        if (this.document.limited) {
+            // const { header, tabs, biography } = parts;
+            // return { header, tabs, biography };
+        }
+
+        return parts;
+    }
+
+    /** @inheritdoc */
     _prepareTabs(group) {
         const tabs = super._prepareTabs(group);
 
@@ -179,27 +191,10 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
         // Add any additional context data here as needed
         return {
             ...sheetData,
-            actor: this.actor,
-            isOwner: this.actor.isOwner,
             isLootable: this.actor.isLootable,
-            canLoot: this.canLoot,
+            // canLoot: this.canLoot,
             isDead: this.actor.isDead,
-            config: ARS,
-            game: game,
         };
-    }
-
-    /** @inheritdoc */
-    // leave this, it will be used in the future
-    _configureRenderParts(options) {
-        const parts = super._configureRenderParts(options);
-
-        if (this.document.limited) {
-            // const { header, tabs, biography } = parts;
-            // return { header, tabs, biography };
-        }
-
-        return parts;
     }
 
     async _onRender(context, options) {
@@ -224,44 +219,44 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
         }
     }
 
-    async close() {
-        this.actor.unLockLootable();
-        return super.close();
-    }
+    // async close() {
+    //     this.actor.unLockLootable();
+    //     return super.close();
+    // }
 
-    async render(force, options) {
-        // Lootable logic for SheetV2
-        const lockedBy = this.actor.isLockedLootable();
-        if (game.user.isGM || this.actor.isOwner) {
-            return super.render(force, options);
-        } else if (this.actor.isLootable && force && !game.user.isGM && !game.paused && !lockedBy) {
-            this.actor.lockLootable(game.user);
-            utilitiesManager.chatMessage(
-                ChatMessage.getSpeaker({ actor: game.user?.character }),
-                `Looting ${this.object.type === 'lootable' ? 'Item' : 'Body'}`,
-                `${game.user.character?.name ?? game.user.name} is looting ${this.object?.token?.name}`,
-                this.object?.token?.img
-            );
-            return super.render(force, options);
-        } else if (this.actor.isLootable && !game.paused && lockedBy && game.user.id === lockedBy.id) {
-            return super.render(force, options);
-        } else if (
-            this.actor.isLootable &&
-            this.object.type === 'npc' &&
-            !game.paused &&
-            lockedBy &&
-            game.user.id !== lockedBy.id
-        ) {
-            ui.notifications.error(
-                `${this.object?.token?.name} is already being looted by ${lockedBy ? lockedBy.name : '[Disconnected?]'}.`
-            );
-            return undefined;
-        } else if (this.actor.isLootable && game.paused) {
-            ui.notifications.error(`${this.object?.token?.name} cannot be looted while game is paused.`);
-            console.warn(`${this.object?.token?.name} cannot be looted while game is paused.`);
-            return undefined;
-        }
-    }
+    // async render(force, options) {
+    //     // Lootable logic for SheetV2
+    //     const lockedBy = this.actor.isLockedLootable();
+    //     if (game.user.isGM || this.actor.isOwner) {
+    //         return super.render(force, options);
+    //     } else if (this.actor.isLootable && force && !game.user.isGM && !game.paused && !lockedBy) {
+    //         this.actor.lockLootable(game.user);
+    //         utilitiesManager.chatMessage(
+    //             ChatMessage.getSpeaker({ actor: game.user?.character }),
+    //             `Looting ${this.object.type === 'lootable' ? 'Item' : 'Body'}`,
+    //             `${game.user.character?.name ?? game.user.name} is looting ${this.object?.token?.name}`,
+    //             this.object?.token?.img
+    //         );
+    //         return super.render(force, options);
+    //     } else if (this.actor.isLootable && !game.paused && lockedBy && game.user.id === lockedBy.id) {
+    //         return super.render(force, options);
+    //     } else if (
+    //         this.actor.isLootable &&
+    //         this.object.type === 'npc' &&
+    //         !game.paused &&
+    //         lockedBy &&
+    //         game.user.id !== lockedBy.id
+    //     ) {
+    //         ui.notifications.error(
+    //             `${this.object?.token?.name} is already being looted by ${lockedBy ? lockedBy.name : '[Disconnected?]'}.`
+    //         );
+    //         return undefined;
+    //     } else if (this.actor.isLootable && game.paused) {
+    //         ui.notifications.error(`${this.object?.token?.name} cannot be looted while game is paused.`);
+    //         console.warn(`${this.object?.token?.name} cannot be looted while game is paused.`);
+    //         return undefined;
+    //     }
+    // }
 
     async _recalculateSaves(event) {
         const hdValue = this.actor.effectiveHD;
