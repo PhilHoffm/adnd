@@ -13,11 +13,13 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
 
         window: {
             title: 'ARS.sheet.actor.npc',
-            width: 625,
-            height: 975,
             resizable: true,
             minimizable: true,
             contentClasses: ['npc-sheetv2-content'],
+        },
+        position: {
+            width: 625,
+            height: 755,
         },
     };
 

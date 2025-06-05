@@ -1,11 +1,14 @@
 {{!-- Attributes --}}
-<div class="tab attributes sheetv2-tab {{tabs.attributes.cssClass}}" data-group="{{tabs.attributes.group}}" data-tab="attributes">
-    <div class="ability-save-grid">
-        {{!-- ability scores --}}
-        {{> "systems/ars/templates/actor/parts/abilityScore-block.hbs"}}
+<div class="tab attributes sheetv2-tab {{tabs.attributes.cssClass}}" data-group="{{tabs.attributes.group}}"
+    data-tab="attributes">
+    <div class="ability-grid-containerv2 container-border">
+        <div class="ability-save-grid">
 
-        {{!-- saves --}}
-        {{> "systems/ars/templates/actor/parts/save-block.hbs"}}
+            {{!-- ability scores --}}
+            {{> "systems/ars/templates/actor/parts/abilityScore-blockv2.hbs"}}
 
+            {{!-- saves --}}
+            {{> "systems/ars/templates/actor/parts/save-blockv2.hbs"}}
+        </div>
     </div>
 </div>

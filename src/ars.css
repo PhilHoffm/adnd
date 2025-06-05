@@ -3745,6 +3745,40 @@ button.inline-control[data-action=createItem]:hover {
   margin-bottom: 0.2rem;
   background: rgba(255, 255, 255, 0.03);
 }
+.character-sheetv2 .npc-sheetv2-content input[type=checkbox]::before,
+.character-sheetv2 .npc-sheetv2-content input[type=radio]::before,
+.character-sheetv2 .npc-sheetv2-content input[type=checkbox]::after,
+.character-sheetv2 .npc-sheetv2-content input[type=radio]::after,
+.character-sheetv2 .character-sheetv2-content input[type=checkbox]::before,
+.character-sheetv2 .character-sheetv2-content input[type=radio]::before,
+.character-sheetv2 .character-sheetv2-content input[type=checkbox]::after,
+.character-sheetv2 .character-sheetv2-content input[type=radio]::after,
+.npc-sheetv2 .npc-sheetv2-content input[type=checkbox]::before,
+.npc-sheetv2 .npc-sheetv2-content input[type=radio]::before,
+.npc-sheetv2 .npc-sheetv2-content input[type=checkbox]::after,
+.npc-sheetv2 .npc-sheetv2-content input[type=radio]::after,
+.npc-sheetv2 .character-sheetv2-content input[type=checkbox]::before,
+.npc-sheetv2 .character-sheetv2-content input[type=radio]::before,
+.npc-sheetv2 .character-sheetv2-content input[type=checkbox]::after,
+.npc-sheetv2 .character-sheetv2-content input[type=radio]::after,
+.lootable-sheetv2 .npc-sheetv2-content input[type=checkbox]::before,
+.lootable-sheetv2 .npc-sheetv2-content input[type=radio]::before,
+.lootable-sheetv2 .npc-sheetv2-content input[type=checkbox]::after,
+.lootable-sheetv2 .npc-sheetv2-content input[type=radio]::after,
+.lootable-sheetv2 .character-sheetv2-content input[type=checkbox]::before,
+.lootable-sheetv2 .character-sheetv2-content input[type=radio]::before,
+.lootable-sheetv2 .character-sheetv2-content input[type=checkbox]::after,
+.lootable-sheetv2 .character-sheetv2-content input[type=radio]::after,
+.merchant-sheetv2 .npc-sheetv2-content input[type=checkbox]::before,
+.merchant-sheetv2 .npc-sheetv2-content input[type=radio]::before,
+.merchant-sheetv2 .npc-sheetv2-content input[type=checkbox]::after,
+.merchant-sheetv2 .npc-sheetv2-content input[type=radio]::after,
+.merchant-sheetv2 .character-sheetv2-content input[type=checkbox]::before,
+.merchant-sheetv2 .character-sheetv2-content input[type=radio]::before,
+.merchant-sheetv2 .character-sheetv2-content input[type=checkbox]::after,
+.merchant-sheetv2 .character-sheetv2-content input[type=radio]::after {
+  font-size: 0.9rem;
+}
 .character-sheetv2 .npc-sheetv2-content .character-browser-director button.inline-control,
 .character-sheetv2 .character-sheetv2-content .character-browser-director button.inline-control,
 .npc-sheetv2 .npc-sheetv2-content .character-browser-director button.inline-control,
@@ -4104,6 +4138,202 @@ button.inline-control[data-action=createItem]:hover {
 .merchant-sheetv2 .character-sheetv2-content .item-row-selection-highlight {
   background-color: rgba(0, 128, 255, 0.2);
   box-shadow: 0 0 0 1px #0080ff;
+}
+.character-sheetv2 .npc-sheetv2-content .npc-identity-lootable,
+.character-sheetv2 .character-sheetv2-content .npc-identity-lootable,
+.npc-sheetv2 .npc-sheetv2-content .npc-identity-lootable,
+.npc-sheetv2 .character-sheetv2-content .npc-identity-lootable,
+.lootable-sheetv2 .npc-sheetv2-content .npc-identity-lootable,
+.lootable-sheetv2 .character-sheetv2-content .npc-identity-lootable,
+.merchant-sheetv2 .npc-sheetv2-content .npc-identity-lootable,
+.merchant-sheetv2 .character-sheetv2-content .npc-identity-lootable {
+  position: relative;
+  /* Create positioning context */
+}
+.character-sheetv2 .npc-sheetv2-content .npc-identity-lootable .flexrow,
+.character-sheetv2 .character-sheetv2-content .npc-identity-lootable .flexrow,
+.npc-sheetv2 .npc-sheetv2-content .npc-identity-lootable .flexrow,
+.npc-sheetv2 .character-sheetv2-content .npc-identity-lootable .flexrow,
+.lootable-sheetv2 .npc-sheetv2-content .npc-identity-lootable .flexrow,
+.lootable-sheetv2 .character-sheetv2-content .npc-identity-lootable .flexrow,
+.merchant-sheetv2 .npc-sheetv2-content .npc-identity-lootable .flexrow,
+.merchant-sheetv2 .character-sheetv2-content .npc-identity-lootable .flexrow {
+  position: relative;
+  min-height: 1.7rem;
+  /* Match input height */
+  height: 1.7rem;
+  /* Force consistent height */
+  padding-right: 150px;
+  /* Reserve space for absolute-positioned checkboxes */
+}
+.character-sheetv2 .npc-sheetv2-content .npc-identity-lootable .checks-stacked,
+.character-sheetv2 .character-sheetv2-content .npc-identity-lootable .checks-stacked,
+.npc-sheetv2 .npc-sheetv2-content .npc-identity-lootable .checks-stacked,
+.npc-sheetv2 .character-sheetv2-content .npc-identity-lootable .checks-stacked,
+.lootable-sheetv2 .npc-sheetv2-content .npc-identity-lootable .checks-stacked,
+.lootable-sheetv2 .character-sheetv2-content .npc-identity-lootable .checks-stacked,
+.merchant-sheetv2 .npc-sheetv2-content .npc-identity-lootable .checks-stacked,
+.merchant-sheetv2 .character-sheetv2-content .npc-identity-lootable .checks-stacked {
+  position: absolute;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  margin-left: 8px;
+  max-height: 28px;
+  gap: 1px;
+  padding-top: 3px;
+}
+.character-sheetv2 .npc-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container,
+.character-sheetv2 .character-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container,
+.npc-sheetv2 .npc-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container,
+.npc-sheetv2 .character-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container,
+.lootable-sheetv2 .npc-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container,
+.lootable-sheetv2 .character-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container,
+.merchant-sheetv2 .npc-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container,
+.merchant-sheetv2 .character-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container {
+  display: flex;
+  align-items: center;
+  align-content: center;
+  white-space: nowrap;
+  line-height: 1;
+  font-size: 0.5rem;
+  max-height: 14px;
+}
+.character-sheetv2 .npc-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container input[type=checkbox],
+.character-sheetv2 .character-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container input[type=checkbox],
+.npc-sheetv2 .npc-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container input[type=checkbox],
+.npc-sheetv2 .character-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container input[type=checkbox],
+.lootable-sheetv2 .npc-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container input[type=checkbox],
+.lootable-sheetv2 .character-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container input[type=checkbox],
+.merchant-sheetv2 .npc-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container input[type=checkbox],
+.merchant-sheetv2 .character-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container input[type=checkbox] {
+  margin: 0 4px 0 0;
+}
+.character-sheetv2 .npc-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container label,
+.character-sheetv2 .character-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container label,
+.npc-sheetv2 .npc-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container label,
+.npc-sheetv2 .character-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container label,
+.lootable-sheetv2 .npc-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container label,
+.lootable-sheetv2 .character-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container label,
+.merchant-sheetv2 .npc-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container label,
+.merchant-sheetv2 .character-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container label {
+  margin: 0;
+}
+.character-sheetv2 .npc-identity-lootable input,
+.npc-sheetv2 .npc-identity-lootable input,
+.lootable-sheetv2 .npc-identity-lootable input,
+.merchant-sheetv2 .npc-identity-lootable input {
+  height: 1.7rem;
+}
+.character-sheetv2 .npc-data-blockv2,
+.npc-sheetv2 .npc-data-blockv2,
+.lootable-sheetv2 .npc-data-blockv2,
+.merchant-sheetv2 .npc-data-blockv2 {
+  /* NPC Sheet Flex Layout Styles */
+  padding: 0px;
+  margin: 0px;
+  /* Make sure inputs fill available space */
+  /* Ensure proper alignment of labels */
+}
+.character-sheetv2 .npc-data-blockv2 .npc-data-flex-container,
+.npc-sheetv2 .npc-data-blockv2 .npc-data-flex-container,
+.lootable-sheetv2 .npc-data-blockv2 .npc-data-flex-container,
+.merchant-sheetv2 .npc-data-blockv2 .npc-data-flex-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  width: 100%;
+}
+.character-sheetv2 .npc-data-blockv2 div.flex-row:nth-of-type(odd),
+.npc-sheetv2 .npc-data-blockv2 div.flex-row:nth-of-type(odd),
+.lootable-sheetv2 .npc-data-blockv2 div.flex-row:nth-of-type(odd),
+.merchant-sheetv2 .npc-data-blockv2 div.flex-row:nth-of-type(odd) {
+  background-color: rgba(223, 223, 223, 0.712);
+}
+.character-sheetv2 .npc-data-blockv2 div.flex-row:nth-of-type(even),
+.npc-sheetv2 .npc-data-blockv2 div.flex-row:nth-of-type(even),
+.lootable-sheetv2 .npc-data-blockv2 div.flex-row:nth-of-type(even),
+.merchant-sheetv2 .npc-data-blockv2 div.flex-row:nth-of-type(even) {
+  background-color: rgba(201, 201, 198, 0.76);
+}
+.character-sheetv2 .npc-data-blockv2 .flex-row,
+.npc-sheetv2 .npc-data-blockv2 .flex-row,
+.lootable-sheetv2 .npc-data-blockv2 .flex-row,
+.merchant-sheetv2 .npc-data-blockv2 .flex-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding-right: 10px;
+}
+.character-sheetv2 .npc-data-blockv2 .flex-label,
+.npc-sheetv2 .npc-data-blockv2 .flex-label,
+.lootable-sheetv2 .npc-data-blockv2 .flex-label,
+.merchant-sheetv2 .npc-data-blockv2 .flex-label {
+  flex: 0 0 auto;
+  min-width: 120px;
+  padding-right: 10px;
+  text-align: left;
+}
+.character-sheetv2 .npc-data-blockv2 .flex-input,
+.npc-sheetv2 .npc-data-blockv2 .flex-input,
+.lootable-sheetv2 .npc-data-blockv2 .flex-input,
+.merchant-sheetv2 .npc-data-blockv2 .flex-input {
+  flex: 1;
+  max-width: 95%;
+}
+.character-sheetv2 .npc-data-blockv2 .flex-input select,
+.character-sheetv2 .npc-data-blockv2 .flex-input input,
+.npc-sheetv2 .npc-data-blockv2 .flex-input select,
+.npc-sheetv2 .npc-data-blockv2 .flex-input input,
+.lootable-sheetv2 .npc-data-blockv2 .flex-input select,
+.lootable-sheetv2 .npc-data-blockv2 .flex-input input,
+.merchant-sheetv2 .npc-data-blockv2 .flex-input select,
+.merchant-sheetv2 .npc-data-blockv2 .flex-input input {
+  height: 1.7rem;
+}
+.character-sheetv2 .npc-data-blockv2 .flex-group,
+.npc-sheetv2 .npc-data-blockv2 .flex-group,
+.lootable-sheetv2 .npc-data-blockv2 .flex-group,
+.merchant-sheetv2 .npc-data-blockv2 .flex-group {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.character-sheetv2 .npc-data-blockv2 .flex-group > div,
+.npc-sheetv2 .npc-data-blockv2 .flex-group > div,
+.lootable-sheetv2 .npc-data-blockv2 .flex-group > div,
+.merchant-sheetv2 .npc-data-blockv2 .flex-group > div {
+  flex: 0 1 auto;
+  max-width: 30%;
+}
+.character-sheetv2 .npc-data-blockv2 .flex-input input,
+.character-sheetv2 .npc-data-blockv2 .flex-input select,
+.character-sheetv2 .npc-data-blockv2 .flex-input .class-attack-matrix-select,
+.npc-sheetv2 .npc-data-blockv2 .flex-input input,
+.npc-sheetv2 .npc-data-blockv2 .flex-input select,
+.npc-sheetv2 .npc-data-blockv2 .flex-input .class-attack-matrix-select,
+.lootable-sheetv2 .npc-data-blockv2 .flex-input input,
+.lootable-sheetv2 .npc-data-blockv2 .flex-input select,
+.lootable-sheetv2 .npc-data-blockv2 .flex-input .class-attack-matrix-select,
+.merchant-sheetv2 .npc-data-blockv2 .flex-input input,
+.merchant-sheetv2 .npc-data-blockv2 .flex-input select,
+.merchant-sheetv2 .npc-data-blockv2 .flex-input .class-attack-matrix-select {
+  width: 100%;
+}
+.character-sheetv2 .npc-data-blockv2 .flex-input select,
+.npc-sheetv2 .npc-data-blockv2 .flex-input select,
+.lootable-sheetv2 .npc-data-blockv2 .flex-input select,
+.merchant-sheetv2 .npc-data-blockv2 .flex-input select {
+  margin-right: 0px;
+  padding-right: 0px;
+}
+.character-sheetv2 .npc-data-blockv2 .flex-label label,
+.npc-sheetv2 .npc-data-blockv2 .flex-label label,
+.lootable-sheetv2 .npc-data-blockv2 .flex-label label,
+.merchant-sheetv2 .npc-data-blockv2 .flex-label label {
+  margin: 0;
+  display: block;
 }
 .character-sheetv2 button.inline-control.icon,
 .npc-sheetv2 button.inline-control.icon,
@@ -4975,6 +5205,12 @@ button.inline-control[data-action=createItem]:hover {
 .merchant-sheetv2 .tab.details .class-list .class-control.not-enough-xp:hover {
   background-image: linear-gradient(to left, #575757 0%, #bebebe 100%);
 }
+.character-sheetv2 .tab.description,
+.npc-sheetv2 .tab.description,
+.lootable-sheetv2 .tab.description,
+.merchant-sheetv2 .tab.description {
+  height: 100%;
+}
 .character-sheetv2 .tab.description .desc-label,
 .character-sheetv2 .tab.description .desc-value,
 .npc-sheetv2 .tab.description .desc-label,
@@ -4999,6 +5235,12 @@ button.inline-control[data-action=createItem]:hover {
 .lootable-sheetv2 .tab.description .desc-value,
 .merchant-sheetv2 .tab.description .desc-value {
   flex-grow: 1;
+}
+.character-sheetv2 .tab.description .actor-description-text,
+.npc-sheetv2 .tab.description .actor-description-text,
+.lootable-sheetv2 .tab.description .actor-description-text,
+.merchant-sheetv2 .tab.description .actor-description-text {
+  height: 100%;
 }
 .character-sheetv2 .tab.description .actor-description-text .editor.prosemirror.inactive,
 .npc-sheetv2 .tab.description .actor-description-text .editor.prosemirror.inactive,

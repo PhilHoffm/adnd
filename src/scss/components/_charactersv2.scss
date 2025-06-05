@@ -79,6 +79,13 @@ button.inline-control[data-action='createItem'] {
         margin-bottom: 0.2rem;
         background: rgba(255, 255, 255, 0.03);
 
+        input[type='checkbox']::before,
+        input[type='radio']::before,
+        input[type='checkbox']::after,
+        input[type='radio']::after {
+            font-size: 0.9rem;
+        }
+
         .character-browser-director {
             button.inline-control {
                 padding: 2px 5px;
@@ -234,61 +241,129 @@ button.inline-control[data-action='createItem'] {
             background-color: rgba(0, 128, 255, 0.2);
             box-shadow: 0 0 0 1px #0080ff;
         }
+
+        .npc-identity-lootable {
+            position: relative; /* Create positioning context */
+
+            .flexrow {
+                position: relative;
+                min-height: 1.7rem; /* Match input height */
+                height: 1.7rem; /* Force consistent height */
+                padding-right: 150px; /* Reserve space for absolute-positioned checkboxes */
+            }
+
+            .checks-stacked {
+                position: absolute;
+                right: 10px;
+                // top: 50%;
+                // transform: translateY(-50%);
+                display: flex;
+                flex-direction: column;
+                // justify-content: flex-end;
+                margin-left: 8px;
+                max-height: 28px;
+                gap: 1px;
+                padding-top: 3px;
+            }
+
+            .checks-stacked .checkbox-container {
+                display: flex;
+                align-items: center;
+                align-content: center;
+                white-space: nowrap;
+                line-height: 1;
+                font-size: 0.5rem;
+                max-height: 14px;
+
+                input[type='checkbox'] {
+                    margin: 0 4px 0 0;
+                }
+
+                label {
+                    margin: 0;
+                }
+            }
+        }
     }
 
     // the NPC main/front tab. Make the input/select/smaller
-    // lines up the input, selects/etc also
-    .npcstatblock {
-        // font-size: 95%;
-        // table {
-        //     tbody {
-        //         tr {
-        //             select {
-        //                 margin-left: 0px;
-        //                 margin-right: 0px;
-        //             }
-        //         }
-        //     }
-        //     tr {
-        //         td.flexrow {
+    .npc-identity-lootable {
+        input {
+            height: 1.7rem;
+        }
+    }
+    .npc-data-blockv2 {
+        /* NPC Sheet Flex Layout Styles */
 
-        //         }
-        //         td {
-        //             font-size: 0.85em;
-        //             height: 1.2rem;
-        //             .npc-data-input {
-        //                 vertical-align: right;
-        //                 align-items: right;
-        //                 align-content: right;
-        //                 align-self: right;
-        //                 text-align: right;
-        //             }
-        //         }
-        //         // font-size: 90%;
-        //         select {
-        //             margin-left: 0px;
-        //             margin-right: 0px;
-        //         }
+        padding: 0px;
+        margin: 0px;
+        .npc-data-flex-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            width: 100%;
+        }
 
-        //         label,
-        //         select,
-        //         input {
-        //             vertical-align: right;
-        //             height: 1.2rem;
-        //             margin-bottom: 1px;
-        //             width: 90%
-        //         }
-        //         input[type='checkbox']::before,
-        //         input[type='checkbox']::after {
-        //             // height: 2px;
-        //             // width: 2px;
-        //             // margin-bottom: 1px;
-        //             font-size: 0.85em;
-        //         }
-        //     }
-        // }
+        div.flex-row:nth-of-type(odd) {
+            background-color: $item-background-color;
+        }
 
-        
+        div.flex-row:nth-of-type(even) {
+            background-color: $item-background-alt-color;
+        }
+
+        .flex-row {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            padding-right: 10px;
+            // height: 1.7rem;
+        }
+
+        .flex-label {
+            flex: 0 0 auto;
+            min-width: 120px;
+            padding-right: 10px;
+            text-align: left;
+        }
+
+        .flex-input {
+            flex: 1;
+            max-width: 95%;
+            select,
+            input {
+                height: 1.7rem;
+            }
+        }
+
+        .flex-group {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .flex-group > div {
+            flex: 0 1 auto;
+            max-width: 30%;
+        }
+
+        /* Make sure inputs fill available space */
+        .flex-input input,
+        .flex-input select,
+        .flex-input .class-attack-matrix-select {
+            width: 100%;
+        }
+        .flex-input select {
+            margin-right: 0px;
+            padding-right: 0px;
+        }
+
+        /* Ensure proper alignment of labels */
+        .flex-label label {
+            margin: 0;
+            display: block;
+        }
     }
     button.inline-control.icon {
         font-size: 0.7rem;
@@ -843,6 +918,7 @@ button.inline-control[data-action='createItem'] {
     }
 
     .tab.description {
+        height: 100%;
         .desc-label,
         .desc-value {
             margin-left: 5px;
@@ -857,6 +933,7 @@ button.inline-control[data-action='createItem'] {
             flex-grow: 1;
         }
         .actor-description-text {
+            height: 100%;
             .editor.prosemirror.inactive {
                 min-height: 300px;
                 .editor-content {

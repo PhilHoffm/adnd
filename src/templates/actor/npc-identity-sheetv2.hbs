@@ -1,31 +1,20 @@
 {{!-- Identity and looting --}}
-<div class="npc-identity-lootable flexrow" style="align-items: center;">
-    {{#if system.attributes.identified}}
-    {{else}}
-        <div class="flexrow" style="flex-grow: 2;">
-            <!-- Smaller flex-grow for label -->
-            <label data-tooltip="Alias used when Actor not identified"
-                style="flex-grow: 0; margin-top: auto; margin-bottom: auto; margin-right: 5px;">{{localize 'ARS.alias'}}</label>
-            {{#if game.user.isGM}}
-                <input name="system.alias" type="text" value="{{system.alias}}" placeholder="Alias Name" />
-            {{/if}}
-        </div>
-    {{/if}}
-    <div class="flexcol">
-        <div style="font-size:0.75em; justify-content: start;align-items: center;">
-            {{#if game.user.isGM}}
-                <input style="width:12px;height:10px" data-tooltip="Is this NPC identified, use it's real name?"
-                    class="npc-identification" type="checkbox" name="system.attributes.identified"
-                    {{ checked system.attributes.identified }} />
-                <label
-                    style="flex-grow: 0; margin-top: auto; margin-bottom: auto; margin-right: 5px;">{{localize 'ARS.identified'}}</label>
-            {{/if}}
-        </div>
-        <div style="font-size:0.75em; justify-content: start;align-items: center;">
-            <input style="width:12px;height:10px" data-tooltip="Disable looting on this specific NPC" type="checkbox"
-                name="system.disablelooting" {{ checked system.disablelooting }} />
-            <label
-                style="flex-grow: 0; margin-top: auto; margin-bottom: auto; margin-right: 5px;">{{localize 'ARS.disablelooting'}}</label>
+<div class="npc-identity-lootable flexrow">
+    <div class="flexrow">
+        {{!-- <label data-tooltip="Alias used when Actor not identified">{{localize 'ARS.alias'}}</label> --}}
+        <input name="system.alias" type="text" value="{{system.alias}}" placeholder="Alias Name"
+            {{#if system.attributes.identified}}readonly{{/if}} />
+        <div class="checks-stacked">
+            <div class="checkbox-container">
+                <input data-tooltip="Is this NPC identified, use it's real name?" class="npc-identification"
+                    type="checkbox" name="system.attributes.identified" {{ checked system.attributes.identified }} />
+                <label>{{localize 'ARS.identified'}}</label>
+            </div>
+            <div class="checkbox-container">
+                <input data-tooltip="Disable looting on this specific NPC" type="checkbox" name="system.disablelooting"
+                    {{ checked system.disablelooting }} />
+                <label>{{localize 'ARS.disablelooting'}}</label>
+            </div>
         </div>
     </div>
 </div>
