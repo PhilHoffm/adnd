@@ -239,42 +239,56 @@ button.inline-control[data-action='createItem'] {
     // the NPC main/front tab. Make the input/select/smaller
     // lines up the input, selects/etc also
     .npcstatblock {
-        font-size: 95%;
-        table {
-            tbody {
-                tr {
-                    select {
-                        margin-left: 0px;
-                        margin-right: 0px;
-                    }
-                }
-            }
-            tr {
-                td {
-                    font-size: 0.85em;
-                    height: 1.2rem;
-                }
-                // font-size: 90%;
-                select {
-                    margin-left: 0px;
-                    margin-right: 0px;
-                }
+        // font-size: 95%;
+        // table {
+        //     tbody {
+        //         tr {
+        //             select {
+        //                 margin-left: 0px;
+        //                 margin-right: 0px;
+        //             }
+        //         }
+        //     }
+        //     tr {
+        //         td.flexrow {
 
-                label,
-                select,
-                input {
-                    height: 1.2rem;
-                    margin-bottom: 1px;
-                }
-                input[type='checkbox']::before,
-                input[type='checkbox']::after {
-                    // height: 2px;
-                    // width: 2px;
-                    // margin-bottom: 1px;
-                    font-size: 0.85em;
-                }
-            }
-        }
+        //         }
+        //         td {
+        //             font-size: 0.85em;
+        //             height: 1.2rem;
+        //             .npc-data-input {
+        //                 vertical-align: right;
+        //                 align-items: right;
+        //                 align-content: right;
+        //                 align-self: right;
+        //                 text-align: right;
+        //             }
+        //         }
+        //         // font-size: 90%;
+        //         select {
+        //             margin-left: 0px;
+        //             margin-right: 0px;
+        //         }
+
+        //         label,
+        //         select,
+        //         input {
+        //             vertical-align: right;
+        //             height: 1.2rem;
+        //             margin-bottom: 1px;
+        //             width: 90%
+        //         }
+        //         input[type='checkbox']::before,
+        //         input[type='checkbox']::after {
+        //             // height: 2px;
+        //             // width: 2px;
+        //             // margin-bottom: 1px;
+        //             font-size: 0.85em;
+        //         }
+        //     }
+        // }
+
+        
     }
     button.inline-control.icon {
         font-size: 0.7rem;

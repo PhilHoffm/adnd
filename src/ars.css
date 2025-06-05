@@ -4105,58 +4105,6 @@ button.inline-control[data-action=createItem]:hover {
   background-color: rgba(0, 128, 255, 0.2);
   box-shadow: 0 0 0 1px #0080ff;
 }
-.character-sheetv2 .npcstatblock,
-.npc-sheetv2 .npcstatblock,
-.lootable-sheetv2 .npcstatblock,
-.merchant-sheetv2 .npcstatblock {
-  font-size: 95%;
-}
-.character-sheetv2 .npcstatblock table tbody tr select,
-.npc-sheetv2 .npcstatblock table tbody tr select,
-.lootable-sheetv2 .npcstatblock table tbody tr select,
-.merchant-sheetv2 .npcstatblock table tbody tr select {
-  margin-left: 0px;
-  margin-right: 0px;
-}
-.character-sheetv2 .npcstatblock table tr td,
-.npc-sheetv2 .npcstatblock table tr td,
-.lootable-sheetv2 .npcstatblock table tr td,
-.merchant-sheetv2 .npcstatblock table tr td {
-  font-size: 0.85em;
-  height: 1.2rem;
-}
-.character-sheetv2 .npcstatblock table tr select,
-.npc-sheetv2 .npcstatblock table tr select,
-.lootable-sheetv2 .npcstatblock table tr select,
-.merchant-sheetv2 .npcstatblock table tr select {
-  margin-left: 0px;
-  margin-right: 0px;
-}
-.character-sheetv2 .npcstatblock table tr label,
-.character-sheetv2 .npcstatblock table tr select,
-.character-sheetv2 .npcstatblock table tr input,
-.npc-sheetv2 .npcstatblock table tr label,
-.npc-sheetv2 .npcstatblock table tr select,
-.npc-sheetv2 .npcstatblock table tr input,
-.lootable-sheetv2 .npcstatblock table tr label,
-.lootable-sheetv2 .npcstatblock table tr select,
-.lootable-sheetv2 .npcstatblock table tr input,
-.merchant-sheetv2 .npcstatblock table tr label,
-.merchant-sheetv2 .npcstatblock table tr select,
-.merchant-sheetv2 .npcstatblock table tr input {
-  height: 1.2rem;
-  margin-bottom: 1px;
-}
-.character-sheetv2 .npcstatblock table tr input[type=checkbox]::before,
-.character-sheetv2 .npcstatblock table tr input[type=checkbox]::after,
-.npc-sheetv2 .npcstatblock table tr input[type=checkbox]::before,
-.npc-sheetv2 .npcstatblock table tr input[type=checkbox]::after,
-.lootable-sheetv2 .npcstatblock table tr input[type=checkbox]::before,
-.lootable-sheetv2 .npcstatblock table tr input[type=checkbox]::after,
-.merchant-sheetv2 .npcstatblock table tr input[type=checkbox]::before,
-.merchant-sheetv2 .npcstatblock table tr input[type=checkbox]::after {
-  font-size: 0.85em;
-}
 .character-sheetv2 button.inline-control.icon,
 .npc-sheetv2 button.inline-control.icon,
 .lootable-sheetv2 button.inline-control.icon,
