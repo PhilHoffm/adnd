@@ -26,7 +26,7 @@ export function registerDialogQueries() {
     // await game.user.query("CONFIRM",{'question':'Duh...?','title':'Well?'},{timeout:5000})
     // CONFIG.queries['CONFIRM'] = dialogManager.confirmRemote;
 
-    CONFIG.queries['readycheck'] = dialogManager.readyCheckRemote;
+    CONFIG.queries['readycheck'] = readyCheckRemote;
 }
 
 /**

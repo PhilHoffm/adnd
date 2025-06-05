@@ -5,56 +5,171 @@ import { ARSDice } from '../dice/dice.js';
 import { isControlActive, isAltActive, isShiftActive } from '../utilities.js';
 import * as debug from '../debug.js';
 import { ARSActorSheetV2 } from './actor-sheetv2.mjs';
+import { npc } from '../data-models/_models.js';
 
 export class ARSNPCSheetV2 extends ARSActorSheetV2 {
     static DEFAULT_OPTIONS = {
-        classes: ['ars', 'sheet', 'actor', 'npc', 'npc-sheet'],
+        classes: ['npc-sheetv2'],
+
         window: {
-            icon: 'fas fa-user',
-            title: 'ARS NPC Sheet',
+            title: 'ARS.sheet.actor.npc',
             width: 625,
             height: 975,
             resizable: true,
             minimizable: true,
+            contentClasses: ['npc-sheetv2-content'],
         },
-        // tabs: [{ navSelector: '.sheet-tabs', contentSelector: '.sheet-body', initial: 'main' }],
     };
 
     static PARTS = {
-        body: { template: 'systems/ars/templates/actor/npc-sheet.hbs' },
+        ...super.PARTS,
+        // body: { template: 'systems/ars/templates/actor/npc-sheet.hbs' },
+        // navbar: { template: 'systems/ars/templates/actor/parts/tab-navigation.hbs' },
+        header: { template: 'systems/ars/templates/actor/npc-header-sheetv2.hbs' },
+        identity: { template: 'systems/ars/templates/actor/npc-identity-sheetv2.hbs' },
+        npcstatblock: { template: 'systems/ars/templates/actor/tabs/npc-statblocktab-sheetv2.hbs' },
+        attributes: { template: 'systems/ars/templates/actor/tabs/npc-attributestab-sheetv2.hbs' },
+
+        main: { template: 'systems/ars/templates/actor/tabs/actor-maintab-sheetv2.hbs', scrollable: ['.scrollable'] },
+        combat: { template: 'systems/ars/templates/actor/tabs/actor-combattab-sheetv2.hbs', scrollable: ['.scrollable'] },
+        spells: { template: 'systems/ars/templates/actor/tabs/actor-spellstab-sheetv2.hbs', scrollable: ['.scrollable'] },
+        psionics: { template: 'systems/ars/templates/actor/tabs/actor-psionicstab-sheetv2.hbs', scrollable: ['.scrollable'] },
+        effects: { template: 'systems/ars/templates/actor/tabs/actor-effectstab-sheetv2.hbs', scrollable: ['.scrollable'] },
+        items: { template: 'systems/ars/templates/actor/tabs/actor-itemstab-sheetv2.hbs', scrollable: ['.scrollable'] },
+        proficiencies: {
+            template: 'systems/ars/templates/actor/tabs/actor-proficienciestab-sheetv2.hbs',
+            scrollable: ['.scrollable'],
+        },
+        details: { template: 'systems/ars/templates/actor/tabs/actor-detailstab-sheetv2.hbs', scrollable: ['.scrollable'] },
+        description: {
+            template: 'systems/ars/templates/actor/tabs/actor-descriptiontab-sheetv2.hbs',
+            scrollable: ['.scrollable'],
+        },
+
+        buildtools: { template: 'systems/ars/templates/actor/tabs/npc-buildtab-sheetv2.hbs' },
+
+        footer: { template: 'systems/ars/templates/actor/actor-footer.hbs' },
+
         // body: { template: this.getTemplate() },
         // loot: { template: 'systems/ars/templates/actor/npc-loot-sheet.hbs' },
         // limited: { template: 'systems/ars/templates/actor/npc-limited-sheet.hbs' },
     };
 
-    get title() {
-        if (this.canLoot) {
-            const actorName = this.token?.name ?? this.actor.name;
-            if (this.actor.isDead) {
-                return `${actorName} [DEAD]`;
-            } else {
-                return actorName;
-            }
-        }
-        return super.title;
-    }
+    /** @override */
+    static TABS = {
+        ...super.TABS,
+        primary: {
+            tabs: [
+                {
+                    id: 'npcstatblock',
+                    icon: 'fas fa-helmet-battle',
+                    label: 'ARS.sheet.actor.npc',
+                    tooltip: 'ARS.sheet.actor.tooltip.npc',
+                },
+                {
+                    id: 'attributes',
+                    icon: 'fas fa-dumbbell',
+                    label: 'ARS.sheet.actor.attributes',
+                    tooltip: 'ARS.sheet.actor.tooltip.attributes',
+                },
+                {
+                    id: 'combat',
+                    icon: 'fas fa-swords',
+                    label: 'ARS.sheet.actor.combat',
+                    tooltip: 'ARS.sheet.actor.tooltip.combat',
+                },
+                {
+                    id: 'spells',
+                    icon: 'fas fa-book-reader',
+                    label: 'ARS.sheet.actor.spells',
+                    tooltip: 'ARS.sheet.actor.tooltip.spells',
+                },
+                {
+                    id: 'psionics',
+                    icon: 'fas fa-file-alt',
+                    label: 'ARS.sheet.actor.psionics',
+                    tooltip: 'ARS.sheet.actor.tooltip.psionics',
+                },
+                {
+                    id: 'effects',
+                    icon: 'fas fa-bolt',
+                    label: 'ARS.sheet.actor.effects',
+                    tooltip: 'ARS.sheet.actor.tooltip.effects',
+                },
+                {
+                    id: 'items',
+                    icon: 'fas fa-treasure-chest',
+                    label: 'ARS.sheet.actor.items',
+                    tooltip: 'ARS.sheet.actor.tooltip.items',
+                },
+                {
+                    id: 'proficiencies',
+                    icon: 'fas fa-fist-raised',
+                    label: 'ARS.sheet.actor.proficiencies',
+                    tooltip: 'ARS.sheet.actor.tooltip.proficiencies',
+                },
+                {
+                    id: 'details',
+                    icon: 'fas fa-cog',
+                    label: 'ARS.sheet.actor.details',
+                    tooltip: 'ARS.sheet.actor.tooltip.details',
+                },
+                {
+                    id: 'description',
+                    icon: 'fas fa-feather',
+                    label: 'ARS.sheet.actor.description',
+                    tooltip: 'ARS.sheet.actor.tooltip.description',
+                },
+                {
+                    id: 'buildtools',
+                    icon: 'fas fa-tools',
+                    label: 'ARS.sheet.actor.buildtools',
+                    tooltip: 'ARS.sheet.actor.tooltip.buildtools',
+                },
+            ],
+            initial: 'npcstatblock',
+        },
+    };
 
-    get canLoot() {
-        // You may want to adjust this logic as needed for your system
-        return !this.actor.isOwner && this.actor.isLootable && !game.user.isGM;
-    }
+    // get title() {
+    //     if (this.canLoot) {
+    //         const actorName = this.token?.name ?? this.actor.name;
+    //         if (this.actor.isDead) {
+    //             return `${actorName} [DEAD]`;
+    //         } else {
+    //             return actorName;
+    //         }
+    //     }
+    //     return super.title;
+    // }
 
-    get template() {
-        // Template selection logic for SheetV2
-        if (this.actor.isOwner) {
-            return `systems/ars/templates/actor/npc-sheet.hbs`;
-        } else if (this.canLoot) {
-            this.position.width = 500;
-            this.position.height = 500;
-            return `systems/ars/templates/actor/npc-loot-sheet.hbs`;
-        } else {
-            return `systems/ars/templates/actor/npc-limited-sheet.hbs`;
+    // get canLoot() {
+    //     // You may want to adjust this logic as needed for your system
+    //     return !this.actor.isOwner && this.actor.isLootable && !game.user.isGM;
+    // }
+
+    // get template() {
+    //     // Template selection logic for SheetV2
+    //     if (this.actor.isOwner) {
+    //         return `systems/ars/templates/actor/npc-sheet.hbs`;
+    //     } else if (this.canLoot) {
+    //         this.position.width = 500;
+    //         this.position.height = 500;
+    //         return `systems/ars/templates/actor/npc-loot-sheet.hbs`;
+    //     } else {
+    //         return `systems/ars/templates/actor/npc-limited-sheet.hbs`;
+    //     }
+    // }
+
+    /** @inheritdoc */
+    _prepareTabs(group) {
+        const tabs = super._prepareTabs(group);
+
+        if (group === 'primary') {
+            //
         }
+
+        return tabs;
     }
 
     async _prepareContext(options) {
@@ -70,6 +185,41 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
             config: ARS,
             game: game,
         };
+    }
+
+    /** @inheritdoc */
+    // leave this, it will be used in the future
+    _configureRenderParts(options) {
+        const parts = super._configureRenderParts(options);
+
+        if (this.document.limited) {
+            // const { header, tabs, biography } = parts;
+            // return { header, tabs, biography };
+        }
+
+        return parts;
+    }
+
+    async _onRender(context, options) {
+        await super._onRender(context, options);
+        const html = $(this.element);
+
+        if (this.actor.isOwner) {
+            html.find('.saves-recalculate').click((event) => this._recalculateSaves(event));
+            html.find('.npc-thaco-calculate').click((event) => this._calculateTHACO(event));
+
+            html.find('.createspelllist-button').click((event) => this._createNPCSpellList(event));
+            html.find('.createactions-button').click((event) => this._createNPCActionList(event));
+            html.find('.build-spellbook-from-memorized').click((event) => {
+                utilitiesManager.buildSpellbookFromActorMemorizations(this.actor);
+            });
+            html.find('.generate-random-name').click((event) => {
+                const element = event.currentTarget;
+                const tokenId = element.getAttribute('data-token-uuid');
+                utilitiesManager.generateRandomName(this.actor, tokenId);
+            });
+            html.find('.memslot-random-populate-control').click((event) => this._randomSpellListPopulation(event));
+        }
     }
 
     async close() {
@@ -108,28 +258,6 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
             ui.notifications.error(`${this.object?.token?.name} cannot be looted while game is paused.`);
             console.warn(`${this.object?.token?.name} cannot be looted while game is paused.`);
             return undefined;
-        }
-    }
-
-    async _onRender(context, options) {
-        await super._onRender(context, options);
-        const html = $(this.element);
-
-        if (this.actor.isOwner) {
-            html.find('.saves-recalculate').click((event) => this._recalculateSaves(event));
-            html.find('.npc-thaco-calculate').click((event) => this._calculateTHACO(event));
-
-            html.find('.createspelllist-button').click((event) => this._createNPCSpellList(event));
-            html.find('.createactions-button').click((event) => this._createNPCActionList(event));
-            html.find('.build-spellbook-from-memorized').click((event) => {
-                utilitiesManager.buildSpellbookFromActorMemorizations(this.actor);
-            });
-            html.find('.generate-random-name').click((event) => {
-                const element = event.currentTarget;
-                const tokenId = element.getAttribute('data-token-uuid');
-                utilitiesManager.generateRandomName(this.actor, tokenId);
-            });
-            html.find('.memslot-random-populate-control').click((event) => this._randomSpellListPopulation(event));
         }
     }
 

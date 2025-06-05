@@ -1,0 +1,26 @@
+{{!-- Sheet Header --}}
+<header class="sheet-headerv2">
+    <div class="header-left">
+        <img class="profile-img" src="{{actor.img}}" data-edit="img" data-action="editImage"
+            data-tooltip="{{actor.name}}" height="64" width="64" />
+    </div>
+    <div class="header-right">
+        <div class="npc-header-fields">
+            <input class="actorname" name="name" type="text" value="{{actor.name}}" placeholder="Name" />
+            <a class="generate-random-name" data-token-uuid={{token.uuid}} data-tooltip="Generate random name">
+                <i class="fas fa-recycle"></i></a>
+        </div>
+        <div class="flexrow help-info-clone">
+            <a class="content-link" data-link="" draggable="true" data-uuid={{config.HELP.actor.npc.uuid}}
+                data-id={{config.HELP.actor.npc.id}} data-type={{config.HELP.actor.npc.type}}
+                data-pack={{config.HELP.actor.npc.pack}} data-tooltip="Documentation: NPC Sheet"><i
+                    class="{{config.HELP.actor.npc.icon}} "></i></a>
+
+            {{#if game.user.isGM}}
+                <i data-tooltip="Clone NPC to Character" style="margin-top: 0;flex-basis: 15px;flex-grow: 0;"
+                    class="clone-covert-actor fa-solid fa-dna"></i>
+            {{/if}}
+        </div>
+
+    </div>
+</header>

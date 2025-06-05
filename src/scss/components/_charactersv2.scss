@@ -70,6 +70,7 @@ button.inline-control[data-action='createItem'] {
         display: none !important;
     }
 
+    .npc-sheetv2-content,
     .character-sheetv2-content {
         display: flex;
         flex-direction: column;
@@ -88,6 +89,9 @@ button.inline-control[data-action='createItem'] {
             }
         }
 
+        [data-application-part='buildtools'],
+        [data-application-part='npcstatblock'],
+        [data-application-part='attribnutes'],
         [data-application-part='main'],
         [data-application-part='combat'],
         [data-application-part='psionics'],
@@ -138,7 +142,6 @@ button.inline-control[data-action='createItem'] {
                 margin: 0;
                 height: 100%; // Fill parent height
                 min-height: 2.5rem; // Ensure minimum height
-
 
                 span {
                     color: var(--ars_bright_text);
@@ -233,6 +236,46 @@ button.inline-control[data-action='createItem'] {
         }
     }
 
+    // the NPC main/front tab. Make the input/select/smaller
+    // lines up the input, selects/etc also
+    .npcstatblock {
+        font-size: 95%;
+        table {
+            tbody {
+                tr {
+                    select {
+                        margin-left: 0px;
+                        margin-right: 0px;
+                    }
+                }
+            }
+            tr {
+                td {
+                    font-size: 0.85em;
+                    height: 1.2rem;
+                }
+                // font-size: 90%;
+                select {
+                    margin-left: 0px;
+                    margin-right: 0px;
+                }
+
+                label,
+                select,
+                input {
+                    height: 1.2rem;
+                    margin-bottom: 1px;
+                }
+                input[type='checkbox']::before,
+                input[type='checkbox']::after {
+                    // height: 2px;
+                    // width: 2px;
+                    // margin-bottom: 1px;
+                    font-size: 0.85em;
+                }
+            }
+        }
+    }
     button.inline-control.icon {
         font-size: 0.7rem;
     }
