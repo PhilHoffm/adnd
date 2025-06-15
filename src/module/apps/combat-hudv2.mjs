@@ -82,6 +82,39 @@ export class ARSCombatHUD extends HandlebarsApplicationMixin(ApplicationV2) {
     }
 
     /**
+     * Updates the application window's title in the DOM to match the current title property.
+     *
+     * This method accesses the window header element and updates its title text content
+     * without requiring a full re-render of the application. It's designed to be called
+     * whenever data that affects the title (like character name, HP, etc.) changes.
+     *
+     * Usage:
+     *   - Call directly when specific tracked values change
+     *   - Set up as a callback for reactive data tracking
+     *   - Add to event listeners for document updates
+     *
+     * @returns {void} No return value
+     * @example
+     * // Call whenever character name or HP changes
+     * this.updateHeaderTitle();
+     *
+     * // With reactive data tracking
+     * this.reactive.track("document.name", () => this.updateHeaderTitle());
+     */
+    updateHeaderTitle() {
+        // Early return if the application doesn't have a rendered DOM element yet
+        // This prevents errors when trying to update an unrendered application
+        if (!this.element) return;
+
+        // Find the window title element within the application's DOM structure
+        const headerTitle = this.element.querySelector('.window-title');
+
+        if (headerTitle) {
+            // This pulls the latest data without needing to pass any parameters
+            headerTitle.textContent = this.title;
+        }
+    }
+    /**
      * Prepare the context object for rendering the HUD template.
      * @param {object} options
      * @returns {object}
@@ -206,6 +239,7 @@ export class ARSCombatHUD extends HandlebarsApplicationMixin(ApplicationV2) {
             arsHUDContainer.css('height', '');
         });
         this.setPendingPosition();
+        this.updateHeaderTitle();
     }
 
     /**

@@ -501,4 +501,26 @@ export const ActorHelperUtils = {
             });
         }
     },
+
+    async cloneTokenToPC(actor) {
+        const newType = 'character';
+        if (
+            await dialogManager.confirm(
+                `Are you sure you want to create a "Character" clone of ${actor.name}?`,
+                'Clone Conversion'
+            )
+        ) {
+            const actorData = actor.toObject();
+            actorData.type = newType;
+            actorData.name = actor.name + ` (${newType})`;
+            actorData.folder = undefined;
+            const newActor = Actor.create(
+                { ...actorData },
+                {
+                    renderSheet: true,
+                }
+            );
+            return newActor;
+        }
+    },
 };

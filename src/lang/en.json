@@ -828,6 +828,8 @@
                 "lootable": "Lootable",
                 "lootableSheet": "Lootable Sheet",
                 "npc": "NPC",
+                "generateRandomName":"Generate Random Name",
+                "cloneNpcToPC": "Clone NPC to PC",
                 "npcSheet": "NPC Sheet",
                 "merchantSheet": "Merchant Sheet",
                 "merchant": "Merchant",

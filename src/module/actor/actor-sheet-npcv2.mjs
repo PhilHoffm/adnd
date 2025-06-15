@@ -5,7 +5,7 @@ import { ARSDice } from '../dice/dice.js';
 import { isControlActive, isAltActive, isShiftActive } from '../utilities.js';
 import * as debug from '../debug.js';
 import { ARSActorSheetV2 } from './actor-sheetv2.mjs';
-import { npc } from '../data-models/_models.js';
+import { ActorHelperUtils } from './actor-helper-utils.mjs';
 
 export class ARSNPCSheetV2 extends ARSActorSheetV2 {
     static DEFAULT_OPTIONS = {
@@ -21,7 +21,14 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
             width: 625,
             height: 755,
         },
-        actions: {},
+        actions: {
+            generateRandomName: (event, target) => {
+                return ARSNPCSheetV2.#generateRandomName(event, target);
+            },
+            cloneNpcToPC: (event, target) => {
+                return ARSNPCSheetV2.#cloneNpcToPC(event, target);
+            },
+        },
     };
 
     static PARTS = {
@@ -210,11 +217,11 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
             html.find('.build-spellbook-from-memorized').click((event) => {
                 utilitiesManager.buildSpellbookFromActorMemorizations(this.actor);
             });
-            html.find('.generate-random-name').click((event) => {
-                const element = event.currentTarget;
-                const tokenId = element.getAttribute('data-token-uuid');
-                utilitiesManager.generateRandomName(this.actor, tokenId);
-            });
+            // html.find('.generate-random-name').click((event) => {
+            //     const element = event.currentTarget;
+            //     const tokenId = element.getAttribute('data-token-uuid');
+            //     utilitiesManager.generateRandomName(this.actor, tokenId);
+            // });
             html.find('.memslot-random-populate-control').click((event) => this._randomSpellListPopulation(event));
         }
     }
@@ -612,4 +619,25 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
             }
         }
     }
+
+    static #cloneNpcToPC = async (event, target) => {
+        console.log('ARSNPCSheetV2: Cloning NPC', { event, target, self });
+        const header = target.closest('header');
+        // const tokenUuid = header.getAttribute('data-token-uuid');
+        const actorUuid = header.getAttribute('data-actor-uuid');
+        // const token = await fromUuid(tokenUuid);
+        const actor = await fromUuid(actorUuid);
+        if (actor) ActorHelperUtils.cloneTokenToPC(actor);
+    };
+
+    static #generateRandomName = async (event, target) => {
+        console.log('ARSNPCSheetV2: Generating random name for actor', { event, target });
+        const header = target.closest('header');
+        const tokenUuid = header.getAttribute('data-token-uuid');
+        const actorUuid = header.getAttribute('data-actor-uuid');
+        const actor = await fromUuid(actorUuid);
+
+        utilitiesManager.generateRandomName(actor, tokenUuid);
+
+    };
 }
