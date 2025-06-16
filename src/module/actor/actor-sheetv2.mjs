@@ -690,7 +690,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         // Check if the container can hold this item
         const canHold = this._containerCanHoldItem(container, item);
         if (!canHold) {
-            ui.notifications.warn(`${container.name} cannot hold this item.`);
+            ui.notifications.warn(`${item.name} will not fit into ${container.name}.`);
             return false;
         }
 
@@ -855,7 +855,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         // Check if the container can hold this item
         const canHold = this._containerCanHoldItem(container, item);
         if (!canHold) {
-            ui.notifications.warn(`${container.name} cannot hold this item.`);
+            ui.notifications.warn(`${item.name} will not fit into ${container.name}.`);
             return false;
         }
 
@@ -893,11 +893,11 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         if (!container || container.type !== 'container') return false;
 
         // Check container capacity
-        const currentWeight = container.system.capacity?.currentWeight || 0;
+        const currentWeight = parseInt(container.capacity?.value) || 0;
         const itemWeight = item.system.weight * (item.system.quantity || 1);
-        const maxWeight = container.system.capacity?.maxWeight || 0;
+        const maxWeight = container.system.capacity?.max || 0;
 
-        if (maxWeight > 0 && currentWeight + itemWeight > maxWeight) return false;
+        if (container.capacity.overloaded || (maxWeight > 0 && currentWeight + itemWeight > maxWeight)) return false;
 
         return true;
     }
