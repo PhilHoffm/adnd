@@ -8,8 +8,8 @@
         <div class="npc-header-fields">
             <input name="name" type="text" value="{{actor.name}}" placeholder="Name" />
             <div class="name-action-buttons">
-                <button type="button" class="inline-control icon fas fa-dice name-action-btn"
-                    title="{{localize 'ARS.sheet.generateRandomName'}}" data-action="generateRandomName">
+                <button type="button" style="font-size:0.75em;width:20px;height:20px;" class="inline-control icon fas fa-dice name-action-btn"
+                    title="{{localize ARS.sheet.generateRandomName}}" data-action="generateRandomName">
                 </button>
 
                 <a class="content-link name-action-btn" data-link="" draggable="true"
@@ -18,8 +18,8 @@
                     title="Documentation: NPC Sheet"><i class="{{config.HELP.actor.npc.icon}} "></i></a>
 
                 {{#if game.user.isGM}}
-                    <button type="button" class="inline-control icon fas fa-copy name-action-btn"
-                        data-action="cloneNpcToPC" title="{{localize 'ARS.sheet.cloneNpcToPC'}}"></button>
+                    <a class="clone-button name-action-btn"><i title="{{localize ARS.cloneActorToOther}}"
+                            class="clone-covert-actor fa-solid fa-dna"></i></a>
                 {{/if}}
             </div>
         </div>

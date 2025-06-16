@@ -15,9 +15,13 @@ export class ARSCharacterSheetV2 extends ARSActorSheetV2 {
             title: 'ARS.sheet.actor.character',
             icon: 'fa fa-user',
             resizable: true,
-            width: 700,
-            height: 900,
             contentClasses: ['character-sheetv2-content'],
+        },
+        position: {
+            // width: 700,
+            // height: 900,
+            width: 'auto',
+            height: 'auto',
         },
         actions: {
             findClassChoice: ARSCharacterSheetV2.#characterBrowserDirector,

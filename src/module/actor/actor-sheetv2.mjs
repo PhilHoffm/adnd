@@ -260,24 +260,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         // Specialized handlers that need to remain in actor-sheetV2.mjs
         rootElement.querySelectorAll('.clone-covert-actor').forEach((btn) => {
             btn.addEventListener('click', async (event) => {
-                const newType = this.actor.type === 'character' ? 'npc' : 'character';
-                if (
-                    await dialogManager.confirm(
-                        `Are you sure you want to create a ${newType} clone of ${this.actor.name}?`,
-                        'Clone Conversion'
-                    )
-                ) {
-                    const actorData = this.actor.toObject();
-                    actorData.type = newType;
-                    actorData.name = this.actor.name + ` (${newType})`;
-                    actorData.folder = undefined;
-                    const newActor = Actor.create(
-                        { ...actorData },
-                        {
-                            renderSheet: true,
-                        }
-                    );
-                }
+                ActorHelperUtils.cloneTokenToOther(actor);
             });
         });
 

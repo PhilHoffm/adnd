@@ -511,6 +511,30 @@ button.inline-control[data-action='createItem'] {
                 }
             }
         }
+
+        .name-action-buttons {
+            display: flex;
+            gap: 5px;
+            margin-top: 5px;
+            justify-content: flex-end; /* This aligns to the right */
+        }
+
+        .name-action-btn {
+            flex: 0 0 auto;
+            width: 20px;
+            height: 20px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 3px;
+            background: rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.2);
+        }
+
+        .name-action-btn:hover {
+            background: rgba(0, 0, 0, 0.2);
+        }
     }
 
     .tab.main,

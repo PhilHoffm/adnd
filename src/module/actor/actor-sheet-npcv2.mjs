@@ -18,16 +18,18 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
             contentClasses: ['npc-sheetv2-content'],
         },
         position: {
-            width: 625,
-            height: 1035,
+            // width: 625,
+            // height: 1035,
+            width: 'auto',
+            height: 'auto',
         },
         actions: {
             generateRandomName: (event, target) => {
                 return ARSNPCSheetV2.#generateRandomName(event, target);
             },
-            cloneNpcToPC: (event, target) => {
-                return ARSNPCSheetV2.#cloneNpcToPC(event, target);
-            },
+            // cloneNpcToPC: (event, target) => {
+            //     return ARSNPCSheetV2.#cloneNpcToPC(event, target);
+            // },
         },
     };
 
@@ -620,15 +622,15 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
         }
     }
 
-    static #cloneNpcToPC = async (event, target) => {
-        console.log('ARSNPCSheetV2: Cloning NPC', { event, target, self });
-        const header = target.closest('header');
-        // const tokenUuid = header.getAttribute('data-token-uuid');
-        const actorUuid = header.getAttribute('data-actor-uuid');
-        // const token = await fromUuid(tokenUuid);
-        const actor = await fromUuid(actorUuid);
-        if (actor) ActorHelperUtils.cloneTokenToPC(actor);
-    };
+    // static #cloneNpcToPC = async (event, target) => {
+    //     console.log('ARSNPCSheetV2: Cloning NPC', { event, target, self });
+    //     const header = target.closest('header');
+    //     // const tokenUuid = header.getAttribute('data-token-uuid');
+    //     const actorUuid = header.getAttribute('data-actor-uuid');
+    //     // const token = await fromUuid(tokenUuid);
+    //     const actor = await fromUuid(actorUuid);
+    //     if (actor) ActorHelperUtils.cloneTokenToPC(actor);
+    // };
 
     static #generateRandomName = async (event, target) => {
         console.log('ARSNPCSheetV2: Generating random name for actor', { event, target });

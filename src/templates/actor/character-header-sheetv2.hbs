@@ -7,13 +7,13 @@
         <div class="name-container">
             <input name="name" type="text" value="{{actor.name}}" placeholder="Name" />
         </div>
-        <div class="flexrow help-character-sheet">
-            <a class="content-link" data-link="" draggable="true" data-uuid={{config.HELP.actor.character.uuid}}
-                data-id={{config.HELP.actor.character.id}} data-type={{config.HELP.actor.character.type}}
-                data-pack={{config.HELP.actor.character.pack}} data-tooltip="Documentation: Character Sheet"><i
-                    class="{{config.HELP.actor.character.icon}} "></i></a>
+        <div class="name-action-buttons">
+            <a class="content-link name-action-btn" data-link="" draggable="true"
+                data-uuid={{config.HELP.actor.character.uuid}} data-id={{config.HELP.actor.character.id}}
+                data-type={{config.HELP.actor.character.type}} data-pack={{config.HELP.actor.character.pack}}
+                data-tooltip="Documentation: Character Sheet"><i class="{{config.HELP.actor.character.icon}} "></i></a>
             {{#if game.user.isGM}}
-                <a class="clone-button"><i data-tooltip="Clone Character to NPC"
+                <a class="clone-button name-action-btn"><i title="{{localize ARS.cloneActorToOther}}"
                         class="clone-covert-actor fa-solid fa-dna"></i></a>
             {{/if}}
         </div>
