@@ -18,6 +18,12 @@ export class ARSCombatHUD extends HandlebarsApplicationMixin(ApplicationV2) {
      * @param {object} [options={}] - Application options.
      */
     constructor(token, options = {}) {
+        options = foundry.utils.mergeObject(
+            {
+                id: `ars-combat-hud-v2-${token.id}`,
+            },
+            options
+        );
         super(options);
         this.token = token;
         this.actor = token.actor;
@@ -46,7 +52,7 @@ export class ARSCombatHUD extends HandlebarsApplicationMixin(ApplicationV2) {
             left: 100,
             top: 100,
         },
-        positition: {
+        position: {
             width: 450,
             height: 300,
         },
@@ -66,9 +72,9 @@ export class ARSCombatHUD extends HandlebarsApplicationMixin(ApplicationV2) {
      * Get the unique ID for this HUD instance.
      * @returns {string}
      */
-    get id() {
-        return `ars-combat-hud-${this.token.id}`;
-    }
+    // get id() {
+    //     return `ars-combat-hud-v2-${this.token.id}`;
+    // }
 
     /**
      * Get the display title for the HUD window.
@@ -137,33 +143,6 @@ export class ARSCombatHUD extends HandlebarsApplicationMixin(ApplicationV2) {
         };
     }
 
-    /**
-     * Set the HUD's pending position if specified.
-     * @private
-     */
-    setPendingPosition() {
-        // Apply pending position if set
-        if (this._pendingPosition && this.element) {
-            $(this.element).css({
-                left: this._pendingPosition.left,
-                top: this._pendingPosition.top,
-                width: this._pendingPosition.width,
-            });
-            this.position.left = this._pendingPosition.left ?? 1;
-            this.position.top = this._pendingPosition.top ?? 1;
-            this.position.width = this._pendingPosition.width ?? 450;
-            this.position.height = this._pendingPosition.height ?? 300;
-
-            this.setPosition({
-                left: this._pendingPosition?.left ?? 1,
-                top: this._pendingPosition?.top ?? 1,
-                width: this._pendingPosition?.width,
-                height: this._pendingPosition?.height ?? 300,
-            });
-            // delete this._pendingPosition;
-        }
-    }
-
     // this.token?.actor?.apps
     async _onFirstRender(context, options) {
         await super._onFirstRender(context, options);
@@ -184,13 +163,81 @@ export class ARSCombatHUD extends HandlebarsApplicationMixin(ApplicationV2) {
      */
     async _onRender(context, options) {
         await super._onRender(context, options);
-        options.position = this._pendingPosition;
-        // console.log('ARSCombatHUD _onRender', { context, options }, this.element);
+        // Only apply saved position if not already rendered
+        if (!this._positionRestored) {
+            const applyPosition = () => {
+                if (!this.element || !this.element.parentElement || this.element.offsetParent === null) return;
+                const savedPos = this.getSavedWindowPosition();
+                if (savedPos) {
+                    this.setPosition(savedPos);
+                } else {
+                    const viewportWidth = document.documentElement.clientWidth;
+                    const viewportHeight = document.documentElement.clientHeight;
+                    let hudTopPosition, hudLeftPostion;
+                    let hudWidth = this.options.position?.width || 450;
+                    let hudHeight = this.options.position?.height || 300;
+                    if (game.settings.get('ars', 'floatingHudStaticPosition')) {
+                        const hudBottomOffset = 100;
+                        const element = document.getElementById('ui-bottom');
+                        if (!element) return;
+                        const position = element.getBoundingClientRect();
+                        hudTopPosition = position.top - hudHeight - hudBottomOffset;
+                        hudLeftPostion = position.left;
+                    } else {
+                        const token = this.token;
+                        if (!token) return;
+                        const tokenWidth = Math.round(token.w * canvas.stage.scale.x),
+                            tokenHeight = Math.round(token.h * canvas.stage.scale.y),
+                            left = Math.round(token.worldTransform.tx),
+                            top = Math.round(token.worldTransform.ty),
+                            right = left + tokenWidth,
+                            bottom = top + tokenHeight;
+                        const tokenHudOffset = 35;
+                        hudTopPosition = bottom + tokenHudOffset;
+                        hudLeftPostion = left;
+                        if (bottom + tokenHudOffset + hudHeight > viewportHeight) {
+                            hudTopPosition = top - hudHeight - tokenHudOffset;
+                        }
+                        if (hudTopPosition < 0) {
+                            hudTopPosition = top + tokenHudOffset;
+                        }
+                        if (left < 0) {
+                            hudLeftPostion = right;
+                        }
+                        if (left + hudWidth > viewportWidth) {
+                            hudLeftPostion = right - hudWidth;
+                        }
+                        if (hudLeftPostion < 0) {
+                            hudLeftPostion = Math.round(viewportWidth / 2 - hudWidth / 2);
+                        }
+                    }
+                    this.setPosition({
+                        left: hudLeftPostion,
+                        top: hudTopPosition,
+                        width: hudWidth,
+                        height: hudHeight,
+                    });
+                }
+                this._positionRestored = true;
+            };
+            if (!this.element || !this.element.parentElement || this.element.offsetParent === null) {
+                requestAnimationFrame(applyPosition);
+            } else {
+                applyPosition();
+            }
+        }
+        // Save position if manually moved (dragged)
+        if (this.element) {
+            const dragHandler = () => {
+                this.saveWindowPosition();
+            };
+            // Remove previous listener to avoid duplicates
+            this.element.removeEventListener('mouseup', this._hudDragHandler);
+            this._hudDragHandler = dragHandler;
+            this.element.addEventListener('mouseup', this._hudDragHandler);
+        }
 
-        const html = $(this.element);
         const actor = this.actor;
-        const arsHUDContainer = html.closest('.ars-combat-hud');
-
         const rootElement = this.element;
 
         rootElement.querySelectorAll('.chatCard-roll, .spellCard-roll').forEach((button) => {
@@ -206,7 +253,7 @@ export class ARSCombatHUD extends HandlebarsApplicationMixin(ApplicationV2) {
         });
 
         const initiativeControl = rootElement.querySelector('.initiative-control');
-        initiativeControl?.click(async (event) => {
+        initiativeControl?.addEventListener('click', async (event) => {
             const control = event.currentTarget;
             const type = control.getAttribute('data-control');
             const c = this.actor?.combatant;
@@ -228,17 +275,25 @@ export class ARSCombatHUD extends HandlebarsApplicationMixin(ApplicationV2) {
             }
         });
 
-        const bars = $('.vertical-bar');
-        bars.click(function (e) {
-            const bar = $(this).toggleClass('collapsed');
-            const hudName = bar.attr('data-type');
-            const buttons = bar.nextUntil('.vertical-bar');
-            const collapsed = bar.hasClass('collapsed');
-            buttons.toggleClass('collapsed');
-            ViewState.updateViewState(actor, 'collapsed', hudName, collapsed);
-            arsHUDContainer.css('height', '');
+        const bars = rootElement.querySelectorAll('.vertical-bar');
+        bars.forEach((bar) => {
+            bar.addEventListener('click', (e) => {
+                bar.classList.toggle('collapsed');
+                const hudName = bar.dataset.type;
+
+                const buttons = [];
+                let nextSibling = bar.nextElementSibling;
+                while (nextSibling && !nextSibling.matches('.vertical-bar')) {
+                    buttons.push(nextSibling);
+                    nextSibling = nextSibling.nextElementSibling;
+                }
+
+                const collapsed = bar.classList.contains('collapsed');
+                buttons.forEach((button) => button.classList.toggle('collapsed'));
+                ViewState.updateViewState(actor, 'collapsed', hudName, collapsed);
+                this.element.style.height = '';
+            });
         });
-        this.setPendingPosition();
         this.updateHeaderTitle();
     }
 
@@ -257,69 +312,21 @@ export class ARSCombatHUD extends HandlebarsApplicationMixin(ApplicationV2) {
      */
     toggleHud() {
         const actor = this.actor;
-        const toggleOn = !$('.vertical-bar, .mini-action').eq(0).hasClass('collapsed');
-        const btnsHud = $('.vertical-bar, .mini-action');
-        if (toggleOn) btnsHud.addClass('collapsed');
-        else btnsHud.removeClass('collapsed');
-        const arsHUDContainer = btnsHud.closest('.ars-combat-hud');
-        const collapsed = btnsHud.hasClass('collapsed');
-        btnsHud.each(function () {
-            const btn = $(this);
-            if (btn.hasClass('vertical-bar')) {
-                const hudName = btn.attr('data-type');
-                ViewState.updateViewState(actor, 'collapsed', hudName, collapsed);
+        const btnsHud = this.element.querySelectorAll('.vertical-bar, .mini-action');
+        if (!btnsHud.length) return;
+
+        const shouldCollapse = !btnsHud[0].classList.contains('collapsed');
+
+        btnsHud.forEach((btn) => {
+            btn.classList.toggle('collapsed', shouldCollapse);
+            if (btn.matches('.vertical-bar')) {
+                const hudName = btn.dataset.type;
+                ViewState.updateViewState(actor, 'collapsed', hudName, shouldCollapse);
             }
         });
-        arsHUDContainer.css('height', '');
+
+        this.element.style.height = '';
     }
-
-    /**
-     * Handle drag start for items in the HUD.
-     * @param {DragEvent} event
-     */
-    // _onDragStart(event) {
-    //     const itemId = event.target.getAttribute('data-id');
-    //     const item = this.actor.getEmbeddedDocument('Item', itemId);
-    //     if (item) {
-    //         event.dataTransfer.setData(
-    //             'text/plain',
-    //             JSON.stringify({
-    //                 type: 'Item',
-    //                 actorId: this.actor.id,
-    //                 actorUuid: this.actor.uuid,
-    //                 id: item.id,
-    //                 uuid: item.uuid,
-    //                 macroData: {
-    //                     type: item.type,
-    //                     img: item.img,
-    //                     name: item.name,
-    //                 },
-    //             })
-    //         );
-    //     }
-    // }
-
-    // /**
-    //  * Handle drag drop event (not implemented).
-    //  * @param {DragEvent} event
-    //  */
-    // _onDragDrop(event) {}
-    // /**
-    //  * Determine if drag start is allowed (always false).
-    //  * @param {Event} event
-    //  * @returns {boolean}
-    //  */
-    // _canDragStart(event) {
-    //     return false;
-    // }
-    // /**
-    //  * Determine if drag drop is allowed (always false).
-    //  * @param {Event} event
-    //  * @returns {boolean}
-    //  */
-    // _canDragDrop(event) {
-    //     return false;
-    // }
 
     /**
      * Create and render the HUD at the appropriate position for the token.
@@ -329,61 +336,32 @@ export class ARSCombatHUD extends HandlebarsApplicationMixin(ApplicationV2) {
         const token = this.token;
         const actor = this.actor;
         if (!actor || (!actor.isOwner && !game.user.isGM)) return;
-
-        const viewportWidth = document.documentElement.clientWidth;
-        const viewportHeight = document.documentElement.clientHeight;
-        let hudTopPosition,
-            hudLeftPostion,
-            hudWidth = this.position?.width || 450;
-        let hudHeight = this.position?.height || 300;
-        if (game.settings.get('ars', 'floatingHudStaticPosition')) {
-            const hudBottomOffset = 100;
-            const element = document.getElementById('ui-bottom');
-            const position = element.getBoundingClientRect();
-            hudTopPosition = position.top - hudBottomOffset;
-            hudLeftPostion = position.left;
-            let hudTop = undefined,
-                hudLeft = undefined;
-            const saveKey = `${game.user.id}-combat-hud-location`;
-            try {
-                [hudTop, hudLeft, hudWidth, hudHeight] = JSON.parse(localStorage.getItem(saveKey));
-            } catch (err) {}
-            if (!hudWidth) hudWidth = this.position?.width || 600;
-            if (hudTop || hudLeft) {
-                if (hudLeft > 0 && hudLeft < viewportWidth && hudTop < viewportHeight) {
-                    hudTopPosition = hudTop;
-                    hudLeftPostion = hudLeft;
-                }
-            }
-        } else {
-            const tokenWidth = Math.round(token.w * canvas.stage.scale.x),
-                tokenHeight = Math.round(token.h * canvas.stage.scale.y),
-                left = Math.round(token.worldTransform.tx),
-                top = Math.round(token.worldTransform.ty),
-                right = left + tokenWidth,
-                bottom = top + tokenHeight;
-            const tokenHudOffset = 35;
-            hudTopPosition = bottom + tokenHudOffset;
-            hudLeftPostion = left;
-            if (bottom + tokenHudOffset > viewportHeight) {
-                hudTopPosition = top + tokenHudOffset;
-            }
-            if (left < 0) {
-                hudLeftPostion = right;
-            }
-            if (left + 100 > viewportWidth) {
-                hudLeftPostion = Math.round(viewportWidth / 2);
-            }
-        }
-        this._pendingPosition = {
-            left: hudLeftPostion,
-            top: hudTopPosition,
-            width: typeof hudWidth === 'number' && !isNaN(hudWidth) ? hudWidth : 450,
-            height: 'auto',
-            // typeof hudHeight === 'number' && !isNaN(hudHeight) ? hudHeight : 600,
-        };
+        // Only render, do not pass position object
         await this.render(true);
         return this;
+    }
+
+    /**
+     * Retrieve the last saved window position from localStorage, if available and valid.
+     * @returns {object|null} {left, top, width, height} or null if not found/invalid
+     */
+    getSavedWindowPosition() {
+        const saveKey = `${game.user.id}-combat-hud-location`;
+        try {
+            const saved = JSON.parse(localStorage.getItem(saveKey));
+            if (Array.isArray(saved) && saved.length === 4) {
+                const [top, left, width, height] = saved;
+                // Validate position is within viewport
+                const viewportWidth = document.documentElement.clientWidth;
+                const viewportHeight = document.documentElement.clientHeight;
+                if (left >= 0 && left < viewportWidth && top >= 0 && top < viewportHeight && width > 0 && height > 0) {
+                    return { left, top, width, height };
+                }
+            }
+        } catch (err) {
+            // Ignore parsing errors
+        }
+        return null;
     }
 
     /**
@@ -394,9 +372,10 @@ export class ARSCombatHUD extends HandlebarsApplicationMixin(ApplicationV2) {
         if (this.rendered) {
             const windowX = this.position.left;
             const windowY = this.position.top;
-            const windowW = typeof this.position.width === 'number' && !isNaN(this.position.width) ? this.position.width : 600;
+            const windowW = this.element.offsetWidth;
+            const windowH = this.element.offsetHeight;
             const saveKey = `${game.user.id}-combat-hud-location`;
-            localStorage.setItem(saveKey, JSON.stringify([windowY, windowX, windowW]));
+            localStorage.setItem(saveKey, JSON.stringify([windowY, windowX, windowW, windowH]));
         }
     }
 
@@ -449,12 +428,11 @@ export class ARSCombatHUD extends HandlebarsApplicationMixin(ApplicationV2) {
     static async activateCombatHud(token, selected) {
         if (game.settings.get('ars', 'floatingHudAllowPlayer')) {
             if (!['lootable', 'merchant'].includes(token?.actor?.type)) {
-                const floatingHudAutoClose = game.settings.get('ars', 'floatingHudAutoClose');
                 const controlled = canvas.tokens.controlled;
                 if (game.user.combatHuds?.length) {
                     for (const hud of game.user.combatHuds) {
                         if (!controlled.includes(token))
-                            if (hud.autoClose && floatingHudAutoClose) {
+                            if (hud.autoClose) {
                                 await hud.close();
                             }
                     }
