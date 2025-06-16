@@ -59,9 +59,14 @@
 
     --ars_bright_text: white;
     --ars_bright_text_secondary: rgb(200, 200, 200);
+
+    --ars_tab_text_light: rgb(255, 255, 255);
+    --ars_tab_text_dark: rgb(255, 222, 192);
+    --ars_tab_icon_color: rgb(167, 167, 167);
 }
 
 .theme-dark {
+    --ars_tab_text: var(--ars_tab_text_dark);
     --ars_background_editor: var(--ars_background_editor_darktheme);
     --ars_contained_background_color: var(--ars_contained_background_color_darktheme);
     --ars_contained_background_alt_color: var(--ars_contained_background_alt_color_darktheme);
@@ -87,6 +92,7 @@
     --ars_highlight_color: var(--ars_color_light);
 }
 .theme-light {
+    --ars_tab_text: var(--ars_tab_text_light);
     --ars_background_editor: var(--ars_background_editor_lighttheme);
     --ars_contained_background_color: var(--ars_contained_background_color_lighttheme);
     --ars_contained_background_alt_color: var(--ars_contained_background_alt_color_lighttheme);

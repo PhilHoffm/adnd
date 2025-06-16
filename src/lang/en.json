@@ -852,7 +852,7 @@
                     "details": "Details",
                     "description": "Description",
                     "psionics": "Psionics Abilities",
-                    "npc": "Statblock",
+                    "npc": "NPC Statblock",
                     "buildtools": "Tools to use during NPC creation"
                 }
             }

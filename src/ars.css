@@ -65,9 +65,13 @@ H1, H2, H3, H4, H5, H6 {
   --ars_background_editor_lighttheme: rgb(255, 255, 255);
   --ars_bright_text: white;
   --ars_bright_text_secondary: rgb(200, 200, 200);
+  --ars_tab_text_light: rgb(255, 255, 255);
+  --ars_tab_text_dark: rgb(255, 222, 192);
+  --ars_tab_icon_color: rgb(167, 167, 167);
 }
 
 .theme-dark {
+  --ars_tab_text: var(--ars_tab_text_dark);
   --ars_background_editor: var(--ars_background_editor_darktheme);
   --ars_contained_background_color: var(--ars_contained_background_color_darktheme);
   --ars_contained_background_alt_color: var(--ars_contained_background_alt_color_darktheme);
@@ -92,6 +96,7 @@ H1, H2, H3, H4, H5, H6 {
 }
 
 .theme-light {
+  --ars_tab_text: var(--ars_tab_text_light);
   --ars_background_editor: var(--ars_background_editor_lighttheme);
   --ars_contained_background_color: var(--ars_contained_background_color_lighttheme);
   --ars_contained_background_alt_color: var(--ars_contained_background_alt_color_lighttheme);
@@ -3937,7 +3942,6 @@ button.inline-control[data-action=createItem]:hover {
 .lootable-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar],
 .merchant-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar],
 .merchant-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] {
-  font-size: 0.9em;
   border: none;
   display: flex;
   flex-direction: row;
@@ -3966,7 +3970,8 @@ button.inline-control[data-action=createItem]:hover {
   align-items: center;
   position: relative;
   transition: all 250ms ease;
-  color: var(--ars_bright_text_secondary);
+  color: var(--ars_tab_icon_color);
+  text-shadow: 4px 0 5px rgb(0, 0, 0);
   padding: 0;
   margin: 0;
   height: 100%;
@@ -3980,14 +3985,14 @@ button.inline-control[data-action=createItem]:hover {
 .lootable-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] span,
 .merchant-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] span,
 .merchant-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] span {
-  color: var(--ars_bright_text);
+  color: var(--ars_tab_text);
   position: absolute;
   z-index: 10;
   font-size: 1em;
   font-weight: bold;
   text-align: center;
   width: 100%;
-  text-shadow: 3px 0 3px rgb(0, 0, 0);
+  text-shadow: 4px 0 5px rgb(0, 0, 0);
   top: 50%;
   left: 0;
   transform: translateY(-50%);
