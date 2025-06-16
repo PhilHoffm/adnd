@@ -960,7 +960,7 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
 
             // Update Inventory Item
             btnItemEdit.click((ev) => {
-                const li = $(ev.currentTarget).parents('.item');
+                const li = $(ev.currentTarget).parents('.item-entry');
                 // const item = this.actor.items.get(li.data("id"));
                 const item = this.actor.getEmbeddedDocument('Item', li.data('id'));
                 if (!item) {
@@ -2357,7 +2357,7 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
      */
     async _confirmItemDelete(event) {
         // console.log("actor-sheet.js", "_confirmItemDelete");
-        const li = $(event.currentTarget).parents('.item');
+        const li = $(event.currentTarget).parents('.item-entry');
         const item = this.actor.getEmbeddedDocument('Item', li.data('id'));
         if (
             await dialogManager.confirm(

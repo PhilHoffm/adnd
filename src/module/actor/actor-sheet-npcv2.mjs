@@ -27,9 +27,6 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
             generateRandomName: (event, target) => {
                 return ARSNPCSheetV2.#generateRandomName(event, target);
             },
-            // cloneNpcToPC: (event, target) => {
-            //     return ARSNPCSheetV2.#cloneNpcToPC(event, target);
-            // },
         },
     };
 
@@ -267,6 +264,18 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
     //     }
     // }
 
+    /**
+     * Recalculates an NPC actor's saving throw values based on their effective Hit Dice.
+     *
+     * This method retrieves the actor's effective Hit Dice value and uses it to determine
+     * appropriate saving throw values according to the system's rules. Before proceeding,
+     * it either checks for the Control key being held or displays a confirmation dialog
+     * to prevent accidental recalculation.
+     *
+     * @param {Event} event - The triggering event object
+     * @returns {Promise<void>}
+     * @private
+     */
     async _recalculateSaves(event) {
         const hdValue = this.actor.effectiveHD;
         if (isControlActive() || (await dialogManager.confirm(`Set saves for effective HD${hdValue}?`, 'Recalculate Saves'))) {
@@ -276,6 +285,19 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
         }
     }
 
+    /**
+     * Calculates and updates the NPC actor's THAC0 (To Hit Armor Class 0) value
+     * based on their effective Hit Dice.
+     *
+     * This method retrieves the actor's effective Hit Dice value and uses it to look up
+     * the appropriate THAC0 value from the system's monster THAC0 table. Before updating
+     * the actor, it either checks for the Control key being held or displays a confirmation
+     * dialog to prevent accidental recalculation.
+     *
+     * @param {Event} event - The triggering event object
+     * @returns {Promise<void>}
+     * @private
+     */
     async _calculateTHACO(event) {
         const hdValue = this.actor.effectiveHD;
         if (
@@ -622,16 +644,24 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
         }
     }
 
-    // static #cloneNpcToPC = async (event, target) => {
-    //     console.log('ARSNPCSheetV2: Cloning NPC', { event, target, self });
-    //     const header = target.closest('header');
-    //     // const tokenUuid = header.getAttribute('data-token-uuid');
-    //     const actorUuid = header.getAttribute('data-actor-uuid');
-    //     // const token = await fromUuid(tokenUuid);
-    //     const actor = await fromUuid(actorUuid);
-    //     if (actor) ActorHelperUtils.cloneTokenToPC(actor);
-    // };
-
+    /**
+     * Generates a random name for an NPC actor when triggered from the character sheet.
+     *
+     * This static private method is triggered when the random name generation button is clicked
+     * in the NPC sheet. It retrieves the actor and token UUIDs from the sheet header,
+     * loads the actor using the UUID, and then calls the utility function to generate
+     * a random name. The utility function will display a dialog asking if the user wants
+     * a male or female name, then apply the generated name to both the actor and its token.
+     *
+     * @private
+     * @static
+     * @async
+     * @param {Event} event - The triggering click event
+     * @param {HTMLElement} target - The target element that was clicked (the random name button)
+     * @returns {Promise<void>}
+     *
+     * @see utilitiesManager.generateRandomName - The utility function that handles the actual name generation
+     */
     static #generateRandomName = async (event, target) => {
         console.log('ARSNPCSheetV2: Generating random name for actor', { event, target });
         const header = target.closest('header');
