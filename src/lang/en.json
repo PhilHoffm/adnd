@@ -821,7 +821,7 @@
             "actor": {
                 "actor": "Actor",
                 "attributes": "Attributes",
-                "buildtools": "Build Tools",
+                "buildtools": "Tools",
                 "character": "Character",
                 "characterSheet": "Character Sheet",
                 "combat": "Combat",
@@ -837,19 +837,23 @@
                 "effects": "Effects",
                 "items": "Gear",
                 "proficiencies": "Proficiencies",
+                "skills": "Skills",
                 "details": "Details",
                 "description": "Description",
                 "psionics": "Psionics",
                 "tooltip": {
                     "character": "Character Main",
+                    "attributes": "Attribute Scores and Saves",
                     "combat": "Actions",
                     "spells": "Spells",
                     "effects": "Effects",
                     "items": "Gear",
-                    "proficiencies": "Proficiencies",
+                    "proficiencies": "Abilities, Proficiencies and Skills",
                     "details": "Details",
                     "description": "Description",
-                    "psionics": "Psionics Abilities"
+                    "psionics": "Psionics Abilities",
+                    "npc": "Statblock",
+                    "buildtools": "Tools to use during NPC creation"
                 }
             }
         },
@@ -903,7 +907,7 @@
             "macros": "Macros",
             "advancement": "Advancement",
             "attributes": "Attributes",
-            "buildtools": "Build Tools",
+            "buildtools": "Tools",
             "combat": "Actions",
             "conditionals": "Conditionals",
             "description": "Description",

@@ -3937,6 +3937,7 @@ button.inline-control[data-action=createItem]:hover {
 .lootable-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar],
 .merchant-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar],
 .merchant-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] {
+  font-size: 0.9em;
   border: none;
   display: flex;
   flex-direction: row;

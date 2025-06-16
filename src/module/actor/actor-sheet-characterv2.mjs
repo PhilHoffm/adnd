@@ -97,7 +97,7 @@ export class ARSCharacterSheetV2 extends ARSActorSheetV2 {
                 {
                     id: 'proficiencies',
                     icon: 'fas fa-fist-raised',
-                    label: 'ARS.sheet.actor.proficiencies',
+                    label: 'ARS.sheet.actor.skills',
                     tooltip: 'ARS.sheet.actor.tooltip.proficiencies',
                 },
                 {

@@ -19,7 +19,7 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
         },
         position: {
             width: 625,
-            height: 755,
+            height: 1035,
         },
         actions: {
             generateRandomName: (event, target) => {
@@ -113,7 +113,7 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
                 {
                     id: 'proficiencies',
                     icon: 'fas fa-fist-raised',
-                    label: 'ARS.sheet.actor.proficiencies',
+                    label: 'ARS.sheet.actor.skills',
                     tooltip: 'ARS.sheet.actor.tooltip.proficiencies',
                 },
                 {
@@ -638,6 +638,5 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
         const actor = await fromUuid(actorUuid);
 
         utilitiesManager.generateRandomName(actor, tokenUuid);
-
     };
 }

@@ -219,7 +219,122 @@
                 </div>
             </div>
 
-            <!-- And so on for all remaining fields... -->
+            <!-- And so on for all remaining fields...  ADD HERE -->
+
+            <div class="flex-row">
+                <div class="flex-label">
+                    <label for="system.morale" class="resource-label">{{ localize 'ARS.morale' }}</label>
+                </div>
+                <div class="flex-input">
+                    <input name="system.morale" type="text" value="{{system.morale}}" />
+                </div>
+            </div>
+
+            <div class="flex-row">
+                <div class="flex-label">
+                    <label for="system.xp.value" class="resource-label">{{ localize 'ARS.xp' }}</label>
+                </div>
+                <div class="flex-input">
+                    <input name="system.xp.value" type="text" value="{{system.xp.value}}" data-dtype="String" />
+                </div>
+            </div>
+
+            <div class="flex-row">
+                <div class="flex-label">
+                    <label class="resource-label">{{ localize 'ARS.numAppearing' }}</label>
+                </div>
+                <div class="flex-input">
+                    <input type="text" name="system.numberAppearing" value="{{system.numberAppearing}}" />
+                </div>
+            </div>
+
+            {{#unless (eq @root.config.settings.systemVariant '2')}}
+                <div class="flex-row">
+                    <div class="flex-label">
+                        <label class="resource-label">{{ localize 'ARS.inlair' }}</label>
+                    </div>
+                    <div class="flex-input">
+                        <input type="text" name="system.inlair" value="{{system.inlair}}" />
+                    </div>
+                </div>
+            {{/unless}}
+
+            <div class="flex-row">
+                <div class="flex-label">
+                    <label class="resource-label">{{ localize 'ARS.climate' }}</label>
+                </div>
+                <div class="flex-input">
+                    <input type="text" name="system.climate" value="{{system.climate}}" />
+                </div>
+            </div>
+
+            <div class="flex-row">
+                <div class="flex-label">
+                    <label class="resource-label">{{ localize 'ARS.frequency' }}</label>
+                </div>
+                <div class="flex-input">
+                    <input type="text" name="system.frequency" value="{{system.frequency}}" />
+                </div>
+            </div>
+
+            {{#if (eq @root.config.settings.systemVariant '2')}}
+                <div class="flex-row">
+                    <div class="flex-label">
+                        <label class="resource-label">{{ localize 'ARS.organization' }}</label>
+                    </div>
+                    <div class="flex-input">
+                        <input type="text" name="system.organization" value="{{system.organization}}" />
+                    </div>
+                </div>
+
+                <div class="flex-row">
+                    <div class="flex-label">
+                        <label class="resource-label">{{ localize 'ARS.diet' }}</label>
+                    </div>
+                    <div class="flex-input">
+                        <input type="text" name="system.diet" value="{{system.diet}}" />
+                    </div>
+                </div>
+
+                <div class="flex-row">
+                    <div class="flex-label">
+                        <label class="resource-label">{{ localize 'ARS.activity' }}</label>
+                    </div>
+                    <div class="flex-input">
+                        <input type="text" name="system.activity" value="{{system.activity}}" />
+                    </div>
+                </div>
+            {{/if}}
+
+            <div class="flex-row">
+                <div class="flex-label">
+                    <label class="resource-label">{{ localize 'ARS.intelligence' }}</label>
+                </div>
+                <div class="flex-input">
+                    <input type="text" name="system.intelligence" value="{{system.intelligence}}" />
+                </div>
+            </div>
+
+            <div class="flex-row">
+                <div class="flex-label">
+                    <label class="resource-label">{{ localize 'ARS.treasureType' }}</label>
+                </div>
+                <div class="flex-input">
+                    <input type="text" name="system.treasureType" value="{{system.treasureType}}" />
+                </div>
+            </div>
+
+            <div class="flex-row">
+                <div class="flex-label">
+                    <label class="resource-label">{{ localize 'ARS.source' }}</label>
+                </div>
+                <div class="flex-input">
+                    <input type="text" name="system.details.source" value="{{system.details.source}}" />
+                </div>
+            </div>
+
+
+
 
             <!-- Final field with psionics conditional -->
             {{#if @root.config.settings.usePsionics}}
