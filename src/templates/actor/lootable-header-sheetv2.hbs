@@ -1,0 +1,35 @@
+<div class="lootable-header">
+    <div class="side-bar flexrow">
+        <img id="drag-link" class="actor-lootable-portrait" src="{{actor.img}}" data-edit="img" height="64"
+            width="64" />
+        {{#if game.user.isGM}}
+            <div><input class="actorname" name="name" type="text" value="{{actor.name}}" placeholder="Name" /></div>
+        {{else}}
+            <div class="actorname">{{actor.name}}</div>
+        {{/if}}
+    </div>
+    {{#if game.user.isGM}}
+        <div class="flexrow">
+            {{#if system.attributes.identified}}
+            {{else}}
+                <div class="flexrow" data-tooltip="Alias used when Actor not identified">
+                    <label
+                        style="flex-grow:0; margin-top:auto;margin-bottom:auto;margin-right:5px;">{{localize "ARS.alias"}}</label>
+                    <input style="flex-grow:2;" name="system.alias" type="text" value="{{system.alias}}"
+                        placeholder="Alias Name" />
+                </div>
+            {{/if}}
+            <div data-tooltip="Show Alias when not identified">
+                <input class="npc-identification" type="checkbox" name="system.attributes.identified"
+                    {{ checked system.attributes.identified }} />{{localize "ARS.identified"}}
+            </div>
+            <div data-tooltip="Is this item lootable by players">
+                <input type="checkbox" name="system.lootable" {{ checked system.lootable }} />Lootable
+            </div>
+            <button type="button" style="border-radius: 5px;"
+                data-tooltip="Make item saving throws for all contained items" class="character-item-save-control"><a><i
+                        class="fas fa-check"></i>
+                    {{localize "ARS.lootable-item-saves"}}</a></button>
+        </div>
+    {{/if}}
+</div>

@@ -5671,6 +5671,25 @@ button.inline-control[data-action=createItem]:hover {
   background-color: rgba(0, 0, 0, 0.05);
 }
 
+.npc-sheetv2 .actor-lootable-portrait,
+.lootable-sheetv2 .actor-lootable-portrait {
+  flex: 0 0 64px;
+}
+.npc-sheetv2 .currency .coin-value,
+.lootable-sheetv2 .currency .coin-value {
+  flex-grow: 3;
+  text-align: center;
+  font-size: 1.5em;
+}
+.npc-sheetv2 .currency .control,
+.lootable-sheetv2 .currency .control {
+  flex-shrink: 2;
+}
+.npc-sheetv2 .currency .coin-type,
+.lootable-sheetv2 .currency .coin-type {
+  flex-shrink: 1;
+}
+
 .character-sheetv2 [data-application-part=combatheader],
 .npc-sheetv2 [data-application-part=combatheader] {
   width: 100%;

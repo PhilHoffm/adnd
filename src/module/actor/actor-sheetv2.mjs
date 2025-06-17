@@ -1,3 +1,11 @@
+/**
+ * @file actor-sheetV2.mjs
+ * @description SheetV2 base implementation for ARS actors in Foundry VTT v13+.
+ * This class provides advanced rendering, tab, and part selection for all ARS actor types, including support for
+ * lootable actors, permission logic, drag-and-drop inventory management, and modern event handling. Specialized
+ * logic is included for permission, lootable state, inventory containers, and utility actions such as item creation,
+ * editing, and deletion.
+ */
 import { ARS } from '../config.js';
 import * as ARSPartyInventory from '../desktop/party-tracker.mjs';
 // import * as ARSRequests from '../desktop/party-tracker-requests.mjs';
@@ -32,6 +40,10 @@ import * as SheetEvents from './sheet/sheet-events.mjs';
 const { HandlebarsApplicationMixin, DocumentSheetV2 } = foundry.applications.api;
 
 export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applications.sheets.ActorSheetV2) {
+    /**
+     * Default options for the ARS actor sheet.
+     * @type {object}
+     */
     static DEFAULT_OPTIONS = {
         ...super.DEFAULT_OPTIONS,
         form: {
@@ -59,21 +71,39 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         },
     };
 
+    /**
+     * Template parts for the ARS actor sheet.
+     * @type {object}
+     */
     static PARTS = {
         ...super.PARTS,
         navbar: { template: 'systems/ars/templates/actor/parts/tab-navigation.hbs' },
     };
 
+    /**
+     * Tab configuration for the ARS actor sheet.
+     * @type {object}
+     */
     static TABS = {
         ...super.TABS,
     };
 
+    /**
+     * Handles form submission for the sheet.
+     * @param {object} formConfig - The form configuration
+     * @param {Event} event - The submit event
+     * @returns {Promise<void>}
+     */
     async _onSubmitForm(formConfig, event) {
         console.log('ARSActorSheetV2 _onSubmitForm', { formConfig, event });
         await super._onSubmitForm(formConfig, event);
     }
 
-    /** @inheritdoc */
+    /**
+     * Prepares tab configuration, removing tabs based on actor type and state.
+     * @param {string} group
+     * @returns {object}
+     */
     _prepareTabs(group) {
         const tabs = super._prepareTabs(group);
 
@@ -86,27 +116,27 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
                     delete tabs.psionics;
                 }
             }
-
-            if (this.document.limited) {
-                // tabs.biography.active = true;
-                // tabs.biography.cssClass = 'active';
-                // return { biography: tabs.biography };
-            }
-
-            if (this.document.type !== 'character') {
-                // delete tabs.equipment;
-                // delete tabs.projects;
-            }
         }
 
         return tabs;
     }
 
+    /**
+     * Called on first render, initializes bulk item selection.
+     * @param {object} context
+     * @param {object} options
+     * @returns {Promise<void>}
+     */
     async _onFirstRender(context, options) {
         await super._onFirstRender(context, options);
         this.bulkItemSelection = [];
     }
 
+    /**
+     * Prepares context data for rendering the sheet.
+     * @param {object} options
+     * @returns {Promise<object>}
+     */
     async _prepareContext(options) {
         const superContext = await super._prepareContext(options);
         const helperConst = await HelperContext.prepareContext(this, options);
@@ -118,6 +148,87 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         };
     }
 
+    /**
+     * Check if the actor can be looted by the current user
+     */
+    get canLoot() {
+        return this.actor.isLootable && !this.actor.isOwner;
+    }
+    /**
+     * is this npc dead?
+     * @returns {boolean}
+     */
+    get isDead() {
+        if (this.type === 'character') return false;
+        // console.log("actor.js isDead", this.system.attributes.hp)
+        return this.system.attributes.hp.max !== 0 && this.system.attributes.hp.value === 0;
+    }
+
+    /**
+     * Determines if the actor is lootable based on type and state.
+     * @returns {boolean}
+     */
+    get isLootable() {
+        // console.log("actor.js permission", this.isDead, game.ars.config.settings.npcLootable, this.system.lootable)
+
+        switch (this.type) {
+            case 'npc':
+                const npcLootable = game.ars.config.settings.npcLootable && !this.system.disablelooting;
+                if (this.isToken && this.isDead && npcLootable) return true;
+                break;
+
+            case 'lootable':
+                const lootable = this.system.lootable;
+                // if this is loot actor and it's a token
+                if (lootable && this.isToken) return true;
+                break;
+        }
+
+        return false;
+    }
+
+    /**
+     * Determines the permission level for the current user.
+     * @returns {number}
+     */
+    get permission() {
+        // give pcs limited view if the npc is lootable/merchant
+        if (game.user.isGM) {
+            return super.permission;
+        }
+        if (this.isLootable || this.type == 'merchant') {
+            if (['lootable', 'npc', 'merchant'].includes(this.type))
+                return Math.max(super.permission, CONST.DOCUMENT_OWNERSHIP_LEVELS.LIMITED);
+        }
+        return super.permission;
+    }
+
+    /**
+     * Tests user permission for the actor, with special logic for lootable/merchant types.
+     * @param {User} user
+     * @param {number|string} permission
+     * @param {object} options
+     * @returns {boolean}
+     */
+    testUserPermission(user, permission, options) {
+        if (game.user.isGM) {
+            return super.testUserPermission(user, permission, options);
+        } else if (this.isLootable || this.type == 'merchant') {
+            if ([CONST.DOCUMENT_OWNERSHIP_LEVELS.LIMITED, 'LIMITED'].includes(permission) && !options) {
+                return this.permission >= CONST.DOCUMENT_OWNERSHIP_LEVELS.LIMITED;
+            }
+        }
+        return super.testUserPermission(user, permission, options);
+    }
+
+    /**
+     * Deletes an item from the actor's inventory after confirmation.
+     * @private
+     * @static
+     * @param {Event} event
+     * @param {HTMLElement} target
+     * @returns {Promise<void>}
+     */
     static async #deleteItem(event, target) {
         const itemId = target.closest('[data-id]').dataset.id;
         const item = this.actor.items.get(itemId);
@@ -129,6 +240,13 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         }
     }
 
+    /**
+     * Opens the item editor for the selected item.
+     * @private
+     * @static
+     * @param {Event} event
+     * @param {HTMLElement} target
+     */
     static #editItem(event, target) {
         const itemId = target.closest('[data-id]').dataset.id;
         const item = this.actor.items.get(itemId);
@@ -140,6 +258,14 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         item.sheet.render(true);
     }
 
+    /**
+     * Creates a new item in the actor's inventory.
+     * @private
+     * @static
+     * @param {Event} event
+     * @param {HTMLElement} target
+     * @returns {Promise<boolean>}
+     */
     static async #createItem(event, target) {
         // Prevent any event bubbling to parent elements
         event.preventDefault();
@@ -166,11 +292,23 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         return false;
     }
 
+    /**
+     * Makes all items perform a saving throw.
+     * @private
+     * @static
+     * @param {Event} event
+     * @param {HTMLElement} target
+     */
     static #makeAllItemsSavingsThrow(event, target) {
         this.actor.makeAllItemsSavingsThrow();
     }
 
-    /** @override */
+    /**
+     * Handles post-render logic and event binding for the actor sheet.
+     * @param {object} context
+     * @param {object} options
+     * @returns {Promise<void>}
+     */
     async _onRender(context, options) {
         await super._onRender(context, options);
         // Use native DOM element directly instead of jQuery
@@ -949,24 +1087,36 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         return true;
     }
 
+    /**
+     * Add a level to the actor for a given class.
+     * @param {*} sourceClass
+     */
     _addLevel(sourceClass) {
         // console.log("actor-sheet.js _addLevel", sourceClass);
         return ActorHelperUtils.updateForLevelChange(this.actor, sourceClass, true);
     }
 
+    /**
+     * Remove a level from the actor for a given class.
+     * @param {*} sourceClass
+     */
     _removeLevel(sourceClass) {
         // console.log("actor-sheet.js _removeLevel", sourceClass);
         return ActorHelperUtils.updateForLevelChange(this.actor, sourceClass, false);
     }
 
+    /**
+     * Update the actor for a level change.
+     * @param {*} sourceClass
+     * @param {*} levelup
+     * @param {*} processingDrop
+     */
     async _updateForLevelChange(sourceClass, levelup, processingDrop = false) {
         return ActorHelperUtils.updateForLevelChange(this.actor, sourceClass, levelup, processingDrop);
     }
 
     /**
-     *
-     * Update various features/attributes for class/level change
-     *
+     * Update features/attributes for class/level change.
      * @param {*} level
      * @param {*} levelIndex
      * @param {*} sourceClass
@@ -976,14 +1126,12 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
     }
 
     /**
-     *
-     * Configure health for level change
-     *
+     * Configure health for level change.
      * @param {*} sourceClass
      * @param {*} advancementBundle
      * @param {*} advancement
      * @param {*} levelup
-     * @returns
+     * @param {*} processingDrop
      */
     async _configureHealth(sourceClass, advancementBundle, advancement, levelup, processingDrop) {
         return ActorHelperUtils.configureHealth(
@@ -997,35 +1145,26 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
     }
 
     /**
-     *
-     * Reconfigure saves for class add/level changes
-     *
-     * @param {*} levelIndex the index of the level to configure for (level-1)
-     * @returns
+     * Reconfigure saves for class add/level changes.
+     * @param {*} levelIndex
+     * @param {*} sourceClass
      */
     async _reconfigureSaves(levelIndex, sourceClass) {
         return ActorHelperUtils.reconfigureSaves(this.actor, levelIndex, sourceClass);
     }
 
     /**
-     *
-     * Add/remove abilities/skills (class.system.itemList items) on this class for this level
-     *
-     * Supports adding and removing if the levels change.
-     *
+     * Add/remove abilities/skills (class.system.itemList items) on this class for this level.
      * @param {*} sourceClass
      * @param {*} dataBundle
-     * @param {Boolean} showitems show dialog with items created
-     * @returns
+     * @param {Boolean} showitems
      */
     async _reconfigureAcademics(source, level, showitems = true) {
         return ActorHelperUtils.reconfigureAcademics(this.actor, source, level, showitems);
     }
 
     /**
-     *
-     * Update abilities/skills for race and background items
-     *
+     * Update abilities/skills for race and background items.
      * @param {*} level
      */
     async _reconfigureRacialsAndBackground(level) {
@@ -1033,32 +1172,21 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
     }
 
     /**
-     *
-     * Reconfigure attributes for class/level change
-     *
-     * @param {*} dataBundle
-     * @param {*} levelIndex
-     * @returns
+     * Reconfigure attributes for class/level change.
      */
     async _reconfigureAttributes() {
         return ActorHelperUtils.reconfigureAttributes(this.actor);
     }
 
     /**
-     * Recalculate all spell slots and cast level
-     *
+     * Recalculate all spell slots and cast level.
      */
     async _reconfigureSpellInfo() {
         return ActorHelperUtils.reconfigureSpellInfo(this.actor);
     }
 
     /**
-     *
-     * Reconfigure attributes for class/level change
-     *
-     * @param {*} dataBundle
-     * @param {*} levelIndex
-     * @returns
+     * Reconfigure psionics for class/level change.
      */
     async _reconfigurePsionics() {
         return ActorHelperUtils.reconfigurePsionics(this.actor);

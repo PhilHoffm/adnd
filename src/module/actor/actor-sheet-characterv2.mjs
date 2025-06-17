@@ -1,3 +1,10 @@
+/**
+ * @file actor-sheet-characterv2.mjs
+ * @description SheetV2 implementation for character actors in ARS for Foundry VTT v13+.
+ * This class provides advanced rendering, tab, and part selection for player characters, including support for
+ * character-specific context, event handling, and item browser integration.
+ */
+
 import { ARS } from '../config.js';
 import * as utilitiesManager from '../utilities.js';
 import { ARSDice } from '../dice/dice.js';
@@ -8,6 +15,10 @@ import * as debug from '../debug.js';
 import { ARSActorSheetV2 } from './actor-sheetv2.mjs';
 
 export class ARSCharacterSheetV2 extends ARSActorSheetV2 {
+    /**
+     * Default options for the character sheet.
+     * @type {object}
+     */
     static DEFAULT_OPTIONS = {
         ...super.DEFAULT_OPTIONS,
         classes: ['character-sheetv2'],
@@ -30,7 +41,10 @@ export class ARSCharacterSheetV2 extends ARSActorSheetV2 {
         },
     };
 
-    /** @override */
+    /**
+     * Template parts for the character sheet.
+     * @type {object}
+     */
     static PARTS = {
         ...super.PARTS,
         header: { template: 'systems/ars/templates/actor/character-header-sheetv2.hbs' },
@@ -55,7 +69,10 @@ export class ARSCharacterSheetV2 extends ARSActorSheetV2 {
         footer: { template: 'systems/ars/templates/actor/actor-footer.hbs' },
     };
 
-    /** @override */
+    /**
+     * Tab configuration for the character sheet.
+     * @type {object}
+     */
     static TABS = {
         ...super.TABS,
         primary: {
@@ -119,48 +136,39 @@ export class ARSCharacterSheetV2 extends ARSActorSheetV2 {
         },
     };
 
-    /** @inheritdoc */
-    // leave this, it will be used in the future
-    _configureRenderParts(options) {
-        const parts = super._configureRenderParts(options);
-
-        if (this.document.limited) {
-            // const { header, tabs, biography } = parts;
-            // return { header, tabs, biography };
-        }
-
-        return parts;
-    }
-
-    /** @inheritdoc */
-    _prepareTabs(group) {
-        const tabs = super._prepareTabs(group);
-
-        if (group === 'primary') {
-            //
-        }
-
-        return tabs;
-    }
-
-    /** @override */
+    /**
+     * Prepares context data for rendering the sheet.
+     * Adds character-specific context if needed.
+     * @param {object} options
+     * @returns {Promise<object>}
+     */
     async _prepareContext(options) {
         // Use debug module for logging instead of console.log
         debug.log('ARSCharacterSheetV2', '_prepareContext', { options });
         const context = await super._prepareContext(options);
         // Add any character-specific context properties here
         return context;
-    } /** @override */
+    }
+
+    /**
+     * Handles post-render logic and event binding for the character sheet.
+     * @param {object} context
+     * @param {object} options
+     * @returns {Promise<void>}
+     */
     async _onRender(context, options) {
         debug.log('ARSCharacterSheetV2', '_onRender', { context, options });
         await super._onRender(context, options);
 
         // Add character-specific event handlers and logic here
     }
+
     /**
-     * Open item browser for data-type as filter
-     * @param {*} event
-     * @param {*} target
+     * Opens the item browser for class, race, or background selection.
+     * @private
+     * @static
+     * @param {Event} event
+     * @param {HTMLElement} target
      */
     static #characterBrowserDirector(event, target) {
         debug.log('ARSCharacterSheetV2', '_characterBrowserDirector', { event, target });

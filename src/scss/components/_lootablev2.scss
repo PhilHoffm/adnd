@@ -1,0 +1,21 @@
+.npc-sheetv2,
+.lootable-sheetv2 {
+    .actor-lootable-portrait {
+        flex: 0 0 64px;
+    }
+    .currency {
+        .coin-value {
+            flex-grow: 3;
+            text-align: center;
+            font-size: 1.5em;
+        }
+
+        .control {
+            flex-shrink: 2;
+        }
+
+        .coin-type {
+            flex-shrink: 1;
+        }
+    }
+}

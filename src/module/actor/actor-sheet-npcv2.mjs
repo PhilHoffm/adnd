@@ -1,3 +1,10 @@
+/**
+ * @file actor-sheet-npcv2.mjs
+ * @description SheetV2 implementation for NPC actors in ARS for Foundry VTT v13+.
+ * This sheet provides advanced rendering, tab, and part selection for NPCs, including support for lootable NPCs,
+ * dynamic context, and modern event handling. Specialized logic is included for permission, lootable state, and
+ * utility actions such as recalculating saves, THAC0, and spell list management.
+ */
 import { ARS } from '../config.js';
 import * as utilitiesManager from '../utilities.js';
 import * as dialogManager from '../dialog.js';
@@ -7,7 +14,15 @@ import * as debug from '../debug.js';
 import { ARSActorSheetV2 } from './actor-sheetv2.mjs';
 import { ActorHelperUtils } from './actor-helper-utils.mjs';
 
+/**
+ * SheetV2 version of the NPC actor sheet.
+ * Handles permission, part selection, tab logic, and event binding for NPC actors, including lootable state.
+ */
 export class ARSNPCSheetV2 extends ARSActorSheetV2 {
+    /**
+     * Default options for the NPC sheet.
+     * @type {object}
+     */
     static DEFAULT_OPTIONS = {
         ...super.DEFAULT_OPTIONS,
         classes: ['npc-sheetv2'],
@@ -18,18 +33,26 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
             contentClasses: ['npc-sheetv2-content'],
         },
         position: {
-            // width: 625,
-            // height: 1035,
             width: 'auto',
             height: 'auto',
         },
         actions: {
+            /**
+             * Generates a random name for the NPC actor.
+             * @param {Event} event
+             * @param {HTMLElement} target
+             * @returns {Promise<void>}
+             */
             generateRandomName: (event, target) => {
                 return ARSNPCSheetV2.#generateRandomName(event, target);
             },
         },
     };
 
+    /**
+     * Template parts for the NPC sheet, including lootable variants.
+     * @type {object}
+     */
     static PARTS = {
         ...super.PARTS,
         header: { template: 'systems/ars/templates/actor/npc-header-sheetv2.hbs' },
@@ -50,17 +73,19 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
             template: 'systems/ars/templates/actor/tabs/actor-descriptiontab-sheetv2.hbs',
             scrollable: ['.scrollable'],
         },
-
         buildtools: { template: 'systems/ars/templates/actor/tabs/npc-buildtab-sheetv2.hbs' },
-
+        // lootable parts
+        headerlootable: { template: 'systems/ars/templates/actor/lootable-header-sheetv2.hbs' },
+        mainlootable: { template: 'systems/ars/templates/actor/lootable-main-sheetv2.hbs', scrollable: ['.scrollable'] },
+        limited: { template: 'systems/ars/templates/actor/lootable-limited-sheetv2.hbs' },
+        // end lootable parts
         footer: { template: 'systems/ars/templates/actor/actor-footer.hbs' },
-
-        // body: { template: this.getTemplate() },
-        // loot: { template: 'systems/ars/templates/actor/npc-loot-sheet.hbs' },
-        // limited: { template: 'systems/ars/templates/actor/npc-limited-sheet.hbs' },
     };
 
-    /** @override */
+    /**
+     * Tab configuration for the NPC sheet.
+     * @type {object}
+     */
     static TABS = {
         ...super.TABS,
         primary: {
@@ -136,60 +161,55 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
         },
     };
 
-    // get title() {
-    //     if (this.canLoot) {
-    //         const actorName = this.token?.name ?? this.actor.name;
-    //         if (this.actor.isDead) {
-    //             return `${actorName} [DEAD]`;
-    //         } else {
-    //             return actorName;
-    //         }
-    //     }
-    //     return super.title;
-    // }
-
-    // get canLoot() {
-    //     // You may want to adjust this logic as needed for your system
-    //     return !this.actor.isOwner && this.actor.isLootable && !game.user.isGM;
-    // }
-
-    // get template() {
-    //     // Template selection logic for SheetV2
-    //     if (this.actor.isOwner) {
-    //         return `systems/ars/templates/actor/npc-sheet.hbs`;
-    //     } else if (this.canLoot) {
-    //         this.position.width = 500;
-    //         this.position.height = 500;
-    //         return `systems/ars/templates/actor/npc-loot-sheet.hbs`;
-    //     } else {
-    //         return `systems/ars/templates/actor/npc-limited-sheet.hbs`;
-    //     }
-    // }
-
     /** @inheritdoc */
     // leave this, it will be used in the future
+    /** @inheritdoc */
     _configureRenderParts(options) {
         const parts = super._configureRenderParts(options);
-
-        if (this.document.limited) {
-            // const { header, tabs, biography } = parts;
-            // return { header, tabs, biography };
+        if (!game.user.isGM && this.canLoot) {
+            const { headerlootable, mainlootable, footer } = parts;
+            return { headerlootable, mainlootable, footer };
+        } else if (!game.user.isGM && !this.canLoot) {
+            const { limited, footer } = parts;
+            return { limited, footer };
+        }
+        if (game.user.isGM) {
+            // dropping the limited part for GM view
+            const gmParts = { ...parts };
+            delete gmParts.limited;
+            delete gmParts.headerlootable;
+            delete gmParts.mainlootable;
+            return gmParts;
         }
 
         return parts;
     }
 
-    /** @inheritdoc */
+    /**
+     * Prepares tab configuration, dropping tabs for non-GMs looting an NPC.
+     * @param {string} group
+     * @returns {object}
+     */
     _prepareTabs(group) {
         const tabs = super._prepareTabs(group);
 
         if (group === 'primary') {
             //
         }
+        // drop tabs if this is a player looting a npc
+        if (!game.user.isGM && this.canLoot) {
+            return {};
+        }
 
         return tabs;
     }
 
+    /**
+     * Prepares context data for rendering the sheet.
+     * Adds lootable and dead state to context.
+     * @param {object} options
+     * @returns {Promise<object>}
+     */
     async _prepareContext(options) {
         const sheetData = await super._prepareContext(options);
         // Add any additional context data here as needed
@@ -201,6 +221,12 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
         };
     }
 
+    /**
+     * Binds event listeners and handles post-render logic for the NPC sheet.
+     * @param {object} context
+     * @param {object} options
+     * @returns {Promise<void>}
+     */
     async _onRender(context, options) {
         await super._onRender(context, options);
         const html = $(this.element);
@@ -223,53 +249,8 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
         }
     }
 
-    // async close() {
-    //     this.actor.unLockLootable();
-    //     return super.close();
-    // }
-
-    // async render(force, options) {
-    //     // Lootable logic for SheetV2
-    //     const lockedBy = this.actor.isLockedLootable();
-    //     if (game.user.isGM || this.actor.isOwner) {
-    //         return super.render(force, options);
-    //     } else if (this.actor.isLootable && force && !game.user.isGM && !game.paused && !lockedBy) {
-    //         this.actor.lockLootable(game.user);
-    //         utilitiesManager.chatMessage(
-    //             ChatMessage.getSpeaker({ actor: game.user?.character }),
-    //             `Looting ${this.object.type === 'lootable' ? 'Item' : 'Body'}`,
-    //             `${game.user.character?.name ?? game.user.name} is looting ${this.object?.token?.name}`,
-    //             this.object?.token?.img
-    //         );
-    //         return super.render(force, options);
-    //     } else if (this.actor.isLootable && !game.paused && lockedBy && game.user.id === lockedBy.id) {
-    //         return super.render(force, options);
-    //     } else if (
-    //         this.actor.isLootable &&
-    //         this.object.type === 'npc' &&
-    //         !game.paused &&
-    //         lockedBy &&
-    //         game.user.id !== lockedBy.id
-    //     ) {
-    //         ui.notifications.error(
-    //             `${this.object?.token?.name} is already being looted by ${lockedBy ? lockedBy.name : '[Disconnected?]'}.`
-    //         );
-    //         return undefined;
-    //     } else if (this.actor.isLootable && game.paused) {
-    //         ui.notifications.error(`${this.object?.token?.name} cannot be looted while game is paused.`);
-    //         console.warn(`${this.object?.token?.name} cannot be looted while game is paused.`);
-    //         return undefined;
-    //     }
-    // }
-
     /**
      * Recalculates an NPC actor's saving throw values based on their effective Hit Dice.
-     *
-     * This method retrieves the actor's effective Hit Dice value and uses it to determine
-     * appropriate saving throw values according to the system's rules. Before proceeding,
-     * it either checks for the Control key being held or displays a confirmation dialog
-     * to prevent accidental recalculation.
-     *
      * @param {Event} event - The triggering event object
      * @returns {Promise<void>}
      * @private
@@ -284,14 +265,7 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
     }
 
     /**
-     * Calculates and updates the NPC actor's THAC0 (To Hit Armor Class 0) value
-     * based on their effective Hit Dice.
-     *
-     * This method retrieves the actor's effective Hit Dice value and uses it to look up
-     * the appropriate THAC0 value from the system's monster THAC0 table. Before updating
-     * the actor, it either checks for the Control key being held or displays a confirmation
-     * dialog to prevent accidental recalculation.
-     *
+     * Calculates and updates the NPC actor's THAC0 (To Hit Armor Class 0) value based on their effective Hit Dice.
      * @param {Event} event - The triggering event object
      * @returns {Promise<void>}
      * @private
@@ -309,11 +283,9 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
     }
 
     /**
-     *
-     * Triggers on build tools recycle on memorize spells click
-     * Control-LEFTCLICK will force all spell slots reset
-     *
-     * @param {*} event
+     * Randomly populates spell slots for the NPC from available spells.
+     * Control-LEFTCLICK will force all spell slots reset.
+     * @param {Event} event
      */
     _randomSpellListPopulation(event) {
         event.preventDefault();
@@ -326,9 +298,7 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
         ui.notifications.notify(`Random Memorization choices made for ${controlSelected ? 'all' : 'open'} slots.`);
     }
     /**
-     *
-     * Will randomly populate an array of spell objects from the world/compendiums for each spell slot
-     *
+     * Randomly chooses a list of spells for the NPC to memorize.
      * @returns {Array} spellList
      */
     _randomlyChooseSpellList() {
@@ -360,10 +330,9 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
     }
 
     /**
-     * Attempt to memorize spells in list to empty slots
-     *
-     * @param {Array} array of spells to memorize
-     * @param {Boolean} replace all spell slots with spellList
+     * Attempt to memorize spells in list to empty slots.
+     * @param {Array} spellList - Array of spells to memorize
+     * @param {Boolean} replaceAll - Replace all spell slots with spellList
      */
     _memorizeSpells(spellList, replaceAll = false) {
         if (!spellList) {
@@ -418,11 +387,8 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
         }
     }
     /**
-     * take the arcane/divine spell list, look for them and
-     * then set them as memorized and make sure the actor has spell slots for them.
-     *
-     * Populate spell slots/memorization with spells from list of spells
-     * @param {*} event
+     * Populates spell slots/memorization with spells from a list of spells.
+     * @param {Event} event
      */
     _createNPCSpellList(event) {
         {
@@ -575,10 +541,8 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
     }
 
     /**
-     *
-     * Replicate "List,of,spells" as actions to actior,
-     *
-     * @param {*} event
+     * Replicates a list of spells as actions to the actor.
+     * @param {Event} event
      */
     async _createNPCActionList(event) {
         {
@@ -644,21 +608,12 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
 
     /**
      * Generates a random name for an NPC actor when triggered from the character sheet.
-     *
-     * This static private method is triggered when the random name generation button is clicked
-     * in the NPC sheet. It retrieves the actor and token UUIDs from the sheet header,
-     * loads the actor using the UUID, and then calls the utility function to generate
-     * a random name. The utility function will display a dialog asking if the user wants
-     * a male or female name, then apply the generated name to both the actor and its token.
-     *
      * @private
      * @static
      * @async
      * @param {Event} event - The triggering click event
      * @param {HTMLElement} target - The target element that was clicked (the random name button)
      * @returns {Promise<void>}
-     *
-     * @see utilitiesManager.generateRandomName - The utility function that handles the actual name generation
      */
     static #generateRandomName = async (event, target) => {
         console.log('ARSNPCSheetV2: Generating random name for actor', { event, target });
