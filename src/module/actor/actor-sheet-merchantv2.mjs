@@ -1,12 +1,8 @@
-import { ARS } from '../config.js';
 import * as utilitiesManager from '../utilities.js';
 import * as dialogManager from '../dialog.js';
-import { ARSDice } from '../dice/dice.js';
-import { isControlActive, isAltActive, isShiftActive } from '../utilities.js';
-import * as debug from '../debug.js';
-import { ARSNPCSheetV2 } from './actor-sheet-npcv2.mjs';
+import { ARSActorSheetV2 } from './actor-sheetv2.mjs';
 
-export class ARSMerchantSheetV2 extends ARSNPCSheetV2 {
+export class ARSMerchantSheetV2 extends ARSActorSheetV2 {
     constructor(options = {}) {
         super(options);
         this.customer = {
@@ -16,42 +12,65 @@ export class ARSMerchantSheetV2 extends ARSNPCSheetV2 {
     }
 
     static DEFAULT_OPTIONS = {
-        classes: ['ars', 'sheet', 'actor', 'merchant-sheet', 'merchant'],
+        ...super.DEFAULT_OPTIONS,
+        classes: ['merchant-sheetv2'],
         window: {
-            icon: 'fas fa-coins',
-            title: 'ARS Merchant Sheet',
+            title: 'ARS.sheet.actor.merchant',
             resizable: true,
+            minimizable: true,
+            contentClasses: ['merchant-sheetv2-content'],
+        },
+        position: {
             width: 600,
             height: 'auto',
         },
-        scrollY: ['.item-list'],
-        // tabs: [
-        //     {
-        //         navSelector: '.sheet-tabs',
-        //         contentSelector: 'section.sheet-body',
-        //         initial: 'buy',
-        //     },
-        // ],
-        // dragDrop: [
-        //     {
-        //         dragSelector: '.item-sellable',
-        //     },
-        // ],
+        actions: {
+            // Add merchant-specific actions here
+        },
     };
 
     static PARTS = {
-        body: { template: 'systems/ars/templates/actor/merchant-sheet.hbs' },
+        ...super.PARTS,
+        // Stub PARTS, replace with actual templates as needed
+        header: { template: 'systems/ars/templates/actor/merchant-header-sheetv2.hbs' },
+        buy: { template: 'systems/ars/templates/actor/tabs/merchant-buytab-sheetv2.hbs' },
+        sell: { template: 'systems/ars/templates/actor/tabs/merchant-selltab-sheetv2.hbs', scrollable: ['.scrollable'] },
+        details: {
+            template: 'systems/ars/templates/actor/tabs/merchant-detailstab-sheetv2.hbs',
+            scrollable: ['.scrollable'],
+        },
+
+        footer: { template: 'systems/ars/templates/actor/actor-footer.hbs' },
     };
 
-    _canDragStart(event) {
-        return false;
-    }
-    _canDragDrop(event) {
-        return game.user.isGM;
-    }
+    static TABS = {
+        ...super.TABS,
+        primary: {
+            tabs: [
+                {
+                    id: 'buy',
+                    icon: 'fas fa-store',
+                    label: 'ARS.tabs.buy',
+                    tooltip: 'ARS.tabs.buy',
+                },
+                {
+                    id: 'sell',
+                    icon: 'fas fa-treasure-chest',
+                    label: 'ARS.tabs.sell',
+                    tooltip: 'ARS.tabs.sell',
+                },
+                {
+                    id: 'details',
+                    icon: 'fas fa-gear',
+                    label: 'ARS.sheet.actor.details',
+                    tooltip: 'ARS.sheet.actor.tooltip.details',
+                },
+            ],
+            initial: 'buy',
+        },
+    };
 
     async close(options) {
-        // find any apps entries for this and remove it
         const apps = this.customer?.actor?.apps;
         if (apps) {
             for (const [id, app] of Object.entries(apps)) {
@@ -74,13 +93,15 @@ export class ARSMerchantSheetV2 extends ARSNPCSheetV2 {
         return super.render(force, options);
     }
 
+    /**
+     * Prepare context for rendering the merchant sheet.
+     * Only add merchant-specific context entries not already provided by ARSActorSheetV2 or sheet-context.mjs.
+     */
     async _prepareContext(options) {
         const context = await super._prepareContext(options);
-        context.isGM = game.user.isGM;
-        context.isDM = game.user.isDM;
-        context.actor = this.actor;
+        // Only add merchant-specific context
         context.customer = this.customer.actor;
-
+        // Calculate selling and player items
         this.sellingList = this.calculateItemCosts(
             'sell',
             this.actor.system.market.canSell,
@@ -89,64 +110,48 @@ export class ARSMerchantSheetV2 extends ARSNPCSheetV2 {
             this.actor.system.market.sellTypes
         );
         context.items = this.sellingList;
-
-        // customer items
         this.playerItems = this.calculateItemCosts(
             'buy',
             this.actor.system.market.canBuy,
-            this.customer.actor.inventoryCarried,
+            this.customer.actor?.inventoryCarried ?? [],
             this.actor.system.markup.buy,
             this.actor.system.market.buyTypes
         );
-
-        // Add all ARS item types for the buyTypes selector
-        context.itemTypes = game.ars.config.itemTypes;
-        context.itemTypes = {
-            ...context.itemTypes,
-            all: 'All',
-            armor: 'Armor',
-            weapon: 'Weapon',
-            potion: 'Potion',
-            spell: 'Spell',
-            magic: 'Magic',
-        };
-        // Sort the object by key
-        context.itemTypes = Object.fromEntries(Object.entries(context.itemTypes).sort(([a], [b]) => a.localeCompare(b)));
-
-        // Ensure buyTypes is always an array
+        context.playerItems = this.playerItems;
+        // Item types for selector (if not already present)
+        if (!context.itemTypes) {
+            context.itemTypes = game.ars.config.itemTypes;
+            context.itemTypes = {
+                ...context.itemTypes,
+                all: 'All',
+                armor: 'Armor',
+                weapon: 'Weapon',
+                potion: 'Potion',
+                spell: 'Spell',
+                magic: 'Magic',
+            };
+            context.itemTypes = Object.fromEntries(Object.entries(context.itemTypes).sort(([a], [b]) => a.localeCompare(b)));
+        }
         if (!Array.isArray(context.actor.system.market.buyTypes)) {
             context.actor.system.market.buyTypes = [];
         }
-
-        context.playerItems = this.playerItems;
         return context;
     }
 
-    /**
-     * Calculate the costs of each item using markup and sort them.
-     */
     calculateItemCosts(costType = 'sell', canMarket, items, markup, typeFilter = undefined) {
         function sortByItemName(arr) {
-            return arr.sort((a, b) => {
-                const nameA = a.item.name.toUpperCase();
-                const nameB = b.item.name.toUpperCase();
-                if (nameA < nameB) return -1;
-                if (nameA > nameB) return 1;
-                return 0;
-            });
+            return arr.sort((a, b) => a.item.name.localeCompare(b.item.name));
         }
         function calculateMarkupPrice(cost, markupPercent) {
             const markupDecimal = markupPercent / 100;
             const markupAmount = cost * markupDecimal;
             return cost + markupAmount;
         }
-
         if (!typeFilter) {
             ui.notifications.error('No typeFilter provided, using default');
             return items;
         }
         if (!Array.isArray(typeFilter)) typeFilter = [];
-
         const sellingList = [];
         for (const item of items) {
             const type = item.system?.attributes?.type;
@@ -159,16 +164,13 @@ export class ARSMerchantSheetV2 extends ARSNPCSheetV2 {
             else if (!type && !subtype && typeFilter.includes('other')) allowed = true;
             else if (typeFilter.includes(item.type)) allowed = true;
             else if (typeFilter.includes('magic') && item.isMagic && item.isIdentified) allowed = true;
-
             if (!allowed && game.user.isGM) {
                 hidden = true;
                 allowed = true;
             }
             if (costType == 'sell' && game.user.isGM) allowed = true;
             else if (item.type === 'currency') allowed = false;
-
             if (!allowed) continue;
-
             const cost = Math.round(calculateMarkupPrice(item.system.cost.value, markup));
             const marketable = canMarket ? (item.system.quantity > 0 && cost > 0) || game.user.isGM : game.user.isGM;
             sellingList.push({ item, cost, marketable, hidden });
@@ -185,41 +187,61 @@ export class ARSMerchantSheetV2 extends ARSNPCSheetV2 {
         return actor;
     }
 
+    /**
+     * SheetV2: Bind merchant-specific event listeners after render.
+     * This replaces activateListeners(html) in SheetV2.
+     */
     async _onRender(context, options) {
         await super._onRender(context, options);
-        const html = $(this.element);
-
-        html.find('.item-buy').click((event) => this._onBuyItemButtonClick(event));
-        html.find('.item-take').click((event) => this._onTakeItemButtonClick(event));
-        html.find('.item-remove').click((event) => this._onItemRemoveClick(event));
-        html.find('.item-sell').click((event) => this._onSellItemButtonClick(event));
-        html.find('.merchant-items .item-sellable').click((event) => this._onViewItem(event, 'merchant'));
-        html.find('.player-items .item-sellable').click((event) => this._onViewItem(event, 'customer'));
-        html.find('.item-quantity-control').click(this.#setItemQuantity.bind(this));
-
+        const html = this.element instanceof HTMLElement ? this.element : this.element[0];
+        if (!html) return;
+        // Modern DOM event listeners
+        html.querySelectorAll('.item-buy').forEach((el) =>
+            el.addEventListener('click', (event) => this._onBuyItemButtonClick(event))
+        );
+        html.querySelectorAll('.item-take').forEach((el) =>
+            el.addEventListener('click', (event) => this._onTakeItemButtonClick(event))
+        );
+        html.querySelectorAll('.item-remove').forEach((el) =>
+            el.addEventListener('click', (event) => this._onItemRemoveClick(event))
+        );
+        html.querySelectorAll('.item-sell').forEach((el) =>
+            el.addEventListener('click', (event) => this._onSellItemButtonClick(event))
+        );
+        html.querySelectorAll('.merchant-items .item-sellable').forEach((el) =>
+            el.addEventListener('click', (event) => this._onViewItem(event, 'merchant'))
+        );
+        html.querySelectorAll('.player-items .item-sellable').forEach((el) =>
+            el.addEventListener('click', (event) => this._onViewItem(event, 'customer'))
+        );
+        html.querySelectorAll('.item-quantity-control').forEach((el) =>
+            el.addEventListener('click', this.#setItemQuantity.bind(this))
+        );
+        // Setup dynamic add/remove for a market type list (buy or sell)
         const setupMarketTypeControls = (type) => {
-            const select = html.find(`.item-type-select-${type}`);
-            const addBtn = html.find(`.add-${type}-type`);
-
-            addBtn.on('click', async () => {
-                const selected = select.val();
-                const current = this.actor.system.market[`${type}Types`] || [];
-                if (selected && !current.includes(selected)) {
-                    const updated = [...current, selected];
+            const select = html.querySelector(`.item-type-select-${type}`);
+            const addBtn = html.querySelector(`.add-${type}-type`);
+            if (addBtn && select) {
+                addBtn.addEventListener('click', async () => {
+                    const selected = select.value;
+                    const current = this.actor.system.market[`${type}Types`] || [];
+                    if (selected && !current.includes(selected)) {
+                        const updated = [...current, selected];
+                        await this.actor.update({ [`system.market.${type}Types`]: updated });
+                        this.render();
+                    }
+                });
+            }
+            html.querySelectorAll(`.remove-${type}-type`).forEach((btn) => {
+                btn.addEventListener('click', async (ev) => {
+                    const key = btn.closest('[data-key]')?.dataset.key;
+                    const current = this.actor.system.market[`${type}Types`] || [];
+                    const updated = current.filter((k) => k !== key);
                     await this.actor.update({ [`system.market.${type}Types`]: updated });
                     this.render();
-                }
-            });
-
-            html.on('click', `.remove-${type}-type`, async (ev) => {
-                const key = $(ev.currentTarget).closest('[data-key]').data('key');
-                const current = this.actor.system.market[`${type}Types`] || [];
-                const updated = current.filter((k) => k !== key);
-                await this.actor.update({ [`system.market.${type}Types`]: updated });
-                this.render();
+                });
             });
         };
-
         setupMarketTypeControls('sell');
         setupMarketTypeControls('buy');
     }
@@ -234,7 +256,6 @@ export class ARSMerchantSheetV2 extends ARSNPCSheetV2 {
             entry = this.playerItems.find((ent) => ent.item.id == itemId);
             actor = this.customer.actor;
         }
-
         if (!entry?.item) {
             ui.notifications.error(`Item cannot be found in ${actor.name} inventory.`);
             return;
@@ -274,7 +295,7 @@ export class ARSMerchantSheetV2 extends ARSNPCSheetV2 {
             if (newTotal > 0 || (newTotal <= 0 && !deleteEmpty)) {
                 const update = { 'system.quantity': newTotal };
                 await utilitiesManager.runAsGM({
-                    sourceFunction: 'actor-sheet-merchant.js #reduceQuantity',
+                    sourceFunction: 'actor-sheet-merchantv2.mjs #reduceQuantity',
                     operation: 'itemUpdate',
                     user: game.user.id,
                     targetTokenId: item.actor.getToken()?.id,
@@ -285,7 +306,7 @@ export class ARSMerchantSheetV2 extends ARSNPCSheetV2 {
                 });
             } else if (deleteEmpty) {
                 await utilitiesManager.runAsGM({
-                    sourceFunction: 'actor-sheet-merchant.js #reduceQuantity',
+                    sourceFunction: 'actor-sheet-merchantv2.mjs #reduceQuantity',
                     operation: 'deleteEmbeddedDocuments',
                     user: game.user.id,
                     targetTokenId: item.actor.getToken()?.id,

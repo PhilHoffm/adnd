@@ -36,8 +36,6 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
         identity: { template: 'systems/ars/templates/actor/npc-identity-sheetv2.hbs' },
         npcstatblock: { template: 'systems/ars/templates/actor/tabs/npc-statblocktab-sheetv2.hbs' },
         attributes: { template: 'systems/ars/templates/actor/tabs/npc-attributestab-sheetv2.hbs' },
-
-        // main: { template: 'systems/ars/templates/actor/tabs/actor-maintab-sheetv2.hbs', scrollable: ['.scrollable'] },
         combat: { template: 'systems/ars/templates/actor/tabs/actor-combattab-sheetv2.hbs', scrollable: ['.scrollable'] },
         spells: { template: 'systems/ars/templates/actor/tabs/actor-spellstab-sheetv2.hbs', scrollable: ['.scrollable'] },
         psionics: { template: 'systems/ars/templates/actor/tabs/actor-psionicstab-sheetv2.hbs', scrollable: ['.scrollable'] },

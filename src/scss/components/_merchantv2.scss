@@ -1,0 +1,75 @@
+.merchant-sheetv2 .merchant-sheetv2-content {
+    .merchant-name {
+        font-size: 1.5em;
+        font-weight: bold;
+        .theme-light & {
+            color: var(--ars_bright_text);
+        }
+    }
+    .market-column {
+        flex: 1;
+        padding: 0 0.5em;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Tighten spacing inside the form group for both buy and sell selects */
+    .form-group select.item-type-select-buy .form-group select.item-type-select-sell {
+        font-size: 0.85em;
+        padding: 2px 4px;
+        height: auto;
+        line-height: 1.2;
+    }
+
+    /* Make both Add buttons visually match the select */
+    .add-buy-type,
+    .add-sell-type {
+        margin-left: 0.5em;
+        font-size: 0.85em;
+        height: auto;
+        line-height: 1;
+    }
+
+    /* Shared styles for both buy and sell lists */
+    .buy-types-list,
+    .sell-types-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 8px; /* vertical and horizontal spacing between rows/columns */
+    }
+
+    /* Shared item row layout */
+    .buy-types-list .buy-type-row,
+    .sell-types-list .buy-type-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: calc(50% - 8px);
+        padding: 2px 4px;
+        font-size: 0.85em;
+        border-bottom: 1px solid var(--color-border-light-2);
+        background: rgba(0, 0, 0, 0.05);
+        border-radius: 3px;
+    }
+
+    /* Shared label styling */
+    .buy-type-label {
+        flex: 1;
+        padding-right: 0.25em;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    /* Shared remove button styling for both */
+    .remove-buy-type,
+    .remove-sell-type {
+        width: 2em;
+        height: 1.3em;
+        padding: 0;
+        font-size: 0.85em;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}

@@ -70,6 +70,7 @@ button.inline-control[data-action='createItem'] {
         display: none !important;
     }
 
+    .merchant-sheetv2-content,
     .npc-sheetv2-content,
     .character-sheetv2-content {
         display: flex;
@@ -107,6 +108,8 @@ button.inline-control[data-action='createItem'] {
         [data-application-part='proficiencies'],
         [data-application-part='details'],
         [data-application-part='description'],
+        [data-application-part='buy'],
+        [data-application-part='sell'],
         [data-application-part='spells'] {
             overflow-y: auto;
         }

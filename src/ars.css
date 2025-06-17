@@ -2556,6 +2556,77 @@ th.npc-data-label {
   background-size: cover;
 }
 
+.merchant-sheetv2 .merchant-sheetv2-content {
+  /* Tighten spacing inside the form group for both buy and sell selects */
+  /* Make both Add buttons visually match the select */
+  /* Shared styles for both buy and sell lists */
+  /* Shared item row layout */
+  /* Shared label styling */
+  /* Shared remove button styling for both */
+}
+.merchant-sheetv2 .merchant-sheetv2-content .merchant-name {
+  font-size: 1.5em;
+  font-weight: bold;
+}
+.theme-light .merchant-sheetv2 .merchant-sheetv2-content .merchant-name {
+  color: var(--ars_bright_text);
+}
+.merchant-sheetv2 .merchant-sheetv2-content .market-column {
+  flex: 1;
+  padding: 0 0.5em;
+  display: flex;
+  flex-direction: column;
+}
+.merchant-sheetv2 .merchant-sheetv2-content .form-group select.item-type-select-buy .form-group select.item-type-select-sell {
+  font-size: 0.85em;
+  padding: 2px 4px;
+  height: auto;
+  line-height: 1.2;
+}
+.merchant-sheetv2 .merchant-sheetv2-content .add-buy-type,
+.merchant-sheetv2 .merchant-sheetv2-content .add-sell-type {
+  margin-left: 0.5em;
+  font-size: 0.85em;
+  height: auto;
+  line-height: 1;
+}
+.merchant-sheetv2 .merchant-sheetv2-content .buy-types-list,
+.merchant-sheetv2 .merchant-sheetv2-content .sell-types-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  /* vertical and horizontal spacing between rows/columns */
+}
+.merchant-sheetv2 .merchant-sheetv2-content .buy-types-list .buy-type-row,
+.merchant-sheetv2 .merchant-sheetv2-content .sell-types-list .buy-type-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: calc(50% - 8px);
+  padding: 2px 4px;
+  font-size: 0.85em;
+  border-bottom: 1px solid var(--color-border-light-2);
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 3px;
+}
+.merchant-sheetv2 .merchant-sheetv2-content .buy-type-label {
+  flex: 1;
+  padding-right: 0.25em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.merchant-sheetv2 .merchant-sheetv2-content .remove-buy-type,
+.merchant-sheetv2 .merchant-sheetv2-content .remove-sell-type {
+  width: 2em;
+  height: 1.3em;
+  padding: 0;
+  font-size: 0.85em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .character,
 .npc,
 .lootable {
@@ -3735,12 +3806,16 @@ button.inline-control[data-action=createItem]:hover {
 .merchant-sheetv2 .ars_clps.ars_clps_on + .ars_clps_container {
   display: none !important;
 }
+.character-sheetv2 .merchant-sheetv2-content,
 .character-sheetv2 .npc-sheetv2-content,
 .character-sheetv2 .character-sheetv2-content,
+.npc-sheetv2 .merchant-sheetv2-content,
 .npc-sheetv2 .npc-sheetv2-content,
 .npc-sheetv2 .character-sheetv2-content,
+.lootable-sheetv2 .merchant-sheetv2-content,
 .lootable-sheetv2 .npc-sheetv2-content,
 .lootable-sheetv2 .character-sheetv2-content,
+.merchant-sheetv2 .merchant-sheetv2-content,
 .merchant-sheetv2 .npc-sheetv2-content,
 .merchant-sheetv2 .character-sheetv2-content {
   display: flex;
@@ -3750,6 +3825,10 @@ button.inline-control[data-action=createItem]:hover {
   margin-bottom: 0.2rem;
   background: rgba(255, 255, 255, 0.03);
 }
+.character-sheetv2 .merchant-sheetv2-content input[type=checkbox]::before,
+.character-sheetv2 .merchant-sheetv2-content input[type=radio]::before,
+.character-sheetv2 .merchant-sheetv2-content input[type=checkbox]::after,
+.character-sheetv2 .merchant-sheetv2-content input[type=radio]::after,
 .character-sheetv2 .npc-sheetv2-content input[type=checkbox]::before,
 .character-sheetv2 .npc-sheetv2-content input[type=radio]::before,
 .character-sheetv2 .npc-sheetv2-content input[type=checkbox]::after,
@@ -3758,6 +3837,10 @@ button.inline-control[data-action=createItem]:hover {
 .character-sheetv2 .character-sheetv2-content input[type=radio]::before,
 .character-sheetv2 .character-sheetv2-content input[type=checkbox]::after,
 .character-sheetv2 .character-sheetv2-content input[type=radio]::after,
+.npc-sheetv2 .merchant-sheetv2-content input[type=checkbox]::before,
+.npc-sheetv2 .merchant-sheetv2-content input[type=radio]::before,
+.npc-sheetv2 .merchant-sheetv2-content input[type=checkbox]::after,
+.npc-sheetv2 .merchant-sheetv2-content input[type=radio]::after,
 .npc-sheetv2 .npc-sheetv2-content input[type=checkbox]::before,
 .npc-sheetv2 .npc-sheetv2-content input[type=radio]::before,
 .npc-sheetv2 .npc-sheetv2-content input[type=checkbox]::after,
@@ -3766,6 +3849,10 @@ button.inline-control[data-action=createItem]:hover {
 .npc-sheetv2 .character-sheetv2-content input[type=radio]::before,
 .npc-sheetv2 .character-sheetv2-content input[type=checkbox]::after,
 .npc-sheetv2 .character-sheetv2-content input[type=radio]::after,
+.lootable-sheetv2 .merchant-sheetv2-content input[type=checkbox]::before,
+.lootable-sheetv2 .merchant-sheetv2-content input[type=radio]::before,
+.lootable-sheetv2 .merchant-sheetv2-content input[type=checkbox]::after,
+.lootable-sheetv2 .merchant-sheetv2-content input[type=radio]::after,
 .lootable-sheetv2 .npc-sheetv2-content input[type=checkbox]::before,
 .lootable-sheetv2 .npc-sheetv2-content input[type=radio]::before,
 .lootable-sheetv2 .npc-sheetv2-content input[type=checkbox]::after,
@@ -3774,6 +3861,10 @@ button.inline-control[data-action=createItem]:hover {
 .lootable-sheetv2 .character-sheetv2-content input[type=radio]::before,
 .lootable-sheetv2 .character-sheetv2-content input[type=checkbox]::after,
 .lootable-sheetv2 .character-sheetv2-content input[type=radio]::after,
+.merchant-sheetv2 .merchant-sheetv2-content input[type=checkbox]::before,
+.merchant-sheetv2 .merchant-sheetv2-content input[type=radio]::before,
+.merchant-sheetv2 .merchant-sheetv2-content input[type=checkbox]::after,
+.merchant-sheetv2 .merchant-sheetv2-content input[type=radio]::after,
 .merchant-sheetv2 .npc-sheetv2-content input[type=checkbox]::before,
 .merchant-sheetv2 .npc-sheetv2-content input[type=radio]::before,
 .merchant-sheetv2 .npc-sheetv2-content input[type=checkbox]::after,
@@ -3784,12 +3875,16 @@ button.inline-control[data-action=createItem]:hover {
 .merchant-sheetv2 .character-sheetv2-content input[type=radio]::after {
   font-size: 0.9rem;
 }
+.character-sheetv2 .merchant-sheetv2-content .character-browser-director button.inline-control,
 .character-sheetv2 .npc-sheetv2-content .character-browser-director button.inline-control,
 .character-sheetv2 .character-sheetv2-content .character-browser-director button.inline-control,
+.npc-sheetv2 .merchant-sheetv2-content .character-browser-director button.inline-control,
 .npc-sheetv2 .npc-sheetv2-content .character-browser-director button.inline-control,
 .npc-sheetv2 .character-sheetv2-content .character-browser-director button.inline-control,
+.lootable-sheetv2 .merchant-sheetv2-content .character-browser-director button.inline-control,
 .lootable-sheetv2 .npc-sheetv2-content .character-browser-director button.inline-control,
 .lootable-sheetv2 .character-sheetv2-content .character-browser-director button.inline-control,
+.merchant-sheetv2 .merchant-sheetv2-content .character-browser-director button.inline-control,
 .merchant-sheetv2 .npc-sheetv2-content .character-browser-director button.inline-control,
 .merchant-sheetv2 .character-sheetv2-content .character-browser-director button.inline-control {
   padding: 2px 5px;
@@ -3798,6 +3893,20 @@ button.inline-control[data-action=createItem]:hover {
   text-align: left;
   display: block;
 }
+.character-sheetv2 .merchant-sheetv2-content [data-application-part=buildtools],
+.character-sheetv2 .merchant-sheetv2-content [data-application-part=npcstatblock],
+.character-sheetv2 .merchant-sheetv2-content [data-application-part=attribnutes],
+.character-sheetv2 .merchant-sheetv2-content [data-application-part=main],
+.character-sheetv2 .merchant-sheetv2-content [data-application-part=combat],
+.character-sheetv2 .merchant-sheetv2-content [data-application-part=psionics],
+.character-sheetv2 .merchant-sheetv2-content [data-application-part=effects],
+.character-sheetv2 .merchant-sheetv2-content [data-application-part=items],
+.character-sheetv2 .merchant-sheetv2-content [data-application-part=proficiencies],
+.character-sheetv2 .merchant-sheetv2-content [data-application-part=details],
+.character-sheetv2 .merchant-sheetv2-content [data-application-part=description],
+.character-sheetv2 .merchant-sheetv2-content [data-application-part=buy],
+.character-sheetv2 .merchant-sheetv2-content [data-application-part=sell],
+.character-sheetv2 .merchant-sheetv2-content [data-application-part=spells],
 .character-sheetv2 .npc-sheetv2-content [data-application-part=buildtools],
 .character-sheetv2 .npc-sheetv2-content [data-application-part=npcstatblock],
 .character-sheetv2 .npc-sheetv2-content [data-application-part=attribnutes],
@@ -3809,6 +3918,8 @@ button.inline-control[data-action=createItem]:hover {
 .character-sheetv2 .npc-sheetv2-content [data-application-part=proficiencies],
 .character-sheetv2 .npc-sheetv2-content [data-application-part=details],
 .character-sheetv2 .npc-sheetv2-content [data-application-part=description],
+.character-sheetv2 .npc-sheetv2-content [data-application-part=buy],
+.character-sheetv2 .npc-sheetv2-content [data-application-part=sell],
 .character-sheetv2 .npc-sheetv2-content [data-application-part=spells],
 .character-sheetv2 .character-sheetv2-content [data-application-part=buildtools],
 .character-sheetv2 .character-sheetv2-content [data-application-part=npcstatblock],
@@ -3821,7 +3932,23 @@ button.inline-control[data-action=createItem]:hover {
 .character-sheetv2 .character-sheetv2-content [data-application-part=proficiencies],
 .character-sheetv2 .character-sheetv2-content [data-application-part=details],
 .character-sheetv2 .character-sheetv2-content [data-application-part=description],
+.character-sheetv2 .character-sheetv2-content [data-application-part=buy],
+.character-sheetv2 .character-sheetv2-content [data-application-part=sell],
 .character-sheetv2 .character-sheetv2-content [data-application-part=spells],
+.npc-sheetv2 .merchant-sheetv2-content [data-application-part=buildtools],
+.npc-sheetv2 .merchant-sheetv2-content [data-application-part=npcstatblock],
+.npc-sheetv2 .merchant-sheetv2-content [data-application-part=attribnutes],
+.npc-sheetv2 .merchant-sheetv2-content [data-application-part=main],
+.npc-sheetv2 .merchant-sheetv2-content [data-application-part=combat],
+.npc-sheetv2 .merchant-sheetv2-content [data-application-part=psionics],
+.npc-sheetv2 .merchant-sheetv2-content [data-application-part=effects],
+.npc-sheetv2 .merchant-sheetv2-content [data-application-part=items],
+.npc-sheetv2 .merchant-sheetv2-content [data-application-part=proficiencies],
+.npc-sheetv2 .merchant-sheetv2-content [data-application-part=details],
+.npc-sheetv2 .merchant-sheetv2-content [data-application-part=description],
+.npc-sheetv2 .merchant-sheetv2-content [data-application-part=buy],
+.npc-sheetv2 .merchant-sheetv2-content [data-application-part=sell],
+.npc-sheetv2 .merchant-sheetv2-content [data-application-part=spells],
 .npc-sheetv2 .npc-sheetv2-content [data-application-part=buildtools],
 .npc-sheetv2 .npc-sheetv2-content [data-application-part=npcstatblock],
 .npc-sheetv2 .npc-sheetv2-content [data-application-part=attribnutes],
@@ -3833,6 +3960,8 @@ button.inline-control[data-action=createItem]:hover {
 .npc-sheetv2 .npc-sheetv2-content [data-application-part=proficiencies],
 .npc-sheetv2 .npc-sheetv2-content [data-application-part=details],
 .npc-sheetv2 .npc-sheetv2-content [data-application-part=description],
+.npc-sheetv2 .npc-sheetv2-content [data-application-part=buy],
+.npc-sheetv2 .npc-sheetv2-content [data-application-part=sell],
 .npc-sheetv2 .npc-sheetv2-content [data-application-part=spells],
 .npc-sheetv2 .character-sheetv2-content [data-application-part=buildtools],
 .npc-sheetv2 .character-sheetv2-content [data-application-part=npcstatblock],
@@ -3845,7 +3974,23 @@ button.inline-control[data-action=createItem]:hover {
 .npc-sheetv2 .character-sheetv2-content [data-application-part=proficiencies],
 .npc-sheetv2 .character-sheetv2-content [data-application-part=details],
 .npc-sheetv2 .character-sheetv2-content [data-application-part=description],
+.npc-sheetv2 .character-sheetv2-content [data-application-part=buy],
+.npc-sheetv2 .character-sheetv2-content [data-application-part=sell],
 .npc-sheetv2 .character-sheetv2-content [data-application-part=spells],
+.lootable-sheetv2 .merchant-sheetv2-content [data-application-part=buildtools],
+.lootable-sheetv2 .merchant-sheetv2-content [data-application-part=npcstatblock],
+.lootable-sheetv2 .merchant-sheetv2-content [data-application-part=attribnutes],
+.lootable-sheetv2 .merchant-sheetv2-content [data-application-part=main],
+.lootable-sheetv2 .merchant-sheetv2-content [data-application-part=combat],
+.lootable-sheetv2 .merchant-sheetv2-content [data-application-part=psionics],
+.lootable-sheetv2 .merchant-sheetv2-content [data-application-part=effects],
+.lootable-sheetv2 .merchant-sheetv2-content [data-application-part=items],
+.lootable-sheetv2 .merchant-sheetv2-content [data-application-part=proficiencies],
+.lootable-sheetv2 .merchant-sheetv2-content [data-application-part=details],
+.lootable-sheetv2 .merchant-sheetv2-content [data-application-part=description],
+.lootable-sheetv2 .merchant-sheetv2-content [data-application-part=buy],
+.lootable-sheetv2 .merchant-sheetv2-content [data-application-part=sell],
+.lootable-sheetv2 .merchant-sheetv2-content [data-application-part=spells],
 .lootable-sheetv2 .npc-sheetv2-content [data-application-part=buildtools],
 .lootable-sheetv2 .npc-sheetv2-content [data-application-part=npcstatblock],
 .lootable-sheetv2 .npc-sheetv2-content [data-application-part=attribnutes],
@@ -3857,6 +4002,8 @@ button.inline-control[data-action=createItem]:hover {
 .lootable-sheetv2 .npc-sheetv2-content [data-application-part=proficiencies],
 .lootable-sheetv2 .npc-sheetv2-content [data-application-part=details],
 .lootable-sheetv2 .npc-sheetv2-content [data-application-part=description],
+.lootable-sheetv2 .npc-sheetv2-content [data-application-part=buy],
+.lootable-sheetv2 .npc-sheetv2-content [data-application-part=sell],
 .lootable-sheetv2 .npc-sheetv2-content [data-application-part=spells],
 .lootable-sheetv2 .character-sheetv2-content [data-application-part=buildtools],
 .lootable-sheetv2 .character-sheetv2-content [data-application-part=npcstatblock],
@@ -3869,7 +4016,23 @@ button.inline-control[data-action=createItem]:hover {
 .lootable-sheetv2 .character-sheetv2-content [data-application-part=proficiencies],
 .lootable-sheetv2 .character-sheetv2-content [data-application-part=details],
 .lootable-sheetv2 .character-sheetv2-content [data-application-part=description],
+.lootable-sheetv2 .character-sheetv2-content [data-application-part=buy],
+.lootable-sheetv2 .character-sheetv2-content [data-application-part=sell],
 .lootable-sheetv2 .character-sheetv2-content [data-application-part=spells],
+.merchant-sheetv2 .merchant-sheetv2-content [data-application-part=buildtools],
+.merchant-sheetv2 .merchant-sheetv2-content [data-application-part=npcstatblock],
+.merchant-sheetv2 .merchant-sheetv2-content [data-application-part=attribnutes],
+.merchant-sheetv2 .merchant-sheetv2-content [data-application-part=main],
+.merchant-sheetv2 .merchant-sheetv2-content [data-application-part=combat],
+.merchant-sheetv2 .merchant-sheetv2-content [data-application-part=psionics],
+.merchant-sheetv2 .merchant-sheetv2-content [data-application-part=effects],
+.merchant-sheetv2 .merchant-sheetv2-content [data-application-part=items],
+.merchant-sheetv2 .merchant-sheetv2-content [data-application-part=proficiencies],
+.merchant-sheetv2 .merchant-sheetv2-content [data-application-part=details],
+.merchant-sheetv2 .merchant-sheetv2-content [data-application-part=description],
+.merchant-sheetv2 .merchant-sheetv2-content [data-application-part=buy],
+.merchant-sheetv2 .merchant-sheetv2-content [data-application-part=sell],
+.merchant-sheetv2 .merchant-sheetv2-content [data-application-part=spells],
 .merchant-sheetv2 .npc-sheetv2-content [data-application-part=buildtools],
 .merchant-sheetv2 .npc-sheetv2-content [data-application-part=npcstatblock],
 .merchant-sheetv2 .npc-sheetv2-content [data-application-part=attribnutes],
@@ -3881,6 +4044,8 @@ button.inline-control[data-action=createItem]:hover {
 .merchant-sheetv2 .npc-sheetv2-content [data-application-part=proficiencies],
 .merchant-sheetv2 .npc-sheetv2-content [data-application-part=details],
 .merchant-sheetv2 .npc-sheetv2-content [data-application-part=description],
+.merchant-sheetv2 .npc-sheetv2-content [data-application-part=buy],
+.merchant-sheetv2 .npc-sheetv2-content [data-application-part=sell],
 .merchant-sheetv2 .npc-sheetv2-content [data-application-part=spells],
 .merchant-sheetv2 .character-sheetv2-content [data-application-part=buildtools],
 .merchant-sheetv2 .character-sheetv2-content [data-application-part=npcstatblock],
@@ -3893,26 +4058,36 @@ button.inline-control[data-action=createItem]:hover {
 .merchant-sheetv2 .character-sheetv2-content [data-application-part=proficiencies],
 .merchant-sheetv2 .character-sheetv2-content [data-application-part=details],
 .merchant-sheetv2 .character-sheetv2-content [data-application-part=description],
+.merchant-sheetv2 .character-sheetv2-content [data-application-part=buy],
+.merchant-sheetv2 .character-sheetv2-content [data-application-part=sell],
 .merchant-sheetv2 .character-sheetv2-content [data-application-part=spells] {
   overflow-y: auto;
 }
+.character-sheetv2 .merchant-sheetv2-content [data-application-part=details] input,
 .character-sheetv2 .npc-sheetv2-content [data-application-part=details] input,
 .character-sheetv2 .character-sheetv2-content [data-application-part=details] input,
+.npc-sheetv2 .merchant-sheetv2-content [data-application-part=details] input,
 .npc-sheetv2 .npc-sheetv2-content [data-application-part=details] input,
 .npc-sheetv2 .character-sheetv2-content [data-application-part=details] input,
+.lootable-sheetv2 .merchant-sheetv2-content [data-application-part=details] input,
 .lootable-sheetv2 .npc-sheetv2-content [data-application-part=details] input,
 .lootable-sheetv2 .character-sheetv2-content [data-application-part=details] input,
+.merchant-sheetv2 .merchant-sheetv2-content [data-application-part=details] input,
 .merchant-sheetv2 .npc-sheetv2-content [data-application-part=details] input,
 .merchant-sheetv2 .character-sheetv2-content [data-application-part=details] input {
   width: 100%;
   text-align: center;
 }
+.character-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar],
 .character-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar],
 .character-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar],
+.npc-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar],
 .npc-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar],
 .npc-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar],
+.lootable-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar],
 .lootable-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar],
 .lootable-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar],
+.merchant-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar],
 .merchant-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar],
 .merchant-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] {
   border: none;
@@ -3929,12 +4104,16 @@ button.inline-control[data-action=createItem]:hover {
   border-radius: 8px;
   background: linear-gradient(to left, var(--ars_header_theme_lightend) 40%, var(--ars_header_theme) 100%);
 }
+.character-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab],
 .character-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab],
 .character-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab],
+.npc-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab],
 .npc-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab],
 .npc-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab],
+.lootable-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab],
 .lootable-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab],
 .lootable-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab],
+.merchant-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab],
 .merchant-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab],
 .merchant-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] {
   display: flex;
@@ -3950,12 +4129,16 @@ button.inline-control[data-action=createItem]:hover {
   height: 100%;
   min-height: 2.5rem;
 }
+.character-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] span,
 .character-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] span,
 .character-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] span,
+.npc-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] span,
 .npc-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] span,
 .npc-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] span,
+.lootable-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] span,
 .lootable-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] span,
 .lootable-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] span,
+.merchant-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] span,
 .merchant-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] span,
 .merchant-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] span {
   color: var(--ars_tab_text);
@@ -3971,12 +4154,16 @@ button.inline-control[data-action=createItem]:hover {
   transform: translateY(-50%);
   pointer-events: none;
 }
+.character-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] i,
 .character-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] i,
 .character-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] i,
+.npc-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] i,
 .npc-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] i,
 .npc-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] i,
+.lootable-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] i,
 .lootable-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] i,
 .lootable-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] i,
+.merchant-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] i,
 .merchant-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] i,
 .merchant-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] i {
   position: absolute;
@@ -3991,34 +4178,50 @@ button.inline-control[data-action=createItem]:hover {
   justify-content: center;
   align-items: center;
 }
-.character-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active, .character-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover,
+.character-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active, .character-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover,
+.character-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active,
+.character-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover,
 .character-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active,
 .character-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover,
+.npc-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active,
+.npc-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover,
 .npc-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active,
 .npc-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover,
 .npc-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active,
 .npc-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover,
+.lootable-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active,
+.lootable-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover,
 .lootable-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active,
 .lootable-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover,
 .lootable-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active,
 .lootable-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover,
+.merchant-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active,
+.merchant-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover,
 .merchant-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active,
 .merchant-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover,
 .merchant-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active,
 .merchant-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover {
   position: relative;
 }
-.character-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active::after, .character-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover::after,
+.character-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active::after, .character-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover::after,
+.character-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active::after,
+.character-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover::after,
 .character-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active::after,
 .character-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover::after,
+.npc-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active::after,
+.npc-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover::after,
 .npc-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active::after,
 .npc-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover::after,
 .npc-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active::after,
 .npc-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover::after,
+.lootable-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active::after,
+.lootable-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover::after,
 .lootable-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active::after,
 .lootable-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover::after,
 .lootable-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active::after,
 .lootable-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover::after,
+.merchant-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active::after,
+.merchant-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover::after,
 .merchant-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active::after,
 .merchant-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover::after,
 .merchant-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active::after,
@@ -4033,34 +4236,50 @@ button.inline-control[data-action=createItem]:hover {
   pointer-events: none;
   z-index: 0;
 }
-.character-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active span, .character-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover span,
+.character-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active span, .character-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover span,
+.character-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active span,
+.character-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover span,
 .character-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active span,
 .character-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover span,
+.npc-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active span,
+.npc-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover span,
 .npc-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active span,
 .npc-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover span,
 .npc-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active span,
 .npc-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover span,
+.lootable-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active span,
+.lootable-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover span,
 .lootable-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active span,
 .lootable-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover span,
 .lootable-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active span,
 .lootable-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover span,
+.merchant-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active span,
+.merchant-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover span,
 .merchant-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active span,
 .merchant-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover span,
 .merchant-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active span,
 .merchant-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover span {
   display: none;
 }
-.character-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active i, .character-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover i,
+.character-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active i, .character-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover i,
+.character-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active i,
+.character-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover i,
 .character-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active i,
 .character-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover i,
+.npc-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active i,
+.npc-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover i,
 .npc-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active i,
 .npc-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover i,
 .npc-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active i,
 .npc-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover i,
+.lootable-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active i,
+.lootable-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover i,
 .lootable-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active i,
 .lootable-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover i,
 .lootable-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active i,
 .lootable-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover i,
+.merchant-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active i,
+.merchant-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover i,
 .merchant-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active i,
 .merchant-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover i,
 .merchant-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active i,
@@ -4070,18 +4289,26 @@ button.inline-control[data-action=createItem]:hover {
   transition: transform 400ms ease, opacity 250ms ease, color 250ms ease;
   transform: translate(-50%, -50%) translateY(2px) scale(1.02);
 }
+.character-sheetv2 .merchant-sheetv2-content .general-header .fas.fa-plus,
+.character-sheetv2 .merchant-sheetv2-content .general-header .sync-owned-spells,
 .character-sheetv2 .npc-sheetv2-content .general-header .fas.fa-plus,
 .character-sheetv2 .npc-sheetv2-content .general-header .sync-owned-spells,
 .character-sheetv2 .character-sheetv2-content .general-header .fas.fa-plus,
 .character-sheetv2 .character-sheetv2-content .general-header .sync-owned-spells,
+.npc-sheetv2 .merchant-sheetv2-content .general-header .fas.fa-plus,
+.npc-sheetv2 .merchant-sheetv2-content .general-header .sync-owned-spells,
 .npc-sheetv2 .npc-sheetv2-content .general-header .fas.fa-plus,
 .npc-sheetv2 .npc-sheetv2-content .general-header .sync-owned-spells,
 .npc-sheetv2 .character-sheetv2-content .general-header .fas.fa-plus,
 .npc-sheetv2 .character-sheetv2-content .general-header .sync-owned-spells,
+.lootable-sheetv2 .merchant-sheetv2-content .general-header .fas.fa-plus,
+.lootable-sheetv2 .merchant-sheetv2-content .general-header .sync-owned-spells,
 .lootable-sheetv2 .npc-sheetv2-content .general-header .fas.fa-plus,
 .lootable-sheetv2 .npc-sheetv2-content .general-header .sync-owned-spells,
 .lootable-sheetv2 .character-sheetv2-content .general-header .fas.fa-plus,
 .lootable-sheetv2 .character-sheetv2-content .general-header .sync-owned-spells,
+.merchant-sheetv2 .merchant-sheetv2-content .general-header .fas.fa-plus,
+.merchant-sheetv2 .merchant-sheetv2-content .general-header .sync-owned-spells,
 .merchant-sheetv2 .npc-sheetv2-content .general-header .fas.fa-plus,
 .merchant-sheetv2 .npc-sheetv2-content .general-header .sync-owned-spells,
 .merchant-sheetv2 .character-sheetv2-content .general-header .fas.fa-plus,
@@ -4090,78 +4317,106 @@ button.inline-control[data-action=createItem]:hover {
   margin-right: 10px;
   margin-top: 1px;
 }
+.character-sheetv2 .merchant-sheetv2-content .general-header .build-spellbook-from-memorized,
 .character-sheetv2 .npc-sheetv2-content .general-header .build-spellbook-from-memorized,
 .character-sheetv2 .character-sheetv2-content .general-header .build-spellbook-from-memorized,
+.npc-sheetv2 .merchant-sheetv2-content .general-header .build-spellbook-from-memorized,
 .npc-sheetv2 .npc-sheetv2-content .general-header .build-spellbook-from-memorized,
 .npc-sheetv2 .character-sheetv2-content .general-header .build-spellbook-from-memorized,
+.lootable-sheetv2 .merchant-sheetv2-content .general-header .build-spellbook-from-memorized,
 .lootable-sheetv2 .npc-sheetv2-content .general-header .build-spellbook-from-memorized,
 .lootable-sheetv2 .character-sheetv2-content .general-header .build-spellbook-from-memorized,
+.merchant-sheetv2 .merchant-sheetv2-content .general-header .build-spellbook-from-memorized,
 .merchant-sheetv2 .npc-sheetv2-content .general-header .build-spellbook-from-memorized,
 .merchant-sheetv2 .character-sheetv2-content .general-header .build-spellbook-from-memorized {
   float: right;
   margin-right: 10px;
   margin-top: 1px;
 }
+.character-sheetv2 .merchant-sheetv2-content .general-header .memslot-random-populate-control,
 .character-sheetv2 .npc-sheetv2-content .general-header .memslot-random-populate-control,
 .character-sheetv2 .character-sheetv2-content .general-header .memslot-random-populate-control,
+.npc-sheetv2 .merchant-sheetv2-content .general-header .memslot-random-populate-control,
 .npc-sheetv2 .npc-sheetv2-content .general-header .memslot-random-populate-control,
 .npc-sheetv2 .character-sheetv2-content .general-header .memslot-random-populate-control,
+.lootable-sheetv2 .merchant-sheetv2-content .general-header .memslot-random-populate-control,
 .lootable-sheetv2 .npc-sheetv2-content .general-header .memslot-random-populate-control,
 .lootable-sheetv2 .character-sheetv2-content .general-header .memslot-random-populate-control,
+.merchant-sheetv2 .merchant-sheetv2-content .general-header .memslot-random-populate-control,
 .merchant-sheetv2 .npc-sheetv2-content .general-header .memslot-random-populate-control,
 .merchant-sheetv2 .character-sheetv2-content .general-header .memslot-random-populate-control {
   float: right;
   margin-right: 10px;
   margin-top: 1px;
 }
+.character-sheetv2 .merchant-sheetv2-content .sheetv2-combat-stats,
 .character-sheetv2 .npc-sheetv2-content .sheetv2-combat-stats,
 .character-sheetv2 .character-sheetv2-content .sheetv2-combat-stats,
+.npc-sheetv2 .merchant-sheetv2-content .sheetv2-combat-stats,
 .npc-sheetv2 .npc-sheetv2-content .sheetv2-combat-stats,
 .npc-sheetv2 .character-sheetv2-content .sheetv2-combat-stats,
+.lootable-sheetv2 .merchant-sheetv2-content .sheetv2-combat-stats,
 .lootable-sheetv2 .npc-sheetv2-content .sheetv2-combat-stats,
 .lootable-sheetv2 .character-sheetv2-content .sheetv2-combat-stats,
+.merchant-sheetv2 .merchant-sheetv2-content .sheetv2-combat-stats,
 .merchant-sheetv2 .npc-sheetv2-content .sheetv2-combat-stats,
 .merchant-sheetv2 .character-sheetv2-content .sheetv2-combat-stats {
   display: block;
 }
+.character-sheetv2 .merchant-sheetv2-content .sheetv2-tab,
 .character-sheetv2 .npc-sheetv2-content .sheetv2-tab,
 .character-sheetv2 .character-sheetv2-content .sheetv2-tab,
+.npc-sheetv2 .merchant-sheetv2-content .sheetv2-tab,
 .npc-sheetv2 .npc-sheetv2-content .sheetv2-tab,
 .npc-sheetv2 .character-sheetv2-content .sheetv2-tab,
+.lootable-sheetv2 .merchant-sheetv2-content .sheetv2-tab,
 .lootable-sheetv2 .npc-sheetv2-content .sheetv2-tab,
 .lootable-sheetv2 .character-sheetv2-content .sheetv2-tab,
+.merchant-sheetv2 .merchant-sheetv2-content .sheetv2-tab,
 .merchant-sheetv2 .npc-sheetv2-content .sheetv2-tab,
 .merchant-sheetv2 .character-sheetv2-content .sheetv2-tab {
   margin: 0.1rem;
 }
+.character-sheetv2 .merchant-sheetv2-content .item-row-selection-highlight,
 .character-sheetv2 .npc-sheetv2-content .item-row-selection-highlight,
 .character-sheetv2 .character-sheetv2-content .item-row-selection-highlight,
+.npc-sheetv2 .merchant-sheetv2-content .item-row-selection-highlight,
 .npc-sheetv2 .npc-sheetv2-content .item-row-selection-highlight,
 .npc-sheetv2 .character-sheetv2-content .item-row-selection-highlight,
+.lootable-sheetv2 .merchant-sheetv2-content .item-row-selection-highlight,
 .lootable-sheetv2 .npc-sheetv2-content .item-row-selection-highlight,
 .lootable-sheetv2 .character-sheetv2-content .item-row-selection-highlight,
+.merchant-sheetv2 .merchant-sheetv2-content .item-row-selection-highlight,
 .merchant-sheetv2 .npc-sheetv2-content .item-row-selection-highlight,
 .merchant-sheetv2 .character-sheetv2-content .item-row-selection-highlight {
   background-color: rgba(0, 128, 255, 0.2);
   box-shadow: 0 0 0 1px #0080ff;
 }
+.character-sheetv2 .merchant-sheetv2-content .npc-identity-lootable,
 .character-sheetv2 .npc-sheetv2-content .npc-identity-lootable,
 .character-sheetv2 .character-sheetv2-content .npc-identity-lootable,
+.npc-sheetv2 .merchant-sheetv2-content .npc-identity-lootable,
 .npc-sheetv2 .npc-sheetv2-content .npc-identity-lootable,
 .npc-sheetv2 .character-sheetv2-content .npc-identity-lootable,
+.lootable-sheetv2 .merchant-sheetv2-content .npc-identity-lootable,
 .lootable-sheetv2 .npc-sheetv2-content .npc-identity-lootable,
 .lootable-sheetv2 .character-sheetv2-content .npc-identity-lootable,
+.merchant-sheetv2 .merchant-sheetv2-content .npc-identity-lootable,
 .merchant-sheetv2 .npc-sheetv2-content .npc-identity-lootable,
 .merchant-sheetv2 .character-sheetv2-content .npc-identity-lootable {
   position: relative;
   /* Create positioning context */
 }
+.character-sheetv2 .merchant-sheetv2-content .npc-identity-lootable .flexrow,
 .character-sheetv2 .npc-sheetv2-content .npc-identity-lootable .flexrow,
 .character-sheetv2 .character-sheetv2-content .npc-identity-lootable .flexrow,
+.npc-sheetv2 .merchant-sheetv2-content .npc-identity-lootable .flexrow,
 .npc-sheetv2 .npc-sheetv2-content .npc-identity-lootable .flexrow,
 .npc-sheetv2 .character-sheetv2-content .npc-identity-lootable .flexrow,
+.lootable-sheetv2 .merchant-sheetv2-content .npc-identity-lootable .flexrow,
 .lootable-sheetv2 .npc-sheetv2-content .npc-identity-lootable .flexrow,
 .lootable-sheetv2 .character-sheetv2-content .npc-identity-lootable .flexrow,
+.merchant-sheetv2 .merchant-sheetv2-content .npc-identity-lootable .flexrow,
 .merchant-sheetv2 .npc-sheetv2-content .npc-identity-lootable .flexrow,
 .merchant-sheetv2 .character-sheetv2-content .npc-identity-lootable .flexrow {
   position: relative;
@@ -4172,12 +4427,16 @@ button.inline-control[data-action=createItem]:hover {
   padding-right: 150px;
   /* Reserve space for absolute-positioned checkboxes */
 }
+.character-sheetv2 .merchant-sheetv2-content .npc-identity-lootable .checks-stacked,
 .character-sheetv2 .npc-sheetv2-content .npc-identity-lootable .checks-stacked,
 .character-sheetv2 .character-sheetv2-content .npc-identity-lootable .checks-stacked,
+.npc-sheetv2 .merchant-sheetv2-content .npc-identity-lootable .checks-stacked,
 .npc-sheetv2 .npc-sheetv2-content .npc-identity-lootable .checks-stacked,
 .npc-sheetv2 .character-sheetv2-content .npc-identity-lootable .checks-stacked,
+.lootable-sheetv2 .merchant-sheetv2-content .npc-identity-lootable .checks-stacked,
 .lootable-sheetv2 .npc-sheetv2-content .npc-identity-lootable .checks-stacked,
 .lootable-sheetv2 .character-sheetv2-content .npc-identity-lootable .checks-stacked,
+.merchant-sheetv2 .merchant-sheetv2-content .npc-identity-lootable .checks-stacked,
 .merchant-sheetv2 .npc-sheetv2-content .npc-identity-lootable .checks-stacked,
 .merchant-sheetv2 .character-sheetv2-content .npc-identity-lootable .checks-stacked {
   position: absolute;
@@ -4189,12 +4448,16 @@ button.inline-control[data-action=createItem]:hover {
   gap: 1px;
   padding-top: 3px;
 }
+.character-sheetv2 .merchant-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container,
 .character-sheetv2 .npc-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container,
 .character-sheetv2 .character-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container,
+.npc-sheetv2 .merchant-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container,
 .npc-sheetv2 .npc-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container,
 .npc-sheetv2 .character-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container,
+.lootable-sheetv2 .merchant-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container,
 .lootable-sheetv2 .npc-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container,
 .lootable-sheetv2 .character-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container,
+.merchant-sheetv2 .merchant-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container,
 .merchant-sheetv2 .npc-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container,
 .merchant-sheetv2 .character-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container {
   display: flex;
@@ -4205,22 +4468,30 @@ button.inline-control[data-action=createItem]:hover {
   font-size: 0.5rem;
   max-height: 14px;
 }
+.character-sheetv2 .merchant-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container input[type=checkbox],
 .character-sheetv2 .npc-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container input[type=checkbox],
 .character-sheetv2 .character-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container input[type=checkbox],
+.npc-sheetv2 .merchant-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container input[type=checkbox],
 .npc-sheetv2 .npc-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container input[type=checkbox],
 .npc-sheetv2 .character-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container input[type=checkbox],
+.lootable-sheetv2 .merchant-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container input[type=checkbox],
 .lootable-sheetv2 .npc-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container input[type=checkbox],
 .lootable-sheetv2 .character-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container input[type=checkbox],
+.merchant-sheetv2 .merchant-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container input[type=checkbox],
 .merchant-sheetv2 .npc-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container input[type=checkbox],
 .merchant-sheetv2 .character-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container input[type=checkbox] {
   margin: 0 4px 0 0;
 }
+.character-sheetv2 .merchant-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container label,
 .character-sheetv2 .npc-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container label,
 .character-sheetv2 .character-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container label,
+.npc-sheetv2 .merchant-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container label,
 .npc-sheetv2 .npc-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container label,
 .npc-sheetv2 .character-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container label,
+.lootable-sheetv2 .merchant-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container label,
 .lootable-sheetv2 .npc-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container label,
 .lootable-sheetv2 .character-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container label,
+.merchant-sheetv2 .merchant-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container label,
 .merchant-sheetv2 .npc-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container label,
 .merchant-sheetv2 .character-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container label {
   margin: 0;

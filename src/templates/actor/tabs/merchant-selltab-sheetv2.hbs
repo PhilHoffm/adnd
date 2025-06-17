@@ -1,0 +1,38 @@
+<div class="tab sell sheetv2-tab {{tabs.sell.cssClass}}" data-group="{{tabs.sell.group}}" data-tab="sell">
+    <div class="player-items">
+        <div>Sell Your Items on {{customer.name}}{{#if isGM}} (GM View){{/if}}</div>
+        <div class="item-list">
+
+            {{#each playerItems as |entry index|}}
+                {{#if entry.marketable}}
+                    <li class="item flexrow {{#if @root.isGM}}{{#if entry.hidden}}hidden-market-item{{/if}}{{/if}}"
+                        data-item-id="{{entry.item.id}}" data-item-uuid="{{entry.item.uuid}}">
+                        <div class="item-image">
+                            <img src="{{entry.item.img}}" data-tooltip="{{entry.item.name}}" />
+                        </div>
+                        <div class="item-sellable rollable">
+                            {{#if @root.isGM}}
+                                {{#if entry.hidden}}
+                                    <i style="font-size:0.7em" ; class="fas fa-eye-slash"
+                                        data-tooltip="Hidden Item"></i>
+                                {{/if}}
+                            {{/if}}
+                            {{entry.item.name}}
+                        </div>
+                        <div>
+                            {{entry.cost}} {{entry.item.system.cost.currency}}
+                        </div>
+                        {{#if @root.isGM}}
+                            <div class="item-quantity-control medium-field">
+                                {{entry.item.system.quantity}}
+                            </div>
+                        {{/if}}
+                        <div class="merchant-controls"><a data-tooltip="Sell" class="item-sell"><i
+                                    class="fa-solid fa-coins"></i></a>
+                        </div>
+                    </li>
+                {{/if}}
+            {{/each}}
+        </div>
+    </div>
+</div>

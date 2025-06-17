@@ -5,9 +5,6 @@ export const preloadTemplates = async function () {
 
         //Character Sheets
 
-        // character-sheet-tab
-        'systems/ars/templates/actor/tabs/character-sheet-tab-main.hbs',
-
         'systems/ars/templates/actor/parts/character-general-block.hbs',
         'systems/ars/templates/actor/parts/description.hbs',
         'systems/ars/templates/actor/parts/abilityScore-block.hbs',
@@ -29,6 +26,10 @@ export const preloadTemplates = async function () {
         'systems/ars/templates/actor/parts/combat-stats-block.hbs',
         'systems/ars/templates/actor/parts/psionics-stats-block.hbs', // #psionic
         'systems/ars/templates/actor/parts/daily-consume.hbs',
+
+        // character-sheet-tab
+        'systems/ars/templates/actor/tabs/character-sheet-tab-main.hbs',
+
         // NPC
         'systems/ars/templates/actor/parts/npc-stat-block.hbs',
         'systems/ars/templates/actor/parts/npc-buildspelllist.hbs',
@@ -37,10 +38,12 @@ export const preloadTemplates = async function () {
         // general Actor
         'systems/ars/templates/actor/tabs/tab-combat.hbs',
         'systems/ars/templates/actor/tabs/tab-combatv2.hbs',
-        
+
         'systems/ars/templates/actor/tabs/tab-spells.hbs',
         'systems/ars/templates/actor/tabs/tab-psionics.hbs', // #psionic
         'systems/ars/templates/actor/tabs/tab-buildtools.hbs',
+
+        
 
         'systems/ars/templates/actor/parts/actions-block-list.hbs',
         'systems/ars/templates/actor/parts/actions-block-inventory.hbs',

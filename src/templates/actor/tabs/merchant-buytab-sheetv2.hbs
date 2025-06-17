@@ -1,0 +1,39 @@
+<div class="tab buy sheetv2-tab {{tabs.buy.cssClass}}" data-group="{{tabs.buy.group}}" data-tab="buy">
+    <div class="items merchant-items">
+        <div>Items for Sale to {{customer.name}}{{#if isGM}} (GM View){{/if}}</div>
+        <div class="item-list">
+            {{#each items as |entry index|}}
+                {{#if entry.marketable}}
+                    <li class="item flexrow {{#if @root.isGM}}{{#if entry.hidden}}hidden-market-item{{/if}}{{/if}}"
+                        data-item-id="{{entry.item.id}}" data-item-uuid="{{entry.item.uuid}}">
+                        <div class="item-image">
+                            <img src="{{entry.item.img}}" data-tooltip="{{entry.item.name}}" />
+                        </div>
+                        <div class="item-sellable rollable">
+                            {{#if @root.isGM}}
+                                {{#if entry.hidden}}
+                                    <i style="font-size:0.7em" ; class="fas fa-eye-slash"
+                                        data-tooltip="Hidden Item"></i>
+                                {{/if}}
+                            {{/if}}
+                            {{entry.item.name}}
+                        </div>
+                        <div>
+                            {{entry.cost}} {{entry.item.system.cost.currency}}
+                        </div>
+                        {{#if @root.isGM}}
+                            <div class="item-quantity-control medium-field">
+                                {{entry.item.system.quantity}}
+                            </div>
+                        {{/if}}
+                        <div class="merchant-controls"><a data-tooltip="Buy" class="item-buy"><i
+                                    class="fa-solid fa-coins"></i></a>{{#if @root.isGM}}
+                                <a data-tooltip="Take" class="item-take"><i class="fas fa-hand-paper"></i></a>
+                                <a data-tooltip="Remove" class="item-remove"><i class="fas fa-trash"></i></a>{{/if}}
+                        </div>
+                    </li>
+                {{/if}}
+            {{/each}}
+        </div>
+    </div>
+</div>

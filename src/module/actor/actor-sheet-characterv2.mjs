@@ -31,10 +31,8 @@ export class ARSCharacterSheetV2 extends ARSActorSheetV2 {
     };
 
     /** @override */
-    // leave this, it will be used in the future
     static PARTS = {
         ...super.PARTS,
-        // navbar: { template: 'systems/ars/templates/actor/parts/tab-navigation.hbs' },
         header: { template: 'systems/ars/templates/actor/character-header-sheetv2.hbs' },
         combatheader: { template: 'systems/ars/templates/actor/actor-combat-header-sheetv2.hbs' },
 

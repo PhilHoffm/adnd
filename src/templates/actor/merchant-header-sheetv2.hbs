@@ -1,0 +1,48 @@
+<!-- This is the actor-sheet-merchant.html file for ARS -->
+<!-- It defines the HTML structure for the Merchant ActorSheet -->
+
+{{log "merchant-sheet.hbs" this}}
+<div class="merchant">
+    <div class="outlined-text"
+        style="background: url('systems/ars/assets/system/shop-header.webp') no-repeat center center;">
+        <header class="sheet-header">
+            <img class="npc-profile-img" src="{{actor.img}}" data-edit="img" data-tooltip="{{actor.name}}" height="64"
+                width="64" />
+            <div class="merchant-name">{{actor.name}}</div>
+        </header>
+
+        {{#if isGM}}
+            <div class="flexrow merchant-info">
+                <div class="merchant-information">Merchant Information</div>
+                <div class="form-group">
+                    <label data-tooltip="When selling to player the percent markup or reduction (negative number)">Sell
+                        Markup</label>
+                    <div>{{actor.system.markup.sell}}</div>
+                </div>
+                <div class="form-group">
+                    <label data-tooltip="When buying from player, the percent markup or reduction (negative number)">Buy
+                        Markup</label>
+                    <div>{{actor.system.markup.buy}}</div>
+                </div>
+            </div>
+        {{/if}}
+    </div>
+
+    <nav class="sheet-tabs" data-group="primary">
+        <div class="tabs flexrow">
+
+            <a class="tab-item" data-tab="buy" data-tooltip="{{ localize "ARS.tabs.buy" }}">
+                <i class="fas fa-cart-arrow-down"></i>
+            </a>
+
+            <a class="tab-item" data-tab="sell" data-tooltip="{{ localize "ARS.tabs.sell" }}">
+                <i class="fa-solid fa-coins"></i>
+            </a>
+
+            {{#if isGM}}
+                <a class="tab-item" data-tab="details" data-tooltip="{{ localize "ARS.tabs.details" }}">
+                    <i class="fa fa-gears"></i>
+                </a>
+            {{/if}}
+        </div>
+    </nav>
