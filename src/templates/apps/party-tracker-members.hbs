@@ -2,18 +2,26 @@
 <div class="tab party {{tabs.party.cssClass}}" data-group="{{tabs.party.group}}" data-tab="party">
     <div class="party-members scrollable">
         <div class="members-header general-header flexrow">
-            <div style="flex-grow: 1;">
+            <div style="flex-grow: 1; cursor: default;">
                 {{localize "ARS.party.members"}}
             </div>
-            <div class="member-top-controls member-stats-toggle" data-tooltip="Show More Stats">
+            <div class="member-top-controls">
+                <a class="boxed btn-launch-party-inventory" title="{{localize 'ARS.party.partyInvtory'}}">
+                    <div class="time-type">
+                        <i class="fas fa-suitcase"></i>
+                        {{localize "ARS.party.partyInv"}}
+                    </div>
+                </a>
+            </div>
+            <div class="member-top-controls member-stats-toggle" title="{{localize 'ARS.party.partyStats'}}">
                 <div>
                     <a><i class="fa-thin fa-chart-simple"></i></a>
                 </div>
                 <div> {{localize "ARS.stats"}}</div>
             </div>
-            <div class="member-top-controls member-add" style="margin-right: 0px;" data-tooltip="Add member to party">
-                <div style="margin-top: 2px;">
-                    <a><i class="fas fa-plus" style="margin-right: 5px;"></i></a>
+            <div class="member-top-controls member-add" title="{{localize 'ARS.party.partyAdd'}}">
+                <div>
+                    <a><i class="fas fa-plus"></i></a>
                 </div>
                 <div> {{localize "ARS.add"}}</div>
             </div>

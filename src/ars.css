@@ -7236,6 +7236,7 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
 [data-application-part=awards],
 [data-application-part=logs] {
   overflow-y: auto;
+  overflow-x: hidden;
 }
 
 #party.party-tracker {
@@ -7246,48 +7247,87 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
   padding: 0px;
   margin: 0px;
 }
-#party.party-tracker nav.tabs {
-  font-size: 1em;
-  font-family: "Signika";
-}
-#party.party-tracker nav.tabs [data-tab].active {
-  color: var(--color-text-light-0);
-  font-size: 1.1em;
-}
-#party.party-tracker nav.tabs [data-tab] {
-  color: var(--color-text-light-3);
-  text-align: center;
-  cursor: var(--cursor-pointer);
-}
-#party.party-tracker nav.tabs [data-tab] {
-  display: block;
-  text-align: center;
-  border-radius: 6px;
-  margin-right: 2px;
-  padding: 3px;
-}
-#party.party-tracker nav.tabs [data-tab]:hover, #party.party-tracker nav.tabs [data-tab]:focus {
-  background-color: grey;
+#party.party-tracker nav.sheet-tabs.tabs[data-application-part=navbar] {
+  border: none;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  width: 100%;
+  pointer-events: auto;
   cursor: pointer;
+  padding: 0;
+  margin: 0;
+  gap: 0;
+  min-height: 2.5rem;
+  border-radius: 8px;
+  background: linear-gradient(to left, var(--ars_header_theme_lightend) 40%, var(--ars_header_theme) 100%);
+}
+#party.party-tracker nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  transition: all 250ms ease;
+  color: var(--ars_tab_icon_color);
+  text-shadow: 4px 0 5px rgb(0, 0, 0);
+  padding: 0;
+  margin: 0;
+  height: 100%;
+  min-height: 2.5rem;
+}
+#party.party-tracker nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] span {
+  color: var(--ars_tab_text);
+  position: absolute;
+  z-index: 10;
+  font-size: 1em;
+  font-weight: bold;
+  text-align: center;
+  width: 100%;
+  text-shadow: 4px 0 5px rgb(0, 0, 0);
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+#party.party-tracker nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] i {
+  position: absolute;
+  z-index: 1;
+  font-size: 2em;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+#party.party-tracker nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active, #party.party-tracker nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover {
+  position: relative;
+}
+#party.party-tracker nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active::after, #party.party-tracker nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.15);
+  pointer-events: none;
+  z-index: 0;
+}
+#party.party-tracker nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active span, #party.party-tracker nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover span {
+  display: none;
+}
+#party.party-tracker nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active i, #party.party-tracker nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover i {
+  filter: brightness(2);
+  color: var(--ars_bright_text);
+  transition: transform 400ms ease, opacity 250ms ease, color 250ms ease;
+  transform: translate(-50%, -50%) translateY(2px) scale(1.02);
 }
 #party.party-tracker .members-header {
   padding-right: 10px;
-}
-#party.party-tracker .general-header {
-  text-align: left;
-  padding-left: 5px;
-  font-size: 1rem;
-  font-weight: normal;
-  background: var(--color-dark-2);
-  color: #fff;
-  margin: 3px 0 3px 0;
-}
-#party.party-tracker .general-subheader {
-  text-align: center;
-  font-weight: bold;
-  padding: 3px;
-  color: white;
-  background: none;
 }
 #party.party-tracker .general-footer {
   min-height: 3px;
@@ -7298,6 +7338,7 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
   flex-grow: 0;
   text-align: center;
   margin-right: 10px;
+  margin-top: 5px;
   cursor: pointer;
 }
 #party.party-tracker .more-stats {
@@ -7309,7 +7350,7 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
   font-size: 0.75rem;
   border-radius: 6px;
   margin-right: 2px;
-  padding: 3px;
+  margin-top: 5px;
 }
 #party.party-tracker .party-commands .boxed:hover, #party.party-tracker .party-commands .boxed:focus {
   background-color: grey;
@@ -7320,6 +7361,7 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  text-shadow: 4px 0 5px rgb(0, 0, 0);
 }
 #party.party-tracker .party-members .list {
   margin-top: 0px;

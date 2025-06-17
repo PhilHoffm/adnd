@@ -308,45 +308,48 @@ Hooks.once('init', async function () {
     // Register sheet application classes
     foundry.documents.collections.Actors.unregisterSheet('core', foundry.appv1.sheets.ActorSheet);
     // Actors.registerSheet("ars", ARSActorSheet, { makeDefault: true });
-    foundry.documents.collections.Actors.registerSheet('ars', ARSCharacterSheet, {
-        types: ['character'],
-        makeDefault: true,
-        label: 'ARS.sheet.actor.character',
-    });
-    foundry.documents.collections.Actors.registerSheet('ars', ARSNPCSheet, {
-        types: ['npc'],
-        makeDefault: true,
-        label: 'ARS.sheet.actor.npc',
-    });
-    foundry.documents.collections.Actors.registerSheet('ars', ARSLootableSheet, {
-        types: ['lootable'],
-        makeDefault: true,
-        label: 'ARS.sheet.actor.lootable',
-    });
-    foundry.documents.collections.Actors.registerSheet('ars', ARSMerchantSheet, {
-        types: ['merchant'],
-        makeDefault: true,
-        label: 'ARS.sheet.actor.merchant',
-    });
 
+    // Register V1 sheets
+    // foundry.documents.collections.Actors.registerSheet('ars', ARSCharacterSheet, {
+    //     types: ['character'],
+    //     makeDefault: false,
+    //     label: 'ARS.sheet.actor.character',
+    // });
+    // foundry.documents.collections.Actors.registerSheet('ars', ARSNPCSheet, {
+    //     types: ['npc'],
+    //     makeDefault: false,
+    //     label: 'ARS.sheet.actor.npc',
+    // });
+    // foundry.documents.collections.Actors.registerSheet('ars', ARSLootableSheet, {
+    //     types: ['lootable'],
+    //     makeDefault: false,
+    //     label: 'ARS.sheet.actor.lootable',
+    // });
+    // foundry.documents.collections.Actors.registerSheet('ars', ARSMerchantSheet, {
+    //     types: ['merchant'],
+    //     makeDefault: false,
+    //     label: 'ARS.sheet.actor.merchant',
+    // });
+
+    // Register V2 sheets
     foundry.documents.collections.Actors.registerSheet('ars', ARSCharacterSheetV2, {
         types: ['character'],
-        label: 'Character V2 Sheet - TEST',
-        makeDefault: false,
+        label: 'Character V2 Sheet',
+        makeDefault: true,
     });
     foundry.documents.collections.Actors.registerSheet('ars', ARSNPCSheetV2, {
         types: ['npc'],
-        label: 'NPC V2 Sheet - TEST',
+        label: 'NPC V2 Sheet',
         makeDefault: false,
     });
     foundry.documents.collections.Actors.registerSheet('ars', ARSLootableSheetV2, {
         types: ['lootable'],
-        label: 'Lootable V2 Sheet - TEST',
+        label: 'Lootable V2 Sheet',
         makeDefault: false,
     });
     foundry.documents.collections.Actors.registerSheet('ars', ARSMerchantSheetV2, {
         types: ['merchant'],
-        label: 'Merchant V2 Sheet - TEST',
+        label: 'Merchant V2 Sheet',
         makeDefault: false,
     });
 

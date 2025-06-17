@@ -41,7 +41,7 @@ export class PartyTracker extends HandlebarsApplicationMixin(ApplicationV2) {
     };
 
     static PARTS = {
-        navBar: { template: 'templates/generic/tab-navigation.hbs' },
+        navbar: { template: 'templates/generic/tab-navigation.hbs' },
         body: { template: 'systems/ars/templates/apps/party-tracker-body.hbs' },
         members: { template: 'systems/ars/templates/apps/party-tracker-members.hbs', scrollable: ['scrollable'] },
         awards: { template: 'systems/ars/templates/apps/party-tracker-awards.hbs', scrollable: ['scrollable'] },
@@ -204,6 +204,7 @@ export class PartyTracker extends HandlebarsApplicationMixin(ApplicationV2) {
                 awards: this.getAwards(),
                 logs: this.getLogs(),
                 game: game,
+                ARS,
                 armorDamage: game.settings.get('ars', 'useArmorDamage'),
             };
             this.data = data;

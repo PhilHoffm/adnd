@@ -710,8 +710,11 @@
             "members": "Members",
             "nonewmembers": "No Other Characters",
             "party": "Party",
+            "partyAdd": "Add More Party Members",
             "partyInventory": "Party Inventory",
-            "partyRequests": "Party Requests"
+            "partyInv": "Inv",
+            "partyRequests": "Party Requests",
+            "partyStats": "More Member Stats"
         },
         "partyInventory": {
             "title": "Party Inventory",
