@@ -547,17 +547,21 @@ option[value='pspattack'],
 #progress-container {
     display: block;
     width: 100%;
-    padding: 1px;
+    margin-left: 5px;
+    margin-right: 5px;
+    width: calc(100% - 10px); /* Subtract margins from width */
     height: 12px;
     background-color: white;
     border-radius: 42px;
     box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
 }
 
 #progress-bar {
     height: 10px;
     width: 0;
     min-width: 5%;
+    max-width: 100%;
     background-color: #4caf50;
     color: white;
     text-shadow: 1px 1px 2px rgb(0, 0, 0);
@@ -568,11 +572,9 @@ option[value='pspattack'],
     justify-content: center;
     align-items: center;
     font-size: 0;
+    margin: 1px; /* Small margin to prevent touching container edges */
+    height: calc(100% - 2px); /* Adjust height to account for margin */
 }
-
-// #endregion
-
-// #region experimental
 
 .experimental {
     display: none !important;

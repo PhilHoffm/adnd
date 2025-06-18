@@ -33,7 +33,8 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
             contentClasses: ['npc-sheetv2-content'],
         },
         position: {
-            width: 'auto',
+            // width: 'auto',
+            width: 795,
             height: 'auto',
         },
         actions: {

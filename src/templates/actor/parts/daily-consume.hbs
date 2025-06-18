@@ -30,16 +30,16 @@
             {{!-- provisions --}}
             <div class="flexcol item-provision-food">
                 {{#if actor.dailyprovisions.food}}
-                    <li style="margin-right:3px;" class="flexrow item reveal-hidden" data-type="food"
+                    <li class="flexrow item reveal-hidden" data-type="food"
                         data-id="{{actor.dailyprovisions.food.id}}" data-uuid="{{actor.dailyprovisions.food.uuid}}"
-                        data-tooltip="Remaining {{actor.dailyprovisions.food.system.quantity}}">
+                        title="Remaining {{actor.dailyprovisions.food.system.quantity}}">
                         <div class="text-trunc provision-name">
                             {{actor.dailyprovisions.food.name}}
                         </div>
                         <div class="item-controls">
-                            <a class="item-control item-provisions-edit hidden" data-tooltip="Edit Item"><i
+                            <a class="item-control item-provisions-edit hidden" title="Edit Item"><i
                                     class="fas fa-edit"></i></a>
-                            <a class="item-control item-provisions-delete hidden" data-tooltip="Remove Daily Item"><i
+                            <a class="item-control item-provisions-delete hidden" title="Remove Daily Item"><i
                                     class="fas fa-trash"></i></a>
                         </div>
                     </li>
@@ -63,16 +63,16 @@
             </div>
             <div class="flexcol item-provision-water">
                 {{#if actor.dailyprovisions.water}}
-                    <li style="margin-right:3px;" class="flexrow item reveal-hidden" data-type="water"
+                    <li class="flexrow item reveal-hidden" data-type="water"
                         data-id="{{actor.dailyprovisions.water.id}}" data-uuid="{{actor.dailyprovisions.water.uuid}}"
-                        data-tooltip="Remaining {{actor.dailyprovisions.water.system.quantity}}">
+                        title="Remaining {{actor.dailyprovisions.water.system.quantity}}">
                         <div class="text-trunc provision-name">
                             {{actor.dailyprovisions.water.name}}
                         </div>
                         <div class="item-controls">
-                            <a class="item-control item-provisions-edit hidden" data-tooltip="Edit Item"><i
+                            <a class="item-control item-provisions-edit hidden" title="Edit Item"><i
                                     class="fas fa-edit"></i></a>
-                            <a class="item-control item-provisions-delete hidden" data-tooltip="Remove Daily Item"><i
+                            <a class="item-control item-provisions-delete hidden" title="Remove Daily Item"><i
                                     class="fas fa-trash"></i></a>
                         </div>
                     </li>

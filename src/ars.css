@@ -473,17 +473,22 @@ option[value=pspattack],
 #progress-container {
   display: block;
   width: 100%;
-  padding: 1px;
+  margin-left: 5px;
+  margin-right: 5px;
+  width: calc(100% - 10px);
+  /* Subtract margins from width */
   height: 12px;
   background-color: white;
   border-radius: 42px;
   box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.2);
+  box-sizing: border-box;
 }
 
 #progress-bar {
   height: 10px;
   width: 0;
   min-width: 5%;
+  max-width: 100%;
   background-color: #4caf50;
   color: white;
   text-shadow: 1px 1px 2px rgb(0, 0, 0);
@@ -494,6 +499,10 @@ option[value=pspattack],
   justify-content: center;
   align-items: center;
   font-size: 0;
+  margin: 1px;
+  /* Small margin to prevent touching container edges */
+  height: calc(100% - 2px);
+  /* Adjust height to account for margin */
 }
 
 .experimental {
@@ -4495,6 +4504,59 @@ button.inline-control[data-action=createItem]:hover {
 .merchant-sheetv2 .npc-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container label,
 .merchant-sheetv2 .character-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container label {
   margin: 0;
+}
+.character-sheetv2 .merchant-sheetv2-content .daily-provisions,
+.character-sheetv2 .npc-sheetv2-content .daily-provisions,
+.character-sheetv2 .character-sheetv2-content .daily-provisions,
+.npc-sheetv2 .merchant-sheetv2-content .daily-provisions,
+.npc-sheetv2 .npc-sheetv2-content .daily-provisions,
+.npc-sheetv2 .character-sheetv2-content .daily-provisions,
+.lootable-sheetv2 .merchant-sheetv2-content .daily-provisions,
+.lootable-sheetv2 .npc-sheetv2-content .daily-provisions,
+.lootable-sheetv2 .character-sheetv2-content .daily-provisions,
+.merchant-sheetv2 .merchant-sheetv2-content .daily-provisions,
+.merchant-sheetv2 .npc-sheetv2-content .daily-provisions,
+.merchant-sheetv2 .character-sheetv2-content .daily-provisions {
+  gap: 5px;
+}
+.character-sheetv2 .merchant-sheetv2-content .daily-provisions .item-provision-rest,
+.character-sheetv2 .merchant-sheetv2-content .daily-provisions .item-provision-food,
+.character-sheetv2 .merchant-sheetv2-content .daily-provisions .item-provision-water,
+.character-sheetv2 .npc-sheetv2-content .daily-provisions .item-provision-rest,
+.character-sheetv2 .npc-sheetv2-content .daily-provisions .item-provision-food,
+.character-sheetv2 .npc-sheetv2-content .daily-provisions .item-provision-water,
+.character-sheetv2 .character-sheetv2-content .daily-provisions .item-provision-rest,
+.character-sheetv2 .character-sheetv2-content .daily-provisions .item-provision-food,
+.character-sheetv2 .character-sheetv2-content .daily-provisions .item-provision-water,
+.npc-sheetv2 .merchant-sheetv2-content .daily-provisions .item-provision-rest,
+.npc-sheetv2 .merchant-sheetv2-content .daily-provisions .item-provision-food,
+.npc-sheetv2 .merchant-sheetv2-content .daily-provisions .item-provision-water,
+.npc-sheetv2 .npc-sheetv2-content .daily-provisions .item-provision-rest,
+.npc-sheetv2 .npc-sheetv2-content .daily-provisions .item-provision-food,
+.npc-sheetv2 .npc-sheetv2-content .daily-provisions .item-provision-water,
+.npc-sheetv2 .character-sheetv2-content .daily-provisions .item-provision-rest,
+.npc-sheetv2 .character-sheetv2-content .daily-provisions .item-provision-food,
+.npc-sheetv2 .character-sheetv2-content .daily-provisions .item-provision-water,
+.lootable-sheetv2 .merchant-sheetv2-content .daily-provisions .item-provision-rest,
+.lootable-sheetv2 .merchant-sheetv2-content .daily-provisions .item-provision-food,
+.lootable-sheetv2 .merchant-sheetv2-content .daily-provisions .item-provision-water,
+.lootable-sheetv2 .npc-sheetv2-content .daily-provisions .item-provision-rest,
+.lootable-sheetv2 .npc-sheetv2-content .daily-provisions .item-provision-food,
+.lootable-sheetv2 .npc-sheetv2-content .daily-provisions .item-provision-water,
+.lootable-sheetv2 .character-sheetv2-content .daily-provisions .item-provision-rest,
+.lootable-sheetv2 .character-sheetv2-content .daily-provisions .item-provision-food,
+.lootable-sheetv2 .character-sheetv2-content .daily-provisions .item-provision-water,
+.merchant-sheetv2 .merchant-sheetv2-content .daily-provisions .item-provision-rest,
+.merchant-sheetv2 .merchant-sheetv2-content .daily-provisions .item-provision-food,
+.merchant-sheetv2 .merchant-sheetv2-content .daily-provisions .item-provision-water,
+.merchant-sheetv2 .npc-sheetv2-content .daily-provisions .item-provision-rest,
+.merchant-sheetv2 .npc-sheetv2-content .daily-provisions .item-provision-food,
+.merchant-sheetv2 .npc-sheetv2-content .daily-provisions .item-provision-water,
+.merchant-sheetv2 .character-sheetv2-content .daily-provisions .item-provision-rest,
+.merchant-sheetv2 .character-sheetv2-content .daily-provisions .item-provision-food,
+.merchant-sheetv2 .character-sheetv2-content .daily-provisions .item-provision-water {
+  border-radius: 5px;
+  border: 1px solid var(--ars_border_color);
 }
 .character-sheetv2 .npc-identity-lootable input,
 .npc-sheetv2 .npc-identity-lootable input,

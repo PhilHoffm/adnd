@@ -288,6 +288,16 @@ button.inline-control[data-action='createItem'] {
                 }
             }
         }
+
+        .daily-provisions {
+            gap: 5px;
+            .item-provision-rest,
+            .item-provision-food,
+            .item-provision-water {
+                border-radius: 5px;
+                border: 1px solid var(--ars_border_color);
+            }
+        }
     }
 
     // the NPC main/front tab. Make the input/select/smaller
