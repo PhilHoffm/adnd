@@ -31,7 +31,8 @@ export class ARSCharacterSheetV2 extends ARSActorSheetV2 {
         position: {
             // width: 700,
             // height: 900,
-            width: 'auto',
+            // width: 'auto',
+            width: 710,
             height: 'auto',
         },
         actions: {
