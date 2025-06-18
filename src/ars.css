@@ -7259,7 +7259,6 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
   margin: 0;
   gap: 0;
   min-height: 2.5rem;
-  border-radius: 8px;
   background: linear-gradient(to left, var(--ars_header_theme_lightend) 40%, var(--ars_header_theme) 100%);
 }
 #party.party-tracker nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] {

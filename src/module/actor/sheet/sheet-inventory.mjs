@@ -59,6 +59,7 @@ export const InventoryHelpers = {
                                     await sheet.actor.deleteEmbeddedDocuments('Item', [itemId]);
                                 } catch (e) {}
                             }
+                            sheet.bulkItemSelection = [];
                         } else {
                             sheet.actor.deleteEmbeddedDocuments('Item', [item.id]);
                         }

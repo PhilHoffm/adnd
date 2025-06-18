@@ -391,6 +391,7 @@ export async function confirmItemDelete(sheet, event) {
                     ui.notifications.warn(`Failed to delete item: ${e.message}`);
                 }
             }
+            sheet.bulkItemSelection = [];
         } else {
             try {
                 await sheet.actor.deleteEmbeddedDocuments('Item', [li.dataset.id]);
@@ -711,26 +712,21 @@ export async function onDragItemStart(sheet, event) {
     const index = li.dataset.index;
     const level = li.dataset.level;
 
-    let selectedItems = sheet.bulkItemSelection || [];
-    if (selectedItems.length) {
+    if (itemUuid) {
         const actor = sheet.actor;
-        const itemsData = await Promise.all(
-            selectedItems.map(async (selectedItemId) => {
-                const itemSource = sheet.actor.getEmbeddedDocument('Item', selectedItemId);
-                return {
-                    type: 'Item',
-                    id: itemSource.id,
-                    uuid: itemSource.uuid,
-                    loot: loot,
-                    actorId: itemSource.parent?.id,
-                    actorUuid: itemSource.parent?.uuid,
-                    tokenId: actor?.token?.id,
-                    sceneId: actor?.token?.parent.documentName === 'Scene' ? actor.token.parent.id : '',
-                    root: rootAttr,
-                };
-            })
-        );
-        event.dataTransfer.setData('text/plain', JSON.stringify({ items: itemsData }));
+        const itemSource = await fromUuid(itemUuid);
+        const itemData =  {
+            type: 'Item',
+            id: itemSource.id,
+            uuid: itemSource.uuid,
+            loot: loot,
+            actorId: itemSource.parent?.id,
+            actorUuid: itemSource.parent?.uuid,
+            tokenId: actor?.token?.id,
+            sceneId: actor?.token?.parent.documentName === 'Scene' ? actor.token.parent.id : '',
+            root: rootAttr,
+        };
+        event.dataTransfer.setData('text/plain', JSON.stringify({ ...itemData }));
     } else if (controlType === 'memorization') {
         const itemSource = owned
             ? await sheet.actor.getEmbeddedDocument('Item', itemId)
