@@ -90,6 +90,12 @@
     --ars_color_primary: var(--color_text_primary);
     --ars_select_option_bg: var(--color-select-option-bg);
     --ars_highlight_color: var(--ars_color_light);
+
+    // input styles
+    --input-background-color: var(--color-cool-4);
+    --input-border-color: transparent;
+    --input-text-color: var(--color-light-3);
+    --input-focus-outline-color: var(--color-cool-3);
 }
 .theme-light {
     --ars_tab_text: var(--ars_tab_text_light);
@@ -116,6 +122,12 @@
     --ars_color_primary: var(--color_text_primary);
     --ars_select_option_bg: var(--color-select-option-bg);
     --ars_highlight_color: var(--ars_color_dark);
+
+    // input styles
+    --input-background-color: rgba(0, 0, 0, 0.2);
+    --input-border-color: transparent;
+    --input-box-shadow: none;
+    --input-text-color: var(--color-dark-3);
 }
 
 .fa-plus,

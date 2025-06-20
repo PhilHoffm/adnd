@@ -19,13 +19,12 @@
 
                         {{!-- ascending ac - computed --}}
                         {{#if @root.config.settings.useAscendingAC}}
-                            <div data-tooltip="Computed Ascending AC">
-                                <input type="text" disabled="disabled" readonly
-                                    name="{{math 20 "-"system.attributes.ac.value}}"
-                                    value="{{math 20 "-"system.attributes.ac.value}}" data-dtype="Number" />
+                            <div class="ascendingAcCalc"
+                                data-tooltip="{{localize 'ARS.sheet.actor.tooltip.ascendingACCalc'}}">
+                                {{math 20 "-"system.attributes.ac.value}}
                             </div>
                         {{/if}}
-                        <div data-tooltip="Notes on AC variances">
+                        <div data-tooltip="{{localize 'ARS.sheet.actor.tooltip.acnotesField'}}">
                             <input type="text" name="system.acNote" value="{{system.acNote}}" data-dtype="text" />
                         </div>
                     </div>

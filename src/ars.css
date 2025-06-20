@@ -93,6 +93,10 @@ H1, H2, H3, H4, H5, H6 {
   --ars_color_primary: var(--color_text_primary);
   --ars_select_option_bg: var(--color-select-option-bg);
   --ars_highlight_color: var(--ars_color_light);
+  --input-background-color: var(--color-cool-4);
+  --input-border-color: transparent;
+  --input-text-color: var(--color-light-3);
+  --input-focus-outline-color: var(--color-cool-3);
 }
 
 .theme-light {
@@ -118,6 +122,10 @@ H1, H2, H3, H4, H5, H6 {
   --ars_color_primary: var(--color_text_primary);
   --ars_select_option_bg: var(--color-select-option-bg);
   --ars_highlight_color: var(--ars_color_dark);
+  --input-background-color: rgba(0, 0, 0, 0.2);
+  --input-border-color: transparent;
+  --input-box-shadow: none;
+  --input-text-color: var(--color-dark-3);
 }
 
 .fa-plus,
@@ -2563,6 +2571,21 @@ th.npc-data-label {
   text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000, -3px -3px 0 #000, 3px -3px 0 #000, -3px 3px 0 #000, 3px 3px 0 #000;
   font: bolder;
   background-size: cover;
+}
+
+.npc-sheetv2 .ascendingAcCalc,
+.lootable-sheetv2 .ascendingAcCalc,
+.merchant-sheetv2 .ascendingAcCalc {
+  transition: outline-color 0.5s;
+  box-shadow: var(--input-text-color);
+  color: var(--input-text-color);
+  border-radius: 4px;
+  border: 1px solid var(--input-border-color);
+  background-color: var(--input-background-color);
+  height: 30px;
+  padding-left: 3px;
+  padding-right: 3px;
+  align-content: center;
 }
 
 .merchant-sheetv2 .merchant-sheetv2-content {

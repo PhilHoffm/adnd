@@ -856,6 +856,8 @@
                     "description": "Description",
                     "psionics": "Psionics Abilities",
                     "npc": "NPC Statblock",
+                    "ascendingACCalc": "Calculated Ascending AC",
+                    "acnotesField":"Notes for AC variances",
                     "buildtools": "Tools to use during NPC creation"
                 }
             }
