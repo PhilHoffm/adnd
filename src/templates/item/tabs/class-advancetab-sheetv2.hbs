@@ -1,0 +1,264 @@
+{{!-- Advancement --}}
+<div class="tab advancement sheetv2-tab {{tabs.advancement.cssClass}}" data-group="{{tabs.advancement.group}}" data-tab="advancement">
+
+    {{!-- primary stats, level, thaco, exp, hd ... --}}
+    <div class="class-ranks-header item-titles">
+        <div class="class-rank-header">
+            <div class="item-header" align="center">Advancement
+                <a class="rank-controls create-rank" data-tooltip="{{ localize 'ARS.class.addrank' }}"
+                    data-action="create"><i class="fas fa-plus"></i></a>
+            </div>
+        </div>
+        <div class="item-subheader class-advancement flexrow text-trunc flex-text-center">
+            <div class="class-level text-trunc">Level</div>
+            <div class="class-thaco text-trunc">THACO</div>
+            {{!-- <div class="class-numatks text-trunc" data-tooltip="Number of attacks per round, normally 1/1">ATKS/RND</div> --}}
+            <div class="class-xp text-trunc" data-tooltip="Experience needed">XP</div>
+            <div class="class-hdformula text-trunc">HD</div>
+            <div class="class-move  text-trunc">Move</div>
+            <div class="class-ac text-trunc">AC</div>
+            <div class="class-turn text-trunc"
+                data-tooltip="Class specific skill points - Earned points applied to rogue skills etc...">
+                Class Points</div>
+            <div class="class-turn text-trunc" data-tooltip="TBD: Not used">Turn Rank</div>
+            <div class="class-title text-trunc" data-tooltip="TBD: Not used">Title</div>
+            <div class="class-remove-rank-control short-field"></div>
+        </div>
+    </div>
+    <div class="class-rank-header rank-grid">
+        {{#each item.system.ranks as |rank index| }}
+            <li class="flexrow" data-index={{index}}>
+                <div class="class-level">
+                    <input readonly name="system.ranks.{{index}}.level" type="text" value="{{rank.level}}"
+                        data-dtype="Number" />
+                </div>
+                <div class="class-thaco">
+                    <input name="system.ranks.{{index}}.thaco" type="text" value="{{rank.thaco}}" data-dtype="Number" />
+                </div>
+                {{!-- <div class="class-numatks">
+                            <input name="system.ranks.{{index}}.numatks" type="text" value="{{rank.numatks}}" />
+                        </div> --}}
+                <div class="class-xp">
+                    <input name="system.ranks.{{index}}.xp" type="text" value="{{rank.xp}}" data-dtype="Number" />
+                </div>
+                <div class="class-hdformula">
+                    <input name="system.ranks.{{index}}.hdformula" type="text" value="{{rank.hdformula}}" />
+                </div>
+                <div class="class-move">
+                    <input name="system.ranks.{{index}}.move" type="text" value="{{rank.move}}" data-dtype="Number" />
+                </div>
+                <div class="class-ac">
+                    <input name="system.ranks.{{index}}.ac" type="text" value="{{rank.ac}}" data-dtype="Number" />
+                </div>
+                <div class="class-points">
+                    <input name="system.ranks.{{index}}.classpoints" type="text" value="{{rank.classpoints}}"
+                        data-dtype="Number" />
+                </div>
+                <div class="class-turn">
+                    <input name="system.ranks.{{index}}.turnLevel" type="text" value="{{rank.turnLevel}}"
+                        data-dtype="Number" />
+                </div>
+                <div class="class-title">
+                    <input name="system.ranks.{{index}}.title" type="text" value="{{rank.title}}" />
+                </div>
+                <div class="class-rank-remove short-field">
+                    <a class="rank-controls remove-rank" data-tooltip="{{ localize 'ARS.class.removerank' }}"
+                        data-action="remove"><i class="fas fa-times"></i></a>
+                </div>
+            </li>
+        {{/each}}
+    </div>
+
+    {{!-- saves --}}
+    <div class="class-ranks-header item-titles">
+        <div class="class-rank-header">
+            <div class="item-header " align="center">Saves</div>
+        </div>
+        <div class="item-subheader flexrow text-trunc flex-text-center">
+            <div class="class-level">Level</div>
+            <div class="class-paralyzation text-trunc">{{localize 'ARS.saveTypes.paralyzation'}}</div>
+            <div class="class-poison text-trunc">{{localize 'ARS.saveTypes.poison'}}</div>
+            <div class="class-death text-trunc">{{localize 'ARS.saveTypes.death'}}</div>
+            <div class="class-rod text-trunc">{{localize 'ARS.saveTypes.rod'}}</div>
+            <div class="class-staff text-trunc">{{localize 'ARS.saveTypes.staff'}}</div>
+            <div class="class-wand text-trunc">{{localize 'ARS.saveTypes.wand'}}</div>
+            <div class="class-petrification text-trunc">{{localize 'ARS.saveTypes.petrification'}}</div>
+            <div class="class-polymorph text-trunc">{{localize 'ARS.saveTypes.polymorph'}}</div>
+            <div class="class-breath text-trunc">{{localize 'ARS.saveTypes.breath'}}</div>
+            <div class="class-spell text-trunc">{{localize 'ARS.saveTypes.spell'}}</div>
+        </div>
+    </div>
+    <div class="class-rank-header rank-grid">
+        {{#each item.system.ranks as |rank index| }}
+            <li class="flexrow" data-index={{index}}>
+
+                <div class="class-level">
+                    <input readonly type="text" value="{{rank.level}}" data-dtype="Number" />
+                </div>
+                {{!-- <div class="class-level">
+                            <label>{{rank.level}}</label>
+                        </div> --}}
+                <div class="class-paralyzation">
+                    <input name="system.ranks.{{index}}.paralyzation" type="text" value="{{rank.paralyzation}}"
+                        data-dtype="Number" />
+                </div>
+                <div class="class-poison">
+                    <input name="system.ranks.{{index}}.poison" type="text" value="{{rank.poison}}"
+                        data-dtype="Number" />
+                </div>
+                <div class="class-death">
+                    <input name="system.ranks.{{index}}.death" type="text" value="{{rank.death}}" data-dtype="Number" />
+                </div>
+                <div class="class-rod">
+                    <input name="system.ranks.{{index}}.rod" type="text" value="{{rank.rod}}" data-dtype="Number" />
+                </div>
+                <div class="class-staff">
+                    <input name="system.ranks.{{index}}.staff" type="text" value="{{rank.staff}}" data-dtype="Number" />
+                </div>
+                <div class="class-wand">
+                    <input name="system.ranks.{{index}}.wand" type="text" value="{{rank.wand}}" data-dtype="Number" />
+                </div>
+                <div class="class-petrification">
+                    <input name="system.ranks.{{index}}.petrification" type="text" value="{{rank.petrification}}"
+                        data-dtype="Number" />
+                </div>
+                <div class="class-polymorph">
+                    <input name="system.ranks.{{index}}.polymorph" type="text" value="{{rank.polymorph}}"
+                        data-dtype="Number" />
+                </div>
+                <div class="class-breath">
+                    <input name="system.ranks.{{index}}.breath" type="text" value="{{rank.breath}}"
+                        data-dtype="Number" />
+                </div>
+                <div class="class-spell">
+                    <input name="system.ranks.{{index}}.spell" type="text" value="{{rank.spell}}" data-dtype="Number" />
+                </div>
+            </li>
+        {{/each}}
+    </div>
+
+    {{!-- arcane --}}
+    <div class="class-ranks-header item-titles">
+        <div class="class-rank-header">
+            <div class="item-header" align="center">Arcane Spell Slots</div>
+        </div>
+        <div class="item-subheader flexrow text-trunc flex-text-center">
+            <div class="class-level">Level</div>
+            <div class="class-casterlevel  text-trunc">Caster Level</div>
+            <div class="class-spell-level0">0</div>
+            <div class="class-spell-level1">1</div>
+            <div class="class-spell-level2">2</div>
+            <div class="class-spell-level3">3</div>
+            <div class="class-spell-level4">4</div>
+            <div class="class-spell-level5">5</div>
+            <div class="class-spell-level6">6</div>
+            <div class="class-spell-level7">7</div>
+            <div class="class-spell-level8">8</div>
+            <div class="class-spell-level9">9</div>
+        </div>
+    </div>
+    <div class="class-rank-header rank-grid">
+        {{#each item.system.ranks as |rank index| }}
+            <li class="flexrow">
+                <div class="class-level">
+                    <input readonly type="text" value="{{rank.level}}" data-dtype="Number" />
+                </div>
+                {{!-- <div class="class-level">
+                            <label>{{rank.level}}</label>
+                        </div> --}}
+
+                <div class="class-spell-casterlevel-arcane">
+                    <input name="system.ranks.{{index}}.casterlevel.arcane" type="text"
+                        value="{{rank.casterlevel.arcane}}" data-dtype="Number" />
+                </div>
+                {{#each rank.arcane as |arcaneRank aindex|}}
+                    <div class="class-spell-levelx">
+                        <input name="system.ranks.{{index}}.arcane.{{aindex}}" type="text" value="{{arcaneRank}}"
+                            data-dtype="Number" />
+                    </div>
+                {{/each}}
+            </li>
+        {{/each}}
+    </div>
+
+    {{!-- divine --}}
+    <div class="class-ranks-header item-titles">
+        <div class="class-rank-header">
+            <div class="item-header" align="center">Divine Spell Slots</div>
+        </div>
+        <div class="item-subheader flexrow text-trunc flex-text-center">
+            <div class="class-level">Level</div>
+            <div class="class-casterlevel  text-trunc">Caster Level</div>
+            <div class="class-spell-level0">0</div>
+            <div class="class-spell-level1">1</div>
+            <div class="class-spell-level2">2</div>
+            <div class="class-spell-level3">3</div>
+            <div class="class-spell-level4">4</div>
+            <div class="class-spell-level5">5</div>
+            <div class="class-spell-level6">6</div>
+            <div class="class-spell-level7">7</div>
+        </div>
+    </div>
+    <div class="class-rank-header rank-grid">
+        {{#each item.system.ranks as |rank index| }}
+            <li class="flexrow">
+                <div class="class-level">
+                    <input readonly type="text" value="{{rank.level}}" data-dtype="Number" />
+                </div>
+                {{!-- <div class="class-level">
+                            <label>{{rank.level}}</label>
+                        </div> --}}
+                <div class="class-spell-casterlevel-divine">
+                    <input name="system.ranks.{{index}}.casterlevel.divine" type="text"
+                        value="{{rank.casterlevel.divine}}" data-dtype="Number" />
+                </div>
+                {{#each rank.divine as |divineRank aindex|}}
+                    <div class="class-spell-levelx">
+                        <input name="system.ranks.{{index}}.divine.{{aindex}}" type="text" value="{{divineRank}}"
+                            data-dtype="Number" />
+                    </div>
+                {{/each}}
+
+            </li>
+        {{/each}}
+    </div>
+
+    {{!-- #psionic progression --}}
+    <div class="psionics-progression" style="{{#if item.system.isPsionic}}display: block;{{else}}display: none;{{/if}}">
+        <div class="class-ranks-header item-titles">
+            <div class="class-rank-header">
+                <div class="item-header" align="center">Psionic Power Progression</div>
+            </div>
+            <div class="item-subheader flexrow text-trunc flex-text-center">
+                <div class="class-casterlevel text-trunc">Level</div>
+                <div class="class-power-discipline">Disciplines</div>
+                <div class="class-power-science">Sciences</div>
+                <div class="class-power-devotion">Devotions</div>
+                <div class="class-power-defenseMode">Defense Modes</div>
+                <div class="class-power-psp">PSP</div>
+            </div>
+        </div>
+        <div class="class-rank-header rank-grid">
+            {{log "dialog-get-attack.hbs" item.system.ranks}}
+            {{#each item.system.ranks as |rank index| }}
+                {{log "dialog-get-attack.hbs" rank}}
+
+                <li class="flexrow">
+
+                    <div class="class-psionic-level">
+                        <input readonly name="system.ranks.{{index}}.casterlevel.psionic" type="text"
+                            value="{{rank.casterlevel.psionic}}" data-dtype="Number" />
+                    </div>
+
+                    {{#each rank.psionic as |psionicRank aindex|}}
+                        <div class="class-psionic-levelx">
+                            <input name="system.ranks.{{index}}.psionic.{{aindex}}" type="text" value="{{psionicRank}}"
+                                data-dtype="Number" />
+                        </div>
+                    {{/each}}
+                </li>
+            {{/each}}
+        </div>
+    </div>
+</div>
+{{!-- end advancement tab --}}

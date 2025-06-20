@@ -1,0 +1,60 @@
+{{!-- <header class="sheet-header">
+        <img id="drag-link" class="profile-img" src="{{item.img}}" data-edit="img" data-tooltip="{{item.name}}" />
+        <div class="header-fields">
+            <h1 class="charname"><input name="name" type="text" value="{{item.name}}" placeholder="Name" /></h1>
+        </div>
+    </header> --}}
+
+
+<div class="tab proficiency sheetv2-tab {{tabs.proficiency.cssClass}}" data-group="{{tabs.proficiency.group}}"
+    data-tab="proficiency">
+    <div class="grouping-border">
+        <div class="item-titles">
+            <div style="padding-left: 0px;" class="item-header">
+                <div class="flexrow">
+                    <div class="short-field" data-tooltip="Proficiency Cost">$</div>
+                    <div class="">Hit</div>
+                    <div class="">Damage</div>
+                    <div class="" data-tooltip="Speedfactor">Speed</div>
+                    <div class="" data-tooltip="Number of attacks"># Attacks</div>
+                </div>
+            </div>
+            <div class="flexrow">
+                <div class="short-field"> <input type="number" name="system.proficiencies.cost"
+                        value="{{system.proficiencies.cost}}" data-dtype="Number" /> </div>
+                <div class=""> <input type="text" name="system.hit" value="{{system.hit}}" /> </div>
+                <div class=""> <input type="text" name="system.damage" value="{{system.damage}}" /> </div>
+                <div class=""> <input type="number" name="system.speed" value="{{system.speed}}" data-dtype="Number" />
+                </div>
+                <div class=""> <input type="text" name="system.attacks" value="{{system.attacks}}" /> </div>
+            </div>
+        </div>
+        <div class="item-titles">
+            <div class="item-header">
+                <div class="flexrow">
+                    <div class="" data-tooltip="Select weapons this proficiency applies to">Applied To
+                        {{#if item.actor}}
+                            <a class="proficiency-controls create-proficiency" data-tooltip="{{ localize "ARS.add" }}"
+                                data-action="create"><i class="fas fa-plus"></i></a>
+                        {{else}}
+                            <div></div>
+                        {{/if}}
+                    </div>
+                </div>
+            </div>
+            {{#each system.appliedto as |appliedvalue index|}}
+                <li class="flexrow" data-index="{{index}}">
+                    <select name="system.appliedto.{{index}}.id">
+                        <option value="">{{localize "ARS.none"}}</option>
+                        {{selectOptions @root.actor.weapons selected=appliedvalue.id valueAttr="id" labelAttr="name" localize=true}}
+                    </select>
+                    <div class="class-rank-remove short-field">
+                        <a class="proficiency-controls remove-appliedto"
+                            data-tooltip="{{ localize "ARS.class.remove" }}" data-action="remove"><i
+                                class="fas fa-minus"></i></a>
+                    </div>
+                </li>
+            {{/each}}
+        </div>
+    </div>
+</div>

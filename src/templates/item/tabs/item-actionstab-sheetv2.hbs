@@ -1,0 +1,31 @@
+{{!-- actions Tab --}}
+<div class="actions-block-list">
+    {{#if item.isIdentified}}
+        <div class="tab actions sheetv2-tab {{tabs.actions.cssClass}} info-helper-enabled"
+            data-group="{{tabs.actions.group}}" data-tab="actions">
+            <div class="action-block">
+                <div class="actions">
+                    <li class="general-header flexrow">
+                        <div class="item-header flex-text-center">{{ localize "ARS.actions.actionsTitle" }}
+                            {{!-- v2 actions test --}}
+                            <a class="action-group-controlsV2" data-tooltip="{{ localize "ARS.actions.create-group" }}"
+                                data-action="create"><i class="fas fa-plus"></i></a>
+                        </div>
+                    </li>
+
+                    {{#if item.actionGroups.size}}
+                        {{#each (mapToArray item.actionGroups) as |actionGroup|}}
+                            {{> "systems/ars/templates/apps/parts/actions-blockV2.hbs" actor=item.actor actionGroup=actionGroup}}
+                        {{/each}}
+                    {{else}}
+                        <div class="actionGroup-move-control" style="text-align: center; font-style: italic;">
+                            {localize 'ARS.drophere'}}
+                        </div>
+                    {{/if}}
+                </div>
+            </div>
+        </div>
+
+    {{/if}}
+</div>
+{{!-- End of actions Tab --}}

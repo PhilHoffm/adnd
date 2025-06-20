@@ -1,0 +1,242 @@
+<div class="item item-sheet">
+    {{!-- Main Tab --}}
+    <div class="tab class sheetv2-tab {{tabs.class.cssClass}}" data-group="{{tabs.class.group}}" data-tab="class">
+
+        {{!-- advancement --}}
+        {{#if item.isOwned}}
+            <div class="item-titles">
+                <div class="item-subheader flexrow flex-text-center">
+                    <div style="flex: 0 0 50px;" class="class-active checkbox">Active</div>
+                    <div style="flex: 0 0 100px;" class="class-bonus-xp">XP Bonus</div>
+                    <div style="flex-grow: 2;" class="class-earned-xp">XP Earned</div>
+                </div>
+            </div>
+            <div class="flexrow">
+                <input style="flex: 0 0 50px;margin:3px 0px;" type="checkbox" name="system.active"
+                    data-tooltip="{{ localize 'ARS.class.toggleactive' }}" {{ checked system.active }} />
+                <div style="flex: 0 0 100px;" class="flex-text-center"
+                    data-tooltip="Bonus percent XP earned when experience applied"><input name="system.xpbonus"
+                        type="number" value="{{system.xpbonus}}" {{#if isGM}}{{else}}readonly{{/if}} /></div>
+                <div style="flex-grow: 2;" class="flex-text-center"><input name="system.xp" type="number"
+                        value="{{system.xp}}" {{#if
+                            isGM}}{{else}}readonly{{/if}} /></div>
+            </div>
+
+            <div class="item-titles">
+                <div class="item-header" align="center">Advancement</div>
+            </div>
+            <div class="item-titles">
+                <div class="item-subheader flexrow text-trunc flex-text-center">
+                    <div class="class-level">Level</div>
+                    <div class="class-hprolled">HP</div>
+                </div>
+            </div>
+            <div class="class-advancement-header">
+                {{#each item.system.advancement as |advance index| }}
+                    <li class="flexrow" data-index={{index}}>
+                        <div class="class-level flex-text-center">
+                            <input name="system.advancement.{{index}}.level" type="number" value="{{advance.level}}" {{#unless
+                                ../isGM}}readonly{{/unless}} />
+                        </div>
+                        <div class="class-hprolled flex-text-center">
+                            <input name="system.advancement.{{index}}.hp" type="number" value="{{advance.hp}}" {{#unless
+                                ../isGM}}readonly{{/unless}} />
+                        </div>
+                    </li>
+                {{/each}}
+            </div>
+        {{/if}}
+
+        {{!-- type --}}
+        <div class="general-header">{{ localize 'ARS.type' }}</div>
+        <input type="text" name="system.type" value="{{system.type}}" />
+
+        {{!-- psionic --}}
+        {{#if @root.config.settings.usePsionics}}
+            <div class="general-header psi-ui">{{ localize 'Psionic' }}</div>
+            <div class="psi-ui">
+                <input class="psi-ui" type="checkbox" id="cbIsPsionic" name="system.isPsionic"
+                    data-edit="system.isPsionic" {{#if
+                        system.isPsionic}}checked{{/if}} />
+            </div>
+        {{/if}}
+
+        {{!-- proficiencies --}}
+        <div class="general-header">{{ localize 'ARS.proficiencies' }}</div>
+        <div class="item-titles">
+            <div class="item-subheader flexrow flex-text-center">
+                <div class="class-weaponprofs-start text-trunc" data-tooltip="Non-proficiency penalty">Penalty
+                </div>
+                <div class="class-weaponprofs-start text-trunc">Initial Weapon</div>
+                <div class="class-weaponprofs-start text-trunc">Gained Weapon</div>
+            </div>
+        </div>
+        <li class="flexrow">
+            <div class="class-weaponprofs-start">
+                <input name="system.proficiencies.penalty" type="text" value="{{system.proficiencies.penalty}}"
+                    data-dtype="Number" />
+            </div>
+            <div class="class-weaponprofs-start">
+                <input name="system.proficiencies.weapon.starting" type="text"
+                    value="{{system.proficiencies.weapon.starting}}" data-dtype="Number" />
+            </div>
+            <div class="class-weaponprofs-start">
+                <input name="system.proficiencies.weapon.earnLevel" type="text"
+                    value="{{system.proficiencies.weapon.earnLevel}}" data-dtype="Number" />
+            </div>
+        </li>
+        <div class="item-titles">
+            <div class="item-subheader flexrow flex-text-center">
+                <div class="class-weaponprofs-start text-trunc">Starting Non-Weapon</div>
+                <div class="class-weaponprofs-start text-trunc">Gained Non-Weapon</div>
+            </div>
+        </div>
+        <li class="flexrow">
+            <div class="class-weaponprofs-start">
+                <input name="system.proficiencies.skill.starting" type="text"
+                    value="{{system.proficiencies.skill.starting}}" data-dtype="Number" />
+            </div>
+            <div class="class-weaponprofs-start">
+                <input name="system.proficiencies.skill.earnLevel" type="text"
+                    value="{{system.proficiencies.skill.earnLevel}}" data-dtype="Number" />
+            </div>
+        </li>
+
+        {{!-- calculations --}}
+        <div class="item-titles">
+            <div class="general-header">{{ localize 'ARS.calculations' }}</div>
+            <div class="item-subheader flexrow flex-text-center">
+                <div class="flex2 class-weaponprofs-start text-trunc">AC</div>
+                <div class="flex2 class-weaponprofs-start text-trunc">HP</div>
+                <div class="flexshrink1 class-weaponprofs-start text-trunc"
+                    data-tooltip="Last level to apply constitution bonuses in hitpoint calculations">Last HD
+                </div>
+                <div class="flexshrink1 class-weaponprofs-start text-trunc"
+                    data-tooltip="Use warrior style constitution bonuses">Bonus HP
+                </div>
+                <div class="flexshrink1 class-weaponprofs-start text-trunc"
+                    data-tooltip="Disable wisdom bonus spell slots for higher wisdom">
+                    No Wisdom</div>
+            </div>
+        </div>
+
+        <div class="class-rank-header">
+            <li class="flexrow ">
+                <div class="flex2 class-features-dex">
+                    <input name="system.features.acDexFormula"
+                        data-tooltip="Formula for dexterity defensive application" type="text"
+                        value="{{system.features.acDexFormula}}" />
+                </div>
+                <div class="flex2 class-features-con">
+                    <input name="system.features.hpConFormula"
+                        data-tooltip="Formula used instead of standard bonus rule" type="text"
+                        value="{{system.features.hpConFormula}}" />
+                </div>
+                <div class="flexshrink1 class-features-lasthd">
+                    <input name="system.features.lasthitdice" type="text" value="{{system.features.lasthitdice}}"
+                        data-dtype="Number" />
+                </div>
+                <div class="flexshrink1 class-features-bonuscon" style="text-align: center;">
+                    <input type="checkbox" name="system.features.bonuscon" {{ checked system.features.bonuscon }} />
+                </div>
+                <div class="flexshrink1 class-features-bonuswis" style="text-align: center;">
+                    <input type="checkbox" name="system.features.wisSpellBonusDisabled"
+                        {{ checked system.features.wisSpellBonusDisabled }} />
+                </div>
+            </li>
+        </div>
+
+        {{!-- focuses --}}
+        <div class="item-titles">
+            <div class="general-header" data-tooltip="Typically used for priest and/or specialty priests">
+                {{ localize 'ARS.focuses' }}
+            </div>
+
+            <div class="item-subheader flexrow flex-text-center">
+                <div class="class-focus text-trunc">Major</div>
+                <div class="class-focus text-trunc">Minor</div>
+            </div>
+        </div>
+        <div class="class-rank-header">
+            <li class="flexrow ">
+                <div class="class-features-major">
+                    <input name="system.features.focus.major" type="text" value="{{system.features.focus.major}}" />
+                </div>
+                <div class="class-features-minor">
+                    <input name="system.features.focus.minor" type="text" value="{{system.features.focus.minor}}" />
+                </div>
+            </li>
+        </div>
+
+        {{#if (or (eq @root.config.settings.systemVariant '1') (eq @root.config.settings.systemVariant '0'))}}
+            <div class="class-attack-matrix">
+                <div class="item-titles">
+                    <div class="class-rank-header">
+                        <div class="item-header" data-tooltip="Matrix Tables" align="center">Attack Matrix</div>
+                    </div>
+                    <div class="item-subheader flexrow flex-text-center">
+                        <div class="class-focus text-trunc">Table Selection</div>
+                    </div>
+                </div>
+                <div class="class-rank-header">
+                    <li class="flexrow ">
+                        <div class="class-attack-matrix-select">
+                            <select name="matrixTable">
+                                {{selectOptions @root.attackMatrixIds selected=system.matrixTable
+                                    localize=true}}
+                            </select>
+                        </div>
+                    </li>
+
+                    {{#if item.system.matrixTable}}
+                        <div class="flexcol">
+                            <div class="flexcol">
+                                <span align="center"><b>AC</b></span>
+                                <div style="font-weight:bolder" class="flexrow">
+                                    <div></div>
+                                    <div>-10</div>
+                                    <div>-9</div>
+                                    <div>-8</div>
+                                    <div>-7</div>
+                                    <div>-6</div>
+                                    <div>-5</div>
+                                    <div>-4</div>
+                                    <div>-3</div>
+                                    <div>-2</div>
+                                    <div>-1</div>
+                                    <div>0</div>
+                                    <div>1</div>
+                                    <div>2</div>
+                                    <div>3</div>
+                                    <div>4</div>
+                                    <div>5</div>
+                                    <div>6</div>
+                                    <div>7</div>
+                                    <div>8</div>
+                                    <div>9</div>
+                                    <div>10</div>
+                                </div>
+                                <div class="flexrow">
+                                    <div style="flex-grow:0;font-size:0.75em"><b>LVL</b></div>
+                                </div>
+                                {{#each (lookup (lookup @root.config.matrix @root.config.settings.systemVariant) @root.item.system.matrixTable)}}
+                                    <div class="flexrow">
+                                        <div><b>{{@key}}</b></div>
+                                        {{#each this }}
+                                            <div>{{this}}</div>
+                                        {{/each}}
+                                    </div>
+                                {{/each}}
+                                <div class="flexrow">
+                                    <span align="center"><b>Roll</b></span>
+                                </div>
+                            </div>
+                        </div>
+                    {{/if}}
+                </div>
+            </div>
+        {{/if}}
+    </div>
+    {{!-- end of main tab --}}
+</div>
+{{!-- end item sheet --}}

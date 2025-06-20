@@ -1,0 +1,34 @@
+{{!-- <header class="sheet-header">
+        <img id="drag-link" class="profile-img" src="{{item.img}}" data-edit="img" data-tooltip="{{item.name}}" />
+        <div class="header-fields">
+            <h1 class="charname"><input name="name" type="text" value="{{item.name}}" placeholder="Name" /></h1>
+        </div>
+    </header> --}}
+
+
+<div class="tab race sheetv2-tab {{tabs.race.cssClass}}" data-group="{{tabs.race.group}}" data-tab="race">
+
+    <div class="general-header">{{ localize "ARS.type" }}</div>
+    <input type="text" name="system.type" value="{{system.type}}" />
+
+    <div class="general-header">{{ localize "ARS.size" }}</div>
+    {{!-- size selector --}}
+    <select class="resource selector" name="system.attributes.size">
+        {{selectOptions config.sizeTypes selected=system.attributes.size localize=true}}
+    </select>
+
+    <div class="general-header flexrow">
+        <div>{{localize "ARS.actorsheet.general.profslots"}}</div>
+    </div>
+    <div style="align-items:center;" class="general-subheader flexrow">
+        <div>{{localize "ARS.actorsheet.general.weapon"}}</div>
+        <input type="text" name="system.proficiencies.weapon" value="{{system.proficiencies.weapon}}"
+            data-dtype="String" />
+        <div>{{localize "ARS.actorsheet.general.nonweapon"}}</div>
+        <input type="text" name="system.proficiencies.skill" value="{{system.proficiencies.skill}}"
+            data-dtype="String" />
+    </div>
+
+    {{!-- skill mods --}}
+    {{>"systems/ars/templates/item/parts/item-skillmods-block.hbs"}}
+</div>

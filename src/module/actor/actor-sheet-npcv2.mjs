@@ -163,8 +163,6 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
     };
 
     /** @inheritdoc */
-    // leave this, it will be used in the future
-    /** @inheritdoc */
     _configureRenderParts(options) {
         const parts = super._configureRenderParts(options);
         if (!game.user.isGM && this.canLoot) {

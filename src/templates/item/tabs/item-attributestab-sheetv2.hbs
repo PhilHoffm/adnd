@@ -1,0 +1,210 @@
+{{!-- Attributes Tab --}}
+<div class="tab attributes sheetv2-tab {{tabs.attributes.cssClass}}" data-group="{{tabs.attributes.group}}"
+    data-tab="attributes">
+    {{log "item-attributes.hbs" this}}
+    <div class="item-attributes">
+        {{#if item.isIdentified}}
+            {{#includes item.type "race||class||proficiency||bundle||skill||encounter||ability||background"}}
+        {{else}}
+
+            <div class="general-header">{{ localize "ARS.itemattributes" }}</div>
+            <div class="item-titles">
+                <div class="general-subheader flexrow">
+                    <div class="item-type">
+                        <label class="resource-label">{{localize "ARS.type"}}</label>
+                    </div>
+                    <div class="item-subtype">
+                        <label class="resource-label">{{localize "ARS.subtype"}}</label>
+                    </div>
+                    <div class="item-rarity">
+                        <label class="resource-label">{{localize "ARS.rarity"}}</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flexrow">
+                <div class="item-type">
+                    <select name="system.attributes.type">
+                        <option value="">{{localize "ARS.none"}}</option>
+                        {{selectOptions config.itemTypes selected=system.attributes.type localize=true}}
+                    </select>
+                </div>
+                <div class="item-subtype">
+                    <select name="system.attributes.subtype">
+                        <option value="">{{localize "ARS.none"}}</option>
+                        {{selectOptions config.itemTypes selected=system.attributes.subtype localize=true}}
+                    </select>
+                </div>
+                <div class="item-rarity">
+                    <select name="system.attributes.rarity">
+                        <option value="">{{localize "ARS.none"}}</option>
+                        {{selectOptions config.itemRarityTypes selected=system.attributes.rarity localize=true}}
+                    </select>
+                </div>
+            </div>
+
+            <div class="item-titles">
+                <div class="general-subheader flexrow">
+                    <div class="item-type">
+                        <label class="resource-label">{{localize "ARS.material"}}</label>
+                    </div>
+                    <div class="item-save-button">
+                        <label class="resource-label">{{localize "ARS.save-item"}}</label>
+                    </div>
+                </div>
+            </div>
+            <div class="flexrow">
+                <div class="item-type">
+                    <select name="system.attributes.material">
+
+                        {{selectOptions config.itemSaveChoices selected=system.attributes.material localize=true}}
+                    </select>
+                </div>
+                <div class="item-save-button">
+                    <button type="button" class="item-save-control" style="height:90%;"><a><i class="fas fa-check"></i>
+                            {{localize "ARS.save"}}</a></button>
+                </div>
+            </div>
+
+            <div class="general-header">{{ localize "ARS.itemcharges" }}</div>
+            <div class="item-titles">
+                <div class="general-subheader flexrow">
+
+                    <div class="charge-max">
+                        <label class="resource-label">{{localize "ARS.resources.maximum"}}</label>
+                    </div>
+                    <div class="charge-value">
+                        <label class="resource-label">{{localize "ARS.resources.used"}}</label>
+                    </div>
+                    <div class="charge-reuse">
+                        <label class="resource-label">{{localize "ARS.resources.reuse"}}</label>
+                    </div>
+                </div>
+            </div>
+            <div class="flexrow">
+                <div class="charge-max">
+                    <input type="number" data-dtype="Number" name="system.charges.max" value="{{system.charges.max}}"
+                        placeholder="0" {{#unless isGM}}readonly{{/unless}} />
+                </div>
+                <div class="charge-value">
+                    <input type="number" data-dtype="Number" name="system.charges.value"
+                        value="{{system.charges.value}}" placeholder="0" {{#unless isGM}}readonly{{/unless}} />
+                </div>
+                <div class="charge-reuse">
+                    <select name="system.charges.reuse">
+                        {{selectOptions config.reusetime selected=system.charges.reuse localize=true}}
+                    </select>
+                </div>
+            </div>
+            {{/includes}}
+
+            {{!-- variant 2 weapon v armor --}}
+            {{#with @root.config.settings as |settings|}}
+                {{#with @root.item as |currentItem|}}
+
+                    {{#if (or (eq settings.systemVariant '1') (eq settings.systemVariant '0'))}}
+                        {{#if (eq currentItem.type 'weapon')}}
+
+                            <div class="general-header">{{ localize "ARS.weaponstyle" }}</div>
+                            <div class="flexrow">
+                                <div class="weaponstyle-select">
+                                    <select name="system.weaponstyle">
+                                        <option value="">{{localize "ARS.none"}}</option>
+                                        {{selectOptions @root.weaponVarmorIds selected=system.weaponstyle localize=true}}
+                                    </select>
+                                </div>
+                                {{#if @root.system.weaponstyle}}
+                                    <div style="flex-grow:2;padding: auto; margin-left: 5px;">
+                                        <div style="font-size: 0.65rem;" class="flexcol wva-weapon-details">
+                                            <div style="font-weight: bold;" class="flexrow">
+                                                {{#each @root.item.wvaDetails}}
+                                                    <div>AC{{@index}}</div>
+                                                {{/each}}
+                                            </div>
+                                            <div class="flexrow">
+                                                {{#each @root.item.wvaDetails}}
+                                                    <div>{{this}}</div>
+                                                {{/each}}
+                                            </div>
+                                        </div>
+                                    </div>
+                                {{else}}
+                                    <div></div>
+                                {{/if}}
+                            </div>
+                        {{/if}}
+                    {{/if}} {{!-- end varian 1 --}}
+
+                    {{#if (eq settings.systemVariant '2')}}
+                        {{#if currentItem.isArmor}}
+
+                            <div class="general-header">{{ localize "ARS.armorstyle" }}</div>
+                            <div class="flexrow">
+                                <div class="armorstyle-select">
+                                    <select name="system.armorstyle">
+
+                                        <option value="">{{localize "ARS.none"}}</option>
+                                        {{#each @root.weaponVarmor2 as |value key|}}
+                                            <option value="{{@key}}">{{@key}}</option>
+                                        {{/each}}
+                                    {{/select}} --}}
+
+                                    <option value="">{{localize "ARS.none"}}</option>
+                                    {{selectOptions @root.weaponVarmorIds selected=system.armorstyle localize=true}}
+                                    </select>
+                                </div>
+                                <div style="flex-grow:2;padding: auto; margin-left: 5px;">
+                                    <div style="font-size: 0.75rem;" class="flexcol wva-armor-details">
+                                        <div style="font-weight: bold;" class="flexrow">
+                                            {{#each @root.item.wvaDetails}}
+                                                <div>{{@key}}</div>
+                                            {{/each}}
+                                        </div>
+                                        <div class="flexrow">
+                                            {{#each @root.item.wvaDetails}}
+                                                <div>{{this}}</div>
+                                            {{/each}}
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        {{/if}}
+                    {{/if}}
+                {{/with}}
+            {{/with}}
+
+
+            <div class="general-header">{{ localize "ARS.properties" }} <a
+                    class="general-properties-controls create-entry" data-tooltip="{{localize "ARS.add" }}"
+                    data-action="create"><i class="fas fa-plus"></i></a></div>
+            <div class="general-properties-row">
+                {{#if system.attributes.properties }}
+                    <div class="general-properties-column">
+                        {{#each system.attributes.properties as |property index|}}
+                            <li class="flexrow" data-index={{index}}>
+                                <input type="text" name="system.attributes.properties.{{index}}" value="{{property}}"
+                                    placeholder="{{localize "ARS.placeholder"}}" />
+                                <div class="short-field">
+                                    <a class="general-properties-controls remove-property"
+                                        data-tooltip="{{localize "ARS.remove" }}" data-action="remove"><i
+                                            class="fas fa-times"></i></a>
+                                </div>
+                            </li>
+                        {{/each}}
+                    </div>
+                {{else}}
+                    <div style="text-align:center;">{{localize "ARS.none"}}</div>
+                {{/if}}
+            </div>
+
+            {{!-- skill mods --}}
+            {{>"systems/ars/templates/item/parts/item-skillmods-block.hbs"}}
+
+            {{!-- item audio options --}}
+            {{>"systems/ars/templates/item/parts/item-attributes-audio.hbs"}}
+
+        {{/if}}
+    </div>
+
+</div>

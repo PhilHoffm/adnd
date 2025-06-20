@@ -73,6 +73,7 @@ import { ARSMerchantSheetV2 } from './actor/actor-sheet-merchantv2.mjs';
 
 import { ARSJournalEntryPage, ARSJournalEntrySheet } from './journal/journal-entry-sheet.js';
 import { ARSItemSheet } from './item/item-sheet.js';
+import { ARSItemSheetV2 } from './item/item-sheetv2.mjs';
 import { ARSItemBrowser } from './apps/item-browser.js';
 import { ARSActorBrowser } from './apps/actor-browser.js';
 import { ARSCombatHUD } from './apps/combat-hudv2.mjs';
@@ -355,6 +356,8 @@ Hooks.once('init', async function () {
 
     foundry.documents.collections.Items.unregisterSheet('core', foundry.appv1.sheets.ItemSheet);
     foundry.documents.collections.Items.registerSheet('ars', ARSItemSheet, { makeDefault: true });
+
+    foundry.documents.collections.Items.registerSheet('ars', ARSItemSheetV2, { makeDefault: false });
 
     // foundry.applications.apps.DocumentSheetConfig.registerSheet(TokenDocument, 'ars', ARSTokenConfig, { makeDefault: true });
     foundry.applications.apps.DocumentSheetConfig.registerSheet(ActiveEffect, 'ars', ARSActiveEffectConfig, {

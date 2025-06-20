@@ -1,0 +1,23 @@
+{{!-- 
+    <header class="sheet-header">
+        <img id="drag-link" class="profile-img" src="{{item.img}}" data-edit="img" data-tooltip="{{item.name}}" />
+        <div class="header-fields">
+            <h1 class="charname"><input name="name" type="text" value="{{item.name}}" placeholder="Name" /></h1>
+        </div>
+    </header> --}}
+
+
+<div class="tab background sheetv2-tab {{tabs.background.cssClass}}" data-group="{{tabs.background.group}}"
+    data-tab="background">
+    <div class="general-header flexrow">
+        <div>{{localize "ARS.actorsheet.general.profslots"}}</div>
+    </div>
+    <div style="align-items:center;" class="general-subheader flexrow">
+        <div>{{localize "ARS.actorsheet.general.weapon"}}</div>
+        <input type="text" name="system.proficiencies.weapon" value="{{system.proficiencies.weapon}}"
+            data-dtype="String" />
+        <div>{{localize "ARS.actorsheet.general.nonweapon"}}</div>
+        <input type="text" name="system.proficiencies.skill" value="{{system.proficiencies.skill}}"
+            data-dtype="String" />
+    </div>
+</div>
