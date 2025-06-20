@@ -57,6 +57,7 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
      */
     static PARTS = {
         ...super.PARTS,
+        navbar: { template: 'systems/ars/templates/item/tab/tab-navigation.hbs' },
         header: { template: 'systems/ars/templates/item/parts/item-header-sheetv2.hbs' },
 
         description: {
