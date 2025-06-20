@@ -148,6 +148,9 @@ export default function () {
             changeLogChecks();
 
             game.ars.ui.reminderManager = new ReminderManagerApp();
+
+            // Disable blocking DM from moving tokens through walls by default
+            ui.controls.controls.tokens.tools.unconstrainedMovement.active = true;
         }
 
         // on ready - set important data to body based on settings/configuration

@@ -414,6 +414,7 @@ Hooks.once('init', async function () {
 
     // Register the Config/Dialog Queries
     dialogManager.registerDialogQueries();
+
 });
 
 initHooks.default();
