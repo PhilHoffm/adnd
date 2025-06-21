@@ -28,9 +28,8 @@ export default class ARSItemEncounter extends itemDataSchema {
     }
 
     static migrateData(source) {
-        super.migrateData(source);        
+        super.migrateData(source);
     }
-
 }
 
 /**
@@ -69,13 +68,12 @@ export async function encounterDrop(item, dropData) {
                 let positions = [];
 
                 // Get the snapped drop position
-                // let { x: px, y: py } = canvas.grid.getSnappedPosition(dropData.x, dropData.y, 1);
                 const mode = utilitiesManager.getCanvasMode();
-                const { x: px, y: py } = canvas.grid.getSnappedPoint({ x: dropData.x, y: dropData.y }, { mode, resolution: 1 });
+                let { x: px, y: py } = canvas.grid.getSnappedPoint({ x: dropData.x, y: dropData.y }, { mode, resolution: 1 });
                 positions.push({ x: px, y: py });
 
                 // Spiral movement logic
-                const directions = [
+                let directions = [
                     { dx: 1, dy: 0 }, // Right
                     { dx: 0, dy: -1 }, // Up
                     { dx: -1, dy: 0 }, // Left

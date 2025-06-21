@@ -18,10 +18,6 @@ export class ARSItemClassSheetV2 extends ARSItemSheetV2 {
      * @type {object}
      */ static DEFAULT_OPTIONS = {
         ...super.DEFAULT_OPTIONS,
-        // form: {
-        //     submitOnChange: false,
-        //     submitOnClose: true,
-        // },
         classes: ['ars', 'sheetv2', 'itemv2', 'item-sheetv2'],
         window: {
             icon: 'fas fa-suitcase',
@@ -31,7 +27,7 @@ export class ARSItemClassSheetV2 extends ARSItemSheetV2 {
             contentClasses: ['class-sheetv2-content'],
         },
         position: {
-            width: 580,
+            width: 730,
             height: 'auto',
         },
     };

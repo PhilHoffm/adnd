@@ -95,9 +95,11 @@
 // }
 
 //prosemirror editor settings
+.editor-content,
 .editor.prosemirror {
     background-color: var(--ars_background_editor);
 }
+
 .editor-container {
     height: 100%;
     margin: 5px;

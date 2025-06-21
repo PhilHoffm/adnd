@@ -70,12 +70,6 @@ export class ARSItemEncounterSheetV2 extends ARSItemSheetV2 {
                     label: 'ARS.sheet.actor.description',
                     tooltip: 'ARS.sheet.actor.tooltip.description',
                 },
-                {
-                    id: 'contents',
-                    icon: 'fas fa-treasure-chest',
-                    label: 'ARS.sheet.actor.contents',
-                    tooltip: 'ARS.sheet.actor.tooltip.contents',
-                },
             ],
             initial: 'encounter',
         },

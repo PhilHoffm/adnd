@@ -16,16 +16,6 @@ const { HandlebarsApplicationMixin, DocumentSheetV2 } = foundry.applications.api
 export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applications.sheets.ItemSheetV2) {
     constructor(...args) {
         super(...args);
-        // switch (this.document.type) {
-        //     case 'class':
-        //         // dont save on change, do it on close only
-        //         this.options.form.submitOnChange = false;
-        //         break;
-        //     case 'encounter':
-        //     case 'bundle':
-        //     case 'proficiency':
-        //         break;
-        // }
     }
 
     /**
@@ -945,5 +935,89 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
         } else {
             ui.notifications.error(`Items can only be used when it has an owner.`);
         }
+    }
+
+    async _onDrop(event) {
+        if (!(await onDropAction.bind(this.item)(event))) {
+            event.preventDefault();
+            event.stopPropagation();
+            let data;
+            try {
+                data = JSON.parse(event.dataTransfer.getData('text/plain'));
+            } catch (err) {
+                console.log(`ARSItemSheetv2 _onDrop error:${err}`);
+                console.log(event.dataTransfer.getData('text/plain'));
+                console.log(err);
+                return false;
+            }
+
+            console.log('ARSItemSheetv2 _onDrop ', { data });
+
+            if (data.type === 'Item') {
+                if (['skill', 'proficiency', 'potion'].includes(this.type)) {
+                    // skills dont have items in items
+                } else {
+                    if (
+                        this.item.id !== data.id &&
+                        !this.item.system.itemList.find((entry) => {
+                            entry.id === data.id;
+                        })
+                    ) {
+                        const bundle = foundry.utils.deepClone(this.item.system.itemList || []);
+                        const id = data?.id ? data.id : data.uuid.split('.').pop();
+                        bundle.push({
+                            id,
+                            uuid: data.uuid,
+                            sourceuuid: this.item.uuid,
+                        });
+                        console.log('ARSitemSheetV2 _onDrop itemList', bundle, data);
+                        this.item.update({ 'system.itemList': bundle });
+                    } else {
+                        console.log('ARSitemSheetV2 _onDrop already there or is self !', { data }, this.item);
+                        ui.notifications.error(`Item already there or is self`);
+                    }
+                }
+            } else if (data.type === 'Actor' && this.item.type === 'encounter') {
+                const npcBundle = foundry.utils.deepClone(this.item.system.npcList || []);
+
+                let npc = foundry.utils.duplicate(game.ars.templates['npclist']);
+                if (npc.templates instanceof Array) {
+                    npc.templates.forEach((t) => {
+                        npc = foundry.utils.mergeObject(npc, game.ars.templates.templates[t]);
+                    });
+                }
+                let npcRecord = {};
+                if (data.pack) {
+                    npcRecord = await game.packs.get(data.pack).getDocument(data.id);
+                } else {
+                    npcRecord = data.id ? game.actors.get(data.id) : await fromUuid(data.uuid);
+                }
+
+                npc.name = npcRecord.name;
+                npc.id = npcRecord.id;
+                npc.uuid = npcRecord.uuid;
+                npc.img = npcRecord.img;
+                npc.count = 1;
+                npc.xp = npcRecord.system.xp.value;
+                npc.pack = npcRecord.pack;
+                npcBundle.push(npc);
+
+                this.item.update({ 'system.npcList': npcBundle });
+            } else {
+                // console.log("ARSitemSheetV2 _onDrop", data.type)
+            }
+        }
+
+        return false;
+    }
+
+    async _onDragStart(event) {
+        return await onDragActionStart.bind(this.actor)(event);
+    }
+    _canDragStart(event) {
+        return this.item.isOwner;
+    }
+    _canDragDrop(event) {
+        return this.item.isOwner;
     }
 }

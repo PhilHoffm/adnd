@@ -152,4 +152,16 @@
             height: 100%;
         }
     }
+
+    .item-list .item .item-image {
+        flex-basis: 35px;
+        flex-grow: 0;
+        padding-right: 3px;
+        padding-left: 3px;
+        img {
+            vertical-align: middle;
+            align-content: center;
+            border: none;
+        }
+    }
 }

@@ -100,12 +100,6 @@ export class ARSItemProficiencySheetV2 extends ARSItemSheetV2 {
                     label: 'ARS.sheet.actor.effects',
                     tooltip: 'ARS.sheet.actor.tooltip.effects',
                 },
-                {
-                    id: 'contents',
-                    icon: 'fas fa-treasure-chest',
-                    label: 'ARS.sheet.actor.contents',
-                    tooltip: 'ARS.sheet.actor.tooltip.contents',
-                },
             ],
             initial: 'proficiency',
         },
