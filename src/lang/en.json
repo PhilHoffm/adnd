@@ -823,10 +823,12 @@
         "sheet": {
             "actor": {
                 "actor": "Actor",
+                "actions": "Actions",
                 "attributes": "Attributes",
                 "buildtools": "Tools",
                 "character": "Character",
                 "characterSheet": "Character Sheet",
+                "contents": "Contents",
                 "combat": "Combat",
                 "lootable": "Lootable",
                 "lootableSheet": "Lootable Sheet",
@@ -841,6 +843,8 @@
                 "items": "Gear",
                 "proficiencies": "Proficiencies",
                 "skills": "Skills",
+                "weapon": "Weapon",
+                "weaponmacro": "Macros",
                 "details": "Details",
                 "description": "Description",
                 "psionics": "Psionics",

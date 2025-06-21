@@ -1,0 +1,22 @@
+<div class="tab container sheetv2-tab {{tabs.container.cssClass}}" data-group="{{tabs.container.group}}"
+    data-tab="container">
+    <div class="flexrow general-header">
+        {{!-- titles --}}
+        <div class="item-quantity short-number">
+            <label class="resource-label">Max Capacity</label>
+        </div>
+        <div class="item-quantity short-number">
+            <label class="resource-label">Weight Reduction</label>
+        </div>
+    </div>
+    <div class="flexrow">
+        {{!-- inputs --}}
+        {{#if item.isIdentified}}
+            <input type="number" name="system.capacity.max" value="{{system.capacity.max}}" data-dtype="Number" />
+            <input type="number" name="system.capacity.weightreduction" value="{{system.capacity.weightreduction}}"
+                data-dtype="Number" />
+        {{else}}
+            <div></div>
+        {{/if}}
+    </div>
+</div>

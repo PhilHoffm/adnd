@@ -74,6 +74,22 @@ import { ARSMerchantSheetV2 } from './actor/actor-sheet-merchantv2.mjs';
 import { ARSJournalEntryPage, ARSJournalEntrySheet } from './journal/journal-entry-sheet.js';
 import { ARSItemSheet } from './item/item-sheet.js';
 import { ARSItemSheetV2 } from './item/item-sheetv2.mjs';
+import { ARSItemAbilitySheetV2 } from './item/ability-sheetv2.mjs';
+import { ARSItemArmorSheetV2 } from './item/armor-sheetv2.mjs';
+import { ARSItemBackgroundSheetV2 } from './item/background-sheetv2.mjs';
+import { ARSItemBundleSheetV2 } from './item/bundle-sheetv2.mjs';
+import { ARSItemClassSheetV2 } from './item/class-sheetv2.mjs';
+import { ARSItemContainerSheetV2 } from './item/container-sheetv2.mjs';
+import { ARSItemCurrencySheetV2 } from './item/currency-sheetv2.mjs';
+import { ARSItemEncounterSheetV2 } from './item/encounter-sheetv2.mjs';
+import { ARSItemPotionSheetV2 } from './item/potion-sheetv2.mjs';
+import { ARSItemPowerSheetV2 } from './item/power-sheetv2.mjs';
+import { ARSItemProficiencySheetV2 } from './item/proficiency-sheetv2.mjs';
+import { ARSItemRaceSheetV2 } from './item/race-sheetv2.mjs';
+import { ARSItemSkillSheetV2 } from './item/skill-sheetv2.mjs';
+import { ARSItemSpellSheetV2 } from './item/spell-sheetv2.mjs';
+import { ARSItemWeaponSheetV2 } from './item/weapon-sheetv2.mjs';
+
 import { ARSItemBrowser } from './apps/item-browser.js';
 import { ARSActorBrowser } from './apps/actor-browser.js';
 import { ARSCombatHUD } from './apps/combat-hudv2.mjs';
@@ -355,9 +371,92 @@ Hooks.once('init', async function () {
     });
 
     foundry.documents.collections.Items.unregisterSheet('core', foundry.appv1.sheets.ItemSheet);
-    foundry.documents.collections.Items.registerSheet('ars', ARSItemSheet, { makeDefault: true });
+    foundry.documents.collections.Items.registerSheet('ars', ARSItemSheet, {
+        makeDefault: true,
+        label: 'Item Sheet',
+    });
 
-    foundry.documents.collections.Items.registerSheet('ars', ARSItemSheetV2, { makeDefault: false });
+    // Register V2 Item sheets
+    foundry.documents.collections.Items.registerSheet('ars', ARSItemSheetV2, {
+        makeDefault: false,
+        label: 'Item V2 Sheet',
+    });
+    foundry.documents.collections.Items.registerSheet('ars', ARSItemAbilitySheetV2, {
+        types: ['ability'],
+        makeDefault: false,
+        label: 'Ability Item V2 Sheet',
+    });
+    foundry.documents.collections.Items.registerSheet('ars', ARSItemArmorSheetV2, {
+        types: ['armor'],
+        makeDefault: false,
+        label: 'Armor Item V2 Sheet',
+    });
+    foundry.documents.collections.Items.registerSheet('ars', ARSItemBackgroundSheetV2, {
+        types: ['background'],
+        makeDefault: false,
+        label: 'Background Item V2 Sheet',
+    });
+    foundry.documents.collections.Items.registerSheet('ars', ARSItemBundleSheetV2, {
+        types: ['bundle'],
+        makeDefault: false,
+        label: 'Bundle Item V2 Sheet',
+    });
+    foundry.documents.collections.Items.registerSheet('ars', ARSItemClassSheetV2, {
+        types: ['class'],
+        makeDefault: false,
+        label: 'Class Item V2 Sheet',
+    });
+    foundry.documents.collections.Items.registerSheet('ars', ARSItemContainerSheetV2, {
+        types: ['container'],
+        makeDefault: false,
+        label: 'Container Item V2 Sheet',
+    });
+    foundry.documents.collections.Items.registerSheet('ars', ARSItemCurrencySheetV2, {
+        types: ['currency'],
+        makeDefault: false,
+        label: 'Currency Item V2 Sheet',
+    });
+    foundry.documents.collections.Items.registerSheet('ars', ARSItemEncounterSheetV2, {
+        types: ['encounter'],
+        makeDefault: false,
+        label: 'Encounter Item V2 Sheet',
+    });
+    foundry.documents.collections.Items.registerSheet('ars', ARSItemPotionSheetV2, {
+        types: ['potion'],
+        makeDefault: false,
+        label: 'Potion Item V2 Sheet',
+    });
+    foundry.documents.collections.Items.registerSheet('ars', ARSItemPowerSheetV2, {
+        types: ['power'],
+        makeDefault: false,
+        label: 'Power Item V2 Sheet',
+    });
+    foundry.documents.collections.Items.registerSheet('ars', ARSItemProficiencySheetV2, {
+        types: ['proficiency'],
+        makeDefault: false,
+        label: 'Proficiency Item V2 Sheet',
+    });
+    foundry.documents.collections.Items.registerSheet('ars', ARSItemRaceSheetV2, {
+        types: ['race'],
+        makeDefault: false,
+        label: 'Race Item V2 Sheet',
+    });
+    foundry.documents.collections.Items.registerSheet('ars', ARSItemSkillSheetV2, {
+        types: ['skill'],
+        makeDefault: false,
+        label: 'Skill Item V2 Sheet',
+    });
+    foundry.documents.collections.Items.registerSheet('ars', ARSItemSpellSheetV2, {
+        types: ['spell'],
+        makeDefault: false,
+        label: 'Spell Item V2 Sheet',
+    });
+
+    foundry.documents.collections.Items.registerSheet('ars', ARSItemWeaponSheetV2, {
+        types: ['weapon'],
+        makeDefault: false,
+        label: 'Weapon Item V2 Sheet',
+    });
 
     // foundry.applications.apps.DocumentSheetConfig.registerSheet(TokenDocument, 'ars', ARSTokenConfig, { makeDefault: true });
     foundry.applications.apps.DocumentSheetConfig.registerSheet(ActiveEffect, 'ars', ARSActiveEffectConfig, {
@@ -417,7 +516,6 @@ Hooks.once('init', async function () {
 
     // Register the Config/Dialog Queries
     dialogManager.registerDialogQueries();
-
 });
 
 initHooks.default();

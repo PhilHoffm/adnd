@@ -44,6 +44,7 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
             title: 'ARS.item.sheet.title',
             resizable: true,
             minimizable: true,
+            contentClasses: ['item-sheetv2-content'],
         },
         position: {
             width: 500,
@@ -57,7 +58,7 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
      */
     static PARTS = {
         ...super.PARTS,
-        navbar: { template: 'systems/ars/templates/item/tab/tab-navigation.hbs' },
+        navbar: { template: 'systems/ars/templates/item/tabs/tab-navigation.hbs' },
         header: { template: 'systems/ars/templates/item/parts/item-header-sheetv2.hbs' },
 
         description: {
@@ -70,7 +71,6 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
         effects: { template: 'systems/ars/templates/item/tabs/item-effectstab-sheetv2.hbs', scrollable: ['.scrollable'] },
         contents: { template: 'systems/ars/templates/item/tabs/item-contentstab-sheetv2.hbs', scrollable: ['.scrollable'] },
 
-        footer: { template: 'systems/ars/templates/item/item-footer.hbs' },
     };
 
     /**
@@ -115,333 +115,21 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
                     tooltip: 'ARS.sheet.actor.tooltip.contents',
                 },
             ],
+            initial: 'description',
         },
     };
 
     _prepareTabs(group) {
         const tabs = super._prepareTabs(group);
-        const itemType = this.document.type;
-
-        // primary: {
-        //     tabs: [
-        //         {
-        //             id: 'main',
-        //             icon: 'fas fa-helmet-battle',
-        //             label: 'ARS.sheet.actor.character',
-        //             tooltip: 'ARS.sheet.actor.tooltip.character',
-        //         },
-        switch (itemType) {
-            case 'weapon':
-                tabs.weapon = {
-                    id: 'weapon',
-                    icon: 'fas fa-swords',
-                    label: 'ARS.sheet.actor.weapon',
-                    tooltip: 'ARS.sheet.actor.tooltip.weapon',
-                };
-                tabs.weaponmacro = {
-                    id: 'weaponmacro',
-                    icon: 'fas fa-code',
-                    label: 'ARS.sheet.actor.weaponmacro',
-                    tooltip: 'ARS.sheet.actor.tooltip.weaponmacro',
-                };
-                break;
-
-            case 'spell':
-                tabs.spell = {
-                    id: 'spell',
-                    icon: 'fas fa-book-reader',
-                    label: 'ARS.sheet.actor.spell',
-                    tooltip: 'ARS.sheet.actor.tooltip.spell',
-                };
-                break;
-
-            case 'skill':
-                tabs.skill = {
-                    id: 'skill',
-                    icon: 'fas fa-fist-raised',
-                    label: 'ARS.sheet.actor.skill',
-                    tooltip: 'ARS.sheet.actor.tooltip.skill',
-                };
-                delete tabs.attributes;
-                delete tabs.actions;
-                delete tabs.contents;
-                delete tabs.effects;
-                break;
-
-            case 'race':
-                tabs.races = {
-                    id: 'races',
-                    icon: 'fas fa-user',
-                    label: 'ARS.sheet.actor.races',
-                    tooltip: 'ARS.sheet.actor.tooltip.races',
-                };
-                break;
-
-            case 'proficiency':
-                tabs.proficiency = {
-                    id: 'proficiency',
-                    icon: 'fas fa-fist-raised',
-                    label: 'ARS.sheet.actor.proficiency',
-                    tooltip: 'ARS.sheet.actor.tooltip.proficiency',
-                };
-                tabs.conditionals = {
-                    id: 'conditionals',
-                    icon: 'fas fa-question-circle',
-                    label: 'ARS.sheet.actor.conditionals',
-                    tooltip: 'ARS.sheet.actor.tooltip.conditionals',
-                };
-                delete tabs.effects;
-                break;
-
-            case 'power':
-                tabs.power = {
-                    id: 'power',
-                    icon: 'fas fa-brain',
-                    label: 'ARS.sheet.actor.power',
-                    tooltip: 'ARS.sheet.actor.tooltip.power',
-                };
-                break;
-
-            // case 'potion':
-            //     parts.potionmaintab = {
-            //         template: 'systems/ars/templates/item/tabs/potion-maintab-sheetv2.hbs',
-            //         scrollable: ['.scrollable'],
-            //     };
-            //     break;
-
-            case 'encounter':
-                tabs.encounter = {
-                    id: 'encounter',
-                    icon: 'fas fa-dice-d20',
-                    label: 'ARS.sheet.actor.encounter',
-                    tooltip: 'ARS.sheet.actor.tooltip.encounter',
-                };
-                delete tabs.attributes;
-                delete tabs.actions;
-                delete tabs.effects;
-                break;
-
-            // case 'currency':
-            //     parts.currencymaintab = {
-            //         template: 'systems/ars/templates/item/tabs/currency-maintab-sheetv2.hbs',
-            //         scrollable: ['.scrollable'],
-            //     };
-            //     break;
-
-            // case 'container':
-            //     parts.container = {
-            //         template: 'systems/ars/templates/item/tabs/container-maintab-sheetv2.hbs',
-            //         scrollable: ['.scrollable'],
-            //     };
-            //     break;
-
-            case 'class':
-                tabs.class = {
-                    id: 'class',
-                    icon: 'fas fa-hat-wizard',
-                    label: 'ARS.sheet.actor.class',
-                    tooltip: 'ARS.sheet.actor.tooltip.class',
-                };
-                tabs.advancement = {
-                    id: 'advancement',
-                    icon: 'fas fa-level-up-alt',
-                    label: 'ARS.sheet.actor.advancement',
-                    tooltip: 'ARS.sheet.actor.tooltip.advancement',
-                };
-                break;
-
-            case 'bundle':
-                tabs.bundle = {
-                    id: 'bundle',
-                    icon: 'fas fa-box-open',
-                    label: 'ARS.sheet.actor.bundle',
-                    tooltip: 'ARS.sheet.actor.tooltip.bundle',
-                };
-                delete tabs.attributes;
-                delete tabs.actions;
-                delete tabs.contents;
-                delete tabs.effects;
-                break;
-
-            case 'background':
-                tabs.background = {
-                    id: 'background',
-                    icon: 'fas fa-user',
-                    label: 'ARS.sheet.actor.background',
-                    tooltip: 'ARS.sheet.actor.tooltip.background',
-                };
-                break;
-
-            case 'armor':
-                tabs.armor = {
-                    id: 'armor',
-                    icon: 'fas fa-helmet-battle',
-                    label: 'ARS.sheet.actor.armor',
-                    tooltip: 'ARS.sheet.actor.tooltip.armor',
-                };
-                break;
-
-            // case 'ability':
-            //     parts.abilitymaintab = {
-            //         template: 'systems/ars/templates/item/tabs/ability-maintab-sheetv2.hbs',
-            //         scrollable: ['.scrollable'],
-            //     };
-            //     break;
-
-            default:
-                break;
-        }
-
+ 
         return tabs;
     }
 
     /** @inheritdoc */
     _configureRenderParts(options) {
         const parts = super._configureRenderParts(options);
-        const itemType = this.document.type;
-
-        switch (itemType) {
-            case 'weapon':
-                parts.weapon = {
-                    template: 'systems/ars/templates/item/tabs/weapon-maintab-sheetv2.hbs',
-                    scrollable: ['.scrollable'],
-                };
-                parts.weaponmacro = {
-                    template: 'systems/ars/templates/item/tabs/weapon-macrostab-sheetv2.hbs',
-                    scrollable: ['.scrollable'],
-                };
-                break;
-            case 'spell':
-                parts.spell = {
-                    template: 'systems/ars/templates/item/tabs/spell-maintab-sheetv2.hbs',
-                    scrollable: ['.scrollable'],
-                };
-                break;
-            case 'skill':
-                parts.skill = {
-                    template: 'systems/ars/templates/item/tabs/skill-maintab-sheetv2.hbs',
-                    scrollable: ['.scrollable'],
-                };
-                delete parts.attributes;
-                delete parts.actions;
-                delete parts.contents;
-                delete parts.effects;
-                break;
-
-            case 'race':
-                parts.race = {
-                    template: 'systems/ars/templates/item/tabs/race-maintab-sheetv2.hbs',
-                    scrollable: ['.scrollable'],
-                };
-                break;
-
-            case 'proficiency':
-                parts.proficiency = {
-                    template: 'systems/ars/templates/item/tabs/proficiency-maintab-sheetv2.hbs',
-                    scrollable: ['.scrollable'],
-                };
-                parts.conditionals = {
-                    template: 'systems/ars/templates/item/tabs/proficiency-conditionaltab-sheetv2.hbs',
-                    scrollable: ['.scrollable'],
-                };
-                delete parts.effects;
-                break;
-
-            case 'power':
-                parts.power = {
-                    template: 'systems/ars/templates/item/tabs/power-maintab-sheetv2.hbs',
-                    scrollable: ['.scrollable'],
-                };
-                break;
-
-            // case 'potion':
-            //     parts.potionmaintab = {
-            //         template: 'systems/ars/templates/item/tabs/potion-maintab-sheetv2.hbs',
-            //         scrollable: ['.scrollable'],
-            //     };
-            //     break;
-
-            case 'encounter':
-                parts.encounter = {
-                    template: 'systems/ars/templates/item/tabs/encounter-maintab-sheetv2.hbs',
-                    scrollable: ['.scrollable'],
-                };
-                delete parts.attributes;
-                delete parts.actions;
-                delete parts.effects;
-                break;
-
-            // case 'currency':
-            //     parts.currencymaintab = {
-            //         template: 'systems/ars/templates/item/tabs/currency-maintab-sheetv2.hbs',
-            //         scrollable: ['.scrollable'],
-            //     };
-            //     break;
-
-            // case 'container':
-            //     parts.container = {
-            //         template: 'systems/ars/templates/item/tabs/container-maintab-sheetv2.hbs',
-            //         scrollable: ['.scrollable'],
-            //     };
-            //     break;
-
-            case 'class':
-                parts.class = {
-                    template: 'systems/ars/templates/item/tabs/class-maintab-sheetv2.hbs',
-                    scrollable: ['.scrollable'],
-                };
-                parts.advancement = {
-                    template: 'systems/ars/templates/item/tabs/class-advancementtab-sheetv2.hbs',
-                    scrollable: ['.scrollable'],
-                };
-                break;
-
-            case 'bundle':
-                parts.bundle = {
-                    template: 'systems/ars/templates/item/tabs/bundle-maintab-sheetv2.hbs',
-                    scrollable: ['.scrollable'],
-                };
-                delete parts.attributes;
-                delete parts.actions;
-                delete parts.contents;
-                delete parts.effects;
-                break;
-
-            case 'background':
-                parts.background = {
-                    template: 'systems/ars/templates/item/tabs/background-maintab-sheetv2.hbs',
-                    scrollable: ['.scrollable'],
-                };
-                break;
-
-            case 'armor':
-                parts.armor = {
-                    template: 'systems/ars/templates/item/tabs/armor-maintab-sheetv2.hbs',
-                    scrollable: ['.scrollable'],
-                };
-                break;
-
-            // case 'ability':
-            //     parts.abilitymaintab = {
-            //         template: 'systems/ars/templates/item/tabs/ability-maintab-sheetv2.hbs',
-            //         scrollable: ['.scrollable'],
-            //     };
-            //     break;
-
-            default:
-                break;
-        }
-
+    
         return parts;
-    }
-
-    /**
-     * Get the template path for the item sheet
-     * @override
-     */
-    get template() {
-        const path = 'systems/ars/templates/item';
-        return `${path}/${this.document.type}-sheet.hbs`;
     }
 
     /**
@@ -914,8 +602,9 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
         }
 
         // Initialize utilities
-        utilitiesManager.initCodeMirror(rootElement);
-        utilitiesManager.initInfoTooltips(rootElement);
+        const html = $(this.element);
+        utilitiesManager.initCodeMirror(html);
+        utilitiesManager.initInfoTooltips(html);
     }
 
     /**

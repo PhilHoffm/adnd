@@ -1,4 +1,3 @@
-{{!-- Attributes Tab --}}
 <div class="tab attributes sheetv2-tab {{tabs.attributes.cssClass}}" data-group="{{tabs.attributes.group}}"
     data-tab="attributes">
     {{log "item-attributes.hbs" this}}
@@ -142,15 +141,8 @@
                             <div class="flexrow">
                                 <div class="armorstyle-select">
                                     <select name="system.armorstyle">
-
                                         <option value="">{{localize "ARS.none"}}</option>
-                                        {{#each @root.weaponVarmor2 as |value key|}}
-                                            <option value="{{@key}}">{{@key}}</option>
-                                        {{/each}}
-                                    {{/select}} --}}
-
-                                    <option value="">{{localize "ARS.none"}}</option>
-                                    {{selectOptions @root.weaponVarmorIds selected=system.armorstyle localize=true}}
+                                        {{selectOptions @root.weaponVarmorIds selected=system.armorstyle localize=true}}
                                     </select>
                                 </div>
                                 <div style="flex-grow:2;padding: auto; margin-left: 5px;">
