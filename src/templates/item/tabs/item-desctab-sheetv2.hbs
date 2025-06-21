@@ -1,8 +1,6 @@
 {{!-- Description Tab --}}
 <div class="tab description sheetv2-tab {{tabs.description.cssClass}}" data-group="{{tabs.description.group}}"
     data-tab="description">
-    <div class="general-header">{{ localize "ARS.description" }}</div>
-    {{editor enrichedDescription target="system.description" button=true editable=editable engine="prosemirror"}}
     {{#if item.isIdentified}}
         <div class="general-header">{{ localize "ARS.description" }}</div>
         {{editor enrichedBiography target="system.description" button=true editable=editable engine="prosemirror"}}

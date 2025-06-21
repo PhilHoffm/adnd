@@ -47,7 +47,7 @@ export class ARSItemClassSheetV2 extends ARSItemSheetV2 {
             scrollable: ['.scrollable'],
         },
         advancement: {
-            template: 'systems/ars/templates/item/tabs/class-advancementtab-sheetv2.hbs',
+            template: 'systems/ars/templates/item/tabs/class-advancetab-sheetv2.hbs',
             scrollable: ['.scrollable'],
         },
         footer: { template: 'systems/ars/templates/item/item-footer.hbs' },

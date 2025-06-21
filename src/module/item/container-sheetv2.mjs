@@ -110,6 +110,7 @@ export class ARSItemContainerSheetV2 extends ARSItemSheetV2 {
     /** @inheritdoc */
     _configureRenderParts(options) {
         const parts = super._configureRenderParts(options);
+        delete parts.contents;
         return parts;
     }
 

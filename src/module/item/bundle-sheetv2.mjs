@@ -110,6 +110,10 @@ export class ARSItemBundleSheetV2 extends ARSItemSheetV2 {
     /** @inheritdoc */
     _configureRenderParts(options) {
         const parts = super._configureRenderParts(options);
+        delete parts.attributes;
+        delete parts.actions;
+        delete parts.effects;
+        delete parts.contents;
         return parts;
     }
 
