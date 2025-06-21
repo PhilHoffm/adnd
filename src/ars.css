@@ -2551,6 +2551,37 @@ a.item-control.item-create {
   transition: transform 400ms ease, opacity 250ms ease, color 250ms ease;
   transform: translate(-50%, -50%) translateY(2px) scale(1.02);
 }
+.item-sheetv2-content .sheet-headerv2.item {
+  display: flex;
+  padding: 5px;
+  height: auto;
+}
+.item-sheetv2-content .sheet-headerv2.item .header-left {
+  flex: 0 0 auto;
+  margin-right: 10px;
+}
+.item-sheetv2-content .sheet-headerv2.item .header-left .profile-img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border: 1px solid #000;
+  border-radius: 4px;
+}
+.item-sheetv2-content .sheet-headerv2.item .header-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.item-sheetv2-content .sheet-headerv2.item .header-right .name-container input {
+  width: 100%;
+  font-size: 1.5em;
+  margin-bottom: 5px;
+  height: 36px;
+}
+.item-sheetv2-content .item-save-button button {
+  width: 100%;
+  height: 100%;
+}
 
 .npc .npc-sheet-header {
   flex: 0 0 64px;
@@ -4903,18 +4934,6 @@ button.inline-control[data-action=createItem]:hover {
   100% {
     transform: rotate(0deg) scale(1.1);
   }
-}
-.character-sheetv2 .profile-img,
-.npc-sheetv2 .profile-img,
-.lootable-sheetv2 .profile-img,
-.merchant-sheetv2 .profile-img {
-  width: 60px;
-  height: 60px;
-  object-fit: cover;
-  border: 1px solid #000;
-  border-radius: 4px;
-  margin-right: 8px;
-  flex: 0 0 auto;
 }
 .character-sheetv2 .sheet-headerv2,
 .npc-sheetv2 .sheet-headerv2,

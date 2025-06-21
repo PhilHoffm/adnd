@@ -22,7 +22,6 @@ export class ARSItemWeaponSheetV2 extends ARSItemSheetV2 {
             submitOnChange: true,
             closeOnSubmit: false,
         },
-        classes: ['ars', 'sheetv2', 'itemv2', 'item-sheetv2'],
         window: {
             icon: 'fas fa-suitcase',
             title: 'ARS.item.sheet.title',

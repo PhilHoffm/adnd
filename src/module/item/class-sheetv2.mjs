@@ -18,10 +18,10 @@ export class ARSItemClassSheetV2 extends ARSItemSheetV2 {
      * @type {object}
      */ static DEFAULT_OPTIONS = {
         ...super.DEFAULT_OPTIONS,
-        form: {
-            submitOnChange: true,
-            closeOnSubmit: false,
-        },
+        // form: {
+        //     submitOnChange: false,
+        //     submitOnClose: true,
+        // },
         classes: ['ars', 'sheetv2', 'itemv2', 'item-sheetv2'],
         window: {
             icon: 'fas fa-suitcase',
@@ -141,5 +141,91 @@ export class ARSItemClassSheetV2 extends ARSItemSheetV2 {
     async _prepareContext(options) {
         const superContext = await super._prepareContext(options);
         return superContext;
+    }
+
+    /**
+     * Handles post-render logic and event binding for the item sheet.
+     * @param {object} context
+     * @param {object} options
+     * @returns {Promise<void>}
+     */
+    async _onRender(context, options) {
+        await super._onRender(context, options);
+
+        // Use native DOM element directly instead of jQuery
+        const rootElement = this.element;
+
+        // Management controls
+        rootElement.querySelectorAll('.rank-controls').forEach((btn) => {
+            btn.addEventListener('click', (event) => this.onManage_ClassRanks(event));
+        });
+    }
+
+    /**
+     * manage create/remove of class ranks
+     * @param {Event} event
+     */
+    async onManage_ClassRanks(event) {
+        event.preventDefault();
+        const element = event.currentTarget;
+        const item = this.document;
+        const dataset = element.dataset;
+        const li = element.closest('li');
+        const actionToPerform = dataset.action;
+        const index = li?.dataset?.index || null;
+
+        switch (actionToPerform) {
+            case 'create':
+                await this._onSubmitForm({}, event);
+                let rankBundle = foundry.utils.deepClone(foundry.utils.getProperty(item, 'system.ranks') || []);
+                rankBundle = Object.values(rankBundle);
+
+                let newRank = undefined;
+                if (rankBundle.length) {
+                    const previousRank = rankBundle.length - 1;
+                    newRank = foundry.utils.deepClone(rankBundle[previousRank]);
+                    newRank.level = rankBundle[previousRank].level + 1;
+                    newRank.xp = 0;
+                    newRank.casterlevel['arcane'] =
+                        rankBundle[previousRank].casterlevel['arcane'] > 0
+                            ? rankBundle[previousRank].casterlevel['arcane'] + 1
+                            : 0;
+                    newRank.casterlevel['divine'] =
+                        rankBundle[previousRank].casterlevel['divine'] > 0
+                            ? rankBundle[previousRank].casterlevel['divine'] + 1
+                            : 0;
+                    newRank.casterlevel['psionic'] =
+                        rankBundle[previousRank].casterlevel['psionic'] > 0
+                            ? rankBundle[previousRank].casterlevel['psionic'] + 1
+                            : 0;
+                    newRank.title = '';
+                } else {
+                    newRank = foundry.utils.deepClone(game.ars.templates['rank']);
+                    if (newRank.templates instanceof Array) {
+                        newRank.templates.forEach((t) => {
+                            newRank = foundry.utils.mergeObject(newRank, game.ars.templates.templates[t]);
+                        });
+                    }
+
+                    if (!newRank.id) {
+                        newRank.id = foundry.utils.randomID(16);
+                    }
+                    delete newRank.templates;
+                }
+
+                rankBundle.push(newRank);
+                await item.update({ 'system.ranks': rankBundle });
+                break;
+
+            case 'remove':
+                let deleteBundle = foundry.utils.deepClone(foundry.utils.getProperty(item, 'system.ranks') || []);
+                deleteBundle = Object.values(deleteBundle);
+                deleteBundle.splice(index, 1);
+                await item.update({ 'system.ranks': deleteBundle });
+                break;
+
+            default:
+                break;
+        }
     }
 }

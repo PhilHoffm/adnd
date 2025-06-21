@@ -16,17 +16,16 @@ const { HandlebarsApplicationMixin, DocumentSheetV2 } = foundry.applications.api
 export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applications.sheets.ItemSheetV2) {
     constructor(...args) {
         super(...args);
-        switch (this.document.type) {
-            case 'class':
-                // dont save on change, do it on close only
-                this.options.form.submitOnChange = false;
-                break;
-            case 'encounter':
-            case 'bundle':
-            case 'proficiency':
-                break;
-        }
-        console.log('item-sheetv2.mjs ARSItemSheetV2', this);
+        // switch (this.document.type) {
+        //     case 'class':
+        //         // dont save on change, do it on close only
+        //         this.options.form.submitOnChange = false;
+        //         break;
+        //     case 'encounter':
+        //     case 'bundle':
+        //     case 'proficiency':
+        //         break;
+        // }
     }
 
     /**
@@ -70,7 +69,6 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
 
         effects: { template: 'systems/ars/templates/item/tabs/item-effectstab-sheetv2.hbs', scrollable: ['.scrollable'] },
         contents: { template: 'systems/ars/templates/item/tabs/item-contentstab-sheetv2.hbs', scrollable: ['.scrollable'] },
-
     };
 
     /**
@@ -121,14 +119,14 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
 
     _prepareTabs(group) {
         const tabs = super._prepareTabs(group);
- 
+
         return tabs;
     }
 
     /** @inheritdoc */
     _configureRenderParts(options) {
         const parts = super._configureRenderParts(options);
-    
+
         return parts;
     }
 
@@ -156,31 +154,40 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
      * @returns {Promise<void>}
      */
     async _onSubmitForm(formConfig, event) {
-        const formData = new FormDataExtended(event.target).object;
+        try {
+            const formData = new foundry.applications.ux.FormDataExtended(this.form).object;
 
-        // Convert formData to an object structure
-        const data = foundry.utils.expandObject(formData);
+            // Convert formData to an object structure
+            const data = foundry.utils.expandObject(formData);
 
-        // Check if rank.levels.max is being updated
-        if (data.system?.rank?.levels?.max !== undefined) {
-            const newValue = data.system.rank.levels.max;
-            // Ensure arcane and divine match the new max value
-            data.system.rank.levels.arcane = newValue;
-            data.system.rank.levels.divine = newValue;
-        }
-
-        // check if type changed, if so refresh actionGroup to deal with scroll type changes
-        if (data.system?.attributes?.type !== undefined) {
-            // update the "derived" fields for actions
-            await game.ars.ARSActionGroup.saveAll(this.document);
-            // refresh parent sheet if opened since actions need to redraw
-            if (this.document.parent?.sheet?.rendered) {
-                this.document.parent.sheet.render();
+            // Check if rank.levels.max is being updated
+            if (data.system?.rank?.levels?.max !== undefined) {
+                const newValue = data.system.rank.levels.max;
+                // Ensure arcane and divine match the new max value
+                data.system.rank.levels.arcane = newValue;
+                data.system.rank.levels.divine = newValue;
             }
-        }
 
-        // Save the modified data
-        return this.document.update(foundry.utils.flattenObject(data));
+            // Check if type actually changed, not just if it's present
+            if (
+                data.system?.attributes?.type !== undefined &&
+                data.system.attributes.type !== this.document.system.attributes?.type
+            ) {
+                // update the "derived" fields for actions
+                await game.ars.ARSActionGroup.saveAll(this.document);
+                // refresh parent sheet if opened since actions need to redraw
+                if (this.document.parent?.sheet?.rendered) {
+                    this.document.parent.sheet.render();
+                }
+            }
+
+            // Save the modified data
+            return await this.document.update(foundry.utils.flattenObject(data));
+        } catch (error) {
+            console.error('Error submitting item form:', error);
+            ui.notifications.error(`Error updating item: ${error.message}`);
+            return false;
+        }
     }
 
     /**
@@ -498,11 +505,6 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
             });
         });
 
-        // Management controls
-        rootElement.querySelectorAll('.rank-controls').forEach((btn) => {
-            btn.addEventListener('click', (event) => this.onManage_ClassRanks(event));
-        });
-
         rootElement.querySelectorAll('.proficiency-controls').forEach((btn) => {
             btn.addEventListener('click', (event) => this.onManage_Proficiency(event));
         });
@@ -619,74 +621,6 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
     }
 
     // Instance methods that are used by static handlers
-
-    /**
-     * manage create/remove of class ranks
-     * @param {Event} event
-     */
-    async onManage_ClassRanks(event) {
-        event.preventDefault();
-        const element = event.currentTarget;
-        const item = this.document;
-        const dataset = element.dataset;
-        const li = element.closest('li');
-        const actionToPerform = dataset.action;
-        const index = li?.dataset?.index || null;
-
-        switch (actionToPerform) {
-            case 'create':
-                await this._onSubmitForm({}, event);
-                let rankBundle = foundry.utils.deepClone(foundry.utils.getProperty(item, 'system.ranks') || []);
-                rankBundle = Object.values(rankBundle);
-
-                let newRank = undefined;
-                if (rankBundle.length) {
-                    const previousRank = rankBundle.length - 1;
-                    newRank = foundry.utils.deepClone(rankBundle[previousRank]);
-                    newRank.level = rankBundle[previousRank].level + 1;
-                    newRank.xp = 0;
-                    newRank.casterlevel['arcane'] =
-                        rankBundle[previousRank].casterlevel['arcane'] > 0
-                            ? rankBundle[previousRank].casterlevel['arcane'] + 1
-                            : 0;
-                    newRank.casterlevel['divine'] =
-                        rankBundle[previousRank].casterlevel['divine'] > 0
-                            ? rankBundle[previousRank].casterlevel['divine'] + 1
-                            : 0;
-                    newRank.casterlevel['psionic'] =
-                        rankBundle[previousRank].casterlevel['psionic'] > 0
-                            ? rankBundle[previousRank].casterlevel['psionic'] + 1
-                            : 0;
-                    newRank.title = '';
-                } else {
-                    newRank = foundry.utils.deepClone(game.ars.templates['rank']);
-                    if (newRank.templates instanceof Array) {
-                        newRank.templates.forEach((t) => {
-                            newRank = foundry.utils.mergeObject(newRank, game.ars.templates.templates[t]);
-                        });
-                    }
-
-                    if (!newRank.id) {
-                        newRank.id = foundry.utils.randomID(16);
-                    }
-                    delete newRank.templates;
-                }
-
-                rankBundle.push(newRank);
-                await item.update({ 'system.ranks': rankBundle });
-                break;
-
-            case 'remove':
-                let deleteBundle = foundry.utils.deepClone(foundry.utils.getProperty(item, 'system.ranks') || []);
-                deleteBundle = Object.values(deleteBundle);
-                deleteBundle.splice(index, 1);
-                await item.update({ 'system.ranks': deleteBundle });
-                break;
-
-            default:
-                break;
-        }
-    }
 
     /**
      * Manage proficiency

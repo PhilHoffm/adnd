@@ -111,4 +111,45 @@
             }
         }
     }
+
+    .sheet-headerv2.item {
+        display: flex;
+        padding: 5px;
+        height: auto;
+
+        .header-left {
+            flex: 0 0 auto;
+            margin-right: 10px;
+
+            .profile-img {
+                width: 60px;
+                height: 60px;
+                object-fit: cover;
+                border: 1px solid #000;
+                border-radius: 4px;
+            }
+        }
+
+        .header-right {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+
+            .name-container {
+                input {
+                    width: 100%;
+                    font-size: 1.5em;
+                    margin-bottom: 5px;
+                    height: 36px;
+                }
+            }
+        }
+    }
+
+    .item-save-button {
+        button {
+            width: 100%;
+            height: 100%;
+        }
+    }
 }

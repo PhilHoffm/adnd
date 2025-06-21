@@ -1,8 +1,11 @@
-<div class="item-header-sheetv2">
-    <header class="sheet-header item">
-        <img id="drag-link" class="profile-img" src="{{item.img}}" data-edit="img" data-tooltip="{{item.name}}" />
-        <div style="flex-grow: 3;" class="header-fields">
-            <h1 class="itemname">
+<div class="item-pointless-div-wrapper">
+    <header class="sheet-headerv2 item" data-item-uuid="{{item.uuid}}">
+        <div class="header-left">
+            <img id="drag-link" class="profile-img" src="{{item.img}}" data-edit="img" data-tooltip="{{item.name}}"
+                height="64" width="64" />
+        </div>
+        <div class="header-right">
+            <div class="name-container">
                 {{#if item.isIdentified}}
                     <input name="name" type="text" value="{{item.name}}" placeholder="Name" />
                 {{else}}
@@ -13,7 +16,7 @@
                         {{/if}}
                     {{/if}}
                 {{/if}}
-            </h1>
+            </div>
         </div>
     </header>
 
