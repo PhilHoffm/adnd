@@ -30,7 +30,7 @@ export class ARSItemWeaponSheetV2 extends ARSItemSheetV2 {
             contentClasses: ['weapon-sheetv2-content'],
         },
         position: {
-            width: 580,
+            width: 700,
             height: 'auto',
         },
     };

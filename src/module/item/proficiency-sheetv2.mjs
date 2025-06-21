@@ -31,7 +31,7 @@ export class ARSItemProficiencySheetV2 extends ARSItemSheetV2 {
             contentClasses: ['proficiency-sheetv2-content'],
         },
         position: {
-            width: 580,
+            width: 675,
             height: 'auto',
         },
     };

@@ -370,91 +370,91 @@ Hooks.once('init', async function () {
         makeDefault: false,
     });
 
-    foundry.documents.collections.Items.unregisterSheet('core', foundry.appv1.sheets.ItemSheet);
-    foundry.documents.collections.Items.registerSheet('ars', ARSItemSheet, {
-        makeDefault: true,
-        label: 'Item Sheet',
-    });
+    // foundry.documents.collections.Items.unregisterSheet('core', foundry.appv1.sheets.ItemSheet);
+    // foundry.documents.collections.Items.registerSheet('ars', ARSItemSheet, {
+    //     makeDefault: true,
+    //     label: 'Item Sheet',
+    // });
 
     // Register V2 Item sheets
     foundry.documents.collections.Items.registerSheet('ars', ARSItemSheetV2, {
-        makeDefault: false,
+        makeDefault: true,
         label: 'Item V2 Sheet',
     });
     foundry.documents.collections.Items.registerSheet('ars', ARSItemAbilitySheetV2, {
         types: ['ability'],
-        makeDefault: false,
+        makeDefault: true,
         label: 'Ability Item V2 Sheet',
     });
     foundry.documents.collections.Items.registerSheet('ars', ARSItemArmorSheetV2, {
         types: ['armor'],
-        makeDefault: false,
+        makeDefault: true,
         label: 'Armor Item V2 Sheet',
     });
     foundry.documents.collections.Items.registerSheet('ars', ARSItemBackgroundSheetV2, {
         types: ['background'],
-        makeDefault: false,
+        makeDefault: true,
         label: 'Background Item V2 Sheet',
     });
     foundry.documents.collections.Items.registerSheet('ars', ARSItemBundleSheetV2, {
         types: ['bundle'],
-        makeDefault: false,
+        makeDefault: true,
         label: 'Bundle Item V2 Sheet',
     });
     foundry.documents.collections.Items.registerSheet('ars', ARSItemClassSheetV2, {
         types: ['class'],
-        makeDefault: false,
+        makeDefault: true,
         label: 'Class Item V2 Sheet',
     });
     foundry.documents.collections.Items.registerSheet('ars', ARSItemContainerSheetV2, {
         types: ['container'],
-        makeDefault: false,
+        makeDefault: true,
         label: 'Container Item V2 Sheet',
     });
     foundry.documents.collections.Items.registerSheet('ars', ARSItemCurrencySheetV2, {
         types: ['currency'],
-        makeDefault: false,
+        makeDefault: true,
         label: 'Currency Item V2 Sheet',
     });
     foundry.documents.collections.Items.registerSheet('ars', ARSItemEncounterSheetV2, {
         types: ['encounter'],
-        makeDefault: false,
+        makeDefault: true,
         label: 'Encounter Item V2 Sheet',
     });
     foundry.documents.collections.Items.registerSheet('ars', ARSItemPotionSheetV2, {
         types: ['potion'],
-        makeDefault: false,
+        makeDefault: true,
         label: 'Potion Item V2 Sheet',
     });
     foundry.documents.collections.Items.registerSheet('ars', ARSItemPowerSheetV2, {
         types: ['power'],
-        makeDefault: false,
+        makeDefault: true,
         label: 'Power Item V2 Sheet',
     });
     foundry.documents.collections.Items.registerSheet('ars', ARSItemProficiencySheetV2, {
         types: ['proficiency'],
-        makeDefault: false,
+        makeDefault: true,
         label: 'Proficiency Item V2 Sheet',
     });
     foundry.documents.collections.Items.registerSheet('ars', ARSItemRaceSheetV2, {
         types: ['race'],
-        makeDefault: false,
+        makeDefault: true,
         label: 'Race Item V2 Sheet',
     });
     foundry.documents.collections.Items.registerSheet('ars', ARSItemSkillSheetV2, {
         types: ['skill'],
-        makeDefault: false,
+        makeDefault: true,
         label: 'Skill Item V2 Sheet',
     });
     foundry.documents.collections.Items.registerSheet('ars', ARSItemSpellSheetV2, {
         types: ['spell'],
-        makeDefault: false,
+        makeDefault: true,
         label: 'Spell Item V2 Sheet',
     });
 
     foundry.documents.collections.Items.registerSheet('ars', ARSItemWeaponSheetV2, {
         types: ['weapon'],
-        makeDefault: false,
+        makeDefault: true,
         label: 'Weapon Item V2 Sheet',
     });
 
