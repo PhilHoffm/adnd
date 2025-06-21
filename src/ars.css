@@ -1851,7 +1851,7 @@ div.action-resource-trunc > select {
   min-height: 150px;
 }
 
-.editor-content,
+.editor,
 .editor.prosemirror {
   background-color: var(--ars_background_editor);
 }
@@ -2595,6 +2595,36 @@ a.item-control.item-create {
   vertical-align: middle;
   align-content: center;
   border: none;
+}
+.item-sheetv2-content .skill-cost.flexrow div {
+  flex-basis: 35px;
+  flex-grow: 0;
+  height: 35px;
+  align-content: center;
+}
+.item-sheetv2-content .short-field {
+  flex-basis: 35px;
+  flex-grow: 0;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.item-sheetv2-content .short-field.quantity {
+  display: flex;
+}
+.item-sheetv2-content .short-field.quantity input {
+  margin: 3px 0;
+  border-bottom: none;
+}
+.item-sheetv2-content .item-description-text {
+  height: 100%;
+}
+.item-sheetv2-content .item-description-text .editor.prosemirror.inactive {
+  min-height: 300px;
+}
+.item-sheetv2-content .item-description-text .editor.prosemirror.inactive .editor-content {
+  min-height: 300px;
 }
 
 .npc .npc-sheet-header {

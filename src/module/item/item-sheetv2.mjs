@@ -199,6 +199,28 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
         const superContext = await super._prepareContext(options);
         const variant = parseInt(game.ars.config.settings.systemVariant) ?? 0;
 
+        let enrichedDescription = '';
+        let enrichedDMOnly = '';
+
+        try {
+            enrichedDescription = await foundry.applications.ux.TextEditor.enrichHTML(this.document.system.description || '', {
+                async: true,
+                secrets: this.item?.isOwner,
+                relativeTo: this.item?.actor,
+            });
+        } catch (error) {
+            console.error('Error enriching description:', error);
+        }
+        try {
+            enrichedDMOnly = await foundry.applications.ux.TextEditor.enrichHTML(this.document.system.dmonlytext || '', {
+                async: true,
+                secrets: game.user.isGM,
+                relativeTo: this.item?.actor,
+            });
+        } catch (error) {
+            console.error('Error enriching DM-only text:', error);
+        }
+
         const sheetData = {
             ...superContext,
             isItemSheet: true,
@@ -211,16 +233,13 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
             system: this.document.system,
             config: CONFIG.ARS,
             const: CONST,
-            enrichedDMOnly: await foundry.applications.ux.TextEditor.enrichHTML(this.document.system.dmonlytext, {
-                async: true,
-                secrets: this.document?.actor?.isOwner,
-                relativeTo: this.document?.actor,
-            }),
-            enrichedBiography: await foundry.applications.ux.TextEditor.enrichHTML(this.document.system.description, {
-                async: true,
-                secrets: this.document?.actor?.isOwner,
-                relativeTo: this.document?.actor,
-            }),
+
+            dmonlyHTML: enrichedDMOnly,
+            dmonlyField: new foundry.data.fields.HTMLField(),
+
+            descriptionHTML: enrichedDescription,
+            descriptionField: new foundry.data.fields.HTMLField(),
+
             actor: this.document.actor,
             attackMatrixIds: ARS.matrixIds[variant],
             weaponVarmorIds: ARS.weaponVarmorIds[variant == 0 ? 1 : variant],

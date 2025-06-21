@@ -164,4 +164,37 @@
             border: none;
         }
     }
+
+    .skill-cost.flexrow {
+        div {
+            flex-basis: 35px;
+            flex-grow: 0;
+            height: 35px;
+            align-content: center;
+        }
+    }
+    .short-field {
+        flex-basis: 35px;
+        flex-grow: 0;
+        text-align: center;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        &.quantity {
+            display: flex;
+            input {
+                margin: 3px 0;
+                border-bottom: none;
+            }
+        }
+    }
+    .item-description-text {
+        height: 100%;
+        .editor.prosemirror.inactive {
+            min-height: 300px;
+            .editor-content {
+                min-height: 300px;
+            }
+        }
+    }
 }

@@ -1,13 +1,10 @@
 {{!-- Description Tab --}}
 <div class="tab description sheetv2-tab {{tabs.description.cssClass}}" data-group="{{tabs.description.group}}"
     data-tab="description">
-    {{#if item.isIdentified}}
-        <div class="general-header">{{ localize "ARS.description" }}</div>
-        {{editor enrichedBiography target="system.description" button=true editable=editable engine="prosemirror"}}
-    {{/if}}
-    {{#if isGM}}
-        <div class="general-header">{{ localize "ARS.dmdescription" }}</div>
-        {{editor enrichedDMOnly target="system.dmonlytext" button=true editable=editable engine="prosemirror"}}
-        <div class="general-footer"></div>
-    {{/if}}
+    <div class="item-description-text">
+        {{formInput @root.descriptionField enriched=descriptionHTML value=system.description name="system.description" toggled=true disabled=(not @root.editable)}}
+        {{#if isGM}}
+            {{formInput @root.dmonlyField enriched=dmonlyHTML value=system.dmonlytext name="system.dmonlytext" toggled=true disabled=(not @root.editable)}}
+        {{/if}}
+    </div>
 </div>

@@ -512,7 +512,7 @@ export async function onItemImageClicked(sheet, event, rootElement) {
     const parentElement = event.currentTarget.parentElement;
     const parentData = parentElement?.dataset;
 
-    if (parentData?.type === 'container') {
+    if (['container', 'bundle'].includes(parentData?.type)) {
         const rootHtml = event.currentTarget.closest('.app');
         const itemId = parentData.itemId;
         const containerExpandId = `inventory-container-expand-${itemId}`;
@@ -715,7 +715,7 @@ export async function onDragItemStart(sheet, event) {
     if (itemUuid) {
         const actor = sheet.actor;
         const itemSource = await fromUuid(itemUuid);
-        const itemData =  {
+        const itemData = {
             type: 'Item',
             id: itemSource.id,
             uuid: itemSource.uuid,

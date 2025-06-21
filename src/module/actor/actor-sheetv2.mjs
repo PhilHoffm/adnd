@@ -357,16 +357,6 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
             });
         });
 
-        rootElement.querySelectorAll('.btn_expand_all').forEach((button) => {
-            button.addEventListener('click', (event) => {
-                const containers = Array.from(rootElement.querySelectorAll('.item-list.inventory .container-collapse'));
-                const open = containers[0]?.style.display === 'none';
-                containers.forEach((container) => {
-                    container.style.display = open ? 'block' : 'none';
-                });
-                event.stopPropagation();
-            });
-        });
         rootElement.querySelectorAll('.btn_select_all').forEach((button) => {
             button.addEventListener('click', (event) => {
                 const items = Array.from(rootElement.querySelectorAll('.item-list.inventory .item.item-entry'));
