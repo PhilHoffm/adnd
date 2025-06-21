@@ -823,6 +823,7 @@
         "sheet": {
             "actor": {
                 "actor": "Actor",
+                "armor": "Armor",
                 "actions": "Actions",
                 "advancement": "Advancement",
                 "attributes": "Attributes",
@@ -855,26 +856,35 @@
                 "encounter": "Encounter",
                 "psionics": "Psionics",
                 "tooltip": {
+                    "advancement": "Advancement Details",
+                    "armors" : "Armor Details",
                     "actions": "Actions",
+                    "bundle": "Bundel Details",
+                    "container": "Container Details",
                     "character": "Character Main",
+                    "class": "Class Details",
                     "attributes": "Attribute Scores and Saves",
                     "conditionals": "Conditionals",
                     "contents": "Sub-Item Contents",
                     "combat": "Actions",
                     "encounter": "Encounters",
+                    "race" : "Race Details",
                     "spells": "Spells",
                     "spell": "Spell Details",
                     "skill": "Skill Details",
                     "effects": "Effects",
                     "items": "Gear",
                     "proficiencies": "Abilities, Proficiencies and Skills",
+                    "proficiency" : "Proficiency Details",
                     "details": "Details",
                     "description": "Description",
                     "psionics": "Psionics Abilities",
                     "npc": "NPC Statblock",
                     "ascendingACCalc": "Calculated Ascending AC",
                     "acnotesField":"Notes for AC variances",
-                    "buildtools": "Tools to use during NPC creation"
+                    "buildtools": "Tools to use during NPC creation",
+                    "weapon" : "Weapon Details",
+                    "weaponmacro": "Weapon Macro Details"
                 }
             }
         },
