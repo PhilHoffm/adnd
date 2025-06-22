@@ -225,8 +225,34 @@ function registerCommonEvents(sheet, rootElement) {
             const targetValue = actor.system.abilities.int.chance;
             const item = await actor.getEmbeddedDocument('Item', itemId);
 
-            // Rest of the learn magic implementation...
-            // (This would need the full implementation from the original file)
+            const spellName = item.name;
+            const name = `Learn Magic ( ${spellName} )`;
+
+            // Prepare the temp skill item
+            const itemData = {
+                name: name,
+                type: 'skill',
+                img: 'icons/skills/trades/academics-book-study-purple.webp',
+                system: {
+                    features: {
+                        type: rollType,
+                        target: targetValue,
+                        ability: 'none',
+                        formula: rollFormula,
+                    },
+                },
+            };
+
+            const tempItem = new ARSItem(itemData, { temporary: true });
+            const skillCheck = await new ARSDice(actor, tempItem, {
+                event: event,
+            }).makeSkillRoll();
+
+            if (skillCheck.success) {
+                item.update({
+                    'system.learned': true,
+                });
+            }
         });
     });
 
