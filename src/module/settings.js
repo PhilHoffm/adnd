@@ -30,7 +30,6 @@ import { ARSSettingsMisc } from './apps/settings-misc.js';
 import { SocketManager } from './sockets.js';
 import * as utilitiesManager from './utilities.js';
 
-
 export const registerSystemSettings = function () {
     //@override Left-Click Deselection
     game.settings.register('core', 'leftClickRelease', {
@@ -836,7 +835,7 @@ export const registerSystemSettings = function () {
         requiresReload: true,
         type: Boolean,
         onChange: (usePsionics) => {
-            CONFIG.ARS.settings.usePsionics = usePsionics;
+            CONFIG.ARS.settings.usePsionics = !usePsionics;
             document.body.classList.toggle('psionics-enabled', usePsionics);
             if (!usePsionics) game.settings.set('ars', 'usePsionicsV1', false);
         },
@@ -852,7 +851,7 @@ export const registerSystemSettings = function () {
         requiresReload: true,
         type: Boolean,
         onChange: (usePsionicsV1) => {
-            CONFIG.ARS.settings.usePsionicsV1 = usePsionicsV1;
+            CONFIG.ARS.settings.usePsionicsV1 = !usePsionicsV1;
             document.body.classList.toggle('psionics-enabled-v1', usePsionicsV1);
             const usePsionics = game.settings.get('ars', 'usePsionics');
             if (!usePsionics) game.settings.set('ars', 'usePsionics', true);
@@ -868,7 +867,7 @@ export const registerSystemSettings = function () {
         default: false,
         type: Boolean,
         onChange: (useInfoHelper) => {
-            CONFIG.ARS.settings.useInfoHelper = useInfoHelper;
+            CONFIG.ARS.settings.useInfoHelper = !useInfoHelper;
         },
     });
 
@@ -881,7 +880,7 @@ export const registerSystemSettings = function () {
         default: true,
         type: Boolean,
         onChange: (combineStack) => {
-            CONFIG.ARS.settings.combineStack = combineStack;
+            CONFIG.ARS.settings.combineStack = !combineStack;
         },
     });
 
@@ -894,7 +893,7 @@ export const registerSystemSettings = function () {
         default: false,
         type: Boolean,
         onChange: (macroDontCloneOnDrop) => {
-            CONFIG.ARS.settings.macroDontCloneOnDrop = macroDontCloneOnDrop;
+            CONFIG.ARS.settings.macroDontCloneOnDrop = !macroDontCloneOnDrop;
         },
     });
 
@@ -909,7 +908,7 @@ export const registerSystemSettings = function () {
         requiresReload: true,
         type: Boolean,
         onChange: (useExperimental) => {
-            CONFIG.ARS.settings.useExperimental = useExperimental;
+            CONFIG.ARS.settings.useExperimental = !useExperimental;
             document.body.classList.toggle('experimental-enabled', useExperimental);
         },
     });
@@ -924,7 +923,7 @@ export const registerSystemSettings = function () {
         requiresReload: true,
         type: Boolean,
         onChange: (useAscendingAC) => {
-            CONFIG.ARS.settings.useAscendingAC = useAscendingAC;
+            CONFIG.ARS.settings.useAscendingAC = !useAscendingAC;
         },
     });
 
@@ -938,7 +937,7 @@ export const registerSystemSettings = function () {
         requiresReload: true,
         type: Boolean,
         onChange: (useComeliness) => {
-            CONFIG.ARS.settings.useComeliness = useComeliness;
+            CONFIG.ARS.settings.useComeliness = !useComeliness;
         },
     });
 

@@ -4954,7 +4954,6 @@ button.inline-control[data-action=createItem]:hover {
 .merchant-sheetv2 .rollable:focus {
   cursor: pointer;
   text-shadow: 0 0 8px rgb(197, 2, 2);
-  transform: scale(1.1);
 }
 .character-sheetv2 .rollable *,
 .npc-sheetv2 .rollable *,
