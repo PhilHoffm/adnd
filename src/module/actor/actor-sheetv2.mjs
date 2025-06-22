@@ -1,10 +1,26 @@
 /**
- * @file actor-sheetV2.mjs
- * @description SheetV2 base implementation for ARS actors in Foundry VTT v13+.
- * This class provides advanced rendering, tab, and part selection for all ARS actor types, including support for
- * lootable actors, permission logic, drag-and-drop inventory management, and modern event handling. Specialized
- * logic is included for permission, lootable state, inventory containers, and utility actions such as item creation,
- * editing, and deletion.
+ * @file This file defines the ARSActorSheetV2 class, the core sheet implementation for all actors in the Advanced Roleplay System (ARS) for Foundry VTT v13+.
+ * @module {ARSActorSheetV2}
+ *
+ * @description
+ * The ARSActorSheetV2 class serves as the base for all actor sheets within the ARS, providing a modern and flexible user interface using the SheetV2 framework. It is designed to be highly extensible and supports a wide range of features out-of-the-box.
+ *
+ * Key Features:
+ * - **SheetV2 Framework**: Built on Foundry's modern SheetV2 API for improved performance and rendering.
+ * - **Dynamic Tabs and Parts**: Implements a flexible tab and template part system that adapts to different actor types (e.g., 'character', 'npc', 'lootable'). Tabs like 'spells' and 'psionics' are conditionally displayed based on actor capabilities.
+ * - **Advanced Inventory Management**:
+ *   - Full drag-and-drop support for items within the inventory and between actors.
+ *   - Support for collapsible item containers to organize large inventories.
+ *   - Bulk item selection and management actions.
+ * - **Lootable Actors & Permissions**:
+ *   - Specialized logic for 'lootable' actor types and dead NPCs, allowing players to loot them under specific conditions.
+ *   - Overridden permission handling to grant players limited access to lootable sheets without full ownership.
+ * - **Modern Event Handling**:
+ *   - Utilizes native DOM event listeners instead of jQuery for better performance and compatibility.
+ *   - A comprehensive set of event handlers for item management (create, edit, delete), rolling from the sheet, and other UI interactions.
+ * - **Extensibility**: Designed to work with a suite of helper modules for managing context, inventory, spells, and other complex features, making it easier to maintain and extend.
+ *
+ * This class is central to the user experience for interacting with actors in ARS and serves as the foundation upon which more specialized sheets (like for characters or NPCs) can be built.
  */
 import { ARS } from '../config.js';
 import * as ARSPartyInventory from '../desktop/party-tracker.mjs';
@@ -59,7 +75,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         },
         position: {
             width: 630,
-            height: 890,
+            height: 'auto',
             // width: 'auto',
             // height: 'auto',
         },
@@ -69,6 +85,16 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
             createItem: ARSActorSheetV2.#createItem,
             makeAllItemsSavingsThrow: ARSActorSheetV2.#makeAllItemsSavingsThrow,
         },
+        dragDrop: [
+            {
+                dragSelector: '.action-move-control',
+                dropSelector: '.action-move-control',
+            },
+            {
+                dragSelector: '.actionGroup-move-control',
+                dropSelector: '.actionGroup-move-control',
+            },
+        ],
     };
 
     /**
@@ -95,7 +121,6 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
      * @returns {Promise<void>}
      */
     async _onSubmitForm(formConfig, event) {
-        console.log('ARSActorSheetV2 _onSubmitForm', { formConfig, event });
         await super._onSubmitForm(formConfig, event);
     }
 
@@ -313,6 +338,38 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         await super._onRender(context, options);
         // Use native DOM element directly instead of jQuery
         const rootElement = this.element;
+
+        const dragDropInfo = [
+            {
+                dragSelector: '.action-move-control',
+                dropSelector: '.action-move-control',
+            },
+            {
+                dragSelector: '.actionGroup-move-control',
+                dropSelector: '.actionGroup-move-control',
+            },
+            {
+                dragSelector: '.action-groupname',
+                dropSelector: '.actions', // Drop on the container
+            },
+        ];
+
+        // Drag and Drop
+        for (const config of dragDropInfo) {
+            new foundry.applications.ux.DragDrop.implementation({
+                dragSelector: config.dragSelector,
+                dropSelector: config.dropSelector,
+                permissions: {
+                    dragstart: () => game.user?.isGM || this.item.isOwner,
+                    drop: () => game.user?.isGM || this.item.isOwner,
+                },
+                callbacks: {
+                    drop: onDropAction.bind(this.actor),
+                    dragover: this._onDragOver.bind(this),
+                    dragstart: onDragActionStart.bind(this.actor),
+                },
+            }).bind(this.element);
+        }
 
         ActorHelperUtils.disableOverriddenFields(rootElement, this.actor);
         InventoryHelpers.attachDragHandlers(this, rootElement);

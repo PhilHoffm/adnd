@@ -111,6 +111,7 @@ export class PartyTracker extends HandlebarsApplicationMixin(ApplicationV2) {
             },
             callbacks: {
                 drop: this._onDrop.bind(this),
+                // dragover: this._onDragOver.bind(this),
                 dragstart: this._onDragStart.bind(this),
             },
         }).bind(this.element);

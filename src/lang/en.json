@@ -837,6 +837,7 @@
                 "lootable": "Lootable",
                 "lootableSheet": "Lootable Sheet",
                 "npc": "NPC",
+                "race": "Race",
                 "generateRandomName":"Generate Random Name",
                 "cloneActorToOther": "Clone Actor from Character to NPC or NPC to Character",
                 "npcSheet": "NPC Sheet",

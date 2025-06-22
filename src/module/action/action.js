@@ -1031,105 +1031,110 @@ export async function onDragActionStart(event) {
  */
 export async function onDropAction(event, isV2 = false) {
     console.log('action.js onDropAction', { event });
-    const classes = isV2 ? Array.from(event.target.classList) : Array.from(event.currentTarget.classList);
-    if (classes.includes('action-move-control') || classes.includes('actionGroup-move-control')) {
-        event.preventDefault();
-        event.stopPropagation();
-        const droptype = classes.includes('actionGroup-move-control') ? 'ActionGroup' : 'Action';
-        // Get the dropped data (in case of text data, for example)
-        const data = event.dataTransfer.getData('text');
-        // Logging the dropped data for demonstration purposes
-        console.log('action.js onDropAction Dropped data:', data);
-        // get values
-        const context = JSON.parse(data);
 
-        const element = event.currentTarget;
+    // Use .closest() to find the specific item being dropped on, or the general container
+    const dropTargetItem = event.target.closest('.action-move-control, .actionGroup-move-control');
+    const dropContainer = event.target.closest('.actions');
+
+    if (!dropTargetItem && !dropContainer) return false;
+
+    const data = event.dataTransfer.getData('text');
+    if (!data) return false;
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    const context = JSON.parse(data);
+    if (!context.type) return false;
+
+    console.log('action.js onDropAction Dropped data:', data);
+
+    // Logic for when dropping onto a specific Action or ActionGroup (for reordering/copying)
+    if (dropTargetItem && context.sourceUuid) {
+        const classes = Array.from(dropTargetItem.classList);
+        const droptype = classes.includes('actionGroup-move-control') ? 'ActionGroup' : 'Action';
 
         const source = await fromUuid(context.sourceUuid);
         const actionGroup = source ? source.actionGroups.get(context.actionGroupId) : undefined;
         const action = actionGroup ? actionGroup.actions.get(context.actionId) : undefined;
+        console.log('action.js onDropAction (source)', { source, actionGroup, action });
 
-        console.log('action.js onDropAction', { source, actionGroup, action });
-
-        const listItem = element.closest('li');
+        const listItem = dropTargetItem.closest('li');
         const actionId = listItem ? listItem.dataset.actionId : undefined;
         const actionGroupId = listItem ? listItem.dataset.actionGroupId : undefined;
         const sourceUuid = listItem ? listItem.dataset.sourceitemUuid : undefined;
-        const targetSource = sourceUuid ? await fromUuid(sourceUuid) : undefined;
-        const targetActionGroup = actionGroupId ? targetSource.actionGroups.get(actionGroupId) : undefined;
-        const targetAction = actionId ? targetActionGroup.actions.get(actionId) : undefined;
+        const targetSource = sourceUuid ? await fromUuid(sourceUuid) : this;
+        const targetActionGroup =
+            actionGroupId && targetSource.actionGroups ? targetSource.actionGroups.get(actionGroupId) : undefined;
+        const targetAction = actionId && targetActionGroup ? targetActionGroup.actions.get(actionId) : undefined;
+        console.log('action.js onDropAction (target)', { targetSource, targetActionGroup, targetAction });
 
-        console.log('action.js onDropAction Dropped context:', context);
-        if (context.type == droptype) {
-            if (actionGroup == targetActionGroup) {
-                console.log('action.js onDropAction', { targetSource, targetActionGroup, targetAction });
-                if (context.type == 'Action') {
-                    // reorder action within actionGroup
+        if (context.type === droptype) {
+            if (actionGroup === targetActionGroup) {
+                if (context.type === 'Action') {
                     targetActionGroup.moveAction(action, targetAction);
                     await targetActionGroup.save();
-                } else if (context.type == 'ActionGroup') {
-                    if (source != targetSource) {
-                        if (source.uuid == this.uuid) {
-                            ui.notifications.error(`Action already exists on ${this.name}`);
-                            return;
-                        } else {
-                            if (
-                                await dialogManager.confirm(
-                                    `Copy actions on ${actionGroup.name} onto ${targetSource.name}?`,
-                                    'Copy Actions?'
-                                )
-                            ) {
-                                ARSActionGroup.copyActionGroup(actionGroup, targetSource);
-                                await ARSActionGroup.saveAll(targetSource);
-                            }
-                        }
-                    }
                 }
-                this.sheet.render();
-                // this happens when dropping actiongroup on actor/item w/o actions or not on actions
-            } else if (context.type == 'ActionGroup' && actionGroup.source == targetActionGroup?.source) {
-                // change order of actionGroup within same source
+            } else if (context.type === 'ActionGroup' && actionGroup.source === targetActionGroup?.source) {
                 targetActionGroup.moveGroup(actionGroup);
                 await ARSActionGroup.saveAll(targetActionGroup.source);
-            } else if (context.type == 'ActionGroup') {
-                if (source != this) {
-                    if (
-                        await dialogManager.confirm(
-                            `Copy actionGroup ${actionGroup.name} to ${this.name} here?`,
-                            'Copy Actions?'
-                        )
-                    ) {
-                        ARSActionGroup.copyActionGroup(actionGroup, this);
-                        await ARSActionGroup.saveAll(this);
-                    }
+            } else if (context.type === 'ActionGroup' && source !== targetSource) {
+                if (
+                    await dialogManager.confirm(
+                        `Copy action group ${actionGroup.name} to ${targetSource.name}?`,
+                        'Copy Action Group?'
+                    )
+                ) {
+                    ARSActionGroup.copyActionGroup(actionGroup, targetSource);
+                    await ARSActionGroup.saveAll(targetSource);
                 }
             }
-        } else if (context.type === 'Item') {
+            if (this.sheet) this.sheet.render();
+        } else if (context.type.toLowerCase() === 'action' && droptype === 'ActionGroup') {
+            if (
+                await dialogManager.confirm(`Copy action ${action.name} into ${targetActionGroup.name} group?`, 'Copy Action')
+            ) {
+                ARSActionGroup.copyActionToGroup(targetActionGroup, action);
+                await ARSActionGroup.saveAll(targetActionGroup.source);
+            }
+        } else {
+            ui.notifications.info(`${context.type} cannot be dropped on a ${droptype} area.`);
+        }
+        return true;
+    }
+
+    // Logic for when dropping into the general container area
+    if (dropContainer) {
+        if (context.type === 'Item') {
             const item = await fromUuid(context.uuid);
             if (item) {
-                if (await dialogManager.confirm(`Copy all actions on ${item.name} here?`, 'Copy Actions?'))
+                if (await dialogManager.confirm(`Copy all actions on ${item.name} here?`, 'Copy Actions?')) {
                     // copy all actionGroups on this item.
                     for (const actionGroup of item.actionGroups.values()) {
                         ARSActionGroup.copyActionGroup(actionGroup, this);
                     }
-                await ARSActionGroup.saveAll(this);
-                this.sheet.render();
+                    await ARSActionGroup.saveAll(this);
+                }
+                if (this.sheet) this.sheet.render();
             }
-        } else if (context.type.toLowerCase() == 'action' && droptype == 'ActionGroup') {
-            // copy action into targetActionGroup
-            if (
-                (await dialogManager.confirm(`Copy action ${action.name} into ${targetActionGroup.name} group?`), 'Action Copy')
-            ) {
-                ARSActionGroup.copyActionToGroup(targetActionGroup, action);
-                ARSActionGroup.saveAll(targetActionGroup.source);
+        } else if (context.type === 'ActionGroup') {
+            const source = await fromUuid(context.sourceUuid);
+            const actionGroup = source ? source.actionGroups.get(context.actionGroupId) : undefined;
+            if (source !== this) {
+                if (
+                    await dialogManager.confirm(`Copy actionGroup ${actionGroup.name} to ${this.name} here?`, 'Copy Actions?')
+                ) {
+                    ARSActionGroup.copyActionGroup(actionGroup, this);
+                    await ARSActionGroup.saveAll(this);
+                }
             }
-        } else if (context.type != droptype) {
-            ui.notifications.info(`${context.type} cannot be dropped on a ${droptype} area.`);
+        } else {
+            // Optionally notify for unhandled drop types on the container
+            // ui.notifications.info(`Cannot drop ${context.type} here.`);
         }
-
         return true;
-        // get target action details.
     }
+
     return false;
 }
 

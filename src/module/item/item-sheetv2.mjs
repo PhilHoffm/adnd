@@ -39,6 +39,20 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
             width: 500,
             height: 600,
         },
+        dragDrop: [
+            {
+                dragSelector: '.action-move-control',
+                dropSelector: '.action-move-control',
+            },
+            {
+                dragSelector: '.actionGroup-move-control',
+                dropSelector: '.actionGroup-move-control',
+            },
+            {
+                dragSelector: '.action-groupname',
+                dropSelector: null,
+            },
+        ],
     };
 
     /**
@@ -366,6 +380,38 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
                 })
             );
         };
+
+        const dragDropInfo = [
+            {
+                dragSelector: '.action-move-control',
+                dropSelector: '.action-move-control',
+            },
+            {
+                dragSelector: '.actionGroup-move-control',
+                dropSelector: '.actionGroup-move-control',
+            },
+            {
+                dragSelector: '.action-groupname',
+                dropSelector: '.actions', // Drop on the container
+            },
+        ];
+
+        // Drag and Drop
+        for (const config of dragDropInfo) {
+            new foundry.applications.ux.DragDrop.implementation({
+                dragSelector: config.dragSelector,
+                dropSelector: config.dropSelector,
+                permissions: {
+                    dragstart: () => game.user?.isGM || this.item.isOwner,
+                    drop: () => game.user?.isGM || this.item.isOwner,
+                },
+                callbacks: {
+                    drop: onDropAction.bind(this.item),
+                    dragover: this._onDragOver.bind(this),
+                    dragstart: onDragActionStart.bind(this.actor),
+                },
+            }).bind(this.element);
+        }
 
         // #psionic checkbox handler
         const cbIsPsionic = rootElement.querySelector('#cbIsPsionic');
@@ -956,6 +1002,10 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
         }
     }
 
+    // Highlight something when over the drop location?
+    _onDragOver(event) {
+        // console.log('ARSItemSheetV2 _onDragOver', { event });
+    }
     async _onDrop(event) {
         if (!(await onDropAction.bind(this.item)(event))) {
             event.preventDefault();
