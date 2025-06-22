@@ -85,16 +85,16 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
             createItem: ARSActorSheetV2.#createItem,
             makeAllItemsSavingsThrow: ARSActorSheetV2.#makeAllItemsSavingsThrow,
         },
-        dragDrop: [
-            {
-                dragSelector: '.action-move-control',
-                dropSelector: '.action-move-control',
-            },
-            {
-                dragSelector: '.actionGroup-move-control',
-                dropSelector: '.actionGroup-move-control',
-            },
-        ],
+        // dragDrop: [
+        //     {
+        //         dragSelector: '.action-move-control',
+        //         dropSelector: '.action-move-control',
+        //     },
+        //     {
+        //         dragSelector: '.actionGroup-move-control',
+        //         dropSelector: '.actionGroup-move-control',
+        //     },
+        // ],
     };
 
     /**

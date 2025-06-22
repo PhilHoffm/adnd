@@ -39,20 +39,20 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
             width: 500,
             height: 600,
         },
-        dragDrop: [
-            {
-                dragSelector: '.action-move-control',
-                dropSelector: '.action-move-control',
-            },
-            {
-                dragSelector: '.actionGroup-move-control',
-                dropSelector: '.actionGroup-move-control',
-            },
-            {
-                dragSelector: '.action-groupname',
-                dropSelector: null,
-            },
-        ],
+        // dragDrop: [
+        //     {
+        //         dragSelector: '.action-move-control',
+        //         dropSelector: '.action-move-control',
+        //     },
+        //     {
+        //         dragSelector: '.actionGroup-move-control',
+        //         dropSelector: '.actionGroup-move-control',
+        //     },
+        //     {
+        //         dragSelector: '.action-groupname',
+        //         dropSelector: null,
+        //     },
+        // ],
     };
 
     /**

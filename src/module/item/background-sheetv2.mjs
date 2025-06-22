@@ -42,14 +42,6 @@ export class ARSItemBackgroundSheetV2 extends ARSItemSheetV2 {
      */
     static PARTS = {
         ...super.PARTS,
-        weapon: {
-            template: 'systems/ars/templates/item/tabs/weapon-maintab-sheetv2.hbs',
-            scrollable: ['.scrollable'],
-        },
-        macros: {
-            template: 'systems/ars/templates/item/tabs/weapon-macrostab-sheetv2.hbs',
-            scrollable: ['.scrollable'],
-        },
         footer: { template: 'systems/ars/templates/item/item-footer.hbs' },
     };
 
