@@ -498,7 +498,7 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
             btn.addEventListener('click', async (event) => {
                 const li = event.currentTarget.closest('.item');
                 const itemUuid = li.dataset.uuid;
-                const item = fromUuidSync(itemUuid);
+                const item = await fromUuid(itemUuid);
                 await item.removeFromContainer();
             });
         });
@@ -945,6 +945,9 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
      * @param {Event} event
      */
     _confirmItemDelete(event) {
+        const itemLi = event.currentTarget.closest('.item');
+        if (!itemLi) return;
+
         let d = new Dialog({
             title: game.i18n.localize('ARS.confirm'),
             content: game.i18n.localize('ARS.areyousure'),
@@ -952,7 +955,7 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
                 yes: {
                     icon: '<i class="fas fa-check"></i>',
                     label: game.i18n.localize('ARS.yes'),
-                    callback: () => this._onItemDelete(event),
+                    callback: () => this._onItemDelete(itemLi),
                 },
                 cancel: {
                     icon: '<i class="fas fa-times"></i>',
@@ -966,11 +969,11 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
 
     /**
      * Handle deleting of item of items
-     * @param {Event} event
+     * @param {HTMLElement} itemLi The list item element to delete
      */
-    _onItemDelete(event) {
-        const li = event.currentTarget.closest('.item');
-        const index = li.dataset.index;
+    _onItemDelete(itemLi) {
+        const index = itemLi.dataset.index;
+        if (index === undefined) return;
         const bundle = foundry.utils.deepClone(this.document.system.itemList || []);
         bundle.splice(index, 1);
         this.document.update({ 'system.itemList': bundle });

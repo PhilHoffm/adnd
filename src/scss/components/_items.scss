@@ -91,7 +91,7 @@
     list-style: none;
     margin: 0px;
     padding: 1px 0;
-
+    align-content: center;
     #context-menu li.context-item {
         background: #23221d;
         background-color: #23221d;
@@ -156,7 +156,6 @@
         li:last-of-type::after {
             border: none;
         }
-
         .item {
             position: relative;
 
@@ -432,8 +431,10 @@ a.item-control.item-create {
 
 .item-controls {
     align-content: center;
+    align-items: center; /* Vertically center the buttons */
     flex: 0 0 50px;
     text-align: right;
+    font-size: 0.8rem; /* Smaller font size for controls */
 }
 .item-controls.effect-controls {
     flex: 0 0 60px;

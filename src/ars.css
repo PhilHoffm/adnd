@@ -2020,6 +2020,7 @@ input.resource-percent {
   list-style: none;
   margin: 0px;
   padding: 1px 0;
+  align-content: center;
 }
 .item-titles #context-menu li.context-item,
 .item-list #context-menu li.context-item {
@@ -2340,8 +2341,12 @@ a.item-control.item-create {
 
 .item-controls {
   align-content: center;
+  align-items: center;
+  /* Vertically center the buttons */
   flex: 0 0 50px;
   text-align: right;
+  font-size: 0.8rem;
+  /* Smaller font size for controls */
 }
 
 .item-controls.effect-controls {

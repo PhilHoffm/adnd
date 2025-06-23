@@ -1,4 +1,6 @@
 {{log "contents-block.hbs this" this}}
+{{log "contents-block.hbs system" system}}
+{{log "contents-block.hbs system.itemList" system.itemList}}
 
 <div class="item-list">
     <div class="item-titles">
@@ -14,12 +16,14 @@
         </div>
     {{/if}}
     {{#each system.itemList as |subitem index|}}
-        <li class="item flexrow" data-uuid="{{subitem.uuid}}" data-id="{{subitem.id}}" data-index="{{index}}">
+        {{log "contents-block.hbs subitem" subitem}}
+        <li class="item flexrow" data-parent-uuid="{{@root.item.uuid}}" data-uuid="{{subitem.uuid}}"
+            data-id="{{subitem.id}}" data-index="{{index}}" >
             <div class="short-field"><input class="item-subitem-quantity" data-type="quantity" type="number"
                     value="{{subitem.quantity}}" data-dtype="Number" placeholder="1" /></div>
-            <div class="item-image"><img src="{{subitem.img}}" data-tooltip="{{subitem.name}}" width="24" height="24" />
+            <div class="item-image" style="align-content: center;"><img src="{{subitem.img}}" data-tooltip="{{subitem.name}}" width="35" height="35" />
             </div>
-            <div class="text-trunc">{{subitem.name}}</div>
+            <div class="text-trunc" style="align-content: center;">{{subitem.name}}</div>
             <div class="item-controls">
                 <a class="item-control item-takeout" data-tooltip="Remove from container"><i
                         class="fas fa-sign-out-alt"></i></a>
