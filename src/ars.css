@@ -4341,6 +4341,7 @@ button.inline-control[data-action=createItem]:hover {
   margin: 0;
   height: 100%;
   min-height: 2.5rem;
+  z-index: 0;
 }
 .character-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] span,
 .character-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] span,
@@ -4356,7 +4357,6 @@ button.inline-control[data-action=createItem]:hover {
 .merchant-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] span {
   color: var(--ars_tab_text);
   position: absolute;
-  z-index: 10;
   font-size: 1em;
   font-weight: bold;
   text-align: center;
@@ -4380,7 +4380,6 @@ button.inline-control[data-action=createItem]:hover {
 .merchant-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] i,
 .merchant-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] i {
   position: absolute;
-  z-index: 1;
   font-size: 2em;
   top: 50%;
   left: 50%;
@@ -5191,7 +5190,6 @@ button.inline-control[data-action=createItem]:hover {
   margin: 8px auto 0;
   text-align: center;
   position: relative;
-  z-index: 1;
 }
 .character-sheetv2 .tab.main .save-statsv2 .item-save-button-container,
 .character-sheetv2 .tab.attributes .save-statsv2 .item-save-button-container,
@@ -5246,7 +5244,6 @@ button.inline-control[data-action=createItem]:hover {
 .merchant-sheetv2 .tab.main .save-statsv2 .item-save-button-container .character-item-save-control,
 .merchant-sheetv2 .tab.attributes .save-statsv2 .item-save-button-container .character-item-save-control {
   position: relative;
-  z-index: 1;
 }
 .character-sheetv2 .tab.main .save-statsv2 .save-label,
 .character-sheetv2 .tab.attributes .save-statsv2 .save-label,
@@ -5977,7 +5974,8 @@ button.inline-control[data-action=createItem]:hover {
   /* Pawprint icon for movement section */
   /* Combat icon for thaco section */
 }
-.character-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section .move-bar, .character-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section .health-bar,
+.character-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section .move-bar,
+.character-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section .health-bar,
 .npc-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section .move-bar,
 .npc-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section .health-bar {
   padding-bottom: 0.2rem;
@@ -6042,7 +6040,7 @@ button.inline-control[data-action=createItem]:hover {
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   text-align: center;
   position: relative;
-  z-index: 1;
+  z-index: 0;
 }
 .character-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section label > div:first-child,
 .npc-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section label > div:first-child {
@@ -6077,7 +6075,7 @@ button.inline-control[data-action=createItem]:hover {
   flex-direction: column;
   justify-content: flex-start;
   position: relative;
-  z-index: 1;
+  z-index: 0;
 }
 .character-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section .combat-stats-breakdown .flexrow,
 .npc-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section .combat-stats-breakdown .flexrow {

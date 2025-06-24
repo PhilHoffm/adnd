@@ -24,11 +24,12 @@
                 padding-left: 0;
                 flex: 1 1 0%;
                 min-width: 0;
-                overflow: hidden; /* Ensure the icon doesn't overflow */ 
-                .move-bar, .health-bar {
+                overflow: hidden; /* Ensure the icon doesn't overflow */
+                .move-bar,
+                .health-bar {
                     padding-bottom: 0.2rem;
                 }
-                
+
                 /* Base shared styles for all background icons using SVG */
                 &::before {
                     content: '';
@@ -88,7 +89,7 @@
                     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
                     text-align: center; // Center all text
                     position: relative; // Ensure proper stacking
-                    z-index: 1; // Place above the background icon
+                    z-index: 0; // Place above the background icon
 
                     // Main section labels
                     & > div:first-child {
@@ -126,7 +127,7 @@
                     flex-direction: column; // Stack content vertically
                     justify-content: flex-start; // Start content at top
                     position: relative; // Ensure proper stacking
-                    z-index: 1; // Place above the background icon
+                    z-index: 0; // Place above the background icon
 
                     .flexrow {
                         display: flex;
