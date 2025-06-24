@@ -3,8 +3,10 @@
     data-tab="description">
     <div class="item-description-text">
         {{formInput @root.descriptionField enriched=descriptionHTML value=system.description name="system.description" toggled=true disabled=(not @root.editable)}}
-        {{#if isGM}}
-            {{formInput @root.dmonlyField enriched=dmonlyHTML value=system.dmonlytext name="system.dmonlytext" toggled=true disabled=(not @root.editable)}}
-        {{/if}}
+        {{#includes item.type 'race||background||class||ability||skill||proficiency||bundle||encounter||currency'}}
+            {{#if isGM}}
+                {{formInput @root.dmonlyField enriched=dmonlyHTML value=system.dmonlytext name="system.dmonlytext" toggled=true disabled=(not @root.editable)}}
+            {{/if}}
+        {{/includes}}
     </div>
 </div>

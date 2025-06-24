@@ -365,6 +365,7 @@ export class ActionGroupSheet extends FormApplication {
             foundry.utils.setProperty(this.actionGroup, key, value);
         }
         await this.actionGroup.save();
+        // await ARSActionGroup.saveGroup(this.actionGroup);
     }
 
     async getData() {
