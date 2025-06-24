@@ -1,0 +1,27 @@
+.table-results > li.flexrow {
+    min-height: 2.2em;
+    line-height: 2.2em;
+    align-items: center;
+    display: flex;
+    // gap: 0.5em;
+}
+
+.table-results > li.flexrow img {
+    height: 2em;
+    width: auto;
+    vertical-align: middle;
+    display: inline-block;
+    margin: 0;
+    padding: 0;
+}
+
+.table-results .inline-roll.roll {
+    height: 1.6em;
+    line-height: 1.6em;
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 0.2em 0 0;
+    padding: 0 0.3em;
+    box-sizing: border-box;
+}

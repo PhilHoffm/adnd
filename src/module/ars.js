@@ -25,13 +25,12 @@ import { ARSSceneDirectory } from './sidebar/sceneDirectory.js';
 import { ARSJournalDirectory } from './sidebar/journalDirectory.js';
 import { ARSRollTableDirectory } from './sidebar/rollTableDirectory.js';
 import { ARSChatLog } from './sidebar/chatlog.js';
+import {ARSRollTable, ARSRollTableConfig} from './rolltable/rolltable.mjs';
 import {
-    ARSRollTable,
     ARSCombatant,
     // v13 need to update for this ARSPermissionControl
     // ARSPermissionControl,
     // ARSTokenConfig,
-    ARSRollTableConfig,
     ARSChatMessage,
     ARSUser,
     ARSTileHUD,
