@@ -1004,6 +1004,48 @@ button.inline-control[data-action='createItem'] {
         .daily-provisions-rest {
             padding: 2px;
         }
+
+        .ammo-container {
+            // text-align: center;
+            align-items: center;
+            font-size: 0.75em;
+            margin-left: 10px;
+            margin-bottom: 5px;
+            padding-right: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            overflow: hidden;
+            gap: 1px;
+            width: 100%;
+        }
+
+        .ammo-label {
+            margin-right: 10px;
+            max-width: 30px;
+            min-width: 30px;
+        }
+        .ammo-infinite {
+            font-size: 1.3em;
+        }
+        .ammo-square {
+            width: 10px;
+            height: 10px;
+            background-color: #ddd;
+            border: 1px solid #aaa;
+            align-content: center;
+        }
+        .ammo-icon {
+            font-size: 10px; /* Small icon size */
+            color: #444; /* Color for available ammo */
+        }
+
+        .ammo-icon.far {
+            color: #ddd; /* Color for empty ammo slots */
+        }
+
+        .ammo-square.filled {
+            background-color: #444; /* Color for filled squares */
+        }
     }
     .item-location-controls {
         // font-size: 24px; /* Initial size of the icon */

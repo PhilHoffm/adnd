@@ -4,8 +4,8 @@
         data-vs-control="itembytypelist-{{@root.tab}}{{catagory}}">
         {{ localize (concat "ARS.inventoryTypes." catagory) }}
         {{#if sheetv2}}
-            <button class="inline-control icon fas fa-plus item-create" data-tooltip="Create item" data-type="{{catagory}}"
-                data-action="createItem"></button>
+            <button class="inline-control icon fas fa-plus item-create" data-tooltip="Create item"
+                data-type="{{catagory}}" data-action="createItem"></button>
         {{else}}
             <a class="item-control item-create" data-tooltip="Create item" data-type="{{catagory}}"><i
                     class="fas fa-plus"></i></a>

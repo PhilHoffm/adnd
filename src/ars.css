@@ -5859,6 +5859,68 @@ button.inline-control[data-action=createItem]:hover {
 .merchant-sheetv2 .item-list .daily-provisions-rest {
   padding: 2px;
 }
+.character-sheetv2 .item-list .ammo-container,
+.npc-sheetv2 .item-list .ammo-container,
+.lootable-sheetv2 .item-list .ammo-container,
+.merchant-sheetv2 .item-list .ammo-container {
+  align-items: center;
+  font-size: 0.75em;
+  margin-left: 10px;
+  margin-bottom: 5px;
+  padding-right: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  overflow: hidden;
+  gap: 1px;
+  width: 100%;
+}
+.character-sheetv2 .item-list .ammo-label,
+.npc-sheetv2 .item-list .ammo-label,
+.lootable-sheetv2 .item-list .ammo-label,
+.merchant-sheetv2 .item-list .ammo-label {
+  margin-right: 10px;
+  max-width: 30px;
+  min-width: 30px;
+}
+.character-sheetv2 .item-list .ammo-infinite,
+.npc-sheetv2 .item-list .ammo-infinite,
+.lootable-sheetv2 .item-list .ammo-infinite,
+.merchant-sheetv2 .item-list .ammo-infinite {
+  font-size: 1.3em;
+}
+.character-sheetv2 .item-list .ammo-square,
+.npc-sheetv2 .item-list .ammo-square,
+.lootable-sheetv2 .item-list .ammo-square,
+.merchant-sheetv2 .item-list .ammo-square {
+  width: 10px;
+  height: 10px;
+  background-color: #ddd;
+  border: 1px solid #aaa;
+  align-content: center;
+}
+.character-sheetv2 .item-list .ammo-icon,
+.npc-sheetv2 .item-list .ammo-icon,
+.lootable-sheetv2 .item-list .ammo-icon,
+.merchant-sheetv2 .item-list .ammo-icon {
+  font-size: 10px;
+  /* Small icon size */
+  color: #444;
+  /* Color for available ammo */
+}
+.character-sheetv2 .item-list .ammo-icon.far,
+.npc-sheetv2 .item-list .ammo-icon.far,
+.lootable-sheetv2 .item-list .ammo-icon.far,
+.merchant-sheetv2 .item-list .ammo-icon.far {
+  color: #ddd;
+  /* Color for empty ammo slots */
+}
+.character-sheetv2 .item-list .ammo-square.filled,
+.npc-sheetv2 .item-list .ammo-square.filled,
+.lootable-sheetv2 .item-list .ammo-square.filled,
+.merchant-sheetv2 .item-list .ammo-square.filled {
+  background-color: #444;
+  /* Color for filled squares */
+}
 .character-sheetv2 .item-location-controls,
 .npc-sheetv2 .item-location-controls,
 .lootable-sheetv2 .item-location-controls,

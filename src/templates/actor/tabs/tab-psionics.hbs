@@ -209,8 +209,8 @@
                 data-vs-control="{{concat 'powers-' @key}}">
                 {{capfirst (localize @key)}}
                 {{#if sheetv2}}
-                    <button class="inline-control icon fas fa-plus item-create" data-tooltip="Create item" data-type="power"
-                        data-action="createItem"></button>
+                    <button class="inline-control icon fas fa-plus item-create" data-tooltip="Create item"
+                        data-type="power" data-action="createItem"></button>
                 {{else}}
 
                     <a class="item-control item-create" data-tooltip="Create item" data-type="power">
@@ -277,10 +277,17 @@
 
                         {{!-- controls --}}
                         <div class="item-controls">
-                            <a class="item-control item-edit hidden" data-tooltip="Edit Item"><i
-                                    class="fas fa-edit"></i></a>
-                            <a class="item-control item-delete hidden" data-tooltip="Delete Item"><i
-                                    class="fas fa-trash"></i></a>
+                            {{#if @root.sheetv2}}
+                                <button class="inline-control icon fas fa-edit" data-action="editItem"
+                                    data-tooltip="{{localize 'ARS.editItem'}}" data-id="{{item.id}}"></button>
+                                <button class="inline-control icon fas fa-trash" data-action="deleteItem"
+                                    data-tooltip="{{localize 'ARS.deleteItem'}}" data-id="{{item.id}}"></button>
+                            {{else}}
+                                <a class="item-control item-edit hidden" data-tooltip="Edit Item"><i
+                                        class="fas fa-edit"></i></a>
+                                <a class="item-control item-delete hidden" data-tooltip="Delete Item"><i
+                                        class="fas fa-trash"></i></a>
+                            {{/if}}
                         </div>
                     </li>
                 {{/each}}
