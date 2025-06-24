@@ -5190,6 +5190,7 @@ button.inline-control[data-action=createItem]:hover {
   margin: 8px auto 0;
   text-align: center;
   position: relative;
+  z-index: 1;
 }
 .character-sheetv2 .tab.main .save-statsv2 .item-save-button-container,
 .character-sheetv2 .tab.attributes .save-statsv2 .item-save-button-container,
@@ -5203,6 +5204,7 @@ button.inline-control[data-action=createItem]:hover {
   margin-top: auto;
   padding-top: 8px;
   padding-bottom: 2em;
+  filter: brightness(3) drop-shadow(2px 2px 2px #969696);
 }
 .character-sheetv2 .tab.main .save-statsv2 .item-save-button-container::before,
 .character-sheetv2 .tab.attributes .save-statsv2 .item-save-button-container::before,
@@ -5235,6 +5237,16 @@ button.inline-control[data-action=createItem]:hover {
 .theme-dark .merchant-sheetv2 .tab.attributes .save-statsv2 .item-save-button-container::before {
   opacity: 0.2;
 }
+.character-sheetv2 .tab.main .save-statsv2 .item-save-button-container button.inline-control.icon,
+.character-sheetv2 .tab.attributes .save-statsv2 .item-save-button-container button.inline-control.icon,
+.npc-sheetv2 .tab.main .save-statsv2 .item-save-button-container button.inline-control.icon,
+.npc-sheetv2 .tab.attributes .save-statsv2 .item-save-button-container button.inline-control.icon,
+.lootable-sheetv2 .tab.main .save-statsv2 .item-save-button-container button.inline-control.icon,
+.lootable-sheetv2 .tab.attributes .save-statsv2 .item-save-button-container button.inline-control.icon,
+.merchant-sheetv2 .tab.main .save-statsv2 .item-save-button-container button.inline-control.icon,
+.merchant-sheetv2 .tab.attributes .save-statsv2 .item-save-button-container button.inline-control.icon {
+  text-shadow: 4px 0 5px rgb(0, 0, 0);
+}
 .character-sheetv2 .tab.main .save-statsv2 .item-save-button-container .character-item-save-control,
 .character-sheetv2 .tab.attributes .save-statsv2 .item-save-button-container .character-item-save-control,
 .npc-sheetv2 .tab.main .save-statsv2 .item-save-button-container .character-item-save-control,
@@ -5244,6 +5256,7 @@ button.inline-control[data-action=createItem]:hover {
 .merchant-sheetv2 .tab.main .save-statsv2 .item-save-button-container .character-item-save-control,
 .merchant-sheetv2 .tab.attributes .save-statsv2 .item-save-button-container .character-item-save-control {
   position: relative;
+  z-index: 1;
 }
 .character-sheetv2 .tab.main .save-statsv2 .save-label,
 .character-sheetv2 .tab.attributes .save-statsv2 .save-label,
@@ -5997,8 +6010,7 @@ button.inline-control[data-action=createItem]:hover {
   /* Make sure it doesn't interfere with clicks */
   z-index: 0;
   /* Place behind content */
-  filter: brightness(3);
-  /* Increased brightness for better visibility */
+  filter: brightness(3) drop-shadow(2px 2px 2px #969696);
 }
 .theme-dark .character-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section::before,
 .theme-dark .npc-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section::before {
@@ -6029,9 +6041,8 @@ button.inline-control[data-action=createItem]:hover {
   margin: 0 0 5px 0;
   padding: 1px 2px;
   width: 100%;
-  font-weight: 700;
+  font-weight: 800;
   font-size: 1.1em;
-  text-shadow: 0 0 2px rgba(0, 0, 0, 0.3);
   color: var(--color-text-emphatic, #f0f0f0);
   display: flex;
   flex-direction: column;
@@ -6056,7 +6067,6 @@ button.inline-control[data-action=createItem]:hover {
   font-size: 1.3em;
   color: var(--color-text-emphatic, #fff);
   font-weight: 800;
-  text-shadow: 0 0 3px rgba(0, 0, 0, 0.5);
   text-align: center;
   width: 100%;
 }

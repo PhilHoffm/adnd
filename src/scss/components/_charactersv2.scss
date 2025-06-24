@@ -599,7 +599,7 @@ button.inline-control[data-action='createItem'] {
                 margin: 8px auto 0;
                 text-align: center;
                 position: relative;
-                // z-index: 1;
+                z-index: 1;
             }
 
             .item-save-button-container {
@@ -607,6 +607,7 @@ button.inline-control[data-action='createItem'] {
                 margin-top: auto; // Push to the bottom of flex container
                 padding-top: 8px; // Add some space above the button
                 padding-bottom: 2em;
+                filter: brightness(3) drop-shadow(2px 2px 2px #969696);
 
                 &::before {
                     content: '\f723';
@@ -627,9 +628,13 @@ button.inline-control[data-action='createItem'] {
                     }
                 }
 
+                button.inline-control.icon {
+                    text-shadow: 4px 0 5px rgba(0, 0, 0, 1);
+                }
+
                 .character-item-save-control {
                     position: relative;
-                    // z-index: 1;
+                    z-index: 1;
                 }
             }
 
