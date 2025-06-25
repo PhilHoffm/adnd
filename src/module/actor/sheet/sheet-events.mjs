@@ -382,6 +382,11 @@ export function initiativeRoll(sheet, event) {
     sheet.actor.rollInitiative({ createCombatants: true });
 }
 
+/**
+ * Handle creating a new item.
+ * @param {ARSActorSheetV2} sheet - The sheet instance.
+ * @param {Event} event - The triggering event.
+ */
 export async function onItemCreate(sheet, event) {
     event.stopImmediatePropagation();
     const header = event.currentTarget;
@@ -392,6 +397,11 @@ export async function onItemCreate(sheet, event) {
     items[0].sheet.render(true);
 }
 
+/**
+ * Handle deleting an item with an animation.
+ * @param {ARSActorSheetV2} sheet - The sheet instance.
+ * @param {Event} event - The triggering event.
+ */
 export async function onItemDelete(sheet, event) {
     const li = event.currentTarget.closest('.item');
     try {
@@ -411,6 +421,11 @@ export async function onItemDelete(sheet, event) {
     }
 }
 
+/**
+ * Confirm item deletion, handling single and bulk deletion.
+ * @param {ARSActorSheetV2} sheet - The sheet instance.
+ * @param {Event} event - The triggering event.
+ */
 export async function confirmItemDelete(sheet, event) {
     const li = event.currentTarget.closest('.item');
     const item = sheet.actor.getEmbeddedDocument('Item', li.dataset.id);
@@ -447,6 +462,11 @@ export async function confirmItemDelete(sheet, event) {
     }
 }
 
+/**
+ * Toggle visibility of item controls on hover.
+ * @param {ARSActorSheetV2} sheet - The sheet instance.
+ * @param {Event} event - The triggering event (mouseover or mouseout).
+ */
 export function onToggleHidden(sheet, event) {
     const li = event.currentTarget.closest('li');
     let hidden = Array.from(event.currentTarget.querySelectorAll('.item-control'));
@@ -458,6 +478,11 @@ export function onToggleHidden(sheet, event) {
     });
 }
 
+/**
+ * Add or remove generic properties from an item/actor.
+ * @param {ARSActorSheetV2} sheet - The sheet instance.
+ * @param {Event} event - The triggering event.
+ */
 export async function manageProperties(sheet, event) {
     event.preventDefault();
     event.stopImmediatePropagation();
@@ -486,6 +511,11 @@ export async function manageProperties(sheet, event) {
     }
 }
 
+/**
+ * Add or remove weapon metal resistances for the actor.
+ * @param {ARSActorSheetV2} sheet - The sheet instance.
+ * @param {Event} event - The triggering event.
+ */
 export async function manageWeaponMetals(sheet, event) {
     event.preventDefault();
     const element = event.currentTarget;
@@ -514,6 +544,11 @@ export async function manageWeaponMetals(sheet, event) {
     }
 }
 
+/**
+ * Set the quantity of an inventory item after prompting the user.
+ * @param {ARSActorSheetV2} sheet - The sheet instance.
+ * @param {Event} event - The triggering event.
+ */
 export async function setItemQuantity(sheet, event) {
     const li = event.currentTarget.closest('.item');
     const item = sheet.actor.items.get(li.dataset.itemId);
@@ -534,6 +569,11 @@ export async function setItemQuantity(sheet, event) {
     });
 }
 
+/**
+ * Toggle the magic status of an item. GM only.
+ * @param {ARSActorSheetV2} sheet - The sheet instance.
+ * @param {Event} event - The triggering event.
+ */
 export async function toggleItemMagic(sheet, event) {
     if (!game.user.isGM) return;
     const li = event.currentTarget.closest('.item');
@@ -543,6 +583,11 @@ export async function toggleItemMagic(sheet, event) {
         item.update({ 'system.attributes.magic': !oldValue });
 }
 
+/**
+ * Toggle the identified status of an item. GM only.
+ * @param {ARSActorSheetV2} sheet - The sheet instance.
+ * @param {Event} event - The triggering event.
+ */
 export async function toggleItemIdentification(sheet, event) {
     if (!game.user.isGM) return;
     const li = event.currentTarget.closest('.item');
@@ -552,6 +597,12 @@ export async function toggleItemIdentification(sheet, event) {
         item.update({ 'system.attributes.identified': !oldValue });
 }
 
+/**
+ * Handle clicks on item images, specifically for containers to toggle their expanded state.
+ * @param {ARSActorSheetV2} sheet - The sheet instance.
+ * @param {Event} event - The triggering event.
+ * @param {HTMLElement} rootElement - The sheet's root HTML element.
+ */
 export async function onItemImageClicked(sheet, event, rootElement) {
     const parentElement = event.currentTarget.parentElement;
     const parentData = parentElement?.dataset;
@@ -571,6 +622,12 @@ export async function onItemImageClicked(sheet, event, rootElement) {
     }
 }
 
+/**
+ * Open the item browser with a specific filter based on the button clicked (class, race, background).
+ * This is used to guide new character creation.
+ * @param {ARSActorSheetV2} sheet - The sheet instance.
+ * @param {Event} event - The triggering event.
+ */
 export function characterBrowserDirector(sheet, event) {
     const type = event.currentTarget.dataset.type;
     let filterString = '';
@@ -595,6 +652,11 @@ export function characterBrowserDirector(sheet, event) {
     }
 }
 
+/**
+ * Apply experience points to the actor's active classes.
+ * @param {ARSActorSheetV2} sheet - The sheet instance.
+ * @param {Event} event - The triggering event.
+ */
 export async function applyExperience(sheet, event) {
     const xpToApply = sheet.actor.system.details.applyxp;
     const classCount = sheet.actor.getActiveClassCount();
@@ -623,6 +685,11 @@ export async function applyExperience(sheet, event) {
     }
 }
 
+/**
+ * Create a proficiency item for a weapon if one is missing, after user confirmation.
+ * @param {ARSActorSheetV2} sheet - The sheet instance.
+ * @param {Event} event - The triggering event.
+ */
 export async function onMissingProficiency(sheet, event) {
     event.preventDefault();
     const element = event.currentTarget;
@@ -649,6 +716,11 @@ export async function onMissingProficiency(sheet, event) {
     }
 }
 
+/**
+ * Handle adding or removing a level from a class.
+ * @param {ARSActorSheetV2} sheet - The sheet instance.
+ * @param {Event} event - The triggering event.
+ */
 export async function classControl(sheet, event) {
     event.preventDefault();
     const element = event.currentTarget;
@@ -673,18 +745,43 @@ export async function classControl(sheet, event) {
     }
 }
 
+/**
+ * A helper function to add a level to a specified class.
+ * @param {ARSActorSheetV2} sheet - The sheet instance.
+ * @param {ARSItem} sourceClass - The class item to which a level is being added.
+ * @returns {Promise<void>}
+ */
 export async function addLevel(sheet, sourceClass) {
     return ActorHelperUtils.updateForLevelChange(sheet.actor, sourceClass, true);
 }
 
+/**
+ * A helper function to remove a level from a specified class.
+ * @param {ARSActorSheetV2} sheet - The sheet instance.
+ * @param {ARSItem} sourceClass - The class item from which a level is being removed.
+ * @returns {Promise<void>}
+ */
 export async function removeLevel(sheet, sourceClass) {
     return ActorHelperUtils.updateForLevelChange(sheet.actor, sourceClass, false);
 }
 
+/**
+ * A wrapper for ActorHelperUtils.updateForLevelChange to handle level changes.
+ * @param {ARSActorSheetV2} sheet - The sheet instance.
+ * @param {ARSItem} sourceClass - The class item being changed.
+ * @param {boolean} levelup - True if leveling up, false if leveling down.
+ * @param {boolean} [processingDrop=false] - Is this part of a drop operation.
+ * @returns {Promise<void>}
+ */
 export async function updateForLevelChange(sheet, sourceClass, levelup, processingDrop = false) {
     return ActorHelperUtils.updateForLevelChange(sheet.actor, sourceClass, levelup, processingDrop);
 }
 
+/**
+ * Handle dropping a bundle item, copying its currency and items to the actor.
+ * @param {ARSActorSheetV2} sheet - The sheet instance.
+ * @param {object} bundle - The bundle item data that was dropped.
+ */
 export async function handleDroppedBundle(sheet, bundle) {
     await handleCurrencyCopy(sheet, bundle.system.currency);
     let itemList = bundle.system.itemList;
@@ -702,6 +799,11 @@ export async function handleDroppedBundle(sheet, bundle) {
     }
 }
 
+/**
+ * Handle dropping a lootable actor, copying its currency and items to the actor.
+ * @param {ARSActorSheetV2} sheet - The sheet instance.
+ * @param {ARSActor} lootable - The lootable actor that was dropped.
+ */
 export async function handleDroppedLootable(sheet, lootable) {
     await handleCurrencyCopy(sheet, lootable.system.currency);
     let itemsData = lootable.inventory.map((i) => {
@@ -713,6 +815,11 @@ export async function handleDroppedLootable(sheet, lootable) {
     await handleItemsCopy(sheet, itemsData);
 }
 
+/**
+ * A helper function to copy an array of items to the actor.
+ * @param {ARSActorSheetV2} sheet - The sheet instance.
+ * @param {Array<object>} itemsData - An array of objects, each containing an item and quantity.
+ */
 export async function handleItemsCopy(sheet, itemsData) {
     const createSubItems = [];
     if (itemsData.length) {
@@ -729,6 +836,11 @@ export async function handleItemsCopy(sheet, itemsData) {
     }
 }
 
+/**
+ * A helper function to copy currency to the actor.
+ * @param {ARSActorSheetV2} sheet - The sheet instance.
+ * @param {object} currency - An object representing currency amounts (e.g., { pp: 0, gp: 10 }).
+ */
 export async function handleCurrencyCopy(sheet, currency) {
     Object.keys(currency).forEach((coin) => {
         if (currency[coin] > 0) {
@@ -743,6 +855,11 @@ export async function handleCurrencyCopy(sheet, currency) {
     });
 }
 
+/**
+ * Set up the dataTransfer object for a drag operation on an item.
+ * @param {ARSActorSheetV2} sheet - The sheet instance.
+ * @param {DragEvent} event - The drag start event.
+ */
 export async function onDragItemStart(sheet, event) {
     debug.log('sheet-events.mjs onDragItemStart', { sheet, event });
     const rootAttr = event.currentTarget.getAttribute('root');
@@ -827,6 +944,11 @@ export async function onDragItemStart(sheet, event) {
     }
 }
 
+/**
+ * Handle rolling an action from an action group and sending it to chat.
+ * @param {ARSActorSheetV2} sheet - The sheet instance.
+ * @param {Event} event - The triggering event.
+ */
 export async function actionChatRoll(sheet, event) {
     const li = event.currentTarget.closest('li');
     const actionGroupId = li.dataset.actionGroupId;
@@ -849,6 +971,13 @@ export async function actionChatRoll(sheet, event) {
     }
 }
 
+/**
+ * Handle rolling an item from the sheet and sending it to chat.
+ * This includes spells from memorization slots.
+ * @param {ARSActorSheetV2} sheet - The sheet instance.
+ * @param {Event} event - The triggering event.
+ * @param {string} [parentAppId=undefined] - The ID of the parent application, if any.
+ */
 export async function itemChatRoll(sheet, event, parentAppId = undefined) {
     const itemID = event.currentTarget.closest('.item').dataset.id;
     let slotIndex,
