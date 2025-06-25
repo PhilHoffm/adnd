@@ -70,6 +70,24 @@ export class ARSMerchantSheetV2 extends ARSActorSheetV2 {
         },
     };
 
+    _prepareTabs(group) {
+        const tabs = super._prepareTabs(group);
+        if (!game.user.isGM) {
+            // Remove the sell tab for non-GM users
+            delete tabs.details;
+        }
+        return tabs;
+    }
+
+    /** @inheritdoc */
+    _configureRenderParts(options) {
+        const parts = super._configureRenderParts(options);
+        if (!game.user.isGM) {
+            delete parts.details;
+        }
+        return parts;
+    }
+
     async close(options) {
         const apps = this.customer?.actor?.apps;
         if (apps) {
@@ -193,34 +211,36 @@ export class ARSMerchantSheetV2 extends ARSActorSheetV2 {
      */
     async _onRender(context, options) {
         await super._onRender(context, options);
-        const html = this.element instanceof HTMLElement ? this.element : this.element[0];
-        if (!html) return;
+        // const html = this.element instanceof HTMLElement ? this.element : this.element[0];
+        // if (!html) return;
+        const rootElement = this.element;
+
         // Modern DOM event listeners
-        html.querySelectorAll('.item-buy').forEach((el) =>
-            el.addEventListener('click', (event) => this._onBuyItemButtonClick(event))
-        );
-        html.querySelectorAll('.item-take').forEach((el) =>
-            el.addEventListener('click', (event) => this._onTakeItemButtonClick(event))
-        );
-        html.querySelectorAll('.item-remove').forEach((el) =>
-            el.addEventListener('click', (event) => this._onItemRemoveClick(event))
-        );
-        html.querySelectorAll('.item-sell').forEach((el) =>
-            el.addEventListener('click', (event) => this._onSellItemButtonClick(event))
-        );
-        html.querySelectorAll('.merchant-items .item-sellable').forEach((el) =>
-            el.addEventListener('click', (event) => this._onViewItem(event, 'merchant'))
-        );
-        html.querySelectorAll('.player-items .item-sellable').forEach((el) =>
-            el.addEventListener('click', (event) => this._onViewItem(event, 'customer'))
-        );
-        html.querySelectorAll('.item-quantity-control').forEach((el) =>
-            el.addEventListener('click', this.#setItemQuantity.bind(this))
-        );
+        rootElement
+            .querySelectorAll('.item-buy')
+            .forEach((el) => el.addEventListener('click', (event) => this._onBuyItemButtonClick(event)));
+        rootElement
+            .querySelectorAll('.item-take')
+            .forEach((el) => el.addEventListener('click', (event) => this._onTakeItemButtonClick(event)));
+        rootElement
+            .querySelectorAll('.item-remove')
+            .forEach((el) => el.addEventListener('click', (event) => this._onItemRemoveClick(event)));
+        rootElement
+            .querySelectorAll('.item-sell')
+            .forEach((el) => el.addEventListener('click', (event) => this._onSellItemButtonClick(event)));
+        rootElement
+            .querySelectorAll('.merchant-items .item-sellable')
+            .forEach((el) => el.addEventListener('click', (event) => this._onViewItem(event, 'merchant')));
+        rootElement
+            .querySelectorAll('.player-items .item-sellable')
+            .forEach((el) => el.addEventListener('click', (event) => this._onViewItem(event, 'customer')));
+        rootElement
+            .querySelectorAll('.item-quantity-control')
+            .forEach((el) => el.addEventListener('click', this.#setItemQuantity.bind(this)));
         // Setup dynamic add/remove for a market type list (buy or sell)
         const setupMarketTypeControls = (type) => {
-            const select = html.querySelector(`.item-type-select-${type}`);
-            const addBtn = html.querySelector(`.add-${type}-type`);
+            const select = rootElement.querySelector(`.item-type-select-${type}`);
+            const addBtn = rootElement.querySelector(`.add-${type}-type`);
             if (addBtn && select) {
                 addBtn.addEventListener('click', async () => {
                     const selected = select.value;
@@ -232,7 +252,7 @@ export class ARSMerchantSheetV2 extends ARSActorSheetV2 {
                     }
                 });
             }
-            html.querySelectorAll(`.remove-${type}-type`).forEach((btn) => {
+            rootElement.querySelectorAll(`.remove-${type}-type`).forEach((btn) => {
                 btn.addEventListener('click', async (ev) => {
                     const key = btn.closest('[data-key]')?.dataset.key;
                     const current = this.actor.system.market[`${type}Types`] || [];

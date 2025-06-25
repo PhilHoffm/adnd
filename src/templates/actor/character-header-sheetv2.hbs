@@ -13,7 +13,7 @@
                 data-type={{config.HELP.actor.character.type}} data-pack={{config.HELP.actor.character.pack}}
                 data-tooltip="Documentation: Character Sheet"><i class="{{config.HELP.actor.character.icon}} "></i></a>
             {{#if game.user.isGM}}
-                <a class="clone-button name-action-btn"><i title="{{localize ARS.cloneActorToOther}}"
+                <a class="clone-button name-action-btn" title="{{localize 'ARS.sheet.actor.cloneToCharacter'}}"><i
                         class="clone-covert-actor fa-solid fa-dna"></i></a>
             {{/if}}
         </div>

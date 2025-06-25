@@ -360,8 +360,8 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
                 dragSelector: config.dragSelector,
                 dropSelector: config.dropSelector,
                 permissions: {
-                    dragstart: () => game.user?.isGM || this.item.isOwner,
-                    drop: () => game.user?.isGM || this.item.isOwner,
+                    dragstart: () => this.actor.isOwner,
+                    drop: () => this.actor.isOwner,
                 },
                 callbacks: {
                     drop: onDropAction.bind(this.actor),
