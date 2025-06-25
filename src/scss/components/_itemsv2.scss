@@ -1,4 +1,44 @@
 .item-sheetv2-content {
+    // [data-application-part='description'] {
+    //     padding: 0;
+
+    //     &.active {
+    //         display: flex;
+    //         flex-direction: column;
+
+    //         .tab.description {
+    //             display: flex;
+    //             flex-direction: column;
+    //             flex-grow: 1;
+    //             min-height: 0; /* Flexbox sizing fix */
+    //         }
+
+    //         .item-description-text {
+    //             display: flex;
+    //             flex-direction: column;
+    //             flex-grow: 1;
+    //             min-height: 0; /* Flexbox sizing fix */
+    //             gap: 0.5rem;
+    //             padding: 0.5rem;
+    //         }
+
+    //         .prosemirror {
+    //             flex: 1; /* Grow to fill remaining space */
+    //             display: flex;
+    //             flex-direction: column;
+    //             min-height: 300px;
+    //             border: 1px solid var(--color-border-light-tertiary);
+    //             border-radius: 3px;
+
+    //             .editor-content {
+    //                 flex: 1;
+    //                 overflow-y: auto;
+    //                 padding: 4px;
+    //             }
+    //         }
+    //     }
+    // }
+
     [data-application-part='description'],
     [data-application-part='attributes'],
     [data-application-part='actions'],
@@ -190,10 +230,23 @@
     }
     .item-description-text {
         height: 100%;
+        overflow-y: visible;
         .editor.prosemirror.inactive {
-            min-height: 300px;
+            min-height: 200px;
             .editor-content {
-                min-height: 300px;
+                min-height: 200px;
+            }
+        }
+        .hasDescription > .editor.prosemirror.inactive {
+            min-height: 500px;
+            .editor-content {
+                min-height: 500px;
+            }
+        }
+        .dmonly > .editor.prosemirror.inactive {
+            min-height: 200px;
+            .editor-content {
+                min-height: 200px;
             }
         }
     }

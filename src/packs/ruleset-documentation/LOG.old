@@ -1,3 +1,7 @@
-2025/06/24-17:12:01.008 f6b4 Recovering log #4679
-2025/06/24-17:12:01.151 f6b4 Delete type=0 #4679
-2025/06/24-17:12:01.151 f6b4 Delete type=3 #4678
+2025/06/25-11:00:54.342 599c Recovering log #4683
+2025/06/25-11:00:54.412 599c Delete type=0 #4683
+2025/06/25-11:00:54.412 599c Delete type=3 #4682
+2025/06/25-11:14:34.880 59fc Level-0 table #4687: started
+2025/06/25-11:14:34.880 59fc Level-0 table #4687: 0 bytes OK
+2025/06/25-11:14:34.933 59fc Delete type=0 #4685
+2025/06/25-11:14:35.017 59fc Manual compaction at level-0 from '!folders!U2Ldt7aJweDVZVtI' @ 72057594037927935 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)

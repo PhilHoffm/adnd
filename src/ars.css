@@ -2624,12 +2624,25 @@ a.item-control.item-create {
 }
 .item-sheetv2-content .item-description-text {
   height: 100%;
+  overflow-y: visible;
 }
 .item-sheetv2-content .item-description-text .editor.prosemirror.inactive {
-  min-height: 300px;
+  min-height: 200px;
 }
 .item-sheetv2-content .item-description-text .editor.prosemirror.inactive .editor-content {
-  min-height: 300px;
+  min-height: 200px;
+}
+.item-sheetv2-content .item-description-text .hasDescription > .editor.prosemirror.inactive {
+  min-height: 500px;
+}
+.item-sheetv2-content .item-description-text .hasDescription > .editor.prosemirror.inactive .editor-content {
+  min-height: 500px;
+}
+.item-sheetv2-content .item-description-text .dmonly > .editor.prosemirror.inactive {
+  min-height: 200px;
+}
+.item-sheetv2-content .item-description-text .dmonly > .editor.prosemirror.inactive .editor-content {
+  min-height: 200px;
 }
 
 .npc .npc-sheet-header {

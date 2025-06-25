@@ -2,11 +2,19 @@
 <div class="tab description sheetv2-tab {{tabs.description.cssClass}}" data-group="{{tabs.description.group}}"
     data-tab="description">
     <div class="item-description-text">
-        {{formInput @root.descriptionField enriched=descriptionHTML value=system.description name="system.description" toggled=true disabled=(not @root.editable)}}
-        {{#includes item.type 'race||background||class||ability||skill||proficiency||bundle||encounter||currency'}}
-            {{#if isGM}}
-                {{formInput @root.dmonlyField enriched=dmonlyHTML value=system.dmonlytext name="system.dmonlytext" toggled=true disabled=(not @root.editable)}}
-            {{/if}}
+        <div class="{{#if item.hasDescription}}hasDescription{{else}}noDescription{{/if}}">
+            <div class="general-header">{{ localize 'ARS.description' }}</div>
+            {{formInput @root.descriptionField enriched=descriptionHTML value=system.description name="system.description" toggled=true disabled=(not @root.editable)}}
+        </div>
+        {{#includes item.type 'spell||race||background||class||ability||skill||proficiency||bundle||encounter||currency'}}
+            {{!-- dont need dmonly text for these --}}
+            {{else}}
+                {{#if isGM}}
+                    <div class="dmonly">
+                        <div class="general-header">{{ localize 'ARS.dmdescription' }}</div>
+                        {{formInput @root.dmonlyField enriched=dmonlyHTML value=system.dmonlytext name="system.dmonlytext" toggled=true disabled=(not @root.editable)}}
+                    </div>
+                {{/if}}
         {{/includes}}
     </div>
 </div>
