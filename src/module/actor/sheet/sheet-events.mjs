@@ -1,3 +1,21 @@
+/**
+ * @file This script is dedicated to managing all event listeners and handlers
+ * for the ARSActorSheetV2. It serves as the central hub for user interactions
+ * with an actor's character sheet.
+ *
+ * The primary export, `registerSheetEvents`, orchestrates the attachment of
+ * various event handlers to the sheet's HTML elements. These handlers manage a
+ * wide array of functionalities including, but not limited to:
+ * - Ability, skill, and saving throw checks.
+ * - Item and action management (creation, deletion, rolling).
+ * - Psionics and magic systems interactions.
+ * - Character progression (experience application, leveling).
+ * - Inventory management and UI interactions (collapsible sections, drag-and-drop).
+ *
+ * The script is structured to differentiate between events available to all users
+ * and those restricted to owners of the actor, ensuring proper permissions are
+ * respected.
+ */
 import * as utilitiesManager from '../../utilities.js';
 import * as dialogManager from '../../dialog.js';
 import { ARSDice } from '../../dice/dice.js';
@@ -726,18 +744,23 @@ export async function handleCurrencyCopy(sheet, currency) {
 }
 
 export async function onDragItemStart(sheet, event) {
-    console.log('sheet-events.mjs onDragItemStart', { sheet, event });
+    debug.log('sheet-events.mjs onDragItemStart', { sheet, event });
     const rootAttr = event.currentTarget.getAttribute('root');
     const element = event.currentTarget;
     const li = element.closest('li');
     const itemId = li.dataset.id;
     const itemUuid = li.dataset.uuid;
-    const type = li.dataset?.type ?? 'Item';
+    let type = li.dataset?.type ?? 'Item';
     const owned = li.dataset?.owned === 'true' || false;
     const loot = li.dataset?.loot === 'true' || false;
     const controlType = li.dataset.controlType;
     const index = li.dataset.index;
     const level = li.dataset.level;
+
+    // if we dont do this type could be "weapon" or "spell" etc... we just want "Item" for those.
+    if (type !== 'Actor' && type !== 'ActiveEffect') {
+        type = 'Item';
+    }
 
     if (itemUuid) {
         const actor = sheet.actor;

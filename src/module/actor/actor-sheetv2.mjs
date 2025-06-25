@@ -686,49 +686,12 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
     }
 
     /**
-     * Handles the beginning of a drag operation on items
-     * @param {DragEvent} event - The drag event
-     * @param {HTMLElement} target - The target element being dragged
-     * @private
-     */
-    _onDragStart(event, target) {
-        console.log('ARSActorSheetV2', '_onDragStart', { event, target });
-
-        // Get item information from the target
-        const itemId = target.dataset.itemId;
-        const item = this.actor.items.get(itemId);
-
-        if (!item) return;
-
-        // Create a structured data format for the drag operation
-        const dragData = {
-            type: 'Item',
-            uuid: item.uuid,
-            id: item.id,
-            actorId: this.actor.id,
-            actorUuid: this.actor.uuid,
-            tokenId: this.actor?.token?.id || null,
-            sceneId: this.actor?.token?.parent?.id || null,
-            data: item.toObject(),
-        };
-
-        // Set data transfer with proper format
-        event.dataTransfer.setData('text/plain', JSON.stringify(dragData));
-
-        // Create a drag preview for better UX
-        const dragImage = new Image();
-        dragImage.src = item.img;
-        dragImage.width = 32;
-        event.dataTransfer.setDragImage(dragImage, 16, 16);
-    }
-    /**
      * Handle dropping of an item onto the actor sheet
      * @param {DragEvent} event - The drop event
      * @private
      */
-
     async _onDrop(event) {
-        console.log('ARSActorSheetV2', '_onDrop', { event });
+        console.log('ARSActorSheetV2 _onDrop', { event });
 
         if (await onDropAction.bind(this.actor)(event, true)) {
             return true; // If the drop was handled by an action, exit early
