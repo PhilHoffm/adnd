@@ -726,12 +726,13 @@ export async function handleCurrencyCopy(sheet, currency) {
 }
 
 export async function onDragItemStart(sheet, event) {
+    console.log('sheet-events.mjs onDragItemStart', { sheet, event });
     const rootAttr = event.currentTarget.getAttribute('root');
     const element = event.currentTarget;
     const li = element.closest('li');
     const itemId = li.dataset.id;
     const itemUuid = li.dataset.uuid;
-    const type = li.dataset.type;
+    const type = li.dataset?.type ?? 'Item';
     const owned = li.dataset?.owned === 'true' || false;
     const loot = li.dataset?.loot === 'true' || false;
     const controlType = li.dataset.controlType;
@@ -742,7 +743,7 @@ export async function onDragItemStart(sheet, event) {
         const actor = sheet.actor;
         const itemSource = await fromUuid(itemUuid);
         const itemData = {
-            type: 'Item',
+            type,
             id: itemSource.id,
             uuid: itemSource.uuid,
             loot: loot,

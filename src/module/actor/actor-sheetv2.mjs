@@ -692,7 +692,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
      * @private
      */
     _onDragStart(event, target) {
-        debug.log('ARSActorSheetV2', '_onDragStart', { event, target });
+        console.log('ARSActorSheetV2', '_onDragStart', { event, target });
 
         // Get item information from the target
         const itemId = target.dataset.itemId;
@@ -734,27 +734,21 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
             return true; // If the drop was handled by an action, exit early
         }
 
-        try {
-            // Get the dropped data
-            const data = JSON.parse(event.dataTransfer.getData('text/plain'));
-            let dropSource = undefined;
-            if (data.uuid) {
-                dropSource = await fromUuid(data.uuid);
-            }
-            // Handle different drop types
-            switch (data.type) {
-                case 'Item':
-                    return this._handleItemDrop(event, data, dropSource);
-                case 'Memorization':
-                    return this._handleMemorizationDrop(event, data, dropSource);
-                case 'ActiveEffect':
-                    return this._handleEffectDrop(event, data, dropSource);
-                default:
-                    return super._onDrop(event); // Fallback to default handling for other types
-            }
-        } catch (err) {
-            console.error('Error handling drop event:', err);
-            return super._onDrop(event);
+        return super._onDrop(event);
+    }
+
+    /** @override **/
+    async _onDropDocument(event, document) {
+        switch (document.documentName) {
+            case 'ActiveEffect':
+                return this._onDropActiveEffect(event, /** @type ActiveEffect */ document);
+            case 'Actor':
+                return this._onDropActor(event, /** @type Actor */ document);
+            case 'Item':
+                return this._handleItemDrop(event, document);
+            // return this._onDropItem(event, /** @type Item */ document);
+            case 'Folder':
+                return this._onDropFolder(event, /** @type Folder */ document);
         }
     }
 
@@ -769,15 +763,8 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
      * @returns {Promise<Boolean>} - True if the operation was successful, false otherwise
      * @private
      */
-    async _handleItemDrop(event, data, dropSource) {
-        console.log('ARSActorSheetV2', '_handleItemDrop', { data });
-
-        // Get the item from the data
-        const item = await Item.fromDropData(data);
-        if (!item) {
-            ui.notifications.error('No valid item in drop data');
-            return false;
-        }
+    async _handleItemDrop(event, document) {
+        console.log('ARSActorSheetV2', '_handleItemDrop', { document });
 
         // Determine drop target information
         let targetContainer = null;
@@ -785,13 +772,12 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         // Process sibling items and drop target
 
         // Filter out the source item from siblings list if it's being moved
-        const siblings = dropSource ? this.actor.items.filter((i) => i.id !== dropSource.id) : [];
+        const siblings = document ? this.actor.items.filter((i) => i.id !== document.id) : [];
 
         // Find the DOM element that received the drop
-        // Find the DOM element that received the drop
         const dropTarget = event.target.closest('[data-item-id]');
-        const inventoryList = event.target.closest('.item-list.inventory');
-        const isDropOutsideItems = inventoryList && !dropTarget;
+        // const inventoryList = event.target.closest('.item-list.inventory');
+        // const isDropOutsideItems = inventoryList && !dropTarget;
 
         // Extract the target item ID from the DOM element
         const targetId = dropTarget?.dataset.itemId || null;
@@ -802,65 +788,31 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         if (target?.type == 'container') targetContainer = this.actor.items.get(target.id);
 
         // Determine if we're moving an item within the same actor or from elsewhere
-        const isSameActor = data.actorId === this.actor.id;
-
-        const sourceId = data?.uuid ? data.uuid : data?.id;
-        const sourceItem = sourceId ? await fromUuid(sourceId) : undefined;
+        const isSameActor = this.actor.uuid === document.parent?.uuid;
         // Handle internal inventory management
         if (isSameActor) {
             // Internal inventory reorganization
             if (targetContainer) {
                 // Move an existing item into a container
-                if (sourceItem) {
-                    return this._moveItemToContainer(sourceItem, targetContainer);
+                if (document) {
+                    return this._moveItemToContainer(document, targetContainer);
                 }
-            } else if (isDropOutsideItems) {
-                // Handle drop outside any specific item but within inventory area
-                if (sourceItem) {
-                    // Determine if it should go to top or bottom based on drop position
-                    const inventoryRect = inventoryList.getBoundingClientRect();
-                    const dropY = event.clientY;
-                    const midPoint = inventoryRect.top + inventoryRect.height / 2;
-
-                    // Get all sortable items
-                    const sortableItems = this.actor.items.filter((i) => !i.containedIn);
-
-                    if (dropY < midPoint) {
-                        // Drop in top half - place at the beginning
-                        return this.actor.updateEmbeddedDocuments('Item', [
-                            {
-                                _id: sourceItem.id,
-                                sort: Math.min(...sortableItems.map((i) => i.sort)) - 10,
-                            },
-                        ]);
-                    } else {
-                        // Drop in bottom half - place at the end
-                        return this.actor.updateEmbeddedDocuments('Item', [
-                            {
-                                _id: sourceItem.id,
-                                sort: Math.max(...sortableItems.map((i) => i.sort)) + 10,
-                            },
-                        ]);
-                    }
-                }
-            } else {
+            } else if (target && document.containedIn == target.containedIn) {
+                // move a item within a container
+                return this.actor.updateEmbeddedDocuments('Item', [
+                    {
+                        _id: document.id,
+                        sort: target.sort - 1,
+                    },
+                ]);
+            } else if (document && document.containedIn) {
                 // Move an item from a container to the main inventory
-                const sourceItem = this.actor.items.get(data.id);
-                if (sourceItem && sourceItem.containedIn) {
-                    return this._moveItemFromContainer(sourceItem);
-                } else if (target && sourceItem.id !== target.id) {
-                    // Reorder items within the inventory (place sourceItem before target)
-                    return this.actor.updateEmbeddedDocuments('Item', [
-                        {
-                            _id: sourceItem.id,
-                            sort: target.sort - 1, // Position just before the target
-                        },
-                    ]);
-                }
+                // const sourceItem = this.actor.items.get(data.id);
+                return this._moveItemFromContainer(document);
             }
-        } else if (sourceItem) {
-            // If we have a source item but no target container, create a new item in the inventory
-            return this._createItemInInventory(sourceItem);
+        } else if (document) {
+            // If we have a document item but no target container, create a new item in the inventory
+            return this._onDropItem(event, document);
         }
     }
     /**

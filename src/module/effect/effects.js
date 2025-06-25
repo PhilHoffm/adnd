@@ -631,8 +631,8 @@ export async function onManageActiveEffect(event, owner) {
     event.stopImmediatePropagation();
     const a = event.currentTarget;
     const li = a.closest('li');
-    const Uuid = li.dataset.effectUuid;
-    const Id = li.dataset.effectId;
+    const Uuid = li.dataset.uuid;
+    const Id = li.dataset.id;
     let effect = owner.effects.get(Id) ?? null;
     if (!effect && Uuid) effect = (await fromUuid(Uuid)) || null;
 

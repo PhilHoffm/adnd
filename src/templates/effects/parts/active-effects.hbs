@@ -20,8 +20,8 @@
                 {{#if effect.isVisible}}
                     {{#if effect.canSee}}
 
-                        <li class="item effect info-item flexrow" data-effect-id="{{effect.id}}" data-id="{{effect.id}}"
-                            data-effect-uuid="{{effect.uuid}}">
+                        <li class="item effect info-item flexrow" data-id="{{effect.id}}" data-type="ActiveEffect"
+                            data-uuid="{{effect.uuid}}">
                             <img class="item-image" src="{{effect.img}}" />
                             <div class="item-name effect-name flexrow">
                                 <div class="text-trunc">{{localize effect.name}}</div>
