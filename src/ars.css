@@ -2645,6 +2645,22 @@ a.item-control.item-create {
   min-height: 200px;
 }
 
+.class-features-major > textarea,
+.class-features-minor > textarea {
+  resize: none;
+  overflow-wrap: break-word;
+  width: 100%;
+  min-height: 36px;
+  padding: 5px;
+  box-sizing: border-box;
+  border: 1px solid var(--input-border-color);
+  border-radius: 3px;
+  background-color: var(--input-background-color);
+  color: var(--input-text-color);
+  font-family: var(--font-primary);
+  font-size: var(--font-size-14);
+}
+
 .npc .npc-sheet-header {
   flex: 0 0 64px;
   overflow: hidden;
@@ -7112,16 +7128,7 @@ button.chatCard-button.bulk {
 .npc th,
 .npc td {
   padding: 1px;
-}
-.character table .table-headers,
-.character tr .table-headers,
-.character th .table-headers,
-.character td .table-headers,
-.npc table .table-headers,
-.npc tr .table-headers,
-.npc th .table-headers,
-.npc td .table-headers {
-  background: transparent;
+  align-content: center;
 }
 
 .table-results > li.flexrow {
@@ -7149,6 +7156,11 @@ button.chatCard-button.bulk {
   margin: 0 0.2em 0 0;
   padding: 0 0.3em;
   box-sizing: border-box;
+}
+
+.roll-table-sheet table th,
+.roll-table-sheet table td {
+  align-content: center;
 }
 
 .directory-list.plain {

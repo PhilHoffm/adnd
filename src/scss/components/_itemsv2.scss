@@ -251,3 +251,20 @@
         }
     }
 }
+.class-features-major > textarea,
+.class-features-minor > textarea {
+    // field-sizing: content;
+    resize: none;
+    overflow-wrap: break-word; 
+    width: 100%;
+    min-height: 36px; // To match standard input height
+    padding: 5px;
+    box-sizing: border-box;
+    // Basic styling to match Foundry inputs
+    border: 1px solid var(--input-border-color);
+    border-radius: 3px;
+    background-color: var(--input-background-color);
+    color: var(--input-text-color);
+    font-family: var(--font-primary);
+    font-size: var(--font-size-14);
+}
