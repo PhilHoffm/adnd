@@ -2649,7 +2649,8 @@ a.item-control.item-create {
 .class-features-minor > textarea {
   resize: none;
   overflow-wrap: break-word;
-  width: 100%;
+  overflow-y: hidden;
+  width: 99%;
   min-height: 36px;
   padding: 5px;
   box-sizing: border-box;

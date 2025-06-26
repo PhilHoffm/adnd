@@ -253,10 +253,10 @@
 }
 .class-features-major > textarea,
 .class-features-minor > textarea {
-    // field-sizing: content;
     resize: none;
-    overflow-wrap: break-word; 
-    width: 100%;
+    overflow-wrap: break-word;
+    overflow-y: hidden;
+    width: 99%;
     min-height: 36px; // To match standard input height
     padding: 5px;
     box-sizing: border-box;
