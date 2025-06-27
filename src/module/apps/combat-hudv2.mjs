@@ -64,7 +64,7 @@ export class ARSCombatHUD extends HandlebarsApplicationMixin(ApplicationV2) {
      * @type {object}
      */
     static PARTS = {
-        body: { template: 'systems/ars/templates/apps/combat-hud-miniV2.hbs' },
+        body: { template: 'systems/ars/templates/apps/combat-hud-miniv2.hbs' },
         footer: { template: 'templates/generic/form-footer.hbs' },
     };
 
