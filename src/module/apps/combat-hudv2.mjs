@@ -68,15 +68,7 @@ export class ARSCombatHUD extends HandlebarsApplicationMixin(ApplicationV2) {
         footer: { template: 'templates/generic/form-footer.hbs' },
     };
 
-    /**
-     * Get the unique ID for this HUD instance.
-     * @returns {string}
-     */
-    // get id() {
-    //     return `ars-combat-hud-v2-${this.token.id}`;
-    // }
-
-    /**
+     /**
      * Get the display title for the HUD window.
      * @returns {string}
      */
