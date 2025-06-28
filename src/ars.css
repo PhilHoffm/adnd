@@ -6055,6 +6055,7 @@ button.inline-control[data-action=createItem]:hover {
 .npc-sheetv2 .item-list-controls .item-take,
 .lootable-sheetv2 .item-list-controls .item-take {
   align-content: center;
+  margin-right: 5px;
 }
 
 .character-sheetv2 [data-application-part=combatheader],

@@ -227,10 +227,14 @@ export class ARSLootableSheetV2 extends ARSActorSheetV2 {
             return;
         }
 
+        if (item.system.quantity <= 1) {
+            ui.notifications.info(`You cannot split ${item.name} because it has a quantity of 1 or less.`);
+            return;
+        }
         if (
             await dialogManager.confirm(
-                'Split Item Amongst Party',
-                `Are you sure you want to split ${item.name} with the party?`
+                `Are you sure you want to split ${item.name} with the party?`,
+                'Split Item Amongst Party'
             )
         ) {
             // this needs to run as GM
