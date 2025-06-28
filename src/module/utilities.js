@@ -241,6 +241,87 @@ async function runGMCommand(data) {
         //         game.party.shareLootedCoins(sourceToken);
         //     }
         //     break;
+        case 'partySplitLootableItemsWithParty':
+            const item = fromUuidSync(targetItemUuid);
+            if (item) {
+                function _chatMessageHelper(actor, messageText, itemData) {
+                    const msg = chatMessage(
+                        ChatMessage.getSpeaker({ actor: actor }),
+                        `Aquired Item`,
+                        messageText,
+                        itemData.img,
+                        {
+                            flags: {
+                                world: {
+                                    item: {
+                                        itemData,
+                                    },
+                                    details: {
+                                        looted: true,
+                                        split: true,
+                                    },
+                                },
+                            },
+                            // rollMode: game.user.isGM ? 'selfroll' : '',
+                        }
+                    );
+                }
+                const partyMembers = game.party.getMembers();
+                const partyCount = partyMembers.length;
+                const itemQuantity = item.system.quantity;
+
+                // Calculate how many members can receive items
+                const splitQuantity = Math.floor(itemQuantity / partyCount);
+                const remainder = itemQuantity % partyCount;
+
+                // If there's at least 1 item per person
+                if (splitQuantity > 0) {
+                    // Standard distribution - everyone gets at least one
+                    for (let i = 0; i < partyMembers.length; i++) {
+                        const memberData = partyMembers[i];
+                        const member = await fromUuid(memberData.uuid);
+                        const newItemData = foundry.utils.duplicate(item.toObject());
+                        newItemData.system.quantity = splitQuantity;
+
+                        // Add remainder to the last member
+                        if (remainder > 0 && i === partyMembers.length - 1) {
+                            newItemData.system.quantity += remainder;
+                        }
+
+                        let messageText = `
+                            <div>From Split: ${newItemData.system.quantity}x ${newItemData.name}</div>
+                        `;
+                        await member.createEmbeddedDocuments('Item', [newItemData], { skipCombine: true });
+                        _chatMessageHelper(member, messageText, newItemData);
+                    }
+                } else {
+                    // Not enough items for everyone - only distribute to some members
+                    const membersToReceive = Math.min(itemQuantity, partyCount);
+
+                    for (let i = 0; i < membersToReceive; i++) {
+                        const memberData = partyMembers[i];
+                        const member = await fromUuid(memberData.uuid);
+                        const newItemData = foundry.utils.duplicate(item.toObject());
+
+                        // Each person gets 1 item, with remainder to the last person
+                        if (i === membersToReceive - 1) {
+                            // If this is the last receiving member, they get 1 + any remainder
+                            newItemData.system.quantity = 1 + (itemQuantity - membersToReceive);
+                        } else {
+                            newItemData.system.quantity = 1;
+                        }
+
+                        let messageText = `
+                            <div>From Split: ${newItemData.system.quantity}x ${newItemData.name}</div>
+                        `;
+                        await member.createEmbeddedDocuments('Item', [newItemData], { skipCombine: true });
+                        _chatMessageHelper(member, messageText, newItemData);
+                    }
+                }
+
+                await sourceActor.deleteEmbeddedDocuments('Item', [item.id]);
+            }
+            break;
 
         default:
             console.log('utilities.js processGMCommand Unknown asGM/runGMCommand request ', data.operation, { data });

@@ -14,6 +14,9 @@ export const preloadTemplates = async function () {
         'systems/ars/templates/actor/parts/save-blockv2.hbs',
         'systems/ars/templates/actor/parts/inventoryList-Sorted-block.hbs',
         'systems/ars/templates/actor/parts/inventoryList-item.hbs',
+        // lootable inventory item
+        'systems/ars/templates/actor/parts/lootable-inventoryItemv2.hbs',
+        'systems/ars/templates/actor/parts/lootable-inventoryListv2.hbs',
 
         'systems/ars/templates/actor/parts/weaponlist-block.hbs',
         'systems/ars/templates/actor/parts/weaponlist-block-mini.hbs',
@@ -42,8 +45,6 @@ export const preloadTemplates = async function () {
         'systems/ars/templates/actor/tabs/tab-spells.hbs',
         'systems/ars/templates/actor/tabs/tab-psionics.hbs', // #psionic
         'systems/ars/templates/actor/tabs/tab-buildtools.hbs',
-
-        
 
         'systems/ars/templates/actor/parts/actions-block-list.hbs',
         'systems/ars/templates/actor/parts/actions-block-inventory.hbs',

@@ -18,4 +18,16 @@
             flex-shrink: 1;
         }
     }
+
+    //lootable inventory controls
+    .item-list-controls {
+        flex: 0 0 53px;
+        flex-grow: 0;
+        flex-shrink: 0;
+        text-align: right;
+        align-content: center;
+        .item-take {
+            align-content: center;
+        }
+    }
 }

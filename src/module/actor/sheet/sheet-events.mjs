@@ -861,7 +861,6 @@ export async function handleCurrencyCopy(sheet, currency) {
  * @param {DragEvent} event - The drag start event.
  */
 export async function onDragItemStart(sheet, event) {
-    debug.log('sheet-events.mjs onDragItemStart', { sheet, event });
     const rootAttr = event.currentTarget.getAttribute('root');
     const element = event.currentTarget;
     const li = element.closest('li');

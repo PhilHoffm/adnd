@@ -573,6 +573,7 @@
             "spell": "Spells",
             "weapon": "Weapons"
         },
+        "items": "Items",
         "item-browser": "Item Browser",
         "itemattributes": "Item Attributes",
         "item-level-help": "Level applied if item produces spells or similar features",
@@ -846,6 +847,7 @@
                 "merchantSheet": "Merchant Sheet",
                 "merchant": "Merchant",
                 "spells": "Spells",
+                "takeItem": "Take Item",
                 "effects": "Effects",
                 "items": "Gear",
                 "proficiencies": "Proficiencies",
@@ -859,6 +861,7 @@
                 "description": "Description",
                 "encounter": "Encounter",
                 "psionics": "Psionics",
+                "splitItem": "Split Item",
                 "tooltip": {
                     "advancement": "Advancement Details",
                     "armor": "Armor Details",
@@ -874,6 +877,8 @@
                     "combat": "Actions",
                     "encounter": "Encounters",
                     "race": "Race Details",
+                    "splitItems": "Split item with Party Members",
+                    "takeItem": "Take Item",
                     "spells": "Spells",
                     "spell": "Spell Details",
                     "skill": "Skill Details",

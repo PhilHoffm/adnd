@@ -135,9 +135,17 @@ export class ARSLootableSheetV2 extends ARSActorSheetV2 {
      */
     async _onRender(context, options) {
         await super._onRender(context, options);
-        const html = this.element instanceof HTMLElement ? this.element : this.element[0];
-        if (!html) return;
         // Add lootable-specific event listeners here if needed
+        const rootElement = this.element;
+
+        // Bind the takeLootableItem event to the item-take buttons
+        rootElement.querySelectorAll('.item-take').forEach((button) => {
+            button.addEventListener('click', (event) => this.takeLootableItem(event));
+        });
+
+        rootElement.querySelectorAll('.item-split').forEach((button) => {
+            button.addEventListener('click', (event) => this.splitLootableItemsWithParty(event));
+        });
     }
 
     /**
@@ -146,5 +154,92 @@ export class ARSLootableSheetV2 extends ARSActorSheetV2 {
      */
     get canLoot() {
         return this.actor.isLootable && !this.actor.isOwner;
+    }
+
+    //** get actor to place item on */
+    _getTargetOfItem() {
+        const token = canvas.tokens.controlled?.[0];
+        let actor = game.user.character;
+        // console.log("item-browser.js _getTargetOfItem", { token, actor })
+        if (token && token.isOwner) {
+            actor = token.actor;
+        }
+        return actor;
+    }
+
+    async takeLootableItem(event) {
+        event.preventDefault();
+        // const itemId = event.currentTarget.closest('.item').dataset.id;
+        const li = event.currentTarget.closest('.item');
+        const itemId = li.dataset.id;
+        const item = this.actor.items.get(itemId);
+        if (!item) {
+            console.warn(`Item with ID ${itemId} not found in actor ${this.actor.name}`);
+            return;
+        }
+
+        const targetActor = this._getTargetOfItem();
+        // Proceed with taking the item
+
+        if (targetActor) {
+            const count = await utilitiesManager.purchaseItem(targetActor, item, false, item.cost, item.system.quantity);
+            if (count) {
+                this.#reduceQuantity(item, count, true);
+            }
+        }
+    }
+    async #reduceQuantity(item, count, deleteEmpty = true) {
+        if (item.system.quantity != -1) {
+            let newTotal = item.system.quantity - count;
+            if (newTotal > 0 || (newTotal <= 0 && !deleteEmpty)) {
+                const update = { 'system.quantity': newTotal };
+                await utilitiesManager.runAsGM({
+                    sourceFunction: 'actor-sheet-lootablev2.mjs #reduceQuantity',
+                    operation: 'itemUpdate',
+                    user: game.user.id,
+                    targetTokenId: item.actor.getToken()?.id,
+                    targetActorId: item.actor.id,
+                    targetActorUuid: item.actor.uuid,
+                    targetItemId: item.id,
+                    update,
+                });
+            } else if (deleteEmpty) {
+                await utilitiesManager.runAsGM({
+                    sourceFunction: 'actor-sheet-lootablev2.mjs #reduceQuantity',
+                    operation: 'deleteEmbeddedDocuments',
+                    user: game.user.id,
+                    targetTokenId: item.actor.getToken()?.id,
+                    targetActorId: item.actor.id,
+                    targetActorUuid: item.actor.uuid,
+                    targetItemId: item.id,
+                });
+            }
+        }
+    }
+
+    async splitLootableItemsWithParty(event) {
+        event.preventDefault();
+        const li = event.currentTarget.closest('.item');
+        const itemId = li.dataset.id;
+        const item = this.actor.items.get(itemId);
+        if (!item) {
+            console.warn(`Item with ID ${itemId} not found in actor ${this.actor.name}`);
+            return;
+        }
+
+        if (
+            await dialogManager.confirm(
+                'Split Item Amongst Party',
+                `Are you sure you want to split ${item.name} with the party?`
+            )
+        ) {
+            // this needs to run as GM
+            utilitiesManager.runAsGM({
+                sourceFunction: 'actor-sheet-lootablev2.mjs splitLootableItemsWithParty',
+                operation: 'partySplitLootableItemsWithParty',
+                sourceActorUuid: this.actor.uuid,
+                sourceItem: item.uuid,
+            });
+        }
     }
 }

@@ -9,7 +9,11 @@
     {{/if}}
 
     <div class="grouping-border">
-        {{> "systems/ars/templates/actor/parts/inventoryList-Sorted-block.hbs" looting=true}}
+        {{#if isGM}}
+            {{> "systems/ars/templates/actor/parts/inventoryList-Sorted-block.hbs" looting=true}}
+        {{else }}
+            {{> "systems/ars/templates/actor/parts/lootable-inventoryListv2.hbs" looting=true}}
+        {{/if}}
     </div>
 
     <div class="grouping-border">

@@ -79,11 +79,6 @@
                 </div>
 
                 {{#each (lookup @root.filters @root.filters.type) as |search field|}}
-                    {{log "item-browser.hbs item" item}}
-                    {{log "item-browser.hbs search" search}}
-                    {{log "item-browser.hbs field" field}}
-
-
                     <div class="item-filter-value item-filter-{{removedots field}}">
                         <div class="text-trunc" data-tooltip="{{getproperty item.system field}}">
                             {{#if (eq field 'attributes.type')}}

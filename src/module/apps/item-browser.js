@@ -393,7 +393,6 @@ export class ARSItemBrowser extends Application {
         let item;
         if (pack) {
             console.log('item-browser.js _itemAquire 1', { pack, itemId });
-            // item = await game.packs.get(pack).get(itemId);
             // after some period of time the "loaded" packs for remote users don't show any longer, this forces it.
             item = await game.packs.get(pack).getDocument(itemId);
         } else {

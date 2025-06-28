@@ -1,0 +1,29 @@
+{{log "lootable-inventoryListv2.hbs this" this}}
+
+{{!-- inventory header --}}
+<div class="general-header">{{ localize "ARS.items" }}</div>
+
+{{!-- inventory list --}}
+<div class="item-list inventory info-helper-enabled" data-info-type="item">
+    <div class="general-subheader flexrow">
+        <div class="short-field"></div>
+        <div class="item-name-details flexrow">
+            <div>
+                <div class="item-name">{{localize "ARS.name"}}</div>
+            </div>
+        </div>
+        <div class="medium-field"><i class="fas fa-hashtag"></i></div>
+        <div class="medium-field"><i class="fas fa-weight-hanging"></i></div>
+        <div class="item-context-controls">
+            <i class='fa fa-gears'></i>
+        </div>
+    </div>
+
+    {{#each actor.inventoryItems as |item id|}}
+        {{#if item.containedIn}}
+        {{else}}
+            {{> "systems/ars/templates/actor/parts/lootable-inventoryItemv2.hbs" looting=../looting isGM=@root.isGM item=item
+        config=@root.config}}
+        {{/if}}
+    {{/each}}
+</div>
