@@ -228,23 +228,42 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
      */
     async _onRender(context, options) {
         await super._onRender(context, options);
-        const html = $(this.element);
+        const rootElement = this.element;
 
         if (this.actor.isOwner) {
-            html.find('.saves-recalculate').click((event) => this._recalculateSaves(event));
-            html.find('.npc-thaco-calculate').click((event) => this._calculateTHACO(event));
-
-            html.find('.createspelllist-button').click((event) => this._createNPCSpellList(event));
-            html.find('.createactions-button').click((event) => this._createNPCActionList(event));
-            html.find('.build-spellbook-from-memorized').click((event) => {
-                utilitiesManager.buildSpellbookFromActorMemorizations(this.actor);
+            rootElement.querySelectorAll('.saves-recalculate').forEach((element) => {
+                element.addEventListener('click', (event) => this._recalculateSaves(event));
             });
-            // html.find('.generate-random-name').click((event) => {
-            //     const element = event.currentTarget;
-            //     const tokenId = element.getAttribute('data-token-uuid');
-            //     utilitiesManager.generateRandomName(this.actor, tokenId);
+
+            rootElement.querySelectorAll('.npc-thaco-calculate').forEach((element) => {
+                element.addEventListener('click', (event) => this._calculateTHACO(event));
+            });
+
+            rootElement.querySelectorAll('.createspelllist-button').forEach((element) => {
+                element.addEventListener('click', (event) => this._createNPCSpellList(event));
+            });
+
+            rootElement.querySelectorAll('.createactions-button').forEach((element) => {
+                element.addEventListener('click', (event) => this._createNPCActionList(event));
+            });
+
+            rootElement.querySelectorAll('.build-spellbook-from-memorized').forEach((element) => {
+                element.addEventListener('click', (event) => {
+                    utilitiesManager.buildSpellbookFromActorMemorizations(this.actor);
+                });
+            });
+
+            // rootElement.querySelectorAll('.generate-random-name').forEach(element => {
+            //     element.addEventListener('click', (event) => {
+            //         const element = event.currentTarget;
+            //         const tokenId = element.getAttribute('data-token-uuid');
+            //         utilitiesManager.generateRandomName(this.actor, tokenId);
+            //     });
             // });
-            html.find('.memslot-random-populate-control').click((event) => this._randomSpellListPopulation(event));
+
+            rootElement.querySelectorAll('.memslot-random-populate-control').forEach((element) => {
+                element.addEventListener('click', (event) => this._randomSpellListPopulation(event));
+            });
         }
     }
 

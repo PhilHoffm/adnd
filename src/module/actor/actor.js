@@ -3724,9 +3724,13 @@ export class ARSActor extends Actor {
         const systemVariant = game.ars.config.settings.systemVariant;
         const systemSaveTable = ARS.npcSaveTable[systemVariant];
         let nonIntellgent = false;
-        const hdValue = this.effectiveHD;
+        let hdValue = this.effectiveHD;
         const halfHD = Math.ceil(hdValue / 2);
-
+        // make sure the hdValue is not greater than our table!
+        const tableSize = Object.keys(systemSaveTable).length;
+        if (hdValue > tableSize - 1) {
+            hdValue = tableSize - 1;
+        }
         // check for non-intelligent actors
         if (this.type === 'npc') {
             const nonRegex = /non/;
