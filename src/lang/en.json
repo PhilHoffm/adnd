@@ -835,6 +835,7 @@
                 "class": "Class",
                 "conditionals": "Conditionals",
                 "contents": "Contents",
+                "container": "Container",
                 "combat": "Combat",
                 "lootable": "Lootable",
                 "lootableSheet": "Lootable Sheet",

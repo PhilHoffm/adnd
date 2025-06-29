@@ -253,17 +253,6 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
                 });
             });
 
-            // rootElement.querySelectorAll('.generate-random-name').forEach(element => {
-            //     element.addEventListener('click', (event) => {
-            //         const element = event.currentTarget;
-            //         const tokenId = element.getAttribute('data-token-uuid');
-            //         utilitiesManager.generateRandomName(this.actor, tokenId);
-            //     });
-            // });
-
-            rootElement.querySelectorAll('.memslot-random-populate-control').forEach((element) => {
-                element.addEventListener('click', (event) => this._randomSpellListPopulation(event));
-            });
         }
     }
 
@@ -305,21 +294,7 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
         }
     }
 
-    /**
-     * Randomly populates spell slots for the NPC from available spells.
-     * Control-LEFTCLICK will force all spell slots reset.
-     * @param {Event} event
-     */
-    _randomSpellListPopulation(event) {
-        event.preventDefault();
-        // const element = event.currentTarget;
-        // const spellType = event.target.getAttribute('data-type') || 'arcane';
-        // const resetAllSlots = event?.target?.getAttribute('data-reset') || false;
-        const spellList = this._randomlyChooseSpellList();
-        const controlSelected = isControlActive();
-        if (spellList.length) this._memorizeSpells(spellList, isControlActive());
-        ui.notifications.notify(`Random Memorization choices made for ${controlSelected ? 'all' : 'open'} slots.`);
-    }
+
     /**
      * Randomly chooses a list of spells for the NPC to memorize.
      * @returns {Array} spellList
