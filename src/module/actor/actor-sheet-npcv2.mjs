@@ -289,12 +289,17 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
      * @private
      */
     async _calculateTHACO(event) {
-        const hdValue = this.actor.effectiveHD;
+        let hdValue = this.actor.effectiveHD;
+        const tableSize = Object.keys(ARS.thaco.monster).length;
+        if (hdValue > tableSize - 1) {
+            hdValue = tableSize - 1;
+        }
+        const newThaco = Number(ARS.thaco.monster[hdValue] ?? 20); // Default to 20 if not found
         if (
             isControlActive() ||
             (await dialogManager.confirm(`Set To Hit AC 0 for effective HD${hdValue}?`, 'Calculate Attack'))
         ) {
-            this.actor.update({ 'system.attributes.thaco.value': Number(ARS.thaco.monster[hdValue]) });
+            this.actor.update({ 'system.attributes.thaco.value': newThaco });
         } else {
             console.log('actor-sheet-npc.js _calculateTHACO FALSE CONFIRM');
         }
