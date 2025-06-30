@@ -2,6 +2,7 @@ import * as debug from '../debug.js';
 import { prepareActiveEffectCategories } from '../effect/effects.js';
 import { ViewState } from '../viewstate.js';
 import * as utilitiesManager from '../utilities.js';
+import * as SheetEvents from '../actor/sheet/sheet-events.mjs'
 import { isControlActive, isAltActive, isShiftActive } from '../utilities.js';
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
@@ -68,7 +69,7 @@ export class ARSCombatHUD extends HandlebarsApplicationMixin(ApplicationV2) {
         footer: { template: 'templates/generic/form-footer.hbs' },
     };
 
-     /**
+    /**
      * Get the display title for the HUD window.
      * @returns {string}
      */
@@ -239,8 +240,8 @@ export class ARSCombatHUD extends HandlebarsApplicationMixin(ApplicationV2) {
         });
 
         rootElement.querySelectorAll('.actionCard-rollV2').forEach((button) => {
-            button.addEventListener('click', (e) => {
-                this.actor.sheet._actionChatRoll.bind(this.actor.sheet)(e);
+            button.addEventListener('click', (event) => {
+                SheetEvents.actionChatRoll(this.actor.sheet,event);
             });
         });
 

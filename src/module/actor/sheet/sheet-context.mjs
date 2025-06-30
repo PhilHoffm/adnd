@@ -16,7 +16,6 @@ export function prepareWeaponProficiencyIndicator(context = undefined, actor) {
     } // end profs check
 
     for (const weap of actor.weapons) {
-        let prof = false;
         if (profWeapons[weap.id]) {
             weap.system.proficient = true;
         }

@@ -670,7 +670,24 @@ export async function onManageActiveEffect(event, owner) {
             }
             break;
         case 'toggle':
-            return effect.update({ disabled: !effect.disabled });
+            const state = !effect.disabled;
+            // code to pause the timer when toggled
+            let newWorldTime = 0;
+            let newSecondsRemaining = effect.duration.seconds;
+            if (!state && effect.duration.startTime > 0) {
+                newWorldTime = game.time.worldTime;
+            }
+            if (state && effect.duration.seconds > 0) {
+                newSecondsRemaining = effect.duration.seconds - (game.time.worldTime - effect.duration.startTime);
+                if (newSecondsRemaining < 0) {
+                    newSecondsRemaining = 0; // Prevent negative seconds remaining
+                }
+            }
+            return effect.update({
+                disabled: state,
+                'duration.startTime': newWorldTime,
+                'duration.seconds': newSecondsRemaining,
+            });
             break;
     }
 }
@@ -870,6 +887,10 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
     const formula = action.effect.duration.formula || '';
     const durationRollResult = formula ? await utilitiesManager.evaluateFormulaValue(formula, rollData) : 0;
     let effectDuration = utilitiesManager.convertTimeToSeconds(formula ? durationRollResult : 0, action.effect.duration.type);
+    // let effectDurationInRounds = utilitiesManager.getTimeInRounds(
+    //     formula ? durationRollResult : 0,
+    //     action.effect.duration.type
+    // );
 
     const targetOfEffect = targetToken?.actor || sourceItem;
     let canSee = action.effect?.system?.visibility;
@@ -897,6 +918,7 @@ export async function applyActionEffect(sourceObject, targetToken, action, chatU
                 'duration.startTime': game.time.worldTime,
                 'duration.startRound': game.combat?.round,
                 'duration.startTurn': game.combat?.turn,
+                // 'duration.rounds': effectDurationInRounds,
                 transfer: sourceItem ? true : false,
                 changes: await _evalKeys(foundry.utils.deepClone(action.effect.changes)),
             },

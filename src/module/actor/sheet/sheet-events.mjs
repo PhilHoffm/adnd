@@ -323,8 +323,8 @@ function registerCommonEvents(sheet, rootElement) {
     // });
     // rootElement.querySelectorAll('.sync-owned-spells').forEach((button) => {
     //     button.addEventListener('click', (event) => SpellHelpers.onSyncSpells(event, actor));
-    // }); 
-    
+    // });
+
     // Weapon metal controls
     rootElement.querySelectorAll('.weapon-metal-controls').forEach((control) => {
         control.addEventListener('click', (event) => manageWeaponMetals(sheet, event));

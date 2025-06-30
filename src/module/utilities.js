@@ -1392,32 +1392,97 @@ export function makeItemListRecord(itm) {
  */
 export function convertTimeToSeconds(count = 1, type = 'round') {
     // console.log("utilities.js convertTimeToSeconds", { count, type })
-    let timeMultiplier = 60;
+    let timeMultiplier = CONFIG.time.roundTime;
     switch (type) {
         // turn is 10 rounds
         case 'turn':
-            timeMultiplier = 600;
+            timeMultiplier = CONFIG.time.turnTime;
             break;
         // hour is 6 turns
         case 'hour':
-            timeMultiplier = 3600;
+            timeMultiplier = CONFIG.time.hourTime;
             break;
         // day is 24 hours
         case 'day':
-            timeMultiplier = 86400;
+            timeMultiplier = CONFIG.time.dayTime;
             break;
 
         // default is round, 60 seconds
         default:
-            timeMultiplier = 60;
+            timeMultiplier = CONFIG.time.roundTime;
             break;
     }
 
     // console.log("utilities.js convertTimeToSeconds count * timeMultiplier", count * timeMultiplier)
-    const result = count ? count * timeMultiplier : undefined;
+    const result = count ? count * timeMultiplier : 1;
     return result;
 }
 
+/**
+ * Converts time durations to rounds based on CONFIG time values.
+ *
+ * Takes a count and time type and returns the equivalent number of rounds
+ * using the system's configured time multipliers from CONFIG.time.
+ *
+ * @param {number} [count=1] - The number of time units to convert
+ * @param {string} [type='round'] - The type of time unit ('round', 'turn', 'hour', 'day', 'week', 'month')
+ * @returns {number|undefined} The equivalent number of rounds, or undefined if count is 0/falsy
+ *
+ * @example
+ * // Convert 1 turn to rounds
+ * getTimeInRounds(1, 'turn'); // returns 10
+ *
+ * @example
+ * // Convert 2 hours to rounds
+ * getTimeInRounds(2, 'hour'); // returns 120
+ *
+ * @example
+ * // Convert 1 day to rounds
+ * getTimeInRounds(1, 'day'); // returns 1440
+ *
+ * @example
+ * // Default case - rounds to rounds
+ * getTimeInRounds(5); // returns 5
+ *
+ * @since v2024.04.20
+ */
+// export function getTimeInRounds(count = 1, type = 'round') {
+//     // console.log("utilities.js getTimeInRounds", { count, type })
+
+//     let timeMultiplier = 1; // Default to 1 round = 1 round
+
+//     switch (type) {
+//         case 'turn':
+//             // 1 turn = 10 rounds (600 seconds / 60 seconds per round)
+//             timeMultiplier = CONFIG.time.turnTime / CONFIG.time.roundTime;
+//             break;
+//         case 'hour':
+//             // 1 hour = 60 rounds (3600 seconds / 60 seconds per round)
+//             timeMultiplier = CONFIG.time.hourTime / CONFIG.time.roundTime;
+//             break;
+//         case 'day':
+//             // 1 day = 1440 rounds (86400 seconds / 60 seconds per round)
+//             timeMultiplier = CONFIG.time.dayTime / CONFIG.time.roundTime;
+//             break;
+//         case 'week':
+//             // 1 week = 10080 rounds (604800 seconds / 60 seconds per round)
+//             timeMultiplier = CONFIG.time.weekTime / CONFIG.time.roundTime;
+//             break;
+//         case 'month':
+//             // 1 month = 43200 rounds (2592000 seconds / 60 seconds per round)
+//             timeMultiplier = CONFIG.time.monthTime / CONFIG.time.roundTime;
+//             break;
+//         case 'round':
+//         default:
+//             // 1 round = 1 round
+//             timeMultiplier = 1;
+//             break;
+//     }
+
+//     // console.log("utilities.js getTimeInRounds count * timeMultiplier", count * timeMultiplier)
+//     const result = count ? count * timeMultiplier : 1;
+//     return result;
+// }
 /**
  *
  * return array of all items in all compendiums
