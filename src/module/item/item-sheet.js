@@ -2,6 +2,7 @@ import { ARS } from '../config.js';
 import { onManageActiveEffect, prepareActiveEffectCategories } from '../effect/effects.js';
 // import * as utils from "../utils.js";
 import * as utilitiesManager from '../utilities.js';
+import * as uiUtilities from '../utilities/ui.mjs';
 import { manageActionGroups, manageActions, toggleActionView, onDragActionStart, onDropAction } from '../action/action.js';
 import * as debug from '../debug.js';
 import { ARSItem } from './item.js';
@@ -494,10 +495,10 @@ export class ARSItemSheet extends foundry.appv1.sheets.ItemSheet {
         });
 
         // code mirror for macros
-        utilitiesManager.initCodeMirror(html);
+        uiUtilities.initCodeMirror(html);
 
         // init info helper
-        utilitiesManager.initInfoTooltips(html);
+        uiUtilities.initInfoTooltips(html);
     }
 
     /**

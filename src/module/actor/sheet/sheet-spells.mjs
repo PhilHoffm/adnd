@@ -1,5 +1,6 @@
 import * as dialogManager from '../../dialog.js';
 import * as utilitiesManager from '../../utilities.js';
+import * as actorUtilities from '../../utilities/actor.mjs';
 import { isControlActive } from '../../utilities.js';
 
 /**
@@ -32,8 +33,7 @@ export const SpellHelpers = {
             },
             { selector: '.sync-owned-powers', eventType: 'click', handler: (event) => this.onSyncPowers(event, sheet.actor) },
             { selector: '.sync-owned-spells', eventType: 'click', handler: (event) => this.onSyncSpells(event, sheet.actor) },
-            { selector: '.spellCard-roll', eventType: 'click', handler: (event) => this.handleSpellCardRoll(sheet, event) },
-            { selector: '.btn-learn-magic', eventType: 'click', handler: (event) => this.handleLearnMagic(sheet, event) },
+            // { selector: '.spellCard-roll', eventType: 'click', handler: (event) => this.handleSpellCardRoll(sheet, event) },
             {
                 selector: '.memorization-controls',
                 eventType: 'click',
@@ -56,92 +56,67 @@ export const SpellHelpers = {
      * @param {ARSActorSheetV2} sheet - The sheet instance
      * @param {Event} event - The triggering event
      */
-    async handleSpellCardRoll(sheet, event) {
-        event.preventDefault();
-        const itemID = event.currentTarget.closest('.item').dataset.id;
-        let slotIndex,
-            slotType,
-            slotLevel,
-            slotCast = undefined;
+    // async handleSpellCardRoll(sheet, event) {
+    //     event.preventDefault();
+    //     const itemID = event.currentTarget.closest('.item').dataset.id;
+    //     let slotIndex,
+    //         slotType,
+    //         slotLevel,
+    //         slotCast = undefined;
 
-        if (event.currentTarget.closest('.memorization-slot')) {
-            slotIndex = event.currentTarget.closest('.memorization-slot').dataset.index;
-            slotType = event.currentTarget.closest('.memorization-slot').dataset.type;
-            slotLevel = event.currentTarget.closest('.memorization-slot').dataset.level;
-            slotCast = true;
-        }
+    //     if (event.currentTarget.closest('.memorization-slot')) {
+    //         slotIndex = event.currentTarget.closest('.memorization-slot').dataset.index;
+    //         slotType = event.currentTarget.closest('.memorization-slot').dataset.type;
+    //         slotLevel = event.currentTarget.closest('.memorization-slot').dataset.level;
+    //         slotCast = true;
+    //     }
 
-        let data = undefined;
-        let item = sheet.actor.items.get(itemID);
+    //     let data = undefined;
+    //     let item = sheet.actor.items.get(itemID);
 
-        if (slotType) {
-            if (!item) {
-                item = await utilitiesManager.getItem(itemID);
-            }
-            if (!item) {
-                ui.notifications.error(`Spell item is no longer present in this slot.`);
-                return;
-            } else {
-                data = {
-                    event: event,
-                    slotIndex: slotIndex,
-                    slotType: slotType,
-                    slotLevel: slotLevel,
-                    slotCast: slotCast,
-                    item: item,
-                    sourceActor: sheet.actor,
-                    sourceToken: sheet.token,
-                };
-            }
-        } else {
-            data = {
-                event: event,
-                item: item,
-                sourceActor: sheet.actor,
-                sourceToken: sheet.token,
-            };
-        }
+    //     if (slotType) {
+    //         if (!item) {
+    //             item = await utilitiesManager.getItem(itemID);
+    //         }
+    //         if (!item) {
+    //             ui.notifications.error(`Spell item is no longer present in this slot.`);
+    //             return;
+    //         } else {
+    //             data = {
+    //                 event: event,
+    //                 slotIndex: slotIndex,
+    //                 slotType: slotType,
+    //                 slotLevel: slotLevel,
+    //                 slotCast: slotCast,
+    //                 item: item,
+    //                 sourceActor: sheet.actor,
+    //                 sourceToken: sheet.token,
+    //             };
+    //         }
+    //     } else {
+    //         data = {
+    //             event: event,
+    //             item: item,
+    //             sourceActor: sheet.actor,
+    //             sourceToken: sheet.token,
+    //         };
+    //     }
 
-        try {
-            if (!item) {
-                ui.notifications.error('Item not found');
-                return;
-            }
+    //     try {
+    //         if (!item) {
+    //             ui.notifications.error('Item not found');
+    //             return;
+    //         }
 
-            const rolledInitiative = await utilitiesManager.rollInitiativeWithSpeed(sheet.actor, item);
-            if (!rolledInitiative) {
-                await item._chatRoll(data);
-            }
-        } catch (error) {
-            console.error('Error in handleSpellCardRoll:', error);
-            ui.notifications.error('Failed to process spell roll');
-        }
-    },
-
-    /**
-     * Handle learn magic button events
-     * @param {ARSActorSheetV2} sheet - The sheet instance
-     * @param {Event} event - The triggering event
-     */
-    async handleLearnMagic(sheet, event) {
-        event.stopImmediatePropagation();
-
-        const element = event.currentTarget;
-        const li = element.closest('li');
-        const itemId = li.dataset.id;
-        const rollFormula = 'd100';
-        const rollType = 'descending';
-        const targetValue = sheet.actor.system.abilities.int.chance;
-        const item = await sheet.actor.getEmbeddedDocument('Item', itemId);
-
-        if (!item) {
-            ui.notifications.error('Item not found');
-            return;
-        }
-
-        // Implement learn magic logic
-        // This would be expanded with the actual implementation
-    },
+    //         const rolledInitiative = await utilitiesManager.rollInitiativeWithSpeed(sheet.actor, item);
+    //         if (!rolledInitiative) {
+    //             await item._chatRoll(data);
+    //         }
+    //     } catch (error) {
+    //         console.error('Error in handleSpellCardRoll:', error);
+    //         ui.notifications.error('Failed to process spell roll');
+    //     }
+    // },
 
     /**
      * Handle memorization control events
@@ -382,7 +357,7 @@ export const SpellHelpers = {
             'Synchronize Spells'
         );
         if (areYouSure) {
-            utilitiesManager.updateActorSpellsFromSources(actor);
+            actorUtilities.updateActorSpellsFromSources(actor);
         }
     },
 
@@ -398,7 +373,7 @@ export const SpellHelpers = {
             'Synchronize Powers'
         );
         if (areYouSure) {
-            utilitiesManager.updateActorPowersFromSources(actor);
+            actorUtilities.updateActorPowersFromSources(actor);
         }
     },
 };

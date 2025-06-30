@@ -1,5 +1,6 @@
 import { ARS } from '../config.js';
 import * as utilitiesManager from '../utilities.js';
+import * as canvasUtilities from '../utilities/canvas.mjs';
 import { LineToBoxCollision } from '../castshape/linetoboxcollision.js';
 import { isControlActive, isAltActive, isShiftActive } from '../utilities.js';
 

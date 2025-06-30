@@ -1,5 +1,6 @@
 import { itemDataSchema } from './item.js';
 import * as utilitiesManager from '../../utilities.js';
+import * as canvasUtilities from '../../utilities/canvas.mjs';
 export default class ARSItemEncounter extends itemDataSchema {
     /** @inheritDoc */
     static defineSchema() {
@@ -93,7 +94,7 @@ export async function encounterDrop(item, dropData) {
 
                             // Snap the position to the grid
                             // let snapped = canvas.grid.getSnappedPosition(px, py, 1);
-                            const mode = utilitiesManager.getCanvasMode();
+                            const mode = canvasUtilities.getCanvasMode();
                             let snapped = canvas.grid.getSnappedPoint({ x: px, y: py }, { mode, resolution: 1 });
                             positions.push({ x: snapped.x, y: snapped.y });
                         }

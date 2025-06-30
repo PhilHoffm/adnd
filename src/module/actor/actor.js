@@ -1,10 +1,14 @@
 import { ARS } from '../config.js';
 import { ARSDice } from '../dice/dice.js';
 import * as utilitiesManager from '../utilities.js';
+import * as dataUtilities from '../utilities/data.mjs';
 import { ARSCardPopout } from '../apps/cardPopout.js';
 import * as effectManager from '../effect/effects.js';
 import * as dialogManager from '../dialog.js';
 import * as debug from '../debug.js';
+
+import * as audioUtilities from '../utilities/audio.mjs';
+
 import { ARSAction, ARSActionGroup } from '../action/action.js';
 import { ARSPsionics } from '../psionics/psionics.js';
 // import { ARSRoll, ARSRollAttack, ARSRollBase, ARSRollCombat, ARSRollDamage, ARSRollInitiative } from '../dice/rolls.js';
@@ -747,14 +751,14 @@ export class ARSActor extends Actor {
                     : data.system.attributes.hp.value <= 0;
             const unconscious = !dead && optionNegativeHP ? data.system.attributes.hp.value <= 0 : false;
             if (!this.hasStatusEffect('dead') && dead) {
-                utilitiesManager.playAudioDeath();
+                audioUtilities.playAudioDeath();
                 if (this.type === 'npc') {
                     if (game.party?.getMembers().length) {
                         game.party.addDefeatedAward(this.getToken());
                     }
                 }
             } else if (!this.hasStatusEffect('dying') && unconscious) {
-                utilitiesManager.playAudioUnconscious();
+                audioUtilities.playAudioUnconscious();
             }
             if (game.user.isDM) utilitiesManager.setHealthStatusMarkers(this);
         }
@@ -3653,7 +3657,7 @@ export class ARSActor extends Actor {
                                 if (sourceProperties.some((prop) => effectProperties.includes(prop))) {
                                     // effectFormulas.push({ name: `${effect.name}-${change.key}`, formula: details.formula });
                                     effectFormulas.push({
-                                        name: utilitiesManager.getUniqueFormulaName(
+                                        name: dataUtilities.getUniqueFormulaName(
                                             effectFormulas,
                                             `${effect.name}-${change.key}`
                                         ),
@@ -3664,7 +3668,7 @@ export class ARSActor extends Actor {
                         } else {
                             // effectFormulas.push({ name: `${effect.name}-${change.key}`, formula: details.formula });
                             effectFormulas.push({
-                                name: utilitiesManager.getUniqueFormulaName(effectFormulas, `${effect.name}-${change.key}`),
+                                name: dataUtilities.getUniqueFormulaName(effectFormulas, `${effect.name}-${change.key}`),
                                 formula: details.formula,
                             });
                         }

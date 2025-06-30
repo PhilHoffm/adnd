@@ -26,6 +26,8 @@ import { ARS } from '../config.js';
 import * as ARSPartyInventory from '../desktop/party-tracker.mjs';
 // import * as ARSRequests from '../desktop/party-tracker-requests.mjs';
 import * as utilitiesManager from '../utilities.js';
+import * as actorUtilities from '../utilities/actor.mjs';
+import * as uiUtilities from '../utilities/ui.mjs';
 import * as dialogManager from '../dialog.js';
 import { ARSDice } from '../dice/dice.js';
 import { onManageActiveEffect, prepareActiveEffectCategories } from '../effect/effects.js';
@@ -421,7 +423,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         });
         rootElement.querySelectorAll('.btn_sort').forEach((btn) => {
             btn.addEventListener('click', function (event) {
-                utilitiesManager.sortActorItems(actor);
+                actorUtilities.sortActorItems(actor);
                 event.stopPropagation();
             });
         });
@@ -432,7 +434,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
                 });
             });
         });
-        // Specialized handlers that need to remain in actor-sheetV2.mjs
+        // Specialized handlers that need to remain in actor-sheetv2.mjs
         rootElement.querySelectorAll('.clone-covert-actor').forEach((btn) => {
             btn.addEventListener('click', async (event) => {
                 ActorHelperUtils.cloneTokenToOther(actor);
@@ -443,7 +445,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
             button.addEventListener('click', (event) => {
                 const element = event.currentTarget;
                 const tokenId = element.getAttribute('data-token-uuid');
-                utilitiesManager.generateRandomName(this.actor, tokenId);
+                actorUtilities.generateRandomName(this.actor, tokenId);
             });
         });
         rootElement.querySelectorAll('.item-context-controls').forEach((control) => {
@@ -552,8 +554,8 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
             const updateSearch = () => {
                 const filter = filterSelect?.value || '';
                 const searchQuery = searchInput?.value || '';
-                utilitiesManager.filterHelper(rootElement, filter);
-                utilitiesManager.searchHelper(rootElement, searchQuery, filter);
+                uiUtilities.filterHelper(rootElement, filter);
+                uiUtilities.searchHelper(rootElement, searchQuery, filter);
             };
 
             rootElement.querySelectorAll('.sel_inventory_filter').forEach((select) => {
@@ -582,7 +584,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         } // end was owner
 
         // init info helper
-        utilitiesManager.initInfoTooltips(rootElement);
+        uiUtilities.initInfoTooltips(rootElement);
     }
 
     /**

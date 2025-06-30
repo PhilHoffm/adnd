@@ -332,7 +332,8 @@ export const registerSystemSettings = function () {
     //         // force all clents to refresh actor sheets.
     //         SocketManager.notify(game.user.id, game.user.id, 'reRenderActorSheets', {});
     //         // refresh this GMs actor sheets
-    //         utilitiesManager.refreshAllActorSheetsOpened();
+    //         // Note: import actorUtilities if uncommenting
+    //         // actorUtilities.refreshAllActorSheetsOpened();
     //     },
     // });
 

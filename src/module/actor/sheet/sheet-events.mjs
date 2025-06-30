@@ -23,6 +23,7 @@ import { ARSItem } from '../../item/item.js';
 import { isControlActive } from '../../utilities.js';
 import { onManageActiveEffect } from '../../effect/effects.js';
 import { ActorHelperUtils } from '../actor-helper-utils.mjs';
+import { SpellHelpers } from './sheet-spells.mjs';
 import { ViewState } from '../../viewstate.js';
 import {
     manageActionGroups,
@@ -317,13 +318,14 @@ function registerCommonEvents(sheet, rootElement) {
     });
 
     // Sync owned powers and spells
-    rootElement.querySelectorAll('.sync-owned-powers').forEach((button) => {
-        button.addEventListener('click', (event) => SpellHelpers.onSyncPowers(event, actor));
-    });
-
-    rootElement.querySelectorAll('.sync-owned-spells').forEach((button) => {
-        button.addEventListener('click', (event) => SpellHelpers.onSyncSpells(event, actor));
-    }); // Weapon metal controls
+    // rootElement.querySelectorAll('.sync-owned-powers').forEach((button) => {
+    //     button.addEventListener('click', (event) => SpellHelpers.onSyncPowers(event, actor));
+    // });
+    // rootElement.querySelectorAll('.sync-owned-spells').forEach((button) => {
+    //     button.addEventListener('click', (event) => SpellHelpers.onSyncSpells(event, actor));
+    // }); 
+    
+    // Weapon metal controls
     rootElement.querySelectorAll('.weapon-metal-controls').forEach((control) => {
         control.addEventListener('click', (event) => manageWeaponMetals(sheet, event));
     });

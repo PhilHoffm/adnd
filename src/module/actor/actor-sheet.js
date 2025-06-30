@@ -2,6 +2,8 @@ import { ARS } from '../config.js';
 import { ARSDice } from '../dice/dice.js';
 import { onManageActiveEffect, prepareActiveEffectCategories } from '../effect/effects.js';
 import * as utilitiesManager from '../utilities.js';
+import * as actorUtilities from '../utilities/actor.mjs';
+import * as uiUtilities from '../utilities/ui.mjs';
 import { isControlActive, isAltActive, isShiftActive } from '../utilities.js';
 import * as dialogManager from '../dialog.js';
 import * as debug from '../debug.js';
@@ -1243,12 +1245,12 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
             btnRandomSpellListPopulation.click(this._randomSpellListPopulation.bind(this));
 
             btnMemorizedSpellbook.click(async (event) => {
-                utilitiesManager.buildSpellbookFromActorMemorizations(this.actor);
+                actorUtilities.buildSpellbookFromActorMemorizations(this.actor);
             });
             btnGenerateRandomName.click(async (event) => {
                 const element = event.currentTarget;
                 const tokenId = element.getAttribute('data-token-uuid');
-                utilitiesManager.generateRandomName(this.actor, tokenId);
+                actorUtilities.generateRandomName(this.actor, tokenId);
             });
 
             // #region search, filter and sort
@@ -1270,7 +1272,7 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
             selFilter.change(function () {
                 const filter = this.value;
 
-                utilitiesManager.filterHelper(html, filter);
+                uiUtilities.filterHelper(html, filter);
 
                 // always trigger a keyup on search
                 txtSearch.keyup();
@@ -1281,12 +1283,12 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
                 // search string
                 const searchQuery = this.value;
                 const filter = selFilter.val();
-                utilitiesManager.searchHelper(html, searchQuery, filter);
+                uiUtilities.searchHelper(html, searchQuery, filter);
             });
 
             // sort
             btnSort.click(function (event) {
-                utilitiesManager.sortActorItems(actor);
+                actorUtilities.sortActorItems(actor);
                 event.stopPropagation();
             });
 
@@ -1312,7 +1314,7 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
         } // end was owner
 
         // init info helper
-        utilitiesManager.initInfoTooltips(html);
+        uiUtilities.initInfoTooltips(html);
 
         this._disableOverriddenFields(html);
     }
@@ -2299,7 +2301,7 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
             'Synchronize Spells'
         );
         if (areYouSure) {
-            utilitiesManager.updateActorSpellsFromSources(this.actor);
+            actorUtilities.updateActorSpellsFromSources(this.actor);
         }
     }
 
@@ -2314,7 +2316,7 @@ export class ARSActorSheet extends foundry.appv1.sheets.ActorSheet {
             'Synchronize Powers'
         );
         if (areYouSure) {
-            utilitiesManager.updateActorPowersFromSources(this.actor);
+            actorUtilities.updateActorPowersFromSources(this.actor);
         }
     }
 

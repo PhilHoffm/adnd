@@ -1,5 +1,6 @@
 import { ARSActionGroup } from './action.js';
 import * as utilitiesManager from '../utilities.js';
+import * as uiUtilities from '../utilities/ui.mjs';
 
 export class ActionSheet extends FormApplication {
     constructor(object = {}, options = {}) {
@@ -84,7 +85,7 @@ export class ActionSheet extends FormApplication {
         });
 
         // setup codemirror for effects textareas
-        utilitiesManager.initCodeMirror(html);
+        uiUtilities.initCodeMirror(html);
     }
 
     static _MIN_EFFECT_WIDTH = 550;

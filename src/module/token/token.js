@@ -1,6 +1,8 @@
 import * as debug from '../debug.js';
 import * as utilitiesManager from '../utilities.js';
+import * as dataUtilities from '../utilities/data.mjs';
 import * as effectManager from '../effect/effects.js';
+import * as canvasUtilities from '../utilities/canvas.mjs';
 import { ARSActor } from '../actor/actor.js';
 import { ARSItem } from '../item/item.js';
 
@@ -805,7 +807,7 @@ export class ARSTokenDocument extends TokenDocument {
             const activeTarget = auraInfo.faction === 'all' || token.isDisposition(t.document, auraInfo.disposition);
 
             const auraEnable = activeTarget && tokenDistance <= auraInfo.distance;
-            const auraEffectId = utilitiesManager.createHashFromIds(effect.id, token.actor.id); // `${effect.id}-${token.actor.id}`;
+            const auraEffectId = dataUtilities.createHashFromIds(effect.id, token.actor.id); // `${effect.id}-${token.actor.id}`;
             const auraEffect = t.document.actor.effects.get(auraEffectId);
             // console.log('ARSTokenDocument auraManagement', { token, t, effect, auraEnable, auraEffectId, auraEffect });
             if (!auraEnable) return auraEffect?.delete();
@@ -1020,7 +1022,7 @@ export class ARSTokenLayer extends foundry.canvas.layers.TokenLayer {
         position.x = data.x - position.x;
         position.y = data.y - position.y;
         if (!event.shiftKey) position = t.getSnappedPosition(position);
-        // const mode = utilitiesManager.getCanvasMode();
+        // const mode = canvasUtilities.getCanvasMode();
         // if (!event.shiftKey) position = t.getSnappedPoint(position, { mode, resolution: 1 });
         t.destroy({ children: true });
         td.updateSource(position);

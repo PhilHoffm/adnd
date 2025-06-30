@@ -1,6 +1,7 @@
 import { ARS } from '../config.js';
 // import * as effectManager from '../effect/effects.js';
 import * as utilitiesManager from '../utilities.js';
+import * as uiUtilities from '../utilities/ui.mjs';
 import * as dialogManager from '../dialog.js';
 import { isControlActive } from '../utilities.js';
 const { ApplicationV2, HandlebarsApplicationMixin, TemplateApplication } = foundry.applications.api;
@@ -129,7 +130,7 @@ export class ARSPartyInventoryBrowswer extends HandlebarsApplicationMixin(Applic
         selFilter
             .change(function () {
                 const filter = this.value;
-                utilitiesManager.filterHelper(html, filter);
+                uiUtilities.filterHelper(html, filter);
                 window.partyInvFilter = filter;
                 txtSearch.keyup();
             })
@@ -141,13 +142,13 @@ export class ARSPartyInventoryBrowswer extends HandlebarsApplicationMixin(Applic
                 const searchQuery = this.value;
                 const filter = selFilter.val();
                 window.partyInvSearchQuery = searchQuery;
-                utilitiesManager.searchHelper(html, searchQuery, filter);
+                uiUtilities.searchHelper(html, searchQuery, filter);
             })
             .val(strSearch);
 
         // on load - if data from previous session, use it and trigger a filter/search
-        utilitiesManager.filterHelper(html, strFilter);
-        utilitiesManager.searchHelper(html, strSearch, strFilter);
+        uiUtilities.filterHelper(html, strFilter);
+        uiUtilities.searchHelper(html, strSearch, strFilter);
 
         // quick navigate to item
         btnQuickNav.click(function () {

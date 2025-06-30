@@ -7,6 +7,7 @@
  */
 import { ARS } from '../config.js';
 import * as utilitiesManager from '../utilities.js';
+import * as actorUtilities from '../utilities/actor.mjs';
 import * as dialogManager from '../dialog.js';
 import { ARSDice } from '../dice/dice.js';
 import { isControlActive, isAltActive, isShiftActive } from '../utilities.js';
@@ -249,10 +250,9 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
 
             rootElement.querySelectorAll('.build-spellbook-from-memorized').forEach((element) => {
                 element.addEventListener('click', (event) => {
-                    utilitiesManager.buildSpellbookFromActorMemorizations(this.actor);
+                    actorUtilities.buildSpellbookFromActorMemorizations(this.actor);
                 });
             });
-
         }
     }
 
@@ -293,7 +293,6 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
             console.log('actor-sheet-npc.js _calculateTHACO FALSE CONFIRM');
         }
     }
-
 
     /**
      * Randomly chooses a list of spells for the NPC to memorize.
@@ -620,6 +619,6 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
         const actorUuid = header.getAttribute('data-actor-uuid');
         const actor = await fromUuid(actorUuid);
 
-        utilitiesManager.generateRandomName(actor, tokenUuid);
+        actorUtilities.generateRandomName(actor, tokenUuid);
     };
 }

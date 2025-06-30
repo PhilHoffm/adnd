@@ -1,4 +1,5 @@
 import * as utilitiesManager from '../utilities.js';
+import * as dataUtilities from '../utilities/data.mjs';
 import * as dialogManager from '../dialog.js';
 import { CombatManager } from '../combat/combat.js';
 import * as debug from '../debug.js';
@@ -231,8 +232,8 @@ export class ARSActiveEffect extends ActiveEffect {
         field ??= model.schema.getField(change.key);
         const current = foundry.utils.getProperty(model, change.key);
         // so we run through formula
-        const isJSON = utilitiesManager.isJSONString(change.value);
-        const isFormula = utilitiesManager.isValidFormula(change.value);
+        const isJSON = dataUtilities.isJSONString(change.value);
+        const isFormula = dataUtilities.isValidFormula(change.value);
         change.value =
             !isJSON && isFormula ? utilitiesManager.evaluateFormulaValueSync(change.value, model?.getRollData()) : change.value;
         //
@@ -302,12 +303,12 @@ export class ARSActiveEffect extends ActiveEffect {
                 // derived data before effects are dealt with... but then effects
                 // also set ability scores...
 
-                // const isJSON = utilitiesManager.isJSONString(raw);
-                // const isFormula = utilitiesManager.isValidFormula(raw);
+                // const isJSON = dataUtilities.isJSONString(raw);
+                // const isFormula = dataUtilities.isValidFormula(raw);
                 // if (!isJSON && isFormula) {
                 //     delta = utilitiesManager.evaluateFormulaValueSync(raw, this?.target?.getRollData());
                 // } else delta = this._parseOrString(raw);
-                const isFormula = utilitiesManager.isValidFormula(raw);
+                const isFormula = dataUtilities.isValidFormula(raw);
                 if (isFormula) {
                     // these formula are parsed in actor.js
                     // test if its a number, convert it to that from string

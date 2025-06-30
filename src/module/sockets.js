@@ -1,6 +1,7 @@
 import { TradeManager, ARSItemTrade } from './apps/item-trade.js';
 // import { ARSRequestedRolls } from './sidebar/party.js';
 import * as utilitiesManager from './utilities.js';
+import * as actorUtilities from './utilities/actor.mjs';
 
 export class SocketManager {
     /**
@@ -127,7 +128,7 @@ export class SocketManager {
             // ----------END User to User trades
 
             case 'reRenderActorSheets':
-                utilitiesManager.refreshAllActorSheetsOpened();
+                actorUtilities.refreshAllActorSheetsOpened();
                 break;
 
             // #region requested rolls system

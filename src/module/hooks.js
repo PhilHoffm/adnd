@@ -25,6 +25,7 @@ import { ImportManager } from './apps/import-tools.js';
 import { SocketManager } from './sockets.js';
 import { Enrichers } from './text-enrichers.js';
 import { ReminderManagerApp } from './desktop/reminders.mjs';
+import * as canvasUtilities from './utilities/canvas.mjs';
 
 /**
  * Initializes and registers various Foundry VTT hooks for the Advanced Roleplay System (ARS).
@@ -273,7 +274,7 @@ export default function () {
             }
 
             const gameScene = game.scenes.current;
-            await utilitiesManager.gmDropItemOnMap(gameScene, coords, sourceActor, sourceItem);
+            await canvasUtilities.gmDropItemOnMap(gameScene, coords, sourceActor, sourceItem);
         }
 
         /**

@@ -9,6 +9,7 @@ import { ARSDamage } from './dice/damage.js';
 import { ARSRollDamage } from './dice/rolls.js';
 // import { ARSRollAttack, ARSRollDamage } from './dice/rolls.js';
 import { isControlActive, isAltActive, isShiftActive } from './utilities.js';
+import * as canvasUtilities from './utilities/canvas.mjs';
 
 /**
  *
@@ -34,7 +35,7 @@ export class ARSCombatant extends Combatant {
          * intellingent place because they sit around on the map
          * indefinitely.
          */
-        const token = utilitiesManager.getTokenById(data.tokenId, data.sceneId);
+        const token = canvasUtilities.getTokenById(data.tokenId, data.sceneId);
         if (token?.actor && token.actor.type !== 'character') {
             // console.log('ARSCombatant _onCreate', { token });
             const worldTime = game.time.worldTime;
@@ -100,7 +101,6 @@ export class ARSChatMessage extends ChatMessage {
         return html;
     }
 }
-
 
 export class ARSUser extends User {
     /**

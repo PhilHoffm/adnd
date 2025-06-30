@@ -1,5 +1,5 @@
 /**
- * @file item-sheetV2.mjs
+ * @file item-sheetv2.mjs
  * @description SheetV2 base implementation for ARS items in Foundry VTT v13+.
  * This class provides advanced rendering, tab, and action handling for all ARS item types.
  */

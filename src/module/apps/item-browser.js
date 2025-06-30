@@ -1,5 +1,6 @@
 import { ARS } from '../config.js';
 import * as utilitiesManager from '../utilities.js';
+import * as uiUtilities from '../utilities/ui.mjs';
 import * as dialogManager from '../dialog.js';
 import * as debug from '../debug.js';
 import * as initLibrary from '../library.js';
@@ -308,7 +309,7 @@ export class ARSItemBrowser extends Application {
         }
 
         // init info helper
-        utilitiesManager.initInfoTooltips(html);
+        uiUtilities.initInfoTooltips(html);
     } // end activeListeners
 
     /** @override to add item population */

@@ -1,11 +1,12 @@
 /**
- * @file item-sheetV2.mjs
+ * @file item-sheetv2.mjs
  * @description SheetV2 base implementation for ARS items in Foundry VTT v13+.
  * This class provides advanced rendering, tab, and action handling for all ARS item types.
  */
 import { ARS } from '../config.js';
 import { onManageActiveEffect, prepareActiveEffectCategories } from '../effect/effects.js';
 import * as utilitiesManager from '../utilities.js';
+import * as uiUtilities from '../utilities/ui.mjs';
 import { manageActionGroups, manageActions, toggleActionView, onDragActionStart, onDropAction } from '../action/action.js';
 import * as debug from '../debug.js';
 import { ARSItem } from './item.js';
@@ -660,8 +661,8 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
 
         // Initialize utilities
         const html = $(this.element);
-        utilitiesManager.initCodeMirror(html);
-        utilitiesManager.initInfoTooltips(html);
+        uiUtilities.initCodeMirror(html);
+        uiUtilities.initInfoTooltips(html);
     }
 
     /**
