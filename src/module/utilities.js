@@ -2079,7 +2079,7 @@ export async function purchaseItem(actor, item, buy, cost, quantity = 10000, cou
         return;
     }
     async function getCount(quantity, item) {
-        return ['item', 'container', 'potion', 'weapon'].includes(item.type)
+        return ['item', 'container', 'potion', 'weapon', 'currency', 'armor', 'spell'].includes(item.type)
             ? await dialogManager.getQuantity(
                   0,
                   quantity,

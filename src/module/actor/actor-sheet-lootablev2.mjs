@@ -157,14 +157,94 @@ export class ARSLootableSheetV2 extends ARSActorSheetV2 {
     }
 
     //** get actor to place item on */
-    _getTargetOfItem() {
+    async _getTargetOfItem() {
         const token = canvas.tokens.controlled?.[0];
         let actor = game.user.character;
-        // console.log("item-browser.js _getTargetOfItem", { token, actor })
+
+        // If there's a controlled token that the user owns, prioritize it
         if (token && token.isOwner) {
             actor = token.actor;
         }
+
+        // Get all characters assigned to the current user
+        const userCharacters = game.actors.filter((a) => {
+            if (a.type !== 'character') return false;
+
+            // Check specific user ownership
+            const userOwnership = a.ownership[game.user.id];
+            if (userOwnership === CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER) return true;
+
+            // Check default ownership (All Players)
+            const defaultOwnership = a.ownership.default;
+            if (defaultOwnership === CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER) return true;
+
+            return false;
+        });
+
+        // If user has multiple characters, prompt for selection
+        if (userCharacters.length > 1) {
+            const selectedActor = await this._selectCharacterDialog(userCharacters, actor);
+            return selectedActor || actor;
+        }
+
         return actor;
+    }
+
+    /**
+     * Shows a DialogV2 to select from multiple characters
+     * @param {Actor[]} characters - Array of character actors to choose from
+     * @param {Actor} defaultActor - Default selected actor
+     * @returns {Promise<Actor|null>} Selected actor or null if cancelled
+     */
+    async _selectCharacterDialog(characters, defaultActor) {
+        return new Promise((resolve) => {
+            const dialog = new foundry.applications.api.DialogV2({
+                window: {
+                    title: 'Select Character',
+                    icon: 'fas fa-users',
+                },
+                content: `
+                    <form>
+                        <div class="form-group">
+                            <label>Choose which character should receive the item:</label>
+                            <select name="characterId" style="width: 100%; margin-top: 8px;">
+                                ${characters
+                                    .map(
+                                        (char) =>
+                                            `<option value="${char.id}" ${char.id === defaultActor?.id ? 'selected' : ''}>
+                                        ${char.name}
+                                    </option>`
+                                    )
+                                    .join('')}
+                            </select>
+                        </div>
+                    </form>
+                `,
+                buttons: [
+                    {
+                        action: 'select',
+                        label: 'Select',
+                        icon: 'fas fa-check',
+                        default: true,
+                        callback: (event, button, dialog) => {
+                            const formData = new FormData(button.form);
+                            const selectedId = formData.get('characterId');
+                            const selectedActor = game.actors.get(selectedId);
+                            resolve(selectedActor);
+                        },
+                    },
+                    {
+                        action: 'cancel',
+                        label: 'Cancel',
+                        icon: 'fas fa-times',
+                        callback: () => resolve(null),
+                    },
+                ],
+                close: () => resolve(null),
+            });
+
+            dialog.render(true);
+        });
     }
 
     async takeLootableItem(event) {
@@ -178,7 +258,7 @@ export class ARSLootableSheetV2 extends ARSActorSheetV2 {
             return;
         }
 
-        const targetActor = this._getTargetOfItem();
+        const targetActor = await this._getTargetOfItem();
         // Proceed with taking the item
 
         if (targetActor) {
