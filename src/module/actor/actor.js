@@ -891,9 +891,11 @@ export class ARSActor extends Actor {
 
     /** @inheritDoc */
     async _onDeleteDescendantDocuments(parent, collection, documents, ids, options, userId) {
-        // console.log('actor.js _onDeleteDescendantDocuments', { parent, collection, documents, ids, options, userId });
-        // if (userId === game.userId) {
-        super._onDeleteDescendantDocuments(parent, collection, documents, ids, options, userId);
+        try {
+            super._onDeleteDescendantDocuments(parent, collection, documents, ids, options, userId);
+        } catch (err) {
+            console.error(`ERROR: actor.js _onDeleteDescendantDocuments: [${err}]`);
+        }
         if (this.isOwner && ['items', 'effects'].includes(collection)) {
             await this.updateEncumbrance(options);
             const hpData = this._getClassHPData();

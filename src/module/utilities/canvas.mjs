@@ -1,3 +1,5 @@
+import * as utilitiesManager from '../utilities.js';
+
 /**
  * @fileoverview Canvas Utilities Module
  *
@@ -80,7 +82,7 @@ export function getTokenById(tokenId, sceneId = null) {
  * @since v1.0.0
  */
 export async function gmDropItemOnMap(scene, coords, actor, item) {
-    return await runAsGM({
+    return await utilitiesManager.runAsGM({
         sourceFunction: 'utilities.js gmDropItemOnMap',
         operation: 'gmDropItemOnMap',
         user: game.user.id,

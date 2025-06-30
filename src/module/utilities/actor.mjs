@@ -469,7 +469,7 @@ export async function buildSpellbookFromActorMemorizations(actor = undefined) {
  * @param {ARSActor} actor - The actor to assign the generated name.
  */
 export async function generateRandomName(actor, tokenUuid) {
-    console.log('actor.mjs generateRandomName', { actor, tokenUuid });
+    console.log('utilities/actor.mjs generateRandomName', { actor, tokenUuid });
     // Helper function to generate a random first name from two parts
     function generateFirstName(type) {
         const part1 = ARS.nameSegments.first[type].part1[Math.floor(Math.random() * ARS.nameSegments.first[type].part1.length)];

@@ -35,7 +35,7 @@
 export function playAudioDeath(rollMode = 'publicroll') {
     const audioPlayTriggers = game.settings.get('ars', 'audioPlayTriggers');
     const audioTriggersVolume = game.settings.get('ars', 'audioTriggersVolume');
-    console.log('utilities.js playAudioDeath', {
+    console.log('utilities/audio.mjs playAudioDeath', {
         rollMode,
         audioPlayTriggers,
         audioTriggersVolume,
@@ -75,7 +75,7 @@ export function playAudioDeath(rollMode = 'publicroll') {
 export function playAudioUnconscious(rollMode = 'publicroll') {
     const audioPlayTriggers = game.settings.get('ars', 'audioPlayTriggers');
     const audioTriggersVolume = game.settings.get('ars', 'audioTriggersVolume');
-    console.log('utilities.js playAudioUnconscious', {
+    console.log('utilities/audio.mjs playAudioUnconscious', {
         rollMode,
         audioPlayTriggers,
         audioTriggersVolume,
