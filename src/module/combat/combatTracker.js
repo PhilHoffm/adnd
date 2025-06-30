@@ -93,6 +93,9 @@ export class ARSCombatTracker extends foundry.applications.sidebar.tabs.CombatTr
     }
 
     /** @inheritDoc */
+    /**
+     * Handle click actions on the combat tracker
+     */
     async _onClickAction(event, target) {
         console.log('combatTracker.js _onClickAction', { event, target });
         if (!event.target.closest('.combat-control')) return;
@@ -691,12 +694,23 @@ export class ARSCombat extends Combat {
         // #psionic - end tracking segment data on combat end
         ARSPsionics.endPsionicCombatTracking(this);
 
+        // Adjust seconds remaining when removed from combat (doubt this will be needed, dead or defeated more than likely)
+        // when added back to CT it will reset the startTime 
+        for (const combatant of this.combatants) {
+            if (combatant.actor.type !== 'npc') continue;
+            const activeEffects = combatant.actor.getActiveEffects();
+            for (const effect of activeEffects) {
+                if (effect.duration?.seconds && effect.duration?.startTime) {
+                    let newSecondsRemaining = effect.duration.seconds - (game.time.worldTime - effect.duration.startTime);
+                    if (newSecondsRemaining < 0) {
+                        newSecondsRemaining = 0;
+                    }
+                    await effect.update({ 'duration.seconds': newSecondsRemaining });
+                }
+            }
+        }
+
         return super.endCombat();
-        // return Dialog.confirm({
-        //   title: game.i18n.localize("COMBAT.EndTitle"),
-        //   content: `<p>${game.i18n.localize("COMBAT.EndConfirmation")}</p>`,
-        //   yes: () => this.delete()
-        // });
     }
 
     /**
@@ -710,11 +724,19 @@ export class ARSCombat extends Combat {
         if (playStartCombatSound) {
             foundry.audio.AudioHelper.play({ src: startCombatSound, volume: initVolumeSound });
         }
+
+        // Reset start time for all active effects on npcs
+        for (const combatant of this.combatants) {
+            if (combatant.actor.type !== 'npc') continue;
+            const activeEffects = combatant.actor.getActiveEffects();
+            for (const effect of activeEffects) {
+                if (effect.duration?.seconds && effect.duration?.startTime) {
+                    effect.duration.startTime = game.time.worldTime;
+                    await effect.update({ 'duration.startTime': effect.duration.startTime });
+                }
+            }
+        }
         return super.startCombat();
-        // this._playCombatSound('startEncounter');
-        // const updateData = { round: 1, turn: 0 };
-        // Hooks.callAll('combatStart', this, updateData);
-        // return this.update(updateData);
     }
 } // end Class ARSCombat
 
