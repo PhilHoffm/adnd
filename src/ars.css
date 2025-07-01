@@ -2622,27 +2622,24 @@ a.item-control.item-create {
   margin: 3px 0;
   border-bottom: none;
 }
-.item-sheetv2-content .item-description-text {
+.item-sheetv2-content .item-description-fields {
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+}
+.item-sheetv2-content .item-description-fields .item-dmonly-text {
+  flex: 1;
   height: 100%;
-  overflow-y: visible;
 }
-.item-sheetv2-content .item-description-text .editor.prosemirror.inactive {
-  min-height: 200px;
+.item-sheetv2-content .item-description-fields .item-description-text {
+  flex: 1;
+  height: 100%;
 }
-.item-sheetv2-content .item-description-text .editor.prosemirror.inactive .editor-content {
-  min-height: 200px;
+.item-sheetv2-content .item-description-fields .editor.prosemirror.inactive {
+  overflow-y: auto;
 }
-.item-sheetv2-content .item-description-text .hasDescription > .editor.prosemirror.inactive {
-  min-height: 500px;
-}
-.item-sheetv2-content .item-description-text .hasDescription > .editor.prosemirror.inactive .editor-content {
-  min-height: 500px;
-}
-.item-sheetv2-content .item-description-text .dmonly > .editor.prosemirror.inactive {
-  min-height: 200px;
-}
-.item-sheetv2-content .item-description-text .dmonly > .editor.prosemirror.inactive .editor-content {
-  min-height: 200px;
+.item-sheetv2-content .item-description-fields .editor.prosemirror.inactive .editor-content {
+  height: 100%;
 }
 
 .class-features-major > textarea,
