@@ -34,6 +34,7 @@ export default class ARSItemWeapon extends itemDataSchema {
                 magicBonus: new fields.NumberField({ default: 0 }),
             }),
             weaponstyle: new fields.StringField({ required: true, default: '' }),
+            weaponstylesecondary: new fields.StringField({ required: true, default: '' }),
             onHit: new fields.SchemaField({
                 script: new fields.StringField({ default: '', initial: '' }),
             }),

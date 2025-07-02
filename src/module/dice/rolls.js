@@ -533,6 +533,11 @@ export class ARSRollAttack extends ARSRollCombat {
      */
     _getWVAMod(sourceActor, targetActor, weaponUsed, actionDmgType = undefined) {
         // console.log('_getWVAMod', { sourceActor, targetActor, weaponUsed });
+        // Fetch the game variant and worn armor and shield
+        const variant = parseInt(game.ars.config.settings.systemVariant);
+        const wVaEnabled = game.settings.get('ars', 'weaponVarmor');
+        const armorWorn = findArmor(targetActor);
+        const shieldWorn = findShield(targetActor);
 
         if (weaponUsed && weaponUsed.type === 'weapon') actionDmgType = weaponUsed.system.damage.type;
 
@@ -556,7 +561,12 @@ export class ARSRollAttack extends ARSRollCombat {
             // Get weapon style or default to empty string
             if (!weaponUsed || weaponUsed.type !== 'weapon') return '';
 
-            const weaponStyle = weaponUsed.system?.weaponstyle ?? '';
+            let weaponStyle = weaponUsed.system?.weaponstyle ?? '';
+            if (this.actionForWeapon && variant === 1) {
+                if (['ranged', 'thrown'].includes(this.attackType) && weaponUsed.system.attack.type === 'melee') {
+                    weaponStyle = weaponUsed.system?.weaponstylesecondary ?? '';
+                }
+            }
 
             // Return empty formula if no armor is worn or weapon style is missing
             if (!armorWorn || !weaponStyle) {
@@ -600,12 +610,6 @@ export class ARSRollAttack extends ARSRollCombat {
         if (!isValidInput(sourceActor, targetActor)) {
             return '';
         }
-
-        // Fetch the game variant and worn armor and shield
-        const variant = parseInt(game.ars.config.settings.systemVariant);
-        const wVaEnabled = game.settings.get('ars', 'weaponVarmor');
-        const armorWorn = findArmor(targetActor);
-        const shieldWorn = findShield(targetActor);
 
         // Calculate attack modifier based on the game variant
         if (wVaEnabled) {

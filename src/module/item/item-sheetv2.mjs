@@ -269,7 +269,9 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
             let variant = parseInt(game.ars.config.settings.systemVariant);
             if (variant <= 1) variant = 1;
             const atmMods = game.ars.config.weaponVarmor[variant]?.[this.document.system.weaponstyle] ?? '';
+            const atmModssecondary = game.ars.config.weaponVarmor[variant]?.[this.document.system.weaponstylesecondary] ?? '';
             sheetData.item.wvaDetails = atmMods;
+            sheetData.item.wvaDetailsSecondary = atmModssecondary;
         } else {
             sheetData.item.wvaDetails = undefined;
         }
