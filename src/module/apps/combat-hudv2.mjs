@@ -2,7 +2,7 @@ import * as debug from '../debug.js';
 import { prepareActiveEffectCategories } from '../effect/effects.js';
 import { ViewState } from '../viewstate.js';
 import * as utilitiesManager from '../utilities.js';
-import * as SheetEvents from '../actor/sheet/sheet-events.mjs'
+import * as SheetEvents from '../actor/sheet/sheet-events.mjs';
 import { isControlActive, isAltActive, isShiftActive } from '../utilities.js';
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
@@ -241,31 +241,32 @@ export class ARSCombatHUD extends HandlebarsApplicationMixin(ApplicationV2) {
 
         rootElement.querySelectorAll('.actionCard-rollV2').forEach((button) => {
             button.addEventListener('click', (event) => {
-                SheetEvents.actionChatRoll(this.actor.sheet,event);
+                SheetEvents.actionChatRoll(this.actor.sheet, event);
             });
         });
 
-        const initiativeControl = rootElement.querySelector('.initiative-control');
-        initiativeControl?.addEventListener('click', async (event) => {
-            const control = event.currentTarget;
-            const type = control.getAttribute('data-control');
-            const c = this.actor?.combatant;
-            const combat = this.actor?.combat;
-            switch (type) {
-                case 'nextTurn':
-                    return await combat.nextTurn(c);
-                case 'rollInitiative':
-                    await utilitiesManager.rollCombatantInitiative(c, combat, isControlActive());
-                    this.render();
-                    break;
-                case 'delayTurn':
-                    const lastInit = combat._getLastInInitiative();
-                    if (c.id == combat.combatant.id) {
-                        await combat.nextTurn(c);
-                        return c.update({ initiative: lastInit + 1 });
-                    }
-                    break;
-            }
+        rootElement.querySelectorAll('.initiative-control').forEach((initiativeControl) => {
+            initiativeControl.addEventListener('click', async (event) => {
+                const control = event.currentTarget;
+                const type = control.getAttribute('data-control');
+                const c = this.actor?.combatant;
+                const combat = this.actor?.combat;
+                switch (type) {
+                    case 'endTurn':
+                        return await combat.nextTurn(c);
+                    case 'rollInitiative':
+                        await utilitiesManager.rollCombatantInitiative(c, combat, isControlActive());
+                        this.render();
+                        break;
+                    case 'delayTurn':
+                        const lastInit = combat._getLastInInitiative();
+                        if (c.id == combat.combatant.id) {
+                            await combat.nextTurn(c);
+                            return c.update({ initiative: lastInit + 1 });
+                        }
+                        break;
+                }
+            });
         });
 
         const bars = rootElement.querySelectorAll('.vertical-bar');

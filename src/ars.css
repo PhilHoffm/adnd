@@ -2625,20 +2625,22 @@ a.item-control.item-create {
 .item-sheetv2-content .item-description-fields {
   display: flex;
   flex-direction: column;
-  max-height: 100%;
+  height: 100%;
+  min-height: 0;
 }
 .item-sheetv2-content .item-description-fields .item-dmonly-text {
-  flex: 1;
-  height: 100%;
+  min-height: 500px;
 }
 .item-sheetv2-content .item-description-fields .item-description-text {
-  flex: 1;
-  height: 100%;
+  min-height: 500px;
 }
 .item-sheetv2-content .item-description-fields .editor.prosemirror.inactive {
   overflow-y: auto;
+  height: 100%;
+  min-height: 500px;
 }
 .item-sheetv2-content .item-description-fields .editor.prosemirror.inactive .editor-content {
+  min-height: 500px;
   height: 100%;
 }
 
