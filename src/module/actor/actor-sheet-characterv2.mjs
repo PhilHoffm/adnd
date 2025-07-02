@@ -11,6 +11,7 @@ import { ARSDice } from '../dice/dice.js';
 import { isControlActive, isAltActive, isShiftActive } from '../utilities.js';
 import * as dialogManager from '../dialog.js';
 import * as debug from '../debug.js';
+import { ARSItemBrowser } from '../apps/item-browser.js';
 
 import { ARSActorSheetV2 } from './actor-sheetv2.mjs';
 

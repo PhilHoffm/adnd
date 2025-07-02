@@ -101,7 +101,10 @@
             {{#with @root.config.settings as |settings|}}
                 {{#with @root.item as |currentItem|}}
 
-                    {{#if (or (eq settings.systemVariant '1') (eq settings.systemVariant '0'))}}
+                    {{!-- {{#if (or (eq settings.systemVariant '1') (eq settings.systemVariant '0'))}}
+                        {{#if (eq currentItem.type 'weapon')}} --}}
+
+                    {{#if (eq settings.systemVariant '1')}}
                         {{#if (eq currentItem.type 'weapon')}}
 
                             <div class="general-header">{{ localize "ARS.weaponstyle" }}</div>

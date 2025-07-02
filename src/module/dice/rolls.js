@@ -128,7 +128,6 @@ export class ARSRollCombat extends ARSRoll {
         if (!this.weapon && this.action) {
             if (['melee', 'thrown', 'ranged'].includes(this.attackType) && this.actionSource.type === 'weapon') {
                 // this is a action on a weapon, use weapon stats
-                // weaponSource = this.actionSource;
                 this.weapon = this.actionSource;
                 this.actionForWeapon = true;
             }
@@ -288,18 +287,8 @@ export class ARSRollCombat extends ARSRoll {
             weaponMod = 0,
             ammoMagic = 0,
             weaponMagic = 0;
-        // actionForWeapon = false;
 
         let weaponSource = this.weapon;
-        // if this isnt a weapon attack check actionSource
-        // if (!weaponSource && this.action) {
-        //     if (['melee', 'thrown', 'ranged'].includes(this.attackType) && this.actionSource.type === 'weapon') {
-        //         // this is a action on a weapon, use weapon stats
-        //         weaponSource = this.actionSource;
-        //         actionForWeapon = true;
-        //     }
-        // }
-
         if (weaponSource) {
             try {
                 // Get ammo on weapon if it exists
@@ -562,7 +551,7 @@ export class ARSRollAttack extends ARSRollCombat {
             if (!weaponUsed || weaponUsed.type !== 'weapon') return '';
 
             let weaponStyle = weaponUsed.system?.weaponstyle ?? '';
-            if (this.actionForWeapon && variant === 1) {
+            if (this.actionForWeapon) {
                 if (['ranged', 'thrown'].includes(this.attackType) && weaponUsed.system.attack.type === 'melee') {
                     weaponStyle = weaponUsed.system?.weaponstylesecondary ?? '';
                 }
@@ -613,8 +602,8 @@ export class ARSRollAttack extends ARSRollCombat {
 
         // Calculate attack modifier based on the game variant
         if (wVaEnabled) {
-            if (variant <= 1) {
-                return getFormulaForVariant1(weaponUsed, armorWorn, shieldWorn);
+            if (variant == 1) {
+                return getFormulaForVariant1.bind(this)(weaponUsed, armorWorn, shieldWorn);
             } else if (variant === 2) {
                 return getFormulaForVariant2(armorWorn, actionDmgType);
             }
