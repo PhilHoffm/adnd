@@ -2588,7 +2588,7 @@ export class ARSActor extends Actor {
      * @param {DocumentModificationContext} contextopt Additional context which customizes the creation workflow
      */
     async createEmbeddedDocuments(embeddedName, data, contextopt) {
-        // console.trace('actor.js createEmbeddedDocuments create', { embeddedName, data, contextopt });
+        console.trace('actor.js createEmbeddedDocuments create', { embeddedName, data, contextopt });
 
         // check for existing same name items and ask for stack?
         for (const newItem of data) {
@@ -2635,11 +2635,8 @@ export class ARSActor extends Actor {
         }
         // if we didnt splice (dups) everything out then we continue
         if (data.length) {
-            // console.trace();
             if (embeddedName === 'Item') {
-                // console.log("actor.js createEmbeddedDocuments checking for sub-items");
                 for (const source of data) {
-                    // console.log("actor.js createEmbeddedDocuments source", { source });
                     // check for sub-items and add them
                     if (source && source.system?.itemList && source.system.itemList.length) {
                         const createSubItems = [];
@@ -2647,23 +2644,16 @@ export class ARSActor extends Actor {
                         if (!ARS.levelBasedSubitemTypes.includes(source.type))
                             for (const subItem of source.system.itemList) {
                                 const subItemId = subItem.uuid.split('.').pop();
-                                // console.log('actor.js createEmbeddedDocuments sub-item', { subItem, subItemId });
                                 // we manage 'class' subitems as characters level up
                                 // so if it's a class item we skip it and if the id is same as us we skip it
                                 if (subItemId !== source._id) {
-                                    // let ne0wSubItem = undefined;
-                                    // let newSubItem = game.items.get(subItem.id);
                                     let newSubItem = subItem.uuid
                                         ? await fromUuid(subItem.uuid)
                                         : await utilitiesManager.getItem(subItem.id);
-                                    // newSubItem = await fromUuid(subItem.uuid);
                                     // if we checked uuid and it doesnt exist, lets try by id because getItem() searches packs for same ID
                                     if (!newSubItem && subItem.uuid) newSubItem = await utilitiesManager.getItem(subItemId);
-                                    // console.log("actor.js createEmbeddedDocuments newSubItem 2", { newSubItem });
                                     if (newSubItem) {
                                         const newItemData = foundry.utils.deepClone(newSubItem.toObject());
-                                        // newItemData.id = subItemId;
-                                        // console.log("actor.js createEmbeddedDocuments", { newItemData });
                                         if (newItemData) {
                                             newItemData.system.sourceUuid = subItem.uuid;
                                             newItemData.system.quantity = subItem.quantity;
@@ -2693,7 +2683,6 @@ export class ARSActor extends Actor {
                                 if (!contextopt?.hideChanges && !this.isLooting)
                                     await dialogManager.showItems(this, addedSubItemIds, `Included Items`, `Items Added`);
                             }
-                            // console.log("actor.js createEmbeddedDocuments newList", { newList });
                         }
                     }
                     // save the original origin/source item id to the item
@@ -2729,7 +2718,6 @@ export class ARSActor extends Actor {
                                         let appliedBundle = foundry.utils.deepClone(
                                             Object.values(foundry.utils.getProperty(foundProf, 'system.appliedto')) || []
                                         );
-                                        // appliedBundle = Object.values(appliedBundle);
                                         appliedBundle.push({ id: item.id });
                                         await foundProf.update({
                                             'system.appliedto': appliedBundle,
@@ -2767,7 +2755,6 @@ export class ARSActor extends Actor {
                 }
             } catch (error) {
                 ui.notifications.warn(`actor.js createEmbeddedDocuments: ${error}.`);
-                // console.log("actor.js createEmbeddedDocuments", error);
             }
 
             return items;

@@ -110,14 +110,9 @@ export class ARSRollCombat extends ARSRoll {
             this.token = actorOrToken;
             this.actor = actorOrToken.actor;
         } else {
-            // ui.notifications.error(`dice.js ARSRollCombat Unknown actor or token instance for [${actorOrToken?.name}]`);
-            // throw new Error(`rolls.js ARSRollCombat Unknown actor or token instance for [${actorOrToken?.name}]`);
             this.token = actorOrToken;
             this.actor = actorOrToken.actor;
         }
-
-        // this.actor = token?.actor;
-        // this.token = token;
 
         this.weapon = attackObject instanceof ARSItem ? attackObject : undefined;
         // if it's not a item then it has to be Action.
@@ -130,6 +125,14 @@ export class ARSRollCombat extends ARSRoll {
         this.targetActor = target?.actor;
         this.situationalMod = 0;
 
+        if (!this.weapon && this.action) {
+            if (['melee', 'thrown', 'ranged'].includes(this.attackType) && this.actionSource.type === 'weapon') {
+                // this is a action on a weapon, use weapon stats
+                // weaponSource = this.actionSource;
+                this.weapon = this.actionSource;
+                this.actionForWeapon = true;
+            }
+        }
         this.success = false;
     }
 
@@ -285,13 +288,17 @@ export class ARSRollCombat extends ARSRoll {
             weaponMod = 0,
             ammoMagic = 0,
             weaponMagic = 0;
+        // actionForWeapon = false;
 
         let weaponSource = this.weapon;
         // if this isnt a weapon attack check actionSource
-        if (!weaponSource && this.action) {
-            if (['melee', 'thrown', 'ranged'].includes(this.attackType) && this.actionSource.type === 'weapon')
-                weaponSource = this.actionSource;
-        }
+        // if (!weaponSource && this.action) {
+        //     if (['melee', 'thrown', 'ranged'].includes(this.attackType) && this.actionSource.type === 'weapon') {
+        //         // this is a action on a weapon, use weapon stats
+        //         weaponSource = this.actionSource;
+        //         actionForWeapon = true;
+        //     }
+        // }
 
         if (weaponSource) {
             try {
@@ -312,7 +319,7 @@ export class ARSRollCombat extends ARSRoll {
             }
 
             // Calculate weapon modifiers if no ammo or weapon is ranged
-            if (!ammo || weaponSource.system.attack.type === 'ranged') {
+            if (!ammo || weaponSource.system.attack.type === 'ranged' || (!ammo && this.actionForWeapon)) {
                 weaponMod = mode == 'attack' ? weaponSource.system[mode].modifier || 0 : 0;
                 weaponMagic = weaponSource.system[mode].magicBonus || 0;
 
@@ -333,21 +340,6 @@ export class ARSRollCombat extends ARSRoll {
                 };
             }
         }
-        // } else if (this.action) {
-        //     // actions only have a damage formula
-        //     return undefined;
-        // }
-
-        // Return a consistent structure even when there are no bonuses ?
-        // return {
-        //     formula: [],
-        //     rollData: {
-        //         ammoMod: 0,
-        //         weaponMod: 0,
-        //         ammoMagic: 0,
-        //         weaponMagic: 0,
-        //     },
-        // };
         return undefined;
     }
 } // end ARSRollCombat
@@ -509,10 +501,13 @@ export class ARSRollAttack extends ARSRollCombat {
             case 'thrown':
             case 'ranged':
                 if (this.attackType === 'thrown' && this.actor.system.abilities.str.hit) {
-                    if (!this.action || (this.action && this.action.ability == 'str')) bonusFormula.push('@abilities.str.hit');
+                    if (this.actionForWeapon) bonusFormula.push('@abilities.str.hit');
+                    else if (!this.action || (this.action && this.action.ability == 'str'))
+                        bonusFormula.push('@abilities.str.hit');
                 }
                 if (this.actor.system.abilities.dex.missile) {
-                    if (!this.action || (this.action && this.action.ability == 'dex'))
+                    if (this.actionForWeapon) bonusFormula.push('@abilities.dex.missile');
+                    else if (!this.action || (this.action && this.action.ability == 'dex'))
                         bonusFormula.push('@abilities.dex.missile');
                 }
                 break;
@@ -694,12 +689,13 @@ export class ARSRollAttack extends ARSRollCombat {
     async _getRangedAttackFormula(target) {
         let rangeModifier = 0;
         let bonusFormula = [];
+        const attackWeapon = this.weapon ? this.weapon : this.actionSource;
         //check range and apply @range
         if (target?.document && ['ranged', 'thrown'].includes(this.attackType)) {
             const distance = this.token.document.getDistance(target.document);
             const combatAutomateRangeMods = game.settings.get('ars', 'combatAutomateRangeMods');
-            if (combatAutomateRangeMods && distance && this.weapon) {
-                const range = await this.weapon.getRange();
+            if (combatAutomateRangeMods && distance && attackWeapon) {
+                const range = await attackWeapon.getRange();
                 // ARS.rangeModifiers.short/medium/long
                 if (distance >= 0 && distance <= range.short) {
                     rangeModifier = ARS.rangeModifiers.short;
@@ -744,7 +740,7 @@ export class ARSRollAttack extends ARSRollCombat {
         const mType = this.action?.sMartialCombat || this.weapon?.sMartialCombat;
         const abilityFormula = this._getAbilityScoreFormula();
         const attackModsFormula = this._getAttackModsFormula();
-        const attackActionModsFromula = this._getActionAttackMods();
+        const attackActionModsFromula = this.actionForWeapon ? this._getAbilityScoreFormula() : this._getActionAttackMods();
         const profFormula = this.getWeaponProficiencyFormula('hit');
         const weaponFormula = await this.getWeaponFormulas('attack');
         const wvaFormula = this._getWeaponVersusArmorFormula(this.target);
@@ -957,7 +953,7 @@ export class ARSRollDamage extends ARSRollCombat {
         let bonusFormula = [];
         switch (this.attackType) {
             case 'damage': // damage is what actions come in as
-                if (this.action.ability !== 'str') return undefined;
+                if (!this.actionForWeapon && this.action.ability !== 'str') return undefined;
             case 'melee':
             case 'thrown':
                 if (this.actor.system.abilities.str.dmg) bonusFormula.push('@abilities.str.dmg');

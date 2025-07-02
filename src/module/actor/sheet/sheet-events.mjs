@@ -609,9 +609,11 @@ export async function onItemImageClicked(sheet, event, rootElement) {
     const parentElement = event.currentTarget.parentElement;
     const parentData = parentElement?.dataset;
 
-    if (['container', 'bundle'].includes(parentData?.type)) {
-        const rootHtml = event.currentTarget.closest('.app');
-        const itemId = parentData.itemId;
+    // if (['container', 'bundle', 'weapon'].includes(parentData?.type)) {
+    // const rootHtml = event.currentTarget.closest('.app');
+    const itemId = parentData.itemId;
+    const item = itemId? sheet.actor.items.get(itemId) : null;
+    if (item && item.contains) {
         const containerExpandId = `inventory-container-expand-${itemId}`;
         const containerExpand = rootElement.querySelector(`#${containerExpandId}`);
 
@@ -622,6 +624,7 @@ export async function onItemImageClicked(sheet, event, rootElement) {
             }
         }
     }
+    // }
 }
 
 /**

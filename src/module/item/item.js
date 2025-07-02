@@ -680,33 +680,26 @@ export class ARSItem extends Item {
         const ammo = await this.getAmmo(true);
         let ranged = null;
 
-        switch (this.system?.attack?.type) {
-            case 'thrown':
-            case 'ranged': {
-                // Define weapon range as fallback
-                const weaponRange = {
-                    short: this.system?.attack?.range?.short || 0,
-                    medium: this.system?.attack?.range?.medium || 0,
-                    long: this.system?.attack?.range?.long || 0,
-                };
+        // we allow any weapon type to return a weaponRange for actions using melee thrown
 
-                // If ammo exists, use ammo range or fallback to weapon range
-                ranged = {
-                    short: ammo?.system?.attack?.range?.short ?? weaponRange.short,
-                    medium: ammo?.system?.attack?.range?.medium ?? weaponRange.medium,
-                    long: ammo?.system?.attack?.range?.long ?? weaponRange.long,
-                };
+        // Define weapon range as fallback
+        const weaponRange = {
+            short: this.system?.attack?.range?.short || 0,
+            medium: this.system?.attack?.range?.medium || 0,
+            long: this.system?.attack?.range?.long || 0,
+        };
 
-                // Ensure values are integers
-                ranged.short = parseInt(ranged.short, 10);
-                ranged.medium = parseInt(ranged.medium, 10);
-                ranged.long = parseInt(ranged.long, 10);
-                break;
-            }
+        // If ammo exists, use ammo range or fallback to weapon range
+        ranged = {
+            short: ammo?.system?.attack?.range?.short ?? weaponRange.short,
+            medium: ammo?.system?.attack?.range?.medium ?? weaponRange.medium,
+            long: ammo?.system?.attack?.range?.long ?? weaponRange.long,
+        };
 
-            default:
-                break;
-        }
+        // Ensure values are integers
+        ranged.short = parseInt(ranged.short, 10);
+        ranged.medium = parseInt(ranged.medium, 10);
+        ranged.long = parseInt(ranged.long, 10);
 
         return ranged;
     }

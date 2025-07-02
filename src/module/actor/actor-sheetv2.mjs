@@ -770,6 +770,28 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
             return this._onDropItem(event, document);
         }
     }
+
+    /**
+     * Handle a dropped Item on the Actor Sheet.
+     * @param {DragEvent} event     The initiating drop event
+     * @param {Item} item           The dropped Item document
+     * @returns {Promise<Item|null|undefined>} A Promise resolving to the dropped Item (if sorting), a newly created Item,
+     *                                         or a nullish value in case of failure or no action being taken
+     * @protected
+     */
+    async _onDropItem(event, item) {
+        if (!this.actor.isOwner) return null;
+        if (this.actor.uuid === item.parent?.uuid) {
+            const result = await this._onSortItem(event, item);
+            return result?.length ? item : null;
+        }
+        const keepId = !this.actor.items.has(item.id);
+        // const result = await Item$1.implementation.create(item.toObject(), { parent: this.actor, keepId });
+
+        const results = await this.actor.createEmbeddedDocuments('Item', [item.toObject()], { parent: this.actor, keepId });
+        const result = results[0];
+        return result ?? null;
+    }
     /**
      * Move an item to a container
      * @param {Item} item - The item to move
