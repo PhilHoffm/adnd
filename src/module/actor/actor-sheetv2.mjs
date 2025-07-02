@@ -146,6 +146,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
      */
     async _onFirstRender(context, options) {
         await super._onFirstRender(context, options);
+        // _createContextMenu goes here?
         this.bulkItemSelection = [];
     }
 

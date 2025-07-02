@@ -14,7 +14,8 @@ import * as macrosManager from './macros.js';
 import * as effectManager from './effect/effects.js';
 import * as dialogManager from './dialog.js';
 import * as initLibrary from './library.js';
-import * as encounterManager from './data-models/items/encounter.js';
+import * as encounterUtilities from './utilities/encounters.mjs';
+
 import * as debug from './debug.js';
 import { ARSItemBrowserManager, ARSItemBrowser } from './apps/item-browser.js';
 import { ARSActorBrowserManager, ARSActorBrowser } from './apps/actor-browser.js';
@@ -304,7 +305,7 @@ export default function () {
                     const item = await fromUuid(object.uuid);
                     if (item instanceof ARSItem) {
                         if (item.type === 'encounter') {
-                            encounterManager.encounterDrop(item, object);
+                            encounterUtilities.encounterDrop(item, object);
                             return false;
                         } else if (dropTarget) {
                             _processActorDrop(object);

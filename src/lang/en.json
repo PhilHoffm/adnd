@@ -749,6 +749,8 @@
         },
         "race": "Race",
         "range": "Range",
+        "ranks": "Ranks",
+        "ranksTooltip": "The ranks of the character class",
         "rarity": "Rarity",
         "rear": "Rear",
         "remove": "Remove",

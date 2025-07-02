@@ -12,6 +12,7 @@
         <div class="item-subheader class-advancement flexrow text-trunc flex-text-center">
             <div class="class-level text-trunc">Level</div>
             <div class="class-thaco text-trunc">THACO</div>
+            <div class="class-bab text-trunc">BAB</div>
             {{!-- <div class="class-numatks text-trunc" data-tooltip="Number of attacks per round, normally 1/1">ATKS/RND</div> --}}
             <div class="class-xp text-trunc" data-tooltip="Experience needed">XP</div>
             <div class="class-hdformula text-trunc">HD</div>
@@ -35,6 +36,11 @@
                 <div class="class-thaco">
                     <input name="system.ranks.{{index}}.thaco" type="text" value="{{rank.thaco}}" data-dtype="Number" />
                 </div>
+
+                <div class="class-bab">
+                    <input name="system.ranks.{{index}}.bab" type="text" value="{{rank.bab}}" data-dtype="Number" />
+                </div>
+
                 {{!-- <div class="class-numatks">
                             <input name="system.ranks.{{index}}.numatks" type="text" value="{{rank.numatks}}" />
                         </div> --}}
@@ -45,10 +51,10 @@
                     <input name="system.ranks.{{index}}.hdformula" type="text" value="{{rank.hdformula}}" />
                 </div>
                 <div class="class-move">
-                    <input name="system.ranks.{{index}}.move" type="text" value="{{rank.move}}" data-dtype="Number" />
+                    <input name="system.ranks.{{index}}.baseMove" type="text" value="{{rank.baseMove}}" data-dtype="Number" />
                 </div>
                 <div class="class-ac">
-                    <input name="system.ranks.{{index}}.ac" type="text" value="{{rank.ac}}" data-dtype="Number" />
+                    <input name="system.ranks.{{index}}.baseAC" type="text" value="{{rank.baseAC}}" data-dtype="Number" />
                 </div>
                 <div class="class-points">
                     <input name="system.ranks.{{index}}.classpoints" type="text" value="{{rank.classpoints}}"

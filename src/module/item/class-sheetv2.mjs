@@ -11,6 +11,7 @@ import * as debug from '../debug.js';
 import { ARSItem } from './item.js';
 import * as dialogManager from '../dialog.js';
 import { ARSItemSheetV2 } from './item-sheetv2.mjs';
+import { ARSClassRank } from '../data-models/items/class.js';
 
 export class ARSItemClassSheetV2 extends ARSItemSheetV2 {
     /**
@@ -161,6 +162,70 @@ export class ARSItemClassSheetV2 extends ARSItemSheetV2 {
      * manage create/remove of class ranks
      * @param {Event} event
      */
+    // async onManage_ClassRanks(event) {
+    //     event.preventDefault();
+    //     const element = event.currentTarget;
+    //     const item = this.document;
+    //     const dataset = element.dataset;
+    //     const li = element.closest('li');
+    //     const actionToPerform = dataset.action;
+    //     const index = li?.dataset?.index || null;
+
+    //     switch (actionToPerform) {
+    //         case 'create':
+    //             await this._onSubmitForm({}, event);
+    //             let rankBundle = foundry.utils.deepClone(foundry.utils.getProperty(item, 'system.ranks') || []);
+    //             rankBundle = Object.values(rankBundle);
+
+    //             let newRank = undefined;
+    //             if (rankBundle.length) {
+    //                 const previousRank = rankBundle.length - 1;
+    //                 newRank = foundry.utils.deepClone(rankBundle[previousRank]);
+    //                 newRank.level = rankBundle[previousRank].level + 1;
+    //                 newRank.xp = 0;
+    //                 newRank.casterlevel['arcane'] =
+    //                     rankBundle[previousRank].casterlevel['arcane'] > 0
+    //                         ? rankBundle[previousRank].casterlevel['arcane'] + 1
+    //                         : 0;
+    //                 newRank.casterlevel['divine'] =
+    //                     rankBundle[previousRank].casterlevel['divine'] > 0
+    //                         ? rankBundle[previousRank].casterlevel['divine'] + 1
+    //                         : 0;
+    //                 newRank.casterlevel['psionic'] =
+    //                     rankBundle[previousRank].casterlevel['psionic'] > 0
+    //                         ? rankBundle[previousRank].casterlevel['psionic'] + 1
+    //                         : 0;
+    //                 newRank.title = '';
+    //             } else {
+    //                 newRank = foundry.utils.deepClone(game.ars.templates['rank']);
+    //                 if (newRank.templates instanceof Array) {
+    //                     newRank.templates.forEach((t) => {
+    //                         newRank = foundry.utils.mergeObject(newRank, game.ars.templates.templates[t]);
+    //                     });
+    //                 }
+
+    //                 if (!newRank.id) {
+    //                     newRank.id = foundry.utils.randomID(16);
+    //                 }
+    //                 delete newRank.templates;
+    //             }
+
+    //             rankBundle.push(newRank);
+    //             await item.update({ 'system.ranks': rankBundle });
+    //             break;
+
+    //         case 'remove':
+    //             let deleteBundle = foundry.utils.deepClone(foundry.utils.getProperty(item, 'system.ranks') || []);
+    //             deleteBundle = Object.values(deleteBundle);
+    //             deleteBundle.splice(index, 1);
+    //             await item.update({ 'system.ranks': deleteBundle });
+    //             break;
+
+    //         default:
+    //             break;
+    //     }
+    // }
+
     async onManage_ClassRanks(event) {
         event.preventDefault();
         const element = event.currentTarget;
@@ -176,40 +241,41 @@ export class ARSItemClassSheetV2 extends ARSItemSheetV2 {
                 let rankBundle = foundry.utils.deepClone(foundry.utils.getProperty(item, 'system.ranks') || []);
                 rankBundle = Object.values(rankBundle);
 
-                let newRank = undefined;
+                let newRankData;
                 if (rankBundle.length) {
+                    // Create from previous rank
                     const previousRank = rankBundle.length - 1;
-                    newRank = foundry.utils.deepClone(rankBundle[previousRank]);
-                    newRank.level = rankBundle[previousRank].level + 1;
-                    newRank.xp = 0;
-                    newRank.casterlevel['arcane'] =
-                        rankBundle[previousRank].casterlevel['arcane'] > 0
-                            ? rankBundle[previousRank].casterlevel['arcane'] + 1
-                            : 0;
-                    newRank.casterlevel['divine'] =
-                        rankBundle[previousRank].casterlevel['divine'] > 0
-                            ? rankBundle[previousRank].casterlevel['divine'] + 1
-                            : 0;
-                    newRank.casterlevel['psionic'] =
-                        rankBundle[previousRank].casterlevel['psionic'] > 0
-                            ? rankBundle[previousRank].casterlevel['psionic'] + 1
-                            : 0;
-                    newRank.title = '';
+                    const previousRankData = rankBundle[previousRank];
+                    newRankData = foundry.utils.mergeObject(
+                        new ARSClassRank().toObject(),
+                        foundry.utils.deepClone(previousRankData)
+                    );
+                    newRankData.level = previousRankData.level + 1;
+                    newRankData.xp = 0;
+                    newRankData.casterlevel.arcane =
+                        previousRankData.casterlevel.arcane > 0 ? previousRankData.casterlevel.arcane + 1 : 0;
+                    newRankData.casterlevel.divine =
+                        previousRankData.casterlevel.divine > 0 ? previousRankData.casterlevel.divine + 1 : 0;
+                    newRankData.casterlevel.psionic =
+                        previousRankData.casterlevel.psionic > 0 ? previousRankData.casterlevel.psionic + 1 : 0;
+                    newRankData.title = '';
+                    // newRankData = foundry.utils.deepClone(previousRankData);
+                    // newRankData.level = previousRankData.level + 1;
+                    // newRankData.xp = 0;
+                    // newRankData.casterlevel.arcane =
+                    //     previousRankData.casterlevel.arcane > 0 ? previousRankData.casterlevel.arcane + 1 : 0;
+                    // newRankData.casterlevel.divine =
+                    //     previousRankData.casterlevel.divine > 0 ? previousRankData.casterlevel.divine + 1 : 0;
+                    // newRankData.casterlevel.psionic =
+                    //     previousRankData.casterlevel.psionic > 0 ? previousRankData.casterlevel.psionic + 1 : 0;
+                    // newRankData.title = '';
                 } else {
-                    newRank = foundry.utils.deepClone(game.ars.templates['rank']);
-                    if (newRank.templates instanceof Array) {
-                        newRank.templates.forEach((t) => {
-                            newRank = foundry.utils.mergeObject(newRank, game.ars.templates.templates[t]);
-                        });
-                    }
-
-                    if (!newRank.id) {
-                        newRank.id = foundry.utils.randomID(16);
-                    }
-                    delete newRank.templates;
+                    // Create new rank from data model defaults
+                    const newRank = new ARSClassRank();
+                    newRankData = newRank.toObject();
                 }
 
-                rankBundle.push(newRank);
+                rankBundle.push(newRankData);
                 await item.update({ 'system.ranks': rankBundle });
                 break;
 

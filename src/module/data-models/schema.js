@@ -23,7 +23,7 @@ export class arsBaseDataModel extends foundry.abstract.TypeDataModel {
                 required: true,
                 nullable: true,
                 initial: null,
-                defult: null,
+                default: null,
                 gmOnly: true,
                 hint: 'Version of the data model',
                 label: 'Version',
