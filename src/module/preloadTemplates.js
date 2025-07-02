@@ -72,7 +72,7 @@ export const preloadTemplates = async function () {
         // Actions
         'systems/ars/templates/apps/parts/action-properties-block.hbs',
         // 'systems/ars/templates/apps/parts/actions-block.hbs',
-        'systems/ars/templates/apps/parts/actions-blockV2.hbs',
+        'systems/ars/templates/apps/parts/actions-blockv2.hbs',
         'systems/ars/templates/apps/actionV2/action-tab-main.hbs',
         'systems/ars/templates/apps/actionV2/action-group-editor.hbs',
 
@@ -84,9 +84,9 @@ export const preloadTemplates = async function () {
         'systems/ars/templates/sidebar/combat-tracker-actor-entry.hbs',
         // Chat Cards
         'systems/ars/templates/chat/parts/chatCard-actions-block.hbs',
-        'systems/ars/templates/chat/parts/chatCard-actions-blockV2.hbs',
+        'systems/ars/templates/chat/parts/chatCard-actions-blockv2.hbs',
         'systems/ars/templates/chat/parts/chatCard-action-block-entry.hbs',
-        'systems/ars/templates/chat/parts/chatCard-action-block-entryV2.hbs',
+        'systems/ars/templates/chat/parts/chatCard-action-block-entryv2.hbs',
         'systems/ars/templates/chat/chat-message.hbs',
         'systems/ars/templates/chat/parts/chatCard-weapon.hbs',
         'systems/ars/templates/chat/parts/chatCard-weapon-button.hbs',

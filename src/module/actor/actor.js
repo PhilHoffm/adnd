@@ -19,7 +19,7 @@ import { ARSPsionics } from '../psionics/psionics.js';
  */
 export class ARSActor extends Actor {
     chatTemplate = {
-        action: 'systems/ars/templates/chat/parts/chatCard-actionV2.hbs',
+        action: 'systems/ars/templates/chat/parts/chatCard-actionv2.hbs',
     };
 
     //getter to return actor alias

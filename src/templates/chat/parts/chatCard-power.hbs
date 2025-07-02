@@ -4,9 +4,9 @@
 <div class="sheet-card">
     {{#if isPopout}}
     {{else}}
-    <div class="non-owner-only-view">
-        {{localize "ARS.unknownAction"}}
-    </div>
+        <div class="non-owner-only-view">
+            {{localize "ARS.unknownAction"}}
+        </div>
     {{/if}}
     <div class="owner-only-view">
         <div class="action-card power-card item">
@@ -16,21 +16,21 @@
                 </div>
                 <div class="action-title">
                     {{#if item.pack}}
-                    {{#if isPopout}}
-                    {{{item.packLink}}}
+                        {{#if isPopout}}
+                            {{{item.packLink}}}
+                        {{else}}
+                            @Compendium[{{item.pack}}.{{item.id}}]
+                        {{/if}}
                     {{else}}
-                    @Compendium[{{item.pack}}.{{item.id}}]
-                    {{/if}}
-                    {{else}}
-                    {{#if item.isOwned}}
-                    {{item.name}}
-                    {{else}}
-                    {{#if isPopout}}
-                    {{{item.itemLink}}}
-                    {{else}}
-                    @Item[{{item.id}}]
-                    {{/if}}
-                    {{/if}}
+                        {{#if item.isOwned}}
+                            {{item.name}}
+                        {{else}}
+                            {{#if isPopout}}
+                                {{{item.itemLink}}}
+                            {{else}}
+                                @Item[{{item.id}}]
+                            {{/if}}
+                        {{/if}}
                     {{/if}}
                 </div>
             </div>
@@ -44,23 +44,28 @@
                 </div>
 
                 {{!-- power cost --}}
-                <div class="grid-item hide-1e" data-tooltip="{{item.system.powercost}}"><strong>Cost:</strong> {{item.system.powercost}}
+                <div class="grid-item hide-1e" data-tooltip="{{item.system.powercost}}"><strong>Cost:</strong>
+                    {{item.system.powercost}}
                 </div>
 
                 {{!-- power cost attack --}}
-                <div class="grid-item hide-2e" data-tooltip="{{item.system.powerCostAttack}}"><strong>Atk Cost:</strong> {{item.system.powerCostAttack}}
+                <div class="grid-item hide-2e" data-tooltip="{{item.system.powerCostAttack}}"><strong>Atk Cost:</strong>
+                    {{item.system.powerCostAttack}}
                 </div>
 
                 {{!-- power cost defense --}}
-                <div class="grid-item hide-2e" data-tooltip="{{item.system.powerCostDefense}}"><strong>Def Cost:</strong> {{item.system.powerCostDefense}}
+                <div class="grid-item hide-2e" data-tooltip="{{item.system.powerCostDefense}}"><strong>Def
+                        Cost:</strong> {{item.system.powerCostDefense}}
                 </div>
 
                 {{!-- prep --}}
-                <div class="grid-item" data-tooltip="{{item.system.prepTime}}"><strong>Prep:</strong> {{item.system.prepTime}}
+                <div class="grid-item" data-tooltip="{{item.system.prepTime}}"><strong>Prep:</strong>
+                    {{item.system.prepTime}}
                 </div>
 
                 {{!-- maintain cost --}}
-                <div class="grid-item" data-tooltip="{{item.system.maintenance}}"><strong>Maintenance:</strong> {{item.system.maintenance}}
+                <div class="grid-item" data-tooltip="{{item.system.maintenance}}"><strong>Maintenance:</strong>
+                    {{item.system.maintenance}}
                 </div>
 
                 {{!-- range --}}
@@ -77,24 +82,24 @@
             <div class="chatCard-description chatCard-spell-hbs">
                 <div style="display: none" class="chatCard-description-full">
                     {{#if isPopout}}
-                    {{{ itemDescription }}}
+                        {{{ itemDescription }}}
                     {{else}}
-                    {{{ item.system.description }}}
+                        {{{ item.system.description }}}
                     {{/if}}
                 </div>
                 {{#if (or item.system.description itemDescription)}}
-                <div class="chatCard-expand-view"><i class="fas fa-expand-alt"></i></div>
+                    <div class="chatCard-expand-view"><i class="fas fa-expand-alt"></i></div>
                 {{/if}}
             </div>
 
             <div class="card-buttons power-card-cast">
                 {{#if actionGroups.size}}
-                {{#each (mapToArray actionGroups) as |actionGroup|}}
-                <fieldset>
-                    <legend>{{actionGroup.name}}</legend>
-                    {{> "systems/ars/templates/chat/parts/chatCard-actions-blockV2.hbs" actionGroup=actionGroup}}
-                </fieldset>
-                {{/each}}
+                    {{#each (mapToArray actionGroups) as |actionGroup|}}
+                        <fieldset>
+                            <legend>{{actionGroup.name}}</legend>
+                            {{> "systems/ars/templates/chat/parts/chatCard-actions-blockv2.hbs" actionGroup=actionGroup}}
+                        </fieldset>
+                    {{/each}}
                 {{/if}}
             </div>
             {{!-- <div class="card-buttons" data-type="{{slotType}}" data-index="{{slotIndex}}" data-level="{{slotLevel}}">

@@ -117,8 +117,8 @@ export class ARSCardPopout extends Application {
         weapon: 'systems/ars/templates/chat/parts/chatCard-weapon.hbs',
         spell: 'systems/ars/templates/chat/parts/chatCard-spell.hbs',
         power: 'systems/ars/templates/chat/parts/chatCard-power.hbs', // #psionic
-        action: 'systems/ars/templates/chat/parts/chatCard-actionV2.hbs',
-        potion: 'systems/ars/templates/chat/parts/chatCard-actionV2.hbs',
+        action: 'systems/ars/templates/chat/parts/chatCard-actionv2.hbs',
+        potion: 'systems/ars/templates/chat/parts/chatCard-actionv2.hbs',
     };
 
     get id() {
@@ -289,8 +289,8 @@ export class ARSCardPopout extends Application {
 //         weapon: 'systems/ars/templates/chat/parts/chatCard-weapon.hbs',
 //         spell: 'systems/ars/templates/chat/parts/chatCard-spell.hbs',
 //         power: 'systems/ars/templates/chat/parts/chatCard-power.hbs',
-//         action: 'systems/ars/templates/chat/parts/chatCard-actionV2.hbs',
-//         potion: 'systems/ars/templates/chat/parts/chatCard-actionV2.hbs',
+//         action: 'systems/ars/templates/chat/parts/chatCard-actionv2.hbs',
+//         potion: 'systems/ars/templates/chat/parts/chatCard-actionv2.hbs',
 //     };
 
 //     get id() {
