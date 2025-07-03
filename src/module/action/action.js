@@ -5,6 +5,7 @@ import { ActionSheet, ActionGroupSheet } from './action-sheet.js';
 import { ARSToken } from '../token/token.js';
 import * as utilitiesManager from '../utilities.js';
 import * as dialogManager from '../dialog.js';
+import { ARSActionDataModel, ARSActionGroupDataModel, ARSActionGroupsDataModel } from '../data-models/actions.js';
 /**
  *
  *
@@ -23,6 +24,7 @@ export class ARSAction {
      */
     constructor(source = {}, data = {}) {
         this.source = source;
+
         // this.sort = atIndex ? atIndex : 0;
         this.sort = data.sort ?? undefined;
         if (data.name) {
@@ -40,8 +42,8 @@ export class ARSAction {
             this.img = ARS.icons.general.combat.cast;
         }
 
-        //if the old style castShape vars exist, convert
-        // to new style
+        // if the old style castShape vars exist, convert
+        // to new style, do not use this in datamodel
         if (data?.targetShapeSelection) {
             this.castShape = {
                 shape: { type: data.targetShape?.type },
@@ -119,6 +121,49 @@ export class ARSAction {
 
         this.#populateFormulaEvals();
     }
+
+    //   newdatamodel_constructor(source = {}, data = {}) {
+    //         this.source = source;
+
+    //         // Handle migration for old castShape data before creating the model
+    //         if (data?.targetShapeSelection) {
+    //             data.castShape = {
+    //                 shape: { type: data.targetShape?.type },
+    //                 coneShape: { type: data.targetShapeConeType?.type },
+    //                 selection: { type: data.targetShapeSelection?.type },
+    //                 properties: {
+    //                     radius: { formula: data.castShapeProperties.castShapeRadius?.formula },
+    //                     range: { formula: data.castShapeProperties?.range?.formula },
+    //                     angle: { formula: data.castShapeProperties?.castShapeAngle?.formula },
+    //                     length: { formula: data.castShapeProperties?.castShapeLength?.formula },
+    //                     width: { formula: data.castShapeProperties?.castShapeWidth?.formula },
+    //                     inRangeColor: data.castShapeProperties?.inRangeColor,
+    //                     outOfRangeColor: data.castShapeProperties?.outOfRangeColor,
+    //                 },
+    //             };
+    //         }
+
+    //         // Create a new instance of the data model.
+    //         // This will apply all defaults and structure the data correctly.
+    //         const actionData = new ARSActionDataModel(data);
+
+    //         // Assign all properties from the data model to this instance.
+    //         Object.assign(this, actionData.toObject());
+
+    //         // Apply specific overrides or logic based on the source object.
+    //         if (!data.name && source?.name) {
+    //             this.name = source.name;
+    //         }
+    //         if (!data.img && source?.img) {
+    //             this.img = source.img;
+    //         }
+    //         if (!this.parentuuid && source?.uuid) {
+    //             this.parentuuid = source.uuid;
+    //         }
+
+    //         // Populate evaluated formulas for display.
+    //         this.#populateFormulaEvals();
+    //     }
 
     // serialize() {
     //     return {
@@ -438,6 +483,111 @@ export class ARSActionGroup {
             : 'none';
         this.collapsedState = collapsedState;
     }
+
+    //  datamodel_constructor(object = undefined, context = {}, actions = []) {
+    //     this.source = object;
+
+    //     // Create a new instance of the data model to apply defaults.
+    //     const groupData = new ARSActionGroupDataModel(context);
+    //     Object.assign(this, groupData.toObject());
+
+    //     // Apply specific overrides or logic based on the source object and context.
+    //     if (context.name) this.name = context.name;
+    //     else if (object?.name) this.name = object.name;
+
+    //     if (context.img) this.img = context.img;
+    //     else if (object?.img) this.img = object.img;
+
+    //     if (context.description) this.description = context.description;
+    //     else if (object?.description) this.description = object.description;
+
+    //     this.actions = new Map();
+
+    //     // Sort actions based on their sort value to ensure processing order.
+    //     if (actions.length) actions?.sort((a, b) => a.sort - b.sort);
+
+    //     // Flags to track specific types of actions present in the input.
+    //     let hasMelee = false,
+    //         hasBulkAttack = false,
+    //         hasCast = false,
+    //         hasDamage = false,
+    //         hasBulkDamage = false,
+    //         hasResource = false,
+    //         hasUses = 0;
+
+    //     // Determine the type of `object` to set `actor` and `item` appropriately.
+    //     const actor = object instanceof ARSActor ? object : object?.actor;
+    //     const item = object instanceof ARSItem ? object : undefined;
+
+    //     this.isSpell = false;
+    //     this.isScroll = false;
+    //     this.isPsionic = item?.type === 'power';
+
+    //     if (item && item.type == 'spell') {
+    //         this.isSpell = !item.isScroll;
+    //         this.isScroll = item.isScroll;
+    //     }
+    //     let sortOrder = 1;
+
+    //     // Iterate over each action to configure and evaluate its properties.
+    //     if (actions.length) {
+    //         // check for bulk attack/damage support
+    //         hasBulkAttack = actions.filter((obj) => obj.type === 'melee').length > 1;
+    //         hasBulkDamage = actions.filter((obj) => obj.type === 'damage').length > 1;
+
+    //         actions.forEach((action) => {
+    //             // Ensure each action is a valid object with necessary properties.
+    //             if (typeof action !== 'object' || !('sort' in action)) {
+    //                 throw new Error('Invalid action structure. Each action must be an object with a `sort` property.');
+    //             }
+
+    //             // property pointing to parent group the action resides in
+    //             action.parentGroup = this;
+
+    //             // Process each action based on its type to set flags.
+    //             switch (action.type) {
+    //                 case 'cast':
+    //                     hasCast = true;
+    //                     break;
+    //                 case 'melee':
+    //                     hasMelee = true;
+    //                     break;
+    //                 case 'damage':
+    //                 case 'heal':
+    //                     hasDamage = true;
+    //                     break;
+    //             }
+
+    //             // Check if the action involves resources and update flags accordingly.
+    //             if (action.resource?.type !== 'none') {
+    //                 hasResource = true;
+    //                 // Calculate resource uses if applicable.
+    //                 if (actor && action.resource.type !== 'none') {
+    //                     hasUses = utilitiesManager.getActionCharges(actor, item, action);
+    //                 }
+    //             }
+    //             if (!action.sort) action.sort = sortOrder;
+    //             this.add(action);
+
+    //             sortOrder++;
+    //         });
+    //     }
+
+    //     // Store flags as instance properties.
+    //     this.hasMelee = hasMelee;
+    //     this.hasBulkAttack = hasBulkAttack;
+    //     this.hasCast = hasCast;
+    //     this.hasDamage = hasDamage;
+    //     this.hasBulkDamage = hasBulkDamage;
+    //     this.hasResource = hasResource;
+    //     this.hasUses = hasUses;
+
+    //     // Get collapsed state from flags
+    //     const collapsedState = object?.getFlag
+    //         ? object.getFlag('ars', `actions.${this.id}.display.collapsedState`) || 'none'
+    //         : 'none';
+    //     this.collapsedState = collapsedState;
+    // }
 
     get speed() {
         // Define the valid action types
