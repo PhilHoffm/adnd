@@ -118,7 +118,7 @@ export function capitalize(s) {
  * Check if any GM is currently active
  *
  */
-function isGMActive() {
+export function isGMActive() {
     // Check all connected users for at least one active GM
     return game.users.some((user) => user.active && user.isGM);
 }
