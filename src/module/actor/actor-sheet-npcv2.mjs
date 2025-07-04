@@ -94,7 +94,7 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
             tabs: [
                 {
                     id: 'npcstatblock',
-                    icon: 'fas fa-dragon',
+                    icon: 'fa-solid fa-spaghetti-monster-flying',
                     label: 'ARS.sheet.actor.npc',
                     tooltip: 'ARS.sheet.actor.tooltip.npc',
                 },

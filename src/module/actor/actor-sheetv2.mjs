@@ -166,6 +166,10 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         };
     }
 
+    get title() {
+        return `${utilitiesManager.capitalize(this.actor.type)}: ${this.actor.name}`;
+    }
+
     /**
      * Check if the actor can be looted by the current user
      */
