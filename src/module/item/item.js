@@ -402,7 +402,7 @@ export class ARSItem extends Item {
     get css() {
         return [
             !this.isIdentifiedRaw && game.user.isGM ? 'gm-unidentified' : '',
-            this.isMagic && this.isIdentified ? 'magic' : '',
+            this.isMagic && this.isIdentified ? 'isMagic' : '',
         ].filterJoin(' ');
     }
     /**

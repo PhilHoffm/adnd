@@ -2257,8 +2257,11 @@ input.resource-percent {
   text-align: left;
   align-items: center;
 }
-.inventory .magic {
-  color: darkblue;
+.inventory .item-name.isMagic {
+  color: rgb(112, 112, 219);
+}
+.theme-dark .inventory .item-name.isMagic {
+  color: rgb(98, 204, 253);
 }
 .inventory .gm-unidentified {
   color: red;

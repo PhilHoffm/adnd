@@ -43,12 +43,12 @@
 
         {{#if isGM}}
             <div class="item-show-magic item-boolean">
-                <a class="item-magic"><i {{#if item.system.attributes.magic}} style="color:rgb(85, 85, 255)"
-                        class="fa-solid fa-wand-magic-sparkles" {{else}} class="far fa-circle" {{/if}}></i></a>
+                <a class="item-magic"><i {{#if item.isMagic}} class="fa-solid fa-wand-magic-sparkles" {{else}}
+                        class="far fa-circle" {{/if}}></i></a>
 
             </div>
             <div class="item-show-identified item-boolean">
-                <a class="item-identified"><i {{#if item.system.attributes.identified}} style="color:green"
+                <a class="item-identified"><i {{#if item.system.attributes.identified}} style="color:rgb(51, 173, 51)"
                         class="fa fa-check-circle" {{else}} class="fa fa-question-circle" {{/if}}></i></a>
             </div>
         {{/if}}

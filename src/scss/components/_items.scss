@@ -323,8 +323,6 @@
         .item-magic,
         .item-identified {
             font-size: 0.85em;
-            // width: 10px;
-            // height: 10px;
         }
     }
     .item-name {
@@ -335,9 +333,13 @@
         text-align: left;
         align-items: center;
     }
-    .magic {
-        color: darkblue;
+    .item-name.isMagic {
+        color: rgb(112, 112, 219);
+        .theme-dark & {
+            color: rgb(98, 204, 253);
+        }
     }
+
     .gm-unidentified {
         color: red;
     }
