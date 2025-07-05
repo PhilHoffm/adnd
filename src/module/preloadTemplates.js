@@ -1,14 +1,12 @@
 export const preloadTemplates = async function () {
     const templatePaths = [
         //generic
-        // 'systems/ars/templates/generic/tab-navigation.hbs',
 
         //Character Sheets
 
         'systems/ars/templates/actor/parts/character-general-block.hbs',
         'systems/ars/templates/actor/parts/description.hbs',
         'systems/ars/templates/actor/parts/abilityScore-block.hbs',
-        'systems/ars/templates/actor/parts/save-block.hbs',
 
         'systems/ars/templates/actor/parts/abilityScore-blockv2.hbs',
         'systems/ars/templates/actor/parts/save-blockv2.hbs',
@@ -30,8 +28,6 @@ export const preloadTemplates = async function () {
         'systems/ars/templates/actor/parts/psionics-stats-block.hbs', // #psionic
         'systems/ars/templates/actor/parts/daily-consume.hbs',
 
-        // character-sheet-tab
-        'systems/ars/templates/actor/tabs/character-sheet-tab-main.hbs',
 
         // NPC
         'systems/ars/templates/actor/parts/npc-stat-block.hbs',
@@ -39,12 +35,10 @@ export const preloadTemplates = async function () {
         'systems/ars/templates/actor/parts/npc-buildactions.hbs',
 
         // general Actor
-        'systems/ars/templates/actor/tabs/tab-combat.hbs',
         'systems/ars/templates/actor/tabs/tab-combatv2.hbs',
 
         'systems/ars/templates/actor/tabs/tab-spells.hbs',
         'systems/ars/templates/actor/tabs/tab-psionics.hbs', // #psionic
-        'systems/ars/templates/actor/tabs/tab-buildtools.hbs',
 
         'systems/ars/templates/actor/parts/actions-block-list.hbs',
         'systems/ars/templates/actor/parts/actions-block-inventory.hbs',
@@ -57,9 +51,7 @@ export const preloadTemplates = async function () {
         // 'systems/ars/templates/actor/hud/hud-mini.hbs',
 
         // Items sheets
-        'systems/ars/templates/item/parts/item-header.hbs',
         'systems/ars/templates/item/parts/item-description-block.hbs',
-        'systems/ars/templates/item/parts/item-nav.hbs',
         'systems/ars/templates/item/parts/actions-block-list.hbs',
         'systems/ars/templates/item/parts/subitem-ability-block.hbs',
         'systems/ars/templates/item/parts/contents-block.hbs',
