@@ -1073,7 +1073,6 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
      * @param {*} sourceClass
      */
     _addLevel(sourceClass) {
-        // console.log("actor-sheet.js _addLevel", sourceClass);
         return ActorHelperUtils.updateForLevelChange(this.actor, sourceClass, true);
     }
 
@@ -1082,7 +1081,6 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
      * @param {*} sourceClass
      */
     _removeLevel(sourceClass) {
-        // console.log("actor-sheet.js _removeLevel", sourceClass);
         return ActorHelperUtils.updateForLevelChange(this.actor, sourceClass, false);
     }
 

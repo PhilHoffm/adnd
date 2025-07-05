@@ -1,7 +1,7 @@
 import { ARS } from '../config.js';
 import { ARSActionGroup } from '../action/action.js';
-import { ARSCharacterSheet } from '../actor/actor-sheet-character.js';
-import { ARSNPCSheet } from '../actor/actor-sheet-npc.js';
+import { ARSCharacterSheetV2 } from '../actor/actor-sheet-characterv2.mjs';
+import { ARSNPCSheetV2 } from '../actor/actor-sheet-npcv2.mjs';
 
 /**
  * Retrieves the human-readable label of a compendium pack given an item's pack identifier.
@@ -24,7 +24,7 @@ export function refreshAllActorSheetsOpened() {
     for (let key in ui.windows) {
         const app = ui.windows[key];
         // Check if the window is an instance of ActorSheet
-        if (app instanceof ARSCharacterSheet || app instanceof ARSNPCSheet) {
+        if (app instanceof ARSCharacterSheetV2 || app instanceof ARSNPCSheetV2) {
             // Re-render the actor sheet
             app.render(true);
         }

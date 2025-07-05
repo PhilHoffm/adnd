@@ -3,8 +3,6 @@ import * as effectManager from '../effect/effects.js';
 import { ARSActionGroup, createActionForNPCToken } from '../action/action.js';
 import * as initLibrary from '../library.js';
 import * as dialogManager from '../dialog.js';
-import { ARSCharacterSheet } from '../actor/actor-sheet-character.js';
-import { ARSNPCSheet } from '../actor/actor-sheet-npc.js';
 
 import * as debug from '../debug.js';
 import { CombatManager } from '../combat/combat.js';

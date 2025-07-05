@@ -957,7 +957,6 @@ export class ARSActor extends Actor {
         // #psionic
         this._preparePsionicData(data);
 
-        // this._prepareMemorization(data); // moved to actor-sheet.js for await
     }
 
     /**

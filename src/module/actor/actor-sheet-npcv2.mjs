@@ -267,7 +267,7 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
         if (isControlActive() || (await dialogManager.confirm(`Set saves for effective HD${hdValue}?`, 'Recalculate Saves'))) {
             this.actor.recalculateSaves();
         } else {
-            console.log('actor-sheet-npc.js _recalculateSaves FALSE CONFIRM');
+            console.log('actor-sheet-npcv2.mjs _recalculateSaves FALSE CONFIRM');
         }
     }
 
@@ -290,7 +290,7 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
         ) {
             this.actor.update({ 'system.attributes.thaco.value': newThaco });
         } else {
-            console.log('actor-sheet-npc.js _calculateTHACO FALSE CONFIRM');
+            console.log('actor-sheet-npcv2.mjs _calculateTHACO FALSE CONFIRM');
         }
     }
 

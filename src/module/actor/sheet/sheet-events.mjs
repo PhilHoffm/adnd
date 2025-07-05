@@ -744,7 +744,7 @@ export async function classControl(sheet, event) {
                 await removeLevel(sheet, sourceClass);
                 break;
             default:
-                ui.notifications.warn(`actor-sheet.js _classControl INVALID ACTION: ${actionToPerform}`);
+                ui.notifications.warn(`sheet-events.mjs _classControl INVALID ACTION: ${actionToPerform}`);
                 break;
         }
     }

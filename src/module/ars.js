@@ -57,13 +57,6 @@ import {
 import { ARSDamage } from './dice/damage.js';
 import { ARSDice } from './dice/dice.js';
 
-// Applications
-import { ARSActorSheet } from './actor/actor-sheet.js';
-import { ARSLootableSheet } from './actor/actor-sheet-lootable.js';
-import { ARSNPCSheet } from './actor/actor-sheet-npc.js';
-import { ARSCharacterSheet } from './actor/actor-sheet-character.js';
-import { ARSMerchantSheet } from './actor/actor-sheet-merchant.js';
-
 // import { ARSActorSheeV2 } from './actor/actor-sheetv2.mjs';
 import { ARSCharacterSheetV2 } from './actor/actor-sheet-characterv2.mjs';
 import { ARSNPCSheetV2 } from './actor/actor-sheet-npcv2.mjs';
@@ -71,7 +64,7 @@ import { ARSLootableSheetV2 } from './actor/actor-sheet-lootablev2.mjs';
 import { ARSMerchantSheetV2 } from './actor/actor-sheet-merchantv2.mjs';
 
 import { ARSJournalEntryPage, ARSJournalEntrySheet } from './journal/journal-entry-sheet.js';
-import { ARSItemSheet } from './item/item-sheet.js';
+// Item v2 sheets
 import { ARSItemSheetV2 } from './item/item-sheetv2.mjs';
 import { ARSItemAbilitySheetV2 } from './item/ability-sheetv2.mjs';
 import { ARSItemArmorSheetV2 } from './item/armor-sheetv2.mjs';
@@ -89,6 +82,7 @@ import { ARSItemSkillSheetV2 } from './item/skill-sheetv2.mjs';
 import { ARSItemSpellSheetV2 } from './item/spell-sheetv2.mjs';
 import { ARSItemWeaponSheetV2 } from './item/weapon-sheetv2.mjs';
 
+// Applications
 import { ARSItemBrowser } from './apps/item-browser.js';
 import { ARSActorBrowser } from './apps/actor-browser.js';
 import { ARSCombatHUD } from './apps/combat-hudv2.mjs';
@@ -118,10 +112,7 @@ Hooks.once('init', async function () {
         runAsGMRequestIds: [],
         lootables: new Map(),
         applications: {
-            ARSCharacterSheet,
             ARSCombatHUD,
-            ARSNPCSheet,
-            ARSLootableSheet,
             ARSCombatant,
             // v13 need to update for this ARSPermissionControl
             // ARSPermissionControl,
@@ -137,7 +128,6 @@ Hooks.once('init', async function () {
         ARSUser,
         ARSActor,
         ARSItem,
-        ARSActorSheet,
         JournalEntryPage,
         ARSTokenDocument,
         ARSDice,
@@ -323,29 +313,6 @@ Hooks.once('init', async function () {
 
     // Register sheet application classes
     foundry.documents.collections.Actors.unregisterSheet('core', foundry.appv1.sheets.ActorSheet);
-    // Actors.registerSheet("ars", ARSActorSheet, { makeDefault: true });
-
-    // Register V1 sheets
-    // foundry.documents.collections.Actors.registerSheet('ars', ARSCharacterSheet, {
-    //     types: ['character'],
-    //     makeDefault: false,
-    //     label: 'ARS.sheet.actor.character',
-    // });
-    // foundry.documents.collections.Actors.registerSheet('ars', ARSNPCSheet, {
-    //     types: ['npc'],
-    //     makeDefault: false,
-    //     label: 'ARS.sheet.actor.npc',
-    // });
-    // foundry.documents.collections.Actors.registerSheet('ars', ARSLootableSheet, {
-    //     types: ['lootable'],
-    //     makeDefault: false,
-    //     label: 'ARS.sheet.actor.lootable',
-    // });
-    // foundry.documents.collections.Actors.registerSheet('ars', ARSMerchantSheet, {
-    //     types: ['merchant'],
-    //     makeDefault: false,
-    //     label: 'ARS.sheet.actor.merchant',
-    // });
 
     // Register V2 sheets
     foundry.documents.collections.Actors.registerSheet('ars', ARSCharacterSheetV2, {
@@ -369,11 +336,6 @@ Hooks.once('init', async function () {
         makeDefault: false,
     });
 
-    // foundry.documents.collections.Items.unregisterSheet('core', foundry.appv1.sheets.ItemSheet);
-    // foundry.documents.collections.Items.registerSheet('ars', ARSItemSheet, {
-    //     makeDefault: true,
-    //     label: 'Item Sheet',
-    // });
 
     // Register V2 Item sheets
     foundry.documents.collections.Items.registerSheet('ars', ARSItemSheetV2, {

@@ -1920,7 +1920,7 @@ export async function payCopperBase(actor, costInBase, costCurrency) {
             const itemId = coinItem.id;
             if (
                 !(await runAsGM({
-                    sourceFunction: 'actor-sheet.js handleSourceActor',
+                    sourceFunction: 'utilities.js handleSourceActor',
                     operation: 'deleteEmbeddedDocuments',
                     user: game.user.id,
                     targetTokenId: actor.getToken()?.id,
