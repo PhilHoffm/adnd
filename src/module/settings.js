@@ -1002,7 +1002,7 @@ export const registerSystemSettings = function () {
     // bind "P" key to toggle open/close party tracker.
     game.keybindings.register('ars', 'togglePartyApp', {
         name: 'Toggle Party Tracker',
-        hint: "Press 'P' to show or hide the ARS Party App (GM Only).",
+        hint: "Press 'P' to show or hide the ARS Party Application.",
         editable: [
             {
                 key: 'KeyP',
