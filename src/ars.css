@@ -7245,6 +7245,12 @@ article.journal-entry-page .editor-content h1,
   border-bottom: 3px double black;
   color: rgb(204, 3, 3);
 }
+.theme-dark article.journal-entry-page section.journal-page-content h1,
+.theme-dark article.journal-entry-page .editor-content h1,
+.theme-dark .editor section.journal-page-content h1,
+.theme-dark .editor .editor-content h1 {
+  color: rgb(255, 87, 87);
+}
 article.journal-entry-page section.journal-page-content h2,
 article.journal-entry-page .editor-content h2,
 .editor section.journal-page-content h2,
@@ -7252,17 +7258,35 @@ article.journal-entry-page .editor-content h2,
   border-bottom: 3px double black;
   color: rgb(167, 2, 2);
 }
+.theme-dark article.journal-entry-page section.journal-page-content h2,
+.theme-dark article.journal-entry-page .editor-content h2,
+.theme-dark .editor section.journal-page-content h2,
+.theme-dark .editor .editor-content h2 {
+  color: rgb(201, 65, 65);
+}
 article.journal-entry-page section.journal-page-content h3,
 article.journal-entry-page .editor-content h3,
 .editor section.journal-page-content h3,
 .editor .editor-content h3 {
   color: rgb(7, 118, 245);
 }
+.theme-dark article.journal-entry-page section.journal-page-content h3,
+.theme-dark article.journal-entry-page .editor-content h3,
+.theme-dark .editor section.journal-page-content h3,
+.theme-dark .editor .editor-content h3 {
+  color: rgb(7, 209, 245);
+}
 article.journal-entry-page section.journal-page-content h4,
 article.journal-entry-page .editor-content h4,
 .editor section.journal-page-content h4,
 .editor .editor-content h4 {
-  color: rgb(7, 118, 245);
+  color: rgb(7, 209, 245);
+}
+.theme-dark article.journal-entry-page section.journal-page-content h4,
+.theme-dark article.journal-entry-page .editor-content h4,
+.theme-dark .editor section.journal-page-content h4,
+.theme-dark .editor .editor-content h4 {
+  color: rgb(153, 255, 250);
 }
 article.journal-entry-page section.journal-page-content .container-sidebar-image,
 article.journal-entry-page .editor-content .container-sidebar-image,
@@ -7281,14 +7305,12 @@ article.journal-entry-page .editor-content .container-sidebar-image .image-sideb
 .editor section.journal-page-content .container-sidebar-image .image-sidebar-left,
 .editor .editor-content .container-sidebar-image .image-sidebar-left {
   margin-right: 5px;
-  /* Space between text and image */
 }
 article.journal-entry-page section.journal-page-content .container-sidebar-image .image-sidebar-right,
 article.journal-entry-page .editor-content .container-sidebar-image .image-sidebar-right,
 .editor section.journal-page-content .container-sidebar-image .image-sidebar-right,
 .editor .editor-content .container-sidebar-image .image-sidebar-right {
   margin-left: 5px;
-  /* Space between text and image */
 }
 article.journal-entry-page section.journal-page-content .container-sidebar-image .text-block-right,
 article.journal-entry-page section.journal-page-content .container-sidebar-image .text-block-left,
@@ -7299,7 +7321,6 @@ article.journal-entry-page .editor-content .container-sidebar-image .text-block-
 .editor .editor-content .container-sidebar-image .text-block-right,
 .editor .editor-content .container-sidebar-image .text-block-left {
   margin-left: 5px;
-  /* Space between image and text */
 }
 article.journal-entry-page section.journal-page-content .container-sidebar-image .block-right,
 article.journal-entry-page section.journal-page-content .container-sidebar-image .block-left,
@@ -7310,7 +7331,6 @@ article.journal-entry-page .editor-content .container-sidebar-image .block-left,
 .editor .editor-content .container-sidebar-image .block-right,
 .editor .editor-content .container-sidebar-image .block-left {
   margin-left: 5px;
-  /* Space between image and text */
 }
 article.journal-entry-page section.journal-page-content .container-center-image,
 article.journal-entry-page .editor-content .container-center-image,

@@ -72,16 +72,28 @@ article.journal-entry-page,
         h1 {
             border-bottom: 3px double black;
             color: rgb(204, 3, 3);
+            .theme-dark & {
+                color: rgb(255, 87, 87);
+            }
         }
         h2 {
             border-bottom: 3px double black;
             color: rgb(167, 2, 2);
+            .theme-dark & {
+                color: rgb(201, 65, 65);
+            }
         }
         h3 {
             color: rgb(7, 118, 245);
+            .theme-dark & {
+                color: rgb(7, 209, 245);
+            }
         }
         h4 {
-            color: rgb(7, 118, 245);
+            color: rgb(7, 209, 245);
+            .theme-dark & {
+                color: rgb(153, 255, 250);
+            }
         }
 
         .container-sidebar-image {
@@ -91,20 +103,20 @@ article.journal-entry-page,
             display: flex;
 
             .image-sidebar-left {
-                margin-right: 5px; /* Space between text and image */
+                margin-right: 5px;
             }
 
             .image-sidebar-right {
-                margin-left: 5px; /* Space between text and image */
+                margin-left: 5px;
             }
 
             .text-block-right,
             .text-block-left {
-                margin-left: 5px; /* Space between image and text */
+                margin-left: 5px;
             }
             .block-right,
             .block-left {
-                margin-left: 5px; /* Space between image and text */
+                margin-left: 5px;
             }
         }
 
