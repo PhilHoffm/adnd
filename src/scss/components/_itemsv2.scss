@@ -19,6 +19,7 @@
     [data-application-part='background'],
     [data-application-part='armor'] {
         overflow-y: auto;
+        overflow-x: hidden; 
     }
 
     nav.sheet-tabs.tabs[data-application-part='navbar'] {

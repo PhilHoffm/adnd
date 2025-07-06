@@ -112,6 +112,7 @@ button.inline-control[data-action='createItem'] {
         [data-application-part='sell'],
         [data-application-part='spells'] {
             overflow-y: auto;
+            overflow-x: hidden;
         }
 
         [data-application-part='details'] {
@@ -122,9 +123,6 @@ button.inline-control[data-action='createItem'] {
             }
         }
 
-        [data-application-part='proficiencies'] {
-            overflow-x: hidden;
-        }
         // navbar styling
         nav.sheet-tabs.tabs[data-application-part='navbar'] {
             // Tab styling
