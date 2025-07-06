@@ -189,18 +189,22 @@ export const InventoryHelpers = {
      * @param {ARSActorSheetV2} sheet - The sheet instance.
      * @param {HTMLElement} rootElement - The HTML element.
      */
-    attachDragHandlers(sheet, rootElement) {
-        const invItems = rootElement.querySelectorAll('li.item');
-        // const invLootCoins = rootElement.querySelectorAll('li.coin-loot');
-        let _dragHandler = (ev) => SheetEvents.onDragItemStart(sheet, ev);
 
-        invItems.forEach((item) => {
-            item.setAttribute('draggable', true);
-            item.addEventListener('dragstart', _dragHandler, false);
-        });
-        // invLootCoins.forEach((coin) => {
-        //     coin.setAttribute('draggable', true);
-        //     coin.addEventListener('dragstart', _dragHandler, false);
-        // });
-    },
+    // dont use this as it blocked our ability to stop drag for certain situations (players dragging out of lootable/npcs/etc)
+    // moved it to actor-sheetv2.mjs for .draggable selector
+
+    // attachDragHandlers(sheet, rootElement) {
+    //     const invItems = rootElement.querySelectorAll('li.item');
+    //     const invLootCoins = rootElement.querySelectorAll('li.coin-loot');
+    //     let _dragHandler = (ev) => SheetEvents.onDragItemStart(sheet, ev);
+
+    //     invItems.forEach((item) => {
+    //         item.setAttribute('draggable', true);
+    //         item.addEventListener('dragstart', _dragHandler, false);
+    //     });
+    //     invLootCoins.forEach((coin) => {
+    //         coin.setAttribute('draggable', true);
+    //         coin.addEventListener('dragstart', _dragHandler, false);
+    //     });
+    // },
 };

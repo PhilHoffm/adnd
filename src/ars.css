@@ -2021,6 +2021,7 @@ input.resource-percent {
   margin: 0px;
   padding: 1px 0;
   align-content: center;
+  width: 100%;
 }
 .item-titles #context-menu li.context-item,
 .item-list #context-menu li.context-item {
@@ -4322,6 +4323,20 @@ button.inline-control[data-action=createItem]:hover {
 .merchant-sheetv2 .character-sheetv2-content [data-application-part=details] input {
   width: 100%;
   text-align: center;
+}
+.character-sheetv2 .merchant-sheetv2-content [data-application-part=proficiencies],
+.character-sheetv2 .npc-sheetv2-content [data-application-part=proficiencies],
+.character-sheetv2 .character-sheetv2-content [data-application-part=proficiencies],
+.npc-sheetv2 .merchant-sheetv2-content [data-application-part=proficiencies],
+.npc-sheetv2 .npc-sheetv2-content [data-application-part=proficiencies],
+.npc-sheetv2 .character-sheetv2-content [data-application-part=proficiencies],
+.lootable-sheetv2 .merchant-sheetv2-content [data-application-part=proficiencies],
+.lootable-sheetv2 .npc-sheetv2-content [data-application-part=proficiencies],
+.lootable-sheetv2 .character-sheetv2-content [data-application-part=proficiencies],
+.merchant-sheetv2 .merchant-sheetv2-content [data-application-part=proficiencies],
+.merchant-sheetv2 .npc-sheetv2-content [data-application-part=proficiencies],
+.merchant-sheetv2 .character-sheetv2-content [data-application-part=proficiencies] {
+  overflow-x: hidden;
 }
 .character-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar],
 .character-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar],
