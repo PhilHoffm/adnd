@@ -51,6 +51,7 @@ import { ActorHelperUtils } from './actor-helper-utils.mjs';
 import * as HelperContext from './sheet/sheet-context.mjs';
 import { InventoryHelpers } from './sheet/sheet-inventory.mjs';
 import { SpellHelpers } from './sheet/sheet-spells.mjs';
+import * as LootableHelpers from './sheet/sheet-helper-lootables.mjs';
 import { PsionicsHelpers } from './sheet/sheet-psionics.mjs';
 import { ProvisionHelpers } from './sheet/sheet-provisions.mjs';
 import * as SheetEvents from './sheet/sheet-events.mjs';
@@ -827,13 +828,39 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
             const result = await this._onSortItem(event, item);
             return result?.length ? item : null;
         }
-        const keepId = !this.actor.items.has(item.id);
-        // const result = await Item$1.implementation.create(item.toObject(), { parent: this.actor, keepId });
 
-        const results = await this.actor.createEmbeddedDocuments('Item', [item.toObject()], { parent: this.actor, keepId });
+        const itemData = item.toObject();
+
+        // Manage giving lootable actors items and cleanup related
+        let lootableCleanup = false;
+        let count = 0;
+        if (!game.user.isGM && item?.parent?.uuid && item.parent.uuid !== this.actor && this.actor.type === 'lootable') {
+            lootableCleanup = true; 
+            count = await dialogManager.getQuantity(
+                0,
+                item.system.quantity,
+                1,
+                `Give how many ${item.name} (max: ${item.system.quantity}) ?`,
+                `Giving Item`,
+                `Give Item`,
+                'Cancel'
+            );
+            if (count > 1) {
+                itemData.system.quantity = count;
+            }
+        }
+
+        const keepId = !this.actor.items.has(item.id);
+        const results = await this.actor.createEmbeddedDocuments('Item', [itemData], { parent: this.actor, keepId });
         const result = results[0];
+
+        if (lootableCleanup) {
+            await LootableHelpers.reduceQuantity(item, count, true);
+        }
         return result ?? null;
     }
+
+
     /**
      * Move an item to a container
      * @param {Item} item - The item to move

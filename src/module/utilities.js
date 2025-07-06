@@ -2084,7 +2084,7 @@ export async function purchaseItem(actor, item, buy, cost, quantity = 10000, cou
                   0,
                   quantity,
                   1,
-                  `${buy ? 'Buy' : 'Take'} how many ${item.name}?`,
+                  `${buy ? 'Buy' : 'Take'} how many ${item.name}? (max: ${item.system.quantity})`,
                   `Aquire Item`,
                   `${buy ? 'Buy' : 'Take'}`,
                   'Cancel'

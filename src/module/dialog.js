@@ -45,7 +45,7 @@ export async function getQuantity(
     mincount = 0,
     maxcount = 1,
     default_amount = 1,
-    question = 'Take how many?',
+    question = `Take how many? (max: ${maxcount})`,
     title = 'Taking',
     confirmLabel = 'Aquire',
     cancelLabel = 'Leave',
