@@ -24,6 +24,7 @@ import { isControlActive } from '../../utilities.js';
 import { onManageActiveEffect } from '../../effect/effects.js';
 import { ActorHelperUtils } from '../actor-helper-utils.mjs';
 import { SpellHelpers } from './sheet-spells.mjs';
+import * as LootableHelpers from './sheet-helper-lootables.mjs';
 import { ViewState } from '../../viewstate.js';
 import {
     manageActionGroups,
@@ -317,14 +318,6 @@ function registerCommonEvents(sheet, rootElement) {
         btn.addEventListener('click', (event) => itemChatRoll(sheet, event));
     });
 
-    // Sync owned powers and spells
-    // rootElement.querySelectorAll('.sync-owned-powers').forEach((button) => {
-    //     button.addEventListener('click', (event) => SpellHelpers.onSyncPowers(event, actor));
-    // });
-    // rootElement.querySelectorAll('.sync-owned-spells').forEach((button) => {
-    //     button.addEventListener('click', (event) => SpellHelpers.onSyncSpells(event, actor));
-    // });
-
     // Weapon metal controls
     rootElement.querySelectorAll('.weapon-metal-controls').forEach((control) => {
         control.addEventListener('click', (event) => manageWeaponMetals(sheet, event));
@@ -374,6 +367,25 @@ function registerOwnerEvents(sheet, rootElement) {
     });
 }
 
+/**
+ *
+ * Register events for lootable actors.
+ *
+ * @param {*} sheet
+ * @param {*} rootElement
+ */
+export function registerLootableEvents(sheet, rootElement) {
+    const actor = sheet.actor;
+
+    // Bind the takeLootableItem event to the item-take buttons
+    rootElement.querySelectorAll('.item-take').forEach((button) => {
+        button.addEventListener('click', (event) => LootableHelpers.takeLootableItem(event,sheet));
+    });
+
+    rootElement.querySelectorAll('.item-split').forEach((button) => {
+        button.addEventListener('click', (event) => LootableHelpers.splitLootableItemsWithParty(event,sheet));
+    });
+}
 /**
  * Roll initiative for the actor.
  * @param {ARSActorSheetV2} sheet - The sheet instance.
@@ -612,7 +624,7 @@ export async function onItemImageClicked(sheet, event, rootElement) {
     // if (['container', 'bundle', 'weapon'].includes(parentData?.type)) {
     // const rootHtml = event.currentTarget.closest('.app');
     const itemId = parentData.itemId;
-    const item = itemId? sheet.actor.items.get(itemId) : null;
+    const item = itemId ? sheet.actor.items.get(itemId) : null;
     if (item && item.contains) {
         const containerExpandId = `inventory-container-expand-${itemId}`;
         const containerExpand = rootElement.querySelector(`#${containerExpandId}`);
@@ -866,6 +878,7 @@ export async function handleCurrencyCopy(sheet, currency) {
  * @param {DragEvent} event - The drag start event.
  */
 export async function onDragItemStart(sheet, event) {
+    console.log(`sheet-events.mjs onDragItemStart`, event);
     const rootAttr = event.currentTarget.getAttribute('root');
     const element = event.currentTarget;
     const li = element.closest('li');

@@ -171,11 +171,13 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
     }
 
     /**
-     * Check if the actor can be looted by the current user
+     * Determines if the actor can be looted by the current user.
+     * @returns {boolean}
      */
     get canLoot() {
         return this.actor.isLootable && !this.actor.isOwner;
     }
+
     /**
      * is this npc dead?
      * @returns {boolean}
@@ -191,8 +193,6 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
      * @returns {boolean}
      */
     get isLootable() {
-        // console.log("actor.js permission", this.isDead, game.ars.config.settings.npcLootable, this.system.lootable)
-
         switch (this.type) {
             case 'npc':
                 const npcLootable = game.ars.config.settings.npcLootable && !this.system.disablelooting;
@@ -353,7 +353,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
 
         // Drag and Drop
         for (const config of dragDropInfo) {
-            new foundry.applications.ux.DragDrop.implementation({
+            new foundry.applications.ux.DragDrop({
                 dragSelector: config.dragSelector,
                 dropSelector: config.dropSelector,
                 permissions: {
@@ -368,8 +368,27 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
             }).bind(this.element);
         }
 
+        new foundry.applications.ux.DragDrop({
+            dragSelector: 'li.item',
+            permissions: {
+                dragstart: this._canDragStart.bind(this),
+                drop: this._canDragDrop.bind(this),
+            },
+            callbacks: {
+                dragstart: this._onDragStart.bind(this),
+                dragover: this._onDragOver.bind(this),
+                drop: this._onDrop.bind(this),
+            },
+        }).bind(this.element);
+
         ActorHelperUtils.disableOverriddenFields(rootElement, this.actor);
-        InventoryHelpers.attachDragHandlers(this, rootElement);
+
+        // register lootable events for npcs and lootables
+        if (['npc', 'lootable'].includes(this.actor.type)) {
+            SheetEvents.registerLootableEvents(this, rootElement);
+        }
+        // attach drag handlers to items li.item
+        // InventoryHelpers.attachDragHandlers(this, rootElement);
 
         // This handles most of the common event registrations
         SheetEvents.registerSheetEvents(this, rootElement);
@@ -667,8 +686,13 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
      * @returns {boolean} Whether the user can drag from this sheet
      * @private
      */
-    _canDragStart(event, target) {
-        return this.actor.isOwner;
+    _canDragStart(selector) {
+        console.log('ARSActorSheetV2 _canDragStart', { selector });
+        let canDrag = this.actor.isOwner;
+        if (!game.user.isGM && ['npc', 'lootable'].includes(this.actor.type)) {
+            canDrag = false; // Prevent dragging from lootable actors for players
+        }
+        return canDrag;
     }
 
     /**
@@ -678,10 +702,23 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
      * @returns {boolean} Whether the user can drop onto this sheet
      * @private
      */
-    _canDrop(event, target) {
-        return this.actor.isOwner;
+    _canDragDrop(selector) {
+        console.log('ARSActorSheetV2 _canDragDrop', { selector });
+        let canDrop = this.actor.isOwner;
+        if (game.user.isGM) {
+            canDrop = true;
+        } else if (this.actor.type === 'lootable' && this.actor.isOwner) {
+            canDrop = true;
+        } else {
+            canDrop = false;
+        }
+        return canDrop;
     }
 
+    async _onDragStart(event) {
+        console.log('ARSActorSheetV2 _onDragStart', { event });
+        SheetEvents.onDragItemStart(this, event);
+    }
     /**
      * Handle dropping of an item onto the actor sheet
      * @param {DragEvent} event - The drop event

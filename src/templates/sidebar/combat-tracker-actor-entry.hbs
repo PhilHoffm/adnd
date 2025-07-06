@@ -20,14 +20,13 @@
                     data-action="pingCombatant" data-tooltip
                     aria-label="{{ localize "COMBAT.PingCombatant" }}"></button>
             {{/if}}
-            {{#unless @root.user.isGM}}
-                <button type="button" class="inline-control combatant-control icon fa-solid fa-arrows-to-eye"
-                    data-action="panToCombatant" data-tooltip
-                    aria-label="{{ localize "COMBAT.PanToCombatant" }}"></button>
+            <button type="button" class="inline-control combatant-control icon fa-solid fa-arrows-to-eye"
+                data-action="panToCombatant" data-tooltip aria-label="{{ localize "COMBAT.PanToCombatant" }}"></button>
+            {{#if @root.user.isGM}}
                 <button type="button" class="inline-control combatant-control icon fa-solid fa-bullseye-arrow"
                     data-action="targetCombatant" data-tooltip aria-label="{{ localize "ARS.COMBAT.targetCombatant" }}"
                     style="color: {{#if this.combatant.token.object.isTargeted}}rgb(184, 87, 87){{else}}green{{/if}};"></button>
-            {{/unless}}
+            {{/if}}
             {{#if this.isOwner}}
                 <button type="button"
                     class="inline-control combatant-control icon fas fa-magic {{#if this.combatant.flags.world.initCasting}}active{{/if}}"
@@ -75,8 +74,8 @@
                 {{/if}}
             {{/unless}}
         {{else if this.isOwner}}
-            <button type="button" class="combatant-control roll ars-roll-initiative" data-action="rollInitiative" data-tooltip
-                aria-label="{{ localize "COMBAT.InitiativeRoll" }}"
+            <button type="button" class="combatant-control roll ars-roll-initiative" data-action="rollInitiative"
+                data-tooltip aria-label="{{ localize "COMBAT.InitiativeRoll" }}"
                 style="--initiative-icon: url('{{ @root.initiativeIcon.icon }}'); --initiative-icon-hover: url('{{ @root.initiativeIcon.hover }}');"></button>
         {{/if}}
     </div>

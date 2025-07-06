@@ -191,16 +191,16 @@ export const InventoryHelpers = {
      */
     attachDragHandlers(sheet, rootElement) {
         const invItems = rootElement.querySelectorAll('li.item');
-        const invLootCoins = rootElement.querySelectorAll('li.coin-loot');
+        // const invLootCoins = rootElement.querySelectorAll('li.coin-loot');
         let _dragHandler = (ev) => SheetEvents.onDragItemStart(sheet, ev);
 
         invItems.forEach((item) => {
             item.setAttribute('draggable', true);
             item.addEventListener('dragstart', _dragHandler, false);
         });
-        invLootCoins.forEach((coin) => {
-            coin.setAttribute('draggable', true);
-            coin.addEventListener('dragstart', _dragHandler, false);
-        });
+        // invLootCoins.forEach((coin) => {
+        //     coin.setAttribute('draggable', true);
+        //     coin.addEventListener('dragstart', _dragHandler, false);
+        // });
     },
 };

@@ -1087,12 +1087,15 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
     }
 
     async _onDragStart(event) {
+        console.log('ARSItemSheetV2 _onDragStart', { event, item: this.item });
         return await onDragActionStart.bind(this.actor)(event);
     }
     _canDragStart(event) {
+        console.log('ARSItemSheetV2 _canDragStart', { event, item: this.item });
         return this.item.isOwner;
     }
     _canDragDrop(event) {
+        console.log('ARSItemSheetV2 _canDragDrop', { event, item: this.item });
         return this.item.isOwner;
     }
 }

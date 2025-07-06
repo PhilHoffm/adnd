@@ -256,6 +256,7 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
         }
     }
 
+    
     /**
      * Recalculates an NPC actor's saving throw values based on their effective Hit Dice.
      * @param {Event} event - The triggering event object

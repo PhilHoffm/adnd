@@ -197,4 +197,12 @@ export class ARSCharacterSheetV2 extends ARSActorSheetV2 {
             game.ars.ui.itembrowser.render(true);
         }
     }
+    _canDragStart(selector) {
+        // Allow dragging only if the actor is owned by the user
+        return this.actor.isOwner;
+    }
+    _canDragDrop(selector) {
+        // Allow dropping only if the actor is owned by the user
+        return this.actor.isOwner;
+    }
 }
