@@ -42,6 +42,7 @@ export class ARSSettingsMisc extends FormApplication {
         for (let setting in formData) {
             game.settings.set('ars', setting, formData[setting]);
         }
-        window.location.reload();
+        // doing this causes the setting changes to be lost.
+        // window.location.reload();
     }
 }

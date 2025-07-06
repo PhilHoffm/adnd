@@ -836,9 +836,9 @@ export const registerSystemSettings = function () {
         requiresReload: true,
         type: Boolean,
         onChange: (usePsionics) => {
-            CONFIG.ARS.settings.usePsionics = !usePsionics;
+            CONFIG.ARS.settings.usePsionics = usePsionics;
             document.body.classList.toggle('psionics-enabled', usePsionics);
-            if (!usePsionics) game.settings.set('ars', 'usePsionicsV1', false);
+            game.settings.set('ars', 'usePsionicsV1', usePsionics);
         },
     });
 
@@ -852,7 +852,7 @@ export const registerSystemSettings = function () {
         requiresReload: true,
         type: Boolean,
         onChange: (usePsionicsV1) => {
-            CONFIG.ARS.settings.usePsionicsV1 = !usePsionicsV1;
+            CONFIG.ARS.settings.usePsionicsV1 = usePsionicsV1;
             document.body.classList.toggle('psionics-enabled-v1', usePsionicsV1);
             const usePsionics = game.settings.get('ars', 'usePsionics');
             if (!usePsionics) game.settings.set('ars', 'usePsionics', true);
@@ -909,7 +909,8 @@ export const registerSystemSettings = function () {
         requiresReload: true,
         type: Boolean,
         onChange: (useExperimental) => {
-            CONFIG.ARS.settings.useExperimental = !useExperimental;
+            console.log(`ARS: useExperimental changed to ${useExperimental}`);
+            CONFIG.ARS.settings.useExperimental = useExperimental;
             document.body.classList.toggle('experimental-enabled', useExperimental);
         },
     });
@@ -924,7 +925,7 @@ export const registerSystemSettings = function () {
         requiresReload: true,
         type: Boolean,
         onChange: (useAscendingAC) => {
-            CONFIG.ARS.settings.useAscendingAC = !useAscendingAC;
+            CONFIG.ARS.settings.useAscendingAC = useAscendingAC;
         },
     });
 
@@ -938,7 +939,7 @@ export const registerSystemSettings = function () {
         requiresReload: true,
         type: Boolean,
         onChange: (useComeliness) => {
-            CONFIG.ARS.settings.useComeliness = !useComeliness;
+            CONFIG.ARS.settings.useComeliness = useComeliness;
         },
     });
 
@@ -949,7 +950,7 @@ export const registerSystemSettings = function () {
         config: false,
         default: false,
         restricted: true,
-        requiresReload: true,
+        // requiresReload: true,
         type: Boolean,
         onChange: (useHonor) => {
             CONFIG.ARS.settings.useHonor = useHonor;

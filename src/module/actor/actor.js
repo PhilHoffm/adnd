@@ -956,7 +956,6 @@ export class ARSActor extends Actor {
 
         // #psionic
         this._preparePsionicData(data);
-
     }
 
     /**
@@ -1756,7 +1755,8 @@ export class ARSActor extends Actor {
         // here so people can reference as @armorClass.bestBase
         data.armorClass.bestBase = bestArmor;
 
-        const adjust = game.settings.get('ars', 'useAscendingAC') ? 20 : 0;
+        const useAscending = game.settings.get('ars', 'useAscendingAC');
+        const adjust = useAscending ? 20 : 0;
         data.armorClass.tooltip =
             `<b>AC</b><p/>` +
             `Normal ${adjust ? adjust - data.armorClass.normal : data.armorClass.normal}<p/>` +
@@ -1770,11 +1770,11 @@ export class ARSActor extends Actor {
             `Ranged Rear ${adjust ? adjust - data.armorClass.rangedrear : data.armorClass.rangedrear}` +
             `<hr/>` +
             `Armor Base ${adjust ? adjust - bestArmor : bestArmor}<p/>` +
-            `Armor Modifier ${adjust ? adjust - bestArmorMod : bestArmorMod}<p/>` +
-            `Dexterity Modifier ${adjust ? adjust - data.armorClass.dex : data.armorClass.dex}<p/>` +
-            `Shield ${adjust ? adjust - data.armorClass.shield : data.armorClass.shield}<p/>` +
-            `Cloak ${adjust ? adjust - data.armorClass.cloak : data.armorClass.cloak}<p/>` +
-            `Ring ${adjust ? adjust - data.armorClass.ring : data.armorClass.ring}` +
+            `Armor Modifier ${useAscending?'+':''}${useAscending? -bestArmorMod:bestArmorMod}<p/>` +
+            `Dexterity Modifier ${useAscending?'+':''}${useAscending? -data.armorClass.dex:data.armorClass.dex}<p/>` +
+            `Shield ${useAscending?'+':''}${useAscending? -data.armorClass.shield:data.armorClass.shield}<p/>` +
+            `Cloak ${useAscending?'+':''}${useAscending? -data.armorClass.cloak:data.armorClass.cloak}<p/>` +
+            `Ring ${useAscending?'+':''}${useAscending? -data.armorClass.ring:data.armorClass.ring}` +
             ``;
     }
 
