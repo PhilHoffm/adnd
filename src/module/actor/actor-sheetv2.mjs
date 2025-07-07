@@ -130,7 +130,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
                 if (!this.actor.hasSpellSlots) {
                     delete tabs.spells;
                 }
-                if (!this.actor.hasPsionics) {
+                if (!this.actor.isPsionic) {
                     delete tabs.psionics;
                 }
             }

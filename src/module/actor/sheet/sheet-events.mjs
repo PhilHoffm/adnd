@@ -25,6 +25,7 @@ import { onManageActiveEffect } from '../../effect/effects.js';
 import { ActorHelperUtils } from '../actor-helper-utils.mjs';
 import { SpellHelpers } from './sheet-spells.mjs';
 import * as LootableHelpers from './sheet-helper-lootables.mjs';
+import { ARSPsionics } from '../psionics/psionics.js';
 import { ViewState } from '../../viewstate.js';
 import {
     manageActionGroups,

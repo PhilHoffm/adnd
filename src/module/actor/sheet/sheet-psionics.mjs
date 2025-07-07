@@ -1,3 +1,5 @@
+
+import { ARSPsionics } from '../psionics/psionics.js';
 /**
  * Psionics logic for ARSActorSheetV2 and descendants.
  */
