@@ -1,0 +1,87 @@
+.item-browser-sheet {
+    overflow-y: auto;
+    padding: 6px;
+
+    .search-filters-box {
+        flex-shrink: 0; // Don't let the filters shrink
+    }
+
+    .text-trunc {
+        flex-shrink: 0;
+        min-width: 0;
+        white-space: wrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .search-filters-box {
+        border-radius: 6px;
+    }
+    .item-header,
+    .filter-titles {
+        text-transform: uppercase;
+    }
+
+    .filter-item-type,
+    .filter-source {
+        flex-shrink: 1;
+    }
+
+    .item-filter-value,
+    .item-filter-header,
+    .filter-name,
+    .item-weapon,
+    .item-item,
+    .item-wt,
+    .item-level,
+    .item-ac,
+    .item-skill,
+    .item-weapon-type {
+        margin-right: 5px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .filter-name {
+        flex-grow: 3;
+    }
+
+    .item-filter-header {
+        // flex-shrink: 2;
+        text-transform: uppercase;
+    }
+
+    .item-filter-level,
+    .item-filter-header-level,
+    .item-wt,
+    .item-cost {
+        text-align: center;
+    }
+
+    .item-list-controls {
+        flex: 0 0 53px;
+        flex-grow: 0;
+        flex-shrink: 0;
+        text-align: right;
+    }
+
+    .rollable {
+        &:hover,
+        &:focus {
+            cursor: pointer;
+            text-shadow: 0 0 8px red;
+        }
+    }
+
+    .filter-search {
+        flex-basis: 25px;
+        flex-grow: 0;
+        text-align: center;
+        &:hover,
+        &:focus {
+            cursor: pointer;
+            text-shadow: 0 0 8px red;
+        }
+    }
+}

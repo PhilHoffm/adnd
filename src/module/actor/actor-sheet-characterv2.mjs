@@ -11,7 +11,7 @@ import { ARSDice } from '../dice/dice.js';
 import { isControlActive, isAltActive, isShiftActive } from '../utilities.js';
 import * as dialogManager from '../dialog.js';
 import * as debug from '../debug.js';
-import { ARSItemBrowser } from '../apps/item-browser.js';
+import { ARSItemBrowserV2 } from '../apps/item-browserv2.mjs';
 
 import { ARSActorSheetV2 } from './actor-sheetv2.mjs';
 
@@ -192,7 +192,7 @@ export class ARSCharacterSheetV2 extends ARSActorSheetV2 {
                 break;
         }
         if (filterString) {
-            if (!game.ars.ui.itembrowser) game.ars.ui.itembrowser = new ARSItemBrowser();
+            if (!game.ars.ui.itembrowser) game.ars.ui.itembrowser = new ARSItemBrowserV2();
             game.ars.ui.itembrowser.filters.type = filterString;
             game.ars.ui.itembrowser.render(true);
         }

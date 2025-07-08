@@ -20,12 +20,13 @@ import * as utilitiesManager from '../../utilities.js';
 import * as dialogManager from '../../dialog.js';
 import { ARSDice } from '../../dice/dice.js';
 import { ARSItem } from '../../item/item.js';
+import { ARSItemBrowserV2 } from '../../apps/item-browserv2.mjs';
 import { isControlActive } from '../../utilities.js';
 import { onManageActiveEffect } from '../../effect/effects.js';
 import { ActorHelperUtils } from '../actor-helper-utils.mjs';
 import { SpellHelpers } from './sheet-spells.mjs';
 import * as LootableHelpers from './sheet-helper-lootables.mjs';
-import { ARSPsionics } from '../psionics/psionics.js';
+import { ARSPsionics } from '../../psionics/psionics.js';
 import { ViewState } from '../../viewstate.js';
 import {
     manageActionGroups,
@@ -664,7 +665,7 @@ export function characterBrowserDirector(sheet, event) {
             break;
     }
     if (filterString) {
-        if (!game.ars.ui.itembrowser) game.ars.ui.itembrowser = new ARSItemBrowser();
+        if (!game.ars.ui.itembrowser) game.ars.ui.itembrowser = new ARSItemBrowserV2();
         game.ars.ui.itembrowser.filters.type = filterString;
         game.ars.ui.itembrowser.render(true);
     }

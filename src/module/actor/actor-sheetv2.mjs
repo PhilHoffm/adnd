@@ -45,7 +45,6 @@ import {
     onDropAction,
     ARSActionGroup,
 } from '../action/action.js';
-import { ARSItemBrowser } from '../apps/item-browser.js';
 import { ActorHelperUtils } from './actor-helper-utils.mjs';
 // import { prepareContext } from './sheet/sheet-context.mjs';
 import * as HelperContext from './sheet/sheet-context.mjs';

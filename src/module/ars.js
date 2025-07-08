@@ -25,7 +25,7 @@ import { ARSSceneDirectory } from './sidebar/sceneDirectory.js';
 import { ARSJournalDirectory } from './sidebar/journalDirectory.js';
 import { ARSRollTableDirectory } from './sidebar/rollTableDirectory.js';
 import { ARSChatLog } from './sidebar/chatlog.js';
-import {ARSRollTable, ARSRollTableConfig} from './rolltable/rolltable.mjs';
+import { ARSRollTable, ARSRollTableConfig } from './rolltable/rolltable.mjs';
 import {
     ARSCombatant,
     // v13 need to update for this ARSPermissionControl
@@ -83,7 +83,7 @@ import { ARSItemSpellSheetV2 } from './item/spell-sheetv2.mjs';
 import { ARSItemWeaponSheetV2 } from './item/weapon-sheetv2.mjs';
 
 // Applications
-import { ARSItemBrowser } from './apps/item-browser.js';
+import { ARSItemBrowserV2 } from './apps/item-browserv2.mjs';
 import { ARSActorBrowser } from './apps/actor-browser.js';
 import { ARSCombatHUD } from './apps/combat-hudv2.mjs';
 import { ImportSheet, ImportManager } from './apps/import-tools.js';
@@ -121,7 +121,8 @@ Hooks.once('init', async function () {
             JournalEntryPage,
             ARSRollTableConfig,
             ARSChatLog,
-            ARSItemBrowser,
+            // ARSItemBrowser,
+            ARSItemBrowserV2,
             ARSActorBrowser,
             ImportSheet,
         },
@@ -335,7 +336,6 @@ Hooks.once('init', async function () {
         label: 'Merchant V2 Sheet',
         makeDefault: false,
     });
-
 
     // Register V2 Item sheets
     foundry.documents.collections.Items.registerSheet('ars', ARSItemSheetV2, {

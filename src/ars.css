@@ -2666,6 +2666,78 @@ a.item-control.item-create {
   font-size: var(--font-size-14);
 }
 
+.item-browser-sheet {
+  overflow-y: auto;
+  padding: 6px;
+}
+.item-browser-sheet .search-filters-box {
+  flex-shrink: 0;
+}
+.item-browser-sheet .text-trunc {
+  flex-shrink: 0;
+  min-width: 0;
+  white-space: wrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.item-browser-sheet .search-filters-box {
+  border-radius: 6px;
+}
+.item-browser-sheet .item-header,
+.item-browser-sheet .filter-titles {
+  text-transform: uppercase;
+}
+.item-browser-sheet .filter-item-type,
+.item-browser-sheet .filter-source {
+  flex-shrink: 1;
+}
+.item-browser-sheet .item-filter-value,
+.item-browser-sheet .item-filter-header,
+.item-browser-sheet .filter-name,
+.item-browser-sheet .item-weapon,
+.item-browser-sheet .item-item,
+.item-browser-sheet .item-wt,
+.item-browser-sheet .item-level,
+.item-browser-sheet .item-ac,
+.item-browser-sheet .item-skill,
+.item-browser-sheet .item-weapon-type {
+  margin-right: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.item-browser-sheet .filter-name {
+  flex-grow: 3;
+}
+.item-browser-sheet .item-filter-header {
+  text-transform: uppercase;
+}
+.item-browser-sheet .item-filter-level,
+.item-browser-sheet .item-filter-header-level,
+.item-browser-sheet .item-wt,
+.item-browser-sheet .item-cost {
+  text-align: center;
+}
+.item-browser-sheet .item-list-controls {
+  flex: 0 0 53px;
+  flex-grow: 0;
+  flex-shrink: 0;
+  text-align: right;
+}
+.item-browser-sheet .rollable:hover, .item-browser-sheet .rollable:focus {
+  cursor: pointer;
+  text-shadow: 0 0 8px red;
+}
+.item-browser-sheet .filter-search {
+  flex-basis: 25px;
+  flex-grow: 0;
+  text-align: center;
+}
+.item-browser-sheet .filter-search:hover, .item-browser-sheet .filter-search:focus {
+  cursor: pointer;
+  text-shadow: 0 0 8px red;
+}
+
 .npc .npc-sheet-header {
   flex: 0 0 64px;
   overflow: hidden;

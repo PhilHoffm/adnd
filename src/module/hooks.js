@@ -17,7 +17,7 @@ import * as initLibrary from './library.js';
 import * as encounterUtilities from './utilities/encounters.mjs';
 
 import * as debug from './debug.js';
-import { ARSItemBrowserManager, ARSItemBrowser } from './apps/item-browser.js';
+import { ARSItemBrowserManagerV2, ARSItemBrowserV2 } from './apps/item-browserv2.mjs';
 import { ARSActorBrowserManager, ARSActorBrowser } from './apps/actor-browser.js';
 import { addTradeButton } from './apps/item-trade.js';
 import { ARSCombatHUD } from './apps/combat-hudv2.mjs';
@@ -126,7 +126,8 @@ export default function () {
         // when they click it later.
         // if (!game.ars.ui?.itembrowser) {
         game.ars.ui = {
-            itembrowser: new ARSItemBrowser(),
+            // itembrowser: new ARSItemBrowser(),
+            itembrowser: new ARSItemBrowserV2(),
             actorbrowser: game.user.isGM ? new ARSActorBrowser() : undefined,
         };
         // }
@@ -364,7 +365,7 @@ export default function () {
     });
     Hooks.on('renderItemDirectory', (app, html, data, options) => {
         // console.log('hooks.js renderItemDirectory', { app, html, data, options });
-        ARSItemBrowserManager.addItemBrowserButton(app, html);
+        ARSItemBrowserManagerV2.addItemBrowserButton(app, html);
     });
     Hooks.on('renderRollTableDirectory', (app, html, data, options) => {
         // console.log('hooks.js renderRollTableDirectory', { app, html, data, options });
