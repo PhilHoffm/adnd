@@ -2712,25 +2712,10 @@ a.item-control.item-create {
   flex-grow: 3;
 }
 .item-browser-sheet .item-filter-header {
+  text-align: center;
   text-transform: uppercase;
 }
 .item-browser-sheet .item-filter-level,
-.item-browser-sheet .item-filter-header-level,
-.item-browser-sheet .item-filter-header-sphere,
-.item-browser-sheet .item-filter-header-school,
-.item-browser-sheet .item-filter-header-type,
-.item-browser-sheet .item-filter-header-attributes_type,
-.item-browser-sheet .item-filter-header-attributes_subtype,
-.item-browser-sheet .item-filter-header-attributes_rarity,
-.item-browser-sheet .item-filter-header-protection_ac,
-.item-browser-sheet .item-filter-header-protection_type,
-.item-browser-sheet .item-filter-header-groups,
-.item-browser-sheet .item-filter-header-features_cost,
-.item-browser-sheet .item-filter-header-features_ability,
-.item-browser-sheet .item-filter-header-features_modifiers_formula,
-.item-browser-sheet .item-filter-header-attack_type,
-.item-browser-sheet .item-filter-header-damage_normal,
-.item-browser-sheet .item-filter-header-damage_type,
 .item-browser-sheet .item-wt,
 .item-browser-sheet .item-cost {
   text-align: center;

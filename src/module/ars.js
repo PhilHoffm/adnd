@@ -84,7 +84,7 @@ import { ARSItemWeaponSheetV2 } from './item/weapon-sheetv2.mjs';
 
 // Applications
 import { ARSItemBrowserV2 } from './apps/item-browserv2.mjs';
-import { ARSActorBrowser } from './apps/actor-browser.js';
+import { ARSActorBrowserManagerV2, ARSActorBrowserV2 } from './apps/actor-browserv2.mjs';
 import { ARSCombatHUD } from './apps/combat-hudv2.mjs';
 import { ImportSheet, ImportManager } from './apps/import-tools.js';
 // Import Helpers
@@ -123,7 +123,7 @@ Hooks.once('init', async function () {
             ARSChatLog,
             // ARSItemBrowser,
             ARSItemBrowserV2,
-            ARSActorBrowser,
+            ARSActorBrowserV2,
             ImportSheet,
         },
         ARSUser,

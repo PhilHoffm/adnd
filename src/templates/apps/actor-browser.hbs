@@ -1,17 +1,15 @@
 <div class="item-browser-sheet actor-browser-sheet">
 
-    <div class="general-header" style="display: flex;justify-content: space-between;align-items: center;">
-        {{localize "ARS.actor-browser"}}
-        <div class="refresh-compendiums">
-            <i class="fas fa-sync-alt" data-tooltip="ARS.itembrowser.refreshCompendiums"></i>
-        </div>
-    </div>
     <fieldset class="search-filters-box" style="border-radius: 6px;">
         <div class="general-subheader filter-titles flexrow">
             <div class="filter-item-type">Type</div>
             <div class="filter-source">Source</div>
             <div class="filter-name">Name</div>
             <div class="filter-search"></div>
+            <div class="refresh-compendiums">
+                <i class="fas fa-sync-alt" data-tooltip="ARS.itembrowser.refreshCompendiums"></i>
+            </div>
+
         </div>
 
         <div class="filter-fields">
@@ -88,7 +86,8 @@
                 {{#each (lookup @root.filters @root.filters.type) as |search field|}}
                     <div class="text-trunc item-filter-value item-filter-{{removedots field}}">
                         <div class="text-trunc" data-tooltip="{{getproperty actor.system field}}">
-                            {{getproperty actor.system field}}</div>
+                            {{getproperty actor.system field}}
+                        </div>
                     </div>
                 {{/each}}
 

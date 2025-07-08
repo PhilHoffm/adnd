@@ -18,7 +18,7 @@ import * as encounterUtilities from './utilities/encounters.mjs';
 
 import * as debug from './debug.js';
 import { ARSItemBrowserManagerV2, ARSItemBrowserV2 } from './apps/item-browserv2.mjs';
-import { ARSActorBrowserManager, ARSActorBrowser } from './apps/actor-browser.js';
+import { ARSActorBrowserManagerV2, ARSActorBrowserV2 } from './apps/actor-browserv2.mjs';
 import { addTradeButton } from './apps/item-trade.js';
 import { ARSCombatHUD } from './apps/combat-hudv2.mjs';
 import { migrationChecks, changeLogChecks } from './system/migration.js';
@@ -128,7 +128,7 @@ export default function () {
         game.ars.ui = {
             // itembrowser: new ARSItemBrowser(),
             itembrowser: new ARSItemBrowserV2(),
-            actorbrowser: game.user.isGM ? new ARSActorBrowser() : undefined,
+            actorbrowser: game.user.isGM ? new ARSActorBrowserV2() : undefined,
         };
         // }
 
@@ -360,7 +360,7 @@ export default function () {
 
     Hooks.on('renderActorDirectory', (app, html, data, options) => {
         // console.log('hooks.js renderActorDirectory', { app, html, data, options });
-        ARSActorBrowserManager.addActorBrowserButton(app, html);
+        ARSActorBrowserManagerV2.addActorBrowserButton(app, html);
         ImportManager.addImportActorButton(app, html);
     });
     Hooks.on('renderItemDirectory', (app, html, data, options) => {
