@@ -37,8 +37,10 @@
     .item-ac,
     .item-skill,
     .item-weapon-type {
+        flex-shrink: 0;
+        min-width: 0;
         margin-right: 5px;
-        white-space: nowrap;
+        white-space: wrap;
         overflow: hidden;
         text-overflow: ellipsis;
     }
@@ -54,18 +56,46 @@
 
     .item-filter-level,
     .item-filter-header-level,
+    .item-filter-header-sphere,
+    .item-filter-header-school,
+    .item-filter-header-type,
+    .item-filter-header-attributes_type,
+    .item-filter-header-attributes_subtype,
+    .item-filter-header-attributes_rarity,
+    .item-filter-header-protection_ac,
+    .item-filter-header-protection_type,
+    .item-filter-header-groups,
+    .item-filter-header-features_cost,
+    .item-filter-header-features_ability,
+    .item-filter-header-features_modifiers_formula,
+    .item-filter-header-attack_type,
+    .item-filter-header-damage_normal,
+    .item-filter-header-damage_type,
     .item-wt,
     .item-cost {
         text-align: center;
     }
 
+    .refresh-compendiums,
     .item-list-controls {
-        flex: 0 0 53px;
+        flex: 0 0 60px;
         flex-grow: 0;
         flex-shrink: 0;
         text-align: right;
+        align-items: center;
+        align-self: center;
+        align-content: center;
+        padding-right: 5px;
     }
 
+    .refresh-compendiums i {
+        &:hover {
+            filter: brightness(2);
+            cursor: pointer;
+            font-size: 1.2em;
+            transition: all 0.3s ease-in-out;
+        }
+    }
     .rollable {
         &:hover,
         &:focus {
