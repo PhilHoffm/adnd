@@ -31,6 +31,7 @@ import * as uiUtilities from '../utilities/ui.mjs';
 import * as dialogManager from '../dialog.js';
 import * as debug from '../debug.js';
 import * as initLibrary from '../library.js';
+import * as LootableHelpers from '../actor/sheet/sheet-helper-lootables.mjs';
 
 /**
  * ApplicationV2 version of the ARS Item Browser
@@ -516,7 +517,7 @@ export class ARSItemBrowserV2 extends foundry.applications.api.HandlebarsApplica
 
         console.log('item-browser.mjs _itemAquire 3', { item, buy });
         if (item) {
-            const actor = this._getTargetOfItem();
+            const actor = LootableHelpers._getTargetOfItem();
             utilitiesManager.purchaseItem(actor, item, buy, item.retail);
         } else {
             ui.notifications.error(`Unable to find item ${pack ? pack : ''} ${itemId}`);
