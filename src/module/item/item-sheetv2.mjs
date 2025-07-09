@@ -67,13 +67,13 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
 
         description: {
             template: 'systems/ars/templates/item/tabs/item-desctab-sheetv2.hbs',
-            scrollable: ['.scrollable'],
+            scrollable: [''],
         },
-        attributes: { template: 'systems/ars/templates/item/tabs/item-attributestab-sheetv2.hbs', scrollable: ['.scrollable'] },
-        actions: { template: 'systems/ars/templates/item/tabs/item-actionstab-sheetv2.hbs', scrollable: ['.scrollable'] },
+        attributes: { template: 'systems/ars/templates/item/tabs/item-attributestab-sheetv2.hbs', scrollable: [''] },
+        actions: { template: 'systems/ars/templates/item/tabs/item-actionstab-sheetv2.hbs', scrollable: [''] },
 
-        effects: { template: 'systems/ars/templates/item/tabs/item-effectstab-sheetv2.hbs', scrollable: ['.scrollable'] },
-        contents: { template: 'systems/ars/templates/item/tabs/item-contentstab-sheetv2.hbs', scrollable: ['.scrollable'] },
+        effects: { template: 'systems/ars/templates/item/tabs/item-effectstab-sheetv2.hbs', scrollable: [''] },
+        contents: { template: 'systems/ars/templates/item/tabs/item-contentstab-sheetv2.hbs', scrollable: [''] },
     };
 
     /**

@@ -34,10 +34,10 @@ export class ARSMerchantSheetV2 extends ARSActorSheetV2 {
         // Stub PARTS, replace with actual templates as needed
         header: { template: 'systems/ars/templates/actor/merchant-header-sheetv2.hbs' },
         buy: { template: 'systems/ars/templates/actor/tabs/merchant-buytab-sheetv2.hbs' },
-        sell: { template: 'systems/ars/templates/actor/tabs/merchant-selltab-sheetv2.hbs', scrollable: ['.scrollable'] },
+        sell: { template: 'systems/ars/templates/actor/tabs/merchant-selltab-sheetv2.hbs', scrollable: [''] },
         details: {
             template: 'systems/ars/templates/actor/tabs/merchant-detailstab-sheetv2.hbs',
-            scrollable: ['.scrollable'],
+            scrollable: [''],
         },
 
         footer: { template: 'systems/ars/templates/actor/actor-footer.hbs' },
