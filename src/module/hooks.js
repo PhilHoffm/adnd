@@ -151,9 +151,6 @@ export default function () {
             changeLogChecks();
 
             game.ars.ui.reminderManager = new ReminderManagerApp();
-
-            // Disable blocking DM from moving tokens through walls by default
-            ui.controls.controls.tokens.tools.unconstrainedMovement.active = true;
         }
 
         // on ready - set important data to body based on settings/configuration
@@ -180,6 +177,10 @@ export default function () {
                     name: 'reminderControl', // this needs to match the tools.NAMEHERE
                     // order: 99,
                     title: 'ARS.reminders.title',
+                    toolclip: {
+                        heading: 'ARS.reminders.title',
+                        items: SceneControls.buildToolclipItems([{ paragraph: 'ARS.reminders.details' }]),
+                    },
                     icon: 'fas fa-clock', // FontAwesome clock icon
                     button: true,
                     onClick: () => game.ars.ui.reminderManager.render(true),
@@ -190,6 +191,10 @@ export default function () {
                     name: 'partyTracker',
                     order: 99,
                     title: 'ARS.party.titleControl',
+                    toolclip: {
+                        heading: 'ARS.party.titleControl',
+                        items: SceneControls.buildToolclipItems([{ paragraph: 'ARS.party.descriptionControl' }]),
+                    },
                     icon: 'fas fa-users',
                     button: true,
                     onClick: () => {
@@ -197,6 +202,9 @@ export default function () {
                     },
                     visible: game.user.isGM,
                 };
+
+                // Disable blocking DM from moving tokens through walls by default
+                buttons.tokens.tools.unconstrainedMovement.active = true;
             }
         }
         // end reminders

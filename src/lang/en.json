@@ -701,6 +701,7 @@
         "party": {
             "title": "Party Tracker",
             "titleControl": "Party Tracker (P)",
+            "descriptionControl": "Party Tracker (P) - This tracker allows you to manage your party members, their stats, and inventory.",
             "addcharacter": "Add",
             "awards": "Awards",
             "cancel": "Cancel",
@@ -757,7 +758,7 @@
         "reminders": {
             "tag": "GM REMINDER ->",
             "title": "Reminder Control",
-            "details": "Configure alerts that notify the Game Master (GM) when a specific amount of in-game time has passed."
+            "details": "Configure alerts that notify the GM when a specific amount of in-game time has passed."
         },
         "resetusage": "Toggle spell slot used/unused",
         "resistTypes": {
