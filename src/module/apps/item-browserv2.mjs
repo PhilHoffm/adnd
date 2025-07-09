@@ -218,7 +218,13 @@ export class ARSItemBrowserV2 extends foundry.applications.api.HandlebarsApplica
                 if (value) {
                     context.items = context.items.filter((i) => {
                         const dataValue = foundry.utils.getProperty(i.system, filter);
-                        return dataValue && String(dataValue)?.match(new RegExp(`${value}`, 'ig'));
+                        let matchRegEx = false;
+                        try {
+                            matchRegEx = String(dataValue)?.match(new RegExp(`${value}`, 'ig'));
+                        } catch (err) {
+                            ui.notifications.error(`Error (${err}): Invalid filter value for ${filter}: ${value}`);
+                        }
+                        return dataValue && matchRegEx;
                     });
                 }
             }

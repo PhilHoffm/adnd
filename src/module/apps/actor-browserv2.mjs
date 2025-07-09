@@ -177,7 +177,13 @@ export class ARSActorBrowserV2 extends foundry.applications.api.HandlebarsApplic
                 if (value) {
                     filteredActors = filteredActors.filter((actor) => {
                         const dataValue = foundry.utils.getProperty(actor.system, filter);
-                        return dataValue && String(dataValue)?.match(new RegExp(`${value}`, 'ig'));
+                        let matchRegEx = false;
+                        try {
+                            matchRegEx = String(dataValue)?.match(new RegExp(`${value}`, 'ig'));
+                        } catch (err) {
+                            ui.notifications.error(`Error (${err}): Invalid filter value for ${filter}: ${value}`);
+                        }
+                        return dataValue && matchRegEx;
                     });
                 }
             }
