@@ -517,27 +517,13 @@ export class ARSItemBrowserV2 extends foundry.applications.api.HandlebarsApplica
 
         console.log('item-browser.mjs _itemAquire 3', { item, buy });
         if (item) {
-            const actor = LootableHelpers._getTargetOfItem();
-            utilitiesManager.purchaseItem(actor, item, buy, item.retail);
+            const actor = await LootableHelpers._getTargetOfItem();
+            if (actor) {
+                return utilitiesManager.purchaseItem(actor, item, buy, item.retail);
+            }
         } else {
             ui.notifications.error(`Unable to find item ${pack ? pack : ''} ${itemId}`);
         }
-    }
-
-    /**
-     * Get the target actor for item placement
-     * Determines which actor should receive items from the browser
-     * Prioritizes controlled tokens over user's assigned character
-     * @returns {Actor|null} The target actor or null if none available
-     */
-    _getTargetOfItem() {
-        const token = canvas.tokens.controlled?.[0];
-        let actor = game.user.character;
-
-        if (token && token.isOwner) {
-            actor = token.actor;
-        }
-        return actor;
     }
 
     /**
@@ -647,17 +633,8 @@ export class ARSItemBrowserManagerV2 {
             if (!game.ars.ui.itembrowser) {
                 ui.notifications.warn(`Item browser is loading data...please wait.`);
                 game.ars.ui.itembrowser = new ARSItemBrowserV2();
-            }
-
-            const canOpen = game.ars.ui.itembrowser._getTargetOfItem?.();
-            if (canOpen) {
-                game.ars.ui.itembrowser.render(true);
             } else {
-                if (!game.user.isGM) {
-                    ui.notifications.error(`Must control an actor or select a token to acquire items.`);
-                } else {
-                    game.ars.ui.itembrowser.render(true);
-                }
+                game.ars.ui.itembrowser.render(true);
             }
         });
 
