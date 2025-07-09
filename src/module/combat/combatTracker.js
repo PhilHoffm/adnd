@@ -27,6 +27,7 @@ export class ARSCombatTracker extends foundry.applications.sidebar.tabs.CombatTr
         tracker: {
             // template: 'templates/sidebar/tabs/combat/tracker.hbs',
             template: 'systems/ars/templates/sidebar/combat-tracker-v2.hbs',
+            scrollable: [''],
         },
         footer: {
             template: 'templates/sidebar/tabs/combat/footer.hbs',
@@ -695,7 +696,7 @@ export class ARSCombat extends Combat {
         ARSPsionics.endPsionicCombatTracking(this);
 
         // Adjust seconds remaining when removed from combat (doubt this will be needed, dead or defeated more than likely)
-        // when added back to CT it will reset the startTime 
+        // when added back to CT it will reset the startTime
         for (const combatant of this.combatants) {
             if (combatant.actor.type !== 'npc') continue;
             const activeEffects = combatant.actor.getActiveEffects();
