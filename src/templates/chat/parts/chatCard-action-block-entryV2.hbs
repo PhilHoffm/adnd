@@ -134,16 +134,19 @@
                             <img class="" src="{{action.img}}" data-tooltip="{{action.name}}" />
                         </div>
                         <div class="center-text text-trunc">
-                            {{localize "ARS.chat.damage"}} ({{#if action.name}}
-                                {{action.name}}
-                            {{else}}
-                                {{#if action.formulaEvaluated}}
-                                    {{ action.formulaEvaluated }}
+                            {{localize "ARS.chat.damage"}} ({{#if action.misc}}
+                                {{action.misc}}
+                            {{else}}{{#if action.name}}
+                                    {{action.name}}
                                 {{else}}
-                                    {{action.formula}}
-                                {{/if}}
-                                {{#if (eq action.damagetype 'none')}}
-                                {{else}}/{{ action.damagetype }}
+                                    {{#if action.formulaEvaluated}}
+                                        {{ action.formulaEvaluated }}
+                                    {{else}}
+                                        {{action.formula}}
+                                    {{/if}}
+                                    {{#if (eq action.damagetype 'none')}}
+                                    {{else}}/{{ action.damagetype }}
+                                    {{/if}}
                                 {{/if}}
                             {{/if}})
                         </div>
