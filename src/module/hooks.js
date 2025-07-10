@@ -179,7 +179,7 @@ export default function () {
                     title: 'ARS.reminders.title',
                     toolclip: {
                         heading: 'ARS.reminders.title',
-                        items: SceneControls.buildToolclipItems([{ paragraph: 'ARS.reminders.details' }]),
+                        items: foundry.applications.ui.SceneControls.buildToolclipItems([{ paragraph: 'ARS.reminders.details' }]),
                     },
                     icon: 'fas fa-clock', // FontAwesome clock icon
                     button: true,
@@ -193,7 +193,7 @@ export default function () {
                     title: 'ARS.party.titleControl',
                     toolclip: {
                         heading: 'ARS.party.titleControl',
-                        items: SceneControls.buildToolclipItems([{ paragraph: 'ARS.party.descriptionControl' }]),
+                        items: foundry.applications.ui.SceneControls.buildToolclipItems([{ paragraph: 'ARS.party.descriptionControl' }]),
                     },
                     icon: 'fas fa-users',
                     button: true,
