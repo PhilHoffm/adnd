@@ -117,6 +117,8 @@ export class ARSItem extends Item {
                 this.ammo = await this.getAmmo();
                 if (this.ammo) {
                     this.ammoCount = parseInt(this.ammo.system.quantity) || 0;
+                } else {
+                    this.ammoCount = 0;
                 }
             }
             await this._prepareContains();
