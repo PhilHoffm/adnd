@@ -84,6 +84,10 @@ export const preloadTemplates = async function () {
         'systems/ars/templates/chat/parts/chatCard-weapon-button.hbs',
         'systems/ars/templates/chat/parts/chatCard-dice-roll.hbs',
         'systems/ars/templates/chat/parts/chatCard-sidevside-roll.hbs',
+        'systems/ars/templates/chat/parts/chatCard-skill.hbs',
+        'systems/ars/templates/chat/parts/chatCard-spell.hbs',
+        'systems/ars/templates/chat/parts/chatCard-power.hbs', 
+        'systems/ars/templates/chat/parts/chatCard-actionv2.hbs',
 
         // dialogs
         'systems/ars/templates/dialogs/dialog-quantity.hbs',

@@ -2,7 +2,7 @@ import { ARS } from '../config.js';
 import { ARSDice } from '../dice/dice.js';
 import * as effectManager from '../effect/effects.js';
 import * as utilitiesManager from '../utilities.js';
-import { ARSCardPopout } from '../apps/cardPopout.js';
+import { ARSCardPopout } from '../apps/cardPopoutv2.mjs';
 import { ARSAction, ARSActionGroup } from '../action/action.js';
 import * as debug from '../debug.js';
 import { CombatManager } from '../combat/combat.js';

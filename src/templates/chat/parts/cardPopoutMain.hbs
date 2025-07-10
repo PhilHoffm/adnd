@@ -1,0 +1,21 @@
+<div class="card-popout-main">
+    {{log "cardPopoutMain.hbs ----------->" this}}
+    {{#if (eq cardType 'skill')}}
+        {{> "systems/ars/templates/chat/parts/chatCard-skill.hbs" }}
+    {{/if}}
+    {{#if (eq cardType 'weapon')}}
+        {{> "systems/ars/templates/chat/parts/chatCard-weapon.hbs" }}
+    {{/if}}
+    {{#if (eq cardType 'spell')}}
+        {{> "systems/ars/templates/chat/parts/chatCard-spell.hbs" }}
+    {{/if}}
+    {{#if (eq cardType 'power')}}
+        {{> "systems/ars/templates/chat/parts/chatCard-power.hbs" }}
+    {{/if}}
+    {{#if (eq cardType 'action')}}
+        {{> "systems/ars/templates/chat/parts/chatCard-actionv2.hbs" }}
+    {{/if}}
+    {{#if (eq cardType 'potion')}}
+        {{> "systems/ars/templates/chat/parts/chatCard-actionv2.hbs" }}
+    {{/if}}
+</div>

@@ -6361,7 +6361,7 @@ button.inline-control[data-action=createItem]:hover {
 }
 
 .sheet-card .spell-details {
-  background: #fff;
+  background: var(--ars_contained_background_alt_color);
   border-radius: 5px;
 }
 
@@ -6389,7 +6389,7 @@ button.inline-control[data-action=createItem]:hover {
   border: 1px solid #ccc;
   border-radius: 6px;
   margin-left: -5px;
-  background: #bfbfbf;
+  background: var(--ars_contained_background_alt_color);
 }
 
 .combat-situationals {
@@ -6463,7 +6463,7 @@ button.inline-control[data-action=createItem]:hover {
   height: 23px;
   border: 1px solid #fff;
   border-radius: 6px;
-  background: #bfbfbf;
+  background: var(--ars_contained_background_alt_color);
 }
 
 /** 
@@ -6839,9 +6839,8 @@ body.game .app.window-app .window-content .card-buttons button.chatCard-button:h
   width: auto;
   text-align: center;
   font-size: 1.1em;
-  background: var(--ars_action_title);
+  background: var(--ars_item_background_color);
   border-radius: 8px;
-  color: white;
   overflow: hidden;
   word-wrap: break-word;
   text-overflow: ellipsis;
@@ -6854,7 +6853,7 @@ body.game .app.window-app .window-content .card-buttons button.chatCard-button:h
   margin-top: 2px;
   margin-bottom: 2px;
   padding: 8px;
-  background-color: #f9f4e0;
+  background: var(--ars_item_background_color);
   border-radius: 8px;
 }
 .chat-message .window-content .chatCard-description-short,
@@ -7088,7 +7087,6 @@ body.game .app.window-app .window-content .card-buttons button.chatCard-button:h
   background-size: 100% 100% !important;
   background-repeat: no-repeat;
   padding: 5px;
-  background: white;
 }
 
 .message-sender > .flexrow .secure-name {
@@ -7225,6 +7223,13 @@ button.chatCard-button.bulk {
 .power-card-cast fieldset {
   border-radius: 6px;
   border-color: var(--color-border-light-tertiary);
+}
+
+.ars.popoutCard .card-popout-main {
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 5px;
+  min-height: 15em;
 }
 
 .character table,
