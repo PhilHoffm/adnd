@@ -21,7 +21,7 @@ export class ActionSheet extends FormApplication {
             submitOnChange: true,
             submitOnClose: true,
             closeOnSubmit: false,
-            template: 'systems/ars/templates/apps/actionV2/action-sheet.hbs',
+            template: 'systems/ars/templates/apps/actionv2/action-sheet.hbs',
             title: 'Action',
             scrollY: ['.sheet-body'],
             tabs: [
@@ -354,7 +354,7 @@ export class ActionGroupSheet extends FormApplication {
             width: '450',
             // height: 'auto',
             resizable: true,
-            template: 'systems/ars/templates/apps/actionV2/action-group-editor.hbs',
+            template: 'systems/ars/templates/apps/actionv2/action-group-editor.hbs',
             title: 'Action Group Edit',
         });
     }

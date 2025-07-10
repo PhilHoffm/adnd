@@ -227,6 +227,7 @@ legend {
 
 .general-header {
     cursor: pointer;
+    align-content: center;
     text-align: left;
     font-weight: normal;
     background: linear-gradient(to left, var(--ars_header_theme_lightend) 30%, var(--ars_header_theme) 100%);

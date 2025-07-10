@@ -10,14 +10,9 @@
                             <div class="item-image"></div>
                             <span>{{localize (concat "ARS.class.subitemtypes." type) }}</span>
                             <div class="item-controls">
-                                {{#if sheetv2}}
-                                    <button class="inline-control icon fas fa-plus item-create" data-tooltip="Create item"
-                                        data-type="{{type}}" data-action="createItem"></button>
-                                {{else}}
+                                <button class="inline-control icon fas fa-plus item-create" data-tooltip="Create item"
+                                    data-type="{{type}}" data-action="createItem"></button>
 
-                                    <a class="item-control item-create" data-tooltip="Create item"
-                                        data-type="{{type}}"><i class="fas fa-plus"></i></a>
-                                {{/if}}
                             </div>
                         </div>
                     </div>

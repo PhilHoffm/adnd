@@ -1,8 +1,4 @@
-{{#if sheetv2}}
-    <div class="actor-description-text">
-        {{formInput @root.biographyField enriched=biographyHTML value=system.details.biography.value name="system.details.biography.value" toggled=true disabled=(not @root.editable)}}
+<div class="actor-description-text">
+    {{formInput @root.biographyField enriched=biographyHTML value=system.details.biography.value name="system.details.biography.value" toggled=true disabled=(not @root.editable)}}
 
-    </div>
-{{else}}
-    {{editor enrichedBiography class="actor-description-text" target="system.details.biography.value" hidden=false button=true engine="prosemirror"}}
-{{/if}}
+</div>

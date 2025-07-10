@@ -208,15 +208,9 @@
             <div class="general-header ars_clps{{#if (getViewState @root.actor.id (concat 'powers-' @key))}} ars_clps_on{{/if}}"
                 data-vs-control="{{concat 'powers-' @key}}">
                 {{capfirst (localize @key)}}
-                {{#if sheetv2}}
-                    <button class="inline-control icon fas fa-plus item-create" data-tooltip="Create item"
-                        data-type="power" data-action="createItem"></button>
-                {{else}}
+                <button class="inline-control icon fas fa-plus item-create" data-tooltip="Create item" data-type="power"
+                    data-action="createItem"></button>
 
-                    <a class="item-control item-create" data-tooltip="Create item" data-type="power">
-                        <i class="fas fa-plus"></i>
-                    </a>
-                {{/if}}
                 <a class="sync-owned-powers" style="float: right; margin-right: 10px;"
                     data-tooltip="Synchronize owned powers with source versions">
                     <i class="fas fa-recycle"></i>
@@ -277,17 +271,11 @@
 
                         {{!-- controls --}}
                         <div class="item-controls">
-                            {{#if @root.sheetv2}}
-                                <button class="inline-control icon fas fa-edit" data-action="editItem"
-                                    data-tooltip="{{localize 'ARS.editItem'}}" data-id="{{item.id}}"></button>
-                                <button class="inline-control icon fas fa-trash" data-action="deleteItem"
-                                    data-tooltip="{{localize 'ARS.deleteItem'}}" data-id="{{item.id}}"></button>
-                            {{else}}
-                                <a class="item-control item-edit hidden" data-tooltip="Edit Item"><i
-                                        class="fas fa-edit"></i></a>
-                                <a class="item-control item-delete hidden" data-tooltip="Delete Item"><i
-                                        class="fas fa-trash"></i></a>
-                            {{/if}}
+                            <button class="inline-control icon fas fa-edit" data-action="editItem"
+                                data-tooltip="{{localize 'ARS.editItem'}}" data-id="{{item.id}}"></button>
+                            <button class="inline-control icon fas fa-trash" data-action="deleteItem"
+                                data-tooltip="{{localize 'ARS.deleteItem'}}" data-id="{{item.id}}"></button>
+
                         </div>
                     </li>
                 {{/each}}

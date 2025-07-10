@@ -28,8 +28,23 @@ export async function _getTargetOfItem() {
         actor = token.actor;
     }
 
-    // Get all characters assigned to the current user
+    // Get all characters assigned to the current user, or all characters/NPCs if GM
     const userCharacters = game.actors.filter((a) => {
+        // If user is GM, include all characters in world and NPCs in current scene
+        if (game.user.isGM) {
+            // Include all character type actors
+            if (a.type === 'character') return true;
+
+            // Include NPCs that are in the current scene
+            if (a.type === 'npc' && canvas.scene) {
+                const actorTokens = canvas.scene.tokens.filter((token) => token.actorId === a.id);
+                return actorTokens.length > 0;
+            }
+
+            return false;
+        }
+
+        // For non-GM users, use original ownership logic
         if (a.type !== 'character') return false;
 
         // Check specific user ownership

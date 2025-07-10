@@ -208,6 +208,7 @@ legend {
 
 .general-header {
   cursor: pointer;
+  align-content: center;
   text-align: left;
   font-weight: normal;
   background: linear-gradient(to left, var(--ars_header_theme_lightend) 30%, var(--ars_header_theme) 100%);
@@ -4645,6 +4646,9 @@ button.inline-control[data-action=createItem]:hover {
 .merchant-sheetv2 .npc-sheetv2-content .general-header .sync-owned-spells,
 .merchant-sheetv2 .character-sheetv2-content .general-header .fas.fa-plus,
 .merchant-sheetv2 .character-sheetv2-content .general-header .sync-owned-spells {
+  align-items: center;
+  align-self: center;
+  align-content: center;
   float: right;
   margin-right: 10px;
   margin-top: 1px;
