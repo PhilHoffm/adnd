@@ -262,6 +262,7 @@ body.game .app.window-app .window-content .card-buttons button.chatCard-button:h
             }
             .action-card {
                 border-radius: 5px;
+                padding-top: 5px;
                 .chatCard-action {
                     .action-card-image-title {
                         margin-bottom: 5px;
@@ -632,4 +633,8 @@ button.chatCard-button.bulk {
     overflow-x: hidden;
     padding-right: 5px;
     min-height: 15em;
+}
+
+.chatCard-button.bulk {
+    display: none;
 }

@@ -6775,6 +6775,7 @@ body.game .app.window-app .window-content .card-buttons button.chatCard-button:h
 .system-ars .message-content .sheet-card .action-card,
 .system-ars .message-content .testResult .action-card {
   border-radius: 5px;
+  padding-top: 5px;
 }
 .chat-message .window-content .attack-result-block .action-card .chatCard-action .action-card-image-title,
 .chat-message .window-content .hpadjustment .action-card .chatCard-action .action-card-image-title,
@@ -7230,6 +7231,10 @@ button.chatCard-button.bulk {
   overflow-x: hidden;
   padding-right: 5px;
   min-height: 15em;
+}
+
+.chatCard-button.bulk {
+  display: none;
 }
 
 .character table,
