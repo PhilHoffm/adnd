@@ -7233,10 +7233,6 @@ button.chatCard-button.bulk {
   min-height: 15em;
 }
 
-.chatCard-button.bulk {
-  display: none;
-}
-
 .character table,
 .character tr,
 .character th,
