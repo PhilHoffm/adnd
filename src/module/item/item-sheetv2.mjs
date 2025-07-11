@@ -22,7 +22,8 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
     /**
      * Default options for the ARS item sheet.
      * @type {object}
-     */ static DEFAULT_OPTIONS = {
+     */ 
+    static DEFAULT_OPTIONS = {
         ...super.DEFAULT_OPTIONS,
         form: {
             submitOnChange: true,
@@ -40,20 +41,6 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
             width: 500,
             height: 600,
         },
-        // dragDrop: [
-        //     {
-        //         dragSelector: '.action-move-control',
-        //         dropSelector: '.action-move-control',
-        //     },
-        //     {
-        //         dragSelector: '.actionGroup-move-control',
-        //         dropSelector: '.actionGroup-move-control',
-        //     },
-        //     {
-        //         dragSelector: '.action-groupname',
-        //         dropSelector: null,
-        //     },
-        // ],
     };
 
     /**

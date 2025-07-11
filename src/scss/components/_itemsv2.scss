@@ -19,7 +19,7 @@
     [data-application-part='background'],
     [data-application-part='armor'] {
         overflow-y: auto;
-        overflow-x: hidden; 
+        overflow-x: hidden;
     }
 
     nav.sheet-tabs.tabs[data-application-part='navbar'] {
@@ -191,26 +191,42 @@
     }
 
     .item-description-fields {
-        display: flex;
-        flex-direction: column;
         height: 100%;
-        min-height: 0; // Allow flex shrinking
-
-        .item-dmonly-text {
-            min-height: 500px; 
+        .item-description-text {
+            min-height: calc(100vh - var(--header-height, 200px));
+            height: 100%;
+        }
+        .editor.prosemirror.inactive {
+            overflow-y: hidden;
+            min-height: calc(100vh - var(--header-height, 200px));
+            height: 100%;
+            padding-bottom: 50px;
+            .editor-content {
+                min-height: calc(100vh - var(--header-height, 200px));
+                height: 100%;
+                padding-bottom: 50px;
+            }
+        }
+    }
+    .item-description-fields.with-dmonly {
+        height: 100%;
+        .item-description-text {
+            min-height: calc(50vh - var(--header-height, 200px));
+            height: 100%;
         }
 
-        .item-description-text {
-            min-height: 500px; 
+        .item-dmonly-text {
+            min-height: calc(50vh - var(--header-height, 200px));
+            height: 100%;
         }
 
         .editor.prosemirror.inactive {
             overflow-y: auto;
-            height: 100%;
-            min-height: 500px; 
+            height: 97%;
+            min-height: 500px;
             .editor-content {
-                min-height: 500px; 
-                height: 100%;
+                min-height: 500px;
+                height: 97%;
             }
         }
     }

@@ -5,6 +5,8 @@
  * @param {*} item item object (encounter item)
  * @param {*} dropData drop data that includes x/y
  */
+import * as utilitiesManager from '../utilities.js';
+import * as canvasUtilities from './canvas.mjs';
 import { isControlActive, isAltActive, isShiftActive } from '../utilities.js';
 export async function encounterDrop(item, dropData) {
     console.log('encounter.js encounterDrop', { item, dropData });
