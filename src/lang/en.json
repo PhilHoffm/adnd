@@ -878,7 +878,7 @@
                     "attributes": "Attribute Scores and Saves",
                     "conditionals": "Conditionals",
                     "contents": "Sub-Item Contents",
-                    "combat": "Actions",
+                    "combat": "Combat Actions",
                     "encounter": "Encounters",
                     "race": "Race Details",
                     "splitItems": "Split item with Party Members",

@@ -78,7 +78,7 @@
         {{/includes}}
         {{#includes action.type 'cast||melee||ranged||thrown||castmelee||castranged'}}
             <div class="action-speed">
-                <input name="speed" type="number" value="{{action.speed}}" data-dtype="Number" />
+                <input name="speed" type="text" value="{{action.speed}}" data-dtype="String" />
             </div>
         {{/includes}}
         {{#if (eq action.type 'damage')}}

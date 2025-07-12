@@ -368,6 +368,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
             }).bind(this.element);
         }
 
+        // drag and drop for items
         new foundry.applications.ux.DragDrop({
             dragSelector: 'li.item',
             permissions: {
@@ -387,8 +388,6 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         if (['npc', 'lootable'].includes(this.actor.type)) {
             SheetEvents.registerLootableEvents(this, rootElement);
         }
-        // attach drag handlers to items li.item
-        // InventoryHelpers.attachDragHandlers(this, rootElement);
 
         // This handles most of the common event registrations
         SheetEvents.registerSheetEvents(this, rootElement);

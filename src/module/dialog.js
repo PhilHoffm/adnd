@@ -791,11 +791,6 @@ export async function getActionGroupDetails(actionGroup, title = 'Edit Action Gr
         </form>
       `;
 
-    //   <div class="form-group">
-    //   <label for="actionGroupSpeed">Initiative:</label>
-    //   <input type="number" id="actionGroupSpeed" name="actionGroupSpeed" value="${actionGroup.speedfactor}">
-    // </div>
-
     return new Promise((resolve) => {
         new foundry.applications.api.DialogV2({
             window: { title: title },

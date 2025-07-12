@@ -9,13 +9,6 @@ export class arsBaseDataModel extends foundry.abstract.TypeDataModel {
             source.migrate = true;
         }
     }
-    // _initializeSource(data, options = {}) {
-    //     console.log('arsBaseDataModel _initializeSource', { data, options }, this);
-    //     return super._initializeSource(data, options);
-    // }
-
-    // use this to use fields in dataModels in html
-    // {{formGroup lightFields.animation.fields.speed choices=??? value=object.light.animation.speed}}
 
     static defineSchema() {
         return {

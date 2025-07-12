@@ -1580,7 +1580,10 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false, a
                     break;
             }
         } else {
-            initSpeed = actionGroup.speed || 1;
+            // initSpeed = actionGroup.speed || 0;
+            const speed = actionGroup.speed;
+            const rollData = combatant.actor?.getRollData();
+            initSpeed = await evaluateFormulaValue(speed, rollData);
         }
 
         // set descriptions for init roll based on what you're rolling with
@@ -1727,11 +1730,7 @@ export async function rollCombatantInitiative(
         formula += ` + @initLate`;
     }
     console.log('utilities.js rollCombatantInitiative', { formula, combat, combatant });
-    // await combat.rollInitiative([combatant.id], {
-    //     formula: formula,
-    //     updateTurn: !startingTurnIndex,
-    //     messageOptions: { rawformula: formula, flavor: initOptions.flavor, rollMode: init.rollMode },
-    // });
+
     const rollData = foundry.utils.mergeObject(combatant.actor?.getRollData(), {
         speedfactor: initOptions.initSpeedMod,
         casttime: initOptions.initSpeedMod,

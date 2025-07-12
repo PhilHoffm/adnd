@@ -380,15 +380,6 @@ export class ActionGroupSheet extends FormApplication {
             speed: this.actionGroup.speed,
         };
 
-        // context.enrichedDescription = await foundry.applications.ux.TextEditor.enrichHTML(this.actionGroup.description, {
-        //     // Only show secret blocks to owner
-        //     secrets: this.actionGroup.source.isOwner,
-        //     // For Actors and Items
-        //     rollData: this.actionGroup.source.getRollData,
-        //     async: true,
-        // });
-
-        // context.enrichedDescription = 'Testing text here';
         context.enrichedDescription = await foundry.applications.ux.TextEditor.enrichHTML(this.actionGroup.description, {
             async: true,
         });

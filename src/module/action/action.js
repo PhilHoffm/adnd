@@ -593,10 +593,25 @@ export class ARSActionGroup {
         // Define the valid action types
         const validActionTypes = ['cast', 'melee', 'ranged', 'thrown'];
 
-        // Use Array.from to convert the Map's values to an array and then use reduce
-        return Array.from(this.actions.values()).reduce((maxSpeed, action) => {
-            return validActionTypes.includes(action.type) && action.speed > maxSpeed ? action.speed : maxSpeed;
-        }, 0);
+        const validActions = Array.from(this.actions.values()).filter((action) => validActionTypes.includes(action.type));
+
+        let sourceActor = undefined;
+        if (this.source instanceof ARSItem) {
+            sourceActor = this.source?.actor;
+        }
+        if (this.source instanceof ARSActor) {
+            sourceActor = this.source;
+        }
+
+        // Return the lowest evaluated speed from valid actions
+        const result = validActions.reduce((minSpeed, action) => {
+            const rollData = sourceActor ? sourceActor.getRollData() : undefined;
+            const evaluatedSpeed = utilitiesManager.evaluateFormulaValueSync(action.speed, rollData);
+            return evaluatedSpeed < minSpeed ? evaluatedSpeed : minSpeed;
+        }, Infinity);
+
+        // Return 0 if no valid actions found (Infinity would indicate no actions)
+        return result === Infinity ? 0 : result;
     }
 
     // Convert the class instance to a simple object
