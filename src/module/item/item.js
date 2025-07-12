@@ -113,6 +113,8 @@ export class ARSItem extends Item {
             if (this.isOwned) {
                 if (this.system?.attack?.type && this.system.attack.type !== 'melee') {
                     this.isRanged = true;
+                } else {
+                    this.isRanged = false;
                 }
                 this.ammo = await this.getAmmo();
                 if (this.ammo) {
@@ -647,7 +649,7 @@ export class ARSItem extends Item {
      *
      * @returns
      */
-    async getStatBlock() {
+    async getStatBlock(actionAttackType = undefined) {
         // todo: work on this - remmember, they could bypass this dialog
         let statblock = `<div class="lbl_attack_dialog" style="text-align:center;"><b>${this.name}</b>`;
         // ARS.has one range/dmg for ammo so we use weapon otherwise we use ammo for variants
@@ -659,7 +661,9 @@ export class ARSItem extends Item {
 
             statblock += ` #ATK <b>${item.bestAttackRate}</b> SPD <b>${this.speed ?? 0}</b>${strRemainingAttacks}`;
 
-            switch (item.system.attack.type) {
+            const weaponType = actionAttackType? actionAttackType: item.system.attack.type;
+            switch (weaponType) {
+                case 'thrown':
                 case 'ranged':
                     const ranged = await this.getRange();
                     statblock += ` RNG <b>${ranged.short}/${ranged.medium}/${ranged.long}</b>`;

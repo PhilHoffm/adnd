@@ -438,7 +438,11 @@ export class ARSRollAttack extends ARSRollCombat {
      * @returns { {Number} mod, {String} rollMode, {String} acLocation }
      */
     async _getWeaponAttackSitational() {
-        const flavor = this.weapon ? await this.weapon.getStatBlock() : 'Attacking ...';
+        let statBlock = await this.weapon.getStatBlock();
+        if (this.actionForWeapon) {
+            statBlock = await this.weapon.getStatBlock(this.attackType);
+        }
+        const flavor = this.weapon ? statBlock : 'Attacking ...';
 
         const situational = await dialogManager.getAttack(
             game.i18n.localize('ARS.dialog.attack'),

@@ -1,6 +1,3 @@
-{{!-- <fieldset class="border-top">
-    <legend>{{ localize "ARS.weapons" }}</legend> --}}
-
 <div class="general-header ars_clps {{#if (getViewState @root.actor.id "weapons")}}ars_clps_on{{/if}}"
     data-vs-control="weapons">{{ localize "ARS.weapons" }}</div>
 <div class="category ars_clps_container">
@@ -21,7 +18,6 @@
 
         {{#each actor.weapons as |item id|}}
             {{#if item.notAmmo}}
-                {{!-- {{log "weaponlist-block.hbs item" item}} --}}
                 <div class="combat-weapon-entry flexcol">
                     <li class="item flexrow weapon-combat reveal-hidden info-item {{#if item.isRanged}}{{#if (or item.ammoCount item.system.attributes.infiniteammo)}}hasAmmoLeft{{else}}noAmmoLeft{{/if}}{{/if}}"
                         data-control-type="weapon" data-id="{{item.id}}" data-uuid="{{item.uuid}}"
