@@ -2265,8 +2265,8 @@ input.resource-percent {
 .theme-dark .inventory .item-name.isMagic {
   color: rgb(98, 204, 253);
 }
-.inventory .gm-unidentified {
-  color: red;
+.inventory .item-name.gm-unidentified {
+  color: red !important;
 }
 
 .short-field {

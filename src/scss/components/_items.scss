@@ -340,9 +340,8 @@
             color: rgb(98, 204, 253);
         }
     }
-
-    .gm-unidentified {
-        color: red;
+    .item-name.gm-unidentified {
+        color: red !important;
     }
 }
 
