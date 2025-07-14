@@ -235,7 +235,7 @@ Hooks.once('init', async function () {
     CONFIG.Combatant.documentClass = ARSCombatant;
     CONFIG.RollTable.documentClass = ARSRollTable;
     CONFIG.ActiveEffect.documentClass = ARSActiveEffect;
-    // CONFIG.ActiveEffect.dataModels.custom = dataModels.activeEffectData;
+    // CONFIG.ActiveEffect.dataModels.base = dataModels.activeEffectData;
     CONFIG.Token.documentClass = ARSTokenDocument;
     CONFIG.Token.objectClass = ARSToken;
     // CONFIG.Token.prototypeSheetClass = ARSTokenConfig;
