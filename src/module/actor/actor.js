@@ -626,6 +626,19 @@ export class ARSActor extends Actor {
 
         // Determine combat level based on the type of the character (npc or player)
         let combatLevel = this.type === 'npc' ? this.effectiveLevel : this.getMaxLevel();
+
+        // For v1 1-1 and 1+ are special cases...
+        // because 1e is full of off the wall stuff, we need to handle these cases
+        const variant = game.ars.config.settings.systemVariant;
+        // 0 to 2 and variant 1
+        if (combatLevel >= 0 && combatLevel <= 2 && variant === '1') {
+            const hitDiceString = String(this.system.hitdice);
+            if (hitDiceString === '1-1') {
+                combatLevel = 101;
+            } else if (hitDiceString.startsWith('1+')) {
+                combatLevel = 102;
+            }
+        }
         // Get the initial matrix slice using the default matrix table and combat level
         let mSlice = this.getMatrixSliceByLevel(matrixAs, combatLevel);
 
@@ -1770,11 +1783,11 @@ export class ARSActor extends Actor {
             `Ranged Rear ${adjust ? adjust - data.armorClass.rangedrear : data.armorClass.rangedrear}` +
             `<hr/>` +
             `Armor Base ${adjust ? adjust - bestArmor : bestArmor}<p/>` +
-            `Armor Modifier ${useAscending?'+':''}${useAscending? -bestArmorMod:bestArmorMod}<p/>` +
-            `Dexterity Modifier ${useAscending?'+':''}${useAscending? -data.armorClass.dex:data.armorClass.dex}<p/>` +
-            `Shield ${useAscending?'+':''}${useAscending? -data.armorClass.shield:data.armorClass.shield}<p/>` +
-            `Cloak ${useAscending?'+':''}${useAscending? -data.armorClass.cloak:data.armorClass.cloak}<p/>` +
-            `Ring ${useAscending?'+':''}${useAscending? -data.armorClass.ring:data.armorClass.ring}` +
+            `Armor Modifier ${useAscending ? '+' : ''}${useAscending ? -bestArmorMod : bestArmorMod}<p/>` +
+            `Dexterity Modifier ${useAscending ? '+' : ''}${useAscending ? -data.armorClass.dex : data.armorClass.dex}<p/>` +
+            `Shield ${useAscending ? '+' : ''}${useAscending ? -data.armorClass.shield : data.armorClass.shield}<p/>` +
+            `Cloak ${useAscending ? '+' : ''}${useAscending ? -data.armorClass.cloak : data.armorClass.cloak}<p/>` +
+            `Ring ${useAscending ? '+' : ''}${useAscending ? -data.armorClass.ring : data.armorClass.ring}` +
             ``;
     }
 

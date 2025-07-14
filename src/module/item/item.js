@@ -12,18 +12,6 @@ import { CombatManager } from '../combat/combat.js';
  * @extends {Item}
  */
 export class ARSItem extends Item {
-    // /** @inheritDoc */
-    // static defineSchema() {
-    //     const fields = foundry.data.fields;
-    //     return foundry.utils.mergeObject(super.defineSchema(), {
-    //         ...itemDescriptionSchema.defineSchema(),
-    //         ...itemDetailsSchema.defineSchema(),
-    //         itemARSTEST: new fields.StringField({ initial: 'Bob123' }),
-    //         alias: new fields.StringField(),
-    //         name: new fields.StringField(),
-    //         type: new fields.StringField(),
-    //     });
-    // }
 
     chatTemplate = {
         // "armor": "systems/ars/templates/chat/parts/chatCard-armor.hbs",
