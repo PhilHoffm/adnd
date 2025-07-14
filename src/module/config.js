@@ -649,7 +649,7 @@ ARS.selectEffectKeys = [
     {
         name: 'special.light',
         mode: CONST.ACTIVE_EFFECT_MODES.CUSTOM,
-        value: '{"color":"#FFFFFF", "dim": 10, "bright": 5, "angle": 360, "animation": "torch", "alpha": 0.25, "luminosity": 0.1}',
+        value: '{"color":"#FFFFFF", "dim": 10, "bright": 5, "angle": 360, "animation": "torch", "alpha": 0.25, "luminosity": 0.1, "darkness": "false", "priority": 0}',
     },
     { name: 'special.mirrorimage', mode: CONST.ACTIVE_EFFECT_MODES.CUSTOM, value: 5 },
     {

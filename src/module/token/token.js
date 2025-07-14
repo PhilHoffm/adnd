@@ -540,6 +540,9 @@ export class ARSTokenDocument extends TokenDocument {
                         const animationType = details.animation || null;
                         const alpha = parseFloat(details.alpha) || null;
                         const luminosity = parseFloat(details.luminosity) || 0;
+                        //TODO: for dark/priority v13 settings
+                        const negative = details?.darkness?.trim()?.toLowerCase() === 'true' ? true : false;
+                        const priority = parseInt(details.priority) || 0;
 
                         // Update light object properties if the conditions are met
                         // if (light.dim < dim || (light.dim === 0 && dim)) {
@@ -551,6 +554,8 @@ export class ARSTokenDocument extends TokenDocument {
                             light.luminosity = isNaN(luminosity) ? token.light.luminosity : luminosity;
                             light.animation.type = animationType ?? '';
                             light.alpha = alpha;
+                            light.negative = negative;
+                            light.priority = priority;
                         }
                     } catch (err) {
                         // Show an error notification if the light data field is formatted incorrectly
