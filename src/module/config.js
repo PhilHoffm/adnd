@@ -649,7 +649,7 @@ ARS.selectEffectKeys = [
     {
         name: 'special.light',
         mode: CONST.ACTIVE_EFFECT_MODES.CUSTOM,
-        value: '{"color":"#FFFFFF", "dim": 10, "bright": 5, "angle": 360, "animation": "torch", "alpha": 0.25, "luminosity": 0.1, "darkness": "false", "priority": 0}',
+        value: '{"color":"#FFFFFF", "dim": 10, "bright": 5, "angle": 360, "animation": "torch", "alpha": 0.25, "luminosity": 0.1, "darkness": "false", "priority": 10}',
     },
     { name: 'special.mirrorimage', mode: CONST.ACTIVE_EFFECT_MODES.CUSTOM, value: 5 },
     {
@@ -657,12 +657,6 @@ ARS.selectEffectKeys = [
         mode: CONST.ACTIVE_EFFECT_MODES.CUSTOM,
         value: '{"type":"heal", "rate":"1", "cycle": "round", "dmgType": "", "formula": "1d4"}',
     },
-    // {
-    //     name: 'special.ongoingproperty',
-    //     mode: CONST.ACTIVE_EFFECT_MODES.CUSTOM,
-    //     value: '{"type":"heal", "rate":"1", "cycle": "round", "dmgType": "", "formula": "1d4", "property": "", "mode": "", "effectLabel": "", "itemId": "", "actorId": ""}',
-    // },
-    // { name: "special.status", actionOnly: true, mode: CONST.ACTIVE_EFFECT_MODES.CUSTOM, value: 'blind' },
     { name: 'special.status', mode: CONST.ACTIVE_EFFECT_MODES.CUSTOM, value: 'blind' },
     { name: 'special.statusimmune', mode: CONST.ACTIVE_EFFECT_MODES.CUSTOM, value: 'sleep,charm,hold' },
     { name: 'special.stoneskin', mode: CONST.ACTIVE_EFFECT_MODES.CUSTOM, value: 5 },
