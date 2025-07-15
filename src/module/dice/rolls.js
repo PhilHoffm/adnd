@@ -438,11 +438,11 @@ export class ARSRollAttack extends ARSRollCombat {
      * @returns { {Number} mod, {String} rollMode, {String} acLocation }
      */
     async _getWeaponAttackSitational() {
-        let statBlock = await this.weapon.getStatBlock();
+        let statBlock = await this.weapon?.getStatBlock();
         if (this.actionForWeapon) {
-            statBlock = await this.weapon.getStatBlock(this.attackType);
+            statBlock = await this.weapon?.getStatBlock(this.attackType);
         }
-        const flavor = this.weapon ? statBlock : 'Attacking ...';
+        const flavor = this.weapon && statBlock? statBlock : 'Attacking ...';
 
         const situational = await dialogManager.getAttack(
             game.i18n.localize('ARS.dialog.attack'),
@@ -914,7 +914,7 @@ export class ARSRollDamage extends ARSRollCombat {
      * @returns { {Number} mod, {String} rollMode, {String} acLocation }
      */
     async _getWeaponDamageSitational(isDamage = true) {
-        const flavor = this.weapon ? await this.weapon.getStatBlock() : this.action ? `${this.action.name}` : 'Damaging ...';
+        const flavor = this.weapon ? await this.weapon?.getStatBlock() : this.action ? `${this.action.name}` : 'Damaging ...';
 
         const situational = await dialogManager.getDamage(
             isDamage ? game.i18n.localize('ARS.dialog.damage') : game.i18n.localize('ARS.dialog.heal'),

@@ -2630,41 +2630,31 @@ a.item-control.item-create {
 }
 .item-sheetv2-content .item-description-fields {
   height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 .item-sheetv2-content .item-description-fields .item-description-text {
-  min-height: calc(100vh - var(--header-height, 200px));
-  height: 100%;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  min-height: 300px;
+  flex-direction: column;
+}
+.item-sheetv2-content .item-description-fields .item-dmonly-text {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  min-height: 300px;
+  flex-direction: column;
 }
 .item-sheetv2-content .item-description-fields .editor.prosemirror.inactive {
+  flex: 1;
   overflow-y: hidden;
-  min-height: calc(100vh - var(--header-height, 200px));
-  height: 100%;
-  padding-bottom: 50px;
+  min-height: 0;
 }
 .item-sheetv2-content .item-description-fields .editor.prosemirror.inactive .editor-content {
-  min-height: calc(100vh - var(--header-height, 200px));
   height: 100%;
-  padding-bottom: 50px;
-}
-.item-sheetv2-content .item-description-fields.with-dmonly {
-  height: 100%;
-}
-.item-sheetv2-content .item-description-fields.with-dmonly .item-description-text {
-  min-height: calc(50vh - var(--header-height, 200px));
-  height: 100%;
-}
-.item-sheetv2-content .item-description-fields.with-dmonly .item-dmonly-text {
-  min-height: calc(50vh - var(--header-height, 200px));
-  height: 100%;
-}
-.item-sheetv2-content .item-description-fields.with-dmonly .editor.prosemirror.inactive {
-  overflow-y: auto;
-  height: 97%;
-  min-height: 500px;
-}
-.item-sheetv2-content .item-description-fields.with-dmonly .editor.prosemirror.inactive .editor-content {
-  min-height: 500px;
-  height: 97%;
+  min-height: 0;
 }
 
 .class-features-major > textarea,
