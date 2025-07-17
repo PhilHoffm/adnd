@@ -1,4 +1,6 @@
-<div class="tab combat sheetv2-tab {{tabs.combat.cssClass}}" data-group="{{tabs.combat.group}}"
-    data-tab="combat">
-    {{> "systems/ars/templates/actor/tabs/tab-combatv2.hbs" tab="combat"}}
+<div class="tab combat sheetv2-tab {{tabs.combat.cssClass}}" data-group="{{tabs.combat.group}}" data-tab="combat">
+    {{#if isNPC}}
+        {{> "systems/ars/templates/actor/actor-combat-header-sheetv2.hbs"}}
+    {{/if}}
+    {{> "systems/ars/templates/actor/tabs/tab-combatv2.hbs"}}
 </div>

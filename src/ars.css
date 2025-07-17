@@ -4419,6 +4419,23 @@ button.inline-control[data-action=createItem]:hover {
   width: 100%;
   text-align: center;
 }
+.character-sheetv2 .merchant-sheetv2-content [data-application-part=combatheader],
+.character-sheetv2 .npc-sheetv2-content [data-application-part=combatheader],
+.character-sheetv2 .character-sheetv2-content [data-application-part=combatheader],
+.npc-sheetv2 .merchant-sheetv2-content [data-application-part=combatheader],
+.npc-sheetv2 .npc-sheetv2-content [data-application-part=combatheader],
+.npc-sheetv2 .character-sheetv2-content [data-application-part=combatheader],
+.lootable-sheetv2 .merchant-sheetv2-content [data-application-part=combatheader],
+.lootable-sheetv2 .npc-sheetv2-content [data-application-part=combatheader],
+.lootable-sheetv2 .character-sheetv2-content [data-application-part=combatheader],
+.merchant-sheetv2 .merchant-sheetv2-content [data-application-part=combatheader],
+.merchant-sheetv2 .npc-sheetv2-content [data-application-part=combatheader],
+.merchant-sheetv2 .character-sheetv2-content [data-application-part=combatheader] {
+  width: 100%;
+  padding: 1px;
+  box-sizing: border-box;
+  display: block;
+}
 .character-sheetv2 .merchant-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar],
 .character-sheetv2 .npc-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar],
 .character-sheetv2 .character-sheetv2-content nav.sheet-tabs.tabs[data-application-part=navbar],
@@ -6159,15 +6176,8 @@ button.inline-control[data-action=createItem]:hover {
   margin-right: 5px;
 }
 
-.character-sheetv2 [data-application-part=combatheader],
-.npc-sheetv2 [data-application-part=combatheader] {
-  width: 100%;
-  padding: 1px;
-  box-sizing: border-box;
-  display: block;
-}
-.character-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box,
-.npc-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box {
+.character-sheetv2 .sheetv2-combat-box,
+.npc-sheetv2 .sheetv2-combat-box {
   display: flex;
   width: 100%;
   flex-direction: row;
@@ -6175,8 +6185,8 @@ button.inline-control[data-action=createItem]:hover {
   align-items: stretch;
   min-height: 100px;
 }
-.character-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section,
-.npc-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section {
+.character-sheetv2 .sheetv2-combat-box .combat-stat-section,
+.npc-sheetv2 .sheetv2-combat-box .combat-stat-section {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -6193,14 +6203,14 @@ button.inline-control[data-action=createItem]:hover {
   /* Pawprint icon for movement section */
   /* Combat icon for thaco section */
 }
-.character-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section .move-bar,
-.character-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section .health-bar,
-.npc-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section .move-bar,
-.npc-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section .health-bar {
+.character-sheetv2 .sheetv2-combat-box .combat-stat-section .move-bar,
+.character-sheetv2 .sheetv2-combat-box .combat-stat-section .health-bar,
+.npc-sheetv2 .sheetv2-combat-box .combat-stat-section .move-bar,
+.npc-sheetv2 .sheetv2-combat-box .combat-stat-section .health-bar {
   padding-bottom: 0.2rem;
 }
-.character-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section::before,
-.npc-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section::before {
+.character-sheetv2 .sheetv2-combat-box .combat-stat-section::before,
+.npc-sheetv2 .sheetv2-combat-box .combat-stat-section::before {
   content: "";
   position: absolute;
   left: 50%;
@@ -6218,32 +6228,32 @@ button.inline-control[data-action=createItem]:hover {
   /* Place behind content */
   filter: brightness(3) drop-shadow(2px 2px 2px #969696);
 }
-.theme-dark .character-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section::before,
-.theme-dark .npc-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section::before {
+.theme-dark .character-sheetv2 .sheetv2-combat-box .combat-stat-section::before,
+.theme-dark .npc-sheetv2 .sheetv2-combat-box .combat-stat-section::before {
   opacity: 0.2;
 }
-.character-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section.armor-class-section::before,
-.npc-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section.armor-class-section::before {
+.character-sheetv2 .sheetv2-combat-box .combat-stat-section.armor-class-section::before,
+.npc-sheetv2 .sheetv2-combat-box .combat-stat-section.armor-class-section::before {
   background-image: url("../../icons/svg/shield.svg");
 }
-.character-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section.hitpoints-section::before,
-.npc-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section.hitpoints-section::before {
+.character-sheetv2 .sheetv2-combat-box .combat-stat-section.hitpoints-section::before,
+.npc-sheetv2 .sheetv2-combat-box .combat-stat-section.hitpoints-section::before {
   background-image: url("../../icons/svg/blood.svg");
 }
-.character-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section.movement-section::before,
-.npc-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section.movement-section::before {
+.character-sheetv2 .sheetv2-combat-box .combat-stat-section.movement-section::before,
+.npc-sheetv2 .sheetv2-combat-box .combat-stat-section.movement-section::before {
   background-image: url("../../icons/svg/pawprint.svg");
 }
-.character-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section.thaco-section::before,
-.npc-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section.thaco-section::before {
+.character-sheetv2 .sheetv2-combat-box .combat-stat-section.thaco-section::before,
+.npc-sheetv2 .sheetv2-combat-box .combat-stat-section.thaco-section::before {
   background-image: url("../../icons/svg/combat.svg");
 }
-.character-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section:last-child,
-.npc-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section:last-child {
+.character-sheetv2 .sheetv2-combat-box .combat-stat-section:last-child,
+.npc-sheetv2 .sheetv2-combat-box .combat-stat-section:last-child {
   border-right: none;
 }
-.character-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section label,
-.npc-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section label {
+.character-sheetv2 .sheetv2-combat-box .combat-stat-section label,
+.npc-sheetv2 .sheetv2-combat-box .combat-stat-section label {
   margin: 0 0 5px 0;
   padding: 1px 2px;
   width: 100%;
@@ -6259,8 +6269,8 @@ button.inline-control[data-action=createItem]:hover {
   position: relative;
   z-index: 0;
 }
-.character-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section label > div:first-child,
-.npc-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section label > div:first-child {
+.character-sheetv2 .sheetv2-combat-box .combat-stat-section label > div:first-child,
+.npc-sheetv2 .sheetv2-combat-box .combat-stat-section label > div:first-child {
   text-transform: uppercase;
   letter-spacing: 0.5px;
   margin-bottom: 3px;
@@ -6268,16 +6278,16 @@ button.inline-control[data-action=createItem]:hover {
   font-size: 0.8em;
   opacity: 0.85;
 }
-.character-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section label [class$=-value],
-.npc-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section label [class$=-value] {
+.character-sheetv2 .sheetv2-combat-box .combat-stat-section label [class$=-value],
+.npc-sheetv2 .sheetv2-combat-box .combat-stat-section label [class$=-value] {
   font-size: 1.3em;
   color: var(--color-text-emphatic, #fff);
   font-weight: 800;
   text-align: center;
   width: 100%;
 }
-.character-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section .combat-stats-breakdown,
-.npc-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section .combat-stats-breakdown {
+.character-sheetv2 .sheetv2-combat-box .combat-stat-section .combat-stats-breakdown,
+.npc-sheetv2 .sheetv2-combat-box .combat-stat-section .combat-stats-breakdown {
   flex: 1 1 auto;
   min-height: 0;
   width: 100%;
@@ -6293,16 +6303,16 @@ button.inline-control[data-action=createItem]:hover {
   position: relative;
   z-index: 0;
 }
-.character-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section .combat-stats-breakdown .flexrow,
-.npc-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section .combat-stats-breakdown .flexrow {
+.character-sheetv2 .sheetv2-combat-box .combat-stat-section .combat-stats-breakdown .flexrow,
+.npc-sheetv2 .sheetv2-combat-box .combat-stat-section .combat-stats-breakdown .flexrow {
   display: flex;
   justify-content: space-between;
   align-items: center;
   width: 100%;
   line-height: 0.85em;
 }
-.character-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section .combat-stats-breakdown .flexrow div:first-child,
-.npc-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section .combat-stats-breakdown .flexrow div:first-child {
+.character-sheetv2 .sheetv2-combat-box .combat-stat-section .combat-stats-breakdown .flexrow div:first-child,
+.npc-sheetv2 .sheetv2-combat-box .combat-stat-section .combat-stats-breakdown .flexrow div:first-child {
   text-align: left;
   margin-right: auto;
   font-style: italic;
@@ -6312,34 +6322,34 @@ button.inline-control[data-action=createItem]:hover {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.character-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section .combat-stats-breakdown .flexrow div:nth-child(2),
-.npc-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section .combat-stats-breakdown .flexrow div:nth-child(2) {
+.character-sheetv2 .sheetv2-combat-box .combat-stat-section .combat-stats-breakdown .flexrow div:nth-child(2),
+.npc-sheetv2 .sheetv2-combat-box .combat-stat-section .combat-stats-breakdown .flexrow div:nth-child(2) {
   text-align: center;
   font-weight: 600;
   color: var(--color-text-primary, #fff);
   min-width: 20%;
 }
-.character-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section .combat-stats-breakdown .underline,
-.npc-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section .combat-stats-breakdown .underline {
+.character-sheetv2 .sheetv2-combat-box .combat-stat-section .combat-stats-breakdown .underline,
+.npc-sheetv2 .sheetv2-combat-box .combat-stat-section .combat-stats-breakdown .underline {
   border-bottom: 1px solid rgba(255, 255, 255, 0.2);
   margin-bottom: 3px;
   padding-bottom: 3px;
 }
-.character-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section .combat-stats-breakdown .underline div:first-child,
-.npc-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section .combat-stats-breakdown .underline div:first-child {
+.character-sheetv2 .sheetv2-combat-box .combat-stat-section .combat-stats-breakdown .underline div:first-child,
+.npc-sheetv2 .sheetv2-combat-box .combat-stat-section .combat-stats-breakdown .underline div:first-child {
   font-weight: 600;
   font-style: normal;
   color: var(--color-text-primary, #ddd);
   letter-spacing: 0.5px;
 }
-.character-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section .combat-stats-breakdown .movement-base,
-.npc-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section .combat-stats-breakdown .movement-base {
+.character-sheetv2 .sheetv2-combat-box .combat-stat-section .combat-stats-breakdown .movement-base,
+.npc-sheetv2 .sheetv2-combat-box .combat-stat-section .combat-stats-breakdown .movement-base {
   justify-content: center;
   margin-top: 5px;
   font-weight: bold;
 }
-.character-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section .combat-stats-breakdown .move-bar.npc-hidden,
-.npc-sheetv2 [data-application-part=combatheader] .sheetv2-combat-box .combat-stat-section .combat-stats-breakdown .move-bar.npc-hidden {
+.character-sheetv2 .sheetv2-combat-box .combat-stat-section .combat-stats-breakdown .move-bar.npc-hidden,
+.npc-sheetv2 .sheetv2-combat-box .combat-stat-section .combat-stats-breakdown .move-bar.npc-hidden {
   display: none;
 }
 

@@ -2,12 +2,6 @@
 
 .character-sheetv2,
 .npc-sheetv2 {
-    [data-application-part='combatheader'] {
-        width: 100%;
-        padding: 1px;
-        box-sizing: border-box;
-        display: block;
-
         .sheetv2-combat-box {
             display: flex;
             width: 100%;
@@ -185,5 +179,4 @@
                 }
             }
         }
-    }
 }

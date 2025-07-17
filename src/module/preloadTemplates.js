@@ -12,6 +12,7 @@ export const preloadTemplates = async function () {
         'systems/ars/templates/actor/parts/save-blockv2.hbs',
         'systems/ars/templates/actor/parts/inventoryList-Sorted-block.hbs',
         'systems/ars/templates/actor/parts/inventoryList-item.hbs',
+        'systems/ars/templates/actor/actor-combat-header-sheetv2.hbs',
         // lootable inventory item
         'systems/ars/templates/actor/parts/lootable-inventoryItemv2.hbs',
         'systems/ars/templates/actor/parts/lootable-inventoryListv2.hbs',
