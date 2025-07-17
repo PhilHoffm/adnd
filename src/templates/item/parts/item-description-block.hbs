@@ -1,9 +1,0 @@
-{{#if item.isIdentified}}
-    <div class="general-header">{{ localize "ARS.description" }}</div>
-    {{editor enrichedBiography target="system.description" button=true editable=editable engine="prosemirror"}}
-{{/if}}
-{{#if isGM}}
-    <div class="general-header">{{ localize "ARS.dmdescription" }}</div>
-    {{editor enrichedDMOnly target="system.dmonlytext" button=true editable=editable engine="prosemirror"}}
-    <div class="general-footer"></div>
-{{/if}}

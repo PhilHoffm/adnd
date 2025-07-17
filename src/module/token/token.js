@@ -540,7 +540,7 @@ export class ARSTokenDocument extends TokenDocument {
                         const animationType = details.animation || null;
                         const alpha = parseFloat(details.alpha) || null;
                         const luminosity = parseFloat(details.luminosity) || 0;
-                        //TODO: for dark/priority v13 settings
+                        // For dark/priority v13 settings
                         const negative = details?.darkness?.trim()?.toLowerCase() === 'true' ? true : false;
                         const priority = parseInt(details.priority) || 0;
 
