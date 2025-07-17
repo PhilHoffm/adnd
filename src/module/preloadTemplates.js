@@ -28,7 +28,6 @@ export const preloadTemplates = async function () {
         'systems/ars/templates/actor/parts/psionics-stats-block.hbs', // #psionic
         'systems/ars/templates/actor/parts/daily-consume.hbs',
 
-
         // NPC
         'systems/ars/templates/actor/parts/npc-stat-block.hbs',
         'systems/ars/templates/actor/parts/npc-buildspelllist.hbs',
@@ -56,7 +55,6 @@ export const preloadTemplates = async function () {
         'systems/ars/templates/item/parts/item-attributes-audio.hbs',
         'systems/ars/templates/item/parts/item-skillmods-block.hbs',
         'systems/ars/templates/apps/parts/weapon-macro-controls.hbs',
-        'systems/ars/templates/item/tabs/item-desctab-withdmonly-sheetv2.hbs',
 
         // Actions
         'systems/ars/templates/apps/parts/action-properties-block.hbs',
@@ -83,7 +81,7 @@ export const preloadTemplates = async function () {
         'systems/ars/templates/chat/parts/chatCard-sidevside-roll.hbs',
         'systems/ars/templates/chat/parts/chatCard-skill.hbs',
         'systems/ars/templates/chat/parts/chatCard-spell.hbs',
-        'systems/ars/templates/chat/parts/chatCard-power.hbs', 
+        'systems/ars/templates/chat/parts/chatCard-power.hbs',
         'systems/ars/templates/chat/parts/chatCard-actionv2.hbs',
 
         // dialogs

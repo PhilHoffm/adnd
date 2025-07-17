@@ -16,6 +16,7 @@
  * and those restricted to owners of the actor, ensuring proper permissions are
  * respected.
  */
+import { ARS } from '../../config.js';
 import * as utilitiesManager from '../../utilities.js';
 import * as dialogManager from '../../dialog.js';
 import { ARSDice } from '../../dice/dice.js';
@@ -381,11 +382,11 @@ export function registerLootableEvents(sheet, rootElement) {
 
     // Bind the takeLootableItem event to the item-take buttons
     rootElement.querySelectorAll('.item-take').forEach((button) => {
-        button.addEventListener('click', (event) => LootableHelpers.takeLootableItem(event,sheet));
+        button.addEventListener('click', (event) => LootableHelpers.takeLootableItem(event, sheet));
     });
 
     rootElement.querySelectorAll('.item-split').forEach((button) => {
-        button.addEventListener('click', (event) => LootableHelpers.splitLootableItemsWithParty(event,sheet));
+        button.addEventListener('click', (event) => LootableHelpers.splitLootableItemsWithParty(event, sheet));
     });
 }
 /**
