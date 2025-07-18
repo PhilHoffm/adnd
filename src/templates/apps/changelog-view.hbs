@@ -1,8 +1,6 @@
-{{!-- {{log "changelog-view.hbs" this}} --}}
 <div class="changelog-view">
 
     <body>
-        {{!-- <fieldset> --}}
         <h1>{{gameSystem.title}}</h1>
         <div>
             <p>
@@ -17,19 +15,27 @@
             <p>
                 Please report any issues you might encounter.
             </p>
-
-            <p>
-                The best location to discuss this system is to join the discord server.<i> Look for AD&#38;D.Mike on
-                    discord
-                    in the Ruleset #feedback channel to give feedback.</i>
-            </p>
-
         </div>
-        <div>
-            <p>
-                Join Discord Server: <a href="https://discord.gg/CDF4Pvur2t">https://discord.gg/CDF4Pvur2t</a>
-            </p>
-        </div>
+        <fieldset>
+            <legend>Support</legend>
+            <div>
+                <p>
+                    The best location to discuss this system is to join the patreon site which allows you to access the
+                    discord server.<i> Look for AD&#38;D.Mike on discord in the Ruleset #feedback channel to give
+                        feedback.</i>
+                </p>
+
+            </div>
+            <div>
+                <p>
+                    Join Patreon, follow for free membership or you can support the development of this system by becoming a patron.
+                </p>
+                <i class="fa-brands fa-patreon"></i> <a href="https://www.patreon.com/c/6555297bxtdvnxd">Click to visit
+                    AD&D
+                    Mike's Patreon</a>
+                </p>
+            </div>
+        </fieldset>
         <div>
             <p>
                 The {{gameSystem.title}} documentation can be found in the compendium section in any world created.
@@ -44,7 +50,6 @@
             <i>The documentation is a work in progress.</i>
         </div>
 
-        {{!-- <fieldset> --}}
         <h2>OSRIC Compendium</h2>
 
         <div>
@@ -66,7 +71,5 @@
                 </p>
             </i>
         </div>
-        {{!-- </fieldset> --}}
-        {{!-- </fieldset> --}}
     </body>
 </div>

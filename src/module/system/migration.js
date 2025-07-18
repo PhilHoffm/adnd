@@ -1037,7 +1037,7 @@ export class ARSChangeLogView extends HandlebarsApplicationMixin(ApplicationV2) 
         id: 'changelog-view',
         position: {
             width: 730,
-            height: 640,
+            height: 'auto',
         },
         window: {
             icon: 'fas fa-book',
