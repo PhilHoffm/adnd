@@ -15,12 +15,27 @@ export class ARSRollTable extends RollTable {
      */
 
     /**
-     * get the flag data for this roll table.
+     * Get the flag data for this roll table.
      * @returns {object} The flag data for this roll table.
      *
      */
-    get flagData() {
+    _getFlagData() {
         return this.getFlag('ars', 'flagData') || {};
+    }
+
+    /**
+     *
+     * @param {*} flagData
+     * @returns
+     */
+    async _saveFlagData(flagData) {
+        if (!flagData) {
+            return;
+        }
+
+        // TODO: Validate flagData structure and remove non-existing parentResultIds
+
+        await this.setFlag('ars', 'flagData', flagData);
     }
 
     /**
