@@ -1156,7 +1156,7 @@
         "systemVariantLabel": "Variant",
         "systemVariantTT": "System Variants: OSRIC, 1 or 2 (changes to systems such as, but not limited to, initiative, ability charts)",
         "useArmorDamage": "Armor Damage",
-        "useArmorDamageTT": "Armor takes 1 point of damage per dice rolled, broken at 0 (only works when using Variant 2)",
+        "useArmorDamageTT": "Armor takes 1 point of damage per dice rolled, broken at 0 points",
         "useAutoHitFailDice": "Miss/Hit",
         "useAutoHitFailDiceTT": "On a natural dice roll of 1 mis/fail fumble, on 20 hit/crit",
         "weaponVarmor": "Weapon versus Armor",

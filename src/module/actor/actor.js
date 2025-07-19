@@ -1313,7 +1313,7 @@ export class ARSActor extends Actor {
     _prepareArmorClass(data) {
         // console.log("actor.js _prepareArmorClass start", this.name, foundry.utils.duplicate(data));
 
-        const useArmorDamage = game.ars.config.settings.systemVariant == '2' && game.ars.config.settings.useArmorDamage;
+        const useArmorDamage = game.ars.config.settings.useArmorDamage;
         const rollData = data;
         data.armorClass = {};
 

@@ -123,16 +123,13 @@
                     </div>
                     <p class="notes">{{localize "SETTINGS.optionNegativeHPTT"}}</p>
                 </div>
-                {{#if isVariant2}}
-                    <div class="form-group">
-                        <label>{{localize "SETTINGS.useArmorDamage"}}</label>
-                        <div class="form-fields">
-                            <input type="checkbox" name="useArmorDamage" data-dtype="Boolean"
-                                {{ checked useArmorDamage }}>
-                        </div>
-                        <p class="notes">{{localize "SETTINGS.useArmorDamageTT"}}</p>
+                <div class="form-group">
+                    <label>{{localize "SETTINGS.useArmorDamage"}}</label>
+                    <div class="form-fields">
+                        <input type="checkbox" name="useArmorDamage" data-dtype="Boolean" {{ checked useArmorDamage }}>
                     </div>
-                {{/if}}
+                    <p class="notes">{{localize "SETTINGS.useArmorDamageTT"}}</p>
+                </div>
             </fieldset>
         </fieldset>
         <button type="submit" name="submit"><i class="fas fa-save"></i>{{localize "Submit"}}</button>

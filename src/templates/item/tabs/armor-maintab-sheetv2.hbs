@@ -10,11 +10,9 @@
             {{#if (or (eq @root.config.settings.systemVariant '1') (eq @root.config.settings.systemVariant '0'))}}
                 <div class="armor-bulk">Bulk</div>
             {{/if}}
-            {{#if (eq @root.config.settings.systemVariant '2')}}
-                {{#if @root.config.settings.useArmorDamage}}
-                    <div class="armor-dp">DP Max</div>
-                    <div class="armor-dp">DP Current</div>
-                {{/if}}
+            {{#if @root.config.settings.useArmorDamage}}
+                <div class="armor-dp">DP Max</div>
+                <div class="armor-dp">DP Current</div>
             {{/if}}
         </li>
     </div>
@@ -41,17 +39,15 @@
 
                 </div>
             {{/if}}
-            {{#if (eq @root.config.settings.systemVariant '2')}}
-                {{#if @root.config.settings.useArmorDamage}}
-                    <div class="type-dmgpoints-max">
-                        <input name="system.protection.points.max" type="text" value="{{system.protection.points.max}}"
-                            data-dtype="Number" />
-                    </div>
-                    <div class="type-dmgpoints-value">
-                        <input name="system.protection.points.value" type="text"
-                            value="{{system.protection.points.value}}" data-dtype="Number" />
-                    </div>
-                {{/if}}
+            {{#if @root.config.settings.useArmorDamage}}
+                <div class="type-dmgpoints-max">
+                    <input name="system.protection.points.max" type="text" value="{{system.protection.points.max}}"
+                        data-dtype="Number" />
+                </div>
+                <div class="type-dmgpoints-value">
+                    <input name="system.protection.points.value" type="text" value="{{system.protection.points.value}}"
+                        data-dtype="Number" />
+                </div>
             {{/if}}
         </li>
     </div>
