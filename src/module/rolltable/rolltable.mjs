@@ -2,8 +2,31 @@ import { isControlActive, isAltActive, isShiftActive } from '../utilities.js';
 
 export class ARSRollTable extends RollTable {
     /**
+     * flagData
+     *
+     * results: [
+     *  {
+     *   parentResultId: string, // The ID of the result this is extended from
+     *   formula: string,        // the specific formula for this result (for random number of items/actors)
+     *  },
+     *  ...
+     *  ]
+     * }
+     */
+
+    /**
+     * get the flag data for this roll table.
+     * @returns {object} The flag data for this roll table.
+     *
+     */
+    get flagData() {
+        return this.getFlag('ars', 'flagData') || {};
+    }
+
+    /**
      *
      * @OVERRIDE: So we can increase the maximum roll depth for nested tables.
+     *
      * Evaluate a RollTable by rolling its formula and retrieving a drawn result.
      *
      * Note that this function only performs the roll and identifies the result, the RollTable#draw function should be
@@ -68,10 +91,13 @@ export class ARSRollTable extends RollTable {
         }
 
         // Continue rolling until one or more results are recovered
+        const _MAX_ITERATIONS = 10000;
         let iter = 0;
         while (!results.length) {
-            if (iter >= 10000) {
-                ui.notifications.error(`Failed to draw an available entry from Table ${this.name}, maximum iteration reached`);
+            if (iter >= _MAX_ITERATIONS) {
+                ui.notifications.error(
+                    `Failed to draw an available entry from Table ${this.name}, maximum iteration reached (${_MAX_ITERATIONS})`
+                );
                 break;
             }
             roll = await roll.reroll();
