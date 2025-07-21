@@ -362,8 +362,9 @@ export class ActionGroupSheet extends FormApplication {
     /** @override */
     async _updateObject(event, formData) {
         for (const [key, value] of Object.entries(formData)) {
-            console.log('_updateObject=', { key, value });
-            foundry.utils.setProperty(this.actionGroup, key, value);
+            console.log('action-sheet.js _updateObject 1=', { key, value });
+            // foundry.utils.setProperty(this.actionGroup, key, value);
+            foundry.utils.setProperty(this, key, value);
         }
         await this.actionGroup.save();
         // await ARSActionGroup.saveGroup(this.actionGroup);

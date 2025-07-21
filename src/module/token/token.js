@@ -532,7 +532,7 @@ export class ARSTokenDocument extends TokenDocument {
                 // If the change key is special.light and has a value
                 if (change.key === 'special.light' && change.value.length) {
                     try {
-                        const details = JSON.parse(change.value.toLowerCase());
+                        const details = JSON.parse(change.value);
                         const color = ARS.htmlBasicColors[details.color] ? ARS.htmlBasicColors[details.color] : details.color;
                         const dim = parseInt(details.dim) || 0;
                         const bright = parseInt(details.bright) || dim;
