@@ -57,28 +57,28 @@ export class ARSItemPotionSheetV2 extends ARSItemSheetV2 {
                 {
                     id: 'description',
                     icon: 'fas fa-feather',
-                    label: 'ARS.sheet.actor.description',
-                    tooltip: 'ARS.sheet.actor.tooltip.description',
+                    label: 'ARS.sheet.item.description',
+                    tooltip: 'ARS.sheet.item.tooltip.description',
                 },
                 {
                     id: 'attributes',
                     icon: 'fas fa-cogs',
-                    label: 'ARS.sheet.actor.attributes',
-                    tooltip: 'ARS.sheet.actor.tooltip.attributes',
+                    label: 'ARS.sheet.item.attributes',
+                    tooltip: 'ARS.sheet.item.tooltip.attributes',
                 },
 
                 {
                     id: 'actions',
                     icon: 'fas fa-hand',
-                    label: 'ARS.sheet.actor.actions',
-                    tooltip: 'ARS.sheet.actor.tooltip.actions',
+                    label: 'ARS.sheet.item.actions',
+                    tooltip: 'ARS.sheet.item.tooltip.actions',
                 },
 
                 {
                     id: 'effects',
                     icon: 'fas fa-bolt',
-                    label: 'ARS.sheet.actor.effects',
-                    tooltip: 'ARS.sheet.actor.tooltip.effects',
+                    label: 'ARS.sheet.item.effects',
+                    tooltip: 'ARS.sheet.item.tooltip.effects',
                 },
             ],
             initial: 'description',

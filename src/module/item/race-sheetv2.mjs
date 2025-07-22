@@ -31,7 +31,7 @@ export class ARSItemRaceSheetV2 extends ARSItemSheetV2 {
             contentClasses: ['race-sheetv2-content'],
         },
         position: {
-            width: 580,
+            width: 620,
             height: 'auto',
         },
     };
@@ -46,6 +46,7 @@ export class ARSItemRaceSheetV2 extends ARSItemSheetV2 {
             template: 'systems/ars/templates/item/tabs/race-maintab-sheetv2.hbs',
             scrollable: ['.scrollable'],
         },
+        abilities: { template: 'systems/ars/templates/item/parts/subitem-ability-block.hbs', scrollable: ['.scrollable'] },
         footer: { template: 'systems/ars/templates/item/item-footer.hbs' },
     };
 
@@ -61,40 +62,46 @@ export class ARSItemRaceSheetV2 extends ARSItemSheetV2 {
                 {
                     id: 'race',
                     icon: 'fas fa-user',
-                    label: 'ARS.sheet.actor.race',
-                    tooltip: 'ARS.sheet.actor.tooltip.race',
+                    label: 'ARS.sheet.item.race',
+                    tooltip: 'ARS.sheet.item.tooltip.race',
                 },
                 {
                     id: 'description',
                     icon: 'fas fa-feather',
-                    label: 'ARS.sheet.actor.description',
-                    tooltip: 'ARS.sheet.actor.tooltip.description',
+                    label: 'ARS.sheet.item.description',
+                    tooltip: 'ARS.sheet.item.tooltip.description',
                 },
                 {
                     id: 'attributes',
                     icon: 'fas fa-cogs',
-                    label: 'ARS.sheet.actor.attributes',
-                    tooltip: 'ARS.sheet.actor.tooltip.attributes',
+                    label: 'ARS.sheet.item.attributes',
+                    tooltip: 'ARS.sheet.item.tooltip.attributes',
                 },
 
                 {
                     id: 'actions',
                     icon: 'fas fa-hand',
-                    label: 'ARS.sheet.actor.actions',
-                    tooltip: 'ARS.sheet.actor.tooltip.actions',
+                    label: 'ARS.sheet.item.actions',
+                    tooltip: 'ARS.sheet.item.tooltip.actions',
                 },
 
                 {
                     id: 'effects',
                     icon: 'fas fa-bolt',
-                    label: 'ARS.sheet.actor.effects',
-                    tooltip: 'ARS.sheet.actor.tooltip.effects',
+                    label: 'ARS.sheet.item.effects',
+                    tooltip: 'ARS.sheet.item.tooltip.effects',
+                },
+                {
+                    id: 'abilities',
+                    icon: 'fas fa-star',
+                    label: 'ARS.sheet.item.abilities',
+                    tooltip: 'ARS.sheet.item.tooltip.abilities',
                 },
                 {
                     id: 'contents',
                     icon: 'fas fa-treasure-chest',
-                    label: 'ARS.sheet.actor.contents',
-                    tooltip: 'ARS.sheet.actor.tooltip.contents',
+                    label: 'ARS.sheet.item.contents',
+                    tooltip: 'ARS.sheet.item.tooltip.contents',
                 },
             ],
             initial: 'race',

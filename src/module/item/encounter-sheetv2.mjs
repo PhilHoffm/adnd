@@ -61,14 +61,14 @@ export class ARSItemEncounterSheetV2 extends ARSItemSheetV2 {
                 {
                     id: 'encounter',
                     icon: 'fas fa-dice-d20',
-                    label: 'ARS.sheet.actor.encounter',
-                    tooltip: 'ARS.sheet.actor.tooltip.encounter',
+                    label: 'ARS.sheet.item.encounter',
+                    tooltip: 'ARS.sheet.item.tooltip.encounter',
                 },
                 {
                     id: 'description',
                     icon: 'fas fa-feather',
-                    label: 'ARS.sheet.actor.description',
-                    tooltip: 'ARS.sheet.actor.tooltip.description',
+                    label: 'ARS.sheet.item.description',
+                    tooltip: 'ARS.sheet.item.tooltip.description',
                 },
             ],
             initial: 'encounter',

@@ -57,14 +57,14 @@ export class ARSItemCurrencySheetV2 extends ARSItemSheetV2 {
                 {
                     id: 'description',
                     icon: 'fas fa-feather',
-                    label: 'ARS.sheet.actor.description',
-                    tooltip: 'ARS.sheet.actor.tooltip.description',
+                    label: 'ARS.sheet.item.description',
+                    tooltip: 'ARS.sheet.item.tooltip.description',
                 },
                 {
                     id: 'attributes',
                     icon: 'fas fa-cogs',
-                    label: 'ARS.sheet.actor.attributes',
-                    tooltip: 'ARS.sheet.actor.tooltip.attributes',
+                    label: 'ARS.sheet.item.attributes',
+                    tooltip: 'ARS.sheet.item.tooltip.attributes',
                 },
             ],
             initial: 'description',

@@ -1,5 +1,6 @@
 {{!-- Advancement --}}
-<div class="tab advancement sheetv2-tab {{tabs.advancement.cssClass}}" data-group="{{tabs.advancement.group}}" data-tab="advancement">
+<div class="tab advancement sheetv2-tab {{tabs.advancement.cssClass}}" data-group="{{tabs.advancement.group}}"
+    data-tab="advancement">
 
     {{!-- primary stats, level, thaco, exp, hd ... --}}
     <div class="class-ranks-header item-titles">
@@ -51,10 +52,12 @@
                     <input name="system.ranks.{{index}}.hdformula" type="text" value="{{rank.hdformula}}" />
                 </div>
                 <div class="class-move">
-                    <input name="system.ranks.{{index}}.baseMove" type="text" value="{{rank.baseMove}}" data-dtype="Number" />
+                    <input name="system.ranks.{{index}}.baseMove" type="text" value="{{rank.baseMove}}"
+                        data-dtype="Number" />
                 </div>
                 <div class="class-ac">
-                    <input name="system.ranks.{{index}}.baseAC" type="text" value="{{rank.baseAC}}" data-dtype="Number" />
+                    <input name="system.ranks.{{index}}.baseAC" type="text" value="{{rank.baseAC}}"
+                        data-dtype="Number" />
                 </div>
                 <div class="class-points">
                     <input name="system.ranks.{{index}}.classpoints" type="text" value="{{rank.classpoints}}"
@@ -245,9 +248,9 @@
             </div>
         </div>
         <div class="class-rank-header rank-grid">
-            
+
             {{#each item.system.ranks as |rank index| }}
-                
+
 
                 <li class="flexrow">
 
