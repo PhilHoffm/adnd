@@ -2601,10 +2601,10 @@ a.item-control.item-create {
   flex-grow: 0;
   padding-right: 3px;
   padding-left: 3px;
+  align-content: center;
 }
 .item-sheetv2-content .item-list .item .item-image img {
   vertical-align: middle;
-  align-content: center;
   border: none;
 }
 .item-sheetv2-content .skill-cost.flexrow div {

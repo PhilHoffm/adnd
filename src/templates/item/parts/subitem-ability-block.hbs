@@ -55,10 +55,10 @@
                                                 data-dtype="Number" /></div>
                                     {{/if}}
                                     <div class="item-image"><img src="{{subitem.img}}" data-tooltip="{{subitem.name}}"
-                                            width="24" height="24" />
+                                            width="35" height="35" />
                                     </div>
-                                    <div
-                                        class="text-trunc{{#if @root.item.isOwned}}{{#if (gte @root.item.classLevel subitem.level ) }}{{else}} ability-preview{{/if}}{{/if}}">
+                                    <div class="text-trunc{{#if @root.item.isOwned}}{{#if (gte @root.item.classLevel subitem.level ) }}{{else}} ability-preview{{/if}}{{/if}}"
+                                        style="align-content: center;">
                                         {{subitem.name}}
                                     </div>
                                     <div class="item-controls">

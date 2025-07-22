@@ -159,9 +159,9 @@
         flex-grow: 0;
         padding-right: 3px;
         padding-left: 3px;
+        align-content: center;
         img {
             vertical-align: middle;
-            align-content: center;
             border: none;
         }
     }
@@ -190,7 +190,6 @@
         }
     }
 
-    
     .item-description-fields {
         height: 100%;
         display: flex;
