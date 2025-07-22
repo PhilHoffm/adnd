@@ -1,7 +1,7 @@
 <header class="sheet-headerv2">
     <div class="header-left">
-        <img class="profile-img" src="{{actor.img}}" data-action="editImage" data-edit="img"
-            data-tooltip="{{actor.name}}" />
+        <img class="profile-img" src="{{actor.img}}" data-action="{{#if
+isGM}}editImage{{/if}}" data-edit="img" data-tooltip="{{actor.name}}" />
     </div>
     <div class="header-right">
         <div class="name-container">
