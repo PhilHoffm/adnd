@@ -1,7 +1,6 @@
 {{!-- Identity and looting --}}
 <div class="npc-identity-lootable flexrow">
     <div class="flexrow">
-        {{!-- <label data-tooltip="Alias used when Actor not identified">{{localize 'ARS.alias'}}</label> --}}
         <input name="system.alias" type="text" value="{{system.alias}}" placeholder="Alias Name"
             {{#if system.attributes.identified}}readonly{{/if}} />
         <div class="checks-stacked">

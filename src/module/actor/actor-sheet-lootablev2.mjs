@@ -49,6 +49,7 @@ export class ARSLootableSheetV2 extends ARSActorSheetV2 {
     static PARTS = {
         ...super.PARTS,
         header: { template: 'systems/ars/templates/actor/lootable-header-sheetv2.hbs' },
+        identity: { template: 'systems/ars/templates/actor/npc-identity-sheetv2.hbs' },
         main: { template: 'systems/ars/templates/actor/lootable-main-sheetv2.hbs', scrollable: [''] },
         limited: { template: 'systems/ars/templates/actor/lootable-limited-sheetv2.hbs' },
         footer: { template: 'systems/ars/templates/actor/actor-footer.hbs' },
@@ -88,8 +89,8 @@ export class ARSLootableSheetV2 extends ARSActorSheetV2 {
     _configureRenderParts(options) {
         const parts = super._configureRenderParts(options);
         if (game.user.isGM) {
-            const { header, main, footer } = parts;
-            return { header, main, footer };
+            const { header, identity, main, footer } = parts;
+            return { header, identity, main, footer };
         }
         if (this.canLoot) {
             const { header, main, footer } = parts;
