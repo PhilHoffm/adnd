@@ -231,9 +231,9 @@ export class ARSItemBrowserV2 extends foundry.applications.api.HandlebarsApplica
         }
 
         // Build source list
-        const sourceList = [
-            { label: 'All', value: 'all' },
-            { label: 'World', value: 'world' },
+        let sourceList = [
+            // { label: 'All', value: 'all' },
+            // { label: 'World', value: 'world' },
         ];
 
         // Add pack sources to the sourceList
@@ -249,9 +249,12 @@ export class ARSItemBrowserV2 extends foundry.applications.api.HandlebarsApplica
                 }
             });
 
+        sourceList.sort(utilitiesManager.sortByLabel);
+        //Place These first
+        sourceList = [{ label: 'All', value: 'all' }, { label: 'World', value: 'world' }, ...sourceList];
+        context.sourceList = sourceList;
         // Set the source filter to a readable name
         context.filters.sourceName = sourceList.find((entry) => entry.value === this.filters.source)?.label || 'MISSING';
-        context.sourceList = sourceList;
 
         return context;
     }

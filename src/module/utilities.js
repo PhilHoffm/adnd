@@ -1040,6 +1040,25 @@ export function sortByRecordName(a, b) {
 }
 
 /**
+ * Sort by key
+ * a[key]
+ * b[key]
+ */
+export function sortByLabel( a, b) {
+    const key = 'label';
+    if (a?.[key] && b?.[key]) {
+        const keyA = a[key].toLowerCase();
+        const keyB = b[key].toLowerCase();
+        if (keyA < keyB) {
+            return -1;
+        }
+        if (keyA > keyB) {
+            return 1;
+        }
+    }
+    return 0;
+}
+/**
  *
  * Sort by the item.data.sort value
  *
