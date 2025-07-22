@@ -192,10 +192,7 @@ export class ARSActorBrowserV2 extends foundry.applications.api.HandlebarsApplic
         context.actors = filteredActors;
 
         // Prepare source list
-        const sourceList = [
-            { label: 'All', value: 'all' },
-            { label: 'World', value: 'world' },
-        ];
+        let sourceList = [];
 
         this.actors
             .filter((actor) => actor.pack)
@@ -211,6 +208,9 @@ export class ARSActorBrowserV2 extends foundry.applications.api.HandlebarsApplic
                 }
             });
 
+        sourceList.sort(utilitiesManager.sortByLabel);
+        //Place These first
+        sourceList = [{ label: 'All', value: 'all' }, { label: 'World', value: 'world' }, ...sourceList];
         context.sourceList = sourceList;
         context.filters.sourceName = sourceList.find((entry) => entry.value === this.filters.source)?.label || 'MISSING';
 
