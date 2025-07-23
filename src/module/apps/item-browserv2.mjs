@@ -89,7 +89,7 @@ export class ARSItemBrowserV2 extends foundry.applications.api.HandlebarsApplica
     initFilters() {
         this.filters = {
             type: 'item', // Filter by item type
-            source: 'all', // Filter by source, default is 'All'
+            source: 'world', // Filter by source, default is 'All'
             general: {
                 name: '', // Filter by name
                 description: '', // Filter by description

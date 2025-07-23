@@ -86,7 +86,7 @@ export class ARSActorBrowserV2 extends foundry.applications.api.HandlebarsApplic
 
         this.filters = {
             type: 'npc', // Filter by npc type
-            source: 'all', // Filter by source, default is 'All'
+            source: 'world', // Filter by source, default is 'All'
             general: {
                 name: '', // Filter by name
                 description: '', // Filter by description
