@@ -332,12 +332,14 @@ export const SpellHelpers = {
      * @param {Event} event
      * @param {Actor} actor
      */
-    randomSpellListPopulation(event, actor) {
+    async randomSpellListPopulation(event, actor) {
         event.preventDefault();
         const spellList = SpellHelpers.randomlyChooseSpellList(actor);
         const controlSelected = isControlActive();
         if (spellList.length) {
-            SpellHelpers.memorizeSpells(actor, spellList, controlSelected);
+            if (await dialogManager.confirm('Are you sure you want to randomly memorize spells?')) {
+                SpellHelpers.memorizeSpells(actor, spellList, controlSelected);
+            }
         } else {
             ui.notifications.warn('No suitable spells found for memorization');
             return;

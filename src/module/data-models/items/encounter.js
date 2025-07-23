@@ -22,7 +22,7 @@ export default class ARSItemEncounter extends itemDataSchema {
                     count: new fields.StringField({ initial: '1', default: '1' }),
                     pack: new fields.StringField({ nullable: true }),
                     hp: new fields.NumberField({ integer: true, default: 0 }),
-                    xp: new fields.NumberField({ integer: true, default: 0 }),
+                    // xp: new fields.NumberField({ integer: true, default: 0 }),
                 })
             ),
         });

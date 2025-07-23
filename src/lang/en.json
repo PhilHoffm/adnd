@@ -361,22 +361,21 @@
         "cost": "Cost",
         "costabbr": "$",
         "createActionList": {
-            "actionlist": "Comma delimited list of spells",
+            "actions" : "Actions",
             "create": "Add Spells as Actions",
-            "createdescription": "Replicate spells as actions on actor (best for resuse/charged powers)",
-            "custom": "Custom",
-            "customdescription": "Custom spell type to match (i.e. paladin, shaman, monster, attack)",
-            "replicatedescription": "Comma delimited list of spells to replicate as actions",
-            "replicatelist": "Replicate",
-            "type": "Type",
-            "typedescription": "Single entry of a spell type to use. Examples: arcane, divine, paladin, breath, attack"
+            "createDescription": "Create actions from spells on this actor"
         },
         "createSpellList": {
             "arcane": "Arcane",
             "createspelllist": "Add Memorized Spells",
+            "createspelllistTT": "Memorize spells from comma delimited list",
             "divine": "Divine",
             "spellistdescription": "Include memorized spells from list to actor",
-            "typedescription": "Comma delimited spell list to add to memorized list on this actor"
+            "typedescription": "Comma delimited spell list to add to memorized list on this actor",
+            "randommemorize": "Randomly Memorize Spells",
+            "randommemorizeTT": "Memorize available slots by random choice. CONTROL-LEFTCLICK will reset slots and randomly set all",
+            "buildspellbook": "Build Spellbook",
+            "buildspellbookTT": "Build Spellbook in World inventory of spells memorized"
         },
         "critical": "Critical",
         "criticaled": "Criticaled",

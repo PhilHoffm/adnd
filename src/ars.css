@@ -2895,6 +2895,45 @@ th.npc-data-label {
   padding-right: 3px;
   align-content: center;
 }
+.npc-sheetv2 .createspelllist-control,
+.npc-sheetv2 .createactionlist-control,
+.lootable-sheetv2 .createspelllist-control,
+.lootable-sheetv2 .createactionlist-control,
+.merchant-sheetv2 .createspelllist-control,
+.merchant-sheetv2 .createactionlist-control {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: 5px;
+  width: 100%;
+}
+.npc-sheetv2 .createspelllist-control .memslot-random-populate-control,
+.npc-sheetv2 .createspelllist-control .build-spellbook-from-memorized,
+.npc-sheetv2 .createspelllist-control .createspelllist-button,
+.npc-sheetv2 .createspelllist-control .createactions-button,
+.npc-sheetv2 .createactionlist-control .memslot-random-populate-control,
+.npc-sheetv2 .createactionlist-control .build-spellbook-from-memorized,
+.npc-sheetv2 .createactionlist-control .createspelllist-button,
+.npc-sheetv2 .createactionlist-control .createactions-button,
+.lootable-sheetv2 .createspelllist-control .memslot-random-populate-control,
+.lootable-sheetv2 .createspelllist-control .build-spellbook-from-memorized,
+.lootable-sheetv2 .createspelllist-control .createspelllist-button,
+.lootable-sheetv2 .createspelllist-control .createactions-button,
+.lootable-sheetv2 .createactionlist-control .memslot-random-populate-control,
+.lootable-sheetv2 .createactionlist-control .build-spellbook-from-memorized,
+.lootable-sheetv2 .createactionlist-control .createspelllist-button,
+.lootable-sheetv2 .createactionlist-control .createactions-button,
+.merchant-sheetv2 .createspelllist-control .memslot-random-populate-control,
+.merchant-sheetv2 .createspelllist-control .build-spellbook-from-memorized,
+.merchant-sheetv2 .createspelllist-control .createspelllist-button,
+.merchant-sheetv2 .createspelllist-control .createactions-button,
+.merchant-sheetv2 .createactionlist-control .memslot-random-populate-control,
+.merchant-sheetv2 .createactionlist-control .build-spellbook-from-memorized,
+.merchant-sheetv2 .createactionlist-control .createspelllist-button,
+.merchant-sheetv2 .createactionlist-control .createactions-button {
+  cursor: pointer;
+  width: 100%;
+}
 
 .merchant-sheetv2 .merchant-sheetv2-content {
   /* Tighten spacing inside the form group for both buy and sell selects */

@@ -9,6 +9,7 @@ import { ARS } from '../config.js';
 import * as utilitiesManager from '../utilities.js';
 import * as actorUtilities from '../utilities/actor.mjs';
 import * as dialogManager from '../dialog.js';
+import { ARSAction, ARSActionGroup } from '../action/action.js';
 import { ARSDice } from '../dice/dice.js';
 import { isControlActive, isAltActive, isShiftActive } from '../utilities.js';
 import * as debug from '../debug.js';
@@ -256,7 +257,6 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
         }
     }
 
-    
     /**
      * Recalculates an NPC actor's saving throw values based on their effective Hit Dice.
      * @param {Event} event - The triggering event object
@@ -388,7 +388,7 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
      * Populates spell slots/memorization with spells from a list of spells.
      * @param {Event} event
      */
-    _createNPCSpellList(event) {
+    async _createNPCSpellList(event) {
         {
             /**
              *  Helper function to return list of spell items found for spellType
@@ -465,11 +465,54 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
                 }
                 return [foundSpells, missingSpells];
             }
-            event.preventDefault();
-            const inputFields = event.currentTarget.parentElement.closest('.createspelllist-control');
+
+            //
+            // event.preventDefault();
+            // const inputFields = event.currentTarget.parentElement.closest('.createspelllist-control');
+            // const spellNames = {
+            //     arcane: inputFields.querySelector('.arcaneSpellList')?.value,
+            //     divine: inputFields.querySelector('.divineSpellList')?.value,
+            // };
+
+            // Prompt user for spell lists using DialogV2
+            const spellLists = await foundry.applications.api.DialogV2.prompt({
+                window: { title: 'Create NPC Spell List' },
+                content: `
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <div>
+                <label for="arcaneSpells"><strong>Arcane Spells</strong></label>
+                <input type="text" name="arcaneSpells" id="arcaneSpells" style="width: 100%" 
+                       placeholder="spell name, another spell, third spell (x2)"/>
+                <small>Enter comma-separated spell names. Use (x2) or x2 for duplicates.</small>
+            </div>
+            <div>
+                <label for="divineSpells"><strong>Divine Spells</strong></label>
+                <input type="text" name="divineSpells" id="divineSpells" style="width: 100%" 
+                       placeholder="heal, cure light wounds, bless (3)"/>
+                <small>Enter comma-separated spell names. Use (x3) or x3 for duplicates.</small>
+            </div>
+        </div>
+    `,
+                ok: {
+                    label: 'Create Spell List',
+                    callback: (event, button, dialog) => {
+                        const arcane = dialog.element.querySelector("input[name='arcaneSpells']").value.trim();
+                        const divine = dialog.element.querySelector("input[name='divineSpells']").value.trim();
+                        return { arcane, divine };
+                    },
+                },
+                cancel: {
+                    label: 'Cancel',
+                },
+                rejectClose: false,
+            });
+
+            // Exit if user cancelled
+            if (!spellLists) return;
+
             const spellNames = {
-                arcane: inputFields.querySelector('.arcaneSpellList')?.value,
-                divine: inputFields.querySelector('.divineSpellList')?.value,
+                arcane: spellLists.arcane,
+                divine: spellLists.divine,
             };
 
             // get spellInfo on this actor to modify.
@@ -579,10 +622,51 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
                 }
                 return [foundSpells, missingSpells];
             }
-            event.preventDefault();
-            const inputFields = event.currentTarget.parentElement.closest('.createactionlist-control');
-            const spellType = inputFields.querySelector('.customSpellType')?.value;
-            const spellNameList = inputFields.querySelector('.customSpellList')?.value;
+
+            // event.preventDefault();
+            // const inputFields = event.currentTarget.parentElement.closest('.createactionlist-control');
+            // const spellType = inputFields.querySelector('.customSpellType')?.value;
+            // const spellNameList = inputFields.querySelector('.customSpellList')?.value;
+
+            // Prompt user for spell type and spell list using DialogV2
+            const spellData = await foundry.applications.api.DialogV2.prompt({
+                window: { title: 'Create NPC Action List' },
+                content: `
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <div>
+                <label for="spellType"><strong>Spell Type</strong></label>
+                <select name="spellType" id="spellType" style="width: 100%;">
+                    <option value="arcane">Arcane</option>
+                    <option value="divine">Divine</option>
+                </select>
+            </div>
+            <div>
+                <label for="spellList"><strong>Spell List</strong></label>
+                <input type="text" name="spellList" id="spellList" style="width: 100%" 
+                       placeholder="spell name, another spell, third spell"/>
+                <small>Enter comma-separated spell names.</small>
+            </div>
+        </div>
+    `,
+                ok: {
+                    label: 'Create Action List',
+                    callback: (event, button, dialog) => {
+                        const spellType = dialog.element.querySelector("select[name='spellType']").value;
+                        const spellNameList = dialog.element.querySelector("input[name='spellList']").value.trim();
+                        return { spellType, spellNameList };
+                    },
+                },
+                cancel: {
+                    label: 'Cancel',
+                },
+                rejectClose: false,
+            });
+
+            // Exit if user cancelled
+            if (!spellData) return;
+
+            const { spellType, spellNameList } = spellData;
+
             // Iterating over the spellNames object to call helperFindSpells for each spell type
             if (spellNameList) {
                 const [foundList, missingList] = helperFindSpells(spellNameList, spellType.toLowerCase());

@@ -1,4 +1,5 @@
 import { ARS } from '../config.js';
+import * as dialogManager from '../dialog.js';
 import { ARSActionGroup } from '../action/action.js';
 import { ARSCharacterSheetV2 } from '../actor/actor-sheet-characterv2.mjs';
 import { ARSNPCSheetV2 } from '../actor/actor-sheet-npcv2.mjs';
@@ -363,30 +364,52 @@ export function getActorCompendiumName(actor) {
 export async function buildSpellbookFromActorMemorizations(actor = undefined) {
     if (!actor) {
         // Prompt the user to input the Actor UUID
-        const actorUuid = await new Promise((resolve) => {
-            new Dialog({
-                title: 'Enter Actor UUID',
-                content: `
-                    <p>Please enter the Actor UUID:</p>
-                    <div class="form-group">
-                        <label for="actor-uuid">UUID:</label>
-                        <input type="text" id="actor-uuid" style="width:100%;" />
-                    </div>
-                `,
-                buttons: {
-                    ok: {
-                        label: 'Submit',
-                        callback: (html) => resolve(html.find('#actor-uuid').val()),
-                    },
-                    cancel: {
-                        label: 'Cancel',
-                        callback: () => resolve(null),
-                    },
-                },
-                default: 'ok',
-            }).render(true);
-        });
+        // const actorUuid = await new Promise((resolve) => {
+        //     new Dialog({
+        //         title: 'Enter Actor UUID',
+        //         content: `
+        //             <p>Please enter the Actor UUID:</p>
+        //             <div class="form-group">
+        //                 <label for="actor-uuid">UUID:</label>
+        //                 <input type="text" id="actor-uuid" style="width:100%;" />
+        //             </div>
+        //         `,
+        //         buttons: {
+        //             ok: {
+        //                 label: 'Submit',
+        //                 callback: (html) => resolve(html.find('#actor-uuid').val()),
+        //             },
+        //             cancel: {
+        //                 label: 'Cancel',
+        //                 callback: () => resolve(null),
+        //             },
+        //         },
+        //         default: 'ok',
+        //     }).render(true);
+        // });
 
+        // Prompt the user to input the Actor UUID
+        const actorUuid = await foundry.applications.api.DialogV2.prompt({
+            window: { title: 'Enter Actor UUID' },
+            content: `
+        <p>Please enter the Actor UUID:</p>
+        <div class="form-group">
+            <label for="actor-uuid">UUID:</label>
+            <input type="text" id="actor-uuid" style="width:100%;" />
+        </div>
+    `,
+            ok: {
+                label: 'Submit',
+                callback: (event, button, dialog) => {
+                    return dialog.element.querySelector('#actor-uuid').value;
+                },
+            },
+            cancel: {
+                label: 'Cancel',
+            },
+            rejectClose: false,
+        });
+        
         // Exit if no UUID is provided
         if (!actorUuid) return ui.notifications.warn('No Actor UUID provided!');
 
@@ -394,6 +417,10 @@ export async function buildSpellbookFromActorMemorizations(actor = undefined) {
         actor = await fromUuid(actorUuid);
     }
     if (!actor) return ui.notifications.error('Actor not found!');
+
+    if (!(await dialogManager.confirm('Are you sure you want to build a spellbook from memorized spells?'))) {
+        return ui.notifications.warn('Spellbook creation cancelled.');
+    }
 
     // Helper function to collect spell objects
     const collectSpellObjects = (spellInfo) => {

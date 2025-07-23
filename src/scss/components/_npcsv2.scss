@@ -1,7 +1,6 @@
 .npc-sheetv2,
 .lootable-sheetv2,
 .merchant-sheetv2 {
-
     //this makes the value look like a input field
     .ascendingAcCalc {
         transition: outline-color 0.5s;
@@ -14,5 +13,23 @@
         padding-left: 3px;
         padding-right: 3px;
         align-content: center;
+    }
+
+    // CSS for the Create spell list
+    .createspelllist-control,
+    .createactionlist-control {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        margin-bottom: 5px;
+        width: 100%;
+
+        .memslot-random-populate-control,
+        .build-spellbook-from-memorized,
+        .createspelllist-button,
+        .createactions-button {
+            cursor: pointer;
+            width: 100%;
+        }
     }
 }
