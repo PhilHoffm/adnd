@@ -1025,4 +1025,14 @@ export const registerSystemSettings = function () {
         reservedModifiers: [],
         repeat: false,
     });
+
+    //OVERRIDES
+    // Token Automatic Rotation
+    game.settings.register('core', 'tokenAutoRotate', {
+        name: 'SETTINGS.TokenAutoRotateN',
+        hint: 'SETTINGS.TokenAutoRotateL',
+        scope: 'world',
+        config: true,
+        type: new foundry.data.fields.BooleanField({ initial: false }),
+    });
 };
