@@ -10,7 +10,7 @@
 export class Enrichers {
     /**
      *
-     * Load the scene
+     * Load the scene in view mode (not active mode).
      *
      * @param {String} sceneId
      */

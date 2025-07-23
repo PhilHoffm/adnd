@@ -392,7 +392,8 @@ export default function () {
     /**
      * capture command line options
      * /award
-     * /loadscene uuid
+     * /loadscene id
+     * 
      */
     Hooks.on('chatMessage', (app, message, data) => {
         // ......applications.Award.chatMessage(message)
