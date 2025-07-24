@@ -54,7 +54,6 @@
  * @exports {Function} convertToDiceRoll - Converts damage ranges to dice roll formulas
  * @exports {Function} effectiveLevel - Calculates effective character level from hit dice
  * @exports {Function} safeKey - Creates safe key strings for data storage
- * @exports {Function} diceFixerOLD - Legacy dice string correction utility
  * @exports {Function} diceFixer - Modern dice string correction utility
  * @exports {Function} getTriggerFormula - Gets trigger formulas for item effects
  * @exports {Function} getCompendiumLabelFromPackIdentifier - Gets compendium labels from pack IDs
@@ -1044,7 +1043,7 @@ export function sortByRecordName(a, b) {
  * a[key]
  * b[key]
  */
-export function sortByLabel( a, b) {
+export function sortByLabel(a, b) {
     const key = 'label';
     if (a?.[key] && b?.[key]) {
         const keyA = a[key].toLowerCase();
@@ -2675,43 +2674,6 @@ export function safeKey(str) {
     });
 
     return key;
-}
-
-/**
- *
- * This takes a dice string like 2-5 and figures out a way
- * to make it a dice roll (2d3-1, 1d4+1/etc)
- *
- * Old NPC entries have this ;(
- *
- * @param {String} diceString
- * @returns
- */
-export function diceFixerOLD(diceString) {
-    let fixedRoll = '';
-    const rollValues = diceString?.match(/^(\d+)[\-](\d+)$/);
-    let nCount = rollValues[1];
-    let nSize = rollValues[2];
-    if (nCount === 1) {
-        fixedRoll = `${nCount}d${nSize}`;
-    } else {
-        const nSizeAdjusted = Math.floor(nSize / nCount);
-        const nRemainder = nSize % nCount; // nSize - (nSizeAdjusted * nCount);
-
-        if (nCount > nSizeAdjusted) {
-            fixedRoll = `${nSizeAdjusted}d${nCount}`;
-        } else {
-            fixedRoll = `${nCount}d${nSizeAdjusted}`;
-        }
-
-        if (nRemainder > 0) {
-            fixedRoll += `+ ${nRemainder}`;
-        } else if (nRemainder < 0) {
-            fixedRoll += `${nRemainder}`;
-        }
-    }
-
-    return fixedRoll;
 }
 
 export function diceFixer(rangeStr) {

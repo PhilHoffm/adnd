@@ -442,7 +442,7 @@ export class ARSRollAttack extends ARSRollCombat {
         if (this.actionForWeapon) {
             statBlock = await this.weapon?.getStatBlock(this.attackType);
         }
-        const flavor = this.weapon && statBlock? statBlock : 'Attacking ...';
+        const flavor = this.weapon && statBlock ? statBlock : 'Attacking ...';
 
         const situational = await dialogManager.getAttack(
             game.i18n.localize('ARS.dialog.attack'),
@@ -932,10 +932,20 @@ export class ARSRollDamage extends ARSRollCombat {
         if (situational && situational.mod) return { formula: ['@situational'], rollData: { situational: situational.mod } };
         else return situational;
     }
+
     _getDamageModsFormula() {
         let bonusFormula = [];
         if (this.actor.system?.mods?.damage?.value) bonusFormula.push('@mods.damage.value');
         if (this.actor.system?.mods?.damage?.[this.attackType]) bonusFormula.push(`@mods.damage.${this.attackType}`);
+        if (bonusFormula.length) return bonusFormula;
+        else return undefined;
+    }
+    t;
+    _getDamageMultiplierFormula() {
+        let bonusFormula = [];
+        if (this.actor.system?.mods?.damage?.multiplier?.value) bonusFormula.push('@mods.damage.multiplier.value');
+        if (this.actor.system?.mods?.damage?.multiplier?.[this.attackType])
+            bonusFormula.push(`@mods.damage.multiplier.${this.attackType}`);
         if (bonusFormula.length) return bonusFormula;
         else return undefined;
     }
@@ -1046,6 +1056,8 @@ export class ARSRollDamage extends ARSRollCombat {
 
         const damageModsFormula = this._getDamageModsFormula();
 
+        const damageMultiplierFormula = this._getDamageMultiplierFormula();
+
         const profFormula = this.getWeaponProficiencyFormula('damage');
 
         const selfStatusFormula = this.actor.getStatusFormula('damage', '', this.target?.actor);
@@ -1078,6 +1090,9 @@ export class ARSRollDamage extends ARSRollCombat {
         // build formula and rollData for calculated adjustments
         let formula = formulas[0].formula;
         let multiplier = this.#extractMultiplier(this.damageStyle);
+        if (damageMultiplierFormula) {
+            multiplier += utilitiesManager.evaluateFormulaValueSync(damageMultiplierFormula.join(' + '),this.rollData);
+        }
         if (this.damageStyle === 'half') multiplier = 0.5;
         // if there is a multiplier we only apply it to dice roll, no other mods get multiplied
         if (multiplier) formula = `floor((${formula})*${multiplier})`;

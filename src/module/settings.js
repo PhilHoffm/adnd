@@ -1026,8 +1026,9 @@ export const registerSystemSettings = function () {
         repeat: false,
     });
 
-    //OVERRIDES
-    // Token Automatic Rotation
+    // @OVERRIDES
+
+    // Token Automatic Rotation, initial FALSE, not TRUE like core
     game.settings.register('core', 'tokenAutoRotate', {
         name: 'SETTINGS.TokenAutoRotateN',
         hint: 'SETTINGS.TokenAutoRotateL',
