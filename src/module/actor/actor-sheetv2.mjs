@@ -686,7 +686,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
      * @private
      */
     _canDragStart(selector) {
-        console.log('ARSActorSheetV2 _canDragStart', { selector });
+        // console.log('ARSActorSheetV2 _canDragStart', { selector });
         let canDrag = this.actor.isOwner;
         if (!game.user.isGM && ['npc', 'lootable'].includes(this.actor.type)) {
             canDrag = false; // Prevent dragging from lootable actors for players
@@ -702,7 +702,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
      * @private
      */
     _canDragDrop(selector) {
-        console.log('ARSActorSheetV2 _canDragDrop', { selector });
+        // console.log('ARSActorSheetV2 _canDragDrop', { selector });
         let canDrop = this.actor.isOwner;
         if (game.user.isGM) {
             canDrop = true;
@@ -715,7 +715,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
     }
 
     async _onDragStart(event) {
-        console.log('ARSActorSheetV2 _onDragStart', { event });
+        // console.log('ARSActorSheetV2 _onDragStart', { event });
         SheetEvents.onDragItemStart(this, event);
     }
     /**
@@ -724,7 +724,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
      * @private
      */
     async _onDrop(event) {
-        console.log('ARSActorSheetV2 _onDrop', { event });
+        // console.log('ARSActorSheetV2 _onDrop', { event });
 
         if (await onDropAction.bind(this.actor)(event, true)) {
             return true; // If the drop was handled by an action, exit early
@@ -833,7 +833,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         let lootableCleanup = false;
         let count = 0;
         if (!game.user.isGM && item?.parent?.uuid && item.parent.uuid !== this.actor && this.actor.type === 'lootable') {
-            lootableCleanup = true; 
+            lootableCleanup = true;
             count = await dialogManager.getQuantity(
                 0,
                 item.system.quantity,
@@ -857,7 +857,6 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         }
         return result ?? null;
     }
-
 
     /**
      * Move an item to a container
