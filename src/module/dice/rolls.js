@@ -1090,10 +1090,11 @@ export class ARSRollDamage extends ARSRollCombat {
         // build formula and rollData for calculated adjustments
         let formula = formulas[0].formula;
         let multiplier = this.#extractMultiplier(this.damageStyle);
-        if (damageMultiplierFormula) {
-            multiplier += utilitiesManager.evaluateFormulaValueSync(damageMultiplierFormula.join(' + '),this.rollData);
-        }
         if (this.damageStyle === 'half') multiplier = 0.5;
+        // add in effect damage multipliers
+        if (damageMultiplierFormula) {
+            multiplier += utilitiesManager.evaluateFormulaValueSync(damageMultiplierFormula.join(' + '), this.rollData);
+        }
         // if there is a multiplier we only apply it to dice roll, no other mods get multiplied
         if (multiplier) formula = `floor((${formula})*${multiplier})`;
         // Initialize formula with abilityFormula or empty string
