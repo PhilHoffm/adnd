@@ -112,7 +112,7 @@ export const InventoryHelpers = {
                     }
                     break;
                 case 'cancel':
-                    // document.body?.removeChild(menu);
+                    document.body?.removeChild(menu);
                     break;
             }
             // document.body.removeChild(menu);

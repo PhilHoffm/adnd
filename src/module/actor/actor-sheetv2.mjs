@@ -614,9 +614,9 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
     }
 
     /**
-     * 
+     *
      * Returns context menu options for rolling initiative with items.
-     * 
+     *
      * @returns {Array} - Context menu options for rolling initiative with items
      */
     _getInitiativeContextMenuOptions() {
@@ -626,9 +626,6 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
                 icon: '<i class="actor-sheet fas fa-dice"></i>',
                 condition: this.actor.isOwner,
                 callback: async (element) => {
-                    console.log('combatItemContext callback', { element });
-                    // const itemId = element[0].dataset.id;
-                    // const itemUuid = element[0].dataset.uuid;
                     const itemId = element.dataset.id;
                     const itemUuid = element.dataset.uuid;
 
@@ -652,6 +649,12 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
                         await utilitiesManager.rollInitiativeWithSpeed(this.actor, item, true);
                     }
                 },
+            },
+            {
+                name: 'Cancel',
+                icon: '<i class="fas fa-ban"></i>',
+                condition: true,
+                callback: () => {},
             },
         ];
     }
