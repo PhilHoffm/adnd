@@ -148,6 +148,20 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         await super._onFirstRender(context, options);
         // _createContextMenu goes here?
         this.bulkItemSelection = [];
+
+        this._createContextMenu(this._getInitiativeContextMenuOptions, '.weapon-combat', {
+            hookName: 'getInitiativeContextMenuOptions',
+            fixed: true,
+            jQuery: false,
+            parentClassHooks: false,
+        });
+
+        this._createContextMenu(this._getInitiativeContextMenuOptions, '.memorization-slot', {
+            hookName: 'getInitiativeContextMenuOptions',
+            fixed: true,
+            jQuery: false,
+            parentClassHooks: false,
+        });
     }
 
     /**
@@ -592,22 +606,57 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
 
         setupSearchAndFilter();
 
-        // #endregion        // owner specific listeners - only register context menus here as SheetEvents handles the rest
         if (this.actor.isOwner) {
-            /**
-             * This is a context menu for weapons and mem-slots to roll initiative with them
-             */
-            new foundry.applications.ux.ContextMenu.implementation(rootElement, '.weapon-combat', this.combatItemContext, {
-                jQuery: false,
-            });
-
-            new foundry.applications.ux.ContextMenu.implementation(rootElement, '.memorization-slot', this.combatItemContext, {
-                jQuery: false,
-            });
+            // /**
+            //  * This is a context menu for weapons and mem-slots to roll initiative with them
+            //  */
+            // new foundry.applications.ux.ContextMenu(rootElement, '.weapon-combat', this.combatItemContext, {
+            //     jQuery: false,
+            // });
+            // new foundry.applications.ux.ContextMenu(rootElement, '.memorization-slot', this.combatItemContext, {
+            //     jQuery: false,
+            // });
         } // end was owner
 
         // init info helper
         uiUtilities.initInfoTooltips(rootElement);
+    }
+
+    _getInitiativeContextMenuOptions() {
+        return [
+            {
+                name: 'Roll Initiative',
+                icon: '<i class="actor-sheet fas fa-dice"></i>',
+                condition: true, //this.actor.isOwner,
+                callback: async (element) => {
+                    console.log('combatItemContext callback', { element });
+                    // const itemId = element[0].dataset.id;
+                    // const itemUuid = element[0].dataset.uuid;
+                    const itemId = element.dataset.id;
+                    const itemUuid = element.dataset.uuid;
+
+                    let item = this.actor.items.get(itemId);
+                    if (!item && itemUuid) item = await fromUuid(itemUuid);
+                    if (this.actor.initiative !== undefined && !game.user.isGM) {
+                        ui.notifications.notify('You have already rolled initiative for this round.');
+                    } else if (!this.actor.getCombatant()) {
+                        if (game.user.isGM && this.actor.type === 'npc' && item && item.type === 'weapon') {
+                            const initFormula = CONFIG.Combat.initiative.formula;
+                            const token = this.actor.getToken();
+                            if (token) {
+                                token.setFlag('world', 'lastInitiativeFormula', `${initFormula} + ${item.speed ?? 0}`);
+                                token.setFlag('world', 'init.actionText', `Attacking with ${item.name}`);
+                                ui.notifications.notify('Set default attack for combat rounds.');
+                            }
+                        } else {
+                            ui.notifications.notify('You are not in combat.');
+                        }
+                    } else {
+                        await utilitiesManager.rollInitiativeWithSpeed(this.actor, item, true);
+                    }
+                },
+            },
+        ];
     }
 
     /**
