@@ -607,27 +607,24 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         setupSearchAndFilter();
 
         if (this.actor.isOwner) {
-            // /**
-            //  * This is a context menu for weapons and mem-slots to roll initiative with them
-            //  */
-            // new foundry.applications.ux.ContextMenu(rootElement, '.weapon-combat', this.combatItemContext, {
-            //     jQuery: false,
-            // });
-            // new foundry.applications.ux.ContextMenu(rootElement, '.memorization-slot', this.combatItemContext, {
-            //     jQuery: false,
-            // });
         } // end was owner
 
         // init info helper
         uiUtilities.initInfoTooltips(rootElement);
     }
 
+    /**
+     * 
+     * Returns context menu options for rolling initiative with items.
+     * 
+     * @returns {Array} - Context menu options for rolling initiative with items
+     */
     _getInitiativeContextMenuOptions() {
         return [
             {
                 name: 'Roll Initiative',
                 icon: '<i class="actor-sheet fas fa-dice"></i>',
-                condition: true, //this.actor.isOwner,
+                condition: this.actor.isOwner,
                 callback: async (element) => {
                     console.log('combatItemContext callback', { element });
                     // const itemId = element[0].dataset.id;
