@@ -1058,7 +1058,7 @@ export class ARSRollDamage extends ARSRollCombat {
         function _evaluateBracketedFormulas(formula, rollData, sourceActor = null, targetActor = null) {
             if (!formula || typeof formula !== 'string') return formula;
 
-            // Pattern to match [[XXX]] (target) or {{XXX}} (source) expressions
+            // Pattern to match [[*]] (target) or {{*}} (source) expressions
             const bracketPattern = /(\[\[([^\]]+)\]\]|\{\{([^}]+)\}\})/g;
 
             return formula.replace(bracketPattern, (match, fullMatch, targetFormula, sourceFormula) => {
@@ -1067,11 +1067,11 @@ export class ARSRollDamage extends ARSRollCombat {
                     let formulaToEvaluate = null;
 
                     if (targetFormula) {
-                        // [[XXX]] - use target actor context
+                        // [[*]] - use target actor context
                         contextActor = targetActor;
                         formulaToEvaluate = targetFormula;
                     } else if (sourceFormula) {
-                        // {{XXX}} - use source actor context
+                        // {{*}} - use source actor context
                         contextActor = sourceActor;
                         formulaToEvaluate = sourceFormula;
                     }
