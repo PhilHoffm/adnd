@@ -1047,6 +1047,54 @@ export class ARSRollDamage extends ARSRollCombat {
      * Get damage formula and all modifiers for weapon damage
      */
     async getDamageMods(isDamage = true) {
+        /**
+         * Helper function to extract and evaluate formulas in [[XXX]] or {{XXX}} brackets
+         * @param {string} formula - The formula string containing bracketed expressions
+         * @param {object} rollData - The roll data context for evaluation
+         * @param {object} sourceActor - The source actor for {{XXX}} replacements
+         * @param {object} targetActor - The target actor for [[XXX]] replacements
+         * @returns {string} - The formula with bracketed expressions replaced with evaluated values
+         */
+        function _evaluateBracketedFormulas(formula, rollData, sourceActor = null, targetActor = null) {
+            if (!formula || typeof formula !== 'string') return formula;
+
+            // Pattern to match [[XXX]] (target) or {{XXX}} (source) expressions
+            const bracketPattern = /(\[\[([^\]]+)\]\]|\{\{([^}]+)\}\})/g;
+
+            return formula.replace(bracketPattern, (match, fullMatch, targetFormula, sourceFormula) => {
+                try {
+                    let contextActor = null;
+                    let formulaToEvaluate = null;
+
+                    if (targetFormula) {
+                        // [[XXX]] - use target actor context
+                        contextActor = targetActor;
+                        formulaToEvaluate = targetFormula;
+                    } else if (sourceFormula) {
+                        // {{XXX}} - use source actor context
+                        contextActor = sourceActor;
+                        formulaToEvaluate = sourceFormula;
+                    }
+
+                    if (!contextActor || !formulaToEvaluate) {
+                        console.warn(`_evaluateBracketedFormulas: Missing context for ${match}`);
+                        return match; // Return original if no context
+                    }
+
+                    // Get the appropriate roll data context
+                    const contextRollData = contextActor.getRollData ? contextActor.getRollData() : rollData;
+
+                    // Evaluate the formula using the context
+                    const evaluatedValue = utilitiesManager.evaluateFormulaValueSync(formulaToEvaluate, contextRollData);
+
+                    return evaluatedValue !== null && evaluatedValue !== undefined ? evaluatedValue.toString() : '0';
+                } catch (error) {
+                    console.error(`_evaluateBracketedFormulas: Error evaluating ${match}:`, error);
+                    return '0'; // Return 0 on error to avoid breaking the formula
+                }
+            });
+        }
+
         const situational = this.options.skipSitiational ? undefined : await this._getWeaponDamageSitational(isDamage);
         if (!this.options.skipSitiational && situational && situational.cancel) return undefined;
 
@@ -1133,6 +1181,10 @@ export class ARSRollDamage extends ARSRollCombat {
         if (damageModsFormula) {
             formula += ' + ' + damageModsFormula.join(' + ');
         }
+
+        // Evaluate bracketed formulas before parsing
+        // [[@attributes.hp.max]] parse replacement for target and {{@attributes.hp.max}} for source replacement
+        formula = _evaluateBracketedFormulas(formula, rollData, this.actor, this.targetActor);
 
         // rework the formula/terms for the modifiers.
         if (formula) {
