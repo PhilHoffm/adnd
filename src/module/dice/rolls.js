@@ -1048,11 +1048,11 @@ export class ARSRollDamage extends ARSRollCombat {
      */
     async getDamageMods(isDamage = true) {
         /**
-         * Helper function to extract and evaluate formulas in [[XXX]] or {{XXX}} brackets
+         * Helper function to extract and evaluate formulas in [[*]] or {{*}} brackets
          * @param {string} formula - The formula string containing bracketed expressions
          * @param {object} rollData - The roll data context for evaluation
-         * @param {object} sourceActor - The source actor for {{XXX}} replacements
-         * @param {object} targetActor - The target actor for [[XXX]] replacements
+         * @param {object} sourceActor - The source actor for {{*}} replacements
+         * @param {object} targetActor - The target actor for [[*]] replacements
          * @returns {string} - The formula with bracketed expressions replaced with evaluated values
          */
         function _evaluateBracketedFormulas(formula, rollData, sourceActor = null, targetActor = null) {
