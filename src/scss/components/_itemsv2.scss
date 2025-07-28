@@ -1,5 +1,6 @@
 .item-sheetv2-content {
     [data-application-part='description'],
+    [data-application-part='background'],
     [data-application-part='attributes'],
     [data-application-part='actions'],
     [data-application-part='effects'],
@@ -222,6 +223,10 @@
                 min-height: 0; // Allow flex to override min-height
             }
         }
+    }
+
+    input.text-input {
+        color: var(--ars_color_primary)
     }
 }
 

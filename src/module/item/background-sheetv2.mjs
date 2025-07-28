@@ -31,7 +31,7 @@ export class ARSItemBackgroundSheetV2 extends ARSItemSheetV2 {
             contentClasses: ['background-sheetv2-content'],
         },
         position: {
-            width: 580,
+            width: 600,
             height: 'auto',
         },
     };
@@ -42,6 +42,8 @@ export class ARSItemBackgroundSheetV2 extends ARSItemSheetV2 {
      */
     static PARTS = {
         ...super.PARTS,
+        background: { template: 'systems/ars/templates/item/tabs/background-maintab-sheetv2.hbs', scrollable: ['.scrollable'] },
+
         abilities: { template: 'systems/ars/templates/item/parts/subitem-ability-block.hbs', scrollable: ['.scrollable'] },
         footer: { template: 'systems/ars/templates/item/item-footer.hbs' },
     };
@@ -55,6 +57,12 @@ export class ARSItemBackgroundSheetV2 extends ARSItemSheetV2 {
 
         primary: {
             tabs: [
+                {
+                    id: 'background',
+                    icon: 'fas  fa-universal-access',
+                    label: 'ARS.sheet.item.background',
+                    tooltip: 'ARS.sheet.item.tooltip.background',
+                },
                 {
                     id: 'description',
                     icon: 'fas fa-feather',
@@ -96,7 +104,7 @@ export class ARSItemBackgroundSheetV2 extends ARSItemSheetV2 {
                     tooltip: 'ARS.sheet.item.tooltip.contents',
                 },
             ],
-            initial: 'description',
+            initial: 'background',
         },
     };
 
