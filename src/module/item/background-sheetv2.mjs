@@ -31,7 +31,7 @@ export class ARSItemBackgroundSheetV2 extends ARSItemSheetV2 {
             contentClasses: ['background-sheetv2-content'],
         },
         position: {
-            width: 600,
+            width: 650,
             height: 'auto',
         },
     };
