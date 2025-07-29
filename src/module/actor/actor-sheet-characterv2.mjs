@@ -30,9 +30,6 @@ export class ARSCharacterSheetV2 extends ARSActorSheetV2 {
             contentClasses: ['character-sheetv2-content'],
         },
         position: {
-            // width: 700,
-            // height: 900,
-            // width: 'auto',
             width: 710,
             height: 'auto',
         },
@@ -194,6 +191,7 @@ export class ARSCharacterSheetV2 extends ARSActorSheetV2 {
         if (filterString) {
             if (!game.ars.ui.itembrowser) game.ars.ui.itembrowser = new ARSItemBrowserV2();
             game.ars.ui.itembrowser.filters.type = filterString;
+            game.ars.ui.itembrowser.filters.source = 'all';
             game.ars.ui.itembrowser.render(true);
         }
     }
