@@ -961,6 +961,9 @@ export class ARSRollDamage extends ARSRollCombat {
         switch (this.attackType) {
             case 'damage': // damage is what actions come in as
                 if (!this.actionForWeapon && this.action.ability !== 'str') return undefined;
+                if (this.action.ability === 'str' && this.actor.system.abilities.str.dmg)
+                    bonusFormula.push('@abilities.str.dmg');
+                break;
             case 'melee':
             case 'thrown':
                 if (this.actor.system.abilities.str.dmg) bonusFormula.push('@abilities.str.dmg');
@@ -1146,7 +1149,11 @@ export class ARSRollDamage extends ARSRollCombat {
         // if there is a multiplier we only apply it to dice roll, no other mods get multiplied
         if (multiplier) formula = `floor((${formula})*${multiplier})`;
         // Initialize formula with abilityFormula or empty string
-        if (abilityFormula?.length) formula += ' + ' + abilityFormula.join(' + ') || '';
+        if (abilityFormula?.length) {
+            formula += ' + ' + abilityFormula.join(' + ') || '';
+            // rollData needs to include actor roll data for ability scores
+            this.rollData = foundry.utils.mergeObject(this.rollData, this.actor.getRollData());
+        }
 
         // console.log('rolls.js getDamageMods', {
         //     situational,
