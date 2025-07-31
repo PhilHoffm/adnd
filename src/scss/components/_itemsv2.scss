@@ -226,9 +226,15 @@
     }
 
     // encounter specific stuff
+    .npc-list {
+        input.encounter-npc-count,
+        input.encounter-item-count {
+            width: 6em;
+        }
+    }
     .npc-item-list {
         font-size: 0.8em;
-        filter:brightness(0.9);
+        filter: brightness(0.9);
     }
 
     input.text-input {

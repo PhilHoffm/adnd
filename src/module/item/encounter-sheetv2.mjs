@@ -235,10 +235,9 @@ export class ARSItemEncounterSheetV2 extends ARSItemSheetV2 {
 
         // Add the item to the encounter's NPC list
         const npcList = foundry.utils.deepClone(this.document.system.npcList || []);
-        const npcUuid = event.currentTarget.closest('.npc-list').dataset.uuid;
-        const npc = npcList.find((n) => n.uuid === npcUuid);
-        if (npc) {
-            npc.itemList.push({
+        // const npcUuid = event.currentTarget.closest('.npc-list').dataset.uuid;
+        const npcIndex = event.currentTarget.closest('.npc-list').dataset.index;
+            npcList[npcIndex].itemList.push({
                 uuid: item.uuid,
                 name: item.name,
                 img: item.img,
@@ -246,9 +245,6 @@ export class ARSItemEncounterSheetV2 extends ARSItemSheetV2 {
                 location: 'carried',
             });
             await this.item.update({ 'system.npcList': npcList });
-        } else {
-            console.warn('ARSItemEncounterSheetV2: Item not found in NPC list');
-        }
     }
 
     /**
