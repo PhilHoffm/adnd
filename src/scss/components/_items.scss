@@ -138,7 +138,7 @@
     }
 
     // items in a container specifics.
-    .in-container {
+    .in-container, .npc-item-list {
         margin-left: 10px;
 
         li:nth-of-type(odd) {

@@ -579,13 +579,14 @@ ARS.locationStates = {
     nocarried: 'ARS.locationStates.nocarried',
     equipped: 'ARS.locationStates.equipped',
 };
-ARS.locationStates.images = {
+
+ARS.locationStatesImages = {
     carried: 'icons/svg/chest.svg',
     nocarried: 'icons/svg/cancel.svg',
     equipped: 'icons/svg/combat.svg',
 };
 
-ARS.locationStates.fasicons = {
+ARS.locationStatesIcons = {
     carried: 'box',
     nocarried: 'exclamation-circle',
     equipped: 'shield-halved',

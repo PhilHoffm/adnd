@@ -962,6 +962,10 @@
                     "weapon": "Weapon Details",
                     "weaponmacro": "Weapon Macro Details"
                 }
+            },
+            "encounter": {
+                "noitems": "Drop extra items to be added to actor when adding this encounter...",
+                "noactors": "Drop actors to be added to encounter..."
             }
         },
         "shielddefense": "SHLD",

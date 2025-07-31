@@ -493,36 +493,6 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
             });
         });
 
-        // NPC controls
-        rootElement.querySelectorAll('.npc-delete').forEach((btn) => {
-            btn.addEventListener('click', (event) => {
-                const li = event.currentTarget.closest('.npc');
-                const index = li.dataset.index;
-                const bundle = foundry.utils.deepClone(this.document.system.npcList || []);
-                bundle.splice(index, 1);
-                this.document.update({ 'system.npcList': bundle });
-            });
-        });
-
-        rootElement.querySelectorAll('.npc-edit').forEach((btn) => {
-            btn.addEventListener('click', async (event) => {
-                const li = event.currentTarget.closest('.npc');
-                const npcId = li.dataset.id;
-                const packName = li.dataset.pack;
-                let npc;
-                if (packName) {
-                    npc = await game.packs.get(packName).getDocument(npcId);
-                } else {
-                    npc = game.actors.get(npcId);
-                }
-                if (npc) {
-                    npc.sheet.render(true);
-                } else {
-                    ui.notifications.error(`Unable to find NPC record ${packName ? packName + '.' : ''}${npcId}`);
-                }
-            });
-        });
-
         rootElement.querySelectorAll('.npc-refresh').forEach((btn) => {
             btn.addEventListener('click', async (event) => {
                 const li = event.currentTarget.closest('.npc');
@@ -613,10 +583,6 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
 
         rootElement.querySelectorAll('.bundle-subitem-count').forEach((input) => {
             input.addEventListener('change', (event) => this._subItemAdjustment(event));
-        });
-
-        rootElement.querySelectorAll('.encounter-npc-count').forEach((input) => {
-            input.addEventListener('change', (event) => this._npcListAdjustment(event));
         });
 
         rootElement.querySelectorAll('.item-subitem-quantity').forEach((input) => {
@@ -916,19 +882,6 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
         this.document.update({ 'system.itemList': bundle });
     }
 
-    /**
-     * Adjust NPC list properties
-     * @param {Event} event
-     */
-    _npcListAdjustment(event) {
-        const li = event.currentTarget.closest('li');
-        const index = li.dataset.index;
-        const type = li.dataset.type;
-        const value = event.target.value;
-        const bundle = foundry.utils.deepClone(this.document.system.npcList || []);
-        bundle[index][type] = value;
-        this.document.update({ 'system.npcList': bundle });
-    }
 
     /**
      * Confirm a click to delete item
@@ -1016,7 +969,7 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
             console.log('ARSItemSheetv2 _onDrop ', { data });
 
             if (data.type === 'Item') {
-                if (['skill', 'proficiency', 'potion'].includes(this.type)) {
+                if (['skill', 'proficiency', 'potion','encounter'].includes(this.type)) {
                     // skills dont have items in items
                 } else {
                     if (
