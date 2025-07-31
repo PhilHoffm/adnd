@@ -11,6 +11,24 @@ import { isControlActive, isAltActive, isShiftActive } from '../utilities.js';
 export async function encounterDrop(item, dropData) {
     console.log('encounter.js encounterDrop', { item, dropData });
     if (item) {
+        // Spiral movement logic
+        const directions = [
+            { dx: 1, dy: 0 }, // Right
+            { dx: 0, dy: -1 }, // Up
+            { dx: -1, dy: 0 }, // Left
+            { dx: 0, dy: 1 }, // Down
+        ];
+
+        // now we have count and actor object, lets drop them.
+        const scene = canvas.scene;
+        const spacing = canvas.grid.size; // Ensure placement honors grid size
+        // Get the snapped drop position
+        const mode = canvasUtilities.getCanvasMode();
+        let { x: px, y: py } = canvas.grid.getSnappedPoint({ x: dropData.x, y: dropData.y }, { mode, resolution: 1 });
+        let allPositions = []; // Track all positions across all NPCs
+        let step = 1,
+            dirIndex = 0;
+
         for await (const npcr of item.system.npcList) {
             let actor = npcr.uuid ? await fromUuid(npcr.uuid) : await game.actors.get(npcr.id);
             if (!actor && npcr.pack) {
@@ -30,40 +48,27 @@ export async function encounterDrop(item, dropData) {
                 const countFor = (await utilitiesManager.evaluateFormulaValue(npcr.count)) || 1;
                 console.log(`encounter.js EncounterDrop() spawning ${countFor} ${actor.name}`);
 
-                // now we have count and actor object, lets drop them.
-                const scene = canvas.scene;
-                const spacing = canvas.grid.size; // Ensure placement honors grid size
-                let positions = [];
+                let currentNpcPositions = [];
 
-                // Get the snapped drop position
-                const mode = utilitiesManager.getCanvasMode();
-                let { x: px, y: py } = canvas.grid.getSnappedPoint({ x: dropData.x, y: dropData.y }, { mode, resolution: 1 });
-                positions.push({ x: px, y: py });
+                // If this is the first NPC, add the initial position
+                if (allPositions.length === 0) {
+                    currentNpcPositions.push({ x: px, y: py });
+                    allPositions.push({ x: px, y: py });
+                }
 
-                // Spiral movement logic
-                let directions = [
-                    { dx: 1, dy: 0 }, // Right
-                    { dx: 0, dy: -1 }, // Up
-                    { dx: -1, dy: 0 }, // Left
-                    { dx: 0, dy: 1 }, // Down
-                ];
-
-                let step = 1,
-                    dirIndex = 0;
-
-                while (positions.length < countFor) {
+                while (currentNpcPositions.length < countFor) {
                     for (let i = 0; i < 2; i++) {
                         // Each step size is repeated twice (square spiral pattern)
                         for (let j = 0; j < step; j++) {
-                            if (positions.length >= countFor) break;
+                            if (currentNpcPositions.length >= countFor) break;
                             px += directions[dirIndex].dx * spacing;
                             py += directions[dirIndex].dy * spacing;
 
                             // Snap the position to the grid
-                            // let snapped = canvas.grid.getSnappedPosition(px, py, 1);
                             const mode = canvasUtilities.getCanvasMode();
                             let snapped = canvas.grid.getSnappedPoint({ x: px, y: py }, { mode, resolution: 1 });
-                            positions.push({ x: snapped.x, y: snapped.y });
+                            currentNpcPositions.push({ x: snapped.x, y: snapped.y });
+                            allPositions.push({ x: snapped.x, y: snapped.y });
                         }
                         dirIndex = (dirIndex + 1) % 4; // Cycle through directions
                     }
@@ -72,13 +77,32 @@ export async function encounterDrop(item, dropData) {
 
                 // Create token data using actor.getTokenDocument()
                 let tokenDataArray = [];
-                for (let pos of positions) {
+                for (let pos of currentNpcPositions) {
                     const tokenData = await actor.getTokenDocument({ x: pos.x, y: pos.y, hidden: isAltActive() });
                     tokenDataArray.push(tokenData.toObject()); // Convert to plain object for document creation
                 }
 
                 // Create Token Documents
-                await scene.createEmbeddedDocuments('Token', tokenDataArray);
+                const tokens = await scene.createEmbeddedDocuments('Token', tokenDataArray);
+                if (npcr.itemList.length) {
+                    for (let token of tokens) {
+                        // have to do this for each token so we can generate formula for item count
+                        const itemDocuments = await token.actor.createEmbeddedDocuments(
+                            'Item',
+                            await Promise.all(
+                                npcr.itemList.map(async (itemRecord) => {
+                                    const item = await fromUuid(itemRecord.uuid);
+                                    const itemCount = (await utilitiesManager.evaluateFormulaValue(itemRecord.count)) || 1;
+                                    const itemObject = item.toObject();
+                                    itemObject.system.quantity = itemCount;
+                                    itemObject.system.location = itemRecord.location || 'carried';
+                                    return itemObject;
+                                })
+                            )
+                        );
+                        // console.log('encounter.js EncounterDrop() itemDocuments', itemDocuments);
+                    }
+                }
             }
         }
     }

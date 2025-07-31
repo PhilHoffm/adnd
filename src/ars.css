@@ -1937,7 +1937,6 @@ input.resource-percent {
 .resource-number-field input {
   text-align: center;
   margin: 0px 0;
-  border-bottom: none;
 }
 
 .selected_item {
@@ -2069,38 +2068,46 @@ input.resource-percent {
   flex-grow: 0;
   flex-basis: 25px;
 }
-.item-titles .in-container, .item-titles .npc-item-list,
+.item-titles .in-container,
+.item-titles .npc-item-list,
 .item-list .in-container,
 .item-list .npc-item-list {
   margin-left: 10px;
 }
-.item-titles .in-container li:nth-of-type(odd), .item-titles .npc-item-list li:nth-of-type(odd),
+.item-titles .in-container li:nth-of-type(odd),
+.item-titles .npc-item-list li:nth-of-type(odd),
 .item-list .in-container li:nth-of-type(odd),
 .item-list .npc-item-list li:nth-of-type(odd) {
   background-color: var(--ars_contained_background_color);
 }
-.item-titles .in-container li:nth-of-type(even), .item-titles .npc-item-list li:nth-of-type(even),
+.item-titles .in-container li:nth-of-type(even),
+.item-titles .npc-item-list li:nth-of-type(even),
 .item-list .in-container li:nth-of-type(even),
 .item-list .npc-item-list li:nth-of-type(even) {
   background-color: var(--ars_contained_background_alt_color);
 }
-.item-titles .in-container li:first-of-type::before, .item-titles .npc-item-list li:first-of-type::before,
+.item-titles .in-container li:first-of-type::before,
+.item-titles .npc-item-list li:first-of-type::before,
 .item-list .in-container li:first-of-type::before,
 .item-list .npc-item-list li:first-of-type::before {
   height: 50%;
   top: 0;
 }
-.item-titles .in-container li:last-of-type::after, .item-titles .npc-item-list li:last-of-type::after,
+.item-titles .in-container li:last-of-type::after,
+.item-titles .npc-item-list li:last-of-type::after,
 .item-list .in-container li:last-of-type::after,
 .item-list .npc-item-list li:last-of-type::after {
   border: none;
 }
-.item-titles .in-container .item, .item-titles .npc-item-list .item,
+.item-titles .in-container .item,
+.item-titles .npc-item-list .item,
 .item-list .in-container .item,
 .item-list .npc-item-list .item {
   position: relative;
 }
-.item-titles .in-container .item::before, .item-titles .in-container .item::after, .item-titles .npc-item-list .item::before, .item-titles .npc-item-list .item::after,
+.item-titles .in-container .item::before, .item-titles .in-container .item::after,
+.item-titles .npc-item-list .item::before,
+.item-titles .npc-item-list .item::after,
 .item-list .in-container .item::before,
 .item-list .in-container .item::after,
 .item-list .npc-item-list .item::before,
@@ -2113,13 +2120,15 @@ input.resource-percent {
   width: 5px;
   content: "";
 }
-.item-titles .in-container .item::before, .item-titles .npc-item-list .item::before,
+.item-titles .in-container .item::before,
+.item-titles .npc-item-list .item::before,
 .item-list .in-container .item::before,
 .item-list .npc-item-list .item::before {
   border-bottom: 1px solid black;
   top: 0;
 }
-.item-titles .in-container .item::after, .item-titles .npc-item-list .item::after,
+.item-titles .in-container .item::after,
+.item-titles .npc-item-list .item::after,
 .item-list .in-container .item::after,
 .item-list .npc-item-list .item::after {
   top: 50%;
@@ -2666,6 +2675,10 @@ a.item-control.item-create {
 .item-sheetv2-content .item-description-fields .editor.prosemirror .editor-content {
   height: 100%;
   min-height: 0;
+}
+.item-sheetv2-content .npc-item-list {
+  font-size: 0.8em;
+  filter: brightness(0.9);
 }
 .item-sheetv2-content input.text-input {
   color: var(--ars_color_primary);

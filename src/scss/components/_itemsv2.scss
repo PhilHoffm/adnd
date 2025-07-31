@@ -225,8 +225,14 @@
         }
     }
 
+    // encounter specific stuff
+    .npc-item-list {
+        font-size: 0.8em;
+        filter:brightness(0.9);
+    }
+
     input.text-input {
-        color: var(--ars_color_primary)
+        color: var(--ars_color_primary);
     }
 }
 

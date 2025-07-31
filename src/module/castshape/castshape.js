@@ -102,7 +102,7 @@ class AbilityTemplate extends foundry.canvas.placeables.MeasuredTemplate {
 
         // const snappedTopLeft = canvas.grid.getSnappedPosition(shapeBounds.left, shapeBounds.top, 1);
         // const snappedBottomRight = canvas.grid.getSnappedPosition(shapeBounds.right, shapeBounds.bottom, 1);
-        const mode = utilitiesManager.getCanvasMode();
+        const mode = canvasUtilities.getCanvasMode();
         const snappedTopLeft = canvas.grid.getSnappedPoint(
             { x: shapeBounds.left, y: shapeBounds.top },
             { mode, resolution: 1 }
@@ -358,7 +358,7 @@ class AbilityTemplate extends foundry.canvas.placeables.MeasuredTemplate {
         const center = event.data.getLocalPosition(this.layer);
         const interval = canvas.grid.type === CONST.GRID_TYPES.GRIDLESS ? 0 : 2;
         // const snapped = canvas.grid.getSnappedPosition(center.x, center.y, interval);
-        const mode = utilitiesManager.getCanvasMode();
+        const mode = canvasUtilities.getCanvasMode();
         const snapped = canvas.grid.getSnappedPoint({ x: center.x, y: center.y }, { mode, resolution: 1 });
         //const defaultOutOfRangeFillColor = "#696df2";
         //const defaultFillColor = this.document.flags.ars.fillColor;
@@ -485,7 +485,7 @@ class AbilityTemplate extends foundry.canvas.placeables.MeasuredTemplate {
         await this._finishPlacement(event);
         const interval = canvas.grid.type === CONST.GRID_TYPES.GRIDLESS ? 0 : 2;
         // const destination = canvas.grid.getSnappedPosition(this.document.x, this.document.y, interval);
-        const mode = utilitiesManager.getCanvasMode();
+        const mode = canvasUtilities.getCanvasMode();
         const destination = canvas.grid.getSnappedPoint({ x: this.document.x, y: this.document.y }, { mode, resolution: 1 });
         this.document.updateSource(destination);
         // Update Targeting

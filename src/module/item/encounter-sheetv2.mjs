@@ -122,7 +122,7 @@ export class ARSItemEncounterSheetV2 extends ARSItemSheetV2 {
         const dragDropInfo = [
             {
                 dragSelector: null,
-                dropSelector: '.npc-item-list',
+                dropSelector: '.npc-list',
             },
         ];
 
