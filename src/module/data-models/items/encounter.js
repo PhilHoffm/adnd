@@ -20,6 +20,19 @@ export default class ARSItemEncounter extends itemDataSchema {
                     pack: new fields.StringField({ nullable: true }),
                     hp: new fields.NumberField({ integer: true, default: 0 }),
                     xp: new fields.StringField({ initial: '0', default: '0' }),
+                    itemList: new fields.ArrayField(
+                        new fields.SchemaField({
+                            uuid: new fields.StringField({ required: true }),
+                            name: new fields.StringField({ required: true }),
+                            img: new fields.StringField({ required: true }),
+                            count: new fields.NumberField({ integer: true, default: 1 }),
+                            location: new fields.StringField({
+                                initial: 'carried',
+                                default: 'carried',
+                                choices: ['carried', 'equipped', 'nocarried'],
+                            }),
+                        })
+                    ),
                 })
             ),
         });
