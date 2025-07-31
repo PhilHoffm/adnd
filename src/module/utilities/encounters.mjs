@@ -94,6 +94,8 @@ export async function encounterDrop(item, dropData) {
                                     const item = await fromUuid(itemRecord.uuid);
                                     const itemCount = (await utilitiesManager.evaluateFormulaValue(itemRecord.count)) || 1;
                                     const itemObject = item.toObject();
+                                    itemObject.name = itemRecord.name || itemObject.name;
+                                    itemObject.img = itemRecord.img || itemObject.img;
                                     itemObject.system.quantity = itemCount;
                                     itemObject.system.location = itemRecord.location || 'carried';
                                     return itemObject;

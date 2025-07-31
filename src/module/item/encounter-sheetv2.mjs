@@ -149,11 +149,15 @@ export class ARSItemEncounterSheetV2 extends ARSItemSheetV2 {
         });
 
         rootElement.querySelectorAll('.encounter-item-count').forEach((input) => {
-            input.addEventListener('change', (event) => this._npcListItemCountAdjustment(event));
+            input.addEventListener('change', (event) => this._npcListItemAdjustment(event));
         });
 
         rootElement.querySelectorAll('.encounter-item-location').forEach((input) => {
-            input.addEventListener('change', (event) => this._npcListItemLocationAdjustment(event));
+            input.addEventListener('change', (event) => this._npcListItemAdjustment(event));
+        });
+
+        rootElement.querySelectorAll('.encounter-item-name').forEach((input) => {
+            input.addEventListener('change', (event) => this._npcListItemAdjustment(event));
         });
 
         rootElement.querySelectorAll('.npc-delete').forEach((btn) => {
@@ -237,14 +241,14 @@ export class ARSItemEncounterSheetV2 extends ARSItemSheetV2 {
         const npcList = foundry.utils.deepClone(this.document.system.npcList || []);
         // const npcUuid = event.currentTarget.closest('.npc-list').dataset.uuid;
         const npcIndex = event.currentTarget.closest('.npc-list').dataset.index;
-            npcList[npcIndex].itemList.push({
-                uuid: item.uuid,
-                name: item.name,
-                img: item.img,
-                count: '1',
-                location: 'carried',
-            });
-            await this.item.update({ 'system.npcList': npcList });
+        npcList[npcIndex].itemList.push({
+            uuid: item.uuid,
+            name: item.name,
+            img: item.img,
+            count: '1',
+            location: 'carried',
+        });
+        await this.item.update({ 'system.npcList': npcList });
     }
 
     /**
@@ -261,34 +265,20 @@ export class ARSItemEncounterSheetV2 extends ARSItemSheetV2 {
         this.document.update({ 'system.npcList': bundle });
     }
 
-    _npcListItemCountAdjustment(event) {
+    _npcListItemAdjustment(event) {
         const value = event.target.value;
+        const type = event.target.dataset.type;
         const npcList = foundry.utils.deepClone(this.document.system.npcList || []);
-        const npcUuid = event.currentTarget.closest('.npc-list').dataset.uuid;
-        const npc = npcList.find((n) => n.uuid === npcUuid);
+        // const npcUuid = event.currentTarget.closest('.npc-list').dataset.uuid;
+        const npcIndex = event.currentTarget.closest('.npc-list').dataset.index;
+        const npc = npcList[npcIndex];
         if (!npc) {
             console.warn('ARSItemEncounterSheetV2: NPC not found for item count adjustment');
             return;
         }
         const itemIndex = event.currentTarget.closest('.npc-item-list').dataset.index;
-        if (itemIndex !== undefined) {
-            npc.itemList[itemIndex].count = value;
-            this.document.update({ 'system.npcList': npcList });
-        }
-    }
-
-    _npcListItemLocationAdjustment(event) {
-        const value = event.target.value;
-        const npcList = foundry.utils.deepClone(this.document.system.npcList || []);
-        const npcUuid = event.currentTarget.closest('.npc-list').dataset.uuid;
-        const npc = npcList.find((n) => n.uuid === npcUuid);
-        if (!npc) {
-            console.warn('ARSItemEncounterSheetV2: NPC not found for item location adjustment');
-            return;
-        }
-        const itemIndex = event.currentTarget.closest('.npc-item-list').dataset.index;
-        if (itemIndex !== undefined) {
-            npc.itemList[itemIndex].location = value;
+        if (type && itemIndex !== undefined) {
+            npc.itemList[itemIndex][type] = value;
             this.document.update({ 'system.npcList': npcList });
         }
     }
