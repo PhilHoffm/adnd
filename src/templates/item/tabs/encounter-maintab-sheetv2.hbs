@@ -14,7 +14,8 @@
             {{#if system.npcList}}
                 <div class="general-subheader">
                     <div class="item npc flexrow">
-                        <div class="resource-number-field" data-tooltip="Number or dice formula">#</div>
+                        <div class="counter-field encounter-npc-count" data-tooltip="Number or dice formula">#
+                        </div>
                         <div class="item-image"></div>
                         <div class="item-name ">Name</div>
                         {{!-- <div class="npc-xp">XP</div> --}}
@@ -41,15 +42,18 @@
                                     data-index="{{index2}}">
                                     <div class="resource-number-field"><input class="encounter-item-count" type="text"
                                             value="{{item.count}}" data-dtype="text" data-type="count" /></div>
-                                    <div class="item-location">
+
+                                    <div class="item-image"><img src="{{item.img}}" data-tooltip="{{item.name}}" />
+                                    </div>
+
+                                    <div class="item-location encounter-item-location">
+                                        {{!-- Location select options --}}
                                         <select class="encounter-item-location" name="item.location"
                                             data-type="location">
                                             {{selectOptions @root.config.locationStates selected=item.location localize=true}}
                                         </select>
                                     </div>
 
-                                    <div class="item-image"><img src="{{item.img}}" data-tooltip="{{item.name}}" />
-                                    </div>
                                     <div class="item-name text-trunc" title="{{item.uuid}}"><input
                                             class="encounter-item-name" type="text" value="{{item.name}}"
                                             data-dtype="text" data-type="name" /></div>

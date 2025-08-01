@@ -226,7 +226,13 @@
     }
 
     // encounter specific stuff
+    .counter-field.encounter-npc-count {
+        flex-basis: 6em;
+        flex-grow: 0;
+        text-align: center;
+    }
     .npc-list {
+        input.encounter-npc-count,
         input.encounter-npc-count,
         input.encounter-item-count {
             width: 6em;
@@ -235,6 +241,12 @@
     .npc-item-list {
         font-size: 0.8em;
         filter: brightness(0.9);
+        .item-location.encounter-item-location {
+            margin-right: 5px;
+        }
+        select.encounter-item-location {
+            background-color: var(--ars_contained_background_alt_color);
+        }
     }
 
     input.text-input {
