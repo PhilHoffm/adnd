@@ -225,6 +225,12 @@
         }
     }
 
+    //bundle specific stuff
+    .bundle-list {
+        input.bundle-subitem-count {
+            width: 100%;
+        }
+    }
     // encounter specific stuff
     .counter-field.encounter-npc-count {
         flex-basis: 6em;

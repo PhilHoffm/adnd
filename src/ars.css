@@ -2676,6 +2676,9 @@ a.item-control.item-create {
   height: 100%;
   min-height: 0;
 }
+.item-sheetv2-content .bundle-list input.bundle-subitem-count {
+  width: 100%;
+}
 .item-sheetv2-content .counter-field.encounter-npc-count {
   flex-basis: 6em;
   flex-grow: 0;

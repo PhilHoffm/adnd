@@ -70,32 +70,6 @@ export class ARSItemBundleSheetV2 extends ARSItemSheetV2 {
                     label: 'ARS.sheet.item.description',
                     tooltip: 'ARS.sheet.item.tooltip.description',
                 },
-                {
-                    id: 'attributes',
-                    icon: 'fas fa-cogs',
-                    label: 'ARS.sheet.item.attributes',
-                    tooltip: 'ARS.sheet.item.tooltip.attributes',
-                },
-
-                {
-                    id: 'actions',
-                    icon: 'fas fa-hand',
-                    label: 'ARS.sheet.item.actions',
-                    tooltip: 'ARS.sheet.item.tooltip.actions',
-                },
-
-                {
-                    id: 'effects',
-                    icon: 'fas fa-bolt',
-                    label: 'ARS.sheet.item.effects',
-                    tooltip: 'ARS.sheet.item.tooltip.effects',
-                },
-                {
-                    id: 'contents',
-                    icon: 'fas fa-treasure-chest',
-                    label: 'ARS.sheet.item.contents',
-                    tooltip: 'ARS.sheet.item.tooltip.contents',
-                },
             ],
             initial: 'bundle',
         },

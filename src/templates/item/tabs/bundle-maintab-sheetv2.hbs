@@ -18,34 +18,37 @@
                 </div>
             </div>
         </div>
-        {{#if system.itemList}}
-            <div class="general-subheader">
-                <div class="item flexrow">
-                    <div class="short-field" style="font-size: 1.01em;">#</div>
-                    <div class="item-image"></div>
-                    <div class="item-name">{{ localize "ARS.name" }}</div>
-                    <div class="item-controls"></div>
-                </div>
-            </div>
-            {{#each system.itemList as |subitem index|}}
-
-                <li class="item flexrow" data-type="count" data-uuid="{{subitem.uuid}}" data-id="{{subitem.id}}"
-                    data-index="{{index}}">
-                    <div class="short-field"><input class="bundle-subitem-count" data-type="count" type="number"
-                            value="{{subitem.count}}" data-dtype="Number" /></div>
-                    <div class="item-image"><img class="item-image" src="{{subitem.img}}"
-                            data-tooltip="{{subitem.name}}" width="24" height="24" /></div>
-                    <span class="item-name text-trunc">{{subitem.name}}</span>
-                    <div class="item-controls">
-                        <a class="item-control item-edit" data-tooltip="Edit Item"><i class="fas fa-edit"></i></a>
-                        <a class="item-control item-delete" data-tooltip="Delete Item"><i class="fas fa-trash"></i></a>
+        <div class="bundle-list">
+            {{#if system.itemList}}
+                <div class="general-subheader">
+                    <div class="item flexrow">
+                        <div class="bundle-subitem-count">#</div>
+                        <div class="item-image"></div>
+                        <div class="item-name">{{ localize "ARS.name" }}</div>
+                        <div class="item-controls"></div>
                     </div>
-                </li>
-            {{/each}}
-        {{else}}
-            <div class="item flexrow item-header">
-                <div class="item-name">{{ localize "ARS.empty" }}</div>
-            </div>
-        {{/if}}
+                </div>
+                {{#each system.itemList as |subitem index|}}
+
+                    <li class="item flexrow" data-type="count" data-uuid="{{subitem.uuid}}" data-id="{{subitem.id}}"
+                        data-index="{{index}}">
+                        <div><input class="bundle-subitem-count" data-type="count" type="number"
+                                value="{{subitem.count}}" data-dtype="Number" /></div>
+                        <div class="item-image"><img class="bundle-subitem-image" src="{{subitem.img}}"
+                                data-tooltip="{{subitem.name}}" /></div>
+                        <span class="item-name text-trunc">{{subitem.name}}</span>
+                        <div class="item-controls">
+                            <a class="item-control item-edit" data-tooltip="Edit Item"><i class="fas fa-edit"></i></a>
+                            <a class="item-control item-delete" data-tooltip="Delete Item"><i
+                                    class="fas fa-trash"></i></a>
+                        </div>
+                    </li>
+                {{/each}}
+            {{else}}
+                <div class="item flexrow item-header">
+                    <div class="item-name">{{ localize "ARS.empty" }}</div>
+                </div>
+            {{/if}}
+        </div>
     </div>
 </div>
