@@ -79,7 +79,9 @@ export async function encounterDrop(item, dropData) {
                 let tokenDataArray = [];
                 for (let pos of currentNpcPositions) {
                     const tokenData = await actor.getTokenDocument({ x: pos.x, y: pos.y, hidden: isAltActive() });
-                    tokenDataArray.push(tokenData.toObject()); // Convert to plain object for document creation
+                    const tokenObject = tokenData.toObject();
+                    tokenObject.name = npcr.name || tokenObject.name; // Use provided name or default
+                    tokenDataArray.push(tokenObject); // Convert to plain object for document creation
                 }
 
                 // Create Token Documents

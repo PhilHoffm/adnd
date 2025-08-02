@@ -466,14 +466,6 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
                 return [foundSpells, missingSpells];
             }
 
-            //
-            // event.preventDefault();
-            // const inputFields = event.currentTarget.parentElement.closest('.createspelllist-control');
-            // const spellNames = {
-            //     arcane: inputFields.querySelector('.arcaneSpellList')?.value,
-            //     divine: inputFields.querySelector('.divineSpellList')?.value,
-            // };
-
             // Prompt user for spell lists using DialogV2
             const spellLists = await foundry.applications.api.DialogV2.prompt({
                 window: { title: 'Create NPC Spell List' },
@@ -622,11 +614,6 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
                 }
                 return [foundSpells, missingSpells];
             }
-
-            // event.preventDefault();
-            // const inputFields = event.currentTarget.parentElement.closest('.createactionlist-control');
-            // const spellType = inputFields.querySelector('.customSpellType')?.value;
-            // const spellNameList = inputFields.querySelector('.customSpellList')?.value;
 
             // Prompt user for spell type and spell list using DialogV2
             const spellData = await foundry.applications.api.DialogV2.prompt({

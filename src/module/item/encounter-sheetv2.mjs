@@ -75,6 +75,11 @@ export class ARSItemEncounterSheetV2 extends ARSItemSheetV2 {
         },
     };
 
+    /**
+     * Prepares tabs for the encounter sheet.
+     * @param {string} group - The tab group identifier
+     * @returns {Array} The prepared tabs array
+     */
     _prepareTabs(group) {
         const tabs = super._prepareTabs(group);
 
@@ -144,21 +149,15 @@ export class ARSItemEncounterSheetV2 extends ARSItemSheetV2 {
         }
 
         // NPC controls
-        rootElement.querySelectorAll('.encounter-npc-count').forEach((input) => {
+        rootElement.querySelectorAll('.encounter-npc-count, .encounter-npc-name').forEach((input) => {
             input.addEventListener('change', (event) => this._npcListAdjustment(event));
         });
 
-        rootElement.querySelectorAll('.encounter-item-count').forEach((input) => {
-            input.addEventListener('change', (event) => this._npcListItemAdjustment(event));
-        });
-
-        rootElement.querySelectorAll('.encounter-item-location').forEach((input) => {
-            input.addEventListener('change', (event) => this._npcListItemAdjustment(event));
-        });
-
-        rootElement.querySelectorAll('.encounter-item-name').forEach((input) => {
-            input.addEventListener('change', (event) => this._npcListItemAdjustment(event));
-        });
+        rootElement
+            .querySelectorAll('.encounter-item-count, .encounter-item-location, .encounter-item-name')
+            .forEach((input) => {
+                input.addEventListener('change', (event) => this._npcListItemAdjustment(event));
+            });
 
         rootElement.querySelectorAll('.npc-delete').forEach((btn) => {
             btn.addEventListener('click', (event) => {
@@ -213,6 +212,11 @@ export class ARSItemEncounterSheetV2 extends ARSItemSheetV2 {
         });
     }
 
+    /**
+     * Deletes an item from an NPC's item list in the encounter.
+     * @param {number|string} npcIndex - The index of the NPC in the encounter's NPC list
+     * @param {number|string} npcItemIndex - The index of the item in the NPC's item list
+     */
     _onDeleteItem(npcIndex, npcItemIndex) {
         const npcList = foundry.utils.deepClone(this.document.system.npcList || []);
         const npc = npcList[npcIndex];
@@ -227,6 +231,12 @@ export class ARSItemEncounterSheetV2 extends ARSItemSheetV2 {
         }
     }
 
+    /**
+     * Handles dropping an item onto an NPC in the encounter sheet.
+     * Adds the dropped item to the target NPC's item list with default properties.
+     * @param {DragEvent} event - The drop event containing the item data
+     * @returns {Promise<void>}
+     */
     async _onDropItem(event) {
         event.preventDefault();
         event.stopPropagation();
@@ -239,7 +249,6 @@ export class ARSItemEncounterSheetV2 extends ARSItemSheetV2 {
 
         // Add the item to the encounter's NPC list
         const npcList = foundry.utils.deepClone(this.document.system.npcList || []);
-        // const npcUuid = event.currentTarget.closest('.npc-list').dataset.uuid;
         const npcIndex = event.currentTarget.closest('.npc-list').dataset.index;
         npcList[npcIndex].itemList.push({
             uuid: item.uuid,
@@ -258,18 +267,23 @@ export class ARSItemEncounterSheetV2 extends ARSItemSheetV2 {
     _npcListAdjustment(event) {
         const li = event.currentTarget.closest('li');
         const index = li.dataset.index;
-        const type = li.dataset.type;
+        // const type = li.dataset.type;
+        const type = event.target.dataset.type;
         const value = event.target.value;
         const bundle = foundry.utils.deepClone(this.document.system.npcList || []);
         bundle[index][type] = value;
         this.document.update({ 'system.npcList': bundle });
     }
 
+    /**
+     * Handles adjustments to NPC item properties (count, location, name) in the encounter.
+     * Updates the specific item property based on the input field's data type and value.
+     * @param {Event} event - The change event from the input field
+     */
     _npcListItemAdjustment(event) {
         const value = event.target.value;
         const type = event.target.dataset.type;
         const npcList = foundry.utils.deepClone(this.document.system.npcList || []);
-        // const npcUuid = event.currentTarget.closest('.npc-list').dataset.uuid;
         const npcIndex = event.currentTarget.closest('.npc-list').dataset.index;
         const npc = npcList[npcIndex];
         if (!npc) {
