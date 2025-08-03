@@ -81,4 +81,9 @@ export default class ARSActorNPC extends actorDataSchema {
 
         return npcSchema;
     }
+
+    // async toEmbed(config, options = {}) {
+    //     console.log('ARSActorNPC toEmbed', { config, options });
+    //     return null;
+    // }
 }

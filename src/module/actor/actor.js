@@ -4876,21 +4876,19 @@ export class ARSActor extends Actor {
      *                                          or null if such a representation could not be generated.
      */
     async toEmbed(config, options = {}) {
-        console.log('actor.js toEmbed', { config, options });
         if (['character', 'npc'].includes(this.type)) {
             const useComeliness = await game.settings.get('ars', 'useComeliness');
             config.useComeliness = useComeliness; // Pass the setting
             config.id = config?.uuid?.split('.')?.pop() ?? ''; // Ensure the config has an ID for the embed
-            config.label = config?.label.trim() || this.name; // Use the actor's name as the label if not provided
+            config.label = config?.label.trim() || this.name;
 
-            // Check if actor has any ability scores that don't equal 10
+            // Check if actor has any ability scores that don't equal 10, 10 is default
             config.hasAbilityScores = Object.keys(ARS.abilities).some((abilityKey) => {
                 if (!useComeliness && abilityKey === 'com') return false; // Skip comeliness if not used
                 const abilityValue = this.system.abilities?.[abilityKey]?.value;
                 console.log('actor.js toEmbed ability check', { abilityKey, abilityValue });
                 return abilityValue && Number(abilityValue) !== 10;
             });
-            console.log('actor.js toEmbed config', { config });
 
             // Render the template to get HTML string
             const htmlString = await foundry.applications.handlebars.renderTemplate(
