@@ -1,5 +1,6 @@
 {{!-- Compressed ARS Actor Stat Block --}}
 <div class="ars-actor-embed-compact">
+    {{!-- Actor Link with Actor Name --}}
     <a class="content-link" draggable="true" data-link="" data-uuid="{{config.uuid}}" +data-id="{{config.id}}"
         data-type="Actor" data-tooltip="Actor"
         data-tooltip-text="{{#if actor.isNPC}}Non-Player Character Actor{{else}}Player Character Actor{{/if}}"><i
@@ -11,12 +12,21 @@
     {{!-- Movement --}}
     {{#if actor.system.movement}}MV {{actor.system.movement}}; {{/if}}
     {{!-- Class/HD --}}
-    {{#if (eq actor.type "character")}}
-        {{#if actor.classes}}{{#each actor.classes as |class|}}{{class.name}}{{class.system.level}}{{#unless @last}}/{{/unless}}{{/each}};
-        {{/if}}
-    {{else}}
+    {{#if actor.classes}}CL {{#each actor.classes as |class|}}{{class.name}}
+            {{class.system.advancement.length}}{{#unless @last}}/{{/unless}}{{/each}};
+    {{/if}}
+    {{#if (eq actor.type "npc")}}
         {{#if actor.system.hitdice}}HD {{actor.system.hitdice}}; {{/if}}
     {{/if}}
+
+    {{!-- Race --}}
+    {{#if actor.races}}RA {{#each actor.races as |race|}}{{race.name}}{{#unless @last}}/{{/unless}}{{/each}};
+    {{/if}}
+    {{!-- Background/Kit --}}
+    {{#if actor.backgrounds}}BG
+        {{#each actor.backgrounds as |background|}}{{background.name}}{{#unless @last}}/{{/unless}}{{/each}};
+    {{/if}}
+
     {{!-- HP --}}
     {{#if actor.system.attributes.hp.value}}hp
         {{actor.system.attributes.hp.value}}{{#if actor.system.attributes.hp.max}}/{{actor.system.attributes.hp.max}}{{/if}};

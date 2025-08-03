@@ -4888,7 +4888,6 @@ export class ARSActor extends Actor {
         config.hasAbilityScores = Object.keys(ARS.abilities).some((abilityKey) => {
             if (!useComeliness && abilityKey === 'com') return false; // Skip comeliness if not used
             const abilityValue = this.system.abilities?.[abilityKey]?.value;
-            console.log('actor.js toEmbed ability check', { abilityKey, abilityValue });
             return abilityValue && Number(abilityValue) !== 10;
         });
 
