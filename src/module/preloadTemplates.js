@@ -108,6 +108,9 @@ export const preloadTemplates = async function () {
         // 'systems/ars/templates/apps/party-tracker.hbs',
         'systems/ars/templates/apps/party-dialog-addmember.hbs',
         'systems/ars/templates/apps/party-sheet-cards.hbs',
+
+        // Enrichers/Embeds
+        'systems/ars/templates/embed/actor-embed.hbs',
     ];
     return foundry.applications.handlebars.loadTemplates(templatePaths);
 };

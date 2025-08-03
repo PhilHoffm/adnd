@@ -256,11 +256,10 @@ export default function () {
         return str.charAt(0).toUpperCase() + str.slice(1);
     });
 
-    Handlebars.registerHelper('allcaps', function (str) {
+    Handlebars.registerHelper('upper', function (str) {
         if (typeof str !== 'string') return str;
         return str.toUpperCase();
     });
-
     /** used to cleanup vars used in class="" entries */
     Handlebars.registerHelper('removedots', function (str) {
         if (typeof str !== 'string') return str;

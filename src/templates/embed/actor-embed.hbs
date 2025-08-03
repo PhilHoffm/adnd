@@ -1,0 +1,54 @@
+{{!-- Compressed ARS Actor Stat Block --}}
+<div class="ars-actor-embed-compact">
+    <a class="content-link" draggable="true" data-link="" data-uuid="{{config.uuid}}" +data-id="{{config.id}}"
+        data-type="Actor" data-tooltip="Actor"
+        data-tooltip-text="{{#if actor.isNPC}}Non-Player Character Actor{{else}}Player Character Actor{{/if}}"><i
+            class="fa-solid fa-user"
+            inert=""></i><strong>{{#if config.label}}{{config.label}}{{else}}{{actor.name}}{{/if}}:</strong></a>
+    {{!-- AC --}}
+    {{#if actor.system.attributes.ac.value}}AC {{actor.system.attributes.ac.value}}{{#if actor.system.acNote}}
+            ({{actor.system.acNote}}){{/if}}; {{/if}}
+    {{!-- Movement --}}
+    {{#if actor.system.movement}}MV {{actor.system.movement}}; {{/if}}
+    {{!-- Class/HD --}}
+    {{#if (eq actor.type "character")}}
+        {{#if actor.classes}}{{#each actor.classes as |class|}}{{class.name}}{{class.system.level}}{{#unless @last}}/{{/unless}}{{/each}};
+        {{/if}}
+    {{else}}
+        {{#if actor.system.hitdice}}HD {{actor.system.hitdice}}; {{/if}}
+    {{/if}}
+    {{!-- HP --}}
+    {{#if actor.system.attributes.hp.value}}hp
+        {{actor.system.attributes.hp.value}}{{#if actor.system.attributes.hp.max}}/{{actor.system.attributes.hp.max}}{{/if}};
+    {{/if}}
+    {{!-- THAC0 --}}
+    {{#if actor.system.attributes.thaco}}THACO {{actor.system.attributes.thaco.value}}; {{/if}}
+    {{!-- Attacks --}}
+    {{#if actor.system.numberAttacks}}#AT {{actor.system.numberAttacks}}; {{/if}}
+    {{!-- Damage --}}
+    {{#if actor.system.damage}}Dmg {{actor.system.damage}}; {{/if}}
+    {{!-- Abilities --}}
+    {{#if config.hasAbilityScores}}
+        {{#if actor.system.abilities.str.value}}Str
+            {{actor.system.abilities.str.value}}{{#if actor.system.abilities.str.percent}}/{{actor.system.abilities.str.percent}}{{/if}}{{/if}}{{#if actor.system.abilities.dex.value}},
+            Dex {{actor.system.abilities.dex.value}}{{/if}}{{#if actor.system.abilities.con.value}}, Con
+            {{actor.system.abilities.con.value}}{{/if}}{{#if actor.system.abilities.int.value}}, Int
+            {{actor.system.abilities.int.value}}{{/if}}{{#if actor.system.abilities.wis.value}}, Wis
+            {{actor.system.abilities.wis.value}}{{/if}}{{#if actor.system.abilities.cha.value}}, Cha
+            {{actor.system.abilities.cha.value}}{{/if}}{{#if config.useComeliness}}
+            {{#if actor.system.abilities.com.value}}, Com {{actor.system.abilities.com.value}}{{/if}}{{/if}};
+    {{/if}}
+    {{!-- Alignment --}}
+    {{#if actor.system.details.alignment}}AL {{upper actor.system.details.alignment}}.{{/if}}
+    {{!-- Special Attack --}}
+    {{#if actor.system.specialAttacks}}SA {{actor.system.specialAttacks}}; {{/if}}
+    {{!-- Special Defense --}}
+    {{#if actor.system.specialDefenses}}SD {{actor.system.specialDefenses}}; {{/if}}
+    {{!-- Morale --}}
+    {{#if actor.system.morale}}M {{actor.system.morale}}; {{/if}}
+
+    {{!-- === last entry === --}}
+    {{!-- XP --}}
+    {{#if actor.system.xp.value}}XP {{actor.system.xp.value}}; {{/if}}
+
+</div>

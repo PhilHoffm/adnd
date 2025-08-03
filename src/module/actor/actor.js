@@ -4867,5 +4867,50 @@ export class ARSActor extends Actor {
         return user;
     }
 
+    /**
+     * Convert a Document to some HTML display for embedding purposes.
+     * @param {DocumentHTMLEmbedConfig} config  Configuration for embedding behavior.
+     * @param {EnrichmentOptions} [options]     The original enrichment options for cases where the Document embed
+     *                                          content also contains text that must be enriched.
+     * @returns {Promise<HTMLDocumentEmbedElement|HTMLElement|null>} A representation of the Document as HTML content,
+     *                                          or null if such a representation could not be generated.
+     */
+    async toEmbed(config, options = {}) {
+        console.log('actor.js toEmbed', { config, options });
+        if (['character', 'npc'].includes(this.type)) {
+            const useComeliness = await game.settings.get('ars', 'useComeliness');
+            config.useComeliness = useComeliness; // Pass the setting
+            config.id = config?.uuid?.split('.')?.pop() ?? ''; // Ensure the config has an ID for the embed
+            config.label = config?.label.trim() || this.name; // Use the actor's name as the label if not provided
+
+            // Check if actor has any ability scores that don't equal 10
+            config.hasAbilityScores = Object.keys(ARS.abilities).some((abilityKey) => {
+                if (!useComeliness && abilityKey === 'com') return false; // Skip comeliness if not used
+                const abilityValue = this.system.abilities?.[abilityKey]?.value;
+                console.log('actor.js toEmbed ability check', { abilityKey, abilityValue });
+                return abilityValue && Number(abilityValue) !== 10;
+            });
+            console.log('actor.js toEmbed config', { config });
+
+            // Render the template to get HTML string
+            const htmlString = await foundry.applications.handlebars.renderTemplate(
+                'systems/ars/templates/embed/actor-embed.hbs',
+                {
+                    actor: this,
+                    config,
+                    options,
+                }
+            );
+
+            // Create a document fragment and parse the HTML string into actual DOM elements
+            const template = document.createElement('template');
+            template.innerHTML = htmlString.trim();
+
+            // Return the first element child (the actual stat block div)
+            return template.content.firstElementChild;
+        }
+        return null; // Return null if the actor type is not supported for embedding
+    }
+
     /* -------------------------------------------- */
 } // end actor export
