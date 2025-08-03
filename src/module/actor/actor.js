@@ -4876,38 +4876,36 @@ export class ARSActor extends Actor {
      *                                          or null if such a representation could not be generated.
      */
     async toEmbed(config, options = {}) {
-        if (['character', 'npc'].includes(this.type)) {
-            const useComeliness = await game.settings.get('ars', 'useComeliness');
-            config.useComeliness = useComeliness; // Pass the setting
-            config.id = config?.uuid?.split('.')?.pop() ?? ''; // Ensure the config has an ID for the embed
-            config.label = config?.label.trim() || this.name;
+        if (!['character', 'npc'].includes(this.type)) return null; // Only support embedding for character and NPC actors
 
-            // Check if actor has any ability scores that don't equal 10, 10 is default
-            config.hasAbilityScores = Object.keys(ARS.abilities).some((abilityKey) => {
-                if (!useComeliness && abilityKey === 'com') return false; // Skip comeliness if not used
-                const abilityValue = this.system.abilities?.[abilityKey]?.value;
-                console.log('actor.js toEmbed ability check', { abilityKey, abilityValue });
-                return abilityValue && Number(abilityValue) !== 10;
-            });
+        const variant = parseInt(game.ars.config.settings.systemVariant);
+        const useComeliness = await game.settings.get('ars', 'useComeliness');
+        config.useComeliness = useComeliness; // Pass the setting
+        config.id = config?.uuid?.split('.')?.pop() ?? ''; // Ensure the config has an ID for the embed
+        config.label = config?.label.trim() || this.name;
 
-            // Render the template to get HTML string
-            const htmlString = await foundry.applications.handlebars.renderTemplate(
-                'systems/ars/templates/embed/actor-embed.hbs',
-                {
-                    actor: this,
-                    config,
-                    options,
-                }
-            );
+        // Check if actor has any ability scores that don't equal 10, 10 is default
+        config.hasAbilityScores = Object.keys(ARS.abilities).some((abilityKey) => {
+            if (!useComeliness && abilityKey === 'com') return false; // Skip comeliness if not used
+            const abilityValue = this.system.abilities?.[abilityKey]?.value;
+            console.log('actor.js toEmbed ability check', { abilityKey, abilityValue });
+            return abilityValue && Number(abilityValue) !== 10;
+        });
 
-            // Create a document fragment and parse the HTML string into actual DOM elements
-            const template = document.createElement('template');
-            template.innerHTML = htmlString.trim();
+        // Render the template to get HTML string
+        const htmlString = await foundry.applications.handlebars.renderTemplate('systems/ars/templates/embed/actor-embed.hbs', {
+            actor: this,
+            config,
+            options,
+            variant,
+        });
 
-            // Return the first element child (the actual stat block div)
-            return template.content.firstElementChild;
-        }
-        return null; // Return null if the actor type is not supported for embedding
+        // Create a document fragment and parse the HTML string into actual DOM elements
+        const template = document.createElement('template');
+        template.innerHTML = htmlString.trim();
+
+        // Return the first element child (the actual stat block div)
+        return template.content.firstElementChild;
     }
 
     /* -------------------------------------------- */
