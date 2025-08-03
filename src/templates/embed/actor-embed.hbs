@@ -6,8 +6,8 @@
             class="fa-solid fa-user"
             inert=""></i><strong>{{#if config.label}}{{config.label}}{{else}}{{actor.name}}{{/if}}:</strong></a>
     {{!-- AC --}}
-    {{#if actor.system.attributes.ac.value}}AC {{actor.system.attributes.ac.value}}{{#if actor.system.acNote}}
-            ({{actor.system.acNote}}){{/if}}; {{/if}}
+    AC {{actor.system.armorClass.normal}}{{#if actor.system.acNote}}
+        ({{actor.system.acNote}}){{/if}};
     {{!-- Movement --}}
     {{#if actor.system.movement}}MV {{actor.system.movement}}; {{/if}}
     {{!-- Class/HD --}}
@@ -21,8 +21,10 @@
     {{#if actor.system.attributes.hp.value}}hp
         {{actor.system.attributes.hp.value}}{{#if actor.system.attributes.hp.max}}/{{actor.system.attributes.hp.max}}{{/if}};
     {{/if}}
-    {{!-- THAC0 --}}
-    {{#if actor.system.attributes.thaco}}THACO {{actor.system.attributes.thaco.value}}; {{/if}}
+    {{#if (eq variant 2)}}
+        {{!-- THAC0 --}}
+        THACO {{actor.system.attributes.thaco.value}};
+    {{/if}}
     {{!-- Attacks --}}
     {{#if actor.system.numberAttacks}}#AT {{actor.system.numberAttacks}}; {{/if}}
     {{!-- Damage --}}
@@ -45,7 +47,7 @@
     {{!-- Special Defense --}}
     {{#if actor.system.specialDefenses}}SD {{actor.system.specialDefenses}}; {{/if}}
     {{!-- Morale --}}
-    {{#if actor.system.morale}}M {{actor.system.morale}}; {{/if}}
+    {{#if actor.system.morale}}ML {{actor.system.morale}}; {{/if}}
 
     {{!-- === last entry === --}}
     {{!-- XP --}}
