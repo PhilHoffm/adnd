@@ -853,6 +853,8 @@ export class ARSRollAttack extends ARSRollCombat {
             if (naturalRoll == 20) this.success = true;
         }
         this.acHit = acHit;
+        // Calcuate "hit by" value        
+        this.checkDiff = Math.abs(this.acHit - this.targetAc);
 
         // if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, utilitiesManager.diceRollModeVisibility(this.rollMode));
         return roll;

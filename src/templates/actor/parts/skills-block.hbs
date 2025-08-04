@@ -17,11 +17,11 @@
         {{#each actor.skills as |item id|}}
 
             <li class="item skill flexrow reveal-hidden info-item" data-id="{{item.id}}" data-skill-uuid="{{item.uuid}}"
-                data-type="{{item.type}}" style="height: 25px;">
+                data-type="{{item.type}}">
                 <div class="item-image" aria-label="{{item.name}}" style="background-image: url('{{item.img}}')">
                 </div>
-                <div class="item-name rollable flexrow chatCard-roll" style="height: 25px;">
-                    <div class="item-name text-trunc" style="height: 25px;">
+                <div class="item-name rollable flexrow chatCard-roll">
+                    <div class="item-name text-trunc">
                         <span>{{item.name}}</span>
                     </div>
                 </div>
