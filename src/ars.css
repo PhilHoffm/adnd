@@ -6268,6 +6268,26 @@ button.inline-control[data-action=createItem]:hover {
 .merchant-sheetv2 .inventory {
   min-height: 24px;
 }
+.character-sheetv2 .item-list .item.skill,
+.character-sheetv2 .item-list .item.weapon-combat,
+.npc-sheetv2 .item-list .item.skill,
+.npc-sheetv2 .item-list .item.weapon-combat,
+.lootable-sheetv2 .item-list .item.skill,
+.lootable-sheetv2 .item-list .item.weapon-combat,
+.merchant-sheetv2 .item-list .item.skill,
+.merchant-sheetv2 .item-list .item.weapon-combat {
+  align-items: center;
+}
+.character-sheetv2 .item-list .item.skill .item-name,
+.character-sheetv2 .item-list .item.weapon-combat .item-name,
+.npc-sheetv2 .item-list .item.skill .item-name,
+.npc-sheetv2 .item-list .item.weapon-combat .item-name,
+.lootable-sheetv2 .item-list .item.skill .item-name,
+.lootable-sheetv2 .item-list .item.weapon-combat .item-name,
+.merchant-sheetv2 .item-list .item.skill .item-name,
+.merchant-sheetv2 .item-list .item.weapon-combat .item-name {
+  align-items: center;
+}
 .character-sheetv2 .item-list .item-damage.text-trunc,
 .character-sheetv2 .item-list .item-numatks.text-trunc,
 .character-sheetv2 .item-list .item-type.text-trunc,
