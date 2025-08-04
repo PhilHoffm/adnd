@@ -11,23 +11,27 @@
             <div class="item-name">Name</div>
         </div>
     {{/if}}
-    {{#each system.itemList as |subitem index|}}
-        {{log "contents-block.hbs subitem" subitem}}
-        <li class="item flexrow" data-parent-uuid="{{@root.item.uuid}}" data-uuid="{{subitem.uuid}}"
-            data-id="{{subitem.id}}" data-index="{{index}}">
-            <div class="short-field"><input class="item-subitem-quantity" data-type="quantity" type="number"
-                    value="{{subitem.quantity}}" data-dtype="Number" placeholder="1" /></div>
-            <div class="item-image"><img src="{{subitem.img}}" data-tooltip="{{subitem.name}}" width="35" height="35" />
-            </div>
-            <div class="text-trunc" style="align-content: center;">{{subitem.name}}</div>
-            <div class="item-controls">
-                <a class="item-control item-takeout" data-tooltip="Remove from container"><i
-                        class="fas fa-sign-out-alt"></i></a>
-                {{#if (or @root.item.isOwned @root.isGM)}}
-                    <a class="item-control item-edit" data-tooltip="Edit Item"><i class="fas fa-edit"></i></a>
-                    <a class="item-control item-delete" data-tooltip="Delete Item"><i class="fas fa-trash"></i></a>
-                {{/if}}
-            </div>
-        </li>
-    {{/each}}
+    <div class="contained-subitems">
+        {{#each system.itemList as |subitem index|}}
+            <li class="item flexrow" data-parent-uuid="{{@root.item.uuid}}" data-uuid="{{subitem.uuid}}"
+                data-contained="true" data-id="{{subitem.id}}" data-index="{{index}}">
+                <div class="short-field"><input class="item-subitem-quantity" data-type="quantity" type="number"
+                        value="{{subitem.quantity}}" data-dtype="Number" placeholder="1" /></div>
+                <div class="item-image"><img src="{{#if subitem.itemDiff.img}}{{subitem.itemDiff.img}}{{else}}{{subitem.img}}{{/if}}" data-tooltip="{{subitem.name}}" width="35"
+                        height="35" />
+                </div>
+                <div class="text-trunc" style="align-content: center;">
+                    {{#if subitem.itemDiff.name}}{{subitem.itemDiff.name}}{{else}}{{subitem.name}}{{/if}}
+                </div>
+                <div class="item-controls">
+                    <a class="item-control item-takeout" data-tooltip="Remove from container"><i
+                            class="fas fa-sign-out-alt"></i></a>
+                    {{#if (or @root.item.isOwned @root.isGM)}}
+                        <a class="item-control item-edit" data-tooltip="Edit Item"><i class="fas fa-edit"></i></a>
+                        <a class="item-control item-delete" data-tooltip="Delete Item"><i class="fas fa-trash"></i></a>
+                    {{/if}}
+                </div>
+            </li>
+        {{/each}}
+    </div>
 </div>

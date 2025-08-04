@@ -11,6 +11,7 @@ import { manageActionGroups, manageActions, toggleActionView, onDragActionStart,
 import * as debug from '../debug.js';
 import { ARSItem } from './item.js';
 import * as dialogManager from '../dialog.js';
+import { HelperUtils } from '../utilities/helperutils.mjs';
 
 const { HandlebarsApplicationMixin, DocumentSheetV2 } = foundry.applications.api;
 
@@ -22,7 +23,7 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
     /**
      * Default options for the ARS item sheet.
      * @type {object}
-     */ 
+     */
     static DEFAULT_OPTIONS = {
         ...super.DEFAULT_OPTIONS,
         form: {
@@ -147,7 +148,9 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
      */
     async _onSubmitForm(formConfig, event) {
         try {
-            const formData = new foundry.applications.ux.FormDataExtended(this.form).object;
+            const form = event.currentTarget;
+            const formData = new foundry.applications.ux.FormDataExtended(form).object;
+            // const formData = new foundry.applications.ux.FormDataExtended(this.form).object;
 
             // Convert formData to an object structure
             const data = foundry.utils.expandObject(formData);
@@ -472,6 +475,8 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
             btn.addEventListener('click', async (event) => {
                 const li = event.currentTarget.closest('.item');
                 const itemId = li.dataset.id;
+                const isContained = li.dataset?.contained === 'true';
+                const index = li.dataset?.index || undefined;
                 const item = this.document.isOwned
                     ? await this.document.actor.getEmbeddedDocument('Item', itemId)
                     : await utilitiesManager.getItem(itemId);
@@ -479,7 +484,17 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
                     ui.notifications.error(`Item ${itemId} cannot be found in inventory.`);
                     return;
                 }
-                item.sheet.render(true);
+                if (index != undefined && item && isContained && !this.item.isOwned) {
+                    //TODO: create temporary item and allow editing
+                    // then capture the saved changes as diff
+                    // then save the diff into itemList[index].itemDiff
+                    const tempItem = await this._createTemporaryItem(item, index);
+                    if (tempItem) {
+                        tempItem.sheet.render(true);
+                    }
+                } else {
+                    item.sheet.render(true);
+                }
             });
         });
 
@@ -882,7 +897,6 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
         this.document.update({ 'system.itemList': bundle });
     }
 
-
     /**
      * Confirm a click to delete item
      * @param {Event} event
@@ -969,7 +983,7 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
             console.log('ARSItemSheetv2 _onDrop ', { data });
 
             if (data.type === 'Item') {
-                if (['skill', 'proficiency', 'potion','encounter'].includes(this.type)) {
+                if (['skill', 'proficiency', 'potion', 'encounter'].includes(this.type)) {
                     // skills dont have items in items
                 } else {
                     if (
@@ -1037,5 +1051,108 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
     _canDragDrop(event) {
         console.log('ARSItemSheetV2 _canDragDrop', { event, item: this.item });
         return this.item.isOwner;
+    }
+
+    /**
+     * Create a temporary item for editing contained items
+     * @param {ARSItem} sourceItem - The source item to copy
+     * @param {string} itemIndex - The index in the itemList array
+     * @returns {Promise<ARSItem|null>} The temporary item or null if creation failed
+     */
+    async _createTemporaryItem(sourceItem, itemIndex) {
+        try {
+            // Get existing diff data if any
+            const itemListEntry = this.document.system.itemList[itemIndex];
+            const existingDiff = itemListEntry.itemDiff || {};
+
+            // Create a deep clone of the source item data
+            const tempItemData = foundry.utils.deepClone(sourceItem.toObject());
+
+            // Apply any existing modifications from the diff
+            if (Object.keys(existingDiff).length > 0) {
+                foundry.utils.mergeObject(tempItemData, existingDiff);
+            }
+
+            // delete tempItemData._id;
+            tempItemData._id = foundry.utils.randomID();
+            tempItemData.system.quantity = 0; // this is set by the subItem.quantity
+
+            // Create the temporary item (not persisted to world)
+            const tempItem = await Item.create(tempItemData, { parent: null, pack: null });
+
+            // Mark as temporary and store reference info
+            tempItem.system._isTemporary = true;
+            tempItem.system._parentItemId = this.document.id;
+            tempItem.system._itemListIndex = itemIndex;
+            tempItem.system._sourceItemId = sourceItem.id;
+            tempItem.system._sourceItemUuid = sourceItem.uuid;
+
+            // Override the sheet's _onSubmitForm to capture changes
+            const originalOnSubmitForm = tempItem.sheet._onSubmitForm;
+            tempItem.sheet._onSubmitForm = async function (formConfig, event) {
+                const result = await originalOnSubmitForm.call(tempItem.sheet, formConfig, event);
+
+                // Capture the changes as a diff
+                if (result !== false) {
+                    await this._captureItemDiff(tempItem, sourceItem, itemIndex);
+                }
+
+                return result;
+            }.bind(this);
+
+            // Override the close method to clean up
+            const originalClose = tempItem.sheet.close;
+            tempItem.sheet.close = async function (options = {}) {
+                // Capture final state before closing
+                if (!options.skipDiffCapture) {
+                    await this._captureItemDiff(tempItem, sourceItem, itemIndex);
+                }
+                // return await originalClose.call(tempItem.sheet, options);
+                await originalClose.call(tempItem.sheet, options);
+                tempItem.delete();
+            }.bind(this);
+
+            return tempItem;
+        } catch (error) {
+            console.error('Error creating temporary item:', error);
+            ui.notifications.error('Failed to create temporary item for editing');
+            return null;
+        }
+    }
+
+    /**
+     * Capture changes made to a temporary item as a diff
+     * @param {ARSItem} tempItem - The modified temporary item
+     * @param {ARSItem} sourceItem - The original source item
+     * @param {string} itemIndex - The index in the itemList array
+     */
+    async _captureItemDiff(tempItem, sourceItem, itemIndex) {
+        try {
+            // Calculate the diff between original and modified
+            const diff = HelperUtils.diffItems(sourceItem, tempItem);
+            // this._calculateItemDiff(sourceData, tempData);
+
+            // Update the itemList entry with the diff
+            if (Object.keys(diff).length > 0) {
+                // Remove temporary flags before comparison
+                delete diff?.system?._isTemporary;
+                delete diff?.system?._parentItemId;
+                delete diff?.system?._itemListIndex;
+                delete diff?.system?._sourceItemId;
+                delete diff?.system?._sourceItemUuid;
+                delete diff?._id; // Remove _id if present
+                delete diff?._stats; // Remove _stats if present
+
+                const itemList = foundry.utils.deepClone(this.document.system.itemList);
+                itemList[itemIndex].itemDiff = diff;
+
+                await this.document.update({ 'system.itemList': itemList });
+
+                ui.notifications.info('Item modifications saved');
+            }
+        } catch (error) {
+            console.error('Error capturing item diff:', error);
+            ui.notifications.error('Failed to save item modifications');
+        }
     }
 }

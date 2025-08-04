@@ -2666,6 +2666,11 @@ export class ARSActor extends Actor {
                                     if (!newSubItem && subItem.uuid) newSubItem = await utilitiesManager.getItem(subItemId);
                                     if (newSubItem) {
                                         const newItemData = foundry.utils.deepClone(newSubItem.toObject());
+                                        // if there is itemDiff data, merge it into the new item data
+                                        if (Object.keys(subItem.itemDiff).length > 0) {
+                                            foundry.utils.mergeObject(newItemData, subItem.itemDiff);
+                                        }
+
                                         if (newItemData) {
                                             newItemData.system.sourceUuid = subItem.uuid;
                                             newItemData.system.quantity = subItem.quantity;

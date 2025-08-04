@@ -78,6 +78,7 @@ export class itemListSchema {
             cost: new fields.NumberField({ nullable: true, initial: 0, integer: true, default: 0 }),
             level: new fields.NumberField({ initial: 0, integer: true, default: 0 }),
             skilltarget: new fields.NumberField({ initial: 0, integer: true, default: 0 }),
+            itemDiff: new fields.ObjectField(),
         };
     }
 }

@@ -4,7 +4,7 @@ import { registerSystemSettings } from './settings.js';
 import { preloadTemplates } from './preloadTemplates.js';
 import { Enrichers } from './text-enrichers.js';
 import { AuthoringToolbox } from './authoring_toolbox/authoring-toolbox.js';
-
+import { HelperUtils } from './utilities/helperutils.mjs';
 // Overrides
 import { ARSActor } from './actor/actor.js';
 import { ARSItem } from './item/item.js';
@@ -150,6 +150,7 @@ Hooks.once('init', async function () {
         migrationManager: migrationManager,
         importManager: ImportManager,
         AuthoringToolbox,
+        HelperUtils,
         library: {},
         //    chat: chat,
         // rollItemMacro: macrosManager.rollItemMacro,
