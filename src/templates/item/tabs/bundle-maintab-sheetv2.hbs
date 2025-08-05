@@ -22,7 +22,7 @@
             {{#if system.itemList}}
                 <div class="general-subheader">
                     <div class="item flexrow">
-                        <div class="bundle-subitem-count">#</div>
+                        <div class="bundle-subitem-quantity">#</div>
                         <div class="item-image"></div>
                         <div class="item-name">{{ localize "ARS.name" }}</div>
                         <div class="item-controls"></div>
@@ -30,10 +30,10 @@
                 </div>
                 {{#each system.itemList as |subitem index|}}
 
-                    <li class="item flexrow" data-contained="true" data-type="count" data-uuid="{{subitem.uuid}}"
+                    <li class="item flexrow" data-contained="true" data-type="quantity" data-uuid="{{subitem.uuid}}"
                         data-id="{{subitem.id}}" data-index="{{index}}">
-                        <div><input class="bundle-subitem-count" data-type="count" type="number"
-                                value="{{subitem.count}}" data-dtype="Number" /></div>
+                        <div><input class="item-subitem-quantity" data-type="quantity" type="text"
+                                value="{{subitem.quantity}}" data-dtype="String" /></div>
                         <div class="item-image"><img class="bundle-subitem-image"
                                 src="{{#if subitem.itemDiff.img}}{{subitem.itemDiff.img}}{{else}}{{subitem.img}}{{/if}}"
                                 data-tooltip="{{subitem.name}}" /></div>

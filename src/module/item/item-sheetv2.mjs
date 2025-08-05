@@ -600,9 +600,9 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
             input.addEventListener('change', (event) => this._subItemAdjustment(event));
         });
 
-        rootElement.querySelectorAll('.bundle-subitem-count').forEach((input) => {
-            input.addEventListener('change', (event) => this._subItemAdjustment(event));
-        });
+        // rootElement.querySelectorAll('.bundle-subitem-count').forEach((input) => {
+        //     input.addEventListener('change', (event) => this._subItemAdjustment(event));
+        // });
 
         rootElement.querySelectorAll('.item-subitem-quantity').forEach((input) => {
             input.addEventListener('change', (event) => this._subItemAdjustment(event));

@@ -2673,7 +2673,7 @@ export class ARSActor extends Actor {
 
                                         if (newItemData) {
                                             newItemData.system.sourceUuid = subItem.uuid;
-                                            newItemData.system.quantity = subItem.quantity;
+                                            newItemData.system.quantity = await utilitiesManager.evaluateFormulaValue(subItem.quantity);
                                             createSubItems.push(newItemData);
                                         }
                                     } else {
