@@ -1070,6 +1070,7 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
             const itemListEntry = this.document.system.itemList?.[itemIndex];
             let existingDiff = itemListEntry?.itemDiff || {};
 
+            // Logic to cope with encounters as well as containers/bundles using same code
             const isEncounter = li.dataset.encounterlist == 'true';
             // encounter-npc-index
             if (isEncounter) {
@@ -1160,6 +1161,7 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
                 delete diff?._id; // Remove _id if present
                 delete diff?._stats; // Remove _stats if present
 
+                // Logic to cope with encounters as well as containers/bundles using same
                 const isEncounter = li.dataset.encounterlist == 'true';
                 if (isEncounter) {
                     const npcIndex = li.dataset.encounterNpcIndex;
