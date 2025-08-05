@@ -1,3 +1,7 @@
-2025/08/03-22:16:06.275 cfec Recovering log #4946
-2025/08/03-22:16:06.340 cfec Delete type=0 #4946
-2025/08/03-22:16:06.356 cfec Delete type=3 #4944
+2025/08/04-16:15:29.805 b750 Recovering log #4949
+2025/08/04-16:15:29.873 b750 Delete type=0 #4949
+2025/08/04-16:15:29.873 b750 Delete type=3 #4948
+2025/08/04-20:39:27.011 3b0 Level-0 table #4953: started
+2025/08/04-20:39:27.012 3b0 Level-0 table #4953: 0 bytes OK
+2025/08/04-20:39:27.044 3b0 Delete type=0 #4951
+2025/08/04-20:39:27.045 3b0 Manual compaction at level-0 from '!folders!U2Ldt7aJweDVZVtI' @ 72057594037927935 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)
