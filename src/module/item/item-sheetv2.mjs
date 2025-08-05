@@ -475,11 +475,15 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
             btn.addEventListener('click', async (event) => {
                 const li = event.currentTarget.closest('.item');
                 const itemId = li.dataset.id;
+                const itemUuid = li.dataset.uuid;
                 const isContained = li.dataset?.contained === 'true';
                 const index = li.dataset?.index || undefined;
-                const item = this.document.isOwned
+                let item = this.document.isOwned
                     ? await this.document.actor.getEmbeddedDocument('Item', itemId)
                     : await utilitiesManager.getItem(itemId);
+                if (!item && itemUuid) {
+                    item = await fromUuid(itemUuid);
+                }
                 if (!item) {
                     ui.notifications.error(`Item ${itemId} cannot be found in inventory.`);
                     return;
@@ -488,7 +492,7 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
                     //TODO: create temporary item and allow editing
                     // then capture the saved changes as diff
                     // then save the diff into itemList[index].itemDiff
-                    const tempItem = await this._createTemporaryItem(item, index);
+                    const tempItem = await this._createTemporaryItem(item, index, li);
                     if (tempItem) {
                         tempItem.sheet.render(true);
                     }
@@ -1057,13 +1061,24 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
      * Create a temporary item for editing contained items
      * @param {ARSItem} sourceItem - The source item to copy
      * @param {string} itemIndex - The index in the itemList array
+     * @param {HTMLElement} li - The list item element containing the item
      * @returns {Promise<ARSItem|null>} The temporary item or null if creation failed
      */
-    async _createTemporaryItem(sourceItem, itemIndex) {
+    async _createTemporaryItem(sourceItem, itemIndex, li) {
         try {
             // Get existing diff data if any
-            const itemListEntry = this.document.system.itemList[itemIndex];
-            const existingDiff = itemListEntry.itemDiff || {};
+            const itemListEntry = this.document.system.itemList?.[itemIndex];
+            let existingDiff = itemListEntry?.itemDiff || {};
+
+            const isEncounter = li.dataset.encounterlist == 'true';
+            // encounter-npc-index
+            if (isEncounter) {
+                const npcIndex = li.dataset.encounterNpcIndex;
+                // const itemIndex = li.dataset.index;
+                const npcList = foundry.utils.deepClone(this.document.system.npcList || []);
+                const npc = npcList[npcIndex];
+                existingDiff = npc.itemList[itemIndex]['itemDiff'];
+            }
 
             // Create a deep clone of the source item data
             const tempItemData = foundry.utils.deepClone(sourceItem.toObject());
@@ -1094,7 +1109,7 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
 
                 // Capture the changes as a diff
                 if (result !== false) {
-                    await this._captureItemDiff(tempItem, sourceItem, itemIndex);
+                    await this._captureItemDiff(tempItem, sourceItem, itemIndex, li);
                 }
 
                 return result;
@@ -1105,7 +1120,7 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
             tempItem.sheet.close = async function (options = {}) {
                 // Capture final state before closing
                 if (!options.skipDiffCapture) {
-                    await this._captureItemDiff(tempItem, sourceItem, itemIndex);
+                    await this._captureItemDiff(tempItem, sourceItem, itemIndex, li);
                 }
                 // return await originalClose.call(tempItem.sheet, options);
                 await originalClose.call(tempItem.sheet, options);
@@ -1125,8 +1140,10 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
      * @param {ARSItem} tempItem - The modified temporary item
      * @param {ARSItem} sourceItem - The original source item
      * @param {string} itemIndex - The index in the itemList array
+     * @param {HTMLElement} li - The list item element containing the item
+     * @returns {Promise<void>}
      */
-    async _captureItemDiff(tempItem, sourceItem, itemIndex) {
+    async _captureItemDiff(tempItem, sourceItem, itemIndex, li) {
         try {
             // Calculate the diff between original and modified
             const diff = HelperUtils.diffItems(sourceItem, tempItem);
@@ -1143,10 +1160,22 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
                 delete diff?._id; // Remove _id if present
                 delete diff?._stats; // Remove _stats if present
 
-                const itemList = foundry.utils.deepClone(this.document.system.itemList);
-                itemList[itemIndex].itemDiff = diff;
+                const isEncounter = li.dataset.encounterlist == 'true';
+                if (isEncounter) {
+                    const npcIndex = li.dataset.encounterNpcIndex;
+                    // const itemIndex = event.target.closest('.npc-item-list').dataset.index;
+                    const npcList = foundry.utils.deepClone(this.document.system.npcList || []);
+                    const npc = npcList[npcIndex];
+                    if (itemIndex !== undefined) {
+                        npc.itemList[itemIndex]['itemDiff'] = diff;
+                        this.document.update({ 'system.npcList': npcList });
+                    }
+                } else {
+                    const itemList = foundry.utils.deepClone(this.document.system.itemList);
+                    itemList[itemIndex].itemDiff = diff;
 
-                await this.document.update({ 'system.itemList': itemList });
+                    await this.document.update({ 'system.itemList': itemList });
+                }
 
                 ui.notifications.info('Item modifications saved');
             }

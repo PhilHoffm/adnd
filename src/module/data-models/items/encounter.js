@@ -31,6 +31,7 @@ export default class ARSItemEncounter extends itemDataSchema {
                                 default: 'carried',
                                 choices: ['carried', 'equipped', 'nocarried'],
                             }),
+                            itemDiff: new fields.ObjectField(),
                         })
                     ),
                 })

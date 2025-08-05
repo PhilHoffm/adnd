@@ -153,11 +153,9 @@ export class ARSItemEncounterSheetV2 extends ARSItemSheetV2 {
             input.addEventListener('change', (event) => this._npcListAdjustment(event));
         });
 
-        rootElement
-            .querySelectorAll('.encounter-item-count, .encounter-item-location, .encounter-item-name')
-            .forEach((input) => {
-                input.addEventListener('change', (event) => this._npcListItemAdjustment(event));
-            });
+        rootElement.querySelectorAll('.encounter-item-count, .encounter-item-location').forEach((input) => {
+            input.addEventListener('change', (event) => this._npcListItemAdjustment(event));
+        });
 
         rootElement.querySelectorAll('.npc-delete').forEach((btn) => {
             btn.addEventListener('click', (event) => {
@@ -196,7 +194,7 @@ export class ARSItemEncounterSheetV2 extends ARSItemSheetV2 {
 
                 const itemElement = event.currentTarget.closest('.npc-item-list');
                 if (itemElement) {
-                    const itemUuid = itemElement.dataset.itemUuid;
+                    const itemUuid = itemElement.dataset.uuid;
                     const item = await fromUuid(itemUuid);
                     if (!item) {
                         console.warn('ARSItemEncounterSheetV2: Item not found for deletion');

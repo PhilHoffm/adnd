@@ -22,16 +22,15 @@
                         <div class="item-controls"></div>
                     </div>
                 </div>
-                {{#each system.npcList as |npc index|}}
-                    <div class="npc-list" data-uuid="{{npc.uuid}}" data-index="{{index}}">
+                {{#each system.npcList as |npc npcindex|}}
+                    <div class="npc-list" data-uuid="{{npc.uuid}}" data-index="{{npcindex}}">
                         <li class="item npc flexrow" {{#if npc.pack}}data-pack="{{npc.pack}}" {{/if}}
-                            data-id="{{npc.id}}" data-uuid="{{npc.uuid}}" data-index="{{index}}">
+                            data-id="{{npc.id}}" data-uuid="{{npc.uuid}}" data-index="{{npcindex}}">
                             <div class="resource-number-field"><input class="encounter-npc-count" type="text"
-                                    value="{{npc.count}}" data-dtype="text" data-type="count"/></div>
+                                    value="{{npc.count}}" data-dtype="text" data-type="count" /></div>
                             <div class="item-image"><img src="{{npc.img}}" data-tooltip="{{npc.name}}" /></div>
-                            <div class="item-name text-trunc" title="{{npc.uuid}}"><input
-                                            class="encounter-npc-name" type="text" value="{{npc.name}}"
-                                            data-dtype="text" data-type="name" /></div>
+                            <div class="item-name text-trunc" title="{{npc.uuid}}"><input class="encounter-npc-name"
+                                    type="text" value="{{npc.name}}" data-dtype="text" data-type="name" /></div>
                             <div class="item-controls">
                                 <a class="npc-control npc-edit" data-tooltip="Edit NPC"><i class="fas fa-edit"></i></a>
                                 <a class="npc-control npc-delete" data-tooltip="Delete NPC"><i
@@ -39,13 +38,13 @@
                             </div>
                         </li>
                         {{#if npc.itemList.length}}
-                            {{#each npc.itemList as |item index2|}}
-                                <li class="item flexrow npc-item-list" data-item-uuid="{{item.uuid}}"
-                                    data-index="{{index2}}">
+                            {{#each npc.itemList as |item itemindex|}}
+                                <li class="item flexrow npc-item-list" data-uuid="{{item.uuid}}"
+                                    data-index="{{itemindex}}" data-encounter-npc-index="{{npcindex}}" data-contained="true" data-encounterlist="true">
                                     <div class="resource-number-field"><input class="encounter-item-count" type="text"
                                             value="{{item.count}}" data-dtype="text" data-type="count" /></div>
 
-                                    <div class="item-image"><img src="{{item.img}}" data-tooltip="{{item.name}}" />
+                                    <div class="item-image"><img src="{{#if item.itemDiff.img}}{{item.itemDiff.img}}{{else}}{{item.img}}{{/if}}" data-tooltip="{{item.name}}" />
                                     </div>
 
                                     <div class="item-location encounter-item-location">
@@ -56,10 +55,10 @@
                                         </select>
                                     </div>
 
-                                    <div class="item-name text-trunc" title="{{item.uuid}}"><input
-                                            class="encounter-item-name" type="text" value="{{item.name}}"
-                                            data-dtype="text" data-type="name" /></div>
+                                    <div class="item-name text-trunc" title="{{item.uuid}}">{{#if item.itemDiff.name}}{{item.itemDiff.name}}{{else}}{{item.name}}{{/if}}</div>
                                     <div class="item-controls">
+                                        <a class="item-control item-edit" data-tooltip="Edit Item"><i
+                                                class="fas fa-edit"></i></a>
                                         <a class="npc-item-list-control encounter-item-delete"
                                             data-tooltip="Delete Item"><i class="fas fa-trash"></i></a>
                                     </div>

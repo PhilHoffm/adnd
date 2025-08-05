@@ -17,8 +17,9 @@
                 data-contained="true" data-id="{{subitem.id}}" data-index="{{index}}">
                 <div class="short-field"><input class="item-subitem-quantity" data-type="quantity" type="number"
                         value="{{subitem.quantity}}" data-dtype="Number" placeholder="1" /></div>
-                <div class="item-image"><img src="{{#if subitem.itemDiff.img}}{{subitem.itemDiff.img}}{{else}}{{subitem.img}}{{/if}}" data-tooltip="{{subitem.name}}" width="35"
-                        height="35" />
+                <div class="item-image"><img
+                        src="{{#if subitem.itemDiff.img}}{{subitem.itemDiff.img}}{{else}}{{subitem.img}}{{/if}}"
+                        data-tooltip="{{subitem.name}}" width="35" height="35" />
                 </div>
                 <div class="text-trunc" style="align-content: center;">
                     {{#if subitem.itemDiff.name}}{{subitem.itemDiff.name}}{{else}}{{subitem.name}}{{/if}}
