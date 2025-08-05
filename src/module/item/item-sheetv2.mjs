@@ -147,6 +147,7 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
      * @returns {Promise<void>}
      */
     async _onSubmitForm(formConfig, event) {
+        event.preventDefault();
         try {
             const form = event.currentTarget;
             const formData = new foundry.applications.ux.FormDataExtended(form).object;
@@ -177,11 +178,11 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
             }
 
             // Save the modified data
-            return await this.document.update(foundry.utils.flattenObject(data));
+            await this.document.update(foundry.utils.flattenObject(data));
         } catch (error) {
             console.error('Error submitting item form:', error);
             ui.notifications.error(`Error updating item: ${error.message}`);
-            return false;
+            return;
         }
     }
 
