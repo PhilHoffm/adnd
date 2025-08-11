@@ -157,4 +157,12 @@ article.journal-entry-page,
         // }
         // end image/text side by side
     }
+
+    section.journal-page-content blockquote {
+        border: 2px solid var(--ars_navy);
+        border-radius: 5px;
+        background-color: var(--ars_background_even);
+        padding-left: 1em;
+        color: var(--color-text-secondary);
+    }
 }
