@@ -490,7 +490,7 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
                     return;
                 }
                 if (index != undefined && item && isContained && !this.item.isOwned) {
-                    //TODO: create temporary item and allow editing
+                    // create temporary item and allow editing
                     // then capture the saved changes as diff
                     // then save the diff into itemList[index].itemDiff
                     const tempItem = await this._createTemporaryItem(item, index, li);
@@ -510,20 +510,6 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
                 const itemUuid = li.dataset.uuid;
                 const item = await fromUuid(itemUuid);
                 await item.removeFromContainer();
-            });
-        });
-
-        rootElement.querySelectorAll('.npc-refresh').forEach((btn) => {
-            btn.addEventListener('click', async (event) => {
-                const li = event.currentTarget.closest('.npc');
-                const npcId = li.dataset.id;
-                const index = li.dataset.index;
-                let npc = game.actors.get(npcId);
-                const bundle = foundry.utils.deepClone(this.document.system.npcList || []);
-                bundle[index].xp = parseInt(npc.system.xp.value);
-                bundle[index].name = npc.name;
-                bundle[index].img = npc.img;
-                this.document.update({ 'system.npcList': bundle });
             });
         });
 
@@ -600,10 +586,6 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
         rootElement.querySelectorAll('.class-subitem-cost').forEach((input) => {
             input.addEventListener('change', (event) => this._subItemAdjustment(event));
         });
-
-        // rootElement.querySelectorAll('.bundle-subitem-count').forEach((input) => {
-        //     input.addEventListener('change', (event) => this._subItemAdjustment(event));
-        // });
 
         rootElement.querySelectorAll('.item-subitem-quantity').forEach((input) => {
             input.addEventListener('change', (event) => this._subItemAdjustment(event));

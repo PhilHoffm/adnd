@@ -153,6 +153,26 @@ export class ARSItemEncounterSheetV2 extends ARSItemSheetV2 {
             input.addEventListener('change', (event) => this._npcListAdjustment(event));
         });
 
+        // img requires extra bit to edit
+        rootElement.querySelectorAll('.encounter-npc-img').forEach((img) => {
+            img.addEventListener('click', (event) => {
+                event.preventDefault();
+                const li = event.currentTarget.closest('li');
+                const index = li.dataset.index;
+
+                const fp = new foundry.applications.apps.FilePicker({
+                    type: 'image',
+                    current: event.target.src,
+                    callback: (path) => {
+                        const bundle = foundry.utils.deepClone(this.document.system.npcList || []);
+                        bundle[index].img = path;
+                        this.document.update({ 'system.npcList': bundle });
+                    },
+                });
+                return fp.browse();
+            });
+        });
+
         rootElement.querySelectorAll('.encounter-item-count, .encounter-item-location').forEach((input) => {
             input.addEventListener('change', (event) => this._npcListItemAdjustment(event));
         });
@@ -206,6 +226,20 @@ export class ARSItemEncounterSheetV2 extends ARSItemSheetV2 {
                         this._onDeleteItem(npcIndex, npcItemIndex);
                     }
                 }
+            });
+        });
+
+        rootElement.querySelectorAll('.npc-refresh').forEach((btn) => {
+            btn.addEventListener('click', async (event) => {
+                const li = event.currentTarget.closest('.npc');
+                const npcId = li.dataset.id;
+                const index = li.dataset.index;
+                let npc = game.actors.get(npcId);
+                const bundle = foundry.utils.deepClone(this.document.system.npcList || []);
+                bundle[index].xp = parseInt(npc.system.xp.value);
+                bundle[index].name = npc.name;
+                bundle[index].img = npc.img;
+                this.document.update({ 'system.npcList': bundle });
             });
         });
     }
@@ -263,6 +297,7 @@ export class ARSItemEncounterSheetV2 extends ARSItemSheetV2 {
      * @param {Event} event
      */
     _npcListAdjustment(event) {
+        console.log('_npcListAdjustment', { event });
         const li = event.currentTarget.closest('li');
         const index = li.dataset.index;
         // const type = li.dataset.type;

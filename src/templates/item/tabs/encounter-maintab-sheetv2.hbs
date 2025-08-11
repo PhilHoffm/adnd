@@ -28,7 +28,8 @@
                             data-id="{{npc.id}}" data-uuid="{{npc.uuid}}" data-index="{{npcindex}}">
                             <div class="resource-number-field"><input class="encounter-npc-count" type="text"
                                     value="{{npc.count}}" data-dtype="text" data-type="count" /></div>
-                            <div class="item-image"><img src="{{npc.img}}" data-tooltip="{{npc.name}}" /></div>
+                            <div class="item-image"><img class="encounter-npc-img" src="{{npc.img}}"
+                                    data-tooltip="{{npc.name}}" data-type="img"  /></div>
                             <div class="item-name text-trunc" title="{{npc.uuid}}"><input class="encounter-npc-name"
                                     type="text" value="{{npc.name}}" data-dtype="text" data-type="name" /></div>
                             <div class="item-controls">
@@ -40,11 +41,14 @@
                         {{#if npc.itemList.length}}
                             {{#each npc.itemList as |item itemindex|}}
                                 <li class="item flexrow npc-item-list" data-uuid="{{item.uuid}}"
-                                    data-index="{{itemindex}}" data-encounter-npc-index="{{npcindex}}" data-contained="true" data-encounterlist="true">
+                                    data-index="{{itemindex}}" data-encounter-npc-index="{{npcindex}}"
+                                    data-contained="true" data-encounterlist="true">
                                     <div class="resource-number-field"><input class="encounter-item-count" type="text"
                                             value="{{item.count}}" data-dtype="text" data-type="count" /></div>
 
-                                    <div class="item-image"><img src="{{#if item.itemDiff.img}}{{item.itemDiff.img}}{{else}}{{item.img}}{{/if}}" data-tooltip="{{item.name}}" />
+                                    <div class="item-image"><img
+                                            src="{{#if item.itemDiff.img}}{{item.itemDiff.img}}{{else}}{{item.img}}{{/if}}"
+                                            data-tooltip="{{item.name}}" />
                                     </div>
 
                                     <div class="item-location encounter-item-location">
@@ -55,7 +59,9 @@
                                         </select>
                                     </div>
 
-                                    <div class="item-name text-trunc" title="{{item.uuid}}">{{#if item.itemDiff.name}}{{item.itemDiff.name}}{{else}}{{item.name}}{{/if}}</div>
+                                    <div class="item-name text-trunc" title="{{item.uuid}}">
+                                        {{#if item.itemDiff.name}}{{item.itemDiff.name}}{{else}}{{item.name}}{{/if}}
+                                    </div>
                                     <div class="item-controls">
                                         <a class="item-control item-edit" data-tooltip="Edit Item"><i
                                                 class="fas fa-edit"></i></a>
