@@ -7817,6 +7817,14 @@ article.journal-entry-page .editor-content a.loadscene-link i,
 .editor .editor-content a.loadscene-link i {
   color: var(--ars_cyan);
 }
+article.journal-entry-page section.journal-page-content blockquote,
+.editor section.journal-page-content blockquote {
+  border: 2px solid var(--ars_navy);
+  border-radius: 5px;
+  background-color: var(--ars_background_even);
+  padding-left: 1em;
+  color: var(--color-text-secondary);
+}
 
 #sidebar.app,
 .app.tab.sidebar-tab.sidebar-popout {
