@@ -29,6 +29,7 @@ import { ARSSettingsCombat } from './apps/settings-combat.js';
 import { ARSSettingsMisc } from './apps/settings-misc.js';
 import { SocketManager } from './sockets.js';
 import * as utilitiesManager from './utilities.js';
+import * as dataUtilities from './utilities/data.mjs';
 
 export const registerSystemSettings = function () {
     //@override Left-Click Deselection
@@ -235,6 +236,20 @@ export const registerSystemSettings = function () {
         onChange: (optionNegativeHP) => (CONFIG.ARS.settings.optionNegativeHP = optionNegativeHP),
     });
 
+    //const extraDamageTypes = game.settings.get("ars", "extraDamageTypes");
+    game.settings.register('ars', 'extraDamageTypes', {
+        name: 'SETTINGS.extraDamageTypes',
+        hint: 'SETTINGS.extraDamageTypesTT',
+        scope: 'world',
+        config: false,
+        default: 'normal-fire, hot-fire, magical-fire',
+        restricted: true,
+        type: String,
+        onChange: (extraDamageTypes) => {
+            // merge base and custom damageTypes
+            dataUtilities.setWeaponDamageTypes(extraDamageTypes);
+        },
+    });
     //const useAutoHitFailDice = game.settings.get("ars", "useAutoHitFailDice");
     game.settings.register('ars', 'useAutoHitFailDice', {
         name: 'SETTINGS.useAutoHitFailDice',

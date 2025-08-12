@@ -27,6 +27,7 @@ import { SocketManager } from './sockets.js';
 import { Enrichers } from './text-enrichers.js';
 import { ReminderManagerApp } from './desktop/reminders.mjs';
 import * as canvasUtilities from './utilities/canvas.mjs';
+import * as dataUtilities from './utilities/data.mjs';
 
 /**
  * Initializes and registers various Foundry VTT hooks for the Advanced Roleplay System (ARS).
@@ -165,6 +166,8 @@ export default function () {
         document.body.classList.toggle('psionics-enabled-v1', usePsionicsV1);
         document.body.classList.toggle('experimental-enabled', useExperimental);
         // addTradeButton();
+
+        dataUtilities.setWeaponDamageTypes(game.settings.get('ars', 'extraDamageTypes'));
     });
 
     Hooks.on('getSceneControlButtons', (buttons) => {
@@ -179,7 +182,9 @@ export default function () {
                     title: 'ARS.reminders.title',
                     toolclip: {
                         heading: 'ARS.reminders.title',
-                        items: foundry.applications.ui.SceneControls.buildToolclipItems([{ paragraph: 'ARS.reminders.details' }]),
+                        items: foundry.applications.ui.SceneControls.buildToolclipItems([
+                            { paragraph: 'ARS.reminders.details' },
+                        ]),
                     },
                     icon: 'fas fa-clock', // FontAwesome clock icon
                     button: true,
@@ -193,7 +198,9 @@ export default function () {
                     title: 'ARS.party.titleControl',
                     toolclip: {
                         heading: 'ARS.party.titleControl',
-                        items: foundry.applications.ui.SceneControls.buildToolclipItems([{ paragraph: 'ARS.party.descriptionControl' }]),
+                        items: foundry.applications.ui.SceneControls.buildToolclipItems([
+                            { paragraph: 'ARS.party.descriptionControl' },
+                        ]),
                     },
                     icon: 'fas fa-users',
                     button: true,
@@ -393,7 +400,7 @@ export default function () {
      * capture command line options
      * /award
      * /loadscene id
-     * 
+     *
      */
     Hooks.on('chatMessage', (app, message, data) => {
         // ......applications.Award.chatMessage(message)

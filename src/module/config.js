@@ -448,7 +448,9 @@ ARS.weaponTypes = {
     ranged: 'ARS.weaponTypes.ranged',
     thrown: 'ARS.weaponTypes.thrown',
 };
-ARS.weaponDamageTypes = {
+ARS.weaponDamageTypes = {};
+
+ARS.baseWeaponDamageTypes = {
     slashing: 'ARS.damageTypes.slashing',
     piercing: 'ARS.damageTypes.piercing',
     bludgeoning: 'ARS.damageTypes.bludgeoning',

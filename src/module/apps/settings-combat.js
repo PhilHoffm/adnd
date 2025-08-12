@@ -41,6 +41,7 @@ export class ARSSettingsCombat extends FormApplication {
             autoDamage: await game.settings.get('ars', 'autoDamage'),
             autoCheck: await game.settings.get('ars', 'autoCheck'),
             weaponVarmor: await game.settings.get('ars', 'weaponVarmor'),
+            extraDamageTypes: await game.settings.get('ars', 'extraDamageTypes'),
 
             ctShowOnlyVisible: await game.settings.get('ars', 'ctShowOnlyVisible'),
         });

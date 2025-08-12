@@ -171,3 +171,52 @@ export async function ConvertOldActionsManually() {
     }
     ui.notifications.info(`...DONE`, { permanent: true });
 }
+
+/**
+ * Sets the weapon damage types configuration by merging base damage types with additional custom types.
+ *
+ * This function processes a comma-separated string of damage types and creates key-value pairs
+ * where both the key and value are the trimmed damage type name. These are then merged with
+ * the base weapon damage types to create the final configuration.
+ *
+ * @function setWeaponDamageTypes
+ * @param {string} extraDamageTypes - Comma-separated string of additional damage types to add
+ *                                   (e.g., "normal-fire,hot-fire,magical-fire")
+ *
+ * @example
+ * // Add custom damage types to the system
+ * setWeaponDamageTypes("holy-fire,dark-ice,void-energy");
+ *
+ * // Results in CONFIG.ARS.weaponDamageTypes containing:
+ * // {
+ * //   "slashing": "ARS.damageTypes.slashing",     // from base types
+ * //   "piercing": "ARS.damageTypes.piercing",     // from base types
+ * //   "holy-fire": "holy-fire",                   // from extraDamageTypes
+ * //   "dark-ice": "dark-ice",                     // from extraDamageTypes
+ * //   "void-energy": "void-energy"                // from extraDamageTypes
+ * // }
+ *
+ * @example
+ * // Handle empty or whitespace-heavy input
+ * setWeaponDamageTypes("  fire-bolt  ,  ice-shard  ");
+ * // Creates: { "fire-bolt": "fire-bolt", "ice-shard": "ice-shard" }
+ *
+ * @since v14
+ * @see {@link CONFIG.ARS.baseWeaponDamageTypes} The base damage types that are always included
+ * @see {@link CONFIG.ARS.weaponDamageTypes} The final merged damage types configuration
+ */
+export function setWeaponDamageTypes(extraDamageTypes) {
+    const addTheseTypes = extraDamageTypes.split(',').reduce((acc, type) => {
+        const trimmedType = type.trim();
+        if (trimmedType && trimmedType !== '') {
+            acc[trimmedType] = trimmedType.charAt(0).toUpperCase() + trimmedType.slice(1);
+        }
+        return acc;
+    }, {});
+
+    // Only merge if addTheseTypes has properties
+    CONFIG.ARS.weaponDamageTypes =
+        Object.keys(addTheseTypes).length > 0
+            ? { ...CONFIG.ARS.baseWeaponDamageTypes, ...addTheseTypes }
+            : { ...CONFIG.ARS.baseWeaponDamageTypes };
+}

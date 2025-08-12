@@ -1166,6 +1166,8 @@
         "ctShowOnlyVisibleTT": "Player can only see tokens in Combat Tracker that can be seen with their character in scene.",
         "debugMode": "Log: Debug Mode",
         "debugModeTT": "Additional console log output, view using F12.",
+        "extraDamageTypes": "Custom Damage Types",
+        "extraDamageTypesTT":"Comma-separated list of additional damage types (e.g. holy, sun, ray)",
         "encumbranceIncludeCoin": "Encumbrace: Coin Weight",
         "encumbranceIncludeCoinTT": "Include coins in calculation of actor encumbrance values",
         "floatingHudAllowPlayer": "HUD: Enable",

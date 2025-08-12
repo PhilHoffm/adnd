@@ -461,7 +461,10 @@ export class ARSDamage {
      * @param {Array} array of actors to send the message to privately
      */
     async sendDamageChatCard(hpDifference, options = { flavor: '', whisperActors: undefined, showRolls: true }) {
-        const damageTypeLocalized = this.isDamage ? game.i18n.localize('ARS.damageTypes.' + this.damagetype) : '';
+        let damageTypeLocalized = this.isDamage ? game.i18n.localize('ARS.damageTypes.' + this.damagetype) : '';
+        if (damageTypeLocalized.startsWith('ARS.damageTypes.')) {
+            damageTypeLocalized = this.damagetype.toUpperCase();
+        }
         const whisperActors = options.whisperActors;
         let flavor = options.flavor;
         let showRolls = options.showRolls;
