@@ -10,6 +10,7 @@ import { manageActionGroups, manageActions, toggleActionView, onDragActionStart,
 import * as debug from '../debug.js';
 import { ARSItem } from './item.js';
 import * as dialogManager from '../dialog.js';
+import { HelperUtils } from '../utilities/helperutils.mjs';
 import { ARSItemSheetV2 } from './item-sheetv2.mjs';
 
 export class ARSItemEncounterSheetV2 extends ARSItemSheetV2 {
@@ -192,17 +193,25 @@ export class ARSItemEncounterSheetV2 extends ARSItemSheetV2 {
                 const li = event.currentTarget.closest('.npc');
                 const npcId = li.dataset.id;
                 const packName = li.dataset.pack;
+                const npcIndex = li.dataset.index;
                 let npc;
-                if (packName) {
-                    npc = await game.packs.get(packName).getDocument(npcId);
-                } else {
-                    npc = game.actors.get(npcId);
+                try {
+                    if (packName) {
+                        const pack = game.packs.get(packName);
+                        npc = pack ? await pack.getDocument(npcId) : null;
+                    } else {
+                        npc = game.actors.get(npcId);
+                    }
+                } catch (err) {
+                    console.error('ARSItemEncounterSheetV2: Error resolving NPC for edit', err);
                 }
-                if (npc) {
-                    npc.sheet.render(true);
-                } else {
-                    ui.notifications.error(`Unable to find NPC record ${packName ? packName + '.' : ''}${npcId}`);
+
+                if (!npc) {
+                    return ui.notifications.error(`Unable to find NPC record ${packName ? packName + '.' : ''}${npcId}`);
                 }
+
+                // Open a temporary NPC sheet and capture a diff on close, mirroring _createTemporaryItem flow
+                await this._createTemporaryNPC(npc, npcIndex, li);
             });
         });
 
@@ -328,5 +337,94 @@ export class ARSItemEncounterSheetV2 extends ARSItemSheetV2 {
             npc.itemList[itemIndex][type] = value;
             this.document.update({ 'system.npcList': npcList });
         }
+    }
+
+    /**
+     * Create a temporary NPC for editing and hook sheet close to capture a diff
+     * @param {Actor} sourceActor - The source NPC actor
+     * @param {string|number} npcIndex - Index in system.npcList
+     * @param {HTMLElement} li - The list element for the NPC
+     */
+    async _createTemporaryNPC(sourceActor, npcIndex, li) {
+        const npcList = foundry.utils.deepClone(this.document.system.npcList || []);
+        const npc = npcList[npcIndex];
+
+        // Prepare data for a short-lived world actor so its sheet can update safely
+        const tempActorData = foundry.utils.deepClone(sourceActor.toObject());
+        delete tempActorData._id; // ensure new ID
+        tempActorData.flags = tempActorData.flags || {};
+        tempActorData.flags.ars = tempActorData.flags.ars || {};
+        tempActorData.flags.ars.tempEncounterEdit = true;
+
+        // Apply any existing modifications from the diff
+        if (Object.keys(npc.npcDiff).length > 0) {
+            foundry.utils.mergeObject(tempActorData, npc.npcDiff);
+        }
+        let tempActor;
+        try {
+            tempActor = await Actor.create(tempActorData, { renderSheet: false });
+        } catch (createErr) {
+            console.warn('ARSItemEncounterSheetV2: Actor.create failed', createErr);
+        }
+
+        const sheet = tempActor.sheet;
+        if (!sheet) {
+            console.warn('ARSItemEncounterSheetV2: Temporary NPC sheet not available');
+            if (!tempActor.isTemporary) {
+                try {
+                    await tempActor.delete();
+                } catch (e) {
+                    /* ignore */
+                }
+            }
+            return;
+        }
+
+        // Override the close method to clean up
+        const originalClose = sheet.close;
+        sheet.close = async function (options = {}) {
+            // Capture final state before closing
+            if (!options.skipDiffCapture) {
+                await this._captureNPCDiff(tempActor, sourceActor, npcIndex, li);
+            }
+            // return await originalClose.call(tempItem.sheet, options);
+            await originalClose.call(sheet, options);
+            await tempActor.delete();
+        }.bind(this);
+
+        sheet.render(true);
+    }
+
+    /**
+     * Capture changes made to the temporary NPC as a diff and store on the encounter
+     * @param {Actor} tempActor - The modified temporary NPC
+     * @param {Actor} sourceActor - The original NPC
+     * @param {string|number} npcIndex - Index in system.npcList
+     * @param {HTMLElement} li - The list element for the NPC
+     */
+    async _captureNPCDiff(tempActor, sourceActor, npcIndex, li) {
+        // Compute a minimal diff focused on fields we reasonably want to override in an encounter
+        const npcDiff = HelperUtils.diffItems(sourceActor, tempActor) ?? {};
+
+        // If nothing changed, clear any existing diff and return
+        const npcList = foundry.utils.deepClone(this.document.system.npcList || []);
+        const idx = Number(npcIndex);
+        if (!npcList[idx]) return;
+
+        if (!npcDiff || Object.keys(npcDiff).length === 0) {
+            if (npcList[idx].npcDiff) {
+                delete npcList[idx].npcDiff;
+                await this.item.update({ 'system.npcList': npcList });
+            }
+            return;
+        }
+
+        // delete npcDiff?.items;  // Remove items (we use Encounter/Synthetic to deal with)
+        delete npcDiff?._id; // Remove _id if present
+        delete npcDiff?._stats; // Remove _stats if present
+        delete npcDiff?.flags?.ars?.tempEncounterEdit;
+
+        npcList[idx].npcDiff = npcDiff;
+        await this.item.update({ 'system.npcList': npcList });
     }
 }

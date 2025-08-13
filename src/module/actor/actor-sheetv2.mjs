@@ -107,16 +107,6 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
     };
 
     /**
-     * Handles form submission for the sheet.
-     * @param {object} formConfig - The form configuration
-     * @param {Event} event - The submit event
-     * @returns {Promise<void>}
-     */
-    async _onSubmitForm(formConfig, event) {
-        await super._onSubmitForm(formConfig, event);
-    }
-
-    /**
      * Prepares tab configuration, removing tabs based on actor type and state.
      * @param {string} group
      * @returns {object}
@@ -181,6 +171,9 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
     }
 
     get title() {
+        if (this.actor?.flags?.ars?.tempEncounterEdit) {
+            return `${utilitiesManager.capitalize(this.actor.type)}: <Encounter Edit> ${this.actor.name}`;
+        }
         return `${utilitiesManager.capitalize(this.actor.type)}: ${this.actor.name}`;
     }
 

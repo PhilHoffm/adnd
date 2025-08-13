@@ -37,6 +37,9 @@ export async function encounterDrop(item, dropData) {
             if (actor) {
                 if (actor.inCompendium) {
                     const actorData = game.actors.fromCompendium(actor);
+                    if (Object.keys(npcr.npcDiff).length > 0) {
+                        foundry.utils.mergeObject(actorData, npcr.npcDiff);
+                    }
                     // create local actor, use same id so we can use it instead if we drop this again
                     actor = await Actor.implementation.create({ ...actorData, id: npcr.id, _id: npcr.id }, { keepId: true });
 
@@ -80,16 +83,20 @@ export async function encounterDrop(item, dropData) {
                 for (let pos of currentNpcPositions) {
                     const tokenData = await actor.getTokenDocument({ x: pos.x, y: pos.y, hidden: isAltActive() });
                     const tokenObject = tokenData.toObject();
-                    tokenObject.name = npcr.name || tokenObject.name; // Use provided name or default
-                    tokenObject.texture.src = npcr.img || tokenObject.img; // Use provided image or default
+                    tokenObject.name = npcr.npcDiff.name || tokenObject.name; // Use provided name or default
+                    tokenObject.texture.src = npcr.npcDiff.img || tokenObject.img; // Use provided image or default
                     tokenDataArray.push(tokenObject); // Convert to plain object for document creation
                 }
 
                 // Create Token Documents
                 const tokens = await scene.createEmbeddedDocuments('Token', tokenDataArray);
-                if (npcr.itemList.length) {
-                    for (let token of tokens) {
-                        // have to do this for each token so we can generate formula for item count
+                for (let token of tokens) {
+                    // apply diffs to actor if it exists
+                    if (Object.keys(npcr.npcDiff).length > 0) {
+                        await token.actor.update(npcr.npcDiff);
+                    }
+                    // have to do this for each token so we can generate formula for item count
+                    if (npcr.itemList.length) {
                         const itemDocuments = await token.actor.createEmbeddedDocuments(
                             'Item',
                             await Promise.all(
@@ -106,8 +113,8 @@ export async function encounterDrop(item, dropData) {
                                 })
                             )
                         );
-                        // console.log('encounter.js EncounterDrop() itemDocuments', itemDocuments);
                     }
+                    // console.log('encounter.js EncounterDrop() itemDocuments', itemDocuments);
                 }
             }
         }

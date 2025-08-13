@@ -27,11 +27,12 @@
                         <li class="item npc flexrow" {{#if npc.pack}}data-pack="{{npc.pack}}" {{/if}}
                             data-id="{{npc.id}}" data-uuid="{{npc.uuid}}" data-index="{{npcindex}}">
                             <div class="resource-number-field"><input class="encounter-npc-count" type="text"
-                                    value="{{npc.count}}" data-dtype="text" data-type="count" /placeholder="e.g. 5 or 1d6+3"></div>
-                            <div class="item-image"><img class="encounter-npc-img" src="{{npc.img}}"
-                                    data-tooltip="{{npc.name}}" data-type="img"  /></div>
-                            <div class="item-name text-trunc" title="{{npc.uuid}}"><input class="encounter-npc-name"
-                                    type="text" value="{{npc.name}}" data-dtype="text" data-type="name" placeholder="e.g. Orc Leader"/></div>
+                                    value="{{npc.count}}" data-dtype="text" data-type="count"
+                                    placeholder="e.g. 5 or 1d6+3"></div>
+                            <div class="item-image"><img class="encounter-npc-img-temp" src="{{#if npc.npcDiff.img}}{{npc.npcDiff.img}}{{else}}{{npc.img}}{{/if}}"
+                                    data-tooltip="{{npc.name}}"  /></div>
+                            <div class="item-name text-trunc" title="{{npc.uuid}}">
+                                {{#if npc.npcDiff.name}}{{npc.npcDiff.name}}{{else}}{{npc.name}}{{/if}}</div>
                             <div class="item-controls">
                                 <a class="npc-control npc-edit" data-tooltip="Edit NPC"><i class="fas fa-edit"></i></a>
                                 <a class="npc-control npc-delete" data-tooltip="Delete NPC"><i
@@ -44,7 +45,8 @@
                                     data-index="{{itemindex}}" data-encounter-npc-index="{{npcindex}}"
                                     data-contained="true" data-encounterlist="true">
                                     <div class="resource-number-field"><input class="encounter-item-count" type="text"
-                                            value="{{item.count}}" data-dtype="text" data-type="count" placeholder="e.g. 1 or 1d6+3"/></div>
+                                            value="{{item.count}}" data-dtype="text" data-type="count"
+                                            placeholder="e.g. 1 or 1d6+3" /></div>
 
                                     <div class="item-image"><img
                                             src="{{#if item.itemDiff.img}}{{item.itemDiff.img}}{{else}}{{item.img}}{{/if}}"

@@ -20,6 +20,7 @@ export default class ARSItemEncounter extends itemDataSchema {
                     pack: new fields.StringField({ nullable: true }),
                     hp: new fields.NumberField({ integer: true, default: 0 }),
                     xp: new fields.StringField({ initial: '0', default: '0' }),
+                    npcDiff: new fields.ObjectField(),
                     itemList: new fields.ArrayField(
                         new fields.SchemaField({
                             uuid: new fields.StringField({ required: true }),
