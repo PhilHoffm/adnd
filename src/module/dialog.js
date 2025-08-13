@@ -786,7 +786,7 @@ export async function getActionGroupDetails(actionGroup, title = 'Edit Action Gr
         <form>
           <div class="form-group">
             <label for="actionGroupName">Name:</label>
-            <input type="text" id="actionGroupName" name="actionGroupName" value="${actionGroup.name}">
+            <input type="text" id="actionGroupName" name="actionGroupName" value="${actionGroup.name}" placeholder="e.g. Action Group Name" />
           </div>
         </form>
       `;

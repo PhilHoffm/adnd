@@ -25,11 +25,11 @@
 
             </div>
             <div class="type-ac">
-                <input name="system.protection.ac" type="text" value="{{system.protection.ac}}" data-dtype="Number" />
+                <input name="system.protection.ac" type="text" value="{{system.protection.ac}}" data-dtype="Number" placeholder="e.g. 5"/>
             </div>
             <div class="type-mod">
                 <input name="system.protection.modifier" type="text" value="{{system.protection.modifier}}"
-                    data-dtype="Number" />
+                    data-dtype="Number" placeholder="e.g. 2"/>
             </div>
             {{#if (or (eq @root.config.settings.systemVariant '1') (eq @root.config.settings.systemVariant '0'))}}
                 <div class="type-bulk">
@@ -42,11 +42,11 @@
             {{#if @root.config.settings.useArmorDamage}}
                 <div class="type-dmgpoints-max">
                     <input name="system.protection.points.max" type="text" value="{{system.protection.points.max}}"
-                        data-dtype="Number" />
+                        data-dtype="Number" placeholder="e.g. 10" />
                 </div>
                 <div class="type-dmgpoints-value">
                     <input name="system.protection.points.value" type="text" value="{{system.protection.points.value}}"
-                        data-dtype="Number" />
+                        data-dtype="Number" placeholder="e.g. 5" />
                 </div>
             {{/if}}
         </li>

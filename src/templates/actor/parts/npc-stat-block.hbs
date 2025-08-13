@@ -13,17 +13,20 @@
                         <tr>
                             <td data-tooltip="Specific numeric AC value used">
                                 <input type="text" name="system.attributes.ac.value"
-                                    value="{{system.attributes.ac.value}}" data-dtype="Number" />
+                                    value="{{system.attributes.ac.value}}" data-dtype="Number" placeholder="e.g. 10" />
                             </td>
 
                             {{!-- ascending ac - computed --}}
                             {{#if @root.config.settings.useAscendingAC}}
-                            <td data-tooltip="Computed Ascending AC">
-                                <input type="text" disabled="disabled" readonly name="{{math 20 "-"system.attributes.ac.value}}" value="{{math 20 "-"system.attributes.ac.value}}" data-dtype="Number" />
-                            </td>
+                                <td data-tooltip="Computed Ascending AC">
+                                    <input type="text" disabled="disabled" readonly
+                                        name="{{math 20 "-"system.attributes.ac.value}}"
+                                        value="{{math 20 "-"system.attributes.ac.value}}" data-dtype="Number" />
+                                </td>
                             {{/if}}
                             <td data-tooltip="Notes on AC variances">
-                                <input type="text" name="system.acNote" value="{{system.acNote}}" data-dtype="text" />
+                                <input type="text" name="system.acNote" value="{{system.acNote}}" data-dtype="text"
+                                    placeholder="e.g. Chainmail, shield and dexterity" />
                             </td>
                         </tr>
                     </table>
@@ -34,7 +37,7 @@
                     <label class="resource-label">{{ localize 'ARS.movement' }}</label>
                 </td>
                 <td class="npc-data-input">
-                    <input name="system.movement" type="text" value="{{system.movement}}" />
+                    <input name="system.movement" type="text" value="{{system.movement}}" placeholder="e.g. 12" />
                 </td>
             </tr>
 
@@ -46,10 +49,12 @@
                     <table style="border: none;padding: 0px;margin: 0px;">
                         <tr>
                             <td data-tooltip="Specific HD value">
-                                <input name="system.hitdice" type="text" value="{{system.hitdice}}" />
+                                <input name="system.hitdice" type="text" value="{{system.hitdice}}"
+                                    placeholder="e.g. 1" />
                             </td>
                             <td data-tooltip="Notes on HD variances">
-                                <input name="system.hitdiceNotes" type="text" value="{{system.hitdiceNotes}}" />
+                                <input name="system.hitdiceNotes" type="text" value="{{system.hitdiceNotes}}"
+                                    placeholder="e.g. Notes on HD variances" />
                             </td>
                         </tr>
                     </table>
@@ -72,7 +77,8 @@
                             class="resource-label">{{ localize 'ARS.hpCalculation' }}</label>
                     </td>
                     <td class="npc-data-input">
-                        <input name="system.hpCalculation" type="text" value="{{system.hpCalculation}}" />
+                        <input name="system.hpCalculation" type="text" value="{{system.hpCalculation}}"
+                            placeholder="e.g. 1d8+2" />
                     </td>
                 </tr>
 
@@ -101,7 +107,7 @@
                 <td class="npc-data-input">
                     {{#if (eq @root.config.settings.systemVariant '2')}}
                         <input name="system.attributes.thaco.value" type="text"
-                            value="{{system.attributes.thaco.value}}" data-dtype="Number" />
+                            value="{{system.attributes.thaco.value}}" data-dtype="Number" placeholder="e.g. 20" />
                     {{else}}
                         <div class="class-attack-matrix-select">
                             <select name="system.matrixTable">
@@ -140,7 +146,8 @@
                     <label for="system.numberAttacks" class="resource-label">{{ localize 'ARS.numberAttacks' }}</label>
                 </td>
                 <td class="npc-data-input">
-                    <input name="system.numberAttacks" type="text" value="{{system.numberAttacks}}" />
+                    <input name="system.numberAttacks" type="text" value="{{system.numberAttacks}}"
+                        placeholder="e.g. 2/1 or by weapon" />
                 </td>
             </tr>
 
@@ -149,7 +156,7 @@
                     <label for="system.damage" class="resource-label">{{ localize 'ARS.damage' }}</label>
                 </td>
                 <td class="npc-data-input">
-                    <input name="system.damage" type="text" value="{{system.damage}}" />
+                    <input name="system.damage" type="text" value="{{system.damage}}" placeholder="e.g. 1d6" />
                 </td>
             </tr>
 
@@ -159,7 +166,8 @@
                         class="resource-label">{{ localize 'ARS.specialAttacks' }}</label>
                 </td>
                 <td class="npc-data-input">
-                    <input name="system.specialAttacks" type="text" value="{{system.specialAttacks}}" />
+                    <input name="system.specialAttacks" type="text" value="{{system.specialAttacks}}"
+                        placeholder="e.g. Spellcasting, Backstab" />
                 </td>
             </tr>
 
@@ -169,7 +177,8 @@
                         class="resource-label">{{ localize 'ARS.specialDefenses' }}</label>
                 </td>
                 <td class="npc-data-input">
-                    <input name="system.specialDefenses" type="text" value="{{system.specialDefenses}}" />
+                    <input name="system.specialDefenses" type="text" value="{{system.specialDefenses}}"
+                        placeholder="e.g. infravision, magic resist, stealth" />
                 </td>
             </tr>
 
@@ -178,7 +187,7 @@
                     <label for="system.magicresist" class="resource-label">{{ localize 'ARS.magicresist'}}</label>
                 </td>
                 <td class="npc-data-input">
-                    <input name="system.magicresist" type="text" value="{{system.magicresist}}" />
+                    <input name="system.magicresist" type="text" value="{{system.magicresist}}" placeholder="e.g. 5%" />
                 </td>
             </tr>
 
@@ -220,7 +229,8 @@
                     <label class="resource-label" data-tooltip="ARS.typedescription">{{ localize 'ARS.type' }}</label>
                 </td>
                 <td class="npc-data-input">
-                    <input type="text" name="system.details.type" value="{{system.details.type}}" />
+                    <input type="text" name="system.details.type" value="{{system.details.type}}"
+                        placeholder="e.g. Humanoid" />
                 </td>
             </tr>
 
@@ -229,7 +239,7 @@
                     <label for="system.morale" class="resource-label">{{ localize 'ARS.morale' }}</label>
                 </td>
                 <td class="npc-data-input">
-                    <input name="system.morale" type="text" value="{{system.morale}}" />
+                    <input name="system.morale" type="text" value="{{system.morale}}" placeholder="e.g. 18 (elite)" />
                 </td>
             </tr>
 
@@ -238,7 +248,8 @@
                     <label for="system.xp.value" class="resource-label">{{ localize 'ARS.xp' }}</label>
                 </td>
                 <td class="npc-data-input">
-                    <input name="system.xp.value" type="text" value="{{system.xp.value}}" data-dtype="String" />
+                    <input name="system.xp.value" type="text" value="{{system.xp.value}}" data-dtype="String"
+                        placeholder="e.g. 35" />
                 </td>
             </tr>
 
@@ -247,7 +258,8 @@
                     <label class="resource-label">{{ localize 'ARS.numberAppearing' }}</label>
                 </td>
                 <td class="npc-data-input">
-                    <input type="text" name="system.numberAppearing" value="{{system.numberAppearing}}" />
+                    <input type="text" name="system.numberAppearing" value="{{system.numberAppearing}}"
+                        placeholder="e.g. 3d10+10" />
                 </td>
             </tr>
 
@@ -257,7 +269,7 @@
                         <label class="resource-label">{{ localize 'ARS.inlair' }}</label>
                     </td>
                     <td class="npc-data-input">
-                        <input type="text" name="system.inlair" value="{{system.inlair}}" />
+                        <input type="text" name="system.inlair" value="{{system.inlair}}" placeholder="e.g. 20%" />
                     </td>
                 </tr>
             {{/unless}}
@@ -267,7 +279,7 @@
                     <label class="resource-label">{{ localize 'ARS.climate' }}</label>
                 </td>
                 <td class="npc-data-input">
-                    <input type="text" name="system.climate" value="{{system.climate}}" />
+                    <input type="text" name="system.climate" value="{{system.climate}}" placeholder="e.g. Temperate" />
                 </td>
             </tr>
 
@@ -276,7 +288,8 @@
                     <label class="resource-label">{{ localize 'ARS.frequency' }}</label>
                 </td>
                 <td class="npc-data-input">
-                    <input type="text" name="system.frequency" value="{{system.frequency}}" />
+                    <input type="text" name="system.frequency" value="{{system.frequency}}"
+                        placeholder="e.g. Uncommon" />
                 </td>
             </tr>
 
@@ -286,7 +299,8 @@
                         <label class="resource-label">{{ localize 'ARS.organization' }}</label>
                     </td>
                     <td class="npc-data-input">
-                        <input type="text" name="system.organization" value="{{system.organization}}" />
+                        <input type="text" name="system.organization" value="{{system.organization}}"
+                            placeholder="e.g. Clan, Tribe" />
                     </td>
                 </tr>
 
@@ -295,7 +309,7 @@
                         <label class="resource-label">{{ localize 'ARS.diet' }}</label>
                     </td>
                     <td class="npc-data-input">
-                        <input type="text" name="system.diet" value="{{system.diet}}" />
+                        <input type="text" name="system.diet" value="{{system.diet}}" placeholder="e.g. Omnivore" />
                     </td>
                 </tr>
 
@@ -304,7 +318,8 @@
                         <label class="resource-label">{{ localize 'ARS.activity' }}</label>
                     </td>
                     <td class="npc-data-input">
-                        <input type="text" name="system.activity" value="{{system.activity}}" />
+                        <input type="text" name="system.activity" value="{{system.activity}}"
+                            placeholder="e.g. Day, Night" />
                     </td>
                 </tr>
             {{/if}}
@@ -314,7 +329,8 @@
                     <label class="resource-label">{{ localize 'ARS.intelligence' }}</label>
                 </td>
                 <td class="npc-data-input">
-                    <input type="text" name="system.intelligence" value="{{system.intelligence}}" />
+                    <input type="text" name="system.intelligence" value="{{system.intelligence}}"
+                        placeholder="e.g. 12 (average)" />
                 </td>
             </tr>
 
@@ -323,7 +339,8 @@
                     <label class="resource-label">{{ localize 'ARS.treasureType' }}</label>
                 </td>
                 <td class="npc-data-input">
-                    <input type="text" name="system.treasureType" value="{{system.treasureType}}" />
+                    <input type="text" name="system.treasureType" value="{{system.treasureType}}"
+                        placeholder="e.g. Ax2" />
                 </td>
             </tr>
 
@@ -332,7 +349,8 @@
                     <label class="resource-label">{{ localize 'ARS.source' }}</label>
                 </td>
                 <td class="npc-data-input">
-                    <input type="text" name="system.details.source" value="{{system.details.source}}" />
+                    <input type="text" name="system.details.source" value="{{system.details.source}}"
+                        placeholder="e.g. Monstrous Manual" />
                 </td>
             </tr>
 

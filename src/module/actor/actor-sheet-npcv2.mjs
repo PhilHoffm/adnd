@@ -474,13 +474,13 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
             <div>
                 <label for="arcaneSpells"><strong>Arcane Spells</strong></label>
                 <input type="text" name="arcaneSpells" id="arcaneSpells" style="width: 100%" 
-                       placeholder="spell name, another spell, third spell (x2)"/>
+                       placeholder="e.g. light, web, invisibility (x2)"/>
                 <small>Enter comma-separated spell names. Use (x2) or x2 for duplicates.</small>
             </div>
             <div>
                 <label for="divineSpells"><strong>Divine Spells</strong></label>
                 <input type="text" name="divineSpells" id="divineSpells" style="width: 100%" 
-                       placeholder="heal, cure light wounds, bless (3)"/>
+                       placeholder="e.g. heal, cure light wounds, bless (3)"/>
                 <small>Enter comma-separated spell names. Use (x3) or x3 for duplicates.</small>
             </div>
         </div>
@@ -630,7 +630,7 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
             <div>
                 <label for="spellList"><strong>Spell List</strong></label>
                 <input type="text" name="spellList" id="spellList" style="width: 100%" 
-                       placeholder="spell name, another spell, third spell"/>
+                       placeholder="e.g. fly, invisibility, charm person, light"/>
                 <small>Enter comma-separated spell names.</small>
             </div>
         </div>

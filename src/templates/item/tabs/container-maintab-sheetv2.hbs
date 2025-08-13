@@ -12,9 +12,9 @@
     <div class="flexrow">
         {{!-- inputs --}}
         {{#if item.isIdentified}}
-            <input type="number" name="system.capacity.max" value="{{system.capacity.max}}" data-dtype="Number" />
+            <input type="number" name="system.capacity.max" value="{{system.capacity.max}}" data-dtype="Number" placeholder="e.g. 45"/>
             <input type="number" name="system.capacity.weightreduction" value="{{system.capacity.weightreduction}}"
-                data-dtype="Number" />
+                data-dtype="Number" placeholder="e.g. 10" />
         {{else}}
             <div></div>
         {{/if}}

@@ -83,11 +83,11 @@
             <div class="flexrow">
                 <div class="charge-max">
                     <input type="number" data-dtype="Number" name="system.charges.max" value="{{system.charges.max}}"
-                        placeholder="0" {{#unless isGM}}readonly{{/unless}} />
+                        placeholder="e.g. 0" {{#unless isGM}}readonly{{/unless}} />
                 </div>
                 <div class="charge-value">
                     <input type="number" data-dtype="Number" name="system.charges.value"
-                        value="{{system.charges.value}}" placeholder="0" {{#unless isGM}}readonly{{/unless}} />
+                        value="{{system.charges.value}}" placeholder="e.g. 0" {{#unless isGM}}readonly{{/unless}} />
                 </div>
                 <div class="charge-reuse">
                     <select name="system.charges.reuse">

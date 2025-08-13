@@ -78,7 +78,7 @@
         {{/includes}}
         {{#includes action.type 'cast||melee||ranged||thrown||castmelee||castranged'}}
             <div class="action-speed">
-                <input name="speed" type="text" value="{{action.speed}}" data-dtype="String" />
+                <input name="speed" type="text" value="{{action.speed}}" data-dtype="String" placeholder="e.g. 3" />
             </div>
         {{/includes}}
         {{#if (eq action.type 'damage')}}
@@ -92,7 +92,7 @@
         {{#includes action.type 'castshape||effect||item-effect||damage||heal'}}
             <div class="action-misc">
                 <input name="misc" type="text" value="{{action.misc}}" data-dtype="String"
-                    placeholder="Short Description" />
+                    placeholder="e.g. Sneak Attack" />
             </div>
         {{/includes}}
     </li>
@@ -163,7 +163,7 @@
                     {{/if}}
                     <div class="action-resource-cost">
                         <input size="4" name="resource.count.cost" type="text" value="{{action.resource.count.cost}}"
-                            data-dtype="Number" />
+                            data-dtype="Number" placeholder="e.g. 2" />
                     </div>
 
                     {{!-- {{#if (eq action.resource.type 'item')}} --}}
@@ -185,11 +185,11 @@
                     {{#if (eq action.resource.type 'charged')}}
                         <div class="action-resource-value">
                             <input size="4" name="resource.count.value" type="text"
-                                value="{{action.resource.count.value}}" data-dtype="Number" />
+                                value="{{action.resource.count.value}}" data-dtype="Number" placeholder="e.g. 1" />
                         </div>
                         <div class="action-resource-max">
-                            <input size="4" name="resource.count.max" type="text"
-                                value="{{action.resource.count.max}}" />
+                            <input size="4" name="resource.count.max" type="text" value="{{action.resource.count.max}}"
+                                placeholder="e.g. 3" />
                         </div>
                     {{/if}}
                 {{/ifnoteq}}
@@ -216,7 +216,7 @@
                     </div>
                     <div class="action-save-formula">
                         <input name="saveCheck.formula" type="text" value="{{action.saveCheck.formula}}"
-                            placeholder="+0" />
+                            placeholder="e.g. +0" />
                     </div>
                 </li>
             </div>
@@ -240,7 +240,7 @@
 
                     <div class="action-check-formula">
                         <input name="abilityCheck.formula" type="text" value="{{action.abilityCheck.formula}}"
-                            placeholder="1d20" />
+                            placeholder="e.g. 1d20" />
                     </div>
                 </li>
             </div>
@@ -296,7 +296,7 @@
             {{#if (eq action.castShape.shape.type 'circle')}}
                 <div class="cast-shape-radius">
                     <input name="castShape.properties.radius.formula" type="text"
-                        value="{{action.castShape.properties.radius.formula}}" placeholder="+0" />
+                        value="{{action.castShape.properties.radius.formula}}" placeholder="e.g. +0" />
                 </div>
 
             {{/if}}
@@ -308,31 +308,31 @@
                 {{#if (eq action.castShape.coneShape.type 'ratio')}}
                     <div class="cast-shape-width">
                         <input name="castShape.properties.width.formula" type="text"
-                            value="{{action.castShape.properties.width.formula}}" placeholder="+0" />
+                            value="{{action.castShape.properties.width.formula}}" placeholder="e.g. +0" />
                     </div>
                     <div class="cast-shape-length">
                         <input name="castShape.properties.length.formula" type="text"
-                            value="{{action.castShape.properties.length.formula}}" placeholder="+0" />
+                            value="{{action.castShape.properties.length.formula}}" placeholder="e.g. +0" />
                     </div>
                 {{else}}
                     <div class="cast-shape-angle">
                         <input name="castShape.properties.angle.formula" type="text"
-                            value="{{action.castShape.properties.angle.formula}}" placeholder="+0" />
+                            value="{{action.castShape.properties.angle.formula}}" placeholder="e.g. +0" />
                     </div>
                     <div class="cast-shape-length">
                         <input name="castShape.properties.length.formula" type="text"
-                            value="{{action.castShape.properties.length.formula}}" placeholder="+0" />
+                            value="{{action.castShape.properties.length.formula}}" placeholder="e.g. +0" />
                     </div>
                 {{/if}}
             {{/if}}
             {{#if (eq action.castShape.shape.type 'ray')}}
                 <div class="cast-shape-length">
                     <input name="castShape.properties.length.formula" type="text"
-                        value="{{action.castShape.properties.length.formula}}" placeholder="+0" />
+                        value="{{action.castShape.properties.length.formula}}" placeholder="e.g. +0" />
                 </div>
                 <div class="cast-shape-width">
                     <input name="castShape.properties.width.formula" type="text"
-                        value="{{action.castShape.properties.width.formula}}" placeholder="+0" />
+                        value="{{action.castShape.properties.width.formula}}" placeholder="e.g. +0" />
                 </div>
             {{/if}}
 
@@ -340,22 +340,22 @@
             {{#if (eq action.castShape.shape.type 'ray2')}}
                 <div class="cast-shape-length">
                     <input name="castShape.properties.length.formula" type="text"
-                        value="{{action.castShape.properties.length.formula}}" placeholder="+0" />
+                        value="{{action.castShape.properties.length.formula}}" placeholder="e.g. +0" />
                 </div>
                 <div class="cast-shape-width">
                     <input name="castShape.properties.width.formula" type="text"
-                        value="{{action.castShape.properties.width.formula}}" placeholder="+0" />
+                        value="{{action.castShape.properties.width.formula}}" placeholder="e.g. +0" />
                 </div>
             {{/if}}
 
             {{#if (eq action.castShape.shape.type 'rectangle')}}
                 <div class="cast-shape-length">
                     <input name="castShape.properties.length.formula" type="text"
-                        value="{{action.castShape.properties.length.formula}}" placeholder="+0" />
+                        value="{{action.castShape.properties.length.formula}}" placeholder="e.g. +0" />
                 </div>
                 <div class="cast-shape-width">
                     <input name="castShape.properties.width.formula" type="text"
-                        value="{{action.castShape.properties.width.formula}}" placeholder="+0" />
+                        value="{{action.castShape.properties.width.formula}}" placeholder="e.g. +0" />
                 </div>
 
             {{/if}}
@@ -373,25 +373,25 @@
         <div>
             <div class="flexrow">
                 {{#if action.castShape.properties.inRangeColor}}
-                    <input type="color" value="{{action.castShape.properties.inRangeColor}}" placeholder="#696df2"
+                    <input type="color" value="{{action.castShape.properties.inRangeColor}}" placeholder="e.g. #696df2"
                         data-edit="castShape.properties.inRangeColor" />
-                    <input type="text" value="{{action.castShape.properties.inRangeColor}}" placeholder="#696df2"
+                    <input type="text" value="{{action.castShape.properties.inRangeColor}}" placeholder="e.g. #696df2"
                         name="castShape.properties.inRangeColor" />
                 {{else}}
-                    <input type="color" value="#696df2" placeholder="#696df2"
+                    <input type="color" value="#696df2" placeholder="e.g. #696df2"
                         data-edit="castShape.properties.inRangeColor" />
                     <input type="text" value="#696df2" placeholder="#696df2" name="castShape.properties.inRangeColor" />
                 {{/if}}
 
                 {{#if action.castShape.properties.outOfRangeColor}}
-                    <input type="color" value="{{action.castShape.properties.outOfRangeColor}}" placeholder="#a80000"
-                        data-edit="castShape.properties.outOfRangeColor" />
-                    <input type="text" value="{{action.castShape.properties.outOfRangeColor}}" placeholder="#a80000"
-                        name="castShape.properties.outOfRangeColor" />
+                    <input type="color" value="{{action.castShape.properties.outOfRangeColor}}"
+                        placeholder="e.g. #a80000" data-edit="castShape.properties.outOfRangeColor" />
+                    <input type="text" value="{{action.castShape.properties.outOfRangeColor}}"
+                        placeholder="e.g. #a80000" name="castShape.properties.outOfRangeColor" />
                 {{else}}
-                    <input type="color" value="#a80000" placeholder="#a80000"
+                    <input type="color" value="#a80000" placeholder="e.g. #a80000"
                         data-edit="castShape.properties.outOfRangeColor" />
-                    <input type="text" value="#a80000" placeholder="#a80000"
+                    <input type="text" value="#a80000" placeholder="e.g. #a80000"
                         name="castShape.properties.outOfRangeColor" />
 
                 {{/if}}
@@ -428,7 +428,8 @@
                             </select>
                         </div>
                         <div class="action-damageother-formula">
-                            <input type="text" name="otherdmg.{{index}}.formula" value="{{dmg.formula}}" />
+                            <input type="text" name="otherdmg.{{index}}.formula" value="{{dmg.formula}}"
+                                placeholder="e.g. 2d6" />
                         </div>
                         <div class="action-damageother-remove action-controls">
                             <a class="item-control action-control delete-damage" data-index={{index}}> <i
@@ -463,7 +464,8 @@
         <li class="action-effect-duration flexrow">
 
             <div class="action-effect-durationformula">
-                <input type="text" name="effect.duration.formula" value="{{action.effect.duration.formula}}" />
+                <input type="text" name="effect.duration.formula" value="{{action.effect.duration.formula}}"
+                    placeholder="e.g. 1d6" />
             </div>
             <div class="action-effect-durationtype">
                 <select class="action-effect-duration-type" name="effect.duration.type">
@@ -474,7 +476,8 @@
             {{!-- apply to self --}}
             <div class="action-effect-durationtype">
                 <label class="ars-switch">
-                    <input type="checkbox" id="applyself" name="effect.system.applyself" {{ checked action.effect.system.applyself }}>
+                    <input type="checkbox" id="applyself" name="effect.system.applyself"
+                        {{ checked action.effect.system.applyself }}>
                     <span class="slider"></span>
                 </label>
             </div>
@@ -536,7 +539,8 @@
         <div>
             <div class="action-potency-section flexrow">
                 <div class="action-properties-title">{{ localize "ARS.resistTypes.magicpotency" }}</div>
-                <div><input name="magicpotency" value="{{action.magicpotency}}" data-dtype="Number" /></div>
+                <div><input name="magicpotency" value="{{action.magicpotency}}" data-dtype="Number"
+                        placeholder="e.g. 2" /></div>
             </div>
         </div>
         {{!-- <div class="damage-properties">
@@ -547,26 +551,27 @@
 
 {{!-- macros and scripts --}}
 {{#includes action.type 'macro'}}
-<div class="action-macro effect-change">
     <div class="action-macro effect-change">
-        <label for="macro-id-hit">Enter Macro Id or JS:</label>
-        <div>
-            <div class="cm-toolbar">
-                <button id="format-code">Format Code</button>
-                <button id="close">Close</button>
+        <div class="action-macro effect-change">
+            <label for="macro-id-hit">Enter Macro Id or JS:</label>
+            <div>
+                <div class="cm-toolbar">
+                    <button id="format-code">Format Code</button>
+                    <button id="close">Close</button>
+                </div>
+                <textarea id="embedded-script" class="code-editor effect-editor action-effect-value"
+                    style="width: 100%;" name="macro.script">{{action.macro.script}}</textarea>
             </div>
-            <textarea id="embedded-script" class="code-editor effect-editor action-effect-value" style="width: 100%;"
-                name="macro.script">{{action.macro.script}}</textarea>
-        </div>
 
-        <div class="effect-controls" style="flex: 0 0 40px;">
-            <a class="effect-control" data-action="delete"><i class="fas fa-trash"></i></a>
-            <a class="effect-control cm-launch" title="Launch Code Editor" style="margin-right: 3px;" data-action="edit">
-                <i class="fas fa-edit"></i>
-            </a>
+            <div class="effect-controls" style="flex: 0 0 40px;">
+                <a class="effect-control" data-action="delete"><i class="fas fa-trash"></i></a>
+                <a class="effect-control cm-launch" title="Launch Code Editor" style="margin-right: 3px;"
+                    data-action="edit">
+                    <i class="fas fa-edit"></i>
+                </a>
+            </div>
         </div>
     </div>
-</div>
 {{/includes}}
 
 {{!-- {{#includes action.type 'cast||castmelee||castranged'}} --}}

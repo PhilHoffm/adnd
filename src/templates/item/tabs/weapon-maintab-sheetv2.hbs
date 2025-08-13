@@ -17,10 +17,12 @@
         <select class="selector" name="system.attack.type">
             {{selectOptions config.weaponTypes selected=system.attack.type localize=true}}
         </select>
-        <input name="system.attack.speed" type="number" value="{{system.attack.speed}}" data-dtype="Number" />
-        <input name="system.attack.speedmod" type="text" value="{{system.attack.speedmod}}" />
-        <input name="system.attack.perRound" type="text" value="{{system.attack.perRound}}" />
-        <input name="system.attack.modifier" type="number" value="{{system.attack.modifier}}" data-dtype="Number" />
+        <input name="system.attack.speed" type="number" value="{{system.attack.speed}}" data-dtype="Number"
+            placeholder="e.g. 5" />
+        <input name="system.attack.speedmod" type="text" value="{{system.attack.speedmod}}" placeholder="e.g. +2" />
+        <input name="system.attack.perRound" type="text" value="{{system.attack.perRound}}" placeholder="e.g. 2" />
+        <input name="system.attack.modifier" type="number" value="{{system.attack.modifier}}" data-dtype="Number"
+            placeholder="e.g. 3" />
     </div>
 
     {{#ifnoteq system.attack.type 'melee'}}
@@ -52,11 +54,11 @@
             <div>
                 <div class="flex flexrow">
                     <input name="system.attack.range.short" type="text" value="{{system.attack.range.short}}"
-                        data-dtype="Number" />/
+                        data-dtype="Number" placeholder="e.g. 5" />/
                     <input name="system.attack.range.medium" type="text" value="{{system.attack.range.medium}}"
-                        data-dtype="Number" />/
+                        data-dtype="Number" placeholder="e.g. 15" />/
                     <input name="system.attack.range.long" type="text" value="{{system.attack.range.long}}"
-                        data-dtype="Number" />
+                        data-dtype="Number" placeholder="e.g. 30" />
                 </div>
             </div>
             {{#includes system.attack.type 'ranged||thrown'}}
@@ -85,8 +87,8 @@
         </div>
     </div>
     <div class="item-input flexrow">
-        <input name="system.damage.normal" type="text" value="{{system.damage.normal}}" />
-        <input name="system.damage.large" type="text" value="{{system.damage.large}}" />
+        <input name="system.damage.normal" type="text" value="{{system.damage.normal}}" placeholder="e.g. 1d6" />
+        <input name="system.damage.large" type="text" value="{{system.damage.large}}" placeholder="e.g. 2d6" />
         <select class="selector" name="system.damage.type">
             {{selectOptions config.weaponDamageTypes selected=system.damage.type localize=true}}
         </select>
@@ -105,7 +107,8 @@
                     <label>Type</label>
                     <label>Remove</label>
                     {{#each system.damage.otherdmg as |dmg index| }}
-                        <input type="text" name="system.damage.otherdmg.{{index}}.formula" value="{{dmg.formula}}" />
+                        <input type="text" name="system.damage.otherdmg.{{index}}.formula" value="{{dmg.formula}}"
+                            placeholder="e.g. 1d8" />
                         <select name="system.damage.otherdmg.{{index}}.type">
                             {{selectOptions ../config.weaponDamageTypes selected=dmg.type localize=true}}
                         </select>
@@ -132,11 +135,11 @@
         </div>
         <div class="item-input flexrow">
             <input name="system.attack.magicBonus" type="number" value="{{system.attack.magicBonus}}"
-                data-dtype="Number" />
+                data-dtype="Number" placeholder="e.g. 2" />
             <input name="system.damage.magicBonus" type="number" value="{{system.damage.magicBonus}}"
-                data-dtype="Number" />
+                data-dtype="Number" placeholder="e.g. 3" />
             <input name="system.attack.magicPotency" type="number" value="{{system.attack.magicPotency}}"
-                data-dtype="Number" />
+                data-dtype="Number" placeholder="e.g. 4" />
         </div>
     {{/if}}
 </div>

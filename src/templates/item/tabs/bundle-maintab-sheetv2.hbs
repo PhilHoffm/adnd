@@ -2,7 +2,7 @@
     <header class="sheet-header item">
         <img id="drag-link" class="profile-img" src="{{item.img}}" data-edit="img" data-tooltip="{{item.name}}" />
         <div class="header-fields">
-            <h1 class="itemname"><input name="name" type="text" value="{{item.name}}" placeholder="Name" /></h1>
+            <h1 class="itemname"><input name="name" type="text" value="{{item.name}}" placeholder="e.g. Treasure Chest of Neebs the V" /></h1>
         </div>
     </header> --}}
 
@@ -33,7 +33,7 @@
                     <li class="item flexrow" data-contained="true" data-type="quantity" data-uuid="{{subitem.uuid}}"
                         data-id="{{subitem.id}}" data-index="{{index}}">
                         <div><input class="item-subitem-quantity" data-type="quantity" type="text"
-                                value="{{subitem.quantity}}" data-dtype="String" /></div>
+                                value="{{subitem.quantity}}" data-dtype="String" placeholder="e.g. 5 or 2d3+4"/></div>
                         <div class="item-image"><img class="bundle-subitem-image"
                                 src="{{#if subitem.itemDiff.img}}{{subitem.itemDiff.img}}{{else}}{{subitem.img}}{{/if}}"
                                 data-tooltip="{{subitem.name}}" /></div>
