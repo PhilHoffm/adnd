@@ -84,7 +84,7 @@
         {{#if (eq action.type 'damage')}}
             <div class="action-damagetype">
                 <select name="damagetype">
-                    {{selectOptions config.weaponDamageTypes selected=action.damagetype localize=true}}
+                    {{selectOptions config.damageTypes selected=action.damagetype localize=true}}
                 </select>
             </div>
         {{/if}}
@@ -424,7 +424,7 @@
                     <li class="action-damageother flexrow">
                         <div class="action-damageother">
                             <select class="action-damageother-type" name="otherdmg.{{index}}.type">
-                                {{selectOptions ../config.weaponDamageTypes selected=dmg.type localize=true}}
+                                {{selectOptions ../config.damageTypes selected=dmg.type localize=true}}
                             </select>
                         </div>
                         <div class="action-damageother-formula">

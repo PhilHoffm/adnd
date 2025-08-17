@@ -179,15 +179,15 @@ export async function ConvertOldActionsManually() {
  * where both the key and value are the trimmed damage type name. These are then merged with
  * the base weapon damage types to create the final configuration.
  *
- * @function setWeaponDamageTypes
+ * @function setDamageTypes
  * @param {string} extraDamageTypes - Comma-separated string of additional damage types to add
  *                                   (e.g., "normal-fire,hot-fire,magical-fire")
  *
  * @example
  * // Add custom damage types to the system
- * setWeaponDamageTypes("holy-fire,dark-ice,void-energy");
+ * setDamageTypes("holy-fire,dark-ice,void-energy");
  *
- * // Results in CONFIG.ARS.weaponDamageTypes containing:
+ * // Results in CONFIG.ARS.damageTypes containing:
  * // {
  * //   "slashing": "ARS.damageTypes.slashing",     // from base types
  * //   "piercing": "ARS.damageTypes.piercing",     // from base types
@@ -198,25 +198,34 @@ export async function ConvertOldActionsManually() {
  *
  * @example
  * // Handle empty or whitespace-heavy input
- * setWeaponDamageTypes("  fire-bolt  ,  ice-shard  ");
+ * setDamageTypes("  fire-bolt  ,  ice-shard  ");
  * // Creates: { "fire-bolt": "fire-bolt", "ice-shard": "ice-shard" }
  *
  * @since v14
- * @see {@link CONFIG.ARS.baseWeaponDamageTypes} The base damage types that are always included
- * @see {@link CONFIG.ARS.weaponDamageTypes} The final merged damage types configuration
+ * @see {@link CONFIG.ARS.baseDamageTypes} The base damage types that are always included
+ * @see {@link CONFIG.ARS.damageTypes} The final merged damage types configuration
  */
-export function setWeaponDamageTypes(extraDamageTypes) {
-    const addTheseTypes = extraDamageTypes.split(',').reduce((acc, type) => {
-        const trimmedType = type.trim();
-        if (trimmedType && trimmedType !== '') {
-            acc[trimmedType] = trimmedType.charAt(0).toUpperCase() + trimmedType.slice(1);
-        }
-        return acc;
-    }, {});
+export function setDamageTypes(extraDamageTypes) {
+    const addTheseTypes =
+        typeof extraDamageTypes === 'string'
+            ? extraDamageTypes.split(',').reduce((acc, type) => {
+                  const trimmedType = type.trim();
+                  if (trimmedType) {
+                      acc[trimmedType] = trimmedType.charAt(0).toUpperCase() + trimmedType.slice(1);
+                  }
+                  return acc;
+              }, {})
+            : {};
 
-    // Only merge if addTheseTypes has properties
-    CONFIG.ARS.weaponDamageTypes =
-        Object.keys(addTheseTypes).length > 0
-            ? { ...CONFIG.ARS.baseWeaponDamageTypes, ...addTheseTypes }
-            : { ...CONFIG.ARS.baseWeaponDamageTypes };
+    const variant = game.ars?.config?.settings?.systemVariant;
+    const variantDamageTypes = CONFIG.ARS.variantDamageTypes?.[variant] || {};
+    const hasExtra = Object.keys(addTheseTypes).length > 0;
+    const hasVariant = Object.keys(variantDamageTypes).length > 0;
+
+    // Merge order: base -> variant -> extra; later entries override earlier keys
+    CONFIG.ARS.damageTypes = {
+        ...CONFIG.ARS.baseDamageTypes,
+        ...(hasVariant ? variantDamageTypes : {}),
+        ...(hasExtra ? addTheseTypes : {}),
+    };
 }

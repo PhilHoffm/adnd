@@ -2673,7 +2673,9 @@ export class ARSActor extends Actor {
 
                                         if (newItemData) {
                                             newItemData.system.sourceUuid = subItem.uuid;
-                                            newItemData.system.quantity = await utilitiesManager.evaluateFormulaValue(subItem.quantity);
+                                            newItemData.system.quantity = await utilitiesManager.evaluateFormulaValue(
+                                                subItem.quantity
+                                            );
                                             createSubItems.push(newItemData);
                                         }
                                     } else {
@@ -3559,7 +3561,7 @@ export class ARSActor extends Actor {
         itemList.forEach((item) => {
             if (item.system.attributes?.skillmods)
                 for (const skillmod of Object.values(item.system.attributes.skillmods)) {
-                    if (name.toLowerCase() === skillmod.name.toLowerCase()) {
+                    if (name.toLowerCase().includes(skillmod.name.toLowerCase())) {
                         total += skillmod.value;
                         const safekey = `item_${utilitiesManager.safeKey(item.name)}`;
                         const formulaTag = `@${safekey}`;

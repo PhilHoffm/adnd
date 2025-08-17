@@ -90,7 +90,7 @@
         <input name="system.damage.normal" type="text" value="{{system.damage.normal}}" placeholder="e.g. 1d6" />
         <input name="system.damage.large" type="text" value="{{system.damage.large}}" placeholder="e.g. 2d6" />
         <select class="selector" name="system.damage.type">
-            {{selectOptions config.weaponDamageTypes selected=system.damage.type localize=true}}
+            {{selectOptions config.damageTypes selected=system.damage.type localize=true}}
         </select>
     </div>
 
@@ -110,7 +110,7 @@
                         <input type="text" name="system.damage.otherdmg.{{index}}.formula" value="{{dmg.formula}}"
                             placeholder="e.g. 1d8" />
                         <select name="system.damage.otherdmg.{{index}}.type">
-                            {{selectOptions ../config.weaponDamageTypes selected=dmg.type localize=true}}
+                            {{selectOptions ../config.damageTypes selected=dmg.type localize=true}}
                         </select>
                         <div class="item-controls">
                             <a class="item-control damage-other-control delete-damage" data-index="{{index}}"><i

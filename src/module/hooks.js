@@ -167,7 +167,7 @@ export default function () {
         document.body.classList.toggle('experimental-enabled', useExperimental);
         // addTradeButton();
 
-        dataUtilities.setWeaponDamageTypes(game.settings.get('ars', 'extraDamageTypes'));
+        dataUtilities.setDamageTypes(game.settings.get('ars', 'extraDamageTypes'));
     });
 
     Hooks.on('getSceneControlButtons', (buttons) => {

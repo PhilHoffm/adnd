@@ -242,12 +242,12 @@ export const registerSystemSettings = function () {
         hint: 'SETTINGS.extraDamageTypesTT',
         scope: 'world',
         config: false,
-        default: 'normal-fire, hot-fire, magical-fire',
+        default: 'normal-fire, hot-fire',
         restricted: true,
         type: String,
         onChange: (extraDamageTypes) => {
             // merge base and custom damageTypes
-            dataUtilities.setWeaponDamageTypes(extraDamageTypes);
+            dataUtilities.setDamageTypes(extraDamageTypes);
         },
     });
     //const useAutoHitFailDice = game.settings.get("ars", "useAutoHitFailDice");

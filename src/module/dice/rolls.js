@@ -853,7 +853,7 @@ export class ARSRollAttack extends ARSRollCombat {
             if (naturalRoll == 20) this.success = true;
         }
         this.acHit = acHit;
-        // Calcuate "hit by" value        
+        // Calcuate "hit by" value
         this.checkDiff = Math.abs(this.acHit - this.targetAc);
 
         // if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, utilitiesManager.diceRollModeVisibility(this.rollMode));
@@ -1490,14 +1490,18 @@ export class ARSRollSkill extends ARSRollCombat {
         }
     }
 
+    //TODO: Change these table references to do a search for a "close matching name"
+    // such as "move silently" in the skill name, not exact match
     // advanced_automation: thief skills: extended automation for dex/armor based modifiers (v2 this is outlined in table 28/29 phb) and their 1e/osric counterparts
     _thiefSkillsDexAndArmorAdjustments(bonusFormula, rollData) {
         const actor = this.actor;
         const skill = this.skill;
         const skillName = skill.name.toLowerCase();
-        const tblDexMods = ARS.thiefSkillMods.dexMod[this.variant === 0 ? 0 : 1]; // variant 1 & 2 share the same table
+        const tblDexMods = ARS.thiefSkillMods.dexMod[this.variant] || {};
         const dex = Math.max(1, Math.min(actor.system.abilities.dex.value, 19));
-        const dexMod = tblDexMods[skillName]?.[dex - 1] ?? null;
+        // Find a key in the dex mod table that appears anywhere in the skill name (case-insensitive)
+        const dexKey = Object.keys(tblDexMods).find((k) => skillName.includes(k.toLowerCase()));
+        const dexMod = dexKey ? tblDexMods[dexKey]?.[dex - 1] ?? null : null;
         if (dexMod) {
             const formulaKey = `rogue_dex_mod`;
             const formulaValue = dexMod;
@@ -1505,10 +1509,14 @@ export class ARSRollSkill extends ARSRollCombat {
             rollData[formulaKey] = formulaValue;
         }
 
+        //TODO: Change these table references to do a search for a "close matching name"
+        // such as "move silently" in the skill name, not exact match
         // thieving skill - bonus for not wearing armor
         // note: penalties for leather/elven chain/ect need to be setup on the armor itself
         const noArmor = !actor.wearingArmor;
-        const noArmorModifier = ARS.thiefSkillMods.noArmorMod[skillName]?.[this.variant] ?? null;
+        const tblNoArmorMods = ARS.thiefSkillMods.noArmorMod || {};
+        const noArmorKey = Object.keys(tblNoArmorMods).find((k) => skillName.includes(k.toLowerCase()));
+        const noArmorModifier = noArmorKey ? tblNoArmorMods[noArmorKey]?.[this.variant] ?? null : null;
         if (noArmor && noArmorModifier) {
             const formulaKey = `rogue_armor_mod`;
             const formulaValue = noArmorModifier;

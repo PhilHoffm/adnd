@@ -12,7 +12,6 @@ import { CombatManager } from '../combat/combat.js';
  * @extends {Item}
  */
 export class ARSItem extends Item {
-
     chatTemplate = {
         // "armor": "systems/ars/templates/chat/parts/chatCard-armor.hbs",
         skill: 'systems/ars/templates/chat/parts/chatCard-skill.hbs',
@@ -649,7 +648,7 @@ export class ARSItem extends Item {
 
             statblock += ` #ATK <b>${item.bestAttackRate}</b> SPD <b>${this.speed ?? 0}</b>${strRemainingAttacks}`;
 
-            const weaponType = actionAttackType? actionAttackType: item.system.attack.type;
+            const weaponType = actionAttackType ? actionAttackType : item.system.attack.type;
             switch (weaponType) {
                 case 'thrown':
                 case 'ranged':

@@ -448,9 +448,25 @@ ARS.weaponTypes = {
     ranged: 'ARS.weaponTypes.ranged',
     thrown: 'ARS.weaponTypes.thrown',
 };
-ARS.weaponDamageTypes = {};
+ARS.damageTypes = {};
 
-ARS.baseWeaponDamageTypes = {
+ARS.variantDamageTypes = [
+    // 0/OSRIC
+    {
+        'normal-fire': 'normal-fire',
+        'hot-fire': 'hot-fire',
+        'extreme-fire': 'extreme-fire',
+    },
+    // 1e
+    {
+        'normal-fire': 'normal-fire',
+        'hot-fire': 'hot-fire',
+        'extreme-fire': 'extreme-fire',
+    },
+    //2e
+    {},
+];
+ARS.baseDamageTypes = {
     slashing: 'ARS.damageTypes.slashing',
     piercing: 'ARS.damageTypes.piercing',
     bludgeoning: 'ARS.damageTypes.bludgeoning',
@@ -3448,8 +3464,6 @@ ARS.defaultStatusEffects = [
     },
 ];
 
-// #region advanced_automation: encapsulate all of these extended features behind an 'advanced automation' series of options
-
 // thief skill modifier automation for dexterity and no-armor
 ARS.thiefSkillMods = {
     dexMod: {
@@ -3461,6 +3475,13 @@ ARS.thiefSkillMods = {
             'pick pockets': [-15, -15, -15, -15, -15, -15, -15, -15, -15, -10, -5, 0, 0, 0, 0, 0, 0, 5, 15],
         },
         1: {
+            'pick pockets': [-15, -15, -15, -15, -15, -15, -15, -15, -15, -10, -5, 0, 0, 0, 0, 0, 5, 10, 15],
+            'open locks': [-10, -10, -10, -10, -10, -10, -10, -10, -10, -5, 0, 0, 0, 0, 0, 5, 10, 15, 20],
+            'find/remove traps': [-10, -10, -10, -10, -10, -10, -10, -10, -10, -10, -5, 0, 0, 0, 0, 0, 0, 5, 10],
+            'move silently': [-20, -20, -20, -20, -20, -20, -20, -20, -20, -15, -10, -5, 0, 0, 0, 0, 5, 10, 15],
+            'hide in shadows': [-10, -10, -10, -10, -10, -10, -10, -10, -10, -5, 0, 0, 0, 0, 0, 0, 5, 10, 15],
+        },
+        2: {
             'pick pockets': [-15, -15, -15, -15, -15, -15, -15, -15, -15, -10, -5, 0, 0, 0, 0, 0, 5, 10, 15],
             'open locks': [-10, -10, -10, -10, -10, -10, -10, -10, -10, -5, 0, 0, 0, 0, 0, 5, 10, 15, 20],
             'find/remove traps': [-10, -10, -10, -10, -10, -10, -10, -10, -10, -10, -5, 0, 0, 0, 0, 0, 0, 5, 10],
