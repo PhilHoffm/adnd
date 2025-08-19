@@ -345,52 +345,134 @@ export class ARSItemEncounterSheetV2 extends ARSItemSheetV2 {
      * @param {string|number} npcIndex - Index in system.npcList
      * @param {HTMLElement} li - The list element for the NPC
      */
+    // async _createTemporaryNPC(sourceActor, npcIndex, li) {
+    //     const npcList = foundry.utils.deepClone(this.document.system.npcList || []);
+    //     const npc = npcList[npcIndex];
+
+    //     // Prepare data for a short-lived world actor so its sheet can update safely
+    //     const tempActorData = foundry.utils.deepClone(sourceActor.toObject());
+    //     delete tempActorData._id; // ensure new ID
+    //     tempActorData.flags = tempActorData.flags || {};
+    //     tempActorData.flags.ars = tempActorData.flags.ars || {};
+    //     tempActorData.flags.ars.tempEncounterEdit = true;
+
+    //     // Apply any existing modifications from the diff
+    //     if (Object.keys(npc.npcDiff).length > 0) {
+    //         foundry.utils.mergeObject(tempActorData, npc.npcDiff);
+    //     }
+    //     let tempActor;
+    //     try {
+    //         tempActor = await Actor.create(tempActorData, { renderSheet: false });
+    //     } catch (createErr) {
+    //         console.warn('ARSItemEncounterSheetV2: Actor.create failed', createErr);
+    //     }
+
+    //     const sheet = tempActor.sheet;
+    //     if (!sheet) {
+    //         console.warn('ARSItemEncounterSheetV2: Temporary NPC sheet not available');
+    //         if (!tempActor.isTemporary) {
+    //             try {
+    //                 await tempActor.delete();
+    //             } catch (e) {
+    //                 /* ignore */
+    //             }
+    //         }
+    //         return;
+    //     }
+
+    //     // Override the close method to clean up
+    //     const originalClose = sheet.close;
+    //     sheet.close = async function (options = {}) {
+    //         // Capture final state before closing
+    //         if (!options.skipDiffCapture) {
+    //             await this._captureNPCDiff(tempActor, sourceActor, npcIndex, li);
+    //         }
+    //         // return await originalClose.call(tempItem.sheet, options);
+    //         await originalClose.call(sheet, options);
+    //         await tempActor.delete();
+    //     }.bind(this);
+
+    //     sheet.render(true);
+    // }
+
+    /**
+     * Create a temporary synthetic Actor via TokenDocument from the source actor,
+     * apply any existing npcDiff to the synthetic actor, open its sheet, then
+     * capture a diff on close without touching the original Actor.
+     * @param {Actor} sourceActor - The source NPC actor
+     * @param {string|number} npcIndex - Index in system.npcList
+     * @param {HTMLElement} li - The list element for the NPC
+     */
     async _createTemporaryNPC(sourceActor, npcIndex, li) {
+        const idx = Number(npcIndex);
         const npcList = foundry.utils.deepClone(this.document.system.npcList || []);
-        const npc = npcList[npcIndex];
-
-        // Prepare data for a short-lived world actor so its sheet can update safely
-        const tempActorData = foundry.utils.deepClone(sourceActor.toObject());
-        delete tempActorData._id; // ensure new ID
-        tempActorData.flags = tempActorData.flags || {};
-        tempActorData.flags.ars = tempActorData.flags.ars || {};
-        tempActorData.flags.ars.tempEncounterEdit = true;
-
-        // Apply any existing modifications from the diff
-        if (Object.keys(npc.npcDiff).length > 0) {
-            foundry.utils.mergeObject(tempActorData, npc.npcDiff);
-        }
-        let tempActor;
-        try {
-            tempActor = await Actor.create(tempActorData, { renderSheet: false });
-        } catch (createErr) {
-            console.warn('ARSItemEncounterSheetV2: Actor.create failed', createErr);
-        }
-
-        const sheet = tempActor.sheet;
-        if (!sheet) {
-            console.warn('ARSItemEncounterSheetV2: Temporary NPC sheet not available');
-            if (!tempActor.isTemporary) {
-                try {
-                    await tempActor.delete();
-                } catch (e) {
-                    /* ignore */
-                }
-            }
+        const npc = npcList[idx];
+        if (!npc) {
+            console.warn('ARSItemEncounterSheetV2: NPC entry not found for index', idx);
             return;
         }
 
-        // Override the close method to clean up
-        const originalClose = sheet.close;
-        sheet.close = async function (options = {}) {
-            // Capture final state before closing
-            if (!options.skipDiffCapture) {
-                await this._captureNPCDiff(tempActor, sourceActor, npcIndex, li);
+        // Build temporary, unlinked token data from the actor's prototype token
+        const tokenData = foundry.utils.deepClone(sourceActor.prototypeToken?.toObject?.() || {});
+        const tokenName = npc.npcDiff.name ? npc.npcDiff.name : sourceActor.name || tokenData.name;
+        tokenData.actorId = sourceActor.id;
+        tokenData.actorLink = false; // ensure synthetic actor (unlinked)
+        tokenData.name = tokenName;
+        tokenData.texture = npc.npcDiff.img ? { src: npc.npcDiff.img } : { src: sourceActor.img };
+        if (!tokenData.texture.src) tokenData.texture.src = sourceActor.img;
+        tokenData.flags = tokenData.flags || {};
+        tokenData.flags.ars = tokenData.flags.ars || {};
+        tokenData.flags.ars.tempEncounterEdit = true;
+
+        let tokenDoc;
+        try {
+            const tokenDocs = await canvas.scene.createEmbeddedDocuments('Token', [tokenData]);
+            tokenDoc = tokenDocs[0];
+            // tokenDoc = new TokenDocumentClass(tokenData, { parent: parentScene });
+        } catch (e) {
+            console.error('ARSItemEncounterSheetV2: Failed to construct temporary TokenDocument', e);
+            ui.notifications?.error('Unable to create temporary NPC editor.');
+            return;
+        }
+
+        // Synthetic actor from the token (safe to edit without touching world actor)
+        const synthetic = tokenDoc.actor;
+        if (!synthetic) {
+            console.warn('ARSItemEncounterSheetV2: Synthetic actor not available from token');
+            return;
+        }
+
+        // Apply any existing diff to the synthetic actor prior to opening
+        try {
+            if (npc.npcDiff && Object.keys(npc.npcDiff).length > 0) {
+                await synthetic.update(npc.npcDiff, { render: false });
             }
-            // return await originalClose.call(tempItem.sheet, options);
-            await originalClose.call(sheet, options);
-            await tempActor.delete();
-        }.bind(this);
+        } catch (e) {
+            console.warn('ARSItemEncounterSheetV2: Failed applying npcDiff to synthetic actor', e);
+        }
+
+        const sheet = synthetic.sheet;
+        if (!sheet) {
+            console.warn('ARSItemEncounterSheetV2: Synthetic actor sheet not available');
+            return;
+        }
+
+        // Intercept close to capture diff and cleanup
+        const originalClose = sheet.close.bind(sheet);
+        let closed = false;
+        sheet.close = async (options = {}) => {
+            if (closed) return;
+            closed = true;
+            try {
+                await this._captureNPCDiff(synthetic, sourceActor, idx, li);
+            } catch (e) {
+                console.error('ARSItemEncounterSheetV2: Error capturing NPC diff', e);
+            }
+            // return await originalClose(options);
+            // await originalClose.call(sheet, options);
+            await originalClose(options);
+            await tokenDoc.delete();
+        };
 
         sheet.render(true);
     }

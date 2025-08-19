@@ -229,7 +229,7 @@
                 </div>
                 {{#each this}}
                     <li class="item flexrow reveal-hidden info-item" data-id="{{this.id}}" data-type="{{this.type}}"
-                        data-uuid="{{this.uuid}}" style="height: 25px;">
+                        data-uuid="{{this.uuid}}">
 
                         {{!-- init/image --}}
                         {{#if (and @root.actor.needsInitiative @root.game.ars.config.settings.initiativeUseSpeed)}}
@@ -245,9 +245,8 @@
                         </div>
 
                         {{!-- name --}}
-                        <div class="item-name rollable flexrow chatCard-roll" data-id="{{this.id}}"
-                            style="height: 25px; flex: 1;">
-                            <div class="item-name text-trunc" style="height: 25px;">
+                        <div class="item-name rollable flexrow chatCard-roll" data-id="{{this.id}}">
+                            <div class="item-name text-trunc">
                                 <span>{{this.name}}</span>
                             </div>
                         </div>
@@ -272,9 +271,9 @@
                         {{!-- controls --}}
                         <div class="item-controls">
                             <button class="inline-control icon fas fa-edit" data-action="editItem"
-                                data-tooltip="{{localize 'ARS.editItem'}}" data-id="{{item.id}}"></button>
+                                data-tooltip="{{localize 'ARS.editItem'}}"></button>
                             <button class="inline-control icon fas fa-trash" data-action="deleteItem"
-                                data-tooltip="{{localize 'ARS.deleteItem'}}" data-id="{{item.id}}"></button>
+                                data-tooltip="{{localize 'ARS.deleteItem'}}"></button>
 
                         </div>
                     </li>

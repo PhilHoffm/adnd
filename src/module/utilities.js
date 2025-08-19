@@ -915,7 +915,8 @@ export async function postNPCTokenCreate(token) {
 
     const npcNumberedNames = game.settings.get('ars', 'npcNumberedNames');
     let newName = '';
-    if (npcNumberedNames) {
+    // skip this if we're just editing a encounter temp actor/token
+    if (npcNumberedNames && !token.flags?.ars?.tempEncounterEdit) {
         // set NPC name # with random value so they can be called out
         const MaxRandom = 25;
         const npcTokens = token.collection
@@ -3270,4 +3271,3 @@ export async function _asGM_gmDropItemOnMap(data) {
 
 //     return paths;
 // }
-
