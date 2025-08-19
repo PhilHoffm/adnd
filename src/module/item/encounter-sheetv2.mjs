@@ -418,7 +418,7 @@ export class ARSItemEncounterSheetV2 extends ARSItemSheetV2 {
         tokenData.actorId = sourceActor.id;
         tokenData.actorLink = false; // ensure synthetic actor (unlinked)
         tokenData.name = tokenName;
-        tokenData.texture = npc.npcDiff.img ? { src: npc.npcDiff.img } : { src: sourceActor.img };
+        tokenData.texture = npc.npcDiff?.img ? { src: npc.npcDiff.img } : tokenData.texture;
         if (!tokenData.texture.src) tokenData.texture.src = sourceActor.img;
         tokenData.flags = tokenData.flags || {};
         tokenData.flags.ars = tokenData.flags.ars || {};
