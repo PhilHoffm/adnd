@@ -167,14 +167,14 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
     /** @inheritdoc */
     _configureRenderParts(options) {
         const parts = super._configureRenderParts(options);
-        if (!game.user.isGM && this.canLoot) {
+        if (!game.user.isGM && this.canLoot && !this.actor.isOwner) {
             const { headerlootable, mainlootable, footer } = parts;
             return { headerlootable, mainlootable, footer };
-        } else if (!game.user.isGM && !this.canLoot) {
+        } else if (!game.user.isGM && !this.canLoot && !this.actor.isOwner) {
             const { limited, footer } = parts;
             return { limited, footer };
         }
-        if (game.user.isGM) {
+        if (game.user.isGM || this.actor.isOwner) {
             // dropping the limited part for GM view
             const gmParts = { ...parts };
             delete gmParts.limited;
@@ -198,7 +198,7 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
             //
         }
         // drop tabs if this is a player looting a npc
-        if (!game.user.isGM && this.canLoot) {
+        if (!game.user.isGM && this.canLoot && !this.actor.isOwner) {
             return {};
         }
 
