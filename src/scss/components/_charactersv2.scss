@@ -987,11 +987,25 @@ button.inline-control[data-action='createItem'] {
         .desc-value {
             flex-grow: 1;
         }
-        .actor-description-text {
+
+        .actor-description-fields {
             height: 100%;
-            .editor.prosemirror.inactive {
+            display: flex;
+            flex-direction: column;
+
+            .actor-description-text {
+                flex: 1;
                 min-height: 300px;
+                display: flex;
+                flex-direction: column;
+
+                .editor.prosemirror {
+                    flex: 1;
+                    overflow-y: hidden;
+                    min-height: 300px;
+                }
                 .editor-content {
+                    height: 100%;
                     min-height: 300px;
                 }
             }
