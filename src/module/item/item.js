@@ -496,6 +496,7 @@ export class ARSItem extends Item {
             author: game.user.id,
             speaker: ChatMessage.getSpeaker({ actor: context.sourceActor }),
             flags: { 'ars.chatCard.sourceId': sourceKeyTag },
+            rollMode: game.settings.get('core', 'rollMode'),
         };
 
         let cardData = {
@@ -521,8 +522,10 @@ export class ARSItem extends Item {
             console.warn(`${this.name} is already in the chat output as last message.`);
             return null;
         }
+        //Honor the blind/hidden modes for this.
         const templateType = context.type ? context.type : this.type;
         chatData.content = await foundry.applications.handlebars.renderTemplate(this.chatTemplate[templateType], cardData);
+        if (chatData.rollMode) ChatMessage.applyRollMode(chatData, chatData.rollMode);
         return ChatMessage.create(chatData);
     }
     /**

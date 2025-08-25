@@ -1490,8 +1490,6 @@ export class ARSRollSkill extends ARSRollCombat {
         }
     }
 
-    //TODO: Change these table references to do a search for a "close matching name"
-    // such as "move silently" in the skill name, not exact match
     // advanced_automation: thief skills: extended automation for dex/armor based modifiers (v2 this is outlined in table 28/29 phb) and their 1e/osric counterparts
     _thiefSkillsDexAndArmorAdjustments(bonusFormula, rollData) {
         const actor = this.actor;
@@ -1509,8 +1507,6 @@ export class ARSRollSkill extends ARSRollCombat {
             rollData[formulaKey] = formulaValue;
         }
 
-        //TODO: Change these table references to do a search for a "close matching name"
-        // such as "move silently" in the skill name, not exact match
         // thieving skill - bonus for not wearing armor
         // note: penalties for leather/elven chain/ect need to be setup on the armor itself
         const noArmor = !actor.wearingArmor;
@@ -1585,14 +1581,6 @@ export class ARSRollSkill extends ARSRollCombat {
         const skillModFormula = this._getSkillModFormula();
 
         const skillFormulaFromEquipment = this._getSkillFormulaFromEquipment();
-
-        // console.log('rolls.js ARSRollSkill getMods()', {
-        //     situational,
-        //     checkEffectFormula,
-        //     skillEffectFormula,
-        //     skillModFormula,
-        //     skillFormulaFromEquipment,
-        // });
 
         let rollFormula = this.formula;
         let formula = '';
