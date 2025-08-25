@@ -940,6 +940,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
                 'system.location.state': item.isEquipped ? 'carried' : item.system.location.state,
             });
             await container.update({ 'system.itemList': bundle });
+            await this.actor.updateEncumbrance();
         }
     }
 
@@ -972,6 +973,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         await item.update({
             'system.location.state': 'carried',
         });
+        await this.actor.updateEncumbrance();
         // Handle containedIn property outside Promise.all if needed
         if (item.containedIn) {
             item.containedIn = null;

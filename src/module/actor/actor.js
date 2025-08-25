@@ -865,7 +865,7 @@ export class ARSActor extends Actor {
     async _onUpdateDescendantDocuments(parent, collection, documents, changes, options, userId) {
         // console.log('actor.js _onUpdateDescendantDocuments', { parent, collection, documents, changes, options, userId });
 
-        super._onUpdateDescendantDocuments(parent, collection, documents, changes, options, userId);
+        await super._onUpdateDescendantDocuments(parent, collection, documents, changes, options, userId);
 
         // if (userId === game.userId && collection === 'items') {
         if (this.isOwner && ['items', 'effects'].includes(collection)) {
@@ -873,14 +873,6 @@ export class ARSActor extends Actor {
         }
 
         if (!this.isOwner) return;
-        // const promise = new Promise((resolve) => {
-        //     resolve(this._getClassHPData());
-        // });
-        // promise.then(async (classHPData) => {
-        //     if (classHPData) await this.update(classHPData);
-        //     await this.getToken()?.updateLight();
-        //     await this.getToken()?.updateSight();
-        // });
         const hpData = this._getClassHPData();
         if (hpData) await this.update(hpData);
         await this.getToken()?.updateLight();
@@ -891,7 +883,7 @@ export class ARSActor extends Actor {
     /** @inheritDoc */
     async _onCreateDescendantDocuments(parent, collection, documents, data, options, userId) {
         // console.log('actor.js _onCreateDescendantDocuments', { parent, collection, documents, data, options, userId });
-        super._onCreateDescendantDocuments(parent, collection, documents, data, options, userId);
+        await super._onCreateDescendantDocuments(parent, collection, documents, data, options, userId);
         // if (userId === game.userId && collection === 'items') {
         if (this.isOwner && ['items', 'effects'].includes(collection)) {
             await this.updateEncumbrance(options);
