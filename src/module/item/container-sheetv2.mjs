@@ -44,7 +44,7 @@ export class ARSItemContainerSheetV2 extends ARSItemSheetV2 {
         ...super.PARTS,
         container: {
             template: 'systems/ars/templates/item/tabs/container-maintab-sheetv2.hbs',
-            scrollable: ['.scrollable'],
+            scrollable: [''],
         },
         footer: { template: 'systems/ars/templates/item/item-footer.hbs' },
     };

@@ -45,7 +45,7 @@ export class ARSItemSpellSheetV2 extends ARSItemSheetV2 {
 
         spell: {
             template: 'systems/ars/templates/item/tabs/spell-maintab-sheetv2.hbs',
-            scrollable: ['.scrollable'],
+            scrollable: [''],
         },
 
         footer: { template: 'systems/ars/templates/item/item-footer.hbs' },

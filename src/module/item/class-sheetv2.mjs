@@ -41,13 +41,13 @@ export class ARSItemClassSheetV2 extends ARSItemSheetV2 {
         ...super.PARTS,
         class: {
             template: 'systems/ars/templates/item/tabs/class-maintab-sheetv2.hbs',
-            scrollable: ['.scrollable'],
+            scrollable: [''],
         },
         advancement: {
             template: 'systems/ars/templates/item/tabs/class-advancetab-sheetv2.hbs',
-            scrollable: ['.scrollable'],
+            scrollable: [''],
         },
-        abilities: { template: 'systems/ars/templates/item/parts/subitem-ability-block.hbs', scrollable: ['.scrollable'] },
+        abilities: { template: 'systems/ars/templates/item/parts/subitem-ability-block.hbs', scrollable: [''] },
         footer: { template: 'systems/ars/templates/item/item-footer.hbs' },
     };
 

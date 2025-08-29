@@ -44,9 +44,9 @@ export class ARSItemRaceSheetV2 extends ARSItemSheetV2 {
         ...super.PARTS,
         race: {
             template: 'systems/ars/templates/item/tabs/race-maintab-sheetv2.hbs',
-            scrollable: ['.scrollable'],
+            scrollable: [''],
         },
-        abilities: { template: 'systems/ars/templates/item/parts/subitem-ability-block.hbs', scrollable: ['.scrollable'] },
+        abilities: { template: 'systems/ars/templates/item/parts/subitem-ability-block.hbs', scrollable: [''] },
         footer: { template: 'systems/ars/templates/item/item-footer.hbs' },
     };
 

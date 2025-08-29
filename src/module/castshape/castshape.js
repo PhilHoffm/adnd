@@ -224,10 +224,21 @@ class AbilityTemplate extends foundry.canvas.placeables.MeasuredTemplate {
             let isHostile = token.isHostile;
 
             if (this.item.actor && token.actor) {
-                isHostile =
-                    (this.item.actor.type === 'character' && token.isHostile) ||
-                    (this.item.actor.type !== 'character' && !this.item.isHostile && token.isHostile) ||
-                    (this.item.actor.type !== 'character' && this.item.isHostile && token.actor.type === 'character');
+                const isSelf = this.item.actor.uuid == token.actor.uuid;
+                const casterIsPC = this.item.actor.type === 'character';
+                const casterIsHostile = !!this.item.isHostile;
+                const targetIsPC = token.actor.type === 'character';
+
+                if (casterIsPC) {
+                    // PC caster: use target's disposition
+                    isHostile = token.isHostile;
+                } else if (casterIsHostile) {
+                    // Hostile NPC caster: PCs are hostile, others are not
+                    isHostile = targetIsPC;
+                } else {
+                    // Non-hostile NPC caster: use target's disposition
+                    isHostile = token.isHostile;
+                }
             }
 
             switch (this.document.flags.ars.targetShapeSelection) {

@@ -44,7 +44,7 @@ export class ARSItemArmorSheetV2 extends ARSItemSheetV2 {
         ...super.PARTS,
         armor: {
             template: 'systems/ars/templates/item/tabs/armor-maintab-sheetv2.hbs',
-            scrollable: ['.scrollable'],
+            scrollable: [''],
         },
         footer: { template: 'systems/ars/templates/item/item-footer.hbs' },
     };

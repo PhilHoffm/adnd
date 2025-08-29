@@ -79,7 +79,7 @@ export class ARSNPCSheetV2 extends ARSActorSheetV2 {
         buildtools: { template: 'systems/ars/templates/actor/tabs/npc-buildtab-sheetv2.hbs' },
         // lootable parts
         headerlootable: { template: 'systems/ars/templates/actor/lootable-header-sheetv2.hbs' },
-        mainlootable: { template: 'systems/ars/templates/actor/lootable-main-sheetv2.hbs', scrollable: ['.scrollable'] },
+        mainlootable: { template: 'systems/ars/templates/actor/lootable-main-sheetv2.hbs', scrollable: [''] },
         limited: { template: 'systems/ars/templates/actor/lootable-limited-sheetv2.hbs' },
         // end lootable parts
         footer: { template: 'systems/ars/templates/actor/actor-footer.hbs' },

@@ -45,7 +45,7 @@ export class ARSItemEncounterSheetV2 extends ARSItemSheetV2 {
         ...super.PARTS,
         encounter: {
             template: 'systems/ars/templates/item/tabs/encounter-maintab-sheetv2.hbs',
-            scrollable: ['.scrollable'],
+            scrollable: [''],
         },
         footer: { template: 'systems/ars/templates/item/item-footer.hbs' },
     };

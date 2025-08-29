@@ -43,11 +43,11 @@ export class ARSItemWeaponSheetV2 extends ARSItemSheetV2 {
         ...super.PARTS,
         weapon: {
             template: 'systems/ars/templates/item/tabs/weapon-maintab-sheetv2.hbs',
-            scrollable: ['.scrollable'],
+            scrollable: [''],
         },
         macros: {
             template: 'systems/ars/templates/item/tabs/weapon-macrostab-sheetv2.hbs',
-            scrollable: ['.scrollable'],
+            scrollable: [''],
         },
         footer: { template: 'systems/ars/templates/item/item-footer.hbs' },
     };

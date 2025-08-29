@@ -44,7 +44,7 @@ export class ARSItemSkillSheetV2 extends ARSItemSheetV2 {
         ...super.PARTS,
         skill: {
             template: 'systems/ars/templates/item/tabs/skill-maintab-sheetv2.hbs',
-            scrollable: ['.scrollable'],
+            scrollable: [''],
         },
         footer: { template: 'systems/ars/templates/item/item-footer.hbs' },
     };

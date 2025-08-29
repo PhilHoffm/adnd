@@ -44,11 +44,11 @@ export class ARSItemProficiencySheetV2 extends ARSItemSheetV2 {
         ...super.PARTS,
         proficiency: {
             template: 'systems/ars/templates/item/tabs/proficiency-maintab-sheetv2.hbs',
-            scrollable: ['.scrollable'],
+            scrollable: [''],
         },
         conditionals: {
             template: 'systems/ars/templates/item/tabs/proficiency-conditionaltab-sheetv2.hbs',
-            scrollable: ['.scrollable'],
+            scrollable: [''],
         },
         footer: { template: 'systems/ars/templates/item/item-footer.hbs' },
     };

@@ -42,9 +42,9 @@ export class ARSItemBackgroundSheetV2 extends ARSItemSheetV2 {
      */
     static PARTS = {
         ...super.PARTS,
-        background: { template: 'systems/ars/templates/item/tabs/background-maintab-sheetv2.hbs', scrollable: ['.scrollable'] },
+        background: { template: 'systems/ars/templates/item/tabs/background-maintab-sheetv2.hbs', scrollable: [''] },
 
-        abilities: { template: 'systems/ars/templates/item/parts/subitem-ability-block.hbs', scrollable: ['.scrollable'] },
+        abilities: { template: 'systems/ars/templates/item/parts/subitem-ability-block.hbs', scrollable: [''] },
         footer: { template: 'systems/ars/templates/item/item-footer.hbs' },
     };
 

@@ -2489,6 +2489,7 @@ a.item-control.item-create {
 .item-sheetv2-content [data-application-part=actions],
 .item-sheetv2-content [data-application-part=effects],
 .item-sheetv2-content [data-application-part=contents],
+.item-sheetv2-content [data-application-part=abilities],
 .item-sheetv2-content [data-application-part=weapon],
 .item-sheetv2-content [data-application-part=weaponmacro],
 .item-sheetv2-content [data-application-part=spell],

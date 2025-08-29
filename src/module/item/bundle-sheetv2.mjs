@@ -44,7 +44,7 @@ export class ARSItemBundleSheetV2 extends ARSItemSheetV2 {
         ...super.PARTS,
         bundle: {
             template: 'systems/ars/templates/item/tabs/bundle-maintab-sheetv2.hbs',
-            scrollable: ['.scrollable'],
+            scrollable: [''],
         },
         footer: { template: 'systems/ars/templates/item/item-footer.hbs' },
     };
