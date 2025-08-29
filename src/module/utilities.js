@@ -1433,7 +1433,7 @@ export function convertTimeToSeconds(count = 1, type = 'round') {
     }
 
     // console.log("utilities.js convertTimeToSeconds count * timeMultiplier", count * timeMultiplier)
-    const result = count ? count * timeMultiplier : 1;
+    const result = count ? count * timeMultiplier : 0;
     return result;
 }
 

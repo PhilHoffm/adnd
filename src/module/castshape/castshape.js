@@ -224,7 +224,7 @@ class AbilityTemplate extends foundry.canvas.placeables.MeasuredTemplate {
             let isHostile = token.isHostile;
 
             if (this.item.actor && token.actor) {
-                const isSelf = this.item.actor.uuid == token.actor.uuid;
+                // const isSelf = this.item.actor.uuid == token.actor.uuid;
                 const casterIsPC = this.item.actor.type === 'character';
                 const casterIsHostile = !!this.item.isHostile;
                 const targetIsPC = token.actor.type === 'character';
