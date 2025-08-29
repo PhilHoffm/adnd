@@ -310,6 +310,24 @@ export default function () {
         }
 
         switch (object.type) {
+            case 'Actor':
+                const actor = await fromUuid(object.uuid);
+                if (actor && actor.type == 'character') {
+                    // Handle character drops
+                    if (ui.party.members.size > 0) {
+                        // Notify party members about the drop
+                        // search for actor.id in ui.party.members which is a map set.
+                        const member = ui.party.members.get(actor.id);
+                        if (!member) {
+                            ui.notifications.warn(
+                                `Character "${actor.name}" placed into scene, but not in party (Press 'P' to see Party Sheet to add).`,
+                                { permanent: true }
+                            );
+                        }
+                    }
+                }
+                break;
+
             case 'Item':
                 // items from lootables have data
                 if (object.hasOwnProperty('data')) {
