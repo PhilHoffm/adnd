@@ -35,6 +35,7 @@ import { isControlActive, isAltActive, isShiftActive } from '../utilities.js';
 import * as debug from '../debug.js';
 import { CombatManager } from '../combat/combat.js';
 import { ARSPsionics } from '../psionics/psionics.js';
+import { ARSPsionicsHelper } from './sheet/sheet-psionics.mjs';
 import { ARSItem } from '../item/item.js';
 
 import {
@@ -1273,6 +1274,6 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
      * Reconfigure psionics for class/level change.
      */
     async _reconfigurePsionics() {
-        return ActorHelperUtils.reconfigurePsionics(this.actor);
+        return ARSPsionicsHelper.reconfigurePsionics(this.actor);
     }
 }

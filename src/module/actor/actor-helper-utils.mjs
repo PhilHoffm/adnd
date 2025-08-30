@@ -6,6 +6,7 @@ import { isControlActive, isAltActive, isShiftActive } from '../utilities.js';
 import * as dialogManager from '../dialog.js';
 import * as debug from '../debug.js';
 import { ARSPsionics } from '../psionics/psionics.js';
+import { ARSPsionicsHelper } from './sheet/sheet-psionics.mjs';
 
 export const ActorHelperUtils = {
     /**
@@ -49,7 +50,7 @@ export const ActorHelperUtils = {
 
     // Public method for reconfigurePsionics
     async reconfigurePsionics(actor) {
-        return await ARSPsionics._reconfigurePsionics(actor);
+        return await ARSPsionicsHelper._reconfigurePsionics(actor);
     },
 
     // Public method for updateForLevelChange
@@ -75,7 +76,7 @@ export const ActorHelperUtils = {
         await this._reconfigureSaves(actor, levelIndex, sourceClass);
         await this._reconfigureAttributes(actor);
         await this._reconfigureSpellInfo(actor);
-        await ARSPsionics._reconfigurePsionics(actor); // #psionic - progression for psp, disciplines, devotions and sciences
+        await ARSPsionicsHelper._reconfigurePsionics(actor); // #psionic - progression for psp, disciplines, devotions and sciences
     },
 
     /**
