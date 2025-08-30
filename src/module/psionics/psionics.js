@@ -327,8 +327,7 @@ export class ARSPsionics {
         } else {
             if (bypassCost) {
                 msg = `<div class="pwr-details"><span>PSP Cost: 0 - Bypassed Cost (Shift Held)</span></div>`;
-            }
-            else {
+            } else {
                 msg = `<div class="pwr-details"><span>PSP Cost: ${powerCost}</span></div>`;
                 insufficientMessage =
                     currentPSP < powerCost
@@ -366,6 +365,7 @@ export class ARSPsionics {
 
         // If sufficient PSP, create the effect
         const effectData = {
+            name: powerName,
             label: powerName,
             icon,
             origin: actor.uuid,
@@ -474,6 +474,7 @@ export class ARSPsionics {
                 // Create a new effect
                 await attackerActor.createEmbeddedDocuments('ActiveEffect', [
                     {
+                        name: label,
                         label,
                         icon: 'icons/magic/perception/third-eye-blue-red.webp',
                         origin: attackerActor.uuid,
@@ -500,6 +501,7 @@ export class ARSPsionics {
                 if (!mindBreachedEffect) {
                     await defenderActor.createEmbeddedDocuments('ActiveEffect', [
                         {
+                            name: 'Telepathically Contacted',
                             label: 'Telepathically Contacted',
                             icon: 'icons/magic/control/hypnosis-mesmerism-eye.webp',
                             origin: attackerActor.uuid,

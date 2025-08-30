@@ -35,7 +35,6 @@ import { isControlActive, isAltActive, isShiftActive } from '../utilities.js';
 import * as debug from '../debug.js';
 import { CombatManager } from '../combat/combat.js';
 import { ARSPsionics } from '../psionics/psionics.js';
-import { ARSPsionicsHelper } from './sheet/sheet-psionics.mjs';
 import { ARSItem } from '../item/item.js';
 
 import {
@@ -52,7 +51,7 @@ import * as HelperContext from './sheet/sheet-context.mjs';
 import { InventoryHelpers } from './sheet/sheet-inventory.mjs';
 import { SpellHelpers } from './sheet/sheet-spells.mjs';
 import * as LootableHelpers from './sheet/sheet-helper-lootables.mjs';
-import { PsionicsHelpers } from './sheet/sheet-psionics.mjs';
+import { ARSPsionicsHelper } from './sheet/sheet-psionics.mjs';
 import { ProvisionHelpers } from './sheet/sheet-provisions.mjs';
 import * as SheetEvents from './sheet/sheet-events.mjs';
 

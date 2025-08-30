@@ -97,7 +97,7 @@ export class ARSItemPowerSheetV2 extends ARSItemSheetV2 {
                     tooltip: 'ARS.sheet.item.tooltip.contents',
                 },
             ],
-            initial: 'weapon',
+            initial: 'power',
         },
     };
 

@@ -2,7 +2,7 @@ import { ARSPsionics } from '../../psionics/psionics.js';
 /**
  * Psionics logic for ARSActorSheetV2 and descendants.
  */
-export const PsionicsHelpers = {
+export const ARSPsionicsHelper = {
     /**
      * Reconfigure psionics for class/level change.
      * @param {Actor} actor
