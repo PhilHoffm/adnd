@@ -210,6 +210,7 @@ body.game .app.window-app .window-content .card-buttons button.chatCard-button:h
 .system-ars {
     .window-content,
     .message-content {
+
         .attack-result-block,
         .hpadjustment,
         .dice-flavor,
@@ -463,6 +464,9 @@ body.game .app.window-app .window-content .card-buttons button.chatCard-button:h
                 cursor: pointer;
                 padding: 3px;
             }
+        }
+        .action-misc-text {
+            font-size: 0.8em;
         }
     }
     .message-content.basic-message .a25-image {

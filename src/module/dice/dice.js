@@ -153,11 +153,11 @@ export class ARSDice {
                 speaker: speaker,
                 content:
                     `<div class="flexcol" > ` +
-                    `<div class="${isFriendly ? '' : 'gm-only-view'}" style = "text-align: center;" > <h3>Cast <b>${
+                    `<div class="${isFriendly ? '' : 'gm-only-view'}" style = "text-align: center;" > <b>Cast ${
                         this.action.name
-                    }</b></h3></div> ` +
+                    }</b></div> ` +
                     (this?.action?.misc
-                        ? `<div class="${isFriendly ? '' : 'gm-only-view'}" > <h4>${this.action.misc}</h4></div> `
+                        ? `<div class="${isFriendly ? '' : 'gm-only-view'}" ><div class="action-misc-text">${this.action.misc}</div></div> `
                         : '') +
                     `<div class="non-owner-only-view" > ${game.i18n.localize('ARS.unknownAction')}</div> ` +
                     `</div> `,

@@ -390,6 +390,8 @@ img {
 .psionic-tab-view .psionic-dash .stat-container {
   align-items: center;
   border-right: 1px solid black;
+  margin-left: 5px;
+  padding-right: 5px;
 }
 .psionic-tab-view .psionic-dash input.psi-inputs {
   padding: 7px;
@@ -7414,6 +7416,12 @@ body.game .app.window-app .window-content .card-buttons button.chatCard-button:h
 .system-ars .message-content .chatCard-itemSaves .save.item-save-quicknav {
   cursor: pointer;
   padding: 3px;
+}
+.chat-message .window-content .action-misc-text,
+.chat-message .message-content .action-misc-text,
+.system-ars .window-content .action-misc-text,
+.system-ars .message-content .action-misc-text {
+  font-size: 0.8em;
 }
 .chat-message .message-content.basic-message .a25-image,
 .system-ars .message-content.basic-message .a25-image {

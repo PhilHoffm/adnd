@@ -725,13 +725,13 @@ window.authoringHelpers = function () {
                 // Sort sciences and devotions by name within each discipline
                 if (groupedPowers[discipline].sciences.length > 0) {
                     groupedPowers[discipline].sciences.sort((a, b) => a.name.localeCompare(b.name));
-                    html += `<h3>Sciences</h3>`;
+                    html += `<b>Sciences</b>`;
                     html += buildTable(groupedPowers[discipline].sciences);
                 }
 
                 if (groupedPowers[discipline].devotions.length > 0) {
                     groupedPowers[discipline].devotions.sort((a, b) => a.name.localeCompare(b.name));
-                    html += `<h3>Devotions</h3>`;
+                    html += `<b>Devotions</b>`;
                     html += buildTable(groupedPowers[discipline].devotions);
                 }
             });
@@ -872,7 +872,7 @@ window.authoringHelpers = function () {
             // Get the content of the page
             let content = page.text.content || '';
 
-            // Regex to find all H1, H2, H3 and the content until the next tag
+            // Regex to find all H1, H2, b and the content until the next tag
             let sections = content.split(/(<h1[^>]*>.*?<\/h1>|<h2[^>]*>.*?<\/h2>)/g);
 
             let currentLevel = 2; // Start creating subpages at level 2 (for H2)
@@ -881,21 +881,21 @@ window.authoringHelpers = function () {
             for (let i = 0; i < sections.length; i++) {
                 let section = sections[i];
 
-                // Check if the section is an H1, H2, or H3
-                if (section.startsWith('<h1') || section.startsWith('<h2') || section.startsWith('<h3')) {
-                    // Extract the title from the H1/H2/H3 tag, stripping out any attributes or inline styles
+                // Check if the section is an H1, H2, or b
+                if (section.startsWith('<h1') || section.startsWith('<h2') || section.startsWith('<b')) {
+                    // Extract the title from the H1/H2/b tag, stripping out any attributes or inline styles
                     let title = section.replace(/<\/?h[123][^>]*>/g, '').trim();
 
                     // Remove any remaining HTML tags from the title
                     title = title.replace(/<[^>]+>/g, '').trim();
 
-                    // Set the level based on whether it's an H1, H2, or H3
+                    // Set the level based on whether it's an H1, H2, or b
                     if (section.startsWith('<h1')) {
                         currentLevel = 2; // Reset to level 2 when an H1 is encountered
                     } else if (section.startsWith('<h2')) {
                         currentLevel = 2; // Level 2 for H2
-                    } else if (section.startsWith('<h3')) {
-                        currentLevel = 3; // Level 3 for H3
+                    } else if (section.startsWith('<b')) {
+                        currentLevel = 3; // Level 3 for b
                     }
 
                     // The next section will be the content for this title (i+1)
@@ -904,7 +904,7 @@ window.authoringHelpers = function () {
                     // Increment sort for the subpage
                     currentSort += sortIncrement;
 
-                    // Create a new subpage with title and content at the correct level (2 for H2, 3 for H3)
+                    // Create a new subpage with title and content at the correct level (2 for H2, 3 for b)
                     await journal.createEmbeddedDocuments('JournalEntryPage', [
                         {
                             name: title,
@@ -1073,7 +1073,7 @@ window.authoringHelpers = function () {
         $content.find('a, hr').remove();
         $content.find('[name], [id]').removeAttr('name id');
         $content.find('th').css('text-align', 'left');
-        $content.find('h1, h2, h3, h4, h5, h6').before('<p></p>');
+        $content.find('h1, h2, b, h4, h5, h6').before('<p></p>');
         $content.find('table').addClass('mc-statblock-table');
 
         // Apply custom classes to table rows based on header content

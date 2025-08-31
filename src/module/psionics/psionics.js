@@ -244,7 +244,7 @@ export class ARSPsionics {
         const powerName = effect.name;
         const isMaintain = type === 'maintain';
         const time = `per ${cycle}`;
-        const title = `<h3>${isMaintain ? `Maintaining <b>${powerName}</b>` : 'Recovering PSP'}</h3>`;
+        const title = `<b>${isMaintain ? `Maintaining <b>${powerName}</b>` : 'Recovering PSP'}</b>`;
 
         const roll = new ARSRoll(_formula, actor.getRollData());
         await roll.roll();
@@ -307,7 +307,7 @@ export class ARSPsionics {
         const currentPSPDefense = actor.system.psionics.pspdefense.value;
         const bypassCost = data.bypassCost;
 
-        const title = `<h3 class="pwr-chat-output-header">Use <b>${name}</b></h3>`;
+        const title = `<b class="pwr-chat-output-header">Use <b>${name}</b></b>`;
         const maintain = `<div class="pwr-details"><span>Maintenance Cost: ${maintenance}</span></div>`;
 
         let msg = '';
@@ -358,7 +358,7 @@ export class ARSPsionics {
         const icon = power.img;
         const speaker = ChatMessage.getSpeaker({ actor });
         const hasSufficientPSP = usePsionicsV1 ? pspdefense >= cost : psp >= cost;
-        const title = `<h3 class="pwr-chat-output-header">Activate <b>${powerName}</b></h3>`;
+        const title = `<b class="pwr-chat-output-header">Activate <b>${powerName}</b></b>`;
         const msg = hasSufficientPSP
             ? `<div class="pwr-details"><b>${actor.name}</b> has activated <b>${powerName}</b> psionic defense.</div>`
             : `<div class="pwr-details"><b>${actor.name}</b> has insufficient PSP to activate <b>${powerName}</b>.</div>`;
@@ -560,7 +560,7 @@ export class ARSPsionics {
         // Send the chat message
         utilitiesManager.chatMessage(
             speaker,
-            `<h3 class="pwr-chat-output-header"><b>${contactMessage}</b></h3>`,
+            `<b class="pwr-chat-output-header"><b>${contactMessage}</b></b>`,
             msg,
             attackerPower.img
         );
@@ -794,7 +794,7 @@ export class ARSPsionics {
 
         let title = `Psionic vs. Psionic in Mental Combat`;
         if (defenseless) title = `Psionic Attack vs. Defenseless Psionic`;
-        title = `<h3 class="pwr-chat-output-header"><b>${title}</b></h3>`;
+        title = `<b class="pwr-chat-output-header"><b>${title}</b></b>`;
 
         // Prepare the chat message
         const insuffecientAttackPool = insuffecientAttack
@@ -916,7 +916,7 @@ export class ARSPsionics {
 
         // console.log(actor, defenderActor, results);
         const speaker = ChatMessage.getSpeaker({ actor: actor });
-        const title = `<h3 class="pwr-chat-output-header"><b>Psionic Blast vs. Non-Psionic</b></h3>`;
+        const title = `<b class="pwr-chat-output-header"><b>Psionic Blast vs. Non-Psionic</b></b>`;
 
         let details = '';
         if (validAttackStrength) {
