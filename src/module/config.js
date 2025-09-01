@@ -3500,7 +3500,7 @@ ARS.thiefSkillMods = {
         'detect noise': [0, 0, 0],
         'climb walls': [10, 10, 10],
         'read languages': [0, 0, 0],
-    }, // // variant 1 and
+    }, 
 };
 
 // punching, wrestling, martial arts, overbear and various other modifiers
