@@ -1435,16 +1435,28 @@ export class ARSActor extends Actor {
         // get dex mod
         data.armorClass.dex = parseInt(data.abilities.dex.defensive);
 
-        // get the best class acDexmod and apply it
+        // get the best class acDexmod and basAC and apply it
+        let classBaseAC = 10;
         if (Object.values(this.activeClasses).length) {
             let acDexMod = 0;
             this.classes.forEach((classEntry) => {
                 const newAcDex =
                     parseInt(utilitiesManager.evaluateFormulaValueSync(classEntry.system.features.acDexFormula, rollData)) || 0;
                 if (!acDexMod || Math.abs(acDexMod) > Math.abs(newAcDex)) acDexMod = newAcDex;
+
+                const level = classEntry.system.advancement.length;
+                const baseAC = classEntry.system.ranks[level - 1].baseAC;
+                if (Number.isInteger(baseAC) && baseAC < classBaseAC) classBaseAC = baseAC;
             });
 
             data.armorClass.dex = acDexMod;
+        }
+
+        // if the class base armor is better than armor worn then use use
+        // class base
+        if (data.armorClass.armor > classBaseAC) {
+            data.armorClass.armor = classBaseAC;
+            bestArmor = classBaseAC;
         }
 
         // use a effects formula for dex defensive.
