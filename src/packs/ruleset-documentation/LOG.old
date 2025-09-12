@@ -1,3 +1,7 @@
-2025/08/31-12:13:08.161 b200 Recovering log #5030
-2025/08/31-12:13:08.312 b200 Delete type=0 #5030
-2025/08/31-12:13:08.313 b200 Delete type=3 #5028
+2025/09/11-13:41:26.291 13e8 Recovering log #5033
+2025/09/11-13:41:26.390 13e8 Delete type=0 #5033
+2025/09/11-13:41:26.391 13e8 Delete type=3 #5032
+2025/09/11-14:00:43.950 d4f4 Level-0 table #5037: started
+2025/09/11-14:00:43.951 d4f4 Level-0 table #5037: 0 bytes OK
+2025/09/11-14:00:43.992 d4f4 Delete type=0 #5035
+2025/09/11-14:00:44.059 d4f4 Manual compaction at level-0 from '!folders!U2Ldt7aJweDVZVtI' @ 72057594037927935 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)
