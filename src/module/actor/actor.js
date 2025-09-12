@@ -1437,6 +1437,8 @@ export class ARSActor extends Actor {
 
         // get the best class acDexmod and basAC and apply it
         let classBaseAC = 10;
+        // this should probably be ALL classes, not just active
+        // because dual classing has inactive ones
         if (Object.values(this.activeClasses).length) {
             let acDexMod = 0;
             this.classes.forEach((classEntry) => {
