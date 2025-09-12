@@ -6395,6 +6395,12 @@ button.inline-control[data-action=createItem]:hover {
   background-color: #444;
   /* Color for filled squares */
 }
+.character-sheetv2 .item-list .item-entry.quantityZero,
+.npc-sheetv2 .item-list .item-entry.quantityZero,
+.lootable-sheetv2 .item-list .item-entry.quantityZero,
+.merchant-sheetv2 .item-list .item-entry.quantityZero {
+  opacity: 0.35;
+}
 .character-sheetv2 .item-location-controls,
 .npc-sheetv2 .item-location-controls,
 .lootable-sheetv2 .item-location-controls,

@@ -1078,6 +1078,10 @@ button.inline-control[data-action='createItem'] {
         .ammo-square.filled {
             background-color: #444; /* Color for filled squares */
         }
+
+        .item-entry.quantityZero {
+            opacity: 0.35;
+        }
     }
     .item-location-controls {
         // font-size: 24px; /* Initial size of the icon */
