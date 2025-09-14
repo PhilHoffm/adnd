@@ -36,7 +36,7 @@ export class ARSCombatant extends Combatant {
          * indefinitely.
          */
         const token = canvasUtilities.getTokenById(data.tokenId, data.sceneId);
-        if (token?.actor && token.actor.type !== 'character') {
+        if (game.user.isDM && token?.actor && token.actor.type !== 'character') {
             // console.log('ARSCombatant _onCreate', { token });
             const worldTime = game.time.worldTime;
 
