@@ -2852,8 +2852,6 @@ export class ARSActor extends Actor {
      * is npc lootable (dead and looting not disabled)
      */
     get isLootable() {
-        // console.log("actor.js permission", this.isDead, game.ars.config.settings.npcLootable, this.system.lootable)
-
         switch (this.type) {
             case 'npc':
                 const npcLootable = game.ars.config.settings.npcLootable && !this.system.disablelooting;
@@ -2861,7 +2859,7 @@ export class ARSActor extends Actor {
                 break;
 
             case 'lootable':
-                const lootable = this.system.lootable;
+                const lootable = !this.system.disablelooting;
                 // if this is loot actor and it's a token
                 if (lootable && this.isToken) return true;
                 break;
@@ -2872,6 +2870,12 @@ export class ARSActor extends Actor {
 
     // give pcs limited view if the npc is lootable/merchant
     get permission() {
+        console.log('actor.js permission', {
+            isGM: game.user.isGM,
+            isOwner: this.isOwner,
+            isLootable: this.isLootable,
+            type: this.type,
+        });
         if (game.user.isGM || this.isOwner) {
             return super.permission;
         }

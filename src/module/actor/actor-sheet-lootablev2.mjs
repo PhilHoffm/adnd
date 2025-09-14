@@ -62,6 +62,7 @@ export class ARSLootableSheetV2 extends ARSActorSheetV2 {
      * @returns {number}
      */
     get permission() {
+        console.log('ARSLootableSheetV2 permission check', this.actor.name, this.actor.isLootable, super.permission);
         if (game.user.isGM || !this.actor.isLootable) {
             return super.permission;
         }

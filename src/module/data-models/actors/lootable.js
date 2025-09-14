@@ -14,7 +14,7 @@ export default class ARSActorLootable extends actorDataSchema {
     /** @inheritDoc */
     static defineSchema() {
         return foundry.utils.mergeObject(super.defineSchema(), {
-            lootable: new fields.BooleanField({ default: false }),
+            disablelooting: new fields.BooleanField({ default: false }),
             opened: new fields.StringField({ nullable: true, default: '', initial: '' }),
         });
     }

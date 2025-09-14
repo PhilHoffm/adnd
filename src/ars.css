@@ -5093,7 +5093,7 @@ button.inline-control[data-action=createItem]:hover {
   align-content: center;
   white-space: nowrap;
   line-height: 1;
-  font-size: 0.5rem;
+  font-size: 0.7rem;
   max-height: 14px;
 }
 .character-sheetv2 .merchant-sheetv2-content .npc-identity-lootable .checks-stacked .checkbox-container input[type=checkbox],

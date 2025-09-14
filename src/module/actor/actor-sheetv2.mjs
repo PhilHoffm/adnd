@@ -200,20 +200,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
      * @returns {boolean}
      */
     get isLootable() {
-        switch (this.type) {
-            case 'npc':
-                const npcLootable = game.ars.config.settings.npcLootable && !this.system.disablelooting;
-                if (this.isToken && this.isDead && npcLootable) return true;
-                break;
-
-            case 'lootable':
-                const lootable = this.system.lootable;
-                // if this is loot actor and it's a token
-                if (lootable && this.isToken) return true;
-                break;
-        }
-
-        return false;
+        return this.sheet.actor.isLootable;
     }
 
     /**
@@ -221,6 +208,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
      * @returns {number}
      */
     get permission() {
+        console.log('ARSActorSheetV2 permission check', this.actor.name, this.isLootable, super.permission);
         // give pcs limited view if the npc is lootable/merchant
         if (game.user.isGM || this.actor.isOwner) {
             return super.permission;
