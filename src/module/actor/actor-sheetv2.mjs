@@ -208,7 +208,6 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
      * @returns {number}
      */
     get permission() {
-        console.log('ARSActorSheetV2 permission check', this.actor.name, this.isLootable, super.permission);
         // give pcs limited view if the npc is lootable/merchant
         if (game.user.isGM || this.actor.isOwner) {
             return super.permission;

@@ -2870,12 +2870,6 @@ export class ARSActor extends Actor {
 
     // give pcs limited view if the npc is lootable/merchant
     get permission() {
-        console.log('actor.js permission', {
-            isGM: game.user.isGM,
-            isOwner: this.isOwner,
-            isLootable: this.isLootable,
-            type: this.type,
-        });
         if (game.user.isGM || this.isOwner) {
             return super.permission;
         }
