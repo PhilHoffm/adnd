@@ -8,7 +8,6 @@
  * @exports {Function} initInfoTooltips - Initializes dynamic tooltips for game elements with detailed information
  * @exports {Function} initCodeMirror - Initializes CodeMirror editor instances for script editing
  * 
- * @since v2024.04.20
 
  * @author ARS Development Team
  * 

@@ -878,7 +878,7 @@ export const registerSystemSettings = function () {
     game.settings.register('ars', 'useInfoHelper', {
         name: 'SETTINGS.useInfoHelper',
         hint: 'SETTINGS.useInfoHelperTT',
-        scope: 'world',
+        scope: 'client',
         config: false,
         default: false,
         type: Boolean,

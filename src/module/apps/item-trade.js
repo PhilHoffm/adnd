@@ -545,12 +545,10 @@ export class ARSItemTrade extends Application {
             }
             // get clean copy before its modified in createEmbeddedDocuments
             const itemsTraderReceived = foundry.utils.duplicate(itemsGet);
-            await this.trader.actor.createEmbeddedDocuments('Item', itemsGet);
+            await this.trader.actor.createEmbeddedDocuments('Item', itemsGet, { skipCombine: true });
             if (itemsTraderReceived.length) {
                 sendMessage = true;
                 itemsTraderReceived.forEach((item) => {
-                    // chatMessage(ChatMessage.getSpeaker({ actor: this.trader.actor }), `Traded ${this.customer.actor.name} for `, `${item.system.quantity} ${item.name}.`, item.img);
-
                     content +=
                         `<div class="tradeChat-list flexrow">` +
                         `<a class="action-icon" data-tooltip="${
