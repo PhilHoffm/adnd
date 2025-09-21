@@ -11,6 +11,7 @@ export class ARSCombatTracker extends foundry.applications.sidebar.tabs.CombatTr
     static get DEFAULT_OPTIONS() {
         const defaultOptions = foundry.utils.deepClone(super.DEFAULT_OPTIONS);
         defaultOptions.actions ??= {};
+
         defaultOptions.actions.toggleCasting = ARSCombatTracker.#onCombatantControl;
         defaultOptions.actions.rollInitiative = ARSCombatTracker.#onCombatantControl;
         defaultOptions.actions.delayTurn = ARSCombatTracker.#onCombatantControl;

@@ -1007,6 +1007,7 @@ button.inline-control[data-action='createItem'] {
                 .editor-content {
                     height: 100%;
                     min-height: 300px;
+                    overflow-y: hidden;
                 }
             }
         }
