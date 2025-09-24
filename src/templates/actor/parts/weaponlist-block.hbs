@@ -80,6 +80,12 @@
                                     <div class="ammo-square {{#if (lt this item.ammoCount)}}filled{{else}}empty{{/if}}">
                                     </div>
                                 {{/times}}
+                                {{#if item.ammo.system.ammunition.recoverable}}
+                                    {{#times item.ammo.system.ammunition.recoverable}}
+                                        <div class="ammo-square empty"></div>
+                                    {{/times}}
+                                    <i data-id="{{item.ammo.id}}" title="{{localize 'ARS.recoverAmmo'}}" class="click-ammunition-recover fas fa-circle-down"></i>
+                                {{/if}}
                             {{/if}}
                         </div>
                     {{/if}}
