@@ -984,3 +984,48 @@ export async function promptRollMode() {
         }).render(true);
     });
 }
+
+/**
+ * Prompt the user to either recover or discard expended ammunition.
+ *
+ * Shows a modal with two buttons:
+ *  - Recover (returns true)
+ *  - Discard (returns false)
+ *
+ * Any cancel/close resolves to false.
+ *
+ * @param {string} question - HTML question/content to display.
+ * @param {string} title - Dialog window title.
+ * @param {object} options - Additional DialogV2 options.
+ * @returns {Promise<boolean>} True if Recover clicked; otherwise false.
+ */
+export async function recoverOrDiscardAmmo(
+    question = '<p>Recover expended ammunition?</p>',
+    title = 'Recover Ammunition',
+    options = {}
+) {
+    return new Promise((resolve) => {
+        new foundry.applications.api.DialogV2({
+            window: { title },
+            modal: true,
+            content: question,
+            buttons: [
+                {
+                    action: 'recover',
+                    label: 'Recover',
+                    icon: 'fas fa-undo',
+                    default: true,
+                    callback: () => resolve(true),
+                },
+                {
+                    action: 'discard',
+                    label: 'Discard',
+                    icon: 'fas fa-trash',
+                    callback: () => resolve(false),
+                },
+            ],
+            close: () => resolve(false),
+            ...options,
+        }).render(true);
+    });
+}

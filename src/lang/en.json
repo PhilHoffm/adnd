@@ -754,6 +754,7 @@
         "ranksTooltip": "The ranks of the character class",
         "rarity": "Rarity",
         "rear": "Rear",
+        "recoverAmmo": "Recover Ammo",
         "remove": "Remove",
         "reminders": {
             "tag": "GM REMINDER ->",

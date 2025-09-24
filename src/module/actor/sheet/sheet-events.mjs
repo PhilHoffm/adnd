@@ -355,6 +355,11 @@ function registerOwnerEvents(sheet, rootElement) {
         btn.addEventListener('click', (event) => onMissingProficiency(sheet, event));
     });
 
+    // Add for missing weapon prof
+    rootElement.querySelectorAll('.click-ammunition-recover').forEach((btn) => {
+        btn.addEventListener('click', (event) => onAmmunitionRecovery(sheet, event));
+    });
+
     // Toggle magic item status
     rootElement.querySelectorAll('.item-show-magic').forEach((btn) => {
         btn.addEventListener('click', (event) => toggleItemMagic(sheet, event));
@@ -702,6 +707,49 @@ export async function applyExperience(sheet, event) {
             }
         });
         sheet.actor.update({ 'system.details.applyxp': 0 });
+    }
+}
+
+/**
+ * Handle recovery of expended ammunition for an item on the actor sheet.
+ *
+ * Triggers when the user clicks the "recover ammunition" control.
+ * If the item has a non-zero recoverable count (system.ammunition.recoverable),
+ * the value is added back to the item's quantity and the recoverable counter
+ * is reset to zero. A notification is shown summarizing the recovery.
+ *
+ * Assumes the clicked element resides within an <li> that has a dataset.id
+ * corresponding to the embedded Item UUID on the actor.
+ *
+ * @async
+ * @param {ARSActorSheetV2} sheet - The owning actor sheet instance.
+ * @param {Event} event - The originating click event.
+ * @returns {Promise<void>}
+ */
+export async function onAmmunitionRecovery(sheet, event) {
+    event.preventDefault();
+    const element = event.currentTarget;
+    const itemId = element.dataset.id;
+    const itemSource = sheet.actor.getEmbeddedDocument('Item', itemId);
+    if (itemSource && itemSource.system.ammunition.recoverable) {
+        const currentQty = itemSource.system.quantity;
+        const recovered = itemSource.system.ammunition.recoverable;
+        const newQty = currentQty + recovered;
+        if (await dialogManager.recoverOrDiscardAmmo()) {
+            await itemSource.update({ 'system.quantity': newQty, 'system.ammunition.recoverable': 0 });
+            // Chat message output
+            try {
+                await ChatMessage.create({
+                    content: `<div><strong>${sheet.actor.name}</strong> recovered ${recovered} ${itemSource.name}(s).</div>`,
+                    speaker: ChatMessage.getSpeaker({ actor: sheet.actor }),
+                    style: game.ars.const?.CHAT_MESSAGE_STYLES?.OTHER,
+                });
+            } catch (e) {
+                console.warn('Failed to create recovery chat message', e);
+            }
+        }
+        await itemSource.update({ 'system.ammunition.recoverable': 0 });
+        ui.notifications.info(`Recovered ${recovered} ${itemSource.name}(s). New quantity: ${newQty}`);
     }
 }
 

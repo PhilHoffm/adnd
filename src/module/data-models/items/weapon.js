@@ -41,6 +41,9 @@ export default class ARSItemWeapon extends itemDataSchema {
             onMiss: new fields.SchemaField({
                 script: new fields.StringField({ default: '', initial: '' }),
             }),
+            ammunition: new fields.SchemaField({
+                recoverable: new fields.NumberField({ default: 0, initial: 0 }),
+            }),
         });
     }
 }
