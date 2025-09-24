@@ -1050,6 +1050,10 @@ button.inline-control[data-action='createItem'] {
             overflow: hidden;
             gap: 1px;
             width: 100%;
+            .click-ammunition-recover {
+                padding-left: 5px;
+                color: green;
+            }
         }
 
         .ammo-label {

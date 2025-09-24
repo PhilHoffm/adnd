@@ -6356,6 +6356,13 @@ button.inline-control[data-action=createItem]:hover {
   gap: 1px;
   width: 100%;
 }
+.character-sheetv2 .item-list .ammo-container .click-ammunition-recover,
+.npc-sheetv2 .item-list .ammo-container .click-ammunition-recover,
+.lootable-sheetv2 .item-list .ammo-container .click-ammunition-recover,
+.merchant-sheetv2 .item-list .ammo-container .click-ammunition-recover {
+  padding-left: 5px;
+  color: green;
+}
 .character-sheetv2 .item-list .ammo-label,
 .npc-sheetv2 .item-list .ammo-label,
 .lootable-sheetv2 .item-list .ammo-label,
