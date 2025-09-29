@@ -865,7 +865,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         const sourceActor = await fromUuid(item.parent?.uuid);
         // if (!game.user.isGM && item?.parent?.uuid && item.parent.uuid !== this.actor && this.actor.type === 'lootable') {
         if (
-            !game.user.isGM &&
+            !isControlActive() &&
             item?.parent?.uuid &&
             item.parent.uuid !== this.actor.uuid &&
             (this.actor.type === 'lootable' || (sourceActor && sourceActor.isOwner))
