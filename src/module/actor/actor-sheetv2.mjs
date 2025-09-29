@@ -850,6 +850,7 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
      * @protected
      */
     async _onDropItem(event, item) {
+        console.log('ARSActorSheetV2', '_onDropItem', { event, item });
         if (!this.actor.isOwner) return null;
         if (this.actor.uuid === item.parent?.uuid) {
             const result = await this._onSortItem(event, item);
@@ -861,7 +862,14 @@ export class ARSActorSheetV2 extends HandlebarsApplicationMixin(foundry.applicat
         // Manage giving lootable actors items and cleanup related
         let lootableCleanup = false;
         let count = 0;
-        if (!game.user.isGM && item?.parent?.uuid && item.parent.uuid !== this.actor && this.actor.type === 'lootable') {
+        const sourceActor = await fromUuid(item.parent?.uuid);
+        // if (!game.user.isGM && item?.parent?.uuid && item.parent.uuid !== this.actor && this.actor.type === 'lootable') {
+        if (
+            !game.user.isGM &&
+            item?.parent?.uuid &&
+            item.parent.uuid !== this.actor.uuid &&
+            (this.actor.type === 'lootable' || (sourceActor && sourceActor.isOwner))
+        ) {
             lootableCleanup = true;
             count = await dialogManager.getQuantity(
                 0,
