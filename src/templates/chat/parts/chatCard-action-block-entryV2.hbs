@@ -52,9 +52,6 @@
     </div> --}}
 
     {{#each (mapToArray actionGroup.actions) as |action|}}
-
-
-        {{!-- {{log "actionV2 action = " action}} --}}
         <div class="actionChat-list" data-owner-id="{{@root.owner}}" data-source-actor-id="{{@root.sourceActor.id}}"
             data-source-token-id="{{@root.sourceToken.id}}" data-item-id="{{@root.item.id}}"
             data-item-uuid="{{action.source.uuid}}" data-sourceitem-uuid="{{action.source.uuid}}"
@@ -66,7 +63,8 @@
                     <div class="chatCard-button-actionDetails flexrow">
                         <div class="action-icon"><img src="{{action.img}}" data-tooltip="{{action.name}}" />
                         </div>
-                        <div class="center-text">{{localize "ARS.chat.use"}}</div>
+                        <div class="center-text">{{localize "ARS.chat.use"}}{{#if action.name}} ( {{action.name}}
+                                ){{/if}}</div>
                     </div>
                 </button>
             {{/if}}
