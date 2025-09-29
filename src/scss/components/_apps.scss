@@ -175,6 +175,7 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
 
 // party inventory app
 .party-inventory-browser-sheet {
+    overflow-y: auto;
     .pnl_search_controls {
         input {
             min-width: 200px;
@@ -193,7 +194,9 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
             pointer-events: all;
         }
     }
-    .inventory {
+    .item-list.inventory {
+        // overflow-y: auto;
+        // overflow-x: hidden;
         .item-boolean {
             flex-basis: 35px;
         }

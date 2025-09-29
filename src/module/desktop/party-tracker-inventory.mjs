@@ -23,11 +23,10 @@ export class ARSPartyInventoryBrowswer extends HandlebarsApplicationMixin(Applic
             minimizable: true,
             resizable: true,
         },
-        scrollY: ['.filter-list', '.item-list'],
     };
 
     static PARTS = {
-        body: { template: 'systems/ars/templates/apps/party-inventory-browser.hbs' },
+        body: { template: 'systems/ars/templates/apps/party-inventory-browser.hbs', scrollable: [''] },
         footer: { template: 'templates/generic/form-footer.hbs' },
     };
 

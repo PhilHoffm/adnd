@@ -8046,6 +8046,9 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
   width: 75px !important;
 }
 
+.party-inventory-browser-sheet {
+  overflow-y: auto;
+}
 .party-inventory-browser-sheet .pnl_search_controls input {
   min-width: 200px;
 }
@@ -8062,10 +8065,10 @@ div.gm-screen-grid-cell-content-wrapper > div > div > aside {
   opacity: 1;
   pointer-events: all;
 }
-.party-inventory-browser-sheet .inventory .item-boolean {
+.party-inventory-browser-sheet .item-list.inventory .item-boolean {
   flex-basis: 35px;
 }
-.party-inventory-browser-sheet .inventory .item-entry {
+.party-inventory-browser-sheet .item-list.inventory .item-entry {
   overflow: hidden;
 }
 
