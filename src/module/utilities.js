@@ -649,7 +649,7 @@ async function adjustAmmoQuantity(ammoItem, currentQuantity) {
         const updates = { 'system.quantity': currentQuantity - 1 };
 
         // Roll 1-100; if >= 50 increment recoverable count
-        if (currentQuantity > 0) {
+        if (ammoItem.isAmmo && currentQuantity > 0) {
             const roll = Math.floor(Math.random() * 100) + 1;
             if (roll >= 50) {
                 const currentRecoverable = foundry.utils.getProperty(ammoItem.system, 'ammunition.recoverable') || 0;

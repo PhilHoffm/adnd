@@ -324,6 +324,10 @@ export class ARSItem extends Item {
         return this.type === 'spell' && this.system?.attributes?.type?.toLowerCase() !== 'scroll';
     }
 
+    get isAmmo() {
+        return this.system?.attributes?.type.toLowerCase() === 'ammunition' ||
+               this.system?.attributes?.subtype.toLowerCase() === 'ammunition';
+    }
     /** getter to return best attack rate with weapon */
     get bestAttackRate() {
         let bestRate = this.system?.attack?.perRound || '1/1';
