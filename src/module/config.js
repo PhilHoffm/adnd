@@ -286,6 +286,14 @@ ARS.damageStyles = {
     double: 'ARS.damageAdjustments.double',
 };
 
+ARS.weaponSizes = {
+    small: 'ARS.weaponSizes.small',
+    medium: 'ARS.weaponSizes.medium',
+    large: 'ARS.weaponSizes.large',
+    giant: 'ARS.weaponSizes.giant',
+    huge: 'ARS.weaponSizes.huge',
+}
+
 ARS.inventoryTypeMaps = {
     ability: 'abilityList',
     armor: 'armors',

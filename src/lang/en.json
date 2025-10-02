@@ -1088,6 +1088,13 @@
         "treasureType": "Treasure Type",
         "type": "Type",
         "typedescription": "General type of creature, such as humanoid, undead, fish, animal, etc...",
+        "weaponSizes": {
+            "small": "Small",
+            "medium": "Medium",
+            "large": "Large",
+            "giant": "Giant",
+            "huge": "Huge"
+        },
         "unidentified": "Unidentified",
         "unknown": "Unknown",
         "unknownAction": "Takes Action",
