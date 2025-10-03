@@ -7,6 +7,7 @@
                 <label>{{localize "ARS.attacks.type"}}</label>
                 <label>{{localize "ARS.attacks.speed"}}</label>
                 <label data-tooltip="Can be formula">{{localize "ARS.attacks.speedmod"}}</label>
+                <label>{{localize "ARS.sizeWeapon"}}</label>
                 <label>{{localize "ARS.attacks.atkrnd"}}</label>
                 <label>{{localize "ARS.attacks.atkmod"}}</label>
             </div>
@@ -20,6 +21,11 @@
         <input name="system.attack.speed" type="number" value="{{system.attack.speed}}" data-dtype="Number"
             placeholder="e.g. 5" />
         <input name="system.attack.speedmod" type="text" value="{{system.attack.speedmod}}" placeholder="e.g. +2" />
+
+        <select class="selector" name="system.size">
+            {{selectOptions config.weaponSizes selected=system.size localize=true}}
+        </select>
+
         <input name="system.attack.perRound" type="text" value="{{system.attack.perRound}}" placeholder="e.g. 2" />
         <input name="system.attack.modifier" type="number" value="{{system.attack.modifier}}" data-dtype="Number"
             placeholder="e.g. 3" />

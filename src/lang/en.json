@@ -974,6 +974,7 @@
         },
         "shielddefense": "SHLD",
         "size": "Size",
+        "sizeWeapon": "Weapon Size",
         "sizeTypes": {
             "gargantuan": "Gargantuan",
             "huge": "Huge",
@@ -1088,13 +1089,6 @@
         "treasureType": "Treasure Type",
         "type": "Type",
         "typedescription": "General type of creature, such as humanoid, undead, fish, animal, etc...",
-        "weaponSizes": {
-            "small": "Small",
-            "medium": "Medium",
-            "large": "Large",
-            "giant": "Giant",
-            "huge": "Huge"
-        },
         "unidentified": "Unidentified",
         "unknown": "Unknown",
         "unknownAction": "Takes Action",
@@ -1107,7 +1101,14 @@
         "water": "Water",
         "weapon": "Weapon",
         "weapons": "Weapons",
-        "weaponstyle": "Weapon Style (Weapon v Armor)",
+        "weaponSizes": {
+            "small": "Small",
+            "medium": "Medium",
+            "large": "Large",
+            "giant": "Giant",
+            "huge": "Huge"
+        },
+        "weaponstyle": "Weapon Style (Weapon vrs Armor)",
         "weaponType": "Weapon Type",
         "weaponTypes": {
             "melee": "Melee",
