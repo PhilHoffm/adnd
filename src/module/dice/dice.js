@@ -157,7 +157,9 @@ export class ARSDice {
                         this.action.name
                     }</b></div> ` +
                     (this?.action?.misc
-                        ? `<div class="${isFriendly ? '' : 'gm-only-view'}" ><div class="action-misc-text">${this.action.misc}</div></div> `
+                        ? `<div class="${isFriendly ? '' : 'gm-only-view'}" ><div class="action-misc-text">${
+                              this.action.misc
+                          }</div></div> `
                         : '') +
                     `<div class="non-owner-only-view" > ${game.i18n.localize('ARS.unknownAction')}</div> ` +
                     `</div> `,
@@ -829,10 +831,10 @@ export class ARSDice {
             if (!attackRolled) return;
             if (!this.roll) this.roll = attackRoll;
 
+            const ammoItem = weaponOrAction?.ammo;
+
             // check has ammo/charges
             if (!(await useResourceFunction(this.actor, weaponOrAction, this.item))) {
-                // const resourceType = weaponOrAction.system?.attack?.type || weaponOrAction.resource?.type;
-                // const resourceUsed = game.i18n.localize(game.ars.config.consumed[resourceType] ?? 'uses');
                 let resourceUsed = 'uses';
                 switch (this.item.type) {
                     case 'weapon':
@@ -867,6 +869,19 @@ export class ARSDice {
 
             // deal with stoneskin/mirror image/displacement
             const { label, hitSuccess, sound } = await this._handleOnHitSpecials(target, attackRoll);
+
+            // on hit miss, if ammoItem, check if it can be recovered.
+            if (!hitSuccess && ammoItem) {
+                // Roll 1-100; if >= 50 increment recoverable count
+                if (ammoItem.isAmmo) {
+                    const roll = Math.floor(Math.random() * 100) + 1;
+                    if (roll >= 50) {
+                        const currentRecoverable = foundry.utils.getProperty(ammoItem.system, 'ammunition.recoverable') || 0;
+                        const updates = { 'system.ammunition.recoverable': currentRecoverable + 1 };
+                        await ammoItem.update(updates);
+                    }
+                }
+            }
 
             // play audio/show message
             this._playAttackSounds(attackRoll);

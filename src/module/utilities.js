@@ -647,16 +647,6 @@ async function adjustAmmoQuantity(ammoItem, currentQuantity) {
     // If there's ammo to consume (currentQuantity > 0), process consumption and recovery chance
     if (currentQuantity - 1 >= 0) {
         const updates = { 'system.quantity': currentQuantity - 1 };
-
-        // Roll 1-100; if >= 50 increment recoverable count
-        if (ammoItem.isAmmo && currentQuantity > 0) {
-            const roll = Math.floor(Math.random() * 100) + 1;
-            if (roll >= 50) {
-                const currentRecoverable = foundry.utils.getProperty(ammoItem.system, 'ammunition.recoverable') || 0;
-                updates['system.ammunition.recoverable'] = currentRecoverable + 1;
-            }
-        }
-
         await ammoItem.update(updates);
     } else {
         // If no ammo is left, detach the ammo reference from the weapon

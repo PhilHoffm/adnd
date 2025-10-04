@@ -747,9 +747,9 @@ export async function onAmmunitionRecovery(sheet, event) {
             } catch (e) {
                 console.warn('Failed to create recovery chat message', e);
             }
+            ui.notifications.info(`Recovered ${recovered} ${itemSource.name}(s). New quantity: ${newQty}`);
         }
         await itemSource.update({ 'system.ammunition.recoverable': 0 });
-        ui.notifications.info(`Recovered ${recovered} ${itemSource.name}(s). New quantity: ${newQty}`);
     }
 }
 
