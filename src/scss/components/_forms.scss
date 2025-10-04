@@ -98,7 +98,7 @@
 .editor,
 .editor.prosemirror {
     background-color: var(--ars_background_editor);
-    overflow: hidden;
+    overflow: scroll;
 }
 .editor.prosemirror .editor-container {
     height: 100%;
@@ -110,6 +110,7 @@
 .editor-content {
     height: 100%;
     min-height: 300px;
+    overflow-y: scroll;
 }
 
 //tinyMCE editor settings

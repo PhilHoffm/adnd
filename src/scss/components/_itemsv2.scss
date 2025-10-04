@@ -222,7 +222,8 @@
             .editor-content {
                 height: 100%;
                 min-height: 0; // Allow flex to override min-height
-                overflow-y: hidden;
+                // overflow-y: hidden;
+                overflow-y: scroll;
             }
         }
     }

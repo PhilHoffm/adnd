@@ -1857,7 +1857,7 @@ div.action-resource-trunc > select {
 .editor,
 .editor.prosemirror {
   background-color: var(--ars_background_editor);
-  overflow: hidden;
+  overflow: scroll;
 }
 
 .editor.prosemirror .editor-container {
@@ -1870,6 +1870,7 @@ div.action-resource-trunc > select {
 .editor-content {
   height: 100%;
   min-height: 300px;
+  overflow-y: scroll;
 }
 
 .editor.tinymce {
@@ -2684,7 +2685,7 @@ a.item-control.item-create {
 .item-sheetv2-content .item-description-fields .editor.prosemirror .editor-content {
   height: 100%;
   min-height: 0;
-  overflow-y: hidden;
+  overflow-y: scroll;
 }
 .item-sheetv2-content .bundle-list input.bundle-subitem-count {
   width: 100%;
@@ -6285,7 +6286,7 @@ button.inline-control[data-action=createItem]:hover {
 .merchant-sheetv2 .tab.description .actor-description-fields .actor-description-text .editor-content {
   height: 100%;
   min-height: 300px;
-  overflow-y: hidden;
+  overflow-y: scroll;
 }
 .character-sheetv2 .inventory,
 .npc-sheetv2 .inventory,
@@ -7700,6 +7701,7 @@ article.journal-entry-page .editor-content,
 .editor .editor-content {
   margin: 20px;
   padding-bottom: 5em;
+  overflow-y: scroll;
 }
 article.journal-entry-page section.journal-page-content img,
 article.journal-entry-page .editor-content img,

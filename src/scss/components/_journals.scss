@@ -66,6 +66,7 @@ article.journal-entry-page,
     .editor-content {
         margin: 20px;
         padding-bottom: 5em;
+        overflow-y: scroll;
 
         img {
             border: 1px groove;
