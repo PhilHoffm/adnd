@@ -831,8 +831,6 @@ export class ARSDice {
             if (!attackRolled) return;
             if (!this.roll) this.roll = attackRoll;
 
-            const ammoItem = weaponOrAction?.ammo;
-
             // check has ammo/charges
             if (!(await useResourceFunction(this.actor, weaponOrAction, this.item))) {
                 let resourceUsed = 'uses';
@@ -871,14 +869,18 @@ export class ARSDice {
             const { label, hitSuccess, sound } = await this._handleOnHitSpecials(target, attackRoll);
 
             // on hit miss, if ammoItem, check if it can be recovered.
-            if (!hitSuccess && ammoItem) {
-                // Roll 1-100; if >= 50 increment recoverable count
-                if (ammoItem.isAmmo) {
-                    const roll = Math.floor(Math.random() * 100) + 1;
-                    if (roll >= 50) {
-                        const currentRecoverable = foundry.utils.getProperty(ammoItem.system, 'ammunition.recoverable') || 0;
-                        const updates = { 'system.ammunition.recoverable': currentRecoverable + 1 };
-                        await ammoItem.update(updates);
+            if (!hitSuccess) {
+                const ammoItem = weaponOrAction?.ammo;
+                if (ammoItem) {
+                    // Roll 1-100; if >= 50 increment recoverable count
+                    if (ammoItem.isAmmo) {
+                        const roll = Math.floor(Math.random() * 100) + 1;
+                        if (roll >= 50) {
+                            const currentRecoverable =
+                                foundry.utils.getProperty(ammoItem.system, 'ammunition.recoverable') || 0;
+                            const updates = { 'system.ammunition.recoverable': currentRecoverable + 1 };
+                            await ammoItem.update(updates);
+                        }
                     }
                 }
             }
