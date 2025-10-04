@@ -379,16 +379,6 @@ export class ARSItem extends Item {
         return false;
     }
 
-    //getter to return if this is ammo
-    get isAmmo() {
-        if (
-            ['ammunition'].includes(this.system?.attributes?.type.toLowerCase()) ||
-            ['ammunition'].includes(this.system?.attributes?.subtype.toLowerCase())
-        ) {
-            return true;
-        }
-        return false;
-    }
     get notAmmo() {
         return !this.isAmmo;
     }
