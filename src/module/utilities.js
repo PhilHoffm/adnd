@@ -344,6 +344,9 @@ async function runGMCommand(data) {
                         {
                             flags: {
                                 world: {
+                                    context: {
+                                        itemUuid: item.uuid,
+                                    },
                                     item: {
                                         itemData,
                                     },
@@ -380,7 +383,7 @@ async function runGMCommand(data) {
                         }
 
                         let messageText = `
-                            <div>From Split: ${newItemData.system.quantity}x ${newItemData.name}</div>
+                            <div>From Split: ${newItemData.system.quantity}x <span data-type="item" class="secure-name">${newItemData.name}</span></div>
                         `;
                         await member.createEmbeddedDocuments('Item', [newItemData], { skipCombine: true });
                         _chatMessageHelper(member, messageText, newItemData);
@@ -2181,7 +2184,7 @@ export async function purchaseItem(actor, item, buy, cost, quantity = 10000, cou
                 console.log('utilities.js purchaseItem', { itemData });
                 let messageText = `
                 <div>
-                    ${buy ? 'Bought' : 'Took'} ${count} ${itemData.name}
+                    ${buy ? 'Bought' : 'Took'} ${count} <span data-type="item" class="secure-name">${itemData.name}</span>
                     ${purchaseDetails ? ` and spent ${purchaseDetails}` : ''}
                     ${changeDetails ? ` and received ${changeDetails} in change` : ''}.
                 </div>                
@@ -2203,6 +2206,9 @@ export async function purchaseItem(actor, item, buy, cost, quantity = 10000, cou
                 const msg = chatMessage(ChatMessage.getSpeaker({ actor: actor }), `Aquired Item`, messageText, itemData.img, {
                     flags: {
                         world: {
+                            context: {
+                                itemUuid: item.uuid,
+                            },
                             item: {
                                 itemData,
                             },

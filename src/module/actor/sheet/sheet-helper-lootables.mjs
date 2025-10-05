@@ -1,4 +1,5 @@
 import * as utilitiesManager from '../../utilities.js';
+import * as dialogManager from '../../dialog.js';
 
 /**
  * sheet-helper-lootables.mjs

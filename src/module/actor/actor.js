@@ -3159,7 +3159,9 @@ export class ARSActor extends Actor {
                         item.update({
                             'system.quantity': item.system.quantity - 1,
                         });
-                        chatText.push(`${this.name} consumed a use of ${item.name} with ${item.system.quantity - 1} remaing`);
+                        chatText.push(
+                            `${this.name} consumed a use of ${item.name} with ${item.system.quantity - 1} remaining.`
+                        );
                     } else {
                         // If the item does not exist, inform the user
                         console.log(`${this.name} did not have ${type} to consume`);
