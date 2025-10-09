@@ -209,11 +209,14 @@ export class ARSItemSheetV2 extends HandlebarsApplicationMixin(foundry.applicati
         let enrichedDMOnly = '';
 
         try {
-            enrichedDescription = await foundry.applications.ux.TextEditor.enrichHTML(this.document.system.description || '', {
-                async: true,
-                secrets: this.item?.isOwner,
-                relativeTo: this.item?.actor,
-            });
+            enrichedDescription = await foundry.applications.ux.TextEditor.enrichHTML(
+                this.item.isIdentified ? this.document.system.description : '' || '',
+                {
+                    async: true,
+                    secrets: this.item?.isOwner,
+                    relativeTo: this.item?.actor,
+                }
+            );
         } catch (error) {
             console.error('Error enriching description:', error);
         }
