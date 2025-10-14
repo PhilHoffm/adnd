@@ -143,41 +143,82 @@ export class ARSTile extends foundry.canvas.placeables.Tile {
 }
 
 /**
- * TileHUD @override
+ * Custom Tile HUD override for the Advanced Roleplay System.
+ * Extends the Foundry VTT TileHUD to add functionality for hiding tiles from GM view to facilitate
+ * theater of the mind play.
+ * Uses Application V2 architecture.
  *
- * Used to adjust TileHUD to include the ability to hide tile from GM
+ * @extends {foundry.applications.hud.TileHUD}
  */
 export class ARSTileHUD extends foundry.applications.hud.TileHUD {
-    static get defaultOptions() {
-        return foundry.utils.mergeObject(super.defaultOptions, {
-            template: 'systems/ars/templates/hud/tile-hud.hbs', // Path to our custom HUD
-        });
+    /**
+     * Default application options.
+     * @type {object}
+     * @property {object} window - Window configuration options inherited from parent
+     */
+    static DEFAULT_OPTIONS = {
+        window: {
+            ...super.DEFAULT_OPTIONS.window,
+        },
+    };
+
+    /**
+     * Application template parts configuration.
+     * Overrides the controls template to use a custom HUD template.
+     * @type {object}
+     * @property {object} controls - Control template configuration
+     * @property {string} controls.template - Path to the custom tile HUD template
+     */
+    static PARTS = {
+        ...super.PARTS,
+        controls: {
+            template: 'systems/ars/templates/hud/tile-hud.hbs',
+        },
+    };
+
+    /**
+     * Prepare rendering context data for the HUD.
+     * Extends the parent context with GM hidden state information.
+     *
+     * @param {object} options - Rendering options
+     * @returns {Promise<object>} The prepared context object with gmHiddenClass property
+     * @override
+     */
+    async _prepareContext(options) {
+        const context = await super._prepareContext(options);
+        const tile = this.document;
+
+        // Add gmHiddenClass to context
+        context.gmHiddenClass = tile.isGMHidden ? 'HiddenFromGM' : 'VisibleToGM';
+
+        return context;
     }
 
-    getData(options = {}) {
-        const data = super.getData(options);
-        const tile = this.object.document;
-
-        // Use the getter for gmHidden
-        data.gmHiddenClass = tile.isGMHidden ? 'HIDDEN-FROM-GM' : 'VISIBLE';
-
-        return data;
-    }
-
-    activateListeners(html) {
-        super.activateListeners(html);
+    /**
+     * Actions to perform after the HUD has been rendered.
+     * Sets up event listener for the GM hidden toggle button.
+     *
+     * @param {object} context - The rendering context
+     * @param {object} options - Rendering options
+     * @override
+     */
+    _onRender(context, options) {
+        super._onRender(context, options);
 
         // Handle GM Hidden Toggle
-        html.find('[data-action="gm-hidden"]').on('click', async (event) => {
-            event.preventDefault();
-            const tile = this.object.document;
+        const gmHiddenButton = this.element.querySelector('[data-action="gm-hidden"]');
+        if (gmHiddenButton) {
+            gmHiddenButton.addEventListener('click', async (event) => {
+                event.preventDefault();
+                const tile = this.document;
 
-            // Use the setter method to update the flag
-            await tile.setGmHidden(!tile.isGMHidden);
+                // Toggle the flag
+                await tile.setGmHidden(!tile.isGMHidden);
 
-            // Refresh the HUD to reflect changes
-            this.render();
-        });
+                // Refresh the HUD to reflect changes
+                this.render();
+            });
+        }
     }
 }
 
