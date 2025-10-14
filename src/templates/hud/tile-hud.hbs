@@ -22,7 +22,11 @@
         </div>
         <div class="control-icon {{gmHiddenClass}}" data-action="gm-hidden"
             data-tooltip="{{gmHiddenClass}}: Toggle GM (only players will see it) view when not in Tiles Control mode">
-            <img src="icons/svg/invisible.svg" width="36" height="36" />
+            {{#if (eq gmHiddenClass 'HiddenFromGM')}}
+                <img src="icons/svg/invisible.svg" width="36" height="36" />
+            {{else}}
+                <img src="icons/svg/eye.svg" width="36" height="36" />
+            {{/if}}
         </div>
 
         <div class="control-icon {{lockedClass}}" data-action="locked" data-tooltip="HUD.ToggleLock">
