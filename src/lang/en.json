@@ -1196,7 +1196,7 @@
         "useInfoHelperTT": "A dynamic tooltip which displays information for Items, Actions, Effects, Skills and other Items.",
         "combineStack": "Combine Items/Stack",
         "combineStackTT": "Attempt to find similar items in inventory on drop, and combine them.",
-        "macroDontCloneOnDrop": "Disable Marco Cloning",
+        "macroDontCloneOnDrop": "Disable Macro Cloning",
         "macroDontCloneOnDropTT": "If a matching macro already exists, DO NOT create a COPY. Tip: Give your players 'limited' permission to prevent global deletions.",
         "InitiativeAscending": "Ascending",
         "InitiativeAscendingTT": "Should initiative use ascending (low to high) order?",
