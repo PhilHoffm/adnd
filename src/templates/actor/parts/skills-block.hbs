@@ -1,7 +1,7 @@
 <div class="general-header ars_clps{{#if (getViewState @root.actor.id (concat 'skills-' tab))}} ars_clps_on{{/if}}"
     data-vs-control="skills-{{tab}}">
     {{ localize "ARS.skills" }}
-    <button class="inline-control icon fas fa-plus item-create" data-tooltip="Create item" data-type="skill"
+    <button type="button" class="inline-control icon fas fa-plus item-create" data-tooltip="Create item" data-type="skill"
         data-action="createItem"></button>
 </div>
 <div class="category ars_clps_container">
@@ -33,9 +33,9 @@
                     {{/if}}
                 </div>
                 <div class="item-controls">
-                    <button class="inline-control icon fas fa-edit" data-action="editItem"
+                    <button type="button" class="inline-control icon fas fa-edit" data-action="editItem"
                         data-tooltip="{{localize 'ARS.editItem'}}" data-id="{{item.id}}"></button>
-                    <button class="inline-control icon fas fa-trash" data-action="deleteItem"
+                    <button type="button" class="inline-control icon fas fa-trash" data-action="deleteItem"
                         data-tooltip="{{localize 'ARS.deleteItem'}}" data-id="{{item.id}}"></button>
 
                 </div>

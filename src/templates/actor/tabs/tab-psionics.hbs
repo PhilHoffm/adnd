@@ -208,8 +208,8 @@
             <div class="general-header ars_clps{{#if (getViewState @root.actor.id (concat 'powers-' @key))}} ars_clps_on{{/if}}"
                 data-vs-control="{{concat 'powers-' @key}}">
                 {{capfirst (localize @key)}}
-                <button class="inline-control icon fas fa-plus item-create" data-tooltip="Create item" data-type="power"
-                    data-action="createItem"></button>
+                <button type="button" inline-control icon fas fa-plus item-create" data-tooltip="Create item"
+                    data-type="power" data-action="createItem"></button>
 
                 <a class="sync-owned-powers" style="float: right; margin-right: 10px;"
                     data-tooltip="Synchronize owned powers with source versions">
@@ -270,9 +270,9 @@
 
                         {{!-- controls --}}
                         <div class="item-controls">
-                            <button class="inline-control icon fas fa-edit" data-action="editItem"
+                            <button type="button" class="inline-control icon fas fa-edit" data-action="editItem"
                                 data-tooltip="{{localize 'ARS.editItem'}}"></button>
-                            <button class="inline-control icon fas fa-trash" data-action="deleteItem"
+                            <button type="button" class="inline-control icon fas fa-trash" data-action="deleteItem"
                                 data-tooltip="{{localize 'ARS.deleteItem'}}"></button>
 
                         </div>
