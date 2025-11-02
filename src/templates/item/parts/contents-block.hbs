@@ -6,7 +6,7 @@
     </div>
     {{#if system.itemList.length}}
         <div class="item flexrow general-subheader">
-            <div class="short-field" style="font-size: 1.01em;" data-tooltip="Quantity">#</div>
+            <div class="number-input-field" style="font-size: 1.01em;" data-tooltip="Quantity">#</div>
             <div class="item-image"></div>
             <div class="item-name">Name</div>
         </div>
@@ -15,8 +15,10 @@
         {{#each system.itemList as |subitem index|}}
             <li class="item flexrow" data-parent-uuid="{{@root.item.uuid}}" data-uuid="{{subitem.uuid}}"
                 data-contained="true" data-id="{{subitem.id}}" data-index="{{index}}">
-                <div class="short-field"><input class="item-subitem-quantity" data-type="quantity" type="number"
-                        value="{{subitem.quantity}}" data-dtype="Number" placeholder="1" /></div>
+                <div class="number-input-field">
+                    <input class="item-subitem-quantity" data-type="quantity" type="number" value="{{subitem.quantity}}"
+                        data-dtype="Number" placeholder="1" />
+                </div>
                 <div class="item-image"><img
                         src="{{#if subitem.itemDiff.img}}{{subitem.itemDiff.img}}{{else}}{{subitem.img}}{{/if}}"
                         data-tooltip="{{subitem.name}}" width="35" height="35" />

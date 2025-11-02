@@ -355,6 +355,18 @@
 //   align-items: center;
 // }
 
+.number-input-field {
+    flex-basis: 50px;
+    flex-grow: 0;
+    text-align: center;
+    align-items: center;
+    align-content: center;
+    font-size: 0.99em;
+    input {
+        margin: 3px 0;
+        border-bottom: none;
+    }
+}
 .short-field {
     flex-basis: 25px;
     flex-grow: 0;
