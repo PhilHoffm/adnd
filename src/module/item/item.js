@@ -138,6 +138,9 @@ export class ARSItem extends Item {
             }
         }
         if (this.system?.itemList?.length) {
+            // console.error(`Debug: Processing itemList for ${this.name} on ${this?.actor?.name}`, {
+            //     itemList: this.system.itemList,
+            // });
             for (const carried of this.system.itemList) {
                 try {
                     if (!this.actor && !carried.uuid) {
@@ -152,14 +155,16 @@ export class ARSItem extends Item {
                     if (this.actor) {
                         subItem = this.actor.items.get(carried.id);
                     }
-                    if (!subItem && carried.uuid) {
+                    if (!subItem && carried.uuid && !this.actor) {
                         subItem = await fromUuid(carried.uuid);
                         if (!subItem) {
                             const id = carried.uuid.split('.').pop();
                             subItem = await utilitiesManager.getItem(id);
                         }
                     }
-                    if (!subItem) subItem = game.items.get(carried.id);
+                    if (!subItem) {
+                        subItem = game.items.get(carried.id);
+                    }
 
                     if (subItem) {
                         contains.push(subItem);
@@ -173,6 +178,9 @@ export class ARSItem extends Item {
                             capacityCarried += parseFloat(subItem.capacity.value) || 0.0;
                         }
                     } else {
+                        console.warn(
+                            `MISSING ${carried.name}(${carried.uuid}/${carried.id}) from ${this?.actor?.name} in ${this.name}, could not find it.`
+                        );
                         // for now we ignore any compendium entries
                         let packName = this?.actor?.pack ?? null;
                         if (!packName) packName = this?.pack;
@@ -325,8 +333,10 @@ export class ARSItem extends Item {
     }
 
     get isAmmo() {
-        return this.system?.attributes?.type.toLowerCase() === 'ammunition' ||
-               this.system?.attributes?.subtype.toLowerCase() === 'ammunition';
+        return (
+            this.system?.attributes?.type.toLowerCase() === 'ammunition' ||
+            this.system?.attributes?.subtype.toLowerCase() === 'ammunition'
+        );
     }
     /** getter to return best attack rate with weapon */
     get bestAttackRate() {
