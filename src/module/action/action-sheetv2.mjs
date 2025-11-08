@@ -671,12 +671,9 @@ export class ActionGroupSheet extends HandlebarsApplicationMixin(ApplicationV2) 
         const context = await super._prepareContext(options);
 
         // Enrich description
-        const enrichedDescription = await foundry.applications.ux.TextEditor.enrichHTML(
-            this.actionGroup.description || '',
-            {
-                async: true,
-            }
-        );
+        const enrichedDescription = await foundry.applications.ux.TextEditor.enrichHTML(this.actionGroup.description || '', {
+            async: true,
+        });
 
         const sheetContext = {
             ...context,
