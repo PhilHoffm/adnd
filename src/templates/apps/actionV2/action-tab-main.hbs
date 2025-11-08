@@ -1,14 +1,15 @@
 {{log "actionv2/action-tab-main.hbs THIS===" this}}
 
-<div class="flexrow sheet-header">
-    <img class="action-image" style="margin-right: 6px;" src="{{action.img}}" data-edit="img" />
-    <input class="charname" name="name" type="text" value="{{action.name}}" placeholder="Name" />
-    <a class="content-link" style="border: none;margin-left: auto; flex-basis: 15px;flex-grow:0;" data-link=""
-        draggable="true" data-uuid={{@root.config.HELP.action.general.uuid}}
-        data-id={{@root.config.HELP.action.general.id}} data-type={{@root.config.HELP.actor.action.general.type}}
-        data-pack={{@root.config.HELP.action.general.pack}} data-tooltip="Documentation: Actions"><i
-            class="{{@root.config.HELP.action.general.icon}}"></i></a>
-</div>
+<div class="tab main" data-group="primary" data-tab="main">
+    <div class="flexrow sheet-header">
+        <img class="action-image" style="margin-right: 6px;" src="{{action.img}}" data-action="editImage" data-edit="img" />
+        <input class="charname" name="name" type="text" value="{{action.name}}" placeholder="Name" />
+        <a class="content-link" style="border: none;margin-left: auto; flex-basis: 15px;flex-grow:0;" data-link=""
+            draggable="true" data-uuid={{@root.config.HELP.action.general.uuid}}
+            data-id={{@root.config.HELP.action.general.id}} data-type={{@root.config.HELP.actor.action.general.type}}
+            data-pack={{@root.config.HELP.action.general.pack}} data-tooltip="Documentation: Actions"><i
+                class="{{@root.config.HELP.action.general.icon}}"></i></a>
+    </div>
 
 <div class="action-titles">
     <li class="action-header flexrow">
@@ -579,3 +580,5 @@
     {{> "systems/ars/templates/apps/parts/action-properties-block.hbs"}}
 </div>
 {{!-- {{/includes}} --}}
+
+</div>{{!-- End tab main div --}}

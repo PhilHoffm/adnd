@@ -1,10 +1,10 @@
 {{log "action-group-editor.hbs this" this}}
-<form class="action-group-edit-body">
+<div class="action-group-edit-body">
     <div class="block-name-img">
         <label for="action-group-name">Name:</label>
         <div class="action-group-name-flex flexrow">
             <img class="action-image" style="margin-top:auto; margin-right: 6px;" src="{{actionGroup.img}}"
-                data-edit="actionGroup.img" />
+                data-action="editImage" data-edit="actionGroup.img" />
             <input class="action-group-name" type="text" name="actionGroup.name" value="{{actionGroup.name}}" placeholder="e.g. Action Group Name" />
         </div>
     </div>
@@ -15,8 +15,4 @@
             {{editor enrichedDescription target="actionGroup.description" button=true editable=isOwner engine="prosemirror"}}
         </div>
     </div>
-
-    <footer class="sheet-footer">
-        <button type="submit"><i class="fas fa-save"></i> {{localize "ARS.submit"}}</button>
-    </footer>
-</form>
+</div>
