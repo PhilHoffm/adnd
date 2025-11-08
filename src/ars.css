@@ -1312,6 +1312,105 @@ Customized flex*
   justify-content: center;
 }
 
+.action-sheet nav.sheet-tabs.tabs[data-application-part=navbar],
+.actionGroup-sheet nav.sheet-tabs.tabs[data-application-part=navbar] {
+  border: none;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  width: 100%;
+  pointer-events: auto;
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+  gap: 0;
+  min-height: 2.5rem;
+  border-radius: 8px;
+  background: linear-gradient(to left, var(--ars_header_theme_lightend) 40%, var(--ars_header_theme) 100%);
+}
+.action-sheet nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab],
+.actionGroup-sheet nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  transition: all 250ms ease;
+  color: var(--ars_tab_icon_color);
+  text-shadow: 4px 0 5px rgb(0, 0, 0);
+  padding: 0;
+  margin: 0;
+  height: 100%;
+  min-height: 2.5rem;
+}
+.action-sheet nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] span,
+.actionGroup-sheet nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] span {
+  color: var(--ars_tab_text);
+  position: absolute;
+  z-index: 10;
+  font-size: 1em;
+  font-weight: bold;
+  text-align: center;
+  width: 100%;
+  text-shadow: 4px 0 5px rgb(0, 0, 0);
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.action-sheet nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] i,
+.actionGroup-sheet nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab] i {
+  position: absolute;
+  z-index: 1;
+  font-size: 2em;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.action-sheet nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active, .action-sheet nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover,
+.actionGroup-sheet nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active,
+.actionGroup-sheet nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover {
+  position: relative;
+}
+.action-sheet nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active::after, .action-sheet nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover::after,
+.actionGroup-sheet nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active::after,
+.actionGroup-sheet nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.15);
+  pointer-events: none;
+  z-index: 0;
+}
+.action-sheet nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active span, .action-sheet nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover span,
+.actionGroup-sheet nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active span,
+.actionGroup-sheet nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover span {
+  display: none;
+}
+.action-sheet nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active i, .action-sheet nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover i,
+.actionGroup-sheet nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab].active i,
+.actionGroup-sheet nav.sheet-tabs.tabs[data-application-part=navbar] a[data-action=tab]:hover i {
+  filter: brightness(2);
+  color: var(--ars_bright_text);
+  transition: transform 400ms ease, opacity 250ms ease, color 250ms ease;
+  transform: translate(-50%, -50%) translateY(2px) scale(1.02);
+}
+.action-sheet [data-application-part=main],
+.action-sheet [data-application-part=description],
+.actionGroup-sheet [data-application-part=main],
+.actionGroup-sheet [data-application-part=description] {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
 .action-collapse .action-header:nth-of-type(odd) {
   background-color: var(--ars_background_even);
 }
