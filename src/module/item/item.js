@@ -201,7 +201,11 @@ export class ARSItem extends Item {
             if (removedItems.length && game.user.isGM) {
                 let bundle = foundry.utils.duplicate(this.system.itemList); // Create a duplicate to avoid direct mutation
                 bundle = bundle.filter((item) => !removedItems.includes(item.id)); // Filter out removed items
-                await this.update({ 'system.itemList': bundle }); // Correct update structure
+                try {
+                    await this.update({ 'system.itemList': bundle }); // Correct update structure
+                } catch (err) {
+                    console.error('Error updating itemList:', err);
+                }
             }
 
             const roundedCarryWeight = parseFloat(capacityCarried).toFixed(2) || 0;
