@@ -1,7 +1,7 @@
 import { ARS } from '../config.js';
 import { ARSItem } from '../item/item.js';
 import { ARSActor } from '../actor/actor.js';
-import { ActionSheet, ActionGroupSheet } from './action-sheet.js';
+import { ActionSheet, ActionGroupSheet } from './action-sheetv2.mjs';
 import { ARSToken } from '../token/token.js';
 import * as utilitiesManager from '../utilities.js';
 import * as dialogManager from '../dialog.js';
