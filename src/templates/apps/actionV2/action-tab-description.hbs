@@ -5,20 +5,12 @@
         {{localize "ARS.details"}}
     </div>
 
+    {{!-- Uncomment if full description editing is needed --}}
     <div class="block-description">
-        {{log "action-tab-description.hbs this" this}}
         <label for="description-text">Misc:</label>
         <div class="description-text">
-            {{formInput @root.htmlField enriched=enrichedMisc value=action.misc name="misc" toggled=true disabled=(not @root.isOwner)}}
+            {{formInput @root.htmlField enriched=enrichedDesc value=action.description name="description" toggled=true disabled=(not @root.isOwner)}}
         </div>
     </div>
-
-    {{!-- Uncomment if full description editing is needed --}}
-    {{!-- <div class="block-description">
-        <label for="description-text">Misc:</label>
-        <div class="description-text">
-            {{formInput @root.htmlField enriched=enrichedDesc value=description name="description" toggled=true disabled=(not @root.isOwner)}}
-        </div>
-    </div> --}}
 
 </div>
