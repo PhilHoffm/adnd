@@ -2,7 +2,7 @@
 
 <div class="tab main {{tabs.main.cssClass}}" data-group="{{tabs.main.group}}" data-tab="main">
     <div class="flexrow sheet-header">
-        <img class="action-image" style="margin-right: 6px;" src="{{action.img}}" data-action="editImage"
+        <img class="action-image-large" style="margin-right: 6px;" src="{{action.img}}" data-action="editImage"
             data-edit="img" />
         <input class="charname" name="name" type="text" value="{{action.name}}" placeholder="Name" />
         <a class="content-link" style="border: none;margin-left: auto; flex-basis: 15px;flex-grow:0;" data-link=""
@@ -519,7 +519,7 @@
                                 {{selectOptions ../config.actions.effect_modes selected=change.mode localize=true}}
                             </select>
                         </div>
-                        <div style="flex-grow: 2;" class="value">
+                        {{!-- <div style="flex-grow: 2;" class="value">
                             <div class="cm-toolbar">
                                 <button id="format-code">Format Code</button>
                                 <button id="close">Close</button>
@@ -531,6 +531,30 @@
                             <a class="effect-control" data-action="delete"><i class="fas fa-trash"></i></a>
                             <a class="effect-control cm-launch" title="Launch Code Editor" style="margin-right: 3px;"
                                 data-action="edit"><i class="fas fa-edit"></i></a>
+                        </div> --}}
+
+                        <!-- Bottom full-width value field -->
+                        <div class="value" style="width: 99%;">
+                            <input type="text" class="value-input" name="{{concat 'effect.changes.' i '.value'}}"
+                                value="{{change.value}}" style="width: 100%;" />
+
+                            <div class="editor-container" hidden>
+                                <textarea class="embedded-code-editor" name="codemirror-{{i}}" data-index="{{i}}"
+                                    style="width: 100%;" spellcheck="false">{{~change.value~}}</textarea>
+                            </div>
+
+                            <div class="editor-toolbar"
+                                style="display: flex; justify-content: space-between; align-items: center; gap: 1em; margin-top: 0.25em;">
+                                <label>Value</label>
+                                <div class="editor-status"
+                                    style="flex: 1; text-align: center; font-size: 0.85em; font-weight: bold; display: none;">
+                                    <span class="valid-status" style="color: green;">VALID JSON</span>
+                                </div>
+                                <button type="button" class="format-code" data-index="{{i}}">Format</button>
+                            </div>
+
+
+
                         </div>
                     </li>
                 {{/each}}

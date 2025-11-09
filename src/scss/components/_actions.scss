@@ -135,6 +135,14 @@ $hud-max-width: 550px;
         margin-right: 5px;
         border-radius: 5px;
     }
+    .action-image-large {
+        // flex: auto 1;
+        flex: 0 0 48px;
+        height: 48px;
+        width: 48px;
+        margin-right: 5px;
+        border-radius: 5px;
+    }
     .sheet-footer {
         padding-top: 10px;
     }

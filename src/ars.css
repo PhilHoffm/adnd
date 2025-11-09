@@ -1434,6 +1434,14 @@ Customized flex*
   margin-right: 5px;
   border-radius: 5px;
 }
+.action-sheet .action-image-large,
+.actionGroup-sheet .action-image-large {
+  flex: 0 0 48px;
+  height: 48px;
+  width: 48px;
+  margin-right: 5px;
+  border-radius: 5px;
+}
 .action-sheet .sheet-footer,
 .actionGroup-sheet .sheet-footer {
   padding-top: 10px;
