@@ -64,9 +64,10 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
      * @type {Object}
      */
     static PARTS = {
-        navbar: {
-            template: 'systems/ars/templates/apps/actionv2/action-navbar.hbs',
-        },
+        // navbar: {
+        //     template: 'systems/ars/templates/apps/actionv2/action-navbar.hbs',
+        // },
+        navbar: { template: 'systems/ars/templates/actor/parts/tab-navigation.hbs' },
         main: {
             template: 'systems/ars/templates/apps/actionv2/action-tab-main.hbs',
             scrollable: ['.tab.main'],
@@ -75,6 +76,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
             template: 'systems/ars/templates/apps/actionv2/action-tab-description.hbs',
             scrollable: ['.tab.description'],
         },
+
         footer: {
             template: 'systems/ars/templates/apps/actionv2/action-footer.hbs',
         },
@@ -128,12 +130,36 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
         const context = await super._prepareContext(options);
 
         // Enrich description and misc fields
-        const enrichedDesc = await foundry.applications.ux.TextEditor.enrichHTML(this.action?.description || '', {
-            async: true,
-        });
-        const enrichedMisc = await foundry.applications.ux.TextEditor.enrichHTML(this.action?.misc || '', {
-            async: true,
-        });
+        // const enrichedDesc = await foundry.applications.ux.TextEditor.enrichHTML(this.action?.description || '', {
+        //     async: true,
+        // });
+        // const enrichedMisc = await foundry.applications.ux.TextEditor.enrichHTML(this.action?.misc || '', {
+        //     async: true,
+        // });
+
+        let enrichedMisc = '';
+
+        try {
+            enrichedMisc = await foundry.applications.ux.TextEditor.enrichHTML(this.action.misc || '', {
+                async: true,
+                secrets: this.action.source?.isOwner,
+                relativeTo: this.action?.source,
+            });
+        } catch (error) {
+            console.error('Error enriching misc:', error);
+        }
+
+        let enrichedDesc = '';
+
+        try {
+            enrichedDesc = await foundry.applications.ux.TextEditor.enrichHTML(this.action.description || '', {
+                async: true,
+                secrets: this.action.source?.isOwner,
+                relativeTo: this.action?.source,
+            });
+        } catch (error) {
+            console.error('Error enriching description:', error);
+        }
 
         // Build comprehensive context
         const sheetContext = {
@@ -147,9 +173,13 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
             const: CONST,
             enrichedDesc,
             enrichedMisc,
+            htmlField: new foundry.data.fields.HTMLField(),
             selectEffectKeys: game.ars.config.selectEffectKeys,
             isEditable: this.action.source?.isOwner ?? true,
+            isOwner: this.action.source?.isOwner ?? true,
             owner: this.action.source?.isOwner ?? true,
+            misc: this.action.misc || '',
+            description: this.action.description || '',
         };
 
         return sheetContext;

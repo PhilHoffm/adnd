@@ -4,13 +4,21 @@
     <div class="general-header" data-tooltip="Shown when cast or attack made">
         {{localize "ARS.details"}}
     </div>
-    <div class="short-editor" style="min-width: 400px;">
-        {{editor enrichedMisc target="misc" button=true editable=isEditable engine="prosemirror"}}
+
+    <div class="block-description">
+        {{log "action-tab-description.hbs this" this}}
+        <label for="description-text">Misc:</label>
+        <div class="description-text">
+            {{formInput @root.htmlField enriched=enrichedMisc value=action.misc name="misc" toggled=true disabled=(not @root.isOwner)}}
+        </div>
     </div>
 
     {{!-- Uncomment if full description editing is needed --}}
-    {{!-- <div class="general-header">{{localize "ARS.description"}}</div>
-    <div class="description-text" style="min-width: 400px;">
-        {{editor enrichedDesc target="description" button=true editable=isEditable engine="prosemirror"}}
+    {{!-- <div class="block-description">
+        <label for="description-text">Misc:</label>
+        <div class="description-text">
+            {{formInput @root.htmlField enriched=enrichedDesc value=description name="description" toggled=true disabled=(not @root.isOwner)}}
+        </div>
     </div> --}}
+
 </div>
