@@ -13,7 +13,7 @@
         <label for="description-text">Description:</label>
 
         <div class="description-text">
-            {{editor enrichedDescription target="actionGroup.description" button=true editable=isOwner engine="prosemirror"}}
+            {{formInput @root.actionGroupField enriched=enrichedDescription value=actionGroup.description name="actionGroup.description" toggled=true disabled=(not @root.isOwner)}}
         </div>
     </div>
 </div>

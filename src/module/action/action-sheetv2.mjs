@@ -1,10 +1,6 @@
 /**
  * @fileoverview Action Sheet V2 - ApplicationV2 Implementation
  *
- * This module provides modern ApplicationV2-based action sheets for the Advanced Roleplay System (ARS)
- * in Foundry VTT v13+. It replaces the legacy FormApplication implementation with a more robust and
- * maintainable solution using HandlebarsApplicationMixin.
- *
  * The ActionSheet class provides action editing functionality including:
  * - Tab-based interface for main configuration and description
  * - Dynamic form updates based on action type selection
@@ -12,9 +8,7 @@
  * - Modern event handling using DOM methods
  * - Integration with ARSActionGroup for persistent storage
  *
- * @version 2.0.0
  * @requires foundry-vtt ^13.0.0
- * @requires advanced-roleplay-system
  */
 
 import { ARSActionGroup } from './action.js';
@@ -52,7 +46,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
         },
         position: {
             width: 500,
-            height: 400,
+            height: 'auto',
         },
         form: {
             submitOnChange: true,
@@ -429,7 +423,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
         event.preventDefault();
 
         // Process the form data
-        const expandedData = foundry.utils.expandObject(formData);
+        const expandedData = foundry.utils.expandObject(formData.object);
 
         // Update action properties
         for (const [key, value] of Object.entries(expandedData)) {
@@ -455,7 +449,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
         if (attr !== 'img') return;
 
         const current = this.action.img || '';
-        const fp = new FilePicker({
+        const fp = new foundry.applications.apps.FilePicker({
             type: 'image',
             current,
             callback: (path) => {
@@ -589,10 +583,10 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
         options = super._configureRenderOptions(options);
 
         // Ensure minimum width for effect types
-        if (this.action.type === 'effect') {
-            options.position = options.position || {};
-            options.position.width = Math.max(options.position.width || 0, ActionSheet._MIN_EFFECT_WIDTH);
-        }
+        // if (this.action.type === 'effect') {
+        //     options.position = options.position || {};
+        //     options.position.width = Math.max(options.position.width || 0, ActionSheet._MIN_EFFECT_WIDTH);
+        // }
 
         return options;
     }
@@ -633,7 +627,7 @@ export class ActionGroupSheet extends HandlebarsApplicationMixin(ApplicationV2) 
         form: {
             submitOnChange: true,
             submitOnClose: true,
-            closeOnSubmit: true,
+            closeOnSubmit: false,
             handler: ActionGroupSheet.#onSubmitForm,
         },
         actions: {
@@ -671,9 +665,21 @@ export class ActionGroupSheet extends HandlebarsApplicationMixin(ApplicationV2) 
         const context = await super._prepareContext(options);
 
         // Enrich description
-        const enrichedDescription = await foundry.applications.ux.TextEditor.enrichHTML(this.actionGroup.description || '', {
-            async: true,
-        });
+        let enrichedDescription = '';
+
+        try {
+            enrichedDescription = await foundry.applications.ux.TextEditor.enrichHTML(this.actionGroup.description || '', {
+                async: true,
+                secrets: this.actionGroup.source?.isOwner,
+                relativeTo: this.actionGroup?.source,
+            });
+        } catch (error) {
+            console.error('Error enriching description:', error);
+        }
+
+        // const enrichedDescription = await foundry.applications.ux.TextEditor.enrichHTML(this.actionGroup.description || '', {
+        //     async: true,
+        // });
 
         const sheetContext = {
             ...context,
@@ -682,6 +688,7 @@ export class ActionGroupSheet extends HandlebarsApplicationMixin(ApplicationV2) 
             isOwner: this.actionGroup.source?.isOwner ?? true,
             actionGroup: this.actionGroup,
             speed: this.actionGroup.speed,
+            actionGroupField: new foundry.data.fields.HTMLField(),
             enrichedDescription,
         };
 
@@ -702,6 +709,17 @@ export class ActionGroupSheet extends HandlebarsApplicationMixin(ApplicationV2) 
 
         // No additional event listeners needed beyond form submission and image editing
         // which are handled by DEFAULT_OPTIONS.actions
+
+        const rootElement = this.element;
+        if (!rootElement) return;
+
+        // Submit/Save button - closes the sheet
+        const saveButton = rootElement.querySelector('button.save-action-group');
+        if (saveButton) {
+            saveButton.addEventListener('click', async (event) => {
+                await this.close();
+            });
+        }
     }
 
     /**
@@ -717,11 +735,11 @@ export class ActionGroupSheet extends HandlebarsApplicationMixin(ApplicationV2) 
         event.preventDefault();
 
         // Process the form data
-        const expandedData = foundry.utils.expandObject(formData);
+        const expandedData = foundry.utils.expandObject(formData?.object);
 
         // Update action group properties
-        for (const [key, value] of Object.entries(expandedData)) {
-            foundry.utils.setProperty(this, key, value);
+        for (const [key, value] of Object.entries(expandedData.actionGroup)) {
+            foundry.utils.setProperty(this.actionGroup, key, value);
         }
 
         // Save the action group
@@ -740,7 +758,7 @@ export class ActionGroupSheet extends HandlebarsApplicationMixin(ApplicationV2) 
         const attr = target.dataset.edit;
         const current = foundry.utils.getProperty(this.actionGroup, attr);
 
-        const fp = new FilePicker({
+        const fp = new foundry.applications.apps.FilePicker({
             current,
             type: 'image',
             callback: (path) => {
