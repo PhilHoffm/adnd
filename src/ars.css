@@ -1410,6 +1410,11 @@ Customized flex*
   overflow-y: auto;
   overflow-x: hidden;
 }
+.action-sheet .sheet-header,
+.actionGroup-sheet .sheet-header {
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
 
 .action-collapse .action-header:nth-of-type(odd) {
   background-color: var(--ars_background_even);

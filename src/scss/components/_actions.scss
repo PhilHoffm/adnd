@@ -103,6 +103,10 @@ $hud-max-width: 550px;
         overflow-y: auto;
         overflow-x: hidden;
     }
+    .sheet-header {
+        padding-top: 5px;
+        padding-bottom: 5px;
+    }
 }
 
 .action-collapse {

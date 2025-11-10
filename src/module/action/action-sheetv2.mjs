@@ -131,17 +131,17 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
     async _prepareContext(options) {
         const context = await super._prepareContext(options);
 
-        let enrichedDesc = '';
+        // let enrichedDesc = '';
 
-        try {
-            enrichedDesc = await foundry.applications.ux.TextEditor.enrichHTML(this.action.description || '', {
-                async: true,
-                secrets: this.action.source?.isOwner,
-                relativeTo: this.action?.source,
-            });
-        } catch (error) {
-            console.error('Error enriching description:', error);
-        }
+        // try {
+        //     enrichedDesc = await foundry.applications.ux.TextEditor.enrichHTML(this.action.description || '', {
+        //         async: true,
+        //         secrets: this.action.source?.isOwner,
+        //         relativeTo: this.action?.source,
+        //     });
+        // } catch (error) {
+        //     console.error('Error enriching description:', error);
+        // }
 
         // Build comprehensive context
         const sheetContext = {
@@ -153,9 +153,9 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
             actor: this.action.source?.actor,
             config: CONFIG.ARS,
             const: CONST,
-            enrichedDesc,
+            // enrichedDesc,
             // enrichedMisc,
-            htmlField: new foundry.data.fields.HTMLField(),
+            // htmlField: new foundry.data.fields.HTMLField(),
             selectEffectKeys: game.ars.config.selectEffectKeys,
             isEditable: this.action.source?.isOwner ?? true,
             isOwner: this.action.source?.isOwner ?? true,
@@ -516,6 +516,10 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
 
         switch (element.dataset.action) {
             case 'add':
+                // some older actions may not have changes initialized
+                if (!this.action.effect.changes) {
+                    this.action.effect.changes = [];
+                }
                 this.action.effect.changes.push({ mode: 0, key: '', value: '' });
                 await this.action.save();
                 break;
